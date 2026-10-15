@@ -1,0 +1,91 @@
+%% SUMBER ARSIP (locator sebagaimana diberikan peneliti)
+%% Archief Amsterdam — Archief Pieter van Eeghen (1844–1907) × Maria de Clercq (1844–1897), Generatie Xe, 8.3.2 Bedrijfsleven en economie, nr. 541: Stukken betreffende de deelname aan het aandelenkapitaal van de Mijnbouw Maatschappij Tambang, 1886–188[?]. Ujung rentang tahun pada keterangan yang diterima belum lengkap; jangan ditebak.
+%% Berkas digital lokal: 1224-541-part0001.pdf (30 halaman scan). Nomor rujukan di bawah adalah nomor halaman gambar PDF; folio cetak hanya ditambahkan bila terlihat.
+%% PDF SHA-256 pada saat pembacaan: 462becb2bd77dae1e9b1f02dea2780e5c13322ff9bb9e13a51d81f425cee56ba
+%% Pembacaan visual dilakukan pada halaman sumber yang dirujuk. OCR hanya membantu pencarian, bukan otoritas transkripsi.
+
+flowchart TB
+
+    subgraph PERSPEKTIF_1886["01 · Ingatan lama dan perusahaan awal — sebagaimana diceritakan kembali pada 1886"]
+        V["Reinier D. Verbeek<br/>menelusuri arsip VOC di Batavia"]
+        M["John Munday<br/>pemeriksaan lapangan bersama Verbeek · 1879"]
+        SURVEY["Laporan 1886 mengingat pemeriksaan 1879<br/>hasilnya dianggap mendukung eksplorasi lanjut<br/><small>PDF scan hlm. 18–19; folio cetak 18–19</small>"]
+        SALIDA["Mijnbouw-Maatschappij Salida<br/>dibentuk di Amsterdam · 1881<br/><small>narasi retrospektif dalam laporan/prospektus 1886</small>"]
+        CAPITAL_S["ƒ300.000 modal disetor<br/>untuk penyelidikan; kepastian urat dicari<br/>sebelum modal eksploitasi dihimpun<br/><small>PDF scan hlm. 6–7, 18–19</small>"]
+        DEBY["Julien Deby<br/>diminta komisaris Salida memeriksa tambang<br/>dan menyusun laporan independen"]
+        DEBY_REPORT["Laporan Deby disajikan sebagai sangat menguntungkan;<br/>prospektus mengutip proyeksi produksi dan hasil<br/><small>klaim prospektus, bukan produksi yang terealisasi · PDF scan hlm. 6–7, 18–19</small>"]
+        V --> SURVEY
+        M --> SURVEY
+        SURVEY --> SALIDA
+        SALIDA --> CAPITAL_S
+        SALIDA --> DEBY
+        DEBY --> DEBY_REPORT
+    end
+
+    subgraph PERSEROAN_1886["02 · Penawaran modal dan pengambilalihan — November 1886"]
+        SCHIMMEL["Gerard W. Schimmel<br/>surat penawaran dari Amsterdam · November 1886<br/><small>PDF scan hlm. 2</small>"]
+        TAMBANG["Mijnbouw-Maatschappij Tambang<br/>didirikan untuk mengambil alih dan mengeksploitasi<br/>konsesi serta pekerjaan milik Salida<br/><small>PDF scan hlm. 7, kutipan statuta</small>"]
+        CAPITAL_T["ƒ2.100.000 modal<br/>1.500 saham A + 600 saham B<br/><small>PDF scan hlm. 7</small>"]
+        ASSETS["Konsesi, pekerjaan tambang, jalan,<br/>bangunan, tanah, mesin, perkakas,<br/>persediaan dan inventaris"]
+        CONSIDERATION["Imbalan yang disebut prospektus:<br/>ƒ100.000 untuk pekerjaan/inventaris<br/>serta 600 saham B untuk konsesi<br/><small>PDF scan hlm. 7</small>"]
+        PROMISE["Janji prospektus: urat kaya; Deby memperkirakan<br/>60 ton bijih per hari selama 50 tahun.<br/>Angka ini adalah proyeksi promosi, bukan hasil tambang.<br/><small>PDF scan hlm. 6–7</small>"]
+        SCHIMMEL -->|mengajak penyertaan saham| TAMBANG
+        DEBY_REPORT -.->|dipakai untuk menguatkan prospek| PROMISE
+        SALIDA -->|aset dan konsesi| ASSETS
+        ASSETS -->|rencana transaksi dalam prospektus| TAMBANG
+        TAMBANG --> CAPITAL_T
+        TAMBANG --> CONSIDERATION
+        CONSIDERATION -->|dibayarkan kepada| SALIDA
+        TAMBANG --> PROMISE
+    end
+
+    subgraph UJI_1888["03 · Ketika laporan lapangan menekan janji — 1888"]
+        CIRCULAR["Edaran kepada pemegang saham<br/>Amsterdam · 20 Desember 1888<br/><small>PDF scan hlm. 21–23</small>"]
+        TELEGRAM["Kabar dari Hindia: ‘result very bad’;<br/>analisis dinilai sangat buruk<br/><small>kutipan ringkas dalam edaran · PDF scan hlm. 21</small>"]
+        ERNST["A. Ernst<br/>insinyur yang melaporkan hasil pemboran dan analisis bijih"]
+        ASSAYS["Contoh yang dimuat dalam edaran:<br/>Mei: rerata 77,8 g perak + 0,12 g emas / 1.000 kg bijih.<br/>Juni: bagian awal 62 g perak; bagian akhir 96 g perak + 3,2 g emas.<br/><small>angka per sampel/periode sebagaimana diringkas manajemen · PDF scan hlm. 21</small>"]
+        ERNST_FINDING["Ernst menilai kadar perlu meningkat agar tambang dapat memberi laba;<br/>hasil dan kondisi urat membuat kelanjutan usaha diragukan.<br/><small>penilaian teknis yang dikutip dalam edaran, bukan putusan netral · PDF scan hlm. 21–22</small>"]
+        MULLER["Manajemen membandingkan penilaian Ernst<br/>dengan laporan Verbeek dan Deby;<br/>pendapat Müller dan pemeriksaan Köhler di Clausthal turut diminta<br/><small>PDF scan hlm. 22</small>"]
+        LIQ_JAN["Edaran mengusulkan agar pemegang saham<br/>membahas likuidasi pada 23 Januari 1889<br/><small>usulan rapat, bukan bukti keputusan rapat · PDF scan hlm. 23</small>"]
+        TAMBANG -->|operasi dan pemboran| ASSAYS
+        ASSAYS --> ERNST
+        ERNST --> ERNST_FINDING
+        CIRCULAR --> TELEGRAM
+        CIRCULAR --> ASSAYS
+        ERNST_FINDING --> CIRCULAR
+        CIRCULAR --> MULLER
+        CIRCULAR --> LIQ_JAN
+    end
+
+    subgraph PERTARUNGAN_1889["04 · Likuidasi, hak kontraktual, dan perusahaan baru — 1889"]
+        VERBEEK_LETTER["Reinier D. Verbeek<br/>surat dari Haarlem · 20 Juni 1889<br/>menolak beberapa usul dewan dan menegaskan kewajiban kontraktual<br/><small>PDF scan hlm. 26–28; folio cetak 2–3 terlihat pada hlm. 27</small>"]
+        BOARD["Dewan Mijnbouw-Maatschappij Tambang-Salida<br/>dalam likuidasi<br/><small>nama/status tercantum pada dokumen 1889</small>"]
+        JULY_PROPOSAL["Usul Verbeek untuk rapat luar biasa · 10 Juli 1889:<br/>konsesi dan aset dapat dialihkan ke perusahaan baru<br/>dengan syarat modal tunai, batas imbalan pendiri,<br/>dan perlindungan bagi pemegang saham<br/><small>PDF scan hlm. 20</small>"]
+        NOTE["Nota dewan untuk rapat 10 Juli 1889:<br/>sebuah firma London menawarkan pembentukan perusahaan baru<br/>yang mengambil alih konsesi dan tambang<br/><small>PDF scan hlm. 29</small>"]
+        NO_OUTCOME["Yang dibuktikan berkas ini: usul dan perdebatan.<br/>Belum dibuktikan di sini bahwa pengalihan benar-benar terlaksana<br/>atau perusahaan baru mulai beroperasi."]
+        TAMBANG -->|bernama Tambang-Salida pada dokumen 1888–1889| BOARD
+        LIQ_JAN -.->|arah keputusan yang diusulkan| BOARD
+        VERBEEK_LETTER -->|keberatan dan tuntutan kewajiban| BOARD
+        BOARD --> JULY_PROPOSAL
+        BOARD --> NOTE
+        JULY_PROPOSAL -.-> NO_OUTCOME
+        NOTE -.-> NO_OUTCOME
+    end
+
+    subgraph BATAS_PEMBACAAN["Batas pembacaan sumber"]
+        LIMIT["Prospektus adalah bahasa promosi perusahaan; angka hasil Deby adalah proyeksi.<br/>Edaran 1888 adalah ringkasan manajemen yang mengutip laporan teknis.<br/>Surat dan nota 1889 membuktikan adanya usul/sengketa, bukan hasil akhirnya.<br/>Tanggal 1881 dan 1879 muncul sebagai kisah retrospektif dalam dokumen 1886."]
+    end
+
+    classDef person fill:#e8e3d8,stroke:#777064,color:#292722,stroke-width:1px
+    classDef company fill:#dedbd0,stroke:#5f6257,color:#292722,stroke-width:1.5px
+    classDef document fill:#f3efe5,stroke:#8a806f,color:#292722,stroke-width:1px
+    classDef projection fill:#eee8d8,stroke:#9a8054,color:#332d23,stroke-width:1px
+    classDef finding fill:#e7e5de,stroke:#766f65,color:#292722,stroke-width:1px
+    classDef unresolved fill:#f1e8df,stroke:#9a6a54,color:#332722,stroke-width:1px,stroke-dasharray:4 3
+
+    class V,M,DEBY,ERNST,SCHIMMEL,VERBEEK_LETTER person
+    class SALIDA,TAMBANG,BOARD company
+    class SURVEY,CIRCULAR,ASSAYS,NOTE,MULLER document
+    class DEBY_REPORT,PROMISE projection
+    class ERNST_FINDING,TELEGRAM,LIQ_JAN finding
+    class JULY_PROPOSAL,NO_OUTCOME,LIMIT unresolved
