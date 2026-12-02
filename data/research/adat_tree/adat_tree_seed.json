@@ -1,0 +1,561 @@
+{
+  "alias_statements": [
+    {
+      "alias_forms": [
+        "Sultan Samporna",
+        "Radja Carbou"
+      ],
+      "alias_id": "AL:SAMPORNA_CARBOU_1663",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4479,
+            "line_start": 4479,
+            "volume": "DR1663"
+          },
+          "quote": "Sultan Samporna, anders Radja Carbou"
+        },
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4518,
+            "line_start": 4517,
+            "volume": "DR1663"
+          },
+          "quote": "Sultan Samporna, alias Radja Carbou"
+        }
+      ],
+      "holder_id": "H:SULTAN_SAMPORNA_1663",
+      "scope": "HOLDER_AT_TIME"
+    },
+    {
+      "alias_forms": [
+        "Sultan Sampurna",
+        "Radia Carbouw"
+      ],
+      "alias_id": "AL:SAMPORNA_CARBOU_1681",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1681.md",
+            "line_end": 18212,
+            "line_start": 18212,
+            "volume": "DR1681"
+          },
+          "quote": "Wy Sultan Sampurna alias Radia Carbouw"
+        },
+        {
+          "locator": {
+            "file": "docs/DR/DR1681.md",
+            "line_end": 17847,
+            "line_start": 17847,
+            "volume": "DR1681"
+          },
+          "quote": "Radja Carbou off anders Saltan Sampoerna"
+        }
+      ],
+      "holder_id": "H:SULTAN_SAMPORNA_1681",
+      "scope": "HOLDER_AT_TIME"
+    }
+  ],
+  "holders": [
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 6411,
+            "line_start": 6410,
+            "volume": "DR1666-1667"
+          },
+          "quote": "een dochter van Radja Carbou in de stadt Pienen"
+        }
+      ],
+      "holder_id": "H:DAUGHTER_OF_RADJA_CARBOU_1666",
+      "holder_kind": "UNNAMED_RELATIVE",
+      "identity_status": "UNRESOLVED",
+      "period": "1666-1667",
+      "place_hint": "Pienen",
+      "source_form": "een dochter van Radja Carbou",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 7050,
+            "line_start": 7050,
+            "volume": "DR1663"
+          },
+          "quote": "waerop wy onse soon, Radja Mansor Chia,"
+        }
+      ],
+      "holder_id": "H:INDRAPURA_LETTER_COLLECTIVE_1663",
+      "holder_kind": "COLLECTIVE_SPEAKER",
+      "identity_status": "UNRESOLVED",
+      "period": "1663",
+      "place_hint": "Indrapura",
+      "source_form": "wy / onse (surat Indrapura)",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 6409,
+            "line_start": 6409,
+            "volume": "DR1666-1667"
+          },
+          "quote": "dat ick 5 vrouwen, kinders van groote lieden soude"
+        }
+      ],
+      "holder_id": "H:LETTER_WRITER_1666",
+      "holder_kind": "UNNAMED_SPEAKER",
+      "identity_status": "UNRESOLVED",
+      "period": "1666-1667",
+      "place_hint": null,
+      "source_form": "ick (penulis surat, tanpa nama)",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1673.md",
+            "line_end": 8146,
+            "line_start": 8145,
+            "volume": "DR1673"
+          },
+          "quote": "Radja Poety, Konincq van Indrapoera"
+        }
+      ],
+      "holder_id": "H:POETY_INDRAPURA_1673",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1673",
+      "place_hint": "Indrapura",
+      "source_form": "Radja Poety",
+      "title_line_id": "TITLE:POETY"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1673.md",
+            "line_end": 8145,
+            "line_start": 8145,
+            "volume": "DR1673"
+          },
+          "quote": "daernaer is Radja Besaer komentesterven"
+        }
+      ],
+      "holder_id": "H:RADJA_BESAER_1673",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1673",
+      "place_hint": "Indrapura",
+      "source_form": "Radja Besaer",
+      "title_line_id": "TITLE:RADJA_BESAER"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 7017,
+            "line_start": 7017,
+            "volume": "DR1663"
+          },
+          "quote": "Radja Panjang de soon is van Radja Carbao"
+        }
+      ],
+      "holder_id": "H:RADJA_CARBAO_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1663",
+      "place_hint": null,
+      "source_form": "Radja Carbao",
+      "title_line_id": "TITLE:RADJA_CARBOU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 6411,
+            "line_start": 6410,
+            "volume": "DR1666-1667"
+          },
+          "quote": "een dochter van Radja Carbou in de stadt Pienen"
+        }
+      ],
+      "holder_id": "H:RADJA_CARBOU_PIENEN_1666",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1666-1667",
+      "place_hint": "Pienen",
+      "source_form": "Radja Carbou",
+      "title_line_id": "TITLE:RADJA_CARBOU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1673.md",
+            "line_end": 8211,
+            "line_start": 8211,
+            "volume": "DR1673"
+          },
+          "quote": "weder het verbondt vernieuwt met Radja Malafarcha"
+        }
+      ],
+      "holder_id": "H:RADJA_MALAFARCHA_1673",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1673",
+      "place_hint": "Indrapura",
+      "source_form": "Radja Malafarcha",
+      "title_line_id": "TITLE:RADJA_MALAFARCHA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 7050,
+            "line_start": 7050,
+            "volume": "DR1663"
+          },
+          "quote": "waerop wy onse soon, Radja Mansor Chia,"
+        }
+      ],
+      "holder_id": "H:RADJA_MANSOR_CHIA_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1663",
+      "place_hint": null,
+      "source_form": "Radja Mansor Chia",
+      "title_line_id": "TITLE:RADJA_MANSOR_CHIA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 7017,
+            "line_start": 7017,
+            "volume": "DR1663"
+          },
+          "quote": "Radja Panjang de soon is van Radja Carbao"
+        }
+      ],
+      "holder_id": "H:RADJA_PANJANG_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1663",
+      "place_hint": null,
+      "source_form": "Radja Panjang",
+      "title_line_id": "TITLE:RADJA_PANJANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1673.md",
+            "line_end": 8413,
+            "line_start": 8412,
+            "volume": "DR1673"
+          },
+          "quote": "ick wil liever vertrecken, eer dat myn broeder Radja Panjangh de plaetse van den Koninck soude bekleeden"
+        }
+      ],
+      "holder_id": "H:RADJA_PANJANG_1673_ATCHIN_REF",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1673",
+      "place_hint": "Atchin",
+      "source_form": "Radja Panjangh",
+      "title_line_id": "TITLE:RADJA_PANJANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4479,
+            "line_start": 4479,
+            "volume": "DR1663"
+          },
+          "quote": "Sultan Samporna, anders Radja Carbou"
+        }
+      ],
+      "holder_id": "H:SULTAN_SAMPORNA_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1663",
+      "place_hint": "Sillida",
+      "source_form": "Sultan Samporna",
+      "title_line_id": "TITLE:RADJA_CARBOU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1681.md",
+            "line_end": 18212,
+            "line_start": 18212,
+            "volume": "DR1681"
+          },
+          "quote": "Wy Sultan Sampurna alias Radia Carbouw"
+        }
+      ],
+      "holder_id": "H:SULTAN_SAMPORNA_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "period": "1681",
+      "place_hint": "Pienen",
+      "source_form": "Sultan Sampurna",
+      "title_line_id": "TITLE:RADJA_CARBOU"
+    }
+  ],
+  "kin_edges": [
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:BESAER_POETY_SIBLING_1673",
+      "from_id": "H:RADJA_BESAER_1673",
+      "interpretation_caveat": "Istilah kerabat Belanda; tidak menentukan saudara kandung atau sepersusuan, dan tidak menentukan garis matrilineal/patrilineal.",
+      "kin_term_source": "broeder",
+      "locator": {
+        "file": "docs/DR/DR1673.md",
+        "line_end": 8146,
+        "line_start": 8145,
+        "volume": "DR1673"
+      },
+      "quote": "en daernaer is Radja Besaer komentestervenensyn broederRadja Poety, Konincq van Indrapoera is in syn plaetse geworden",
+      "relation_type": "SIBLING",
+      "to_id": "H:POETY_INDRAPURA_1673"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:BESAER_POETY_SUCCESSION_1673",
+      "from_id": "H:RADJA_BESAER_1673",
+      "interpretation_caveat": "Penggantian atas kematian Radja Besaer menurut sumber; mekanisme adat (pusako) tidak dinyatakan.",
+      "kin_term_source": "broeder",
+      "locator": {
+        "file": "docs/DR/DR1673.md",
+        "line_end": 8146,
+        "line_start": 8145,
+        "volume": "DR1673"
+      },
+      "quote": "en daernaer is Radja Besaer komentestervenensyn broederRadja Poety, Konincq van Indrapoera is in syn plaetse geworden",
+      "relation_type": "SUCCESSION_WITHIN_KIN",
+      "to_id": "H:POETY_INDRAPURA_1673"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:CARBAO_PANJANG_1663",
+      "from_id": "H:RADJA_CARBAO_1663",
+      "interpretation_caveat": "Istilah kerabat Belanda (lapisan sumber L1); tidak membuktikan garis lurus, patrilineal, atau hubungan darah literal.",
+      "kin_term_source": "soon",
+      "locator": {
+        "file": "docs/DR/DR1663.md",
+        "line_end": 7017,
+        "line_start": 7017,
+        "volume": "DR1663"
+      },
+      "quote": "Radja Panjang de soon is van Radja Carbao",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_PANJANG_1663"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:CARBOU_DAUGHTER_1666",
+      "from_id": "H:RADJA_CARBOU_PIENEN_1666",
+      "interpretation_caveat": "Istilah kerabat Belanda (lapisan sumber L1); tidak membuktikan garis lurus, patrilineal, atau hubungan darah literal.",
+      "kin_term_source": "dochter",
+      "locator": {
+        "file": "docs/DR/DR1666-1667.md",
+        "line_end": 6411,
+        "line_start": 6409,
+        "volume": "DR1666-1667"
+      },
+      "quote": "dat ick 5 vrouwen, kinders van groote lieden soude nemen, gelyck ick gedaen heb, een uyt de stadt Ticcou en een dochter van Radja Carbou in de stadt Pienen",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:DAUGHTER_OF_RADJA_CARBOU_1666"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "LOW",
+      "edge_id": "K:INDRAPURA_COLLECTIVE_MANSOR_CHIA_1663",
+      "from_id": "H:INDRAPURA_LETTER_COLLECTIVE_1663",
+      "interpretation_caveat": "Istilah kerabat Belanda (lapisan sumber L1); tidak membuktikan garis lurus, patrilineal, atau hubungan darah literal. Pembicara kolektif; bisa berarti anak, kemenakan, atau utusan.",
+      "kin_term_source": "soon",
+      "locator": {
+        "file": "docs/DR/DR1663.md",
+        "line_end": 7050,
+        "line_start": 7050,
+        "volume": "DR1663"
+      },
+      "quote": "waerop wy onse soon, Radja Mansor Chia,",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_MANSOR_CHIA_1663"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:LETTERWRITER_DAUGHTER_MARRIAGE_1666",
+      "from_id": "H:LETTER_WRITER_1666",
+      "interpretation_caveat": "Pernikahan aliansi politik menurut penutur sendiri; 'dochter' adalah istilah Belanda (L1).",
+      "kin_term_source": "dochter",
+      "locator": {
+        "file": "docs/DR/DR1666-1667.md",
+        "line_end": 6411,
+        "line_start": 6409,
+        "volume": "DR1666-1667"
+      },
+      "quote": "dat ick 5 vrouwen, kinders van groote lieden soude nemen, gelyck ick gedaen heb, een uyt de stadt Ticcou en een dochter van Radja Carbou in de stadt Pienen",
+      "relation_type": "MARRIAGE_ALLIANCE",
+      "to_id": "H:DAUGHTER_OF_RADJA_CARBOU_1666"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:MALAFARCHA_PANJANG_SIBLING_1673",
+      "from_id": "H:RADJA_MALAFARCHA_1673",
+      "interpretation_caveat": "Istilah kerabat Belanda dalam tuturan yang dikutip; belum tentu sama dengan Radja Panjang 1663.",
+      "kin_term_source": "broeder",
+      "locator": {
+        "file": "docs/DR/DR1673.md",
+        "line_end": 8413,
+        "line_start": 8411,
+        "volume": "DR1673"
+      },
+      "quote": "ick wil liever vertrecken, eer dat myn broeder Radja Panjangh de plaetse van den Koninck soude bekleeden",
+      "relation_type": "SIBLING",
+      "to_id": "H:RADJA_PANJANG_1673_ATCHIN_REF"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:POETY_KONINCQ_SUCCESSION_1673",
+      "from_id": "H:POETY_INDRAPURA_1673",
+      "interpretation_caveat": "'Konincq' adalah eksonim VOC (L1) untuk kedudukan; bukan gelar adat.",
+      "kin_term_source": "broeder",
+      "locator": {
+        "file": "docs/DR/DR1673.md",
+        "line_end": 8146,
+        "line_start": 8145,
+        "volume": "DR1673"
+      },
+      "quote": "en daernaer is Radja Besaer komentestervenensyn broederRadja Poety, Konincq van Indrapoera is in syn plaetse geworden",
+      "relation_type": "SUCCESSION_WITHIN_KIN",
+      "to_id": "TITLE:KONINCQ_VAN_INDRAPOERA"
+    }
+  ],
+  "note": "Benih kecil berbasis kutipan sumber. Garis gelar bukan orang; Holder = pemegang pada satu waktu (tidak digabung lintas tahun). Istilah kerabat Belanda = lapisan sumber L1, bukan silsilah adat terkonfirmasi. Tidak ada identitas CONFIRMED.",
+  "place_notes": [
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 19986,
+            "line_start": 19986,
+            "volume": "DR1666-1667"
+          },
+          "quote": "gouverneur in Cottatenga"
+        }
+      ],
+      "gloss": "Koto Tangah",
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "note": "Glosa hipotesis peneliti, bukan temuan sumber; tidak pernah CONFIRMED.",
+      "place_note_id": "PLACE:COTTATENGA",
+      "source_form": "Cottatenga"
+    }
+  ],
+  "schema": "adat_tree/1",
+  "title_lines": [
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Konincq van Indrapoera",
+      "layer": "L1_VOC_EXONYM",
+      "source_forms": [
+        "Konincq van Indrapoera"
+      ],
+      "title_line_id": "TITLE:KONINCQ_VAN_INDRAPOERA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Poety",
+      "layer": "LOCAL_GELAR",
+      "source_forms": [
+        "Poeti",
+        "Poety",
+        "Radja Poety"
+      ],
+      "title_line_id": "TITLE:POETY"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Radja Besaer",
+      "layer": "LOCAL_GELAR",
+      "source_forms": [
+        "Radja Besaer"
+      ],
+      "title_line_id": "TITLE:RADJA_BESAER"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Radja Carbou",
+      "layer": "LOCAL_GELAR",
+      "source_forms": [
+        "Radja Carbao",
+        "Radja Carbou",
+        "Radia Carbouw"
+      ],
+      "title_line_id": "TITLE:RADJA_CARBOU"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Radja Malafarcha",
+      "layer": "LOCAL_GELAR",
+      "source_forms": [
+        "Radja Malafarcha"
+      ],
+      "title_line_id": "TITLE:RADJA_MALAFARCHA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Radja Mansor Chia",
+      "layer": "LOCAL_GELAR",
+      "source_forms": [
+        "Radja Mansor Chia"
+      ],
+      "title_line_id": "TITLE:RADJA_MANSOR_CHIA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Radja Panjang",
+      "layer": "LOCAL_GELAR",
+      "source_forms": [
+        "Radja Panjang",
+        "Radja Panjangh"
+      ],
+      "title_line_id": "TITLE:RADJA_PANJANG"
+    }
+  ]
+}

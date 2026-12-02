@@ -1,0 +1,215 @@
+"""Kontrak skema pohon adat: garis gelar bukan orang; kerabat hanya antar Holder; istilah Belanda = lapisan sumber.
+Stdlib unittest: python3 -B -m unittest tests.test_adat_tree_contract -v
+Hanya membaca data terlacak; tidak menulis apa pun."""
+import copy, json, re, sys, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from adat_tree import schema as S  # noqa: E402
+
+SEED = ROOT / "data" / "research" / "adat_tree" / "adat_tree_seed.json"
+
+
+def ev(quote="kutipan uji", vol="DR1663", a=1, b=1):
+    return {"quote": quote, "locator": {"volume": vol, "file": f"docs/DR/{vol}.md", "line_start": a, "line_end": b}}
+
+
+def tl(i, layer="LOCAL_GELAR"):
+    return {"title_line_id": f"TITLE:{i}", "label": i.title(), "source_forms": [i.title()], "layer": layer,
+            "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS", "individual_identity_claimed": False}
+
+
+def holder(i, line, period="1663", **kw):
+    h = {"holder_id": f"H:{i}", "holder_kind": "TITLED_AT_TIME", "title_line_id": f"TITLE:{line}",
+         "source_form": i.title(), "period": period, "place_hint": None, "identity_status": "UNRESOLVED",
+         "evidence": [ev()]}
+    h.update(kw)
+    return h
+
+
+def kin(i, a, b, rel="SIBLING", term="broeder", **kw):
+    e = {"edge_id": f"K:{i}", "from_id": a, "to_id": b, "relation_type": rel, "kin_term_source": term,
+         "interpretation_caveat": None, "quote": "kutipan uji",
+         "locator": {"volume": "DR1663", "file": "docs/DR/DR1663.md", "line_start": 1, "line_end": 1},
+         "confidence": "MEDIUM", "attested_by_source": True}
+    e.update(kw)
+    return e
+
+
+def base():
+    return {"schema": "adat_tree/1", "title_lines": [tl("AAA"), tl("BBB")],
+            "holders": [holder("A1", "AAA"), holder("B1", "BBB"), holder("A2", "AAA", "1673")],
+            "kin_edges": [], "alias_statements": [], "place_notes": []}
+
+
+def codes(doc, **kw):
+    return {e.split(":")[0] for e in S.validate(doc, **kw)}
+
+
+class Invariants(unittest.TestCase):
+    def test_base_is_valid(self):
+        self.assertEqual(S.validate(base()), [])
+
+    def test_a_kin_without_quote_or_locator_rejected(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", quote="")]
+        self.assertIn("E_KIN_NO_QUOTE", codes(d))
+        d = base(); e = kin(1, "H:A1", "H:B1"); del e["locator"]; d["kin_edges"] = [e]
+        self.assertIn("E_KIN_NO_LOCATOR", codes(d))
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator={"volume": "DR1663", "file": "x", "line_start": 5, "line_end": 2})]
+        self.assertIn("E_KIN_NO_LOCATOR", codes(d))
+
+    def test_a_attested_by_source_must_be_true(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", attested_by_source=False)]
+        self.assertIn("E_KIN_NOT_ATTESTED", codes(d))
+
+    def test_b_no_kin_between_title_lines(self):
+        d = base(); d["kin_edges"] = [kin(1, "TITLE:AAA", "TITLE:BBB", rel="SIBLING")]
+        self.assertIn("E_KIN_TITLELINE_TITLELINE", codes(d))
+        d["kin_edges"] = [kin(1, "TITLE:AAA", "TITLE:BBB", rel="SUCCESSION_WITHIN_KIN")]
+        self.assertIn("E_KIN_TITLELINE_TITLELINE", codes(d))
+
+    def test_b_holder_to_titleline_only_via_succession(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "TITLE:BBB", rel="SIBLING")]
+        self.assertIn("E_KIN_TITLELINE_ENDPOINT", codes(d))
+        d["kin_edges"] = [kin(1, "H:A1", "TITLE:BBB", rel="SUCCESSION_WITHIN_KIN")]
+        self.assertNotIn("E_KIN_TITLELINE_ENDPOINT", codes(d))
+        self.assertNotIn("E_KIN_TITLELINE_TITLELINE", codes(d))
+
+    def test_b_unknown_endpoint(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:NOPE")]
+        self.assertIn("E_REF_MISSING", codes(d))
+
+    def test_c_holder_confirmed_rejected(self):
+        d = base(); d["holders"][0]["identity_status"] = "CONFIRMED"
+        self.assertIn("E_HOLDER_CONFIRMED", codes(d))
+
+    def test_d_soon_zoon_dochter_need_caveat(self):
+        for term in ("soon", "zoon", "dochter", "Soon"):
+            d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", rel="PARENT_CHILD", term=term)]
+            self.assertIn("E_CAVEAT_MISSING", codes(d), term)
+            d["kin_edges"][0]["interpretation_caveat"] = "Istilah Belanda L1; bukan bukti garis lurus."
+            self.assertNotIn("E_CAVEAT_MISSING", codes(d), term)
+
+    def test_d_lineage_direction_only_if_source_states(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", lineage_direction="PATRILINEAL")]
+        self.assertIn("E_LINEAGE_DIRECTION_UNATTESTED", codes(d))
+        d["kin_edges"][0].update(lineage_direction_attested=True, lineage_direction_quote="sumber menyatakan")
+        self.assertNotIn("E_LINEAGE_DIRECTION_UNATTESTED", codes(d))
+
+    def test_d_uncle_nephew_not_from_single_word(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", rel="UNCLE_NEPHEW", term="kemenakan")]
+        self.assertIn("E_UNCLE_NEPHEW_SINGLE_TERM", codes(d))
+
+    def test_e_parent_child_cycle_rejected(self):
+        d = base()
+        cav = "Istilah Belanda; bukan garis lurus."
+        d["kin_edges"] = [kin(1, "H:A1", "H:B1", "PARENT_CHILD", "soon", interpretation_caveat=cav),
+                          kin(2, "H:B1", "H:A2", "PARENT_CHILD", "soon", interpretation_caveat=cav),
+                          kin(3, "H:A2", "H:A1", "PARENT_CHILD", "soon", interpretation_caveat=cav)]
+        self.assertIn("E_PC_CYCLE", codes(d))
+        d["kin_edges"] = d["kin_edges"][:2]
+        self.assertNotIn("E_PC_CYCLE", codes(d))
+        d["kin_edges"] = [kin(1, "H:A1", "H:A1", "PARENT_CHILD", "soon", interpretation_caveat=cav)]
+        self.assertIn("E_PC_CYCLE", codes(d))
+
+    def test_f_holder_single_title_line_per_period(self):
+        d = base(); d["holders"][0]["additional_bindings"] = [{"title_line_id": "TITLE:BBB", "period": "1663"}]
+        self.assertIn("E_HOLDER_MULTI_BINDING", codes(d))
+        d = base(); d["holders"][0]["additional_bindings"] = [{"title_line_id": "TITLE:BBB", "period": "1670-1671"}]
+        self.assertNotIn("E_HOLDER_MULTI_BINDING", codes(d))
+        d = base(); d["holders"][0]["period"] = "1663-1670"
+        d["holders"][0]["additional_bindings"] = [{"title_line_id": "TITLE:BBB", "period": "1666"}]
+        self.assertIn("E_HOLDER_MULTI_BINDING", codes(d))
+
+    def test_f_duplicate_ids_rejected(self):
+        d = base(); d["holders"].append(copy.deepcopy(d["holders"][0]))
+        self.assertIn("E_DUP_ID", codes(d))
+
+    def test_g_alias_scope(self):
+        a = {"alias_id": "AL:1", "holder_id": "H:A1", "alias_forms": ["X", "Y"], "scope": "HOLDER_AT_TIME", "evidence": [ev()]}
+        d = base(); d["alias_statements"] = [a]
+        self.assertEqual(S.validate(d), [])
+        for bad in ("WHOLE_TITLE_LINE", None, "PERSON"):
+            d = base(); d["alias_statements"] = [dict(a, scope=bad)]
+            self.assertIn("E_ALIAS_SCOPE", codes(d), bad)
+        d = base(); d["alias_statements"] = [dict(a, holder_id="TITLE:AAA")]
+        self.assertIn("E_ALIAS_SCOPE", codes(d))
+
+    def test_i_no_person_from_title_alone(self):
+        d = base(); d["holders"][0]["title_line_id"] = None
+        self.assertIn("E_PERSON_FROM_TITLE", codes(d))
+        d = base(); d["title_lines"][0]["individual_identity_claimed"] = True
+        self.assertIn("E_PERSON_FROM_TITLE", codes(d))
+        d = base(); d["persons"] = [{"id": "P:1", "name": "Aaa"}]
+        self.assertIn("E_PERSON_FROM_TITLE", codes(d))
+        d = base(); d["holders"][0]["evidence"] = []
+        self.assertIn("E_PERSON_FROM_TITLE", codes(d))
+
+    def test_j_hypothesis_never_confirmed(self):
+        pn = {"place_note_id": "PLACE:X", "source_form": "Xx", "gloss": "Yy", "gloss_status": "HYPOTHESIS_RESEARCHER",
+              "evidence": [ev()]}
+        d = base(); d["place_notes"] = [pn]
+        self.assertEqual(S.validate(d), [])
+        d = base(); d["place_notes"] = [dict(pn, gloss_status="CONFIRMED")]
+        self.assertIn("E_HYPOTHESIS_CONFIRMED", codes(d))
+        d = base(); d["place_notes"] = [dict(pn, hypothesis=True, confirmed=True)]
+        self.assertIn("E_HYPOTHESIS_CONFIRMED", codes(d))
+
+    def test_layers_and_enums(self):
+        d = base(); d["title_lines"][0]["layer"] = "OFFICIAL"
+        self.assertIn("E_ENUM", codes(d))
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", rel="ANAK")]
+        self.assertIn("E_ENUM", codes(d))
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", confidence="CERTAIN")]
+        self.assertIn("E_ENUM", codes(d))
+
+
+class Seed(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = SEED.read_text(encoding="utf-8")
+        cls.d = json.loads(cls.text)
+
+    def test_h_seed_passes_validator(self):
+        self.assertEqual(S.validate(self.d), [])
+
+    def test_h_seed_deterministic(self):
+        self.assertEqual(self.text, S.canonical_dumps(self.d))
+        for k in ("title_lines", "holders", "kin_edges", "alias_statements", "place_notes"):
+            ids = [next(v for kk, v in x.items() if kk.endswith("_id")) for x in self.d[k]]
+            self.assertEqual(ids, sorted(ids), k)
+            self.assertEqual(len(ids), len(set(ids)))
+
+    def test_seed_no_confirmed_anywhere(self):
+        self.assertNotIn('"CONFIRMED"', self.text)
+
+    def test_seed_expected_content(self):
+        rels = {(e["relation_type"], e["kin_term_source"]) for e in self.d["kin_edges"]}
+        self.assertTrue({("PARENT_CHILD", "soon"), ("SIBLING", "broeder"), ("SUCCESSION_WITHIN_KIN", "broeder"),
+                         ("MARRIAGE_ALLIANCE", "dochter")} <= rels)
+        self.assertGreaterEqual(len(self.d["alias_statements"]), 2)
+        self.assertTrue(any(p["gloss"] == "Koto Tangah" and p["gloss_status"] == "HYPOTHESIS_RESEARCHER"
+                            for p in self.d["place_notes"]))
+        self.assertTrue(any(t["layer"] == "L1_VOC_EXONYM" for t in self.d["title_lines"]))
+        self.assertTrue(all("lineage_direction" not in e for e in self.d["kin_edges"]))
+
+    def test_seed_quotes_found_at_locators(self):
+        """Kutipan harus ada (abaikan spasi/huruf besar) pada rentang baris yang dirujuk."""
+        norm = lambda s: re.sub(r"\s+", "", s).lower()
+        items = [(e["quote"], e["locator"]) for e in self.d["kin_edges"]]
+        for k in ("holders", "alias_statements", "place_notes"):
+            for x in self.d[k]:
+                items += [(v["quote"], v["locator"]) for v in x["evidence"]]
+        cache = {}
+        for q, loc in items:
+            p = ROOT / loc["file"]
+            if not p.exists():
+                self.skipTest("korpus docs/DR tidak ada")
+            lines = cache.setdefault(loc["file"], p.read_text(encoding="utf-8").split("\n"))  # bukan splitlines (\x0c dsb.)
+            seg = "".join(lines[loc["line_start"] - 1:loc["line_end"]])
+            self.assertIn(norm(q), norm(seg), (q, loc))
+
+
+if __name__ == "__main__":
+    unittest.main()
