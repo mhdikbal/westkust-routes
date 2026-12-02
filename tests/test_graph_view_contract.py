@@ -103,12 +103,108 @@ class ViewContract(unittest.TestCase):
         for e in self.v["layer_b_edges"]:
             self.assertIn(e["layer_id"], self.layers)
 
+    def test_researcher_glosses_display_only(self):
+        g = {n["key"]: n for n in self.v["layer_b_nodes"]}
+        for k, text in (("ACT-CAND-000039", "Orang Sungai Pagu"), ("ACT-CAND-000049", "Orang Sungai Pagu"), ("ACT-CAND-000056", "Maharajo Lelo")):
+            self.assertIn(text, g[k]["researcher_gloss"]["gloss"], k)
+            self.assertFalse(g[k]["researcher_gloss"]["identity_confirmed"])
+            self.assertNotEqual(g[k]["identity_status"], "CONFIRMED_IDENTITY")
+            self.assertIsNone(g[k]["reviewed_by"])
+        # ejaan sumber tidak diganti oleh glosa
+        self.assertIn("Songy Pangouwers", g["ACT-CAND-000039"]["label"])
+        self.assertIn("Maharadja Leyla", g["ACT-CAND-000056"]["label"])
+        self.assertEqual(sorted(k for k, n in g.items() if "researcher_gloss" in n),
+                         sorted(["ACT-CAND-000039", "ACT-CAND-000049", "ACT-CAND-000056", "ACT-CAND-000014", "ACT-CAND-000030", "ACT-CAND-000046", "ACT-CAND-000047", "ACT-CAND-000054"]))
+
+    def test_title_line_and_office_glosses(self):
+        g = {n["key"]: n for n in self.v["layer_b_nodes"]}
+        for k in ("ACT-CAND-000014", "ACT-CAND-000030", "ACT-CAND-000046", "ACT-CAND-000047"):
+            x = g[k]["researcher_gloss"]
+            self.assertEqual(x["gloss_kind"], "TITLE_LINE", k)
+            self.assertIn("garis gelar", x["gloss"].lower())
+            self.assertFalse(x["identity_confirmed"])
+        self.assertEqual(g["ACT-CAND-000054"]["researcher_gloss"]["gloss_kind"], "OFFICE")
+        # Poety bukan nama orang tunggal; label sumber tetap
+        self.assertIn("Poety", g["ACT-CAND-000030"]["label"])
+        self.assertIn("Radja Carbou", g["ACT-CAND-000047"]["label"])
+
     def test_deterministic_and_inputs_untouched(self):
         import hashlib
         h = hashlib.sha256((ROOT / "data/research/graph/person_place_graph_source.json").read_bytes()).hexdigest()
         a, b = json.dumps(B.build_view(), sort_keys=True), json.dumps(B.build_view(), sort_keys=True)
         self.assertEqual(a, b)
         self.assertTrue(h.startswith("0917d8ed"))
+
+
+class DecisionApplication(unittest.TestCase):
+    """Opt-in application of researcher decisions (fixture CSV, never the researcher's working file)."""
+    HEAD = ["decision_id", "decision_domain", "target_id", "model_recommendation", "researcher_decision", "researcher_identifier",
+            "researcher_decision_date", "researcher_evidence_locator", "researcher_note", "authority_status"]
+
+    @classmethod
+    def setUpClass(cls):
+        import csv, tempfile
+        E, P = "EXPLICIT_RESEARCHER_DECISION", "PENDING_RESEARCHER_DECISION"
+        rows = [
+            ["D-1", "GRAPH_IDENTITY", "ACT-CAND-000039", "KEEP_STRONG", "ACCEPT", "Peneliti", "2026-12-02", "loc039", "n039", E],
+            ["D-2", "GRAPH_IDENTITY", "ACT-CAND-000052", "PROMOTE_TO_STRONG", "ACCEPT", "Peneliti", "2026-12-02", "loc052", "n052", E],
+            ["D-3", "GRAPH_IDENTITY", "ACT-CAND-000064", "KEEP_WEAK", "MODIFY", "Peneliti", "2026-12-02", "same person as 052", "n064", E],
+            ["D-4", "GRAPH_SPLIT_MERGE", "ACT-CAND-000049", "PROPOSE_SPLIT", "ACCEPT", "Peneliti", "2026-12-02", "loc049", "n049", E],
+            ["D-5", "GRAPH_IDENTITY", "ACT-CAND-000054", "KEEP_STRONG", "", "", "", "", "", P],
+            ["D-6", "GRAPH_IDENTITY", "ACT-CAND-000014", "DEFER_NEW_EVIDENCE_REQUIRED", "ACCEPT", "Peneliti", "2026-12-02", "x", "x", P],
+            ["D-7", "GRAPH_RELATION", "PP-000005", "RELATION_NOT_TESTABLE", "ACCEPT", "Peneliti", "2026-12-02", "x", "x", E],
+        ]
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.csv = Path(cls.tmp.name) / "d.csv"
+        with open(cls.csv, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh); w.writerow(cls.HEAD); w.writerows(rows)
+        cls.base = B.build_view()
+        cls.v = B.build_view(decisions_csv=cls.csv)
+        cls.n = {n["key"]: n for n in cls.v["layer_b_nodes"]}
+        cls.layers = {l["id"]: l for l in cls.v["layers"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_default_build_unchanged(self):
+        self.assertEqual(self.base["researcher_decisions_applied"], 0)
+
+    def test_only_explicit_identity_and_split_decisions_applied(self):
+        self.assertEqual(self.v["researcher_decisions_applied"], 4)
+        self.assertEqual(self.v["researcher_decisions_ignored"], {"NOT_EXPLICIT": 1, "UNSUPPORTED_DOMAIN": 1})
+        self.assertEqual(self.n["ACT-CAND-000039"]["researcher_decision"]["decision_id"], "D-1")
+        self.assertNotIn("researcher_decision", self.n["ACT-CAND-000054"])
+        self.assertNotIn("researcher_decision", self.n["ACT-CAND-000014"])
+
+    def test_accept_never_confirms_identity(self):
+        self.assertNotIn("CONFIRMED_IDENTITY", {n.get("identity_status") for n in self.v["layer_b_nodes"]})
+        self.assertEqual(self.n["ACT-CAND-000039"]["identity_status"], "STRONG_CANDIDATE")
+        self.assertEqual((self.layers["CONFIRMED_AND_REVIEWED"]["node_count"], self.layers["CONFIRMED_AND_REVIEWED"]["edge_count"]), (0, 0))
+        self.assertEqual(self.n["ACT-CAND-000039"]["reviewed_by"], "Peneliti")
+
+    def test_promote_moves_052_to_strong_layer(self):
+        self.assertEqual(self.n["ACT-CAND-000052"]["identity_status"], "STRONG_CANDIDATE")
+        self.assertEqual((self.layers["STRONG_CANDIDATES"]["node_count"], self.layers["WEAK_CANDIDATES"]["node_count"]), (4, 7))
+        self.assertEqual(sum(l["node_count"] for k, l in self.layers.items() if k != "CONFIRMED_AND_REVIEWED"), 60)
+
+    def test_same_person_is_link_not_merge(self):
+        self.assertEqual(self.n["ACT-CAND-000064"]["same_person_candidate_of"], "ACT-CAND-000052")
+        self.assertEqual(self.n["ACT-CAND-000052"]["same_person_candidate_of"], "ACT-CAND-000064")
+        self.assertIn("ACT-CAND-000064", self.n)
+        self.assertEqual(self.n["ACT-CAND-000064"]["identity_status"], "WEAK_CANDIDATE")
+
+    def test_split_accepted_but_not_applied_to_structure(self):
+        self.assertEqual(self.n["ACT-CAND-000049"]["split_decision"], "ACCEPTED_NOT_YET_APPLIED")
+        self.assertEqual(self.n["ACT-CAND-000049"]["identity_status"], "STRONG_CANDIDATE")
+        self.assertEqual(len(self.v["layer_b_edges"]), len(self.base["layer_b_edges"]))
+
+    def test_notice_reflects_applied_count_and_inventory(self):
+        self.assertNotIn("masih kosong", self.v["adjudication_notice"])
+        inv = {i["candidate_id"]: i for i in self.v["candidate_inventory"]}
+        self.assertEqual(inv["ACT-CAND-000039"]["researcher_decision"]["decision"], "ACCEPT")
+        self.assertIsNone(inv["ACT-CAND-000054"]["researcher_decision"])
+        self.assertIn("masih kosong", self.base["adjudication_notice"])
 
 
 if __name__ == "__main__":

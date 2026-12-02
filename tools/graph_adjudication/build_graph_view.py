@@ -3,9 +3,10 @@
 Reads (read-only): tracked person-place projection, place registry (R1), edge-status overlay (R2),
 and the adjudication state files. Emits one view dictionary for the UI. It never writes into the repo.
 Identity status and relation status are separate fields. Researcher decisions (RESEARCHER_DECISIONS_G6.csv)
-are the only thing that may later change them; none are applied here, and the model never fills reviewed_by.
+are the only thing that may change them; they are applied only when decisions_csv is passed (opt-in), and the model never fills reviewed_by.
 """
 import copy
+import csv
 import json
 from pathlib import Path
 
@@ -39,9 +40,51 @@ def _load(name):
     return json.loads((ADJ / name).read_text(encoding="utf-8"))
 
 
-def build_view():
+GRAPH_DOMAINS = {"GRAPH_IDENTITY", "GRAPH_SPLIT_MERGE"}
+EXPLICIT = "EXPLICIT_RESEARCHER_DECISION"
+
+
+def load_decisions(path):
+    """Return ({target_id: row}, ignored_counts). Only explicit researcher decisions on identity/split rows with ACCEPT/MODIFY apply."""
+    applied, ignored = {}, {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if not (r.get("researcher_decision") or "").strip():
+                continue
+            if r.get("authority_status") != EXPLICIT:
+                reason = "NOT_EXPLICIT"
+            elif r["decision_domain"].startswith("PB10"):
+                reason = "NOT_GRAPH_SCOPE"
+            elif r["decision_domain"] not in GRAPH_DOMAINS:
+                reason = "UNSUPPORTED_DOMAIN"
+            elif r["researcher_decision"] not in ("ACCEPT", "MODIFY"):
+                reason = "UNSUPPORTED_DECISION"
+            else:
+                applied[r["target_id"]] = r
+                continue
+            ignored[reason] = ignored.get(reason, 0) + 1
+    return applied, ignored
+
+
+def build_view(decisions_csv=None):
     proj = json.loads(PROJ.read_text(encoding="utf-8"))
-    ident = _load("identity_state.json")
+    ident = copy.deepcopy(_load("identity_state.json"))
+    decisions, ignored = load_decisions(decisions_csv) if decisions_csv else ({}, {})
+    effects = _load("decision_effects.json")["modify"]
+    flags = {}  # candidate_id -> extra node fields from decisions
+    for cid, r in decisions.items():
+        if cid not in ident:
+            continue
+        prop, dec = ident[cid]["model_proposal"], r["researcher_decision"]
+        f = flags.setdefault(cid, {})
+        if dec == "ACCEPT" and prop == "PROMOTE_TO_STRONG":
+            ident[cid]["identity_status"] = "STRONG_CANDIDATE"
+        elif dec == "ACCEPT" and prop in ("PROPOSE_SPLIT", "SPLIT"):
+            f["split_decision"] = "ACCEPTED_NOT_YET_APPLIED"
+        elif dec == "MODIFY" and cid in effects:
+            other = effects[cid]["same_person_candidate_of"]
+            f["same_person_candidate_of"] = other
+            flags.setdefault(other, {})["same_person_candidate_of"] = cid
     relst = _load("relation_state.json")
     locs = _load("locator_corrections.json")
     reg = R.load_registry()
@@ -76,6 +119,21 @@ def build_view():
                     n["evidence_status"] = "REQUIRES_SEPARATE_ADJUDICATION"
         nodes.append(n)
 
+    glosses = _load("researcher_glosses.json")["glosses"]
+    for n in nodes:
+        for g in glosses:
+            if n["kind"] == "ACTOR" and g["applies_to_label_contains"] in n["label"] and (not g.get("applies_to_label_prefixes") or n["label"].startswith(tuple(g["applies_to_label_prefixes"]))):
+                n["researcher_gloss"] = dict(gloss=g["gloss"], source_forms=g["source_forms"], researcher_stated_variants=g["researcher_stated_variants"],
+                                             authority=g["authority"], effect=g["effect"], identity_confirmed=g["identity_confirmed"], gloss_kind=g.get("gloss_kind"))
+
+    for n in nodes:
+        r = decisions.get(n["key"])
+        if r:
+            n["researcher_decision"] = dict(decision_id=r["decision_id"], decision=r["researcher_decision"], decided_at=r["researcher_decision_date"],
+                                            identifier=r["researcher_identifier"], note=r["researcher_note"], basis=r["researcher_evidence_locator"])
+            n.update(reviewed_by=r["researcher_identifier"], reviewed_at=r["researcher_decision_date"])
+        n.update(flags.get(n["key"], {}))
+
     edges, audit = [], []
     for e in copy.deepcopy(proj["layer_b_edges"]):
         r = relst.get(e["edge_id"])
@@ -108,6 +166,10 @@ def build_view():
     for cid, i in sorted(ident.items()):
         inv.append(dict(candidate_id=cid, display_label=i["display_label"], identity_status=i["identity_status"], evidence_status=i["evidence_status"], blocking_reason=i["blocking_reason"],
                         next_evidence_action=i["next_evidence_action"], model_proposal=i["model_proposal"], researcher_decision=None, reviewed_by=None, reviewed_at=None, default_visibility=False))
+        r = decisions.get(cid)
+        if r:
+            inv[-1].update(researcher_decision=dict(decision_id=r["decision_id"], decision=r["researcher_decision"], decided_at=r["researcher_decision_date"]),
+                           reviewed_by=r["researcher_identifier"], reviewed_at=r["researcher_decision_date"], **flags.get(cid, {}))
     by_status = {}
     for r in inv:
         by_status.setdefault(r["identity_status"], set()).add(r["candidate_id"])
@@ -141,8 +203,9 @@ def build_view():
     out = dict(proj)
     out.update(layer_b_nodes=nodes, layer_b_edges=edges, definitions=defs, audit_edges=audit, audit_nodes=audit_nodes, rejected_audit=[dict(r) for r in rejected], candidate_inventory=inv, layers=layers,
                default_layer="CONFIRMED_AND_REVIEWED", empty_state_message=EMPTY_MESSAGE, candidate_warning=CANDIDATE_WARNING, max_unfocused_visible_edges=MAX_UNFOCUSED,
-               researcher_decisions_applied=0, identity_styles=ID_STYLE, relation_styles=REL_STYLE,
-               adjudication_notice="Status identitas dan relasi dipisah. Semua keputusan peneliti masih kosong; usulan model tidak berstatus disahkan.")
+               researcher_decisions_applied=len(decisions), researcher_decisions_ignored=ignored, identity_styles=ID_STYLE, relation_styles=REL_STYLE,
+               adjudication_notice=("Status identitas dan relasi dipisah. Semua keputusan peneliti masih kosong; usulan model tidak berstatus disahkan." if not decisions else
+                                    f"Status identitas dan relasi dipisah. {len(decisions)} keputusan peneliti pada identitas/pemisahan diterapkan; identitas tetap kandidat sampai peneliti mengonfirmasinya, dan usulan model tidak berstatus disahkan."))
     out["status_labels_id"] = dict(labels, CANONICAL_PLACE="Tempat kanonik (terdaftar)")
     return out
 

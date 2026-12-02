@@ -1,0 +1,10 @@
+{
+  "schema": "decision_effects/1",
+  "note": "Efek terstruktur untuk keputusan MODIFY peneliti (efek ACCEPT diturunkan dari model_proposal oleh emitter). Diturunkan dari pernyataan peneliti 2026-12-02; peneliti dapat mengoreksi. Tidak pernah mengonfirmasi identitas dan tidak menggabungkan simpul.",
+  "modify": {
+    "ACT-CAND-000064": {
+      "same_person_candidate_of": "ACT-CAND-000052",
+      "basis": "Peneliti: Maetsuyker dan Maetsuycker adalah nama yang sama; GLOBALISE European Trading Company Personnel Dataset VOC_216 memuat kedua ejaan untuk satu orang (GG 1653-1678)."
+    }
+  }
+}

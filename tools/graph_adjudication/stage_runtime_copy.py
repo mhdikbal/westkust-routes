@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from graph_adjudication import build_graph_view as B  # noqa: E402
 
 SRC = Path(sys.argv[1]).resolve(); DEST = Path(sys.argv[2]).resolve()
+DECISIONS = Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else None  # opsional: CSV keputusan peneliti
 assert not str(DEST).startswith(str(SRC)) and not str(DEST).startswith(str(ROOT / "tools")), "dest harus terpisah"
 if DEST.exists():
     raise SystemExit("dest sudah ada: " + str(DEST))
@@ -141,10 +142,15 @@ patch("P8-node-detail", """      detailSection('Hubungan kandidat', rows ?""",
         (n.blocking_reason ? '<p><strong>' + (n.identity_status === 'DEFERRED_UNRESOLVED' ? 'Penghambat' : 'Catatan') + ':</strong> ' + esc(n.blocking_reason) + (n.next_evidence_action ? ' → ' + esc(n.next_evidence_action) : '') + '</p>' : '') +
         ((n.source_variants || []).length ? '<p><strong>Varian dalam sumber:</strong> ' + n.source_variants.map(esc).join(', ') + ' (ejaan sumber dipertahankan; bukan sisi historis)</p>' : '') +
         '<p><strong>Peninjau:</strong> ' + esc(n.reviewed_by || 'belum ada') + '</p>') +
+      (n.researcher_gloss ? detailSection('Glosa peneliti' + ({TITLE_LINE: ' · garis gelar', OFFICE: ' · jabatan/lembaga', ETHNONYM: ' · kelompok', TITLE_FORM: ' · bentuk gelar'}[n.researcher_gloss.gloss_kind] || ''), '<p><strong>' + esc(n.researcher_gloss.gloss) + '</strong></p><p class="detail-meta">Bentuk dalam sumber (ejaan Belanda): ' + n.researcher_gloss.source_forms.map(esc).join(', ') + '. Hanya keterangan: identitas kandidat tidak dikonfirmasi dan ejaan sumber tidak diubah.</p>') : '') +
+      (n.researcher_decision ? detailSection('Keputusan peneliti', '<p><strong>' + esc(n.researcher_decision.decision) + '</strong> · ' + esc(n.researcher_decision.decision_id) + ' · ' + esc(n.researcher_decision.decided_at) + ' · ' + esc(n.researcher_decision.identifier) + '</p>' +
+        (n.split_decision ? '<p><strong>Pemisahan:</strong> diterima peneliti, belum diterapkan ke struktur graf.</p>' : '') +
+        (n.same_person_candidate_of ? '<p><strong>Kandidat orang yang sama dengan:</strong> ' + esc(n.same_person_candidate_of) + ' (tautan; simpul belum digabung).</p>' : '') +
+        (n.researcher_decision.basis ? '<p class="detail-meta">' + esc(n.researcher_decision.basis) + '</p>' : '') + '<p class="detail-meta">Identitas tetap kandidat; keputusan ini bukan konfirmasi identitas.</p>') : '') +
       detailSection('Hubungan kandidat', rows ?""")
 JS.write_text(txt, encoding="utf-8")
 # data + cache-busting
-(DEST / "site/data/person_place_graph_projection.json").write_text(json.dumps(B.build_view(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+(DEST / "site/data/person_place_graph_projection.json").write_text(json.dumps(B.build_view(decisions_csv=DECISIONS), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 idx = DEST / "site/graph/index.html"; h = idx.read_text(encoding="utf-8"); assert h.count("multiview-region.js?v=exp1") == 1
 idx.write_text(h.replace("multiview-region.js?v=exp1", "multiview-region.js?v=g6stage1"), encoding="utf-8")
 (DEST / "STAGING_NOTICE.txt").write_text("Salinan staging; BUKAN runtime 8089. Dibangun oleh tools/graph_adjudication/stage_runtime_copy.py.\nSumber: " + str(SRC) + "\nPatch: " + ", ".join(log) + "\n", encoding="utf-8")
