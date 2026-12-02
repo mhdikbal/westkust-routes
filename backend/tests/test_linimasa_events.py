@@ -1063,3 +1063,190 @@ class TestCsvIntegrity:
                  and "Pongassan" in r["title"])
         assert r["dominion_status"] == "voc_alliance"
         assert r["year"] == 1687
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Tests: lapisan EIC dari tesis Kathirithamby 1965 (disisipkan 2026-11-26 setelah
+# uji kritik sumber + kausalitas; paket outputs/eic-layer-apply-v1/)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import re as _re
+
+_EIC_MARK = "Lapisan EIC BWS-"
+_HELD_OR_MERGED = {"BWS-024", "BWS-087", "BWS-216", "BWS-218", "BWS-243"}
+_THESIS_MD = __import__("pathlib").Path(__file__).resolve().parents[2] / "docs" / "BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md"
+
+
+class TestEicKathirithamby1965Layer:
+    @pytest.fixture(scope="class")
+    def raw_rows(self):
+        with CSV_FILE.open(newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    @pytest.fixture(scope="class")
+    def eic(self, raw_rows):
+        return [r for r in raw_rows if _EIC_MARK in (r.get("notes") or "")]
+
+    @staticmethod
+    def _ids(eic):
+        return {_re.search(r"BWS-\d{3}", r["notes"]).group(0) for r in eic}
+
+    def test_39_rows_inserted(self, eic):
+        assert len(eic) == 39
+
+    def test_total_rows_198(self, raw_rows):
+        assert len(raw_rows) == 198
+
+    def test_previous_kathirithamby_rows_untouched(self, raw_rows, eic):
+        kath = [r for r in raw_rows if r["source_document"] == "kathirithamby-1965"]
+        assert len(kath) == 10 + 39 + 2  # 10 lama + 39 EIC + R2, R3 (Botham/Padang v2)
+
+    def test_held_and_merged_rows_not_inserted(self, eic):
+        assert not (self._ids(eic) & _HELD_OR_MERGED)
+
+    def test_rows_pass_seed_validation(self, eic):
+        for r in eic:
+            p = parse_row(r)
+            assert p["source_document"] == "kathirithamby-1965"
+            assert p["era_slug"] == "pengusiran-penataan"
+            assert p["confidence_flag"] == "unverified"
+            assert p["dominion_status"] is None
+
+    def test_years_within_thesis_scope(self, eic):
+        years = [int(r["year"]) for r in eic]
+        assert min(years) == 1685 and max(years) == 1779
+
+    def test_tags_mark_secondary_eic_source_and_grade(self, eic):
+        for r in eic:
+            tags = r["tags"].split("|")
+            assert "eic" in tags and "sumber-sekunder" in tags
+            assert any(t.startswith("peringkat-") for t in tags)
+
+    def test_notes_carry_source_criticism_and_gate(self, eic):
+        for r in eic:
+            n = r["notes"]
+            assert "peringkat" in n and "gerbang" in n and "Kritik sumber" in n
+
+    def test_notes_do_not_hide_secondary_nature(self, eic):
+        for r in eic:
+            assert "sumber sekunder" in r["notes"].lower()
+
+    def test_quotes_exist_in_thesis_text(self, eic):
+        if not _THESIS_MD.exists():
+            pytest.skip("docs md tesis tidak ada")
+        norm = lambda s: _re.sub(r"[\s\-­]+", "", s.lower())
+        body = norm(_THESIS_MD.read_text(encoding="utf-8"))
+        for r in eic:
+            assert norm(r["text_asli"]) in body, f"kutipan {r['notes'][:40]} tidak ditemukan"
+
+    def test_page_numbers_present_and_plausible(self, eic):
+        for r in eic:
+            assert 1 <= int(r["source_page"]) <= 378 + 20
+            assert r["book_page"].strip().isdigit()
+
+    def test_title_softened_where_claim_is_allegation(self, eic):
+        by = {_re.search(r"BWS-\d{3}", r["notes"]).group(0): r for r in eic}
+        assert "tuduh" in by["BWS-124"]["title"].lower()
+        assert "tuduh" in by["BWS-157"]["title"].lower()
+        assert "bombay" not in by["BWS-094"]["title"].lower() or "tidak konsisten" in by["BWS-094"]["title"].lower()
+
+    def test_corrected_dates(self, eic):
+        by = {_re.search(r"BWS-\d{3}", r["notes"]).group(0): r for r in eic}
+        assert "1716" in by["BWS-041"]["event_date_raw"] and "1720" not in by["BWS-041"]["event_date_raw"]
+        assert "15 Agustus" in by["BWS-025"]["event_date_raw"]
+
+    def test_natal_1760_discrepancy_with_voc_row_is_kept_visible(self, eic):
+        by = {_re.search(r"BWS-\d{3}", r["notes"]).group(0): r for r in eic}
+        assert "Maret 1760" in by["BWS-076"]["notes"]
+
+    def test_no_duplicate_titles_in_whole_csv(self, raw_rows):
+        titles = [r["title"].strip().lower() for r in raw_rows]
+        assert len(titles) == len(set(titles))
+
+    def test_event_types_valid_and_mixed(self, eic):
+        types = {r["event_type"] for r in eic}
+        assert types <= ALLOWED_EVENT_TYPES and {"perjanjian", "konflik", "administratif", "suksesi"} <= types
+
+
+class TestBothamPadangRows:
+    """Tiga baris Botham/Padang (paket linimasa-botham-padang-rows-v2), diterapkan atas persetujuan peneliti."""
+
+    @pytest.fixture(scope="class")
+    def raw_rows(self):
+        with CSV_FILE.open(newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    @pytest.fixture(scope="class")
+    def rows(self, raw_rows):
+        return [r for r in raw_rows if "Botham/Padang v2" in (r.get("notes") or "")]
+
+    def test_three_rows(self, rows):
+        assert len(rows) == 3
+
+    def test_botham_letter_rows_count_four(self, raw_rows):
+        assert sum(1 for r in raw_rows if r["source_document"] == "botham-letter-1781") == 4
+
+    def test_rows_pass_seed_validation(self, rows):
+        for r in rows:
+            parse_row(r)
+
+    def test_r1_is_in_progress_statement_not_completed_destruction(self, rows):
+        r1 = [r for r in rows if r["source_document"] == "botham-letter-1781"]
+        assert len(r1) == 1
+        assert "now destroying" in r1[0]["text_asli"]
+        assert "sedang dihancurkan" in r1[0]["title"]
+        assert "sudah dihancurkan" not in r1[0]["title"].lower()
+        assert "BUKAN bukti bahwa ketiganya sudah dihancurkan" in r1[0]["notes"]
+
+    def test_inconsistent_dates_recorded_not_resolved(self, rows):
+        r1 = [r for r in rows if r["source_document"] == "botham-letter-1781"][0]
+        assert "12 Okt" in r1["event_date_raw"] and "2 Okt" in r1["event_date_raw"]
+        assert "TANGGAL TIDAK KONSISTEN" in r1["notes"]
+
+    def test_padang_rows_have_fort(self, rows):
+        others = [r for r in rows if r["source_document"] != "botham-letter-1781"]
+        assert len(others) == 2
+        assert all(r["fort_name"] for r in others)
+
+
+class TestDaghregister1666AndPlakaatRows:
+    """9 baris Daghregister 1666 + 6 baris Plakaatboek 1781, diterapkan atas persetujuan peneliti."""
+
+    @pytest.fixture(scope="class")
+    def raw_rows(self):
+        with CSV_FILE.open(newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    def test_counts(self, raw_rows):
+        assert sum(1 for r in raw_rows if r["source_document"] == "1666-1667") == 9
+        assert sum(1 for r in raw_rows if r["source_document"] == "plakaatboek-10") == 6
+
+    def test_sources_allowed_and_rows_valid(self, raw_rows):
+        assert {"1666-1667", "plakaatboek-10"} <= ALLOWED_SOURCE_DOCUMENTS
+        for r in raw_rows:
+            if r["source_document"] in ("1666-1667", "plakaatboek-10"):
+                parse_row(r)
+
+    def test_dr1666_pau_defeat_precedes_punitive_expedition(self, raw_rows):
+        dr = [r for r in raw_rows if r["source_document"] == "1666-1667"]
+        assert "151" in dr[0]["text_asli"] and dr[0]["event_date_raw"].startswith("1 Agustus")
+        assert dr[3]["event_date_raw"].startswith("16 Agustus")
+
+    def test_dr1666_no_unsupported_claims_in_titles(self, raw_rows):
+        for r in raw_rows:
+            if r["source_document"] == "1666-1667":
+                t = r["title"]
+                assert "Lord of Pariaman" not in t and "30 Agustus" not in t and "enam kompi" not in t.lower()
+
+    def test_joncker_identity_marked_inference(self, raw_rows):
+        r = [r for r in raw_rows if r["source_document"] == "1666-1667" and "Olakan" in r["title"]][0]
+        assert "INFERENSI" in r["notes"] and "BUKAN penobatan rakyat" in r["notes"]
+
+    def test_plakaat_rows_do_not_claim_padang(self, raw_rows):
+        for r in raw_rows:
+            if r["source_document"] == "plakaatboek-10":
+                assert "Padang" not in r["text_asli"] and "BUKAN bukti tentang jatuhnya Padang" in r["notes"]
+
+    def test_plakaat_dates_in_order(self, raw_rows):
+        d = [r["event_date_raw"] for r in raw_rows if r["source_document"] == "plakaatboek-10"]
+        assert d[0] == "12 Juni 1781" and d[-1] == "11 September 1781"
