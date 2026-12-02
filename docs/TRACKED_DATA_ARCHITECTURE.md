@@ -45,3 +45,20 @@ PP-000033/34 tidak diubah dan ditandai `SOURCE_SUPPORT_MISMATCH` pada `review_fl
 4. Graphify: tidak dijalankan. Graf Graphify saat ini dibangun pada commit d7ce7ca; tidak ada simpul yang diturunkan dari salinan proyeksi.
 5. Runtime 8089 tidak diganti; belum READY_TO_SWAP.
 6. Tinjauan keamanan otomatis commit: `RATE_LIMITED_HTTP_429`. Pemindaian rahasia manual: PASSED. Push: NOT_AUTHORIZED.
+
+## 5. Pembaruan sesudah Pass G (2026-12-02)
+
+Bagian 1–4 mencatat keadaan akhir Pass G dan tetap berlaku sebagai catatan historis. Setelah itu ditambahkan, dan sudah terkomit:
+
+| Lapisan | Berkas terlacak | Komit | Catatan |
+|---|---|---|---|
+| Registri tempat stabil | `data/research/place_registry/*`, `tools/place_registry/*`, `tests/test_place_registry.py` | `e27a905` | Satu tempat kanonik (Painan). ID `PLACE:PL-<UUIDv5>`; namespace produksi UUIDv4 dibuat sekali dan dijaga tes. Varian `Paijnang` = `SAME_PLACE` (keputusan pemilik). Dua simpul graf lama dipetakan ke tempat yang sama. Pienen, Painen, dan Peynang tidak digabung. |
+| Overlay status sisi | `tools/place_registry/edge_status.py`, `data/research/place_registry/edge_status_overlay.json`, `tests/test_pp000062_soft_removal.py` | `fd37401` | Soft removal aditif PP-000062 (`REJECTED_UNSUPPORTED`). Rekaman fisik graf sumber tetap 101; sisi aktif 100. Graf sumber tidak diubah. |
+| View graf teradjudikasi | `tools/graph_adjudication/*`, `data/research/graph/adjudication/{identity_state,relation_state,locator_corrections}.json`, `tests/test_graph_view_contract.py` | `df96321` | Emitter lapisan: default `CONFIRMED_AND_REVIEWED` (kosong sampai ada keputusan peneliti), kandidat kuat/lemah, antrean belum terselesaikan, split, dan audit penolakan. Status identitas dan relasi dipisah. |
+
+Keadaan terkini yang perlu dibaca bersama bagian 3:
+- **Commit E (source explorer) masih belum ada.** `tools/source_explorer/` tidak ada; generator terlacak 0/66 komponen terimplementasi (desain siap 52/66).
+- **Keputusan peneliti: 0.** Tidak ada identitas yang terkonfirmasi, tidak ada relasi ditinjau peneliti, dan konfirmasi PB-10 0/72. Templat keputusan (`RESEARCHER_DECISIONS_G6.csv`, 125 baris) sengaja belum terlacak.
+- **PB-10:** 72 butir tinjauan model (4 akar penyebab, 4 item koreksi) belum dikonfirmasi peneliti dan belum diimplementasikan.
+- Graf sumber tetap `0917d8ed…`; runtime 8089 tidak diganti.
+
