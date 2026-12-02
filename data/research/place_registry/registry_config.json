@@ -1,0 +1,13 @@
+{
+  "registry_schema_version": "1.0",
+  "place_registry_uuid_namespace": "2297b42e-5b38-465f-8203-14ce63f35ab0",
+  "place_id_algorithm": "uuid5",
+  "place_id_prefix": "PLACE:PL-",
+  "seed_prefix": "place-registry-record:",
+  "namespace_provenance": {
+    "created_at": "2026-12-02T07:34:52.197801+00:00",
+    "tool": "tools/place_registry/registry.py:create_namespace_config (uuid.uuid4)",
+    "process_id": 75508,
+    "environment_override": "PROHIBITED"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "variants": [
+    {
+      "variant_id": "PLACE-VARIANT:a0418092-4b3b-589e-9432-174be603d3c8",
+      "place_id": "PLACE:PL-477490da-5ed6-52e6-bf21-60ed5f49ceaf",
+      "source_form": "Paijnang",
+      "source_form_normalized": "paijnang",
+      "variant_type": "SPELLING_VARIANT",
+      "language_or_orthography": "ejaan Belanda abad ke-17",
+      "identity_decision": "SAME_PLACE",
+      "identity_authority": "keputusan pemilik (Pass E1F §3); registri varian v2_2 mencatat VARIAN_EJAAN",
+      "confidence": "HIGH",
+      "is_search_alias": true,
+      "preserve_in_source_display": true,
+      "first_known_source_id": null,
+      "source_occurrence_count": 2,
+      "notes": "hitungan 2 = registri varian v2_2 (CD2 L11818, L11936); tiga sisi graf dijelaskan terpisah (artefak 85 §2, 99)"
+    }
+  ],
+  "legacy_node_map": [
+    {
+      "legacy_node_id": "TOPONYM:TP-XE2F421651F78A2",
+      "legacy_label": "Painan",
+      "place_id": "PLACE:PL-477490da-5ed6-52e6-bf21-60ed5f49ceaf",
+      "mapping_type": "CANONICAL_NODE",
+      "mapping_status": "READY",
+      "source_occurrence_count": 21,
+      "legacy_edge_count": 2,
+      "migration_batch_id": "G2C-BATCH-0001",
+      "mapping_evidence": "artefak 83 NODE-MIG-002; person_place_graph_source.json nodes; 21 = hitungan bentuk 'Painan' pada registri v2_2"
+    },
+    {
+      "legacy_node_id": "TOPONYM:TP-X7A44F2364CF036",
+      "legacy_label": "Paijnang",
+      "place_id": "PLACE:PL-477490da-5ed6-52e6-bf21-60ed5f49ceaf",
+      "mapping_type": "VARIANT_NODE",
+      "mapping_status": "READY",
+      "source_occurrence_count": 2,
+      "legacy_edge_count": 3,
+      "migration_batch_id": "G2C-BATCH-0001",
+      "mapping_evidence": "artefak 83 NODE-MIG-001; person_place_graph_source.json nodes"
+    }
+  ],
+  "lexical_relations": [
+    {
+      "relation_id": "PLACE-LEXREL:b90819ad-b127-5140-8b1f-e53228b4eb09",
+      "variant_id": "PLACE-VARIANT:a0418092-4b3b-589e-9432-174be603d3c8",
+      "place_id": "PLACE:PL-477490da-5ed6-52e6-bf21-60ed5f49ceaf",
+      "relation_type": "LEXICAL_VARIANT_OF",
+      "exclude_from_metrics": true
+    }
+  ]
+}

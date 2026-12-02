@@ -1,0 +1,84 @@
+{
+  "registry_schema_version": "1.0",
+  "enums": {
+    "entity_status": [
+      "CANDIDATE",
+      "ADJUDICATED",
+      "CONFIRMED",
+      "DEPRECATED"
+    ],
+    "entity_type": [
+      "SETTLEMENT",
+      "PORT",
+      "REGION",
+      "POLITY",
+      "LANDMARK",
+      "UNKNOWN_PLACE",
+      null
+    ],
+    "identity_decision_status": [
+      "OWNER_CONFIRMED",
+      "SOURCE_CONFIRMED",
+      "PROVISIONAL",
+      "UNRESOLVED"
+    ],
+    "confidence": [
+      "HIGH",
+      "MEDIUM",
+      "LOW",
+      "UNKNOWN"
+    ],
+    "variant_type": [
+      "SPELLING_VARIANT",
+      "TRANSLITERATION_VARIANT",
+      "ABBREVIATION",
+      "TRANSLATION",
+      "SOURCE_ERROR",
+      "OCR_OR_TRANSCRIPTION_CANDIDATE",
+      "UNRESOLVED_FORM"
+    ],
+    "identity_decision": [
+      "SAME_PLACE",
+      "DIFFERENT_PLACE",
+      "UNRESOLVED"
+    ],
+    "mapping_type": [
+      "CANONICAL_NODE",
+      "VARIANT_NODE",
+      "DUPLICATE_NODE",
+      "UNRESOLVED_NODE"
+    ],
+    "mapping_status": [
+      "READY",
+      "BLOCKED",
+      "MIGRATED",
+      "ROLLED_BACK"
+    ],
+    "adjudication_disposition": [
+      "VALID_EDGE_WITH_PARALLEL_TEXT_EVIDENCE",
+      "VALID_EDGE_WITH_BROADER_CONTEXT",
+      "VALID_EDGE_CORRECT_LOCATOR_REQUIRED",
+      "VALID_EDGE_LITERAL_IN_SOURCE_PASSAGE",
+      "UNSUPPORTED_EDGE_REMOVE",
+      "REQUIRES_FURTHER_SOURCE_CHECK"
+    ],
+    "adjudication_confidence": [
+      "HIGH",
+      "MEDIUM",
+      "LOW"
+    ],
+    "migration_status": [
+      "RETARGET",
+      "KEEP_MAPPED",
+      "HELD_UNSUPPORTED"
+    ]
+  },
+  "note": "VALID_EDGE_LITERAL_IN_SOURCE_PASSAGE ditambahkan pada skema G2C untuk PP-000017 (bentuk literal ada pada passage); domain lain dari G2A.1",
+  "composite_edge_key": [
+    "source_entity_id",
+    "target_place_id",
+    "relationship_type",
+    "source_record_id",
+    "source_passage_id"
+  ]
+}
