@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "edge_id": "PP-000062",
+      "edge_status": "REJECTED_UNSUPPORTED",
+      "active_in_historical_graph": false,
+      "adjudication_disposition": "UNSUPPORTED_EDGE_REMOVE",
+      "rejection_reason": "LOCATOR_AND_SOURCE_DO_NOT_SUPPORT_EDGE",
+      "adjudication_evidence": [
+        "artefak 99_EDGE_EVIDENCE_ADJUDICATION_REPORT.md (direktori evidence kanonik; temuan di luar lingkup)",
+        "109_G2C_IMPLEMENTATION_DECISION.md",
+        "docs/CD2.md:L11787-L11790 = catatan kaki x) perjanjian Cananoor/Malabar (n° CCLXXIV); 'Colastry' hanya pada L11788; tidak ada pada n° CCLXXV maupun DR1663"
+      ],
+      "supersedes_previous_status": "UNRESOLVED",
+      "adjudicated_at": "2026-12-02T08:02:38.310612+00:00",
+      "adjudication_process": "Pass G2C1 (tools/place_registry/edge_status.py)",
+      "rollback_status": "AVAILABLE",
+      "notes": "Soft removal aditif: rekaman fisik graf sumber dipertahankan (101 sisi); sisi dikeluarkan dari graf historis default dan metrik; tersedia pada mode audit. supersedes_previous_status adalah status sisi pada graf sumber terlindungi."
+    }
+  ]
+}
