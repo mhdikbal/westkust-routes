@@ -1,7 +1,7 @@
 {
-  "pass_id": "RELEASE_STABILIZATION_DATA_MAPPING_AND_COMMIT_SERIES_PASS",
-  "instruction_file": "docs/instructions/PASS_F_RELEASE_STABILIZATION_DATA_MAPPING_AND_COMMIT_SERIES.md",
-  "sha256": "13c9db61d45ce29733899b6caf021f78fd124c084edd9ea292ae8331b033c8ae",
+  "pass_id": "PROMOTE_TRACKED_RESEARCH_DATA_AND_COMPLETE_COMMIT_SERIES_PASS",
+  "instruction_file": "docs/instructions/PASS_G_PROMOTE_TRACKED_RESEARCH_DATA_AND_COMPLETE_COMMIT_SERIES.md",
+  "sha256": "524eddc80c770f86e16201b43965e27103bbca0b901cab45602086495dca80bf",
   "version": "1.0",
   "baseline": {
     "graph_nodes": 70,
@@ -11,18 +11,20 @@
     "letter_register_v4_rows": 160
   },
   "allowed_actions": [
-    "inventory_worktree",
-    "reconcile_research_data",
-    "apply_three_metadata_corrections_to_tracked_source_if_safe",
+    "create_external_source_manifest",
+    "promote_tracked_evidence_data",
+    "create_canonical_graph_source_if_unambiguous",
     "run_tests",
     "create_local_atomic_commits"
   ],
   "prohibited_actions": [
+    "commit_full_external_corpus",
     "graphify_update",
     "identity_merge",
     "place_merge",
     "event_insertion",
     "evk2",
+    "runtime_swap_without_readiness",
     "reseed",
     "redis_clear",
     "push",
