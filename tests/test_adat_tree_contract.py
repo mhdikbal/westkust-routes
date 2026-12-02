@@ -156,6 +156,43 @@ class Invariants(unittest.TestCase):
         d = base(); d["place_notes"] = [dict(pn, hypothesis=True, confirmed=True)]
         self.assertIn("E_HYPOTHESIS_CONFIRMED", codes(d))
 
+    def test_k_named_unbound_holder(self):
+        h = {"holder_id": "H:N1", "holder_kind": "NAMED_UNBOUND", "title_line_id": None, "source_form": "Radja Dewi",
+             "period": "1673", "place_hint": None, "identity_status": "UNRESOLVED", "evidence": [ev()]}
+        d = base(); d["holders"].append(h)
+        self.assertEqual(S.validate(d), [])
+        d = base(); d["holders"].append(dict(h, evidence=[]))
+        self.assertIn("E_NAMED_NO_EVIDENCE", codes(d))
+        d = base(); d["holders"].append(dict(h, title_line_id="TITLE:AAA"))
+        self.assertIn("E_ENUM", codes(d))
+
+    def test_l_exonym_of(self):
+        d = base(); d["title_lines"][1].update(layer="L1_VOC_EXONYM", exonym_of="TITLE:AAA")
+        self.assertEqual(S.validate(d), [])
+        d = base(); d["title_lines"][1].update(exonym_of="TITLE:AAA")  # lapisan lokal tidak boleh exonym_of
+        self.assertIn("E_EXONYM_LAYER", codes(d))
+        d = base(); d["title_lines"][1].update(layer="L1_VOC_EXONYM", exonym_of="TITLE:ZZZ")
+        self.assertIn("E_REF_MISSING", codes(d))
+        d = base(); d["title_lines"][0].update(layer="L1_VOC_EXONYM"); d["title_lines"][1].update(layer="L1_VOC_EXONYM", exonym_of="TITLE:AAA")
+        self.assertIn("E_EXONYM_LAYER", codes(d))  # target harus garis lokal
+
+    def test_m_possible_same_holder_link_is_candidate_only(self):
+        lk = {"link_id": "L:1", "link_type": "POSSIBLE_SAME_HOLDER", "a": "H:A1", "b": "H:A2", "status": "CANDIDATE", "basis": "uji"}
+        d = base(); d["holder_links"] = [lk]
+        self.assertEqual(S.validate(d), [])
+        d = base(); d["holder_links"] = [dict(lk, status="CONFIRMED")]
+        self.assertIn("E_HOLDER_LINK", codes(d))
+        d = base(); d["holder_links"] = [dict(lk, b="H:A1")]
+        self.assertIn("E_HOLDER_LINK", codes(d))
+        d = base(); d["holder_links"] = [dict(lk, b="H:ZZ")]
+        self.assertIn("E_REF_MISSING", codes(d))
+        d = base(); d["holder_links"] = [dict(lk, link_type="SAME_PERSON")]
+        self.assertIn("E_ENUM", codes(d))
+
+    def test_n_dr166_volume_locator(self):
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator={"volume": "DR166", "file": "docs/DR/DR166.md", "line_start": 7037, "line_end": 7038})]
+        self.assertEqual(S.validate(d), [])
+
     def test_layers_and_enums(self):
         d = base(); d["title_lines"][0]["layer"] = "OFFICIAL"
         self.assertIn("E_ENUM", codes(d))
@@ -194,12 +231,38 @@ class Seed(unittest.TestCase):
         self.assertTrue(any(t["layer"] == "L1_VOC_EXONYM" for t in self.d["title_lines"]))
         self.assertTrue(all("lineage_direction" not in e for e in self.d["kin_edges"]))
 
+    def test_seed_option1_carbou_is_exonym_of_samporna(self):
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}
+        self.assertEqual(t["TITLE:RADJA_CARBOU"]["layer"], "L1_VOC_EXONYM")
+        self.assertEqual(t["TITLE:RADJA_CARBOU"]["exonym_of"], "TITLE:SAMPORNA")
+        self.assertEqual(t["TITLE:SAMPORNA"]["layer"], "LOCAL_GELAR")
+        links = [l for l in self.d.get("holder_links", []) if l["link_type"] == "POSSIBLE_SAME_HOLDER"]
+        pairs = {frozenset((l["a"], l["b"])) for l in links}
+        self.assertIn(frozenset(("H:SOUTAN_SAMPORNA_1661", "H:SULTAN_SAMPORNA_1663")), pairs)
+        self.assertIn(frozenset(("H:SULTAN_SAMPORNA_1663", "H:SULTAN_SAMPORNA_1681")), pairs)
+        self.assertTrue(all(l["status"] == "CANDIDATE" for l in links))
+        # orang tua Radja Panjang menempel pada pemegang 1661-63, bukan 1681
+        pc = {(e["from_id"], e["to_id"]) for e in self.d["kin_edges"] if e["relation_type"] == "PARENT_CHILD"}
+        self.assertIn(("H:SOUTAN_SAMPORNA_1661", "H:RADJA_VAN_PANDJANG_1661"), pc)
+        self.assertFalse(any(a == "H:SULTAN_SAMPORNA_1681" for a, _ in pc))
+
+    def test_seed_new_lineages_from_review(self):
+        e = {x["edge_id"]: x for x in self.d["kin_edges"]}
+        for k in ("K:MALAPHAR_MAMETCHIA_1663", "K:MALAPHAR_SILLEMAN_SCHOONSOON_1663", "K:OULOBALANGH_BALEY_MESIANGH_1666",
+                  "K:MAMOELIA_RADJA_DEWI_1673", "K:MAGOL_DEWI_MARRIAGE_1673", "K:DEWI_GROOTMOEDER_MAHOMETSIA_1673"):
+            self.assertIn(k, e)
+        self.assertNotIn("K:ZEYCHIE_ZALAM_QUITCHIL", e)  # P10 ditolak: satu kutipan, Aceh
+        links = {frozenset((l["a"], l["b"])) for l in self.d.get("holder_links", [])}
+        self.assertIn(frozenset(("H:RADJA_DEWI_1673", "H:DEWI_GROOTMOEDER_1673")), links)
+
     def test_seed_quotes_found_at_locators(self):
         """Kutipan harus ada (abaikan spasi/huruf besar) pada rentang baris yang dirujuk."""
         norm = lambda s: re.sub(r"\s+", "", s).lower()
         items = [(e["quote"], e["locator"]) for e in self.d["kin_edges"]]
         for k in ("holders", "alias_statements", "place_notes"):
             for x in self.d[k]:
+                if not x.get("evidence"):
+                    continue
                 items += [(v["quote"], v["locator"]) for v in x["evidence"]]
         cache = {}
         for q, loc in items:

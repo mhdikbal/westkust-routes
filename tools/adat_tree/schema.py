@@ -11,7 +11,8 @@ import re
 SCHEMA_ID = "adat_tree/1"
 LAYERS = {"LOCAL_GELAR", "L1_VOC_EXONYM"}
 HOLDER_MODELS = {"UNKNOWN_SUCCESSIVE_HOLDERS", "KNOWN_SUCCESSION"}
-HOLDER_KINDS = {"TITLED_AT_TIME", "COLLECTIVE_SPEAKER", "UNNAMED_RELATIVE", "UNNAMED_SPEAKER"}
+HOLDER_KINDS = {"TITLED_AT_TIME", "COLLECTIVE_SPEAKER", "UNNAMED_RELATIVE", "UNNAMED_SPEAKER", "NAMED_UNBOUND"}
+LINK_TYPES = {"POSSIBLE_SAME_HOLDER"}
 IDENTITY_STATUSES = {"UNRESOLVED", "CANDIDATE", "CONFIRMED"}
 RELATIONS = {"PARENT_CHILD", "SIBLING", "SUCCESSION_WITHIN_KIN", "MARRIAGE_ALLIANCE", "UNCLE_NEPHEW", "OTHER"}
 CONFIDENCES = {"HIGH", "MEDIUM", "LOW"}
@@ -21,7 +22,7 @@ CAVEAT_TERMS = {"soon", "zoon", "dochter"}
 ALIAS_SCOPE = "HOLDER_AT_TIME"
 UNCLE_NEPHEW_TERMS_NEED_CORROBORATION = 2
 _PERIOD = re.compile(r"^(\d{4})(?:-(\d{4}))?$")
-_VOLUME = re.compile(r"^DR\d{4}(?:-\d{4})?$")
+_VOLUME = re.compile(r"^DR\d{3,4}(?:-\d{4})?$")  # DR166 = Dagh-Register 1661
 
 
 def _s(x):
@@ -78,6 +79,16 @@ def validate(doc, allow_confirmed=False):
             add("E_REF_MISSING", f"label/source_forms kosong ({t.get('title_line_id')})")
         if t.get("individual_identity_claimed") is not False:
             add("E_PERSON_FROM_TITLE", f"{t.get('title_line_id')}: garis gelar tidak boleh mengklaim identitas individu")
+    tl_by_id = {t.get("title_line_id"): t for t in tls}
+    for t in tls:
+        if "exonym_of" in t:
+            tgt = tl_by_id.get(t["exonym_of"])
+            if t.get("layer") != "L1_VOC_EXONYM":
+                add("E_EXONYM_LAYER", f"{t.get('title_line_id')}: exonym_of hanya untuk lapisan L1_VOC_EXONYM")
+            if tgt is None:
+                add("E_REF_MISSING", f"{t.get('title_line_id')}: exonym_of menunjuk TitleLine yang tidak ada ({t['exonym_of']!r})")
+            elif tgt.get("layer") != "LOCAL_GELAR":
+                add("E_EXONYM_LAYER", f"{t.get('title_line_id')}: target exonym_of harus garis LOCAL_GELAR")
     for h in hs:
         reg("HOLDER", h.get("holder_id"))
     for k in kes:
@@ -109,6 +120,8 @@ def validate(doc, allow_confirmed=False):
                 add("E_PERSON_FROM_TITLE", f"{hid}: Holder tanpa bukti kutipan+locator bukan pemegang sah")
         elif tid is not None:
             add("E_ENUM", f"{hid}: holder_kind non-gelar harus title_line_id null")
+        if h.get("holder_kind") == "NAMED_UNBOUND" and (not h.get("evidence") or not all(_ev_ok(e) for e in h["evidence"])):
+            add("E_NAMED_NO_EVIDENCE", f"{hid}: nama dalam sumber tanpa garis gelar wajib bukti kutipan+locator")
         if not _s(h.get("source_form")):
             add("E_REF_MISSING", f"{hid} tanpa source_form")
         bindings = [(tid, pr)] if titled and pr else []
@@ -202,6 +215,18 @@ def validate(doc, allow_confirmed=False):
             add("E_REF_MISSING", f"{aid}: alias_forms minimal 2")
         if not a.get("evidence") or not all(_ev_ok(e) for e in a["evidence"]):
             add("E_REF_MISSING", f"{aid}: bukti kutipan+locator wajib")
+
+    for lk in doc.get("holder_links", []) or []:
+        lid = lk.get("link_id")
+        if lk.get("link_type") not in LINK_TYPES:
+            add("E_ENUM", f"{lid} link_type {lk.get('link_type')!r}")
+        a, b = lk.get("a"), lk.get("b")
+        if a not in holder_by_id or b not in holder_by_id:
+            add("E_REF_MISSING", f"{lid}: Holder tidak ada ({a!r}, {b!r})")
+        elif a == b:
+            add("E_HOLDER_LINK", f"{lid}: tautan ke diri sendiri")
+        if lk.get("status") != "CANDIDATE":
+            add("E_HOLDER_LINK", f"{lid}: tautan pemegang hanya berstatus CANDIDATE (bukan identitas)")
 
     for p in pns:
         pid = p.get("place_note_id")

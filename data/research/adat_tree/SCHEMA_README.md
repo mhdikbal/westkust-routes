@@ -35,3 +35,10 @@ h. Benih lolos validator, serialisasi deterministik, dan setiap kutipan ditemuka
 - Holder berbeda tahun tidak digabung (mis. Radja Panjang 1663 vs 1673 pada tuturan Malafarcha; Sultan Samporna 1663 vs 1681; Radja Carbou/Carbao 1663 vs 1666).
 - Pembicara kolektif surat Indrapura dan penulis surat 1666 dimodelkan sebagai Holder non-gelar tanpa nama.
 - Locator baris mengikuti nomor baris berkas `.md` (pemisah `\n`).
+
+## Tambahan 2026-12-02 (keputusan G6-DEC-085 opsi 1 dan tinjauan tim)
+- `holder_kind: NAMED_UNBOUND`: nama dalam sumber yang tidak (belum) diikat ke garis gelar; wajib bukti kutipan+locator (`E_NAMED_NO_EVIDENCE`).
+- `exonym_of` pada TitleLine: hanya untuk lapisan `L1_VOC_EXONYM` dan harus menunjuk garis `LOCAL_GELAR` yang ada (`E_EXONYM_LAYER`, `E_REF_MISSING`). Contoh: `TITLE:RADJA_CARBOU` (nama pemberian Belanda, DR166 L7005-L7009) `exonym_of` `TITLE:SAMPORNA`.
+- `holder_links` (`link_type: POSSIBLE_SAME_HOLDER`, `status: CANDIDATE` saja): tautan kemungkinan pemegang yang sama antar klaster atestasi; bukan identitas (`E_HOLDER_LINK`).
+- Locator volume `DR166` (Dagh-Register 1661) kini sah.
+

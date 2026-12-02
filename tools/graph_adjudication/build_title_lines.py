@@ -45,6 +45,7 @@ def build(poety_csv, carbou_csv):
                  succession_hints=[dict(volume="DR1673", statement="Radja Besaer meninggal; saudaranya Radja Poety menggantikan sebagai Konincq van Indrapoera", kind="SUCCESSION_WITHIN_KIN")],
                  alias_statements=[]),
             dict(title_line_id="TITLE:RADJA_CARBOU", label="Radja Carbou", kind="TITLE_LINE", holder_model="UNKNOWN_SUCCESSIVE_HOLDERS", individual_identity_claimed=False,
+                 layer="L1_VOC_EXONYM", exonym_of="TITLE:SAMPORNA (garis nama; lihat data/research/adat_tree/adat_tree_seed.json)", decision_ref="G6-DEC-085 opsi 1",
                  member_candidates=["ACT-CAND-000047", "ACT-CAND-000056"], location_status="OPEN_TRACING", **c,
                  exonym_origin=dict(volume="DR166", statement="de Hollanders [hebben] hem de naem gegeven van Radja Carbou ofte Koning van de buffels", layer="L1_VOC_EXONYM",
                                     applied_to="Soutan Samporna in 't land van Painan (DR166 L7005-L7009: 'hem' = de Soutan Samporna)",
