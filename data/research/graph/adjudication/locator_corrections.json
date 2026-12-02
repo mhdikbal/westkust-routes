@@ -1,0 +1,110 @@
+{
+ "AM-000031": {
+  "correction_id": "LC-08",
+  "evidence": "mention kandidat 030 dan 046; sama dengan LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "MENTION",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "AM-000061": {
+  "correction_id": "LC-08",
+  "evidence": "mention kandidat 030 dan 046; sama dengan LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "MENTION",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "AM-000109": {
+  "correction_id": "LC-08",
+  "evidence": "mention kandidat 030 dan 046; sama dengan LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "MENTION",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "AM-000114": {
+  "correction_id": "LC-08",
+  "evidence": "mention kandidat 030 dan 046; sama dengan LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "MENTION",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "PP-000008": {
+  "correction_id": "LC-09",
+  "evidence": "sudah tercatat pada data R1 (source_locator_known_misplaced=true; evidence_locator L11817-L11819); dicantumkan untuk kelengkapan",
+  "recorded_locator": "CD2:11787-11790",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "PREVIOUSLY_VERIFIED_R1",
+  "verified_locator": "docs/CD2.md:L11817-L11819 (bukti aktor/tempat)"
+ },
+ "PP-000026": {
+  "correction_id": "LC-03",
+  "evidence": "missive Jacob Jorissen Pits (25 Januari) \"spreekende van den rebelligen gouverneur Poety…\" ada di L1411-L1417; L1441-L1445 berisi keberangkatan kapal Brederode",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "PP-000027": {
+  "correction_id": "LC-04",
+  "evidence": "idem LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "PP-000056": {
+  "correction_id": "LC-05",
+  "evidence": "idem LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "PP-000057": {
+  "correction_id": "LC-06",
+  "evidence": "idem LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "PP-000058": {
+  "correction_id": "LC-07",
+  "evidence": "idem LC-03",
+  "recorded_locator": "DR1676:1441-1445",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1676.md:L1411-L1417"
+ },
+ "PP-000095": {
+  "correction_id": "LC-01",
+  "evidence": "kepala surat L4048 \"De nedrige groete van Sulthan, Mahomelcha in Indrapoura…\", alamat GG Joan Maetsuycker dan Raeden van Indien L4053-L4057, isi dan tambahan sampai \"amen.\" L4159; L4160 dst. entri lain; L4205-L4215 tentang Makassar (bukan surat ini)",
+  "recorded_locator": "DR1670-1671:L4130-L4215",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1670-1671.md:L4048-L4159"
+ },
+ "PP-000096": {
+  "correction_id": "LC-02",
+  "evidence": "idem LC-01",
+  "recorded_locator": "DR1670-1671:L4130-L4215",
+  "source": "artefak 179 (G5)",
+  "target_type": "EDGE",
+  "verification_status": "VERIFIED",
+  "verified_locator": "docs/DR1670-1671.md:L4048-L4159"
+ }
+}
