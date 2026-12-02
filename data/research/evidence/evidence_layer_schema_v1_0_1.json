@@ -1,0 +1,1599 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://westkust-routes.local/schemas/evidence-layer/1.0.1",
+ "title": "Evidence layer staging package (additive, optional, backward-compatible)",
+ "description": "Lapisan bukti terpisah dari graf produksi 70/101. RelationAssertion BUKAN edge produksi; ReviewedRelation hanya menunjuk ID graf yang ada dan RelationAssertion pendukung, tidak pernah mention yang belum terselesaikan. Versi 1.0.1 (patch aditif, kompatibel-mundur: paket 1.0.0 tetap valid): menambah array opsional legacy_edge_links untuk menautkan edge produksi lama ke koreksi metadata atau status SOURCE_SUPPORT_MISMATCH.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "baseline",
+  "documents",
+  "segments",
+  "passages",
+  "mentions",
+  "title_lexemes",
+  "title_occurrences",
+  "sender_assertions",
+  "recipient_assertions",
+  "relation_assertions",
+  "event_witness_links",
+  "source_witness_links",
+  "reviewed_relations"
+ ],
+ "properties": {
+  "schema_version": {
+   "enum": [
+    "1.0.0",
+    "1.0.1"
+   ]
+  },
+  "baseline": {
+   "type": "object",
+   "required": [
+    "graph_nodes",
+    "graph_edges",
+    "timeline_rows"
+   ],
+   "properties": {
+    "graph_nodes": {
+     "const": 70
+    },
+    "graph_edges": {
+     "const": 101
+    },
+    "timeline_rows": {
+     "const": 198
+    }
+   },
+   "additionalProperties": false
+  },
+  "documents": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/DocumentWitness"
+   }
+  },
+  "segments": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/DocumentSegment"
+   }
+  },
+  "passages": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/SourcePassage"
+   }
+  },
+  "mentions": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "$ref": "#/$defs/ActorMention"
+     },
+     {
+      "$ref": "#/$defs/PlaceMention"
+     }
+    ]
+   }
+  },
+  "title_lexemes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TitleLexeme"
+   }
+  },
+  "title_occurrences": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TitleOccurrence"
+   }
+  },
+  "sender_assertions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/SenderAssertion"
+   }
+  },
+  "recipient_assertions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RecipientAssertion"
+   }
+  },
+  "relation_assertions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RelationAssertion"
+   }
+  },
+  "event_witness_links": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/EventWitnessLink"
+   }
+  },
+  "source_witness_links": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/SourceWitnessLink"
+   }
+  },
+  "reviewed_relations": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ReviewedRelation"
+   }
+  },
+  "office_occurrences": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/OfficeOccurrence"
+   }
+  },
+  "collective_bodies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/CollectiveBodyAssertion"
+   }
+  },
+  "extension_note": {
+   "type": "string",
+   "minLength": 1
+  },
+  "legacy_edge_links": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LegacyEdgeLink"
+   }
+  }
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "DocumentWitness": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "document_witness_id",
+    "source_volume_id",
+    "entry_date",
+    "source_type",
+    "boundary_status",
+    "translation_status",
+    "documentary_voice_summary",
+    "source_path",
+    "printed_page_range",
+    "pdf_page_range",
+    "markdown_line_range",
+    "verification_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "DocumentWitness"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_volume_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "entry_date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_type": {
+     "enum": [
+      "LETTER_TRANSLATED_IN_ENTRY",
+      "LETTER_REPORTED_IN_ENTRY",
+      "COLLECTIVE_LETTER_TRANSLATED_IN_ENTRY",
+      "VOLUME_LEVEL_WITNESS",
+      "PARALLEL_COMPOSITE_VOLUME"
+     ]
+    },
+    "boundary_status": {
+     "type": "string",
+     "minLength": 1
+    },
+    "translation_status": {
+     "type": "string",
+     "minLength": 1
+    },
+    "documentary_voice_summary": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_path": {
+     "type": "string",
+     "minLength": 1
+    },
+    "printed_page_range": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "pdf_page_range": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "markdown_line_range": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "verification_status": {
+     "enum": [
+      "IMAGE_VERIFIED",
+      "IMAGE_PARTIALLY_VERIFIED",
+      "TEXT_LAYER_ONLY",
+      "TEXT_LAYER_SUPPORTED",
+      "AMBIGUOUS_READING",
+      "NOT_VERIFIED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "DocumentSegment": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "document_segment_id",
+    "document_witness_id",
+    "segment_type",
+    "start_locator",
+    "end_locator",
+    "documentary_voice",
+    "verification_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "DocumentSegment"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "document_segment_id": {
+     "type": "string",
+     "pattern": "^SEG:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "segment_type": {
+     "enum": [
+      "VOC_COVER_NOTE",
+      "LOCAL_TRANSLATED_BODY",
+      "LETTER_OPENING",
+      "LETTER_BODY",
+      "LETTER_CLOSING",
+      "ENDORSEMENT",
+      "VOC_NARRATION_RESUMED",
+      "EDITORIAL_HEADING"
+     ]
+    },
+    "start_locator": {
+     "type": "string",
+     "minLength": 1
+    },
+    "end_locator": {
+     "type": "string",
+     "minLength": 1
+    },
+    "documentary_voice": {
+     "enum": [
+      "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+      "VOC_NARRATION",
+      "VOC_INTERNAL_LETTER_SUMMARY",
+      "VOC_REPORT_OF_LOCAL_LETTER",
+      "EDITORIAL_HEADING",
+      "UNRESOLVED"
+     ]
+    },
+    "verification_status": {
+     "enum": [
+      "IMAGE_VERIFIED",
+      "IMAGE_PARTIALLY_VERIFIED",
+      "TEXT_LAYER_ONLY",
+      "TEXT_LAYER_SUPPORTED",
+      "AMBIGUOUS_READING",
+      "NOT_VERIFIED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "SourcePassage": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "source_passage_id",
+    "document_segment_id",
+    "exact_quote",
+    "clean_reading",
+    "locator",
+    "pdf_image_verified",
+    "requires_folio_check"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "SourcePassage"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "document_segment_id": {
+     "type": "string",
+     "pattern": "^SEG:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "exact_quote": {
+     "type": "string",
+     "minLength": 1
+    },
+    "clean_reading": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "locator": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pdf_image_verified": {
+     "type": "boolean"
+    },
+    "requires_folio_check": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ActorMention": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "actor_mention_id",
+    "source_passage_id",
+    "source_form",
+    "mention_type",
+    "linked_actor_candidate_id_or_null",
+    "identity_status",
+    "editorial_normalization_or_null"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "ActorMention"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "actor_mention_id": {
+     "type": "string",
+     "pattern": "^AMENT:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_form": {
+     "type": "string",
+     "minLength": 1
+    },
+    "mention_type": {
+     "enum": [
+      "NAMED_PERSON",
+      "TITLE_HOLDER",
+      "OFFICE_HOLDER",
+      "COLLECTIVE_ACTOR",
+      "PRONOMINAL_OR_UNRESOLVED",
+      "EDITORIAL_ONLY"
+     ]
+    },
+    "linked_actor_candidate_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^ACT-CAND-[0-9]+$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "identity_status": {
+     "enum": [
+      "UNRESOLVED",
+      "TITLE_ONLY",
+      "CANDIDATE_LINK_UNCONFIRMED"
+     ]
+    },
+    "editorial_normalization_or_null": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "PlaceMention": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "place_mention_id",
+    "source_passage_id",
+    "source_form",
+    "linked_place_candidate_id_or_null",
+    "place_status",
+    "place_risk"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "PlaceMention"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "place_mention_id": {
+     "type": "string",
+     "pattern": "^PMENT:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_form": {
+     "type": "string",
+     "minLength": 1
+    },
+    "linked_place_candidate_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^TOPONYM:TP-[A-Za-z0-9]+$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "place_status": {
+     "enum": [
+      "UNRESOLVED",
+      "CANDIDATE_LINK_UNCONFIRMED"
+     ]
+    },
+    "place_risk": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "TitleLexeme": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "title_lexeme_id",
+    "source_forms",
+    "title_layer",
+    "semantic_status",
+    "official_local_title_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "TitleLexeme"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "title_lexeme_id": {
+     "type": "string",
+     "pattern": "^TLEX:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_forms": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "title_layer": {
+     "enum": [
+      "L1",
+      "L2",
+      "L3"
+     ]
+    },
+    "semantic_status": {
+     "type": "string",
+     "minLength": 1
+    },
+    "official_local_title_status": {
+     "enum": [
+      "NOT_ASSUMED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "TitleOccurrence": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "title_occurrence_id",
+    "source_passage_id",
+    "title_lexeme_id",
+    "holder_mention_id_or_null",
+    "documentary_voice",
+    "translation_mediation",
+    "occurrence_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "TitleOccurrence"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "title_occurrence_id": {
+     "type": "string",
+     "pattern": "^TOCC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "title_lexeme_id": {
+     "type": "string",
+     "pattern": "^TLEX:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "holder_mention_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^AMENT:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "documentary_voice": {
+     "enum": [
+      "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+      "VOC_NARRATION",
+      "VOC_INTERNAL_LETTER_SUMMARY",
+      "VOC_REPORT_OF_LOCAL_LETTER",
+      "EDITORIAL_HEADING",
+      "UNRESOLVED"
+     ]
+    },
+    "translation_mediation": {
+     "type": "string",
+     "minLength": 1
+    },
+    "occurrence_status": {
+     "enum": [
+      "OCCURRENCE_ONLY",
+      "CLAIMED_BY_SPEAKER",
+      "REPORTED_BY_OTHER",
+      "AMBIGUOUS"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "OfficeOccurrence": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "office_occurrence_id",
+    "source_passage_id",
+    "title_lexeme_id",
+    "holder_mention_id_or_null",
+    "documentary_voice",
+    "translation_mediation",
+    "occurrence_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "OfficeOccurrence"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "office_occurrence_id": {
+     "type": "string",
+     "pattern": "^OOCC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "title_lexeme_id": {
+     "type": "string",
+     "pattern": "^TLEX:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "holder_mention_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^AMENT:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "documentary_voice": {
+     "enum": [
+      "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+      "VOC_NARRATION",
+      "VOC_INTERNAL_LETTER_SUMMARY",
+      "VOC_REPORT_OF_LOCAL_LETTER",
+      "EDITORIAL_HEADING",
+      "UNRESOLVED"
+     ]
+    },
+    "translation_mediation": {
+     "type": "string",
+     "minLength": 1
+    },
+    "occurrence_status": {
+     "enum": [
+      "OCCURRENCE_ONLY",
+      "CLAIMED_BY_SPEAKER",
+      "REPORTED_BY_OTHER",
+      "AMBIGUOUS"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "CollectiveBodyAssertion": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "collective_body_id",
+    "document_witness_id",
+    "source_passage_id",
+    "body_label_as_in_source",
+    "member_assertion_ids",
+    "voice_note",
+    "assertion_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "CollectiveBodyAssertion"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "collective_body_id": {
+     "type": "string",
+     "pattern": "^CBODY:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "body_label_as_in_source": {
+     "type": "string",
+     "minLength": 1
+    },
+    "member_assertion_ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^SND:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+     }
+    },
+    "voice_note": {
+     "type": "string",
+     "minLength": 1
+    },
+    "assertion_status": {
+     "enum": [
+      "STAGING_ONLY"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "SenderAssertion": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "assertion_id",
+    "document_witness_id",
+    "actor_mention_id",
+    "source_passage_id",
+    "literal_status",
+    "collective_group_id_or_null",
+    "verification_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "SenderAssertion"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "assertion_id": {
+     "type": "string",
+     "pattern": "^SND:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "actor_mention_id": {
+     "type": "string",
+     "pattern": "^AMENT:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "literal_status": {
+     "enum": [
+      "LITERAL_IN_SOURCE",
+      "NOT_STATED",
+      "EDITORIAL"
+     ]
+    },
+    "collective_group_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^CBODY:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "verification_status": {
+     "enum": [
+      "IMAGE_VERIFIED",
+      "IMAGE_PARTIALLY_VERIFIED",
+      "TEXT_LAYER_ONLY",
+      "TEXT_LAYER_SUPPORTED",
+      "AMBIGUOUS_READING",
+      "NOT_VERIFIED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "RecipientAssertion": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "assertion_id",
+    "document_witness_id",
+    "actor_mention_id",
+    "source_passage_id",
+    "literal_status",
+    "collective_group_id_or_null",
+    "verification_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "RecipientAssertion"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "assertion_id": {
+     "type": "string",
+     "pattern": "^RCP:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "actor_mention_id": {
+     "type": "string",
+     "pattern": "^AMENT:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "literal_status": {
+     "enum": [
+      "LITERAL_IN_SOURCE",
+      "NOT_STATED",
+      "EDITORIAL"
+     ]
+    },
+    "collective_group_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^CBODY:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "verification_status": {
+     "enum": [
+      "IMAGE_VERIFIED",
+      "IMAGE_PARTIALLY_VERIFIED",
+      "TEXT_LAYER_ONLY",
+      "TEXT_LAYER_SUPPORTED",
+      "AMBIGUOUS_READING",
+      "NOT_VERIFIED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "RelationAssertion": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "relation_assertion_id",
+    "subject_ref",
+    "predicate",
+    "object_ref",
+    "source_passage_ids",
+    "document_witness_id",
+    "documentary_voice",
+    "temporal_scope",
+    "claim_directness",
+    "verification_status",
+    "identity_risk",
+    "place_risk",
+    "competing_interpretation",
+    "assertion_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "RelationAssertion"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "relation_assertion_id": {
+     "type": "string",
+     "pattern": "^RA:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "subject_ref": {
+     "type": "string",
+     "pattern": "^((DOC|SEG|PASS|SND|RCP|TLEX|TOCC|OOCC|CBODY|AMENT|PMENT|EWL|RA|SWL|RR):[A-Za-z0-9][A-Za-z0-9._\\-]*|ACT-CAND-[0-9]+|TOPONYM:TP-[A-Za-z0-9]+|FORT:[0-9]+|PP-[0-9]+)$"
+    },
+    "predicate": {
+     "enum": [
+      "SENT_LETTER_TO",
+      "RECEIVED_LETTER_FROM",
+      "MEMBER_OF_COLLECTIVE_SENDER",
+      "SIGNED_OR_MARKED_DOCUMENT",
+      "MENTIONED_IN",
+      "REPORTED_BY",
+      "CLAIMED_TITLE",
+      "HELD_OFFICE_REPORTEDLY",
+      "SENT_ENVOY_TO",
+      "RECEIVED_ENVOY_FROM",
+      "REQUESTED_FROM",
+      "LOCATED_AT",
+      "REFERRED_TO_PLACE",
+      "PARTICIPATED_IN_REPORTEDLY",
+      "WITNESSED_BY_SOURCE",
+      "PARALLEL_WITNESS_OF",
+      "TRANSLATES_OR_SUMMARIZES"
+     ]
+    },
+    "object_ref": {
+     "type": "string",
+     "pattern": "^((DOC|SEG|PASS|SND|RCP|TLEX|TOCC|OOCC|CBODY|AMENT|PMENT|EWL|RA|SWL|RR):[A-Za-z0-9][A-Za-z0-9._\\-]*|ACT-CAND-[0-9]+|TOPONYM:TP-[A-Za-z0-9]+|FORT:[0-9]+|PP-[0-9]+)$"
+    },
+    "source_passage_ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+     }
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "documentary_voice": {
+     "enum": [
+      "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+      "VOC_NARRATION",
+      "VOC_INTERNAL_LETTER_SUMMARY",
+      "VOC_REPORT_OF_LOCAL_LETTER",
+      "EDITORIAL_HEADING",
+      "UNRESOLVED"
+     ]
+    },
+    "temporal_scope": {
+     "type": "string",
+     "minLength": 1
+    },
+    "claim_directness": {
+     "type": "string",
+     "minLength": 1
+    },
+    "verification_status": {
+     "enum": [
+      "IMAGE_VERIFIED",
+      "IMAGE_PARTIALLY_VERIFIED",
+      "TEXT_LAYER_ONLY",
+      "TEXT_LAYER_SUPPORTED",
+      "AMBIGUOUS_READING",
+      "NOT_VERIFIED"
+     ]
+    },
+    "identity_risk": {
+     "type": "string",
+     "minLength": 1
+    },
+    "place_risk": {
+     "type": "string",
+     "minLength": 1
+    },
+    "competing_interpretation": {
+     "type": "string",
+     "minLength": 1
+    },
+    "assertion_status": {
+     "enum": [
+      "STAGING_ONLY",
+      "DEFERRED_IDENTITY_RISK",
+      "DEFERRED_PLACE_RISK",
+      "SOURCE_WITNESS_ONLY"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "EventWitnessLink": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "event_witness_link_id",
+    "event_ref",
+    "document_witness_id",
+    "source_passage_id_or_null",
+    "mapping_type",
+    "verification_status",
+    "researcher_decision"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "EventWitnessLink"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "event_witness_link_id": {
+     "type": "string",
+     "pattern": "^EWL:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "event_ref": {
+     "type": "string",
+     "pattern": "^linimasa_events\\.csv:line[0-9]+$"
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id_or_null": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "mapping_type": {
+     "enum": [
+      "DIRECT_PARTICIPANT",
+      "REPORTED_PARTICIPANT",
+      "DOCUMENT_SENDER",
+      "DOCUMENT_RECIPIENT",
+      "PLACE_OF_EVENT",
+      "PLACE_MENTIONED",
+      "SOURCE_WITNESS",
+      "TITLE_OCCURRENCE"
+     ]
+    },
+    "verification_status": {
+     "enum": [
+      "IMAGE_VERIFIED",
+      "IMAGE_PARTIALLY_VERIFIED",
+      "TEXT_LAYER_ONLY",
+      "TEXT_LAYER_SUPPORTED",
+      "AMBIGUOUS_READING",
+      "NOT_VERIFIED"
+     ]
+    },
+    "researcher_decision": {
+     "enum": [
+      "PENDING",
+      "APPROVED",
+      "REJECTED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "SourceWitnessLink": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "source_witness_link_id",
+    "document_witness_id",
+    "related_document_witness_id",
+    "predicate",
+    "basis",
+    "independent_lineage_increment"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "SourceWitnessLink"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "source_witness_link_id": {
+     "type": "string",
+     "pattern": "^SWL:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "related_document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "predicate": {
+     "enum": [
+      "PARALLEL_WITNESS_OF",
+      "WITNESSED_BY_SOURCE",
+      "TRANSLATES_OR_SUMMARIZES"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "minLength": 1
+    },
+    "independent_lineage_increment": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "additionalProperties": false
+  },
+  "ReviewedRelation": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "reviewed_relation_id",
+    "subject_graph_id",
+    "predicate",
+    "object_graph_id",
+    "supporting_relation_assertion_ids",
+    "validity_start",
+    "validity_end",
+    "researcher_decision",
+    "review_status"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "ReviewedRelation"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "reviewed_relation_id": {
+     "type": "string",
+     "pattern": "^RR:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "subject_graph_id": {
+     "type": "string",
+     "pattern": "^(ACT-CAND-[0-9]+|TOPONYM:TP-[A-Za-z0-9]+|FORT:[0-9]+|PP-[0-9]+)$"
+    },
+    "predicate": {
+     "enum": [
+      "SENT_LETTER_TO",
+      "RECEIVED_LETTER_FROM",
+      "MEMBER_OF_COLLECTIVE_SENDER",
+      "SIGNED_OR_MARKED_DOCUMENT",
+      "MENTIONED_IN",
+      "REPORTED_BY",
+      "CLAIMED_TITLE",
+      "HELD_OFFICE_REPORTEDLY",
+      "SENT_ENVOY_TO",
+      "RECEIVED_ENVOY_FROM",
+      "REQUESTED_FROM",
+      "LOCATED_AT",
+      "REFERRED_TO_PLACE",
+      "PARTICIPATED_IN_REPORTEDLY",
+      "WITNESSED_BY_SOURCE",
+      "PARALLEL_WITNESS_OF",
+      "TRANSLATES_OR_SUMMARIZES"
+     ]
+    },
+    "object_graph_id": {
+     "type": "string",
+     "pattern": "^(ACT-CAND-[0-9]+|TOPONYM:TP-[A-Za-z0-9]+|FORT:[0-9]+|PP-[0-9]+)$"
+    },
+    "supporting_relation_assertion_ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^RA:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+     }
+    },
+    "validity_start": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "validity_end": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "researcher_decision": {
+     "enum": [
+      "APPROVED"
+     ]
+    },
+    "review_status": {
+     "enum": [
+      "REVIEWED"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "EvidenceObject": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/DocumentWitness"
+    },
+    {
+     "$ref": "#/$defs/DocumentSegment"
+    },
+    {
+     "$ref": "#/$defs/SourcePassage"
+    },
+    {
+     "$ref": "#/$defs/ActorMention"
+    },
+    {
+     "$ref": "#/$defs/PlaceMention"
+    },
+    {
+     "$ref": "#/$defs/TitleLexeme"
+    },
+    {
+     "$ref": "#/$defs/TitleOccurrence"
+    },
+    {
+     "$ref": "#/$defs/OfficeOccurrence"
+    },
+    {
+     "$ref": "#/$defs/CollectiveBodyAssertion"
+    },
+    {
+     "$ref": "#/$defs/SenderAssertion"
+    },
+    {
+     "$ref": "#/$defs/RecipientAssertion"
+    },
+    {
+     "$ref": "#/$defs/RelationAssertion"
+    },
+    {
+     "$ref": "#/$defs/EventWitnessLink"
+    },
+    {
+     "$ref": "#/$defs/SourceWitnessLink"
+    },
+    {
+     "$ref": "#/$defs/ReviewedRelation"
+    },
+    {
+     "$ref": "#/$defs/LegacyEdgeLink"
+    }
+   ]
+  },
+  "LegacyEdgeLink": {
+   "type": "object",
+   "required": [
+    "object_type",
+    "provenance",
+    "legacy_edge_link_id",
+    "edge_id",
+    "correction_status",
+    "effective_entry_date",
+    "effective_locator",
+    "preserved_production_date",
+    "preserved_production_locator",
+    "document_witness_id",
+    "source_passage_id",
+    "image_verification_ids",
+    "payload_unchanged",
+    "graph_data_file",
+    "researcher_decision",
+    "notes"
+   ],
+   "properties": {
+    "object_type": {
+     "const": "LegacyEdgeLink"
+    },
+    "provenance": {
+     "type": "object",
+     "required": [
+      "created_by_pass",
+      "basis"
+     ],
+     "properties": {
+      "created_by_pass": {
+       "type": "string",
+       "minLength": 1
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "legacy_edge_link_id": {
+     "type": "string",
+     "pattern": "^LEL:PP-[0-9]+$"
+    },
+    "edge_id": {
+     "type": "string",
+     "pattern": "^PP-[0-9]+$"
+    },
+    "correction_status": {
+     "enum": [
+      "CORRECTED_METADATA",
+      "SOURCE_SUPPORT_MISMATCH"
+     ]
+    },
+    "effective_entry_date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "effective_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preserved_production_date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preserved_production_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "document_witness_id": {
+     "type": "string",
+     "pattern": "^DOC:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "source_passage_id": {
+     "type": "string",
+     "pattern": "^PASS:[A-Za-z0-9][A-Za-z0-9._\\-]*$"
+    },
+    "image_verification_ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "payload_unchanged": {
+     "type": "boolean"
+    },
+    "graph_data_file": {
+     "type": "string",
+     "minLength": 1
+    },
+    "researcher_decision": {
+     "enum": [
+      "DC-D1_APPROVED_APPLIED",
+      "DC-D2_DEFERRED_FLAGGED"
+     ]
+    },
+    "notes": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

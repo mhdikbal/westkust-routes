@@ -1,0 +1,252 @@
+{
+ "schema": "evidence_layer_predicates/v1",
+ "version": "1.0.1-pass-g",
+ "note": "Kosakata predikat lapisan bukti. Predikat bertanda in_schema_1_0_1_enum=false didefinisikan sebagai STAGING dan belum valid pada skema 1.0.1; menambahkannya ke enum memerlukan patch skema (1.0.2) dan persetujuan terpisah. Tidak ada asersi yang dimigrasikan otomatis. RELATED_TO dilarang. REQUESTED_FROM tetap predikat dokumenter generik; REQUESTED_ASSISTANCE_FROM lebih sempit dan tidak menggantikannya.",
+ "prohibited": [
+  "RELATED_TO"
+ ],
+ "predicates": [
+  {
+   "name": "SENT_LETTER_TO",
+   "family": "document_transmission",
+   "domain": "ActorMention | TitleOccurrence | OfficeOccurrence | CollectiveBodyAssertion",
+   "range": "ActorMention | OfficeOccurrence",
+   "minimum_source_evidence": "pengirim dan penerima dinyatakan pada dokumen atau pada kalimat pembingkai juru tulis",
+   "forbidden_inference": "identitas pengirim dari gelar saja; kebenaran isi surat",
+   "example": "RA:CRC-001 (Orangh Panglima van Indrapoura → Ed Hr Generael, DR1637 13 Feb 1637)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "RECEIVED_LETTER_FROM",
+   "family": "document_transmission",
+   "domain": "ActorMention | OfficeOccurrence",
+   "range": "ActorMention | TitleOccurrence",
+   "minimum_source_evidence": "pemberitahuan penerimaan yang menyebut pengirim",
+   "forbidden_inference": "bahwa surat ditulis oleh pihak yang membawanya",
+   "example": "RA:CRC-012 (DR1637 17–19 April: missive sabandaer)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "MEMBER_OF_COLLECTIVE_SENDER",
+   "family": "document_transmission",
+   "domain": "ActorMention",
+   "range": "CollectiveBodyAssertion",
+   "minimum_source_evidence": "nama termuat dalam daftar pengirim kolektif pada dokumen",
+   "forbidden_inference": "bahwa anggota menandatangani; bahwa kolektif adalah tokoh tunggal",
+   "example": "19 entri DR1637-L02 (surat grooten Priaman)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "SIGNED_OR_MARKED_DOCUMENT",
+   "family": "document_transmission",
+   "domain": "ActorMention",
+   "range": "DocumentWitness",
+   "minimum_source_evidence": "tanda tangan atau cap dinyatakan dalam teks",
+   "forbidden_inference": "keaslian tanda tangan",
+   "example": "(belum ada pada staging)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "MENTIONED_IN",
+   "family": "documentary",
+   "domain": "ActorMention | TitleOccurrence | PlaceMention",
+   "range": "SourcePassage",
+   "minimum_source_evidence": "bentuk sumber ada pada kutipan persis",
+   "forbidden_inference": "relasi historis dari penyebutan bersama",
+   "example": "RA:CRC-018",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "REPORTED_BY",
+   "family": "documentary",
+   "domain": "SourcePassage",
+   "range": "ActorMention | OfficeOccurrence",
+   "minimum_source_evidence": "pelapor dinyatakan pada passage",
+   "forbidden_inference": "kebenaran laporan",
+   "example": "(belum ada pada staging)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "CLAIMED_TITLE",
+   "family": "authority",
+   "domain": "ActorMention",
+   "range": "TitleLexeme",
+   "minimum_source_evidence": "penutur atau sumber menyatakan gelar untuk pihak itu",
+   "forbidden_inference": "gelar resmi/adat; identitas dari gelar",
+   "example": "TOCC:CRC-005 (\"Ick Panglima van Indrapoura\")",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "HELD_OFFICE_REPORTEDLY",
+   "family": "authority",
+   "domain": "ActorMention | OfficeOccurrence",
+   "range": "TitleLexeme",
+   "minimum_source_evidence": "jabatan disebut oleh narator atau pelapor",
+   "forbidden_inference": "masa jabatan; legitimasi; identitas pemegang",
+   "example": "OOCC:CRC-006",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "SENT_ENVOY_TO",
+   "family": "diplomacy",
+   "domain": "ActorMention | TitleOccurrence",
+   "range": "ActorMention | OfficeOccurrence",
+   "minimum_source_evidence": "pengiriman utusan dinyatakan dengan nama atau gelar utusan",
+   "forbidden_inference": "maksud tersembunyi; hasil perutusan",
+   "example": "RA:CRC-003 (coninck van Atchijn → utusan Radia Fackee Melikie Adie)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "RECEIVED_ENVOY_FROM",
+   "family": "diplomacy",
+   "domain": "ActorMention | OfficeOccurrence",
+   "range": "ActorMention | TitleOccurrence",
+   "minimum_source_evidence": "penerimaan utusan dinyatakan",
+   "forbidden_inference": "penerimaan sebagai pengakuan politik",
+   "example": "(belum ada pada staging)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "REQUESTED_FROM",
+   "family": "documentary",
+   "domain": "ActorMention | TitleOccurrence",
+   "range": "ActorMention | OfficeOccurrence",
+   "minimum_source_evidence": "permintaan dinyatakan secara eksplisit dan tertuju pada pihak tertentu (apa pun jenis permintaannya)",
+   "forbidden_inference": "bahwa permintaan dikabulkan; jenis permintaan tertentu (bantuan, hak, barang)",
+   "example": "RA:CRC-009 (permintaan dikirimi kapten lain)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "LOCATED_AT",
+   "family": "place",
+   "domain": "ActorMention | OfficeOccurrence",
+   "range": "PlaceMention",
+   "minimum_source_evidence": "passage menyatakan lokasi pada waktu tertentu",
+   "forbidden_inference": "tempat tinggal tetap; kewenangan atas tempat",
+   "example": "(belum ada pada staging)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "REFERRED_TO_PLACE",
+   "family": "place",
+   "domain": "SourcePassage",
+   "range": "PlaceMention",
+   "minimum_source_evidence": "toponim muncul pada kutipan persis",
+   "forbidden_inference": "penggabungan tempat dari ejaan; relasi antar tempat",
+   "example": "PMENT:CRC-004 (Indrapoura)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "PARTICIPATED_IN_REPORTEDLY",
+   "family": "documentary",
+   "domain": "ActorMention",
+   "range": "EventWitnessLink",
+   "minimum_source_evidence": "partisipasi dinyatakan dalam laporan",
+   "forbidden_inference": "peran/kontribusi; kebenaran laporan",
+   "example": "(belum ada pada staging)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "WITNESSED_BY_SOURCE",
+   "family": "documentary",
+   "domain": "EventWitnessLink",
+   "range": "DocumentWitness",
+   "minimum_source_evidence": "dokumen memuat teks yang berkaitan dengan event",
+   "forbidden_inference": "bahwa dokumen saksi independen",
+   "example": "EWL:line7 (event timeline ← DR1631-1634)",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "PARALLEL_WITNESS_OF",
+   "family": "documentary",
+   "domain": "DocumentWitness",
+   "range": "DocumentWitness",
+   "minimum_source_evidence": "kecocokan teks atau tata letak yang dibuktikan (halaman identik atau n-gram)",
+   "forbidden_inference": "bahwa berkas kedua menambah garis-keturunan bukti independen (selalu +0)",
+   "example": "SWL:DR1637-L01-par-DR1636",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "TRANSLATES_OR_SUMMARIZES",
+   "family": "documentary",
+   "domain": "DocumentWitness | SourcePassage",
+   "range": "DocumentWitness",
+   "minimum_source_evidence": "nota juru tulis menyatakan terjemahan atau ringkasan",
+   "forbidden_inference": "kesetiaan terjemahan",
+   "example": "\"Translaet vande missive …\"",
+   "in_schema_1_0_1_enum": true,
+   "defined_in": "evidence_layer_v1_0_1"
+  },
+  {
+   "name": "REQUESTED_ASSISTANCE_FROM",
+   "family": "diplomacy",
+   "domain": "ActorMention | TitleOccurrence",
+   "range": "ActorMention | OfficeOccurrence",
+   "minimum_source_evidence": "permintaan bantuan (barang, jasa, mediasi, pembelian) dinyatakan eksplisit, mis. \"behulpsaem te zijn\"",
+   "forbidden_inference": "bahwa bantuan diberikan; dapat dipakai untuk bantuan militer (gunakan predikat militer)",
+   "example": "RA:CRC-002 (panglima meminta GG membantu utusan membeli anjing buru). Lebih sempit dari REQUESTED_FROM dan TIDAK menggantikannya",
+   "in_schema_1_0_1_enum": false,
+   "defined_in": "pass_g_gap_definition"
+  },
+  {
+   "name": "RELOCATED_TRADE_TO",
+   "family": "trade",
+   "domain": "PlaceMention",
+   "range": "PlaceMention",
+   "minimum_source_evidence": "passage menyatakan perdagangan dipindahkan dari tempat A ke tempat B beserta cakupan waktu",
+   "forbidden_inference": "sebab pemindahan; hubungan politik; bahwa A dan B satu tempat; bahwa seluruh perdagangan berpindah",
+   "example": "DR1644-1645 \"transpositie des handels uijt Indrapoura in Sillida\" (tahun entri belum diresolusi; risiko tempat TINGGI)",
+   "in_schema_1_0_1_enum": false,
+   "defined_in": "pass_g_gap_definition"
+  },
+  {
+   "name": "ENGAGED_IN_INTERPLACE_CONFLICT_WITH",
+   "family": "military",
+   "domain": "PlaceMention | CollectiveBodyAssertion",
+   "range": "PlaceMention | CollectiveBodyAssertion",
+   "minimum_source_evidence": "passage menyatakan perang atau pertikaian bersenjata antara dua pihak/tempat bernama",
+   "forbidden_inference": "pihak agresor; sebab; hasil; lokasi pertempuran; keterlibatan pihak ketiga",
+   "example": "DR1644-1645 \"die van Cotatangh ende Pedangh in oorlogh staen\" (CRC-024)",
+   "in_schema_1_0_1_enum": false,
+   "defined_in": "pass_g_gap_definition"
+  },
+  {
+   "name": "REPORTED_GRANDCHILD_OF",
+   "family": "kinship",
+   "domain": "ActorMention",
+   "range": "ActorMention",
+   "minimum_source_evidence": "istilah kekerabatan eksplisit untuk cucu (\"kints kint\") pada passage",
+   "forbidden_inference": "keturunan dinasti; garis lebih dari satu generasi; identitas dari kesamaan nama; hak suksesi",
+   "example": "DR1637 hal. cetak 118 \"radia Magat is een kints kint van radia Manorssa\" (belum ada objek staging)",
+   "in_schema_1_0_1_enum": false,
+   "defined_in": "pass_g_gap_definition"
+  },
+  {
+   "name": "SUBMITTED_COLLECTIVE_TRADE_COMPLAINT_TO",
+   "family": "trade",
+   "domain": "CollectiveBodyAssertion",
+   "range": "ActorMention | OfficeOccurrence",
+   "minimum_source_evidence": "saksi dokumen dengan daftar pengirim kolektif dan isi keluhan dagang (tol, uang jangkar, sewa) yang tertuju pada pihak tertentu",
+   "forbidden_inference": "kebenaran keluhan; bahwa semua anggota berkeluh; bahwa suara tunggal = suara kolektif",
+   "example": "DR1637-L02 (grooten Priaman → Gubernur-Jenderal van Diemen, melawan koopman Barij)",
+   "in_schema_1_0_1_enum": false,
+   "defined_in": "pass_g_gap_definition"
+  }
+ ]
+}

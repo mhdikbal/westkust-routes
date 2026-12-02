@@ -1,0 +1,2948 @@
+{
+ "baseline": {
+  "graph_edges": 101,
+  "graph_nodes": 70,
+  "timeline_rows": 198
+ },
+ "collective_bodies": [
+  {
+   "assertion_status": "STAGING_ONLY",
+   "body_label_as_in_source": "eenighe grooten uijt Priaman",
+   "collective_body_id": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "member_assertion_ids": [
+    "SND:L02-01",
+    "SND:L02-02",
+    "SND:L02-03",
+    "SND:L02-04",
+    "SND:L02-05",
+    "SND:L02-06",
+    "SND:L02-07",
+    "SND:L02-08",
+    "SND:L02-09",
+    "SND:L02-10",
+    "SND:L02-11",
+    "SND:L02-12",
+    "SND:L02-13",
+    "SND:L02-14",
+    "SND:L02-15",
+    "SND:L02-16",
+    "SND:L02-17",
+    "SND:L02-18",
+    "SND:L02-19"
+   ],
+   "object_type": "CollectiveBodyAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "voice_note": "daftar 19 entri; isi surat bersuara tunggal \"ick\"; entri 9 tanpa nama; entri 18 \"ofte de twee schrijvers\"; tidak ada tokoh kolektif fiktif"
+  }
+ ],
+ "documents": [
+  {
+   "boundary_status": "Ringkasan missive internal VOC bertanggal 9 Jan 1633",
+   "document_witness_id": "DOC:DR1631-1634-L01",
+   "documentary_voice_summary": "suara VOC internal",
+   "entry_date": "1633-03-02",
+   "markdown_line_range": "L7363-L7372",
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Register V4 baris DR1631-1634-L01",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1631-1634.md",
+   "source_type": "LETTER_REPORTED_IN_ENTRY",
+   "source_volume_id": "DR-DR1631-1634",
+   "translation_status": "ringkasan VOC",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "Terjemahan penuh (\"Translaet\") dengan nota VOC pembuka dan narasi VOC sesudahnya; tanpa penutup/tanggal/tanda tangan dalam translaet",
+   "document_witness_id": "DOC:DR1637-L01",
+   "documentary_voice_summary": "suara lokal via terjemahan Belanda; nota dan narasi suara VOC",
+   "entry_date": "1637-02-13",
+   "markdown_line_range": "L2061-L2088",
+   "object_type": "DocumentWitness",
+   "pdf_page_range": "55",
+   "printed_page_range": "41",
+   "provenance": {
+    "basis": "Register V4 baris DR1637-L01",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1637.md",
+   "source_type": "LETTER_TRANSLATED_IN_ENTRY",
+   "source_volume_id": "DR-DR1637",
+   "translation_status": "diterjemahkan oleh juru tulis VOC",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "boundary_status": "Judul \"Translaet\", pembuka dengan daftar 19 pengirim, badan bersuara tunggal \"ick\", lalu narasi VOC kembali",
+   "document_witness_id": "DOC:DR1637-L02",
+   "documentary_voice_summary": "suara lokal via terjemahan; daftar pengirim kolektif; nota/narasi suara VOC",
+   "entry_date": "1637-04-04",
+   "markdown_line_range": "L5550-L5624",
+   "object_type": "DocumentWitness",
+   "pdf_page_range": "130-132",
+   "printed_page_range": "116-118",
+   "provenance": {
+    "basis": "Register V4 baris DR1637-L02",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1637.md",
+   "source_type": "COLLECTIVE_LETTER_TRANSLATED_IN_ENTRY",
+   "source_volume_id": "DR-DR1637",
+   "translation_status": "diterjemahkan oleh juru tulis VOC",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "boundary_status": "Hanya pemberitahuan penerimaan dan jawaban; teks tidak ditranskripsi",
+   "document_witness_id": "DOC:DR1637-L03",
+   "documentary_voice_summary": "suara VOC",
+   "entry_date": "1637-04-17/19",
+   "markdown_line_range": "L6335-L6340",
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Register V4 baris DR1637-L03",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1637.md",
+   "source_type": "LETTER_REPORTED_IN_ENTRY",
+   "source_volume_id": "DR-DR1637",
+   "translation_status": "tidak ada teks langsung",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "Ringkasan missive keluar; teks tidak ditranskripsi",
+   "document_witness_id": "DOC:DR1637-L04",
+   "documentary_voice_summary": "suara VOC",
+   "entry_date": "1637-04-20/23",
+   "markdown_line_range": "L6708-L6710",
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Register V4 baris DR1637-L04",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1637.md",
+   "source_type": "LETTER_REPORTED_IN_ENTRY",
+   "source_volume_id": "DR-DR1637",
+   "translation_status": "tidak ada teks langsung",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "Surat lokal hanya dilaporkan; tanggal tidak dinyatakan",
+   "document_witness_id": "DOC:DR1644-1645-L01",
+   "documentary_voice_summary": "suara VOC",
+   "entry_date": null,
+   "markdown_line_range": "L2601-L2603",
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Register V4 baris DR1644-1645-L01",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1644-1645.md",
+   "source_type": "LETTER_REPORTED_IN_ENTRY",
+   "source_volume_id": "DR-DR1644-1645",
+   "translation_status": "tidak ada teks langsung",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "volume komposit; memuat teks volume paralel; tidak diindeks",
+   "document_witness_id": "DOC:PAR-DR1636",
+   "documentary_voice_summary": "narasi VOC",
+   "entry_date": null,
+   "markdown_line_range": null,
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR1636.md",
+   "source_type": "PARALLEL_COMPOSITE_VOLUME",
+   "source_volume_id": "DR-DR1636",
+   "translation_status": "N/A",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "volume komposit; memuat teks volume paralel; tidak diindeks",
+   "document_witness_id": "DOC:PAR-DR1641-1642",
+   "documentary_voice_summary": "narasi VOC",
+   "entry_date": null,
+   "markdown_line_range": null,
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR1641-1642.md",
+   "source_type": "PARALLEL_COMPOSITE_VOLUME",
+   "source_volume_id": "DR-DR1641-1642",
+   "translation_status": "N/A",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "tingkat volume; batas dokumen per passage belum ditetapkan",
+   "document_witness_id": "DOC:VOL-DR1631-1634",
+   "documentary_voice_summary": "narasi VOC",
+   "entry_date": null,
+   "markdown_line_range": null,
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1631-1634.md",
+   "source_type": "VOLUME_LEVEL_WITNESS",
+   "source_volume_id": "DR-DR1631-1634",
+   "translation_status": "N/A",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "tingkat volume; batas dokumen per passage belum ditetapkan",
+   "document_witness_id": "DOC:VOL-DR1637",
+   "documentary_voice_summary": "narasi VOC",
+   "entry_date": null,
+   "markdown_line_range": null,
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1637.md",
+   "source_type": "VOLUME_LEVEL_WITNESS",
+   "source_volume_id": "DR-DR1637",
+   "translation_status": "N/A",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "tingkat volume; batas dokumen per passage belum ditetapkan",
+   "document_witness_id": "DOC:VOL-DR1643-1644",
+   "documentary_voice_summary": "narasi VOC",
+   "entry_date": null,
+   "markdown_line_range": null,
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1643-1644.md",
+   "source_type": "VOLUME_LEVEL_WITNESS",
+   "source_volume_id": "DR-DR1643-1644",
+   "translation_status": "N/A",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "boundary_status": "tingkat volume; batas dokumen per passage belum ditetapkan",
+   "document_witness_id": "DOC:VOL-DR1644-1645",
+   "documentary_voice_summary": "narasi VOC",
+   "entry_date": null,
+   "markdown_line_range": null,
+   "object_type": "DocumentWitness",
+   "pdf_page_range": null,
+   "printed_page_range": null,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_path": "docs/DR/DR1644-1645.md",
+   "source_type": "VOLUME_LEVEL_WITNESS",
+   "source_volume_id": "DR-DR1644-1645",
+   "translation_status": "N/A",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  }
+ ],
+ "event_witness_links": [
+  {
+   "document_witness_id": "DOC:VOL-DR1643-1644",
+   "event_ref": "linimasa_events.csv:line12",
+   "event_witness_link_id": "EWL:line12",
+   "mapping_type": "SOURCE_WITNESS",
+   "object_type": "EventWitnessLink",
+   "provenance": {
+    "basis": "crosswalk Pass C artefak 16",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "researcher_decision": "PENDING",
+   "source_passage_id_or_null": "PASS:DR1643-1644-L2427-L2429",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_witness_id": "DOC:VOL-DR1631-1634",
+   "event_ref": "linimasa_events.csv:line7",
+   "event_witness_link_id": "EWL:line7",
+   "mapping_type": "SOURCE_WITNESS",
+   "object_type": "EventWitnessLink",
+   "provenance": {
+    "basis": "crosswalk Pass C artefak 16",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "researcher_decision": "PENDING",
+   "source_passage_id_or_null": "PASS:DR1631-1634-L6330-L6333",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_witness_id": "DOC:VOL-DR1637",
+   "event_ref": "linimasa_events.csv:line9",
+   "event_witness_link_id": "EWL:line9",
+   "mapping_type": "SOURCE_WITNESS",
+   "object_type": "EventWitnessLink",
+   "provenance": {
+    "basis": "crosswalk Pass C artefak 16",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "researcher_decision": "PENDING",
+   "source_passage_id_or_null": "PASS:DR1637-L4148-L4151",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  }
+ ],
+ "extension_note": "office_occurrences dan collective_bodies adalah array opsional aditif (OOCC dan CBODY ada pada daftar namespace instruksi tetapi tidak pada struktur paket); lapisan ini staging dan tidak mengubah graf produksi; v1.0.1 menambah legacy_edge_links (patch aditif)",
+ "legacy_edge_links": [
+  {
+   "correction_status": "CORRECTED_METADATA",
+   "document_witness_id": "DOC:DR1637-L01",
+   "edge_id": "PP-000028",
+   "effective_entry_date": "1637-02-13",
+   "effective_locator": "DR1636:18327-18328 (cetak 41); DR1637:docs/DR/DR1637.md:L2075-L2076",
+   "graph_data_file": "outputs/apply-three-edge-corrections-and-complete-source-decisions-v1/20261202T073110WIB/graph_data/person_place_graph_projection.json",
+   "image_verification_ids": [
+    "IMG-1637-A2",
+    "IMG-1637-A4"
+   ],
+   "legacy_edge_link_id": "LEL:PP-000028",
+   "notes": "tanggal dan locator dikoreksi pada berkas data graf baru; payload tidak berubah",
+   "object_type": "LegacyEdgeLink",
+   "payload_unchanged": true,
+   "preserved_production_date": null,
+   "preserved_production_locator": null,
+   "provenance": {
+    "basis": "Pass E; artefak 04, 06, 08",
+    "created_by_pass": "APPLY_THREE_EDGE_CORRECTIONS_AND_COMPLETE_SOURCE_DECISIONS_PASS"
+   },
+   "researcher_decision": "DC-D1_APPROVED_APPLIED",
+   "source_passage_id": "PASS:DR1637-L2075-L2077"
+  },
+  {
+   "correction_status": "CORRECTED_METADATA",
+   "document_witness_id": "DOC:DR1637-L01",
+   "edge_id": "PP-000029",
+   "effective_entry_date": "1637-02-13",
+   "effective_locator": "DR1636:18327-18328 (cetak 41); DR1637:docs/DR/DR1637.md:L2075-L2076",
+   "graph_data_file": "outputs/apply-three-edge-corrections-and-complete-source-decisions-v1/20261202T073110WIB/graph_data/person_place_graph_projection.json",
+   "image_verification_ids": [
+    "IMG-1637-A2",
+    "IMG-1637-A4"
+   ],
+   "legacy_edge_link_id": "LEL:PP-000029",
+   "notes": "tanggal dan locator dikoreksi pada berkas data graf baru; payload tidak berubah",
+   "object_type": "LegacyEdgeLink",
+   "payload_unchanged": true,
+   "preserved_production_date": null,
+   "preserved_production_locator": null,
+   "provenance": {
+    "basis": "Pass E; artefak 04, 06, 08",
+    "created_by_pass": "APPLY_THREE_EDGE_CORRECTIONS_AND_COMPLETE_SOURCE_DECISIONS_PASS"
+   },
+   "researcher_decision": "DC-D1_APPROVED_APPLIED",
+   "source_passage_id": "PASS:DR1637-L2075-L2077"
+  },
+  {
+   "correction_status": "CORRECTED_METADATA",
+   "document_witness_id": "DOC:DR1637-L01",
+   "edge_id": "PP-000035",
+   "effective_entry_date": "1637-02-13",
+   "effective_locator": "DR1636:18318-18319 (cetak 41); DR1637:docs/DR/DR1637.md:L2066-L2067",
+   "graph_data_file": "outputs/apply-three-edge-corrections-and-complete-source-decisions-v1/20261202T073110WIB/graph_data/person_place_graph_projection.json",
+   "image_verification_ids": [
+    "IMG-1637-A2",
+    "IMG-1637-A4"
+   ],
+   "legacy_edge_link_id": "LEL:PP-000035",
+   "notes": "tanggal dan locator dikoreksi pada berkas data graf baru; payload tidak berubah",
+   "object_type": "LegacyEdgeLink",
+   "payload_unchanged": true,
+   "preserved_production_date": null,
+   "preserved_production_locator": null,
+   "provenance": {
+    "basis": "Pass E; artefak 04, 06, 08",
+    "created_by_pass": "APPLY_THREE_EDGE_CORRECTIONS_AND_COMPLETE_SOURCE_DECISIONS_PASS"
+   },
+   "researcher_decision": "DC-D1_APPROVED_APPLIED",
+   "source_passage_id": "PASS:DR1637-L2066-L2067"
+  },
+  {
+   "correction_status": "SOURCE_SUPPORT_MISMATCH",
+   "document_witness_id": "DOC:DR1637-L01",
+   "edge_id": "PP-000033",
+   "effective_entry_date": null,
+   "effective_locator": null,
+   "graph_data_file": "outputs/apply-three-edge-corrections-and-complete-source-decisions-v1/20261202T073110WIB/graph_data/person_place_graph_projection.json",
+   "image_verification_ids": [
+    "IMG-1637-A2",
+    "IMGCHK-E-1",
+    "IMGCHK-E-2"
+   ],
+   "legacy_edge_link_id": "LEL:PP-000033",
+   "notes": "SOURCE_SUPPORT_MISMATCH: Priaman/Sillida tidak ada pada passage 13 Februari maupun locator lama; nilai produksi dipertahankan; antrean re-review",
+   "object_type": "LegacyEdgeLink",
+   "payload_unchanged": true,
+   "preserved_production_date": "1636",
+   "preserved_production_locator": "{\"volume\": \"DR1636\", \"page\": null, \"folio\": null, \"fragment\": \"18691-18705\"}",
+   "provenance": {
+    "basis": "Pass E; artefak 04, 06, 08",
+    "created_by_pass": "APPLY_THREE_EDGE_CORRECTIONS_AND_COMPLETE_SOURCE_DECISIONS_PASS"
+   },
+   "researcher_decision": "DC-D2_DEFERRED_FLAGGED",
+   "source_passage_id": "PASS:DR1637-L2066-L2067"
+  },
+  {
+   "correction_status": "SOURCE_SUPPORT_MISMATCH",
+   "document_witness_id": "DOC:DR1637-L01",
+   "edge_id": "PP-000034",
+   "effective_entry_date": null,
+   "effective_locator": null,
+   "graph_data_file": "outputs/apply-three-edge-corrections-and-complete-source-decisions-v1/20261202T073110WIB/graph_data/person_place_graph_projection.json",
+   "image_verification_ids": [
+    "IMG-1637-A2",
+    "IMGCHK-E-1",
+    "IMGCHK-E-2"
+   ],
+   "legacy_edge_link_id": "LEL:PP-000034",
+   "notes": "SOURCE_SUPPORT_MISMATCH: Priaman/Sillida tidak ada pada passage 13 Februari maupun locator lama; nilai produksi dipertahankan; antrean re-review",
+   "object_type": "LegacyEdgeLink",
+   "payload_unchanged": true,
+   "preserved_production_date": "1636",
+   "preserved_production_locator": "{\"volume\": \"DR1636\", \"page\": null, \"folio\": null, \"fragment\": \"18691-18705\"}",
+   "provenance": {
+    "basis": "Pass E; artefak 04, 06, 08",
+    "created_by_pass": "APPLY_THREE_EDGE_CORRECTIONS_AND_COMPLETE_SOURCE_DECISIONS_PASS"
+   },
+   "researcher_decision": "DC-D2_DEFERRED_FLAGGED",
+   "source_passage_id": "PASS:DR1637-L2066-L2067"
+  }
+ ],
+ "mentions": [
+  {
+   "actor_mention_id": "AMENT:1631-L01-orangkaij",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "seecker orangkaij van Priaman",
+   "source_passage_id": "PASS:DR1631-1634-L7368-L7369"
+  },
+  {
+   "actor_mention_id": "AMENT:1631-V-coninck-ticouw",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Coninck van Ticouw",
+   "source_passage_id": "PASS:DR1631-1634-L11210-L11212"
+  },
+  {
+   "actor_mention_id": "AMENT:1631-V-conninck-indrapure",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Conninck",
+   "source_passage_id": "PASS:DR1631-1634-L4982-L4985"
+  },
+  {
+   "actor_mention_id": "AMENT:1631-V-offijcieren",
+   "editorial_normalization_or_null": null,
+   "identity_status": "UNRESOLVED",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "COLLECTIVE_ACTOR",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "offijcieren vanden Coninck van Atchijn",
+   "source_passage_id": "PASS:DR1631-1634-L12810-L12812"
+  },
+  {
+   "actor_mention_id": "AMENT:1644-L01-coningin",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "coningin",
+   "source_passage_id": "PASS:DR1644-1645-L2601-L2603"
+  },
+  {
+   "actor_mention_id": "AMENT:1644-L01-panglima-ticou",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "panglima van Ticou",
+   "source_passage_id": "PASS:DR1644-1645-L2601-L2603"
+  },
+  {
+   "actor_mention_id": "AMENT:1644-V-maharadja",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Mabaradja Sirij Maharadja",
+   "source_passage_id": "PASS:DR1644-1645-L2385-L2387"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-coninck-atchijn",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "coninck van Atchijn",
+   "source_passage_id": "PASS:DR1637-L2075-L2077"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-gg",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "OFFICE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Ed Hr Generael vant lant Batavia",
+   "source_passage_id": "PASS:DR1637-L2071-L2072"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-panglima-cover",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "panglima wegen den coninck van Atchijn aldaer resideerende",
+   "source_passage_id": "PASS:DR1637-L2066-L2067"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-panglima-ick",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Ick Panglima van Indrapoura",
+   "source_passage_id": "PASS:DR1637-L2081-L2084"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-panglima-speaker",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Orangh Panglima van Indrapoura",
+   "source_passage_id": "PASS:DR1637-L2071-L2072"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-radia-fackee",
+   "editorial_normalization_or_null": null,
+   "identity_status": "CANDIDATE_LINK_UNCONFIRMED",
+   "linked_actor_candidate_id_or_null": "ACT-CAND-000031",
+   "mention_type": "NAMED_PERSON",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Radia Fackee Melikie Adie",
+   "source_passage_id": "PASS:DR1637-L2075-L2077"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-01",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "serijammer Banssa die Radie",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-02",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "hockum Poujulangh",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-03",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "maradin Moeda",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-04",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "radia Amat",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-05",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "sirij radia Setten",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-06",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "radia Manioorsa",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-07",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "leeled Radin",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-08",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "maradin Sirij Dewa",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-09",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "PRONOMINAL_OR_UNRESOLVED",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "maradin (¹)",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-10",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "gouserawa Pedir",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-11",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "gouserawa Pougemat",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-12",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "nagoda Issa",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-13",
+   "editorial_normalization_or_null": null,
+   "identity_status": "UNRESOLVED",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "NAMED_PERSON",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Boedingh",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-14",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "iman Balaij",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-15",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "iman Peengin",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-16",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "pougulo Datchim",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-17",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "pougulo Meter ofte constappel",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-18",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "COLLECTIVE_ACTOR",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "oorcon Doenwa (ofte de twee schrijvers)",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-19",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "daftar pengirim terverifikasi gambar PDF 131; pemecahan gelar/nama = parse editorial, belum diadjudikasi",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "pougula Cawel",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-ick",
+   "editorial_normalization_or_null": null,
+   "identity_status": "UNRESOLVED",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "PRONOMINAL_OR_UNRESOLVED",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "ick",
+   "source_passage_id": "PASS:DR1637-L5606-L5609"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-van-diemen",
+   "editorial_normalization_or_null": null,
+   "identity_status": "UNRESOLVED",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "NAMED_PERSON",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Ed. HeerGouverneurGeneraelAnthoniovanDiemen",
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "actor_mention_id": "AMENT:L03-sabandaer",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "sabandaer des conincx van Atchien in Indrapoura",
+   "source_passage_id": "PASS:DR1637-L6337-L6340"
+  },
+  {
+   "actor_mention_id": "AMENT:L03-voc",
+   "editorial_normalization_or_null": null,
+   "identity_status": "UNRESOLVED",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "PRONOMINAL_OR_UNRESOLVED",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "alhier",
+   "source_passage_id": "PASS:DR1637-L6337-L6340"
+  },
+  {
+   "actor_mention_id": "AMENT:L04-panglima",
+   "editorial_normalization_or_null": null,
+   "identity_status": "TITLE_ONLY",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "TITLE_HOLDER",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "panglima weegens den cooninck van Atchien in Tiecko ende Priaman resideerende",
+   "source_passage_id": "PASS:DR1637-L6708-L6710"
+  },
+  {
+   "actor_mention_id": "AMENT:L04-sender",
+   "editorial_normalization_or_null": null,
+   "identity_status": "UNRESOLVED",
+   "linked_actor_candidate_id_or_null": null,
+   "mention_type": "PRONOMINAL_OR_UNRESOLVED",
+   "object_type": "ActorMention",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Voorschreven Barij is oock ter hant gestelt een missive",
+   "source_passage_id": "PASS:DR1637-L6708-L6710"
+  },
+  {
+   "linked_place_candidate_id_or_null": "TOPONYM:TP-X678C2728B3D0CD",
+   "object_type": "PlaceMention",
+   "place_mention_id": "PMENT:1631-L01-padang",
+   "place_risk": "SEDANG: daftar Ticouw/Priaman/Passaman/Padang 1633",
+   "place_status": "CANDIDATE_LINK_UNCONFIRMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Padang",
+   "source_passage_id": "PASS:DR1631-1634-L7367-L7368"
+  },
+  {
+   "linked_place_candidate_id_or_null": null,
+   "object_type": "PlaceMention",
+   "place_mention_id": "PMENT:1643-V-tico",
+   "place_risk": "TINGGI: di bawah kepala segmen TERNATE; mungkin Tiku Sumatra; tidak ditautkan",
+   "place_status": "UNRESOLVED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Tico",
+   "source_passage_id": "PASS:DR1643-1644-L5645-L5645"
+  },
+  {
+   "linked_place_candidate_id_or_null": "TOPONYM:TP-C005",
+   "object_type": "PlaceMention",
+   "place_mention_id": "PMENT:1644-V-sillida",
+   "place_risk": "TINGGI: \"transpositie des handels uijt Indrapoura in Sillida\"; TP-C004 vs TP-C005 tidak digabung",
+   "place_status": "CANDIDATE_LINK_UNCONFIRMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Sillida",
+   "source_passage_id": "PASS:DR1644-1645-L2384-L2390"
+  },
+  {
+   "linked_place_candidate_id_or_null": "TOPONYM:TP-C004",
+   "object_type": "PlaceMention",
+   "place_mention_id": "PMENT:L01-indrapoura",
+   "place_risk": "SEDANG: ejaan cocok dengan TP-C004; TP-C004 tidak digabung",
+   "place_status": "CANDIDATE_LINK_UNCONFIRMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Indrapoura",
+   "source_passage_id": "PASS:DR1637-L2065-L2067"
+  },
+  {
+   "linked_place_candidate_id_or_null": "TOPONYM:TP-C003",
+   "object_type": "PlaceMention",
+   "place_mention_id": "PMENT:L02-priaman",
+   "place_risk": "RENDAH: ejaan cocok dengan TP-C003",
+   "place_status": "CANDIDATE_LINK_UNCONFIRMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Priaman",
+   "source_passage_id": "PASS:DR1637-L5550-L5553"
+  },
+  {
+   "linked_place_candidate_id_or_null": "TOPONYM:TP-X678C2728B3D0CD",
+   "object_type": "PlaceMention",
+   "place_mention_id": "PMENT:L04-padangh",
+   "place_risk": "SEDANG: ejaan \"Padangh\"; tidak digabung",
+   "place_status": "CANDIDATE_LINK_UNCONFIRMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_form": "Padangh",
+   "source_passage_id": "PASS:DR1637-L6704-L6705"
+  }
+ ],
+ "office_occurrences": [
+  {
+   "documentary_voice": "VOC_NARRATION",
+   "holder_mention_id_or_null": "AMENT:L01-panglima-cover",
+   "object_type": "OfficeOccurrence",
+   "occurrence_status": "AMBIGUOUS",
+   "office_occurrence_id": "OOCC:CRC-006",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L2066-L2067",
+   "title_lexeme_id": "TLEX:panglima",
+   "translation_mediation": "kalimat pembingkai juru tulis VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": null,
+   "object_type": "OfficeOccurrence",
+   "occurrence_status": "AMBIGUOUS",
+   "office_occurrence_id": "OOCC:CRC-010",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5600-L5606",
+   "title_lexeme_id": "TLEX:bander",
+   "translation_mediation": "translaet oleh juru tulis VOC"
+  },
+  {
+   "documentary_voice": "VOC_NARRATION",
+   "holder_mention_id_or_null": "AMENT:1644-V-maharadja",
+   "object_type": "OfficeOccurrence",
+   "occurrence_status": "REPORTED_BY_OTHER",
+   "office_occurrence_id": "OOCC:CRC-023",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1644-1645-L2385-L2387",
+   "title_lexeme_id": "TLEX:rijcxraet",
+   "translation_mediation": "gloss VOC (\"tweede rijcxraet\")"
+  }
+ ],
+ "passages": [
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L11210-L11212",
+   "exact_quote": "gesien hadden de peper die den Coninck van Ticouw, Priaman ende andere plaetse omde Noort gelegen verwacht en d'onse toegeseijt hadde, ennuvermidts het door blaesen van het tegenwoordich wester mousson niet mogelijck vande",
+   "locator": "docs/DR/DR1631-1634.md:L11210-L11212",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1631-1634-L11210-L11212"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L12810-L12812",
+   "exact_quote": "13: Ditto is alhier vanMannack aengecomeneenjonckemetpeper, raporte- rende dat de offijcieren vanden Coninck van Atchijn van Indrapoera vertrocken sijnde, den toevoer van peper, soo als voor desen gedaen ende den handel op",
+   "locator": "docs/DR/DR1631-1634.md:L12810-L12812",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1631-1634-L12810-L12812"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L4982-L4985",
+   "exact_quote": "coopman Jan Tombergen adviseert dat hij voor de aencomste van het schip Hoorn, voor Indrapure, den Conninck ende andere principale orangkaijsmet een cleijne schenkagie hadde beweecht met hem over den prijs vande peper aldaer op voorraet leggende t'accordeeren, die zoodanich was dat op zijne cleedennoch",
+   "locator": "docs/DR/DR1631-1634.md:L4982-L4985",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1631-1634-L4982-L4985"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L6330-L6333",
+   "exact_quote": "niettegenstaende d'onse instantelijck versochten remissie vanden gantschen tol, soo hebben d'onse evenwel sulcx niet connen obtineeren. Voorts den coninck over de belegeringe van Mallacca met d'onse in discours zijnde, belooffde inden tijt van vier jaeren, van ons geen tol willen",
+   "locator": "docs/DR/DR1631-1634.md:L6330-L6333",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1631-1634-L6330-L6333"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1631-1634-L01-DR1631-1634-L7367-L7368",
+   "exact_quote": "Ticouw, Priaman, Passaman ende Padang geoccupeert zijnde met het debali- seeren van seecker orangkaij van Priaman, die hem als Coninck opgewurpen",
+   "locator": "docs/DR/DR1631-1634.md:L7367-L7368",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1631-1634-L7367-L7368"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1631-1634-L01-DR1631-1634-L7368-L7369",
+   "exact_quote": "seeren van seecker orangkaij van Priaman, die hem als Coninck opgewurpen hadde, geen peeper hadden connen affbrengen, noch geen 400: bhaerbecommen",
+   "locator": "docs/DR/DR1631-1634.md:L7368-L7369",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1631-1634-L7368-L7369"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L01-COVER",
+   "exact_quote": "Een joncke van Indrapoura op deWestcustvanSumatrageladenmetpeper. Daermedebecomeneenmissivevande panglimawegendenconinckvanAtchijn aldaer resideerende aend' E. H Gouverneur Generael van naervolgende inhouden",
+   "locator": "docs/DR/DR1637.md:L2065-L2067",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L2065-L2067"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L01-COVER",
+   "exact_quote": "Daermedebecomeneenmissivevande panglimawegendenconinckvanAtchijn aldaer resideerende aend' E. H Gouverneur Generael van naervolgende inhouden",
+   "locator": "docs/DR/DR1637.md:L2066-L2067",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L2066-L2067"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L01-BODY",
+   "exact_quote": "Desen brieff is van den Orangh Panglima van Indrapoura gaet aenden Ed Hr Generael vant lant Batavia die Godt op de weerelt groot ende machtich",
+   "locator": "docs/DR/DR1637.md:L2071-L2072",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L2071-L2072"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L01-BODY",
+   "exact_quote": "Den coninck van Atchijn heeft Radia Fackee Melikie Adie gesonden om eenighe jachthonden op Batavia voor hem te coopen met kennisse vande Ed H Generael alsoo den coninck Atchijn Radia Fackee expresselijck gesonden heeft",
+   "locator": "docs/DR/DR1637.md:L2075-L2077",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L2075-L2077"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L01-BODY",
+   "exact_quote": "Ick Panglima van Indrapoura versouck seer vrundelijck aende Ed. heer Generael radia Foekce doch behulpsaem te zijn, dat doch eenighe honden mach becomen alsoo den coninck van Atchijn radiaFackee anders nieuwersomgesonden heeft als om eenighe honden voor hem te becomen ende versouck doch den",
+   "locator": "docs/DR/DR1637.md:L2081-L2084",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L2081-L2084"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1637-DR1637-L4148-L4151",
+   "exact_quote": "1 lamboe met pertije cleeden naer Palimbangh. Soo compt oock met de zeewint hier ter reede eenjonckgenvanSillebaer op de westkust van Sumatra met peper geladen; de anachoda van de joncgen rapporteert dat den coninck van Atchijn overleden is ende dat omtrent 14dagen",
+   "locator": "docs/DR/DR1637.md:L4148-L4151",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1637-L4148-L4151"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L02-COVER",
+   "exact_quote": "Ten selven dage compt alhier van Priaman ter reede eenjonckje geladen met peper, ende wortdooronsen sabanderalhierovergelevert seeckere missive uijt den naem van diversche groote in Priaman aen d'Ed. Hr Generael ende Raden van India ten lasten vanden coopmanPauloAnthoniodeBarij geschreven,waerbij",
+   "locator": "docs/DR/DR1637.md:L5550-L5553",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L5550-L5553"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L02-OPENING",
+   "exact_quote": "Desen brieff gaet van wegen de Heeren serijammerBanssadieRadie,den hockum Poujulangh, den maradin Moeda, den radia Amat, den sirij radia Set- ten, den radia Manioorsa, den leeled Radin, den maradin Sirij Dewa, den maradin (1), den gouserawa Pedir, den gouserawa Pougemat, den nagoda Issa, den Boedingh, den iman Balaij, den iman Peengin, den pougulo Datchim, den pougulo Meter ofte constappel, den oorcon Doenwa (ofte detwee schrijvers), den pougula Cawel. Gaet aenden Ed. HeerGouverneurGeneraelAnthoniovanDiemen, dengrootsten over Jaccatra die recht doet over de zee endehetlandt.UE gelieve",
+   "locator": "docs/DR/DR1637.md:L5566-L5573",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L5566-L5573"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L02-BODY",
+   "exact_quote": "beijde capt weten dat de bander van Priaman den E.H. Generael van Diemen toecompt,datden coninck van Atchijn mij belooft heeft, ende had ick hem doot (1) Eennaamuitgevallen? 118 4-6 APRIL. gesteecken, soo souw de bander niet meer voor de Heer Generael geweest zijn; isser een ander goet cap' die gelieft mij toe te senden die ick alles goets zal",
+   "locator": "docs/DR/DR1637.md:L5600-L5606",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L5600-L5606"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L02-BODY",
+   "exact_quote": "isser een ander goet cap' die gelieft mij toe te senden die ick alles goets zal bewijsen, soo een verstandich man is die met mij weet omtegaen ende wel ervaren is inde tale, sendt mij die toe, dits 'tgeen ick versouck aen d En heer Generael van Diemen.",
+   "locator": "docs/DR/DR1637.md:L5606-L5609",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": true,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": false,
+   "source_passage_id": "PASS:DR1637-L5606-L5609"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L03-DR1637-L6337-L6340",
+   "exact_quote": "den sabandaer des conincx van Atchien in Indrapoura sijne missieve met voornoemde radia Facke alhier ontfangen wordt beantwoort, ende tot een erkentenisse ende onderhoudingh van vruntschap met een baer cleenigheden geaccompangieert.",
+   "locator": "docs/DR/DR1637.md:L6337-L6340",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1637-L6337-L6340"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1637-DR1637-L6704-L6705",
+   "exact_quote": "de selve jegens peeper, gout, &*, in Tiecko, Priaman, Cotatenga, Padangh, Tanijongh bouroe ende omgeleegene peeper plaetsen, achtervolgende sijne",
+   "locator": "docs/DR/DR1637.md:L6704-L6705",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1637-L6704-L6705"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1637-L04-DR1637-L6708-L6710",
+   "exact_quote": "Voorschreven Barij is oock ter hant gestelt een missive met een vergult cateltgen, geadresseert aenden panglima weegens den cooninck van Atchien in Tiecko ende Priaman resideerende, daer bij hem wort aengeschreven ende",
+   "locator": "docs/DR/DR1637.md:L6708-L6710",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1637-L6708-L6710"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1643-1644-DR1643-1644-L2427-L2429",
+   "exact_quote": "meerder aen minder sijn schrijvende. Hare Maijt van Atchin, bij welcke den pangeran noch in macht noch in reputatie ofte achtinge in comparatie quam, had aen ons schrijvende noijt haer segel boven den text van hare missiven",
+   "locator": "docs/DR/DR1643-1644.md:L2427-L2429",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1643-1644-L2427-L2429"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1643-1644-DR1643-1644-L5645-L5645",
+   "exact_quote": "schult van Pasie Jamboel, schrijver op Tico, bedragende 108 taijll 51 maes.",
+   "locator": "docs/DR/DR1643-1644.md:L5645-L5645",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1643-1644-L5645-L5645"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1644-1645-DR1644-1645-L2384-L2390",
+   "exact_quote": "Het stuck van de transpositie des handels uijt Indrapoura in Sillida, had niet getoucheert, ende dat op 't affraden van Mabaradja Sirij Maharadja,tweede rijcxraet, die sustineerde het beter was dat haer Ed. een expressen aen den Panglima sand, om hem met matigh geschenck te disponeeren, hij 'tselve nevens ons, uijt haer Ed. naeme aen de coningin woude versoecken, niet dubiterende off 't soude in dien gevalle g'accordeert worden. Anders stond er weijnich van te hoopen, gemerct die van Cotatangh ende Pedangh in oorlogh staen, om reden",
+   "locator": "docs/DR/DR1644-1645.md:L2384-L2390",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1644-1645-L2384-L2390"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:VOL-DR1644-1645-DR1644-1645-L2385-L2387",
+   "exact_quote": "niet getoucheert, ende dat op 't affraden van Mabaradja Sirij Maharadja,tweede rijcxraet, die sustineerde het beter was dat haer Ed. een expressen aen den Panglima sand, om hem met matigh geschenck te disponeeren, hij 'tselve nevens",
+   "locator": "docs/DR/DR1644-1645.md:L2385-L2387",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1644-1645-L2385-L2387"
+  },
+  {
+   "clean_reading": null,
+   "document_segment_id": "SEG:DR1644-1645-L01-DR1644-1645-L2601-L2603",
+   "exact_quote": "Met seecker vlieger had den panglima van Ticou aen de coningin ge- schreven dat een onser schepen op d' Atchinse peperprauwen cruijssende, ende hare voijagies hinderende was, dit wierd ten hove generael, soo wel van der",
+   "locator": "docs/DR/DR1644-1645.md:L2601-L2603",
+   "object_type": "SourcePassage",
+   "pdf_image_verified": false,
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "requires_folio_check": true,
+   "source_passage_id": "PASS:DR1644-1645-L2601-L2603"
+  }
+ ],
+ "recipient_assertions": [
+  {
+   "actor_mention_id": "AMENT:1644-L01-coningin",
+   "assertion_id": "RCP:1644-L01-coningin",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1644-1645-L01",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "RecipientAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1644-1645-L2601-L2603",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-gg",
+   "assertion_id": "RCP:L01-gg",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1637-L01",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "RecipientAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L2071-L2072",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-van-diemen",
+   "assertion_id": "RCP:L02-van-diemen",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "RecipientAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L04-panglima",
+   "assertion_id": "RCP:L04-panglima",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1637-L04",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "RecipientAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L6708-L6710",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  }
+ ],
+ "relation_assertions": [
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "DIRECT (terjemahan surat)",
+   "competing_interpretation": "Panglima bertindak \"wegen den coninck van Atchijn\" (atas nama raja Aceh), bukan otoritas lokal mandiri",
+   "document_witness_id": "DOC:DR1637-L01",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "identity_risk": "TINGGI: pengirim hanya gelar tanpa nama; bukan Maradia Deessa otomatis",
+   "object_ref": "AMENT:L01-gg",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG: Indrapoura -> TP-C004 (kandidat tak terselesaikan, tidak digabung dengan fort)",
+   "predicate": "SENT_LETTER_TO",
+   "provenance": {
+    "basis": "kartu Pass C CRC-001",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-001",
+   "source_passage_ids": [
+    "PASS:DR1637-L2071-L2072"
+   ],
+   "subject_ref": "AMENT:L01-panglima-speaker",
+   "temporal_scope": "1637-02-13 (kop halaman; tahun dari judul volume)",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "DIRECT (permintaan bantuan membeli anjing buru)",
+   "competing_interpretation": "Permintaan diajukan demi utusan raja Aceh, bukan demi panglima sendiri",
+   "document_witness_id": "DOC:DR1637-L01",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "identity_risk": "TINGGI",
+   "object_ref": "AMENT:L01-gg",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG",
+   "predicate": "REQUESTED_FROM",
+   "provenance": {
+    "basis": "kartu Pass C CRC-002",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-002",
+   "source_passage_ids": [
+    "PASS:DR1637-L2081-L2084"
+   ],
+   "subject_ref": "AMENT:L01-panglima-ick",
+   "temporal_scope": "1637-02-13",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "DIRECT dalam surat terjemahan; utusan = Radia Fackee Melikie Adie",
+   "competing_interpretation": "Utusan dikirim ke Batavia demi anjing, mungkin tujuan lain tidak disebut",
+   "document_witness_id": "DOC:DR1637-L01",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "identity_risk": "TINGGI: \"coninck van Atchijn\" eksonim L1 tanpa nama; tidak dipetakan ke tokoh",
+   "object_ref": "AMENT:L01-gg",
+   "object_type": "RelationAssertion",
+   "place_risk": "RENDAH",
+   "predicate": "SENT_ENVOY_TO",
+   "provenance": {
+    "basis": "kartu Pass C CRC-003",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-003",
+   "source_passage_ids": [
+    "PASS:DR1637-L2075-L2077"
+   ],
+   "subject_ref": "AMENT:L01-coninck-atchijn",
+   "temporal_scope": "1637-02-13",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "DIRECT (translaet dengan daftar pengirim)",
+   "competing_interpretation": "Daftar pengirim kolektif tetapi isi bersuara tunggal \"ick\"; belum jelas siapa penulis sebenarnya",
+   "document_witness_id": "DOC:DR1637-L02",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "identity_risk": "TINGGI: 19 entri bergelar; tidak ada tokoh kolektif fiktif",
+   "object_ref": "AMENT:L02-van-diemen",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG: Priaman -> TP-C003",
+   "predicate": "SENT_LETTER_TO",
+   "provenance": {
+    "basis": "kartu Pass C CRC-007",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-007",
+   "source_passage_ids": [
+    "PASS:DR1637-L5566-L5573"
+   ],
+   "subject_ref": "CBODY:L02-grooten-priaman",
+   "temporal_scope": "1637-04-01 (diterima; kop 1 APRIL)",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "DIRECT (minta dikirimi kapten lain yang paham bahasa)",
+   "competing_interpretation": "Permintaan atas nama sendiri atau kolektif tidak jelas",
+   "document_witness_id": "DOC:DR1637-L02",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "identity_risk": "TINGGI",
+   "object_ref": "AMENT:L02-van-diemen",
+   "object_type": "RelationAssertion",
+   "place_risk": "RENDAH",
+   "predicate": "REQUESTED_FROM",
+   "provenance": {
+    "basis": "kartu Pass C CRC-009",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-009",
+   "source_passage_ids": [
+    "PASS:DR1637-L5606-L5609"
+   ],
+   "subject_ref": "AMENT:L02-ick",
+   "temporal_scope": "1637-04-01",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "INDIRECT (pemberitahuan penerimaan)",
+   "competing_interpretation": "Tidak jelas apakah surat ditulis sabandaer atau dibawakan atas namanya",
+   "document_witness_id": "DOC:DR1637-L03",
+   "documentary_voice": "VOC_NARRATION",
+   "identity_risk": "TINGGI",
+   "object_ref": "AMENT:L03-sabandaer",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG",
+   "predicate": "RECEIVED_LETTER_FROM",
+   "provenance": {
+    "basis": "kartu Pass C CRC-012",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-012",
+   "source_passage_ids": [
+    "PASS:DR1637-L6337-L6340"
+   ],
+   "subject_ref": "AMENT:L03-voc",
+   "temporal_scope": "1637-04-17..19 (kop halaman)",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "INDIRECT (\"beantwoort\")",
+   "competing_interpretation": "Jawaban lisan atau tertulis tidak dibedakan",
+   "document_witness_id": "DOC:DR1637-L03",
+   "documentary_voice": "VOC_NARRATION",
+   "identity_risk": "TINGGI",
+   "object_ref": "AMENT:L03-sabandaer",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG",
+   "predicate": "SENT_LETTER_TO",
+   "provenance": {
+    "basis": "kartu Pass C CRC-013",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-013",
+   "source_passage_ids": [
+    "PASS:DR1637-L6337-L6340"
+   ],
+   "subject_ref": "AMENT:L03-voc",
+   "temporal_scope": "1637-04-17..19",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "INDIRECT (ringkasan)",
+   "competing_interpretation": "Pengirim tidak dinamai; \"ons\" mengacu ke VOC secara implisit",
+   "document_witness_id": "DOC:DR1637-L04",
+   "documentary_voice": "VOC_NARRATION",
+   "identity_risk": "TINGGI",
+   "object_ref": "AMENT:L04-panglima",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG: Tiecko/Priaman",
+   "predicate": "SENT_LETTER_TO",
+   "provenance": {
+    "basis": "kartu Pass C CRC-014",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-014",
+   "source_passage_ids": [
+    "PASS:DR1637-L6708-L6710"
+   ],
+   "subject_ref": "AMENT:L04-sender",
+   "temporal_scope": "1637-04-20..23",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "assertion_status": "DEFERRED_IDENTITY_RISK",
+   "claim_directness": "INDIRECT (dilaporkan; teks langsung tidak ada)",
+   "competing_interpretation": "Tahun entri dalam bagian ATJEH belum diresolusi per entri",
+   "document_witness_id": "DOC:DR1644-1645-L01",
+   "documentary_voice": "VOC_REPORT_OF_LOCAL_LETTER",
+   "identity_risk": "TINGGI",
+   "object_ref": "AMENT:1644-L01-coningin",
+   "object_type": "RelationAssertion",
+   "place_risk": "SEDANG: Ticou -> TP-C002 (kandidat Tiku)",
+   "predicate": "SENT_LETTER_TO",
+   "provenance": {
+    "basis": "kartu Pass C CRC-021",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "relation_assertion_id": "RA:CRC-021",
+   "source_passage_ids": [
+    "PASS:DR1644-1645-L2601-L2603"
+   ],
+   "subject_ref": "AMENT:1644-L01-panglima-ticou",
+   "temporal_scope": "1645 (entri; tanggal surat tidak dinyatakan)",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  }
+ ],
+ "reviewed_relations": [],
+ "schema_version": "1.0.1",
+ "segments": [
+  {
+   "document_segment_id": "SEG:DR1631-1634-L01-DR1631-1634-L7367-L7368",
+   "document_witness_id": "DOC:DR1631-1634-L01",
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "end_locator": "docs/DR/DR1631-1634.md:L7368",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1631-1634.md:L7367",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:DR1631-1634-L01-DR1631-1634-L7368-L7369",
+   "document_witness_id": "DOC:DR1631-1634-L01",
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "end_locator": "docs/DR/DR1631-1634.md:L7369",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1631-1634.md:L7368",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L01-BODY",
+   "document_witness_id": "DOC:DR1637-L01",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "end_locator": "docs/DR/DR1637.md:L2087",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "batas segmen terlihat pada gambar PDF (artefak 08/09)",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "LOCAL_TRANSLATED_BODY",
+   "start_locator": "docs/DR/DR1637.md:L2071",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L01-COVER",
+   "document_witness_id": "DOC:DR1637-L01",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1637.md:L2067",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "batas segmen terlihat pada gambar PDF (artefak 08/09)",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_COVER_NOTE",
+   "start_locator": "docs/DR/DR1637.md:L2061",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L02-BODY",
+   "document_witness_id": "DOC:DR1637-L02",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "end_locator": "docs/DR/DR1637.md:L5623",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "batas segmen terlihat pada gambar PDF (artefak 08/09)",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "LETTER_BODY",
+   "start_locator": "docs/DR/DR1637.md:L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L02-COVER",
+   "document_witness_id": "DOC:DR1637-L02",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1637.md:L5558",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "batas segmen terlihat pada gambar PDF (artefak 08/09)",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_COVER_NOTE",
+   "start_locator": "docs/DR/DR1637.md:L5550",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L02-OPENING",
+   "document_witness_id": "DOC:DR1637-L02",
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "end_locator": "docs/DR/DR1637.md:L5573",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "batas segmen terlihat pada gambar PDF (artefak 08/09)",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "LETTER_OPENING",
+   "start_locator": "docs/DR/DR1637.md:L5566",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L03-DR1637-L6337-L6340",
+   "document_witness_id": "DOC:DR1637-L03",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1637.md:L6340",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1637.md:L6337",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:DR1637-L04-DR1637-L6708-L6710",
+   "document_witness_id": "DOC:DR1637-L04",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1637.md:L6710",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1637.md:L6708",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:DR1644-1645-L01-DR1644-1645-L2601-L2603",
+   "document_witness_id": "DOC:DR1644-1645-L01",
+   "documentary_voice": "VOC_REPORT_OF_LOCAL_LETTER",
+   "end_locator": "docs/DR/DR1644-1645.md:L2603",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1644-1645.md:L2601",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L11210-L11212",
+   "document_witness_id": "DOC:VOL-DR1631-1634",
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "end_locator": "docs/DR/DR1631-1634.md:L11212",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1631-1634.md:L11210",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L12810-L12812",
+   "document_witness_id": "DOC:VOL-DR1631-1634",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1631-1634.md:L12812",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1631-1634.md:L12810",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L4982-L4985",
+   "document_witness_id": "DOC:VOL-DR1631-1634",
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "end_locator": "docs/DR/DR1631-1634.md:L4985",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1631-1634.md:L4982",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1631-1634-DR1631-1634-L6330-L6333",
+   "document_witness_id": "DOC:VOL-DR1631-1634",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1631-1634.md:L6333",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1631-1634.md:L6330",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1637-DR1637-L4148-L4151",
+   "document_witness_id": "DOC:VOL-DR1637",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1637.md:L4151",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1637.md:L4148",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1637-DR1637-L6704-L6705",
+   "document_witness_id": "DOC:VOL-DR1637",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1637.md:L6705",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1637.md:L6704",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1643-1644-DR1643-1644-L2427-L2429",
+   "document_witness_id": "DOC:VOL-DR1643-1644",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1643-1644.md:L2429",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1643-1644.md:L2427",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1643-1644-DR1643-1644-L5645-L5645",
+   "document_witness_id": "DOC:VOL-DR1643-1644",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1643-1644.md:L5645",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1643-1644.md:L5645",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1644-1645-DR1644-1645-L2384-L2390",
+   "document_witness_id": "DOC:VOL-DR1644-1645",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1644-1645.md:L2390",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1644-1645.md:L2384",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "document_segment_id": "SEG:VOL-DR1644-1645-DR1644-1645-L2385-L2387",
+   "document_witness_id": "DOC:VOL-DR1644-1645",
+   "documentary_voice": "VOC_NARRATION",
+   "end_locator": "docs/DR/DR1644-1645.md:L2387",
+   "object_type": "DocumentSegment",
+   "provenance": {
+    "basis": "segmen minimal = jendela passage; batas dokumen belum ditetapkan",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "segment_type": "VOC_NARRATION_RESUMED",
+   "start_locator": "docs/DR/DR1644-1645.md:L2385",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  }
+ ],
+ "sender_assertions": [
+  {
+   "actor_mention_id": "AMENT:1644-L01-panglima-ticou",
+   "assertion_id": "SND:1644-L01-panglima-ticou",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1644-1645-L01",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1644-1645-L2601-L2603",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  },
+  {
+   "actor_mention_id": "AMENT:L01-panglima-speaker",
+   "assertion_id": "SND:L01-panglima",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1637-L01",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L2071-L2072",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-01",
+   "assertion_id": "SND:L02-01",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-02",
+   "assertion_id": "SND:L02-02",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-03",
+   "assertion_id": "SND:L02-03",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-04",
+   "assertion_id": "SND:L02-04",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-05",
+   "assertion_id": "SND:L02-05",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-06",
+   "assertion_id": "SND:L02-06",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-07",
+   "assertion_id": "SND:L02-07",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-08",
+   "assertion_id": "SND:L02-08",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-09",
+   "assertion_id": "SND:L02-09",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-10",
+   "assertion_id": "SND:L02-10",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-11",
+   "assertion_id": "SND:L02-11",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-12",
+   "assertion_id": "SND:L02-12",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-13",
+   "assertion_id": "SND:L02-13",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-14",
+   "assertion_id": "SND:L02-14",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-15",
+   "assertion_id": "SND:L02-15",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-16",
+   "assertion_id": "SND:L02-16",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-17",
+   "assertion_id": "SND:L02-17",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-18",
+   "assertion_id": "SND:L02-18",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L02-19",
+   "assertion_id": "SND:L02-19",
+   "collective_group_id_or_null": "CBODY:L02-grooten-priaman",
+   "document_witness_id": "DOC:DR1637-L02",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "verification_status": "IMAGE_VERIFIED"
+  },
+  {
+   "actor_mention_id": "AMENT:L03-sabandaer",
+   "assertion_id": "SND:L03-sabandaer",
+   "collective_group_id_or_null": null,
+   "document_witness_id": "DOC:DR1637-L03",
+   "literal_status": "LITERAL_IN_SOURCE",
+   "object_type": "SenderAssertion",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L6337-L6340",
+   "verification_status": "TEXT_LAYER_SUPPORTED"
+  }
+ ],
+ "source_witness_links": [
+  {
+   "basis": "DR1637 sebagian besar ada di DR1636.md (306/317 halaman); halaman cetak 41 identik pada gambar (DR1637.pdf 55 = DR1636.pdf 374)",
+   "document_witness_id": "DOC:DR1637-L01",
+   "independent_lineage_increment": 0,
+   "object_type": "SourceWitnessLink",
+   "predicate": "PARALLEL_WITNESS_OF",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "related_document_witness_id": "DOC:PAR-DR1636",
+   "source_witness_link_id": "SWL:DR1637-L01-par-DR1636"
+  },
+  {
+   "basis": "DR1637 sebagian besar ada di DR1636.md (Pass C: 306/317 halaman >=50%)",
+   "document_witness_id": "DOC:DR1637-L02",
+   "independent_lineage_increment": 0,
+   "object_type": "SourceWitnessLink",
+   "predicate": "PARALLEL_WITNESS_OF",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "related_document_witness_id": "DOC:PAR-DR1636",
+   "source_witness_link_id": "SWL:DR1637-L02-par-DR1636"
+  },
+  {
+   "basis": "DR1637 sebagian besar ada di DR1636.md (Pass C: 306/317 halaman >=50%)",
+   "document_witness_id": "DOC:DR1637-L03",
+   "independent_lineage_increment": 0,
+   "object_type": "SourceWitnessLink",
+   "predicate": "PARALLEL_WITNESS_OF",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "related_document_witness_id": "DOC:PAR-DR1636",
+   "source_witness_link_id": "SWL:DR1637-L03-par-DR1636"
+  },
+  {
+   "basis": "DR1637 sebagian besar ada di DR1636.md (Pass C: 306/317 halaman >=50%)",
+   "document_witness_id": "DOC:DR1637-L04",
+   "independent_lineage_increment": 0,
+   "object_type": "SourceWitnessLink",
+   "predicate": "PARALLEL_WITNESS_OF",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "related_document_witness_id": "DOC:PAR-DR1636",
+   "source_witness_link_id": "SWL:DR1637-L04-par-DR1636"
+  },
+  {
+   "basis": "±94% halaman DR1643-1644 ada di DR1641-1642.md; contoh: event baris 12 ada di DR1643-1644 L2427 dan DR1641-1642 L19084",
+   "document_witness_id": "DOC:VOL-DR1643-1644",
+   "independent_lineage_increment": 0,
+   "object_type": "SourceWitnessLink",
+   "predicate": "PARALLEL_WITNESS_OF",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "related_document_witness_id": "DOC:PAR-DR1641-1642",
+   "source_witness_link_id": "SWL:VOL-DR1643-1644-par-DR1641-1642"
+  }
+ ],
+ "title_lexemes": [
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "gouserawa"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-gouserawa"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "hockum"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-hockum"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "iman"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-iman"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "leeled"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-leeled"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "maradin"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-maradin"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "nagoda"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-nagoda"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "oorcon"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-oorcon"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "pougula"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-pougula"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "pougulo"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-pougulo"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "radia"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-radia"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "serijammer"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-serijammer"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam daftar pengirim; bentuk sumber saja",
+   "source_forms": [
+    "sirij radia"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:L02-sirij-radia"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "bentuk sumber; makna (syahbandar/pelabuhan) tidak diasumsikan",
+   "source_forms": [
+    "bander"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:bander"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "eksonim Belanda; bukan person",
+   "source_forms": [
+    "coninck",
+    "Coninck",
+    "Conninck",
+    "conincx"
+   ],
+   "title_layer": "L1",
+   "title_lexeme_id": "TLEX:coninck"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "eksonim Belanda",
+   "source_forms": [
+    "coningin"
+   ],
+   "title_layer": "L1",
+   "title_lexeme_id": "TLEX:coningin"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal",
+   "source_forms": [
+    "orangkaij",
+    "orancaij"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:orangkaij"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal dalam transkripsi Belanda; bukan person",
+   "source_forms": [
+    "panglima",
+    "Panglima"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:panglima"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gloss Belanda untuk jabatan Aceh",
+   "source_forms": [
+    "rijcxraet"
+   ],
+   "title_layer": "L1",
+   "title_lexeme_id": "TLEX:rijcxraet"
+  },
+  {
+   "object_type": "TitleLexeme",
+   "official_local_title_status": "NOT_ASSUMED",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "semantic_status": "gelar lokal; \"sabander alhier\" di Batavia adalah jabatan VOC",
+   "source_forms": [
+    "sabandaer",
+    "sabander"
+   ],
+   "title_layer": "L2",
+   "title_lexeme_id": "TLEX:sabandaer"
+  }
+ ],
+ "title_occurrences": [
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L01-panglima-ick",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "CLAIMED_BY_SPEAKER",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L2081-L2084",
+   "title_lexeme_id": "TLEX:panglima",
+   "title_occurrence_id": "TOCC:CRC-005",
+   "translation_mediation": "translaet oleh juru tulis VOC"
+  },
+  {
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "holder_mention_id_or_null": "AMENT:1631-L01-orangkaij",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "AMBIGUOUS",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1631-1634-L7368-L7369",
+   "title_lexeme_id": "TLEX:coninck",
+   "title_occurrence_id": "TOCC:CRC-016",
+   "translation_mediation": "ringkasan koopman VOC"
+  },
+  {
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "holder_mention_id_or_null": "AMENT:1631-V-coninck-ticouw",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "REPORTED_BY_OTHER",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1631-1634-L11210-L11212",
+   "title_lexeme_id": "TLEX:coninck",
+   "title_occurrence_id": "TOCC:CRC-018",
+   "translation_mediation": "laporan VOC"
+  },
+  {
+   "documentary_voice": "VOC_INTERNAL_LETTER_SUMMARY",
+   "holder_mention_id_or_null": "AMENT:1631-V-conninck-indrapure",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "REPORTED_BY_OTHER",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1631-1634-L4982-L4985",
+   "title_lexeme_id": "TLEX:coninck",
+   "title_occurrence_id": "TOCC:CRC-020",
+   "translation_mediation": "laporan VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-01",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-serijammer",
+   "title_occurrence_id": "TOCC:L02-01",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-02",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-hockum",
+   "title_occurrence_id": "TOCC:L02-02",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-03",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-maradin",
+   "title_occurrence_id": "TOCC:L02-03",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-04",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-radia",
+   "title_occurrence_id": "TOCC:L02-04",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-05",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-sirij-radia",
+   "title_occurrence_id": "TOCC:L02-05",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-06",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-radia",
+   "title_occurrence_id": "TOCC:L02-06",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-07",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-leeled",
+   "title_occurrence_id": "TOCC:L02-07",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-08",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-maradin",
+   "title_occurrence_id": "TOCC:L02-08",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-09",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-maradin",
+   "title_occurrence_id": "TOCC:L02-09",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-10",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-gouserawa",
+   "title_occurrence_id": "TOCC:L02-10",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-11",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-gouserawa",
+   "title_occurrence_id": "TOCC:L02-11",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-12",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-nagoda",
+   "title_occurrence_id": "TOCC:L02-12",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-14",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-iman",
+   "title_occurrence_id": "TOCC:L02-14",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-15",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-iman",
+   "title_occurrence_id": "TOCC:L02-15",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-16",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-pougulo",
+   "title_occurrence_id": "TOCC:L02-16",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-17",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-pougulo",
+   "title_occurrence_id": "TOCC:L02-17",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-18",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-oorcon",
+   "title_occurrence_id": "TOCC:L02-18",
+   "translation_mediation": "daftar dalam translaet VOC"
+  },
+  {
+   "documentary_voice": "LOCAL_VOICE_VIA_DUTCH_TRANSLATION",
+   "holder_mention_id_or_null": "AMENT:L02-19",
+   "object_type": "TitleOccurrence",
+   "occurrence_status": "OCCURRENCE_ONLY",
+   "provenance": {
+    "basis": "Pass C kandidat/V4/matriks gambar Pass D",
+    "created_by_pass": "REVIEW_DC_C1_C9_1637_IMAGE_MATRIX_AND_EVIDENCE_LAYER_SCHEMA_PASS"
+   },
+   "source_passage_id": "PASS:DR1637-L5566-L5573",
+   "title_lexeme_id": "TLEX:L02-pougula",
+   "title_occurrence_id": "TOCC:L02-19",
+   "translation_mediation": "daftar dalam translaet VOC"
+  }
+ ]
+}
