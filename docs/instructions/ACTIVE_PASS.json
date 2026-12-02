@@ -1,0 +1,33 @@
+{
+  "pass_id": "RELEASE_STABILIZATION_DATA_MAPPING_AND_COMMIT_SERIES_PASS",
+  "instruction_file": "docs/instructions/PASS_F_RELEASE_STABILIZATION_DATA_MAPPING_AND_COMMIT_SERIES.md",
+  "sha256": "13c9db61d45ce29733899b6caf021f78fd124c084edd9ea292ae8331b033c8ae",
+  "version": "1.0",
+  "baseline": {
+    "graph_nodes": 70,
+    "graph_edges": 101,
+    "timeline_rows": 198,
+    "reviewed_relations": 0,
+    "letter_register_v4_rows": 160
+  },
+  "allowed_actions": [
+    "inventory_worktree",
+    "reconcile_research_data",
+    "apply_three_metadata_corrections_to_tracked_source_if_safe",
+    "run_tests",
+    "create_local_atomic_commits"
+  ],
+  "prohibited_actions": [
+    "graphify_update",
+    "identity_merge",
+    "place_merge",
+    "event_insertion",
+    "evk2",
+    "reseed",
+    "redis_clear",
+    "push",
+    "merge",
+    "deploy",
+    "publish"
+  ]
+}
