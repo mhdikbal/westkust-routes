@@ -122,7 +122,7 @@ def build_view(decisions_csv=None):
     glosses = _load("researcher_glosses.json")["glosses"]
     for n in nodes:
         for g in glosses:
-            if n["kind"] == "ACTOR" and g["applies_to_label_contains"] in n["label"] and (not g.get("applies_to_label_prefixes") or n["label"].startswith(tuple(g["applies_to_label_prefixes"]))):
+            if n["kind"] == g.get("applies_to_kind", "ACTOR") and g["applies_to_label_contains"] in n["label"] and (not g.get("applies_to_label_prefixes") or n["label"].startswith(tuple(g["applies_to_label_prefixes"]))):
                 n["researcher_gloss"] = dict(gloss=g["gloss"], source_forms=g["source_forms"], researcher_stated_variants=g["researcher_stated_variants"],
                                              authority=g["authority"], effect=g["effect"], identity_confirmed=g["identity_confirmed"], gloss_kind=g.get("gloss_kind"))
 

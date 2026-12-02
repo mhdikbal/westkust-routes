@@ -114,7 +114,25 @@ class ViewContract(unittest.TestCase):
         self.assertIn("Songy Pangouwers", g["ACT-CAND-000039"]["label"])
         self.assertIn("Maharadja Leyla", g["ACT-CAND-000056"]["label"])
         self.assertEqual(sorted(k for k, n in g.items() if "researcher_gloss" in n),
-                         sorted(["ACT-CAND-000039", "ACT-CAND-000049", "ACT-CAND-000056", "ACT-CAND-000014", "ACT-CAND-000030", "ACT-CAND-000046", "ACT-CAND-000047", "ACT-CAND-000054"]))
+                         sorted(["ACT-CAND-000039", "ACT-CAND-000049", "ACT-CAND-000056", "ACT-CAND-000014", "ACT-CAND-000030", "ACT-CAND-000046", "ACT-CAND-000047", "ACT-CAND-000054",
+                                  "ACT-CAND-000017", "ACT-CAND-000032", "TOPONYM:TP-X00A67C86BF43DE"]))
+
+    def test_researcher_hypothesis_glosses_magsorssa_and_cottatenga(self):
+        g = {n["key"]: n for n in self.v["layer_b_nodes"]}
+        for k in ("ACT-CAND-000017", "ACT-CAND-000032"):
+            x = g[k]["researcher_gloss"]
+            self.assertEqual(x["gloss_kind"], "NAME_FORM_HYPOTHESIS")
+            self.assertIn("Mansur Syah", x["gloss"])
+            self.assertIn("hipotesis", x["gloss"].lower())
+            self.assertFalse(x["identity_confirmed"])
+            self.assertNotEqual(g[k]["identity_status"], "CONFIRMED_IDENTITY")
+            self.assertIn("Magsorssa", g[k]["label"])
+        # dua kandidat bernama sama tetap terpisah (PP-000071 UNSUPPORTED = soal identitas)
+        self.assertIn("ACT-CAND-000017", g); self.assertIn("ACT-CAND-000032", g)
+        c = g["TOPONYM:TP-X00A67C86BF43DE"]["researcher_gloss"]
+        self.assertEqual(c["gloss_kind"], "PLACE_IDENTIFICATION")
+        self.assertIn("Koto Tangah", c["gloss"])
+        self.assertEqual(g["TOPONYM:TP-X00A67C86BF43DE"]["label"], "Cottatenga")  # ejaan sumber tetap
 
     def test_title_line_and_office_glosses(self):
         g = {n["key"]: n for n in self.v["layer_b_nodes"]}
