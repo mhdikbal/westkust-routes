@@ -1,0 +1,204 @@
+{
+  "schema": "title_lines/1",
+  "note": "Garis gelar, bukan orang. Gelar pusako diwariskan; pemegang ke berapa tidak diketahui. Kemunculan berjarak puluhan tahun tidak menyiratkan satu orang. Pernyataan alias menautkan satu pemegang pada satu waktu ke gelar, bukan seluruh garis ke satu orang.",
+  "source": "docs/DR korpus Daghregister (tabel pelacakan outputs/poety-radja-carbou-tracing-v1)",
+  "title_lines": [
+    {
+      "title_line_id": "TITLE:POETY",
+      "label": "Poety",
+      "kind": "TITLE_LINE",
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "member_candidates": [
+        "ACT-CAND-000014",
+        "ACT-CAND-000030",
+        "ACT-CAND-000046"
+      ],
+      "excluded_homonym": "Assenina Poety (pedagang Moor/Kedah, bukan Pantai Barat)",
+      "location_status": "OPEN_TRACING",
+      "attestation_count": 63,
+      "first_year": 1663,
+      "last_year": 1681,
+      "volumes": {
+        "DR1663": 3,
+        "DR1666-1667": 3,
+        "DR1668-1669": 3,
+        "DR1670-1671": 8,
+        "DR1672": 2,
+        "DR1673": 8,
+        "DR1675": 1,
+        "DR1676": 2,
+        "DR1677": 3,
+        "DR1678": 4,
+        "DR1679": 1,
+        "DR1680": 20,
+        "DR1681": 5
+      },
+      "accompanying_titles": {
+        "(tanpa)": 21,
+        "gouverneur": 17,
+        "radja": 12,
+        "nachoda": 8,
+        "nagoda": 2,
+        "orangcaya": 2,
+        "raedja": 1
+      },
+      "places_within_400_chars": {
+        "Cottatenga (Kota Tengah, Padang)": 30,
+        "Padang": 29,
+        "Sillida/Salido": 18,
+        "Pariaman": 11,
+        "Bayang": 6,
+        "Indrapura": 6,
+        "Atjeh": 2,
+        "Painan/Pienen": 2,
+        "Tico": 1
+      },
+      "source_forms": [
+        "Poeti",
+        "Poety"
+      ],
+      "roles_by_period": [
+        {
+          "period": "1663",
+          "role": "Radja Poety",
+          "place": "Bayang",
+          "note": "satu dari 5 tuan Bayang, kuasa Dato Pekepia (DR1663)"
+        },
+        {
+          "period": "1666-1669",
+          "role": "Nachoda Poeti",
+          "place": "Cottatenga",
+          "note": "penerima kuasa 7 raetsheeren (DR1666-1667, DR1668-1669)"
+        },
+        {
+          "period": "1670-1671",
+          "role": "orangcaya gouverneur Poety",
+          "place": "Sillida-Padang",
+          "note": "bersama Siry Narra (Sillida) dan Panglima Radja (Padang) (DR1670-1671)"
+        },
+        {
+          "period": "1673",
+          "role": "Radja Poety, Konincq van Indrapoera",
+          "place": "Indrapura",
+          "note": "saudara dan pengganti Radja Besaer (DR1673)"
+        },
+        {
+          "period": "1672-1681",
+          "role": "gouverneur Poety",
+          "place": "Cottatenga/Padang",
+          "note": "DR1672-DR1681"
+        }
+      ],
+      "succession_hints": [
+        {
+          "volume": "DR1673",
+          "statement": "Radja Besaer meninggal; saudaranya Radja Poety menggantikan sebagai Konincq van Indrapoera",
+          "kind": "SUCCESSION_WITHIN_KIN"
+        }
+      ],
+      "alias_statements": []
+    },
+    {
+      "title_line_id": "TITLE:RADJA_CARBOU",
+      "label": "Radja Carbou",
+      "kind": "TITLE_LINE",
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "member_candidates": [
+        "ACT-CAND-000047",
+        "ACT-CAND-000056"
+      ],
+      "location_status": "OPEN_TRACING",
+      "attestation_count": 21,
+      "first_year": 1660,
+      "last_year": 1681,
+      "volumes": {
+        "DR166": 2,
+        "DR1663": 9,
+        "DR1666-1667": 5,
+        "DR1668-1669": 2,
+        "DR1681": 3
+      },
+      "accompanying_titles": {
+        "(tanpa)": 21
+      },
+      "places_within_400_chars": {
+        "Painan/Pienen": 13,
+        "Sillida/Salido": 7,
+        "Cottatenga (Kota Tengah, Padang)": 5,
+        "Bayang": 5,
+        "Indrapura": 4,
+        "Pariaman": 3,
+        "Padang": 3,
+        "Atjeh": 2,
+        "Tico": 2,
+        "Tarusan": 1
+      },
+      "source_forms": [
+        "Radja Carbao",
+        "Radja Carbauw",
+        "Radja Carbo",
+        "Radja Carbou",
+        "Raedja Carbau"
+      ],
+      "exonym_origin": {
+        "volume": "DR166",
+        "statement": "de Hollanders [hebben] hem de naem gegeven van Radja Carbou ofte Koning van de buffels",
+        "layer": "L1_VOC_EXONYM",
+        "note": "nama pemberian Belanda; padanan gelar lokal belum diketahui"
+      },
+      "roles_by_period": [
+        {
+          "period": "1636-1645",
+          "role": "pemegang gelar mengirim dua putra ke GG Van Diemen",
+          "place": "Painan/Pienen",
+          "note": "DR166"
+        },
+        {
+          "period": "1663",
+          "role": "Sultan Samporna alias Radja Carbou",
+          "place": "Sillida",
+          "note": "DR1663; Radja Panjang disebut putra Radja Carbao"
+        },
+        {
+          "period": "1666-1669",
+          "role": "Radja Carbou in Peynang/Pienen",
+          "place": "Painan",
+          "note": "DR1666-1667, DR1668-1669"
+        },
+        {
+          "period": "1681",
+          "role": "Sultan Sampurna alias Radja Carbauw, ponglou/raadsheer Sillida",
+          "place": "Painan/Sillida",
+          "note": "akta penyerahan tanah Pynang 7 Feb dan 10 Mar 1681 (DR1681)"
+        }
+      ],
+      "succession_hints": [
+        {
+          "volume": "DR166/DR1663",
+          "statement": "Radja Panjang disebut putra (sulung) Radja Carbou/Carbao: sedikitnya dua generasi",
+          "kind": "PARENT_CHILD"
+        }
+      ],
+      "alias_statements": [
+        {
+          "volume": "DR1663",
+          "year": 1663,
+          "holder_form": "Sultan Samporna",
+          "quote": "Sultan Samporna, alias Radja Carbou, beyde in Sillida woonachtig",
+          "scope": "HOLDER_AT_TIME",
+          "links_candidate": "ACT-CAND-000047"
+        },
+        {
+          "volume": "DR1681",
+          "year": 1681,
+          "holder_form": "Sulthan Sampourna",
+          "quote": "Sulthan Sampourna alias Radja Carbauw, vryheer en wettigh erfbesitter ... ponglou off raadsheer tot Sillida",
+          "scope": "HOLDER_AT_TIME",
+          "links_candidate": "ACT-CAND-000047"
+        }
+      ]
+    }
+  ]
+}

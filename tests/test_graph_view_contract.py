@@ -128,6 +128,37 @@ class ViewContract(unittest.TestCase):
         self.assertIn("Poety", g["ACT-CAND-000030"]["label"])
         self.assertIn("Radja Carbou", g["ACT-CAND-000047"]["label"])
 
+    def test_title_lines_are_not_persons(self):
+        tl = {x["title_line_id"]: x for x in self.v["title_lines"]}
+        self.assertEqual(sorted(tl), ["TITLE:POETY", "TITLE:RADJA_CARBOU"])
+        for x in tl.values():
+            self.assertEqual(x["kind"], "TITLE_LINE")
+            self.assertEqual(x["holder_model"], "UNKNOWN_SUCCESSIVE_HOLDERS")
+            self.assertFalse(x["individual_identity_claimed"])
+            self.assertIn("bukan orang", self.v["title_lines_note"].lower())
+            for cid in x["member_candidates"]:
+                self.assertIn(cid, self.nodes)
+                self.assertEqual(self.nodes[cid]["title_line_id"], x["title_line_id"])
+                self.assertNotEqual(self.nodes[cid]["identity_status"], "CONFIRMED_IDENTITY")
+        self.assertEqual((tl["TITLE:POETY"]["attestation_count"], tl["TITLE:RADJA_CARBOU"]["attestation_count"]), (63, 21))
+        self.assertEqual(tl["TITLE:POETY"]["member_candidates"], ["ACT-CAND-000014", "ACT-CAND-000030", "ACT-CAND-000046"])
+        self.assertIn("Assenina Poety", tl["TITLE:POETY"]["excluded_homonym"])
+        self.assertEqual(tl["TITLE:POETY"]["location_status"], "OPEN_TRACING")
+
+    def test_alias_links_one_holder_at_a_time_not_whole_line(self):
+        c = next(x for x in self.v["title_lines"] if x["title_line_id"] == "TITLE:RADJA_CARBOU")
+        self.assertEqual({a["year"] for a in c["alias_statements"]}, {1663, 1681})
+        for a in c["alias_statements"]:
+            self.assertEqual(a["scope"], "HOLDER_AT_TIME")
+            self.assertIn("alias", a["quote"])
+        self.assertEqual(c["exonym_origin"]["layer"], "L1_VOC_EXONYM")
+        self.assertIn("buffels", c["exonym_origin"]["statement"])
+        self.assertGreaterEqual(len(c["succession_hints"]), 1)
+        poety = next(x for x in self.v["title_lines"] if x["title_line_id"] == "TITLE:POETY")
+        self.assertEqual(poety["succession_hints"][0]["kind"], "SUCCESSION_WITHIN_KIN")
+        self.assertEqual(len(self.v["candidate_inventory"]), 60)
+        self.assertFalse([n for n in self.v["layer_b_nodes"] if n["key"].startswith("TITLE:")])
+
     def test_deterministic_and_inputs_untouched(self):
         import hashlib
         h = hashlib.sha256((ROOT / "data/research/graph/person_place_graph_source.json").read_bytes()).hexdigest()

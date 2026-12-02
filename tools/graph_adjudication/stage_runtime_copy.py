@@ -147,6 +147,12 @@ patch("P8-node-detail", """      detailSection('Hubungan kandidat', rows ?""",
         (n.split_decision ? '<p><strong>Pemisahan:</strong> diterima peneliti, belum diterapkan ke struktur graf.</p>' : '') +
         (n.same_person_candidate_of ? '<p><strong>Kandidat orang yang sama dengan:</strong> ' + esc(n.same_person_candidate_of) + ' (tautan; simpul belum digabung).</p>' : '') +
         (n.researcher_decision.basis ? '<p class="detail-meta">' + esc(n.researcher_decision.basis) + '</p>' : '') + '<p class="detail-meta">Identitas tetap kandidat; keputusan ini bukan konfirmasi identitas.</p>') : '') +
+      (n.title_line_summary ? detailSection('Garis gelar: ' + esc(n.title_line_summary.label), '<p><strong>Bukan satu orang.</strong> ' + n.title_line_summary.attestation_count + ' kemunculan, ' + n.title_line_summary.first_year + '–' + n.title_line_summary.last_year + '; pemegang berurutan tidak diketahui.</p>' +
+        (n.title_line_summary.exonym_origin ? '<p><strong>Asal nama (' + esc(n.title_line_summary.exonym_origin.volume) + '):</strong> ' + esc(n.title_line_summary.exonym_origin.statement) + ' — nama pemberian Belanda.</p>' : '') +
+        '<ul>' + n.title_line_summary.roles_by_period.map(function (r) { return '<li><strong>' + esc(r.period) + '</strong> ' + esc(r.role) + ' · ' + esc(r.place) + ' <span class="detail-meta">(' + esc(r.note) + ')</span></li>'; }).join('') + '</ul>' +
+        (n.title_line_summary.alias_statements.length ? '<p><strong>Pernyataan alias (satu pemegang pada satu waktu):</strong></p><ul>' + n.title_line_summary.alias_statements.map(function (a) { return '<li>' + esc(String(a.year)) + ' · ' + esc(a.volume) + ': “' + esc(a.quote) + '”</li>'; }).join('') + '</ul>' : '') +
+        (n.title_line_summary.succession_hints.length ? '<p><strong>Petunjuk suksesi:</strong> ' + n.title_line_summary.succession_hints.map(function (h) { return esc(h.statement); }).join('; ') + '</p>' : '') +
+        '<p class="detail-meta">Posisi (Salido atau wilayah lain): ' + esc(n.title_line_summary.location_status) + ' — pelacakan masih terbuka.</p>') : '') +
       detailSection('Hubungan kandidat', rows ?""")
 JS.write_text(txt, encoding="utf-8")
 # data + cache-busting

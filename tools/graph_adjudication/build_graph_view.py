@@ -126,6 +126,15 @@ def build_view(decisions_csv=None):
                 n["researcher_gloss"] = dict(gloss=g["gloss"], source_forms=g["source_forms"], researcher_stated_variants=g["researcher_stated_variants"],
                                              authority=g["authority"], effect=g["effect"], identity_confirmed=g["identity_confirmed"], gloss_kind=g.get("gloss_kind"))
 
+    tl = _load("title_lines.json")
+    member_of = {cid: t for t in tl["title_lines"] for cid in t["member_candidates"]}
+    for n in nodes:
+        if n["key"] in member_of:
+            t = member_of[n["key"]]
+            n["title_line_id"] = t["title_line_id"]
+            n["title_line_summary"] = {k: t[k] for k in ("label", "attestation_count", "first_year", "last_year", "roles_by_period", "alias_statements", "succession_hints", "location_status") if k in t}
+            if "exonym_origin" in t:
+                n["title_line_summary"]["exonym_origin"] = t["exonym_origin"]
     for n in nodes:
         r = decisions.get(n["key"])
         if r:
@@ -203,7 +212,7 @@ def build_view(decisions_csv=None):
     out = dict(proj)
     out.update(layer_b_nodes=nodes, layer_b_edges=edges, definitions=defs, audit_edges=audit, audit_nodes=audit_nodes, rejected_audit=[dict(r) for r in rejected], candidate_inventory=inv, layers=layers,
                default_layer="CONFIRMED_AND_REVIEWED", empty_state_message=EMPTY_MESSAGE, candidate_warning=CANDIDATE_WARNING, max_unfocused_visible_edges=MAX_UNFOCUSED,
-               researcher_decisions_applied=len(decisions), researcher_decisions_ignored=ignored, identity_styles=ID_STYLE, relation_styles=REL_STYLE,
+               title_lines=tl["title_lines"], title_lines_note=tl["note"], researcher_decisions_applied=len(decisions), researcher_decisions_ignored=ignored, identity_styles=ID_STYLE, relation_styles=REL_STYLE,
                adjudication_notice=("Status identitas dan relasi dipisah. Semua keputusan peneliti masih kosong; usulan model tidak berstatus disahkan." if not decisions else
                                     f"Status identitas dan relasi dipisah. {len(decisions)} keputusan peneliti pada identitas/pemisahan diterapkan; identitas tetap kandidat sampai peneliti mengonfirmasinya, dan usulan model tidak berstatus disahkan."))
     out["status_labels_id"] = dict(labels, CANONICAL_PLACE="Tempat kanonik (terdaftar)")
