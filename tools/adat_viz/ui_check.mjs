@@ -86,6 +86,26 @@ if (webgl) {
   ok('V-24 tombol panah mengganti tahun', /tahun=/.test(page.url()));
   await page.screenshot({ path: SHOTS + '/adat_nav.png' });
 }
+
+// lapisan atestasi nama (roster 1628-1681)
+await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(400);
+ok('V-25 statistik memuat 720 atestasi nama', /720 atestasi nama/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
+for (const [q, rx, id] of [['Tanckas', /DR1647-1648/, 'V-26 Raja Tancas (radja Tanckas) ditemukan, bukti DR1647-1648'], ['Ahhmad', /DR1679/, 'V-27 Sulthan Ahhmadschaah ditemukan, bukti DR1679'], ['Siry Nar', /Sill|Selid|Salid/i, 'V-28 Siry Nara ditemukan dengan tempat Sillida/Salida']]) {
+  await page.locator('#search').fill(q); await page.waitForTimeout(150);
+  const n = await page.locator('#search-results li[data-id]').count();
+  await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+  const t = await page.locator('#panel-body').innerText();
+  ok(id, n > 0 && rx.test(t) && /Atestasi nama|pemegang/i.test(t), `hasil=${n} | ` + t.slice(0, 100).replace(/\n+/g, ' | '));
+}
+await page.locator('#year').fill('1663'); await page.locator('#year').dispatchEvent('input'); await page.locator('#btn-yearlist').click(); await page.waitForTimeout(200);
+const yl = await page.locator('#panel-body').innerText();
+ok('V-29 daftar tahun 1663 menampilkan nama per kelompok', /Tahun 1663/.test(yl) && /atestasi nama/.test(yl) && /Padang, Priaman, Tiku, Barus/.test(yl), yl.slice(0, 120).replace(/\n+/g, ' | '));
+if (webgl) {
+  await page.locator('.filters summary').click(); await page.locator('[data-layer="ATTEST"]').uncheck(); await page.waitForTimeout(150);
+  ok('V-30 penyaring atestasi menyembunyikan lapisan', await page.evaluate(() => !window.adatViz.state.layers.has('ATTEST')));
+  await page.locator('[data-layer="ATTEST"]').check();
+  await page.screenshot({ path: SHOTS + '/adat_atestasi.png' });
+}
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit

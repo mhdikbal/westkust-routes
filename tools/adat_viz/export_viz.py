@@ -22,8 +22,10 @@ from adat_tree import schema as S  # noqa: E402
 
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
+ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
-YEAR_MIN, YEAR_MAX = 1655, 1720
+YEAR_MIN, YEAR_MAX = 1625, 1720
+Z_ATTEST = 3.0
 Z_LOCAL, Z_EXONYM = 0.0, -8.0
 COL_GAP, GROUP_GAP = 4.0, 6.0
 NOTICE = ("Pohon adat kandidat dari sumber VOC. Garis gelar bukan orang; pemegang adalah atestasi pada satu waktu. "
@@ -36,6 +38,14 @@ GROUPS = [
     ("INDRAPURA", "Indrapura", ["TITLE:RADJA_MALAFARCHA", "TITLE:RADJA_MANSOR_CHIA", "TITLE:RADJA_BESAER",
                                  "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA"]),
     ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU"]),
+    ("PADANG_UTARA", "Padang, Priaman, Tiku, Barus", []),
+    ("PESISIR_LAIN", "Pesisir lain / tempat tak tentu", []),
+]
+# Pemetaan tempat atestasi roster ke kelompok tata letak (pola ejaan sumber; urutan penting).
+PLACE_GROUPS = [
+    ("INDRAPURA", r"indra|indera|majut|menjut|manjut|batan?g?\s*-?capas|bantaen|ajer\s*hadj|ayer\s*haji"),
+    ("PAINAN", r"pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|sill?ida|selida|salida|bunga|bong[ae]|banda|songy|sungai\s*pagu|pagou|ba[yj]ang|tarus|troes|trous|chinco|sinco"),
+    ("PADANG_UTARA", r"padang|cott?a\s*-?t[ae]ng|cotat|koto|pauw|pauh|pr[iy]?aman|pariaman|ti[ck]+o|tiku|ticou|calip|galiff|pasaman|baros|barus|sinckel|singkel|bangis"),
 ]
 
 
@@ -169,14 +179,37 @@ def build(seed_path=SEED):
         for i in c["links"]:
             by_id.setdefault(i, []).append(c["claim_id"])
     secondary = {"sources": claims["sources"], "claims": claims["claims"], "by_id": {k: sorted(v) for k, v in sorted(by_id.items())}}
+    attestations = []
+    if ROSTER.exists():
+        import csv
+        with open(ROSTER, newline="", encoding="utf-8") as fh:
+            rows = [r for r in csv.DictReader(fh) if r["region"] in ("WESTCOAST", "INLAND")]
+        gx = {g["id"]: g for g in groups}
+        slot = {}
+        for r in rows:
+            if r["region"] == "INLAND":
+                gid = "MINANGKABAU"
+            else:
+                place = (r["polity_or_place"] + " " + r["actor_form_source"]).lower()
+                gid = next((g for g, pat in PLACE_GROUPS if re.search(pat, place)), "PESISIR_LAIN")
+            year = int(r["year"]); k = slot.get((gid, year), 0); slot[(gid, year)] = k + 1
+            g = gx[gid]
+            attestations.append({
+                "id": r["roster_id"], "year": year, "y": year - YEAR_MIN, "group": gid,
+                "x": round(g["x_start"] + (k % 6) * 0.9, 3), "z": round(Z_ATTEST + (k // 6) * 0.8, 3),
+                "place": r["polity_or_place"], "region": r["region"], "actor": r["actor_form_source"], "title": r["title_form_source"],
+                "layer": r["layer"], "role": r["role"], "voice": r["voice"], "relation_phrase": r["relation_phrase"],
+                "quote": r["quote"], "notes": r["notes"][:300],
+                "locator": {"corpus": "DR", "volume": r["volume"], "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}})
     years = [p for h in holders for p in h["period"]]
     return {
         "schema": "adat_viz/1",
         "generated_from": {"seed": str(SEED.relative_to(ROOT)), "seed_sha256": hashlib.sha256(raw).hexdigest()},
         "notice": NOTICE,
         "years": {"min": YEAR_MIN, "max": YEAR_MAX, "attested_min": min(years), "attested_max": max(years)},
-        "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM},
+        "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM, "z_attest": Z_ATTEST},
         "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
+        "attestations": attestations,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

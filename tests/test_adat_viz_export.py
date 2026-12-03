@@ -91,8 +91,27 @@ class VizExport(unittest.TestCase):
         self.assertIn("Ahmad Syah", g["gloss"])
         self.assertEqual(g["status"], "HYPOTHESIS_RESEARCHER")
 
+    def test_roster_attestation_layer(self):
+        import csv
+        rows = list(csv.DictReader(open(ROOT / "data/research/adat_tree/roster_attestations.csv", encoding="utf-8")))
+        keep = [r for r in rows if r["region"] in ("WESTCOAST", "INLAND")]
+        at = self.v["attestations"]
+        self.assertEqual(len(at), len(keep))
+        groups = {g["id"] for g in self.v["groups"]}
+        for a in at:
+            self.assertIn(a["group"], groups, a["id"])
+            self.assertTrue(a["quote"] and a["locator"]["volume"] and a["locator"]["line_start"])
+            self.assertEqual(a["y"], a["year"] - self.v["years"]["min"])
+            self.assertGreater(a["z"], self.v["layout"]["z_local"])  # bidang atestasi di depan gelar lokal
+        names = " ".join(a["actor"] + " " + a["quote"] for a in at)
+        for pat in ("Tanckas", "Ahhmadschaah"):
+            self.assertIn(pat, names)
+        self.assertLessEqual(self.v["years"]["min"], min(a["year"] for a in at))
+        pos = [(a["x"], a["y"], a["z"]) for a in at]
+        self.assertEqual(len(pos), len(set(pos)))
+
     def test_size_budget(self):
-        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 300_000)
+        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 1_500_000)
 
 
 if __name__ == "__main__":

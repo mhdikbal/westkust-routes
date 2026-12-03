@@ -15,15 +15,16 @@ const KIND_LABEL = { TITLED_AT_TIME: 'pemegang gelar pada satu waktu', NAMED_UNB
 const EDGE_LABEL = { KIN: 'Sisi kerabat', ALIAS: 'Alias (satu pemegang pada satu waktu)', CANDIDATE_SAME_HOLDER: 'Mungkin pemegang yang sama (kandidat)', EXONYM_OF: 'Eksonim dari', EXONYM_CANDIDATE: 'Kandidat padanan eksonim' };
 const REL2P = { SEJALAN: 'sejalan dengan sumber primer', MEMPERLUAS: 'memperluas sumber primer', BERBEDA: 'berbeda dari sumber primer', KONTEKS: 'konteks' };
 
-const state = { data: null, year: null, focus: null, view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM']),
+const state = { data: null, year: null, focus: null, view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
-const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane;
+const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = [];
 const pickables = [];
 
 const locText = (l) => l ? `${l.corpus || ''} ${l.volume}${l.letter_id ? ' · ' + l.letter_id : ''} · baris ${l.line_start}${l.line_end && l.line_end !== l.line_start ? '–' + l.line_end : ''}` : '';
 const periodText = (p) => (p[0] === p[1] ? `${p[0]}` : `${p[0]}–${p[1]}`);
-const nameOf = (id) => { const d = state.data; return (d.hById.get(id) || d.tById.get(id) || d.pById.get(id) || {}).label || (d.pById.get(id) || {}).source_form || id; };
+const nameOf = (id) => { const d = state.data; return (d.hById.get(id) || d.tById.get(id) || d.pById.get(id) || {}).label || (d.pById.get(id) || {}).source_form || d.aById?.get(id)?.actor || id; };
+const LAYER_LABEL = { L1_VOC_TERM: 'istilah VOC (L1)', LOCAL_FORMULA: 'rumus lokal', UNCLEAR: 'tidak jelas' };
 
 async function main() {
   const data = await (await fetch('data/viz_data.json')).json();
@@ -32,14 +33,16 @@ async function main() {
   data.tById = new Map(data.title_lines.map((t) => [t.id, t]));
   data.pById = new Map((data.place_notes || []).map((p) => [p.id, p]));
   data.cById = new Map((data.secondary?.claims || []).map((c) => [c.claim_id, c]));
+  data.attestations = data.attestations || []; data.aById = new Map(data.attestations.map((a) => [a.id, a]));
+  const ay = data.attestations.map((a) => a.year); data.span = { min: Math.min(data.years.attested_min, ...ay), max: Math.max(data.years.attested_max, ...ay) };
   const kin = data.edges.filter((e) => e.type === 'KIN').length;
-  $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.secondary?.claims?.length || 0} klaim sekunder · atestasi ${data.years.attested_min}–${data.years.attested_max}`;
+  $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.attestations.length} atestasi nama · ${data.secondary?.claims?.length || 0} klaim sekunder · ${data.span.min}–${data.span.max}`;
   const yr = $('year'); yr.min = data.years.min; yr.max = data.years.max;
   const params = new URLSearchParams(location.search);
   state.webgl = hasWebGL();
   if (state.webgl) buildScene(); else { setView('table'); $('btn-view').disabled = true; $('btn-view').textContent = 'Tabel (WebGL tidak tersedia)'; }
   buildTable(); buildRibbon(); buildTitleNav(); wireUi();
-  setYear(params.has('tahun') ? +params.get('tahun') : data.years.attested_min, false);
+  setYear(params.has('tahun') ? +params.get('tahun') : 1663, false);
   if (params.get('fokus')) focus(params.get('fokus'), false);
   if (params.get('tampilan') === 'tabel') setView('table');
   let seen = false; try { seen = localStorage.getItem('adatviz-help-seen') === '1'; } catch { /* penyimpanan tidak tersedia */ }
@@ -103,6 +106,13 @@ function buildScene() {
     const nl = label(h.label.length > 38 ? h.label.slice(0, 37) + '…' : h.label, 'holder', new THREE.Vector3(h.x + 0.6, h.y + 0.5, h.z)); nl.visible = false; scene.add(nl);
     nodeObj.set(h.id, { mesh, layer, label: nl });
   }
+  if (d.attestations.length) {
+    const geo = new THREE.TetrahedronGeometry(0.22); attMesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xffffff }), d.attestations.length);
+    const m = new THREE.Matrix4();
+    d.attestations.forEach((a, i) => { m.makeTranslation(a.x, a.y, a.z); attMesh.setMatrixAt(i, m); attMesh.setColorAt(i, new THREE.Color(attColor(a, false))); });
+    attMesh.userData = { kind: 'attest' }; scene.add(attMesh); pickables.push(attMesh);
+    scene.add(label('Bidang atestasi nama (roster)', '', new THREE.Vector3(xmin + 2, ytop + 1.5, d.layout.z_attest)));
+  }
   const posOf = (id) => {
     const h = d.hById.get(id); if (h) return new THREE.Vector3(h.x, h.y, h.z);
     const c = colObj.get(id); const t = d.tById.get(id); return new THREE.Vector3(t.x, c ? (c.top + c.bottom) / 2 : 0, t.z);
@@ -127,10 +137,14 @@ function buildScene() {
   renderer.domElement.addEventListener('click', onClick);
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); });
 }
+function attColor(a, active) {
+  const base = a.layer === 'L1_VOC_TERM' ? css('--l1') : a.layer === 'LOCAL_FORMULA' ? css('--local') : css('--oth');
+  return active ? base : new THREE.Color(base).lerp(new THREE.Color(css('--bg')), 0.55).getStyle();
+}
 function label(text, cls, pos) { const el = document.createElement('div'); el.className = 'label ' + cls; el.textContent = text; const o = new CSS2DObject(el); o.position.copy(pos); return o; }
 function preset(name) {
   if (!camera) return; const d = state.data; const { xmin, xmax } = state.bounds;
-  const cx = (xmin + xmax) / 2; const cy = (d.years.attested_min + d.years.attested_max) / 2 - d.years.min; const cz = (d.layout.z_local + d.layout.z_exonym) / 2;
+  const cx = (xmin + xmax) / 2; const cy = (d.span.min + d.span.max) / 2 - d.years.min; const cz = (d.layout.z_local + d.layout.z_exonym) / 2;
   const span = xmax - xmin;
   const pos = { depan: [cx, cy + 4, span * 0.95 + 12], samping: [xmax + span * 0.75, cy + 6, cz + 6], miring: [cx + span * 0.55, cy + span * 0.45, span * 0.75] }[name] || [cx, cy, 60];
   camera.position.set(...pos); controls.target.set(cx, cy, cz); controls.update();
@@ -146,14 +160,16 @@ function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible), false).find((i) => i.object.userData.id);
-  return hit ? hit.object.userData : null;
+  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible), false).find((i) => i.object.userData.id || i.object.userData.kind === 'attest');
+  if (!hit) return null;
+  if (hit.object.userData.kind === 'attest') return { kind: 'attest', id: state.data.attestations[hit.instanceId].id };
+  return hit.object.userData;
 }
 function onMove(ev) {
   const u = pick(ev); const tip = $('hover');
   if (!u) { tip.hidden = true; renderer.domElement.style.cursor = ''; return; }
   renderer.domElement.style.cursor = 'pointer'; const d = state.data; const r = $('canvas-host').getBoundingClientRect();
-  tip.textContent = u.kind === 'holder' ? `${d.hById.get(u.id).label} (${periodText(d.hById.get(u.id).period)})` : u.kind === 'title' ? d.tById.get(u.id).label + ' (garis gelar)' : (EDGE_LABEL[d.edges.find((e) => e.id === u.id).type] || u.id);
+  tip.textContent = u.kind === 'attest' ? `${d.aById.get(u.id).actor} · ${d.aById.get(u.id).year} · ${d.aById.get(u.id).place}` : u.kind === 'holder' ? `${d.hById.get(u.id).label} (${periodText(d.hById.get(u.id).period)})` : u.kind === 'title' ? d.tById.get(u.id).label + ' (garis gelar)' : (EDGE_LABEL[d.edges.find((e) => e.id === u.id).type] || u.id);
   tip.style.left = ev.clientX - r.left + 12 + 'px'; tip.style.top = ev.clientY - r.top + 12 + 'px'; tip.hidden = false;
 }
 function onClick(ev) { const u = pick(ev); if (u) focus(u.id); }
@@ -207,30 +223,47 @@ function renderEdge(e) {
   else body += `</dl><p class="muted">${e.type === 'EXONYM_CANDIDATE' ? 'Padanan eksonim yang diduga; belum ditetapkan peneliti.' : 'Eksonim VOC untuk garis lokal.'}</p>`;
   return body + secondaryHtml(e.id);
 }
+function renderAttest(a) {
+  return `<h2>${esc(a.actor)}</h2><p class="warn">Atestasi nama dari roster tahunan: satu sebutan dalam satu passage, belum ditinjau peneliti; bukan pemegang garis gelar dan bukan identitas.</p>
+    <dl class="kv"><dt>Tahun</dt><dd>${a.year}</dd><dt>Tempat</dt><dd>${esc(a.place)}</dd><dt>Wilayah</dt><dd>${a.region === 'INLAND' ? 'pedalaman' : 'pesisir barat'}</dd>
+    <dt>Gelar dalam sumber</dt><dd lang="nl">${esc(a.title || '—')}</dd><dt>Lapisan</dt><dd>${esc(LAYER_LABEL[a.layer] || a.layer)}</dd>
+    <dt>Peran</dt><dd>${esc(a.role || '—')}</dd><dt>Suara</dt><dd>${esc(a.voice || '—')}</dd>${a.relation_phrase ? `<dt>Frasa kedudukan</dt><dd lang="nl">${esc(a.relation_phrase)}</dd>` : ''}</dl>
+    <h3>Kutipan sumber primer</h3>${evidenceHtml([{ quote: a.quote, locator: a.locator }])}${a.notes ? `<p class="muted">${esc(a.notes)}</p>` : ''}`;
+}
+function renderYearList(y) {
+  const d = state.data; const hs = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const as = d.attestations.filter((a) => a.year === y);
+  const grp = new Map(); for (const a of as) { if (!grp.has(a.group)) grp.set(a.group, []); grp.get(a.group).push(a); }
+  const gl = new Map(d.groups.map((g) => [g.id, g.label]));
+  return `<h2>Tahun ${y}</h2><p class="muted">${hs.length} pemegang garis gelar · ${as.length} atestasi nama</p>
+    ${hs.length ? `<h3>Pemegang garis gelar</h3><ul>${hs.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${esc(h.label)}</a></li>`).join('')}</ul>` : ''}
+    ${[...grp].map(([g, list]) => `<h3>${esc(gl.get(g) || g)} (${list.length})</h3><ul>${list.map((a) => `<li><a href="#" data-focus="${esc(a.id)}">${esc(a.actor)}</a> <span class="muted">${esc(a.title || '')}</span></li>`).join('')}</ul>`).join('')}`;
+}
 function renderPlace(p) {
   return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>hipotesis peneliti</dd></dl>${secondaryHtml(p.id)}`;
 }
 function focus(id, push = true) {
-  const d = state.data; const h = d.hById.get(id); const t = d.tById.get(id); const e = d.edges.find((x) => x.id === id); const p = d.pById.get(id);
-  if (!h && !t && !e && !p) return;
+  const d = state.data; const h = d.hById.get(id); const t = d.tById.get(id); const e = d.edges.find((x) => x.id === id); const p = d.pById.get(id); const a = d.aById.get(id);
+  if (!h && !t && !e && !p && !a) return;
   state.focus = id;
-  $('panel-body').innerHTML = h ? renderHolder(h) : t ? renderTitle(t) : e ? renderEdge(e) : renderPlace(p);
-  $('panel-body').querySelectorAll('[data-focus]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); focus(a.dataset.focus); }));
+  $('panel-body').innerHTML = h ? renderHolder(h) : t ? renderTitle(t) : e ? renderEdge(e) : a ? renderAttest(a) : renderPlace(p);
+  wirePanelLinks();
   document.querySelectorAll('#title-nav button').forEach((b) => b.classList.toggle('active', b.dataset.id === id || b.dataset.id === h?.title_line_id));
   if (camera && (h || t)) {
     const target = h ? new THREE.Vector3(h.x, h.y, h.z) : new THREE.Vector3(t.x, (colObj.get(t.id)?.top + colObj.get(t.id)?.bottom) / 2 || 0, t.z);
     const off = camera.position.clone().sub(controls.target); controls.target.copy(target); camera.position.copy(target.clone().add(off.setLength(Math.min(off.length(), 40)))); controls.update();
   }
-  if (h) setYear(h.period[0], false); else highlight();
+  if (camera && a) { const tg = new THREE.Vector3(a.x, a.y, a.z); const off = camera.position.clone().sub(controls.target); controls.target.copy(tg); camera.position.copy(tg.clone().add(off.setLength(Math.min(off.length(), 30)))); controls.update(); }
+  if (h) setYear(h.period[0], false); else if (a) setYear(a.year, false); else highlight();
   if (push) syncUrl();
 }
 
+function wirePanelLinks() { $('panel-body').querySelectorAll('[data-focus]').forEach((x) => x.addEventListener('click', (ev) => { ev.preventDefault(); focus(x.dataset.focus); })); }
 // ---------------- waktu, penyaring, tampilan ----------------
 function setYear(y, push = true) {
   const d = state.data; y = Math.max(d.years.min, Math.min(d.years.max, Math.round(y)));
   state.year = y; $('year').value = y; $('year-out').textContent = y;
-  const act = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]);
-  $('year-count').textContent = act.length ? `${act.length} pemegang diatestasikan pada ${y}: ${act.slice(0, 4).map((h) => h.label.split(/[,(]/)[0].trim()).join('; ')}${act.length > 4 ? '…' : ''}` : `tidak ada atestasi pada ${y}`;
+  const act = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const na = d.attestations.filter((a) => a.year === y).length;
+  $('year-count').textContent = act.length || na ? `${act.length} pemegang diatestasikan pada ${y}${act.length ? ': ' + act.slice(0, 3).map((h) => h.label.split(/[,(]/)[0].trim()).join('; ') + (act.length > 3 ? '…' : '') : ''} · ${na} atestasi nama` : `tidak ada atestasi pada ${y}`;
   if (yearPlane) yearPlane.position.y = y - d.years.min;
   document.querySelectorAll('#ribbon .yearline').forEach((l) => { const x = ribbonX(y); l.setAttribute('x1', x); l.setAttribute('x2', x); });
   highlight(); if (push) syncUrl();
@@ -251,6 +284,17 @@ function highlight() {
     const group = e.type.startsWith('EXONYM') ? 'EXONYM' : e.type;
     const endVis = [e.from, e.to].every((id) => (nodeObj.get(id)?.mesh.visible ?? colObj.get(id)?.mesh.visible ?? true));
     line.visible = state.edgeTypes.has(group) && endVis;
+  }
+  if (attMesh) {
+    attMesh.visible = state.layers.has('ATTEST');
+    d.attestations.forEach((a, i) => attMesh.setColorAt(i, new THREE.Color(attColor(a, a.year === y || a.id === state.focus))));
+    attMesh.instanceColor.needsUpdate = true;
+    for (const l of attLabels) scene.remove(l); attLabels.length = 0;
+    const cur = d.attestations.filter((a) => a.year === y || a.id === state.focus);
+    if (attMesh.visible && (state.allNames || cur.length <= 25 || state.focus?.startsWith?.('R'))) {
+      for (const a of cur) { if (!state.allNames && cur.length > 25 && a.id !== state.focus) continue;
+        const l = label(a.actor.length > 30 ? a.actor.slice(0, 29) + '…' : a.actor, 'att' + (a.id === state.focus ? ' focus' : ''), new THREE.Vector3(a.x + 0.3, a.y + 0.35, a.z)); scene.add(l); attLabels.push(l); }
+    }
   }
   document.querySelectorAll('#ribbon .dot').forEach((c) => c.setAttribute('r', c.dataset.id === state.focus ? 6 : 4));
   document.querySelectorAll('#table-host tr[data-id]').forEach((r) => r.setAttribute('aria-selected', String(r.dataset.id === state.focus)));
@@ -274,6 +318,7 @@ function showHelp(on) {
 function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1));
+  $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));
   $('btn-names').addEventListener('click', () => { state.allNames = !state.allNames; $('btn-names').setAttribute('aria-pressed', String(state.allNames)); highlight(); });
@@ -307,13 +352,14 @@ function searchIndex() {
   for (const t of d.title_lines) items.push({ id: t.id, title: t.label + ' (garis gelar)', sub: t.source_forms.join(', '), keys: norm(t.label + ' ' + t.source_forms.join(' ') + ' ' + (t.researcher_gloss?.gloss || '')) });
   for (const e of d.edges.filter((x) => x.type === 'ALIAS')) items.push({ id: e.id, title: e.alias_forms.join(' = '), sub: 'alias', keys: norm(e.alias_forms.join(' ')) });
   for (const p of d.place_notes || []) items.push({ id: p.id, title: p.source_form + ' (tempat)', sub: p.gloss, keys: norm(p.source_form + ' ' + p.gloss) });
+  for (const a of d.attestations) items.push({ id: a.id, title: a.actor, sub: `${a.year} · ${a.place} · atestasi`, keys: norm(a.actor + ' ' + a.place + ' ' + a.title) });
   return items;
 }
 function wireSearch() {
   const idx = searchIndex(); const input = $('search'); const list = $('search-results'); let sel = -1; let cur = [];
   const render = () => {
     const q = norm(input.value);
-    cur = q.length < 2 ? [] : idx.filter((i) => i.keys.includes(q)).slice(0, 12);
+    cur = q.length < 2 ? [] : idx.filter((i) => i.keys.includes(q)).slice(0, 20);
     list.innerHTML = cur.map((i, k) => `<li role="option" data-id="${esc(i.id)}" aria-selected="${k === sel}">${esc(i.title)}<small>${esc(i.sub)}</small></li>`).join('') || (q.length >= 2 ? '<li aria-disabled="true">Tidak ditemukan</li>' : '');
     list.hidden = q.length < 2;
     list.querySelectorAll('li[data-id]').forEach((li) => li.addEventListener('mousedown', (ev) => { ev.preventDefault(); choose(li.dataset.id); }));

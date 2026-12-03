@@ -47,6 +47,7 @@
       <summary>Penyaring tampilan</summary>
       <label><input type="checkbox" data-layer="LOCAL_GELAR" checked> Gelar lokal</label>
       <label><input type="checkbox" data-layer="L1_VOC_EXONYM" checked> Eksonim VOC (L1)</label>
+      <label><input type="checkbox" data-layer="ATTEST" checked> Atestasi nama (roster)</label>
       <label><input type="checkbox" data-edge="KIN" checked> Sisi kerabat</label>
       <label><input type="checkbox" data-edge="ALIAS" checked> Alias</label>
       <label><input type="checkbox" data-edge="CANDIDATE_SAME_HOLDER" checked> Mungkin pemegang sama</label>
@@ -59,6 +60,7 @@
       <span><i class="sw sw-mar"></i>aliansi pernikahan</span><span><i class="sw sw-suc"></i>suksesi</span><span><i class="sw sw-oth"></i>lain</span>
       <span>● berongga = pemegang (identitas belum terselesaikan)</span>
       <span>◆ = nama tanpa garis gelar · ■ = kerabat/pembicara tak bernama</span>
+      <span>▲ kecil = atestasi nama dari roster tahunan (belum ditinjau)</span>
       <span>garis putus = kepercayaan rendah / alias · titik-titik = "mungkin sama"</span>
     </div>
   </aside>
@@ -85,6 +87,7 @@
     <input id="year" type="range" step="1">
     <button type="button" id="btn-next" title="Tahun berikutnya (→)" aria-label="Tahun berikutnya">▶</button>
     <span id="year-count" class="muted" aria-live="polite"></span>
+    <button type="button" id="btn-yearlist" title="Daftar semua nama pada tahun ini">Daftar tahun ini</button>
   </div>
   <div id="ribbon" class="ribbon" aria-label="Pita waktu per garis gelar"></div>
 </footer>
@@ -93,10 +96,10 @@
   <div class="help-card">
     <h2 id="help-title">Cara membaca pohon adat ini</h2>
     <ol>
-      <li><b>Waktu adalah sumbu tegak</b>: makin tinggi makin muda (1655 di bawah, 1720 di atas). Bidang kuning = tahun yang dipilih di bawah layar.</li>
+      <li><b>Waktu adalah sumbu tegak</b>: makin tinggi makin muda (1625 di bawah, 1720 di atas). Bidang kuning = tahun yang dipilih di bawah layar.</li>
       <li><b>Kolom = garis gelar</b>, bukan orang. Gelar diwariskan; pemegang ke berapa sering tidak diketahui.</li>
       <li><b>Simpul berongga = pemegang pada satu waktu</b> (satu atestasi sumber). Identitas semuanya belum terselesaikan.</li>
-      <li><b>Bidang belakang (jingga) = istilah VOC</b> seperti Keyser dan Coninck; bidang depan (hijau) = gelar lokal.</li>
+      <li><b>Bidang belakang (jingga) = istilah VOC</b> seperti Keyser dan Coninck; bidang tengah (hijau) = gelar lokal; bidang depan (segitiga kecil) = atestasi nama dari roster tahunan 1628–1681, belum ditinjau.</li>
       <li><b>Garis berwarna = hubungan yang dinyatakan sumber</b>; buka panel kanan untuk kutipan Belanda persis dan lokatornya. Literatur sekunder (Kathirithamby-Wells 1976) ditandai "Sekunder".</li>
     </ol>
     <h3>Navigasi</h3>
