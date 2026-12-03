@@ -48,7 +48,9 @@ def build(db_path, sources, gm_csv=None):
         with open(gm_csv, newline="", encoding="utf-8", errors="replace") as fh:
             for r in csv.DictReader(fh):
                 meta = json.dumps({k: r.get(k) for k in ("page", "title", "tempat_asal_surat", "penulis", "tahun_surat")}, ensure_ascii=False)
-                put(_rows_from_text("GM", f"{r['volume']}:{r['surat_id']}", r.get("text") or "", meta))
+                # 'text' = cuplikan pendek hasil ekstraksi; teks surat lengkap ada di 'text_asli' (rata-rata ~52 ribu karakter)
+                body = r.get("text_asli") or r.get("text") or ""
+                put(_rows_from_text("GM", f"{r['volume']}:{r['surat_id']}", body, meta))
     con.execute("INSERT INTO lines_fts(rowid, text) SELECT id, text FROM lines")
     con.commit()
     con.close()

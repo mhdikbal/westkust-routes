@@ -16,8 +16,9 @@ class CorpusIndex(unittest.TestCase):
         (t / "DR9001.md").write_text("baris satu\nJang de Pertuan di Indragiri\n\x0cKeyser van Manicabo\nterakhir\n", encoding="utf-8")
         (t / "CD9.md").write_text("niets\nJan de Petuan, Coninck op Jaccatra\n", encoding="utf-8")
         with open(t / "gm.csv", "w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh); w.writerow(["volume", "surat_id", "page", "title", "tempat_asal_surat", "penulis", "tahun_surat", "text"])
-            w.writerow(["03", "L1", "641", "Missive", "Batavia", "GG", "1669", "Manicabers ofte bovenlanders\nKeizer van Minangkabau"])
+            w = csv.writer(fh); w.writerow(["volume", "surat_id", "page", "title", "tempat_asal_surat", "penulis", "tahun_surat", "text", "text_google", "text_asli"])
+            # 'text' = cuplikan pendek hasil ekstraksi; teks surat lengkap ada di 'text_asli' dan itulah yang harus diindeks
+            w.writerow(["03", "L1", "641", "Missive", "Batavia", "GG", "1669", "uittreksel", "uittreksel", "Manicabers ofte bovenlanders\nKeizer van Minangkabau"])
         cls.db = t / "i.sqlite"
         cls.stats = I.build(cls.db, [("DR", t / "DR9001.md"), ("CD", t / "CD9.md")], gm_csv=t / "gm.csv")
 
@@ -44,6 +45,9 @@ class CorpusIndex(unittest.TestCase):
         self.assertEqual(len(r), 1)
         self.assertEqual((r[0]["volume"], r[0]["line_no"]), ("03:L1", 2))
         self.assertEqual(json.loads(r[0]["meta"])["tahun_surat"], "1669")
+
+    def test_gm_short_extract_column_is_not_the_indexed_text(self):
+        self.assertEqual(I.search_regex(self.db, r"uittreksel"), [])  # kolom text (cuplikan) tidak diindeks bila text_asli ada
 
     def test_fts_prefix_match(self):
         r = I.search_fts(self.db, "Pertuan OR Petuan*")
