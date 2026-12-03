@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohon Adat Pantai Barat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Pohon Adat Pantai Barat <span class="tag">prototipe</span></h1>
+    <p id="notice" class="notice"></p>
+  </div>
+  <div class="top-actions">
+    <span id="stats" class="stats" aria-live="polite"></span>
+    <button id="btn-view" type="button" aria-pressed="false">Tampilan tabel</button>
+    <button id="btn-reset" type="button">Atur ulang kamera</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Pohon adat 3D: waktu sebagai sumbu vertikal">
+    <div id="canvas-host" class="canvas-host"></div>
+    <div id="table-host" class="table-host" hidden></div>
+    <div id="hover" class="hover" hidden></div>
+    <fieldset class="filters" aria-label="Penyaring">
+      <legend>Tampilkan</legend>
+      <label><input type="checkbox" data-layer="LOCAL_GELAR" checked> Gelar lokal</label>
+      <label><input type="checkbox" data-layer="L1_VOC_EXONYM" checked> Eksonim VOC (L1)</label>
+      <label><input type="checkbox" data-edge="KIN" checked> Sisi kerabat</label>
+      <label><input type="checkbox" data-edge="ALIAS" checked> Alias</label>
+      <label><input type="checkbox" data-edge="CANDIDATE_SAME_HOLDER" checked> Mungkin pemegang sama</label>
+      <label><input type="checkbox" data-edge="EXONYM" checked> Tautan eksonim</label>
+    </fieldset>
+    <div class="legend" aria-label="Keterangan">
+      <span><i class="sw sw-local"></i>gelar lokal</span>
+      <span><i class="sw sw-l1"></i>eksonim VOC</span>
+      <span><i class="sw sw-pc"></i>orang tua–anak</span>
+      <span><i class="sw sw-sib"></i>saudara</span>
+      <span><i class="sw sw-mar"></i>aliansi pernikahan</span>
+      <span><i class="sw sw-suc"></i>suksesi</span>
+      <span><i class="sw sw-oth"></i>lain</span>
+      <span>garis putus = kepercayaan rendah/alias · titik = "mungkin sama"</span>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Bukti">
+    <h2 id="panel-title">Bukti</h2>
+    <div id="panel-body" class="panel-body">
+      <p class="muted">Klik simpul, sisi, atau titik pada pita waktu untuk melihat kutipan sumber dan lokatornya.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="timebar" aria-label="Waktu">
+  <div class="slider-row">
+    <label for="year">Tahun <output id="year-out">—</output></label>
+    <input id="year" type="range" step="1">
+    <span id="year-count" class="muted" aria-live="polite"></span>
+  </div>
+  <div id="ribbon" class="ribbon" aria-label="Pita waktu per garis gelar"></div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
