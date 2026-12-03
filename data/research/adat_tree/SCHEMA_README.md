@@ -42,3 +42,8 @@ h. Benih lolos validator, serialisasi deterministik, dan setiap kutipan ditemuka
 - `holder_links` (`link_type: POSSIBLE_SAME_HOLDER`, `status: CANDIDATE` saja): tautan kemungkinan pemegang yang sama antar klaster atestasi; bukan identitas (`E_HOLDER_LINK`).
 - Locator volume `DR166` (Dagh-Register 1661) kini sah.
 
+
+## Tambahan 2026-12-03 (lintas korpus)
+- Locator kini mendukung korpus lain: `CD2`-`CD6` (file `docs/cd/CDn.md`) dan `GMnn` (file `docs/thesis/GM/gm_corpus.csv`, wajib `letter_id`; nomor baris dari kolom `text_asli`, pemisah `\\n`). Tes benih memeriksa kutipan terhadap ketiganya.
+- `exonym_candidate_of` (daftar id TitleLine) pada garis eksonim: padanan lokal yang DIDUGA, tidak ditegakkan validator dan berbeda dari `exonym_of` (yang hanya dipakai bila padanan ditetapkan).
+- Benih lintas korpus: garis `KEYSER_MINANCABO`, `CONINCK_MINANCABO` (L1), `JANG_DE_PERTUAN` dan `ACHMET_CHIA_MINANGKABAU` (lokal; garis nama berstatus kemungkinan); klaster pemegang Achmet-chia 1667/1667/1669/1680/1681 dengan tautan CANDIDATE berurutan; homonim Bayang tidak ditautkan; pretender Jang de Pertuan 1686 tidak ditautkan ke Keyser; suksesi 1679 (geadopteerden soon, neve).

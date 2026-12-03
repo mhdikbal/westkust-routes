@@ -1,7 +1,7 @@
 """Kontrak skema pohon adat: garis gelar bukan orang; kerabat hanya antar Holder; istilah Belanda = lapisan sumber.
 Stdlib unittest: python3 -B -m unittest tests.test_adat_tree_contract -v
 Hanya membaca data terlacak; tidak menulis apa pun."""
-import copy, json, re, sys, unittest
+import copy, csv, json, re, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,6 +193,19 @@ class Invariants(unittest.TestCase):
         d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator={"volume": "DR166", "file": "docs/DR/DR166.md", "line_start": 7037, "line_end": 7038})]
         self.assertEqual(S.validate(d), [])
 
+    def test_o_locator_cd_and_gm(self):
+        cd = {"volume": "CD3", "file": "docs/cd/CD3.md", "line_start": 10104, "line_end": 10105}
+        gm = {"volume": "GM05", "file": "docs/thesis/GM/gm_corpus.csv", "letter_id": "05/p0024.xml", "line_start": 599, "line_end": 601}
+        for loc in (cd, gm):
+            d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=loc)]
+            self.assertEqual(S.validate(d), [], loc)
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator={k: v for k, v in gm.items() if k != "letter_id"})]
+        self.assertIn("E_KIN_NO_LOCATOR", codes(d))  # GM wajib letter_id
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=dict(cd, volume="XX3"))]
+        self.assertIn("E_KIN_NO_LOCATOR", codes(d))
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=dict(cd, volume="CD7"))]
+        self.assertIn("E_KIN_NO_LOCATOR", codes(d))
+
     def test_layers_and_enums(self):
         d = base(); d["title_lines"][0]["layer"] = "OFFICIAL"
         self.assertIn("E_ENUM", codes(d))
@@ -264,6 +277,63 @@ class Seed(unittest.TestCase):
         self.assertEqual(x["gloss_status"], "HYPOTHESIS_RESEARCHER")
         self.assertIn("Bonga Passan", x["evidence"][0]["quote"])
 
+    def test_seed_cross_corpus_title_lines(self):
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}
+        for k in ("TITLE:KEYSER_MINANCABO", "TITLE:CONINCK_MINANCABO"):
+            self.assertEqual(t[k]["layer"], "L1_VOC_EXONYM", k)
+            self.assertNotIn("exonym_of", t[k])          # padanan lokal belum ditetapkan peneliti
+        self.assertEqual(t["TITLE:KEYSER_MINANCABO"]["exonym_candidate_of"], ["TITLE:JANG_DE_PERTUAN"])
+        self.assertEqual(t["TITLE:JANG_DE_PERTUAN"]["layer"], "LOCAL_GELAR")
+        self.assertEqual(t["TITLE:ACHMET_CHIA_MINANGKABAU"]["layer"], "LOCAL_GELAR")
+        self.assertIn("garis nama", t["TITLE:ACHMET_CHIA_MINANGKABAU"]["note"].lower())
+        self.assertTrue(all(x["individual_identity_claimed"] is False for x in t.values()))
+
+    def test_seed_achmetchia_clusters_and_bayang_homonym(self):
+        h = {x["holder_id"]: x for x in self.d["holders"]}
+        clusters = ["H:ACHMETCHIA_SEAL_1667", "H:AGHA_METCHA_LETTER_1667", "H:AGMETTHA_LETTER_1669", "H:ARDIMANTCHIE_1680", "H:ACHMETCHIA_SEAL_1681"]
+        for k in clusters:
+            self.assertEqual(h[k]["title_line_id"], "TITLE:ACHMET_CHIA_MINANGKABAU", k)
+            self.assertEqual(h[k]["identity_status"], "UNRESOLVED")
+        self.assertEqual(h["H:ACHMETCHIA_BAYANG_1681"]["title_line_id"], "TITLE:JANG_DE_PERTUAN")  # regent Bayang, bukan raja Minangkabau
+        self.assertIn("homonim", h["H:ACHMETCHIA_BAYANG_1681"]["note"].lower())
+        links = [l for l in self.d["holder_links"] if l["link_type"] == "POSSIBLE_SAME_HOLDER"]
+        self.assertTrue(all(l["status"] == "CANDIDATE" for l in links))
+        touching = {frozenset((l["a"], l["b"])) for l in links}
+        for a, b in zip(clusters, clusters[1:]):
+            self.assertIn(frozenset((a, b)), touching)
+        self.assertFalse(any("H:ACHMETCHIA_BAYANG_1681" in (l["a"], l["b"]) for l in links))  # homonim tidak ditautkan
+        # surat Agha Metcha tidak menyamakan penulis dengan "Coning van de Manicabo"
+        self.assertIn("tidak menyamakan", h["H:AGHA_METCHA_LETTER_1667"]["note"].lower())
+
+    def test_seed_1679_succession_statements(self):
+        e = {x["edge_id"]: x for x in self.d["kin_edges"]}
+        a = e["K:KEYSER_ADOPTED_SON_1679"]; b = e["K:KEYSER_NEVE_1679"]
+        self.assertEqual((a["relation_type"], b["relation_type"]), ("PARENT_CHILD", "OTHER"))  # neve bukan UNCLE_NEPHEW (satu kutipan)
+        self.assertEqual({a["from_id"], b["from_id"]}, {"H:KEYSER_LAMA_1679"})
+        for x in (a, b):
+            self.assertTrue(x["interpretation_caveat"])
+            self.assertNotIn("lineage_direction", x)
+            self.assertEqual(x["locator"]["volume"], "DR1679")
+        h = {x["holder_id"]: x for x in self.d["holders"]}
+        self.assertEqual(h["H:KEYSER_LAMA_1679"]["title_line_id"], "TITLE:KEYSER_MINANCABO")
+        self.assertEqual(h["H:GEADOPTEERDE_SOON_1679"]["holder_kind"], "UNNAMED_RELATIVE")
+        self.assertEqual(h["H:NEVE_1679"]["holder_kind"], "UNNAMED_RELATIVE")
+
+    def test_seed_jang_de_pertuan_holders_and_pretender(self):
+        h = {x["holder_id"]: x for x in self.d["holders"]}
+        for k in ("H:JDP_NANG_SATIE_1687", "H:JDP_NANG_MOEDA_1687", "H:JDP_PRETENDER_1686"):
+            self.assertEqual(h[k]["title_line_id"], "TITLE:JANG_DE_PERTUAN", k)
+        self.assertEqual(h["H:JDP_NANG_SATIE_1687"]["evidence"][0]["locator"]["volume"], "CD3")
+        self.assertEqual(h["H:JDP_PRETENDER_1686"]["evidence"][0]["locator"]["volume"], "GM05")
+        self.assertIn("gewaand", h["H:JDP_PRETENDER_1686"]["note"].lower())
+        self.assertIn("editor", h["H:JDP_NANG_SATIE_1687"]["note"].lower())  # oudste/jongste = terjemahan editor
+        al = {x["alias_id"]: x for x in self.d["alias_statements"]}
+        self.assertEqual(al["AL:DR1680_KEYSER_JDP_ARDIMANTCHIE"]["holder_id"], "H:ARDIMANTCHIE_1680")
+        self.assertEqual(al["AL:GM1686_KONINK_JDP_PRETENDER"]["holder_id"], "H:JDP_PRETENDER_1686")
+        # pretender tidak ditautkan ke Keyser/Achmetchia
+        links = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertFalse(any("H:JDP_PRETENDER_1686" in pair for pair in links))
+
     def test_seed_quotes_found_at_locators(self):
         """Kutipan harus ada (abaikan spasi/huruf besar) pada rentang baris yang dirujuk."""
         norm = lambda s: re.sub(r"\s+", "", s).lower()
@@ -277,8 +347,16 @@ class Seed(unittest.TestCase):
         for q, loc in items:
             p = ROOT / loc["file"]
             if not p.exists():
-                self.skipTest("korpus docs/DR tidak ada")
-            lines = cache.setdefault(loc["file"], p.read_text(encoding="utf-8").split("\n"))  # bukan splitlines (\x0c dsb.)
+                self.skipTest("korpus tidak ada")
+            if "letter_id" in loc:   # surat GM: baris teks_asli dari CSV
+                key = (loc["file"], loc["letter_id"])
+                if key not in cache:
+                    csv.field_size_limit(10 ** 9)
+                    with open(p, newline="", encoding="utf-8", errors="replace") as fh:
+                        cache[key] = next(r["text_asli"] for r in csv.DictReader(fh) if r["surat_id"] == loc["letter_id"]).split("\n")
+                lines = cache[key]
+            else:
+                lines = cache.setdefault(loc["file"], p.read_text(encoding="utf-8").split("\n"))  # bukan splitlines (\x0c dsb.)
             seg = "".join(lines[loc["line_start"] - 1:loc["line_end"]])
             self.assertIn(norm(q), norm(seg), (q, loc))
 

@@ -22,7 +22,7 @@ CAVEAT_TERMS = {"soon", "zoon", "dochter"}
 ALIAS_SCOPE = "HOLDER_AT_TIME"
 UNCLE_NEPHEW_TERMS_NEED_CORROBORATION = 2
 _PERIOD = re.compile(r"^(\d{4})(?:-(\d{4}))?$")
-_VOLUME = re.compile(r"^DR\d{3,4}(?:-\d{4})?$")  # DR166 = Dagh-Register 1661
+_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2})$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (wajib letter_id)
 
 
 def _s(x):
@@ -39,6 +39,7 @@ def period_range(p):
 
 def _locator_ok(loc):
     return (isinstance(loc, dict) and isinstance(loc.get("volume"), str) and _VOLUME.match(loc["volume"])
+            and (not loc["volume"].startswith("GM") or _s(loc.get("letter_id")))
             and _s(loc.get("file")) and isinstance(loc.get("line_start"), int) and isinstance(loc.get("line_end"), int)
             and not isinstance(loc["line_start"], bool) and 1 <= loc["line_start"] <= loc["line_end"])
 

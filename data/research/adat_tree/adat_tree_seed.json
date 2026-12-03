@@ -2,6 +2,49 @@
   "alias_statements": [
     {
       "alias_forms": [
+        "Manieabousen Keyser",
+        "Jaugh de Pertusugh Padueca Siry Sulthan Ardimantchie"
+      ],
+      "alias_id": "AL:DR1680_KEYSER_JDP_ARDIMANTCHIE",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1680.md",
+            "line_end": 7518,
+            "line_start": 7517,
+            "volume": "DR1680"
+          },
+          "quote": "den 24e der voorleden maant February waaren tot Padangh van (eu, Manieabousen Keyser, genaamt Jaugh de Pertusugh Padueca Siry Sulthan Ardimantchie,"
+        }
+      ],
+      "holder_id": "H:ARDIMANTCHIE_1680",
+      "note": "Satu-satunya penyamaan Keyser = Jang de Pertuan oleh narator Daghregister; OCR rusak.",
+      "scope": "HOLDER_AT_TIME"
+    },
+    {
+      "alias_forms": [
+        "titulairen Konink van Manicabo",
+        "Jang de Pertuan"
+      ],
+      "alias_id": "AL:GM1686_KONINK_JDP_PRETENDER",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/thesis/GM/gm_corpus.csv",
+            "letter_id": "05/p0024.xml",
+            "line_end": 601,
+            "line_start": 599,
+            "volume": "GM05"
+          },
+          "quote": "met 14 vaartuygen 1125 Maleyers, die ontboden sijn van zeker titulairen Konink van Manicabo, genaam t Jang de Pertuan, sig meteen uytgevende voor een heybge en herstelder der Mahumetaanse zeckte."
+        }
+      ],
+      "holder_id": "H:JDP_PRETENDER_1686",
+      "note": "Pretender (titulair/gewaand), dibedakan GM dari Manicabosen Keyser yang sah.",
+      "scope": "HOLDER_AT_TIME"
+    },
+    {
+      "alias_forms": [
         "Soutan Samporna",
         "Radja Carbou"
       ],
@@ -82,6 +125,38 @@
   ],
   "holder_links": [
     {
+      "a": "H:ACHMETCHIA_SEAL_1667",
+      "b": "H:AGHA_METCHA_LETTER_1667",
+      "basis": "Klaster atestasi 1667, ejaan Achmet Chia/Agha Metcha; tidak dinyatakan satu orang",
+      "link_id": "L:ACHMETCHIA_SEAL_1667__AGHA_METCHA_LETTER_1667",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:AGHA_METCHA_LETTER_1667",
+      "b": "H:AGMETTHA_LETTER_1669",
+      "basis": "Ejaan Agha Metcha/Agmettha, sama-sama rumus keturunan Iskandar; tidak dinyatakan satu orang",
+      "link_id": "L:AGHA_METCHA_LETTER_1667__AGMETTHA_LETTER_1669",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:AGMETTHA_LETTER_1669",
+      "b": "H:ARDIMANTCHIE_1680",
+      "basis": "Ejaan Agmettha/Ardimantchie; Ardimantchie hanya dari OCR rusak; tidak dinyatakan satu orang",
+      "link_id": "L:AGMETTHA_LETTER_1669__ARDIMANTCHIE_1680",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:ARDIMANTCHIE_1680",
+      "b": "H:ACHMETCHIA_SEAL_1681",
+      "basis": "Ejaan Ardimantchie/Achmetchia; jeda tidak ada atestasi 1670-79; tidak dinyatakan satu orang",
+      "link_id": "L:ARDIMANTCHIE_1680__ACHMETCHIA_SEAL_1681",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
       "a": "H:RADJA_CARBAO_1663",
       "b": "H:SULTAN_SAMPORNA_1663",
       "basis": "DR1663 'Sultan Samporna, anders/alias Radja Carbou' (L4479, L4517)",
@@ -115,6 +190,141 @@
     }
   ],
   "holders": [
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 11670,
+            "line_start": 11670,
+            "volume": "CD3"
+          },
+          "quote": "by Jang de Pertuan Sultan Achmet-chia tot Bajangh,"
+        }
+      ],
+      "holder_id": "H:ACHMETCHIA_BAYANG_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Regent Bayang: homonim Achmet-chia; tidak ditautkan dengan raja Minangkabau (indeks CD3 memisahkan keduanya).",
+      "period": "1681",
+      "place_hint": "Bayang",
+      "source_form": "Jang de Pertuan Sultan Achmet-chia tot Bajangh",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD2.md",
+            "line_end": 16884,
+            "line_start": 16882,
+            "volume": "CD2"
+          },
+          "quote": "van den koning van Maningcabo,5) gen* Paducca Siry Sulthan Achmet Chia Ibirou Binouati Excandaar Dol Carouitie Riajat Cia Ilula Sialam."
+        },
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 10105,
+            "line_start": 10104,
+            "volume": "CD3"
+          },
+          "quote": "landen sijn opgedragen geweest aan den Minangcabosen coning, Paducca Siry Sultan Agmet-chia, als aangenomen erfheer deser"
+        }
+      ],
+      "holder_id": "H:ACHMETCHIA_SEAL_1667",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Cap raja pada akta Painan 1667 (CD2) dan penyerahan strandlanden sebagai aangenomen erfheer (CD3).",
+      "period": "1667",
+      "place_hint": "Minangkabau (pesisir)",
+      "source_form": "Paducca Siry Sulthan Achmet Chia",
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1681.md",
+            "line_end": 18182,
+            "line_start": 18181,
+            "volume": "DR1681"
+          },
+          "quote": "chiap van den Conineq van Minangheabou, genaamt Paducea Sire Sultan Achmetchia Ibirou Binouat lescandaar Duleoraini Riajatebia Hubasil Alam."
+        }
+      ],
+      "holder_id": "H:ACHMETCHIA_SEAL_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Cap raja pada akta yang disalin; unsur 'Alam' pada ujung titulatur.",
+      "period": "1681",
+      "place_hint": "Minangkabau",
+      "source_form": "Paducea Sire Sultan Achmetchia ... Hubasil Alam",
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 14631,
+            "line_start": 14629,
+            "volume": "DR1666-1667"
+          },
+          "quote": "Geschreven uyt genegentheyt met een suyver en opregt herte van Paducca Siery Sulthan Agha Metcha, synde een kint uyt de regte afcomste van den Coninck Iskandhar Sulcorneyny, die onder de schaduwe van Godt"
+        }
+      ],
+      "holder_id": "H:AGHA_METCHA_LETTER_1667",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Surat 18 Jun 1667. Menyebut 'Coning van de Manicabo' sebagai salah satu dari tiga putra Iskandar (DR1666-1667 L14631-14634); teks tidak menyamakan penulis dengan Coning itu.",
+      "period": "1667",
+      "place_hint": "Minangkabau",
+      "source_form": "Paducca Siery Sulthan Agha Metcha",
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 35353,
+            "line_start": 35353,
+            "volume": "DR1666-1667"
+          },
+          "quote": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos; de"
+        }
+      ],
+      "holder_id": "H:AGMETTHA_LETTER_1669",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Tanggal surat '26 September ... 1076' bertentangan dengan posisi entri Maret 1669; saksi paralel DR1668-1669.",
+      "period": "1669",
+      "place_hint": "Minangkabau",
+      "source_form": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos",
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1680.md",
+            "line_end": 7518,
+            "line_start": 7517,
+            "volume": "DR1680"
+          },
+          "quote": "den 24e der voorleden maant February waaren tot Padangh van (eu, Manieabousen Keyser, genaamt Jaugh de Pertusugh Padueca Siry Sulthan Ardimantchie,"
+        }
+      ],
+      "holder_id": "H:ARDIMANTCHIE_1680",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "OCR rusak berat; ejaan tidak digabung.",
+      "period": "1680",
+      "place_hint": "Padang (utusan)",
+      "source_form": "Padueca Siry Sulthan Ardimantchie",
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
     {
       "evidence": [
         {
@@ -160,6 +370,26 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/DR/DR1679.md",
+            "line_end": 14754,
+            "line_start": 14752,
+            "volume": "DR1679"
+          },
+          "quote": "Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee Coningen was verdeelt geworden, namentlyck de buytenkant aen des Keysers geadopteerden soon ende de binnenkant aen desselffs neve, onder denweleken dit"
+        }
+      ],
+      "holder_id": "H:GEADOPTEERDE_SOON_1679",
+      "holder_kind": "UNNAMED_RELATIVE",
+      "identity_status": "UNRESOLVED",
+      "period": "1679",
+      "place_hint": "buitenkant (sisi luar)",
+      "source_form": "des Keysers geadopteerden soon",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1663.md",
             "line_end": 7050,
             "line_start": 7050,
@@ -180,6 +410,91 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 18831,
+            "line_start": 18831,
+            "volume": "CD3"
+          },
+          "quote": "du pertuang nang moeda,*) ende de vier jongst aan­"
+        }
+      ],
+      "holder_id": "H:JDP_NANG_MOEDA_1687",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Jongste = terjemahan editor CD3; tidak dinyatakan teks akta.",
+      "period": "1687",
+      "place_hint": "Painan (akta)",
+      "source_form": "Jang de pertuang nang moeda",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 18819,
+            "line_start": 18819,
+            "volume": "CD3"
+          },
+          "quote": "sloten tusschen Jang de pertuang nang satie, Jang"
+        }
+      ],
+      "holder_id": "H:JDP_NANG_SATIE_1687",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Oudste/eerste = terjemahan editor CD3; tidak dinyatakan teks akta.",
+      "period": "1687",
+      "place_hint": "Painan (akta)",
+      "source_form": "Jang de pertuang nang satie",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/thesis/GM/gm_corpus.csv",
+            "letter_id": "05/p0024.xml",
+            "line_end": 601,
+            "line_start": 599,
+            "volume": "GM05"
+          },
+          "quote": "met 14 vaartuygen 1125 Maleyers, die ontboden sijn van zeker titulairen Konink van Manicabo, genaam t Jang de Pertuan, sig meteen uytgevende voor een heybge en herstelder der Mahumetaanse zeckte."
+        }
+      ],
+      "holder_id": "H:JDP_PRETENDER_1686",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM menyebutnya titulair dan gewaand ('gewaande heylige en opgeworpe Conink', GM 1687); dibedakan dari Manicabosen Keyser yang sah; identitas dengan pemegang Pagaruyung tidak ditentukan.",
+      "period": "1686",
+      "place_hint": "Billiton/Tulang Bawang",
+      "source_form": "titulairen Konink van Manicabo, genaamt Jang de Pertuan",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1679.md",
+            "line_end": 14752,
+            "line_start": 14751,
+            "volume": "DR1679"
+          },
+          "quote": "tusschen Jamby en Palembangh, vassael geweest zynde van den ouden overleden Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee"
+        }
+      ],
+      "holder_id": "H:KEYSER_LAMA_1679",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Narasi VOC retrospektif; nama tidak disebut.",
+      "period": "1679",
+      "place_hint": "Minangkabau",
+      "source_form": "den ouden overleden Keyser van Manincabo",
+      "title_line_id": "TITLE:KEYSER_MINANCABO"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1666-1667.md",
             "line_end": 6409,
             "line_start": 6409,
@@ -194,6 +509,26 @@
       "period": "1666-1667",
       "place_hint": null,
       "source_form": "ick (penulis surat, tanpa nama)",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1679.md",
+            "line_end": 14754,
+            "line_start": 14752,
+            "volume": "DR1679"
+          },
+          "quote": "Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee Coningen was verdeelt geworden, namentlyck de buytenkant aen des Keysers geadopteerden soon ende de binnenkant aen desselffs neve, onder denweleken dit"
+        }
+      ],
+      "holder_id": "H:NEVE_1679",
+      "holder_kind": "UNNAMED_RELATIVE",
+      "identity_status": "UNRESOLVED",
+      "period": "1679",
+      "place_hint": "binnenkant (sisi dalam)",
+      "source_form": "desselffs neve",
       "title_line_id": null
     },
     {
@@ -740,6 +1075,40 @@
     {
       "attested_by_source": true,
       "confidence": "MEDIUM",
+      "edge_id": "K:KEYSER_ADOPTED_SON_1679",
+      "from_id": "H:KEYSER_LAMA_1679",
+      "interpretation_caveat": "Adopsi (geadopteerd), bukan hubungan darah; sisi luar (buitenkant) realm; arah garis keturunan tidak dinyatakan.",
+      "kin_term_source": "geadopteerden soon",
+      "locator": {
+        "file": "docs/DR/DR1679.md",
+        "line_end": 14754,
+        "line_start": 14751,
+        "volume": "DR1679"
+      },
+      "quote": "tusschen Jamby en Palembangh, vassael geweest zynde van den ouden overleden Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee Coningen was verdeelt geworden, namentlyck de buytenkant aen des Keysers geadopteerden soon ende de binnenkant aen desselffs neve, onder denweleken dit",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:GEADOPTEERDE_SOON_1679"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:KEYSER_NEVE_1679",
+      "from_id": "H:KEYSER_LAMA_1679",
+      "interpretation_caveat": "'neve' = keponakan atau kerabat; satu kutipan; tidak menentukan kemenakan matrilineal; sisi dalam (binnenkant) realm.",
+      "kin_term_source": "neve",
+      "locator": {
+        "file": "docs/DR/DR1679.md",
+        "line_end": 14754,
+        "line_start": 14751,
+        "volume": "DR1679"
+      },
+      "quote": "tusschen Jamby en Palembangh, vassael geweest zynde van den ouden overleden Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee Coningen was verdeelt geworden, namentlyck de buytenkant aen des Keysers geadopteerden soon ende de binnenkant aen desselffs neve, onder denweleken dit",
+      "relation_type": "OTHER",
+      "to_id": "H:NEVE_1679"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
       "edge_id": "K:LETTERWRITER_DAUGHTER_MARRIAGE_1666",
       "from_id": "H:LETTER_WRITER_1666",
       "interpretation_caveat": "Pernikahan aliansi politik menurut penutur sendiri; 'dochter' adalah istilah Belanda (L1).",
@@ -944,6 +1313,67 @@
   ],
   "schema": "adat_tree/1",
   "title_lines": [
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Paduka Siri Sultan Achmet-chia (Minangkabau)",
+      "layer": "LOCAL_GELAR",
+      "note": "Garis nama berstatus kemungkinan (Ahmad Syah = hipotesis ejaan, -chia = Syah); bukan satu individu 1667-1681; homonim Achmet-chia regent Bayang dipisah.",
+      "source_forms": [
+        "Achmet Chia",
+        "Achmetchia",
+        "Agmettha",
+        "Agha Metcha",
+        "Ardimantchie"
+      ],
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Coninck/Coning/Vorst van Minancabo",
+      "layer": "L1_VOC_EXONYM",
+      "note": "Rendisi VOC 1664-1681 (terjemahan surat dan narasi); bukan bentuk lokal.",
+      "source_forms": [
+        "Coninck van Maningcabo",
+        "Coning van Manicabo",
+        "Minangcabosen coning",
+        "Vorst der Manicabers",
+        "Manucabusen Vorst"
+      ],
+      "title_line_id": "TITLE:CONINCK_MINANCABO"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Jang de Pertuan",
+      "layer": "LOCAL_GELAR",
+      "note": "Rumus lokal yang dipakai banyak polity (Indragiri, Bayang, Siam, Jakatra, Minangkabau); bukan penanda khusus raja Minangkabau.",
+      "source_forms": [
+        "Jang de Pertuan",
+        "Jan de Petuan",
+        "Jang de Pertuang",
+        "Jong dipertuan"
+      ],
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "exonym_candidate_of": [
+        "TITLE:JANG_DE_PERTUAN"
+      ],
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Keyser (van) Minancabo",
+      "layer": "L1_VOC_EXONYM",
+      "note": "Eksonim VOC. Penyamaan eksplisit oleh narator hanya DR1680 L7517-7518; GM 1686-88 membedakan Keyser yang sah dari Jang de Pertuan titulair. Tanpa exonym_of: padanan lokal belum ditetapkan peneliti.",
+      "source_forms": [
+        "Keyser van Manicabo",
+        "Manieabousen Keyser",
+        "Keyser van Manincabo",
+        "keijser van minicabo"
+      ],
+      "title_line_id": "TITLE:KEYSER_MINANCABO"
+    },
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
       "individual_identity_claimed": false,
