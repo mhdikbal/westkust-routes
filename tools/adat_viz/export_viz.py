@@ -23,6 +23,7 @@ from adat_tree import schema as S  # noqa: E402
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
 ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
+POLITICAL = ROOT / "data/research/adat_tree/political_relations.csv"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
 YEAR_MIN, YEAR_MAX = 1625, 1720
 Z_ATTEST = 3.0
@@ -57,21 +58,37 @@ PLACE_DEFS = [
     ("PLACE:COTTATENGA", "Cottatenga", r"cott?a\s*-?t[ae]ng|cotat|cota\s*tenga|kota\s*teng|koto",
      "Koto Tangah (kini kecamatan di Kota Padang), menurut peneliti", "HYPOTHESIS_RESEARCHER"),
     ("PLACE:SILLIDA", "Sillida / Salida", r"sill?[ie]da|selida|sileda|salida|salido|cillida", "Salido (Banda X); ejaan sumber Sillida/Selida/Salida", "SUMBER"),
-    ("PLACE:MENJUTA", "Menjuta / Majuta", r"menj?utt?a|manjuta|m[ae]jutt?e|majutta|muko", "Menjuta (ejaan sumber); Majutte dicatat 'Muko-Muko?' oleh pembaca, belum pasti", "SUMBER"),
+    ("PLACE:MENJUTA", "Menjuta / Majuta", r"menj?utt?a|manjutt?a|ma?jutt?[ae]|muko-?muko", "Menjuta (ejaan sumber); Majutte dicatat 'Muko-Muko?' oleh pembaca, belum pasti", "SUMBER"),
     ("PLACE:BATANGCAPAS", "Batangcapas", r"batan?g?\s*-?capas|bantaen\s*capas|bantancapas", "Batangcapas (Indrapura selatan); ejaan sumber", "SUMBER"),
     ("PLACE:PAINAN", "Painan", r"pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\s*kwartier",
      "Painan; varian sumber Paijnang, Pienen, Pynen, Pajenan", "SUMBER"),
     ("PLACE:PADANG", "Padang", r"padang", "Padang", "SUMBER"),
     ("PLACE:PRIAMAN", "Priaman / Pariaman", r"pr[iy]?aman|pariaman|priamon", "Pariaman; ejaan sumber Priaman", "SUMBER"),
-    ("PLACE:TIKU", "Tiku", r"ti[ck]+ou?|tiku|tico|calip|galiff|bandaer\s*cal|bandhaer\s*gal", "Tiku; 'Bandar Chaliepha/Galiffa' = Tiku menurut catatan kaki penerjemah", "SUMBER"),
+    ("PLACE:TIKU", "Tiku", r"ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\s*cal|bandhaer\s*gal", "Tiku; 'Bandar Chaliepha/Galiffa' = Tiku menurut catatan kaki penerjemah", "SUMBER"),
     ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou", "SUMBER"),
     ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
     ("PLACE:BAYANG", "Bayang", r"ba[yj]ang", "Bayang", "SUMBER"),
     ("PLACE:INDRAPURA", "Indrapura", r"indra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
     ("PLACE:BAROS", "Barus (Baros)", r"baros|barus|sinckel|singkel|sillebar|celebar", "Barus; ejaan sumber Baros", "SUMBER"),
-    ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*abo|maning\w*abo|minang\w*abo|manincab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
+    ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
+    ("PLACE:PAUH", "Pauw / Pauh", r"pa+uw|pauh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
+    ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
+    ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
+    ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\\bmanna\\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
     ("PLACE:UMUM", "Pesisir barat (tempat tak tentu)", r"$^", "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan", "SUMBER"),
 ]
+
+
+# Tata letak klaster: slot x dari utara ke selatan menurut garis pantai, jalur z pedalaman di belakang jalur pesisir.
+# Urutan geografis kasar untuk tata letak (bukan koordinat); Sungai Pagu dan Minangkabau berada di jalur pedalaman.
+PLACE_SLOTS = {
+    "PLACE:BAROS": (0, 0), "PLACE:TIKU": (7, 0), "PLACE:PRIAMAN": (14, 0), "PLACE:PADANG": (21, 0), "PLACE:COTTATENGA": (28, 0),
+    "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
+    "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
+    "PLACE:PAUH": (24.5, 0), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
+    "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:UMUM": (95, 0),
+}
+GOLDEN = 2.399963229728653
 
 
 # Varian ejaan tempat yang terbukti pada korpus (daftar tertulis; bukan hasil pencocokan pola).
@@ -250,6 +267,39 @@ def build(seed_path=SEED):
                 "layer": r["layer"], "role": r["role"], "voice": r["voice"], "relation_phrase": r["relation_phrase"],
                 "quote": r["quote"], "notes": r["notes"][:300],
                 "locator": {"corpus": "DR", "volume": r["volume"], "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}})
+    POL_CLASSES = {"SUBORDINATION", "OVERLORDSHIP_TRIBUTE", "APPOINTMENT_REPRESENTATION", "ALLIANCE_AGREEMENT", "HOSTILITY_CONFLICT"}
+    pol_by = {}
+    if POLITICAL.exists():
+        import csv as _csv
+        with open(POLITICAL, newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                pol_by[r["roster_id"]] = {"relation_class": r["relation_class"], "political": r["relation_class"] in POL_CLASSES, "other_party": r["other_party_form"],
+                                          "polity": r["other_party_polity"], "valence": r["valence"], "common_enemy": r["common_enemy_signal"],
+                                          "voc_signal": r["voc_pragmatism_signal"], "basis": r["basis_phrase"], "confidence": r["confidence"], "rationale": r["rationale"]}
+    for a in attestations:
+        if a["id"] in pol_by:
+            a["pol"] = pol_by[a["id"]]
+    periods = []
+    for name, lo, hi in (("<1660", 0, 1659), ("1660-1663", 1660, 1663), ("1664-1669", 1664, 1669), ("1670-1681", 1670, 1700)):
+        ps = [a for a in attestations if a.get("pol") and lo <= a["year"] <= hi]
+        pp = [a for a in ps if a["pol"]["political"]]
+        aceh = [a for a in pp if a["pol"]["polity"] == "ACEH"]
+        periods.append({
+            "period": name, "n_rows": len(ps), "n_political": len(pp), "aceh_political": len(aceh),
+            "aceh_share": round(len(aceh) / len(pp), 3) if pp else 0,
+            "aceh_subordination": sum(1 for a in aceh if a["pol"]["relation_class"] == "SUBORDINATION"),
+            "aceh_overlordship": sum(1 for a in aceh if a["pol"]["relation_class"] in ("OVERLORDSHIP_TRIBUTE", "APPOINTMENT_REPRESENTATION")),
+            "aceh_hostility": sum(1 for a in aceh if a["pol"]["relation_class"] == "HOSTILITY_CONFLICT"),
+            "anti_aceh": sum(1 for a in ps if a["pol"]["common_enemy"] == "ANTI_ACEH"),
+            "voc_political": sum(1 for a in pp if a["pol"]["polity"] == "VOC"),
+            "voc_contract_protection": sum(1 for a in ps if a["pol"]["voc_signal"] in ("SEEKS_VOC_PROTECTION", "VOC_CONTRACT")),
+            "voc_trade": sum(1 for a in ps if a["pol"]["voc_signal"] == "VOC_TRADE")})
+    political_summary = {
+        "note": "Ringkasan deskriptif untuk menguji hipotesis peneliti (teori konflik: musuh bersama Aceh sekitar 1660; pragmatisme penguasa lokal terhadap VOC). Ini bukan kesimpulan: sinyal hanya dihitung bila tertulis, dan roster adalah ekstraksi terarah, bukan sampel acak.",
+        "caveats": ["Periode 1664-1669 dibesarkan oleh satu surat 1664 (20 penanda tangan 'wegen de kroone van Aetsji' dicatat sebagai wakil Aceh).",
+                    "Sebelum 1660 hampir semua relasi politik adalah ke Aceh sebagai atasan; satu-satunya permusuhan tertulis (1659) menyebut pesisir terbelah: sebagian ingin lepas, sebagian bertahan.",
+                    "Jumlah baris per periode mengikuti kepadatan volume yang tersedia dan upaya ekstraksi, jadi bandingkan pangsa, bukan jumlah."],
+        "periods": periods}
     pn = {p["place_note_id"]: p for p in seed["place_notes"]}
     places = []
     for pid, label, pat, gloss, status in PLACE_DEFS:
@@ -259,7 +309,32 @@ def build(seed_path=SEED):
             gloss, status = pn[pid]["gloss"], "HYPOTHESIS_RESEARCHER"
         places.append({"id": pid, "label": label, "gloss": gloss, "status": status, "pattern": pat, "n_attestations": len(ats), "n_holders": len(hs),
                        "first_year": min(yrs) if yrs else None, "last_year": max(yrs) if yrs else None,
-                       "variants": PLACE_VARIANTS.get(pid, []), "source_forms": sorted({a["place"] for a in ats if a["place"]})[:12]})
+                       "slot_x": PLACE_SLOTS[pid][0], "lane_z": PLACE_SLOTS[pid][1], "variants": PLACE_VARIANTS.get(pid, []), "source_forms": sorted({a["place"] for a in ats if a["place"]})[:12]})
+    anchors = []
+    plx = {p["id"]: p for p in places}
+    for polity, (ax, az, label) in {"ACEH": (-14, 0, "Aceh (utara)"), "VOC": (21, 9, "VOC (Padang/Batavia)"), "OTHER": (108, 0, "Pihak luar lain"),
+                                    "JAMBI": (108, -4, "Jambi"), "BANTEN": (108, 4, "Banten")}.items():
+        anchors.append({"polity": polity, "label": label, "x": ax, "z": az})
+    for polity, pid in {"MINANGKABAU_KING": "PLACE:MINANGKABAU", "SUNGAI_PAGU": "PLACE:SUNGAI_PAGU", "BANDA_X": "PLACE:SILLIDA", "INDRAPURA": "PLACE:INDRAPURA",
+                        "PADANG_LOCAL": "PLACE:PADANG", "PRIAMAN_LOCAL": "PLACE:PRIAMAN", "PAINAN_LOCAL": "PLACE:PAINAN", "TIKU_LOCAL": "PLACE:TIKU",
+                        "OTHER_LOCAL": "PLACE:UMUM", "NONE": "PLACE:UMUM"}.items():
+        anchors.append({"polity": polity, "label": plx[pid]["label"], "x": plx[pid]["slot_x"], "z": plx[pid]["lane_z"]})
+    import math
+    members = {}
+    for a in attestations:
+        members.setdefault((a["place_id"], a["year"]), []).append((0, a["id"], a, a["actor"]))
+    for h in holders:
+        members.setdefault((h["place_id"], h["period"][0]), []).append((1, h["id"], h, h["label"]))
+    slot = {p["id"]: (p["slot_x"], p["lane_z"]) for p in places}
+    cards = []
+    for (pid, year), ms in sorted(members.items()):
+        ms.sort(key=lambda t: (t[0], t[1]))
+        sx, sz = slot[pid]
+        for i, (_, _, rec, _) in enumerate(ms):
+            r = 0.55 * math.sqrt(i); ang = i * GOLDEN
+            rec["cluster"] = {"x": round(sx + r * math.cos(ang), 3), "y": year - YEAR_MIN, "z": round(sz + r * math.sin(ang), 3)}
+        cards.append({"place_id": pid, "year": year, "n": len(ms), "ids": [t[1] for t in ms],
+                      "names": [t[3][:30] for t in ms[:6]], "x": sx, "y": year - YEAR_MIN, "z": sz})
     years = [p for h in holders for p in h["period"]]
     return {
         "schema": "adat_viz/1",
@@ -268,7 +343,8 @@ def build(seed_path=SEED):
         "years": {"min": YEAR_MIN, "max": YEAR_MAX, "attested_min": min(years), "attested_max": max(years)},
         "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM, "z_attest": Z_ATTEST},
         "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
-        "attestations": attestations, "places": places,
+        "attestations": attestations, "places": places, "cluster_cards": cards,
+        "political_summary": political_summary, "polity_anchors": anchors,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

@@ -15,16 +15,18 @@ const KIND_LABEL = { TITLED_AT_TIME: 'pemegang gelar pada satu waktu', NAMED_UNB
 const EDGE_LABEL = { KIN: 'Sisi kerabat', ALIAS: 'Alias (satu pemegang pada satu waktu)', CANDIDATE_SAME_HOLDER: 'Mungkin pemegang yang sama (kandidat)', EXONYM_OF: 'Eksonim dari', EXONYM_CANDIDATE: 'Kandidat padanan eksonim' };
 const REL2P = { SEJALAN: 'sejalan dengan sumber primer', MEMPERLUAS: 'memperluas sumber primer', BERBEDA: 'berbeda dari sumber primer', KONTEKS: 'konteks' };
 
-const state = { data: null, year: null, focus: null, place: null, view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
-  edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM']) };
+const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
+  edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM', 'POLITICAL']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
-const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = [];
+const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; const cardObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = [];
 const pickables = [];
 
 const locText = (l) => l ? `${l.corpus || ''} ${l.volume}${l.letter_id ? ' · ' + l.letter_id : ''} · baris ${l.line_start}${l.line_end && l.line_end !== l.line_start ? '–' + l.line_end : ''}` : '';
 const periodText = (p) => (p[0] === p[1] ? `${p[0]}` : `${p[0]}–${p[1]}`);
 const nameOf = (id) => { const d = state.data; return (d.hById.get(id) || d.tById.get(id) || d.pById.get(id) || d.plById?.get(id) || {}).label || (d.pById.get(id) || {}).source_form || d.aById?.get(id)?.actor || id; };
 const placeLink = (pid) => { const p = state.data.plById.get(pid); return p ? `<a href="#" data-focus="${esc(pid)}">${esc(p.label)}</a>` : '—'; };
+const POL_CLASS = { SUBORDINATION: 'tunduk kepada', OVERLORDSHIP_TRIBUTE: 'dikuasai/dikenai upeti oleh', APPOINTMENT_REPRESENTATION: 'wakil/pejabat dari', ALLIANCE_AGREEMENT: 'bersekutu/berkontrak dengan', HOSTILITY_CONFLICT: 'bermusuhan/memberontak terhadap', KINSHIP: 'kerabat (lihat lapisan kerabat)', TRADE_COMMERCE: 'dagang/utang', ROLE_DESCRIPTION: 'keterangan peran saja', UNCLEAR: 'tidak jelas' };
+const POL_COLOR = { HOSTILE: '--mar', SUBORDINATE: '--l1', ALLY: '--local', NEUTRAL: '--muted', NA: '--muted' };
 const LAYER_LABEL = { L1_VOC_TERM: 'istilah VOC (L1)', LOCAL_FORMULA: 'rumus lokal', UNCLEAR: 'tidak jelas' };
 
 async function main() {
@@ -47,9 +49,10 @@ async function main() {
   setYear(params.has('tahun') ? +params.get('tahun') : 1663, false);
   if (params.get('fokus')) focus(params.get('fokus'), false);
   if (params.get('tampilan') === 'tabel') setView('table');
+  if (params.get('mode') === 'klaster' && state.webgl) setMode('cluster', false);
   let seen = false; try { seen = localStorage.getItem('adatviz-help-seen') === '1'; } catch { /* penyimpanan tidak tersedia */ }
   if (!seen && !params.has('fokus') && !params.has('tanpabantuan')) showHelp(true);
-  window.adatViz = { state, focus, setYear, setView, preset, ready: true };
+  window.adatViz = { state, focus, setYear, setView, preset, setMode, ready: true };
   document.body.dataset.ready = '1';
 }
 
@@ -133,11 +136,56 @@ function buildScene() {
     const line = new THREE.Line(geo, mat); line.computeLineDistances(); line.userData = { kind: 'edge', id: e.id };
     scene.add(line); pickables.push(line); edgeObj.push({ line, e });
   }
+  scene.children.forEach((o) => { if (!o.isLight && o !== yearPlane) treeObjs.push(o); });
+  buildCluster();
   preset('depan');
   addEventListener('resize', onResize);
   renderer.domElement.addEventListener('pointermove', onMove);
   renderer.domElement.addEventListener('click', onClick);
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); });
+}
+function buildCluster() {
+  const d = state.data; clusterGroup = new THREE.Group(); clusterGroup.visible = false; scene.add(clusterGroup);
+  const coast = new THREE.Color(css('--local')); const inland = new THREE.Color(css('--sec'));
+  for (const pl of d.places) {
+    if (pl.n_attestations + pl.n_holders === 0) continue;
+    const col = pl.lane_z < 0 ? inland : coast;
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.12, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.18 }));
+    disc.position.set(pl.slot_x, -0.7, pl.lane_z); clusterGroup.add(disc);
+    const top = (pl.last_year ?? d.years.max) - d.years.min;
+    clusterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(pl.slot_x, -0.7, pl.lane_z), new THREE.Vector3(pl.slot_x, top + 1, pl.lane_z)]),
+      new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.25 })));
+    clusterGroup.add(label(pl.label, 'group', new THREE.Vector3(pl.slot_x, -2.2, pl.lane_z)));
+  }
+  for (const an of d.polity_anchors.filter((x) => ['ACEH', 'VOC', 'OTHER', 'JAMBI', 'BANTEN'].includes(x.polity))) {
+    const m0 = new THREE.Mesh(new THREE.OctahedronGeometry(1.1), new THREE.MeshStandardMaterial({ color: an.polity === 'ACEH' ? css('--mar') : an.polity === 'VOC' ? css('--sib') : css('--oth'), transparent: true, opacity: 0.85 }));
+    m0.position.set(an.x, -0.7, an.z); clusterGroup.add(m0); clusterGroup.add(label(an.label, 'group', new THREE.Vector3(an.x, -2.6, an.z)));
+  }
+  const m = new THREE.Matrix4();
+  cAtt = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.28), new THREE.MeshStandardMaterial({ color: 0xffffff }), Math.max(1, d.attestations.length));
+  d.attestations.forEach((a, i) => { m.makeTranslation(a.cluster.x, a.cluster.y, a.cluster.z); cAtt.setMatrixAt(i, m); cAtt.setColorAt(i, new THREE.Color(attColor(a, false))); });
+  cAtt.userData = { kind: 'c-att' }; clusterGroup.add(cAtt); pickables.push(cAtt);
+  cHold = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }), Math.max(1, d.holders.length));
+  d.holders.forEach((h, i) => { m.makeTranslation(h.cluster.x, h.cluster.y, h.cluster.z); cHold.setMatrixAt(i, m); cHold.setColorAt(i, new THREE.Color(holderLayer(h) === 'LOCAL_GELAR' ? css('--local') : css('--l1'))); });
+  cHold.userData = { kind: 'c-hold' }; clusterGroup.add(cHold); pickables.push(cHold);
+  // garis antar anggota klaster: kerabat (dan nanti relasi politik); alias/eksonim tidak digambar pada mode ini
+  const cpos = (id) => { const h = d.hById.get(id); if (h) return h.cluster; const a = d.aById.get(id); return a ? a.cluster : null; };
+  for (const e of d.edges) {
+    if (e.type !== 'KIN' && e.type !== 'CANDIDATE_SAME_HOLDER') continue;
+    const a = cpos(e.from); const b = cpos(e.to); if (!a || !b) continue;
+    const A = new THREE.Vector3(a.x, a.y, a.z); const B = new THREE.Vector3(b.x, b.y, b.z); const mid = A.clone().add(B).multiplyScalar(0.5); mid.z += 3 + A.distanceTo(B) * 0.08;
+    const geo = new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(28));
+    let mat;
+    if (e.type === 'KIN') { const color = css(REL_COLOR[e.relation_type] || '--oth'); const op = { HIGH: 1, MEDIUM: 0.8, LOW: 0.5 }[e.confidence] ?? 0.6;
+      mat = e.confidence === 'LOW' ? new THREE.LineDashedMaterial({ color, dashSize: 0.5, gapSize: 0.3, transparent: true, opacity: op }) : new THREE.LineBasicMaterial({ color, transparent: true, opacity: op }); }
+    else mat = new THREE.LineDashedMaterial({ color: css('--muted'), dashSize: 0.12, gapSize: 0.25, transparent: true, opacity: 0.9 });
+    const line = new THREE.Line(geo, mat); line.computeLineDistances(); line.userData = { kind: 'edge', id: e.id }; clusterGroup.add(line); pickables.push(line); clusterEdges.push({ line, e });
+  }
+}
+function setMode(mode, push = true) {
+  state.mode = mode; document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+  if (camera) preset('depan');
+  highlight(); if (push) syncUrl();
 }
 function attColor(a, active) {
   const base = a.layer === 'L1_VOC_TERM' ? css('--l1') : a.layer === 'LOCAL_FORMULA' ? css('--local') : css('--oth');
@@ -145,8 +193,8 @@ function attColor(a, active) {
 }
 function label(text, cls, pos) { const el = document.createElement('div'); el.className = 'label ' + cls; el.textContent = text; const o = new CSS2DObject(el); o.position.copy(pos); return o; }
 function preset(name) {
-  if (!camera) return; const d = state.data; const { xmin, xmax } = state.bounds;
-  const cx = (xmin + xmax) / 2; const cy = (d.span.min + d.span.max) / 2 - d.years.min; const cz = (d.layout.z_local + d.layout.z_exonym) / 2;
+  if (!camera) return; const d = state.data; const { xmin, xmax } = state.mode === 'cluster' ? { xmin: -8, xmax: 103 } : state.bounds;
+  const cx = (xmin + xmax) / 2; const cy = (d.span.min + d.span.max) / 2 - d.years.min; const cz = state.mode === 'cluster' ? -4 : (d.layout.z_local + d.layout.z_exonym) / 2;
   const span = xmax - xmin;
   const pos = { depan: [cx, cy + 4, span * 0.95 + 12], samping: [xmax + span * 0.75, cy + 6, cz + 6], miring: [cx + span * 0.55, cy + span * 0.45, span * 0.75] }[name] || [cx, cy, 60];
   camera.position.set(...pos); controls.target.set(cx, cy, cz); controls.update();
@@ -162,9 +210,11 @@ function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible), false).find((i) => i.object.userData.id || i.object.userData.kind === 'attest');
+  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible && (o.userData.kind !== 'c-att' && o.userData.kind !== 'c-hold' || state.mode === 'cluster') && (state.mode === 'cluster' ? (o.userData.kind === 'c-att' || o.userData.kind === 'c-hold' || o.userData.kind === 'edge') : o.userData.kind !== 'c-att' && o.userData.kind !== 'c-hold')), false).find((i) => i.object.userData.id || i.object.userData.kind === 'attest' || i.object.userData.kind === 'c-att' || i.object.userData.kind === 'c-hold');
   if (!hit) return null;
   if (hit.object.userData.kind === 'attest') return { kind: 'attest', id: state.data.attestations[hit.instanceId].id };
+  if (hit.object.userData.kind === 'c-att') return { kind: 'attest', id: state.data.attestations[hit.instanceId].id };
+  if (hit.object.userData.kind === 'c-hold') return { kind: 'holder', id: state.data.holders[hit.instanceId].id };
   return hit.object.userData;
 }
 function onMove(ev) {
@@ -230,7 +280,22 @@ function renderAttest(a) {
     <dl class="kv"><dt>Tahun</dt><dd>${a.year}</dd><dt>Tempat</dt><dd>${placeLink(a.place_id)} <span class="muted">(${esc(a.place)})</span></dd><dt>Wilayah</dt><dd>${a.region === 'INLAND' ? 'pedalaman' : 'pesisir barat'}</dd>
     <dt>Gelar dalam sumber</dt><dd lang="nl">${esc(a.title || '—')}</dd><dt>Lapisan</dt><dd>${esc(LAYER_LABEL[a.layer] || a.layer)}</dd>
     <dt>Peran</dt><dd>${esc(a.role || '—')}</dd><dt>Suara</dt><dd>${esc(a.voice || '—')}</dd>${a.relation_phrase ? `<dt>Frasa kedudukan</dt><dd lang="nl">${esc(a.relation_phrase)}</dd>` : ''}</dl>
+    ${a.pol ? polHtml(a.pol) : ''}
     <h3>Kutipan sumber primer</h3>${evidenceHtml([{ quote: a.quote, locator: a.locator }])}${a.notes ? `<p class="muted">${esc(a.notes)}</p>` : ''}`;
+}
+function polHtml(p) {
+  const head = p.political ? `<h3>Relasi politik</h3><p><b>${esc(POL_CLASS[p.relation_class])}</b> ${esc(p.other_party || p.polity)} <span class="muted">(${esc(p.polity)}; ${esc(p.valence)}; keyakinan ${esc(p.confidence)})</span></p>`
+    : `<h3>Keterangan, bukan relasi politik</h3><p class="muted">${esc(POL_CLASS[p.relation_class])}</p>`;
+  const sig = [p.common_enemy !== 'NONE' ? `sinyal musuh bersama: ${p.common_enemy}` : '', p.voc_signal !== 'NONE' ? `sinyal VOC: ${p.voc_signal}` : ''].filter(Boolean);
+  return head + (sig.length ? `<p class="warn">${esc(sig.join(' · '))} (tertulis dalam sumber)</p>` : '') + (p.basis ? `<p class="muted" lang="nl">dasar: “${esc(p.basis)}”</p>` : '') + `<p class="muted">${esc(p.rationale)}</p>`;
+}
+function renderAnalysis() {
+  const ps = state.data.political_summary; const pct = (x) => Math.round(x * 100) + '%';
+  return `<h2>Analisis politik: musuh bersama dan pragmatisme</h2><p class="muted">${esc(ps.note)}</p>
+    <table class="an"><thead><tr><th>Periode</th><th>Relasi politik</th><th>dengan Aceh</th><th>tunduk ke Aceh</th><th>Aceh sbg atasan/wakil</th><th>bermusuhan</th><th>sinyal anti-Aceh</th><th>dengan VOC</th><th>kontrak/perlindungan VOC</th></tr></thead><tbody>
+    ${ps.periods.map((p) => `<tr><td>${esc(p.period)}</td><td>${p.n_political}</td><td>${p.aceh_political} (${pct(p.aceh_share)})</td><td>${p.aceh_subordination}</td><td>${p.aceh_overlordship}</td><td>${p.aceh_hostility}</td><td>${p.anti_aceh}</td><td>${p.voc_political}</td><td>${p.voc_contract_protection}</td></tr>`).join('')}</tbody></table>
+    <h3>Cara membaca</h3><ul>${ps.caveats.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+    <p class="muted">Pola yang tampak: sebelum 1660 relasi politik hampir seluruhnya ke Aceh sebagai atasan; pada 1660–1663 pangsa Aceh turun dan permusuhan serta sinyal anti-Aceh muncul, bersama kontrak VOC pertama; sesudahnya VOC menjadi pihak utama. Ini sejalan dengan hipotesis, tetapi sinyal anti-Aceh yang tertulis hanya ${ps.periods.reduce((s0, p) => s0 + p.anti_aceh, 0)} baris dan satu di antaranya (1659) menyebut pesisir terbelah, bukan satu suara.</p>`;
 }
 function renderYearList(y) {
   const d = state.data; const hs = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const as = d.attestations.filter((a) => a.year === y);
@@ -289,10 +354,12 @@ function setYear(y, push = true) {
   highlight(); if (push) syncUrl();
 }
 function highlight() {
-  const d = state.data; const y = state.year;
+  const d = state.data; const y = state.year; const T = state.mode === 'title'; const Cm = state.mode === 'cluster';
+  if (clusterGroup) clusterGroup.visible = Cm;
+  for (const o of treeObjs) o.visible = T;
   for (const [id, o] of nodeObj) {
     const h = d.hById.get(id); const active = h.period[0] <= y && y <= h.period[1]; const near = h.period[0] - 2 <= y && y <= h.period[1] + 2;
-    const vis = state.layers.has(o.layer);
+    const vis = state.layers.has(o.layer) && T;
     o.mesh.visible = vis; if (o.mesh.userData.bar) o.mesh.userData.bar.visible = vis;
     const pfh = state.focus && d.plById.has(state.focus) ? state.focus : null;
     o.mesh.material.opacity = id === state.focus ? 0.95 : pfh ? (h.place_id === pfh ? 0.85 : 0.15) : active ? 0.7 : 0.3;
@@ -300,14 +367,15 @@ function highlight() {
     o.label.visible = vis && (state.allNames || id === state.focus || near);
     o.label.element.classList.toggle('focus', id === state.focus);
   }
-  for (const [, c] of colObj) { const vis = state.layers.has(c.layer); c.mesh.visible = vis; c.label.visible = vis; }
+  for (const [, c] of colObj) { const vis = state.layers.has(c.layer) && T; c.mesh.visible = vis; c.label.visible = vis; }
   for (const { line, e } of edgeObj) {
     const group = e.type.startsWith('EXONYM') ? 'EXONYM' : e.type;
     const endVis = [e.from, e.to].every((id) => (nodeObj.get(id)?.mesh.visible ?? colObj.get(id)?.mesh.visible ?? true));
-    line.visible = state.edgeTypes.has(group) && endVis;
+    line.visible = state.edgeTypes.has(group) && endVis && T;
   }
+  if (cAtt) updateCluster();
   if (attMesh) {
-    attMesh.visible = state.layers.has('ATTEST');
+    attMesh.visible = state.layers.has('ATTEST') && T;
     const pf = state.focus && d.plById.has(state.focus) ? state.focus : null;
     d.attestations.forEach((a, i) => attMesh.setColorAt(i, new THREE.Color(attColor(a, pf ? a.place_id === pf : (a.year === y || a.id === state.focus)))));
     attMesh.instanceColor.needsUpdate = true;
@@ -321,8 +389,40 @@ function highlight() {
   document.querySelectorAll('#ribbon .dot').forEach((c) => c.setAttribute('r', c.dataset.id === state.focus ? 6 : 4));
   document.querySelectorAll('#table-host tr[data-id]').forEach((r) => r.setAttribute('aria-selected', String(r.dataset.id === state.focus)));
 }
+function updateCluster() {
+  const d = state.data; const y = state.year; const pf = state.focus && d.plById.has(state.focus) ? state.focus : null;
+  d.attestations.forEach((a, i) => cAtt.setColorAt(i, new THREE.Color(attColor(a, pf ? a.place_id === pf : (a.year === y || a.id === state.focus)))));
+  if (cAtt.instanceColor) cAtt.instanceColor.needsUpdate = true;
+  cAtt.visible = state.layers.has('ATTEST');
+  for (const { line, e } of clusterEdges) line.visible = state.edgeTypes.has(e.type);
+  for (const l of polLines) clusterGroup.remove(l); polLines.length = 0;
+  if (state.mode === 'cluster' && state.edgeTypes.has('POLITICAL')) {
+    const anc = new Map(d.polity_anchors.map((x) => [x.polity, x]));
+    const ps = d.attestations.filter((a) => a.pol?.political && a.pol.polity !== 'NONE' && (pf ? a.place_id === pf : a.year === y));
+    for (const a of ps) {
+      const an = anc.get(a.pol.polity); if (!an || (an.x === a.cluster.x && an.z === a.cluster.z)) continue;
+      const A = new THREE.Vector3(a.cluster.x, a.cluster.y, a.cluster.z); const B = new THREE.Vector3(an.x, a.cluster.y, an.z);
+      const mid = A.clone().add(B).multiplyScalar(0.5); mid.z += 4 + A.distanceTo(B) * 0.06;
+      const color = css(POL_COLOR[a.pol.valence] || '--muted'); const dashed = a.pol.confidence === 'LOW';
+      const mat = dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.4, gapSize: 0.3, transparent: true, opacity: 0.55 }) : new THREE.LineBasicMaterial({ color, transparent: true, opacity: a.pol.confidence === 'HIGH' ? 0.95 : 0.7 });
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(20)), mat); line.computeLineDistances(); line.userData = { kind: 'pol', id: a.id };
+      clusterGroup.add(line); polLines.push(line);
+    }
+  }
+  for (const c of cardObjs) clusterGroup.remove(c); cardObjs.length = 0;
+  if (state.mode !== 'cluster') return;
+  const cards = d.cluster_cards.filter((c) => pf ? c.place_id === pf : c.year === y);
+  for (const c of cards) {
+    const pl = d.plById.get(c.place_id); const el = document.createElement('div'); el.className = 'label card';
+    el.classList.add('mini');
+    const short = pl.label.split(/[\/(]/)[0].trim();
+    el.innerHTML = pf ? `<b>${c.year}</b> · ${c.n} · ${esc(c.names.slice(0, 3).map((x) => x.split(/[,(]/)[0].trim()).join('; '))}` : `<b>${esc(short)}</b> ${c.n}`;
+    el.title = `${pl.label} ${c.year}: ${c.n} nama\n${c.names.join('\n')}${c.n > 6 ? '\n…' : ''}`;
+    const idx = d.places.indexOf(pl); const o = new CSS2DObject(el); o.position.set(c.x + (pf ? 4.6 : 0), c.y + (pf ? 0.4 : 1.4 + (idx % 2) * 1.6), c.z); clusterGroup.add(o); cardObjs.push(o);
+  }
+}
 function syncUrl() {
-  const p = new URLSearchParams(); p.set('tahun', state.year); if (state.focus) p.set('fokus', state.focus); if (state.view === 'table') p.set('tampilan', 'tabel');
+  const p = new URLSearchParams(); p.set('tahun', state.year); if (state.mode === 'cluster') p.set('mode', 'klaster'); if (state.focus) p.set('fokus', state.focus); if (state.view === 'table') p.set('tampilan', 'tabel');
   history.replaceState(null, '', '?' + p.toString());
 }
 function setView(v) {
@@ -340,12 +440,14 @@ function showHelp(on) {
 function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1));
+  $('btn-analysis').addEventListener('click', () => { $('panel-body').innerHTML = renderAnalysis(); });
   $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));
   $('btn-names').addEventListener('click', () => { state.allNames = !state.allNames; $('btn-names').setAttribute('aria-pressed', String(state.allNames)); highlight(); });
   $('btn-zoom-in').addEventListener('click', () => zoom(0.8)); $('btn-zoom-out').addEventListener('click', () => zoom(1.25));
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => preset(b.dataset.preset)));
+  document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $('btn-help').addEventListener('click', () => showHelp(true)); $('btn-help-close').addEventListener('click', () => showHelp(false));
   $('help').addEventListener('click', (ev) => { if (ev.target.id === 'help') showHelp(false); });
   document.querySelectorAll('[data-layer]').forEach((c) => c.addEventListener('change', () => { c.checked ? state.layers.add(c.dataset.layer) : state.layers.delete(c.dataset.layer); highlight(); }));
@@ -360,6 +462,7 @@ function wireUi() {
     else if (k === '?') showHelp(true);
     else if (k === 'ArrowLeft') setYear(state.year - 1);
     else if (k === 'ArrowRight') setYear(state.year + 1);
+    else if (k.toLowerCase() === 'k') setMode(state.mode === 'cluster' ? 'title' : 'cluster');
     else if (k === '1') preset('depan'); else if (k === '2') preset('samping'); else if (k === '3') preset('miring');
     else if (k === '+' || k === '=') zoom(0.8); else if (k === '-') zoom(1.25);
     else if (k.toLowerCase() === 'n') $('btn-names').click();

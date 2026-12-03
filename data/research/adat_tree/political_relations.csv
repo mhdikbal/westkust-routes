@@ -1,0 +1,462 @@
+roster_id,relation_class,political,other_party_form,other_party_polity,valence,common_enemy_signal,voc_pragmatism_signal,basis_phrase,confidence,rationale
+R5-1628-001,OVERLORDSHIP_TRIBUTE,YA,Coninck van Atchijn,ACEH,NEUTRAL,NONE,NONE,sulcken tollen oft lasten van incommen der cleeden ende t’ wttvoeren vanden peper te bettaelen,HIGH,"Pejabat raja Aceh memungut tol/beban atas kain dan ekspor lada di Priaman dan Tiku. Aktor adalah agen Aceh, bukan pihak pesisir."
+R5-1632-001,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,den Conninck ende andere principale orangkaijs,LOW,Kutipan hanya menyebut raja dan orangkaya dibujuk dengan hadiah kecil; arah relasi tidak tertulis.
+R5-1632-002,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,den Conninck ende andere principale orangkaijs,LOW,"Kolektif orangkaya; hanya disebut bersama raja dan hadiah kecil, tanpa relasi tertulis."
+R5-1632-003,HOSTILITY_CONFLICT,YA,Coninck van Andrigiri,OTHER,HOSTILE,NONE,NONE,met den Coninck van Andrigiri in oorloge geraeckt,HIGH,Teks menyatakan perang antara raja Indragiri dan raja Manicabers soal kepemilikan tempat.
+R5-1633-001,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die hem als Coninck opgewurpen hadde,MEDIUM,"Frasa hanya menyatakan klaim kedudukan sendiri; konflik/penaklukan hanya ada pada catatan roster, bukan pada kutipan."
+R5-1633-002,OVERLORDSHIP_TRIBUTE,YA,Coninck van Atchijn,ACEH,NEUTRAL,NONE,NONE,"een expressen commissaris met placcaeten, instructien, midtsgaders een parthije Achijnders affgevaerdicht hadde",HIGH,Komisaris diutus raja Aceh dengan plakat dan instruksi untuk memberlakukan tol Aceh di pesisir. Agen pihak luar.
+R5-1634-002,OVERLORDSHIP_TRIBUTE,YA,Coninck van Atchijn,ACEH,NEUTRAL,NONE,NONE,de offijcieren vanden Coninck van Atchijn van Indrapoera vertrocken sijnde,MEDIUM,"Pejabat raja Aceh yang berada di Indrapura telah pergi; keberadaan pejabat Aceh tersirat, tugasnya tidak dirinci di kutipan."
+R5-1634-003,OVERLORDSHIP_TRIBUTE,YA,den Coninck aldaer [Indrapura],INDRAPURA,NEUTRAL,NONE,NONE,door dien de pageluna van Priaman alle denpepervanIndrapuraontboden,MEDIUM,Pageluna Priaman memanggil seluruh lada Indrapura dan memerintah rajanya; tarikan komoditas atas pihak lain.
+R5-1634-004,SUBORDINATION,YA,pageluna van Priaman,PRIAMAN_LOCAL,SUBORDINATE,NONE,NONE,endeden Coninckaldaeralle zijnen peper nae Priaman te brengen wel expresselijck belast,MEDIUM,Raja Indrapura diperintahkan membawa semua ladanya ke Priaman oleh pageluna Priaman.
+R5-1636-001,UNCLEAR,TIDAK,"pangoran Aria, coninck van Jambij",JAMBI,NEUTRAL,NONE,NONE,"Queaij Wirga in ambassado gesonden door pangoran Aria, coninck van Jambij",LOW,Raja Manicabers menerima utusan Jambi; isi kunjungan (dagang/utang) hanya ada di catatan roster.
+R5-1636-002,OVERLORDSHIP_TRIBUTE,YA,Atchijnder,ACEH,SUBORDINATE,NONE,NONE,principalijck die daer vanden Atchijnder tot invoorderingh van desselffs tollen gestelt sijn,HIGH,Grooten Indrapura ditempatkan oleh orang Aceh untuk memungut tol Aceh.
+R5-1636-003,TRADE_COMMERCE,TIDAK,Barij,VOC,NEUTRAL,NONE,VOC_TRADE,Door den Pangalima van Priaman was gemelten Barij den handel aldaer ende in Tico geaccordeert,HIGH,Panglima Priaman mengizinkan dagang kepada Barij (koopman VOC) di Priaman dan Tiku.
+R5-1636-004,TRADE_COMMERCE,TIDAK,,VOC,NEUTRAL,NONE,NONE,schulden welcke aldaer van outs onder den sabandar noch hebben uijtstaen,MEDIUM,Utang/sisa lada pada syahbandar Celebar; pihak pemilik piutang (VOC) hanya tersirat dari konteks catatan.
+R5-1636-005,TRADE_COMMERCE,TIDAK,,VOC,NEUTRAL,NONE,NONE,die den Sabandar van outs noch schuldich is,MEDIUM,Utang/sisa lada pada syahbandar Celebar; pihak pemilik piutang (VOC) hanya tersirat dari konteks catatan.
+R5-1636-006,TRADE_COMMERCE,TIDAK,,VOC,NEUTRAL,NONE,NONE,restanten onder den sabandar in Celebar gelaten,MEDIUM,Utang/sisa lada pada syahbandar Celebar; pihak pemilik piutang (VOC) hanya tersirat dari konteks catatan.
+R5-1637-001,APPOINTMENT_REPRESENTATION,YA,coninck van Atchijn,ACEH,SUBORDINATE,NONE,NONE,panglima wegen den coninck van Atchijn,MEDIUM,Panglima Indrapura menulis kepada GG Batavia sebagai panglima atas nama raja Aceh (menurut frasa relasi).
+R5-1637-003,TRADE_COMMERCE,TIDAK,Gouverneur Generael,VOC,NEUTRAL,NONE,VOC_TRADE,brieffken nevens een schenckagie aende GG,LOW,Raja Manna mengirim surat dan hadiah lada kepada GG; jonk membawa lada. Tidak ada janji/kontrak tertulis.
+R5-1637-004,UNCLEAR,TIDAK,d'Ed. Hr Generael ende Raden van India,VOC,NEUTRAL,NONE,NONE,ten lasten vanden coopman Paulo Anthonio de Barij,LOW,Surat grooten Priaman kepada GG dan Raden; isi relasi tidak tampak pada frasa.
+R5-1637-005,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"Desen brieff gaet van wegen de Heeren serijammerBanssadieRadie,den",MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-006,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,hockum Poujulangh,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-007,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den maradin Moeda,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-008,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den radia Amat,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-009,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den sirij radia Set- ten,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-010,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den radia Manioorsa,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-011,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den leeled Radin,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-012,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den maradin Sirij Dewa,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-013,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den maradin (1),MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-014,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den gouserawa Pedir,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-015,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den gouserawa Pougemat,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-016,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den nagoda Issa,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-017,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den Boedingh,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-018,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den iman Balaij,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-019,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den iman Peengin,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-020,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den pougulo Datchim,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-021,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,pougulo Meter ofte constappel,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-022,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den oorcon Doenwa (ofte detwee schrijvers),MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-023,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,pougula Cawel,MEDIUM,Hanya daftar pengirim surat grooten Priaman dengan gelar; relasi ke pihak lain tidak tertulis pada baris ini.
+R5-1637-024,UNCLEAR,TIDAK,coninck van Atchijn,ACEH,NEUTRAL,NONE,NONE,datden coninck van Atchijn mij belooft heeft,LOW,"Penulis menyatakan bandar Priaman milik GG dan raja Aceh menjanjikan sesuatu; isi janji terpotong, jadi tidak dapat dikelaskan."
+R5-1637-025,TRADE_COMMERCE,TIDAK,Barij,VOC,NEUTRAL,NONE,NONE,ende noch van radia Manorssa salamporij vier stucx,LOW,Barang radia Manorssa dibawa lari Barij (menurut catatan); sengketa barang dagang.
+R5-1637-026,KINSHIP,TIDAK,radia Manorssa,PRIAMAN_LOCAL,NA,NONE,NONE,een kints kint van radia Manorssa,HIGH,"Istilah kerabat (cucu), ditandai untuk lapisan kerabat."
+R5-1637-027,APPOINTMENT_REPRESENTATION,YA,conincx van Atchien,ACEH,SUBORDINATE,NONE,NONE,den sabandaer des conincx van Atchien in Indrapoura,HIGH,Syahbandar milik raja Aceh berkedudukan di Indrapura; surat dibalas.
+R5-1637-028,APPOINTMENT_REPRESENTATION,YA,cooninck van Atchien,ACEH,SUBORDINATE,NONE,NONE,weegens den cooninck van Atchien in Tiecko ende Priaman resideerende,HIGH,Panglima bertindak atas nama raja Aceh dan berkedudukan di Tiku dan Priaman.
+R5-1637-029,UNCLEAR,TIDAK,d'Ed. Heer Generael,VOC,NEUTRAL,NONE,NONE,uijt den naemvanverscheijden orangh- caijs geschreeven,LOW,Surat ditulis nachoda atas nama orangkaya; penilaian VOC bukan relasi politik yang jelas.
+R6-001,APPOINTMENT_REPRESENTATION,YA,Coninck van Atchin,ACEH,SUBORDINATE,NONE,NONE,die de Panglima van Ticou leveren sal.,MEDIUM,Panglima Tiku disebut pelaksana firman raja Aceh dalam ringkasan komisaris.
+R6-002,TRADE_COMMERCE,TIDAK,Coninck van Atchin,ACEH,NEUTRAL,NONE,NONE,schult des Conincx van Atchin,LOW,Raja dan grooten Indrapura didekati soal utang raja Aceh; pihak tidak jelas.
+R6-004,ALLIANCE_AGREEMENT,YA,Capiteyn Gouverneur,VOC,ALLY,NONE,NONE,Batavia is Pagaroyongh ende Pagaroyongh is Batavia,MEDIUM,Pengirim menyatakan kesatuan dengan Batavia dalam suratnya kepada GG; tidak ada kontrak atau permintaan perlindungan yang tertulis.
+R6-006,SUBORDINATION,YA,Coninginne (Aceh),ACEH,SUBORDINATE,NONE,NONE,menunggu last vande Coninginne (Aceh),MEDIUM,Panglima dan grooten Indrapura menunggu perintah ratu Aceh.
+R6-007,HOSTILITY_CONFLICT,YA,orang gunung,OTHER,HOSTILE,ANTI_OTHER,NONE,"affgevallen"" dari mahkota Aceh",MEDIUM,Grooten pesisir berekspedisi melawan orang gunung yang disebut telah lepas dari mahkota Aceh. Berhubungan juga dengan Aceh sebagai pihak yang dibela.
+R6-008,OVERLORDSHIP_TRIBUTE,YA,Majesteit,ACEH,SUBORDINATE,NONE,NONE,menolak tolvryheyt Grol; schulden Majesteit dulu,LOW,Panglima Tiku menolak pembebasan tol bagi Grol dan menuntut utang kepada Majesteit; peran sebagai penagih Aceh tersirat.
+R6-009,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,"aenden Orangcava Paducca Siry, radja Panglima, (') Bandaer Calipha",MEDIUM,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-010,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,den orangcaya Siry radja,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-011,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,orangcaya Besar radja Indra Moeda,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-012,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,radja Sittia Wangsa,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-013,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,radja Indra Macotta radja Lalangh,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-014,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Toon Pate en Sanglielie,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-015,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Toon Pate en Sanglielie,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-016,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,aen Siribidj d'radja Panglima Priaman,MEDIUM,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-017,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,den Maradja Ananda,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-018,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Orangcaya Sry Amar Bangsa deradja,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-019,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,"Maradja Moeda, radja Amat",LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-020,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,"Maradja Moeda, radja Amat",LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-021,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Maradja Srydewa radja Indra Moeda,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-022,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Maradja Srydewa radja Indra Moeda,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-023,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,radja Sittia Leladeradja,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-024,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Maradja Indra en Maradja Istja,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-025,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,Maradja Indra en Maradja Istja,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-026,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,aen radja Indra Wanghsa Panglima Indra Poura en radja Mangsor,MEDIUM,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-027,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,aen radja Indra Wanghsa Panglima Indra Poura en radja Mangsor,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-028,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,radja Moedasar Permey de Wanghsa,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-029,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,aen Bendhara Segol Kselam Panglima Padangh,MEDIUM,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-030,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,dato Besar dato Moeda Radja Palawan,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-031,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,dato Besar dato Moeda Radja Palawan,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-032,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,dato Besar dato Moeda Radja Palawan,LOW,"Tercantum sebagai alamat firman ratu Aceh; subordinasi tersirat dari perintah, tidak dinyatakan eksplisit; penempatan kota dari urutan alamat."
+R6-033,SUBORDINATION,YA,Coninginne van Atchyn,ACEH,SUBORDINATE,NONE,NONE,mitsgaders aen alle de grooten en vassalen van myne steeden aldaer.,MEDIUM,Firman dialamatkan juga kepada grooten dan vassalen kota; nachoda Caya tercantum sebagai alamat.
+R6-034,SUBORDINATION,YA,penguasa Aceh,ACEH,SUBORDINATE,NONE,NONE,hebbe ick ordre gegeven aen alle panglimaas van alle die quartieren,MEDIUM,Penguasa Aceh menyatakan memberi perintah kepada semua panglima di kuartir.
+R6-035,SUBORDINATION,YA,coninginne van Atchijn,ACEH,SUBORDINATE,NONE,NONE,haere onderdanen in dese niet dwingen wil,MEDIUM,Ratu Aceh disebut tidak mau memaksa onderdanen dalam pemindahan bandar; sebutan onderdanen eksplisit.
+R6-036,TRADE_COMMERCE,TIDAK,coninginne,ACEH,NEUTRAL,NONE,NONE,voldoeninge van coninginnes schult aen de tollen gecort,MEDIUM,Utang ratu dipotong dari tol; transaksi keuangan.
+R6-037,UNCLEAR,TIDAK,coningin,ACEH,NEUTRAL,NONE,NONE,het beter was dat haer Ed. een expressen aen den Panglima sand,LOW,Usul mengirim utusan dan hadiah kepada panglima agar memohon kepada ratu; relasi panglima dengan ratu tidak dinyatakan.
+R6-038,SUBORDINATION,YA,coningin (Aceh),ACEH,SUBORDINATE,NONE,NONE,menulis kepada coningin (Aceh),LOW,"Panglima Tiku menulis kepada ratu Aceh; hanya pelaporan, subordinasi tersirat."
+R6-047,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"Veel tabe, van wegens radja Mangsorssa ende van wegens den Boedjangh",LOW,Pengirim salam surat bersama; mandament van onsen heer tidak jelas rujukannya.
+R6-048,APPOINTMENT_REPRESENTATION,YA,Atchien,ACEH,NEUTRAL,NONE,NONE,diutus ke Atchien (L1455),LOW,Boedjangh disebut dikirim ke Atchien; sifat tugas tidak dinyatakan.
+R6-049,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,co-pengirim salam,LOW,Hanya co-pengirim salam; tanpa relasi.
+R6-050,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,co-pengirim salam,LOW,Hanya co-pengirim salam; tanpa relasi.
+R6-051,TRADE_COMMERCE,TIDAK,,NONE,NEUTRAL,NONE,NONE,menolak menerima rijexdaelders,LOW,"Panglima menolak menerima rijksdaalder; soal pembayaran, pihak lain tidak disebut."
+R6-052,UNCLEAR,TIDAK,Gouverneur Generael,VOC,NEUTRAL,NONE,NONE,"menyebut GG ""mijnen broeder""",LOW,"Sebutan ""broeder"" kepada GG adalah rumus; tidak dipaksa sebagai kerabat atau aliansi."
+R6-053,TRADE_COMMERCE,TIDAK,capiteijn moor,OTHER,NEUTRAL,NONE,NONE,pengadu soal utang nachoda Tick,LOW,Surat soal utang nachoda Tick kepada capiteijn moor.
+R6-054,TRADE_COMMERCE,TIDAK,,NONE,NEUTRAL,NONE,NONE,pergi ke Jacatra menagih nachoda Tick untuk radja Tanckas,LOW,Pergi ke Jacatra menagih utang atas nama pihak lain.
+R6-055,TRADE_COMMERCE,TIDAK,,NONE,NEUTRAL,NONE,NONE,pergi ke Jacatra bersama radja Bangsoe,LOW,Pergi bersama untuk menagih utang; penagihan hanya dari konteks baris.
+R6-056,TRADE_COMMERCE,TIDAK,,NONE,NEUTRAL,NONE,NONE,het procedido van den peper aff- geijscht,MEDIUM,Menuntut hasil penjualan lada.
+R6-057,TRADE_COMMERCE,TIDAK,,NONE,NEUTRAL,NONE,NONE,het procedido van den peper aff- geijscht,MEDIUM,Menuntut hasil penjualan lada.
+R6-058,APPOINTMENT_REPRESENTATION,YA,capiteijn moor,OTHER,NEUTRAL,NONE,NONE,"soo sal ick radja Bangsoe senden, om den capiteijn moor te comen groeten",MEDIUM,Radja Tanckas akan mengutus radja Bangsoe menyapa capiteijn moor.
+R6-060,TRADE_COMMERCE,TIDAK,,NONE,NA,NONE,NONE,den peper voor de maijt Maradja ende van mijn onderdanen van Priaman,LOW,Soal kepemilikan lada; hubungan maijt Maradja tidak jelas.
+R6-061,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,"ende sijn sijluijden met de joncq van radja Tanckas, wederom op Priamon gecomen.",LOW,Orang Maradja Deessa kembali dengan jong radja Tanckas; relasi tidak dinyatakan.
+R6-062,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die het lant ende de bandhaer Galiffa toecompt,MEDIUM,Hanya menyatakan penguasaan tanah dan bandar tanpa pihak lain.
+R6-064,KINSHIP,TIDAK,,OTHER_LOCAL,NA,NONE,NONE,Vorders mijn broeder Radja Magat ende Maradja Datoe den Generael,LOW,"Istilah broeder, ditandai; bisa rumus bukan kerabat."
+R6-065,APPOINTMENT_REPRESENTATION,YA,den Generael,VOC,NEUTRAL,NONE,NONE,Vorders mijn broeder Radja Magat ende Maradja Datoe den Generael,LOW,Tampak diutus bersama Radja Magat kepada Generael; kalimat terpotong.
+R6-066,APPOINTMENT_REPRESENTATION,YA,Batavia,VOC,NEUTRAL,NONE,NONE,diutus panglima van Sileda ke Batavia,MEDIUM,Pangoulouw Cawol diutus panglima Sileda ke Batavia.
+R6-067,TRADE_COMMERCE,TIDAK,VOC,VOC,NEUTRAL,NONE,NONE,menolak harga VOC,MEDIUM,Panglima dan grooten menolak harga VOC; soal perdagangan.
+R7-001,UNCLEAR,TIDAK,van Voorst,VOC,NEUTRAL,NONE,NONE,had van Voorst den panghlima ende de grooten van Sillida aen boort gekregen,LOW,Dibawa ke kapal oleh van Voorst; sifat (sukarela/tawanan) tidak dinyatakan.
+R7-003,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,aen de gouverneurs ofte panglimas van Priaman en Ticou,LOW,Mereka hanya alamat surat; tanpa relasi tertulis.
+R7-004,SUBORDINATION,YA,Atchinse coninginne,ACEH,SUBORDINATE,NONE,NONE,van de Atchinse coninginne hadde last gecregen,HIGH,Panglima pantai barat menerima perintah dari ratu Aceh dan menangkap pegawai VOC (juga ada unsur permusuhan terhadap VOC).
+R7-007,SUBORDINATION,YA,croone van Aetchin,ACEH,SUBORDINATE,NONE,NONE,als onder de croone staende,HIGH,"Panglima Sillida, Tiku, Priaman digambarkan berada di bawah mahkota Aceh."
+R7-010,HOSTILITY_CONFLICT,YA,Aetchin,ACEH,HOSTILE,ANTI_ACEH,NONE,d’een Aetchin wilde affvallen ende d’ander daer by blyven,HIGH,"Orangkaya pesisir terpecah: sebagian ingin lepas dari Aceh, sebagian bertahan. Sinyal ANTI_ACEH tertulis tetapi hanya sebagian pihak."
+R7-013,HOSTILITY_CONFLICT,YA,de onse,VOC,HOSTILE,NONE,NONE,"de panglimas van de Sumatrase westcust, in den jare 1661 ende 1656 aen de onse gepleecht",MEDIUM,Panglima pantai barat dituduh (dalam syarat damai VOC-Aceh) melakukan pembunuhan terhadap orang VOC; tahun 1661 dari teks sumber.
+R1-0009,SUBORDINATION,YA,,ACEH,SUBORDINATE,NONE,NONE,hebbe nu gelast te voldoen alle 'sComps middelen op de Westcust,LOW,Pengirim Aceh memerintahkan pembayaran dana Kompeni di pantai barat; pihak pengirim dari catatan.
+R1-0013,OVERLORDSHIP_TRIBUTE,YA,,NONE,NEUTRAL,NONE,NONE,alsoo op alle plaetsen panglimas gestelt werden,LOW,Panglima ditempatkan di tiap tempat; penempatnya tidak disebut di kutipan.
+R1-0014,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,dat Oelobalang Radia jegenwoordig is residerende op,LOW,Hanya kedudukan tempat tinggal di Padang.
+R1-0016,ROLE_DESCRIPTION,TIDAK,Gouverneur Generael,VOC,NA,NONE,NONE,in 't land van Painan,LOW,Hanya pengirim surat kepada GG dengan keterangan tempat.
+R1-0017,ALLIANCE_AGREEMENT,YA,Gouverneur Generael,VOC,ALLY,NONE,VOC_TRADE,uyt vreese en ontsach van den Gouverneur Generael,MEDIUM,Soutan membantu orang Belanda berdagang di Sillida karena takut dan segan kepada GG; nama Radja Carbou diberikan Belanda.
+R1-0019,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in 'tland van Painan, ende van alle de 4 quartieren",MEDIUM,Hanya pengirim salam dan keterangan tempat.
+R1-0020,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in 'tland van Painan, ende van alle de 4 quartieren",MEDIUM,Hanya pengirim salam dan keterangan tempat.
+R1-0021,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in 'tland van Painan, ende van alle de 4 quartieren",MEDIUM,Hanya pengirim salam dan keterangan tempat.
+R1-0022,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in 'tland van Painan, ende van alle de 4 quartieren",MEDIUM,Hanya pengirim salam dan keterangan tempat.
+R1-0023,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in 'tland van Painan, ende van alle de 4 quartieren",MEDIUM,Hanya pengirim salam dan keterangan tempat.
+R1-0024,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in 'tland van Painan, ende van alle de 4 quartieren",MEDIUM,Hanya pengirim salam dan keterangan tempat.
+R1-0028,KINSHIP,TIDAK,Radja Carbou,PAINAN_LOCAL,NA,NONE,NONE,"voorstander ende oudste zoon is van onsen meester, Radja Carbou",HIGH,"Istilah kerabat (putra sulung), ditandai; voorstander dan meester bisa bermuatan politik."
+R1-0029,SUBORDINATION,YA,ons,OTHER,NEUTRAL,NONE,NONE,"onsen meester, Radja Carbou",LOW,"Pembicara menyebut Radja Carbou ""onsen meester"" (hubungan tuan-bawahan); identitas pembicara tidak tertulis di baris. Frasa ""oudste zoon"" juga kerabat."
+R1-0030,HOSTILITY_CONFLICT,YA,kroon van Achin,ACEH,HOSTILE,ANTI_ACEH,NONE,om haer van de kroon van Achin te ontslaen,MEDIUM,"Para grooten Sillida ""geinclineert"" melepaskan diri dari mahkota Aceh; baru kecenderungan, belum tindakan."
+R1-0032,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,ANTI_OTHER,NONE,zyne hulpe tegen die van Quaman,LOW,"VOC mengupayakan bantuan Koning Manicabers melawan ""die van Quaman""; pihak VOC tersirat dari ""beschonken"" (hadiah), bukan nama."
+R1-0036,SUBORDINATION,YA,panglima,ACEH,SUBORDINATE,NONE,NONE,staende onder de gehoorsaemheyt van den gemelde panglima,MEDIUM,"Orang Paeuw berada di bawah ketaatan panglima; panglima sebagai pejabat Aceh berdasar konteks baris-baris lain, bukan kutipan ini."
+R1-0038,ALLIANCE_AGREEMENT,YA,wy,VOC,ALLY,NONE,VOC_TRADE,dese Koning zyne havens voor ons zal openen,MEDIUM,"Koning Bajang meminta VOC berdagang di negerinya dan disepakati (""geaccordeert"") pelabuhan dibuka bagi VOC."
+R1-0041,ALLIANCE_AGREEMENT,YA,Compagnie,VOC,NEUTRAL,NONE,NONE,tot de bescherming van de Compagnie te trecken,LOW,"Inisiatif VOC membujuk land grooten dari mahkota Aceh; tidak tertulis mereka meminta, jadi tidak dicatat sebagai SEEKS_VOC_PROTECTION."
+R1-0042,APPOINTMENT_REPRESENTATION,YA,Dato Pekepia,OTHER_LOCAL,NEUTRAL,NONE,NONE,als volle macht hebbende van Dato Pekepia,HIGH,Bertindak dengan kuasa penuh Dato Pekepia (wakil).
+R1-0043,APPOINTMENT_REPRESENTATION,YA,Dato Pekepia,OTHER_LOCAL,NEUTRAL,NONE,NONE,als volle macht hebbende van Dato Pekepia,HIGH,Bertindak dengan kuasa penuh Dato Pekepia (wakil).
+R1-0044,APPOINTMENT_REPRESENTATION,YA,Dato Pekepia,OTHER_LOCAL,NEUTRAL,NONE,NONE,als volle macht hebbende van Dato Pekepia,HIGH,Bertindak dengan kuasa penuh Dato Pekepia (wakil).
+R1-0045,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,de principaelste van dat ryck peper land,HIGH,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0047,TRADE_COMMERCE,TIDAK,Comp,VOC,NA,NONE,VOC_TRADE,blyft aen de Comp schuldig 76 baaren,HIGH,Utang lada/uang kepada VOC; sisa ditagih dari ahli waris di Aceh (hanya urusan utang).
+R1-0051,OVERLORDSHIP_TRIBUTE,YA,,ACEH,SUBORDINATE,NONE,VOC_TRADE,bestraffing aen den panglima ende grooten in Sillida,MEDIUM,"Hukuman atas izin rumah bagi Belanda tanpa sepengetahuan; pemberi hukuman (Aceh/estemie) hanya dari catatan roster, bukan kutipan."
+R1-0052,OVERLORDSHIP_TRIBUTE,YA,Achin,ACEH,SUBORDINATE,NONE,NONE,gedeporteert ende in Achin opontboden,HIGH,"Panglima dicopot, dipanggil ke Aceh, dan diganti pejabat lain yang dikirim."
+R1-0056,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,syn soon,HIGH,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0057,APPOINTMENT_REPRESENTATION,YA,Sultan Mametha,INDRAPURA,NEUTRAL,NONE,NONE,te stellen in de regeering van Majuta,MEDIUM,"Radja Silleman ditempatkan dalam pemerintahan Majuta oleh Sultan Mametha dkk; juga ""schoonsoon"" (kerabat)."
+R1-0058,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,synoudstedochters,MEDIUM,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0059,APPOINTMENT_REPRESENTATION,YA,alle de grooten van Sillida,PAINAN_LOCAL,NEUTRAL,NONE,NONE,uyt den name ende van wegen alle de grooten van Sillida,HIGH,Utusan pembawa surat atas nama seluruh grooten Sillida.
+R1-0066,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,als vaders erkent,LOW,"""Vaders"" diduga istilah kerabat metaforis untuk Koning; ditandai saja."
+R1-0070,SUBORDINATION,YA,pongelou Radja Couto,BANDA_X,NEUTRAL,NONE,NONE,heeft onder sich den pongelou Radja Couto,MEDIUM,Pongelou berada di bawah Radja Cambang; aktor di posisi atas.
+R1-0071,SUBORDINATION,YA,Radja Cambang,BANDA_X,SUBORDINATE,NONE,NONE,heeft onder sich den pongelou Radja Couto,MEDIUM,Pongelou Couto berada di bawah Radja Cambang (subjek kalimat).
+R1-0074,SUBORDINATION,YA,,BANDA_X,SUBORDINATE,NONE,NONE,heeft onder sich den pongelou Datto Satty,LOW,Pongelou berada di bawah seorang Koning; subjek tidak diulang di kutipan.
+R1-0075,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"die aldaer wel de vermogenste endoordringenste is van alle die geene, die in Zillida syn",MEDIUM,Hanya penilaian kekuatan; tidak ada pihak relasi.
+R1-0077,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,nae hem volgt Radja Indra Moeda,LOW,Urutan peringkat saja.
+R1-0079,APPOINTMENT_REPRESENTATION,YA,de 4 Koningen,BANDA_X,NEUTRAL,NONE,NONE,als volle macht hebbende van de 4 Koningen,HIGH,Pongelous bertindak dengan kuasa penuh empat Koning.
+R1-0080,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,buytenderegeering,LOW,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0081,OVERLORDSHIP_TRIBUTE,YA,die van Achin,ACEH,SUBORDINATE,NONE,NONE,jaarlycks een seekere schatting betaelt,HIGH,Leluhur Sungai Pagu masuk verbond dengan Aceh dan membayar schatting tahunan; ditulis sebagai masa lampau.
+R1-0083,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,de voornaemste regent van Ticco,MEDIUM,"""Regent"" istilah Belanda; fungsi/tempat saja."
+R1-0084,SUBORDINATION,YA,Soureradja,TIKU_LOCAL,SUBORDINATE,NONE,NONE,syn dienaer,MEDIUM,"Disebut ""dienaer"" dan diutus ke Sillida; majikan Soureradja diambil dari bidang aktor roster."
+R1-0087,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,oppergesachhebbers,MEDIUM,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0088,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,oppergesachhebbers,MEDIUM,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0090,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,het oppergesach heeft over 'slands saaken in Padang,MEDIUM,Otoritas atas urusan negeri tanpa pihak lain yang disebut.
+R1-0092,HOSTILITY_CONFLICT,YA,Indrapouresen,INDRAPURA,HOSTILE,NONE,NONE,om welken de Indrapouresen gerevolteert hebben,MEDIUM,Orang Indrapura memberontak demi/terkait Radja Silleman.
+R1-0093,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,syn soon,HIGH,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0094,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,syn vader,HIGH,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0095,HOSTILITY_CONFLICT,YA,Achinse jock,ACEH,HOSTILE,ANTI_ACEH,NONE,het Achinse jock van haaren halse te werpen,HIGH,"Tertulis niat membuang ""Achinse jock"" dan tidak lagi memberi hommagie kepada mahkota Aceh."
+R1-0101,ALLIANCE_AGREEMENT,YA,orangcaya Soureradja,OTHER_LOCAL,ALLY,NONE,NONE,haer selven als een lichaem verbonden,HIGH,Sultan dan orangcaya saling bersumpah tidak meninggalkan satu sama lain.
+R1-0107,APPOINTMENT_REPRESENTATION,YA,de vier Koningen,BANDA_X,NEUTRAL,NONE,NONE,vollmacht hebben van de vier Koningen,LOW,Utusan berkuasa penuh dari vier Koningen; identitas empat Koning tak jelas di kutipan (diperkirakan Banda X dari baris lain).
+R1-0108,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,de soon is van Radja Carbao,MEDIUM,Istilah anak; baris juga memuat peran utusan dengan kuasa penuh.
+R1-0113,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,edelen des Koninks,LOW,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0118,HOSTILITY_CONFLICT,YA,"Sultan, Mahamed Chia",INDRAPURA,HOSTILE,NONE,NONE,eenig verschil gehad heeft met de twintig raadsheeren,LOW,"""Verschil"" (perselisihan) antara Sultan dan dua puluh raadsheeren; tingkat konflik tak jelas."
+R1-0119,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,onse soon,MEDIUM,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0121,TRADE_COMMERCE,TIDAK,Engelsen,OTHER,NA,NONE,NONE,haar peper aen de Engelsen hebben vercocht,MEDIUM,Tempat-tempat dikuasai Mahamed Chia yang menjual lada kepada Inggris.
+R1-0123,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,onse soon,MEDIUM,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0125,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,onse soon,MEDIUM,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R1-0127,SUBORDINATION,YA,croon Jamby,JAMBI,SUBORDINATE,NONE,NONE,die sich de croon Jamby onderworpen heeft,MEDIUM,"Berontak melawan Jambi lalu ""onderworpen""; kelas utama tunduk, pemberontakan sebelumnya disebut juga."
+R1-0129,SUBORDINATION,YA,Radja Pagger Oedjong,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,staende onder een Radja Pagger Oedjong,HIGH,Empat regent subaltern berada di bawah Radja Pagger Oedjong.
+R1-0130,SUBORDINATION,YA,4 subalterne regenten,OTHER_LOCAL,NEUTRAL,NONE,NONE,staende onder een Radja Pagger Oedjong,MEDIUM,"Aktor adalah pihak atas; ""Keyser"" gelar eksonim Belanda dari Evert, bukan gelar lokal."
+R1-0131,SUBORDINATION,YA,het gansche land,OTHER,NEUTRAL,NONE,NONE,onder wiens heerschappye ten rechten het gansche land staat,LOW,Klaim otoritas atas seluruh negeri (versi pelapor); pihak tak spesifik.
+R1-0135,HOSTILITY_CONFLICT,YA,de kroone van Achin,ACEH,HOSTILE,ANTI_ACEH,NONE,beslooten de kroone van Achinteenemael afte vallen,HIGH,Utusan Sungai Pagu dan landgrooten Indrapura/Tiku/Padang memutuskan sepenuhnya melepaskan diri dari mahkota Aceh.
+R1-0137,HOSTILITY_CONFLICT,YA,panglimas ende andere ministers van 't Achinse hof,ACEH,HOSTILE,ANTI_ACEH,VOC_CONTRACT,de panglimas ende andere ministers van 't Achinse hof met alle haaren aenhang uyt te setten,MEDIUM,Kontrak berisi pengusiran panglima Aceh (catatan roster: kontrak); pihak VOC dalam kontrak tidak tertulis eksplisit di kutipan.
+R1-0138,ALLIANCE_AGREEMENT,YA,nederlandse Compe,VOC,ALLY,NONE,SEEKS_VOC_PROTECTION,onder de protectie ende bescherminge van de gemelte nederlandse Compe,HIGH,Indrapura ditempatkan di bawah protectie VOC dalam kontrak yang ditandatangani landheeren dan grooten.
+R1-0141,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,dat de pangoran der Manicabers ende den pangoran van Jamby op een seekere bestemde plaets by malcander souden komen,LOW,Pertemuan dua pangoran; sifat relasi (damai/perundingan) tidak tertulis.
+R1-0144,HOSTILITY_CONFLICT,YA,,OTHER,HOSTILE,NONE,NONE,Manicabers dorpen afhandig hadde gemaeckt,LOW,"Desa Minangkabau diambil (""afhandig""); pelaku tidak tampak di kutipan."
+R1-0145,ALLIANCE_AGREEMENT,YA,onse protectie,VOC,ALLY,NONE,NONE,die van de Westcust onder onse protectie hebben genomen,MEDIUM,"Pernyataan VOC sendiri bahwa Pantai Barat ditaruh di bawah protectie; bukan permintaan lokal, maka tanpa SEEKS_VOC_PROTECTION. Perang VOC-Aceh adalah sikap VOC."
+R1-0149,OVERLORDSHIP_TRIBUTE,YA,Achin,ACEH,SUBORDINATE,NONE,NONE,van Achin tot gemelte Priaman was aengecomen,MEDIUM,Panglima baru dikirim dari Aceh ke Priaman; penempatan pejabat.
+R1-0152,OVERLORDSHIP_TRIBUTE,YA,Batangcapas en Serantey,BANDA_X,NEUTRAL,NONE,NONE,"oupetey, een seer gering tribuyt",HIGH,Hanya dua negori membayar oupetey (tribut kecil) kepada panglima sepuluh Bandaers untuk Aceh.
+R1-0155,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die het roer van haere regeering in handen hebben,HIGH,Pemegang kendali pemerintahan negeri Canary; fungsi saja.
+R1-0156,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die het roer van haere regeering in handen hebben,HIGH,Pemegang kendali pemerintahan negeri Canary; fungsi saja.
+R1-0157,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die het roer van haere regeering in handen hebben,HIGH,Pemegang kendali pemerintahan negeri Canary; fungsi saja.
+R1-0158,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die het roer van haere regeering in handen hebben,HIGH,Pemegang kendali pemerintahan negeri Canary; fungsi saja.
+R1-0159,APPOINTMENT_REPRESENTATION,YA,die van Songey Pagou,SUNGAI_PAGU,NEUTRAL,NONE,NONE,van wegen die van Songey Pagou,MEDIUM,"Memegang otoritas atas gehucht ""van wegen"" Sungai Pagu (atas nama)."
+R1-0166,SUBORDINATION,YA,syne meesters,OTHER_LOCAL,SUBORDINATE,NONE,NONE,aen syne meesters,MEDIUM,"Utusan melapor kepada ""meesters""; hubungan tuan-bawahan tertulis."
+R1-0167,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,oppersten landheer,MEDIUM,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0174,OVERLORDSHIP_TRIBUTE,YA,"panglima, Maradja Indra",ACEH,SUBORDINATE,NONE,NONE,"alle de gouverneurs van Ticco, Padang en Sillida tot Priaman by een vergadert",LOW,Gouverneurs (istilah Belanda) berkumpul di Priaman saat panglima tiba; kewenangan Aceh hanya tersirat.
+R1-0177,ALLIANCE_AGREEMENT,YA,Compe,VOC,ALLY,NONE,VOC_CONTRACT,die sich mede aen de Compe verbonden hebben,HIGH,Empat Koning dan pongelous Batang Kapas menyatakan diri terikat (verbonden) dengan VOC.
+R1-0178,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,principaalste pongelous,MEDIUM,Gelar peringkat saja; pengiriman utusan ke Batavia tidak jadi relasi di baris ini.
+R1-0179,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,principaalste pongelous,MEDIUM,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0180,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,geregeert van 10 principale hoofden,MEDIUM,Hanya gelar/jabatan/fungsi tanpa relasi ke pihak lain yang dapat digambar.
+R1-0182,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,aen de inwoonders vermaegschapt,HIGH,Orang Aceh di Priaman berkerabat/menikah dengan penduduk (vermaegschapt).
+R2-1664-001,ALLIANCE_AGREEMENT,YA,Achinders,ACEH,ALLY,NONE,NONE,den toeverlaet der Achinders,LOW,"""Toeverlaet"" (tempat berlindung) orang Aceh; sifat dukungan tidak dirinci. Frasa ""vermaegschapt"" ditangani lapisan kerabat."
+R2-1664-003,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,vermaegschapt,HIGH,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R2-1664-004,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,vermaegschapt,HIGH,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R2-1664-005,ALLIANCE_AGREEMENT,YA,Comps,VOC,ALLY,NONE,NONE,een van Comps vrunden,HIGH,Disebut sahabat VOC; tanpa kontrak atau permintaan perlindungan tertulis.
+R2-1664-006,ALLIANCE_AGREEMENT,YA,Compe,VOC,ALLY,ANTI_ACEH,VOC_CONTRACT,"met eede, na synes lants wyse, bevestigde",MEDIUM,Dalam konteks (DR1664 baris 2300-2314) ia bersumpah ikut mengusir Achinders atas ajakan Groenewegen; ia juga mengaku sudah verbond dengan panglima.
+R2-1664-007,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,verhield sich op Ajerhadgy,HIGH,Hanya keterangan tempat tinggal.
+R2-1664-008,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"een van de gesanten, die jongst op Batavia geweest zyn",MEDIUM,Utusan tanpa pihak pengutus yang disebut.
+R2-1664-009,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,zyn schoon-vader,HIGH,Istilah kerabat tertulis; ditandai untuk lapisan kerabat.
+R2-1664-013,ALLIANCE_AGREEMENT,YA,onse bontgenooten,VOC,ALLY,NONE,VOC_CONTRACT,onse bontgenooten van Songy Pagou,MEDIUM,"Sungai Pagu disebut bondgenoot (""onse""); pembicara VOC diduga dari ""onse""."
+R2-1664-015,ALLIANCE_AGREEMENT,YA,onse bondgenooten,VOC,ALLY,NONE,VOC_CONTRACT,onse bondgenooten,MEDIUM,"Heeren Peinang disebut bondgenoot (""onse"")."
+R2-1664-016,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,in zyn vorige regering op Indrapoura herstelt,MEDIUM,"Sultan dikembalikan ke pemerintahannya oleh Groenewegen (konteks DR1664 baris 2398), bukan oleh kutipan sendiri."
+R2-1664-017,OVERLORDSHIP_TRIBUTE,YA,,VOC,SUBORDINATE,NONE,NONE,in het gouvernement van Manjuta gesurrogeert,LOW,Ditempatkan oleh Groenewegen (konteks) untuk menyeimbangkan bondgenooten; penempatan pejabat oleh VOC.
+R2-1664-018,ALLIANCE_AGREEMENT,YA,Compe,VOC,ALLY,NONE,VOC_CONTRACT,aen de Compe getrouwheyt gesworen,MEDIUM,Sumpah setia kepada VOC; pihak pengucap sumpah diambil dari frasa roster.
+R2-1664-020,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,"De jonge heeren, die in de plaetse van hare voorsalen gesuccedeert zyn",LOW,Suksesi; tidak ada relasi politik antar pihak tertulis.
+R2-1664-021,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,elke plaetse staet op sich zelven,MEDIUM,Pernyataan otonomi tempat; tanpa pihak lain.
+R2-1664-023,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,De overste der Manicabers was tot Tanjong afgecomen,MEDIUM,Keterangan kedatangan saja.
+R2-1664-024,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,om den Coning der Manicaberste spreken,LOW,Keinginan bertemu; sifat relasi tidak tertulis.
+R2-1664-032,APPOINTMENT_REPRESENTATION,YA,kroone van Atsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroone van Atsji resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-033,APPOINTMENT_REPRESENTATION,YA,kroone van Atsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroone van Atsji resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-034,APPOINTMENT_REPRESENTATION,YA,kroone van Atsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroone van Atsji resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-035,APPOINTMENT_REPRESENTATION,YA,kroone van Atsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroone van Atsji resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-036,APPOINTMENT_REPRESENTATION,YA,kroone van Atsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroone van Atsji resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-037,APPOINTMENT_REPRESENTATION,YA,kroone van Atsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroone van Atsji resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-038,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,den holobalang Razja,LOW,"Subjek adalah Groenewegen (gelar kehormatan dari Aceh, catatan kaki); kekacauan di Pantai Barat tanpa pihak jelas."
+R2-1664-041,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-042,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-043,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-044,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-045,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-046,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-047,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-048,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-049,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-050,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-051,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-052,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-053,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-054,APPOINTMENT_REPRESENTATION,YA,kroon van Aetsji,ACEH,SUBORDINATE,NONE,NONE,die wegen de kroon van Aetsji in Piriaman resideren,HIGH,"Penanda tangan berdiam ""wegen de kroon"" Aceh, yaitu mewakili Aceh."
+R2-1664-056,ALLIANCE_AGREEMENT,YA,Razja Malasser,VOC,ALLY,NONE,VOC_CONTRACT,een verbond gemaekt,MEDIUM,Verbond dibuat dengan Razja Malasser oleh pejabat VOC (konteks DR1664 baris 6112); pihak VOC tidak disebut di kutipan.
+R2-1664-061,ALLIANCE_AGREEMENT,YA,haren gesant,VOC,ALLY,NONE,VOC_CONTRACT,"'tcontract, verleden jaer met haren gesant gesloten",MEDIUM,Kontrak dengan utusan Radjas Indrapura; pelaksanaannya dituntut. Pihak VOC tersirat.
+R2-1664-062,HOSTILITY_CONFLICT,YA,,OTHER_LOCAL,HOSTILE,NONE,NONE,om 'sComp wille tot Majuta uyt de regering gestooten,LOW,Sultan diusir dari pemerintahan Majuta karena VOC; pelaku tak disebut.
+R2-1664-063,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,weder in syn ryck herstelt,MEDIUM,Sultan dikembalikan ke kerajaan setelah panglima diusir oleh Groenewegen (konteks DR1664 baris 27338).
+R2-1664-065,HOSTILITY_CONFLICT,YA,Sultan,INDRAPURA,HOSTILE,NONE,NONE,heftigh vervolgd door Sultan,HIGH,"Radja Adil, ""opgeworpen Coninck"", dikejar dan dikepung oleh Sultan."
+R2-1664-067,ALLIANCE_AGREEMENT,YA,haer Ede,VOC,ALLY,NONE,VOC_CONTRACT,het contract met haer Ede ingegaen,MEDIUM,"Dua hoofden yang mengikat kontrak dengan ""haer Ede"" (VOC) meninggal; grooten terpecah."
+R2-1665-010,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,ANTI_ACEH,VOC_CONTRACT,een contract gemaeckt om den panglima van boven gemelte Tico,MEDIUM,Kontrak dengan Groenewegen untuk mengusir panglima Tiku/Priaman (catatan roster); kutipan terpotong.
+R2-1665-015,ALLIANCE_AGREEMENT,YA,Coning van Bantam,BANTEN,ALLY,NONE,NONE,aen de Coning van Bantam om adsistentie te schryven,LOW,"Adil dikabarkan akan meminta bantuan Banten; baru kabar, bukan perjanjian."
+R2-1665-016,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,Sulthan Mametcha met raet ende daed te adsisteren,MEDIUM,"Groenewegen berniat membantu Sultan (konteks DR1665 baris 11632); inisiatif VOC, bukan permintaan tertulis."
+R2-1665-017,ALLIANCE_AGREEMENT,YA,Comp,VOC,ALLY,NONE,NONE,protextie van de Comp,LOW,"Frasa menyebut perlindungan Kompeni, tetapi tidak jelas apakah diminta atau diberikan; tidak ada kontrak tertulis."
+R2-1665-018,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,VOC_CONTRACT,geaccordeert ... factorye,MEDIUM,Persetujuan (accord) dengan landheren untuk mendirikan factorij; pihak VOC tersirat dari konteks (Groenewegen).
+R2-1665-022,HOSTILITY_CONFLICT,YA,Achinse regering,ACEH,HOSTILE,ANTI_ACEH,NONE,het jock van de Achinse regering afgeschut,LOW,"Teks menyatakan juk pemerintahan Aceh dilepaskan; pelaku adalah Vorst Manicabers (bukan pihak pesisir), dan rincian tidak tegas."
+R2-1665-026,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,hoe verre gemelte Vorst zyn gebiet streckt,LOW,Hanya keterangan luas wilayah Vorst; tidak ada relasi ke pihak lain.
+R2-1665-028,UNCLEAR,TIDAK,regenten van Padangh,PADANG_LOCAL,NA,NONE,NONE,"zyn oude lantheeren, de regenten van Padangh, wederwierterkent",LOW,Arah hubungan (lantheeren/wederwierterkent) tidak jelas dari kutipan; tidak ditafsirkan.
+R2-1665-029,TRADE_COMMERCE,TIDAK,,NONE,NA,NONE,NONE,haere onderdaenen met gout souden afsenden,LOW,"Janji mengirim onderdaan membawa emas; bernuansa dagang, pihak penerima tidak tertulis."
+R3-015,HOSTILITY_CONFLICT,YA,Aatchinders en al de panglimas van de plaatsen op de Westkust,ACEH,HOSTILE,ANTI_ACEH,NONE,een tegensin tegen de Aatchinders en al de panglimas van de plaatsen op de Westkust,HIGH,Penulis menyatakan telah memohon/menggalang perlawanan (tegensin) terhadap Aceh dan para panglima Aceh di pantai barat.
+R3-028,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,orangcaya Quitschil den titul van Gouverneur voeren sal,MEDIUM,Gelar Belanda (Gouverneur) yang akan dipakai; pemberi gelar tidak tertulis.
+R3-032,ALLIANCE_AGREEMENT,YA,Groenewegen,VOC,ALLY,NONE,VOC_CONTRACT,gecontracteert,MEDIUM,Konteks baris sumber: Groenewegen mengadakan kontrak dengan Coninck van Manicabo; pihak VOC tersirat dari nama Belanda.
+R3-039,APPOINTMENT_REPRESENTATION,YA,Manicabossen Coningh,MINANGKABAU_KING,NEUTRAL,NONE,NONE,gesanten van,HIGH,Utusan (gesanten) dari raja yang disebut sumber sebagai Manicabo; relasi perwakilan tertulis.
+R3-044,APPOINTMENT_REPRESENTATION,YA,Coning van Manicabo,MINANGKABAU_KING,NEUTRAL,NONE,NONE,gesanten van,HIGH,Utusan (gesanten) dari raja yang disebut sumber sebagai Manicabo; relasi perwakilan tertulis.
+R3-045,APPOINTMENT_REPRESENTATION,YA,Coningh van Manicabo,MINANGKABAU_KING,NEUTRAL,NONE,NONE,gesanten van,HIGH,Utusan (gesanten) dari raja yang disebut sumber sebagai Manicabo; relasi perwakilan tertulis.
+R3-046,KINSHIP,TIDAK,Coninck Iskandhar Sulcorneyny,MINANGKABAU_KING,NA,NONE,NONE,synde een kint uyt de regte afcomste van den Coninck Iskandhar Sulcorneyny,HIGH,Klaim keturunan; ditangani lapisan kerabat.
+R3-049,SUBORDINATION,YA,Siery Sulthan Agha Metsha,OTHER,SUBORDINATE,NONE,NONE,myne onderdanen,MEDIUM,Penulis menyebut orangcaya ini sebagai onderdanen-nya; polity penulis tidak dinyatakan tegas di kutipan.
+R3-050,SUBORDINATION,YA,Siery Sulthan Agha Metsha,OTHER,SUBORDINATE,NONE,NONE,myne onderdanen,MEDIUM,Penulis menyebut orangcaya ini sebagai onderdanen-nya; polity penulis tidak dinyatakan tegas di kutipan.
+R3-051,ALLIANCE_AGREEMENT,YA,"den Gouverneur Generael, Joan Maetsuyker",VOC,SUBORDINATE,NONE,SEEKS_VOC_PROTECTION,"stelle ick onder den Gouverneur Generael, Joan Maetsuyker, bescherminge myn soon en soons sonen",MEDIUM,Penulis menempatkan putra/cucunya di bawah perlindungan Gubernur Jenderal; kerabat ditandai di lapisan kerabat.
+R3-052,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,myn soon en soons sonen,HIGH,Istilah kerabat (anak/cucu); ditangani lapisan kerabat.
+R3-053,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,myn soon en soons sonen,HIGH,Istilah kerabat (anak/cucu); ditangani lapisan kerabat.
+R3-069,APPOINTMENT_REPRESENTATION,YA,Jeyanpalawan Gaga,OTHER,NEUTRAL,NONE,NONE,commissaris en volmagtigden en segelbewaerder van den Manicabesen Coninck,MEDIUM,Gevolmagtigde/commissaris raja Manicabesen diberi gelar lokal; identitas pemegang gelar tidak ditegaskan di sini.
+R3-070,APPOINTMENT_REPRESENTATION,YA,,MINANGKABAU_KING,NEUTRAL,NONE,NONE,commissaris en volmagtigden en segelbewaerder,MEDIUM,Frasa perwakilan tanpa menyebut raja; raja diketahui dari baris saudara R3-069/084 dokumen yang sama.
+R3-084,APPOINTMENT_REPRESENTATION,YA,Jeyanpalawang Gaga,OTHER,NEUTRAL,NONE,NONE,volmagtigden en segelbewaerder van den Manicabesen Coninck,MEDIUM,Perwakilan/commissaris raja Manicabesen tertulis eksplisit.
+R3-085,SUBORDINATION,YA,myn heer,VOC,SUBORDINATE,NONE,NONE,myn stadt in 't geheel myn heer onderdanigh,LOW,"Penulis menyatakan dirinya dan kotanya onderdanig kepada ""myn heer""; identitas ""heer"" tidak ada di kutipan (diduga Belanda)."
+R3-087,APPOINTMENT_REPRESENTATION,YA,"commandeur, Abraham",VOC,NEUTRAL,NONE,NONE,gevolmagtigde of commissaris van den Manicabessen Coninck,MEDIUM,Commandeur disebut gevolmagtigde/commissaris raja Manicabessen.
+R3-091,APPOINTMENT_REPRESENTATION,YA,Sire Maharadja Lella,OTHER,NEUTRAL,NONE,NONE,ambassadeur van den Coning van Minang Cabou,HIGH,Duta raja Minang Cabou tertulis eksplisit.
+R3-092,APPOINTMENT_REPRESENTATION,YA,Coning van Minang Cabou,MINANGKABAU_KING,NEUTRAL,NONE,NONE,ambassadeur van den Coning van Minang Cabou,HIGH,Duta raja Minang Cabou tertulis eksplisit.
+R3-095,TRADE_COMMERCE,TIDAK,Compe,VOC,NA,NONE,VOC_TRADE,begiftigt met een incomst van 15 catty peper van yder bhaer,MEDIUM,"Imbalan 15 catty lada per bahar atas jasa kepada Kompeni; bersifat komersial/patronase, bukan relasi struktural."
+R3-107,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,onder het bestier van Panglima Radja in Padang,LOW,"Pembagian wilayah penagihan utang menurut bestier Panglima Radja/Siry Nara; keterangan yurisdiksi, bukan relasi antar pihak."
+R4-1668-01,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,door Radja Adil en andere regenten van Menjuta,MEDIUM,Hanya pengirim surat.
+R4-1668-02,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Jan de Petuan in Menjuta sent syne veele groete,MEDIUM,"Hanya gelar/fungsi/keterangan tempat, tanpa relasi ke pihak lain."
+R4-1668-03,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"myn veele groete van Radja Menjuta aen den capitain Moor, den Gouverneur Generael",LOW,Salam penutup surat dan hadiah kecil; tidak ada relasi politik dinyatakan.
+R4-1668-04,HOSTILITY_CONFLICT,YA,ons,OTHER,HOSTILE,ANTI_OTHER,NONE,de Nederlanders met Sulthan Mahametchia gecomen om ons te ruineren,MEDIUM,Penulis surat (Menjuta) menuduh Belanda bersama Sulthan Mahametchia datang untuk menghancurkan mereka.
+R4-1668-05,HOSTILITY_CONFLICT,YA,Jambinesen,JAMBI,HOSTILE,ANTI_OTHER,NONE,Jambinėsen oock vier vaertuygen van Jang de Pertuan genomen,HIGH,Orang Jambi merebut empat perahu Jang de Pertuan.
+R4-1668-06,ROLE_DESCRIPTION,TIDAK,"licentmeester, Joan van Wesenhagen",VOC,NEUTRAL,NONE,NONE,MISSIVE van den Dato Tommagon tot Andragiry aen den licentmeester,MEDIUM,Hanya pengirim/penerima surat dengan nada ramah (genegentheyt); tidak ada relasi politik.
+R3-109,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Coninck onder de wolcken van Maninghcabos,HIGH,Hanya gelar diri penulis surat.
+R3-111,APPOINTMENT_REPRESENTATION,YA,,MINANGKABAU_KING,NEUTRAL,NONE,NONE,myn gemachtighde,MEDIUM,"Penulis (raja, lihat R3-109) menyebut commandeur sebagai gemachtighde-nya."
+R3-117,APPOINTMENT_REPRESENTATION,YA,de Maningcabo,MINANGKABAU_KING,NEUTRAL,NONE,NONE,gesandt ... na de Maningcabo,MEDIUM,Utusan dari Padangh/Cottatenga/Silida-Indrapoury dikirim ke Maningcabo.
+R3-118,ALLIANCE_AGREEMENT,YA,ambassadeurs van de zee plaetsen,OTHER_LOCAL,NEUTRAL,NONE,NONE,die de geschillen met dese ambassadeurs van de zee plaetsen heeft by geleyt,LOW,Jan de Petuan menyelesaikan sengketa dengan duta tempat-tempat pesisir; sifatnya penyelesaian/mediasi.
+R4-1669-09,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"twee Maleytse brieven, d'een door den coninck van Minangcabo d'andere door de regenten op de gemelte Westkust",MEDIUM,Hanya pengirim dua surat.
+R4-1669-10,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,BRIEF van den Coninck van Maningcabo,MEDIUM,Judul surat dari penerjemah.
+R4-1669-11,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos",MEDIUM,Gelar diri penulis surat.
+R4-1669-12,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,Paduca Sulthan Iskandar Sulcornenny,MEDIUM,Disebut sebagai leluhur pemberi kuasa (myn overgroot vaders); lapisan kerabat.
+R4-1669-13,APPOINTMENT_REPRESENTATION,YA,,MINANGKABAU_KING,NEUTRAL,NONE,NONE,myn gemachtighde,MEDIUM,Commandeur disebut gemachtighde penulis (raja Minangcabo menurut konteks surat).
+R4-1669-14,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"is't gedaen op den troon, genaemt een bondel bloemkens",MEDIUM,Hanya tempat/nama tahta penulisan surat.
+R4-1669-15,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,De nedrige groete van Sulthan Mahomettha van Indrapoura met die van de 20 raetsheeren van Indrapoura,MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-16,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"de groete van Panglima Raedja, nevens de 12 raetsheeren van Padangh",MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-17,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"Orangkaya Besaer, Orangkaya Radja Sitiapalawangh en alle de raetsheeren, die in Tykou regeren tot Passaman",MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-18,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,de groete van Sulthan Bayangh ende de 16 raetsheeren in Bayangh,MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-19,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,de groete van Raedja Troesan ende de 8 raetsheeren van Troesan,MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-20,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"de groete van Sierinara, gouverneur in Selida, nevens de raetsheeren in Selida",MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-21,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"Radja van de 4 steeden en 10 negotieplaetsen, nevens de raetsheeren van de thien negotiesteeden",MEDIUM,Hanya pengirim salam/penanda tempat dan jabatan; tanpa relasi ke pihak lain.
+R4-1669-22,APPOINTMENT_REPRESENTATION,YA,7 raetsheeren van Cotatenga,OTHER_LOCAL,NEUTRAL,NONE,NONE,welcke 7 raetsheeren Nagoda Poety tot haer volmacht gestelt hebben,HIGH,Tujuh raetsheeren Cotatenga memberi kuasa (volmacht) kepada Nagoda Poety.
+R4-1669-23,HOSTILITY_CONFLICT,YA,alle de onderdanen van Indrapoury,INDRAPURA,HOSTILE,ANTI_OTHER,NONE,veel onlusten onder alle de onderdanen van Indrapoury veroorsaeckt,MEDIUM,Dua radja menimbulkan banyak kerusuhan di antara onderdanen Indrapoury.
+R4-1669-24,HOSTILITY_CONFLICT,YA,ons,OTHER,HOSTILE,ANTI_OTHER,NONE,hebben met ons geen vreede willen aennemen en hebben drie van ons volck vermoordt,HIGH,"Pihak ""grootvaders"" menolak damai dan membunuh tiga orang penulis."
+R4-1669-25,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,is'thardt van Radja Adil beroert geworden,LOW,"Hati Radja Adil ""beroert""; sifat dan pihak lawan tidak jelas."
+R4-1669-26,HOSTILITY_CONFLICT,YA,,OTHER_LOCAL,HOSTILE,NONE,NONE,"het gedoente van den gouverneur, Siery Radja Oulobalangh in Cottatenga",LOW,Gedoente (kekacauan) di Cottatenga; pihak lawan tidak disebut di frasa itu.
+R4-1669-27,HOSTILITY_CONFLICT,YA,Siery Radja Oulobalangh,OTHER_LOCAL,HOSTILE,NONE,NONE,Siery Radja Oulobalangh willen uytjaegen,HIGH,Putranya (raetsheer) hendak mengusirnya; unsur kerabat ditandai terpisah.
+R4-1669-28a,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"inpresentie vanden commandeur, Orangcaya Tsiaya Radica, Sulthan Mamethica, den gouverneur, Siery Narra, Orangkaya Panglima Radja en twaelf raetsheeren van de stadt Padangh",MEDIUM,Hanya hadir (in presentie) pada penyelesaian; tanpa relasi dinyatakan.
+R4-1669-28b,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"inpresentie vanden commandeur, Orangcaya Tsiaya Radica, Sulthan Mamethica, den gouverneur, Siery Narra, Orangkaya Panglima Radja en twaelf raetsheeren van de stadt Padangh",MEDIUM,Hanya hadir (in presentie) pada penyelesaian; tanpa relasi dinyatakan.
+R4-1669-28c,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"inpresentie vanden commandeur, Orangcaya Tsiaya Radica, Sulthan Mamethica, den gouverneur, Siery Narra, Orangkaya Panglima Radja en twaelf raetsheeren van de stadt Padangh",MEDIUM,Hanya hadir (in presentie) pada penyelesaian; tanpa relasi dinyatakan.
+R4-1669-28d,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"inpresentie vanden commandeur, Orangcaya Tsiaya Radica, Sulthan Mamethica, den gouverneur, Siery Narra, Orangkaya Panglima Radja en twaelf raetsheeren van de stadt Padangh",MEDIUM,Hanya hadir (in presentie) pada penyelesaian; tanpa relasi dinyatakan.
+R4-1669-29,APPOINTMENT_REPRESENTATION,YA,Siery Radja Oulobalangh,OTHER_LOCAL,NEUTRAL,NONE,NONE,"een expresse van Siery Radja Oulobalangh, genaemt Radja Mayat",HIGH,Radja Mayat disebut expresse (utusan) Siery Radja Oulobalangh.
+R4-1669-30,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die Sulthan Mahomettha van Indrapoura ende de gouverneur van Silida by hem geroepen heeft,LOW,Dipanggil commandeur untuk penyelesaian sengketa; tidak ada relasi struktural tertulis.
+R4-1669-31,APPOINTMENT_REPRESENTATION,YA,Maningcabo,MINANGKABAU_KING,NEUTRAL,NONE,NONE,een gesandt van Padangh na de Maningcabo gesonden is,MEDIUM,"Utusan mewakili Padangh, Cottatenga, Silida+Indrapoury dikirim ke Maningcabo."
+R4-1669-32,ALLIANCE_AGREEMENT,YA,dese ambassadeurs van de zee plaetsen,OTHER_LOCAL,NEUTRAL,NONE,NONE,die de geschillen met dese ambassadeurs van de zee plaetsen heeft by geleyt,LOW,Jan de Petuan menyelesaikan sengketa dengan duta pesisir; sifat penyelesaian/mediasi.
+R4-1669-33,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in desen twee plaetsen, Songytrap ende de 12 forten, de geheele Maningcabo bestaet",LOW,Keterangan dua entitas pedalaman; permusuhan antar keduanya tidak tertulis di kutipan.
+R4-1669-34,ALLIANCE_AGREEMENT,YA,Aetchin,ACEH,ALLY,NONE,NONE,"een brief hebben willen senden naer Aetchin, met versoeck om eenige macht",MEDIUM,"Pihak pesisir hendak meminta bantuan kekuatan dari Aceh (arah pro-Aceh, bukan anti-Aceh); kutipan terpotong sebelum tujuan."
+R4-1669-35,HOSTILITY_CONFLICT,YA,,OTHER,HOSTILE,NONE,NONE,heb zyn huys ingenomen,LOW,Rumah raetsheer Marbangsa direbut karena dianggap merusak Padangh; pelaku tidak bernama.
+R4-1669-36,HOSTILITY_CONFLICT,YA,de stadt Silida,PAINAN_LOCAL,HOSTILE,NONE,NONE,"datter niet een persoon is, diegenegentheyt tot den gouverneur Siery Nara draeght",MEDIUM,Tidak ada seorang pun di Silida yang bersimpati kepada gubernur; seluruh kota memusuhinya.
+R4-1669-37a,TRADE_COMMERCE,TIDAK,,NONE,NA,NONE,NONE,tot een teecken van alle oprechtigheyt,LOW,Hadiah emas sebagai tanda ketulusan; penerima tidak tertulis di kutipan.
+R4-1669-37b,TRADE_COMMERCE,TIDAK,,NONE,NA,NONE,NONE,tot een teecken van alle oprechtigheyt,LOW,Hadiah emas sebagai tanda ketulusan; penerima tidak tertulis di kutipan.
+R4-1669-37c,TRADE_COMMERCE,TIDAK,,NONE,NA,NONE,NONE,tot een teecken van alle oprechtigheyt,LOW,Hadiah emas sebagai tanda ketulusan; penerima tidak tertulis di kutipan.
+R4-1669-37d,TRADE_COMMERCE,TIDAK,,NONE,NA,NONE,NONE,tot een teecken van alle oprechtigheyt,LOW,Hadiah emas sebagai tanda ketulusan; penerima tidak tertulis di kutipan.
+R4-1669-38,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,aen den Coningh van Minangkabo ende de regenten van de gemelte Westkust,MEDIUM,Hanya alamat surat.
+R7-015,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,De nedrige groete van,MEDIUM,Hanya pengirim salam.
+R7-021,UNCLEAR,TIDAK,uw heer,VOC,ALLY,NONE,NONE,die oock seer suyver van herten omtrent uw heer is,LOW,"Sikap tulus terhadap ""uw heer""; bukan perjanjian, hanya pernyataan sikap."
+R7-023,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,de hoofden van al dit gedoente,MEDIUM,Disebut kepala gedoente (kerusuhan) di Cotatenga; pihak lawan tidak tertulis.
+R7-024,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,de hoofden van al dit gedoente,MEDIUM,Disebut kepala gedoente (kerusuhan) di Cotatenga; pihak lawan tidak tertulis.
+R7-025,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,de hoofden van al dit gedoente,MEDIUM,Disebut kepala gedoente (kerusuhan) di Cotatenga; pihak lawan tidak tertulis.
+R7-026,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,"uyt syn plaetse van Cotatenga, Jamba verdreven",HIGH,Gubernur diusir dari tempatnya di Cotatenga; pengusir tidak disebut.
+R7-027,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Orangcaya Panglima Radja eude 12 raetsheeren in de stadt Padangh,MEDIUM,Pengirim bersama 12 raetsheeren; hanya keterangan peran.
+R7-031,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,en de 12 raetsheeren in Padangh,MEDIUM,Pengirim bersama raetsheeren; hanya keterangan peran.
+R7-032,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,ende 8 raetsheeren in Selida,MEDIUM,Pengirim bersama raetsheeren; hanya keterangan peran.
+R7-033,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"orangcaya commandeur, Panglima Taya Radja",MEDIUM,Gelar commandeur (Belanda) dan gelar lokal berdampingan; tanpa relasi dinyatakan.
+R7-034,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,hebben wy ondersocht aen Radja Bajangh en allé de raetsheeren,MEDIUM,Hanya objek pemeriksaan; tanpa relasi.
+R7-035,SUBORDINATION,YA,Koninck van Maningcabo,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,voor haere hoogste machten aengenomen eenelyck den Koninck van Maningcabo,HIGH,Pesisir (Bayang) menerima raja Maningcabo sebagai kekuasaan tertinggi.
+R7-036,HOSTILITY_CONFLICT,YA,haeren Koninck,OTHER_LOCAL,HOSTILE,NONE,VOC_TRADE,"haeren Koninck, die de oorsaeck van den afval van Trousan was, te verwerpen",MEDIUM,Trousan berjanji menolak rajanya penyebab afval; konteks juga menyebut penagihan utang Kompeni.
+R7-037,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,nevens alle haere raetsheeren van Baros,LOW,Dua raja Barus datang bersama raetsheeren; maksud tidak tertulis di kutipan.
+R7-038,SUBORDINATION,YA,Manicabesen Koninck,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,geen andere te onderwerpen als den Manicabesen Koninck,HIGH,Sumpah tunduk hanya kepada raja Manicabesen.
+R7-039,HOSTILITY_CONFLICT,YA,Atchin,ACEH,HOSTILE,ANTI_ACEH,NONE,souden uytseggen en weder naer Atchin doen keeren,MEDIUM,Gubernur yang datang dari Aceh akan diberhentikan dan dikembalikan ke Aceh (penolakan terhadap penempatan pejabat Aceh).
+R7-040,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,onlusten verweckt,MEDIUM,"Barbangsa de Radja menimbulkan kerusuhan di Padangh, Bonges, Trousang, Bajangh."
+R7-041,HOSTILITY_CONFLICT,YA,,OTHER_LOCAL,HOSTILE,NONE,NONE,"Sulthan Mahomethsa in Indrapoera deslange is, die wy in onse rockjens gedragen hebben",MEDIUM,"Sulthan dituduh ular yang mereka pelihara (pengkhianatan); penuduh ""wy"" tidak dirinci di kutipan."
+R7-044,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,en de 20 raedsheeren van Indrapoura,MEDIUM,Pengirim bersama raedsheeren; hanya keterangan peran.
+R7-045,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,De nedrige groete van Sulthan Mahometchia en de 20 raedsheeren in Indrapoura,MEDIUM,Pengirim salam bersama raedsheeren.
+R7-046,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,panglima Radja en de 12 raedsheeren in de stad Padang,MEDIUM,Pengirim bersama raedsheeren.
+R7-047,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den gouverneur Siry Narra en de 8 raedsheeren in de stad Sillida,MEDIUM,Pengirim bersama raedsheeren.
+R7-049,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"in presentie van orangcaya commandeur, panglima Taya Radja",MEDIUM,Hanya hadir pada peristiwa.
+R7-050,SUBORDINATION,YA,den heer Gouverneur Generael in de stad Batavia,VOC,SUBORDINATE,NONE,NONE,voor haere heeren houden,HIGH,Tempat-tempat menganggap Jan de Pertuan dan Gubernur Jenderal sebagai heeren (tuan) mereka.
+R7-051,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Radja Setia Pallawangh in Ticou,MEDIUM,"Hanya gelar/fungsi/keterangan tempat, tanpa relasi ke pihak lain."
+R7-053,SUBORDINATION,YA,Sillida,PAINAN_LOCAL,SUBORDINATE,NONE,NONE,die onder Sillida hooren,HIGH,Kelompok Bandaeras disebut termasuk di bawah Sillida.
+R7-054,SUBORDINATION,YA,,NONE,SUBORDINATE,NONE,NONE,voor haere regeerders,MEDIUM,Gubernur diterima sebagai penguasa (regeerders) oleh pihak yang tidak disebut di kutipan.
+R7-056,ALLIANCE_AGREEMENT,YA,Sillida,PAINAN_LOCAL,NEUTRAL,NONE,NONE,teyland Sinco en de stad Sillida gegeven,LOW,Akta pemberian pulau Sinco dan kota Sillida; pemberi/penerima tidak jelas dari kutipan.
+R7-058,ALLIANCE_AGREEMENT,YA,,NONE,NEUTRAL,NONE,NONE,de 4 Coningen met de raedsheeren in de 10 negotie plaetsen,LOW,Penandatangan akta yang sama; isi perjanjian tidak tertulis di kutipan.
+R7-059,APPOINTMENT_REPRESENTATION,YA,Jan Depertuan in Manicabo,MINANGKABAU_KING,NEUTRAL,NONE,NONE,gemaghtigde van Jan Depertuan in Manicabo,HIGH,"Commandeur disebut gemaghtigde Jan Depertuan, membawa statie dan grootheyt-nya di pesisir."
+R7-060,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,onderdruckt met het segel van den Manicabosen Conincq,MEDIUM,Hanya meterai pada dokumen; tanpa relasi lain.
+R7-064,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Panglima Radja en de 12 raedtsheeren van de stadt Padangh,MEDIUM,Pengirim bersama raedtsheeren.
+R7-065,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,orangkaya de gouverneur Sirinara en de agt raedtsheeren van Sillida,MEDIUM,Pengirim bersama raedtsheeren.
+R7-066,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"orangkaya gouverneur, Poeti, en de 10 raedtsheeren van Cottatenga",MEDIUM,Pengirim bersama raedtsheeren.
+R7-067,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Radja de Hileer en de 10 raedtsheeren van Priaman,MEDIUM,Pengirim bersama raedtsheeren.
+R7-068,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,in presentie van den heer commandeur,MEDIUM,Hanya hadir pada peristiwa.
+R7-069,UNCLEAR,TIDAK,Bantam,BANTEN,NEUTRAL,NONE,NONE,een gesandt naer Bantam,LOW,Utusan ke Bantam; isi/hubungan tidak tertulis di kutipan.
+R7-072,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,vernedert hem Panglima Radja alleen,LOW,Merendahkan diri; kepada siapa tidak tertulis.
+R7-073,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"orangkaya gouverneur, Siry Nara, de aght raedtsheeren tot Sillida en de groten van 10 dorpen",MEDIUM,Pengirim bersama raedtsheeren dan para pembesar.
+R7-074,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,orangkaya Radja de Hileer ende 10 raedtsheeren tot Priaman,MEDIUM,Pengirim bersama raedtsheeren.
+R7-075,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,'tquaedt doen van,LOW,Tuduhan berbuat jahat tanpa pihak/relasi jelas.
+R7-076,HOSTILITY_CONFLICT,YA,wy,VOC,HOSTILE,NONE,NONE,"hy heeft nietgewilt, soo hebbenwydenselven uyt deplaetse van Priaman verworpen",MEDIUM,"Radja asal Aceh menolak kontrak dan diusir dari Priaman oleh ""wy"" (narator, bukan pihak pesisir); bukan sinyal ANTI_ACEH menurut definisi."
+R7-077,ROLE_DESCRIPTION,TIDAK,Aetchin,ACEH,NA,NONE,NONE,Siry Radja Palawan van Aetchin,MEDIUM,Asal/tempat tinggal (van Aetchin); tidak ada relasi politik tertulis.
+R7-082,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,ende 20 raetsheeren,MEDIUM,Penulis surat dengan dewan; hanya keterangan peran.
+R7-083,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,van Batavia met een brief van den heer Gouverneur Generael gekomen,LOW,Datang dari Batavia membawa surat GG; tidak dinyatakan relasi penunjukan.
+R7-085,SUBORDINATION,YA,den Koninck vanManangcabo,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,sich onder den Koninck vanManangcabo wederbegevenhebben,HIGH,"Kembali menaruh diri di bawah raja Minangkabau, tertulis."
+R7-086,OVERLORDSHIP_TRIBUTE,YA,,INDRAPURA,NEUTRAL,NONE,NONE,eyschende tribuyt van myn,MEDIUM,Raja Minangkabau bersama grooten menuntut upeti; pihak dituntut (Indrapura) hanya dari catatan roster.
+R7-087,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,de brenger van desen brief,MEDIUM,Pembawa surat; peran saja.
+R7-089,APPOINTMENT_REPRESENTATION,YA,des Sulthans,INDRAPURA,NEUTRAL,NONE,NONE,des Sulthans gesanten,HIGH,Utusan Sultan.
+R7-091,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,den naem van Radja Amat Timorgeven,LOW,Pemberian nama/gelar retrospektif; tanpa pihak lain.
+R7-093,TRADE_COMMERCE,TIDAK,Radja Besaer,OTHER_LOCAL,NEUTRAL,NONE,NONE,ten deele van Radja Besaer,LOW,"Pembagian keuntungan; sifat dagang/hasil, bukan relasi politik tegas."
+R7-094,KINSHIP,TIDAK,syn broeder,NONE,NA,NONE,NONE,syn broeder,HIGH,Istilah kerabat (saudara).
+R7-095,HOSTILITY_CONFLICT,YA,Radja Poety,INDRAPURA,HOSTILE,NONE,NONE,heeft hy met Radja Poety gevochten,MEDIUM,Bertempur melawan Radja Poety; tidak ada penyebutan Aceh dalam kutipan.
+R7-096,OVERLORDSHIP_TRIBUTE,YA,Koninck van Atchin,ACEH,SUBORDINATE,NONE,NONE,en selfs tot gouverneur op Indrapoera om de thollen te ontfangen gemaeckt,HIGH,Dijadikan gouverneur oleh raja Aceh untuk menerima bea.
+R7-097,OVERLORDSHIP_TRIBUTE,YA,Panglima van Atchin,ACEH,NEUTRAL,NONE,NONE,de Panglima van Atchin op Padangh enSillida gestelt,HIGH,Panglima Aceh ditempatkan atas Padang dan Silida.
+R7-098,OVERLORDSHIP_TRIBUTE,YA,den Koninck van Atchin,ACEH,SUBORDINATE,NONE,NONE,van den Koninck van Atchin gemaeckt en gelast om op Padangh te komen wonen,MEDIUM,Dijadikan dan ditugaskan raja Aceh tinggal di Padang.
+R7-100,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,met Radja Seleman,LOW,Pedagang berfungsi Panglima bersama Radja Seleman; relasi tak jelas.
+R7-101,HOSTILITY_CONFLICT,YA,"den commandant, Groenewegen",VOC,HOSTILE,NONE,NONE,"een vyandt van den commandant, Groenewegen",HIGH,Dinyatakan musuh komandan dan Sultan; tidak ditujukan ke Aceh.
+R7-102,SUBORDINATION,YA,Radja Adil,INDRAPURA,SUBORDINATE,NONE,NONE,hebben sich begeven onder Radja Adil,MEDIUM,Menaruh diri di bawah Radja Adil setelah mendengar Panglima Aceh; polity Indrapura dari catatan roster.
+R7-103,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,een van de vooroudersvan SulthanMahometchia,MEDIUM,Leluhur (genealogi).
+R7-104,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,desoonvanRadjaKiętjangh (Indang),HIGH,Hubungan anak-ayah.
+R7-105,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,tot Koninck gelaten,LOW,Dijadikan Koninck; pihak yang menetapkan tak jelas.
+R7-106,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,dat ryck gelaten,LOW,Pewarisan kerajaan; pihak tak jelas.
+R7-107,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,"syn vrouw Zilaimath, die van Indrapoera was",HIGH,Istilah istri.
+R7-109,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,twee van de grooten,MEDIUM,Tokoh besar; peran saja.
+R7-110,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,die van Chinanke was,MEDIUM,Asal tempat; peran saja.
+R7-111,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,tot Koninck gelaten,LOW,Dijadikan Koninck; pihak tak jelas.
+R7-112,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,wiert Koninck op Menjutta,MEDIUM,Menjadi Koninck di Menjutta; fungsi tempat.
+R7-113,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,twee kinderen ... een dochter,HIGH,Anak dan putri.
+R7-115,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,met de suster van den Koninck van Atchin te trouwen,MEDIUM,Perkawinan dengan saudari raja.
+R7-116,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,"syn suster, Radja Diwy",HIGH,Saudari.
+R7-117,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,de grootvader van Sulthan Mametsia,HIGH,Kakek.
+R7-118,OVERLORDSHIP_TRIBUTE,YA,Koninck van Atchin,ACEH,SUBORDINATE,NONE,NONE,tot Panglima op Padangh gestelt [door Koninck van Atchin],HIGH,Ditetapkan sebagai Panglima di Padang oleh raja Aceh (dalam kurung).
+R7-119,OVERLORDSHIP_TRIBUTE,YA,thien groote steden,PAINAN_LOCAL,NEUTRAL,NONE,NONE,onderhem thien groote steden,LOW,Panglima Silida dengan sepuluh kota di bawahnya; polity kota hanya menurut tempat.
+R7-120,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,in den oorlogh gebleven,LOW,Gugur dalam perang; lawan tidak disebut.
+R7-121,OVERLORDSHIP_TRIBUTE,YA,,ACEH,SUBORDINATE,NONE,NONE,tot Panglima tot Indrapoera gestelt,LOW,"Ditetapkan Panglima di Indrapura; Aceh hanya dari catatan roster, kutipan tak menyebut."
+R7-122,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,opvolging panglima Aceh di Indrapoera,LOW,Daftar penerus; tidak ada relasi tertulis dalam kutipan.
+R7-123,APPOINTMENT_REPRESENTATION,YA,den Panglima van Atchin,ACEH,NEUTRAL,NONE,NONE,in plaetse van den Panglima van Atchin gestelt,LOW,Ditempatkan menggantikan Panglima Aceh; tidak dinyatakan bermusuhan.
+R7-124,OVERLORDSHIP_TRIBUTE,YA,Koninck van Atchin,ACEH,SUBORDINATE,NONE,NONE,tot Panglima gestelt [door Koninck van Atchin],MEDIUM,Dijadikan Panglima oleh raja Aceh (dalam kurung).
+R7-126,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,het geslaghte ... is oorspronckelyck van de luyden uyt hetgeberghteaende revierPago,MEDIUM,Asal-usul; keterangan.
+R7-127,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,"niet ... afkomstigh van Padangh, maer van de riviere Limou",MEDIUM,Asal-usul; keterangan.
+R7-128,SUBORDINATION,YA,Radja Zongipago,SUNGAI_PAGU,SUBORDINATE,NONE,NONE,een dienaervanRadja,MEDIUM,Disebut dienaer Radja Zongipago; polity berdasar ejaan nama.
+R7-129,SUBORDINATION,YA,den Sulthan Mahometsia tot Indrapoera,INDRAPURA,SUBORDINATE,NONE,NONE,haren heer,MEDIUM,Sultan disebut tuan (heer) penerima.
+R8-0002,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,quade machinatien,LOW,Machinatie jahat gouverneur; sasaran tak disebut.
+R8-0003,HOSTILITY_CONFLICT,YA,de Padangse bontgenoten,PADANG_LOCAL,HOSTILE,ANTI_OTHER,NONE,de Padangse bontgenoten al wederom somwylen aangevallen was,HIGH,Gouverneur pemberontak menyerang sekutu Padang.
+R8-0005,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,hun maer vry tamelyck comporteerden,LOW,Perilaku cukup baik; sasaran tak jelas.
+R8-0007,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,Cottatenghze rebellen,MEDIUM,Disebut pemberontak; pihak yang dilawan tak tertulis di kutipan.
+R8-0008,HOSTILITY_CONFLICT,YA,"Padangse, Priamanse en andere Comp' bontgenooten",OTHER_LOCAL,HOSTILE,ANTI_OTHER,NONE,"rebellige Pauwers, nachoda Poety",MEDIUM,Sekutu Kompeni bersatu melawan pemberontak Pauw dan Poety.
+R8-0010,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,rebeiligen nachuda Poety,LOW,Disebut pemberontak; lawan tak tertulis.
+R8-0012,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,zyn comportementen langs hoe slegter maekte,LOW,Perilaku memburuk; tanpa sasaran jelas.
+R8-0016,UNCLEAR,TIDAK,Haer Ed.,VOC,NEUTRAL,NONE,NONE,complimentbriefje aen Haer Ed.,LOW,Surat salam kepada pejabat; bukan relasi struktural.
+R8-0017,SUBORDINATION,YA,GG,VOC,SUBORDINATE,NONE,NONE,vernederen haar,MEDIUM,Para penguasa merendahkan diri di hadapan GG (dari frasa relasi); bukan permintaan perlindungan eksplisit.
+R8-0020,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Is geteeckent,MEDIUM,Penanda tangan surat.
+R8-0022,HOSTILITY_CONFLICT,YA,bondtgenoten,OTHER_LOCAL,HOSTILE,ANTI_OTHER,NONE,bondtgenoten alle affbreuck toe te brengen,MEDIUM,Pemberontak berjanji merugikan sekutu.
+R8-0023,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,hadden se hun dienst aengeboden,LOW,Menawarkan jasa; penerima tak tertulis.
+R8-0024,HOSTILITY_CONFLICT,YA,gouverneur Poety,PRIAMAN_LOCAL,HOSTILE,NONE,NONE,gouverneur Poety verdreven,HIGH,Orang Priaman mengusir gouverneur Poety.
+R8-0027,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,rebellen en verstoorders van de algemeyne rust,MEDIUM,Disebut pemberontak dan pengganggu ketertiban.
+R8-0028,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,beyde rebellen,MEDIUM,Disebut pemberontak.
+R8-0030,APPOINTMENT_REPRESENTATION,YA,Commandeur Panglima Tsjaja Radja,VOC,NEUTRAL,NONE,NONE,affgesonden door Commandeur Panglima Tsjaja Radja,HIGH,Diutus oleh komandan.
+R8-0032,ALLIANCE_AGREEMENT,YA,ons,MINANGKABAU_KING,ALLY,NONE,VOC_CONTRACT,met ons gecontracteert heeft,HIGH,Komandan berkontrak dengan penulis surat (raja Minangkabau); kontrak tertulis.
+R8-0033,SUBORDINATION,YA,onse,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,onse dienaren van boven,LOW,"Disebut dienaar; pemilik ""onse"" dari catatan roster."
+R8-0035,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,den rebel Poety,MEDIUM,Disebut pemberontak.
+R8-0036,SUBORDINATION,YA,den ouden overleden Keyser,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,vassael geweest zynde,HIGH,Disebut vasal Keyser lama Minangkabau.
+R8-0037,SUBORDINATION,YA,Zulthan Califatoela,OTHER,NEUTRAL,NONE,NONE,vassal: Zulthan Califatoela,MEDIUM,Keyser sebagai atasan vasal.
+R8-0038,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,geadopteerden soon van den Keyser,HIGH,Anak angkat.
+R8-0039,SUBORDINATION,YA,Califatoela,OTHER,NEUTRAL,NONE,NONE,Califatoela onder hem sorterende,MEDIUM,Califatoela berada di bawahnya.
+R8-0040,HOSTILITY_CONFLICT,YA,die van Oulou,OTHER_LOCAL,HOSTILE,ANTI_OTHER,NONE,burgerlycke oorlogen,MEDIUM,Perang saudara d'Ilheer lawan Oulou.
+R8-0042,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,zyne successie in t Manicabose keyserryck,LOW,Suksesi Keyser; keterangan peran.
+R8-0044,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Keyser ... aen den commandeur Pangliam Chaya Nadja,LOW,Surat atas nama yang menyebut diri Keyser; pihak lain tak jelas.
+R8-0045,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,bovelander,MEDIUM,Utusan/pembawa surat; peran saja.
+R8-0046,APPOINTMENT_REPRESENTATION,YA,pongelous van Pauw,OTHER_LOCAL,NEUTRAL,NONE,NONE,pangliema ofte gouverneur over haer to stellen,MEDIUM,Pongelous meminta Poety jadi panglima atas mereka.
+R8-0047,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,eersten ponglou van Pauw,MEDIUM,Ponglou pertama; peran.
+R8-0048,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,overleden,MEDIUM,Kematian orangcaya; peran.
+R8-0049,HOSTILITY_CONFLICT,YA,den commandeur,VOC,HOSTILE,ANTI_OTHER,NONE,door den commandeur gedeporteert,HIGH,Dideportasi oleh komandan.
+R8-0051,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,hooft der bergvolckeren uyt Manicabou,MEDIUM,Kepala orang gunung.
+R8-0052,SUBORDINATION,YA,Priamanders,PRIAMAN_LOCAL,NEUTRAL,NONE,NONE,Priamanders onderdanigheyt moeten beloven,LOW,Orang Priaman harus berjanji tunduk; kepada siapa tak jelas.
+R8-0053,APPOINTMENT_REPRESENTATION,YA,Keyser tot Indrapoura,INDRAPURA,SUBORDINATE,NONE,NONE,synen stadthouder tot Majutte,MEDIUM,Radja Adil sebagai stadthouder; bagian kutipan.
+R8-0054,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,Wy ...,LOW,Penanda tangan kontrak 1680; pihak lawan hanya dari catatan.
+R8-0055,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,in Maleytse caracters,LOW,Penanda tangan kontrak 1680; pihak lawan hanya dari catatan.
+R8-0056,APPOINTMENT_REPRESENTATION,YA,Keyser tot Indrapoura,INDRAPURA,SUBORDINATE,NONE,NONE,synen stadthouder (van Keyser Indrapoura),HIGH,Stadthouder Keyser di Majutte.
+R8-0059,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,VOC_CONTRACT,een nader verbont aengegaen 24 Augusto,MEDIUM,Mengadakan verbond lanjutan; pihak VOC dari konteks kontrak.
+R8-0061,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,in Maleytse caracters,LOW,Penanda tangan kontrak; pihak lawan dari catatan.
+R8-0065,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,hield den eed voor,MEDIUM,Membacakan sumpah; peran perantara.
+R8-0066,SUBORDINATION,YA,deser strandlanden,OTHER_LOCAL,NEUTRAL,NONE,NONE,als aengenomen erflheer deser stramdlanden,MEDIUM,Raja Minangkabau penerima penyerahan atas negeri pesisir.
+R8-0067,SUBORDINATION,YA,des Manicabosen ryx,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,gouverneurs des Manicabosen ryx,MEDIUM,Gouverneur milik kerajaan Minangkabau.
+R8-0068,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,desselfs regent,MEDIUM,Regent dengan tempat; peran.
+R8-0069,HOSTILITY_CONFLICT,YA,Radja d'liheer,OTHER_LOCAL,HOSTILE,ANTI_OTHER,NONE,Radja Douloe ... door Radja d'liheer ... verdreven,HIGH,Diusir oleh Radja d'Ilheer.
+R8-0070,HOSTILITY_CONFLICT,YA,Radja d'liheer,OTHER_LOCAL,HOSTILE,ANTI_OTHER,NONE,verdreven,HIGH,Diusir dari negerinya.
+R8-0072,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,stelde de brief ter hand aan Paducca Touan,MEDIUM,Pengirim surat; gelar lokal.
+R8-0074,APPOINTMENT_REPRESENTATION,YA,gemelte Mayesteyt,MINANGKABAU_KING,SUBORDINATE,NONE,NONE,stadthouder vaa gemelte Mayesteyt,MEDIUM,Disebut stadthouder raja.
+R8-0075,HOSTILITY_CONFLICT,YA,desen nieuwen Kaisie,OTHER,HOSTILE,ANTI_OTHER,NONE,die desen nieuwen Kaisie voor haren wettigen heer niet willen kennen,MEDIUM,Regenten menolak Keyser baru sebagai tuan sah.
+R8-0076,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,Panglima Radja by den jongen Sultan,MEDIUM,Keterangan peran.
+R8-0077,UNCLEAR,TIDAK,,NONE,NA,NONE,NONE,met de Pouglous ... naar Baros vertrocken,LOW,Ikut ekspedisi; relasi tak dinyatakan.
+R8-0078,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,met 6 panghloes die de geheele regeeringe ... in handen hebben,MEDIUM,Struktur pemerintahan; keterangan.
+R8-0079,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,wettigh erffheer,MEDIUM,Klaim keabsahan; keterangan.
+R8-0080,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,naeste erffgenaemen en erffwagters; uyt een coninclycke linie en stamme,HIGH,Pewaris satu garis keturunan.
+R8-0082,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,getuyge,MEDIUM,Saksi.
+R8-0083,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,getuyge in plaats van Sirre Narre (absent),MEDIUM,Saksi pengganti.
+R8-0084,ALLIANCE_AGREEMENT,YA,Pits,VOC,ALLY,NONE,VOC_CONTRACT,opgedragen aan Pits (1667),LOW,Akta 1667 menyerahkan kepada Pits; sifat kontrak dari catatan translaat.
+R8-0085,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,besegelt met het chiap,LOW,Cap pada akta; keterangan.
+R8-0086,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,getuygen (1667),MEDIUM,Saksi.
+R8-0088,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,wettige besitter van Pynen,MEDIUM,Klaim pemilik sah.
+R8-0090,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,getuygen akta Pynen,MEDIUM,Saksi.
+R8-0091,ALLIANCE_AGREEMENT,YA,d'Ilheer ende d' Ouloe,OTHER_LOCAL,ALLY,NONE,NONE,weder verenigt,LOW,Radja Baros bersatu kembali; kutipan relation_phrase soal suksesi.
+R8-0092,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,onderteyckent in t Maleyts,LOW,Penanda tangan kontrak Baros; pihak lawan dari catatan.
+R8-0093,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,outsten soon van Radja d'lleir; opvolger,HIGH,Putra tertua dan penerus.
+R8-0094,KINSHIP,TIDAK,,NONE,NA,NONE,NONE,synen heer vader Radja d'Oaloe ... succederen,HIGH,Anak mewarisi ayah.
+R8-0095,HOSTILITY_CONFLICT,YA,"Maradja Moeda, Radja Mangsoor en de Sulthan oullaballanghs",OTHER_LOCAL,HOSTILE,ANTI_OTHER,NONE,verstoorders van de gemeene rust,MEDIUM,Pasal kontrak memisahkan diri dari tokoh oposisi.
+R8-0096,ALLIANCE_AGREEMENT,YA,d'E. Compagnie,VOC,ALLY,NONE,VOC_CONTRACT,ende vanwegen d'E. Compagnie ende des Maningeabousen Coninx,MEDIUM,Ampliatie dibuat atas nama Kompeni dan raja Minangkabau.
+R8-0097,ALLIANCE_AGREEMENT,YA,,VOC,ALLY,NONE,NONE,regenten van Sinckel,LOW,Penanda tangan kontrak Sinckel; pihak lawan dari catatan.
+R8-0098,ROLE_DESCRIPTION,TIDAK,,NONE,NA,NONE,NONE,ten overstaan,MEDIUM,Saksi.
+R8-0099,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,oproerigen,LOW,Disebut pemberontak.
+R8-0100,ALLIANCE_AGREEMENT,YA,d'onse,VOC,ALLY,NONE,NONE,bleven met d'onse bygebleven,MEDIUM,Tetap bersama pihak Belanda.
+R8-0101,HOSTILITY_CONFLICT,YA,,NONE,HOSTILE,NONE,NONE,verraat,LOW,Dituduh pengkhianatan; pihak tak jelas.
+R8-0102,ALLIANCE_AGREEMENT,YA,,NONE,NEUTRAL,NONE,NONE,met het toegesegde secours niet verscheenen,MEDIUM,Janji bantuan tidak dipenuhi.
+R8-0103,APPOINTMENT_REPRESENTATION,YA,d'E. Compagnie,VOC,NEUTRAL,NONE,NONE,een panglima vanwegen d’E. Compagnie over haer versogt,MEDIUM,Meminta panglima atas nama Kompeni dari keturunan Sultan.

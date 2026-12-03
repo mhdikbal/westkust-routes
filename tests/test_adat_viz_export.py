@@ -148,8 +148,86 @@ class VizExport(unittest.TestCase):
         n = sum(1 for a in self.v["attestations"] if a["relation_phrase"].strip())
         self.assertGreaterEqual(n, 450)
 
+    def test_cluster_layout_places_have_slots_and_every_node_has_cluster_coords(self):
+        order = [p["id"] for p in sorted(self.v["places"], key=lambda p: p["slot_x"])]
+        # urutan utara ke selatan pesisir: Barus, Tiku, Priaman, Padang, ..., Painan, Sillida, ..., Indrapura, Menjuta
+        for a, b in (("PLACE:BAROS", "PLACE:TIKU"), ("PLACE:TIKU", "PLACE:PRIAMAN"), ("PLACE:PRIAMAN", "PLACE:PADANG"), ("PLACE:PADANG", "PLACE:PAINAN"),
+                     ("PLACE:PAINAN", "PLACE:SILLIDA"), ("PLACE:SILLIDA", "PLACE:INDRAPURA"), ("PLACE:INDRAPURA", "PLACE:MENJUTA")):
+            self.assertLess(order.index(a), order.index(b), (a, b))
+        pl = {p["id"]: p for p in self.v["places"]}
+        self.assertLess(pl["PLACE:SUNGAI_PAGU"]["lane_z"], pl["PLACE:PAINAN"]["lane_z"])      # pedalaman di belakang jalur pesisir
+        self.assertLess(pl["PLACE:MINANGKABAU"]["lane_z"], pl["PLACE:PAINAN"]["lane_z"])
+        self.assertGreater(pl["PLACE:UMUM"]["slot_x"], max(p["slot_x"] for p in self.v["places"] if p["id"] != "PLACE:UMUM"))
+        pos = set()
+        for x in list(self.v["attestations"]) + list(self.v["holders"]):
+            c = x["cluster"]
+            want = x["y"] if "year" in x else x["period"][0] - self.v["years"]["min"]
+            self.assertAlmostEqual(c["y"], want, places=3)
+            key = (round(c["x"], 3), round(c["y"], 3), round(c["z"], 3))
+            self.assertNotIn(key, pos, x["id"]); pos.add(key)
+            p = pl[x["place_id"]]
+            self.assertLessEqual(abs(c["x"] - p["slot_x"]), 4.5, x["id"])     # anggota tetap dalam klaster tempatnya
+            self.assertLessEqual(abs(c["z"] - p["lane_z"]), 4.5, x["id"])
+
+    def test_cluster_cards_one_per_place_year(self):
+        cards = self.v["cluster_cards"]
+        keys = [(c["place_id"], c["year"]) for c in cards]
+        self.assertEqual(len(keys), len(set(keys)))
+        total = sum(c["n"] for c in cards)
+        self.assertEqual(total, len(self.v["attestations"]) + sum(1 for h in self.v["holders"]))
+        c = next(x for x in cards if x["place_id"] == "PLACE:SILLIDA" and x["year"] == 1680)
+        self.assertGreaterEqual(c["n"], 2)
+        self.assertTrue(all(i in {a["id"] for a in self.v["attestations"]} | set(self.h) for i in c["ids"]))
+        self.assertLessEqual(len(c["names"]), 6)
+
+    def test_political_relations_attached_and_summarised(self):
+        pol = [a for a in self.v["attestations"] if a.get("pol")]
+        self.assertGreaterEqual(len(pol), 400)
+        for a in pol:
+            self.assertIn(a["pol"]["polity"], ("ACEH", "VOC", "MINANGKABAU_KING", "SUNGAI_PAGU", "BANDA_X", "INDRAPURA", "PADANG_LOCAL", "PRIAMAN_LOCAL",
+                                               "PAINAN_LOCAL", "TIKU_LOCAL", "OTHER_LOCAL", "JAMBI", "BANTEN", "OTHER", "NONE"))
+            self.assertEqual(a["pol"]["political"], a["pol"]["relation_class"] in ("SUBORDINATION", "OVERLORDSHIP_TRIBUTE", "APPOINTMENT_REPRESENTATION", "ALLIANCE_AGREEMENT", "HOSTILITY_CONFLICT"))
+        ps = self.v["political_summary"]
+        self.assertEqual([x["period"] for x in ps["periods"]], ["<1660", "1660-1663", "1664-1669", "1670-1681"])
+        first, second = ps["periods"][0], ps["periods"][1]
+        self.assertGreater(first["aceh_share"], 0.7)
+        self.assertLess(second["aceh_share"], first["aceh_share"])
+        self.assertGreater(second["voc_political"], first["voc_political"])
+        self.assertIn("hipotesis", ps["note"].lower())
+        self.assertIn("1664", ps["caveats"][0])                 # surat 1664 mendominasi hitungan Aceh periode 1664-1669
+        self.assertEqual(sum(x["n_political"] for x in ps["periods"]), sum(1 for a in pol if a["pol"]["political"]))
+
+    def test_polity_anchors_for_cluster_lines(self):
+        an = {a["polity"]: a for a in self.v["polity_anchors"]}
+        for k in ("ACEH", "VOC", "MINANGKABAU_KING", "SUNGAI_PAGU", "BANDA_X", "INDRAPURA", "OTHER"):
+            self.assertIn(k, an)
+        self.assertLess(an["ACEH"]["x"], 0)                                    # Aceh di utara (kiri) pesisir
+        self.assertGreater(an["VOC"]["z"], 0)                                  # VOC di depan jalur pesisir
+        pl = {p["id"]: p for p in self.v["places"]}
+        self.assertEqual(an["SUNGAI_PAGU"]["x"], pl["PLACE:SUNGAI_PAGU"]["slot_x"])
+        self.assertEqual(an["MINANGKABAU_KING"]["x"], pl["PLACE:MINANGKABAU"]["slot_x"])
+
+    def test_place_trace_fixes_pattern_gaps_and_adds_new_places(self):
+        at = {a["id"]: a for a in self.v["attestations"]}
+        self.assertEqual(at["R2-1664-062"]["place_id"], "PLACE:MENJUTA")      # 'Majuta' (ejaan tanpa tt) tadinya jatuh ke tak tentu
+        self.assertEqual(at["R4-1669-17"]["place_id"], "PLACE:TIKU")          # 'Tykou sampai Passaman'
+        pl = {p["id"]: p for p in self.v["places"]}
+        for pid in ("PLACE:PAUH", "PLACE:PASAMAN", "PLACE:ULAKAN", "PLACE:LUAR"):
+            self.assertIn(pid, pl)
+        self.assertGreaterEqual(pl["PLACE:PAUH"]["n_attestations"], 4)
+        self.assertGreaterEqual(pl["PLACE:PASAMAN"]["n_attestations"], 1)
+        self.assertGreaterEqual(pl["PLACE:LUAR"]["n_attestations"], 3)
+        self.assertLess(pl["PLACE:PASAMAN"]["slot_x"], pl["PLACE:TIKU"]["slot_x"])
+        self.assertLess(pl["PLACE:PADANG"]["slot_x"], pl["PLACE:PAUH"]["slot_x"]); self.assertLess(pl["PLACE:PAUH"]["slot_x"], pl["PLACE:COTTATENGA"]["slot_x"])
+        self.assertLessEqual(pl["PLACE:UMUM"]["n_attestations"], 40)             # dari 57
+
+    def test_no_attestation_with_matchable_place_text_stays_unplaced(self):
+        for a in self.v["attestations"]:
+            if a["place_id"] == "PLACE:UMUM":
+                self.assertEqual(X._place_of(a["place"], a["actor"]), "PLACE:UMUM", a["id"])
+
     def test_size_budget(self):
-        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 1_500_000)
+        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 
 
 if __name__ == "__main__":

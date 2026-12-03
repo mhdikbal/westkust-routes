@@ -128,6 +128,40 @@ ok('V-36 pretender 1686: Wells 1970 menyebut Ahmad Shah ibn Iskandar = Yang di-P
 await page.goto(URL0 + '?tanpabantuan=1&fokus=K:KEYSER_NEVE_1679'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
 p = await page.locator('#panel-body').innerText();
 ok('V-37 sisi neve 1679: Wells 1970 putra atau kemenakan dari pihak ibu', /maternal nephew/.test(p) && /JMBRAS/.test(p));
+
+// mode klaster tempat
+if (webgl) {
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(700);
+  ok('V-38 mode klaster aktif lewat URL', await page.evaluate(() => window.adatViz.state.mode === 'cluster') && /mode=klaster/.test(page.url()));
+  const cards = await page.locator('.label.card').count();
+  ok('V-39 kartu klaster tahun 1663 (satu per tempat, tidak bertumpuk per nama)', cards >= 5 && cards <= 16, 'kartu=' + cards);
+  const noHolderLabels = await page.locator('.label.holder:visible').count();
+  const multi = await page.locator('.label.card br').count();
+  ok('V-39b kartu ringkas (nama tempat dan jumlah, tanpa daftar nama bertumpuk)', multi === 0);
+  ok('V-40 mode klaster tidak menampilkan label per nama yang bertumpuk', noHolderLabels === 0, 'label nama=' + noHolderLabels);
+  await page.screenshot({ path: SHOTS + '/adat_klaster.png' });
+  await page.locator('[data-mode="title"]').click(); await page.waitForTimeout(300);
+  ok('V-41 kembali ke mode garis gelar', await page.evaluate(() => window.adatViz.state.mode === 'title'));
+  await page.keyboard.press('k'); await page.waitForTimeout(300);
+  ok('V-42 tombol K berganti mode', await page.evaluate(() => window.adatViz.state.mode === 'cluster'));
+  await page.locator('#place-nav button[data-id="PLACE:SILLIDA"]').click(); await page.waitForTimeout(400);
+  ok('V-43 pilih tempat pada mode klaster memunculkan kartu per tahun', (await page.locator('.label.card').count()) >= 5, 'kartu=' + (await page.locator('.label.card').count()));
+  await page.screenshot({ path: SHOTS + '/adat_klaster_sillida.png' });
+}
+
+// relasi politik dan analisis
+await page.goto(URL0 + '?tanpabantuan=1&fokus=R7-010'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(400);
+p = await page.locator('#panel-body').innerText();
+ok('V-44 panel atestasi 1659: relasi politik bermusuhan terhadap Aceh dengan sinyal tertulis dan dasar kutipan', /Relasi politik/.test(p) && /ANTI_ACEH/.test(p) && /affvallen|affgevallen|wilde affvallen/i.test(p), p.slice(0, 160).replace(/\n+/g, ' | '));
+await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
+p = await page.locator('#panel-body').innerText();
+ok('V-45 analisis politik: tabel empat periode, catatan hipotesis dan caveat surat 1664', /Analisis politik/.test(p) && /<1660/.test(p) && /1660-1663/.test(p) && /1670-1681/.test(p) && /hipotesis/i.test(p) && /surat 1664/i.test(p), p.slice(0, 120).replace(/\n+/g, ' | '));
+if (webgl) {
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(700);
+  const nl = await page.evaluate(() => window.adatViz.state.mode === 'cluster');
+  ok('V-46 mode klaster 1663 aktif dan layar tergambar tanpa galat', nl);
+  await page.screenshot({ path: SHOTS + '/adat_klaster_politik.png' });
+}
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit
