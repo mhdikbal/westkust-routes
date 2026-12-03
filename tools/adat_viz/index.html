@@ -15,59 +15,99 @@
 </head>
 <body>
 <header class="top">
-  <div>
+  <div class="brand">
     <h1>Pohon Adat Pantai Barat <span class="tag">prototipe</span></h1>
-    <p id="notice" class="notice"></p>
-  </div>
-  <div class="top-actions">
     <span id="stats" class="stats" aria-live="polite"></span>
-    <button id="btn-view" type="button" aria-pressed="false">Tampilan tabel</button>
-    <button id="btn-reset" type="button">Atur ulang kamera</button>
   </div>
+  <nav class="top-actions" aria-label="Tampilan">
+    <div class="seg" role="group" aria-label="Sudut pandang">
+      <button type="button" data-preset="depan" title="Waktu tegak, garis gelar berjajar (tombol 1)">Depan</button>
+      <button type="button" data-preset="samping" title="Bidang lokal dan eksonim berdampingan (tombol 2)">Samping</button>
+      <button type="button" data-preset="miring" title="Pandangan miring tiga perempat (tombol 3)">Miring</button>
+    </div>
+    <div class="seg" role="group" aria-label="Perbesar">
+      <button type="button" id="btn-zoom-in" title="Perbesar (+)" aria-label="Perbesar">＋</button>
+      <button type="button" id="btn-zoom-out" title="Perkecil (−)" aria-label="Perkecil">－</button>
+    </div>
+    <button id="btn-names" type="button" aria-pressed="false" title="Tampilkan nama semua pemegang (N)">Semua nama</button>
+    <button id="btn-view" type="button" aria-pressed="false" title="Tabel yang bisa dibaca keyboard (T)">Tabel</button>
+    <button id="btn-help" type="button" title="Cara membaca dan tombol pintas (?)">? Cara membaca</button>
+  </nav>
 </header>
 
 <main class="layout">
-  <section class="stage" aria-label="Pohon adat 3D: waktu sebagai sumbu vertikal">
-    <div id="canvas-host" class="canvas-host"></div>
-    <div id="table-host" class="table-host" hidden></div>
-    <div id="hover" class="hover" hidden></div>
-    <fieldset class="filters" aria-label="Penyaring">
-      <legend>Tampilkan</legend>
+  <aside class="sidebar" aria-label="Jelajah">
+    <label class="search"><span class="sr">Cari nama atau ejaan</span>
+      <input id="search" type="search" placeholder="Cari nama atau ejaan… ( / )" autocomplete="off" aria-controls="search-results">
+    </label>
+    <ul id="search-results" class="results" role="listbox" hidden></ul>
+    <h2>Garis gelar</h2>
+    <div id="title-nav" class="title-nav"></div>
+    <details class="filters">
+      <summary>Penyaring tampilan</summary>
       <label><input type="checkbox" data-layer="LOCAL_GELAR" checked> Gelar lokal</label>
       <label><input type="checkbox" data-layer="L1_VOC_EXONYM" checked> Eksonim VOC (L1)</label>
       <label><input type="checkbox" data-edge="KIN" checked> Sisi kerabat</label>
       <label><input type="checkbox" data-edge="ALIAS" checked> Alias</label>
       <label><input type="checkbox" data-edge="CANDIDATE_SAME_HOLDER" checked> Mungkin pemegang sama</label>
       <label><input type="checkbox" data-edge="EXONYM" checked> Tautan eksonim</label>
-    </fieldset>
+    </details>
     <div class="legend" aria-label="Keterangan">
-      <span><i class="sw sw-local"></i>gelar lokal</span>
-      <span><i class="sw sw-l1"></i>eksonim VOC</span>
-      <span><i class="sw sw-pc"></i>orang tua–anak</span>
-      <span><i class="sw sw-sib"></i>saudara</span>
-      <span><i class="sw sw-mar"></i>aliansi pernikahan</span>
-      <span><i class="sw sw-suc"></i>suksesi</span>
-      <span><i class="sw sw-oth"></i>lain</span>
-      <span>garis putus = kepercayaan rendah/alias · titik = "mungkin sama"</span>
+      <h2>Keterangan</h2>
+      <span><i class="sw sw-local"></i>gelar lokal</span><span><i class="sw sw-l1"></i>eksonim VOC</span>
+      <span><i class="sw sw-pc"></i>orang tua–anak</span><span><i class="sw sw-sib"></i>saudara</span>
+      <span><i class="sw sw-mar"></i>aliansi pernikahan</span><span><i class="sw sw-suc"></i>suksesi</span><span><i class="sw sw-oth"></i>lain</span>
+      <span>● berongga = pemegang (identitas belum terselesaikan)</span>
+      <span>◆ = nama tanpa garis gelar · ■ = kerabat/pembicara tak bernama</span>
+      <span>garis putus = kepercayaan rendah / alias · titik-titik = "mungkin sama"</span>
     </div>
+  </aside>
+
+  <section class="stage" aria-label="Pohon adat 3D: waktu sebagai sumbu tegak">
+    <div id="canvas-host" class="canvas-host"></div>
+    <div id="table-host" class="table-host" hidden></div>
+    <div id="hover" class="hover" hidden></div>
+    <p class="hint" id="hint">Seret untuk memutar · gulir untuk memperbesar · klik simpul untuk bukti</p>
   </section>
 
   <aside class="panel" aria-label="Bukti">
-    <h2 id="panel-title">Bukti</h2>
     <div id="panel-body" class="panel-body">
-      <p class="muted">Klik simpul, sisi, atau titik pada pita waktu untuk melihat kutipan sumber dan lokatornya.</p>
+      <h2>Bukti</h2>
+      <p class="muted">Pilih garis gelar di kiri, cari nama, klik simpul, atau klik titik pada pita waktu di bawah. Di sini muncul kutipan sumber, lokatornya, dan literatur sekunder yang disandingkan.</p>
     </div>
   </aside>
 </main>
 
 <footer class="timebar" aria-label="Waktu">
   <div class="slider-row">
+    <button type="button" id="btn-prev" title="Tahun sebelumnya (←)" aria-label="Tahun sebelumnya">◀</button>
     <label for="year">Tahun <output id="year-out">—</output></label>
     <input id="year" type="range" step="1">
+    <button type="button" id="btn-next" title="Tahun berikutnya (→)" aria-label="Tahun berikutnya">▶</button>
     <span id="year-count" class="muted" aria-live="polite"></span>
   </div>
   <div id="ribbon" class="ribbon" aria-label="Pita waktu per garis gelar"></div>
 </footer>
+
+<div id="help" class="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="help-card">
+    <h2 id="help-title">Cara membaca pohon adat ini</h2>
+    <ol>
+      <li><b>Waktu adalah sumbu tegak</b>: makin tinggi makin muda (1655 di bawah, 1720 di atas). Bidang kuning = tahun yang dipilih di bawah layar.</li>
+      <li><b>Kolom = garis gelar</b>, bukan orang. Gelar diwariskan; pemegang ke berapa sering tidak diketahui.</li>
+      <li><b>Simpul berongga = pemegang pada satu waktu</b> (satu atestasi sumber). Identitas semuanya belum terselesaikan.</li>
+      <li><b>Bidang belakang (jingga) = istilah VOC</b> seperti Keyser dan Coninck; bidang depan (hijau) = gelar lokal.</li>
+      <li><b>Garis berwarna = hubungan yang dinyatakan sumber</b>; buka panel kanan untuk kutipan Belanda persis dan lokatornya. Literatur sekunder (Kathirithamby-Wells 1976) ditandai "Sekunder".</li>
+    </ol>
+    <h3>Navigasi</h3>
+    <ul class="keys">
+      <li><kbd>seret</kbd> putar · <kbd>gulir</kbd>/<kbd>＋</kbd><kbd>－</kbd> perbesar · <kbd>klik kanan + seret</kbd> geser</li>
+      <li><kbd>1</kbd> Depan · <kbd>2</kbd> Samping · <kbd>3</kbd> Miring · <kbd>←</kbd><kbd>→</kbd> ganti tahun</li>
+      <li><kbd>/</kbd> cari · <kbd>N</kbd> semua nama · <kbd>T</kbd> tabel · <kbd>?</kbd> bantuan · <kbd>Esc</kbd> tutup</li>
+    </ul>
+    <button id="btn-help-close" type="button">Mengerti</button>
+  </div>
+</div>
 
 <script type="module" src="app.js"></script>
 </body>

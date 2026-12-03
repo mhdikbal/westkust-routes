@@ -76,6 +76,21 @@ class VizExport(unittest.TestCase):
         for hid, x in self.h.items():
             self.assertEqual([e["quote"] for e in x["evidence"]], [e["quote"] for e in src[hid].get("evidence", [])])
 
+    def test_secondary_claims_exported_and_linked(self):
+        sc = self.v["secondary"]
+        self.assertEqual(sc["sources"]["WELLS1976"]["source_type"], "SEKUNDER")
+        ids = set(self.h) | set(self.t) | {x["id"] for x in self.e} | {p["id"] for p in self.v["place_notes"]}
+        for c in sc["claims"]:
+            self.assertFalse(c["identity_confirmed"])
+            for i in c["links"]:
+                self.assertIn(i, ids, (c["claim_id"], i))
+        self.assertIn("W-1676-RAJA-ALAM-CONTEST", sc["by_id"]["H:KEYSER_LAMA_1679"])
+
+    def test_researcher_gloss_ahmad_syah_on_title_line(self):
+        g = self.t["TITLE:ACHMET_CHIA_MINANGKABAU"]["researcher_gloss"]
+        self.assertIn("Ahmad Syah", g["gloss"])
+        self.assertEqual(g["status"], "HYPOTHESIS_RESEARCHER")
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 300_000)
 

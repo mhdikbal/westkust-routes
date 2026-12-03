@@ -1,0 +1,118 @@
+{
+  "schema": "secondary_claims/1",
+  "note": "Klaim literatur sekunder yang disandingkan dengan benih pohon adat. Klaim sekunder bukan atestasi primer dan tidak mengonfirmasi identitas. Kutipan pendek (<=300 karakter) untuk keperluan riset; halaman = halaman cetak artikel.",
+  "sources": {
+    "WELLS1976": {
+      "source_type": "SEKUNDER",
+      "author": "J. Kathirithamby-Wells",
+      "title": "The Inderapura Sultanate: The Foundations of Its Rise and Decline, from the Sixteenth to the Eighteenth Centuries",
+      "journal": "Indonesia",
+      "issue": "No. 21 (Apr. 1976)",
+      "year": 1976,
+      "pages": "64-84",
+      "stable_url": "http://www.jstor.org/stable/3350957",
+      "file": "docs/thesis/kathirithamby-wells1976.pdf"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "W-RAJA-NAN-TIGO-SILO",
+      "source": "WELLS1976",
+      "page": 66,
+      "quote": "the authority of the Raja nan Tigo Silo (namely the Raja Alam, Raja Adat, and Raja Idabat) at Pagar Ruyung was essentially titular, their sacred claims were such that no raja could win appointment without their formal sanction.",
+      "summary_id": "Raja nan Tigo Selo di Pagaruyung bersifat titular, tetapi pengangkatan raja pesisir membutuhkan pengesahan formalnya.",
+      "links": ["TITLE:KEYSER_MINANCABO", "TITLE:CONINCK_MINANCABO"],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Istilah 'Raja Alam' di sini adalah istilah literatur; sumber VOC 1661-1681 tidak memakainya (lihat sintesis lintas korpus)."
+    },
+    {
+      "claim_id": "W-LEGEND-MUHAMMAD-SYAH-INDERAPURA",
+      "source": "WELLS1976",
+      "page": 66,
+      "quote": "Legend also identifies the son of Raja Alam or the Yang di Pertuan of Pagar Ruyung with MuhammadSyah, the first ruler of Inderapura.",
+      "summary_id": "Menurut legenda, putra Raja Alam atau Yang di Pertuan Pagaruyung adalah Muhammad Syah, raja pertama Inderapura.",
+      "links": ["TITLE:KEYSER_INDRAPOERA", "TITLE:KONINCQ_VAN_INDRAPOERA"],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Legenda asal-usul; tidak dipakai sebagai sisi kerabat. Menyamakan Raja Alam dengan Yang di Pertuan adalah pemakaian literatur."
+    },
+    {
+      "claim_id": "W-MUZAFFAR-MUHAMMAD-SUCCESSION",
+      "source": "WELLS1976",
+      "page": 73,
+      "quote": "Raja Muzzaffar Syah's appointment of his son, Muhammad Syah, as successor did not, strictly speaking, transgress the existing Minang- kabau succession principle",
+      "summary_id": "Raja Muzaffar Syah mengangkat putranya, Muhammad Syah, sebagai pengganti di Inderapura.",
+      "links": ["H:RADJA_MALAPHAR_1663", "H:SULTAN_MAMETCHIA_1663", "K:MALAPHAR_MAMETCHIA_1663"],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "DR1663 L4817-L4819 dan L4827: 'den ouden Radja van Indrapoura, Malaphar' dengan 'syn soon, Sultan Mametchia'. Bacaan Malaphar/Malafarcha = Muzaffar Syah dan Mametchia = Muhammad Syah adalah hipotesis ejaan yang didukung kecocokan peristiwa, belum konfirmasi."
+    },
+    {
+      "claim_id": "W-RAJA-ADIL-MATRILINEAL-1662",
+      "source": "WELLS1976",
+      "page": 74,
+      "quote": "attaining the rulership of Inderapura on the basis of his matrilineal claims, as opposed to the patrilineal claims of Sultan Muhammad Syah.",
+      "summary_id": "Raja Adil menuntut takhta Inderapura berdasarkan garis matrilineal, berlawanan dengan klaim patrilineal Sultan Muhammad Syah; perang saudara, November 1662 meminta bantuan Belanda di Salida.",
+      "links": ["H:RADJA_MALAPHAR_1663", "H:SULTAN_MAMETCHIA_1663", "H:RADJA_SILLEMAN_1663"],
+      "relation_to_primary": "MEMPERLUAS",
+      "identity_confirmed": false,
+      "note": "Benih memuat 'Radja Adil' hanya di roster; tafsir matrilineal vs patrilineal adalah tafsir Wells, bukan pernyataan DR."
+    },
+    {
+      "claim_id": "W-1676-RAJA-ALAM-CONTEST",
+      "source": "WELLS1976",
+      "page": 73,
+      "quote": "Not until the death in 1676 of Sultan Ahmad Syah, ruler at Pagar Ruyung, was the rule challenged in Minangkabau proper, when the title of Raja Alam was contested between his son and nephew.",
+      "summary_id": "Sesudah Sultan Ahmad Syah, penguasa di Pagaruyung, wafat pada 1676, gelar Raja Alam diperebutkan putra dan kemenakannya; diselesaikan 1683 untuk garis matrilineal (Wells merujuk Andaya 1972/73).",
+      "links": ["H:KEYSER_LAMA_1679", "K:KEYSER_ADOPTED_SON_1679", "K:KEYSER_NEVE_1679", "TITLE:ACHMET_CHIA_MINANGKABAU", "TITLE:KEYSER_MINANCABO"],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Primer DR1679 L14751-L14755: 'ouden overleden Keyser van Manincabo'; realm dibagi antara 'des Keysers geadopteerden soon' (buitenkant) dan 'desselffs neve' (binnenkant). Wells menulis 'son', DR1679 menulis 'geadopteerden soon' (anak angkat): perbedaan ini dicatat, tidak didamaikan. Kesejajaran ini menghubungkan 'Keyser' VOC dengan 'Raja Alam' literatur dan Sultan Ahmad Syah, tetapi tetap hipotesis."
+    },
+    {
+      "claim_id": "W-SRI-NARA-BUNGA-PASANG",
+      "source": "WELLS1976",
+      "page": 75,
+      "quote": "leaving Adilas in the care of Sri Nara, the influential chief of Bunga Pasang.",
+      "summary_id": "Sri Nara adalah kepala berpengaruh Bunga Pasang.",
+      "links": ["PLACE:BONGA_PASSAN"],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Sejalan dengan identifikasi peneliti Bonga Passan = Bungo Pasang (Salido, Banda X). Primer: 'Radja Bonga Passan' DR1666-1667 L6335-L6336; Siry/Sire Nara gouverneur Sillida di DR dan CD."
+    },
+    {
+      "claim_id": "W-SRI-NARA-SALIDA-1680",
+      "source": "WELLS1976",
+      "page": 76,
+      "quote": "Under the treaty the Companysigned in August 1680 with the west coast chiefs, Sri Nara was recognized as governor of Salida.",
+      "summary_id": "Dalam traktat Agustus 1680, Sri Nara diakui sebagai gouverneur Salida (Wells merujuk Heeres, Corpus Diplomaticum III, hlm. 220).",
+      "links": ["PLACE:BONGA_PASSAN"],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Gelar 'gouverneur' adalah lapisan VOC. Sri Nara belum menjadi pemegang di benih; akan ditambahkan dari roster."
+    },
+    {
+      "claim_id": "W-AHMAD-SYAH-IBN-ISKANDAR",
+      "source": "WELLS1976",
+      "page": 79,
+      "quote": "For more on AhmadSyah ibn Iskan- dar, see my \"AhmadShah ibn Iskandar and the Late 17th Century 'Holy War' in Indonesia,\" Journal of the Malaysian Branch of the Royal Asiatic Society (JMBRAS),XLIII/1 (1970), pp. 48-63.",
+      "summary_id": "Wells merujuk artikelnya sendiri (JMBRAS 1970) tentang Ahmad Syah ibn Iskandar dan 'perang suci' akhir abad ke-17.",
+      "links": ["TITLE:ACHMET_CHIA_MINANGKABAU", "H:JDP_PRETENDER_1686", "H:ARDIMANTCHIE_1680"],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Menyentuh dua petunjuk primer: rumus keturunan Iskandar pada cap 1667/1681 dan 'Jang de Pertuan ... herstelder der Mahumetaanse zeckte' (GM 1686). Artikel JMBRAS 1970 belum ada di korpus lokal; hubungan dengan Sultan Ahmad Syah yang wafat 1676 (klaim W-1676) belum dapat diputuskan."
+    },
+    {
+      "claim_id": "W-1076H-MINANGKABAU-KERINCI-CONTRACT",
+      "source": "WELLS1976",
+      "page": 76,
+      "quote": "Contract between the Companyand the Minangkabau king on the one side and the twelve adipati of Kerinci on the other, 12th Syawal H 1076.",
+      "summary_id": "Kontrak Kompeni dan raja Minangkabau dengan dua belas adipati Kerinci, 12 Syawal 1076 H (1666).",
+      "links": ["H:ACHMETCHIA_SEAL_1667", "H:AGMETTHA_LETTER_1669"],
+      "relation_to_primary": "MEMPERLUAS",
+      "identity_confirmed": false,
+      "note": "Tahun Hijriah 1076 juga muncul pada surat Agmettha (DR1666-1667 L35349-L35372) dan rumusan CD4 L10925 ('reecquening 1076')."
+    }
+  ]
+}

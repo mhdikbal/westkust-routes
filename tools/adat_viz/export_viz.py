@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from adat_tree import schema as S  # noqa: E402
 
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
+CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
 YEAR_MIN, YEAR_MAX = 1655, 1720
 Z_LOCAL, Z_EXONYM = 0.0, -8.0
@@ -85,7 +86,7 @@ def build(seed_path=SEED):
                     "x": round(gx0 + i * COL_GAP, 3), "z": z, "source_forms": t["source_forms"],
                     "note": t.get("note"), "exonym_of": t.get("exonym_of"),
                     "exonym_candidate_of": t.get("exonym_candidate_of", []),
-                    "holder_model": t["holder_model"]})
+                    "holder_model": t["holder_model"], "researcher_gloss": t.get("researcher_gloss")})
         groups.append({"id": gid, "label": label, "x_start": gx0, "x_end": round(gx0 + (width - 1) * COL_GAP, 3)})
         x = gx0 + (width - 1) * COL_GAP + COL_GAP + GROUP_GAP
     tl = {t["id"]: t for t in title_lines}
@@ -162,6 +163,12 @@ def build(seed_path=SEED):
         for c in t.get("exonym_candidate_of", []):
             edges.append({"id": f"EXOC:{t['id']}->{c}", "type": "EXONYM_CANDIDATE", "from": t["id"], "to": c})
 
+    claims = json.loads(CLAIMS.read_text(encoding="utf-8")) if CLAIMS.exists() else {"sources": {}, "claims": []}
+    by_id = {}
+    for c in claims["claims"]:
+        for i in c["links"]:
+            by_id.setdefault(i, []).append(c["claim_id"])
+    secondary = {"sources": claims["sources"], "claims": claims["claims"], "by_id": {k: sorted(v) for k, v in sorted(by_id.items())}}
     years = [p for h in holders for p in h["period"]]
     return {
         "schema": "adat_viz/1",
@@ -169,7 +176,7 @@ def build(seed_path=SEED):
         "notice": NOTICE,
         "years": {"min": YEAR_MIN, "max": YEAR_MAX, "attested_min": min(years), "attested_max": max(years)},
         "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM},
-        "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges,
+        "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

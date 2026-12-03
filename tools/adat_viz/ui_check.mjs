@@ -17,6 +17,9 @@ const res = {}; const ok = (k, v, extra) => { res[k] = v; console.log((v ? 'PASS
 
 await page.goto(URL0); await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 30000 });
 await page.waitForTimeout(1200);
+ok('V-0 bantuan "Cara membaca" tampil pada kunjungan pertama dan bisa ditutup', await page.locator('#help').isVisible() && /Waktu adalah sumbu tegak/.test(await page.locator('#help').innerText()));
+await page.locator('#btn-help-close').click(); await page.waitForTimeout(200);
+ok('V-0b bantuan tertutup', await page.locator('#help').isHidden());
 ok('V-1 statistik data tampil', /13 garis gelar · 44 pemegang · 22 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
 const webgl = await page.evaluate(() => window.adatViz.state.webgl);
 ok('V-2 kanvas WebGL ada (atau cadangan tabel aktif)', webgl ? (await page.locator('#canvas-host canvas').count()) === 1 : !(await page.locator('#table-host').isHidden()), 'webgl=' + webgl);
@@ -44,6 +47,7 @@ ok('V-9 garis eksonim: bukan orang, kandidat padanan Jang de Pertuan (dugaan)', 
 await page.locator('#year').fill('1667'); await page.locator('#year').dispatchEvent('input'); await page.waitForTimeout(200);
 ok('V-10 penggeser tahun menghitung atestasi 1667', /pemegang diatestasikan pada 1667/.test(await page.locator('#year-count').innerText()), await page.locator('#year-count').innerText());
 // penyaring lapisan
+await page.locator('.filters summary').click(); await page.waitForTimeout(100);
 await page.locator('[data-layer="L1_VOC_EXONYM"]').uncheck(); await page.waitForTimeout(200);
 const hidden = await page.evaluate(() => { const s = window.adatViz.state; return s.webgl ? 'ok' : 'nowebgl'; });
 ok('V-11 penyaring lapisan dapat dimatikan tanpa galat', hidden === 'ok' || hidden === 'nowebgl');
@@ -55,6 +59,33 @@ await page.locator('#table-host tr[data-id="H:POETI_1677"]').focus(); await page
 p = await page.locator('#panel-body').innerText();
 ok('V-13 keyboard Enter pada tabel membuka bukti CD3 Poeti', /CD3/.test(p) && /Cottatenga/.test(p));
 await page.screenshot({ path: SHOTS + '/adat_tabel.png' });
+
+// navigasi baru: pencarian, sisi kiri, sudut pandang, semua nama, literatur sekunder
+await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
+await page.locator('#search').fill('Ardimant'); await page.waitForTimeout(150);
+ok('V-17 pencarian menemukan Ardimantchie', (await page.locator('#search-results li[data-id="H:ARDIMANTCHIE_1680"]').count()) === 1);
+await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+ok('V-18 Enter pada pencarian membuka bukti DR1680', /DR1680 · baris 7517–7518/.test(await page.locator('#panel-body').innerText()));
+await page.locator('#title-nav button[data-id="TITLE:ACHMET_CHIA_MINANGKABAU"]').click(); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-19 garis Achmet-chia: glosa peneliti Ahmad Syah + Wells sekunder', /Glosa peneliti: Ahmad Syah/.test(p) && /Sekunder/.test(p) && /Kathirithamby-Wells 1976/.test(p) && /hlm\. 73/.test(p), p.slice(0, 160).replace(/\n+/g, ' | '));
+await page.goto(URL0 + '?tanpabantuan=1&fokus=H:KEYSER_LAMA_1679'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-20 Keyser lama 1679 disandingkan dengan Wells (Ahmad Syah wafat 1676, Raja Alam diperebutkan)', /Ahmad Syah, ruler at Pagar Ruyung/.test(p) && /sejalan dengan sumber primer/.test(p) && /geadopteerden soon/.test(p));
+await page.locator('#search').fill('Bonga'); await page.waitForTimeout(150); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-21 tempat Bonga Passan: glosa + Wells Sri Nara kepala Bunga Pasang', /Bungo Pasang/.test(p) && /Sri Nara, the influential chief of Bunga Pasang/.test(p));
+if (webgl) {
+  const camA = await page.evaluate(() => 1); await page.locator('[data-preset="miring"]').click(); await page.waitForTimeout(200);
+  ok('V-22 tombol sudut pandang Miring aktif', await page.locator('[data-preset="miring"]').evaluate((b) => b.classList.contains('active')));
+  const before = await page.locator('.label.holder:visible').count();
+  await page.locator('#btn-names').click(); await page.waitForTimeout(200);
+  const after = await page.locator('.label.holder:visible').count();
+  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 44 && after > before, `sebelum=${before} sesudah=${after}`);
+  await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100);
+  ok('V-24 tombol panah mengganti tahun', /tahun=/.test(page.url()));
+  await page.screenshot({ path: SHOTS + '/adat_nav.png' });
+}
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit

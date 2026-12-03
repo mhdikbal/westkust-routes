@@ -363,6 +363,12 @@ class Seed(unittest.TestCase):
         self.assertEqual((o["from_id"], o["to_id"], o["relation_type"], o["kin_term_source"]), ("H:BONGSOE_1677", "H:POETI_1677", "OTHER", "oom"))
         self.assertNotIn("lineage_direction", o)
 
+    def test_seed_researcher_gloss_ahmad_syah(self):
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}
+        g = t["TITLE:ACHMET_CHIA_MINANGKABAU"]["researcher_gloss"]
+        self.assertIn("Ahmad Syah", g["gloss"]); self.assertEqual(g["status"], "HYPOTHESIS_RESEARCHER")
+        self.assertTrue(all(h["identity_status"] == "UNRESOLVED" for h in self.d["holders"] if h.get("title_line_id") == "TITLE:ACHMET_CHIA_MINANGKABAU"))
+
     def test_seed_quotes_found_at_locators(self):
         """Kutipan harus ada (abaikan spasi/huruf besar) pada rentang baris yang dirujuk."""
         norm = lambda s: re.sub(r"\s+", "", s).lower()
