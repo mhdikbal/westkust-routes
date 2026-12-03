@@ -255,6 +255,15 @@ class Seed(unittest.TestCase):
         links = {frozenset((l["a"], l["b"])) for l in self.d.get("holder_links", [])}
         self.assertIn(frozenset(("H:RADJA_DEWI_1673", "H:DEWI_GROOTMOEDER_1673")), links)
 
+    def test_seed_place_note_bonga_passan_is_researcher_gloss(self):
+        pn = {x["place_note_id"]: x for x in self.d["place_notes"]}
+        x = pn["PLACE:BONGA_PASSAN"]
+        self.assertEqual(x["source_form"], "Bonga Passan")
+        self.assertIn("Bungo Pasang", x["gloss"])
+        self.assertIn("Banda", x["gloss"])
+        self.assertEqual(x["gloss_status"], "HYPOTHESIS_RESEARCHER")
+        self.assertIn("Bonga Passan", x["evidence"][0]["quote"])
+
     def test_seed_quotes_found_at_locators(self):
         """Kutipan harus ada (abaikan spasi/huruf besar) pada rentang baris yang dirujuk."""
         norm = lambda s: re.sub(r"\s+", "", s).lower()
