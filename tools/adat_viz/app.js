@@ -164,17 +164,20 @@ function buildCluster() {
     m0.position.set(an.x, -0.7, an.z); clusterGroup.add(m0); clusterGroup.add(label(an.label, 'group', new THREE.Vector3(an.x, -2.6, an.z)));
   }
   const ancMap = new Map(d.polity_anchors.map((x) => [x.polity, x]));
+  const byYear = new Map(); for (const e of d.alliance_edges) { if (!byYear.has(e.year)) byYear.set(e.year, []); byYear.get(e.year).push(e); }
   for (const e of d.alliance_edges) {
     const a0 = ancMap.get(e.from), b0 = ancMap.get(e.to); if (!a0 || !b0) continue;
-    const A = new THREE.Vector3(a0.x, e.y, a0.z), B = new THREE.Vector3(b0.x, e.y, b0.z);
-    const mid = A.clone().add(B).multiplyScalar(0.5); mid.z += 6 + A.distanceTo(B) * 0.08;
+    const grp = byYear.get(e.year), k = grp.indexOf(e), n = grp.length;
+    const dy = (k - (n - 1) / 2) * 3.2;                               // tepi sewaktu dijenjangkan ke atas-bawah agar label tidak bertumpuk
+    const A = new THREE.Vector3(a0.x, e.y + dy, a0.z), B = new THREE.Vector3(b0.x, e.y + dy, b0.z);
+    const mid = A.clone().add(B).multiplyScalar(0.5); mid.z += 6 + k * 3 + A.distanceTo(B) * 0.08;
     const color = css(AL_COLOR[e.kind] || '--muted'); const sec = e.layer === 'SEKUNDER';
     const mat = sec ? new THREE.LineDashedMaterial({ color, dashSize: 0.8, gapSize: 0.5 }) : new THREE.LineBasicMaterial({ color });
     const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(24)), mat); ln.computeLineDistances(); clusterGroup.add(ln);
     const el = document.createElement('div'); el.className = 'label card mini al' + (sec ? ' sec' : ''); el.textContent = `${e.year} ${AL_KIND[e.kind] || e.kind}`; el.title = e.label; el.tabIndex = 0;
     const show = () => { $('panel-body').innerHTML = renderAlliance(e); };
     el.addEventListener('click', show); el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') show(); });
-    const o = new CSS2DObject(el); o.position.copy(mid); clusterGroup.add(o);
+    const o = new CSS2DObject(el); o.position.copy(mid); o.position.y += 0.9; clusterGroup.add(o);
   }
   const m = new THREE.Matrix4();
   cAtt = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.28), new THREE.MeshStandardMaterial({ color: 0xffffff }), Math.max(1, d.attestations.length));
