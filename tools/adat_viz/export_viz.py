@@ -24,6 +24,8 @@ SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
 ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
 POLITICAL = ROOT / "data/research/adat_tree/political_relations.csv"
+ALLIANCE_PRIMARY = ROOT / "data/research/adat_tree/alliance_primary_evidence.csv"
+ALLIANCE_DL = ROOT / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
 YEAR_MIN, YEAR_MAX = 1625, 1720
 Z_ATTEST = 3.0
@@ -131,6 +133,43 @@ def _ev(e):
     loc = dict(e["locator"])
     loc["corpus"] = _corpus(loc)
     return {"quote": e["quote"], "locator": loc}
+
+
+def build_alliances(claims):
+    """Tepi aliansi struktural antarpolity: hanya dari bukti tertulis (kutipan persis); lapisan PRIMER vs SEKUNDER dibedakan."""
+    import csv as _csv
+    with open(ALLIANCE_PRIMARY, newline="", encoding="utf-8") as fh:
+        ap = {r["id"]: r for r in _csv.DictReader(fh)}
+    with open(ALLIANCE_DL, newline="", encoding="utf-8") as fh:
+        dl = {r["id"]: r for r in _csv.DictReader(fh)}
+    cl = {c["claim_id"]: c for c in claims}
+
+    def prim(i):
+        r = ap[i]
+        return {"quote": r["quote"], "layer": r["layer"], "claim": r["claim"], "locator": {"corpus": r["corpus"], "volume": r["volume"], "line_start": int(r["line"]), "line_end": int(r["line"])}}
+
+    def wells(i):
+        c = cl[i]
+        return {"quote": c["quote"], "layer": "SEKUNDER_WELLS1976", "claim": c["summary_id"], "locator": {"corpus": "Wells 1976", "volume": "Indonesia 21", "line_start": c["page"], "line_end": c["page"]}}
+
+    def deleeuw(i):
+        r = dl[i]
+        return {"quote": r["quote"], "layer": "SEKUNDER_DELEEUW1926", "claim": r["note"] or r["kind"], "locator": {"corpus": "De Leeuw 1926", "volume": "Het Painansch Contract", "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}}
+
+    E = []
+    def add(eid, a, b, kind, year, label, layer, evidence, claim_ids=()):
+        E.append({"id": eid, "from": a, "to": b, "kind": kind, "year": year, "y": round(year - YEAR_MIN, 3), "label": label, "layer": layer,
+                  "evidence": evidence, "claim_ids": list(claim_ids)})
+    add("AL:DESCENT_1663", "SUNGAI_PAGU", "BANDA_X", "DESCENT_CLAIM", 1663, "empat Koning 'afkomstig van de oude Songypagouers'", "PRIMER", [prim("AP001"), prim("AP002")])
+    add("AL:FOLLOWER_1673", "SUNGAI_PAGU", "BANDA_X", "FOLLOWER", 1673, "Siry Narra disebut abdi Radja Zongipago", "PRIMER", [prim("AP016"), prim("AP017")])
+    add("AL:VOC_1663", "BANDA_X", "VOC", "ALLIANCE", 1663, "empat Koning 10 Bandaers terikat pada Kompeni; pasal saling bantu", "PRIMER", [prim("AP013"), prim("AP008")])
+    add("AL:ANTIACEH_1663", "BANDA_X", "ACEH", "HOSTILE", 1663, "pasal 12: Songypagou mengusir Aceh dari negeri dan Sillida", "PRIMER", [prim("AP009")])
+    add("AL:ACEH_PANGLIMA_1630S", "ACEH", "BANDA_X", "OVERLORDSHIP", 1633, "Aceh menempatkan panglima di Salida (Iskandar Muda)", "SEKUNDER", [wells("W-ACEH-PANGLIMA-SALIDA")], ["W-ACEH-PANGLIMA-SALIDA"])
+    add("AL:REFUGE_1662", "INDRAPURA", "BANDA_X", "REFUGE", 1662, "sultan Indrapura mengungsi ke Salida (kepercayaan rendah)", "SEKUNDER", [deleeuw("DL046")])
+    add("AL:PLAN_1667", "INDRAPURA", "BANDA_X", "PLAN", 1667, "rencana VOC menggabungkan Adilas (Bandar X) ke Indrapura; tidak terwujud", "SEKUNDER", [wells("W-ADILAS-INDRAPURA-PLAN")], ["W-ADILAS-INDRAPURA-PLAN"])
+    gaps = [{"id": "SUNGAI_PAGU_INDRAPURA", "label": "Hubungan Sungai Pagu dengan Indrapura",
+             "note": "Belum ada teks yang menghubungkan keduanya. Satu-satunya petunjuk adalah letak geografis (Vogel: pegunungan emas Songy Pagoe di belakang Indrapura dan Majutta)."}]
+    return E, gaps
 
 
 def build(seed_path=SEED):
@@ -300,6 +339,7 @@ def build(seed_path=SEED):
                     "Sebelum 1660 hampir semua relasi politik adalah ke Aceh sebagai atasan; satu-satunya permusuhan tertulis (1659) menyebut pesisir terbelah: sebagian ingin lepas, sebagian bertahan.",
                     "Jumlah baris per periode mengikuti kepadatan volume yang tersedia dan upaya ekstraksi, jadi bandingkan pangsa, bukan jumlah."],
         "periods": periods}
+    alliance_edges, evidence_gaps = build_alliances(claims["claims"])
     pn = {p["place_note_id"]: p for p in seed["place_notes"]}
     places = []
     for pid, label, pat, gloss, status in PLACE_DEFS:
@@ -345,6 +385,7 @@ def build(seed_path=SEED):
         "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
         "attestations": attestations, "places": places, "cluster_cards": cards,
         "political_summary": political_summary, "polity_anchors": anchors,
+        "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

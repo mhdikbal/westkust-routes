@@ -1,4 +1,211 @@
 {
+ "alliance_edges": [
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Empat Koningen di pantai barat disebut berasal dari \"de oude Songypagouers\" (baris 4512) dan mewarisi namanya serta diakui sebagai bapak.",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 4513,
+      "line_start": 4513,
+      "volume": "DR1663"
+     },
+     "quote": "naem dragen ende werden als vaders erkent."
+    },
+    {
+     "claim": "Baris sebelumnya: 4 Koningen di atas \"geheele Westcust\", \"alle afkomstig van de oude Songypagouers\".",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 4512,
+      "line_start": 4512,
+      "volume": "DR1663"
+     },
+     "quote": "Songypagouers,"
+    }
+   ],
+   "from": "SUNGAI_PAGU",
+   "id": "AL:DESCENT_1663",
+   "kind": "DESCENT_CLAIM",
+   "label": "empat Koning 'afkomstig van de oude Songypagouers'",
+   "layer": "PRIMER",
+   "to": "BANDA_X",
+   "y": 38,
+   "year": 1663
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Surat 1673: Siry Narra disebut abdi \"Radja Zongipago\" (baris 8438), dan seluruh Padang, Sillida, dan sepuluh kota besar tidak menyukainya.",
+     "layer": "PRIMER_SURAT_LOKAL",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 8437,
+      "line_start": 8437,
+      "volume": "DR1673"
+     },
+     "quote": "aen Siry Narra een goet herte toe draeght, omdat hy, een dienaervanRadja"
+    },
+    {
+     "claim": "Radja Zongipago hadir sebagai tuan Siry Narra; bukti 1673 untuk raja Sungai Pagu.",
+     "layer": "PRIMER_SURAT_LOKAL",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 8438,
+      "line_start": 8438,
+      "volume": "DR1673"
+     },
+     "quote": "Zongipago"
+    }
+   ],
+   "from": "SUNGAI_PAGU",
+   "id": "AL:FOLLOWER_1673",
+   "kind": "FOLLOWER",
+   "label": "Siry Narra disebut abdi Radja Zongipago",
+   "layer": "PRIMER",
+   "to": "BANDA_X",
+   "y": 48,
+   "year": 1673
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Empat Koningen dikaitkan langsung dengan \"10 Bandaers\"; mereka dan pongelous Batang Capas telah mengikat diri pada Kompeni.",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 34963,
+      "line_start": 34963,
+      "volume": "DR1663"
+     },
+     "quote": "De vier Koningen van de 10 Bandaers en de pongelous van Batang Capas,"
+    },
+    {
+     "claim": "Pasal perjanjian sementara 1663: saling membantu melawan musuh; Belanda melindungi \"die van Songypagou\" terhadap Aceh.",
+     "layer": "PRIMER_KONTRAK",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 4678,
+      "line_start": 4678,
+      "volume": "DR1663"
+     },
+     "quote": "Nederlanders die van Songypagou tegen de Achinders ofte andere, die haar"
+    }
+   ],
+   "from": "BANDA_X",
+   "id": "AL:VOC_1663",
+   "kind": "ALLIANCE",
+   "label": "empat Koning 10 Bandaers terikat pada Kompeni; pasal saling bantu",
+   "layer": "PRIMER",
+   "to": "VOC",
+   "y": 38,
+   "year": 1663
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Pasal 12: orang Songypagou mengusir orang Aceh dari negeri mereka dan dari Sillida.",
+     "layer": "PRIMER_KONTRAK",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 4681,
+      "line_start": 4681,
+      "volume": "DR1663"
+     },
+     "quote": "12º ten laetsten sullen die van Songypagou de Achinders uyt haar land en voor all"
+    }
+   ],
+   "from": "BANDA_X",
+   "id": "AL:ANTIACEH_1663",
+   "kind": "HOSTILE",
+   "label": "pasal 12: Songypagou mengusir Aceh dari negeri dan Sillida",
+   "layer": "PRIMER",
+   "to": "ACEH",
+   "y": 38,
+   "year": 1663
+  },
+  {
+   "claim_ids": [
+    "W-ACEH-PANGLIMA-SALIDA"
+   ],
+   "evidence": [
+    {
+     "claim": "Aceh menempatkan panglima di Padang (Mahabath) dan Salida (Sri Raja) pada masa Iskandar Muda.",
+     "layer": "SEKUNDER_WELLS1976",
+     "locator": {
+      "corpus": "Wells 1976",
+      "line_end": 70,
+      "line_start": 70,
+      "volume": "Indonesia 21"
+     },
+     "quote": "By this time Aceh had installed Mahabath and Sri Raja as panglima at Padang and Salida respectively."
+    }
+   ],
+   "from": "ACEH",
+   "id": "AL:ACEH_PANGLIMA_1630S",
+   "kind": "OVERLORDSHIP",
+   "label": "Aceh menempatkan panglima di Salida (Iskandar Muda)",
+   "layer": "SEKUNDER",
+   "to": "BANDA_X",
+   "y": 8,
+   "year": 1633
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Pengungsian ke Salida, bukan aliansi formal; dicatat sebagai hubungan Indrapura-Salida. 'De derde November' (1061) tanpa tahun; catatan kaki 'Daeg. Aent. 1662' (1092) menunjuk 1662.",
+     "layer": "SEKUNDER_DELEEUW1926",
+     "locator": {
+      "corpus": "De Leeuw 1926",
+      "line_end": 1074,
+      "line_start": 1074,
+      "volume": "Het Painansch Contract"
+     },
+     "quote": "Ten slotte werd Indrapoera verwoest en vluchtten de Sultans met"
+    }
+   ],
+   "from": "INDRAPURA",
+   "id": "AL:REFUGE_1662",
+   "kind": "REFUGE",
+   "label": "sultan Indrapura mengungsi ke Salida (kepercayaan rendah)",
+   "layer": "SEKUNDER",
+   "to": "BANDA_X",
+   "y": 37,
+   "year": 1662
+  },
+  {
+   "claim_ids": [
+    "W-ADILAS-INDRAPURA-PLAN"
+   ],
+   "evidence": [
+    {
+     "claim": "Rencana VOC: Adilas (Bandar X, nama Salida dibalik) digabung ke Indrapura di bawah Sultan Muhammad Syah; Sri Nara kepala Bunga Pasang menjaga Adilas.",
+     "layer": "SEKUNDER_WELLS1976",
+     "locator": {
+      "corpus": "Wells 1976",
+      "line_end": 75,
+      "line_start": 75,
+      "volume": "Indonesia 21"
+     },
+     "quote": "leaving Adilas in the care of Sri Nara, the influential chief of Bunga Pasang. It was evidently the Company's broader aim to resuscitate the kingdom of Inderapura, incorporating Adilas, under Sultan Muhammad Syah."
+    }
+   ],
+   "from": "INDRAPURA",
+   "id": "AL:PLAN_1667",
+   "kind": "PLAN",
+   "label": "rencana VOC menggabungkan Adilas (Bandar X) ke Indrapura; tidak terwujud",
+   "layer": "SEKUNDER",
+   "to": "BANDA_X",
+   "y": 42,
+   "year": 1667
+  }
+ ],
  "attestations": [
   {
    "actor": "d' officieren vanden Coninck van Atchijn (tanpa nama)",
@@ -31488,6 +31695,13 @@
    "type": "EXONYM_OF"
   }
  ],
+ "evidence_gaps": [
+  {
+   "id": "SUNGAI_PAGU_INDRAPURA",
+   "label": "Hubungan Sungai Pagu dengan Indrapura",
+   "note": "Belum ada teks yang menghubungkan keduanya. Satu-satunya petunjuk adalah letak geografis (Vogel: pegunungan emas Songy Pagoe di belakang Indrapura dan Majutta)."
+  }
+ ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
   "seed_sha256": "bf696df9244df44278c6804d42a6fa9a0e64f8ba186ef23714846ebabd0fd548"
@@ -33855,6 +34069,9 @@
     "W-MUZAFFAR-MUHAMMAD-SUCCESSION"
    ],
    "PLACE:BONGA_PASSAN": [
+    "W-ADILAS-INDRAPURA-PLAN",
+    "W-BANDAR-X-STRUCTURE",
+    "W-RAJA-NAN-EMPAT",
     "W-SRI-NARA-BUNGA-PASANG",
     "W-SRI-NARA-SALIDA-1680"
    ],
@@ -34165,6 +34382,67 @@
     "relation_to_primary": "KONTEKS",
     "source": "WELLS1970",
     "summary_id": "Seorang pejabat Inggris di Padang 1691 dikabarkan melaporkan Raja Sakti tewas dan kepalanya dipajang; Wells menyimpulkan kabar itu keliru karena ia aktif di Jambi sedikitnya lima tahun lagi."
+   },
+   {
+    "claim_id": "W-BANDAR-X-STRUCTURE",
+    "identity_confirmed": false,
+    "links": [
+     "PLACE:BONGA_PASSAN"
+    ],
+    "note": "Sejalan dengan DR1663 L4488-4503 (10 bandar antara Indrapura dan Sillida).",
+    "page": 75,
+    "quote": "This extensive pepper area, which included Painan and Salida and composed the territory between Inderapura and Padang, consisted, as the name suggests, of ten districts, each under a chief.",
+    "relation_to_primary": "SEJALAN",
+    "source": "WELLS1976",
+    "summary_id": "Bandar X (Sepuluh Buah Bandar) mencakup Painan dan Salida, antara Indrapura dan Padang: sepuluh distrik, masing-masing di bawah satu kepala."
+   },
+   {
+    "claim_id": "W-RAJA-NAN-EMPAT",
+    "identity_confirmed": false,
+    "links": [
+     "PLACE:BONGA_PASSAN"
+    ],
+    "note": "Sejalan dengan empat Koningen DR1663 L4513-4525: Plangey, Cambang, Bonge Passang en Lakithan, Ajerhadgy. Ejaan Wells vs DR berbeda; kesamaan orang tidak ditetapkan di sini.",
+    "page": 75,
+    "quote": "The council of four chiefs (Raja nan Empat) consisted of Raja Airhaji, Raja Bunga Pasang/Lakitan, Raja Kambang and Raja Pelangkai.",
+    "relation_to_primary": "SEJALAN",
+    "source": "WELLS1976",
+    "summary_id": "Dewan empat raja Bandar X: Airhaji, Bunga Pasang/Lakitan, Kambang, Pelangkai (catatan kaki 56)."
+   },
+   {
+    "claim_id": "W-TREATY-1663-REJECT-ACEH",
+    "identity_confirmed": false,
+    "links": [],
+    "note": "Sejalan dengan DR1663 L4678-4681 (pasal pengusiran Aceh) dan sinyal ANTI_ACEH 1663 di political_relations.csv. Wells tidak menyebut 'musuh bersama' sebagai teori.",
+    "page": 74,
+    "quote": "A delegation of chiefs from the Minangkabau coastal region was then about to depart on a mission to Batavia to obtain ratification of their treaty alliance with the Dutch, rejecting Acehnese suzerainty.",
+    "relation_to_primary": "SEJALAN",
+    "source": "WELLS1976",
+    "summary_id": "Utusan kepala pesisir Minangkabau berangkat ke Batavia meratifikasi perjanjian dengan Belanda yang menolak kekuasaan atas Aceh (1663)."
+   },
+   {
+    "claim_id": "W-ADILAS-INDRAPURA-PLAN",
+    "identity_confirmed": false,
+    "links": [
+     "PLACE:BONGA_PASSAN"
+    ],
+    "note": "Satu-satunya sumber lokal untuk hubungan struktural Indrapura-Bandar X; rencana VOC (1667), tidak terwujud menurut Wells. Bukan bukti hubungan Sungai Pagu-Indrapura.",
+    "page": 75,
+    "quote": "leaving Adilas in the care of Sri Nara, the influential chief of Bunga Pasang. It was evidently the Company's broader aim to resuscitate the kingdom of Inderapura, incorporating Adilas, under Sultan Muhammad Syah.",
+    "relation_to_primary": "MEMPERLUAS",
+    "source": "WELLS1976",
+    "summary_id": "Rencana VOC: Adilas (Bandar X, nama Salida dibalik) digabung ke Indrapura di bawah Sultan Muhammad Syah; Sri Nara kepala Bunga Pasang menjaga Adilas."
+   },
+   {
+    "claim_id": "W-ACEH-PANGLIMA-SALIDA",
+    "identity_confirmed": false,
+    "links": [],
+    "note": "Pendukung peran Aceh sebagai atasan sebelum 1660 (political_relations.csv).",
+    "page": 70,
+    "quote": "By this time Aceh had installed Mahabath and Sri Raja as panglima at Padang and Salida respectively.",
+    "relation_to_primary": "KONTEKS",
+    "source": "WELLS1976",
+    "summary_id": "Aceh menempatkan panglima di Padang (Mahabath) dan Salida (Sri Raja) pada masa Iskandar Muda."
    }
   ],
   "sources": {

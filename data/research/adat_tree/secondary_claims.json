@@ -300,6 +300,67 @@
       "relation_to_primary": "KONTEKS",
       "identity_confirmed": false,
       "note": "Menunjukkan kabar kematian yang bertentangan; GM 1686-88 membedakan 'Keyser yang sah' dari Jang de Pertuan titulair. Identitas tidak ditentukan."
+    },
+    {
+      "claim_id": "W-BANDAR-X-STRUCTURE",
+      "source": "WELLS1976",
+      "page": 75,
+      "quote": "This extensive pepper area, which included Painan and Salida and composed the territory between Inderapura and Padang, consisted, as the name suggests, of ten districts, each under a chief.",
+      "summary_id": "Bandar X (Sepuluh Buah Bandar) mencakup Painan dan Salida, antara Indrapura dan Padang: sepuluh distrik, masing-masing di bawah satu kepala.",
+      "links": [
+        "PLACE:BONGA_PASSAN"
+      ],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Sejalan dengan DR1663 L4488-4503 (10 bandar antara Indrapura dan Sillida)."
+    },
+    {
+      "claim_id": "W-RAJA-NAN-EMPAT",
+      "source": "WELLS1976",
+      "page": 75,
+      "quote": "The council of four chiefs (Raja nan Empat) consisted of Raja Airhaji, Raja Bunga Pasang/Lakitan, Raja Kambang and Raja Pelangkai.",
+      "summary_id": "Dewan empat raja Bandar X: Airhaji, Bunga Pasang/Lakitan, Kambang, Pelangkai (catatan kaki 56).",
+      "links": [
+        "PLACE:BONGA_PASSAN"
+      ],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Sejalan dengan empat Koningen DR1663 L4513-4525: Plangey, Cambang, Bonge Passang en Lakithan, Ajerhadgy. Ejaan Wells vs DR berbeda; kesamaan orang tidak ditetapkan di sini."
+    },
+    {
+      "claim_id": "W-TREATY-1663-REJECT-ACEH",
+      "source": "WELLS1976",
+      "page": 74,
+      "quote": "A delegation of chiefs from the Minangkabau coastal region was then about to depart on a mission to Batavia to obtain ratification of their treaty alliance with the Dutch, rejecting Acehnese suzerainty.",
+      "summary_id": "Utusan kepala pesisir Minangkabau berangkat ke Batavia meratifikasi perjanjian dengan Belanda yang menolak kekuasaan atas Aceh (1663).",
+      "links": [],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Sejalan dengan DR1663 L4678-4681 (pasal pengusiran Aceh) dan sinyal ANTI_ACEH 1663 di political_relations.csv. Wells tidak menyebut 'musuh bersama' sebagai teori."
+    },
+    {
+      "claim_id": "W-ADILAS-INDRAPURA-PLAN",
+      "source": "WELLS1976",
+      "page": 75,
+      "quote": "leaving Adilas in the care of Sri Nara, the influential chief of Bunga Pasang. It was evidently the Company's broader aim to resuscitate the kingdom of Inderapura, incorporating Adilas, under Sultan Muhammad Syah.",
+      "summary_id": "Rencana VOC: Adilas (Bandar X, nama Salida dibalik) digabung ke Indrapura di bawah Sultan Muhammad Syah; Sri Nara kepala Bunga Pasang menjaga Adilas.",
+      "links": [
+        "PLACE:BONGA_PASSAN"
+      ],
+      "relation_to_primary": "MEMPERLUAS",
+      "identity_confirmed": false,
+      "note": "Satu-satunya sumber lokal untuk hubungan struktural Indrapura-Bandar X; rencana VOC (1667), tidak terwujud menurut Wells. Bukan bukti hubungan Sungai Pagu-Indrapura."
+    },
+    {
+      "claim_id": "W-ACEH-PANGLIMA-SALIDA",
+      "source": "WELLS1976",
+      "page": 70,
+      "quote": "By this time Aceh had installed Mahabath and Sri Raja as panglima at Padang and Salida respectively.",
+      "summary_id": "Aceh menempatkan panglima di Padang (Mahabath) dan Salida (Sri Raja) pada masa Iskandar Muda.",
+      "links": [],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Pendukung peran Aceh sebagai atasan sebelum 1660 (political_relations.csv)."
     }
   ]
 }

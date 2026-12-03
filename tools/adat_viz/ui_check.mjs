@@ -133,7 +133,7 @@ ok('V-37 sisi neve 1679: Wells 1970 putra atau kemenakan dari pihak ibu', /mater
 if (webgl) {
   await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(700);
   ok('V-38 mode klaster aktif lewat URL', await page.evaluate(() => window.adatViz.state.mode === 'cluster') && /mode=klaster/.test(page.url()));
-  const cards = await page.locator('.label.card').count();
+  const cards = await page.locator('.label.card:not(.al)').count();
   ok('V-39 kartu klaster tahun 1663 (satu per tempat, tidak bertumpuk per nama)', cards >= 5 && cards <= 16, 'kartu=' + cards);
   const noHolderLabels = await page.locator('.label.holder:visible').count();
   const multi = await page.locator('.label.card br').count();
@@ -161,6 +161,21 @@ if (webgl) {
   const nl = await page.evaluate(() => window.adatViz.state.mode === 'cluster');
   ok('V-46 mode klaster 1663 aktif dan layar tergambar tanpa galat', nl);
   await page.screenshot({ path: SHOTS + '/adat_klaster_politik.png' });
+}
+
+// struktur aliansi
+await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1');
+await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
+p = await page.locator('#panel-body').innerText();
+ok('V-47 analisis memuat struktur aliansi (Songypagou) dan celah bukti Sungai Pagu-Indrapura', /Struktur aliansi/.test(p) && /Songypagouers/.test(p) && /Belum ada bukti/.test(p) && /Sungai Pagu dengan Indrapura/.test(p), p.slice(0, 80).replace(/\n+/g, ' | '));
+if (webgl) {
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(600);
+  const n = await page.locator('.label.card.al').count();
+  ok('V-48 mode klaster menampilkan label aliansi struktural (7)', n === 7, 'n=' + n);
+  await page.locator('.label.card.al').filter({ hasText: '1663 klaim asal-usul' }).first().click(); await page.waitForTimeout(200);
+  p = await page.locator('#panel-body').innerText();
+  ok('V-49 klik label aliansi menampilkan kutipan primer Songypagouers dan lokator', /Songypagouers/.test(p) && /primer/i.test(p) && /baris 4512|baris 4513/.test(p), p.slice(0, 120).replace(/\n+/g, ' | '));
+  await page.screenshot({ path: SHOTS + '/adat_klaster_aliansi.png' });
 }
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));

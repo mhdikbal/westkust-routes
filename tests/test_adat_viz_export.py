@@ -226,6 +226,32 @@ class VizExport(unittest.TestCase):
             if a["place_id"] == "PLACE:UMUM":
                 self.assertEqual(X._place_of(a["place"], a["actor"]), "PLACE:UMUM", a["id"])
 
+    def test_structural_alliance_edges_carry_evidence_and_layers(self):
+        ed = {e["id"]: e for e in self.v["alliance_edges"]}
+        self.assertGreaterEqual(len(ed), 6)
+        pair = {(e["from"], e["to"], e["kind"]) for e in ed.values()}
+        self.assertIn(("SUNGAI_PAGU", "BANDA_X", "DESCENT_CLAIM"), pair)
+        self.assertIn(("BANDA_X", "VOC", "ALLIANCE"), pair)
+        self.assertIn(("BANDA_X", "ACEH", "HOSTILE"), pair)
+        self.assertIn(("INDRAPURA", "BANDA_X", "PLAN"), pair)
+        for e in ed.values():
+            self.assertTrue(e["evidence"], e["id"])
+            self.assertIn(e["layer"], ("PRIMER", "SEKUNDER"))
+            self.assertIn(e["from"], {a["polity"] for a in self.v["polity_anchors"]})
+            self.assertIn(e["to"], {a["polity"] for a in self.v["polity_anchors"]})
+            self.assertIn("y", e)
+        plan = next(e for e in ed.values() if e["kind"] == "PLAN")
+        self.assertEqual(plan["layer"], "SEKUNDER")                       # rencana VOC 1667 dari Wells, bukan atestasi primer
+        self.assertIn("W-ADILAS-INDRAPURA-PLAN", plan["claim_ids"])
+        desc = next(e for e in ed.values() if e["kind"] == "DESCENT_CLAIM")
+        self.assertEqual(desc["layer"], "PRIMER")
+        self.assertTrue(any("Songypagouers" in q["quote"] for q in desc["evidence"]))
+
+    def test_no_sungai_pagu_indrapura_edge_without_evidence(self):
+        for e in self.v["alliance_edges"]:
+            self.assertNotEqual({e["from"], e["to"]}, {"SUNGAI_PAGU", "INDRAPURA"})
+        self.assertIn("SUNGAI_PAGU_INDRAPURA", {g["id"] for g in self.v["evidence_gaps"]})
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

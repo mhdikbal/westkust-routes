@@ -26,6 +26,8 @@ const periodText = (p) => (p[0] === p[1] ? `${p[0]}` : `${p[0]}–${p[1]}`);
 const nameOf = (id) => { const d = state.data; return (d.hById.get(id) || d.tById.get(id) || d.pById.get(id) || d.plById?.get(id) || {}).label || (d.pById.get(id) || {}).source_form || d.aById?.get(id)?.actor || id; };
 const placeLink = (pid) => { const p = state.data.plById.get(pid); return p ? `<a href="#" data-focus="${esc(pid)}">${esc(p.label)}</a>` : '—'; };
 const POL_CLASS = { SUBORDINATION: 'tunduk kepada', OVERLORDSHIP_TRIBUTE: 'dikuasai/dikenai upeti oleh', APPOINTMENT_REPRESENTATION: 'wakil/pejabat dari', ALLIANCE_AGREEMENT: 'bersekutu/berkontrak dengan', HOSTILITY_CONFLICT: 'bermusuhan/memberontak terhadap', KINSHIP: 'kerabat (lihat lapisan kerabat)', TRADE_COMMERCE: 'dagang/utang', ROLE_DESCRIPTION: 'keterangan peran saja', UNCLEAR: 'tidak jelas' };
+const AL_KIND = { DESCENT_CLAIM: 'klaim asal-usul', FOLLOWER: 'abdi/pengikut', ALLIANCE: 'persekutuan', HOSTILE: 'permusuhan', OVERLORDSHIP: 'penguasaan atasan', REFUGE: 'pengungsian', PLAN: 'rencana (tidak terwujud)' };
+const AL_COLOR = { DESCENT_CLAIM: '--suc', FOLLOWER: '--suc', ALLIANCE: '--local', HOSTILE: '--mar', OVERLORDSHIP: '--l1', REFUGE: '--muted', PLAN: '--muted' };
 const POL_COLOR = { HOSTILE: '--mar', SUBORDINATE: '--l1', ALLY: '--local', NEUTRAL: '--muted', NA: '--muted' };
 const LAYER_LABEL = { L1_VOC_TERM: 'istilah VOC (L1)', LOCAL_FORMULA: 'rumus lokal', UNCLEAR: 'tidak jelas' };
 
@@ -161,6 +163,19 @@ function buildCluster() {
     const m0 = new THREE.Mesh(new THREE.OctahedronGeometry(1.1), new THREE.MeshStandardMaterial({ color: an.polity === 'ACEH' ? css('--mar') : an.polity === 'VOC' ? css('--sib') : css('--oth'), transparent: true, opacity: 0.85 }));
     m0.position.set(an.x, -0.7, an.z); clusterGroup.add(m0); clusterGroup.add(label(an.label, 'group', new THREE.Vector3(an.x, -2.6, an.z)));
   }
+  const ancMap = new Map(d.polity_anchors.map((x) => [x.polity, x]));
+  for (const e of d.alliance_edges) {
+    const a0 = ancMap.get(e.from), b0 = ancMap.get(e.to); if (!a0 || !b0) continue;
+    const A = new THREE.Vector3(a0.x, e.y, a0.z), B = new THREE.Vector3(b0.x, e.y, b0.z);
+    const mid = A.clone().add(B).multiplyScalar(0.5); mid.z += 6 + A.distanceTo(B) * 0.08;
+    const color = css(AL_COLOR[e.kind] || '--muted'); const sec = e.layer === 'SEKUNDER';
+    const mat = sec ? new THREE.LineDashedMaterial({ color, dashSize: 0.8, gapSize: 0.5 }) : new THREE.LineBasicMaterial({ color });
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(24)), mat); ln.computeLineDistances(); clusterGroup.add(ln);
+    const el = document.createElement('div'); el.className = 'label card mini al' + (sec ? ' sec' : ''); el.textContent = `${e.year} ${AL_KIND[e.kind] || e.kind}`; el.title = e.label; el.tabIndex = 0;
+    const show = () => { $('panel-body').innerHTML = renderAlliance(e); };
+    el.addEventListener('click', show); el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') show(); });
+    const o = new CSS2DObject(el); o.position.copy(mid); clusterGroup.add(o);
+  }
   const m = new THREE.Matrix4();
   cAtt = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.28), new THREE.MeshStandardMaterial({ color: 0xffffff }), Math.max(1, d.attestations.length));
   d.attestations.forEach((a, i) => { m.makeTranslation(a.cluster.x, a.cluster.y, a.cluster.z); cAtt.setMatrixAt(i, m); cAtt.setColorAt(i, new THREE.Color(attColor(a, false))); });
@@ -289,11 +304,19 @@ function polHtml(p) {
   const sig = [p.common_enemy !== 'NONE' ? `sinyal musuh bersama: ${p.common_enemy}` : '', p.voc_signal !== 'NONE' ? `sinyal VOC: ${p.voc_signal}` : ''].filter(Boolean);
   return head + (sig.length ? `<p class="warn">${esc(sig.join(' · '))} (tertulis dalam sumber)</p>` : '') + (p.basis ? `<p class="muted" lang="nl">dasar: “${esc(p.basis)}”</p>` : '') + `<p class="muted">${esc(p.rationale)}</p>`;
 }
+function renderAlliance(e) {
+  const ln = state.data.polity_anchors.find((x) => x.polity === e.from)?.label, tn = state.data.polity_anchors.find((x) => x.polity === e.to)?.label;
+  return `<h2>${e.year}: ${esc(AL_KIND[e.kind] || e.kind)}</h2><p><b>${esc(ln)}</b> → <b>${esc(tn)}</b></p><p>${esc(e.label)}</p>
+    <p class="${e.layer === 'SEKUNDER' ? 'warn' : 'muted'}">${e.layer === 'PRIMER' ? 'Lapisan primer (sumber abad ke-17).' : 'Lapisan sekunder (literatur); bukan atestasi primer.'} Arah panah hanya menunjukkan pihak yang tertulis lebih dulu, bukan kepatuhan.</p>
+    ${e.evidence.map((x) => `<blockquote lang="${x.layer && x.layer.startsWith('SEKUNDER_WELLS') ? 'en' : 'nl'}" class="${e.layer === 'SEKUNDER' ? 'sec' : ''}">“${esc(x.quote)}”<span class="loc">${esc(locText(x.locator))}</span></blockquote><p class="muted">${esc(x.claim)}</p>`).join('')}`;
+}
 function renderAnalysis() {
   const ps = state.data.political_summary; const pct = (x) => Math.round(x * 100) + '%';
   return `<h2>Analisis politik: musuh bersama dan pragmatisme</h2><p class="muted">${esc(ps.note)}</p>
     <table class="an"><thead><tr><th>Periode</th><th>Relasi politik</th><th>dengan Aceh</th><th>tunduk ke Aceh</th><th>Aceh sbg atasan/wakil</th><th>bermusuhan</th><th>sinyal anti-Aceh</th><th>dengan VOC</th><th>kontrak/perlindungan VOC</th></tr></thead><tbody>
     ${ps.periods.map((p) => `<tr><td>${esc(p.period)}</td><td>${p.n_political}</td><td>${p.aceh_political} (${pct(p.aceh_share)})</td><td>${p.aceh_subordination}</td><td>${p.aceh_overlordship}</td><td>${p.aceh_hostility}</td><td>${p.anti_aceh}</td><td>${p.voc_political}</td><td>${p.voc_contract_protection}</td></tr>`).join('')}</tbody></table>
+    <h3>Struktur aliansi antarpolity</h3><ul>${state.data.alliance_edges.slice().sort((a, b) => a.year - b.year).map((e) => `<li>${e.year} · ${esc(AL_KIND[e.kind])}: ${esc(e.label)} <span class="muted">(${e.layer === 'PRIMER' ? 'primer' : 'sekunder'})</span></li>`).join('')}</ul>
+    <h3>Belum ada bukti</h3><ul>${state.data.evidence_gaps.map((g) => `<li><b>${esc(g.label)}</b>: ${esc(g.note)}</li>`).join('')}</ul>
     <h3>Cara membaca</h3><ul>${ps.caveats.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
     <p class="muted">Pola yang tampak: sebelum 1660 relasi politik hampir seluruhnya ke Aceh sebagai atasan; pada 1660–1663 pangsa Aceh turun dan permusuhan serta sinyal anti-Aceh muncul, bersama kontrak VOC pertama; sesudahnya VOC menjadi pihak utama. Ini sejalan dengan hipotesis, tetapi sinyal anti-Aceh yang tertulis hanya ${ps.periods.reduce((s0, p) => s0 + p.anti_aceh, 0)} baris dan satu di antaranya (1659) menyebut pesisir terbelah, bukan satu suara.</p>`;
 }
