@@ -260,11 +260,31 @@ class VizExport(unittest.TestCase):
         at = {a["id"]: a for a in self.v["attestations"]}
         for rid in ("R1-0074", "R1-0076", "R1-0152", "R3-064", "R3-065", "R3-102", "R7-058", "R8-0023", "R4-1669-21", "R3-012"):
             self.assertEqual(at[rid]["place_id"], "PLACE:BANDAR_X", rid)
-        for rid in ("R3-068", "R3-103", "R1-0120", "R2-1664-036"):                # tetap tak tentu: tidak ada bukti tempat
+        for rid in ("R3-103", "R1-0120", "R2-1664-036"):                # tetap tak tentu: tidak ada bukti tempat
             self.assertEqual(at[rid]["place_id"], "PLACE:UMUM", rid)
         self.assertLessEqual(pl["PLACE:UMUM"]["n_attestations"], 28)
         self.assertEqual(at["R1-0073"]["place_id"], "PLACE:BONGA_PASSAN")      # Bonge Passang tidak dirampas node Bandar X
         self.assertEqual({a["polity"]: a for a in self.v["polity_anchors"]}["BANDA_X"]["x"], pl["PLACE:BANDAR_X"]["slot_x"])
+
+    def test_researcher_place_glosses_and_kubuang_tigo_baleh(self):
+        pl = {p["id"]: p for p in self.v["places"]}
+        self.assertIn("PLACE:KUBUANG_TIGO_BALEH", pl)
+        at = {a["id"]: a for a in self.v["attestations"]}
+        for rid in ("R3-061", "R3-067", "R3-068"):
+            self.assertEqual(at[rid]["place_id"], "PLACE:KUBUANG_TIGO_BALEH", rid)
+        self.assertEqual(at["R3-066"]["place_id"], "PLACE:TARUSAN")                     # Troushan = Tarusan (peneliti)
+        self.assertLessEqual(pl["PLACE:UMUM"]["n_attestations"], 23)
+        self.assertEqual(at["R3-012"]["place_id"], "PLACE:BANDAR_X")                    # 'Tigablas' kedua tidak merebut baris Bandar X
+        gl = {(g["form"], g["place_id"]): g for p in self.v["places"] for g in p["researcher_glosses"]}
+        for form, modern in (("Lakithan", "Langkitan"), ("Ajerhadgy", "Air Haji"), ("Cambang", "Kambang"), ("Plangey", "Palangai"), ("Serante", "Surantiah")):
+            self.assertEqual(gl[(form, "PLACE:BANDAR_X")]["modern"], modern)
+            self.assertEqual(gl[(form, "PLACE:BANDAR_X")]["status"], "HYPOTHESIS_RESEARCHER")
+        self.assertEqual(gl[("Gougo", "PLACE:KUBUANG_TIGO_BALEH")]["modern"], "Guguak")
+        self.assertEqual(gl[("Moorha Panas", "PLACE:KUBUANG_TIGO_BALEH")]["modern"], "Muaro Paneh")
+        bp = gl[("Radja Bonge Passang", "PLACE:BONGA_PASSAN")]
+        self.assertEqual(bp["kind"], "DESIGNASI_TOPONIMIK")                            # bukan gelar dan bukan nama kecil
+        self.assertIn("bukan gelar", bp["note"])
+        self.assertTrue(all(g["source"] for g in gl.values()))
 
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)

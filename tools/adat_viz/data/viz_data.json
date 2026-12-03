@@ -15630,9 +15630,9 @@
   {
    "actor": "Radja Timolbreny",
    "cluster": {
-    "x": 95.0,
+    "x": 47.0,
     "y": 42,
-    "z": 0.0
+    "z": -10.0
    },
    "group": "PESISIR_LAIN",
    "id": "R3-061",
@@ -15645,7 +15645,7 @@
    },
    "notes": "",
    "place": "Tello",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
    "quote": "Radja Timolbreny in de stadt Tello ende de vier raetsheeren van de stadt",
    "region": "WESTCOAST",
    "relation_phrase": "",
@@ -15780,9 +15780,9 @@
   {
    "actor": "Radja Troushan; Radja in 't Nieuwe Fort",
    "cluster": {
-    "x": 94.594,
+    "x": 42.0,
     "y": 42,
-    "z": 0.372
+    "z": 0.0
    },
    "group": "PAINAN",
    "id": "R3-066",
@@ -15795,7 +15795,7 @@
    },
    "notes": "Trusan/Tarusan.",
    "place": "Troushan / Nieuwe Fort",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:TARUSAN",
    "quote": "Radja Troushan en de acht raetsheeren in Troushan",
    "region": "WESTCOAST",
    "relation_phrase": "",
@@ -15810,9 +15810,9 @@
   {
    "actor": "d'Hato Sanporna Boeny; d'Hato Saty; Radja Suliman",
    "cluster": {
-    "x": 95.068,
+    "x": 46.594,
     "y": 42,
-    "z": -0.775
+    "z": -9.628
    },
    "group": "PESISIR_LAIN",
    "id": "R3-067",
@@ -15825,7 +15825,7 @@
    },
    "notes": "'Radja Suliman' di Talang - nama sama dgn Radja Suleman Indrapura tetapi lain tempat; tidak digabung.",
    "place": "Moorha Panas / Anou / Talang",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
    "quote": "de Hato Sanporna Boeny van de stadt Moorha Panas",
    "region": "WESTCOAST",
    "relation_phrase": "",
@@ -15840,9 +15840,9 @@
   {
    "actor": "Banthara Besaer; Radja Indramoeda; Nansaty; Radja Quitchil",
    "cluster": {
-    "x": 95.58,
+    "x": 47.068,
     "y": 42,
-    "z": 0.756
+    "z": -10.775
    },
    "group": "INDRAPURA",
    "id": "R3-068",
@@ -15855,7 +15855,7 @@
    },
    "notes": "Solok? (UNCLEAR). 'Radja Quitchil' Tchoupack beda dari 'orangcaya Quitchil' Padang; tidak digabung.",
    "place": "Gougo / Solock / Sierokam / Tchoupack",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
    "quote": "Radja Indramoeda van de stadt Solock ende ses raetsheeren in Solock",
    "region": "WESTCOAST",
    "relation_phrase": "",
@@ -16926,9 +16926,9 @@
   {
    "actor": "Sulthan Malafarcha",
    "cluster": {
-    "x": 93.917,
+    "x": 95.0,
     "y": 42,
-    "z": -0.192
+    "z": 0.0
    },
    "group": "PESISIR_LAIN",
    "id": "R3-103",
@@ -28549,6 +28549,24 @@
   },
   {
    "ids": [
+    "R3-061",
+    "R3-067",
+    "R3-068"
+   ],
+   "n": 3,
+   "names": [
+    "Radja Timolbreny",
+    "d'Hato Sanporna Boeny; d'Hato ",
+    "Banthara Besaer; Radja Indramo"
+   ],
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "x": 47,
+   "y": 42,
+   "year": 1667,
+   "z": -10
+  },
+  {
+   "ids": [
     "R5-1637-003"
    ],
    "n": 1,
@@ -30582,6 +30600,20 @@
   },
   {
    "ids": [
+    "R3-066"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Troushan; Radja in 't Ni"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 42,
+   "y": 42,
+   "year": 1667,
+   "z": 0
+  },
+  {
+   "ids": [
     "R4-1669-19"
    ],
    "n": 1,
@@ -31061,18 +31093,10 @@
   },
   {
    "ids": [
-    "R3-061",
-    "R3-066",
-    "R3-067",
-    "R3-068",
     "R3-103"
    ],
-   "n": 5,
+   "n": 1,
    "names": [
-    "Radja Timolbreny",
-    "Radja Troushan; Radja in 't Ni",
-    "d'Hato Sanporna Boeny; d'Hato ",
-    "Banthara Besaer; Radja Indramo",
     "Sulthan Malafarcha"
    ],
    "place_id": "PLACE:UMUM",
@@ -33385,6 +33409,17 @@
    "n_attestations": 2,
    "n_holders": 0,
    "pattern": "bong[ae]\\s*-?pas+an|bunga\\s*pasang|bungo\\s*pasang",
+   "researcher_glosses": [
+    {
+     "form": "Radja Bonge Passang",
+     "kind": "DESIGNASI_TOPONIMIK",
+     "modern": "Raja Bungo Pasang",
+     "note": "penyebutan menurut tempat: bukan gelar dan bukan nama kecil. Sejalan dengan Raja nan Empat di Wells 1976 hlm. 75 (Airhaji, Bunga Pasang/Lakitan, Kambang, Pelangkai).",
+     "place_id": "PLACE:BONGA_PASSAN",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
    "slot_x": 63,
    "source_forms": [
     "Bonge Passang (dekat Sillida)",
@@ -33405,6 +33440,7 @@
    "n_attestations": 29,
    "n_holders": 3,
    "pattern": "cott?a\\s*-?t[ae]ng|cotat|cota\\s*tenga|kota\\s*teng|koto",
+   "researcher_glosses": [],
    "slot_x": 28,
    "source_forms": [
     "Colatenga/Cotatenga",
@@ -33435,6 +33471,7 @@
    "n_attestations": 70,
    "n_holders": 1,
    "pattern": "sill?[ie]da|selida|sileda|salida|salido|cillida",
+   "researcher_glosses": [],
    "slot_x": 56,
    "source_forms": [
     "Cillida / Sileda (Salida)",
@@ -33468,6 +33505,7 @@
    "n_attestations": 14,
    "n_holders": 0,
    "pattern": "menj?utt?a|manjutt?a|ma?jutt?[ae]|muko-?muko",
+   "researcher_glosses": [],
    "slot_x": 84,
    "source_forms": [
     "Majuta",
@@ -33501,6 +33539,7 @@
    "n_attestations": 10,
    "n_holders": 3,
    "pattern": "batan?g?\\s*-?capas|bantaen\\s*capas|bantancapas",
+   "researcher_glosses": [],
    "slot_x": 70,
    "source_forms": [
     "10 Bandar / Batang Capas",
@@ -33525,6 +33564,7 @@
    "n_attestations": 30,
    "n_holders": 7,
    "pattern": "pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\\s*kwartier",
+   "researcher_glosses": [],
    "slot_x": 49,
    "source_forms": [
     "Painan",
@@ -33561,6 +33601,7 @@
    "n_attestations": 95,
    "n_holders": 2,
    "pattern": "padang",
+   "researcher_glosses": [],
    "slot_x": 21,
    "source_forms": [
     "Padang",
@@ -33589,6 +33630,7 @@
    "n_attestations": 90,
    "n_holders": 0,
    "pattern": "pr[iy]?aman|pariaman|priamon",
+   "researcher_glosses": [],
    "slot_x": 14,
    "source_forms": [
     "(tidak dinyatakan; Priaman/Padangh dalam isi)",
@@ -33617,6 +33659,7 @@
    "n_attestations": 48,
    "n_holders": 0,
    "pattern": "ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\\s*cal|bandhaer\\s*gal",
+   "researcher_glosses": [],
    "slot_x": 7,
    "source_forms": [
     "(Tico? tak disebut tempat)",
@@ -33651,6 +33694,7 @@
    "n_attestations": 18,
    "n_holders": 0,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
+   "researcher_glosses": [],
    "slot_x": 60,
    "source_forms": [
     "Peinang / Songy Pagou",
@@ -33670,22 +33714,34 @@
    "variants": []
   },
   {
-   "first_year": 1669,
+   "first_year": 1667,
    "gloss": "Tarusan; ejaan sumber Troessangh",
    "id": "PLACE:TARUSAN",
    "label": "Tarusan",
    "lane_z": 0,
    "last_year": 1681,
-   "n_attestations": 7,
+   "n_attestations": 8,
    "n_holders": 0,
-   "pattern": "tarus|troes+an|trous+an|troessang|trusan",
+   "pattern": "tarus|troes+an|trous+an|troessang|trusan|trou?sh?an",
+   "researcher_glosses": [
+    {
+     "form": "Troushan",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Tarusan",
+     "note": "",
+     "place_id": "PLACE:TARUSAN",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
    "slot_x": 42,
    "source_forms": [
     "Troesan",
     "Troessangh",
     "Troessangh / Cottatenga",
     "Trousan",
-    "Trousan/Tarusan"
+    "Trousan/Tarusan",
+    "Troushan / Nieuwe Fort"
    ],
    "status": "SUMBER",
    "variants": []
@@ -33700,6 +33756,7 @@
    "n_attestations": 27,
    "n_holders": 1,
    "pattern": "ba[yj]ang",
+   "researcher_glosses": [],
    "slot_x": 35,
    "source_forms": [
     "Bajangh",
@@ -33726,6 +33783,7 @@
    "n_attestations": 128,
    "n_holders": 12,
    "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
+   "researcher_glosses": [],
    "slot_x": 77,
    "source_forms": [
     "(Indrapoura? teks tak menyebut tempat)",
@@ -33759,6 +33817,7 @@
    "n_attestations": 22,
    "n_holders": 0,
    "pattern": "baros|barus|sinckel|singkel|sillebar|celebar",
+   "researcher_glosses": [],
    "slot_x": 0,
    "source_forms": [
     "Baros",
@@ -33784,6 +33843,7 @@
    "n_attestations": 70,
    "n_holders": 6,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|pagar|pagaroy|pagaru",
+   "researcher_glosses": [],
    "slot_x": 35,
    "source_forms": [
     "(leluhur pengirim)",
@@ -33812,6 +33872,71 @@
    "n_attestations": 12,
    "n_holders": 0,
    "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|ajer\\s*had[gj]|cambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
+   "researcher_glosses": [
+    {
+     "form": "Lakithan",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Langkitan",
+     "note": "",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Ajerhadgy",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Air Haji",
+     "note": "varian sumber: Ajer Hadji, Ajerhadje",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Cambang",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Kambang",
+     "note": "",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Plangey",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Palangai",
+     "note": "varian sumber: Plangley, Palangey",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Pengashan",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Pengasahan",
+     "note": "varian sumber: Pangasan",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Serante",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Surantiah",
+     "note": "DR1663 L4491-4502 menulis Schierante",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "thien Bandaers / 10 Bandar",
+     "kind": "NAMA_WILAYAH",
+     "modern": "Sapuluah Buah Banda",
+     "note": "juga: 10 handelsplaatsen, 10 negotie plaetsen, Banda Sapuluh",
+     "place_id": "PLACE:BANDAR_X",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
    "slot_x": 52.5,
    "source_forms": [
     "10 Bandar",
@@ -33831,6 +33956,108 @@
    "variants": []
   },
   {
+   "first_year": 1667,
+   "gloss": "Kubuang Tigo Baleh, wilayah pedalaman; arsip VOC menulis 'tiga blas kota' (Tigablas Cotas)",
+   "id": "PLACE:KUBUANG_TIGO_BALEH",
+   "label": "Kubuang Tigo Baleh",
+   "lane_z": -10,
+   "last_year": 1667,
+   "n_attestations": 3,
+   "n_holders": 0,
+   "pattern": "tigablas|tiga\\s*blas|13\\s*kota|\\btello\\b|\\bsolock\\b|\\bgougo\\b|sierokam|tchoupac|moorha\\s*panas|\\banou\\b|\\btalang\\b|kubuang|cubuang",
+   "researcher_glosses": [
+    {
+     "form": "Tello",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Telo",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Solock",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Solok",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Gougo",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Guguak",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Sierokam",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Sirukam",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Tchoupac",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Cupak",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Moorha Panas",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Muaro Paneh",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Anou",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Anau",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Talang",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Talang",
+     "note": "",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Tigablas / tiga blas kota",
+     "kind": "NAMA_WILAYAH",
+     "modern": "Kubuang Tigo Baleh",
+     "note": "wilayah Kubuang Tigo Baleh; arsip VOC sering menulis 'tiga blas kota'",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
+   "slot_x": 47,
+   "source_forms": [
+    "Gougo / Solock / Sierokam / Tchoupack",
+    "Moorha Panas / Anou / Talang",
+    "Tello"
+   ],
+   "status": "HYPOTHESIS_RESEARCHER",
+   "variants": []
+  },
+  {
    "first_year": 1661,
    "gloss": "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi",
    "id": "PLACE:PAUH",
@@ -33840,6 +34067,7 @@
    "n_attestations": 9,
    "n_holders": 0,
    "pattern": "pa+uw|pauh",
+   "researcher_glosses": [],
    "slot_x": 24.5,
    "source_forms": [
     "Pauw",
@@ -33861,6 +34089,7 @@
    "n_attestations": 4,
    "n_holders": 0,
    "pattern": "pa+ssaman|pasaman|patiou?pangen|patiopangen",
+   "researcher_glosses": [],
    "slot_x": 3.5,
    "source_forms": [
     "Pasaman",
@@ -33881,6 +34110,7 @@
    "n_attestations": 1,
    "n_holders": 0,
    "pattern": "ulakan|olakan",
+   "researcher_glosses": [],
    "slot_x": 17.5,
    "source_forms": [
     "Olakan (Ulakan)"
@@ -33897,7 +34127,8 @@
    "last_year": 1680,
    "n_attestations": 7,
    "n_holders": 3,
-   "pattern": "andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\\\\bmanna\\\\b",
+   "pattern": "andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\\bmanna\\b",
+   "researcher_glosses": [],
    "slot_x": 88,
    "source_forms": [
     "Amanack (Manna)",
@@ -33916,9 +34147,10 @@
    "label": "Pesisir barat (tempat tak tentu)",
    "lane_z": 0,
    "last_year": 1679,
-   "n_attestations": 27,
+   "n_attestations": 23,
    "n_holders": 6,
    "pattern": "$^",
+   "researcher_glosses": [],
    "slot_x": 95,
    "source_forms": [
     "(tidak dinyatakan)",
@@ -33928,11 +34160,11 @@
     "Ayer Raedja Radie (quartier)",
     "Batang",
     "Batavia (utusan)",
-    "Gougo / Solock / Sierokam / Tchoupack",
-    "Moorha Panas / Anou / Talang",
     "Pager Negry",
     "Pantai Barat",
-    "Pantai Barat (semua tempat)"
+    "Pantai Barat (semua tempat)",
+    "Siuteloubelon",
+    "Sumatrase westcust"
    ],
    "status": "SUMBER",
    "variants": []

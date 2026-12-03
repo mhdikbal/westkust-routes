@@ -24,6 +24,7 @@ SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
 ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
 POLITICAL = ROOT / "data/research/adat_tree/political_relations.csv"
+PLACE_GLOSSES = ROOT / "data/research/adat_tree/place_glosses.json"
 ALLIANCE_PRIMARY = ROOT / "data/research/adat_tree/alliance_primary_evidence.csv"
 ALLIANCE_DL = ROOT / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
@@ -68,7 +69,7 @@ PLACE_DEFS = [
     ("PLACE:PRIAMAN", "Priaman / Pariaman", r"pr[iy]?aman|pariaman|priamon", "Pariaman; ejaan sumber Priaman", "SUMBER"),
     ("PLACE:TIKU", "Tiku", r"ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\s*cal|bandhaer\s*gal", "Tiku; 'Bandar Chaliepha/Galiffa' = Tiku menurut catatan kaki penerjemah", "SUMBER"),
     ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou", "SUMBER"),
-    ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
+    ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan|trou?sh?an", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
     ("PLACE:BAYANG", "Bayang", r"ba[yj]ang", "Bayang", "SUMBER"),
     ("PLACE:INDRAPURA", "Indrapura", r"indra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
     ("PLACE:BAROS", "Barus (Baros)", r"baros|barus|sinckel|singkel|sillebar|celebar", "Barus; ejaan sumber Baros", "SUMBER"),
@@ -77,10 +78,12 @@ PLACE_DEFS = [
      r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
      r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|ajer\s*had[gj]|cambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
      "Bandar X: sepuluh bandar antara Indrapura dan Padang di bawah empat Koning (DR1663 L4488-4525; Wells 1976 hlm. 75). Nama bandar diambil dari daftar DR1663 L4491-4502; 'Serante' dicocokkan dengan Schierante (ejaan berbeda, kepercayaan sedang)", "SUMBER"),
+    ("PLACE:KUBUANG_TIGO_BALEH", "Kubuang Tigo Baleh", r"tigablas|tiga\s*blas|13\s*kota|\btello\b|\bsolock\b|\bgougo\b|sierokam|tchoupac|moorha\s*panas|\banou\b|\btalang\b|kubuang|cubuang",
+     "Kubuang Tigo Baleh, wilayah pedalaman; arsip VOC menulis 'tiga blas kota' (Tigablas Cotas)", "HYPOTHESIS_RESEARCHER"),
     ("PLACE:PAUH", "Pauw / Pauh", r"pa+uw|pauh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
     ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
     ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
-    ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\\bmanna\\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
+    ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\bmanna\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
     ("PLACE:UMUM", "Pesisir barat (tempat tak tentu)", r"$^", "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan", "SUMBER"),
 ]
 
@@ -91,7 +94,7 @@ PLACE_SLOTS = {
     "PLACE:BAROS": (0, 0), "PLACE:TIKU": (7, 0), "PLACE:PRIAMAN": (14, 0), "PLACE:PADANG": (21, 0), "PLACE:COTTATENGA": (28, 0),
     "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
     "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
-    "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
+    "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:KUBUANG_TIGO_BALEH": (47, -10), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
     "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:UMUM": (95, 0),
 }
 GOLDEN = 2.399963229728653
@@ -174,6 +177,13 @@ def build_alliances(claims):
     gaps = [{"id": "SUNGAI_PAGU_INDRAPURA", "label": "Hubungan Sungai Pagu dengan Indrapura",
              "note": "Belum ada teks yang menghubungkan keduanya. Satu-satunya petunjuk adalah letak geografis (Vogel: pegunungan emas Songy Pagoe di belakang Indrapura dan Majutta)."}]
     return E, gaps
+
+
+_PG = json.loads(PLACE_GLOSSES.read_text(encoding="utf-8")) if PLACE_GLOSSES.exists() else {"glosses": [], "source": ""}
+PLACE_GLOSS_LIST = _PG["glosses"]
+PLACE_GLOSS_SRC = _PG["source"]
+for _g in PLACE_GLOSS_LIST:
+    _g.setdefault("status", "HYPOTHESIS_RESEARCHER"); _g.setdefault("note", "")
 
 
 def build(seed_path=SEED):
@@ -353,7 +363,7 @@ def build(seed_path=SEED):
             gloss, status = pn[pid]["gloss"], "HYPOTHESIS_RESEARCHER"
         places.append({"id": pid, "label": label, "gloss": gloss, "status": status, "pattern": pat, "n_attestations": len(ats), "n_holders": len(hs),
                        "first_year": min(yrs) if yrs else None, "last_year": max(yrs) if yrs else None,
-                       "slot_x": PLACE_SLOTS[pid][0], "lane_z": PLACE_SLOTS[pid][1], "variants": PLACE_VARIANTS.get(pid, []), "source_forms": sorted({a["place"] for a in ats if a["place"]})[:12]})
+                       "slot_x": PLACE_SLOTS[pid][0], "lane_z": PLACE_SLOTS[pid][1], "variants": PLACE_VARIANTS.get(pid, []), "researcher_glosses": [dict(g, source=PLACE_GLOSS_SRC) for g in PLACE_GLOSS_LIST if g["place_id"] == pid], "source_forms": sorted({a["place"] for a in ats if a["place"]})[:12]})
     anchors = []
     plx = {p["id"]: p for p in places}
     for polity, (ax, az, label) in {"ACEH": (-14, 0, "Aceh (utara)"), "VOC": (21, 9, "VOC (Padang/Batavia)"), "OTHER": (108, 0, "Pihak luar lain"),

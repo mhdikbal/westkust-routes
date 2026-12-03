@@ -177,6 +177,13 @@ if (webgl) {
   ok('V-49 klik label aliansi menampilkan kutipan primer Songypagouers dan lokator', /Songypagouers/.test(p) && /primer/i.test(p) && /baris 4512|baris 4513/.test(p), p.slice(0, 120).replace(/\n+/g, ' | '));
   await page.screenshot({ path: SHOTS + '/adat_klaster_aliansi.png' });
 }
+
+await page.goto(URL0 + '?tanpabantuan=1&fokus=PLACE:BANDAR_X'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-50 panel Bandar X memuat glosa peneliti (Langkitan, Air Haji, Surantiah) berlabel hipotesis', /Langkitan/.test(p) && /Air Haji/.test(p) && /Surantiah/.test(p) && /hipotesis/i.test(p), p.slice(0, 80).replace(/\n+/g, ' | '));
+await page.goto(URL0 + '?tanpabantuan=1&fokus=PLACE:BONGA_PASSAN'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-51 Bonga Passan: penyebutan menurut tempat (bukan gelar/nama kecil)', /Raja Bungo Pasang/.test(p) && /penyebutan menurut tempat/.test(p) && /bukan gelar/.test(p), p.slice(0, 80).replace(/\n+/g, ' | '));
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit
