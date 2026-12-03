@@ -49,6 +49,53 @@ PLACE_GROUPS = [
 ]
 
 
+# Tempat kanonik untuk menunjukkan lokasi pemegang dan atestasi (pola ejaan sumber; urutan = prioritas bila posisi sama).
+# Glosa berstatus HYPOTHESIS_RESEARCHER mengikuti catatan tempat benih; bukan temuan sumber.
+PLACE_DEFS = [
+    ("PLACE:BONGA_PASSAN", "Bonga Passan", r"bong[ae]\s*-?pas+an|bunga\s*pasang|bungo\s*pasang",
+     "Bungo Pasang, kawasan Salido dalam Federasi Banda X (Banda Sapuluh), menurut peneliti", "HYPOTHESIS_RESEARCHER"),
+    ("PLACE:COTTATENGA", "Cottatenga", r"cott?a\s*-?t[ae]ng|cotat|cota\s*tenga|kota\s*teng|koto",
+     "Koto Tangah (kini kecamatan di Kota Padang), menurut peneliti", "HYPOTHESIS_RESEARCHER"),
+    ("PLACE:SILLIDA", "Sillida / Salida", r"sill?[ie]da|selida|sileda|salida|salido|cillida", "Salido (Banda X); ejaan sumber Sillida/Selida/Salida", "SUMBER"),
+    ("PLACE:MENJUTA", "Menjuta / Majuta", r"menj?utt?a|manjuta|m[ae]jutt?e|majutta|muko", "Menjuta (ejaan sumber); Majutte dicatat 'Muko-Muko?' oleh pembaca, belum pasti", "SUMBER"),
+    ("PLACE:BATANGCAPAS", "Batangcapas", r"batan?g?\s*-?capas|bantaen\s*capas|bantancapas", "Batangcapas (Indrapura selatan); ejaan sumber", "SUMBER"),
+    ("PLACE:PAINAN", "Painan", r"pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\s*kwartier",
+     "Painan; varian sumber Paijnang, Pienen, Pynen, Pajenan", "SUMBER"),
+    ("PLACE:PADANG", "Padang", r"padang", "Padang", "SUMBER"),
+    ("PLACE:PRIAMAN", "Priaman / Pariaman", r"pr[iy]?aman|pariaman|priamon", "Pariaman; ejaan sumber Priaman", "SUMBER"),
+    ("PLACE:TIKU", "Tiku", r"ti[ck]+ou?|tiku|tico|calip|galiff|bandaer\s*cal|bandhaer\s*gal", "Tiku; 'Bandar Chaliepha/Galiffa' = Tiku menurut catatan kaki penerjemah", "SUMBER"),
+    ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou", "SUMBER"),
+    ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
+    ("PLACE:BAYANG", "Bayang", r"ba[yj]ang", "Bayang", "SUMBER"),
+    ("PLACE:INDRAPURA", "Indrapura", r"indra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
+    ("PLACE:BAROS", "Barus (Baros)", r"baros|barus|sinckel|singkel|sillebar|celebar", "Barus; ejaan sumber Baros", "SUMBER"),
+    ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*abo|maning\w*abo|minang\w*abo|manincab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
+    ("PLACE:UMUM", "Pesisir barat (tempat tak tentu)", r"$^", "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan", "SUMBER"),
+]
+
+
+# Varian ejaan tempat yang terbukti pada korpus (daftar tertulis; bukan hasil pencocokan pola).
+PLACE_VARIANTS = {
+    "PLACE:PAINAN": ["Painan", "Paijnang (CD2)", "Pienen", "Pynen", "Pynang", "Pajenan", "Peynang"],
+    "PLACE:COTTATENGA": ["Cottatenga", "Cotatenga", "Cotta Tenga", "Cota Tenga", "Cottatengers (penduduk)"],
+    "PLACE:BONGA_PASSAN": ["Bonga Passan"],
+    "PLACE:SILLIDA": ["Sillida", "Selida", "Sileda", "Salida"],
+    "PLACE:TIKU": ["Tiku", "Ticou", "Tico", "Bandaer Calipha", "Bandhaer Galiffa"],
+    "PLACE:MENJUTA": ["Menjuta", "Manjuta", "Majutte", "Majuta"],
+    "PLACE:INDRAPURA": ["Indrapura", "Indrapoura", "Indrapoera", "Indrapouri"],
+}
+
+
+def _place_of(*texts):
+    text = " ".join(t for t in texts if t).lower()
+    best = None
+    for pid, _, pat, _, _ in PLACE_DEFS:
+        m = re.search(pat, text)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), pid)
+    return best[1] if best else "PLACE:UMUM"
+
+
 def _norm(s):
     return re.sub(r"[\W_]+", "", (s or "").lower())
 
@@ -108,6 +155,7 @@ def build(seed_path=SEED):
     for h in sorted(seed["holders"], key=lambda h: h["holder_id"]):
         per = _period(h["period"])
         rec = {"id": h["holder_id"], "label": h["source_form"], "kind": h["holder_kind"], "title_line_id": h.get("title_line_id"),
+               "place_id": _place_of(h.get("place_hint"), h["source_form"]),
                "period": per, "y": y_of(per), "place_hint": h.get("place_hint"), "identity_status": h["identity_status"],
                "note": h.get("note"), "evidence": [_ev(e) for e in h.get("evidence", [])]}
         if rec["title_line_id"]:
@@ -196,11 +244,22 @@ def build(seed_path=SEED):
             g = gx[gid]
             attestations.append({
                 "id": r["roster_id"], "year": year, "y": year - YEAR_MIN, "group": gid,
+                "place_id": ("PLACE:MINANGKABAU" if r["region"] == "INLAND" and _place_of(r["polity_or_place"]) == "PLACE:UMUM" else _place_of(r["polity_or_place"], r["actor_form_source"])),
                 "x": round(g["x_start"] + (k % 6) * 0.9, 3), "z": round(Z_ATTEST + (k // 6) * 0.8, 3),
                 "place": r["polity_or_place"], "region": r["region"], "actor": r["actor_form_source"], "title": r["title_form_source"],
                 "layer": r["layer"], "role": r["role"], "voice": r["voice"], "relation_phrase": r["relation_phrase"],
                 "quote": r["quote"], "notes": r["notes"][:300],
                 "locator": {"corpus": "DR", "volume": r["volume"], "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}})
+    pn = {p["place_note_id"]: p for p in seed["place_notes"]}
+    places = []
+    for pid, label, pat, gloss, status in PLACE_DEFS:
+        ats = [a for a in attestations if a["place_id"] == pid]; hs = [h for h in holders if h["place_id"] == pid]
+        yrs = [a["year"] for a in ats] + [p for h in hs for p in h["period"]]
+        if pid in pn:
+            gloss, status = pn[pid]["gloss"], "HYPOTHESIS_RESEARCHER"
+        places.append({"id": pid, "label": label, "gloss": gloss, "status": status, "pattern": pat, "n_attestations": len(ats), "n_holders": len(hs),
+                       "first_year": min(yrs) if yrs else None, "last_year": max(yrs) if yrs else None,
+                       "variants": PLACE_VARIANTS.get(pid, []), "source_forms": sorted({a["place"] for a in ats if a["place"]})[:12]})
     years = [p for h in holders for p in h["period"]]
     return {
         "schema": "adat_viz/1",
@@ -209,7 +268,7 @@ def build(seed_path=SEED):
         "years": {"min": YEAR_MIN, "max": YEAR_MAX, "attested_min": min(years), "attested_max": max(years)},
         "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM, "z_attest": Z_ATTEST},
         "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
-        "attestations": attestations,
+        "attestations": attestations, "places": places,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

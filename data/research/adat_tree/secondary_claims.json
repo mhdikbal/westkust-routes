@@ -11,7 +11,21 @@
       "year": 1976,
       "pages": "64-84",
       "stable_url": "http://www.jstor.org/stable/3350957",
-      "file": "docs/thesis/kathirithamby-wells1976.pdf"
+      "file": "docs/thesis/kathirithamby-wells1976.pdf",
+      "pdf_page_offset": 62
+    },
+    "WELLS1970": {
+      "source_type": "SEKUNDER",
+      "author": "J. Kathirithamby-Wells",
+      "title": "Ahmad Shah Ibn Iskandar and the Late 17th Century 'Holy War' in Indonesia",
+      "journal": "JMBRAS",
+      "issue": "Vol. 43, No. 1 (217) (1970)",
+      "year": 1970,
+      "pages": "48-63",
+      "stable_url": "https://www.jstor.org/stable/41492014",
+      "file": "docs/ahmad-shah-ibn-iskandar-and-the-late-17th-century-holy-war-in-indonesia.pdf",
+      "pdf_page_offset": 46,
+      "note": "Teks PDF terpotong di tepi kanan sehingga beberapa kata terpotong; kutipan memuat fragmen apa adanya (OCR: 'Tang' = Yang)."
     }
   },
   "claims": [
@@ -21,7 +35,10 @@
       "page": 66,
       "quote": "the authority of the Raja nan Tigo Silo (namely the Raja Alam, Raja Adat, and Raja Idabat) at Pagar Ruyung was essentially titular, their sacred claims were such that no raja could win appointment without their formal sanction.",
       "summary_id": "Raja nan Tigo Selo di Pagaruyung bersifat titular, tetapi pengangkatan raja pesisir membutuhkan pengesahan formalnya.",
-      "links": ["TITLE:KEYSER_MINANCABO", "TITLE:CONINCK_MINANCABO"],
+      "links": [
+        "TITLE:KEYSER_MINANCABO",
+        "TITLE:CONINCK_MINANCABO"
+      ],
       "relation_to_primary": "KONTEKS",
       "identity_confirmed": false,
       "note": "Istilah 'Raja Alam' di sini adalah istilah literatur; sumber VOC 1661-1681 tidak memakainya (lihat sintesis lintas korpus)."
@@ -32,7 +49,10 @@
       "page": 66,
       "quote": "Legend also identifies the son of Raja Alam or the Yang di Pertuan of Pagar Ruyung with MuhammadSyah, the first ruler of Inderapura.",
       "summary_id": "Menurut legenda, putra Raja Alam atau Yang di Pertuan Pagaruyung adalah Muhammad Syah, raja pertama Inderapura.",
-      "links": ["TITLE:KEYSER_INDRAPOERA", "TITLE:KONINCQ_VAN_INDRAPOERA"],
+      "links": [
+        "TITLE:KEYSER_INDRAPOERA",
+        "TITLE:KONINCQ_VAN_INDRAPOERA"
+      ],
       "relation_to_primary": "KONTEKS",
       "identity_confirmed": false,
       "note": "Legenda asal-usul; tidak dipakai sebagai sisi kerabat. Menyamakan Raja Alam dengan Yang di Pertuan adalah pemakaian literatur."
@@ -43,7 +63,11 @@
       "page": 73,
       "quote": "Raja Muzzaffar Syah's appointment of his son, Muhammad Syah, as successor did not, strictly speaking, transgress the existing Minang- kabau succession principle",
       "summary_id": "Raja Muzaffar Syah mengangkat putranya, Muhammad Syah, sebagai pengganti di Inderapura.",
-      "links": ["H:RADJA_MALAPHAR_1663", "H:SULTAN_MAMETCHIA_1663", "K:MALAPHAR_MAMETCHIA_1663"],
+      "links": [
+        "H:RADJA_MALAPHAR_1663",
+        "H:SULTAN_MAMETCHIA_1663",
+        "K:MALAPHAR_MAMETCHIA_1663"
+      ],
       "relation_to_primary": "SEJALAN",
       "identity_confirmed": false,
       "note": "DR1663 L4817-L4819 dan L4827: 'den ouden Radja van Indrapoura, Malaphar' dengan 'syn soon, Sultan Mametchia'. Bacaan Malaphar/Malafarcha = Muzaffar Syah dan Mametchia = Muhammad Syah adalah hipotesis ejaan yang didukung kecocokan peristiwa, belum konfirmasi."
@@ -54,7 +78,11 @@
       "page": 74,
       "quote": "attaining the rulership of Inderapura on the basis of his matrilineal claims, as opposed to the patrilineal claims of Sultan Muhammad Syah.",
       "summary_id": "Raja Adil menuntut takhta Inderapura berdasarkan garis matrilineal, berlawanan dengan klaim patrilineal Sultan Muhammad Syah; perang saudara, November 1662 meminta bantuan Belanda di Salida.",
-      "links": ["H:RADJA_MALAPHAR_1663", "H:SULTAN_MAMETCHIA_1663", "H:RADJA_SILLEMAN_1663"],
+      "links": [
+        "H:RADJA_MALAPHAR_1663",
+        "H:SULTAN_MAMETCHIA_1663",
+        "H:RADJA_SILLEMAN_1663"
+      ],
       "relation_to_primary": "MEMPERLUAS",
       "identity_confirmed": false,
       "note": "Benih memuat 'Radja Adil' hanya di roster; tafsir matrilineal vs patrilineal adalah tafsir Wells, bukan pernyataan DR."
@@ -65,7 +93,13 @@
       "page": 73,
       "quote": "Not until the death in 1676 of Sultan Ahmad Syah, ruler at Pagar Ruyung, was the rule challenged in Minangkabau proper, when the title of Raja Alam was contested between his son and nephew.",
       "summary_id": "Sesudah Sultan Ahmad Syah, penguasa di Pagaruyung, wafat pada 1676, gelar Raja Alam diperebutkan putra dan kemenakannya; diselesaikan 1683 untuk garis matrilineal (Wells merujuk Andaya 1972/73).",
-      "links": ["H:KEYSER_LAMA_1679", "K:KEYSER_ADOPTED_SON_1679", "K:KEYSER_NEVE_1679", "TITLE:ACHMET_CHIA_MINANGKABAU", "TITLE:KEYSER_MINANCABO"],
+      "links": [
+        "H:KEYSER_LAMA_1679",
+        "K:KEYSER_ADOPTED_SON_1679",
+        "K:KEYSER_NEVE_1679",
+        "TITLE:ACHMET_CHIA_MINANGKABAU",
+        "TITLE:KEYSER_MINANCABO"
+      ],
       "relation_to_primary": "SEJALAN",
       "identity_confirmed": false,
       "note": "Primer DR1679 L14751-L14755: 'ouden overleden Keyser van Manincabo'; realm dibagi antara 'des Keysers geadopteerden soon' (buitenkant) dan 'desselffs neve' (binnenkant). Wells menulis 'son', DR1679 menulis 'geadopteerden soon' (anak angkat): perbedaan ini dicatat, tidak didamaikan. Kesejajaran ini menghubungkan 'Keyser' VOC dengan 'Raja Alam' literatur dan Sultan Ahmad Syah, tetapi tetap hipotesis."
@@ -76,7 +110,9 @@
       "page": 75,
       "quote": "leaving Adilas in the care of Sri Nara, the influential chief of Bunga Pasang.",
       "summary_id": "Sri Nara adalah kepala berpengaruh Bunga Pasang.",
-      "links": ["PLACE:BONGA_PASSAN"],
+      "links": [
+        "PLACE:BONGA_PASSAN"
+      ],
       "relation_to_primary": "SEJALAN",
       "identity_confirmed": false,
       "note": "Sejalan dengan identifikasi peneliti Bonga Passan = Bungo Pasang (Salido, Banda X). Primer: 'Radja Bonga Passan' DR1666-1667 L6335-L6336; Siry/Sire Nara gouverneur Sillida di DR dan CD."
@@ -87,7 +123,9 @@
       "page": 76,
       "quote": "Under the treaty the Companysigned in August 1680 with the west coast chiefs, Sri Nara was recognized as governor of Salida.",
       "summary_id": "Dalam traktat Agustus 1680, Sri Nara diakui sebagai gouverneur Salida (Wells merujuk Heeres, Corpus Diplomaticum III, hlm. 220).",
-      "links": ["PLACE:BONGA_PASSAN"],
+      "links": [
+        "PLACE:BONGA_PASSAN"
+      ],
       "relation_to_primary": "SEJALAN",
       "identity_confirmed": false,
       "note": "Gelar 'gouverneur' adalah lapisan VOC. Sri Nara belum menjadi pemegang di benih; akan ditambahkan dari roster."
@@ -98,7 +136,11 @@
       "page": 79,
       "quote": "For more on AhmadSyah ibn Iskan- dar, see my \"AhmadShah ibn Iskandar and the Late 17th Century 'Holy War' in Indonesia,\" Journal of the Malaysian Branch of the Royal Asiatic Society (JMBRAS),XLIII/1 (1970), pp. 48-63.",
       "summary_id": "Wells merujuk artikelnya sendiri (JMBRAS 1970) tentang Ahmad Syah ibn Iskandar dan 'perang suci' akhir abad ke-17.",
-      "links": ["TITLE:ACHMET_CHIA_MINANGKABAU", "H:JDP_PRETENDER_1686", "H:ARDIMANTCHIE_1680"],
+      "links": [
+        "TITLE:ACHMET_CHIA_MINANGKABAU",
+        "H:JDP_PRETENDER_1686",
+        "H:ARDIMANTCHIE_1680"
+      ],
       "relation_to_primary": "KONTEKS",
       "identity_confirmed": false,
       "note": "Menyentuh dua petunjuk primer: rumus keturunan Iskandar pada cap 1667/1681 dan 'Jang de Pertuan ... herstelder der Mahumetaanse zeckte' (GM 1686). Artikel JMBRAS 1970 belum ada di korpus lokal; hubungan dengan Sultan Ahmad Syah yang wafat 1676 (klaim W-1676) belum dapat diputuskan."
@@ -109,10 +151,155 @@
       "page": 76,
       "quote": "Contract between the Companyand the Minangkabau king on the one side and the twelve adipati of Kerinci on the other, 12th Syawal H 1076.",
       "summary_id": "Kontrak Kompeni dan raja Minangkabau dengan dua belas adipati Kerinci, 12 Syawal 1076 H (1666).",
-      "links": ["H:ACHMETCHIA_SEAL_1667", "H:AGMETTHA_LETTER_1669"],
+      "links": [
+        "H:ACHMETCHIA_SEAL_1667",
+        "H:AGMETTHA_LETTER_1669"
+      ],
       "relation_to_primary": "MEMPERLUAS",
       "identity_confirmed": false,
       "note": "Tahun Hijriah 1076 juga muncul pada surat Agmettha (DR1666-1667 L35349-L35372) dan rumusan CD4 L10925 ('reecquening 1076')."
+    },
+    {
+      "claim_id": "W70-IDENTITY-RAJA-SAKTI",
+      "source": "WELLS1970",
+      "page": 48,
+      "quote": "known as Ahmad Shah ibn Iskandar, or the Yang di-Pertuan Ra",
+      "summary_id": "Wells menyebut Ahmad Shah ibn Iskandar juga dikenal sebagai Yang di-Pertuan Raja Sakti, yang oleh catatan Belanda hanya disebut perompak di Laut Jawa.",
+      "links": [
+        "H:JDP_PRETENDER_1686",
+        "TITLE:JANG_DE_PERTUAN"
+      ],
+      "relation_to_primary": "MEMPERLUAS",
+      "identity_confirmed": false,
+      "note": "Primer GM 1686-88: 'titulairen Konink van Manicabo, genaamt Jang de Pertuan' dan 'Radja Sakty of Jang de Pertuan' (Billiton, Tulang Bawang). Penyamaan pretender GM dengan Ahmad Shah ibn Iskandar adalah tafsir Wells, bukan pernyataan GM; belum dikonfirmasi."
+    },
+    {
+      "claim_id": "W70-RAJA-SAKTI-ISKANDAR-DESCENT",
+      "source": "WELLS1970",
+      "page": 51,
+      "quote": "as the Tang di-Pertuan Raja Sakti of Minangkabau",
+      "summary_id": "Klaim kepemimpinannya bersandar pada gelar Yang di-Pertuan Raja Sakti dari Minangkabau, keturunan Iskandar Dzu'l Karnain.",
+      "links": [
+        "H:JDP_PRETENDER_1686",
+        "TITLE:ACHMET_CHIA_MINANGKABAU"
+      ],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Rumus keturunan Iskandar juga ada pada cap raja 1667/1681 dan surat 1666-69; rumus itu dipakai banyak penguasa (Wells hlm. 53 mencatat Palembang, Malaka, Aceh, Deli), jadi bukan penanda tunggal."
+    },
+    {
+      "claim_id": "W70-1674-SUCCESSION-SON-OR-NEPHEW",
+      "source": "WELLS1970",
+      "page": 54,
+      "quote": "the throne after the death in 1674 of the Min though there is insufficient evidence to prove th son, or his maternal nephew who had the best",
+      "summary_id": "Ahmad Shah (1685) sangat mungkin naik takhta Minangkabau sesudah wafatnya raja pada 1674; tidak cukup bukti apakah ia putra atau kemenakan dari pihak ibu yang paling berhak.",
+      "links": [
+        "K:KEYSER_ADOPTED_SON_1679",
+        "K:KEYSER_NEVE_1679",
+        "H:KEYSER_LAMA_1679",
+        "TITLE:KEYSER_MINANCABO"
+      ],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Primer DR1679 L14751-L14755: sesudah wafat 'ouden overleden Keyser', realm dibagi antara 'geadopteerden soon' (buitenkant) dan 'neve' (binnenkant). Wells 1970 mengajukan dua calon yang sama: putra atau kemenakan dari pihak ibu (kemenakan, kerabat matrilineal). Wells 1970 menulis wafat 1674, Wells 1976 hlm. 73 menulis 1676: perbedaan tahun dicatat, tidak didamaikan. Teks PDF terpotong sehingga bagian akhir kalimat tidak terbaca."
+    },
+    {
+      "claim_id": "W70-RAJA-ALAM-THREE-SONS",
+      "source": "WELLS1970",
+      "page": 54,
+      "quote": "returned as Raja Alam , the epithet which was applied a of the Minangkabau alam.",
+      "summary_id": "Dalam legenda Iskandar, ia kembali sebagai Raja Alam, gelar bagi penguasa 'alam' Minangkabau.",
+      "links": [
+        "TITLE:KEYSER_MINANCABO",
+        "TITLE:CONINCK_MINANCABO",
+        "H:AGHA_METCHA_LETTER_1667"
+      ],
+      "relation_to_primary": "MEMPERLUAS",
+      "identity_confirmed": false,
+      "note": "Raja Alam adalah gelar legenda dalam literatur; sumber VOC 1661-1681 tidak memakainya. Ujung titulatur cap raja memuat 'Alam' (CD2 1667 'Sialam'; DR1681 'Hubasil Alam')."
+    },
+    {
+      "claim_id": "W70-THREE-SONS-OF-ISKANDAR",
+      "source": "WELLS1970",
+      "page": 54,
+      "quote": "been divided among his three sons : Maharaja Depang wh of the east, from which sprang China; Raja Ali who w Rum (Turkey), and Sri Maharaja di-Raja who went t Sumatra.",
+      "summary_id": "Tiga putra Iskandar: Maharaja Depang (China), Raja Ali (Rum/Turki), dan Sri Maharaja di-Raja (Sumatra).",
+      "links": [
+        "TITLE:KEYSER_MINANCABO",
+        "TITLE:CONINCK_MINANCABO",
+        "H:AGHA_METCHA_LETTER_1667"
+      ],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Primer DR1666-1667 L14631-L14634 (surat Agha Metcha): 'syn dry soonen, als den Turcksen Keyser, den Coninck van China ende den Coning van de Manicabo'. Padanan: Turcksen Keyser = Raja Ali (Rum); Coninck van China = Maharaja Depang; Coning van de Manicabo = Sri Maharaja di-Raja. Kata 'Keyser' pada kisah asal-usul ini menunjuk cabang Turki, bukan Minangkabau."
+    },
+    {
+      "claim_id": "W70-DATO-GEDANG-1681",
+      "source": "WELLS1970",
+      "page": 53,
+      "quote": "supplied arms in 1681 to Panglima Dato Gedang, leader of the anti-Dutc revolt in west Sumatra.",
+      "summary_id": "Ahmad Shah dilaporkan memasok senjata pada 1681 kepada Panglima Dato Gedang, pemimpin pemberontakan anti-Belanda di Sumatra barat.",
+      "links": [
+        "PLACE:COTTATENGA"
+      ],
+      "relation_to_primary": "MEMPERLUAS",
+      "identity_confirmed": false,
+      "note": "Primer: 'Datou Gadangh' (DR1681, Troessangh 1681, 'eersten regent') dan saksi akta CD3 1687. Wells mencatat Dato Gedang sebagai pemimpin pemberontakan 1681; hubungan dengan Datou Gadangh di roster belum diverifikasi sebagai orang yang sama."
+    },
+    {
+      "claim_id": "W70-KOTA-TENGAH-COLLUSION",
+      "source": "WELLS1970",
+      "page": 60,
+      "quote": "collusion with the rebel leaders of Kota Tenga",
+      "summary_id": "Wells mempertanyakan seberapa erat kolusi Ahmad Shah dengan pemimpin pemberontak Kota Tenga[h].",
+      "links": [
+        "PLACE:COTTATENGA",
+        "H:POETI_1677",
+        "TITLE:POETY"
+      ],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Kota Tengah = Cottatenga (glosa peneliti: Koto Tangah, Padang). Pemimpin pemberontak Cottatenga di primer: Poety (gouverneur, nachoda, rebel). Teks PDF terpotong sehingga jawaban Wells tidak terbaca; hubungan Poety dengan Ahmad Shah belum diputuskan."
+    },
+    {
+      "claim_id": "W70-BONGSU-LETTER",
+      "source": "WELLS1970",
+      "page": 60,
+      "quote": "Bongsu, a religious leader, wrote to Ahmad head the Muslim rebellion, an act for which",
+      "summary_id": "Bongsu, seorang pemimpin agama, menulis kepada Ahmad Shah agar memimpin pemberontakan Muslim; ia kemudian dihukum (catatan kaki: De Jonge, Opkomst VIII, hlm. 43).",
+      "links": [
+        "H:BONGSOE_1677"
+      ],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Primer memuat 'Radja Bongsoe/Bongsou' (DR1648, DR1661, DR1663) dan 'Bongsoe, oom van nachoda Poeti' (CD3 L3375, 1677). Kesamaan nama belum menyatakan orang yang sama; teks PDF terpotong."
+    },
+    {
+      "claim_id": "W70-1690-INDRAPURA-PADANG",
+      "source": "WELLS1970",
+      "page": 61,
+      "quote": "In August 1690 he returned to Indrapura to ask the British for a reconciliation reiterating his original promise to lend assistance in expelling the Dutch from Padang.",
+      "summary_id": "Pada Agustus 1690 ia kembali ke Indrapura meminta rekonsiliasi dengan Inggris dan mengulang janji membantu mengusir Belanda dari Padang.",
+      "links": [
+        "H:JDP_PRETENDER_1686",
+        "TITLE:KEYSER_INDRAPOERA"
+      ],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Primer VOC transcriptions 1690 (inv. 8494, tidak terlacak): balasan 'Aan Jangh de Pertuan Jndermaschie tot serwassa keijser van minicabo'. Hubungan dengan Wells belum dipastikan."
+    },
+    {
+      "claim_id": "W70-DEATH-REPORT-1691",
+      "source": "WELLS1970",
+      "page": 61,
+      "quote": "An English official who visited Padang in 1691 is said to have reported that the Raja Sakti died in an encounter with Company forces and his head had been exhibited on a spike,",
+      "summary_id": "Seorang pejabat Inggris di Padang 1691 dikabarkan melaporkan Raja Sakti tewas dan kepalanya dipajang; Wells menyimpulkan kabar itu keliru karena ia aktif di Jambi sedikitnya lima tahun lagi.",
+      "links": [
+        "H:JDP_PRETENDER_1686"
+      ],
+      "relation_to_primary": "KONTEKS",
+      "identity_confirmed": false,
+      "note": "Menunjukkan kabar kematian yang bertentangan; GM 1686-88 membedakan 'Keyser yang sah' dari Jang de Pertuan titulair. Identitas tidak ditentukan."
     }
   ]
 }

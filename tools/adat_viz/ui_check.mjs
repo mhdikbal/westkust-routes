@@ -106,6 +106,28 @@ if (webgl) {
   await page.locator('[data-layer="ATTEST"]').check();
   await page.screenshot({ path: SHOTS + '/adat_atestasi.png' });
 }
+
+// tempat: lokasi penguasa lokal pada ranji
+await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(400);
+ok('V-31 daftar Tempat di panel kiri memuat Sillida, Cottatenga, Menjuta, Bonga Passan', (await page.locator('#place-nav button').allInnerTexts()).join('|').match(/Sillida.*Menjuta|Menjuta.*Sillida/s) !== null && (await page.locator('#place-nav button[data-id="PLACE:COTTATENGA"]').count()) === 1 && (await page.locator('#place-nav button[data-id="PLACE:BONGA_PASSAN"]').count()) === 1);
+await page.locator('#place-nav button[data-id="PLACE:SILLIDA"]').click(); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-32 panel tempat Sillida: nama per tahun memuat Siry Nara dan frasa kedudukan', /Sillida/.test(p) && /Siry Nara|Sire Nar|Sirre Nar/i.test(p) && /↳/.test(p) && /Nama per tahun/.test(p), p.slice(0, 140).replace(/\n+/g, ' | '));
+await page.locator('#place-nav button[data-id="PLACE:COTTATENGA"]').click(); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-33 panel tempat Cottatenga: glosa Koto Tangah (hipotesis), Poety, dan Wells 1970 Kota Tenga', /Koto Tangah/.test(p) && /hipotesis peneliti/.test(p) && /Poet/i.test(p) && /collusion with the rebel leaders of Kota Tenga/.test(p) && /JMBRAS/.test(p), p.slice(0, 140).replace(/\n+/g, ' | '));
+await page.goto(URL0 + '?tanpabantuan=1&fokus=H:POETI_1677'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-34 panel pemegang Poeti 1677 menampilkan tempat Cottatenga yang bisa diklik', /Tempat\s*Cottatenga/.test(p));
+await page.locator('#panel-body a[data-focus="PLACE:COTTATENGA"]').first().click(); await page.waitForTimeout(300);
+ok('V-35 klik tempat membuka panel tempat', /tempat/.test(await page.locator('#panel-body h2').innerText()));
+await page.goto(URL0 + '?tanpabantuan=1&fokus=W70-IDENTITY'); await page.waitForTimeout(100);
+await page.goto(URL0 + '?tanpabantuan=1&fokus=H:JDP_PRETENDER_1686'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-36 pretender 1686: Wells 1970 menyebut Ahmad Shah ibn Iskandar = Yang di-Pertuan Raja Sakti (tafsir Wells)', /Ahmad Shah ibn Iskandar/.test(p) && /JMBRAS/.test(p) && /tafsir Wells/.test(p), p.slice(0, 100).replace(/\n+/g, ' | '));
+await page.goto(URL0 + '?tanpabantuan=1&fokus=K:KEYSER_NEVE_1679'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-37 sisi neve 1679: Wells 1970 putra atau kemenakan dari pihak ibu', /maternal nephew/.test(p) && /JMBRAS/.test(p));
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit

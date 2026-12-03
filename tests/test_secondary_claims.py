@@ -30,7 +30,9 @@ class SecondaryClaims(unittest.TestCase):
             for i in c["links"]:
                 self.assertIn(i, self.ids, (c["claim_id"], i))
             self.assertFalse(c["identity_confirmed"])
-            self.assertTrue(64 <= c["page"] <= 84)
+            src = self.d["sources"][c["source"]]
+            lo, hi = (int(x) for x in src["pages"].split("-"))
+            self.assertTrue(lo <= c["page"] <= hi, c["claim_id"])
             self.assertLessEqual(len(c["quote"]), 300)
         text = json.dumps(self.d, ensure_ascii=False)
         self.assertNotIn('"CONFIRMED"', text)
@@ -45,15 +47,35 @@ class SecondaryClaims(unittest.TestCase):
         self.assertIn("H:RADJA_MALAPHAR_1663", c["W-MUZAFFAR-MUHAMMAD-SUCCESSION"]["links"])
 
     def test_quotes_found_in_pdf_text(self):
-        pdf = ROOT / self.d["sources"]["WELLS1976"]["file"]
-        if not pdf.exists() or not shutil.which("pdftotext"):
-            self.skipTest("PDF atau pdftotext tidak tersedia")
-        txt = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
-        pages = txt.split("\f")
+        if not shutil.which("pdftotext"):
+            self.skipTest("pdftotext tidak tersedia")
         norm = lambda s: re.sub(r"[\s\-]+", "", s).lower()
+        cache = {}
         for c in self.d["claims"]:
-            pg = pages[c["page"] - 62 - 1]          # halaman cetak = halaman PDF + 62
+            src = self.d["sources"][c["source"]]
+            pdf = ROOT / src["file"]
+            if not pdf.exists():
+                self.skipTest("PDF tidak tersedia")
+            if c["source"] not in cache:
+                cache[c["source"]] = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout.split("\f")
+            pg = cache[c["source"]][c["page"] - src["pdf_page_offset"] - 1]   # halaman cetak = halaman PDF + offset
             self.assertIn(norm(c["quote"]), norm(pg), c["claim_id"])
+
+    def test_wells1970_source_and_key_claims(self):
+        s = self.d["sources"]["WELLS1970"]
+        self.assertEqual((s["source_type"], s["journal"], s["year"], s["pages"]), ("SEKUNDER", "JMBRAS", 1970, "48-63"))
+        self.assertIn("Ahmad Shah Ibn Iskandar", s["title"])
+        c = {x["claim_id"]: x for x in self.d["claims"] if x["source"] == "WELLS1970"}
+        for k in ("W70-IDENTITY-RAJA-SAKTI", "W70-1674-SUCCESSION-SON-OR-NEPHEW", "W70-RAJA-ALAM-THREE-SONS", "W70-DATO-GEDANG-1681",
+                  "W70-KOTA-TENGAH-COLLUSION", "W70-BONGSU-LETTER", "W70-1690-INDRAPURA-PADANG", "W70-DEATH-REPORT-1691"):
+            self.assertIn(k, c)
+        self.assertIn("H:JDP_PRETENDER_1686", c["W70-IDENTITY-RAJA-SAKTI"]["links"])
+        self.assertIn("K:KEYSER_NEVE_1679", c["W70-1674-SUCCESSION-SON-OR-NEPHEW"]["links"])
+        self.assertIn("neve", c["W70-1674-SUCCESSION-SON-OR-NEPHEW"]["note"])
+        self.assertIn("TITLE:KEYSER_MINANCABO", c["W70-RAJA-ALAM-THREE-SONS"]["links"])
+        self.assertIn("H:AGHA_METCHA_LETTER_1667", c["W70-RAJA-ALAM-THREE-SONS"]["links"])
+        self.assertIn("1676", c["W70-1674-SUCCESSION-SON-OR-NEPHEW"]["note"])   # beda tahun wafat 1674 vs 1676 (Wells 1976) dicatat
+        self.assertIn("PLACE:COTTATENGA", c["W70-KOTA-TENGAH-COLLUSION"]["links"])
 
 
 if __name__ == "__main__":
