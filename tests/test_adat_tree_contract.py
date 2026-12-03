@@ -334,6 +334,35 @@ class Seed(unittest.TestCase):
         links = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any("H:JDP_PRETENDER_1686" in pair for pair in links))
 
+    def test_seed_resolved_unclear_rows_jamby_agha_metcha_poeti(self):
+        h = {x["holder_id"]: x for x in self.d["holders"]}
+        e = {x["edge_id"]: x for x in self.d["kin_edges"]}
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}
+        # KIN00103: Radja Jamby, soon des Indrapourisen Keysers (dibaca penuh pada halaman PDF 307, cetak 298)
+        self.assertEqual(t["TITLE:KEYSER_INDRAPOERA"]["layer"], "L1_VOC_EXONYM")
+        self.assertEqual(h["H:KEYSER_INDRAPOERA_1680"]["title_line_id"], "TITLE:KEYSER_INDRAPOERA")
+        self.assertEqual(h["H:RADJA_JAMBY_1680"]["holder_kind"], "NAMED_UNBOUND")
+        k = e["K:INDRAPURA_KEYSER_JAMBY_1680"]
+        self.assertEqual((k["from_id"], k["to_id"], k["relation_type"], k["kin_term_source"]), ("H:KEYSER_INDRAPOERA_1680", "H:RADJA_JAMBY_1680", "PARENT_CHILD", "soon"))
+        self.assertIn("PDF 307", h["H:RADJA_JAMBY_1680"]["note"])
+        # KIN00051: pernyataan penulis surat Agha Metcha; pemetaan anak/cucu tidak dinyatakan teks
+        for who in ("MONGHAMETSA", "MALASHARSA", "SULEMAN"):
+            self.assertEqual(h[f"H:{'SULTHAN' if who=='MONGHAMETSA' else 'RADJA'}_{who}_1667"]["holder_kind"], "NAMED_UNBOUND")
+            x = e[f"K:AGHA_METCHA_INDRAPURA_{who}_1667"]
+            self.assertEqual((x["from_id"], x["relation_type"], x["confidence"]), ("H:AGHA_METCHA_LETTER_1667", "OTHER", "LOW"))
+            self.assertTrue(x["interpretation_caveat"])
+            self.assertNotEqual(x["relation_type"], "PARENT_CHILD")
+        links = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        for hid in ("H:SULTHAN_MONGHAMETSA_1667", "H:RADJA_MALASHARSA_1667", "H:RADJA_SULEMAN_1667"):
+            self.assertFalse(any(hid in pair for pair in links), hid)  # ejaan berbeda tidak ditautkan ke Mametchia/Malafarcha/Silleman
+        # Poeti 1677 (CD3): gouverneur Cottatenga dan 'oom van nachoda Poeti'
+        p = h["H:POETI_1677"]
+        self.assertEqual((p["title_line_id"], p["evidence"][0]["locator"]["volume"]), ("TITLE:POETY", "CD3"))
+        self.assertIn("Cottatenga", p["place_hint"])
+        o = e["K:BONGSOE_POETI_OOM_1677"]
+        self.assertEqual((o["from_id"], o["to_id"], o["relation_type"], o["kin_term_source"]), ("H:BONGSOE_1677", "H:POETI_1677", "OTHER", "oom"))
+        self.assertNotIn("lineage_direction", o)
+
     def test_seed_quotes_found_at_locators(self):
         """Kutipan harus ada (abaikan spasi/huruf besar) pada rentang baris yang dirujuk."""
         norm = lambda s: re.sub(r"\s+", "", s).lower()
