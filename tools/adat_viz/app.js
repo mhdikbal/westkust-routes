@@ -444,7 +444,7 @@ function updateCluster() {
     const short = pl.label.split(/[\/(]/)[0].trim();
     el.innerHTML = pf ? `<b>${c.year}</b> · ${c.n} · ${esc(c.names.slice(0, 3).map((x) => x.split(/[,(]/)[0].trim()).join('; '))}` : `<b>${esc(short)}</b> ${c.n}`;
     el.title = `${pl.label} ${c.year}: ${c.n} nama\n${c.names.join('\n')}${c.n > 6 ? '\n…' : ''}`;
-    const idx = d.places.indexOf(pl); const o = new CSS2DObject(el); o.position.set(c.x + (pf ? 4.6 : 0), c.y + (pf ? 0.4 : 1.4 + (idx % 2) * 1.6), c.z); clusterGroup.add(o); cardObjs.push(o);
+    const idx = d.places.indexOf(pl); const o = new CSS2DObject(el); o.position.set(c.x + (pf ? 4.6 : 0), c.y + (pf ? 0.4 : 1.2 + (idx % 5) * 1.35), c.z); clusterGroup.add(o); cardObjs.push(o);
   }
 }
 function syncUrl() {

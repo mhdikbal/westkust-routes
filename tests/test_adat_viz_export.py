@@ -252,6 +252,20 @@ class VizExport(unittest.TestCase):
             self.assertNotEqual({e["from"], e["to"]}, {"SUNGAI_PAGU", "INDRAPURA"})
         self.assertIn("SUNGAI_PAGU_INDRAPURA", {g["id"] for g in self.v["evidence_gaps"]})
 
+    def test_bandar_x_node_collects_ten_bandar_places_and_four_kings(self):
+        pl = {p["id"]: p for p in self.v["places"]}
+        self.assertIn("PLACE:BANDAR_X", pl)
+        self.assertGreaterEqual(pl["PLACE:BANDAR_X"]["n_attestations"], 12)
+        self.assertLess(pl["PLACE:PAINAN"]["slot_x"], pl["PLACE:BANDAR_X"]["slot_x"]); self.assertLess(pl["PLACE:BANDAR_X"]["slot_x"], pl["PLACE:SILLIDA"]["slot_x"])
+        at = {a["id"]: a for a in self.v["attestations"]}
+        for rid in ("R1-0074", "R1-0076", "R1-0152", "R3-064", "R3-065", "R3-102", "R7-058", "R8-0023", "R4-1669-21", "R3-012"):
+            self.assertEqual(at[rid]["place_id"], "PLACE:BANDAR_X", rid)
+        for rid in ("R3-068", "R3-103", "R1-0120", "R2-1664-036"):                # tetap tak tentu: tidak ada bukti tempat
+            self.assertEqual(at[rid]["place_id"], "PLACE:UMUM", rid)
+        self.assertLessEqual(pl["PLACE:UMUM"]["n_attestations"], 28)
+        self.assertEqual(at["R1-0073"]["place_id"], "PLACE:BONGA_PASSAN")      # Bonge Passang tidak dirampas node Bandar X
+        self.assertEqual({a["polity"]: a for a in self.v["polity_anchors"]}["BANDA_X"]["x"], pl["PLACE:BANDAR_X"]["slot_x"])
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

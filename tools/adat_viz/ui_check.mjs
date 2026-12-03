@@ -134,7 +134,7 @@ if (webgl) {
   await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(700);
   ok('V-38 mode klaster aktif lewat URL', await page.evaluate(() => window.adatViz.state.mode === 'cluster') && /mode=klaster/.test(page.url()));
   const cards = await page.locator('.label.card:not(.al)').count();
-  ok('V-39 kartu klaster tahun 1663 (satu per tempat, tidak bertumpuk per nama)', cards >= 5 && cards <= 16, 'kartu=' + cards);
+  ok('V-39 kartu klaster tahun 1663 (satu per tempat, tidak bertumpuk per nama)', cards >= 5 && cards <= 18, 'kartu=' + cards);
   const noHolderLabels = await page.locator('.label.holder:visible').count();
   const multi = await page.locator('.label.card br').count();
   ok('V-39b kartu ringkas (nama tempat dan jumlah, tanpa daftar nama bertumpuk)', multi === 0);

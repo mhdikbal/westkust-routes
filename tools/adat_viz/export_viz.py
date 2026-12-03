@@ -73,6 +73,10 @@ PLACE_DEFS = [
     ("PLACE:INDRAPURA", "Indrapura", r"indra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
     ("PLACE:BAROS", "Barus (Baros)", r"baros|barus|sinckel|singkel|sillebar|celebar", "Barus; ejaan sumber Baros", "SUMBER"),
     ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
+    ("PLACE:BANDAR_X", "Bandar X",
+     r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
+     r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|ajer\s*had[gj]|cambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
+     "Bandar X: sepuluh bandar antara Indrapura dan Padang di bawah empat Koning (DR1663 L4488-4525; Wells 1976 hlm. 75). Nama bandar diambil dari daftar DR1663 L4491-4502; 'Serante' dicocokkan dengan Schierante (ejaan berbeda, kepercayaan sedang)", "SUMBER"),
     ("PLACE:PAUH", "Pauw / Pauh", r"pa+uw|pauh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
     ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
     ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
@@ -87,7 +91,7 @@ PLACE_SLOTS = {
     "PLACE:BAROS": (0, 0), "PLACE:TIKU": (7, 0), "PLACE:PRIAMAN": (14, 0), "PLACE:PADANG": (21, 0), "PLACE:COTTATENGA": (28, 0),
     "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
     "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
-    "PLACE:PAUH": (24.5, 0), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
+    "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
     "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:UMUM": (95, 0),
 }
 GOLDEN = 2.399963229728653
@@ -355,7 +359,7 @@ def build(seed_path=SEED):
     for polity, (ax, az, label) in {"ACEH": (-14, 0, "Aceh (utara)"), "VOC": (21, 9, "VOC (Padang/Batavia)"), "OTHER": (108, 0, "Pihak luar lain"),
                                     "JAMBI": (108, -4, "Jambi"), "BANTEN": (108, 4, "Banten")}.items():
         anchors.append({"polity": polity, "label": label, "x": ax, "z": az})
-    for polity, pid in {"MINANGKABAU_KING": "PLACE:MINANGKABAU", "SUNGAI_PAGU": "PLACE:SUNGAI_PAGU", "BANDA_X": "PLACE:SILLIDA", "INDRAPURA": "PLACE:INDRAPURA",
+    for polity, pid in {"MINANGKABAU_KING": "PLACE:MINANGKABAU", "SUNGAI_PAGU": "PLACE:SUNGAI_PAGU", "BANDA_X": "PLACE:BANDAR_X", "INDRAPURA": "PLACE:INDRAPURA",
                         "PADANG_LOCAL": "PLACE:PADANG", "PRIAMAN_LOCAL": "PLACE:PRIAMAN", "PAINAN_LOCAL": "PLACE:PAINAN", "TIKU_LOCAL": "PLACE:TIKU",
                         "OTHER_LOCAL": "PLACE:UMUM", "NONE": "PLACE:UMUM"}.items():
         anchors.append({"polity": polity, "label": plx[pid]["label"], "x": plx[pid]["slot_x"], "z": plx[pid]["lane_z"]})
