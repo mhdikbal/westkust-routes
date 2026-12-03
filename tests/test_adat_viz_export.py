@@ -1,0 +1,84 @@
+"""Kontrak ekspor data visualisasi pohon adat (P0). Ekspor dibaca oleh prototipe three.js di tools/adat_viz/.
+python3 -B -m unittest tests.test_adat_viz_export -v. Hanya membaca data terlacak."""
+import json, sys, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from adat_viz import export_viz as X  # noqa: E402
+
+SEED = json.loads((ROOT / "data/research/adat_tree/adat_tree_seed.json").read_text(encoding="utf-8"))
+
+
+class VizExport(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.v = X.build()
+        cls.h = {x["id"]: x for x in cls.v["holders"]}
+        cls.t = {x["id"]: x for x in cls.v["title_lines"]}
+        cls.e = cls.v["edges"]
+
+    def test_deterministic_and_matches_tracked_file(self):
+        self.assertEqual(X.dumps(X.build()), X.dumps(self.v))
+        tracked = ROOT / "tools/adat_viz/data/viz_data.json"
+        self.assertEqual(tracked.read_text(encoding="utf-8"), X.dumps(self.v))
+
+    def test_every_seed_holder_and_title_line_exported_once(self):
+        self.assertEqual(sorted(self.h), sorted(x["holder_id"] for x in SEED["holders"]))
+        self.assertEqual(sorted(self.t), sorted(x["title_line_id"] for x in SEED["title_lines"]))
+
+    def test_no_confirmed_identity_anywhere(self):
+        self.assertNotIn("CONFIRMED", X.dumps(self.v).replace("NOT_CONFIRMED", ""))
+        self.assertTrue(all(x["identity_status"] == "UNRESOLVED" for x in self.v["holders"]))
+        self.assertIn("bukan identitas", self.v["notice"].lower())
+
+    def test_every_title_line_has_a_layout_group(self):
+        groups = {g["id"] for g in self.v["groups"]}
+        for x in self.v["title_lines"]:
+            self.assertIn(x["group"], groups, x["id"])
+
+    def test_time_is_vertical_and_positions_unique(self):
+        ys = sorted((x["period"][0], x["y"]) for x in self.v["holders"])
+        for (y1, p1), (y2, p2) in zip(ys, ys[1:]):
+            if y1 < y2:
+                self.assertLess(p1, p2)
+        pos = [(round(x["x"], 3), round(x["y"], 3), round(x["z"], 3)) for x in self.v["holders"]]
+        self.assertEqual(len(pos), len(set(pos)))
+        self.assertLessEqual(self.v["years"]["min"], min(x["period"][0] for x in self.v["holders"]))
+
+    def test_exonym_layer_is_separate_plane(self):
+        zs_l1 = {x["z"] for x in self.v["title_lines"] if x["layer"] == "L1_VOC_EXONYM"}
+        zs_local = {x["z"] for x in self.v["title_lines"] if x["layer"] == "LOCAL_GELAR"}
+        self.assertTrue(zs_l1 and zs_local and not (zs_l1 & zs_local))
+
+    def test_kin_edges_carry_evidence_and_valid_endpoints(self):
+        ids = set(self.h) | set(self.t)
+        kin = [x for x in self.e if x["type"] == "KIN"]
+        self.assertEqual(len(kin), len(SEED["kin_edges"]))
+        for x in self.e:
+            self.assertIn(x["from"], ids, x["id"]); self.assertIn(x["to"], ids, x["id"])
+        for x in kin:
+            self.assertTrue(x["quote"] and x["locator"]["volume"] and x["locator"]["line_start"], x["id"])
+            self.assertIn(x["confidence"], ("HIGH", "MEDIUM", "LOW"))
+
+    def test_alias_candidate_and_exonym_edges(self):
+        pairs = {(x["type"], x["from"], x["to"]) for x in self.e}
+        self.assertIn(("ALIAS", "H:SULTAN_SAMPORNA_1663", "TITLE:RADJA_CARBOU"), pairs)
+        self.assertIn(("ALIAS", "H:ARDIMANTCHIE_1680", "TITLE:KEYSER_MINANCABO"), pairs)
+        self.assertIn(("EXONYM_OF", "TITLE:RADJA_CARBOU", "TITLE:SAMPORNA"), pairs)
+        self.assertIn(("EXONYM_CANDIDATE", "TITLE:KEYSER_MINANCABO", "TITLE:JANG_DE_PERTUAN"), pairs)
+        cand = [x for x in self.e if x["type"] == "CANDIDATE_SAME_HOLDER"]
+        self.assertEqual(len(cand), len(SEED["holder_links"]))
+        self.assertTrue(all(x["status"] == "CANDIDATE" for x in cand))
+
+    def test_evidence_locators_are_copied_verbatim(self):
+        src = {x["holder_id"]: x for x in SEED["holders"]}
+        for hid, x in self.h.items():
+            self.assertEqual([e["quote"] for e in x["evidence"]], [e["quote"] for e in src[hid].get("evidence", [])])
+
+    def test_size_budget(self):
+        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 300_000)
+
+
+if __name__ == "__main__":
+    unittest.main()
