@@ -171,7 +171,7 @@ ok('V-47 analisis memuat struktur aliansi (Songypagou) dan celah bukti Sungai Pa
 if (webgl) {
   await page.goto(URL0 + '?tanpabantuan=1&mode=klaster'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(600);
   const n = await page.locator('.label.card.al').count();
-  ok('V-48 mode klaster menampilkan label aliansi struktural (7)', n === 7, 'n=' + n);
+  ok('V-48 mode klaster menampilkan label aliansi struktural (10)', n === 10, 'n=' + n);
   await page.locator('.label.card.al').filter({ hasText: '1663 klaim asal-usul' }).first().click(); await page.waitForTimeout(200);
   p = await page.locator('#panel-body').innerText();
   ok('V-49 klik label aliansi menampilkan kutipan primer Songypagouers dan lokator', /Songypagouers/.test(p) && /primer/i.test(p) && /baris 4512|baris 4513/.test(p), p.slice(0, 120).replace(/\n+/g, ' | '));
@@ -184,6 +184,13 @@ ok('V-50 panel Bandar X memuat glosa peneliti (Langkitan, Air Haji, Surantiah) b
 await page.goto(URL0 + '?tanpabantuan=1&fokus=PLACE:BONGA_PASSAN'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
 p = await page.locator('#panel-body').innerText();
 ok('V-51 Bonga Passan: penyebutan menurut tempat (bukan gelar/nama kecil)', /Raja Bungo Pasang/.test(p) && /penyebutan menurut tempat/.test(p) && /bukan gelar/.test(p), p.slice(0, 80).replace(/\n+/g, ' | '));
+
+await page.goto(URL0 + '?tanpabantuan=1&fokus=R6-054'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-52 Radja Tanckas: penempatan Priaman berlabel hipotesis peneliti', /Tempat ditetapkan peneliti/.test(p) && /Priamon/.test(p), p.slice(0, 100).replace(/\n+/g, ' | '));
+await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
+p = await page.locator('#panel-body').innerText();
+ok('V-53 analisis memuat celah bukti pergerakan Tigablas Kota ke Bayang dan perang Bayang 1663', /Tigablas Kota/.test(p) && /Belum ada bukti/.test(p) && /Bayang/.test(p), p.slice(0, 60));
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit

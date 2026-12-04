@@ -28,6 +28,7 @@
    ],
    "from": "SUNGAI_PAGU",
    "id": "AL:DESCENT_1663",
+   "identity_hypothesis": false,
    "kind": "DESCENT_CLAIM",
    "label": "empat Koning 'afkomstig van de oude Songypagouers'",
    "layer": "PRIMER",
@@ -63,6 +64,7 @@
    ],
    "from": "SUNGAI_PAGU",
    "id": "AL:FOLLOWER_1673",
+   "identity_hypothesis": false,
    "kind": "FOLLOWER",
    "label": "Siry Narra disebut abdi Radja Zongipago",
    "layer": "PRIMER",
@@ -98,6 +100,7 @@
    ],
    "from": "BANDA_X",
    "id": "AL:VOC_1663",
+   "identity_hypothesis": false,
    "kind": "ALLIANCE",
    "label": "empat Koning 10 Bandaers terikat pada Kompeni; pasal saling bantu",
    "layer": "PRIMER",
@@ -122,6 +125,7 @@
    ],
    "from": "BANDA_X",
    "id": "AL:ANTIACEH_1663",
+   "identity_hypothesis": false,
    "kind": "HOSTILE",
    "label": "pasal 12: Songypagou mengusir Aceh dari negeri dan Sillida",
    "layer": "PRIMER",
@@ -148,6 +152,7 @@
    ],
    "from": "ACEH",
    "id": "AL:ACEH_PANGLIMA_1630S",
+   "identity_hypothesis": false,
    "kind": "OVERLORDSHIP",
    "label": "Aceh menempatkan panglima di Salida (Iskandar Muda)",
    "layer": "SEKUNDER",
@@ -172,6 +177,7 @@
    ],
    "from": "INDRAPURA",
    "id": "AL:REFUGE_1662",
+   "identity_hypothesis": false,
    "kind": "REFUGE",
    "label": "sultan Indrapura mengungsi ke Salida (kepercayaan rendah)",
    "layer": "SEKUNDER",
@@ -198,10 +204,97 @@
    ],
    "from": "INDRAPURA",
    "id": "AL:PLAN_1667",
+   "identity_hypothesis": false,
    "kind": "PLAN",
    "label": "rencana VOC menggabungkan Adilas (Bandar X) ke Indrapura; tidak terwujud",
    "layer": "SEKUNDER",
    "to": "BANDA_X",
+   "y": 42,
+   "year": 1667
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Menurut panglima Sillida: orang Songy Pagou dan Sire Nare bersiap membantu menjarah Bayang dan berbagi hasil (Dagh-Register 1663, 21 Desember).",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 34866,
+      "line_start": 34866,
+      "volume": "DR1663"
+     },
+     "quote": "die van Songy Pagou en Sire Nare mede wacker geworden waeren om Bayang te"
+    }
+   ],
+   "from": "SUNGAI_PAGU",
+   "id": "AL:BAYANG_SONGY_1663",
+   "identity_hypothesis": false,
+   "kind": "HOSTILE",
+   "label": "Songy Pagou dan Sire Nare bersiap membantu menjarah Bayang (perang Bayang 1663)",
+   "layer": "PRIMER",
+   "to": "BAYANG_LOCAL",
+   "y": 38,
+   "year": 1663
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Panglima Padang mengerahkan Dousang, Trossang, Pauw, Cottetenge dan Padang untuk membantu pihak Cotona/Marpone dan \"bederven\" Bayang (lanjutan baris 34863-34865).",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 34862,
+      "line_start": 34862,
+      "volume": "DR1663"
+     },
+     "quote": "om sich te wreken ende dat hy tot dien eynde die van Dousang, Trossang, Pauw,"
+    },
+    {
+     "claim": "Padang disebut musuh lama orang Bayang dan dikabarkan mengepung Bayang (23 Juli).",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 34858,
+      "line_start": 34858,
+      "volume": "DR1663"
+     },
+     "quote": "vyanden van de Bayangers synde, Bayang souden belegert hebben. De gemelte"
+    }
+   ],
+   "from": "PADANG_LOCAL",
+   "id": "AL:BAYANG_PADANG_1663",
+   "identity_hypothesis": false,
+   "kind": "HOSTILE",
+   "label": "Padang, musuh lama Bayang, mengerahkan Dousang, Trossang, Pauw, Cottetenge",
+   "layer": "PRIMER",
+   "to": "BAYANG_LOCAL",
+   "y": 38,
+   "year": 1663
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
+     "claim": "Surat 26 Desember 1667: perkara yang masih terbuka antara \"13 forten\" dan Bayang diserahkan kepada komandan dan gubernur pesisir; hasil \"niets en resteert\". Kesamaan \"13 forten\" dengan Tigablas Kota adalah hipotesis peneliti, tidak tertulis di baris ini.",
+     "layer": "PRIMER_SURAT_LOKAL",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 19983,
+      "line_start": 19983,
+      "volume": "DR1666-1667"
+     },
+     "quote": "hoe dat de questien, die nogh open stonden tusschen de 13 forten en Bayangh,"
+    }
+   ],
+   "from": "KUBUANG_TIGO_BALEH",
+   "id": "AL:BAYANG_13FORTEN_1667",
+   "identity_hypothesis": true,
+   "kind": "HOSTILE",
+   "label": "perkara terbuka '13 forten' dengan Bayang diserahkan kepada gubernur pesisir (13 forten = Tigablas Kota: hipotesis peneliti)",
+   "layer": "PRIMER",
+   "to": "BAYANG_LOCAL",
    "y": 42,
    "year": 1667
   }
@@ -4122,9 +4215,9 @@
   {
    "actor": "radja Bangsoe",
    "cluster": {
-    "x": 95.0,
+    "x": 12.917,
     "y": 23,
-    "z": 0.0
+    "z": -0.192
    },
    "group": "PESISIR_LAIN",
    "id": "R6-054",
@@ -4137,7 +4230,9 @@
    },
    "notes": "Dalam surat radja Tanckas. Ejaan dalam surat yang sama: Bangsoe (L2657, L2679, L2681), Bongsoe (L2659), Bengsoe (L2683; catatan HS: \"van radja\"). Tidak digabung.",
    "place": "(tidak dinyatakan)",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PRIAMAN",
+   "place_note": "Radja Tanckas diduga di sekitar Priaman: DR1647-1648 L2745 awak jungnya 'wederom op Priamon gecomen'; surat tidak menyebut tempat penulis. Penempatan atas keputusan peneliti 2026-12-04, kepercayaan rendah sampai sedang.",
+   "place_status": "HYPOTHESIS_RESEARCHER",
    "pol": {
     "basis": "pergi ke Jacatra menagih nachoda Tick untuk radja Tanckas",
     "common_enemy": "NONE",
@@ -4164,9 +4259,9 @@
   {
    "actor": "radja Mongsor",
    "cluster": {
-    "x": 94.594,
+    "x": 15.038,
     "y": 23,
-    "z": 0.372
+    "z": -0.66
    },
    "group": "PESISIR_LAIN",
    "id": "R6-055",
@@ -4179,7 +4274,9 @@
    },
    "notes": "Dalam surat radja Tanckas. Ejaan \"Mangsor\" pada L2659. Paralel ejaan: radja Mangsor (DR1640-1641 L22830, kelompok Indrapoura) - identitas tidak dinyatakan.",
    "place": "(tidak dinyatakan)",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PRIAMAN",
+   "place_note": "Radja Tanckas diduga di sekitar Priaman: DR1647-1648 L2745 awak jungnya 'wederom op Priamon gecomen'; surat tidak menyebut tempat penulis. Penempatan atas keputusan peneliti 2026-12-04, kepercayaan rendah sampai sedang.",
+   "place_status": "HYPOTHESIS_RESEARCHER",
    "pol": {
     "basis": "pergi ke Jacatra bersama radja Bangsoe",
     "common_enemy": "NONE",
@@ -4206,9 +4303,9 @@
   {
    "actor": "radja Bongsoe",
    "cluster": {
-    "x": 95.068,
+    "x": 13.65,
     "y": 23,
-    "z": -0.775
+    "z": 1.301
    },
    "group": "PESISIR_LAIN",
    "id": "R6-056",
@@ -4221,7 +4318,9 @@
    },
    "notes": "Ejaan kedua dalam surat yang sama (lihat radja Bangsoe).",
    "place": "(tidak dinyatakan)",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PRIAMAN",
+   "place_note": "Radja Tanckas diduga di sekitar Priaman: DR1647-1648 L2745 awak jungnya 'wederom op Priamon gecomen'; surat tidak menyebut tempat penulis. Penempatan atas keputusan peneliti 2026-12-04, kepercayaan rendah sampai sedang.",
+   "place_status": "HYPOTHESIS_RESEARCHER",
    "pol": {
     "basis": "het procedido van den peper aff- geijscht",
     "common_enemy": "NONE",
@@ -4248,9 +4347,9 @@
   {
    "actor": "radja Mangsor",
    "cluster": {
-    "x": 95.58,
+    "x": 13.329,
     "y": 23,
-    "z": 0.756
+    "z": -1.291
    },
    "group": "PESISIR_LAIN",
    "id": "R6-057",
@@ -4263,7 +4362,9 @@
    },
    "notes": "WAJIB. Bentuk sama dengan DR1640-1641 L22830 (radja Mangsor, Indrapoura 1641) - saksi paralel ejaan, identitas tidak dinyatakan.",
    "place": "(tidak dinyatakan)",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PRIAMAN",
+   "place_note": "Radja Tanckas diduga di sekitar Priaman: DR1647-1648 L2745 awak jungnya 'wederom op Priamon gecomen'; surat tidak menyebut tempat penulis. Penempatan atas keputusan peneliti 2026-12-04, kepercayaan rendah sampai sedang.",
+   "place_status": "HYPOTHESIS_RESEARCHER",
    "pol": {
     "basis": "het procedido van den peper aff- geijscht",
     "common_enemy": "NONE",
@@ -4290,9 +4391,9 @@
   {
    "actor": "radja Bangsoe / radja Bengsoe",
    "cluster": {
-    "x": 12.917,
+    "x": 15.461,
     "y": 23,
-    "z": -0.192
+    "z": 0.534
    },
    "group": "PADANG_UTARA",
    "id": "R6-058",
@@ -4332,9 +4433,9 @@
   {
    "actor": "orangkaija Maradja Deessa",
    "cluster": {
-    "x": 15.038,
+    "x": 12.475,
     "y": 23,
-    "z": -0.66
+    "z": 0.63
    },
    "group": "PADANG_UTARA",
    "id": "R6-059",
@@ -4362,9 +4463,9 @@
   {
    "actor": "de maijt Maradja",
    "cluster": {
-    "x": 13.65,
+    "x": 14.737,
     "y": 23,
-    "z": 1.301
+    "z": -1.575
    },
    "group": "PADANG_UTARA",
    "id": "R6-060",
@@ -4404,9 +4505,9 @@
   {
    "actor": "radja Tanckas",
    "cluster": {
-    "x": 13.329,
+    "x": 14.546,
     "y": 23,
-    "z": -1.291
+    "z": 1.741
    },
    "group": "PADANG_UTARA",
    "id": "R6-061",
@@ -29910,19 +30011,23 @@
     "R6-042",
     "R6-051",
     "R6-053",
+    "R6-054",
+    "R6-055",
+    "R6-056",
+    "R6-057",
     "R6-058",
     "R6-059",
     "R6-060",
     "R6-061"
    ],
-   "n": 8,
+   "n": 12,
    "names": [
     "radja Tanckas",
     "orangkaja Maradia Deessa",
     "den pangliema van Priaman",
     "radja Tanckas",
-    "radja Bangsoe / radja Bengsoe",
-    "orangkaija Maradja Deessa"
+    "radja Bangsoe",
+    "radja Mongsor"
    ],
    "place_id": "PLACE:PRIAMAN",
    "x": 14,
@@ -30968,26 +31073,6 @@
   },
   {
    "ids": [
-    "R6-054",
-    "R6-055",
-    "R6-056",
-    "R6-057"
-   ],
-   "n": 4,
-   "names": [
-    "radja Bangsoe",
-    "radja Mongsor",
-    "radja Bongsoe",
-    "radja Mangsor"
-   ],
-   "place_id": "PLACE:UMUM",
-   "x": 95,
-   "y": 23,
-   "year": 1648,
-   "z": 0
-  },
-  {
-   "ids": [
     "R7-013"
    ],
    "n": 1,
@@ -31775,6 +31860,11 @@
   }
  ],
  "evidence_gaps": [
+  {
+   "id": "KUBUANG_BAYANG_MOBILITY",
+   "label": "Pergerakan orang Tigablas Kota (Anau, Muaro Paneh, dll.) ke Bayang pada 1660-an",
+   "note": "Tidak ada teks yang menyebut Anau, Muaro Paneh, Solok, Guguak, Sirukam, Cupak atau Telo bergerak ke Bayang. Yang tertulis: perang Bayang 1663 melibatkan Padang, Songy Pagou dan Sire Nare; 1664 Bayang diserang 'landcapiteyn'; 1665 perang belum selesai; Desember 1667 perkara '13 forten' dengan Bayang; 1669 Songeytrap dan '12 forten' berperang. Tafsir '13 forten' sebagai Tigablas Kota adalah hipotesis."
+  },
   {
    "id": "SUNGAI_PAGU_INDRAPURA",
    "label": "Hubungan Sungai Pagu dengan Indrapura",
@@ -33627,12 +33717,13 @@
    "label": "Priaman / Pariaman",
    "lane_z": 0,
    "last_year": 1680,
-   "n_attestations": 90,
+   "n_attestations": 94,
    "n_holders": 0,
    "pattern": "pr[iy]?aman|pariaman|priamon",
    "researcher_glosses": [],
    "slot_x": 14,
    "source_forms": [
+    "(tidak dinyatakan)",
     "(tidak dinyatakan; Priaman/Padangh dalam isi)",
     "(tidak dinyatakan; Priaman?)",
     "Kota 'met acht forten' (Pariaman/Tiku-Pasaman?)",
@@ -33643,8 +33734,7 @@
     "Priaman / Atjeh",
     "Priaman / Ticou / Padangh",
     "Priaman / Tiku",
-    "Priaman / Tiku / Padang / Sillida",
-    "Priaman Porack"
+    "Priaman / Tiku / Padang / Sillida"
    ],
    "status": "SUMBER",
    "variants": []
@@ -34141,19 +34231,18 @@
    "variants": []
   },
   {
-   "first_year": 1648,
+   "first_year": 1659,
    "gloss": "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan",
    "id": "PLACE:UMUM",
    "label": "Pesisir barat (tempat tak tentu)",
    "lane_z": 0,
    "last_year": 1679,
-   "n_attestations": 23,
+   "n_attestations": 19,
    "n_holders": 6,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,
    "source_forms": [
-    "(tidak dinyatakan)",
     "(tidak disebut dlm kalimat)",
     "(tidak disebut)",
     "8/9/10 cottas, Qulouan",
@@ -34164,7 +34253,8 @@
     "Pantai Barat",
     "Pantai Barat (semua tempat)",
     "Siuteloubelon",
-    "Sumatrase westcust"
+    "Sumatrase westcust",
+    "seven negryen (Oulaekan, Tapaki, Sinto)"
    ],
    "status": "SUMBER",
    "variants": []
@@ -34296,6 +34386,18 @@
    "polity": "PADANG_LOCAL",
    "x": 21,
    "z": 0
+  },
+  {
+   "label": "Bayang",
+   "polity": "BAYANG_LOCAL",
+   "x": 35,
+   "z": 0
+  },
+  {
+   "label": "Kubuang Tigo Baleh",
+   "polity": "KUBUANG_TIGO_BALEH",
+   "x": 47,
+   "z": -10
   },
   {
    "label": "Priaman / Pariaman",

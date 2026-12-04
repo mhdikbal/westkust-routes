@@ -298,6 +298,7 @@ function renderAttest(a) {
     <dl class="kv"><dt>Tahun</dt><dd>${a.year}</dd><dt>Tempat</dt><dd>${placeLink(a.place_id)} <span class="muted">(${esc(a.place)})</span></dd><dt>Wilayah</dt><dd>${a.region === 'INLAND' ? 'pedalaman' : 'pesisir barat'}</dd>
     <dt>Gelar dalam sumber</dt><dd lang="nl">${esc(a.title || '—')}</dd><dt>Lapisan</dt><dd>${esc(LAYER_LABEL[a.layer] || a.layer)}</dd>
     <dt>Peran</dt><dd>${esc(a.role || '—')}</dd><dt>Suara</dt><dd>${esc(a.voice || '—')}</dd>${a.relation_phrase ? `<dt>Frasa kedudukan</dt><dd lang="nl">${esc(a.relation_phrase)}</dd>` : ''}</dl>
+    ${a.place_status ? `<p class="warn">Tempat ditetapkan peneliti (hipotesis): ${esc(a.place_note)}</p>` : ''}
     ${a.pol ? polHtml(a.pol) : ''}
     <h3>Kutipan sumber primer</h3>${evidenceHtml([{ quote: a.quote, locator: a.locator }])}${a.notes ? `<p class="muted">${esc(a.notes)}</p>` : ''}`;
 }
@@ -310,6 +311,7 @@ function polHtml(p) {
 function renderAlliance(e) {
   const ln = state.data.polity_anchors.find((x) => x.polity === e.from)?.label, tn = state.data.polity_anchors.find((x) => x.polity === e.to)?.label;
   return `<h2>${e.year}: ${esc(AL_KIND[e.kind] || e.kind)}</h2><p><b>${esc(ln)}</b> → <b>${esc(tn)}</b></p><p>${esc(e.label)}</p>
+    ${e.identity_hypothesis ? '<p class="warn">Identitas pihak ini (13 forten = Tigablas Kota) adalah hipotesis peneliti; baris sumber hanya menulis angka.</p>' : ''}
     <p class="${e.layer === 'SEKUNDER' ? 'warn' : 'muted'}">${e.layer === 'PRIMER' ? 'Lapisan primer (sumber abad ke-17).' : 'Lapisan sekunder (literatur); bukan atestasi primer.'} Arah panah hanya menunjukkan pihak yang tertulis lebih dulu, bukan kepatuhan.</p>
     ${e.evidence.map((x) => `<blockquote lang="${x.layer && x.layer.startsWith('SEKUNDER_WELLS') ? 'en' : 'nl'}" class="${e.layer === 'SEKUNDER' ? 'sec' : ''}">“${esc(x.quote)}”<span class="loc">${esc(locText(x.locator))}</span></blockquote><p class="muted">${esc(x.claim)}</p>`).join('')}`;
 }

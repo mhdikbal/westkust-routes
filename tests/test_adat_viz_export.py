@@ -286,6 +286,24 @@ class VizExport(unittest.TestCase):
         self.assertIn("bukan gelar", bp["note"])
         self.assertTrue(all(g["source"] for g in gl.values()))
 
+    def test_tanckas_researcher_placement_and_bayang_war_edges(self):
+        at = {a["id"]: a for a in self.v["attestations"]}
+        for rid in ("R6-054", "R6-055", "R6-056", "R6-057"):
+            self.assertEqual(at[rid]["place_id"], "PLACE:PRIAMAN", rid)
+            self.assertEqual(at[rid]["place_status"], "HYPOTHESIS_RESEARCHER", rid)
+        self.assertNotIn("place_status", at["R1-0074"])                                # penempatan lain tidak diberi label hipotesis
+        ed = {e["id"]: e for e in self.v["alliance_edges"]}
+        trip = {(e["from"], e["to"], e["kind"]) for e in ed.values()}
+        for t in (("KUBUANG_TIGO_BALEH", "BAYANG_LOCAL", "HOSTILE"), ("SUNGAI_PAGU", "BAYANG_LOCAL", "HOSTILE"), ("PADANG_LOCAL", "BAYANG_LOCAL", "HOSTILE")):
+            self.assertIn(t, trip)
+        k = next(e for e in ed.values() if e["from"] == "KUBUANG_TIGO_BALEH")
+        self.assertTrue(k["identity_hypothesis"])                                      # '13 forten' = Tigablas Kota adalah hipotesis peneliti
+        self.assertTrue(any("13 forten" in q["quote"] for q in k["evidence"]))
+        self.assertEqual(k["year"], 1667)
+        self.assertIn("KUBUANG_BAYANG_MOBILITY", {g["id"] for g in self.v["evidence_gaps"]})
+        anc = {a["polity"] for a in self.v["polity_anchors"]}
+        self.assertTrue({"BAYANG_LOCAL", "KUBUANG_TIGO_BALEH"} <= anc)
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

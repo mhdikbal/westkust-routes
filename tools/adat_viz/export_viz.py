@@ -164,9 +164,9 @@ def build_alliances(claims):
         return {"quote": r["quote"], "layer": "SEKUNDER_DELEEUW1926", "claim": r["note"] or r["kind"], "locator": {"corpus": "De Leeuw 1926", "volume": "Het Painansch Contract", "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}}
 
     E = []
-    def add(eid, a, b, kind, year, label, layer, evidence, claim_ids=()):
+    def add(eid, a, b, kind, year, label, layer, evidence, claim_ids=(), identity_hypothesis=False):
         E.append({"id": eid, "from": a, "to": b, "kind": kind, "year": year, "y": round(year - YEAR_MIN, 3), "label": label, "layer": layer,
-                  "evidence": evidence, "claim_ids": list(claim_ids)})
+                  "evidence": evidence, "claim_ids": list(claim_ids), "identity_hypothesis": identity_hypothesis})
     add("AL:DESCENT_1663", "SUNGAI_PAGU", "BANDA_X", "DESCENT_CLAIM", 1663, "empat Koning 'afkomstig van de oude Songypagouers'", "PRIMER", [prim("AP001"), prim("AP002")])
     add("AL:FOLLOWER_1673", "SUNGAI_PAGU", "BANDA_X", "FOLLOWER", 1673, "Siry Narra disebut abdi Radja Zongipago", "PRIMER", [prim("AP016"), prim("AP017")])
     add("AL:VOC_1663", "BANDA_X", "VOC", "ALLIANCE", 1663, "empat Koning 10 Bandaers terikat pada Kompeni; pasal saling bantu", "PRIMER", [prim("AP013"), prim("AP008")])
@@ -174,7 +174,12 @@ def build_alliances(claims):
     add("AL:ACEH_PANGLIMA_1630S", "ACEH", "BANDA_X", "OVERLORDSHIP", 1633, "Aceh menempatkan panglima di Salida (Iskandar Muda)", "SEKUNDER", [wells("W-ACEH-PANGLIMA-SALIDA")], ["W-ACEH-PANGLIMA-SALIDA"])
     add("AL:REFUGE_1662", "INDRAPURA", "BANDA_X", "REFUGE", 1662, "sultan Indrapura mengungsi ke Salida (kepercayaan rendah)", "SEKUNDER", [deleeuw("DL046")])
     add("AL:PLAN_1667", "INDRAPURA", "BANDA_X", "PLAN", 1667, "rencana VOC menggabungkan Adilas (Bandar X) ke Indrapura; tidak terwujud", "SEKUNDER", [wells("W-ADILAS-INDRAPURA-PLAN")], ["W-ADILAS-INDRAPURA-PLAN"])
-    gaps = [{"id": "SUNGAI_PAGU_INDRAPURA", "label": "Hubungan Sungai Pagu dengan Indrapura",
+    add("AL:BAYANG_SONGY_1663", "SUNGAI_PAGU", "BAYANG_LOCAL", "HOSTILE", 1663, "Songy Pagou dan Sire Nare bersiap membantu menjarah Bayang (perang Bayang 1663)", "PRIMER", [prim("AP023")])
+    add("AL:BAYANG_PADANG_1663", "PADANG_LOCAL", "BAYANG_LOCAL", "HOSTILE", 1663, "Padang, musuh lama Bayang, mengerahkan Dousang, Trossang, Pauw, Cottetenge", "PRIMER", [prim("AP024"), prim("AP025")])
+    add("AL:BAYANG_13FORTEN_1667", "KUBUANG_TIGO_BALEH", "BAYANG_LOCAL", "HOSTILE", 1667, "perkara terbuka '13 forten' dengan Bayang diserahkan kepada gubernur pesisir (13 forten = Tigablas Kota: hipotesis peneliti)", "PRIMER", [prim("AP026")], identity_hypothesis=True)
+    gaps = [{"id": "KUBUANG_BAYANG_MOBILITY", "label": "Pergerakan orang Tigablas Kota (Anau, Muaro Paneh, dll.) ke Bayang pada 1660-an",
+             "note": "Tidak ada teks yang menyebut Anau, Muaro Paneh, Solok, Guguak, Sirukam, Cupak atau Telo bergerak ke Bayang. Yang tertulis: perang Bayang 1663 melibatkan Padang, Songy Pagou dan Sire Nare; 1664 Bayang diserang 'landcapiteyn'; 1665 perang belum selesai; Desember 1667 perkara '13 forten' dengan Bayang; 1669 Songeytrap dan '12 forten' berperang. Tafsir '13 forten' sebagai Tigablas Kota adalah hipotesis."},
+            {"id": "SUNGAI_PAGU_INDRAPURA", "label": "Hubungan Sungai Pagu dengan Indrapura",
              "note": "Belum ada teks yang menghubungkan keduanya. Satu-satunya petunjuk adalah letak geografis (Vogel: pegunungan emas Songy Pagoe di belakang Indrapura dan Majutta)."}]
     return E, gaps
 
@@ -182,6 +187,7 @@ def build_alliances(claims):
 _PG = json.loads(PLACE_GLOSSES.read_text(encoding="utf-8")) if PLACE_GLOSSES.exists() else {"glosses": [], "source": ""}
 PLACE_GLOSS_LIST = _PG["glosses"]
 PLACE_GLOSS_SRC = _PG["source"]
+PLACE_ASSIGN = {rid: a for a in _PG.get("assignments", []) for rid in a["roster_ids"]}
 for _g in PLACE_GLOSS_LIST:
     _g.setdefault("status", "HYPOTHESIS_RESEARCHER"); _g.setdefault("note", "")
 
@@ -312,14 +318,17 @@ def build(seed_path=SEED):
                 gid = next((g for g, pat in PLACE_GROUPS if re.search(pat, place)), "PESISIR_LAIN")
             year = int(r["year"]); k = slot.get((gid, year), 0); slot[(gid, year)] = k + 1
             g = gx[gid]
+            _asg = PLACE_ASSIGN.get(r["roster_id"])
             attestations.append({
                 "id": r["roster_id"], "year": year, "y": year - YEAR_MIN, "group": gid,
-                "place_id": ("PLACE:MINANGKABAU" if r["region"] == "INLAND" and _place_of(r["polity_or_place"]) == "PLACE:UMUM" else _place_of(r["polity_or_place"], r["actor_form_source"])),
+                "place_id": (_asg["place_id"] if _asg else "PLACE:MINANGKABAU" if r["region"] == "INLAND" and _place_of(r["polity_or_place"]) == "PLACE:UMUM" else _place_of(r["polity_or_place"], r["actor_form_source"])),
                 "x": round(g["x_start"] + (k % 6) * 0.9, 3), "z": round(Z_ATTEST + (k // 6) * 0.8, 3),
                 "place": r["polity_or_place"], "region": r["region"], "actor": r["actor_form_source"], "title": r["title_form_source"],
                 "layer": r["layer"], "role": r["role"], "voice": r["voice"], "relation_phrase": r["relation_phrase"],
                 "quote": r["quote"], "notes": r["notes"][:300],
                 "locator": {"corpus": "DR", "volume": r["volume"], "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}})
+            if _asg:
+                attestations[-1]["place_status"] = _asg["status"]; attestations[-1]["place_note"] = _asg["note"]
     POL_CLASSES = {"SUBORDINATION", "OVERLORDSHIP_TRIBUTE", "APPOINTMENT_REPRESENTATION", "ALLIANCE_AGREEMENT", "HOSTILITY_CONFLICT"}
     pol_by = {}
     if POLITICAL.exists():
@@ -370,7 +379,7 @@ def build(seed_path=SEED):
                                     "JAMBI": (108, -4, "Jambi"), "BANTEN": (108, 4, "Banten")}.items():
         anchors.append({"polity": polity, "label": label, "x": ax, "z": az})
     for polity, pid in {"MINANGKABAU_KING": "PLACE:MINANGKABAU", "SUNGAI_PAGU": "PLACE:SUNGAI_PAGU", "BANDA_X": "PLACE:BANDAR_X", "INDRAPURA": "PLACE:INDRAPURA",
-                        "PADANG_LOCAL": "PLACE:PADANG", "PRIAMAN_LOCAL": "PLACE:PRIAMAN", "PAINAN_LOCAL": "PLACE:PAINAN", "TIKU_LOCAL": "PLACE:TIKU",
+                        "PADANG_LOCAL": "PLACE:PADANG", "BAYANG_LOCAL": "PLACE:BAYANG", "KUBUANG_TIGO_BALEH": "PLACE:KUBUANG_TIGO_BALEH", "PRIAMAN_LOCAL": "PLACE:PRIAMAN", "PAINAN_LOCAL": "PLACE:PAINAN", "TIKU_LOCAL": "PLACE:TIKU",
                         "OTHER_LOCAL": "PLACE:UMUM", "NONE": "PLACE:UMUM"}.items():
         anchors.append({"polity": polity, "label": plx[pid]["label"], "x": plx[pid]["slot_x"], "z": plx[pid]["lane_z"]})
     import math
