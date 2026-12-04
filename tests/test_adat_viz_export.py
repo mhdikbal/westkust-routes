@@ -309,6 +309,16 @@ class VizExport(unittest.TestCase):
         anc = {a["polity"] for a in self.v["polity_anchors"]}
         self.assertTrue({"BAYANG_LOCAL", "KUBUANG_TIGO_BALEH"} <= anc)
 
+    def test_ahmad_syah_contexts_exported_without_merging_identity(self):
+        a = self.v["ahmad_syah"]
+        self.assertEqual(len(a["contexts"]), 11)
+        groups = {g["id"]: g for g in a["groups"]}
+        for k in ("INDRAGIRI_1664", "BAYANG", "MINANGKABAU_1679", "MINANGKABAU_1680"):
+            self.assertIn(k, groups)
+        self.assertEqual(groups["INDRAGIRI_1664"]["n"], 2)
+        self.assertIn("belum disatukan", a["note"])
+        self.assertTrue(all(c["locator"]["line_start"] > 0 for c in a["contexts"]))
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

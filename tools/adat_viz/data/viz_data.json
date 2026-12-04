@@ -1,4 +1,242 @@
 {
+ "ahmad_syah": {
+  "contexts": [
+   {
+    "context": "INDRAGIRI_1664",
+    "form": "Agamath-Sagh Nasrodin Bardanlath",
+    "id": "AS01",
+    "locator": {
+     "corpus": "CD",
+     "line_end": 13487,
+     "line_start": 13487,
+     "volume": "CD2"
+    },
+    "note": "Kontrak 28 Oktober 1664 dibuat \"door de 2 gebroeders Jang de Pertuan\" (L13488); editor CD2 mencatat adanya koning tua dan muda (L13504-13507).",
+    "place": "Indragiri (negeri Andragirij)",
+    "quote": "Sultan Agamath-Sagh Nasrodin Bardanlath,",
+    "year": 1664
+   },
+   {
+    "context": "INDRAGIRI_1664",
+    "form": "Agmath Saleh Nadsar-Oedien Berdaulath",
+    "id": "AS02",
+    "locator": {
+     "corpus": "CD",
+     "line_end": 7082,
+     "line_start": 7082,
+     "volume": "CD6"
+    },
+    "note": "Kontrak 1 Oktober 1758 (CD6 MXIII) menyebut kontrak 27 Oktober 1664 dengan \"toenmaligen koning van Indragiry\" dengan ejaan ini; editor CD6 mencatat CD2 menanggali 28 Oktober (L7098). Ejaan \"Saleh\" berbeda dari \"Sagh\" di CD2; keduanya dicatat apa adanya.",
+    "place": "Indragiri",
+    "quote": "Sulthan Agmath Saleh Nadsar-Oedien Berdaulath, en",
+    "year": 1758
+   },
+   {
+    "context": "INDRAGIRI_1758",
+    "form": "Hasan-sjah",
+    "id": "AS03",
+    "locator": {
+     "corpus": "CD",
+     "line_end": 7066,
+     "line_start": 7066,
+     "volume": "CD6"
+    },
+    "note": "Raja Indragiri 1758 adalah Hasan-sjah, bukan Ahmad: pembeda. CD6 L7088-7089: \"Overal voor de 2 gebroeders Jang de Pertuan te lezen zijn Hoogheid de Koning\".",
+    "place": "Indragiri",
+    "quote": "Indragery, Padoeka Siri Sulthan Hasan-sjah, desselfs",
+    "year": 1758
+   },
+   {
+    "context": "MINANGKABAU_1669",
+    "form": "Siry Sulthan Agmettha",
+    "id": "AS04",
+    "locator": {
+     "corpus": "DR",
+     "line_end": 35353,
+     "line_start": 35353,
+     "volume": "DR1666-1667"
+    },
+    "note": "Surat \"BRIEF van den Coninck van Maningcabo\" (L35349) menyebut leluhur \"Paduca Sulthan Iskandar Sulcornenny\" (L35351); tercatat di register 19 Maret 1669, tanggal surat tidak di baris ini.",
+    "place": "Minangkabau (surat di Padang)",
+    "quote": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos; de",
+    "year": 1669
+   },
+   {
+    "context": "MINANGKABAU_1679",
+    "form": "Sulthan Ahhmadschaah",
+    "id": "AS05",
+    "locator": {
+     "corpus": "DR",
+     "line_end": 1812,
+     "line_start": 1812,
+     "volume": "DR1679"
+    },
+    "note": "Surat Sulthan Ahhmadschaah: raja atas \"gandsche ryck van Manicabo\" yang mengaku cucu Alexander (L1810-1827). Ejaan \"Ahhmadschaah\" paling dekat dengan \"Ahmad Syah\".",
+    "place": "Minangkabau (surat kepada Capiteyn Moor)",
+    "quote": "Ahhmadschaah",
+    "year": 1679
+   },
+   {
+    "context": "MINANGKABAU_1680",
+    "form": "Siry Sultan Agmetchia",
+    "id": "AS06",
+    "locator": {
+     "corpus": "DR",
+     "line_end": 41727,
+     "line_start": 41727,
+     "volume": "DR1680"
+    },
+    "note": "Surat kepada commandeur di Padang melalui Ponglima Chaya Radja (L41731); wilayah \"van Sillebaer tot Baros toe\" (L41728).",
+    "place": "Minangkabau (surat Silebar sampai Baros)",
+    "quote": "Desen brielf cout van Siry Sultan Agmetchia, Coninck van Maancabau",
+    "year": 1680
+   },
+   {
+    "context": "MINANGKABAU_1667",
+    "form": "Paducca Siry Sultan Agmet-chia",
+    "id": "AS07",
+    "locator": {
+     "corpus": "CD",
+     "line_end": 10105,
+     "line_start": 10105,
+     "volume": "CD3"
+    },
+    "note": "1667 negeri-negeri pantai \"opgedragen\" kepadanya; ia \"voor eenige jaren deser wereld is komen te overlyden\" menurut dokumen yang disalin CD3 (L10106-10107).",
+    "place": "Minangkabau (penerima opdracht 1667)",
+    "quote": "Paducca Siry Sultan Agmet-chia, als aangenomen erfheer deser",
+    "year": 1667
+   },
+   {
+    "context": "BAYANG",
+    "form": "Achmet Chia (Sultan tot Bajang)",
+    "id": "AS08",
+    "locator": {
+     "corpus": "CD",
+     "line_end": 16845,
+     "line_start": 16845,
+     "volume": "CD2"
+    },
+    "note": "Editor CD3 membedakan di indeks \"Achmet-chia van Bajang\" (hlm. 256-257) dan \"Achmet-chia van Menangkabau\" (L25440-25443).",
+    "place": "Bayang",
+    "quote": "tjaar 1667, heeft den sulthan tot Bajang, Achmet Chia, sulthan",
+    "year": 1667
+   },
+   {
+    "context": "BAYANG",
+    "form": "Sultan Achmetchia tot Bayangh",
+    "id": "AS09",
+    "locator": {
+     "corpus": "DR",
+     "line_end": 17821,
+     "line_start": 17821,
+     "volume": "DR1681"
+    },
+    "note": "Aliansi 18 April 1667 diperbarui; 6 panghloes Bayang memegang pemerintahan (L17820); ia mengusulkan sumpah mengusir Radja Touackel (L17823-17825).",
+    "place": "Bayang",
+    "quote": "regeeringe van dat lant in handen hebben, met den Sultan Achmetchia tot Bayangh",
+    "year": 1681
+   },
+   {
+    "context": "BAYANG",
+    "form": "Sultan Achmetchia tot Bojangh",
+    "id": "AS10",
+    "locator": {
+     "corpus": "DR",
+     "line_end": 18053,
+     "line_start": 18053,
+     "volume": "DR1681"
+    },
+    "note": "Disebut wettigh erffheer dan old possessor; di L18018 disebut bersama Jang de Pertuan Sultan Mametehi.",
+    "place": "Bayang",
+    "quote": "tot Bojangh, wettigh erffheer en out possesseur van",
+    "year": 1681
+   },
+   {
+    "context": "MATERAI_1667",
+    "form": "Achmet Chia Ibirou Binouati Excandaar...",
+    "id": "AS11",
+    "locator": {
+     "corpus": "CD",
+     "line_end": 16883,
+     "line_start": 16883,
+     "volume": "CD2"
+    },
+    "note": "Bagian stempel/gelar penuh; \"Excandaar\" dibaca peneliti sebagai Iskandar (hipotesis); ada juga di DR1681 L18182.",
+    "place": "Minangkabau (stempel kerajaan)",
+    "quote": "Achmet Chia Ibirou Binouati Excandaar Dol Carouitie Riajat Cia",
+    "year": 1667
+   }
+  ],
+  "groups": [
+   {
+    "id": "INDRAGIRI_1664",
+    "n": 2,
+    "place": "Indragiri (negeri Andragirij)",
+    "years": [
+     1664,
+     1758
+    ]
+   },
+   {
+    "id": "MINANGKABAU_1667",
+    "n": 1,
+    "place": "Minangkabau (penerima opdracht 1667)",
+    "years": [
+     1667
+    ]
+   },
+   {
+    "id": "BAYANG",
+    "n": 3,
+    "place": "Bayang",
+    "years": [
+     1667,
+     1681
+    ]
+   },
+   {
+    "id": "MATERAI_1667",
+    "n": 1,
+    "place": "Minangkabau (stempel kerajaan)",
+    "years": [
+     1667
+    ]
+   },
+   {
+    "id": "MINANGKABAU_1669",
+    "n": 1,
+    "place": "Minangkabau (surat di Padang)",
+    "years": [
+     1669
+    ]
+   },
+   {
+    "id": "MINANGKABAU_1679",
+    "n": 1,
+    "place": "Minangkabau (surat kepada Capiteyn Moor)",
+    "years": [
+     1679
+    ]
+   },
+   {
+    "id": "MINANGKABAU_1680",
+    "n": 1,
+    "place": "Minangkabau (surat Silebar sampai Baros)",
+    "years": [
+     1680
+    ]
+   },
+   {
+    "id": "INDRAGIRI_1758",
+    "n": 1,
+    "place": "Indragiri",
+    "years": [
+     1758
+    ]
+   }
+  ],
+  "note": "Konteks tempat nama bergelar Ahmad/Agmetchia muncul di sumber. Pembawa namanya belum disatukan: ejaan serupa tidak membuktikan satu orang."
+ },
  "alliance_edges": [
   {
    "claim_ids": [],

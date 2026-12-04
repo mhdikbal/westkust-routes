@@ -25,6 +25,7 @@ CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
 ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
 POLITICAL = ROOT / "data/research/adat_tree/political_relations.csv"
 PLACE_GLOSSES = ROOT / "data/research/adat_tree/place_glosses.json"
+AHMAD_SYAH = ROOT / "data/research/adat_tree/ahmad_syah_contexts.csv"
 ALLIANCE_PRIMARY = ROOT / "data/research/adat_tree/alliance_primary_evidence.csv"
 ALLIANCE_DL = ROOT / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
@@ -140,6 +141,21 @@ def _ev(e):
     loc = dict(e["locator"])
     loc["corpus"] = _corpus(loc)
     return {"quote": e["quote"], "locator": loc}
+
+
+def build_ahmad_syah():
+    import csv as _csv
+    with open(AHMAD_SYAH, newline="", encoding="utf-8") as fh:
+        rows = list(_csv.DictReader(fh))
+    ctx = [{"id": r["id"], "context": r["context"], "place": r["place"], "year": int(r["year"]), "form": r["form_as_written"], "quote": r["quote"], "note": r["note"],
+            "locator": {"corpus": "CD" if r["volume"].startswith("CD") else "DR", "volume": r["volume"], "line_start": int(r["line"]), "line_end": int(r["line"])}} for r in rows]
+    groups = {}
+    for c in ctx:
+        g = groups.setdefault(c["context"], {"id": c["context"], "n": 0, "place": c["place"], "years": []})
+        g["n"] += 1; g["years"].append(c["year"])
+    for g in groups.values():
+        g["years"] = sorted(set(g["years"]))
+    return {"note": "Konteks tempat nama bergelar Ahmad/Agmetchia muncul di sumber. Pembawa namanya belum disatukan: ejaan serupa tidak membuktikan satu orang.", "contexts": ctx, "groups": sorted(groups.values(), key=lambda g: g["years"][0])}
 
 
 def build_alliances(claims):
@@ -409,7 +425,7 @@ def build(seed_path=SEED):
         "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
         "attestations": attestations, "places": places, "cluster_cards": cards,
         "political_summary": political_summary, "polity_anchors": anchors,
-        "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps,
+        "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }
