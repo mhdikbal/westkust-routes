@@ -277,6 +277,42 @@
    "claim_ids": [],
    "evidence": [
     {
+     "claim": "1665 (27 Agustus): perselisihan \"Songey Pagouse berggasten\" dan orang Padang dengan Bayang belum diselesaikan; Groenewegen berusaha mempersatukan para pihak.",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 11659,
+      "line_start": 11659,
+      "volume": "DR1665"
+     },
+     "quote": "De geschillen tussen de Songey Pagouse berggasten ende Pandangers met die"
+    },
+    {
+     "claim": "1665: perkara Bayang dengan Songy Pagou, yang akan diselesaikan, menghambat pasokan lada dan keberangkatan kapal; orang gunung belum turun membawa emas.",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 15552,
+      "line_start": 15552,
+      "volume": "DR1665"
+     },
+     "quote": "De questie tussen die van Bayang ende Songy Pagou, die nu by geleyt soude"
+    }
+   ],
+   "from": "SUNGAI_PAGU",
+   "id": "AL:BAYANG_SONGY_1665",
+   "identity_hypothesis": false,
+   "kind": "HOSTILE",
+   "label": "perselisihan Songey Pagouse berggasten dan Padang dengan Bayang belum selesai",
+   "layer": "PRIMER",
+   "to": "BAYANG_LOCAL",
+   "y": 40,
+   "year": 1665
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
      "claim": "Surat 26 Desember 1667: perkara yang masih terbuka antara \"13 forten\" dan Bayang diserahkan kepada komandan dan gubernur pesisir; hasil \"niets en resteert\". Kesamaan \"13 forten\" dengan Tigablas Kota adalah hipotesis peneliti, tidak tertulis di baris ini.",
      "layer": "PRIMER_SURAT_LOKAL",
      "locator": {
@@ -31863,7 +31899,7 @@
   {
    "id": "KUBUANG_BAYANG_MOBILITY",
    "label": "Pergerakan orang Tigablas Kota (Anau, Muaro Paneh, dll.) ke Bayang pada 1660-an",
-   "note": "Tidak ada teks yang menyebut Anau, Muaro Paneh, Solok, Guguak, Sirukam, Cupak atau Telo bergerak ke Bayang. Yang tertulis: perang Bayang 1663 melibatkan Padang, Songy Pagou dan Sire Nare; 1664 Bayang diserang 'landcapiteyn'; 1665 perang belum selesai; Desember 1667 perkara '13 forten' dengan Bayang; 1669 Songeytrap dan '12 forten' berperang. Tafsir '13 forten' sebagai Tigablas Kota adalah hipotesis."
+   "note": "Tidak ada teks yang menyebut Anau, Muaro Paneh, Solok, Guguak, Sirukam, Cupak atau Telo bergerak ke Bayang. Yang tertulis: perang Bayang 1663 melibatkan Padang, Songy Pagou dan Sire Nare; 1664 Bayang diserang 'landcapiteyn'; 1665 perang belum selesai; Desember 1667 perkara '13 forten' dengan Bayang; 1669 Songeytrap dan '12 forten' berperang. Istilah Tigablas Kotta sendiri baru terlihat di sumber 1727 (CD5 DCCLIV) dan 1742; tidak ada di Dagh-Register 1660-an. Tafsir '13 forten' sebagai Tigablas Kota adalah hipotesis."
   },
   {
    "id": "SUNGAI_PAGU_INDRAPURA",
