@@ -361,6 +361,49 @@
       "relation_to_primary": "KONTEKS",
       "identity_confirmed": false,
       "note": "Pendukung peran Aceh sebagai atasan sebelum 1660 (political_relations.csv)."
+    },
+    {
+      "claim_id": "W-MAMULIA-INDERAPURA-DEWI",
+      "source": "WELLS1976",
+      "page": 67,
+      "quote": "married Raja Dewi, a daughter of Sultan Munawar Syah (Raja Mamulia) of Inderapura.",
+      "summary_id": "Raja Dewi adalah putri Sultan Munawar Syah (Raja Mamulia) dari Inderapura; ia menikah dengan Sri Alam Firman Syah, Sultan Mughal di Pariaman, saudara sultan Aceh Ali Ri'ayat Syah (1568-75).",
+      "links": [
+        "H:RADJA_MAMOELIA_1673",
+        "H:RADJA_DEWI_1673",
+        "H:SULTHAN_MAGOL_1673",
+        "H:RADJA_MAMOULIA_SILLIDA_1663"
+      ],
+      "relation_to_primary": "BERBEDA",
+      "identity_confirmed": false,
+      "note": "Wells menempatkan Raja Mamulia sebagai penguasa Inderapura (abad ke-16), sedangkan DR1673 L8355-8356 menyebut 'thuys van Radja Mamoelia' tinggal di Batangcapas. Sultan Magol di DR1673 sejalan dengan Sultan Mughal di Wells. Hubungan dengan Radja Mamoulia Sillida 1663 hanya hipotesis: Mamulia mungkin gelar/sebutan garis kerajaan Inderapura (selaras dengan 'vermaegschapt' DR1664 L2291); tidak dinyatakan sumber."
+    },
+    {
+      "claim_id": "W-RAJA-BUJANG-ACEH",
+      "source": "WELLS1976",
+      "page": 68,
+      "quote": "Raja Bujang, the brother of Raja Dewi, assumed control of Aceh",
+      "summary_id": "Raja Bujang, saudara Raja Dewi, memegang Aceh pada 1586-1588 dengan gelar Sultan Ali Ri'ayat Syah.",
+      "links": [
+        "H:RADJA_DEWI_1673"
+      ],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Sejalan dengan DR1673 L8368-8371: Sulthan Boejangh datang ke Aceh menengok saudaranya Radja Diwy; juga Djajadiningrat (LIT) dan Lombard (Raja Buyung, putra Munawwar Syah, raja Indrapura)."
+    },
+    {
+      "claim_id": "W-DEWI-GRANDSON-MUZZAFFAR-1633",
+      "source": "WELLS1976",
+      "page": 70,
+      "quote": "As a grandson of Raja Dewi",
+      "summary_id": "Raja Muzzaffar Syah, cucu Raja Dewi, diangkat Aceh mengatur pemerintahan Inderapura setelah ekspedisi 1633.",
+      "links": [
+        "H:RADJA_DEWI_1673",
+        "H:DEWI_GROOTMOEDER_1673"
+      ],
+      "relation_to_primary": "BERBEDA",
+      "identity_confirmed": false,
+      "note": "Selisih generasi: Wells menyebut Muzzaffar Syah (ayah Sultan Muhammad Syah, hlm. 74) sebagai cucu Raja Dewi, jadi Sultan Muhammad Syah cicit; DR1673 L8359-8360 menyebut Dewi 'grootmoeder van Sulthan Mahometsia'. Bisa karena penyingkatan generasi di surat 1673; tidak diputuskan."
     }
   ]
 }

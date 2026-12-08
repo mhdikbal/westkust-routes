@@ -46,6 +46,20 @@ class SecondaryClaims(unittest.TestCase):
         self.assertIn("PLACE:BONGA_PASSAN", c["W-SRI-NARA-BUNGA-PASANG"]["links"])
         self.assertIn("H:RADJA_MALAPHAR_1663", c["W-MUZAFFAR-MUHAMMAD-SUCCESSION"]["links"])
 
+    def test_wells_mamulia_dewi_bujang_claims(self):
+        c = {x["claim_id"]: x for x in self.d["claims"]}
+        m = c["W-MAMULIA-INDERAPURA-DEWI"]
+        self.assertEqual((m["page"], m["relation_to_primary"]), (67, "BERBEDA"))          # Wells: Mamulia = Sultan Munawar Syah dari Inderapura; DR1673: rumah di Batangcapas
+        self.assertIn("H:RADJA_MAMOELIA_1673", m["links"]); self.assertIn("Batangcapas", m["note"])
+        b = c["W-RAJA-BUJANG-ACEH"]
+        self.assertEqual((b["page"], b["relation_to_primary"]), (68, "SEJALAN"))
+        self.assertIn("H:RADJA_DEWI_1673", b["links"])
+        g = c["W-DEWI-GRANDSON-MUZZAFFAR-1633"]
+        self.assertEqual((g["page"], g["relation_to_primary"]), (70, "BERBEDA"))          # generasi: cucu Dewi (Wells) vs nenek Sultan Mahometsia (DR1673)
+        self.assertIn("generasi", g["note"].lower())
+        for x in (m, b, g):
+            self.assertFalse(x["identity_confirmed"])
+
     def test_quotes_found_in_pdf_text(self):
         if not shutil.which("pdftotext"):
             self.skipTest("pdftotext tidak tersedia")
