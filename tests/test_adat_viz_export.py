@@ -333,6 +333,15 @@ class VizExport(unittest.TestCase):
         self.assertIn("belum", jdp["caution"].lower())                                # sebaran tempat bukan bukti satu garis
         self.assertTrue(all(x["n_places"] >= 2 for x in cp.values()))
 
+    def test_aceh_appointment_of_mamoulia_only_from_cau_report_not_dagh_register(self):
+        ed = {e["id"]: e for e in self.v["alliance_edges"]}
+        e = ed["AL:ACEH_ANGKAT_MAMOULIA_1665"]
+        self.assertEqual((e["from"], e["to"], e["kind"], e["year"]), ("ACEH", "BANDA_X", "OVERLORDSHIP", 1665))
+        q = " ".join(x["quote"] for x in e["evidence"])
+        self.assertIn("door de Corunghin van Atchin daer tot Coning gestelt", q)
+        self.assertTrue(all(x["locator"]["volume"] == "HetPainanschContract" for x in e["evidence"][:1]))
+        self.assertIn("bukan di DR1663", e["label"])                                   # DR1663-1664 tidak menyatakan pengangkatan
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

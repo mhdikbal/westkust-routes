@@ -212,6 +212,7 @@ def build_alliances(claims):
     add("AL:PLAN_1667", "INDRAPURA", "BANDA_X", "PLAN", 1667, "rencana VOC menggabungkan Adilas (Bandar X) ke Indrapura; tidak terwujud", "SEKUNDER", [wells("W-ADILAS-INDRAPURA-PLAN")], ["W-ADILAS-INDRAPURA-PLAN"])
     add("AL:BAYANG_SONGY_1663", "SUNGAI_PAGU", "BAYANG_LOCAL", "HOSTILE", 1663, "Songy Pagou dan Sire Nare bersiap membantu menjarah Bayang (perang Bayang 1663)", "PRIMER", [prim("AP023")])
     add("AL:BAYANG_PADANG_1663", "PADANG_LOCAL", "BAYANG_LOCAL", "HOSTILE", 1663, "Padang, musuh lama Bayang, mengerahkan Dousang, Trossang, Pauw, Cottetenge", "PRIMER", [prim("AP024"), prim("AP025")])
+    add("AL:ACEH_ANGKAT_MAMOULIA_1665", "ACEH", "BANDA_X", "OVERLORDSHIP", 1665, "ratu Aceh mengangkat Radja Mamoelja sebagai Coning Sillida (laporan J. Cau 13 Jan 1665 dalam lampiran De Leeuw; bukan di DR1663-1664)", "PRIMER", [prim("AP032"), prim("AP033"), prim("AP034")])
     add("AL:BAYANG_SONGY_1665", "SUNGAI_PAGU", "BAYANG_LOCAL", "HOSTILE", 1665, "perselisihan Songey Pagouse berggasten dan Padang dengan Bayang belum selesai", "PRIMER", [prim("AP030"), prim("AP031")])
     add("AL:BAYANG_13FORTEN_1667", "KUBUANG_TIGO_BALEH", "BAYANG_LOCAL", "HOSTILE", 1667, "perkara terbuka '13 forten' dengan Bayang diserahkan kepada gubernur pesisir (13 forten = Tigablas Kota: hipotesis peneliti)", "PRIMER", [prim("AP026")], identity_hypothesis=True)
     gaps = [{"id": "KUBUANG_BAYANG_MOBILITY", "label": "Pergerakan orang Tigablas Kota (Anau, Muaro Paneh, dll.) ke Bayang pada 1660-an",

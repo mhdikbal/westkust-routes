@@ -171,7 +171,7 @@ ok('V-47 analisis memuat struktur aliansi (Songypagou) dan celah bukti Sungai Pa
 if (webgl) {
   await page.goto(URL0 + '?tanpabantuan=1&mode=klaster'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(600);
   const n = await page.locator('.label.card.al').count();
-  ok('V-48 mode klaster menampilkan label aliansi struktural (11)', n === 11, 'n=' + n);
+  ok('V-48 mode klaster menampilkan label aliansi struktural (12)', n === 12, 'n=' + n);
   await page.locator('.label.card.al').filter({ hasText: '1663 klaim asal-usul' }).first().click(); await page.waitForTimeout(200);
   p = await page.locator('#panel-body').innerText();
   ok('V-49 klik label aliansi menampilkan kutipan primer Songypagouers dan lokator', /Songypagouers/.test(p) && /primer/i.test(p) && /baris 4512|baris 4513/.test(p), p.slice(0, 120).replace(/\n+/g, ' | '));

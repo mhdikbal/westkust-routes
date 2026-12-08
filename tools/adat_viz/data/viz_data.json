@@ -515,6 +515,53 @@
    "claim_ids": [],
    "evidence": [
     {
+     "claim": "Lampiran De Leeuw mengutip Rapport J. Cau 13 Januari 1665 (L3582): \"eenen Radja mamoelja op Sillida woonachtig en door de Corunghin van Atchin daer tot Coning gestelt\" (L3592-3593). Satu-satunya pernyataan pengangkatan oleh ratu Aceh; tidak ada di DR1663-1664.",
+     "layer": "PRIMER_KUTIPAN_LAPORAN_CAU_DALAM_LIT",
+     "locator": {
+      "corpus": "LIT",
+      "line_end": 3593,
+      "line_start": 3593,
+      "volume": "HetPainanschContract"
+     },
+     "quote": "door de Corunghin van Atchin daer tot Coning gestelt"
+    },
+    {
+     "claim": "Laporan Cau: Radja mamoelja bermaagschap (\"vermaetschapt\") dengan Radjang van Bayang (L3597-3598) dan menghalangi pengiriman lada; ia menghalangi pengusiran Aceh demi menghindari utang kepada Kompeni (L3594-3597).",
+     "layer": "PRIMER_KUTIPAN_LAPORAN_CAU_DALAM_LIT",
+     "locator": {
+      "corpus": "LIT",
+      "line_end": 3598,
+      "line_start": 3598,
+      "volume": "HetPainanschContract"
+     },
+     "quote": "Bayang vermaetschapt synde belette oock"
+    },
+    {
+     "claim": "DR1664: ratu Aceh menempatkan \"panglimas ofte gouverneurs\" (di Ticco dan tempat lain); Radja Mamoulia di L2288 disebut Coning van Sillida dan tumpuan orang Aceh, tanpa pernyataan diangkat Aceh.",
+     "layer": "PRIMER_VOC_NARASI",
+     "locator": {
+      "corpus": "DR",
+      "line_end": 2343,
+      "line_start": 2343,
+      "volume": "DR1664"
+     },
+     "quote": "daer sy hare panglimas ofte gouverneurs gestelt heeft"
+    }
+   ],
+   "from": "ACEH",
+   "id": "AL:ACEH_ANGKAT_MAMOULIA_1665",
+   "identity_hypothesis": false,
+   "kind": "OVERLORDSHIP",
+   "label": "ratu Aceh mengangkat Radja Mamoelja sebagai Coning Sillida (laporan J. Cau 13 Jan 1665 dalam lampiran De Leeuw; bukan di DR1663-1664)",
+   "layer": "PRIMER",
+   "to": "BANDA_X",
+   "y": 40,
+   "year": 1665
+  },
+  {
+   "claim_ids": [],
+   "evidence": [
+    {
      "claim": "1665 (27 Agustus): perselisihan \"Songey Pagouse berggasten\" dan orang Padang dengan Bayang belum diselesaikan; Groenewegen berusaha mempersatukan para pihak.",
      "layer": "PRIMER_VOC_NARASI",
      "locator": {
@@ -32540,7 +32587,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "74b59769386dec322e8882ca1f5a0d0bed4743abf258d0f0e5f7e2d1b6194877"
+  "seed_sha256": "44bd29c3803fda4c299cc54bed448a5c359eeb6b7d9b3cc5d06cbf5fb06c7ec5"
  },
  "groups": [
   {
@@ -33996,7 +34043,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "Radja Mamoulia (Coning van Sillida)",
-   "note": "Disebut \"Coning van Sillida\", satu-satunya tumpuan orang Aceh (DR1664 L2288-2289), bermaagschap dengan raja Indrapura dan Bayang (L2290-2291).",
+   "note": "Disebut \"Coning van Sillida\", satu-satunya tumpuan orang Aceh (DR1664 L2288-2289), bermaagschap dengan raja Indrapura dan Bayang (L2290-2291). Pengangkatan oleh ratu Aceh hanya dinyatakan di Rapport J. Cau 13 Jan 1665 (dikutip lampiran De Leeuw L3592-3593), bukan di DR1663-1664.",
    "period": [
     1663,
     1664
