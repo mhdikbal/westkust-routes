@@ -111,3 +111,10 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .panel table.an th:first-child, .panel table.an td:first-child { text-align: left; }
 .canvas-host .label.card.mini.al { cursor: pointer; border-color: var(--focus); }
 .canvas-host .label.card.mini.al.sec { border-style: dashed; }
+
+.place-ruler { position: absolute; left: 0; right: 0; top: 0; height: 112px; pointer-events: none; z-index: 3; overflow: hidden; }
+.ruler-item { position: absolute; left: 0; top: 0; pointer-events: auto; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink); cursor: pointer; }
+.ruler-item:hover { border-color: var(--focus); }
+.pan-bar { position: absolute; left: 10px; bottom: 6px; display: flex; align-items: center; gap: 6px; z-index: 3; background: color-mix(in srgb, var(--card) 88%, transparent); padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line); }
+.pan-bar input[type=range] { width: 160px; }
+@media (max-width: 900px) { .pan-bar input[type=range] { width: 90px; } .hint { display: none; } }

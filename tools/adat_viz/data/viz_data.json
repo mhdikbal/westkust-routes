@@ -27945,9 +27945,10 @@
     "R1-0070",
     "R1-0071",
     "R1-0168",
-    "R1-0177"
+    "R1-0177",
+    "H:PONGELOU_KENDE_MARADJE_1663"
    ],
-   "n": 6,
+   "n": 7,
    "names": [
     "Radja Plangey",
     "Kende Maradje (pongelou)",
@@ -28970,13 +28971,31 @@
   },
   {
    "ids": [
-    "R4-1668-05",
-    "R4-1668-06"
+    "H:AGAMATH_SAGH_INDRAGIRI_1664",
+    "H:JDP_INDRAGIRI_1664"
    ],
    "n": 2,
    "names": [
+    "Sultan Agamath-Sagh Nasrodin B",
+    "de 2 gebroeders Jang de Pertua"
+   ],
+   "place_id": "PLACE:LUAR",
+   "x": 88,
+   "y": 39,
+   "year": 1664,
+   "z": 0
+  },
+  {
+   "ids": [
+    "R4-1668-05",
+    "R4-1668-06",
+    "H:JDP_INDRAGIRI_1668"
+   ],
+   "n": 3,
+   "names": [
     "Jang de Pertuan",
-    "Dato Tommagon"
+    "Dato Tommagon",
+    "Jang de Pertuan"
    ],
    "place_id": "PLACE:LUAR",
    "x": 88,
@@ -29020,10 +29039,12 @@
   },
   {
    "ids": [
+    "H:JDP_INDRAGIRI_1680",
     "H:RADJA_JAMBY_1680"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
+    "Jang de Pertuaan en syne brand",
     "Radja Jamby"
    ],
    "place_id": "PLACE:LUAR",
@@ -30607,9 +30628,10 @@
     "R1-0161",
     "R1-0162",
     "R1-0163",
+    "H:SIRE_INDRA_PALAWANG_1663",
     "H:SULTAN_SAMPORNA_1663"
    ],
-   "n": 16,
+   "n": 17,
    "names": [
     "panglima ende grooten in Silli",
     "den voorsz. panglima (Sillida)",
@@ -31537,6 +31559,260 @@
    "z": 0
   }
  ],
+ "cross_place_titles": [
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:ACHMETCHIA_BAYANG_1681",
+     "label": "Jang de Pertuan Sultan Achmet-chia tot Bajangh",
+     "period": [
+      1681,
+      1681
+     ],
+     "place_id": "PLACE:BAYANG",
+     "polity": "BAYANG"
+    },
+    {
+     "id": "H:JDP_INDRAGIRI_1664",
+     "label": "de 2 gebroeders Jang de Pertuan",
+     "period": [
+      1664,
+      1664
+     ],
+     "place_id": "PLACE:LUAR",
+     "polity": "INDRAGIRI"
+    },
+    {
+     "id": "H:JDP_INDRAGIRI_1668",
+     "label": "Jang de Pertuan",
+     "period": [
+      1668,
+      1668
+     ],
+     "place_id": "PLACE:LUAR",
+     "polity": "INDRAGIRI"
+    },
+    {
+     "id": "H:JDP_INDRAGIRI_1680",
+     "label": "Jang de Pertuaan en syne brander, Koningen tot Andragiry",
+     "period": [
+      1680,
+      1680
+     ],
+     "place_id": "PLACE:LUAR",
+     "polity": "INDRAGIRI"
+    },
+    {
+     "id": "H:JDP_NANG_MOEDA_1687",
+     "label": "Jang de pertuang nang moeda",
+     "period": [
+      1687,
+      1687
+     ],
+     "place_id": "PLACE:PAINAN",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:JDP_NANG_SATIE_1687",
+     "label": "Jang de pertuang nang satie",
+     "period": [
+      1687,
+      1687
+     ],
+     "place_id": "PLACE:PAINAN",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:JDP_PRETENDER_1686",
+     "label": "titulairen Konink van Manicabo, genaamt Jang de Pertuan",
+     "period": [
+      1686,
+      1686
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": "MINANGKABAU"
+    }
+   ],
+   "label": "Jang de Pertuan",
+   "n_places": 4,
+   "place_ids": [
+    "PLACE:BAYANG",
+    "PLACE:LUAR",
+    "PLACE:MINANGKABAU",
+    "PLACE:PAINAN"
+   ],
+   "title_line_id": "TITLE:JANG_DE_PERTUAN"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:ACHMETCHIA_SEAL_1667",
+     "label": "Paducca Siry Sulthan Achmet Chia",
+     "period": [
+      1667,
+      1667
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": null
+    },
+    {
+     "id": "H:ACHMETCHIA_SEAL_1681",
+     "label": "Paducea Sire Sultan Achmetchia ... Hubasil Alam",
+     "period": [
+      1681,
+      1681
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": null
+    },
+    {
+     "id": "H:AGHA_METCHA_LETTER_1667",
+     "label": "Paducca Siery Sulthan Agha Metcha",
+     "period": [
+      1667,
+      1667
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": null
+    },
+    {
+     "id": "H:AGMETTHA_LETTER_1669",
+     "label": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos",
+     "period": [
+      1669,
+      1669
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": null
+    },
+    {
+     "id": "H:ARDIMANTCHIE_1680",
+     "label": "Padueca Siry Sulthan Ardimantchie",
+     "period": [
+      1680,
+      1680
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": null
+    }
+   ],
+   "label": "Paduka Siri Sultan Achmet-chia (Minangkabau)",
+   "n_places": 2,
+   "place_ids": [
+    "PLACE:MINANGKABAU",
+    "PLACE:PADANG"
+   ],
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:POETI_1677",
+     "label": "nachoda Poeti (gouverneur Poeti)",
+     "period": [
+      1677,
+      1677
+     ],
+     "place_id": "PLACE:COTTATENGA",
+     "polity": null
+    },
+    {
+     "id": "H:POETY_INDRAPURA_1673",
+     "label": "Radja Poety",
+     "period": [
+      1673,
+      1673
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    }
+   ],
+   "label": "Poety",
+   "n_places": 2,
+   "place_ids": [
+    "PLACE:COTTATENGA",
+    "PLACE:INDRAPURA"
+   ],
+   "title_line_id": "TITLE:POETY"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:RADJA_PANJANG_1673_ATCHIN_REF",
+     "label": "Radja Panjangh",
+     "period": [
+      1673,
+      1673
+     ],
+     "place_id": "PLACE:LUAR",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_VAN_PANDJANG_1661",
+     "label": "Radja van Pandjang",
+     "period": [
+      1661,
+      1661
+     ],
+     "place_id": "PLACE:PAINAN",
+     "polity": null
+    }
+   ],
+   "label": "Radja Panjang",
+   "n_places": 2,
+   "place_ids": [
+    "PLACE:LUAR",
+    "PLACE:PAINAN"
+   ],
+   "title_line_id": "TITLE:RADJA_PANJANG"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:SOUTAN_SAMPORNA_1661",
+     "label": "Soutan Samporna",
+     "period": [
+      1661,
+      1661
+     ],
+     "place_id": "PLACE:PAINAN",
+     "polity": null
+    },
+    {
+     "id": "H:SULTAN_SAMPORNA_1663",
+     "label": "Sultan Samporna",
+     "period": [
+      1663,
+      1663
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": null
+    },
+    {
+     "id": "H:SULTAN_SAMPORNA_1681",
+     "label": "Sultan Sampurna",
+     "period": [
+      1681,
+      1681
+     ],
+     "place_id": "PLACE:PAINAN",
+     "polity": null
+    }
+   ],
+   "label": "Samporna",
+   "n_places": 2,
+   "place_ids": [
+    "PLACE:PAINAN",
+    "PLACE:SILLIDA"
+   ],
+   "title_line_id": "TITLE:SAMPORNA"
+  }
+ ],
  "edges": [
   {
    "caveat": "Istilah kerabat Belanda (L1) dalam terjemahan surat; 'myn soon en soons sonen' menyebut tiga nama tanpa memetakan siapa anak dan siapa cucu; 'soon' bisa anak, kemenakan, atau sapaan; klaim penulis sendiri.",
@@ -32147,7 +32423,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "bf696df9244df44278c6804d42a6fa9a0e64f8ba186ef23714846ebabd0fd548"
+  "seed_sha256": "154feb7d7011da5ce15259f09595faafc5505e0edf89c2e73aa1fcc73afc656e"
  },
  "groups": [
   {
@@ -32189,7 +32465,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 87.2,
+   "x_end": 90.8,
    "x_start": 80.0
   }
  ],
@@ -32223,6 +32499,7 @@
    ],
    "place_hint": "Bayang",
    "place_id": "PLACE:BAYANG",
+   "polity": "BAYANG",
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "x": 14.0,
    "y": 56.0,
@@ -32267,6 +32544,7 @@
    ],
    "place_hint": "Minangkabau (pesisir)",
    "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "x": 0.0,
    "y": 42.0,
@@ -32301,10 +32579,47 @@
    ],
    "place_hint": "Minangkabau",
    "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "x": 0.0,
    "y": 56.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 88.0,
+    "y": 39,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD2.md",
+      "line_end": 13487,
+      "line_start": 13487,
+      "volume": "CD2"
+     },
+     "quote": "Sultan Agamath-Sagh Nasrodin Bardanlath,"
+    }
+   ],
+   "id": "H:AGAMATH_SAGH_INDRAGIRI_1664",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sultan Agamath-Sagh Nasrodin Bardanlath",
+   "note": "Nama Sultan Indragiri dalam kontrak 28 Okt 1664. Ejaan CD6 1758 berbeda (lihat alias). Tidak ditautkan ke Achmet-chia Minangkabau atau Bayang: kesamaan ejaan bukan bukti satu orang.",
+   "period": [
+    1664,
+    1664
+   ],
+   "place_hint": "Indragiri",
+   "place_id": "PLACE:LUAR",
+   "polity": "INDRAGIRI",
+   "title_line_id": null,
+   "x": 80.0,
+   "y": 39.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -32335,6 +32650,7 @@
    ],
    "place_hint": "Minangkabau",
    "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "x": 0.0,
    "y": 42.0,
@@ -32369,6 +32685,7 @@
    ],
    "place_hint": "Minangkabau",
    "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "x": 0.0,
    "y": 44.0,
@@ -32403,6 +32720,7 @@
    ],
    "place_hint": "Padang (utusan)",
    "place_id": "PLACE:PADANG",
+   "polity": null,
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "x": 0.0,
    "y": 55.0,
@@ -32438,6 +32756,7 @@
    ],
    "place_hint": "Padang/Cottatenga",
    "place_id": "PLACE:PADANG",
+   "polity": null,
    "title_line_id": null,
    "x": 19.2,
    "y": 52.0,
@@ -32473,6 +32792,7 @@
    ],
    "place_hint": "Pienen",
    "place_id": "PLACE:PAINAN",
+   "polity": null,
    "title_line_id": null,
    "x": 47.2,
    "y": 41.5,
@@ -32508,8 +32828,9 @@
    ],
    "place_hint": "Batangcapas/Atchin",
    "place_id": "PLACE:BATANGCAPAS",
+   "polity": null,
    "title_line_id": null,
-   "x": 80.0,
+   "x": 81.2,
    "y": 48.0,
    "z": 1.5
   },
@@ -32543,6 +32864,7 @@
    ],
    "place_hint": "buitenkant (sisi luar)",
    "place_id": "PLACE:UMUM",
+   "polity": null,
    "title_line_id": null,
    "x": 1.2,
    "y": 54.0,
@@ -32578,10 +32900,116 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
    "x": 33.2,
    "y": 38.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 87.594,
+    "y": 39,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD2.md",
+      "line_end": 13488,
+      "line_start": 13488,
+      "volume": "CD2"
+     },
+     "quote": "de 2 gebroeders Jang de Pertuan"
+    }
+   ],
+   "id": "H:JDP_INDRAGIRI_1664",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "de 2 gebroeders Jang de Pertuan",
+   "note": "Dua bersaudara memegang gelar bersama dalam kontrak 28 Okt 1664 (satu pemegang-pada-waktu untuk dua orang); editor CD2 mencatat koning tua dan muda (L13504-13507). Tidak ditautkan ke Jang de Pertuan Minangkabau atau Bayang.",
+   "period": [
+    1664,
+    1664
+   ],
+   "place_hint": "Indragiri",
+   "place_id": "PLACE:LUAR",
+   "polity": "INDRAGIRI",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "x": 14.0,
+   "y": 39.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 88.068,
+    "y": 43,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1668-1669.md",
+      "line_end": 1046,
+      "line_start": 1046,
+      "volume": "DR1668-1669"
+     },
+     "quote": "vier vaertuygen van Jang de Pertuan genomen"
+    }
+   ],
+   "id": "H:JDP_INDRAGIRI_1668",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Jang de Pertuan",
+   "note": "Surat Dato Tommagon dari Indragiri: Jambi merampas empat perahu Jang de Pertuan; penulis di Indragiri, jadi penguasa Indragiri.",
+   "period": [
+    1668,
+    1668
+   ],
+   "place_hint": "Indragiri",
+   "place_id": "PLACE:LUAR",
+   "polity": "INDRAGIRI",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "x": 14.0,
+   "y": 43.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 88.0,
+    "y": 55,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1680.md",
+      "line_end": 13008,
+      "line_start": 13008,
+      "volume": "DR1680"
+     },
+     "quote": "en syne brander, Koningen"
+    }
+   ],
+   "id": "H:JDP_INDRAGIRI_1680",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Jang de Pertuaan en syne brander, Koningen tot Andragiry",
+   "note": "Teks OCR rusak; \"brander\" dibaca peneliti sebagai broeder (hipotesis bacaan). Surat Gubernur Jenderal 1680.",
+   "period": [
+    1680,
+    1680
+   ],
+   "place_hint": "Indragiri",
+   "place_id": "PLACE:LUAR",
+   "polity": "INDRAGIRI",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "x": 14.0,
+   "y": 55.0,
+   "z": 0.0
   },
   {
    "cluster": {
@@ -32612,6 +33040,7 @@
    ],
    "place_hint": "Painan (akta)",
    "place_id": "PLACE:PAINAN",
+   "polity": "BANDAR_X",
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "x": 14.0,
    "y": 62.0,
@@ -32646,6 +33075,7 @@
    ],
    "place_hint": "Painan (akta)",
    "place_id": "PLACE:PAINAN",
+   "polity": "BANDAR_X",
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "x": 14.0,
    "y": 62.0,
@@ -32681,6 +33111,7 @@
    ],
    "place_hint": "Billiton/Tulang Bawang",
    "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "x": 14.0,
    "y": 61.0,
@@ -32715,6 +33146,7 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": "TITLE:KEYSER_INDRAPOERA",
    "x": 32.0,
    "y": 55.0,
@@ -32749,6 +33181,7 @@
    ],
    "place_hint": "Minangkabau",
    "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
    "title_line_id": "TITLE:KEYSER_MINANCABO",
    "x": 0.0,
    "y": 54.0,
@@ -32784,6 +33217,7 @@
    ],
    "place_hint": null,
    "place_id": "PLACE:UMUM",
+   "polity": null,
    "title_line_id": null,
    "x": 48.4,
    "y": 41.5,
@@ -32819,6 +33253,7 @@
    ],
    "place_hint": "binnenkant (sisi dalam)",
    "place_id": "PLACE:UMUM",
+   "polity": null,
    "title_line_id": null,
    "x": -1.2,
    "y": 54.0,
@@ -32863,6 +33298,7 @@
    ],
    "place_hint": "Cottatenga/Padang",
    "place_id": "PLACE:COTTATENGA",
+   "polity": null,
    "title_line_id": "TITLE:POETY",
    "x": 18.0,
    "y": 52.0,
@@ -32897,10 +33333,47 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": "TITLE:POETY",
    "x": 18.0,
    "y": 48.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 69.65,
+    "y": 38,
+    "z": 1.301
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4556,
+      "line_start": 4556,
+      "volume": "DR1663"
+     },
+     "quote": "Kende Maradja"
+    }
+   ],
+   "id": "H:PONGELOU_KENDE_MARADJE_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "pongelou Kende Maradje",
+   "note": "Pongelou di bawah Radja Plangey, bertempat di Batancapas (DR1663 L4513-4516, kalimat terpecah tabel OCR). Ejaan sumber: Maradje (L4516) dan Maradja (L4556).",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Batancapas",
+   "place_id": "PLACE:BATANGCAPAS",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "x": 82.4,
+   "y": 38.0,
+   "z": 1.5
   },
   {
    "anchor": null,
@@ -32932,8 +33405,9 @@
    ],
    "place_hint": "Cottatenga",
    "place_id": "PLACE:COTTATENGA",
+   "polity": null,
    "title_line_id": null,
-   "x": 81.2,
+   "x": 83.6,
    "y": 41.5,
    "z": 1.5
   },
@@ -32966,6 +33440,7 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_BESAER",
    "x": 36.0,
    "y": 48.0,
@@ -33000,6 +33475,7 @@
    ],
    "place_hint": null,
    "place_id": "PLACE:UMUM",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_CARBOU",
    "x": 46.0,
    "y": 38.0,
@@ -33034,6 +33510,7 @@
    ],
    "place_hint": "Pienen",
    "place_id": "PLACE:PAINAN",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_CARBOU",
    "x": 46.0,
    "y": 41.5,
@@ -33069,17 +33546,18 @@
    ],
    "place_hint": "Batangcapas/Indrapura",
    "place_id": "PLACE:BATANGCAPAS",
+   "polity": null,
    "title_line_id": null,
-   "x": 82.4,
+   "x": 84.8,
    "y": 48.0,
    "z": 1.5
   },
   {
    "anchor": "H:KEYSER_INDRAPOERA_1680",
    "cluster": {
-    "x": 88.0,
+    "x": 87.594,
     "y": 55,
-    "z": 0.0
+    "z": 0.372
    },
    "evidence": [
     {
@@ -33104,6 +33582,7 @@
    ],
    "place_hint": "Jambi/Malaka (surat dibawa kapal Tionghoa dari Malaka)",
    "place_id": "PLACE:LUAR",
+   "polity": null,
    "title_line_id": null,
    "x": 33.2,
    "y": 55.0,
@@ -33138,6 +33617,7 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_MALAFARCHA",
    "x": 28.0,
    "y": 48.0,
@@ -33182,6 +33662,7 @@
    ],
    "place_hint": "Indrapura/Sillida",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_MALAFARCHA",
    "x": 28.0,
    "y": 38.0,
@@ -33217,6 +33698,7 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
    "x": 1.2,
    "y": 42.0,
@@ -33252,8 +33734,9 @@
    ],
    "place_hint": "Batangcapas",
    "place_id": "PLACE:BATANGCAPAS",
+   "polity": null,
    "title_line_id": null,
-   "x": 83.6,
+   "x": 86.0,
    "y": 48.0,
    "z": 1.5
   },
@@ -33286,6 +33769,7 @@
    ],
    "place_hint": null,
    "place_id": "PLACE:UMUM",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_MANSOR_CHIA",
    "x": 32.0,
    "y": 38.0,
@@ -33320,6 +33804,7 @@
    ],
    "place_hint": null,
    "place_id": "PLACE:UMUM",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_PANJANG",
    "x": 50.0,
    "y": 38.0,
@@ -33354,6 +33839,7 @@
    ],
    "place_hint": "Atchin",
    "place_id": "PLACE:LUAR",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_PANJANG",
    "x": 50.0,
    "y": 48.0,
@@ -33389,6 +33875,7 @@
    ],
    "place_hint": "Indrapura/Majuta",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
    "x": 29.2,
    "y": 38.0,
@@ -33424,6 +33911,7 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
    "x": -1.2,
    "y": 42.0,
@@ -33458,6 +33946,7 @@
    ],
    "place_hint": "Painan/Sillida",
    "place_id": "PLACE:PAINAN",
+   "polity": null,
    "title_line_id": "TITLE:RADJA_PANJANG",
    "x": 50.0,
    "y": 36.0,
@@ -33493,9 +33982,46 @@
    ],
    "place_hint": "Cottatenga",
    "place_id": "PLACE:COTTATENGA",
+   "polity": null,
    "title_line_id": null,
-   "x": 84.8,
+   "x": 87.2,
    "y": 41.5,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 55.726,
+    "y": 38,
+    "z": -2.112
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4518,
+      "line_start": 4517,
+      "volume": "DR1663"
+     },
+     "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja"
+    }
+   ],
+   "id": "H:SIRE_INDRA_PALAWANG_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sire Indra Palawang",
+   "note": "Disebut bersama Sultan Samporna sebagai di bawah pongelou Kende Maradje.",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "x": 88.4,
+   "y": 38.0,
    "z": 1.5
   },
   {
@@ -33527,6 +34053,7 @@
    ],
    "place_hint": "Painan/Sillida",
    "place_id": "PLACE:PAINAN",
+   "polity": null,
    "title_line_id": "TITLE:SAMPORNA",
    "x": 46.0,
    "y": 36.0,
@@ -33562,6 +34089,7 @@
    ],
    "place_hint": "Indrapura/Sillida",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
    "x": 26.8,
    "y": 38.0,
@@ -33569,9 +34097,9 @@
   },
   {
    "cluster": {
-    "x": 55.726,
+    "x": 57.682,
     "y": 38,
-    "z": -2.112
+    "z": 1.418
    },
    "evidence": [
     {
@@ -33596,6 +34124,7 @@
    ],
    "place_hint": "Sillida",
    "place_id": "PLACE:SILLIDA",
+   "polity": null,
    "title_line_id": "TITLE:SAMPORNA",
    "x": 46.0,
    "y": 38.0,
@@ -33630,6 +34159,7 @@
    ],
    "place_hint": "Pienen",
    "place_id": "PLACE:PAINAN",
+   "polity": null,
    "title_line_id": "TITLE:SAMPORNA",
    "x": 46.0,
    "y": 56.0,
@@ -33665,8 +34195,9 @@
    ],
    "place_hint": "Atchin/Batangcapas",
    "place_id": "PLACE:LUAR",
+   "polity": null,
    "title_line_id": null,
-   "x": 86.0,
+   "x": 89.6,
    "y": 48.0,
    "z": 1.5
   },
@@ -33700,8 +34231,9 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
-   "x": 87.2,
+   "x": 90.8,
    "y": 48.0,
    "z": 1.5
   },
@@ -33735,6 +34267,7 @@
    ],
    "place_hint": "Indrapura",
    "place_id": "PLACE:INDRAPURA",
+   "polity": null,
    "title_line_id": null,
    "x": 2.4,
    "y": 42.0,
@@ -33833,7 +34366,7 @@
    "lane_z": 0,
    "last_year": 1681,
    "n_attestations": 70,
-   "n_holders": 1,
+   "n_holders": 2,
    "pattern": "sill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [],
    "slot_x": 56,
@@ -33901,7 +34434,7 @@
    "lane_z": 0,
    "last_year": 1673,
    "n_attestations": 10,
-   "n_holders": 3,
+   "n_holders": 4,
    "pattern": "batan?g?\\s*-?capas|bantaen\\s*capas|bantancapas",
    "researcher_glosses": [],
    "slot_x": 70,
@@ -34490,7 +35023,7 @@
    "lane_z": 0,
    "last_year": 1680,
    "n_attestations": 7,
-   "n_holders": 3,
+   "n_holders": 7,
    "pattern": "andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\\bmanna\\b",
    "researcher_glosses": [],
    "slot_x": 88,
@@ -35163,6 +35696,147 @@
     "year": 1976
    }
   }
+ },
+ "structure": {
+  "edges": [
+   {
+    "confidence": "HIGH",
+    "from": "STRUCT:BANDAR_X",
+    "id": "SE:BANDAR_X_ASAL_SUNGAI_PAGU",
+    "kind": "ASAL_USUL_WILAYAH",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4513,
+     "line_start": 4512,
+     "volume": "DR1663"
+    },
+    "note": "Empat Koning \"alle afkomstig van de oude Songypagouers\" (L4510-4513); asal-usul wilayah/kelompok, bukan hubungan orang tua-anak antar orang.",
+    "quote": "naem dragen ende werden als vaders erkent.",
+    "to": "STRUCT:SUNGAI_PAGU"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:SIRE_INDRA_PALAWANG_1663",
+    "id": "SE:INDRA_PALAWANG_DI_BAWAH_KENDE",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4518,
+     "line_start": 4517,
+     "volume": "DR1663"
+    },
+    "note": "",
+    "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
+    "to": "H:PONGELOU_KENDE_MARADJE_1663"
+   },
+   {
+    "confidence": "MEDIUM",
+    "from": "H:PONGELOU_KENDE_MARADJE_1663",
+    "id": "SE:KENDE_MARADJE_DI_BAWAH_PALANGAI",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4516,
+     "line_start": 4513,
+     "volume": "DR1663"
+    },
+    "note": "Kalimat \"ende heeft onder sich pongelou Kende Maradje\" terpecah oleh tabel OCR (L4514-4516).",
+    "quote": "De eerste is genaemt Radja Plangey",
+    "to": "SEAT:BANDAR_X:PALANGAI"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:SULTAN_SAMPORNA_1663",
+    "id": "SE:SAMPORNA_DI_BAWAH_KENDE",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4518,
+     "line_start": 4517,
+     "volume": "DR1663"
+    },
+    "note": "",
+    "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
+    "to": "H:PONGELOU_KENDE_MARADJE_1663"
+   }
+  ],
+  "seats": [
+   {
+    "forms": [
+     "Radja Ajerhadgy",
+     "Ajer Hadji"
+    ],
+    "gloss": "Raja Air Haji",
+    "id": "SEAT:BANDAR_X:AIR_HAJI",
+    "label": "Radja Ajerhadgy",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4525,
+     "line_start": 4525,
+     "volume": "DR1663"
+    },
+    "quote": "Ajerhadgy ende nae hem volgt Radja Indra Moeda"
+   },
+   {
+    "forms": [
+     "Radja Bonge Passang",
+     "Lakithan"
+    ],
+    "gloss": "Raja Bungo Pasang",
+    "id": "SEAT:BANDAR_X:BUNGO_PASANG",
+    "label": "Radja Bonge Passang en Lakithan",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4521,
+     "line_start": 4521,
+     "volume": "DR1663"
+    },
+    "quote": "De derde is genaemt Radja Bonge Passang en Lakithan"
+   },
+   {
+    "forms": [
+     "Radja Cambang"
+    ],
+    "gloss": "Raja Kambang",
+    "id": "SEAT:BANDAR_X:KAMBANG",
+    "label": "Radja Cambang",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4518,
+     "line_start": 4518,
+     "volume": "DR1663"
+    },
+    "quote": "De tweede is genaemt Radja Cambang ende"
+   },
+   {
+    "forms": [
+     "Radja Plangey",
+     "Plangley"
+    ],
+    "gloss": "Raja Palangai",
+    "id": "SEAT:BANDAR_X:PALANGAI",
+    "label": "Radja Plangey",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4513,
+     "line_start": 4513,
+     "volume": "DR1663"
+    },
+    "quote": "De eerste is genaemt Radja Plangey"
+   }
+  ],
+  "structures": [
+   {
+    "gloss": "Sapuluah Buah Banda",
+    "id": "STRUCT:BANDAR_X",
+    "label": "Bandar X (Sapuluah Buah Banda)"
+   },
+   {
+    "gloss": "",
+    "id": "STRUCT:SUNGAI_PAGU",
+    "label": "Sungai Pagu (Songypagou)"
+   }
+  ]
  },
  "title_lines": [
   {

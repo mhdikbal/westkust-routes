@@ -319,6 +319,20 @@ class VizExport(unittest.TestCase):
         self.assertIn("belum disatukan", a["note"])
         self.assertTrue(all(c["locator"]["line_start"] > 0 for c in a["contexts"]))
 
+    def test_structure_and_cross_place_titles_exported(self):
+        st = self.v["structure"]
+        self.assertEqual(len(st["seats"]), 4)
+        self.assertEqual({x["gloss"] for x in st["seats"]}, {"Raja Palangai", "Raja Kambang", "Raja Bungo Pasang", "Raja Air Haji"})
+        self.assertTrue(any(e["kind"] == "ASAL_USUL_WILAYAH" for e in st["edges"]))
+        cp = {x["title_line_id"]: x for x in self.v["cross_place_titles"]}
+        jdp = cp["TITLE:JANG_DE_PERTUAN"]
+        self.assertGreaterEqual(jdp["n_places"], 4)
+        self.assertTrue({"INDRAGIRI", "BAYANG", "MINANGKABAU"} <= {x["polity"] for x in jdp["holders"] if x["polity"]})
+        sam = cp["TITLE:SAMPORNA"]
+        self.assertTrue({"PLACE:PAINAN", "PLACE:SILLIDA"} <= set(sam["place_ids"]))
+        self.assertIn("belum", jdp["caution"].lower())                                # sebaran tempat bukan bukti satu garis
+        self.assertTrue(all(x["n_places"] >= 2 for x in cp.values()))
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

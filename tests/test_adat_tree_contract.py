@@ -396,5 +396,117 @@ class Seed(unittest.TestCase):
             self.assertIn(norm(q), norm(seg), (q, loc))
 
 
+def structured():
+    d = base()
+    d["structures"] = [{"structure_id": "STRUCT:X", "label": "X", "evidence": [ev()]}, {"structure_id": "STRUCT:Y", "label": "Y", "evidence": [ev()]}]
+    d["seats"] = [{"seat_id": "SEAT:X:1", "structure_id": "STRUCT:X", "label": "Kursi 1", "designation_kind": "DESIGNASI_TOPONIMIK",
+                   "individual_identity_claimed": False, "source_forms": ["Plangey"], "evidence": [ev()]}]
+    d["structure_edges"] = [{"edge_id": "SE:1", "kind": "MEMBAWAHI", "from_id": "H:A1", "to_id": "SEAT:X:1", "quote": "kutipan uji",
+                             "locator": ev()["locator"], "confidence": "MEDIUM"},
+                            {"edge_id": "SE:2", "kind": "ASAL_USUL_WILAYAH", "from_id": "STRUCT:X", "to_id": "STRUCT:Y", "quote": "kutipan uji",
+                             "locator": ev()["locator"], "confidence": "MEDIUM"}]
+    return d
+
+
+class Structures(unittest.TestCase):
+    def test_structured_doc_valid(self):
+        self.assertEqual(S.validate(structured()), [])
+
+    def test_seat_must_be_toponymic_designation_not_person_or_title(self):
+        d = structured(); d["seats"][0]["designation_kind"] = "GELAR"
+        self.assertIn("E_SEAT_AS_TITLE", codes(d))
+        d = structured(); d["seats"][0]["individual_identity_claimed"] = True
+        self.assertIn("E_SEAT_AS_TITLE", codes(d))
+        d = structured(); d["seats"][0]["structure_id"] = "STRUCT:NONE"
+        self.assertIn("E_REF_MISSING", codes(d))
+
+    def test_structure_edge_needs_quote_locator_and_known_kind(self):
+        d = structured(); d["structure_edges"][0]["quote"] = ""
+        self.assertIn("E_STRUCT_EDGE_NO_QUOTE", codes(d))
+        d = structured(); del d["structure_edges"][0]["locator"]
+        self.assertIn("E_STRUCT_EDGE_NO_QUOTE", codes(d))
+        d = structured(); d["structure_edges"][0]["kind"] = "PARENT_CHILD"
+        self.assertIn("E_ENUM", codes(d))
+
+    def test_asal_usul_only_between_structures_and_membawahi_never_between_structures(self):
+        d = structured(); d["structure_edges"][1]["from_id"] = "H:A1"
+        self.assertIn("E_STRUCT_EDGE_ENDPOINT", codes(d))
+        d = structured(); d["structure_edges"][0].update(from_id="STRUCT:X", to_id="STRUCT:Y")
+        self.assertIn("E_STRUCT_EDGE_ENDPOINT", codes(d))
+        d = structured(); d["structure_edges"][0]["to_id"] = "SEAT:NONE"
+        self.assertIn("E_REF_MISSING", codes(d))
+
+    def test_multi_polity_title_requires_holder_polity(self):
+        d = base(); d["title_lines"][0]["multi_polity"] = True
+        self.assertIn("E_POLITY_REQUIRED", codes(d))
+        d["holders"][0]["polity"] = "INDRAGIRI"; d["holders"][2]["polity"] = "BAYANG"
+        self.assertNotIn("E_POLITY_REQUIRED", codes(d))
+        d["holders"][0]["polity"] = "ATLANTIS"
+        self.assertIn("E_ENUM", codes(d))
+
+
+class SeedStructures(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+
+    def test_bandar_x_four_seats_toponymic_with_researcher_gloss(self):
+        seats = {x["seat_id"]: x for x in self.d["seats"]}
+        self.assertEqual(set(seats), {"SEAT:BANDAR_X:PALANGAI", "SEAT:BANDAR_X:KAMBANG", "SEAT:BANDAR_X:BUNGO_PASANG", "SEAT:BANDAR_X:AIR_HAJI"})
+        for x in seats.values():
+            self.assertEqual(x["structure_id"], "STRUCT:BANDAR_X")
+            self.assertEqual(x["designation_kind"], "DESIGNASI_TOPONIMIK")
+            self.assertFalse(x["individual_identity_claimed"])
+            self.assertEqual(x["gloss_status"], "HYPOTHESIS_RESEARCHER")
+        self.assertEqual(seats["SEAT:BANDAR_X:BUNGO_PASANG"]["researcher_gloss"], "Raja Bungo Pasang")
+        self.assertEqual(seats["SEAT:BANDAR_X:AIR_HAJI"]["researcher_gloss"], "Raja Air Haji")
+        self.assertEqual({x["structure_id"] for x in self.d["structures"]}, {"STRUCT:BANDAR_X", "STRUCT:SUNGAI_PAGU"})
+
+    def test_origin_edge_sungai_pagu_is_territorial_not_kin(self):
+        e = [x for x in self.d["structure_edges"] if x["kind"] == "ASAL_USUL_WILAYAH"]
+        self.assertEqual(len(e), 1)
+        self.assertEqual((e[0]["from_id"], e[0]["to_id"]), ("STRUCT:BANDAR_X", "STRUCT:SUNGAI_PAGU"))
+        self.assertEqual(e[0]["locator"]["volume"], "DR1663")
+        self.assertFalse(any(k["relation_type"] == "PARENT_CHILD" and ("STRUCT" in k["from_id"] or "SEAT" in k["from_id"]) for k in self.d["kin_edges"]))
+
+    def test_membawahi_chain_samporna_under_pongelou_under_palangai(self):
+        ed = {(x["from_id"], x["to_id"]) for x in self.d["structure_edges"] if x["kind"] == "MEMBAWAHI"}
+        self.assertIn(("H:PONGELOU_KENDE_MARADJE_1663", "SEAT:BANDAR_X:PALANGAI"), ed)
+        self.assertIn(("H:SULTAN_SAMPORNA_1663", "H:PONGELOU_KENDE_MARADJE_1663"), ed)
+
+    def test_jang_de_pertuan_is_multi_polity_with_indragiri_holders(self):
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}["TITLE:JANG_DE_PERTUAN"]
+        self.assertTrue(t["multi_polity"])
+        h = {x["holder_id"]: x for x in self.d["holders"] if x["title_line_id"] == "TITLE:JANG_DE_PERTUAN"}
+        self.assertEqual(h["H:ACHMETCHIA_BAYANG_1681"]["polity"], "BAYANG")
+        self.assertEqual(h["H:JDP_PRETENDER_1686"]["polity"], "MINANGKABAU")
+        ind = {k: v for k, v in h.items() if v["polity"] == "INDRAGIRI"}
+        self.assertEqual(set(ind), {"H:JDP_INDRAGIRI_1664", "H:JDP_INDRAGIRI_1668", "H:JDP_INDRAGIRI_1680"})
+        self.assertEqual(ind["H:JDP_INDRAGIRI_1664"]["evidence"][0]["locator"]["volume"], "CD2")
+
+    def test_ahmad_syah_indragiri_named_holder_not_linked_to_minangkabau_or_bayang(self):
+        hs = {x["holder_id"]: x for x in self.d["holders"]}
+        a = hs["H:AGAMATH_SAGH_INDRAGIRI_1664"]
+        self.assertEqual((a["holder_kind"], a["polity"], a["identity_status"]), ("NAMED_UNBOUND", "INDRAGIRI", "UNRESOLVED"))
+        al = {x["alias_id"]: x for x in self.d["alias_statements"]}["AL:AGAMATH_INDRAGIRI_1664_1758"]
+        self.assertEqual(al["holder_id"], "H:AGAMATH_SAGH_INDRAGIRI_1664")
+        self.assertEqual({e["locator"]["volume"] for e in al["evidence"]}, {"CD2", "CD6"})
+        self.assertFalse(any("H:AGAMATH_SAGH_INDRAGIRI_1664" in (l["a"], l["b"]) for l in self.d["holder_links"]))
+        self.assertFalse(any("H:AGAMATH_SAGH_INDRAGIRI_1664" in (k["from_id"], k["to_id"]) for k in self.d["kin_edges"]))
+
+    def test_structure_quotes_found_at_locators(self):
+        norm = lambda s: re.sub(r"\s+", "", s).lower()
+        cache = {}
+        items = [(v["quote"], v["locator"]) for k in ("structures", "seats") for x in self.d[k] for v in x["evidence"]]
+        items += [(x["quote"], x["locator"]) for x in self.d["structure_edges"]]
+        self.assertGreaterEqual(len(items), 10)
+        for q, loc in items:
+            p = ROOT / loc["file"]
+            if not p.exists():
+                self.skipTest("korpus tidak ada")
+            lines = cache.setdefault(loc["file"], p.read_text(encoding="utf-8").split("\n"))
+            self.assertIn(norm(q), norm("".join(lines[loc["line_start"] - 1:loc["line_end"]])), (q, loc))
+
+
 if __name__ == "__main__":
     unittest.main()

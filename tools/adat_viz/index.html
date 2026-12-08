@@ -75,8 +75,10 @@
     </div>
   </aside>
 
-  <section class="stage" aria-label="Pohon adat 3D: waktu sebagai sumbu tegak">
+  <section id="stage" class="stage" aria-label="Pohon adat 3D: waktu sebagai sumbu tegak">
     <div id="canvas-host" class="canvas-host"></div>
+    <div id="place-ruler" class="place-ruler" aria-label="Penggaris nama wilayah"></div>
+    <div class="pan-bar" role="group" aria-label="Geser tampilan"><button type="button" id="btn-pan-left" title="Geser ke kiri (A atau Shift+←)" aria-label="Geser ke kiri">◀ Geser</button><input id="pan-slider" type="range" min="-20" max="115" step="1" value="45" aria-label="Posisi horizontal"><button type="button" id="btn-pan-right" title="Geser ke kanan (D atau Shift+→)" aria-label="Geser ke kanan">Geser ▶</button></div>
     <div id="table-host" class="table-host" hidden></div>
     <div id="hover" class="hover" hidden></div>
     <p class="hint" id="hint">Seret untuk memutar · gulir untuk memperbesar · klik simpul untuk bukti</p>
@@ -117,7 +119,7 @@
     <ul class="keys">
       <li><kbd>seret</kbd> putar · <kbd>gulir</kbd>/<kbd>＋</kbd><kbd>－</kbd> perbesar · <kbd>klik kanan + seret</kbd> geser</li>
       <li><kbd>1</kbd> Depan · <kbd>2</kbd> Samping · <kbd>3</kbd> Miring · <kbd>←</kbd><kbd>→</kbd> ganti tahun</li>
-      <li><kbd>K</kbd> garis gelar/klaster tempat · <kbd>/</kbd> cari · <kbd>N</kbd> semua nama · <kbd>T</kbd> tabel · <kbd>?</kbd> bantuan · <kbd>Esc</kbd> tutup</li>
+      <li><kbd>A</kbd>/<kbd>D</kbd> atau <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> atau <kbd>Shift</kbd>+gulir geser kiri-kanan · <kbd>K</kbd> garis gelar/klaster tempat · <kbd>/</kbd> cari · <kbd>N</kbd> semua nama · <kbd>T</kbd> tabel · <kbd>?</kbd> bantuan · <kbd>Esc</kbd> tutup</li>
     </ul>
     <button id="btn-help-close" type="button">Mengerti</button>
   </div>

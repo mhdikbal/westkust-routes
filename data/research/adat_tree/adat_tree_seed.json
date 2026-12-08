@@ -2,6 +2,36 @@
   "alias_statements": [
     {
       "alias_forms": [
+        "Agamath-Sagh Nasrodin Bardanlath",
+        "Agmath Saleh Nadsar-Oedien Berdaulath"
+      ],
+      "alias_id": "AL:AGAMATH_INDRAGIRI_1664_1758",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD2.md",
+            "line_end": 13487,
+            "line_start": 13487,
+            "volume": "CD2"
+          },
+          "quote": "Sultan Agamath-Sagh Nasrodin Bardanlath,"
+        },
+        {
+          "locator": {
+            "file": "docs/cd/CD6.md",
+            "line_end": 7082,
+            "line_start": 7080,
+            "volume": "CD6"
+          },
+          "quote": "Sulthan Agmath Saleh Nadsar-Oedien Berdaulath, en"
+        }
+      ],
+      "holder_id": "H:AGAMATH_SAGH_INDRAGIRI_1664",
+      "note": "CD6 (kontrak 1 Okt 1758) menyebut raja Indragiri pada kontrak 27 Okt 1664 dengan ejaan ini; ejaan retrospektif, 'Saleh' berbeda dari 'Sagh'.",
+      "scope": "HOLDER_AT_TIME"
+    },
+    {
+      "alias_forms": [
         "Manieabousen Keyser",
         "Jaugh de Pertusugh Padueca Siry Sulthan Ardimantchie"
       ],
@@ -208,6 +238,7 @@
       "note": "Regent Bayang: homonim Achmet-chia; tidak ditautkan dengan raja Minangkabau (indeks CD3 memisahkan keduanya).",
       "period": "1681",
       "place_hint": "Bayang",
+      "polity": "BAYANG",
       "source_form": "Jang de Pertuan Sultan Achmet-chia tot Bajangh",
       "title_line_id": "TITLE:JANG_DE_PERTUAN"
     },
@@ -261,6 +292,28 @@
       "place_hint": "Minangkabau",
       "source_form": "Paducea Sire Sultan Achmetchia ... Hubasil Alam",
       "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD2.md",
+            "line_end": 13487,
+            "line_start": 13487,
+            "volume": "CD2"
+          },
+          "quote": "Sultan Agamath-Sagh Nasrodin Bardanlath,"
+        }
+      ],
+      "holder_id": "H:AGAMATH_SAGH_INDRAGIRI_1664",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "Nama Sultan Indragiri dalam kontrak 28 Okt 1664. Ejaan CD6 1758 berbeda (lihat alias). Tidak ditautkan ke Achmet-chia Minangkabau atau Bayang: kesamaan ejaan bukan bukti satu orang.",
+      "period": "1664",
+      "place_hint": "Indragiri",
+      "polity": "INDRAGIRI",
+      "source_form": "Sultan Agamath-Sagh Nasrodin Bardanlath",
+      "title_line_id": null
     },
     {
       "evidence": [
@@ -431,6 +484,72 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/cd/CD2.md",
+            "line_end": 13488,
+            "line_start": 13488,
+            "volume": "CD2"
+          },
+          "quote": "de 2 gebroeders Jang de Pertuan"
+        }
+      ],
+      "holder_id": "H:JDP_INDRAGIRI_1664",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Dua bersaudara memegang gelar bersama dalam kontrak 28 Okt 1664 (satu pemegang-pada-waktu untuk dua orang); editor CD2 mencatat koning tua dan muda (L13504-13507). Tidak ditautkan ke Jang de Pertuan Minangkabau atau Bayang.",
+      "period": "1664",
+      "place_hint": "Indragiri",
+      "polity": "INDRAGIRI",
+      "source_form": "de 2 gebroeders Jang de Pertuan",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1668-1669.md",
+            "line_end": 1046,
+            "line_start": 1046,
+            "volume": "DR1668-1669"
+          },
+          "quote": "vier vaertuygen van Jang de Pertuan genomen"
+        }
+      ],
+      "holder_id": "H:JDP_INDRAGIRI_1668",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Surat Dato Tommagon dari Indragiri: Jambi merampas empat perahu Jang de Pertuan; penulis di Indragiri, jadi penguasa Indragiri.",
+      "period": "1668",
+      "place_hint": "Indragiri",
+      "polity": "INDRAGIRI",
+      "source_form": "Jang de Pertuan",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1680.md",
+            "line_end": 13008,
+            "line_start": 13008,
+            "volume": "DR1680"
+          },
+          "quote": "en syne brander, Koningen"
+        }
+      ],
+      "holder_id": "H:JDP_INDRAGIRI_1680",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Teks OCR rusak; \"brander\" dibaca peneliti sebagai broeder (hipotesis bacaan). Surat Gubernur Jenderal 1680.",
+      "period": "1680",
+      "place_hint": "Indragiri",
+      "polity": "INDRAGIRI",
+      "source_form": "Jang de Pertuaan en syne brander, Koningen tot Andragiry",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/cd/CD3.md",
             "line_end": 18831,
             "line_start": 18831,
@@ -445,6 +564,7 @@
       "note": "Jongste = terjemahan editor CD3; tidak dinyatakan teks akta.",
       "period": "1687",
       "place_hint": "Painan (akta)",
+      "polity": "BANDAR_X",
       "source_form": "Jang de pertuang nang moeda",
       "title_line_id": "TITLE:JANG_DE_PERTUAN"
     },
@@ -466,6 +586,7 @@
       "note": "Oudste/eerste = terjemahan editor CD3; tidak dinyatakan teks akta.",
       "period": "1687",
       "place_hint": "Painan (akta)",
+      "polity": "BANDAR_X",
       "source_form": "Jang de pertuang nang satie",
       "title_line_id": "TITLE:JANG_DE_PERTUAN"
     },
@@ -488,6 +609,7 @@
       "note": "GM menyebutnya titulair dan gewaand ('gewaande heylige en opgeworpe Conink', GM 1687); dibedakan dari Manicabosen Keyser yang sah; identitas dengan pemegang Pagaruyung tidak ditentukan.",
       "period": "1686",
       "place_hint": "Billiton/Tulang Bawang",
+      "polity": "MINANGKABAU",
       "source_form": "titulairen Konink van Manicabo, genaamt Jang de Pertuan",
       "title_line_id": "TITLE:JANG_DE_PERTUAN"
     },
@@ -622,6 +744,28 @@
       "place_hint": "Indrapura",
       "source_form": "Radja Poety",
       "title_line_id": "TITLE:POETY"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4556,
+            "line_start": 4556,
+            "volume": "DR1663"
+          },
+          "quote": "Kende Maradja"
+        }
+      ],
+      "holder_id": "H:PONGELOU_KENDE_MARADJE_1663",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "Pongelou di bawah Radja Plangey, bertempat di Batancapas (DR1663 L4513-4516, kalimat terpecah tabel OCR). Ejaan sumber: Maradje (L4516) dan Maradja (L4556).",
+      "period": "1663",
+      "place_hint": "Batancapas",
+      "polity": "BANDAR_X",
+      "source_form": "pongelou Kende Maradje",
+      "title_line_id": null
     },
     {
       "evidence": [
@@ -978,6 +1122,28 @@
       "period": "1666-1667",
       "place_hint": "Cottatenga",
       "source_form": "Siery Radja Oulobalangh",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4518,
+            "line_start": 4517,
+            "volume": "DR1663"
+          },
+          "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja"
+        }
+      ],
+      "holder_id": "H:SIRE_INDRA_PALAWANG_1663",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "Disebut bersama Sultan Samporna sebagai di bawah pongelou Kende Maradje.",
+      "period": "1663",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "Sire Indra Palawang",
       "title_line_id": null
     },
     {
@@ -1553,6 +1719,197 @@
     }
   ],
   "schema": "adat_tree/1",
+  "seats": [
+    {
+      "designation_kind": "DESIGNASI_TOPONIMIK",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4525,
+            "line_start": 4525,
+            "volume": "DR1663"
+          },
+          "quote": "Ajerhadgy ende nae hem volgt Radja Indra Moeda"
+        }
+      ],
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "individual_identity_claimed": false,
+      "label": "Radja Ajerhadgy",
+      "researcher_gloss": "Raja Air Haji",
+      "seat_id": "SEAT:BANDAR_X:AIR_HAJI",
+      "source_forms": [
+        "Radja Ajerhadgy",
+        "Ajer Hadji"
+      ],
+      "structure_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "designation_kind": "DESIGNASI_TOPONIMIK",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4521,
+            "line_start": 4521,
+            "volume": "DR1663"
+          },
+          "quote": "De derde is genaemt Radja Bonge Passang en Lakithan"
+        }
+      ],
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "individual_identity_claimed": false,
+      "label": "Radja Bonge Passang en Lakithan",
+      "researcher_gloss": "Raja Bungo Pasang",
+      "seat_id": "SEAT:BANDAR_X:BUNGO_PASANG",
+      "source_forms": [
+        "Radja Bonge Passang",
+        "Lakithan"
+      ],
+      "structure_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "designation_kind": "DESIGNASI_TOPONIMIK",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4518,
+            "line_start": 4518,
+            "volume": "DR1663"
+          },
+          "quote": "De tweede is genaemt Radja Cambang ende"
+        }
+      ],
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "individual_identity_claimed": false,
+      "label": "Radja Cambang",
+      "researcher_gloss": "Raja Kambang",
+      "seat_id": "SEAT:BANDAR_X:KAMBANG",
+      "source_forms": [
+        "Radja Cambang"
+      ],
+      "structure_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "designation_kind": "DESIGNASI_TOPONIMIK",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4513,
+            "line_start": 4513,
+            "volume": "DR1663"
+          },
+          "quote": "De eerste is genaemt Radja Plangey"
+        }
+      ],
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "individual_identity_claimed": false,
+      "label": "Radja Plangey",
+      "researcher_gloss": "Raja Palangai",
+      "seat_id": "SEAT:BANDAR_X:PALANGAI",
+      "source_forms": [
+        "Radja Plangey",
+        "Plangley"
+      ],
+      "structure_id": "STRUCT:BANDAR_X"
+    }
+  ],
+  "structure_edges": [
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:BANDAR_X_ASAL_SUNGAI_PAGU",
+      "from_id": "STRUCT:BANDAR_X",
+      "kind": "ASAL_USUL_WILAYAH",
+      "locator": {
+        "file": "docs/DR/DR1663.md",
+        "line_end": 4513,
+        "line_start": 4512,
+        "volume": "DR1663"
+      },
+      "note": "Empat Koning \"alle afkomstig van de oude Songypagouers\" (L4510-4513); asal-usul wilayah/kelompok, bukan hubungan orang tua-anak antar orang.",
+      "quote": "naem dragen ende werden als vaders erkent.",
+      "to_id": "STRUCT:SUNGAI_PAGU"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:INDRA_PALAWANG_DI_BAWAH_KENDE",
+      "from_id": "H:SIRE_INDRA_PALAWANG_1663",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/DR/DR1663.md",
+        "line_end": 4518,
+        "line_start": 4517,
+        "volume": "DR1663"
+      },
+      "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
+      "to_id": "H:PONGELOU_KENDE_MARADJE_1663"
+    },
+    {
+      "confidence": "MEDIUM",
+      "edge_id": "SE:KENDE_MARADJE_DI_BAWAH_PALANGAI",
+      "from_id": "H:PONGELOU_KENDE_MARADJE_1663",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/DR/DR1663.md",
+        "line_end": 4516,
+        "line_start": 4513,
+        "volume": "DR1663"
+      },
+      "note": "Kalimat \"ende heeft onder sich pongelou Kende Maradje\" terpecah oleh tabel OCR (L4514-4516).",
+      "quote": "De eerste is genaemt Radja Plangey",
+      "to_id": "SEAT:BANDAR_X:PALANGAI"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:SAMPORNA_DI_BAWAH_KENDE",
+      "from_id": "H:SULTAN_SAMPORNA_1663",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/DR/DR1663.md",
+        "line_end": 4518,
+        "line_start": 4517,
+        "volume": "DR1663"
+      },
+      "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
+      "to_id": "H:PONGELOU_KENDE_MARADJE_1663"
+    }
+  ],
+  "structures": [
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4503,
+            "line_start": 4503,
+            "volume": "DR1663"
+          },
+          "quote": "Welcke 10 bandars ofte quartieren elck onder sich noch hebben"
+        }
+      ],
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "label": "Bandar X (Sapuluah Buah Banda)",
+      "researcher_gloss": "Sapuluah Buah Banda",
+      "structure_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4512,
+            "line_start": 4512,
+            "volume": "DR1663"
+          },
+          "quote": "Songypagouers,"
+        }
+      ],
+      "label": "Sungai Pagu (Songypagou)",
+      "structure_id": "STRUCT:SUNGAI_PAGU"
+    }
+  ],
   "title_lines": [
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
@@ -1595,6 +1952,7 @@
       "individual_identity_claimed": false,
       "label": "Jang de Pertuan",
       "layer": "LOCAL_GELAR",
+      "multi_polity": true,
       "note": "Rumus lokal yang dipakai banyak polity (Indragiri, Bayang, Siam, Jakatra, Minangkabau); bukan penanda khusus raja Minangkabau.",
       "source_forms": [
         "Jang de Pertuan",

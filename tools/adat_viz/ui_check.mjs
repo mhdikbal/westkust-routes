@@ -20,7 +20,7 @@ await page.waitForTimeout(1200);
 ok('V-0 bantuan "Cara membaca" tampil pada kunjungan pertama dan bisa ditutup', await page.locator('#help').isVisible() && /Waktu adalah sumbu tegak/.test(await page.locator('#help').innerText()));
 await page.locator('#btn-help-close').click(); await page.waitForTimeout(200);
 ok('V-0b bantuan tertutup', await page.locator('#help').isHidden());
-ok('V-1 statistik data tampil', /13 garis gelar · 44 pemegang · 22 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
+ok('V-1 statistik data tampil', /13 garis gelar · 50 pemegang · 22 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
 const webgl = await page.evaluate(() => window.adatViz.state.webgl);
 ok('V-2 kanvas WebGL ada (atau cadangan tabel aktif)', webgl ? (await page.locator('#canvas-host canvas').count()) === 1 : !(await page.locator('#table-host').isHidden()), 'webgl=' + webgl);
 const pixels = webgl ? await page.evaluate(() => { const c = document.querySelector('#canvas-host canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
@@ -54,7 +54,7 @@ ok('V-11 penyaring lapisan dapat dimatikan tanpa galat', hidden === 'ok' || hidd
 await page.locator('[data-layer="L1_VOC_EXONYM"]').check();
 // tampilan tabel
 await page.locator('#btn-view').click(); await page.waitForTimeout(200);
-ok('V-12 tampilan tabel: 44 baris, bisa difokus', (await page.locator('#table-host tbody tr').count()) === 44);
+ok('V-12 tampilan tabel: 50 baris, bisa difokus', (await page.locator('#table-host tbody tr').count()) === 50);
 await page.locator('#table-host tr[data-id="H:POETI_1677"]').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
 p = await page.locator('#panel-body').innerText();
 ok('V-13 keyboard Enter pada tabel membuka bukti CD3 Poeti', /CD3/.test(p) && /Cottatenga/.test(p));
@@ -81,7 +81,7 @@ if (webgl) {
   const before = await page.locator('.label.holder:visible').count();
   await page.locator('#btn-names').click(); await page.waitForTimeout(200);
   const after = await page.locator('.label.holder:visible').count();
-  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 44 && after > before, `sebelum=${before} sesudah=${after}`);
+  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 50 && after > before, `sebelum=${before} sesudah=${after}`);
   await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100);
   ok('V-24 tombol panah mengganti tahun', /tahun=/.test(page.url()));
   await page.screenshot({ path: SHOTS + '/adat_nav.png' });
@@ -191,6 +191,34 @@ ok('V-52 Radja Tanckas: penempatan Priaman berlabel hipotesis peneliti', /Tempat
 await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
 p = await page.locator('#panel-body').innerText();
 ok('V-53 analisis memuat celah bukti pergerakan Tigablas Kota ke Bayang dan perang Bayang 1663', /Tigablas Kota/.test(p) && /Belum ada bukti/.test(p) && /Bayang/.test(p), p.slice(0, 60));
+
+// geser kiri-kanan dan penggaris nama wilayah
+if (webgl) {
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(700);
+  const x0 = await page.evaluate(() => window.adatViz.targetX());
+  await page.locator('#btn-pan-right').click(); await page.waitForTimeout(200);
+  const x1 = await page.evaluate(() => window.adatViz.targetX());
+  await page.locator('#btn-pan-left').click(); await page.locator('#btn-pan-left').click(); await page.waitForTimeout(200);
+  const x2 = await page.evaluate(() => window.adatViz.targetX());
+  ok('V-54 tombol Geser kanan/kiri menggeser pandangan', x1 > x0 + 5 && x2 < x1 - 15, `x0=${x0.toFixed(1)} x1=${x1.toFixed(1)} x2=${x2.toFixed(1)}`);
+  await page.keyboard.press('d'); await page.waitForTimeout(150);
+  const x3 = await page.evaluate(() => window.adatViz.targetX());
+  ok('V-55 tombol D menggeser ke kanan; tahun tidak berubah', x3 > x2 + 5 && (await page.evaluate(() => window.adatViz.state.year)) === 1663, `x3=${x3.toFixed(1)}`);
+  const names = await page.evaluate(() => window.adatViz.rulerNames());
+  const box = await page.locator('#place-ruler').boundingBox(); const stage = await page.locator('#stage').boundingBox();
+  ok('V-56 penggaris nama wilayah di atas layar memuat banyak nama tempat', names.length >= 8 && box.y <= stage.y + 2 && box.height <= 120, names.length + ' nama: ' + names.slice(0, 6).join(', '));
+  const rects = await page.$$eval('.ruler-item', (els) => els.filter((e) => e.style.display !== 'none').map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, Math.round(r.top)]; }));
+  let overlap = 0; for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (rects[i][2] === rects[j][2] && rects[i][0] < rects[j][1] - 1 && rects[j][0] < rects[i][1] - 1) overlap++;
+  ok('V-57 nama pada penggaris tidak saling menimpa', overlap === 0, 'tumpang tindih=' + overlap);
+  await page.screenshot({ path: SHOTS + '/adat_penggaris.png' });
+}
+
+await page.goto(URL0 + '?tanpabantuan=1&fokus=PLACE:BANDAR_X'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(300);
+p = await page.locator('#panel-body').innerText();
+ok('V-58 panel Bandar X memuat empat kursi bergloss dan rantai membawahi', /Raja Palangai/.test(p) && /Raja Bungo Pasang/.test(p) && /Raja Air Haji/.test(p) && /berada di bawah/.test(p) && /asal-usul wilayah/.test(p), p.slice(0, 80).replace(/\n+/g, ' | '));
+await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
+p = await page.locator('#panel-body').innerText();
+ok('V-59 analisis memuat gelar lintas tempat dengan peringatan (Jang de Pertuan, Samporna)', /lebih dari satu tempat/.test(p) && /Jang de Pertuan/.test(p) && /Samporna/.test(p) && /belum membuktikan/.test(p), p.slice(0, 60));
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit

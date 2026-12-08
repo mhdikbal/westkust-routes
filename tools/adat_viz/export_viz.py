@@ -143,6 +143,26 @@ def _ev(e):
     return {"quote": e["quote"], "locator": loc}
 
 
+def cross_place_titles(holders, title_lines):
+    """Garis gelar yang pemegangnya tercatat di lebih dari satu tempat. Sebaran tempat BUKAN bukti satu garis atau satu orang."""
+    tl = {t["id"]: t for t in title_lines}
+    by = {}
+    for h in holders:
+        if h.get("title_line_id") and h.get("place_id") and h["place_id"] != "PLACE:UMUM":
+            by.setdefault(h["title_line_id"], []).append(h)
+    out = []
+    for tid, hs in by.items():
+        pids = sorted({h["place_id"] for h in hs})
+        pols = {h.get("polity") for h in hs if h.get("polity")}
+        n_places = len(pids) if len(pids) > 1 else (len(pols) if len(pols) > 1 else 1)
+        if n_places < 2:
+            continue
+        out.append({"title_line_id": tid, "label": tl.get(tid, {}).get("label", tid), "n_places": max(len(pids), len(pols)), "place_ids": pids,
+                    "holders": [{"id": h["id"], "label": h["label"], "period": h["period"], "place_id": h["place_id"], "polity": h.get("polity")} for h in sorted(hs, key=lambda x: x["id"])],
+                    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber."})
+    return sorted(out, key=lambda x: (-x["n_places"], x["title_line_id"]))
+
+
 def build_ahmad_syah():
     import csv as _csv
     with open(AHMAD_SYAH, newline="", encoding="utf-8") as fh:
@@ -250,7 +270,7 @@ def build(seed_path=SEED):
         rec = {"id": h["holder_id"], "label": h["source_form"], "kind": h["holder_kind"], "title_line_id": h.get("title_line_id"),
                "place_id": _place_of(h.get("place_hint"), h["source_form"]),
                "period": per, "y": y_of(per), "place_hint": h.get("place_hint"), "identity_status": h["identity_status"],
-               "note": h.get("note"), "evidence": [_ev(e) for e in h.get("evidence", [])]}
+               "note": h.get("note"), "polity": h.get("polity"), "evidence": [_ev(e) for e in h.get("evidence", [])]}
         if rec["title_line_id"]:
             col = tl[rec["title_line_id"]]
             rec["x"], rec["z"] = col["x"], col["z"]
@@ -426,6 +446,10 @@ def build(seed_path=SEED):
         "attestations": attestations, "places": places, "cluster_cards": cards,
         "political_summary": political_summary, "polity_anchors": anchors,
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
+        "structure": {"structures": [{"id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", "")} for x in seed.get("structures", [])],
+                      "seats": [{"id": x["seat_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "forms": x["source_forms"], "locator": x["evidence"][0]["locator"], "quote": x["evidence"][0]["quote"]} for x in seed.get("seats", [])],
+                      "edges": [{"id": x["edge_id"], "kind": x["kind"], "from": x["from_id"], "to": x["to_id"], "quote": x["quote"], "locator": x["locator"], "confidence": x["confidence"], "note": x.get("note", "")} for x in seed.get("structure_edges", [])]},
+        "cross_place_titles": cross_place_titles(holders, title_lines),
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

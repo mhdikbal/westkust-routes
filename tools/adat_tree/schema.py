@@ -20,6 +20,8 @@ LINEAGE_DIRECTIONS = {"MATRILINEAL", "PATRILINEAL", "UNSPECIFIED"}
 GLOSS_STATUSES = {"HYPOTHESIS_RESEARCHER", "SOURCE_STATED"}
 CAVEAT_TERMS = {"soon", "zoon", "dochter"}
 ALIAS_SCOPE = "HOLDER_AT_TIME"
+POLITIES = {"MINANGKABAU", "BAYANG", "INDRAGIRI", "INDRAPURA", "BANDAR_X", "SUNGAI_PAGU", "PADANG", "OTHER"}
+STRUCT_EDGE_KINDS = {"MEMBAWAHI", "ASAL_USUL_WILAYAH"}   # bukan relasi kerabat; ASAL_USUL_WILAYAH hanya antar struktur
 UNCLE_NEPHEW_TERMS_NEED_CORROBORATION = 2
 _PERIOD = re.compile(r"^(\d{4})(?:-(\d{4}))?$")
 _VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2})$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (wajib letter_id)
@@ -68,6 +70,7 @@ def validate(doc, allow_confirmed=False):
 
     tls = doc.get("title_lines", []); hs = doc.get("holders", []); kes = doc.get("kin_edges", [])
     als = doc.get("alias_statements", []); pns = doc.get("place_notes", [])
+    strs = doc.get("structures", []) or []; seats = doc.get("seats", []) or []; ses = doc.get("structure_edges", []) or []
     for t in tls:
         reg("TITLE_LINE", t.get("title_line_id"))
         if not (_s(t.get("title_line_id")) and t["title_line_id"].startswith("TITLE:")):
@@ -98,6 +101,12 @@ def validate(doc, allow_confirmed=False):
         reg("ALIAS", a.get("alias_id"))
     for p in pns:
         reg("PLACE_NOTE", p.get("place_note_id"))
+    for x in strs:
+        reg("STRUCTURE", x.get("structure_id"))
+    for x in seats:
+        reg("SEAT", x.get("seat_id"))
+    for x in ses:
+        reg("STRUCT_EDGE", x.get("edge_id"))
 
     holder_by_id = {h.get("holder_id"): h for h in hs}
     for h in hs:
@@ -125,6 +134,10 @@ def validate(doc, allow_confirmed=False):
             add("E_NAMED_NO_EVIDENCE", f"{hid}: nama dalam sumber tanpa garis gelar wajib bukti kutipan+locator")
         if not _s(h.get("source_form")):
             add("E_REF_MISSING", f"{hid} tanpa source_form")
+        if "polity" in h and h["polity"] not in POLITIES:
+            add("E_ENUM", f"{hid} polity {h.get('polity')!r}")
+        if tid and (tl_by_id.get(tid) or {}).get("multi_polity") is True and "polity" not in h:
+            add("E_POLITY_REQUIRED", f"{hid}: garis gelar multi_polity ({tid}) mewajibkan polity pada Holder")
         bindings = [(tid, pr)] if titled and pr else []
         for b in h.get("additional_bindings", []) or []:
             br = period_range(b.get("period"))
@@ -137,6 +150,39 @@ def validate(doc, allow_confirmed=False):
                 (t1, r1), (t2, r2) = bindings[i], bindings[j]
                 if r1[0] <= r2[1] and r2[0] <= r1[1] and t1 != t2:
                     add("E_HOLDER_MULTI_BINDING", f"{hid}: {t1} dan {t2} berimpit pada periode")
+
+    for x in strs:
+        if not _s(x.get("structure_id")) or not x["structure_id"].startswith("STRUCT:") or not _s(x.get("label")):
+            add("E_REF_MISSING", f"{x.get('structure_id')}: struktur harus berawalan STRUCT: dan berlabel")
+        if not x.get("evidence") or not all(_ev_ok(e) for e in x["evidence"]):
+            add("E_REF_MISSING", f"{x.get('structure_id')}: bukti kutipan+locator wajib")
+    for x in seats:
+        sid = x.get("seat_id")
+        if x.get("designation_kind") != "DESIGNASI_TOPONIMIK" or x.get("individual_identity_claimed") is not False:
+            add("E_SEAT_AS_TITLE", f"{sid}: kursi hanya penyebutan menurut tempat, bukan gelar atau orang")
+        if ids.get(x.get("structure_id")) != "STRUCTURE":
+            add("E_REF_MISSING", f"{sid}: structure_id tidak ada ({x.get('structure_id')!r})")
+        if x.get("gloss_status") not in (None, "HYPOTHESIS_RESEARCHER", "SOURCE_STATED"):
+            add("E_ENUM", f"{sid} gloss_status {x.get('gloss_status')!r}")
+        if not x.get("evidence") or not all(_ev_ok(e) for e in x["evidence"]):
+            add("E_REF_MISSING", f"{sid}: bukti kutipan+locator wajib")
+    for x in ses:
+        eid = x.get("edge_id")
+        if x.get("kind") not in STRUCT_EDGE_KINDS:
+            add("E_ENUM", f"{eid} kind {x.get('kind')!r}")
+        if x.get("confidence") not in CONFIDENCES:
+            add("E_ENUM", f"{eid} confidence {x.get('confidence')!r}")
+        if not _s(x.get("quote")) or not _locator_ok(x.get("locator")):
+            add("E_STRUCT_EDGE_NO_QUOTE", f"{eid}: kutipan dan locator wajib")
+        a, b = x.get("from_id"), x.get("to_id")
+        ka, kb = ids.get(a), ids.get(b)
+        if ka is None or kb is None:
+            add("E_REF_MISSING", f"{eid}: endpoint tidak ada ({a!r}, {b!r})")
+            continue
+        if x.get("kind") == "ASAL_USUL_WILAYAH" and not (ka == "STRUCTURE" and kb == "STRUCTURE"):
+            add("E_STRUCT_EDGE_ENDPOINT", f"{eid}: ASAL_USUL_WILAYAH hanya antar struktur")
+        if x.get("kind") == "MEMBAWAHI" and not (ka == "HOLDER" and kb in ("HOLDER", "SEAT")):
+            add("E_STRUCT_EDGE_ENDPOINT", f"{eid}: MEMBAWAHI hanya dari Holder ke Holder atau Kursi")
 
     pc_edges = []
     for k in kes:
