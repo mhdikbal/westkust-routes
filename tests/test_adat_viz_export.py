@@ -342,6 +342,13 @@ class VizExport(unittest.TestCase):
         self.assertTrue(all(x["locator"]["volume"] == "HetPainanschContract" for x in e["evidence"][:1]))
         self.assertIn("bukan di DR1663", e["label"])                                   # DR1663-1664 tidak menyatakan pengangkatan
 
+    def test_mamoulia_flagged_as_probable_honorific_epithet(self):
+        cp = {x["title_line_id"]: x for x in self.v["cross_place_titles"]}
+        c = cp["TITLE:MAMOULIA"]
+        self.assertIn("sebutan kehormatan", c["caution"].lower())
+        self.assertIn("Djajadiningrat", c["caution"])
+        self.assertIn("bukan bukti satu garis", c["caution"].lower())
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

@@ -159,7 +159,9 @@ def cross_place_titles(holders, title_lines):
             continue
         out.append({"title_line_id": tid, "label": tl.get(tid, {}).get("label", tid), "n_places": max(len(pids), len(pols)), "place_ids": pids,
                     "holders": [{"id": h["id"], "label": h["label"], "period": h["period"], "place_id": h["place_id"], "polity": h.get("polity")} for h in sorted(hs, key=lambda x: x["id"])],
-                    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber."})
+                    "caution": ("Bentuk ini kemungkinan sebutan kehormatan (Maha Mulia) menurut Djajadiningrat (julukan 'Radja Mahamoelia' dalam surat Indrapura 1673), bukan gelar garis atau nama pribadi; kesamaan nama bukan bukti satu garis atau satu orang."
+                                if tid == "TITLE:MAMOULIA" else
+                                "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.")})
     return sorted(out, key=lambda x: (-x["n_places"], x["title_line_id"]))
 
 
