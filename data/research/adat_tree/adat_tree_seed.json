@@ -217,6 +217,14 @@
       "link_id": "L:SAMPORNA_1663_1681",
       "link_type": "POSSIBLE_SAME_HOLDER",
       "status": "CANDIDATE"
+    },
+    {
+      "a": "H:RADJA_MAMOULIA_SILLIDA_1663",
+      "b": "H:RADJA_MAMOELIA_1673",
+      "basis": "Kandidat saja, bukan bukti: ejaan sama; Batangcapas dan Sillida sama-sama bandar Bandar X (DR1663 L4491-4502); bermaagschap dengan Indrapura selaras dengan Radja Dewi, putri Radja Mamoelia Batangcapas, yang menjadi nenek Sultan Mahometsia (DR1673 L8356-8362). Sumber 1673 menceritakan masa lampau; kesamaan orang tidak dinyatakan.",
+      "link_id": "LK:MAMOULIA_SILLIDA_BATANGCAPAS",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
     }
   ],
   "holders": [
@@ -659,6 +667,50 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/DR/DR1664.md",
+            "line_end": 2291,
+            "line_start": 2291,
+            "volume": "DR1664"
+          },
+          "quote": "Coningen van Indrapoura en Bayang vermaegschapt was"
+        }
+      ],
+      "holder_id": "H:KONING_BAYANG_1664",
+      "holder_kind": "UNNAMED_RELATIVE",
+      "identity_status": "UNRESOLVED",
+      "note": "Raja Bayang yang bermaagschap dengan raja Sillida; tidak bernama di baris ini.",
+      "period": "1664",
+      "place_hint": "Bayang",
+      "polity": "BAYANG",
+      "source_form": "Coningen van Bayang",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1664.md",
+            "line_end": 2291,
+            "line_start": 2291,
+            "volume": "DR1664"
+          },
+          "quote": "Coningen van Indrapoura en Bayang vermaegschapt was"
+        }
+      ],
+      "holder_id": "H:KONING_INDRAPURA_1664",
+      "holder_kind": "UNNAMED_RELATIVE",
+      "identity_status": "UNRESOLVED",
+      "note": "Raja-raja Indrapura yang bermaagschap dengan raja Sillida; tidak bernama di baris ini.",
+      "period": "1664",
+      "place_hint": "Indrapura",
+      "polity": "INDRAPURA",
+      "source_form": "Coningen van Indrapoura",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1666-1667.md",
             "line_end": 6409,
             "line_start": 6409,
@@ -674,6 +726,28 @@
       "place_hint": null,
       "source_form": "ick (penulis surat, tanpa nama)",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1640-1641.md",
+            "line_end": 22968,
+            "line_start": 22968,
+            "volume": "DR1640-1641"
+          },
+          "quote": "Desen brieff comt van Mamolia"
+        }
+      ],
+      "holder_id": "H:MAMOLIA_ACEH_1640",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Surat dari Atchyn Darossalem kepada Gubernur Jenderal van Diemen; pembawa nama belum diidentifikasi.",
+      "period": "1640",
+      "place_hint": "Aceh",
+      "polity": "ACEH",
+      "source_form": "Mamolia",
+      "title_line_id": "TITLE:MAMOULIA"
     },
     {
       "evidence": [
@@ -986,6 +1060,37 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/DR/DR1664.md",
+            "line_end": 2288,
+            "line_start": 2288,
+            "volume": "DR1664"
+          },
+          "quote": "van Sillida, Radja Mamoulia genaemt"
+        },
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 34854,
+            "line_start": 34854,
+            "volume": "DR1663"
+          },
+          "quote": "Radja Mamvelia"
+        }
+      ],
+      "holder_id": "H:RADJA_MAMOULIA_SILLIDA_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Disebut \"Coning van Sillida\", satu-satunya tumpuan orang Aceh (DR1664 L2288-2289), bermaagschap dengan raja Indrapura dan Bayang (L2290-2291).",
+      "period": "1663-1664",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "Radja Mamoulia (Coning van Sillida)",
+      "title_line_id": "TITLE:MAMOULIA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1663.md",
             "line_end": 7050,
             "line_start": 7050,
@@ -1186,6 +1291,68 @@
       "place_hint": "Indrapura/Sillida",
       "source_form": "Sultan Mametchia",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 4259,
+            "line_start": 4259,
+            "volume": "DR1663"
+          },
+          "quote": "Sultan Mamoulia"
+        },
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 34826,
+            "line_start": 34826,
+            "volume": "DR1663"
+          },
+          "quote": "Sultan Mamoelia ende Maradja Lille"
+        }
+      ],
+      "holder_id": "H:SULTAN_MAMOULIA_BAYANG_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Salah satu dari 5 heeren Bayang; pemegang pemerintahan negeri Canary (L34825-34826).",
+      "period": "1663",
+      "place_hint": "Bayang",
+      "polity": "BAYANG",
+      "source_form": "Sultan Mamoulia",
+      "title_line_id": "TITLE:MAMOULIA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 11789,
+            "line_start": 11789,
+            "volume": "CD3"
+          },
+          "quote": "Sulthan Mamoelja, eerste ponglou en regent van Bajang."
+        },
+        {
+          "locator": {
+            "file": "docs/DR/DR1681.md",
+            "line_end": 18119,
+            "line_start": 18119,
+            "volume": "DR1681"
+          },
+          "quote": "Mamoelja,"
+        }
+      ],
+      "holder_id": "H:SULTAN_MAMOULIA_BAYANG_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Saksi akta 1681; regent pertama Bayang.",
+      "period": "1681",
+      "place_hint": "Bayang",
+      "polity": "BAYANG",
+      "source_form": "Sultan Mamoelja, eerste ponglou en regent van Bajang",
+      "title_line_id": "TITLE:MAMOULIA"
     },
     {
       "evidence": [
@@ -1628,6 +1795,40 @@
     {
       "attested_by_source": true,
       "confidence": "MEDIUM",
+      "edge_id": "K:MAMOULIA_SILLIDA_VERMAEGSCHAPT_BAYANG_1664",
+      "from_id": "H:RADJA_MAMOULIA_SILLIDA_1663",
+      "interpretation_caveat": "maagschap = hubungan kerabat umum (belum tentu perkawinan); jenis dan arah tidak dinyatakan; satu kalimat untuk kedua raja (Indrapura dan Bayang).",
+      "kin_term_source": "vermaegschapt",
+      "locator": {
+        "file": "docs/DR/DR1664.md",
+        "line_end": 2291,
+        "line_start": 2290,
+        "volume": "DR1664"
+      },
+      "quote": "Coningen van Indrapoura en Bayang vermaegschapt was",
+      "relation_type": "OTHER",
+      "to_id": "H:KONING_BAYANG_1664"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:MAMOULIA_SILLIDA_VERMAEGSCHAPT_INDRAPURA_1664",
+      "from_id": "H:RADJA_MAMOULIA_SILLIDA_1663",
+      "interpretation_caveat": "maagschap = hubungan kerabat umum (belum tentu perkawinan); jenis dan arah tidak dinyatakan; satu kalimat untuk kedua raja (Indrapura dan Bayang).",
+      "kin_term_source": "vermaegschapt",
+      "locator": {
+        "file": "docs/DR/DR1664.md",
+        "line_end": 2291,
+        "line_start": 2290,
+        "volume": "DR1664"
+      },
+      "quote": "Coningen van Indrapoura en Bayang vermaegschapt was",
+      "relation_type": "OTHER",
+      "to_id": "H:KONING_INDRAPURA_1664"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
       "edge_id": "K:OULOBALANGH_BALEY_MESIANGH_1666",
       "from_id": "H:SIERY_RADJA_OULOBALANGH_1666",
       "interpretation_caveat": "Istilah kerabat Belanda (L1); bisa anak, kemenakan, pewaris, atau sapaan; tidak menentukan garis matrilineal/patrilineal.",
@@ -2004,6 +2205,22 @@
         "Konincq van Indrapoera"
       ],
       "title_line_id": "TITLE:KONINCQ_VAN_INDRAPOERA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Mamoulia / Mamoelia",
+      "layer": "LOCAL_GELAR",
+      "multi_polity": true,
+      "note": "Bentuk yang tertulis untuk surat dari Aceh (1640), regent Bayang, raja Sillida (1663-1664) dan pemilik rumah di Batangcapas (1673). Apakah gelar, nama, atau sebutan dari Aceh belum diketahui. Kata 'mamoela' di indeks CD4 (istilah Bengal) tidak terkait.",
+      "source_forms": [
+        "Mamoulia",
+        "Mamoelia",
+        "Mamoelja",
+        "Mamolia",
+        "Mamvelia"
+      ],
+      "title_line_id": "TITLE:MAMOULIA"
     },
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",

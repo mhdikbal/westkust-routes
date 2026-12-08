@@ -39,7 +39,7 @@ NOTICE = ("Pohon adat kandidat dari sumber VOC. Garis gelar bukan orang; pemegan
 # Pengelompokan tata letak (wilayah atestasi utama). Garis gelar baru WAJIB ditambahkan di sini (dijaga tes).
 GROUPS = [
     ("MINANGKABAU", "Minangkabau (pedalaman)", ["TITLE:ACHMET_CHIA_MINANGKABAU", "TITLE:KEYSER_MINANCABO", "TITLE:CONINCK_MINANCABO"]),
-    ("LINTAS", "Rumus dan garis lintas tempat", ["TITLE:JANG_DE_PERTUAN", "TITLE:POETY"]),
+    ("LINTAS", "Rumus dan garis lintas tempat", ["TITLE:JANG_DE_PERTUAN", "TITLE:POETY", "TITLE:MAMOULIA"]),
     ("INDRAPURA", "Indrapura", ["TITLE:RADJA_MALAFARCHA", "TITLE:RADJA_MANSOR_CHIA", "TITLE:RADJA_BESAER",
                                  "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA"]),
     ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU"]),

@@ -508,5 +508,44 @@ class SeedStructures(unittest.TestCase):
             self.assertIn(norm(q), norm("".join(lines[loc["line_start"] - 1:loc["line_end"]])), (q, loc))
 
 
+class SeedMamoulia(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+
+    def test_mamoulia_title_line_multi_polity_not_a_person(self):
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}["TITLE:MAMOULIA"]
+        self.assertTrue(t["multi_polity"])
+        self.assertFalse(t["individual_identity_claimed"])
+        self.assertIn("belum diketahui", t["note"].lower())              # gelar/nama/sebutan belum ditetapkan
+        mine = {k: v for k, v in self.h.items() if v.get("title_line_id") == "TITLE:MAMOULIA"}
+        self.assertEqual({v["polity"] for v in mine.values()}, {"ACEH", "BAYANG", "BANDAR_X"})
+        self.assertEqual(set(mine), {"H:MAMOLIA_ACEH_1640", "H:SULTAN_MAMOULIA_BAYANG_1663", "H:RADJA_MAMOULIA_SILLIDA_1663", "H:SULTAN_MAMOULIA_BAYANG_1681"})
+        self.assertEqual(mine["H:RADJA_MAMOULIA_SILLIDA_1663"]["period"], "1663-1664")
+
+    def test_vermaegschapt_edges_are_other_with_caveat_not_marriage(self):
+        ke = {k["edge_id"]: k for k in self.d["kin_edges"]}
+        for eid in ("K:MAMOULIA_SILLIDA_VERMAEGSCHAPT_INDRAPURA_1664", "K:MAMOULIA_SILLIDA_VERMAEGSCHAPT_BAYANG_1664"):
+            k = ke[eid]
+            self.assertEqual(k["relation_type"], "OTHER")                 # maagschap = kerabat umum; bukan perkawinan atau arah garis
+            self.assertEqual(k["kin_term_source"], "vermaegschapt")
+            self.assertTrue(k["interpretation_caveat"])
+            self.assertEqual(k["from_id"], "H:RADJA_MAMOULIA_SILLIDA_1663")
+            self.assertEqual(k["locator"]["volume"], "DR1664")
+        self.assertEqual(self.h["H:KONING_INDRAPURA_1664"]["holder_kind"], "UNNAMED_RELATIVE")
+        self.assertEqual(self.h["H:KONING_BAYANG_1664"]["holder_kind"], "UNNAMED_RELATIVE")
+
+    def test_sillida_and_batangcapas_mamoulia_only_candidate_link(self):
+        lk = [l for l in self.d["holder_links"] if {l["a"], l["b"]} == {"H:RADJA_MAMOULIA_SILLIDA_1663", "H:RADJA_MAMOELIA_1673"}]
+        self.assertEqual(len(lk), 1)
+        self.assertEqual((lk[0]["link_type"], lk[0]["status"]), ("POSSIBLE_SAME_HOLDER", "CANDIDATE"))
+        self.assertIn("bukan bukti", lk[0]["basis"].lower())
+        # Bayang dan Aceh tidak ditautkan ke Sillida
+        pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        for other in ("H:SULTAN_MAMOULIA_BAYANG_1663", "H:SULTAN_MAMOULIA_BAYANG_1681", "H:MAMOLIA_ACEH_1640"):
+            self.assertFalse(any(other in p for p in pairs), other)
+
+
 if __name__ == "__main__":
     unittest.main()
