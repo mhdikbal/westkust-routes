@@ -219,6 +219,10 @@ ok('V-58 panel Bandar X memuat empat kursi bergloss dan rantai membawahi', /Raja
 await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
 p = await page.locator('#panel-body').innerText();
 ok('V-59 analisis memuat gelar lintas tempat dengan peringatan (Jang de Pertuan, Samporna)', /lebih dari satu tempat/.test(p) && /Jang de Pertuan/.test(p) && /Samporna/.test(p) && /belum membuktikan/.test(p), p.slice(0, 60));
+
+await page.locator('#btn-analysis').click(); await page.waitForTimeout(200);
+p = await page.locator('#panel-body').innerText();
+ok('V-60 analisis memuat bentuk jabatan/gelar umum (Poety, Maradja, Moeda) dengan peringatan', /jabatan\/gelar umum/.test(p) && /Poety/.test(p) && /Maradja/.test(p) && /Moeda \(muda\)/.test(p) && /Jangan ditautkan/.test(p), p.slice(0, 60));
 const body = await page.locator('body').innerText();
 ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfirmasi|dikonfirmasi)\b|\bCONFIRMED\b/i.test(body.replace(/tidak ada identitas yang dikonfirmasi/gi, '')) && await page.evaluate(() => window.adatViz.state.data.holders.every((h) => h.identity_status === 'UNRESOLVED')));
 // layar sempit

@@ -32589,6 +32589,243 @@
   "seed": "data/research/adat_tree/adat_tree_seed.json",
   "seed_sha256": "918fa286479ab0e591b1f8db8d01d36f88b3d06a3fac5eb34d34205998ee0e87"
  },
+ "generic_forms": [
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "MARADJA",
+   "label": "Maradja",
+   "n": 31,
+   "n_places": 12,
+   "note": "",
+   "places": {
+    "PLACE:BANDAR_X": 1,
+    "PLACE:BAROS": 2,
+    "PLACE:BATANGCAPAS": 1,
+    "PLACE:BAYANG": 2,
+    "PLACE:COTTATENGA": 1,
+    "PLACE:INDRAPURA": 1,
+    "PLACE:MINANGKABAU": 1,
+    "PLACE:PADANG": 2,
+    "PLACE:PRIAMAN": 12,
+    "PLACE:SILLIDA": 1,
+    "PLACE:SUNGAI_PAGU": 1,
+    "PLACE:TIKU": 6
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1641,
+    1681
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "PANGLIMA",
+   "label": "Panglima",
+   "n": 109,
+   "n_places": 11,
+   "note": "",
+   "places": {
+    "PLACE:BANDAR_X": 1,
+    "PLACE:BAROS": 2,
+    "PLACE:INDRAPURA": 9,
+    "PLACE:MENJUTA": 1,
+    "PLACE:MINANGKABAU": 1,
+    "PLACE:PADANG": 38,
+    "PLACE:PASAMAN": 3,
+    "PLACE:PRIAMAN": 17,
+    "PLACE:SILLIDA": 17,
+    "PLACE:SUNGAI_PAGU": 1,
+    "PLACE:TIKU": 13,
+    "PLACE:UMUM": 6
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1637,
+    1681
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "POETY",
+   "label": "Poety",
+   "n": 31,
+   "n_places": 10,
+   "note": "Menurut peneliti: jabatan tanpa nama kecil atau pribadi.",
+   "places": {
+    "PLACE:BAROS": 1,
+    "PLACE:BAYANG": 2,
+    "PLACE:COTTATENGA": 11,
+    "PLACE:INDRAPURA": 3,
+    "PLACE:MINANGKABAU": 1,
+    "PLACE:PADANG": 5,
+    "PLACE:PAINAN": 1,
+    "PLACE:PAUH": 4,
+    "PLACE:PRIAMAN": 1,
+    "PLACE:TARUSAN": 1,
+    "PLACE:UMUM": 1
+   },
+   "status": "JABATAN_TANPA_NAMA_KECIL",
+   "years": [
+    1663,
+    1681
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "MOEDA",
+   "label": "Moeda (muda)",
+   "n": 19,
+   "n_places": 9,
+   "note": "Moeda dibaca muda. Muncul sebagai 'Radja Moeda', 'Radja Indra Moeda', 'Jang de Pertuan nang moeda'. Tidak berarti jabatan Raja Muda Indragiri (menurut catatan peneliti baru muncul akhir abad ke-19); sumber 1664 hanya menyebut koning tua dan muda.",
+   "places": {
+    "PLACE:BANDAR_X": 1,
+    "PLACE:BAROS": 4,
+    "PLACE:BAYANG": 1,
+    "PLACE:MINANGKABAU": 2,
+    "PLACE:PADANG": 5,
+    "PLACE:PRIAMAN": 3,
+    "PLACE:SILLIDA": 1,
+    "PLACE:SUNGAI_PAGU": 1,
+    "PLACE:TIKU": 1
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1637,
+    1681
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "ORANGKAYA",
+   "label": "Orangkaya",
+   "n": 76,
+   "n_places": 9,
+   "note": "",
+   "places": {
+    "PLACE:BATANGCAPAS": 1,
+    "PLACE:COTTATENGA": 4,
+    "PLACE:INDRAPURA": 4,
+    "PLACE:MINANGKABAU": 3,
+    "PLACE:PADANG": 28,
+    "PLACE:PAINAN": 1,
+    "PLACE:PRIAMAN": 11,
+    "PLACE:SILLIDA": 9,
+    "PLACE:TIKU": 14,
+    "PLACE:UMUM": 1
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1632,
+    1681
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "PONGELOU",
+   "label": "Pongelou / Ponglou",
+   "n": 14,
+   "n_places": 8,
+   "note": "",
+   "places": {
+    "PLACE:BANDAR_X": 1,
+    "PLACE:BAROS": 1,
+    "PLACE:BATANGCAPAS": 4,
+    "PLACE:BAYANG": 1,
+    "PLACE:PADANG": 2,
+    "PLACE:PAUH": 1,
+    "PLACE:SILLIDA": 2,
+    "PLACE:SUNGAI_PAGU": 2
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1663,
+    1681
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "DATO",
+   "label": "Dato / Datto",
+   "n": 11,
+   "n_places": 8,
+   "note": "",
+   "places": {
+    "PLACE:BANDAR_X": 1,
+    "PLACE:BAYANG": 2,
+    "PLACE:BONGA_PASSAN": 1,
+    "PLACE:LUAR": 1,
+    "PLACE:MINANGKABAU": 1,
+    "PLACE:PADANG": 2,
+    "PLACE:SILLIDA": 2,
+    "PLACE:SUNGAI_PAGU": 1
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1641,
+    1680
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "RADJA_LELA",
+   "label": "Radja Lela / Lilla",
+   "n": 9,
+   "n_places": 6,
+   "note": "",
+   "places": {
+    "PLACE:BAYANG": 2,
+    "PLACE:COTTATENGA": 1,
+    "PLACE:MINANGKABAU": 2,
+    "PLACE:SILLIDA": 2,
+    "PLACE:SUNGAI_PAGU": 1,
+    "PLACE:TIKU": 1
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1663,
+    1670
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "RADJA_BESAER",
+   "label": "Radja Besaer",
+   "n": 6,
+   "n_places": 5,
+   "note": "Besaer = besar.",
+   "places": {
+    "PLACE:INDRAPURA": 1,
+    "PLACE:KUBUANG_TIGO_BALEH": 1,
+    "PLACE:MINANGKABAU": 1,
+    "PLACE:PADANG": 1,
+    "PLACE:TIKU": 2
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1667,
+    1679
+   ]
+  },
+  {
+   "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber.",
+   "id": "PADUCCA",
+   "label": "Paducca / Paduka",
+   "n": 12,
+   "n_places": 4,
+   "note": "Paduka = sebutan kehormatan umum untuk penguasa Melayu (Aceh, Ternate, Buton, Minangkabau).",
+   "places": {
+    "PLACE:BAROS": 1,
+    "PLACE:MINANGKABAU": 8,
+    "PLACE:PADANG": 1,
+    "PLACE:TIKU": 2
+   },
+   "status": "BELUM_DIKLASIFIKASI",
+   "years": [
+    1641,
+    1681
+   ]
+  }
+ ],
  "groups": [
   {
    "id": "MINANGKABAU",

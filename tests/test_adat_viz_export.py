@@ -349,6 +349,21 @@ class VizExport(unittest.TestCase):
         self.assertIn("Djajadiningrat", c["caution"])
         self.assertIn("bukan bukti satu garis", c["caution"].lower())
 
+    def test_generic_forms_across_places_are_flagged_not_linked(self):
+        gf = {x["id"]: x for x in self.v["generic_forms"]}
+        for k in ("POETY", "MARADJA", "RADJA_LELA", "RADJA_BESAER", "MOEDA", "PANGLIMA", "PONGELOU", "ORANGKAYA", "DATO", "PADUCCA"):
+            self.assertIn(k, gf, k)
+            self.assertGreaterEqual(gf[k]["n_places"], 3, k)
+            self.assertIn("jangan ditautkan", gf[k]["caution"].lower())
+        self.assertEqual(gf["POETY"]["status"], "JABATAN_TANPA_NAMA_KECIL")             # pernyataan peneliti
+        self.assertEqual(gf["MARADJA"]["status"], "BELUM_DIKLASIFIKASI")
+        self.assertGreaterEqual(gf["POETY"]["n_places"], 6)
+        self.assertGreaterEqual(gf["MARADJA"]["n_places"], 8)
+        self.assertTrue(all(sum(x["places"].values()) == x["n"] for x in gf.values()))
+        mo = gf["MOEDA"]
+        self.assertIn("muda", mo["note"].lower())                                       # Moeda = muda; bukan jabatan Raja Muda abad ke-19
+        self.assertIn("Raja Muda", mo["note"])
+
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 

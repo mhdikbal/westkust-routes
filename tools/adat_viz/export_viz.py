@@ -143,6 +143,36 @@ def _ev(e):
     return {"quote": e["quote"], "locator": loc}
 
 
+GENERIC_FORMS = [
+    ("POETY", "Poety", r"poet[iy]", "JABATAN_TANPA_NAMA_KECIL", "Menurut peneliti: jabatan tanpa nama kecil atau pribadi."),
+    ("MARADJA", "Maradja", r"maradj|maradia|maraja", "BELUM_DIKLASIFIKASI", ""),
+    ("RADJA_LELA", "Radja Lela / Lilla", r"radja\s*lell?a|radja\s*lill?[ae]|maharadja\s*lell?a|lilla\s*sitt", "BELUM_DIKLASIFIKASI", ""),
+    ("RADJA_BESAER", "Radja Besaer", r"besa[ei]r|bezaer", "BELUM_DIKLASIFIKASI", "Besaer = besar."),
+    ("MOEDA", "Moeda (muda)", r"\bmoe?da\b", "BELUM_DIKLASIFIKASI", "Moeda dibaca muda. Muncul sebagai 'Radja Moeda', 'Radja Indra Moeda', 'Jang de Pertuan nang moeda'. Tidak berarti jabatan Raja Muda Indragiri (menurut catatan peneliti baru muncul akhir abad ke-19); sumber 1664 hanya menyebut koning tua dan muda."),
+    ("PADUCCA", "Paducca / Paduka", r"paduc+a|paduka|padoeka|padueca", "BELUM_DIKLASIFIKASI", "Paduka = sebutan kehormatan umum untuk penguasa Melayu (Aceh, Ternate, Buton, Minangkabau)."),
+    ("PANGLIMA", "Panglima", r"p[ao]ngl[ij]m|panghlim|panglima", "BELUM_DIKLASIFIKASI", ""),
+    ("PONGELOU", "Pongelou / Ponglou", r"pong[eo]lou|ponglou|poungl|pangoeloes|panghloes|ponglous", "BELUM_DIKLASIFIKASI", ""),
+    ("ORANGKAYA", "Orangkaya", r"orangca|orang\s*kaya|orangkaij", "BELUM_DIKLASIFIKASI", ""),
+    ("DATO", "Dato / Datto", r"\bdat[o]+\b|\bdatto|\bdatoe", "BELUM_DIKLASIFIKASI", ""),
+]
+
+
+def generic_forms(attestations):
+    """Bentuk jabatan/gelar umum yang muncul di banyak tempat pada roster. Sebaran ini bukan bukti satu garis atau satu orang."""
+    out = []
+    for fid, label, pat, status, note in GENERIC_FORMS:
+        rx = re.compile(pat, re.I); places = {}; years = []
+        for a in attestations:
+            if rx.search(a["actor"] + " " + (a.get("title") or "")):
+                places[a["place_id"]] = places.get(a["place_id"], 0) + 1; years.append(a["year"])
+        if not places:
+            continue
+        out.append({"id": fid, "label": label, "status": status, "n": sum(places.values()), "n_places": len([p for p in places if p != "PLACE:UMUM"]),
+                    "places": dict(sorted(places.items())), "years": [min(years), max(years)], "note": note,
+                    "caution": "Bentuk umum yang muncul di banyak tempat: jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis di sumber."})
+    return sorted(out, key=lambda x: -x["n_places"])
+
+
 def cross_place_titles(holders, title_lines):
     """Garis gelar yang pemegangnya tercatat di lebih dari satu tempat. Sebaran tempat BUKAN bukti satu garis atau satu orang."""
     tl = {t["id"]: t for t in title_lines}
@@ -453,6 +483,7 @@ def build(seed_path=SEED):
                       "seats": [{"id": x["seat_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "forms": x["source_forms"], "locator": x["evidence"][0]["locator"], "quote": x["evidence"][0]["quote"]} for x in seed.get("seats", [])],
                       "edges": [{"id": x["edge_id"], "kind": x["kind"], "from": x["from_id"], "to": x["to_id"], "quote": x["quote"], "locator": x["locator"], "confidence": x["confidence"], "note": x.get("note", "")} for x in seed.get("structure_edges", [])]},
         "cross_place_titles": cross_place_titles(holders, title_lines),
+        "generic_forms": generic_forms(attestations),
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }
