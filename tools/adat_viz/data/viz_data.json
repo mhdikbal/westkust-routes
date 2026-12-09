@@ -29593,9 +29593,10 @@
     "R8-0068",
     "R8-0071",
     "R8-0072",
-    "R8-0073"
+    "R8-0073",
+    "H:AGMETCHIA_OVERLEDEN_1680"
    ],
-   "n": 11,
+   "n": 12,
    "names": [
     "Jaugh de Pertusugh Padueca Sir",
     "Coninck van Sarrawassa (tanpa ",
@@ -31003,13 +31004,15 @@
    "ids": [
     "R8-0059",
     "R8-0060",
-    "R8-0061"
+    "R8-0061",
+    "H:SIRRE_NARRA_SILLIDA_1680"
    ],
-   "n": 3,
+   "n": 4,
    "names": [
     "Sirreuarra",
     "Sire Narre",
-    "Sirteuurra"
+    "Sirteuurra",
+    "Sirre Narra, gouverneur tot Si"
    ],
    "place_id": "PLACE:SILLIDA",
    "x": 56,
@@ -31880,6 +31883,16 @@
      "polity": null
     },
     {
+     "id": "H:AGMETCHIA_OVERLEDEN_1680",
+     "label": "Paducca Siry Sultan Agmet-chia (sudah wafat)",
+     "period": [
+      1680,
+      1680
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": null
+    },
+    {
      "id": "H:AGMETTHA_LETTER_1669",
      "label": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos",
      "period": [
@@ -32055,6 +32068,16 @@
       1663
      ],
      "place_id": "PLACE:BONGA_PASSAN",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:SIRRE_NARRA_SILLIDA_1680",
+     "label": "Sirre Narra, gouverneur tot Sillida",
+     "period": [
+      1680,
+      1680
+     ],
+     "place_id": "PLACE:SILLIDA",
      "polity": "BANDAR_X"
     },
     {
@@ -32745,6 +32768,22 @@
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
+   "basis": "Kandidat saja, bukan bukti: kontrak 1680 menyebut raja Minangkabau Agmet-chia sudah wafat beberapa tahun sebelumnya; kabar 1674 menyebut Keyser Manicabo wafat dengan susterszone sebagai penerus; sumber tidak menautkan.",
+   "from": "H:AGMETCHIA_OVERLEDEN_1680",
+   "id": "LK:AGMETCHIA_1680_KEYSER_1674",
+   "status": "CANDIDATE",
+   "to": "H:KEYSER_MANICABO_1674",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
+   "basis": "Kandidat saja, bukan bukti: Agmet-chia yang wafat (1680) dan 'den overleden' Keyser (GM IV 1676) sama-sama raja Minangkabau yang sudah wafat; sumber tidak menautkan.",
+   "from": "H:AGMETCHIA_OVERLEDEN_1680",
+   "id": "LK:AGMETCHIA_1680_KEYSER_1676",
+   "status": "CANDIDATE",
+   "to": "H:KEYSER_OVERLEDEN_1676",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
    "basis": "Kandidat saja, bukan bukti: utusan 'Coninck van Manicabo' tiba 25 Jan 1679 lewat Jambi (DR1679 L14727-14731); Hurdt menyebut raja itu Zulthan Califatoela, dan surat 25 Jan ditandatangani Sulthan Ahhmadschaah, yang menyebut dirinya wakil Tuhan (khalifatullah). Surat tidak menyebut nama Califatoela.",
    "from": "H:AHHMADSCHAAH_1679",
    "id": "LK:AHHMADSCHAAH_CALIFATOELA_1679",
@@ -32835,7 +32874,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "88927c8d583a4e00ece153b50248cf7c4b9d7ca0bf4221cc9485c063ff931795"
+  "seed_sha256": "8aef70150df610487b009367437b9c6cd0d1af898b0ac55ea3bc8edb0292e355"
  },
  "generic_forms": [
   {
@@ -33308,6 +33347,41 @@
   {
    "cluster": {
     "x": 35.546,
+    "y": 55,
+    "z": -8.259
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD3.md",
+      "line_end": 10110,
+      "line_start": 10103,
+      "volume": "CD3"
+     },
+     "quote": "die voor eenige jaren deser wereld is komen te overlyden"
+    }
+   ],
+   "id": "H:AGMETCHIA_OVERLEDEN_1680",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Paducca Siry Sultan Agmet-chia (sudah wafat)",
+   "note": "Disebut dalam kontrak Padang 29 Agustus 1680 (CD3 CDXXXIX) sebagai raja Minangkabau penerima penyerahan 1667 yang 'voor eenige jaren' telah wafat; nama Agmet-chia untuk yang wafat adalah pernyataan kontrak 1680, bukan atestasi sezaman dengan kematiannya.",
+   "period": [
+    1680,
+    1680
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "x": 0.0,
+   "y": 55.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 35.546,
     "y": 44,
     "z": -8.259
    },
@@ -33408,7 +33482,7 @@
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "x": 0.0,
    "y": 55.0,
-   "z": 0.0
+   "z": 0.6
   },
   {
    "anchor": "H:POETI_1677",
@@ -35109,6 +35183,41 @@
   },
   {
    "cluster": {
+    "x": 56.58,
+    "y": 55,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD3.md",
+      "line_end": 10154,
+      "line_start": 10150,
+      "volume": "CD3"
+     },
+     "quote": "Sirre Narra, gouverneur tot Sillida"
+    }
+   ],
+   "id": "H:SIRRE_NARRA_SILLIDA_1680",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Sirre Narra, gouverneur tot Sillida",
+   "note": "Penandatangan kontrak Padang 29 Agustus 1680 (CD3 CDXXXIX) bersama Panglima Radja dan Jang de Pertuang Sulthan Mamet-chia.",
+   "period": [
+    1680,
+    1680
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "x": 58.0,
+   "y": 55.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 56.068,
     "y": 47,
     "z": -0.775
@@ -35646,7 +35755,7 @@
    "lane_z": 0,
    "last_year": 1681,
    "n_attestations": 70,
-   "n_holders": 6,
+   "n_holders": 7,
    "pattern": "sill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [],
    "slot_x": 56,
@@ -36018,7 +36127,7 @@
    "lane_z": -10,
    "last_year": 1686,
    "n_attestations": 70,
-   "n_holders": 12,
+   "n_holders": 13,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|pagar|pagaroy|pagaru",
    "researcher_glosses": [
     {

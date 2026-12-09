@@ -582,7 +582,7 @@ class SeedSusterszone(unittest.TestCase):
     def test_1674_successor_not_linked_to_other_holders_by_name(self):
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any("H:SUSTERSZONE_KEYSER_1674" in p for p in pairs))
-        self.assertEqual([p for p in pairs if "H:KEYSER_MANICABO_1674" in p], [frozenset({"H:KEYSER_MANICABO_1674", "H:KEYSER_OVERLEDEN_1676"})])   # hanya kandidat ke Keyser wafat 1676
+        self.assertEqual({p for p in pairs if "H:KEYSER_MANICABO_1674" in p}, {frozenset({"H:KEYSER_MANICABO_1674", "H:KEYSER_OVERLEDEN_1676"}), frozenset({"H:KEYSER_MANICABO_1674", "H:AGMETCHIA_OVERLEDEN_1680"})})   # hanya kandidat ke Keyser wafat 1676 dan Agmet-chia wafat 1680
         al = [a for a in self.d["alias_statements"] if a["holder_id"] in ("H:SUSTERSZONE_KEYSER_1674", "H:KEYSER_MANICABO_1674")]
         self.assertEqual(al, [])
 
@@ -644,7 +644,7 @@ class SeedBasaAmpekBalai(unittest.TestCase):
         self.assertIn("Wangsa", t["note"])                                   # 'Siry Nara Wangsa' (utusan Aceh 1659) dicatat sebagai bentuk lain yang tidak disatukan
         mine = {k: v for k, v in self.h.items() if v.get("title_line_id") == "TITLE:SIRY_NARA"}
         self.assertEqual({v["polity"] for v in mine.values()}, {"BANDAR_X"})
-        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672"})
+        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672", "H:SIRRE_NARRA_SILLIDA_1680"})
         self.assertEqual(mine["H:SIRE_NARE_BONGE_PASSANG_1663"]["place_hint"], "Bonge Passang (dekat Sillida)")
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any(k in p for k in mine for p in pairs))           # tidak ada tautan otomatis antar-tahun; hanya garis gelar yang sama
@@ -707,6 +707,30 @@ class SeedKeyser1679Division(unittest.TestCase):
         self.assertEqual(len(lk), 1); self.assertEqual(lk[0]["status"], "CANDIDATE")
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any("H:AHHMADSCHAAH_1679" in p and "H:KEYSER_LAMA_1679" in p for p in pairs))      # Ahhmadschaah bukan Keyser yang wafat
+
+
+class SeedContract1680(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+
+    def test_cdxxxix_1680_names_deceased_king_agmetchia_and_four_bandares_at_war(self):
+        a = self.h["H:AGMETCHIA_OVERLEDEN_1680"]
+        self.assertEqual((a["title_line_id"], a["period"], a["identity_status"]), ("TITLE:ACHMET_CHIA_MINANGKABAU", "1680", "UNRESOLVED"))
+        self.assertEqual(a["evidence"][0]["locator"]["volume"], "CD3")
+        self.assertIn("overlyden", a["evidence"][0]["quote"])
+        lk = {frozenset((l["a"], l["b"])): l for l in self.d["holder_links"]}
+        for other in ("H:KEYSER_MANICABO_1674", "H:KEYSER_OVERLEDEN_1676"):
+            l = lk[frozenset(("H:AGMETCHIA_OVERLEDEN_1680", other))]
+            self.assertEqual((l["link_type"], l["status"]), ("POSSIBLE_SAME_HOLDER", "CANDIDATE"))
+            self.assertIn("bukan bukti", l["basis"].lower())
+        self.assertFalse(any("H:AHHMADSCHAAH_1679" in p and "H:AGMETCHIA_OVERLEDEN_1680" in p for p in lk))   # Ahhmadschaah 1679 bukan yang wafat
+
+    def test_sirre_narra_signs_1680(self):
+        s = self.h["H:SIRRE_NARRA_SILLIDA_1680"]
+        self.assertEqual((s["title_line_id"], s["polity"], s["period"]), ("TITLE:SIRY_NARA", "BANDAR_X", "1680"))
+        self.assertEqual(s["evidence"][0]["locator"]["volume"], "CD3")
 
 
 if __name__ == "__main__":
