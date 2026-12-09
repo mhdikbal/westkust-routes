@@ -1,0 +1,229 @@
+{
+ "primary": {
+  "dr": {
+   "n": 15,
+   "anak": 10,
+   "saudara": 4,
+   "kemenakan": 1,
+   "disputed": 1,
+   "out_of_range": 0,
+   "share_anak": 0.6666666666666666,
+   "wilson95": [
+    0.4171,
+    0.8482
+   ],
+   "interpretation": "tidak menentukan"
+  },
+  "cd": {
+   "n": 2,
+   "anak": 2,
+   "saudara": 0,
+   "kemenakan": 0,
+   "disputed": 1,
+   "out_of_range": 0,
+   "share_anak": 1.0,
+   "wilson95": [
+    0.3424,
+    1.0
+   ],
+   "interpretation": "sampel terlalu kecil untuk disimpulkan"
+  },
+  "gabungan": {
+   "n": 17,
+   "anak": 12,
+   "saudara": 4,
+   "kemenakan": 1,
+   "disputed": 2,
+   "out_of_range": 0,
+   "share_anak": 0.7058823529411765,
+   "wilson95": [
+    0.4687,
+    0.8672
+   ],
+   "interpretation": "tidak menentukan"
+  }
+ },
+ "sensitivity": {
+  "tanpa_kabar_angin": {
+   "dr": {
+    "n": 14,
+    "anak": 9,
+    "saudara": 4,
+    "kemenakan": 1,
+    "disputed": 1,
+    "out_of_range": 0,
+    "share_anak": 0.6428571428571429,
+    "wilson95": [
+     0.3876,
+     0.8366
+    ],
+    "interpretation": "tidak menentukan"
+   },
+   "cd": {
+    "n": 2,
+    "anak": 2,
+    "saudara": 0,
+    "kemenakan": 0,
+    "disputed": 1,
+    "out_of_range": 0,
+    "share_anak": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "interpretation": "sampel terlalu kecil untuk disimpulkan"
+   },
+   "gabungan": {
+    "n": 16,
+    "anak": 11,
+    "saudara": 4,
+    "kemenakan": 1,
+    "disputed": 2,
+    "out_of_range": 0,
+    "share_anak": 0.6875,
+    "wilson95": [
+     0.444,
+     0.8584
+    ],
+    "interpretation": "tidak menentukan"
+   }
+  },
+  "pertahankan_RD012": {
+   "dr": {
+    "n": 16,
+    "anak": 11,
+    "saudara": 4,
+    "kemenakan": 1,
+    "disputed": 1,
+    "out_of_range": 0,
+    "share_anak": 0.6875,
+    "wilson95": [
+     0.444,
+     0.8584
+    ],
+    "interpretation": "tidak menentukan"
+   },
+   "cd": {
+    "n": 2,
+    "anak": 2,
+    "saudara": 0,
+    "kemenakan": 0,
+    "disputed": 1,
+    "out_of_range": 0,
+    "share_anak": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "interpretation": "sampel terlalu kecil untuk disimpulkan"
+   },
+   "gabungan": {
+    "n": 18,
+    "anak": 13,
+    "saudara": 4,
+    "kemenakan": 1,
+    "disputed": 2,
+    "out_of_range": 0,
+    "share_anak": 0.7222222222222222,
+    "wilson95": [
+     0.4913,
+     0.875
+    ],
+    "interpretation": "tidak menentukan"
+   }
+  },
+  "pertahankan_RD013": {
+   "dr": {
+    "n": 16,
+    "anak": 10,
+    "saudara": 4,
+    "kemenakan": 2,
+    "disputed": 1,
+    "out_of_range": 0,
+    "share_anak": 0.625,
+    "wilson95": [
+     0.3864,
+     0.8152
+    ],
+    "interpretation": "tidak menentukan"
+   },
+   "cd": {
+    "n": 2,
+    "anak": 2,
+    "saudara": 0,
+    "kemenakan": 0,
+    "disputed": 1,
+    "out_of_range": 0,
+    "share_anak": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "interpretation": "sampel terlalu kecil untuk disimpulkan"
+   },
+   "gabungan": {
+    "n": 18,
+    "anak": 12,
+    "saudara": 4,
+    "kemenakan": 2,
+    "disputed": 2,
+    "out_of_range": 0,
+    "share_anak": 0.6666666666666666,
+    "wilson95": [
+     0.4375,
+     0.8372
+    ],
+    "interpretation": "tidak menentukan"
+   }
+  }
+ },
+ "excluded_primary": {
+  "RC001": "DUPLIKAT_PERISTIWA",
+  "RD012": "DUA_JALUR_SATU_PERISTIWA",
+  "RD013": "DUA_JALUR_SATU_PERISTIWA"
+ },
+ "raw_as_collected": {
+  "dr": {
+   "n": 17,
+   "anak": 11,
+   "saudara": 4,
+   "kemenakan": 2,
+   "disputed": 1,
+   "out_of_range": 0,
+   "share_anak": 0.6470588235294118,
+   "wilson95": [
+    0.413,
+    0.8269
+   ],
+   "interpretation": "tidak menentukan"
+  },
+  "cd": {
+   "n": 3,
+   "anak": 3,
+   "saudara": 0,
+   "kemenakan": 0,
+   "disputed": 1,
+   "out_of_range": 0,
+   "share_anak": 1.0,
+   "wilson95": [
+    0.4385,
+    1.0
+   ],
+   "interpretation": "sampel terlalu kecil untuk disimpulkan"
+  },
+  "gabungan": {
+   "n": 20,
+   "anak": 14,
+   "saudara": 4,
+   "kemenakan": 2,
+   "disputed": 2,
+   "out_of_range": 0,
+   "share_anak": 0.7,
+   "wilson95": [
+    0.481,
+    0.8545
+   ],
+   "interpretation": "tidak menentukan"
+  }
+ }
+}

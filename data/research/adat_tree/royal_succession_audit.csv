@@ -1,0 +1,5 @@
+id,statement_id,issue,explanation,handling
+RA01,RC001,DUPLIKAT_PERISTIWA,"Peristiwa yang sama dengan RD006 (Ternate 1675, putra Mandar Saha menggantikannya); satu peristiwa dihitung satu kali (Bagian 11, syarat 3).",Dikeluarkan dari hitungan gabungan; RD006 dipertahankan.
+RA02,RD012,DUA_JALUR_SATU_PERISTIWA,"Satu kalimat (DR1679 L14751) menyebut dua penerus Keyser Minangkabau: anak angkat dan kemenakan; kutipan sama dengan RD013, jadi satu peristiwa yang tidak bisa dimasukkan ke satu jalur.",Dikeluarkan pada hitungan utama; hitungan sensitivitas mempertahankan salah satu secara bergantian (pasca-hoc).
+RA03,RD013,DUA_JALUR_SATU_PERISTIWA,Kutipan sama dengan RD012 (anak angkat dan kemenakan pada satu kalimat).,Dikeluarkan pada hitungan utama; lihat RD012.
+RA04,RD001,KABAR_TIDAK_LANGSUNG,"""loopt de tyding ... zoude zijn"": kabar angin tentang Keyser Tartaria, bukan pernyataan bahwa peralihan terjadi.",Tetap dihitung pada hitungan utama (tidak dilarang aturan terkunci); sensitivitas tanpa baris ini (pasca-hoc).

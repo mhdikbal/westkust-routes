@@ -34,6 +34,23 @@ class Count(unittest.TestCase):
         self.assertEqual(out["gabungan"]["n"], out["dr"]["n"] + out["cd"]["n"])
         self.assertEqual(out["cd"]["n"], 3)                          # RC001-RC003; RC004 dibantah
 
+    def test_audit_primary_and_sensitivity(self):
+        out = T.run_audited()
+        g = out["primary"]["gabungan"]
+        self.assertEqual((g["n"], g["anak"], g["saudara"], g["kemenakan"]), (17, 12, 4, 1))
+        self.assertEqual(out["primary"]["gabungan"]["interpretation"], "tidak menentukan")
+        self.assertEqual(set(out["sensitivity"]), {"tanpa_kabar_angin", "pertahankan_RD012", "pertahankan_RD013"})
+        for k, v in out["sensitivity"].items():
+            self.assertEqual(v["gabungan"]["interpretation"], "tidak menentukan", k)
+        self.assertEqual(out["sensitivity"]["tanpa_kabar_angin"]["gabungan"]["n"], 16)
+        self.assertEqual(out["excluded_primary"], {"RC001": "DUPLIKAT_PERISTIWA", "RD012": "DUA_JALUR_SATU_PERISTIWA", "RD013": "DUA_JALUR_SATU_PERISTIWA"})
+
+    def test_audit_file_vocab(self):
+        import csv
+        rows = list(csv.DictReader(open(T.D / "royal_succession_audit.csv", encoding="utf-8")))
+        self.assertEqual({r["issue"] for r in rows}, {"DUPLIKAT_PERISTIWA", "DUA_JALUR_SATU_PERISTIWA", "KABAR_TIDAK_LANGSUNG"})
+        self.assertEqual({r["statement_id"] for r in rows}, {"RC001", "RD012", "RD013", "RD001"})
+
     def test_no_forbidden_words(self):
         for k in ("terlalu kecil", "tidak menentukan"):
             self.assertNotRegex(k, r"(terbukti|dikonfirmasi|membuktikan)")
