@@ -62,6 +62,11 @@ class KomondorCrosscheck(unittest.TestCase):
         self.assertIn("Cornelis de Heyde", self.by["KC20"]["corpus_quote"])
         self.assertIn("tidak independen dari DR", self.by["KC18"]["caveat"])
 
+    def test_buyk_row(self):
+        self.assertEqual(self.by["KC21"]["result"], "PERLU_UJI")
+        self.assertIn("Emond Buyk", self.by["KC21"]["corpus_quote"])
+        self.assertIn("selisih tiga tahun", self.by["KC21"]["note"])
+
     def test_gm_rows(self):
         self.assertEqual(self.by["KC16"]["result"], "BERBEDA")
         self.assertEqual(self.by["KC17"]["result"], "PERLU_UJI")
@@ -77,7 +82,7 @@ class KomondorCrosscheck(unittest.TestCase):
         self.assertIn("DR1678", self.by["KC06"]["corpus_evidence"])
 
     def test_later_period_cd_rows(self):
-        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 21)])
+        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 22)])
         for i in ("KC08", "KC09", "KC12", "KC13"):
             self.assertEqual(self.by[i]["result"], "SEJALAN", i)
         self.assertEqual(self.by["KC15"]["result"], "BERBEDA")
