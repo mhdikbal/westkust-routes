@@ -29051,6 +29051,50 @@
   },
   {
    "ids": [
+    "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692"
+   ],
+   "n": 1,
+   "names": [
+    "afgeweken Sulthan van Indrapou"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 67,
+   "year": 1692,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PARAMPOWAN_1696"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Parampoean"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 71,
+   "year": 1696,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PARAMPOWAN_1697",
+    "H:RADJA_PASSYSIER_1697"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Parampoang",
+    "Radja Passysier"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 72,
+   "year": 1697,
+   "z": 0
+  },
+  {
+   "ids": [
     "R3-061",
     "R3-067",
     "R3-068"
@@ -29347,6 +29391,20 @@
    "x": 84,
    "y": 55,
    "year": 1680,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PARAMPOWAN_1689"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Parampouan"
+   ],
+   "place_id": "PLACE:MENJUTA",
+   "x": 84,
+   "y": 64,
+   "year": 1689,
    "z": 0
   },
   {
@@ -30110,6 +30168,20 @@
    "x": 21,
    "y": 58,
    "year": 1683,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_MANGSOR_1692"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Mangsor"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 67,
+   "year": 1692,
    "z": 0
   },
   {
@@ -32204,6 +32276,58 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
+     "id": "H:RADJA_PARAMPOWAN_1688",
+     "label": "Radja Parampowan",
+     "period": [
+      1688,
+      1688
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1689",
+     "label": "Radja Parampouan",
+     "period": [
+      1689,
+      1689
+     ],
+     "place_id": "PLACE:MENJUTA",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1696",
+     "label": "Radja Parampoean",
+     "period": [
+      1696,
+      1696
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1697",
+     "label": "Radja Parampoang",
+     "period": [
+      1697,
+      1697
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    }
+   ],
+   "label": "Radja Parampowan (Radja Perampuan)",
+   "n_places": 2,
+   "place_ids": [
+    "PLACE:INDRAPURA",
+    "PLACE:MENJUTA"
+   ],
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
      "id": "H:SOUTAN_SAMPORNA_1661",
      "label": "Soutan Samporna",
      "period": [
@@ -33152,6 +33276,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "'vermaegtschapt' = berkerabat; jenis hubungan tidak disebut; Panglima Radja juga disebut tetapi bukan pemegang pada benih.",
+   "confidence": "LOW",
+   "from": "H:RADJA_PASSYSIER_1697",
+   "id": "K:PASSYSIER_PARAMPOWAN_1697",
+   "kin_term": "vermaegtschapt",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_5.md",
+    "line_end": 36288,
+    "line_start": 36284,
+    "volume": "GM05"
+   },
+   "quote": "aan panglima radja en Radja Parampoang vermaegtschapt",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_PARAMPOWAN_1697",
+   "type": "KIN"
+  },
+  {
    "caveat": "'Konincq' adalah eksonim VOC (L1) untuk kedudukan; bukan gelar adat.",
    "confidence": "MEDIUM",
    "from": "H:POETY_INDRAPURA_1673",
@@ -33185,6 +33327,24 @@
    "quote": "helpen, gelieve te zamen te raedslaen metten Radja van Pandjang. Want hy ons voorstander ende oudste zoon is van onsen meester, Radja Carbou.",
    "relation_type": "PARENT_CHILD",
    "to": "H:RADJA_VAN_PANDJANG_1661",
+   "type": "KIN"
+  },
+  {
+   "caveat": "'sustera soon' = anak saudara perempuan; istilah Belanda (L1) satu kali; tidak dibaca sebagai UNCLE_NEPHEW karena validator menuntut dua kutipan untuk kemenakan/mamak.",
+   "confidence": "LOW",
+   "from": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
+   "id": "K:SULTHAN_1692_MANGSOR_SUSTERA_SOON",
+   "kin_term": "sustera soon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_5.md",
+    "line_end": 24698,
+    "line_start": 24696,
+    "volume": "GM05"
+   },
+   "quote": "sijn sustera soon Radja Mangsor ^), die hem dog succederen moet",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_MANGSOR_1692",
    "type": "KIN"
   },
   {
@@ -33490,7 +33650,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "9abd6b4ee73ca334ef4ddd6fdccf7d7ad4b9c06c77af5f19f9d287e4c9c15b33"
+  "seed_sha256": "0ed5942876c66c17858cb5e223d96d14c7095864ef8b7f67d0d06f7ed5a290cd"
  },
  "generic_forms": [
   {
@@ -36296,6 +36456,42 @@
    "z": 0.0
   },
   {
+   "anchor": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
+   "cluster": {
+    "x": 21.0,
+    "y": 67,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 24698,
+      "line_start": 24696,
+      "volume": "GM05"
+     },
+     "quote": "sijn sustera soon Radja Mangsor ^), die hem dog succederen moet ende tot Padang aan de dogter van panglima radja getrouwt is"
+    }
+   ],
+   "id": "H:RADJA_MANGSOR_1692",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mangsor",
+   "note": "GM 1692: anak saudara perempuan sultan, pewaris yang harus menggantikan, menikah di Padang dengan putri Panglima Radja. GM 1697 menyebut Sultan Mangsor Sjah wafat tahun lalu, tanpa menautkan pernyataan itu di sini. Pernyataan peneliti 2026-12-09: Mangsor sama dengan Mansur (ejaan nama; Mansur Syah); ini hipotesis peneliti, tidak ditautkan dengan Radja Mansor Chia 1663 atau pemegang lain.",
+   "period": [
+    1692,
+    1692
+   ],
+   "place_hint": "Padang / Indrapura",
+   "place_id": "PLACE:PADANG",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 41.2,
+   "y": 67.0,
+   "z": -6.5
+  },
+  {
    "cluster": {
     "x": 94.329,
     "y": 38,
@@ -36470,6 +36666,147 @@
    "x": 48.0,
    "y": 63.0,
    "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 64,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 12831,
+      "line_start": 12829,
+      "volume": "GM05"
+     },
+     "quote": "was Radja Parampouan, als daar niet langer verseekert wezende, na Padangh bij panglima radja geretireert"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOWAN_1689",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Parampouan",
+   "note": "GM 27 Feb 1689: perempuan ('haar broeder'); mundur dari Manjuta ke Padang kepada Panglima Radja dan mengadu kepada commandeur bahwa saudara laki-lakinya meninggalkannya dengan separuh mantri dan mengambil hartanya. Saudara laki-laki itu tidak disebut nama pada kalimat ini. Tidak ditautkan dengan pemegang lain.",
+   "period": [
+    1689,
+    1689
+   ],
+   "place_hint": "Manjuta, lalu Padang",
+   "place_id": "PLACE:MENJUTA",
+   "polity": null,
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 64.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 77.0,
+    "y": 71,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 34662,
+      "line_start": 34660,
+      "volume": "GM05"
+     },
+     "quote": "Radja Parampoean uyt Indrapoura aan den command.\"\" Bouden hadde gosz,, hoe de Engelse met de Radjas Adil"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOWAN_1696",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Parampoean",
+   "note": "GM 1696: menulis dari Indrapura kepada commandeur Bouden; menyebut orang Inggris dan Radja Adil mengusir sultan tua Mamet Sjah dan meminta bantuan. Ejaan OCR dikutip apa adanya. Tidak ditautkan dengan pemegang Parampowan lain.",
+   "period": [
+    1696,
+    1696
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": null,
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 71.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 77.0,
+    "y": 72,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 36288,
+      "line_start": 36284,
+      "volume": "GM05"
+     },
+     "quote": "Radja Passysier *), oud 6 jaren sijn- de, aan panglima radja en Radja Parampoang vermaegtschapt"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOWAN_1697",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Parampoang",
+   "note": "GM 1697: bersama Panglima Radja disebut kerabat (vermaegtschapt) anak berusia 6 tahun, Radja Passysier; pemerintahan selama masa kecilnya dijalankan Radja Parampoan bersama 20 mantri. Tidak ditautkan dengan pemegang Parampowan lain.",
+   "period": [
+    1697,
+    1697
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": null,
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 72.0,
+   "z": 0.0
+  },
+  {
+   "anchor": "H:RADJA_PARAMPOWAN_1697",
+   "cluster": {
+    "x": 76.594,
+    "y": 72,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 36288,
+      "line_start": 36284,
+      "volume": "GM05"
+     },
+     "quote": "eenen Radja Passysier *), oud 6 jaren sijn- de"
+    }
+   ],
+   "id": "H:RADJA_PASSYSIER_1697",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Passysier",
+   "note": "GM 1697: dipilih menjadi penerus Sultan Mangsor Sjah pada usia 6 tahun, disebut 'volgens de Maleytse wetten daertoe de geregtigste'; pemerintahan oleh Radja Parampoan bersama 20 mantri selama masa kecilnya.",
+   "period": [
+    1697,
+    1697
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 49.2,
+   "y": 72.0,
+   "z": 1.5
   },
   {
    "anchor": "H:RADJA_SULEMAN_1667",
@@ -37127,6 +37464,41 @@
    "x": 58.0,
    "y": 56.0,
    "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 77.0,
+    "y": 67,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 24688,
+      "line_start": 24685,
+      "volume": "GM05"
+     },
+     "quote": "adsistentie te doen aan den af geweken Sulthan van Indrapoura tegen Majutta"
+    }
+   ],
+   "id": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "afgeweken Sulthan van Indrapoura",
+   "note": "GM 1692: sultan Indrapura yang menyingkir; tidak disebut nama pada kalimat ini. Tidak ditautkan dengan Keyser Indrapura 1680 atau Sultan Mametchia 1663.",
+   "period": [
+    1692,
+    1692
+   ],
+   "place_hint": "Indrapura (menyingkir ke Manjuta)",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": null,
+   "title_line_id": "TITLE:KEYSER_INDRAPOERA",
+   "x": 40.0,
+   "y": 67.0,
+   "z": -8.0
   },
   {
    "anchor": "H:DEWI_GROOTMOEDER_1673",
@@ -38795,9 +39167,9 @@
    "id": "PLACE:MENJUTA",
    "label": "Menjuta / Majuta",
    "lane_z": 0,
-   "last_year": 1680,
+   "last_year": 1689,
    "n_attestations": 14,
-   "n_holders": 0,
+   "n_holders": 1,
    "pattern": "menj?utt?a|manjutt?a|ma?jutt?[ae]|muko-?muko",
    "researcher_glosses": [],
    "slot_x": 84,
@@ -38891,9 +39263,9 @@
    "id": "PLACE:PADANG",
    "label": "Padang",
    "lane_z": 0,
-   "last_year": 1683,
+   "last_year": 1692,
    "n_attestations": 95,
-   "n_holders": 7,
+   "n_holders": 8,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -39073,9 +39445,9 @@
    "id": "PLACE:INDRAPURA",
    "label": "Indrapura",
    "lane_z": 0,
-   "last_year": 1688,
+   "last_year": 1697,
    "n_attestations": 128,
-   "n_holders": 20,
+   "n_holders": 24,
    "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
@@ -42654,6 +43026,18 @@
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
     "LM-122",
+    "LM-123"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
+   ]
+  },
+  "H:RADJA_PARAMPOWAN_1689": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
     "LM-123"
    ],
    "source_documents": [
