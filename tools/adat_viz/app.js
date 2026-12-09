@@ -161,15 +161,20 @@ function rulerSpec() {
 function updateRuler() {
   const host = $('place-ruler'); if (!host || !camera) return;
   const narrow = window.innerWidth <= 900;
-  const spec = rulerSpec(); const key = state.mode + spec.length + (narrow ? 'n' : 'w');
+  const spec = narrow ? rulerSpec().slice().sort((a, b) => a.x - b.x) : rulerSpec();
+  const key = state.mode + spec.length + (narrow ? 'n' : 'w');
   if (key !== rulerKey) {
     rulerKey = key; host.textContent = ''; rulerItems = spec.map((sp) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'ruler-item'; el.textContent = sp.label.split(/\s*[(]/)[0]; el.title = sp.label;
       el.addEventListener('click', () => { if (state.mode === 'cluster') focus(sp.id); else focusRulerGroup(sp); }); host.appendChild(el); return { sp, el, w: 0 }; });
     rulerItems.forEach((it) => { it.w = it.el.offsetWidth || 80; });
   }
+  if (narrow) {
+    for (const it of rulerItems) { it.el.style.display = ''; it.el.style.transform = ''; }
+    return;
+  }
   const W = host.clientWidth; const v = new THREE.Vector3(); const placed = [];
   const order = rulerItems.map((it) => { v.set(it.sp.x, 0, it.sp.z).project(camera); return { it, sx: (v.x * 0.5 + 0.5) * W, vis: v.z < 1 }; }).sort((a, b) => a.sx - b.sx);
-  const rows = narrow ? [-Infinity, -Infinity] : [-Infinity, -Infinity, -Infinity, -Infinity, -Infinity];
+  const rows = [-Infinity, -Infinity, -Infinity, -Infinity, -Infinity];
   for (const o of order) {
     const w = o.it.w || 80; const left = o.sx - w / 2; let r = rows.findIndex((end) => end + 4 <= left);
     const inView = o.vis && o.sx > -w && o.sx < W + w;
@@ -189,10 +194,15 @@ function layoutClusterLabels() {
   const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
   const stageRect = $('stage').getBoundingClientRect();
   let topSafe = 8;
-  for (const it of rulerItems) {
-    if (it.el.style.display === 'none') continue;
-    const rr = it.el.getBoundingClientRect();
-    topSafe = Math.max(topSafe, Math.ceil(rr.bottom - stageRect.top) + 6);
+  const rulerEl = $('place-ruler');
+  if (window.innerWidth <= 900 && rulerEl && !rulerEl.hidden) {
+    topSafe = Math.max(topSafe, Math.ceil(rulerEl.getBoundingClientRect().bottom - stageRect.top) + 6);
+  } else {
+    for (const it of rulerItems) {
+      if (it.el.style.display === 'none') continue;
+      const rr = it.el.getBoundingClientRect();
+      topSafe = Math.max(topSafe, Math.ceil(rr.bottom - stageRect.top) + 6);
+    }
   }
   const me = camera.matrixWorldInverse.elements, pe = camera.projectionMatrix.elements;
   const key = [

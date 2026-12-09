@@ -133,8 +133,8 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 @media (max-width: 900px) {
   .pan-bar input[type=range] { width: 90px; }
   .hint { display: none; }
-  .place-ruler { height: 50px; }
-  .ruler-item { font-size: 11px; padding: 1px 5px; }
+  .place-ruler { height: auto; padding: 4px 6px; display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; overflow-y: hidden; pointer-events: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: color-mix(in srgb, var(--bg) 85%, transparent); }
+  .ruler-item { position: static; flex: 0 0 auto; font-size: 11px; padding: 2px 7px; transform: none !important; }
   .canvas-host .label.card.mini { font-size: 9.5px; padding: 1px 3px; }
   .canvas-host .label.card.mini.place-year { max-width: 192px; line-height: 1.18; overflow-wrap: break-word; }
 }

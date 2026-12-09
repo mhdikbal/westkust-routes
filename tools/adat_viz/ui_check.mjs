@@ -504,6 +504,65 @@ if (webgl) {
   ok('V-73 tombol geser, tombol mode, dan kontrol tahun dapat diklik pada 390x844 di mode klaster',
     clk1663.ok && clkInd.ok,
     `1663=${clk1663.ok ? 'OK' : clk1663.bad.join(',')} | IND=${clkInd.ok ? 'OK' : clkInd.bad.join(',')}`);
+
+  // Baseline jumlah item penggaris tampil dari commit bffa236 (diukur 2026-12-09 lewat git worktree):
+  // - 360x740: 20/22 (1663, 1667, 1673, 1681, INDRAPURA, SILLIDA)
+  // - 390x844: 20/22 (semua 6 tampilan)
+  // - 412x915: 20/22 (semua 6 tampilan)
+  // - 844x390: 13/22 (semua 6 tampilan)
+  // - 1100x800: 22/22 (semua 6 tampilan)
+  // - 1440x900: 22/22 (semua 6 tampilan)
+  const RULER_BASE = [
+    { name: '360x740', w: 360, h: 740, min: 20 },
+    { name: '390x844', w: 390, h: 844, min: 20 },
+    { name: '412x915', w: 412, h: 915, min: 20 },
+    { name: '844x390', w: 844, h: 390, min: 13 },
+    { name: '1100x800', w: 1100, h: 800, min: 22 },
+    { name: '1440x900', w: 1440, h: 900, min: 22 },
+  ];
+  const rFail74 = [];
+  const rFail75 = [];
+  const evalRulerState = () => page.evaluate(() => {
+    const rEls = [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none');
+    const rRects = rEls.map((e) => e.getBoundingClientRect());
+    const cards = [...document.querySelectorAll('.label.card')].filter((e) => {
+      const st = getComputedStyle(e); const r = e.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    }).map((e) => e.getBoundingClientRect());
+    let hit = 0;
+    for (const c of cards) {
+      if (rRects.some((rr) => c.left < rr.right - 1 && rr.left < c.right - 1 && c.top < rr.bottom - 1 && rr.top < c.bottom - 1)) hit++;
+    }
+    const hScroll = document.documentElement.scrollWidth - window.innerWidth;
+    return { vis: rEls.length, hit, hScroll };
+  });
+  for (const vp of RULER_BASE) {
+    await page.setViewportSize({ width: vp.w, height: vp.h });
+    await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663');
+    await page.waitForFunction(() => document.body.dataset.ready === '1');
+    await page.waitForTimeout(450);
+    for (const yr of [1663, 1667, 1673, 1681]) {
+      if (yr !== 1663) {
+        await page.evaluate((y) => window.adatViz.setYear(y, false), yr);
+        await page.waitForTimeout(180);
+      }
+      const st = await evalRulerState();
+      if (st.vis < vp.min) rFail74.push(`${vp.name}/${yr}:${st.vis}<${vp.min}`);
+      if (st.hit > 0 || st.hScroll > 1) rFail75.push(`${vp.name}/${yr}:hit=${st.hit},hs=${st.hScroll}`);
+    }
+    for (const [tag, pid] of [['INDRAPURA', 'PLACE:INDRAPURA'], ['SILLIDA', 'PLACE:SILLIDA']]) {
+      await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&fokus=' + pid);
+      await page.waitForFunction(() => document.body.dataset.ready === '1');
+      await page.waitForTimeout(450);
+      const st = await evalRulerState();
+      if (st.vis < vp.min) rFail74.push(`${vp.name}/${tag}:${st.vis}<${vp.min}`);
+      if (st.hit > 0 || st.hScroll > 1) rFail75.push(`${vp.name}/${tag}:hit=${st.hit},hs=${st.hScroll}`);
+    }
+  }
+  ok('V-74 penggaris nama wilayah tampil >= baseline bffa236 pada 360-844 px dan 22/22 pada desktop (1100/1440)',
+    rFail74.length === 0, rFail74.length ? rFail74.slice(0, 6).join(', ') + (rFail74.length > 6 ? ` (+${rFail74.length - 6})` : '') : 'semua 36 kombinasi >= baseline');
+  ok('V-75 penggaris nama wilayah tidak menimpa label klaster dan tidak menyebabkan gulir horizontal halaman',
+    rFail75.length === 0, rFail75.length ? rFail75.slice(0, 6).join(', ') : '0 tumpang-tindih, 0 gulir horizontal pada 36 kombinasi');
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
