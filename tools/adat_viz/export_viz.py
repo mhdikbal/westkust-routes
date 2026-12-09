@@ -35,6 +35,26 @@ RANJI_GRAPH_CAND = ROOT / "data/research/adat_tree/ranji_graph_candidates.csv"
 TITLE_FORM_CAND = ROOT / "data/research/adat_tree/title_form_candidates.csv"
 GRAPH_SRC = ROOT / "data/research/graph/person_place_graph_source.json"
 LINIMASA_CSV = ROOT / "data/research/linimasa_events.csv"
+CROSSREAD_CSV = ROOT / "data/research/adat_tree/indrapura_line_crossread.csv"
+# Tabel penautan eksplisit pembacaan silang garis raja Indrapura (DR1673) ke entitas ranji.
+# TITLE:SIRY_NARA = 8 baris; PLACE:REVIER_PAGO = 5 baris (termasuk CR03); 4 baris tidak ditautkan (CR06, CR08, CR09, CR13).
+CROSSREAD_LINKS = {
+    "CR01": ["TITLE:SIRY_NARA", "PLACE:REVIER_PAGO"],
+    "CR02": ["TITLE:SIRY_NARA", "PLACE:REVIER_PAGO"],
+    "CR03": ["PLACE:REVIER_PAGO"],
+    "CR04": ["TITLE:SIRY_NARA", "PLACE:REVIER_PAGO"],
+    "CR05": ["TITLE:SIRY_NARA"],
+    "CR06": [],
+    "CR07": ["H:RADJA_MAMOELIA_1673"],
+    "CR08": [],
+    "CR09": [],
+    "CR10": ["TITLE:SIRY_NARA", "PLACE:REVIER_PAGO"],
+    "CR11": ["TITLE:SIRY_NARA"],
+    "CR12": ["H:BENDAHARA_INDRAPURA_SACOMBACK_1673", "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673"],
+    "CR13": [],
+    "CR14": ["TITLE:SIRY_NARA"],
+    "CR15": ["TITLE:SIRY_NARA"],
+}
 TIMELINE_VOLUME_MAP = {
     "CD2": "CD2",
     "CD3": "CD3",
@@ -285,9 +305,9 @@ def _verify_quote_in_file(rel_file, line_start, line_end, quote, row_id):
     lines = p.read_text(encoding="utf-8").split("\n")
     if not (1 <= line_start <= line_end <= len(lines)):
         raise ValueError(f"rentang baris di luar berkas untuk {row_id}: {rel_file}:{line_start}-{line_end}")
-    seg_raw = "".join(lines[line_start - 1:line_end])
-    seg_clean = re.sub(r"\s+", " ", " ".join(lines[line_start - 1:line_end])).replace("- ", "")
-    nq = re.sub(r"\s+", "", quote).lower()
+    seg_raw = "".join(lines[line_start - 1:line_end]).replace("\u00ad", "")
+    seg_clean = re.sub(r"\s+", " ", " ".join(lines[line_start - 1:line_end])).replace("\u00ad", "").replace("- ", "")
+    nq = re.sub(r"\s+", "", quote.replace("\u00ad", "").replace("- ", "")).lower()
     if nq not in re.sub(r"\s+", "", seg_raw).lower() and nq not in re.sub(r"\s+", "", seg_clean).lower():
         raise ValueError(f"kutipan tidak ditemukan untuk {row_id} di {rel_file}:{line_start}-{line_end}")
 
@@ -575,6 +595,64 @@ def build_timeline(holders):
     return timeline, timeline_links, sorted(unmapped_vols)
 
 
+def build_crossread(seed, claims):
+    """Bangun daftar pembacaan silang surat raja-raja Indrapura (DR1673) dengan tautan ranji eksplisit."""
+    import csv as _csv
+    if not CROSSREAD_CSV.exists():
+        return []
+    seed_ids = (
+        {h["holder_id"] for h in seed.get("holders", [])}
+        | {t["title_line_id"] for t in seed.get("title_lines", [])}
+        | {p["place_note_id"] for p in seed.get("place_notes", [])}
+    )
+    claims_by_id = {c["claim_id"]: c for c in claims}
+    out = []
+    with open(CROSSREAD_CSV, newline="", encoding="utf-8") as fh:
+        for r in _csv.DictReader(fh):
+            cid = r["id"].strip()
+            lls, lle = int(r["letter_line_start"]), int(r["letter_line_end"])
+            _verify_quote_in_file("docs/DR/DR1673.md", lls, lle, r["letter_quote"], cid)
+            okind = r["other_kind"].strip()
+            ofoc = r["other_file_or_claim"].strip()
+            other_locator = None
+            claim_id = None
+            if okind in ("SEKUNDER_LITERATUR", "REISBERICHT_SEZAMAN"):
+                ols, ole = int(r["other_line_start"]), int(r["other_line_end"])
+                _verify_quote_in_file(ofoc, ols, ole, r["other_quote"], cid)
+                other_locator = {"file": ofoc, "line_start": ols, "line_end": ole}
+            elif okind == "SEKUNDER_KLAIM_TERCATAT":
+                claim_id = ofoc
+                if claims_by_id and claim_id not in claims_by_id:
+                    raise ValueError(f"claim_id tidak ditemukan untuk {cid}: {claim_id}")
+            links = list(CROSSREAD_LINKS.get(cid, []))
+            for lid in links:
+                if lid not in seed_ids:
+                    raise ValueError(f"tautan crossread tidak ada di benih untuk {cid}: {lid}")
+            out.append({
+                "id": cid,
+                "topic": r["topic"],
+                "letter_quote": r["letter_quote"],
+                "letter_locator": {
+                    "corpus": "DR",
+                    "volume": "DR1673",
+                    "file": "docs/DR/DR1673.md",
+                    "line_start": lls,
+                    "line_end": lle,
+                },
+                "other_source": r["other_source"],
+                "other_kind": okind,
+                "other_quote": r["other_quote"],
+                "other_locator": other_locator,
+                "claim_id": claim_id,
+                "other_search_scope": ofoc if okind == "PENCARIAN" else None,
+                "relation": r["relation"].strip(),
+                "independence": r["independence"],
+                "note": r["note"],
+                "links": links,
+            })
+    return out
+
+
 _PG = json.loads(PLACE_GLOSSES.read_text(encoding="utf-8")) if PLACE_GLOSSES.exists() else {"glosses": [], "source": ""}
 PLACE_GLOSS_LIST = _PG["glosses"]
 PLACE_GLOSS_SRC = _PG["source"]
@@ -807,6 +885,7 @@ def build(seed_path=SEED):
         "cross_place_titles": cross_place_titles(holders, title_lines),
         "generic_forms": generic_forms(attestations),
         "offices": build_offices(seed),
+        "crossread": build_crossread(seed, claims["claims"]),
         "graph_links": build_graph_links(seed, holders),
         "timeline": tl_by_year,
         "timeline_links": tl_links,

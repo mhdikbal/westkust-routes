@@ -622,6 +622,94 @@ class VizExport(unittest.TestCase):
             if vols and not (vols & set(vol_map)):
                 self.assertNotIn(hid, tlinks, f"{hid} hanya punya volume tanpa padanan {vols}")
 
+    def test_crossread_exported_with_explicit_links_and_verified_quotes(self):
+        self.assertIn("crossread", self.v, "viz_data.json harus punya kunci crossread")
+        rows = self.v["crossread"]
+        self.assertIsInstance(rows, list)
+        self.assertEqual(len(rows), 15)
+
+        forbidden = {"score", "rank", "same_person", "skor", "bobot", "weight", "peringkat", "confirmed"}
+
+        def check_no_forbidden(obj):
+            if isinstance(obj, dict):
+                self.assertFalse(forbidden & {k.lower() for k in obj}, f"kunci terlarang: {forbidden & {k.lower() for k in obj}}")
+                for val in obj.values():
+                    check_no_forbidden(val)
+            elif isinstance(obj, list):
+                for val in obj:
+                    check_no_forbidden(val)
+
+        check_no_forbidden(rows)
+
+        seed_ids = (
+            {h["holder_id"] for h in SEED["holders"]}
+            | {t["title_line_id"] for t in SEED["title_lines"]}
+            | {p["place_note_id"] for p in SEED.get("place_notes", [])}
+        )
+        valid_rel = {"SESUAI", "BERBEDA", "TIDAK_ADA_PADANAN", "KONTEKS_TAMBAHAN"}
+        by_id = {}
+        for r in rows:
+            for k in ("id", "topic", "letter_quote", "letter_locator", "other_source", "other_kind", "other_quote", "relation", "independence", "note", "links"):
+                self.assertIn(k, r, (r.get("id"), k))
+            self.assertIn(r["relation"], valid_rel, r["id"])
+            self.assertTrue(r["letter_quote"].strip(), r["id"])
+            self.assertTrue(r["independence"].strip(), r["id"])
+            self.assertIsInstance(r["links"], list, r["id"])
+            for lid in r["links"]:
+                self.assertIn(lid, seed_ids, (r["id"], lid))
+            ll = r["letter_locator"]
+            self.assertEqual(ll.get("file"), "docs/DR/DR1673.md")
+            self.assertIsInstance(ll.get("line_start"), int)
+            self.assertIsInstance(ll.get("line_end"), int)
+            self.assertGreaterEqual(ll["line_end"], ll["line_start"])
+            if r["other_kind"] == "PENCARIAN":
+                self.assertEqual(r["other_quote"], "", r["id"])
+            elif r["other_kind"] == "SEKUNDER_KLAIM_TERCATAT":
+                self.assertTrue(r.get("claim_id"), r["id"])
+                self.assertTrue(r["other_quote"].strip(), r["id"])
+            else:
+                ol = r.get("other_locator")
+                self.assertIsInstance(ol, dict, r["id"])
+                self.assertTrue(ol.get("file") and ol.get("line_start") and ol.get("line_end"), r["id"])
+                self.assertTrue(r["other_quote"].strip(), r["id"])
+            by_id[r["id"]] = r
+
+        self.assertEqual(len(by_id), 15)
+        linked_to = lambda target: sorted(r["id"] for r in rows if target in r["links"])
+        # Tabel penautan eksplisit (Bagian A1):
+        # TITLE:SIRY_NARA = 8 baris (CR01, CR02, CR04, CR05, CR10, CR11, CR14, CR15)
+        self.assertEqual(linked_to("TITLE:SIRY_NARA"), ["CR01", "CR02", "CR04", "CR05", "CR10", "CR11", "CR14", "CR15"])
+        # PLACE:REVIER_PAGO = 5 baris (CR01, CR02, CR03, CR04, CR10)
+        self.assertEqual(linked_to("PLACE:REVIER_PAGO"), ["CR01", "CR02", "CR03", "CR04", "CR10"])
+        self.assertEqual(linked_to("H:RADJA_MAMOELIA_1673"), ["CR07"])
+        self.assertEqual(linked_to("H:BENDAHARA_INDRAPURA_SACOMBACK_1673"), ["CR12"])
+        self.assertEqual(linked_to("H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673"), ["CR12"])
+        for cid in ("CR06", "CR08", "CR09", "CR13"):
+            self.assertEqual(by_id[cid]["links"], [], cid)
+
+        # Verifikasi kutipan pada berkas bila korpus ada (skip bila tidak)
+        letter_path = ROOT / "docs/DR/DR1673.md"
+        if not letter_path.exists():
+            self.skipTest("korpus DR1673 tidak ada")
+        norm = lambda s: re.sub(r"\s+", "", s.replace("\u00ad", "").replace("- ", "")).lower()
+        L = letter_path.read_text(encoding="utf-8").split("\n")
+        claims = {c["claim_id"]: c for c in self.v["secondary"]["claims"]}
+        for r in rows:
+            ll = r["letter_locator"]
+            seg = " ".join(L[ll["line_start"] - 1:ll["line_end"]])
+            self.assertIn(norm(r["letter_quote"]), norm(seg), f"kutipan surat tidak cocok: {r['id']}")
+            if r["other_kind"] in ("SEKUNDER_LITERATUR", "REISBERICHT_SEZAMAN"):
+                ol = r["other_locator"]
+                op = ROOT / ol["file"]
+                if not op.exists():
+                    continue
+                O = op.read_text(encoding="utf-8").split("\n")
+                seg2 = " ".join(O[ol["line_start"] - 1:ol["line_end"]])
+                self.assertIn(norm(r["other_quote"]), norm(seg2), f"kutipan sumber lain tidak cocok: {r['id']}")
+            elif r["other_kind"] == "SEKUNDER_KLAIM_TERCATAT":
+                self.assertIn(r["claim_id"], claims, r["id"])
+                self.assertEqual(r["other_quote"], claims[r["claim_id"]]["quote"], r["id"])
+
 
 if __name__ == "__main__":
     unittest.main()

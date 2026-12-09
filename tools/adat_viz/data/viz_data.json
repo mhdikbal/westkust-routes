@@ -32282,6 +32282,401 @@
    "title_line_id": "TITLE:SIRY_NARA"
   }
  ],
+ "crossread": [
+  {
+   "claim_id": null,
+   "id": "CR01",
+   "independence": "Tidak independen dari DR: De Leeuw (1926) menyusun dari Dagh-Register dan jurnal Ketting/Groenewegen; independen hanya dari redaksi surat 1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8437,
+    "line_start": 8429,
+    "volume": "DR1673"
+   },
+   "letter_quote": "omdat hy, een dienaer van Radja",
+   "links": [
+    "TITLE:SIRY_NARA",
+    "PLACE:REVIER_PAGO"
+   ],
+   "note": "De Leeuw menyamakan kerajaan Painan/Salida dengan \"gebied van Songipagou\" (tien bandar). Sejalan dengan hubungan Siry Narra - Zongipago dalam surat, tetapi tidak menyebut Siry Narra pada kalimat itu.",
+   "other_kind": "SEKUNDER_LITERATUR",
+   "other_locator": {
+    "file": "docs/HetPainanschContract.md",
+    "line_end": 703,
+    "line_start": 695
+   },
+   "other_quote": "ook genaamd het gebied van JSongipagou",
+   "other_search_scope": null,
+   "other_source": "De Leeuw 1926",
+   "relation": "KONTEKS_TAMBAHAN",
+   "topic": "Siry Narra dan Songipagou"
+  },
+  {
+   "claim_id": null,
+   "id": "CR02",
+   "independence": "Tidak independen dari DR: De Leeuw (1926) menyusun dari Dagh-Register dan jurnal Ketting/Groenewegen; independen hanya dari redaksi surat 1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8437,
+    "line_start": 8429,
+    "volume": "DR1673"
+   },
+   "letter_quote": "omdat hy, een dienaer van Radja",
+   "links": [
+    "TITLE:SIRY_NARA",
+    "PLACE:REVIER_PAGO"
+   ],
+   "note": "De Leeuw: Siere Nare mengumpulkan sekitar 400 orang Songipagou di Bongepassang (1663).",
+   "other_kind": "SEKUNDER_LITERATUR",
+   "other_locator": {
+    "file": "docs/HetPainanschContract.md",
+    "line_end": 1516,
+    "line_start": 1508
+   },
+   "other_quote": "ongeveer vierhonderd Songipagouers verzameld",
+   "other_search_scope": null,
+   "other_source": "De Leeuw 1926",
+   "relation": "SESUAI",
+   "topic": "Siry Narra memimpin orang Songipagou 1663"
+  },
+  {
+   "claim_id": null,
+   "id": "CR03",
+   "independence": "Tidak independen dari DR: De Leeuw (1926) menyusun dari Dagh-Register dan jurnal Ketting/Groenewegen; independen hanya dari redaksi surat 1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8420,
+    "line_start": 8412,
+    "volume": "DR1673"
+   },
+   "letter_quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck",
+   "links": [
+    "PLACE:REVIER_PAGO"
+   ],
+   "note": "Surat: keturunan Siry Narra berasal dari orang gunung \"Pago\" yang menetap di Sillida. De Leeuw: negorij Siere Nare adalah Batangkapas. Dua penjangkar tempat berbeda (Sillida vs Batangkapas); bisa selaras bila \"negorij\" berarti kampung tinggal tetapi tidak diputuskan di sini.",
+   "other_kind": "SEKUNDER_LITERATUR",
+   "other_locator": {
+    "file": "docs/HetPainanschContract.md",
+    "line_end": 1504,
+    "line_start": 1496
+   },
+   "other_quote": "naar zijn negorij Batangkapas terug te willen keeren",
+   "other_search_scope": null,
+   "other_source": "De Leeuw 1926",
+   "relation": "BERBEDA",
+   "topic": "tempat asal Siry Narra"
+  },
+  {
+   "claim_id": null,
+   "id": "CR04",
+   "independence": "Penulis perjalanan sezaman (sekitar 1690-an; tahun tepat tidak diperiksa); independen dari DR1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8437,
+    "line_start": 8429,
+    "volume": "DR1673"
+   },
+   "letter_quote": "omdat hy, een dienaer van Radja",
+   "links": [
+    "TITLE:SIRY_NARA",
+    "PLACE:REVIER_PAGO"
+   ],
+   "note": "Vogel: gubernur Sire Narra dengan 8 pongoulous, 4 dari Songy Pagoe dan 4 dari hulu Tigablas Cotas; gubernur lanjut usia diberi wakil. Menguatkan keterkaitan struktur Sillida dengan Songy Pagoe dari sumber yang berbeda.",
+   "other_kind": "REISBERICHT_SEZAMAN",
+   "other_locator": {
+    "file": "docs/bsb10468472.txt",
+    "line_end": 23660,
+    "line_start": 23653
+   },
+   "other_quote": "regieret durch den Gouverneur Sire Narra und 8. Pongoulous",
+   "other_search_scope": null,
+   "other_source": "Vogel (Reisebeschreibung, edisi digital)",
+   "relation": "KONTEKS_TAMBAHAN",
+   "topic": "Sillida diperintah gubernur Sire Narra dengan pongoulous Songy Pagoe"
+  },
+  {
+   "claim_id": "W-ADILAS-INDRAPURA-PLAN",
+   "id": "CR05",
+   "independence": "Tidak diverifikasi independen: Wells memakai sumber VOC/EIC; bisa jadi sumber yang sama dengan DR1673 (catatan kaki Wells tidak dibaca di sini). Hanya kutipan tercatat di secondary_claims.json yang dipakai.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8420,
+    "line_start": 8412,
+    "volume": "DR1673"
+   },
+   "letter_quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck",
+   "links": [
+    "TITLE:SIRY_NARA"
+   ],
+   "note": "Wells menyebut Sri Nara sebagai kepala berpengaruh Bunga Pasang (Bonga Passan); surat dan De Leeuw menaruhnya di Sillida/Batangkapas. Tiga penjangkar tempat dalam wilayah Salida/Banda X.",
+   "other_kind": "SEKUNDER_KLAIM_TERCATAT",
+   "other_locator": null,
+   "other_quote": "leaving Adilas in the care of Sri Nara, the influential chief of Bunga Pasang. It was evidently the Company's broader aim to resuscitate the kingdom of Inderapura, incorporating Adilas, under Sultan Muhammad Syah.",
+   "other_search_scope": null,
+   "other_source": "Wells 1976, hlm. 75",
+   "relation": "BERBEDA",
+   "topic": "tempat Siry Narra menurut Wells"
+  },
+  {
+   "claim_id": "W-RAJA-BUJANG-ACEH",
+   "id": "CR06",
+   "independence": "Tidak diverifikasi independen: Wells memakai sumber VOC/EIC; bisa jadi sumber yang sama dengan DR1673 (catatan kaki Wells tidak dibaca di sini). Hanya kutipan tercatat di secondary_claims.json yang dipakai.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8371,
+    "line_start": 8363,
+    "volume": "DR1673"
+   },
+   "letter_quote": "in de plaets gekomen Radja Boedjongh",
+   "links": [],
+   "note": "Wells: Raja Bujang, saudara Raja Dewi, memegang Aceh; surat: Radja Boedjongh menggantikan raja Aceh yang dibunuh. Kemungkinan Wells bersandar pada surat ini atau sumber sejenis.",
+   "other_kind": "SEKUNDER_KLAIM_TERCATAT",
+   "other_locator": null,
+   "other_quote": "Raja Bujang, the brother of Raja Dewi, assumed control of Aceh",
+   "other_search_scope": null,
+   "other_source": "Wells 1976, hlm. 68",
+   "relation": "SESUAI",
+   "topic": "Radja Boedjongh dan Aceh"
+  },
+  {
+   "claim_id": "W-MAMULIA-INDERAPURA-DEWI",
+   "id": "CR07",
+   "independence": "Tidak diverifikasi independen: Wells memakai sumber VOC/EIC; bisa jadi sumber yang sama dengan DR1673 (catatan kaki Wells tidak dibaca di sini). Hanya kutipan tercatat di secondary_claims.json yang dipakai.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8356,
+    "line_start": 8348,
+    "volume": "DR1673"
+   },
+   "letter_quote": "van Radja Mamoelia gebleven, die twee kinderen hadde",
+   "links": [
+    "H:RADJA_MAMOELIA_1673"
+   ],
+   "note": "Surat: Mamoelia tinggal di Batangcapas (anak: Radja Dewi). Wells: Raja Mamulia = Sultan Munawar Syah dari Inderapura. Perbedaan sudah tercatat di secondary_claims.json (BERBEDA).",
+   "other_kind": "SEKUNDER_KLAIM_TERCATAT",
+   "other_locator": null,
+   "other_quote": "married Raja Dewi, a daughter of Sultan Munawar Syah (Raja Mamulia) of Inderapura.",
+   "other_search_scope": null,
+   "other_source": "Wells 1976, hlm. 67",
+   "relation": "BERBEDA",
+   "topic": "Mamoelia dan Dewi"
+  },
+  {
+   "claim_id": "W-LEGEND-MUHAMMAD-SYAH-INDERAPURA",
+   "id": "CR08",
+   "independence": "Tidak diverifikasi independen: Wells memakai sumber VOC/EIC; bisa jadi sumber yang sama dengan DR1673 (catatan kaki Wells tidak dibaca di sini). Hanya kutipan tercatat di secondary_claims.json yang dipakai.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8335,
+    "line_start": 8327,
+    "volume": "DR1673"
+   },
+   "letter_quote": "heeft daer Radja Poety tot Koninck gelaten",
+   "links": [],
+   "note": "Wells: legenda menyebut Muhammad Syah (putra Raja Alam/Yang di Pertuan Pagar Ruyung) sebagai penguasa pertama Inderapura. Surat menyebut Radja Kietjangh membangun Indrapura dan meninggalkannya kepada Radja Poety; nama Muhammad Syah tidak muncul pada bagian itu. Tidak dianggap bertentangan: lapisan legenda vs surat.",
+   "other_kind": "SEKUNDER_KLAIM_TERCATAT",
+   "other_locator": null,
+   "other_quote": "Legend also identifies the son of Raja Alam or the Yang di Pertuan of Pagar Ruyung with MuhammadSyah, the first ruler of Inderapura.",
+   "other_search_scope": null,
+   "other_source": "Wells 1976, hlm. 66",
+   "relation": "TIDAK_ADA_PADANAN",
+   "topic": "pendiri Indrapura"
+  },
+  {
+   "claim_id": null,
+   "id": "CR09",
+   "independence": "Tidak independen dari DR: De Leeuw (1926) menyusun dari Dagh-Register dan jurnal Ketting/Groenewegen; independen hanya dari redaksi surat 1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8309,
+    "line_start": 8301,
+    "volume": "DR1673"
+   },
+   "letter_quote": "hebben sich begeven onder Radja Adil",
+   "links": [],
+   "note": "De Leeuw: ratu Aceh mengangkat Radja Adil, kerabat jauh kedua sultan, di Menjutta; surat menyebut penduduk Menjutta bernaung di bawah Radja Adil.",
+   "other_kind": "SEKUNDER_LITERATUR",
+   "other_locator": {
+    "file": "docs/HetPainanschContract.md",
+    "line_end": 2422,
+    "line_start": 2414
+   },
+   "other_quote": "een zekere Radja Adil, verre bloedverwant der beide sultans",
+   "other_search_scope": null,
+   "other_source": "De Leeuw 1926",
+   "relation": "SESUAI",
+   "topic": "Radja Adil di Menjutta"
+  },
+  {
+   "claim_id": null,
+   "id": "CR10",
+   "independence": "Westenenk bertumpu pada tradisi adat dan arsip Belanda; tahun tidak diperiksa.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8437,
+    "line_start": 8429,
+    "volume": "DR1673"
+   },
+   "letter_quote": "omdat hy, een dienaer van Radja",
+   "links": [
+    "TITLE:SIRY_NARA",
+    "PLACE:REVIER_PAGO"
+   ],
+   "note": "Westenenk mencatat gelar \"Toeankoe Sambah di Soengai Pagoe\" (tradisi). Konteks untuk \"Radja Zongipago\" pada surat; tidak ditautkan dengan satu orang.",
+   "other_kind": "SEKUNDER_LITERATUR",
+   "other_locator": {
+    "file": "docs/westenenk_nagari.md",
+    "line_end": 1613,
+    "line_start": 1605
+   },
+   "other_quote": "Toeankoe Sambah di Soengai Pagoe",
+   "other_search_scope": null,
+   "other_source": "Westenenk (nagari)",
+   "relation": "KONTEKS_TAMBAHAN",
+   "topic": "Tuanku Sambah di Sungai Pagu"
+  },
+  {
+   "claim_id": null,
+   "id": "CR11",
+   "independence": "Independen dari sumber VOC, tetapi lain tempat (Bengkulu) dan lain waktu (1765).",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8420,
+    "line_start": 8412,
+    "volume": "DR1673"
+   },
+   "letter_quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck",
+   "links": [
+    "TITLE:SIRY_NARA"
+   ],
+   "note": "Dokumen Inggris 1765 menyebut \"Panglima and Sinaro, two dato's of Benkulen\". Bentuk \"Sinaro\" dan pasangan dengan Panglima juga terlihat pada sumber Belanda di Padang/Sillida, tetapi ini tempat dan waktu berbeda; tidak ditautkan.",
+   "other_kind": "SEKUNDER_LITERATUR",
+   "other_locator": {
+    "file": "docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md",
+    "line_end": 7799,
+    "line_start": 7791
+   },
+   "other_quote": "Panglima and Sinaro, two dato",
+   "other_search_scope": null,
+   "other_source": "British West Sumatra (Bastin)",
+   "relation": "KONTEKS_TAMBAHAN",
+   "topic": "Bentuk \"Sinaro\" sebagai gelar dato di Bengkulu 1765"
+  },
+  {
+   "claim_id": null,
+   "id": "CR12",
+   "independence": "Hasil negatif pencarian kata kunci; bukan bukti bahwa tokoh tidak ada.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8343,
+    "line_start": 8335,
+    "volume": "DR1673"
+   },
+   "letter_quote": "Radja Bandara, genaemt Sacomback",
+   "links": [
+    "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+    "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673"
+   ],
+   "note": "Nama Sacomback, Zeychie Zalam, Kietjangh, Zilaimath tidak ditemukan pada sumber sekunder dan perjalanan yang dapat dicari di korpus. Hanya surat DR1673 yang menyebutnya.",
+   "other_kind": "PENCARIAN",
+   "other_locator": null,
+   "other_quote": "",
+   "other_search_scope": "pencarian De Leeuw, Westenenk, Vogel, Plakaatboek, Lombard, British West Sumatra",
+   "other_source": "(pencarian)",
+   "relation": "TIDAK_ADA_PADANAN",
+   "topic": "nama Bandara Sacomback / Zeychie Zalam"
+  },
+  {
+   "claim_id": null,
+   "id": "CR13",
+   "independence": "Hasil negatif pencarian kata kunci; bukan bukti bahwa pernyataan itu keliru.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8432,
+    "line_start": 8424,
+    "volume": "DR1673"
+   },
+   "letter_quote": "niet is afkomstigh van Padangh, maer van de riviere Limou",
+   "links": [],
+   "note": "\"Limou\" dan \"Bieringh\" tidak ditemukan pada De Leeuw, Westenenk, atau Vogel; pernyataan asal Panglima Radja hanya ada pada surat 1673.",
+   "other_kind": "PENCARIAN",
+   "other_locator": null,
+   "other_quote": "",
+   "other_search_scope": "pencarian De Leeuw, Westenenk, Vogel",
+   "other_source": "(pencarian)",
+   "relation": "TIDAK_ADA_PADANAN",
+   "topic": "asal Panglima Radja (Limou, Bieringh)"
+  },
+  {
+   "claim_id": null,
+   "id": "CR14",
+   "independence": "Penulis perjalanan sezaman (sekitar 1690-an; tahun tepat tidak diperiksa); independen dari DR1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8015,
+    "line_start": 8007,
+    "volume": "DR1673"
+   },
+   "letter_quote": "Panglima Radja en Ziry Nara van Batavia met een brief",
+   "links": [
+    "TITLE:SIRY_NARA"
+   ],
+   "note": "Vogel menyebut pasukan dari Padang dan Sillida di bawah pimpinan Panglima Radja dan gubernur Sire Narra; surat 1673 menyebut keduanya sebagai utusan ke Batavia. Pasangan penguasa Padang-Sillida tercatat pada dua sumber berbeda.",
+   "other_kind": "REISBERICHT_SEZAMAN",
+   "other_locator": {
+    "file": "docs/bsb10468472.txt",
+    "line_end": 15736,
+    "line_start": 15728
+   },
+   "other_quote": "des Panglima Radja und Gouverneurs Sire Narra",
+   "other_search_scope": null,
+   "other_source": "Vogel (Reisebeschreibung, edisi digital)",
+   "relation": "SESUAI",
+   "topic": "pasangan Panglima Radja dan Sire Narra"
+  },
+  {
+   "claim_id": null,
+   "id": "CR15",
+   "independence": "Penulis perjalanan sezaman (sekitar 1690-an); independen dari DR1673.",
+   "letter_locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8015,
+    "line_start": 8007,
+    "volume": "DR1673"
+   },
+   "letter_quote": "Panglima Radja en Ziry Nara van Batavia met een brief",
+   "links": [
+    "TITLE:SIRY_NARA"
+   ],
+   "note": "Vogel memakai \"Panglima Sire Narra\" (bukan hanya Gouverneur): gelar jabatan yang dilekatkan pada Sire Narra berbeda antar-sumber (orangcaya, gouverneur, panglima, dato). Tidak disimpulkan sebagai satu orang.",
+   "other_kind": "REISBERICHT_SEZAMAN",
+   "other_locator": {
+    "file": "docs/bsb10468472.txt",
+    "line_end": 15221,
+    "line_start": 15213
+   },
+   "other_quote": "des Panglima Sire Narra",
+   "other_search_scope": null,
+   "other_source": "Vogel (Reisebeschreibung, edisi digital)",
+   "relation": "KONTEKS_TAMBAHAN",
+   "topic": "Sire Narra disebut Panglima"
+  }
+ ],
  "edges": [
   {
    "caveat": "Istilah kerabat Belanda (L1) dalam terjemahan surat; 'myn soon en soons sonen' menyebut tiga nama tanpa memetakan siapa anak dan siapa cucu; 'soon' bisa anak, kemenakan, atau sapaan; klaim penulis sendiri.",
