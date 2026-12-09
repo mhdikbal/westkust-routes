@@ -81,8 +81,18 @@ class KomondorCrosscheck(unittest.TestCase):
         self.assertIn("DR1677", self.by["KC05"]["corpus_evidence"])
         self.assertIn("DR1678", self.by["KC06"]["corpus_evidence"])
 
+    def test_manuscript_quotes_at_locator(self):
+        p = ROOT / "docs" / "UndangAdatLembagaMinang.md"
+        if not p.exists():
+            return
+        L = p.read_text(encoding="utf-8").split("\n")
+        for r in self.R:
+            a, b = [int(x) for x in r["manuscript_lines"].split("-")]
+            self.assertIn(_n(r["manuscript_quote"]), _n(" ".join(L[a - 1:b])), r["id"])
+
     def test_later_period_cd_rows(self):
-        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 22)])
+        # Diperluas dari KC01-KC21 menjadi KC01-KC36 karena penambahan KL042-KL056 (Tugas 18 Bagian A).
+        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 37)])
         for i in ("KC08", "KC09", "KC12", "KC13"):
             self.assertEqual(self.by[i]["result"], "SEJALAN", i)
         self.assertEqual(self.by["KC15"]["result"], "BERBEDA")
@@ -90,9 +100,29 @@ class KomondorCrosscheck(unittest.TestCase):
         for i in ("KC08", "KC09", "KC10", "KC11", "KC12", "KC13", "KC14", "KC15"):
             self.assertTrue(self.by[i]["corpus_evidence"].startswith("docs/cd/CD"), i)
 
+    def test_1787_1825_rows(self):
+        expected_kl = [f"KL{i:03d}" for i in range(42, 57)]
+        new_rows = [self.by[f"KC{i:02d}"] for i in range(22, 37)]
+        self.assertEqual([r["manuscript_id"] for r in new_rows], expected_kl)
+        for r in new_rows:
+            kl = self.KL[r["manuscript_id"]]
+            self.assertEqual(r["manuscript_year"], kl["year_written"], r["id"])
+            self.assertEqual(r["manuscript_lines"], f"{kl['line_start']}-{kl['line_end']}", r["id"])
+            self.assertEqual(r["manuscript_quote"], kl["quote"], r["id"])
+            self.assertIn("bukan bukti", r["caveat"], r["id"])
+            self.assertIn("CD6", r["caveat"], r["id"])
+            if r["result"] == "TIDAK_ADA_PADANAN":
+                self.assertEqual(r["corpus_evidence"], "", r["id"])
+                self.assertEqual(r["corpus_quote"], "", r["id"])
+                self.assertIn("hasil negatif bukan bukti keliru", r["note"].lower(), r["id"])
+            else:
+                self.assertTrue(r["corpus_evidence"], r["id"])
+                self.assertTrue(r["corpus_quote"], r["id"])
+
     def test_no_confirmation_language(self):
         for r in self.R:
             self.assertNotRegex(r["note"].lower(), r"(terbukti|dikonfirmasi|membuktikan|adalah orang yang sama)", r["id"])
+            self.assertNotRegex(r["caveat"].lower(), r"(terbukti|dikonfirmasi|membuktikan|adalah orang yang sama)", r["id"])
         self.assertIn("hasil negatif bukan bukti keliru", self.by["KC02"]["note"])
 
 
