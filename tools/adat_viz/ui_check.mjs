@@ -139,6 +139,42 @@ if (webgl) {
   const multi = await page.locator('.label.card br').count();
   ok('V-39b kartu ringkas (nama tempat dan jumlah, tanpa daftar nama bertumpuk)', multi === 0);
   ok('V-40 mode klaster tidak menampilkan label per nama yang bertumpuk', noHolderLabels === 0, 'label nama=' + noHolderLabels);
+  const cardOverlap = await page.evaluate(() => {
+    const stage = document.getElementById('stage').getBoundingClientRect();
+    const els = [...document.querySelectorAll('.label.card')];
+    const items = els.map((e) => {
+      const st = getComputedStyle(e);
+      const r = e.getBoundingClientRect();
+      const vis = st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+      return { text: e.textContent.trim(), al: e.classList.contains('al'), vis, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    });
+    const visible = items.filter((x) => x.vis);
+    const pairs = [];
+    for (let i = 0; i < visible.length; i++) {
+      for (let j = i + 1; j < visible.length; j++) {
+        const a = visible[i], b = visible[j];
+        if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) {
+          pairs.push(`${a.text} × ${b.text}`);
+        }
+      }
+    }
+    const rulerRects = [...document.querySelectorAll('.ruler-item')]
+      .filter((e) => e.style.display !== 'none')
+      .map((e) => e.getBoundingClientRect());
+    let rulerHit = 0;
+    let outOfStage = 0;
+    for (const x of visible) {
+      if (x.left < stage.left - 1 || x.right > stage.right + 1 || x.top < stage.top - 1 || x.bottom > stage.bottom + 1) outOfStage++;
+      if (rulerRects.some((rr) => x.left < rr.right - 1 && rr.left < x.right - 1 && x.top < rr.bottom - 1 && rr.top < x.bottom - 1)) rulerHit++;
+    }
+    const requiredAl = ['1663 klaim asal-usul', '1663 permusuhan', '1663 persekutuan', '1662 pengungsian'];
+    const missingAl = requiredAl.filter((t) => !visible.some((x) => x.al && x.text === t));
+    return { total: items.length, visible: visible.length, overlap: pairs.length, sample: pairs.slice(0, 6), rulerHit, outOfStage, missingAl };
+  });
+  ok('V-62 mode klaster 1663: label kartu dan label aliansi tidak saling menimpa', cardOverlap.visible === cardOverlap.total && cardOverlap.total >= 17 && cardOverlap.overlap === 0 && cardOverlap.missingAl.length === 0,
+    `tampak=${cardOverlap.visible}/${cardOverlap.total} tumpang=${cardOverlap.overlap}` + (cardOverlap.sample.length ? ' [' + cardOverlap.sample.join('; ') + ']' : '') + (cardOverlap.missingAl.length ? ' hilang=' + cardOverlap.missingAl.join(',') : ''));
+  ok('V-63 mode klaster 1663: label kartu/aliansi tidak menimpa penggaris wilayah dan tetap dalam bidang tampilan', cardOverlap.rulerHit === 0 && cardOverlap.outOfStage === 0,
+    `kenaPenggaris=${cardOverlap.rulerHit} luarBidang=${cardOverlap.outOfStage}`);
   await page.screenshot({ path: SHOTS + '/adat_klaster.png' });
   await page.locator('[data-mode="title"]').click(); await page.waitForTimeout(300);
   ok('V-41 kembali ke mode garis gelar', await page.evaluate(() => window.adatViz.state.mode === 'title'));

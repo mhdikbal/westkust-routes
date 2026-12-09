@@ -18,7 +18,7 @@ const REL2P = { SEJALAN: 'sejalan dengan sumber primer', MEMPERLUAS: 'memperluas
 const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM', 'POLITICAL']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
-const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; const cardObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = [];
+const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; const cardObjs = []; const allianceObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = []; let leaderSvg = null;
 const pickables = [];
 
 const locText = (l) => l ? `${l.corpus || ''} ${l.volume}${l.letter_id ? ' · ' + l.letter_id : ''} · baris ${l.line_start}${l.line_end && l.line_end !== l.line_start ? '–' + l.line_end : ''}` : '';
@@ -69,8 +69,11 @@ function buildScene() {
   renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(host.clientWidth, host.clientHeight);
   host.appendChild(renderer.domElement);
+  leaderSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  leaderSvg.setAttribute('class', 'label-leaders'); leaderSvg.setAttribute('aria-hidden', 'true');
+  host.appendChild(leaderSvg);
   labelRenderer = new CSS2DRenderer(); labelRenderer.setSize(host.clientWidth, host.clientHeight);
-  Object.assign(labelRenderer.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+  Object.assign(labelRenderer.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '2' });
   host.appendChild(labelRenderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg'));
   camera = new THREE.PerspectiveCamera(45, host.clientWidth / host.clientHeight, 0.1, 2000);
@@ -144,7 +147,7 @@ function buildScene() {
   addEventListener('resize', onResize);
   renderer.domElement.addEventListener('pointermove', onMove);
   renderer.domElement.addEventListener('click', onClick);
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); updateRuler(); });
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); updateRuler(); layoutClusterLabels(); });
 }
 // Penggaris nama wilayah di atas layar: selalu terbaca, tersusun tiga baris agar tidak bertumpuk, ikut bergeser bersama kamera.
 let rulerItems = []; let rulerKey = '';
@@ -171,6 +174,113 @@ function updateRuler() {
     if (r < 0) { o.it.el.style.display = 'none'; continue; }   // tidak muat di baris mana pun: sembunyikan, jangan menimpa (geser atau perbesar untuk melihat)
     rows[r] = left + w; o.it.el.style.display = ''; o.it.el.style.transform = `translate(${Math.round(left)}px, ${r * 22}px)`;
   }
+}
+// Susun ulang posisi layar label kartu tempat-tahun dan label aliansi di mode klaster agar tidak saling menimpa,
+// dengan garis penunjuk tipis ke jangkar 3D aslinya.
+let lastClusterLayoutKey = ''; let cachedClusterTransforms = [];
+function clearClusterLeaders() { if (leaderSvg) leaderSvg.textContent = ''; lastClusterLayoutKey = ''; cachedClusterTransforms = []; }
+function layoutClusterLabels() {
+  const host = $('canvas-host'); if (!camera || !host) return;
+  if (state.mode !== 'cluster' || state.view !== '3d') { if (lastClusterLayoutKey) clearClusterLeaders(); return; }
+  const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
+  const stageRect = $('stage').getBoundingClientRect();
+  let topSafe = 8;
+  for (const it of rulerItems) {
+    if (it.el.style.display === 'none') continue;
+    const rr = it.el.getBoundingClientRect();
+    topSafe = Math.max(topSafe, Math.ceil(rr.bottom - stageRect.top) + 6);
+  }
+  const me = camera.matrixWorldInverse.elements, pe = camera.projectionMatrix.elements;
+  const key = [
+    W, H, topSafe, state.year, state.focus || '', cardObjs.length, allianceObjs.length,
+    me[0].toFixed(3), me[4].toFixed(3), me[8].toFixed(3), me[12].toFixed(2),
+    me[1].toFixed(3), me[5].toFixed(3), me[9].toFixed(3), me[13].toFixed(2),
+    me[2].toFixed(3), me[6].toFixed(3), me[10].toFixed(3), me[14].toFixed(2),
+    pe[0].toFixed(3), pe[5].toFixed(3)
+  ].join('|');
+  if (key === lastClusterLayoutKey) { for (const t of cachedClusterTransforms) t.el.style.transform = t.tf; return; }
+  const leftSafe = 6, rightSafe = W - 6, bottomSafe = H - 40;
+  const GAP_X = 6, GAP_Y = 5;
+  const v = new THREE.Vector3(); const items = [];
+  const collect = (list, kind) => {
+    for (const o of list) {
+      const el = o.element; if (!el || el.style.display === 'none') continue;
+      const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) continue;
+      const anchor3 = o.userData?.anchor || o.position;
+      v.copy(anchor3).project(camera); if (v.z < -1 || v.z > 1) continue;
+      const ax = (v.x * 0.5 + 0.5) * W, ay = (-v.y * 0.5 + 0.5) * H;
+      const ty = kind === 'al' ? ay - 6 : (o.userData?.pf ? ay : ay + 12);
+      items.push({ el, kind, sec: !!o.userData?.sec, ax, ay, tx: ax, ty, w, h });
+    }
+  };
+  collect(allianceObjs, 'al'); collect(cardObjs, 'card');
+  const medY = items.length ? items.map((i) => i.ay).sort((a, b) => a - b)[Math.floor(items.length / 2)] : H / 2;
+  items.sort((a, b) => {
+    const aFar = Math.abs(a.ay - medY) > 45 ? 0 : 1, bFar = Math.abs(b.ay - medY) > 45 ? 0 : 1;
+    if (aFar !== bFar) return aFar - bFar;
+    if (a.kind !== b.kind) return a.kind === 'card' ? -1 : 1;
+    return a.ax - b.ax || a.ay - b.ay;
+  });
+  const placed = [];
+  const clamp = (val, lo, hi) => (lo <= hi ? Math.max(lo, Math.min(hi, val)) : (lo + hi) / 2);
+  const bestYAtX = (cx, targetY, w, h, minY, maxY) => {
+    const xL = cx - w / 2 - GAP_X, xR = cx + w / 2 + GAP_X;
+    const blocked = [];
+    for (const p of placed) if (xL < p.right && p.left < xR) blocked.push([p.top - GAP_Y - h / 2, p.bottom + GAP_Y + h / 2]);
+    if (!blocked.length) return clamp(targetY, minY, maxY);
+    blocked.sort((a, b) => a[0] - b[0]);
+    const merged = [blocked[0]];
+    for (let i = 1; i < blocked.length; i++) {
+      const last = merged[merged.length - 1];
+      if (blocked[i][0] <= last[1]) last[1] = Math.max(last[1], blocked[i][1]); else merged.push(blocked[i]);
+    }
+    let cur = minY, bestY = null, bestDist = Infinity;
+    const consider = (lo, hi) => {
+      if (lo > hi) return;
+      const cy = clamp(targetY, lo, hi); const dist = Math.abs(cy - targetY);
+      if (dist < bestDist) { bestDist = dist; bestY = cy; }
+    };
+    for (const [b0, b1] of merged) {
+      if (b1 < minY) continue;
+      if (b0 > maxY) break;
+      consider(cur, Math.min(maxY, b0)); cur = Math.max(cur, b1);
+    }
+    consider(cur, maxY);
+    return bestY;
+  };
+  const dxSteps = [0, -18, 18, -40, 40, -68, 68, -100, 100, -140, 140, -190, 190, -250, 250, -320, 320, -400, 400];
+  cachedClusterTransforms = []; const lines = [];
+  for (const it of items) {
+    const minX = leftSafe + it.w / 2, maxX = rightSafe - it.w / 2;
+    const minY = topSafe + it.h / 2, maxY = bottomSafe - it.h / 2;
+    const tx = clamp(it.tx, minX, maxX), ty = clamp(it.ty, minY, maxY);
+    const candXs = new Set([Math.ceil(minX), Math.floor(maxX)]);
+    for (const dx of dxSteps) candXs.add(Math.round(clamp(tx + dx, minX, maxX)));
+    for (const p of placed) {
+      const rEdge = p.right + GAP_X + it.w / 2, lEdge = p.left - GAP_X - it.w / 2;
+      if (rEdge >= minX && rEdge <= maxX) candXs.add(Math.ceil(rEdge));
+      if (lEdge >= minX && lEdge <= maxX) candXs.add(Math.floor(lEdge));
+    }
+    let best = null;
+    for (const cx of candXs) {
+      const cy = bestYAtX(cx, ty, it.w, it.h, minY, maxY);
+      if (cy === null) continue;
+      const cost = Math.abs(cx - tx) * 1.85 + Math.abs(cy - ty);
+      if (!best || cost < best.cost) best = { cx, cy, cost };
+    }
+    const rx = Math.round(best ? best.cx : tx), ry = Math.round(best ? best.cy : ty);
+    placed.push({ left: rx - it.w / 2, right: rx + it.w / 2, top: ry - it.h / 2, bottom: ry + it.h / 2 });
+    const tf = `translate(-50%, -50%) translate(${rx}px, ${ry}px)`;
+    it.el.style.transform = tf; cachedClusterTransforms.push({ el: it.el, tf });
+    if (Math.hypot(rx - it.ax, ry - it.ay) > 10 && it.ax >= -20 && it.ax <= W + 20 && it.ay >= -20 && it.ay <= H + 20) {
+      const ex = Math.max(rx - it.w / 2, Math.min(rx + it.w / 2, it.ax));
+      const ey = Math.max(ry - it.h / 2, Math.min(ry + it.h / 2, it.ay));
+      const cls = it.kind === 'al' ? (it.sec ? 'leader al sec' : 'leader al') : 'leader';
+      lines.push(`<line class="${cls}" x1="${it.ax.toFixed(1)}" y1="${it.ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle class="${cls}" cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="2"/>`);
+    }
+  }
+  if (leaderSvg) leaderSvg.innerHTML = lines.join('');
+  lastClusterLayoutKey = key;
 }
 function focusRulerGroup(sp) { const t = controls.target; const dx = sp.x - t.x; camera.position.x += dx; t.x += dx; controls.update(); }
 // Geser ke kiri/kanan (bidang layar) dan penggeser posisi; tidak mengubah tahun atau pilihan.
@@ -208,7 +318,7 @@ function buildCluster() {
     const el = document.createElement('div'); el.className = 'label card mini al' + (sec ? ' sec' : ''); el.textContent = `${e.year} ${AL_KIND[e.kind] || e.kind}`; el.title = e.label; el.tabIndex = 0;
     const show = () => { $('panel-body').innerHTML = renderAlliance(e); };
     el.addEventListener('click', show); el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') show(); });
-    const o = new CSS2DObject(el); o.position.copy(mid); o.position.y += 0.9; clusterGroup.add(o);
+    const o = new CSS2DObject(el); o.position.copy(mid); o.position.y += 0.9; o.userData = { anchor: mid.clone(), sec }; clusterGroup.add(o); allianceObjs.push(o);
   }
   const m = new THREE.Matrix4();
   cAtt = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.28), new THREE.MeshStandardMaterial({ color: 0xffffff }), Math.max(1, d.attestations.length));
@@ -485,15 +595,16 @@ function updateCluster() {
     }
   }
   for (const c of cardObjs) clusterGroup.remove(c); cardObjs.length = 0;
+  clearClusterLeaders();
   if (state.mode !== 'cluster') return;
   const cards = d.cluster_cards.filter((c) => pf ? c.place_id === pf : c.year === y);
   for (const c of cards) {
     const pl = d.plById.get(c.place_id); const el = document.createElement('div'); el.className = 'label card';
-    el.classList.add('mini');
+    el.classList.add('mini'); if (pf) el.classList.add('place-year');
     const short = pl.label.split(/[\/(]/)[0].trim();
     el.innerHTML = pf ? `<b>${c.year}</b> · ${c.n} · ${esc(c.names.slice(0, 3).map((x) => x.split(/[,(]/)[0].trim()).join('; '))}` : `<b>${esc(short)}</b> ${c.n}`;
     el.title = `${pl.label} ${c.year}: ${c.n} nama\n${c.names.join('\n')}${c.n > 6 ? '\n…' : ''}`;
-    const idx = d.places.indexOf(pl); const o = new CSS2DObject(el); o.position.set(c.x + (pf ? 4.6 : 0), c.y + (pf ? 0.4 : 1.2 + (idx % 5) * 1.35), c.z); clusterGroup.add(o); cardObjs.push(o);
+    const o = new CSS2DObject(el); o.position.set(c.x, c.y, c.z); o.userData = { anchor: new THREE.Vector3(c.x, c.y, c.z), pf: !!pf }; clusterGroup.add(o); cardObjs.push(o);
   }
 }
 function syncUrl() {
