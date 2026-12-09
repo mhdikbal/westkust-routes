@@ -291,6 +291,58 @@ def sample_hits_for_precision(hits: list[dict], per_title: int = 20, seed: int =
     return out
 
 
+def sample_hits_for_attribution(hits: list[dict], per_polity: int = 20, seed: int = 20261209) -> list[dict]:
+    """Sampel bertingkat per kerajaan teridentifikasi (20 hit/kerajaan bila >=20; seluruhnya bila <20)."""
+    rng = random.Random(seed)
+    polities = sorted({h["polity"] for h in hits if h["polity"] != "tidak_teridentifikasi"})
+    out = []
+    for polity in polities:
+        pool = [h for h in hits if h["polity"] == polity]
+        chosen = rng.sample(pool, min(per_polity, len(pool))) if len(pool) >= per_polity else list(pool)
+        chosen.sort(key=lambda x: x["hit_id"])
+        out.extend(chosen)
+    return out
+
+
+ATTR_PRECISION_COLUMNS = [
+    "polity", "total_hits", "n_sampel", "benar", "salah", "ambigu",
+    "proporsi_benar", "wilson_lo", "wilson_hi", "catatan_sampel", "label_tafsir",
+]
+
+
+def build_attribution_precision(all_hits: list[dict], sample_rows: list[dict]) -> list[dict]:
+    """Ringkas presisi atribusi kerajaan beserta selang Wilson 95% (memakai wilson_interval)."""
+    tot_by = {}
+    for h in all_hits:
+        if h["polity"] != "tidak_teridentifikasi":
+            tot_by[h["polity"]] = tot_by.get(h["polity"], 0) + 1
+    by_pol = {}
+    for r in sample_rows:
+        by_pol.setdefault(r["polity_assigned"], []).append(r)
+    out = []
+    for polity in sorted(tot_by):
+        rows = by_pol.get(polity, [])
+        n = len(rows)
+        benar = sum(1 for r in rows if r["penilaian"] == "benar")
+        salah = sum(1 for r in rows if r["penilaian"] == "salah")
+        ambigu = sum(1 for r in rows if r["penilaian"] == "ambigu")
+        lo, hi = wilson_interval(benar, n)
+        out.append({
+            "polity": polity,
+            "total_hits": tot_by[polity],
+            "n_sampel": n,
+            "benar": benar,
+            "salah": salah,
+            "ambigu": ambigu,
+            "proporsi_benar": f"{(benar / n) if n else 0.0:.3f}",
+            "wilson_lo": f"{lo:.3f}",
+            "wilson_hi": f"{hi:.3f}",
+            "catatan_sampel": "n_kecil" if tot_by[polity] < 20 else "sampel_20",
+            "label_tafsir": "tidak_dapat_ditafsirkan" if n < 5 else "deskriptif_saja",
+        })
+    return out
+
+
 def _write_csv(path: Path, columns: list[str], rows: list[dict]):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as fh:

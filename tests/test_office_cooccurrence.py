@@ -14,6 +14,8 @@ DB_PATH = ROOT / "outputs/corpus-index-v1/20261203T070816/corpus.sqlite"
 HITS_CSV = ROOT / "data/research/adat_tree/office_hits.csv"
 COUNTS_CSV = ROOT / "data/research/adat_tree/office_counts.csv"
 SAMPLE_CSV = ROOT / "data/research/adat_tree/office_precision_sample.csv"
+ATTR_SAMPLE_CSV = ROOT / "data/research/adat_tree/office_attribution_sample.csv"
+ATTR_PREC_CSV = ROOT / "data/research/adat_tree/office_attribution_precision.csv"
 
 FORBIDDEN_COLS = {"skor", "score", "weight", "peringkat", "bobot", "rank"}
 
@@ -159,6 +161,79 @@ class OfficeCooccurrenceContract(unittest.TestCase):
         for r in results:
             self.assertGreaterEqual(int(r["csv_row"]), 2)
             self.assertTrue(r["volume"] and r["surat_id"])
+
+    def test_polity_attribution_sample_and_precision_contract(self):
+        if not _corpus_available():
+            self.skipTest("korpus tidak ada (clean checkout)")
+        from adat_tree import office_cooccurrence as OC
+
+        self.assertTrue(hasattr(OC, "sample_hits_for_attribution"), "sample_hits_for_attribution belum ada")
+        self.assertTrue(hasattr(OC, "build_attribution_precision"), "build_attribution_precision belum ada")
+        self.assertTrue(ATTR_SAMPLE_CSV.exists(), "office_attribution_sample.csv belum ada")
+        self.assertTrue(ATTR_PREC_CSV.exists(), "office_attribution_precision.csv belum ada")
+
+        with open(HITS_CSV, newline="", encoding="utf-8") as fh:
+            hits = list(csv.DictReader(fh))
+        hit_by_id = {h["hit_id"]: h for h in hits}
+        expected_sample = OC.sample_hits_for_attribution(hits, per_polity=20, seed=20261209)
+        expected_ids = [h["hit_id"] for h in expected_sample]
+        # Deterministik: panggil dua kali menghasilkan urutan persis sama
+        self.assertEqual(expected_ids, [h["hit_id"] for h in OC.sample_hits_for_attribution(hits, per_polity=20, seed=20261209)])
+
+        with open(ATTR_SAMPLE_CSV, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            cols = reader.fieldnames or []
+            self.assertFalse(FORBIDDEN_COLS & {c.lower() for c in cols}, cols)
+            for need in ("hit_id", "title", "polity_assigned", "file", "line_no", "quote", "penilaian", "polity_benar_menurut_teks", "alasan"):
+                self.assertIn(need, cols)
+            srows = list(reader)
+        self.assertEqual([r["hit_id"] for r in srows], expected_ids)
+
+        file_cache = {}
+        non_plain = []
+        for r in srows:
+            h = hit_by_id[r["hit_id"]]
+            self.assertEqual(r["title"], h["title"])
+            self.assertEqual(r["polity_assigned"], h["polity"])
+            self.assertEqual(r["file"], h["file"])
+            self.assertEqual(r["line_no"], h["line_no"])
+            self.assertEqual(r["quote"], h["quote"])
+            self.assertIn(r["penilaian"], ("benar", "salah", "ambigu"), r["hit_id"])
+            if r["penilaian"] == "salah":
+                self.assertTrue(r["polity_benar_menurut_teks"].strip(), r["hit_id"])
+            self.assertTrue(r["alasan"].strip(), r["hit_id"])
+            if "#" in r["file"]:
+                non_plain.append(r)
+            else:
+                p = ROOT / r["file"]
+                if not p.exists():
+                    self.skipTest(f"korpus tidak ada: {r['file']}")
+                lines = file_cache.setdefault(r["file"], p.read_text(encoding="utf-8", errors="replace").split("\n"))
+                self.assertIn(r["quote"], lines[int(r["line_no"]) - 1], r["hit_id"])
+        if non_plain:
+            gm_csv = ROOT / "docs/thesis/GM/gm_corpus.csv"
+            if not gm_csv.exists():
+                self.skipTest("korpus tidak ada: docs/thesis/GM/gm_corpus.csv")
+            bad = [c for c in OC.verify_non_plain_text_locators(ROOT, non_plain) if c["status"] != "terverifikasi"]
+            self.assertEqual(bad, [], bad[:3])
+
+        with open(ATTR_PREC_CSV, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            pcols = reader.fieldnames or []
+            self.assertFalse(FORBIDDEN_COLS & {c.lower() for c in pcols}, pcols)
+            prows = list(reader)
+        pols = {r["polity"] for r in prows}
+        self.assertTrue({"Aceh", "Johor", "Melaka", "Indragiri", "Padang", "Barus", "Indrapura", "Painan_Sillida", "Priaman", "Tiku"} <= pols)
+        for r in prows:
+            n = int(r["n_sampel"])
+            k = int(r["benar"])
+            lo, hi = OC.wilson_interval(k, n)
+            self.assertAlmostEqual(float(r["wilson_lo"]), lo, delta=0.001, msg=r["polity"])
+            self.assertAlmostEqual(float(r["wilson_hi"]), hi, delta=0.001, msg=r["polity"])
+            if n < 5:
+                self.assertEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r["polity"])
+            else:
+                self.assertNotEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r["polity"])
 
 
 if __name__ == "__main__":
