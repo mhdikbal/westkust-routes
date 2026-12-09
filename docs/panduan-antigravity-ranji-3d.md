@@ -192,3 +192,33 @@ Pencarian web hanya dari arsip, perpustakaan, dan jurnal (mis. Huygens, DBNL, AN
 Huygens `retroboeken` dan ANRI tidak bisa dibaca otomatis; tempelan peneliti dari peramban diperlakukan sebagai kutipan
 yang harus tetap diverifikasi barisnya. Data ranji belum diterbitkan dan berada di balik login; jangan dikirim ke layanan
 luar.
+
+---
+
+## 9. Korpus yang dibutuhkan tes kutipan
+
+Berkas korpus tidak dilacak git (terlalu besar atau berlisensi riset). Tanpa berkas ini, tes kutipan **dilewati** (skip),
+bukan gagal: pada checkout bersih hasilnya `OK (skipped=16)`. Untuk verifikasi penuh, salin berkas berikut ke jalur yang
+sama relatif terhadap akar repositori.
+
+| Jalur | Dipakai untuk |
+|---|---|
+| `docs/DR/DR1624-1629.md`, `DR1631-1634`, `DR1636`, `DR1637`, `DR1640-1641`, `DR1641-1642`, `DR1643-1644`, `DR1644-1645`, `DR1647-1648`, `DR1656-57`, `DR166` (=1661), `DR1663`, `DR1664`, `DR1665`, `DR1666-1667`, `DR1668-1669`, `DR1670-1671`, `DR1672`, `DR1673`, `DR1674`, `DR1675`, `DR1676`, `DR1677`, `DR1678`, `DR1679`, `DR1680`, `DR1681` (`.md`) | Dagh-Register: roster 720 atestasi, benih, bukti aliansi, Songeytrap, Indragiri, Ahmad Syah, Califatoela |
+| `docs/cd/CD2.md`, `CD3.md`, `CD6.md` | Corpus Diplomaticum: kontrak Indragiri 1664/1758, kontrak Padang 1680, Bayang, seal 1667 |
+| `docs/GM/GeneraleMissiven_3.md`, `_4.md`, `_5.md`, `_7.md` | Generale Missiven (teks PDF Coolhaas): susterszone 1674, Keyser 1676, Basa Ampek Balai, Muaro Paneh/Koto Anau |
+| `docs/GM/GLOBALISE/GM_8.txt`, `GM_10.txt` | transkripsi GLOBALISE (CC BY-NC-SA 4.0, https://github.com/globalise-huygens/globalise-generale-missiven-rgp): Tigablas Cottas 1727 dan 1738 |
+| `docs/thesis/GM/gm_corpus.csv` | surat GM Dataverse (benih memakai `letter_id`, mis. GM05 p0024) |
+| `docs/westenenk_nagari.md` | Westenenk (Basa Ampek Balai, rantau) |
+| `docs/HetPainanschContract.md` | De Leeuw 1926 (Painansch Contract) |
+| `docs/DJAJADININGRAT.md`, `docs/KerajaanAcehZamanSultanIskandarMuda.md` | Djajadiningrat dan Lombard (Raja Mamulia sebagai julukan; Raja Buyung) |
+| `docs/bsb10468472.txt` | Vogel (catatan Songy Pagoe dan Salida) |
+| `docs/TheHistoryofSumatra.md`, `docs/travelsineastind00bick.md` | Marsden 1811 dan Bickmore 1868 ("sultan Alif" 1680) |
+| `docs/thesis/kathirithamby-wells1976.pdf` (butuh `pdftotext`) | Wells 1976: kutipan klaim sekunder diperiksa terhadap teks PDF (offset halaman +62) |
+| `docs/ahmad-shah-ibn-iskandar-and-the-late-17th-century-holy-war-in-indonesia.pdf` | Wells 1970 (halaman kanan terpotong; offset +46) |
+
+Catatan: berkas `.md` di atas adalah hasil OCR dan konversi; nomor baris dihitung dengan `split("\n")`, bukan `splitlines()`.
+Nomor baris di kolom `line_start/line_end` mengikuti berkas yang sama persis; jangan menyunting teks korpus karena
+semua lokator bergantung pada nomor barisnya.
+
+Indeks pencarian (`outputs/corpus-index-v1/*/corpus.sqlite`) dibangun dari korpus yang sama oleh `tools/corpus_index/index.py`
+dan tidak dilacak git; bangun ulang di lingkungan baru bila ingin memakai pencarian.
