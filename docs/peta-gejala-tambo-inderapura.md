@@ -25,10 +25,30 @@ Editor menyebut tambo ini "berisi kronologis peristiwa" (baris 9380). Pengukuran
 - **Lapisan abad ke-20:** 24 penyebutan jatuh pada 1900-1936 (catatan pemilik, penyalin, atau peristiwa kemudian, mis. 1903, 1911, 1933, 1935, 1936). Artinya naskah ini diteruskan atau dicatati sampai 1936; ia bukan teks yang selesai pada satu waktu.
 - **Suksesi disebut tanpa tanggal:** 29 pernyataan pergantian (`tambo_inderapura_succession_stated.csv`) tercatat menurut urutan penyebutan; 27 dari 29 tidak memiliki tahun dalam delapan baris di sekitarnya. Urutan penyebutan **bukan** kronologi.
 
+## 2b. Apa yang dikatakan pengantar editor dan naskah tentang dirinya sendiri
+
+Data: `data/research/adat_tree/tambo_inderapura_codicology.csv` (13 fakta, kutipan terverifikasi; lapisan editor dan lapisan naskah dipisah).
+
+**Dari pengantar editor (lapisan modern):**
+- Penulis memakai berkas digital naskah dari Pak Yulizal Yunus; pemilik asli dan riwayat naskah tidak diuraikan (KD01).
+- Aksara Melayu (Jawi) dan Latin (Latin untuk nama asing seperti Bartolomeyus Diaz dan Vasco Degama), bahasa Melayu dan Minangkabau (KD02).
+- Perkiraan editor: kertas lokal dan tulisan berasal dari **awal abad ke-20**; isinya **salinan dari teks yang ditulis beberapa abad sebelumnya**, tanpa menetapkan usia teks asal (KD03, KD04).
+- Editor menyatakan tambo ini bertahun, berbeda dari tambo Minangkabau lain (KD05); pengukuran pada bagian 2 menunjukkan tahun itu tersebar dan tidak berurutan.
+
+**Dari naskah sendiri (pengakuan penyalin):**
+- "Salinan yang keseblas kali dari asalnya" (hal. 252): salinan kesebelas, jadi sampai sepuluh salinan sebelumnya yang tidak kita miliki (KD06).
+- "Banyak salah waktu menyalin sebab surat-suratnya tidak terang-terang lagi dan kertasnya banyak yang cabik-cabik" (hal. 85-86) (KD07).
+- "banyak melampau nomor karena waktu menyalin dari buku lama banyak melopat-lompat" (hal. 109): **penjelasan langsung dari naskah untuk urutan yang tidak linear** (KD08).
+- Sebagian pertengahan tambo tidak disalin ("disampir saja dalam buku ini", hal. 270) (KD09).
+- Catatan harian di dalam tambo (hal. 220): "Hari Kamis 19/3 ... Tuanku Regent minta disalin berapa orang sultan-sultan ... mulai Sultan Maharaja Diraja", kebetulan **25 orang**, diserahkan Jumat 20/3. 19 Maret hanya jatuh pada hari Kamis pada tahun 1936 (1935: Selasa), jadi lapisan catatan ini bertahun 1936 (KD11, KD12). Daftar 25 sultan itu sendiri berada di tempat lain pada naskah dan belum diekstrak.
+- Gelar "Sultan Muhammad Syah" dipegang seorang "regent" (istilah Belanda) yang menulis Alquran (hal. 74): gelar berlanjut sampai masa kolonial (KD13).
+
+**Akibat bagi pembacaan waktu:** urutan tahun yang terbalik tidak mengherankan, karena penyalin sendiri mengaku urutan melompat dan sebagian dilewati. Tarikh fisik (awal abad ke-20) dan tarikh teks asal adalah dua hal berbeda; yang kedua tidak diketahui.
+
 ## 3. Kelemahan sebagai sumber sejarah (kritik sumber)
 
 1. **Tidak ada rentetan waktu tunggal.** Hanya sekitar seperenam halaman naskah bertanggal, dan urutan tahun terbalik pada sepertiga lebih pasangan.
-2. **Naskah berlapis.** Dari abad ke-14 (1347) sampai 1936; bagian lama dan catatan baru bercampur. Pengarang, penyalin, dan tarikh penyusunan tidak dapat ditetapkan dari bahan yang dibaca di sini (pengantar editor belum dibaca untuk ini).
+2. **Naskah berlapis.** Dari abad ke-14 (1347) sampai 1936; bagian lama dan catatan baru bercampur. Pengarang, penyalin, dan tarikh teks asal tidak dapat ditetapkan (lihat bagian 2b: hanya tarikh fisik kertas yang diperkirakan editor, awal abad ke-20).
 3. **Kalender ambigu** (bagian 2).
 4. **Bentuk nama dan gelar berubah ejaan,** dan satu gelar dapat dipegang beberapa tokoh (mis. "Sultan Muhammad Syah" untuk Sultan Mansur dan Sutan Perhimpunan Alam; TG05 dan TG06 pada `tambo_inderapura_symptoms.csv`). Satu nama tidak otomatis satu orang.
 5. **Transliterasi modern memuat tanda editor** (tanda tanya, tanda hubung, penggalan), jadi kutipan harus diperiksa pada naskah aslinya bila dipakai lebih jauh.
