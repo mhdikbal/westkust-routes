@@ -29500,6 +29500,24 @@
   },
   {
    "ids": [
+    "H:COUSIJN_KEYSER_1676",
+    "H:KEYSER_OVERLEDEN_1676",
+    "H:SOON_KEYSER_1676"
+   ],
+   "n": 3,
+   "names": [
+    "de cousijn",
+    "den overleden (Keyser)",
+    "de soon van den overleden"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 51,
+   "year": 1676,
+   "z": -10
+  },
+  {
+   "ids": [
     "R8-0029",
     "R8-0033",
     "R8-0037",
@@ -32226,6 +32244,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "Kabar (geruchten); 'de cousijn' sepupu dari almarhum atau dari anaknya tidak dinyatakan; istilah Belanda L1; dipasangkan dengan anak dalam satu kalimat.",
+   "confidence": "MEDIUM",
+   "from": "H:KEYSER_OVERLEDEN_1676",
+   "id": "K:KEYSER_COUSIJN_1676",
+   "kin_term": "cousijn",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_4.md",
+    "line_end": 6785,
+    "line_start": 6781,
+    "volume": "GM04"
+   },
+   "quote": "de soon van den overleden de naast-aangrensende bovenlanden van Padangh",
+   "relation_type": "OTHER",
+   "to": "H:COUSIJN_KEYSER_1676",
+   "type": "KIN"
+  },
+  {
    "caveat": "'neve' = keponakan atau kerabat; satu kutipan; tidak menentukan kemenakan matrilineal; sisi dalam (binnenkant) realm.",
    "confidence": "MEDIUM",
    "from": "H:KEYSER_LAMA_1679",
@@ -32241,6 +32277,24 @@
    "quote": "tusschen Jamby en Palembangh, vassael geweest zynde van den ouden overleden Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee Coningen was verdeelt geworden, namentlyck de buytenkant aen des Keysers geadopteerden soon ende de binnenkant aen desselffs neve, onder denweleken dit",
    "relation_type": "OTHER",
    "to": "H:NEVE_1679",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Kabar (geruchten) dalam ringkasan Coolhaas; soon = anak (istilah Belanda L1); anak kandung atau angkat dan garis adat tidak dinyatakan (bandingkan DR1679 'geadopteerden soon').",
+   "confidence": "MEDIUM",
+   "from": "H:KEYSER_OVERLEDEN_1676",
+   "id": "K:KEYSER_SOON_1676",
+   "kin_term": "soon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_4.md",
+    "line_end": 6785,
+    "line_start": 6781,
+    "volume": "GM04"
+   },
+   "quote": "de soon van den overleden de naast-aangrensende bovenlanden van Padangh",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:SOON_KEYSER_1676",
    "type": "KIN"
   },
   {
@@ -32640,6 +32694,14 @@
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
+   "basis": "Kandidat saja: keduanya Keyser Manicabo yang disebut wafat dalam surat 1674 dan 1676; sumber tidak menyatakan satu orang.",
+   "from": "H:KEYSER_OVERLEDEN_1676",
+   "id": "LK:KEYSER_1674_1676",
+   "status": "CANDIDATE",
+   "to": "H:KEYSER_MANICABO_1674",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
    "basis": "Kandidat saja, bukan bukti: ejaan sama; Batangcapas dan Sillida sama-sama bandar Bandar X (DR1663 L4491-4502); bermaagschap dengan Indrapura selaras dengan Radja Dewi, putri Radja Mamoelia Batangcapas, yang menjadi nenek Sultan Mahometsia (DR1673 L8356-8362). Sumber 1673 menceritakan masa lampau; kesamaan orang tidak dinyatakan.",
    "from": "H:RADJA_MAMOULIA_SILLIDA_1663",
    "id": "LK:MAMOULIA_SILLIDA_BATANGCAPAS",
@@ -32670,7 +32732,7 @@
   {
    "id": "KUBUANG_BAYANG_MOBILITY",
    "label": "Pergerakan orang Tigablas Kota (Anau, Muaro Paneh, dll.) ke Bayang pada 1660-an",
-   "note": "Tidak ada teks yang menyebut Anau, Muaro Paneh, Solok, Guguak, Sirukam, Cupak atau Telo bergerak ke Bayang. Yang tertulis: perang Bayang 1663 melibatkan Padang, Songy Pagou dan Sire Nare; 1664 Bayang diserang 'landcapiteyn'; 1665 perang belum selesai; Desember 1667 perkara '13 forten' dengan Bayang; 1669 Songeytrap dan '12 forten' berperang. Istilah Tigablas Cottas tidak ada di Dagh-Register 1660-an, tetapi dipakai di Generale Missiven IV sejak 1683-1684 (bersama Tellang, Moare Pane, Goegoe, Cotta Anou dalam satu paragraf), lalu GM VIII 1727 dan CD5 1727. Pada GM X (1738) beberapa ponguls Tigablas Cottas bersengketa di Bayang dengan raja Poulout, dan di GM X (1740-an) 'Cotte Anoe' dinyatakan bagian Tigablas Cottas. Tafsir '13 forten' (1667) sebagai Tigablas Kota tetap hipotesis; pergerakan ke Bayang pada 1660-an tidak tertulis."
+   "note": "Tidak ada teks yang menyebut Anau, Muaro Paneh, Solok, Guguak, Sirukam, Cupak atau Telo bergerak ke Bayang. Yang tertulis: perang Bayang 1663 melibatkan Padang, Songy Pagou dan Sire Nare; 1664 Bayang diserang 'landcapiteyn'; 1665 perang belum selesai; Desember 1667 perkara '13 forten' dengan Bayang; 1669 Songeytrap dan '12 forten' berperang. Istilah Tigablas Cottas tidak ada di Dagh-Register 1660-an, tetapi dipakai di Generale Missiven IV sejak 1683-1684 (bersama Tellang, Moare Pane, Goegoe, Cotta Anou dalam satu paragraf), lalu GM VIII 1727 dan CD5 1727. Pada GM X (1738) beberapa ponguls Tigablas Cottas bersengketa di Bayang dengan raja Poulout, dan di GM X (1740-an) 'Cotte Anoe' dinyatakan bagian Tigablas Cottas. GM IV (19 Maret 1683, hlm. 667): dua pongulu dari Morepane (Muaro Paneh) dan dua dari Cotta Anou 'die voor desen Bajang beheerscht hebben'; catatan editor: Muarapane dan Kota Anau dekat Bayang, dan Tigabelas (dertien) Kota berpusat di Solok. Itu bukti untuk 1683 yang mengaitkan Muaro Paneh dan Koto Anau dengan pemerintahan Bayang sebelumnya, tanpa tanggal. Tafsir '13 forten' (1667) sebagai Tigabelas Kota tetap hipotesis; pergerakan ke Bayang pada 1660-an tidak tertulis."
   },
   {
    "id": "SUNGAI_PAGU_INDRAPURA",
@@ -32680,7 +32742,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "ba6b80429407cd281c1acfb2817a642f2f9fb0a16582414a57e62e2ac38d5770"
+  "seed_sha256": "68fba1036ee47c555fdaf3c71e9b99523bc451b7016a41ebdf856d537bfe1e4a"
  },
  "generic_forms": [
   {
@@ -33257,6 +33319,42 @@
    "z": 1.5
   },
   {
+   "anchor": "H:KEYSER_OVERLEDEN_1676",
+   "cluster": {
+    "x": 35.0,
+    "y": 51,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_4.md",
+      "line_end": 6785,
+      "line_start": 6781,
+      "volume": "GM04"
+     },
+     "quote": "de soon van den overleden de naast-aangrensende bovenlanden van Padangh"
+    }
+   ],
+   "id": "H:COUSIJN_KEYSER_1676",
+   "identity_status": "UNRESOLVED",
+   "kind": "UNNAMED_RELATIVE",
+   "label": "de cousijn",
+   "note": "Sepupu (cousijn), memerintah ke arah timur untuk sementara; sepupu dari siapa tidak dinyatakan jelas; tidak bernama.",
+   "period": [
+    1676,
+    1676
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": null,
+   "x": 1.2,
+   "y": 51.0,
+   "z": -6.5
+  },
+  {
    "anchor": "H:RADJA_CARBOU_PIENEN_1666",
    "cluster": {
     "x": 49.068,
@@ -33714,6 +33812,41 @@
    "title_line_id": "TITLE:KEYSER_MINANCABO",
    "x": 0.0,
    "y": 49.0,
+   "z": -8.0
+  },
+  {
+   "cluster": {
+    "x": 34.594,
+    "y": 51,
+    "z": -9.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_4.md",
+      "line_end": 6785,
+      "line_start": 6781,
+      "volume": "GM04"
+     },
+     "quote": "de soon van den overleden de naast-aangrensende bovenlanden van Padangh"
+    }
+   ],
+   "id": "H:KEYSER_OVERLEDEN_1676",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "den overleden (Keyser)",
+   "note": "Kabar (soo gesecht wiert) dalam surat 28 Nov 1676, ringkasan Coolhaas (GM IV hlm. 143): Keyser yang telah wafat; empat bandhaars membahas pemilihan penerusnya. Hanya kandidat sama dengan Keyser 1674.",
+   "period": [
+    1676,
+    1676
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": "TITLE:KEYSER_MINANCABO",
+   "x": 0.0,
+   "y": 51.0,
    "z": -8.0
   },
   {
@@ -34846,6 +34979,42 @@
    "z": 0.0
   },
   {
+   "anchor": "H:KEYSER_OVERLEDEN_1676",
+   "cluster": {
+    "x": 35.068,
+    "y": 51,
+    "z": -10.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_4.md",
+      "line_end": 6785,
+      "line_start": 6781,
+      "volume": "GM04"
+     },
+     "quote": "de soon van den overleden de naast-aangrensende bovenlanden van Padangh"
+    }
+   ],
+   "id": "H:SOON_KEYSER_1676",
+   "identity_status": "UNRESOLVED",
+   "kind": "UNNAMED_RELATIVE",
+   "label": "de soon van den overleden",
+   "note": "Anak almarhum, memerintah dataran tinggi berbatasan Padang untuk sementara; tidak bernama; tidak ditautkan ke susterszone 1674 atau neve 1679.",
+   "period": [
+    1676,
+    1676
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": null,
+   "x": -1.2,
+   "y": 51.0,
+   "z": -6.5
+  },
+  {
    "cluster": {
     "x": 47.352,
     "y": 36,
@@ -35685,7 +35854,7 @@
    "lane_z": -10,
    "last_year": 1686,
    "n_attestations": 70,
-   "n_holders": 8,
+   "n_holders": 11,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|pagar|pagaroy|pagaru",
    "researcher_glosses": [
     {

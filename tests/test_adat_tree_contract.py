@@ -581,7 +581,8 @@ class SeedSusterszone(unittest.TestCase):
 
     def test_1674_successor_not_linked_to_other_holders_by_name(self):
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
-        self.assertFalse(any("H:SUSTERSZONE_KEYSER_1674" in p or "H:KEYSER_MANICABO_1674" in p for p in pairs))
+        self.assertFalse(any("H:SUSTERSZONE_KEYSER_1674" in p for p in pairs))
+        self.assertEqual([p for p in pairs if "H:KEYSER_MANICABO_1674" in p], [frozenset({"H:KEYSER_MANICABO_1674", "H:KEYSER_OVERLEDEN_1676"})])   # hanya kandidat ke Keyser wafat 1676
         al = [a for a in self.d["alias_statements"] if a["holder_id"] in ("H:SUSTERSZONE_KEYSER_1674", "H:KEYSER_MANICABO_1674")]
         self.assertEqual(al, [])
 
@@ -647,6 +648,34 @@ class SeedBasaAmpekBalai(unittest.TestCase):
         self.assertEqual(mine["H:SIRE_NARE_BONGE_PASSANG_1663"]["place_hint"], "Bonge Passang (dekat Sillida)")
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any(k in p for k in mine for p in pairs))           # tidak ada tautan otomatis antar-tahun; hanya garis gelar yang sama
+
+
+class SeedKeyserSuccession1676(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+        cls.k = {x["edge_id"]: x for x in cls.d["kin_edges"]}
+
+    def test_1676_four_bandhaars_agreement_son_and_cousin(self):
+        d = self.h["H:KEYSER_OVERLEDEN_1676"]; s = self.h["H:SOON_KEYSER_1676"]; c = self.h["H:COUSIJN_KEYSER_1676"]
+        self.assertEqual((d["title_line_id"], s["holder_kind"], c["holder_kind"]), ("TITLE:KEYSER_MINANCABO", "UNNAMED_RELATIVE", "UNNAMED_RELATIVE"))
+        for x in (d, s, c):
+            self.assertEqual(x["evidence"][0]["locator"]["volume"], "GM04")
+            self.assertEqual(x["identity_status"], "UNRESOLVED")
+        son = self.k["K:KEYSER_SOON_1676"]; cz = self.k["K:KEYSER_COUSIJN_1676"]
+        self.assertEqual((son["relation_type"], son["kin_term_source"]), ("PARENT_CHILD", "soon"))
+        self.assertTrue(son["interpretation_caveat"])                       # soon wajib caveat
+        self.assertEqual((cz["relation_type"], cz["kin_term_source"]), ("OTHER", "cousijn"))
+        self.assertIn("geruchten", (son["interpretation_caveat"] + cz["interpretation_caveat"]).lower())
+        self.assertIn("kabar", self.h["H:KEYSER_OVERLEDEN_1676"]["note"].lower())
+
+    def test_1676_deceased_only_candidate_link_to_1674(self):
+        lk = [l for l in self.d["holder_links"] if {l["a"], l["b"]} == {"H:KEYSER_OVERLEDEN_1676", "H:KEYSER_MANICABO_1674"}]
+        self.assertEqual(len(lk), 1)
+        self.assertEqual((lk[0]["link_type"], lk[0]["status"]), ("POSSIBLE_SAME_HOLDER", "CANDIDATE"))
+        pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertFalse(any("H:COUSIJN_KEYSER_1676" in p or "H:SOON_KEYSER_1676" in p for p in pairs))   # anak dan sepupu tidak ditautkan ke susterszone 1674
 
 
 if __name__ == "__main__":

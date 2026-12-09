@@ -308,6 +308,8 @@ class VizExport(unittest.TestCase):
         self.assertIn("1683", gap["note"])                                            # GM IV: Tigablas Cottas sudah dipakai 1683-1684
         self.assertIn("1738", gap["note"])                                            # GM X: ponguls Tigablas Cottas bersengketa di Bayang 1738
         self.assertIn("Cotte Anoe", gap["note"])
+        self.assertIn("Morepane", gap["note"])                                       # GM IV 1683: dua regent Morepane dan dua Cotta Anou "die voor desen Bajang beheerscht hebben"
+        self.assertIn("Tigabelas", gap["note"])
         anc = {a["polity"] for a in self.v["polity_anchors"]}
         self.assertTrue({"BAYANG_LOCAL", "KUBUANG_TIGO_BALEH"} <= anc)
 
