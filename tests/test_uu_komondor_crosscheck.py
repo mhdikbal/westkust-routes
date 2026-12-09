@@ -37,12 +37,30 @@ class KomondorCrosscheck(unittest.TestCase):
             if not r["corpus_evidence"]:
                 continue
             f, lines = r["corpus_evidence"].rsplit(":", 1)
+            if f.startswith("GM:"):
+                self._check_gm(r, f[3:], lines)
+                continue
             p = ROOT / f
             if not p.exists():
                 continue
             a, b = [int(x) for x in lines.split("-")]
             L = p.read_text(encoding="utf-8").split("\n")
             self.assertIn(_n(r["corpus_quote"]), _n(" ".join(L[a - 1:b])), r["id"])
+
+    def _check_gm(self, r, volume, lines):
+        import sqlite3
+        db = ROOT / "outputs" / "corpus-index-v1" / "20261203T070816" / "corpus.sqlite"
+        if not db.exists():
+            return
+        a, b = [int(x) for x in lines.split("-")]
+        c = sqlite3.connect(str(db))
+        txt = " ".join(t for (t,) in c.execute("select text from lines where corpus='GM' and volume=? and line_no between ? and ? order by line_no", (volume, a, b)))
+        self.assertIn(_n(r["corpus_quote"]), _n(txt), r["id"])
+
+    def test_gm_rows(self):
+        self.assertEqual(self.by["KC16"]["result"], "BERBEDA")
+        self.assertEqual(self.by["KC17"]["result"], "PERLU_UJI")
+        self.assertIn("tidak independen dari DR/CD", self.by["KC16"]["caveat"])
 
     def test_order_agrees_but_years_compressed(self):
         self.assertEqual(self.by["KC03"]["result"], "SEJALAN")       # Ibrahim ~ Verspreet
@@ -54,7 +72,7 @@ class KomondorCrosscheck(unittest.TestCase):
         self.assertIn("DR1678", self.by["KC06"]["corpus_evidence"])
 
     def test_later_period_cd_rows(self):
-        self.assertEqual([r["id"] for r in self.R][-8:], ["KC08", "KC09", "KC10", "KC11", "KC12", "KC13", "KC14", "KC15"])
+        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 18)])
         for i in ("KC08", "KC09", "KC12", "KC13"):
             self.assertEqual(self.by[i]["result"], "SEJALAN", i)
         self.assertEqual(self.by["KC15"]["result"], "BERBEDA")
