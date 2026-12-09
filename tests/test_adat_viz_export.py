@@ -413,10 +413,14 @@ class VizExport(unittest.TestCase):
                 self.assertGreaterEqual(ent["line_end"], ent["line_start"])
                 self.assertEqual(ent["polity"], polity)
                 counts[ent["evidence_class"]] += 1
+                if ent["evidence_class"] == "SEZAMAN":   # sezaman hanya dari korpus abad ke-17/18 (CD, DR, GM), bukan literatur modern
+                    self.assertRegex(ent["file"], r"^docs/(cd|DR|GM)/", ent["id"])
+                if ent["file"].startswith("docs/Kerajaan"):   # Lombard (literatur modern) tidak boleh berlabel sezaman
+                    self.assertEqual(ent["evidence_class"], "SEKUNDER", ent["id"])
                 if ent.get("note_or_comparison"):
                     note_ids.add(ent.get("id"))
                     self.assertIsNone(ent.get("holder_id"))
-        self.assertEqual(counts, {"SEZAMAN": 14, "TRADISI": 5, "SEKUNDER": 4})
+        self.assertEqual(counts, {"SEZAMAN": 12, "TRADISI": 5, "SEKUNDER": 6})
         self.assertEqual(note_ids, {"BM09", "BM12", "BM13", "BM14"})
         # Tidak boleh menautkan Bendahara dengan Bandaharo Sungai Tarab atau Sri Naradi Raja dengan TITLE:SIRY_NARA
         bendahara_ids = {"TITLE:BENDAHARA"} | {h["id"] for h in self.v["holders"] if h.get("title_line_id") == "TITLE:BENDAHARA"}

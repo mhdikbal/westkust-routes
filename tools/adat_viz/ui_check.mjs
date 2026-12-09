@@ -369,11 +369,11 @@ if (officesOpen) {
   const panelAfterClick = await page.locator('#panel-body').innerText();
   const warnStillVisible = await page.locator('#offices-warning').isVisible();
   const distinctColors = new Set([offInfo.sez?.color, offInfo.trad?.color, offInfo.sek?.color].filter(Boolean)).size === 3;
-  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (14/5/4), kotak peringatan persis, dan klik entri membuka panel bukti',
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (12/5/6), kotak peringatan persis, dan klik entri membuka panel bukti',
     hasBtnOffices && officesOpen &&
-    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 14 && /\b14\b/.test(offInfo.sez?.text || '') &&
+    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 12 && /\b12\b/.test(offInfo.sez?.text || '') &&
     /Tradisi \(Sejarah Melayu\)/.test(offInfo.trad?.text || '') && offInfo.trad?.count === 5 && /\b5\b/.test(offInfo.trad?.text || '') &&
-    /Literatur sekunder \(Winstedt 1953\)/.test(offInfo.sek?.text || '') && offInfo.sek?.count === 4 && /\b4\b/.test(offInfo.sek?.text || '') &&
+    /Literatur sekunder \(Winstedt 1953; Lombard\)/.test(offInfo.sek?.text || '') && offInfo.sek?.count === 6 && /\b6\b/.test(offInfo.sek?.text || '') &&
     distinctColors && offInfo.badges === 4 &&
     offInfo.warnText === WANT_WARN && offInfo.warnVisible && warnStillVisible &&
     /Dato bandara/i.test(panelAfterClick) && /CD2\.md|baris 4162/.test(panelAfterClick),
@@ -412,7 +412,7 @@ if (officesOpen) {
     deskOverlap.overlap === 0 && mob.overflow <= 1 && mob.hostVis && mob.warnVis && mob.cardsOverflow === 0,
     `tumpang=${deskOverlap.overlap} (label=${deskOverlap.labels}) overflow390=${mob.overflow} cardsOverflow=${mob.cardsOverflow}`);
 } else {
-  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (14/5/4), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (12/5/6), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
   ok('V-69 tidak ada elemen lapisan Jabatan negara yang memuat kata terlarang atau garis/tautan terlarang', false, 'lapisan Jabatan negara belum ada');
   ok('V-70 lapisan Jabatan negara tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada lebar 390 px', false, 'lapisan Jabatan negara belum ada');
 }

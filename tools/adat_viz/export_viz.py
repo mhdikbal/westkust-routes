@@ -321,7 +321,7 @@ def build_offices(seed):
                 add_entry(r["polity"], {
                     "id": r["id"],
                     "polity": r["polity"],
-                    "evidence_class": "SEZAMAN",
+                    "evidence_class": "SEZAMAN" if r["file"].startswith(("docs/cd/", "docs/DR/", "docs/GM/")) else "SEKUNDER",
                     "quote": r["quote"],
                     "file": r["file"],
                     "line_start": ls,
