@@ -57,6 +57,11 @@ class KomondorCrosscheck(unittest.TestCase):
         txt = " ".join(t for (t,) in c.execute("select text from lines where corpus='GM' and volume=? and line_no between ? and ? order by line_no", (volume, a, b)))
         self.assertIn(_n(r["corpus_quote"]), _n(txt), r["id"])
 
+    def test_1700s_cd4_rows(self):
+        self.assertEqual((self.by["KC18"]["result"], self.by["KC19"]["result"], self.by["KC20"]["result"]), ("SEJALAN", "PERLU_UJI", "SEJALAN"))
+        self.assertIn("Cornelis de Heyde", self.by["KC20"]["corpus_quote"])
+        self.assertIn("tidak independen dari DR", self.by["KC18"]["caveat"])
+
     def test_gm_rows(self):
         self.assertEqual(self.by["KC16"]["result"], "BERBEDA")
         self.assertEqual(self.by["KC17"]["result"], "PERLU_UJI")
@@ -72,7 +77,7 @@ class KomondorCrosscheck(unittest.TestCase):
         self.assertIn("DR1678", self.by["KC06"]["corpus_evidence"])
 
     def test_later_period_cd_rows(self):
-        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 18)])
+        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 21)])
         for i in ("KC08", "KC09", "KC12", "KC13"):
             self.assertEqual(self.by[i]["result"], "SEJALAN", i)
         self.assertEqual(self.by["KC15"]["result"], "BERBEDA")
