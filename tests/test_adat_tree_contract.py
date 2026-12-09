@@ -627,6 +627,14 @@ class SeedBasaAmpekBalai(unittest.TestCase):
         indomo = [e for e in self.d["structure_edges"] if e["from_id"] == "SEAT:BAB:INDOMO"]
         self.assertTrue(indomo and all(e["kind"] == "RANTAU_PENGARUH" for e in indomo))
 
+    def test_gm_editor_notes_confirm_bandaharo_titah_and_bandar_nan_sapuloh(self):
+        e = {x["edge_id"]: x for x in self.d["structure_edges"]}["SE:TITAH_RANTAU_BANDAR_NAN_SAPULOH_GM4"]
+        self.assertEqual((e["kind"], e["from_id"], e["to_id"], e["locator"]["volume"]), ("RANTAU_PENGARUH", "SEAT:BAB:BANDAHARO_TITAH", "STRUCT:BANDAR_X", "GM04"))
+        self.assertIn("catatan editor", e["note"].lower())                 # Coolhaas (abad ke-20), bukan atestasi sezaman
+        ev = self.seats["SEAT:BAB:BANDAHARO_TITAH"]["evidence"]
+        self.assertTrue(any(v["locator"]["volume"] == "GM07" for v in ev))  # 1714: Bandaharo atau Tuanku Tilah van Sungai Tarap
+        self.assertTrue(any("Tilah" in v["quote"] or "Soungy Trap" in v["quote"] for v in ev))
+
     def test_siry_nara_title_line_with_researcher_gloss_and_no_forced_link(self):
         t = {x["title_line_id"]: x for x in self.d["title_lines"]}["TITLE:SIRY_NARA"]
         self.assertFalse(t["individual_identity_claimed"])

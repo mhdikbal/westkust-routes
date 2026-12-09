@@ -32680,7 +32680,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "631d5c55539d4fad4c39b3c28fe8f8449571ffc0c19704c5a053fdccb4f98e8a"
+  "seed_sha256": "ba6b80429407cd281c1acfb2817a642f2f9fb0a16582414a57e62e2ac38d5770"
  },
  "generic_forms": [
   {
@@ -36794,6 +36794,21 @@
     "note": "",
     "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
     "to": "H:PONGELOU_KENDE_MARADJE_1663"
+   },
+   {
+    "confidence": "MEDIUM",
+    "from": "SEAT:BAB:BANDAHARO_TITAH",
+    "id": "SE:TITAH_RANTAU_BANDAR_NAN_SAPULOH_GM4",
+    "kind": "RANTAU_PENGARUH",
+    "locator": {
+     "file": "docs/GM/GeneraleMissiven_4.md",
+     "line_end": 3233,
+     "line_start": 3229,
+     "volume": "GM04"
+    },
+    "note": "Catatan editor Coolhaas (abad ke-20) pada surat 23 Nov 1675 (GM IV hlm. 66, catatan 2): 'Basar Ampat Balai, de Vier Groten van de Raadszaal, en de eerste hunner, die de titel voerde van bandaharo, was het hoofd van de Bandar nan Sapuloh, de Tien Gewesten (langs de kust in het zuiden)'. Editor menjelaskan mengapa teks 1675 keliru menyebut empat hoofdbandhares sebagai penghulu bandar. Sejalan dengan Westenenk.",
+    "quote": "bandaharo, waa het hoofd van de Bandar nan Sapuloh,de Tien Geweeten",
+    "to": "STRUCT:BANDAR_X"
    },
    {
     "confidence": "LOW",
