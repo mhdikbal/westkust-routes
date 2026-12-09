@@ -139,14 +139,19 @@ if (webgl) {
   const multi = await page.locator('.label.card br').count();
   ok('V-39b kartu ringkas (nama tempat dan jumlah, tanpa daftar nama bertumpuk)', multi === 0);
   ok('V-40 mode klaster tidak menampilkan label per nama yang bertumpuk', noHolderLabels === 0, 'label nama=' + noHolderLabels);
-  const cardOverlap = await page.evaluate(() => {
+  const measureClusterCards = (requiredAl = []) => page.evaluate((reqAl) => {
     const stage = document.getElementById('stage').getBoundingClientRect();
     const els = [...document.querySelectorAll('.label.card')];
     const items = els.map((e) => {
       const st = getComputedStyle(e);
       const r = e.getBoundingClientRect();
       const vis = st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
-      return { text: e.textContent.trim(), al: e.classList.contains('al'), vis, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      const clip = vis && e.scrollWidth > e.clientWidth;
+      return {
+        text: e.textContent.trim(), al: e.classList.contains('al'), py: e.classList.contains('place-year'),
+        vis, clip, sw: e.scrollWidth, cw: e.clientWidth,
+        left: r.left, right: r.right, top: r.top, bottom: r.bottom
+      };
     });
     const visible = items.filter((x) => x.vis);
     const pairs = [];
@@ -167,22 +172,42 @@ if (webgl) {
       if (x.left < stage.left - 1 || x.right > stage.right + 1 || x.top < stage.top - 1 || x.bottom > stage.bottom + 1) outOfStage++;
       if (rulerRects.some((rr) => x.left < rr.right - 1 && rr.left < x.right - 1 && x.top < rr.bottom - 1 && rr.top < x.bottom - 1)) rulerHit++;
     }
-    const requiredAl = ['1663 klaim asal-usul', '1663 permusuhan', '1663 persekutuan', '1662 pengungsian'];
-    const missingAl = requiredAl.filter((t) => !visible.some((x) => x.al && x.text === t));
-    return { total: items.length, visible: visible.length, overlap: pairs.length, sample: pairs.slice(0, 6), rulerHit, outOfStage, missingAl };
-  });
+    const clippedItems = visible.filter((x) => x.clip);
+    const missingAl = reqAl.filter((t) => !visible.some((x) => x.al && x.text === t));
+    return {
+      total: items.length, visible: visible.length, placeYears: visible.filter((x) => x.py).length,
+      overlap: pairs.length, sample: pairs.slice(0, 6), rulerHit, outOfStage, missingAl,
+      clipped: clippedItems.length, clippedSample: clippedItems.slice(0, 4).map((x) => `${x.text.slice(0, 28)} (${x.sw}>${x.cw})`)
+    };
+  }, requiredAl);
+  const cardOverlap = await measureClusterCards(['1663 klaim asal-usul', '1663 permusuhan', '1663 persekutuan', '1662 pengungsian']);
   ok('V-62 mode klaster 1663: label kartu dan label aliansi tidak saling menimpa', cardOverlap.visible === cardOverlap.total && cardOverlap.total >= 17 && cardOverlap.overlap === 0 && cardOverlap.missingAl.length === 0,
     `tampak=${cardOverlap.visible}/${cardOverlap.total} tumpang=${cardOverlap.overlap}` + (cardOverlap.sample.length ? ' [' + cardOverlap.sample.join('; ') + ']' : '') + (cardOverlap.missingAl.length ? ' hilang=' + cardOverlap.missingAl.join(',') : ''));
   ok('V-63 mode klaster 1663: label kartu/aliansi tidak menimpa penggaris wilayah dan tetap dalam bidang tampilan', cardOverlap.rulerHit === 0 && cardOverlap.outOfStage === 0,
     `kenaPenggaris=${cardOverlap.rulerHit} luarBidang=${cardOverlap.outOfStage}`);
   await page.screenshot({ path: SHOTS + '/adat_klaster.png' });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1667'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(600);
+  const cardOverlap67 = await measureClusterCards(['1667 permusuhan', '1667 rencana (tidak terwujud)', '1663 klaim asal-usul', '1663 persekutuan']);
+  ok('V-64 mode klaster 1667: label kartu dan label aliansi tidak saling menimpa', cardOverlap67.visible === cardOverlap67.total && cardOverlap67.total >= 26 && cardOverlap67.overlap === 0 && cardOverlap67.missingAl.length === 0 && cardOverlap67.rulerHit === 0 && cardOverlap67.outOfStage === 0,
+    `tampak=${cardOverlap67.visible}/${cardOverlap67.total} tumpang=${cardOverlap67.overlap} kenaPenggaris=${cardOverlap67.rulerHit} luarBidang=${cardOverlap67.outOfStage}`);
   await page.locator('[data-mode="title"]').click(); await page.waitForTimeout(300);
   ok('V-41 kembali ke mode garis gelar', await page.evaluate(() => window.adatViz.state.mode === 'title'));
   await page.keyboard.press('k'); await page.waitForTimeout(300);
   ok('V-42 tombol K berganti mode', await page.evaluate(() => window.adatViz.state.mode === 'cluster'));
   await page.locator('#place-nav button[data-id="PLACE:SILLIDA"]').click(); await page.waitForTimeout(400);
   ok('V-43 pilih tempat pada mode klaster memunculkan kartu per tahun', (await page.locator('.label.card').count()) >= 5, 'kartu=' + (await page.locator('.label.card').count()));
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&fokus=PLACE:SILLIDA'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(600);
+  const silCards = await measureClusterCards();
+  ok('V-65 fokus PLACE:SILLIDA di mode klaster: kartu tahunan tidak terpotong dan tidak saling menimpa',
+    silCards.visible === silCards.total && silCards.placeYears >= 18 && silCards.clipped === 0 && silCards.overlap === 0 && silCards.rulerHit === 0 && silCards.outOfStage === 0,
+    `kartu=${silCards.placeYears} terpotong=${silCards.clipped} tumpang=${silCards.overlap} penggaris=${silCards.rulerHit} luar=${silCards.outOfStage}` + (silCards.clippedSample.length ? ' [' + silCards.clippedSample.join('; ') + ']' : ''));
   await page.screenshot({ path: SHOTS + '/adat_klaster_sillida.png' });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&fokus=PLACE:INDRAPURA'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(600);
+  const indCards = await measureClusterCards();
+  ok('V-66 fokus PLACE:INDRAPURA di mode klaster: kartu tahunan tidak terpotong dan tidak saling menimpa',
+    indCards.visible === indCards.total && indCards.placeYears >= 24 && indCards.clipped === 0 && indCards.overlap === 0 && indCards.rulerHit === 0 && indCards.outOfStage === 0,
+    `kartu=${indCards.placeYears} terpotong=${indCards.clipped} tumpang=${indCards.overlap} penggaris=${indCards.rulerHit} luar=${indCards.outOfStage}` + (indCards.clippedSample.length ? ' [' + indCards.clippedSample.join('; ') + ']' : ''));
+  await page.screenshot({ path: SHOTS + '/adat_klaster_indrapura.png' });
 }
 
 // relasi politik dan analisis

@@ -248,14 +248,16 @@ function layoutClusterLabels() {
     consider(cur, maxY);
     return bestY;
   };
-  const dxSteps = [0, -18, 18, -40, 40, -68, 68, -100, 100, -140, 140, -190, 190, -250, 250, -320, 320, -400, 400];
   cachedClusterTransforms = []; const lines = [];
   for (const it of items) {
     const minX = leftSafe + it.w / 2, maxX = rightSafe - it.w / 2;
     const minY = topSafe + it.h / 2, maxY = bottomSafe - it.h / 2;
     const tx = clamp(it.tx, minX, maxX), ty = clamp(it.ty, minY, maxY);
-    const candXs = new Set([Math.ceil(minX), Math.floor(maxX)]);
-    for (const dx of dxSteps) candXs.add(Math.round(clamp(tx + dx, minX, maxX)));
+    const candXs = new Set([Math.round(tx), Math.ceil(minX), Math.floor(maxX)]);
+    for (let d = 18; d <= W; d += 22) {
+      candXs.add(Math.round(clamp(tx - d, minX, maxX)));
+      candXs.add(Math.round(clamp(tx + d, minX, maxX)));
+    }
     for (const p of placed) {
       const rEdge = p.right + GAP_X + it.w / 2, lEdge = p.left - GAP_X - it.w / 2;
       if (rEdge >= minX && rEdge <= maxX) candXs.add(Math.ceil(rEdge));
