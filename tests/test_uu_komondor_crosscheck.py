@@ -53,6 +53,15 @@ class KomondorCrosscheck(unittest.TestCase):
         self.assertIn("DR1677", self.by["KC05"]["corpus_evidence"])
         self.assertIn("DR1678", self.by["KC06"]["corpus_evidence"])
 
+    def test_later_period_cd_rows(self):
+        self.assertEqual([r["id"] for r in self.R][-8:], ["KC08", "KC09", "KC10", "KC11", "KC12", "KC13", "KC14", "KC15"])
+        for i in ("KC08", "KC09", "KC12", "KC13"):
+            self.assertEqual(self.by[i]["result"], "SEJALAN", i)
+        self.assertEqual(self.by["KC15"]["result"], "BERBEDA")
+        self.assertIn("mungkin orang lain", self.by["KC15"]["note"])
+        for i in ("KC08", "KC09", "KC10", "KC11", "KC12", "KC13", "KC14", "KC15"):
+            self.assertTrue(self.by[i]["corpus_evidence"].startswith("docs/cd/CD"), i)
+
     def test_no_confirmation_language(self):
         for r in self.R:
             self.assertNotRegex(r["note"].lower(), r"(terbukti|dikonfirmasi|membuktikan|adalah orang yang sama)", r["id"])
