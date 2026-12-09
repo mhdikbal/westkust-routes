@@ -79,7 +79,7 @@ GROUPS = [
     ("INDRAPURA", "Indrapura", ["TITLE:RADJA_MALAFARCHA", "TITLE:RADJA_MANSOR_CHIA", "TITLE:RADJA_BESAER",
                                  "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA"]),
     ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU", "TITLE:SIRY_NARA"]),
-    ("PADANG_UTARA", "Padang, Priaman, Tiku, Barus", []),
+    ("PADANG_UTARA", "Padang, Priaman, Tiku, Barus", ["TITLE:PANGLIMA_TSIAYA_RADJA"]),
     ("PESISIR_LAIN", "Pesisir lain / tempat tak tentu", []),
 ]
 # Pemetaan tempat atestasi roster ke kelompok tata letak (pola ejaan sumber; urutan penting).

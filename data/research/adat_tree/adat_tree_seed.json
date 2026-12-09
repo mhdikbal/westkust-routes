@@ -32,6 +32,27 @@
     },
     {
       "alias_forms": [
+        "Bintara Radja",
+        "Panglima Taya Radja"
+      ],
+      "alias_id": "AL:BINTARA_RADJA_TAYA_RADJA_1671",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1670-1671.md",
+            "line_end": 21731,
+            "line_start": 21725,
+            "volume": "DR1670-1671"
+          },
+          "quote": "Bintara Radja, die nu genaemt is orangcaya commandeur panglima Taya Radja"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_TAYA_RADJA_1671",
+      "note": "DR1670-1671 menyatakan sendiri bahwa Bintara Radja 'nu genaemt' orangcaya commandeur panglima Taya Radja.",
+      "scope": "HOLDER_AT_TIME"
+    },
+    {
+      "alias_forms": [
         "Manieabousen Keyser",
         "Jaugh de Pertusugh Padueca Siry Sulthan Ardimantchie"
       ],
@@ -1160,6 +1181,69 @@
       "place_hint": "binnenkant (sisi dalam)",
       "source_form": "desselffs neve",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1670-1671.md",
+            "line_end": 21731,
+            "line_start": 21725,
+            "volume": "DR1670-1671"
+          },
+          "quote": "Bintara Radja, die nu genaemt is orangcaya commandeur panglima Taya Radja"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_TAYA_RADJA_1671",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain (termasuk Quitchil/Panglima Radja).",
+      "period": "1671",
+      "place_hint": "Padang / Priaman (pesisir barat)",
+      "source_form": "orangcaya commandeur panglima Taya Radja",
+      "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
+            "line_end": 35367,
+            "line_start": 35361,
+            "volume": "DR1666-1667"
+          },
+          "quote": "genaemt Orangcaya Panglima Tsiaya Radja"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_TSIAYA_RADJA_1667",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain (termasuk Quitchil/Panglima Radja).",
+      "period": "1667",
+      "place_hint": "Padang / Priaman (pesisir barat)",
+      "source_form": "Orangcaya Panglima Tsiaya Radja",
+      "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1679.md",
+            "line_end": 1867,
+            "line_start": 1861,
+            "volume": "DR1679"
+          },
+          "quote": "Commandeur Panglima Tsjaja Radja met ons gecontracteert heeft"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_TSJAJA_RADJA_1679",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain (termasuk Quitchil/Panglima Radja).",
+      "period": "1679",
+      "place_hint": "Padang / Priaman (pesisir barat)",
+      "source_form": "Commandeur Panglima Tsjaja Radja",
+      "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA"
     },
     {
       "evidence": [
@@ -3250,6 +3334,27 @@
         "Mamvelia"
       ],
       "title_line_id": "TITLE:MAMOULIA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Panglima Tsiaya / Taya / Tsjaja Radja",
+      "layer": "LOCAL_GELAR",
+      "note": "Commandeur/gemachtigde raja Minangkabau di pesisir (DR1666-1667, DR1670-1671, DR1679), berbeda dari Panglima Radja Padang. Glosa 'Panglima Kaya Radja' adalah dugaan peneliti, bukan temuan sumber. 'Bintara Radja' disebut DR1670-1671 sebagai nama lama pemegang yang 'nu genaemt' Taya Radja.",
+      "researcher_gloss": {
+        "date": "2026-12-09",
+        "gloss": "Panglima Kaya Radja (dugaan peneliti)",
+        "secondary_support": "Ejaan Belanda memakai ts/tsj untuk bunyi c Melayu (mis. Tsjinko = Cinco pada DR1664-1665); lihat data/research/adat_tree/panglima_tsiaya_radja_variants.csv",
+        "status": "HYPOTHESIS_RESEARCHER"
+      },
+      "source_forms": [
+        "Panglima Tsiaya Radja",
+        "Panglima 't Siaya Radja",
+        "Panglima Taya Radja",
+        "Panglima Tsjaja Radja",
+        "Bintara Radja"
+      ],
+      "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA"
     },
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",

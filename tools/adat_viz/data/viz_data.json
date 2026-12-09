@@ -29845,9 +29845,10 @@
     "R3-095",
     "R3-097",
     "R3-106",
-    "R3-107"
+    "R3-107",
+    "H:PANGLIMA_TSIAYA_RADJA_1667"
    ],
-   "n": 12,
+   "n": 13,
    "names": [
     "commandeur Abraham Verspreet",
     "orangcaya Quitchil",
@@ -29921,13 +29922,15 @@
    "ids": [
     "R7-046",
     "R7-049",
-    "R7-050"
+    "R7-050",
+    "H:PANGLIMA_TAYA_RADJA_1671"
    ],
-   "n": 3,
+   "n": 4,
    "names": [
     "panglima Radja",
     "orangcaya commandeur, panglima",
-    "den heer Jan de Pertuan van Ma"
+    "den heer Jan de Pertuan van Ma",
+    "orangcaya commandeur panglima "
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
@@ -30021,13 +30024,15 @@
    "ids": [
     "R8-0031",
     "R8-0032",
-    "R8-0034"
+    "R8-0034",
+    "H:PANGLIMA_TSJAJA_RADJA_1679"
    ],
-   "n": 3,
+   "n": 4,
    "names": [
     "Panglima Radja",
     "Commandeur Panglima Tsjaja Rad",
-    "Padanghzen panglima Radia"
+    "Padanghzen panglima Radia",
+    "Commandeur Panglima Tsjaja Rad"
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
@@ -33471,7 +33476,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "63e4d589fda807a049f185f67028fa0b1056e597baa59ac6487a8eae7370618f"
+  "seed_sha256": "44792a2ec666d198cc87da2d206dd61a34732acd9cbc40c9fd433c360d27771e"
  },
  "generic_forms": [
   {
@@ -35543,6 +35548,111 @@
    "x": 2.4,
    "y": 54.0,
    "z": -5.0
+  },
+  {
+   "cluster": {
+    "x": 21.58,
+    "y": 46,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1670-1671.md",
+      "line_end": 21731,
+      "line_start": 21725,
+      "volume": "DR1670-1671"
+     },
+     "quote": "Bintara Radja, die nu genaemt is orangcaya commandeur panglima Taya Radja"
+    }
+   ],
+   "id": "H:PANGLIMA_TAYA_RADJA_1671",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "orangcaya commandeur panglima Taya Radja",
+   "note": "Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain (termasuk Quitchil/Panglima Radja).",
+   "period": [
+    1671,
+    1671
+   ],
+   "place_hint": "Padang / Priaman (pesisir barat)",
+   "place_id": "PLACE:PADANG",
+   "polity": null,
+   "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA",
+   "x": 72.0,
+   "y": 46.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 19.352,
+    "y": 42,
+    "z": -0.955
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1666-1667.md",
+      "line_end": 35367,
+      "line_start": 35361,
+      "volume": "DR1666-1667"
+     },
+     "quote": "genaemt Orangcaya Panglima Tsiaya Radja"
+    }
+   ],
+   "id": "H:PANGLIMA_TSIAYA_RADJA_1667",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Orangcaya Panglima Tsiaya Radja",
+   "note": "Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain (termasuk Quitchil/Panglima Radja).",
+   "period": [
+    1667,
+    1667
+   ],
+   "place_hint": "Padang / Priaman (pesisir barat)",
+   "place_id": "PLACE:PADANG",
+   "polity": null,
+   "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA",
+   "x": 72.0,
+   "y": 42.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.58,
+    "y": 54,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1679.md",
+      "line_end": 1867,
+      "line_start": 1861,
+      "volume": "DR1679"
+     },
+     "quote": "Commandeur Panglima Tsjaja Radja met ons gecontracteert heeft"
+    }
+   ],
+   "id": "H:PANGLIMA_TSJAJA_RADJA_1679",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Commandeur Panglima Tsjaja Radja",
+   "note": "Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain (termasuk Quitchil/Panglima Radja).",
+   "period": [
+    1679,
+    1679
+   ],
+   "place_hint": "Padang / Priaman (pesisir barat)",
+   "place_id": "PLACE:PADANG",
+   "polity": null,
+   "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA",
+   "x": 72.0,
+   "y": 54.0,
+   "z": 0.0
   },
   {
    "cluster": {
@@ -38734,7 +38844,7 @@
    "lane_z": 0,
    "last_year": 1683,
    "n_attestations": 95,
-   "n_holders": 4,
+   "n_holders": 7,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -42386,6 +42496,26 @@
     "DR1666-1667"
    ]
   },
+  "H:PANGLIMA_TSIAYA_RADJA_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
   "H:POETI_1677": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -42610,6 +42740,7 @@
   "DR1663",
   "DR1664",
   "DR1668-1669",
+  "DR1670-1671",
   "DR1672",
   "DR1673",
   "DR1679",
@@ -42926,6 +43057,31 @@
    ],
    "x": 54.0,
    "z": -8.0
+  },
+  {
+   "exonym_candidate_of": [],
+   "exonym_of": null,
+   "group": "PADANG_UTARA",
+   "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+   "id": "TITLE:PANGLIMA_TSIAYA_RADJA",
+   "label": "Panglima Tsiaya / Taya / Tsjaja Radja",
+   "layer": "LOCAL_GELAR",
+   "note": "Commandeur/gemachtigde raja Minangkabau di pesisir (DR1666-1667, DR1670-1671, DR1679), berbeda dari Panglima Radja Padang. Glosa 'Panglima Kaya Radja' adalah dugaan peneliti, bukan temuan sumber. 'Bintara Radja' disebut DR1670-1671 sebagai nama lama pemegang yang 'nu genaemt' Taya Radja.",
+   "researcher_gloss": {
+    "date": "2026-12-09",
+    "gloss": "Panglima Kaya Radja (dugaan peneliti)",
+    "secondary_support": "Ejaan Belanda memakai ts/tsj untuk bunyi c Melayu (mis. Tsjinko = Cinco pada DR1664-1665); lihat data/research/adat_tree/panglima_tsiaya_radja_variants.csv",
+    "status": "HYPOTHESIS_RESEARCHER"
+   },
+   "source_forms": [
+    "Panglima Tsiaya Radja",
+    "Panglima 't Siaya Radja",
+    "Panglima Taya Radja",
+    "Panglima Tsjaja Radja",
+    "Bintara Radja"
+   ],
+   "x": 72.0,
+   "z": 0.0
   }
  ],
  "years": {
