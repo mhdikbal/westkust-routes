@@ -258,3 +258,23 @@ Aturan operasional:
 - Dilarang mengubah daftar penanda, daftar istilah, atau ambang n sesudah penghitungan. Perubahan hanya sebagai analisis sensitivitas yang diberi label pasca-hoc.
 
 **Batasan.** Pernyataan memuat kata istilah, bukan pewarisan gelar; dua orang bergelar yang berayah-anak belum berarti gelar itu turun dari ayah. Penyalin menulis silsilah dari sudut pandang keluarga tertentu, sehingga sampel bias oleh siapa yang diceritakan. Hasil ini hanya menguji pola penyebutan.
+
+## 10. Pernyataan aturan peralihan gelar dan takhta pada sumber lokal dan sekunder (pra-pendaftaran; ditulis SEBELUM pengumpulan, 2026-12-09)
+
+**Mengapa bagian ini ada.** Uji Bagian 9 hanya menjangkau pasangan orang bergelar yang disebut dengan nama; pada kedua sumber lokal hasilnya n = 1 (UU Padang) dan n = 5 (Tambo Inderapura), sehingga tidak dapat disimpulkan. Westenenk (De Minangkabausche Nagari) tidak memuat pasangan kerabat bernama, tetapi memuat pernyataan umum tentang aturan. Bagian ini mengumpulkan **pernyataan aturan**, bukan pasangan nama.
+
+**Dua gejala peneliti (hipotesis, tidak terkonfirmasi).**
+- G-R1: "adat rajo turun temurun" (peneliti, 2026-12-09). Makna operasionalnya untuk bagian ini: teks menyatakan bahwa kedudukan raja atau gelar turun dalam satu garis keturunan.
+- G-R2: "adat puti sunduik basunduik" (ejaan dari peneliti; maknanya belum didefinisikan peneliti dan tidak ditafsirkan di sini). Pencarian ejaan `sunduik`, `basunduik`, `sunduk` pada Tambo Inderapura, UU Adat Lembaga, Westenenk, dan Winstedt (2026-12-09) tidak menemukan satu pun kemunculan; hasil negatif ini bukan bukti bahwa adat itu tidak ada, hanya bahwa ejaan itu tidak tertulis pada teks yang kita punya.
+
+**Satuan.** Satu pernyataan: satu kalimat atau klausa yang menyatakan cara peralihan gelar, kedudukan raja, atau takhta (aturan umum atau praktik), dengan kutipan dan lokator.
+
+**Sumber.** `docs/TAMBO INDERAPURA_2023.md` (baris 435-9371), `docs/UndangAdatLembagaMinang.md` (baris 206-5058), `docs/westenenk_nagari.md`, `docs/winstedt1953.md`. Dilaporkan per sumber, tidak digabung.
+
+**Kata pencari (tetap).** `turun temurun`, `temurun`, `pusaka`, `pusako`, `sunduik`, `sunduak`, `sunduk`, `basunduk`, `basunduik`, `bersunduk`, `diganti`, `menggantikan`, `kemenakan`, `mamak`, `opvolg`, `erft`, `moeder`, `zuster`, `successie`. Penambahan kata hanya sebagai analisis sensitivitas berlabel pasca-hoc.
+
+**Kelas jalur (tetap).** `LEWAT_IBU` (kemenakan, saudara perempuan, garis ibu), `LEWAT_AYAH` (anak laki-laki, ayah), `LEWAT_SAUDARA` (saudara, adik, kakak), `DALAM_SATU_GARIS_TANPA_JALUR` (turun temurun tanpa penentu jalur), `TIDAK_DISEBUT`. Jalur ditentukan hanya oleh kata pada kalimat, bukan oleh pengetahuan adat.
+
+**Keluaran.** Tabel pernyataan dan hitungan per sumber per kelas jalur. Tidak ada uji hipotesis dan tidak ada interval; ini deskripsi. G-R1 dan G-R2 dilaporkan sebagai "ada/tidak ada pernyataan yang cocok" per sumber, dengan kutipan.
+
+**Larangan.** Tidak menyimpulkan aturan dari contoh nama; tidak menggabungkan pernyataan sumber berbeda menjadi satu "adat"; tidak memakai kata terbukti atau dikonfirmasi.
