@@ -588,6 +588,172 @@ if (webgl) {
   ok('V-76 titik ujung garis penunjuk berada di dalam bidang #stage (kasus seed 20261209: 351x778 PAUH, 408x747 1667)',
     lb1.out === 0 && lb8.out === 0,
     `PAUH(out=${lb1.out}/${lb1.total}) | 1667(out=${lb8.out}/${lb8.total})`);
+
+  // V-77..V-80: panel Graf kandidat (dua makna tautan terpisah) dan penanda linimasa
+  const EXPECTED_STATUS = 'Belum disetujui peneliti. Pemetaan ini kandidat, bukan identitas.';
+  const EXPECTED_COV = '13 pasangan dari 70 sisi graf yang punya nomor baris; 31 dari 101 sisi graf tidak punya lokator sumber.';
+  const EXPECTED_TL_LABEL = 'Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama';
+  const FORB_V78 = ['orang yang sama', 'dikonfirmasi', 'terbukti', 'identik', 'disetujui'];
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&fokus=H:SIERE_NARA_SILLIDA_1667');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: SHOTS + '/graf_kandidat_siere_1440.png' });
+  const gkSiere = await page.evaluate(() => {
+    const sec = document.getElementById('graf-kandidat');
+    if (!sec) return { exists: false };
+    const tf = sec.querySelector('[data-link-semantics="BENTUK_GELAR_SAMA"]');
+    const ps = sec.querySelector('[data-link-semantics="DISEBUT_DALAM_BAGIAN_YANG_SAMA"]');
+    const links = [...sec.querySelectorAll('a[href]')].map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel, text: a.textContent }));
+    const forms = document.querySelectorAll('#panel-body form, #graf-kandidat form').length;
+    return {
+      exists: true,
+      text: sec.innerText,
+      tfText: tf ? tf.innerText : '',
+      psText: ps ? ps.innerText : '',
+      tfItems: tf ? tf.querySelectorAll('li').length : 0,
+      psItems: ps ? ps.querySelectorAll('li').length : 0,
+      links,
+      forms,
+    };
+  });
+
+  await page.evaluate(() => window.adatViz.focus('TITLE:SIRY_NARA'));
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: SHOTS + '/graf_kandidat_siry_1440.png' });
+  const gkSiry = await page.evaluate(() => {
+    const sec = document.getElementById('graf-kandidat');
+    if (!sec) return { exists: false };
+    const tf = sec.querySelector('[data-link-semantics="BENTUK_GELAR_SAMA"]');
+    const ps = sec.querySelector('[data-link-semantics="DISEBUT_DALAM_BAGIAN_YANG_SAMA"]');
+    const links = [...sec.querySelectorAll('a[href]')].map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel, text: a.textContent }));
+    return {
+      exists: true,
+      text: sec.innerText,
+      tfText: tf ? tf.innerText : '',
+      psText: ps ? ps.innerText : '',
+      tfItems: tf ? tf.querySelectorAll('li').length : 0,
+      psItems: ps ? ps.querySelectorAll('li').length : 0,
+      links,
+    };
+  });
+
+  const has4Actors = (t) => ['ACT-CAND-000042', 'ACT-CAND-000043', 'ACT-CAND-000044', 'ACT-CAND-000065'].every((id) => t.includes(id));
+  const v77Pass = gkSiere.exists && gkSiry.exists
+    && gkSiere.tfItems === 4 && gkSiere.psItems >= 1
+    && has4Actors(gkSiere.tfText) && gkSiere.tfText.includes('hipotesis peneliti: Datuak Sutan Sinaro')
+    && gkSiere.psText.includes('Disebut dalam bagian yang sama') && gkSiere.psText.includes('PP-000052')
+    && gkSiere.text.includes(EXPECTED_STATUS) && gkSiere.text.includes(EXPECTED_COV)
+    && gkSiry.tfItems === 4 && has4Actors(gkSiry.tfText)
+    && gkSiry.tfText.includes('hipotesis peneliti: Datuak Sutan Sinaro')
+    && gkSiry.text.includes(EXPECTED_STATUS) && gkSiry.text.includes(EXPECTED_COV);
+  ok('V-77 memilih H:SIERE_NARA_SILLIDA_1667 dan TITLE:SIRY_NARA membuka panel Graf kandidat dengan dua kelompok berlabel, status tetap, dan baris cakupan',
+    v77Pass,
+    `siere(exists=${gkSiere.exists},tf=${gkSiere.tfItems || 0},ps=${gkSiere.psItems || 0}) | siry(exists=${gkSiry.exists},tf=${gkSiry.tfItems || 0})`);
+
+  await page.evaluate(() => window.adatViz.focus('H:SOUTAN_SAMPORNA_1661'));
+  await page.waitForTimeout(300);
+  const gkSamporna = await page.evaluate(() => {
+    const sec = document.getElementById('graf-kandidat');
+    const tl = document.getElementById('holder-timeline');
+    const tlLbl = document.querySelector('.tl-axis-label');
+    const links = sec ? [...sec.querySelectorAll('a[href]')].map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel, text: a.textContent })) : [];
+    const forms = document.querySelectorAll('#panel-body form').length;
+    return {
+      secText: sec ? sec.innerText : '',
+      tlText: tl ? tl.innerText : '',
+      axisText: tlLbl ? tlLbl.innerText : '',
+      links,
+      forms,
+    };
+  });
+  const allLinks78 = [...(gkSiere.links || []), ...(gkSiry.links || []), ...(gkSamporna.links || [])];
+  const badLinks78 = allLinks78.filter((l) => l.target !== '_blank' || !/\bnoopener\b/.test(l.rel) || !/\bnoreferrer\b/.test(l.rel) || !/place=TP-C\d{3}\b/.test(l.href) || /TP-X/i.test(l.href));
+  const checkForb = (txt) => {
+    const clean = (txt || '').toLowerCase().replaceAll('belum disetujui peneliti', '');
+    return FORB_V78.filter((w) => clean.includes(w));
+  };
+  const forbHits78 = [
+    ...checkForb(gkSiere.text),
+    ...checkForb(gkSiry.text),
+    ...checkForb(gkSamporna.secText),
+    ...checkForb(gkSamporna.axisText),
+  ];
+  const noTpxLink = !allLinks78.some((l) => /TP-X/i.test(l.href));
+  const v78Pass = gkSiere.exists && forbHits78.length === 0 && badLinks78.length === 0 && allLinks78.length > 0 && noTpxLink && gkSiere.forms === 0 && gkSamporna.forms === 0;
+  ok('V-78 tidak ada kata penyatu identitas terlarang, tautan graf _blank noopener noreferrer hanya untuk TP-C###, tanpa form/POST',
+    v78Pass,
+    `links=${allLinks78.length} badLinks=${badLinks78.length} forb=${forbHits78.join(',') || '0'} forms=${gkSiere.forms || 0}`);
+
+  // V-79: penanda linimasa di sumbu tahun + klik penanda + pemegang tanpa padanan volume
+  const tlMarkersCount = await page.locator('#ribbon .tl-marker').count();
+  const axisLabelText = await page.evaluate(() => document.querySelector('.tl-axis-label')?.innerText || '');
+  let tlClickInfo = { ok: false, text: '' };
+  if (tlMarkersCount > 0) {
+    const m1667 = page.locator('#ribbon .tl-marker[data-year="1667"]').first();
+    if (await m1667.count()) {
+      await m1667.click();
+      await page.waitForTimeout(250);
+      tlClickInfo = await page.evaluate(() => {
+        const pb = document.getElementById('panel-body')?.innerText || '';
+        return { ok: pb.includes('Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama') && /hlm\./i.test(pb) && /CD2|1666-1667/.test(pb), text: pb.slice(0, 160) };
+      });
+    }
+  }
+  await page.evaluate(() => window.adatViz.focus('H:INDRAPURA_LETTER_COLLECTIVE_1663'));
+  await page.waitForTimeout(250);
+  const unmappedTlText = await page.evaluate(() => document.getElementById('holder-timeline')?.innerText || '');
+  const v79Pass = tlMarkersCount > 0 && axisLabelText.includes(EXPECTED_TL_LABEL) && tlClickInfo.ok && unmappedTlText.includes('Tidak ada padanan sumber di linimasa');
+  ok('V-79 penanda linimasa di sumbu tahun dengan label wajib, klik tampilkan source_document + halaman, volume tanpa padanan berpenjelasan',
+    v79Pass,
+    `markers=${tlMarkersCount} clickOk=${tlClickInfo.ok} unmappedOk=${unmappedTlText.includes('Tidak ada padanan sumber di linimasa')}`);
+
+  // V-80: tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada 390x844 tanpa gulir horizontal
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1667&fokus=H:SIERE_NARA_SILLIDA_1667');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(450);
+  const v80Desk = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.label.card')].filter((e) => {
+      const st = getComputedStyle(e); const r = e.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    }).map((e) => e.getBoundingClientRect());
+    const uiEls = [document.getElementById('graf-kandidat'), document.getElementById('holder-timeline'), document.querySelector('.tl-axis-label'), ...document.querySelectorAll('#ribbon .tl-marker')].filter(Boolean);
+    let ov = 0;
+    for (const el of uiEls) {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+      for (const c of cards) {
+        if (c.left < r.right - 1 && r.left < c.right - 1 && c.top < r.bottom - 1 && r.top < c.bottom - 1) ov++;
+      }
+    }
+    return { cards: cards.length, ov };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(URL0 + '?tanpabantuan=1&fokus=H:SIERE_NARA_SILLIDA_1667');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(450);
+  await page.locator('#graf-kandidat').scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: SHOTS + '/graf_kandidat_siere_390.png' });
+  const v80Mob1 = await page.evaluate(() => ({
+    exists: !!document.getElementById('graf-kandidat'),
+    hScroll: document.documentElement.scrollWidth - window.innerWidth,
+  }));
+  await page.goto(URL0 + '?tanpabantuan=1&fokus=TITLE:SIRY_NARA');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(450);
+  await page.locator('#graf-kandidat').scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: SHOTS + '/graf_kandidat_siry_390.png' });
+  const v80Mob2 = await page.evaluate(() => ({
+    exists: !!document.getElementById('graf-kandidat'),
+    hScroll: document.documentElement.scrollWidth - window.innerWidth,
+  }));
+  ok('V-80 panel Graf kandidat dan penanda linimasa tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada 390x844 tanpa gulir horizontal',
+    v80Desk.ov === 0 && v80Mob1.exists && v80Mob1.hScroll <= 1 && v80Mob2.exists && v80Mob2.hScroll <= 1,
+    `desk(cards=${v80Desk.cards},ov=${v80Desk.ov}) | mobSiere(ex=${v80Mob1.exists},hs=${v80Mob1.hScroll}) | mobSiry(ex=${v80Mob2.exists},hs=${v80Mob2.hScroll})`);
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));

@@ -14,6 +14,10 @@ const REL_LABEL = { PARENT_CHILD: 'orang tua–anak', SIBLING: 'saudara', MARRIA
 const KIND_LABEL = { TITLED_AT_TIME: 'pemegang gelar pada satu waktu', NAMED_UNBOUND: 'nama tanpa garis gelar', UNNAMED_RELATIVE: 'kerabat tak bernama', COLLECTIVE_SPEAKER: 'pembicara kolektif', UNNAMED_SPEAKER: 'penulis tak bernama' };
 const EDGE_LABEL = { KIN: 'Sisi kerabat', ALIAS: 'Alias (satu pemegang pada satu waktu)', CANDIDATE_SAME_HOLDER: 'Mungkin pemegang yang sama (kandidat)', EXONYM_OF: 'Eksonim dari', EXONYM_CANDIDATE: 'Kandidat padanan eksonim' };
 const REL2P = { SEJALAN: 'sejalan dengan sumber primer', MEMPERLUAS: 'memperluas sumber primer', BERBEDA: 'berbeda dari sumber primer', KONTEKS: 'konteks' };
+const GRAPH_BASE = 'http://127.0.0.1:8089/__prototype/hetpainancontract/graph/';
+const GRAPH_STATUS_LABEL = { UNRESOLVED: 'Belum terselesaikan', WEAK_CANDIDATE: 'Kandidat lemah' };
+const GRAF_STATUS_TEXT = 'Belum disetujui peneliti. Pemetaan ini kandidat, bukan identitas.';
+const TIMELINE_BASIS_TEXT = 'Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama';
 
 const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM', 'POLITICAL']) };
@@ -41,6 +45,7 @@ async function main() {
   data.cById = new Map((data.secondary?.claims || []).map((c) => [c.claim_id, c]));
   data.attestations = data.attestations || []; data.aById = new Map(data.attestations.map((a) => [a.id, a]));
   data.oById = new Map(Object.values(data.offices || {}).flat().map((o) => [o.id, o]));
+  data.tlById = new Map(Object.values(data.timeline || {}).flat().map((ev) => [ev.id, ev]));
   const ay = data.attestations.map((a) => a.year); data.span = { min: Math.min(data.years.attested_min, ...ay), max: Math.max(data.years.attested_max, ...ay) };
   const kin = data.edges.filter((e) => e.type === 'KIN').length;
   $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.attestations.length} atestasi nama · ${data.secondary?.claims?.length || 0} klaim sekunder · ${data.span.min}–${data.span.max}`;
@@ -472,6 +477,84 @@ function secondaryHtml(id) {
 function linkList(rel, selfId) {
   return rel.length ? `<h3>Tautan</h3><ul>${rel.map((e) => `<li><a href="#" data-focus="${esc(e.id)}">${esc(EDGE_LABEL[e.type])}${e.relation_type ? ': ' + esc(REL_LABEL[e.relation_type]) : ''}</a> ↔ <a href="#" data-focus="${esc(e.from === selfId ? e.to : e.from)}">${esc(nameOf(e.from === selfId ? e.to : e.from))}</a></li>`).join('')}</ul>` : '';
 }
+function graphPlaceLinkHtml(graphPlace, graphPlaceLabel) {
+  const tpId = typeof graphPlace === 'string' ? graphPlace.replace(/^TOPONYM:/, '') : '';
+  if (/^TP-C\d{3}$/.test(tpId)) {
+    const url = `${GRAPH_BASE}?place=${encodeURIComponent(tpId)}&networkMode=orang&orangLayer=candidates&view=network`;
+    return `<a class="graf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Buka di graf (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗</a>`;
+  }
+  return `<span class="muted">${esc(graphPlaceLabel ? `${graphPlaceLabel} (tanpa tautan graf)` : 'tanpa tempat ber-ID TP-C (tanpa tautan graf)')}</span>`;
+}
+function grafCoverageText() {
+  const cov = state.data.graph_links?.coverage;
+  if (!cov) return '';
+  return `${cov.passage_pairs} pasangan dari ${cov.edges_with_lines} sisi graf yang punya nomor baris; ${cov.edges_without_locator} dari ${cov.total_edges} sisi graf tidak punya lokator sumber.`;
+}
+function grafKandidatHtml(kind, item) {
+  const gl = state.data.graph_links;
+  if (!gl) return '';
+  const tid = kind === 'title' ? item.id : item.title_line_id;
+  const tfItems = tid ? (gl.title_form || []).filter((x) => x.title_line === tid) : [];
+  let psItems = [];
+  if (kind === 'holder') {
+    psItems = (gl.passage || []).filter((x) => x.ranji_id === item.id);
+  } else if (kind === 'title') {
+    const hids = new Set(state.data.holders.filter((h) => h.title_line_id === item.id).map((h) => h.id));
+    psItems = (gl.passage || []).filter((x) => hids.has(x.ranji_id));
+  }
+  const fmtNote = (note) => {
+    const s = String(note || '');
+    return s.includes('Datuak Sutan Sinaro') && !s.includes('hipotesis peneliti: Datuak Sutan Sinaro')
+      ? `${s} (hipotesis peneliti: Datuak Sutan Sinaro)`
+      : s;
+  };
+  const tfList = tfItems.length
+    ? `<ul>${tfItems.map((e) => `<li><b>${esc(e.graph_actor)}</b> <span class="badge">${esc(GRAPH_STATUS_LABEL[e.graph_status] || e.graph_status)}</span><br>${esc(e.graph_actor_label)}<br><small class="muted">${esc(fmtNote(e.note))}</small><br>${graphPlaceLinkHtml(e.graph_place, e.graph_place_label)}</li>`).join('')}</ul>`
+    : '<p class="muted">Tidak ada kandidat bentuk gelar sama pada garis gelar ini.</p>';
+  const psList = psItems.length
+    ? `<ul>${psItems.map((p) => `<li><b>${esc(p.graph_actor)}</b> <small>(${esc(p.graph_edge)})</small> <span class="badge">${esc(GRAPH_STATUS_LABEL[p.graph_status] || p.graph_status)}</span><br>${esc(p.graph_actor_label)}<br><small class="muted">Lokator ranji: ${esc(p.ranji_locator?.volume || '—')} baris ${esc(p.ranji_locator?.lines || '—')} · graf baris ${esc(p.graph_lines || '—')}</small><br>${graphPlaceLinkHtml(p.graph_place, p.graph_place_label)}</li>`).join('')}</ul>`
+    : '<p class="muted">Tidak ada pasangan sebutan pada bagian yang sama.</p>';
+  return `<section class="graf-kandidat" id="graf-kandidat" aria-label="Graf kandidat">
+    <h3>Graf kandidat</h3>
+    <p class="warn graf-status-note">${esc(GRAF_STATUS_TEXT)}</p>
+    <p class="muted graf-coverage">${esc(grafCoverageText())}</p>
+    <div class="graf-group" data-link-semantics="BENTUK_GELAR_SAMA">
+      <h4>Bentuk gelar sama <span class="muted">(kandidat tingkat garis gelar)</span></h4>
+      ${tfList}
+    </div>
+    <div class="graf-group" data-link-semantics="DISEBUT_DALAM_BAGIAN_YANG_SAMA">
+      <h4>Disebut dalam bagian yang sama <span class="muted">(bukan kandidat identitas)</span></h4>
+      ${psList}
+    </div>
+  </section>`;
+}
+function holderTimelineHtml(h) {
+  const d = state.data;
+  const link = d.timeline_links?.[h.id];
+  const vols = [...new Set((h.evidence || []).map((e) => e.locator?.volume).filter(Boolean))];
+  const unmapped = new Set(d.timeline_unmapped_volumes || []);
+  let body = '';
+  if (link && link.event_ids?.length) {
+    const evs = link.event_ids.map((id) => d.tlById?.get(id)).filter(Boolean);
+    body = `<ul>${evs.map((ev) => `<li><b>${ev.year}</b> · ${esc(ev.title)}<br><small>${esc(ev.source_document)} · hlm. ${esc(ev.source_page)} · ${esc(ev.event_type)}</small></li>`).join('')}</ul>`;
+  } else if (!vols.length || vols.every((v) => unmapped.has(v))) {
+    body = `<p class="muted tl-unmapped-note">Tidak ada padanan sumber di linimasa (volume ${esc(vols.join(', ') || '—')} tidak memiliki padanan di linimasa).</p>`;
+  } else {
+    body = '<p class="muted">Tidak ada peristiwa linimasa pada dokumen berpadanan dalam rentang tahun berdekatan.</p>';
+  }
+  return `<section class="timeline-section" id="holder-timeline" aria-label="Penanda linimasa">
+    <h3>Penanda linimasa</h3>
+    <p class="muted tl-basis-label">${esc(TIMELINE_BASIS_TEXT)}.</p>
+    ${body}
+  </section>`;
+}
+function renderTimelineYear(y) {
+  const evs = state.data.timeline?.[String(y)] || [];
+  return `<h2>Linimasa tahun ${y}</h2>
+    <p class="warn tl-basis-label">${esc(TIMELINE_BASIS_TEXT)}.</p>
+    ${evs.length ? `<ul>${evs.map((ev) => `<li><b>${ev.year}</b> · ${esc(ev.title)}<br><small>${esc(ev.source_document)} · hlm. ${esc(ev.source_page)} · ${esc(ev.event_type)}</small></li>`).join('')}</ul>`
+      : '<p class="muted">Tidak ada peristiwa linimasa pada tahun ini.</p>'}`;
+}
 function renderHolder(h) {
   const d = state.data; const t = h.title_line_id ? d.tById.get(h.title_line_id) : null;
   return `<h2>${esc(h.label)}</h2>
@@ -481,6 +564,8 @@ function renderHolder(h) {
     ${t?.researcher_gloss ? `<p class="gloss"><b>Glosa peneliti:</b> ${esc(t.researcher_gloss.gloss)}</p>` : ''}
     ${h.note ? `<p class="muted">${esc(h.note)}</p>` : ''}
     <h3>Kutipan sumber primer</h3>${evidenceHtml(h.evidence) || '<p class="muted">Tidak ada kutipan pada pemegang ini; lihat sisinya.</p>'}
+    ${grafKandidatHtml('holder', h)}
+    ${holderTimelineHtml(h)}
     ${secondaryHtml(h.id)}${linkList(d.edges.filter((e) => e.from === h.id || e.to === h.id), h.id)}`;
 }
 function renderTitle(t) {
@@ -495,6 +580,7 @@ function renderTitle(t) {
     ${t.researcher_gloss ? `<p class="gloss"><b>Glosa peneliti:</b> ${esc(t.researcher_gloss.gloss)}${t.researcher_gloss.secondary_support ? `<br><span class="muted">${esc(t.researcher_gloss.secondary_support)}</span>` : ''}</p>` : ''}
     ${t.note ? `<p class="muted">${esc(t.note)}</p>` : ''}
     <h3>Pemegang (${hs.length})</h3><ul>${hs.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${periodText(h.period)} · ${esc(h.label)}</a></li>`).join('')}</ul>
+    ${grafKandidatHtml('title', t)}
     ${secondaryHtml(t.id)}`;
 }
 function renderEdge(e) {
@@ -870,9 +956,9 @@ function buildRibbon() {
   const lines = [...d.title_lines].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.layer > b.layer ? 1 : -1));
   const W = Math.max(host.clientWidth, 700); const rowH = 14; const left = 230;
   RB = { left, w: W - left - 20, y0: d.years.min, y1: d.years.max };
-  const H = lines.length * rowH + 22;
-  let s = `<svg width="${W}" height="${H}" role="group" aria-label="Pita waktu: atestasi pemegang per garis gelar">`;
-  for (let y = d.years.min; y <= d.years.max; y += 5) s += `<line x1="${ribbonX(y)}" x2="${ribbonX(y)}" y1="0" y2="${H - 14}" stroke="${css('--line')}"/><text x="${ribbonX(y) - 10}" y="${H - 2}">${y}</text>`;
+  const H = lines.length * rowH + 30;
+  let s = `<svg width="${W}" height="${H}" role="group" aria-label="Pita waktu: atestasi pemegang per garis gelar dan penanda linimasa">`;
+  for (let y = d.years.min; y <= d.years.max; y += 5) s += `<line x1="${ribbonX(y)}" x2="${ribbonX(y)}" y1="0" y2="${H - 22}" stroke="${css('--line')}"/><text x="${ribbonX(y) - 10}" y="${H - 2}">${y}</text>`;
   lines.forEach((t, i) => {
     const yy = i * rowH + 10; const color = t.layer === 'LOCAL_GELAR' ? css('--local') : css('--l1');
     s += `<text x="4" y="${yy + 4}">${esc(t.label.length > 34 ? t.label.slice(0, 33) + '…' : t.label)}</text>`;
@@ -882,11 +968,23 @@ function buildRibbon() {
       s += `<circle class="dot" tabindex="0" role="button" data-id="${esc(h.id)}" cx="${(x0 + x1) / 2}" cy="${yy}" r="4" fill="${color}" aria-label="${esc(h.label)}, ${periodText(h.period)}"><title>${esc(h.label)} (${periodText(h.period)})</title></circle>`;
     }
   });
-  s += `<line class="yearline" x1="0" x2="0" y1="0" y2="${H - 14}" stroke="${css('--focus')}" stroke-width="2"/></svg>`;
+  const tlY = H - 17;
+  for (let y = d.years.min; y <= d.years.max; y++) {
+    const evs = d.timeline?.[String(y)];
+    if (!evs?.length) continue;
+    const tx = ribbonX(y);
+    s += `<g class="tl-marker" tabindex="0" role="button" data-year="${y}" aria-label="Linimasa tahun ${y} (${evs.length} peristiwa)"><polygon points="${tx},${tlY - 5} ${tx + 5},${tlY} ${tx},${tlY + 5} ${tx - 5},${tlY}"/><title>Linimasa ${y} (${evs.length} peristiwa) — ${esc(TIMELINE_BASIS_TEXT)}</title></g>`;
+  }
+  s += `<line class="yearline" x1="0" x2="0" y1="0" y2="${H - 22}" stroke="${css('--focus')}" stroke-width="2"/></svg>`;
   host.innerHTML = s;
   host.querySelectorAll('.dot').forEach((c) => {
     c.addEventListener('click', () => focus(c.dataset.id));
     c.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); focus(c.dataset.id); } });
+  });
+  host.querySelectorAll('.tl-marker').forEach((m) => {
+    const open = () => { const yr = Number(m.dataset.year); setYear(yr, false); $('panel-body').innerHTML = renderTimelineYear(yr); };
+    m.addEventListener('click', open);
+    m.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
   });
 }
 
