@@ -90,34 +90,31 @@ class OfficeCooccurrenceContract(unittest.TestCase):
             rows = list(csv.DictReader(fh))
         self.assertTrue(len(rows) > 0)
 
+        from adat_tree import office_cooccurrence as OC
+
         file_cache = {}
-        con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True) if DB_PATH.exists() else None
-        try:
-            for r in rows:
-                loc_file = r["file"]
-                line_no = int(r["line_no"])
-                quote = r["quote"]
-                self.assertTrue(loc_file and line_no >= 1 and quote, r["hit_id"])
-                if loc_file.startswith("docs/thesis/GM/gm_corpus.csv#"):
-                    if con is None:
-                        self.skipTest("corpus.sqlite tidak ada untuk memverifikasi baris GM")
-                    vol = loc_file.split("#", 1)[1]
-                    row = con.execute(
-                        "SELECT text FROM lines WHERE corpus='GM' AND volume=? AND line_no=?",
-                        (vol, line_no),
-                    ).fetchone()
-                    self.assertIsNotNone(row, r["hit_id"])
-                    self.assertIn(quote, row[0], r["hit_id"])
-                else:
-                    p = ROOT / loc_file
-                    if not p.exists():
-                        self.skipTest(f"korpus tidak ada: {loc_file}")
-                    lines = file_cache.setdefault(loc_file, p.read_text(encoding="utf-8", errors="replace").split("\n"))
-                    self.assertTrue(1 <= line_no <= len(lines), r["hit_id"])
-                    self.assertIn(quote, lines[line_no - 1], r["hit_id"])
-        finally:
-            if con is not None:
-                con.close()
+        non_plain = []
+        for r in rows:
+            loc_file = r["file"]
+            line_no = int(r["line_no"])
+            quote = r["quote"]
+            self.assertTrue(loc_file and line_no >= 1 and quote, r["hit_id"])
+            if "#" in loc_file:
+                non_plain.append(r)
+            else:
+                p = ROOT / loc_file
+                if not p.exists():
+                    self.skipTest(f"korpus tidak ada: {loc_file}")
+                lines = file_cache.setdefault(loc_file, p.read_text(encoding="utf-8", errors="replace").split("\n"))
+                self.assertTrue(1 <= line_no <= len(lines), r["hit_id"])
+                self.assertIn(quote, lines[line_no - 1], r["hit_id"])
+        if non_plain:
+            gm_csv = ROOT / "docs/thesis/GM/gm_corpus.csv"
+            if not gm_csv.exists():
+                self.skipTest("korpus tidak ada: docs/thesis/GM/gm_corpus.csv")
+            checked = OC.verify_non_plain_text_locators(ROOT, non_plain)
+            bad = [c for c in checked if c["status"] != "terverifikasi"]
+            self.assertEqual(bad, [], f"hit non-teks-biasa gagal verifikasi: {bad[:5]}")
 
     def test_precision_sample_has_20_per_title_and_valid_audit(self):
         if not _corpus_available():
@@ -139,6 +136,29 @@ class OfficeCooccurrenceContract(unittest.TestCase):
             self.assertIn(r["penilaian"], ("benar", "salah"), hid)
             self.assertTrue(r["alasan"].strip(), hid)
         self.assertEqual(per_title, {"Bendahara": 20, "Temenggung": 20, "Laksamana": 20, "Syahbandar": 20})
+
+    def test_non_plain_text_gm_locators_verified_directly_against_source_csv(self):
+        gm_csv = ROOT / "docs/thesis/GM/gm_corpus.csv"
+        if not gm_csv.exists():
+            self.skipTest("korpus tidak ada: docs/thesis/GM/gm_corpus.csv")
+        from adat_tree import office_cooccurrence as OC
+
+        self.assertTrue(hasattr(OC, "verify_non_plain_text_locators"), "pemverifikasi lokator non-teks-biasa belum ada")
+        with open(HITS_CSV, newline="", encoding="utf-8") as fh:
+            hits = list(csv.DictReader(fh))
+        non_plain = [h for h in hits if "#" in h["file"] or not h["file"].endswith(".md")]
+        self.assertEqual(len(non_plain), 59)
+        results = OC.verify_non_plain_text_locators(ROOT, non_plain)
+        self.assertEqual(len(results), 59)
+        unverified = [r for r in results if r["status"] != "terverifikasi"]
+        self.assertEqual(
+            len(unverified),
+            0,
+            f"{len(unverified)} dari {len(non_plain)} hit non-teks-biasa tidak dapat diverifikasi: {unverified[:5]}",
+        )
+        for r in results:
+            self.assertGreaterEqual(int(r["csv_row"]), 2)
+            self.assertTrue(r["volume"] and r["surat_id"])
 
 
 if __name__ == "__main__":

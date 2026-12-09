@@ -299,6 +299,65 @@ def _write_csv(path: Path, columns: list[str], rows: list[dict]):
         w.writerows(rows)
 
 
+def _load_gm_csv_records(gm_csv_path: Path) -> dict[str, tuple[int, str, str, list[str]]]:
+    """Muat rekaman GM langsung dari berkas CSV sumber: kunci '<volume>:<surat_id>' -> (baris_csv, volume, surat_id, lines)."""
+    csv.field_size_limit(10 ** 9)
+    records = {}
+    with open(gm_csv_path, newline="", encoding="utf-8", errors="replace") as fh:
+        for csv_row, row in enumerate(csv.DictReader(fh), 2):
+            vol = row.get("volume") or ""
+            sid = row.get("surat_id") or ""
+            body = row.get("text_asli") or row.get("text") or ""
+            records[f"{vol}:{sid}"] = (csv_row, vol, sid, body.split("\n"))
+    return records
+
+
+def verify_non_plain_text_locators(root: Path, hits: list[dict]) -> list[dict]:
+    """Verifikasi langsung hit berpenunjuk non-teks-biasa (mis. docs/thesis/GM/gm_corpus.csv#<volume>:<surat_id>).
+
+    Tidak menghapus hit yang gagal diverifikasi; menandainya dengan status 'tidak_terverifikasi'.
+    """
+    gm_cache = {}
+    results = []
+    for h in hits:
+        loc_file = h["file"]
+        line_no = int(h["line_no"])
+        quote = h["quote"]
+        if "#" not in loc_file:
+            results.append({
+                "hit_id": h["hit_id"], "file": loc_file, "csv_row": "", "volume": "", "surat_id": "",
+                "line_no": line_no, "status": "tidak_terverifikasi", "alasan": "format penunjuk tanpa pemisah #",
+            })
+            continue
+        rel_csv, rec_key = loc_file.split("#", 1)
+        csv_path = root / rel_csv
+        if not csv_path.exists():
+            results.append({
+                "hit_id": h["hit_id"], "file": loc_file, "csv_row": "", "volume": "", "surat_id": "",
+                "line_no": line_no, "status": "tidak_terverifikasi", "alasan": f"berkas sumber tidak ada: {rel_csv}",
+            })
+            continue
+        recs = gm_cache.setdefault(rel_csv, _load_gm_csv_records(csv_path))
+        if rec_key not in recs:
+            results.append({
+                "hit_id": h["hit_id"], "file": loc_file, "csv_row": "", "volume": "", "surat_id": "",
+                "line_no": line_no, "status": "tidak_terverifikasi", "alasan": f"rekaman {rec_key} tidak ditemukan di {rel_csv}",
+            })
+            continue
+        csv_row, vol, sid, lines = recs[rec_key]
+        if 1 <= line_no <= len(lines) and quote in lines[line_no - 1]:
+            results.append({
+                "hit_id": h["hit_id"], "file": loc_file, "csv_row": csv_row, "volume": vol, "surat_id": sid,
+                "line_no": line_no, "status": "terverifikasi", "alasan": "",
+            })
+        else:
+            results.append({
+                "hit_id": h["hit_id"], "file": loc_file, "csv_row": csv_row, "volume": vol, "surat_id": sid,
+                "line_no": line_no, "status": "tidak_terverifikasi", "alasan": f"kutipan tidak cocok pada baris {line_no} rekaman {rec_key}",
+            })
+    return results
+
+
 def run(root: Path = ROOT, hits_out: Path = DEFAULT_HITS, counts_out: Path = DEFAULT_COUNTS, db_path: Path | None = None):
     hits = extract_hits(root, db_path)
     counts = compute_counts(hits)
