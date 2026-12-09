@@ -563,6 +563,31 @@ if (webgl) {
     rFail74.length === 0, rFail74.length ? rFail74.slice(0, 6).join(', ') + (rFail74.length > 6 ? ` (+${rFail74.length - 6})` : '') : 'semua 36 kombinasi >= baseline');
   ok('V-75 penggaris nama wilayah tidak menimpa label klaster dan tidak menyebabkan gulir horizontal halaman',
     rFail75.length === 0, rFail75.length ? rFail75.slice(0, 6).join(', ') : '0 tumpang-tindih, 0 gulir horizontal pada 36 kombinasi');
+
+  // Kasus regresi dari uji sifat ber-seed (seed 20261209, kasus 1 dan 8): ujung garis penunjuk harus berada dalam bidang #stage
+  const checkLeaderBounds = async (w, h, query) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(URL0 + query);
+    await page.waitForFunction(() => document.body.dataset.ready === '1');
+    await page.waitForTimeout(450);
+    return page.evaluate(() => {
+      const stage = document.getElementById('stage').getBoundingClientRect();
+      const W = stage.width, H = stage.height;
+      const lines = [...document.querySelectorAll('.label-leaders line')];
+      let out = 0;
+      for (const ln of lines) {
+        const x1 = Number(ln.getAttribute('x1')), y1 = Number(ln.getAttribute('y1'));
+        const x2 = Number(ln.getAttribute('x2')), y2 = Number(ln.getAttribute('y2'));
+        if (x1 < -0.5 || x1 > W + 0.5 || y1 < -0.5 || y1 > H + 0.5 || x2 < -0.5 || x2 > W + 0.5 || y2 < -0.5 || y2 > H + 0.5) out++;
+      }
+      return { total: lines.length, out };
+    });
+  };
+  const lb1 = await checkLeaderBounds(351, 778, '?tanpabantuan=1&mode=klaster&fokus=PLACE:PAUH');
+  const lb8 = await checkLeaderBounds(408, 747, '?tanpabantuan=1&mode=klaster&tahun=1667');
+  ok('V-76 titik ujung garis penunjuk berada di dalam bidang #stage (kasus seed 20261209: 351x778 PAUH, 408x747 1667)',
+    lb1.out === 0 && lb8.out === 0,
+    `PAUH(out=${lb1.out}/${lb1.total}) | 1667(out=${lb8.out}/${lb8.total})`);
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));

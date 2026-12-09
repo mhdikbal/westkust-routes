@@ -56,7 +56,7 @@ async function main() {
   if (params.get('mode') === 'klaster' && state.webgl) setMode('cluster', false);
   let seen = false; try { seen = localStorage.getItem('adatviz-help-seen') === '1'; } catch { /* penyimpanan tidak tersedia */ }
   if (!seen && !params.has('fokus') && !params.has('tanpabantuan')) showHelp(true);
-  window.adatViz = { state, focus, setYear, setView, preset, setMode, layoutStats, ready: true, targetX: () => controls.target.x, rulerNames: () => [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none').map((e) => e.textContent) };
+  window.adatViz = { state, focus, setYear, setView, preset, setMode, layoutStats, relayout: () => { lastClusterLayoutKey = ''; layoutClusterLabels(); }, ready: true, targetX: () => controls.target.x, rulerNames: () => [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none').map((e) => e.textContent) };
   document.body.dataset.ready = '1';
 }
 
@@ -183,8 +183,57 @@ function updateRuler() {
     rows[r] = left + w; o.it.el.style.display = ''; o.it.el.style.transform = `translate(${Math.round(left)}px, ${r * 22}px)`;
   }
 }
-// Susun ulang posisi layar label kartu tempat-tahun dan label aliansi di mode klaster agar tidak saling menimpa,
-// dengan garis penunjuk tipis ke jangkar 3D aslinya.
+/*
+ * Formula penempatan label klaster (`layoutClusterLabels`) — dibaca langsung dari implementasi:
+ *
+ * 1. Batas aman bidang (dalam koordinat piksel relatif terhadap `#stage` berukuran W × H):
+ *    - narrow = (window.innerWidth <= 900)
+ *    - leftSafe   = narrow ? 4 : 6
+ *    - rightSafe  = W - (narrow ? 4 : 6)
+ *    - topSafe    = max(8, ceil(bottom_penggaris - stageRect.top) + 6)
+ *    - bottomSafe = H - (narrow ? 44 : 40)
+ *    Untuk tiap item berukuran (w, h):
+ *      minX = leftSafe + w/2,  maxX = rightSafe - w/2
+ *      minY = topSafe  + h/2,  maxY = bottomSafe - h/2
+ *    Target awal hasil proyeksi 3D -> 2D (ax, ay) dijepit ke [minX, maxX] × [minY, maxY]:
+ *      tx = clamp(ax, minX, maxX)
+ *      ty = clamp(kind === 'al' ? ay - 6 : (pf ? ay : ay + 12), minY, maxY)
+ *
+ * 2. Urutan penempatan (greedy, satu item per langkah, tanpa revisi mundur):
+ *    - Semua item yang tampak dihitung median vertikalnya medY = median(ay).
+ *    - Diurutkan menaik menurut:
+ *      (a) jauh dari median lebih dulu: |ay - medY| > 45 -> 0, selainnya -> 1
+ *      (b) kartu tempat-tahun sebelum label aliansi: kind === 'card' -> -1, 'al' -> 1
+ *      (c) koordinat jangkar: ax menaik, lalu ay menaik.
+ *
+ * 3. Himpunan kandidat posisi X (`candXs`) untuk satu item (w, h):
+ *    - { round(tx), ceil(minX), floor(maxX) }
+ *    - Pita simetris dari tx: round(clamp(tx ± d, minX, maxX)) untuk d = d0, d0 + stepX, ..., <= W
+ *      dengan (d0, stepX) = (10, 12) saat narrow dan (18, 22) saat desktop.
+ *    - Tepi tepat di kanan/kiri setiap kotak `p` yang sudah ditempatkan:
+ *      ceil(p.right + GAP_X + w/2) dan floor(p.left - GAP_X - w/2) bila berada di [minX, maxX].
+ *
+ * 4. Syarat tak-tumpang-tindih dengan celah (GAP_X, GAP_Y) = (4, 3) saat narrow atau (6, 5) saat desktop:
+ *    Pada suatu kandidat cx, suatu kotak p yang sudah ditempatkan memblokir sumbu Y bila
+ *      cx - w/2 - GAP_X < p.right  dan  p.left < cx + w/2 + GAP_X.
+ *    Bila memblokir, interval terlarang untuk pusat cy adalah
+ *      [p.top - GAP_Y - h/2, p.bottom + GAP_Y + h/2].
+ *    Seluruh interval terlarang digabung (merge), lalu `bestYAtX` memilih cy ∈ [minY, maxY] di luar
+ *    gabungan interval terlarang yang meminimalkan |cy - ty| (atau null jika seluruh [minY, maxY] tertutup).
+ *
+ * 5. Fungsi biaya (L1 berbobot):
+ *      cost(cx, cy) = |cx - tx| * k_x + |cy - ty|,  dengan k_x = 1.85
+ *    Dipilih (cx, cy) dengan cost terkecil di atas semua cx ∈ candXs yang memiliki cy != null;
+ *    posisi akhir dibulatkan ke (rx, ry) = (round(cx), round(cy)).
+ *
+ * Batas pendekatan greedy: penempatan dilakukan berurutan tanpa pencarian mundur (backtracking) dan
+ * hanya pada himpunan kandidat X diskrit, sehingga keputusan item awal dapat menutup ruang optimal
+ * bagi item berikutnya dan tidak menjamin jumlah biaya global minimum. Penempatan dapat gagal
+ * (best === null, lalu jatuh kembali ke posisi target (round(tx), round(ty)) sehingga bertumpuk)
+ * ketika luas total kotak berikut celah GAP_X/GAP_Y melebihi ruang bebas [leftSafe, rightSafe] ×
+ * [topSafe, bottomSafe] atau ketika celah yang tersisa lebih sempit dari ukuran kartu pada semua
+ * kandidat X yang diperiksa.
+ */
 let lastClusterLayoutKey = ''; let cachedClusterTransforms = [];
 const layoutStats = { runs: 0, totalMs: 0, maxMs: 0, lastMs: 0, items: 0 };
 function clearClusterLeaders() { if (leaderSvg) leaderSvg.textContent = ''; lastClusterLayoutKey = ''; cachedClusterTransforms = []; }
@@ -290,8 +339,8 @@ function layoutClusterLabels() {
     const rx = Math.round(best ? best.cx : tx), ry = Math.round(best ? best.cy : ty);
     placed.push({ left: rx - it.w / 2, right: rx + it.w / 2, top: ry - it.h / 2, bottom: ry + it.h / 2 });
     const tf = `translate(-50%, -50%) translate(${rx}px, ${ry}px)`;
-    it.el.style.transform = tf; cachedClusterTransforms.push({ el: it.el, tf });
-    if (Math.hypot(rx - it.ax, ry - it.ay) > 10 && it.ax >= -20 && it.ax <= W + 20 && it.ay >= -20 && it.ay <= H + 20) {
+    it.el.style.transform = tf; it.el.dataset.ax = it.ax.toFixed(1); it.el.dataset.ay = it.ay.toFixed(1); cachedClusterTransforms.push({ el: it.el, tf });
+    if (Math.hypot(rx - it.ax, ry - it.ay) > 10 && it.ax >= 0 && it.ax <= W && it.ay >= 0 && it.ay <= H) {
       const ex = Math.max(rx - it.w / 2, Math.min(rx + it.w / 2, it.ax));
       const ey = Math.max(ry - it.h / 2, Math.min(ry + it.h / 2, it.ay));
       const cls = it.kind === 'al' ? (it.sec ? 'leader al sec' : 'leader al') : 'leader';
