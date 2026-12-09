@@ -278,3 +278,26 @@ Aturan operasional:
 **Keluaran.** Tabel pernyataan dan hitungan per sumber per kelas jalur. Tidak ada uji hipotesis dan tidak ada interval; ini deskripsi. G-R1 dan G-R2 dilaporkan sebagai "ada/tidak ada pernyataan yang cocok" per sumber, dengan kutipan.
 
 **Larangan.** Tidak menyimpulkan aturan dari contoh nama; tidak menggabungkan pernyataan sumber berbeda menjadi satu "adat"; tidak memakai kata terbukti atau dikonfirmasi.
+
+## 11. Peralihan raja pada sumber VOC: anak, saudara, atau kemenakan? (pra-pendaftaran; ditulis SEBELUM pengumpulan dan penghitungan, 2026-12-09)
+
+**Pertanyaan.** Pada sumber VOC (DR dan CD, 1650-1700), ketika pergantian raja atau pemegang takhta disebut dengan nama dan hubungan kerabat, jalur mana yang dinyatakan: anak (garis ayah), saudara, atau kemenakan (garis ibu)? Ini menguji secara independen gejala Bagian 10 bahwa aturan adat umum lewat kemenakan tetapi praktik raja lebih sering lewat anak. Sumber VOC bukan sumber lokal, tetapi menulis tanpa bergantung pada tambo; keduanya mungkin berbagi pengamat yang sama, sehingga independensinya parsial.
+
+**Satuan.** Satu peristiwa pergantian: satu kalimat atau klausa pada DR atau CD yang menyatakan bahwa orang B menggantikan atau mewarisi kedudukan raja, sultan, keyser, koning, atau radja dari orang A, **dengan istilah kekerabatan eksplisit antara A dan B** pada kalimat itu atau kalimat yang bersambung langsung.
+
+**Istilah (tetap, huruf kecil, termasuk ejaan 1650-1700).** Garis anak: `zoon`, `soon`, `dochter`, `kind`, `kinderen`, `erfgenaam` hanya bila disertai zoon atau dochter. Saudara: `broeder`, `broer`, `zuster`. Kemenakan: `neef`, `nicht`, `oom`, `swager` tidak ikut (ipar). Istilah lain tidak ikut. Penambahan istilah hanya sebagai analisis sensitivitas berlabel pasca-hoc.
+
+**Rentang.** Tahun 1650 sampai 1700 pada DR dan CD. DR dan CD dilaporkan terpisah dan bersama.
+
+**Layak.** (1) kedudukan yang diganti adalah raja, sultan, keyser, koning, radja, atau jang de pertuan, bukan pejabat bawahan; (2) istilah kerabat menghubungkan A dan B secara langsung; (3) satu peristiwa dihitung satu kali (kutipan yang sama atau surat yang sama bukan peristiwa baru); (4) sumber menyatakan peralihan itu terjadi atau diakui, bukan sekadar klaim yang dibantah (klaim dibantah dicatat terpisah sebagai KLAIM_DIBANTAH dan tidak dihitung).
+
+**Keluaran.** n peristiwa layak; jumlah per jalur ANAK, SAUDARA, KEMENAKAN; proporsi ANAK dengan interval Wilson 95%.
+
+**Aturan tafsir (ditetapkan sekarang).**
+- n < 10: "sampel terlalu kecil untuk disimpulkan", apa pun proporsinya.
+- n >= 10 dan batas bawah Wilson ANAK > 0,5: "gejala peralihan lewat anak pada sumber VOC".
+- n >= 10 dan batas atas Wilson ANAK < 0,5: "gejala peralihan tidak dominan lewat anak".
+- Selain itu: "tidak menentukan".
+- Kemenakan, saudara, dan anak dilaporkan sebagai tiga kategori; tidak ada penggabungan kategori setelah penghitungan.
+
+**Batasan.** Pemeran VOC memakai istilah Eropa; neef bisa berarti kemenakan atau sepupu dan tidak dibedakan di sini. Istilah "zoon" bagi VOC kadang berarti anak angkat atau sebutan kehormatan. Pergantian yang disebut tanpa istilah kerabat tidak masuk, sehingga sampel bias ke peristiwa yang dipandang penting oleh juru tulis.
