@@ -206,6 +206,19 @@ class Invariants(unittest.TestCase):
         d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=dict(cd, volume="CD7"))]
         self.assertIn("E_KIN_NO_LOCATOR", codes(d))
 
+    def test_o2_locator_gm_coolhaas_text_file_allowed_with_matching_volume(self):
+        ok = {"volume": "GM03", "file": "docs/GM/GeneraleMissiven_3.md", "line_start": 42830, "line_end": 42831}
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=ok)]
+        self.assertEqual(S.validate(d), [])                                   # teks Coolhaas (PDF Anda) tanpa letter_id
+        for bad in (dict(ok, volume="GM04"),                                  # volume tidak cocok dengan nomor berkas
+                    dict(ok, file="docs/GM/GeneraleMissiven_3.pdf"),
+                    dict(ok, file="docs/GM/GLOBALISE/GM_4.txt")):
+            d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=bad)]
+            self.assertIn("E_KIN_NO_LOCATOR", codes(d), bad)
+        glob = {"volume": "GM10", "file": "docs/GM/GLOBALISE/GM_10.txt", "line_start": 6762, "line_end": 6762}
+        d = base(); d["kin_edges"] = [kin(1, "H:A1", "H:B1", locator=glob)]
+        self.assertEqual(S.validate(d), [])                                   # transkripsi GLOBALISE juga sah dan dicocokkan nomor volumenya
+
     def test_layers_and_enums(self):
         d = base(); d["title_lines"][0]["layer"] = "OFFICIAL"
         self.assertIn("E_ENUM", codes(d))
@@ -545,6 +558,32 @@ class SeedMamoulia(unittest.TestCase):
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         for other in ("H:SULTAN_MAMOULIA_BAYANG_1663", "H:SULTAN_MAMOULIA_BAYANG_1681", "H:MAMOLIA_ACEH_1640"):
             self.assertFalse(any(other in p for p in pairs), other)
+
+
+class SeedSusterszone(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+
+    def test_susterszone_1674_holders_and_edge(self):
+        k = self.h["H:KEYSER_MANICABO_1674"]
+        self.assertEqual((k["holder_kind"], k["title_line_id"], k["period"]), ("TITLED_AT_TIME", "TITLE:KEYSER_MINANCABO", "1674"))
+        z = self.h["H:SUSTERSZONE_KEYSER_1674"]
+        self.assertEqual((z["holder_kind"], z["identity_status"]), ("UNNAMED_RELATIVE", "UNRESOLVED"))
+        ke = {e["edge_id"]: e for e in self.d["kin_edges"]}["K:KEYSER_SUSTERSZONE_1674"]
+        self.assertEqual((ke["from_id"], ke["to_id"], ke["relation_type"]), ("H:KEYSER_MANICABO_1674", "H:SUSTERSZONE_KEYSER_1674", "SUCCESSION_WITHIN_KIN"))
+        self.assertEqual(ke["kin_term_source"], "susterszone")
+        self.assertEqual(ke["locator"]["volume"], "GM03")
+        self.assertIn("geruchten", ke["interpretation_caveat"].lower())      # kabar, bukan konfirmasi
+        self.assertNotEqual(ke["relation_type"], "UNCLE_NEPHEW")              # satu istilah tidak cukup untuk mamak-kemenakan
+        self.assertNotIn("lineage_direction", ke)
+
+    def test_1674_successor_not_linked_to_other_holders_by_name(self):
+        pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertFalse(any("H:SUSTERSZONE_KEYSER_1674" in p or "H:KEYSER_MANICABO_1674" in p for p in pairs))
+        al = [a for a in self.d["alias_statements"] if a["holder_id"] in ("H:SUSTERSZONE_KEYSER_1674", "H:KEYSER_MANICABO_1674")]
+        self.assertEqual(al, [])
 
 
 if __name__ == "__main__":

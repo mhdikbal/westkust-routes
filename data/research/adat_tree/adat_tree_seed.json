@@ -667,6 +667,27 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_3.md",
+            "line_end": 42831,
+            "line_start": 42830,
+            "volume": "GM03"
+          },
+          "quote": "den Manicabosen Keyser overleden en sijn susterszone in sijne plaatse ge-"
+        }
+      ],
+      "holder_id": "H:KEYSER_MANICABO_1674",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Kabar (geruchten) dalam surat 17 Nov 1674, ringkasan Coolhaas (GM III hlm. 943). Wells 1970 menaruh wafatnya raja 1674, Wells 1976 1676; tidak ditautkan ke Keyser lama 1679 (H:KEYSER_LAMA_1679) maupun Achmet-chia.",
+      "period": "1674",
+      "place_hint": "Minangkabau",
+      "source_form": "den Manicabosen Keyser (overleden)",
+      "title_line_id": "TITLE:KEYSER_MINANCABO"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1664.md",
             "line_end": 2291,
             "line_start": 2291,
@@ -1456,6 +1477,27 @@
       "place_hint": "Indrapura",
       "source_form": "Sulthan Monghametsa",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_3.md",
+            "line_end": 42831,
+            "line_start": 42830,
+            "volume": "GM03"
+          },
+          "quote": "den Manicabosen Keyser overleden en sijn susterszone in sijne plaatse ge-"
+        }
+      ],
+      "holder_id": "H:SUSTERSZONE_KEYSER_1674",
+      "holder_kind": "UNNAMED_RELATIVE",
+      "identity_status": "UNRESOLVED",
+      "note": "Penerus yang tidak bernama; 'susterszone' = anak saudara perempuan (istilah Belanda, lapisan L1).",
+      "period": "1674",
+      "place_hint": "Minangkabau",
+      "source_form": "sijn susterszone",
+      "title_line_id": null
     }
   ],
   "kin_edges": [
@@ -1679,6 +1721,23 @@
       "quote": "tusschen Jamby en Palembangh, vassael geweest zynde van den ouden overleden Keyser van Manincabo, na welchers doot het ryck na veel stribbelingh onder twee Coningen was verdeelt geworden, namentlyck de buytenkant aen des Keysers geadopteerden soon ende de binnenkant aen desselffs neve, onder denweleken dit",
       "relation_type": "OTHER",
       "to_id": "H:NEVE_1679"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:KEYSER_SUSTERSZONE_1674",
+      "from_id": "H:KEYSER_MANICABO_1674",
+      "interpretation_caveat": "Kabar (geruchten) dalam ringkasan Coolhaas, bukan konfirmasi; susterszone = anak saudara perempuan (L1), tidak menyatakan garis adat atau arah garis; bukan UNCLE_NEPHEW karena satu istilah; sejalan dengan Wells 1970 (kemenakan dari pihak ibu) sebagai klaim sekunder terpisah.",
+      "kin_term_source": "susterszone",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_3.md",
+        "line_end": 42831,
+        "line_start": 42830,
+        "volume": "GM03"
+      },
+      "quote": "den Manicabosen Keyser overleden en sijn susterszone in sijne plaatse ge-",
+      "relation_type": "SUCCESSION_WITHIN_KIN",
+      "to_id": "H:SUSTERSZONE_KEYSER_1674"
     },
     {
       "attested_by_source": true,

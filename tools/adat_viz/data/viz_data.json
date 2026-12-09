@@ -29482,6 +29482,22 @@
   },
   {
    "ids": [
+    "H:KEYSER_MANICABO_1674",
+    "H:SUSTERSZONE_KEYSER_1674"
+   ],
+   "n": 2,
+   "names": [
+    "den Manicabosen Keyser (overle",
+    "sijn susterszone"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 49,
+   "year": 1674,
+   "z": -10
+  },
+  {
+   "ids": [
     "R8-0029",
     "R8-0033",
     "R8-0037",
@@ -32169,6 +32185,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "Kabar (geruchten) dalam ringkasan Coolhaas, bukan konfirmasi; susterszone = anak saudara perempuan (L1), tidak menyatakan garis adat atau arah garis; bukan UNCLE_NEPHEW karena satu istilah; sejalan dengan Wells 1970 (kemenakan dari pihak ibu) sebagai klaim sekunder terpisah.",
+   "confidence": "MEDIUM",
+   "from": "H:KEYSER_MANICABO_1674",
+   "id": "K:KEYSER_SUSTERSZONE_1674",
+   "kin_term": "susterszone",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_3.md",
+    "line_end": 42831,
+    "line_start": 42830,
+    "volume": "GM03"
+   },
+   "quote": "den Manicabosen Keyser overleden en sijn susterszone in sijne plaatse ge-",
+   "relation_type": "SUCCESSION_WITHIN_KIN",
+   "to": "H:SUSTERSZONE_KEYSER_1674",
+   "type": "KIN"
+  },
+  {
    "caveat": "Pernikahan aliansi politik menurut penutur sendiri; 'dochter' adalah istilah Belanda (L1).",
    "confidence": "MEDIUM",
    "from": "H:LETTER_WRITER_1666",
@@ -32587,7 +32621,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "918fa286479ab0e591b1f8db8d01d36f88b3d06a3fac5eb34d34205998ee0e87"
+  "seed_sha256": "3e8315afa945415cb295fe68ae356a7b5c15744dccce31ff288a92d673469107"
  },
  "generic_forms": [
   {
@@ -33586,6 +33620,41 @@
    "title_line_id": "TITLE:KEYSER_MINANCABO",
    "x": 0.0,
    "y": 54.0,
+   "z": -8.0
+  },
+  {
+   "cluster": {
+    "x": 35.0,
+    "y": 49,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_3.md",
+      "line_end": 42831,
+      "line_start": 42830,
+      "volume": "GM03"
+     },
+     "quote": "den Manicabosen Keyser overleden en sijn susterszone in sijne plaatse ge-"
+    }
+   ],
+   "id": "H:KEYSER_MANICABO_1674",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "den Manicabosen Keyser (overleden)",
+   "note": "Kabar (geruchten) dalam surat 17 Nov 1674, ringkasan Coolhaas (GM III hlm. 943). Wells 1970 menaruh wafatnya raja 1674, Wells 1976 1676; tidak ditautkan ke Keyser lama 1679 (H:KEYSER_LAMA_1679) maupun Achmet-chia.",
+   "period": [
+    1674,
+    1674
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": "TITLE:KEYSER_MINANCABO",
+   "x": 0.0,
+   "y": 49.0,
    "z": -8.0
   },
   {
@@ -34915,6 +34984,42 @@
    "x": 2.4,
    "y": 42.0,
    "z": 1.5
+  },
+  {
+   "anchor": "H:KEYSER_MANICABO_1674",
+   "cluster": {
+    "x": 34.594,
+    "y": 49,
+    "z": -9.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_3.md",
+      "line_end": 42831,
+      "line_start": 42830,
+      "volume": "GM03"
+     },
+     "quote": "den Manicabosen Keyser overleden en sijn susterszone in sijne plaatse ge-"
+    }
+   ],
+   "id": "H:SUSTERSZONE_KEYSER_1674",
+   "identity_status": "UNRESOLVED",
+   "kind": "UNNAMED_RELATIVE",
+   "label": "sijn susterszone",
+   "note": "Penerus yang tidak bernama; 'susterszone' = anak saudara perempuan (istilah Belanda, lapisan L1).",
+   "period": [
+    1674,
+    1674
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": null,
+   "x": 1.2,
+   "y": 49.0,
+   "z": -6.5
   }
  ],
  "layout": {
@@ -35381,7 +35486,7 @@
    "lane_z": -10,
    "last_year": 1686,
    "n_attestations": 70,
-   "n_holders": 6,
+   "n_holders": 8,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|pagar|pagaroy|pagaru",
    "researcher_glosses": [],
    "slot_x": 35,

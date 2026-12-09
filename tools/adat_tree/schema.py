@@ -24,7 +24,7 @@ POLITIES = {"MINANGKABAU", "BAYANG", "INDRAGIRI", "INDRAPURA", "BANDAR_X", "SUNG
 STRUCT_EDGE_KINDS = {"MEMBAWAHI", "ASAL_USUL_WILAYAH"}   # bukan relasi kerabat; ASAL_USUL_WILAYAH hanya antar struktur
 UNCLE_NEPHEW_TERMS_NEED_CORROBORATION = 2
 _PERIOD = re.compile(r"^(\d{4})(?:-(\d{4}))?$")
-_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2})$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (wajib letter_id)
+_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2})$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (letter_id, atau berkas teks volume yang cocok)
 
 
 def _s(x):
@@ -39,9 +39,20 @@ def period_range(p):
     return (a, b) if a <= b else None
 
 
+_GM_FILE = re.compile(r"^docs/GM/(?:GeneraleMissiven_(\d{1,2})\.md|GLOBALISE/GM_(\d{1,2})\.txt)$")  # teks GM per volume (Coolhaas; transkripsi GLOBALISE)
+
+
+def _gm_ok(loc):
+    """GM sah bila ada letter_id (CSV surat) atau berkas teks volume yang nomornya sama dengan volume."""
+    if _s(loc.get("letter_id")):
+        return True
+    m = _GM_FILE.match(loc.get("file") or "")
+    return bool(m) and int(m.group(1) or m.group(2)) == int(loc["volume"][2:])
+
+
 def _locator_ok(loc):
     return (isinstance(loc, dict) and isinstance(loc.get("volume"), str) and _VOLUME.match(loc["volume"])
-            and (not loc["volume"].startswith("GM") or _s(loc.get("letter_id")))
+            and (not loc["volume"].startswith("GM") or _gm_ok(loc))
             and _s(loc.get("file")) and isinstance(loc.get("line_start"), int) and isinstance(loc.get("line_end"), int)
             and not isinstance(loc["line_start"], bool) and 1 <= loc["line_start"] <= loc["line_end"])
 
