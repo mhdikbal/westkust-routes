@@ -420,9 +420,13 @@ class VizExport(unittest.TestCase):
                 if ent.get("note_or_comparison"):
                     note_ids.add(ent.get("id"))
                     self.assertIsNone(ent.get("holder_id"))
-        # Diperbarui dari 14/5/6 menjadi 38/5/7 karena tambahan 25 kontrak CD manual (CM01-CM24 SEZAMAN + CM25 SEKUNDER pengantar editor)
-        self.assertEqual(counts, {"SEZAMAN": 38, "TRADISI": 5, "SEKUNDER": 7})
-        self.assertEqual(note_ids, {"BM09", "BM12", "BM13", "BM14", "CM25"})
+        # 38/5/7 -> 36/5/9: dua catatan editor modern (BM02 GM IV, BM12 CD3) dipindah ke SEKUNDER agar konsisten dengan CM25 (pengantar editor)
+        self.assertEqual(counts, {"SEZAMAN": 36, "TRADISI": 5, "SEKUNDER": 9})
+        self.assertEqual(note_ids, {"BM02", "BM09", "BM12", "BM13", "BM14", "CM25"})
+        by_id = {e["id"]: e for ents in offices.values() for e in ents}
+        for i in ("BM02", "BM12", "BM13", "BM14", "CM25"):      # teks editor/literatur modern bukan bukti sezaman
+            self.assertEqual(by_id[i]["evidence_class"], "SEKUNDER", i)
+        self.assertEqual(by_id["BM09"]["evidence_class"], "SEZAMAN")
         # Tidak boleh menautkan Bendahara dengan Bandaharo Sungai Tarab atau Sri Naradi Raja dengan TITLE:SIRY_NARA
         bendahara_ids = {"TITLE:BENDAHARA"} | {h["id"] for h in self.v["holders"] if h.get("title_line_id") == "TITLE:BENDAHARA"}
         for e in self.v["edges"]:

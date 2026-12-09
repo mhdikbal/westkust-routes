@@ -391,13 +391,13 @@ if (officesOpen) {
   const panelAfterClick = await page.locator('#panel-body').innerText();
   const warnStillVisible = await page.locator('#offices-warning').isVisible();
   const distinctColors = new Set([offInfo.sez?.color, offInfo.trad?.color, offInfo.sek?.color].filter(Boolean)).size === 3;
-  // Diperbarui dari 14/5/6 (4 catatan) menjadi 38/5/7 (5 catatan) karena tambahan 25 kontrak CD manual (CM01-CM24 SEZAMAN + CM25 SEKUNDER pengantar editor)
-  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (38/5/7), kotak peringatan persis, dan klik entri membuka panel bukti',
+  // 38/5/7 (5 catatan) -> 36/5/9 (6 catatan): BM02 (catatan editor GM IV) dan BM12 (catatan editor CD3) dipindah ke SEKUNDER seperti CM25
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (36/5/9), kotak peringatan persis, dan klik entri membuka panel bukti',
     hasBtnOffices && officesOpen &&
-    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 38 && /\b38\b/.test(offInfo.sez?.text || '') &&
+    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 36 && /\b36\b/.test(offInfo.sez?.text || '') &&
     /Tradisi \(Sejarah Melayu\)/.test(offInfo.trad?.text || '') && offInfo.trad?.count === 5 && /\b5\b/.test(offInfo.trad?.text || '') &&
-    /Literatur sekunder \(Winstedt 1953; Lombard\)/.test(offInfo.sek?.text || '') && offInfo.sek?.count === 7 && /\b7\b/.test(offInfo.sek?.text || '') &&
-    distinctColors && offInfo.badges === 5 &&
+    /Literatur sekunder \(Winstedt 1953; Lombard; catatan editor\)/.test(offInfo.sek?.text || '') && offInfo.sek?.count === 9 && /\b9\b/.test(offInfo.sek?.text || '') &&
+    distinctColors && offInfo.badges === 6 &&
     offInfo.warnText === WANT_WARN && offInfo.warnVisible && warnStillVisible &&
     /Dato bandara/i.test(panelAfterClick) && /CD2\.md|baris 4162/.test(panelAfterClick),
     `sez=${offInfo.sez?.count} trad=${offInfo.trad?.count} sek=${offInfo.sek?.count} badges=${offInfo.badges} colors=${distinctColors} warn=${offInfo.warnText === WANT_WARN}`);
@@ -435,7 +435,7 @@ if (officesOpen) {
     deskOverlap.overlap === 0 && mob.overflow <= 1 && mob.hostVis && mob.warnVis && mob.cardsOverflow === 0,
     `tumpang=${deskOverlap.overlap} (label=${deskOverlap.labels}) overflow390=${mob.overflow} cardsOverflow=${mob.cardsOverflow}`);
 } else {
-  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (38/5/7), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (36/5/9), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
   ok('V-69 tidak ada elemen lapisan Jabatan negara yang memuat kata terlarang atau garis/tautan terlarang', false, 'lapisan Jabatan negara belum ada');
   ok('V-70 lapisan Jabatan negara tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada lebar 390 px', false, 'lapisan Jabatan negara belum ada');
 }
@@ -803,11 +803,11 @@ if (webgl) {
       perak, tiku, coast, padang, barus,
     };
   });
-  const v83Pass = v83.sez === 38 && v83.trad === 5 && v83.sek === 7 && v83.total === 50
+  const v83Pass = v83.sez === 36 && v83.trad === 5 && v83.sek === 9 && v83.total === 50
     && v83.perak.length === 5 && v83.tiku.length === 1 && v83.coast.includes('CM12') && v83.coast.includes('CM23')
     && !v83.padang.includes('CM12') && !v83.padang.includes('CM23')
     && !v83.barus.includes('CM12') && !v83.barus.includes('CM23');
-  ok('V-83 lapisan Jabatan negara menampilkan 38/5/7, kelompok Perak, Tiku, dan Pesisir barat (kerajaan tidak ditetapkan), CM12/CM23 tidak di Padang/Barus',
+  ok('V-83 lapisan Jabatan negara menampilkan 36/5/9, kelompok Perak, Tiku, dan Pesisir barat (kerajaan tidak ditetapkan), CM12/CM23 tidak di Padang/Barus',
     v83Pass,
     `counts=${v83.sez}/${v83.trad}/${v83.sek} perak=${v83.perak.length} tiku=${v83.tiku.length} coast=${v83.coast.join(',')}`);
 
@@ -890,7 +890,7 @@ if (webgl) {
     return { overflow, cardsOverflow, total: host.querySelectorAll('.office-entry').length, countsVis };
   });
   const v85Pass = v85Desk.warnOk && v85Desk.svgs === 0 && v85Desk.forb.length === 0 && v85Desk.overlap === 0 && v85Desk.total === 50
-    && v85Mob.overflow <= 1 && v85Mob.cardsOverflow === 0 && v85Mob.total === 50 && v85Mob.countsVis.join('/') === '38/5/7';
+    && v85Mob.overflow <= 1 && v85Mob.cardsOverflow === 0 && v85Mob.total === 50 && v85Mob.countsVis.join('/') === '36/5/9';
   ok('V-85 tanpa kata terlarang, kotak peringatan persis, 0 svg/line/path, 50 entri terjangkau, 0 tumpang-tindih klaster, 0 gulir horizontal 390x844',
     v85Pass,
     `warn=${v85Desk.warnOk} svgs=${v85Desk.svgs} forb=${v85Desk.forb.join(',') || '0'} ov=${v85Desk.overlap} mob(hs=${v85Mob.overflow},co=${v85Mob.cardsOverflow},n=${v85Mob.total},cls=${v85Mob.countsVis.join('/')})`);

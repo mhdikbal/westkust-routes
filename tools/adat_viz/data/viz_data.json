@@ -36500,13 +36500,15 @@
     "quote": "Dato bandara"
    },
    {
-    "badge": null,
-    "badges": [],
+    "badge": "catatan/pembanding",
+    "badges": [
+     "catatan/pembanding"
+    ],
     "claim": "Catatan editor Coolhaas: Bendahara Darusalam adalah orang Asia utama pada kontrak 7 Desember 1655 (Corpus II hlm. 81). Bendahara istana Aceh sebagai penandatangan utama.",
-    "evidence_class": "SEZAMAN",
+    "evidence_class": "SEKUNDER",
     "file": "docs/GM/GeneraleMissiven_4.md",
     "header_or_source": "GM IV hlm. 551, catatan editor 6 (surat 19 Maret 1683)",
-    "holder_id": "H:BENDAHARA_ACEH_PERAK_1655",
+    "holder_id": null,
     "id": "BM02",
     "line_end": 24465,
     "line_start": 24464,
@@ -36517,7 +36519,7 @@
      "line_start": 24464,
      "volume": "GM04"
     },
-    "note_or_comparison": false,
+    "note_or_comparison": true,
     "polity": "Aceh",
     "quote": "Bendahara Darusalam"
    },
@@ -37755,7 +37757,7 @@
      "catatan/pembanding"
     ],
     "claim": "Catatan editor: Bandahara = \"eerste staatsdienaar\" (pejabat negara pertama); nama \"Orancaya Radja Bandara\" ada di L9895.",
-    "evidence_class": "SEZAMAN",
+    "evidence_class": "SEKUNDER",
     "file": "docs/cd/CD3.md",
     "header_or_source": "CD3 catatan editor 4 (surat 1680)",
     "holder_id": null,

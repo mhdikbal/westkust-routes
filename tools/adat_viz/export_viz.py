@@ -319,7 +319,8 @@ def build_offices(seed):
                 loc = ev["locator"]
                 holder_by_loc[(loc["file"], int(loc["line_start"]), int(loc["line_end"]))] = h["holder_id"]
 
-    note_ids = {"BM09", "BM12", "BM13", "BM14"}
+    note_ids = {"BM02", "BM09", "BM12", "BM13", "BM14"}
+    editor_note_ids = {"BM02", "BM12"}   # catatan editor modern (GM IV; CD3): bukan bukti sezaman meski berkas sumbernya korpus abad ke-17
     offices = {}
 
     def add_entry(polity, ent):
@@ -335,7 +336,7 @@ def build_offices(seed):
                 add_entry(r["polity"], {
                     "id": r["id"],
                     "polity": r["polity"],
-                    "evidence_class": "SEZAMAN" if r["file"].startswith(("docs/cd/", "docs/DR/", "docs/GM/")) else "SEKUNDER",
+                    "evidence_class": "SEZAMAN" if (r["file"].startswith(("docs/cd/", "docs/DR/", "docs/GM/")) and r["id"] not in editor_note_ids) else "SEKUNDER",
                     "quote": r["quote"],
                     "file": r["file"],
                     "line_start": ls,

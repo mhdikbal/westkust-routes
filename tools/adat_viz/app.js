@@ -672,7 +672,7 @@ function renderPlace(p) {
 const OFFICE_CLASSES = [
   { id: 'SEZAMAN', label: 'Sezaman (VOC/CD)' },
   { id: 'TRADISI', label: 'Tradisi (Sejarah Melayu)' },
-  { id: 'SEKUNDER', label: 'Literatur sekunder (Winstedt 1953; Lombard)' },
+  { id: 'SEKUNDER', label: 'Literatur sekunder (Winstedt 1953; Lombard; catatan editor)' },
 ];
 const OFFICE_WARNING = 'Hipotesis kerja: Melaka sebagai acuan bersama belum terbukti oleh sumber yang dibaca. Sejarah Melayu adalah teks tradisi yang disusun belakangan, bukan bukti sezaman. Gelar dan nama sering tertukar pada tanda tangan kontrak (catatan editor CD2).';
 const OFFICE_BASIS_LABEL = {
