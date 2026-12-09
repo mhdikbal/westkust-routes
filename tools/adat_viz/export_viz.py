@@ -77,7 +77,7 @@ GROUPS = [
     ("MINANGKABAU", "Minangkabau (pedalaman)", ["TITLE:ACHMET_CHIA_MINANGKABAU", "TITLE:KEYSER_MINANCABO", "TITLE:CONINCK_MINANCABO"]),
     ("LINTAS", "Rumus dan garis lintas tempat", ["TITLE:JANG_DE_PERTUAN", "TITLE:POETY", "TITLE:MAMOULIA", "TITLE:BENDAHARA"]),
     ("INDRAPURA", "Indrapura", ["TITLE:RADJA_MALAFARCHA", "TITLE:RADJA_MANSOR_CHIA", "TITLE:RADJA_BESAER",
-                                 "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA"]),
+                                 "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA", "TITLE:RADJA_PARAMPOWAN"]),
     ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU", "TITLE:SIRY_NARA"]),
     ("PADANG_UTARA", "Padang, Priaman, Tiku, Barus", ["TITLE:PANGLIMA_TSIAYA_RADJA"]),
     ("PESISIR_LAIN", "Pesisir lain / tempat tak tentu", []),

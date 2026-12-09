@@ -1720,6 +1720,27 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 10961,
+            "line_start": 10960,
+            "volume": "GM05"
+          },
+          "quote": "aen zijn nigt Radja Parampowan heeft overgedragen"
+        }
+      ],
+      "holder_id": "H:RADJA_PARAMPOWAN_1688",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Sultan (Mametchia, disebut sebagai Sulthan van Indrapoura) menyatakan telah menyerahkan kerajaan kepada kemenakan perempuannya. GM juga menyebut seorang istri Panglima Radja yang adalah kemenakan sultan; tidak dinyatakan sama dengan Radja Parampowan. Tidak ditautkan dengan pemegang lain.",
+      "period": "1688",
+      "place_hint": "Indrapura",
+      "source_form": "Radja Parampowan",
+      "title_line_id": "TITLE:RADJA_PARAMPOWAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1673.md",
             "line_end": 7997,
             "line_start": 7995,
@@ -3422,6 +3443,17 @@
         "Radja Panjangh"
       ],
       "title_line_id": "TITLE:RADJA_PANJANG"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Radja Parampowan (Radja Perampuan)",
+      "layer": "LOCAL_GELAR",
+      "note": "GM 1688 menyebut kemenakan perempuan (nigt) Sultan Indrapura sebagai penerima penyerahan kerajaan Indrapura. Catatan editor GM: Radja Perampuan bukan nama diri; artinya Vorst Vrouw, dus Vorstin (penguasa perempuan). Itu glosa editor, bukan glosa peneliti. Garis gelar ini hanya memuat satu atestasi.",
+      "source_forms": [
+        "Radja Parampowan"
+      ],
+      "title_line_id": "TITLE:RADJA_PARAMPOWAN"
     },
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
