@@ -712,13 +712,100 @@ def run_pb(
     return pb_hits, pb_counts, sens_rows
 
 
+# --- Tugas 7: pemisahan Melaka dan evaluasi aturan atribusi (Bagian 7 docs/metode-hipotesis-jabatan-negara.md) ---
+DEFAULT_ATTR_SAMPLE = ROOT / "data/research/adat_tree/office_attribution_sample.csv"
+DEFAULT_MELAKA_SPLIT = ROOT / "data/research/adat_tree/office_melaka_split.csv"
+DEFAULT_RULE_EVAL = ROOT / "data/research/adat_tree/office_attribution_rule_eval.csv"
+MELAKA_SPLIT_COLUMNS = ["hit_id", "title", "corpus", "volume", "file", "line_no", "doc_id", "year", "polity_win4", "melaka_variant", "quote"]
+RULE_EVAL_COLUMNS = ["rule", "n_judged", "n_assigned_in_list", "tp", "precision", "precision_wilson_lo", "precision_wilson_hi",
+                     "n_true_in_list", "recall", "label_tafsir"]
+RULE_KEYS = (("win2", "win2"), ("win4", "win4"), ("win8", "win8"), ("kepala_dokumen", "kepala"))
+_TRUE_NAME_FORMS = (
+    ("aceh", "Aceh"), ("johor", "Johor"), ("melaka", "Melaka"), ("malaka", "Melaka"), ("malacca", "Melaka"),
+    ("indragiri", "Indragiri"), ("jambi", "Jambi"), ("palembang", "Palembang"), ("padang", "Padang"),
+    ("priaman", "Priaman"), ("pariaman", "Priaman"), ("tiku", "Tiku"), ("barus", "Barus"), ("indrapura", "Indrapura"),
+    ("cottatenga", "Cottatenga"), ("painan", "Painan_Sillida"), ("sillida", "Painan_Sillida"), ("salida", "Painan_Sillida"),
+    ("bayang", "Bayang"), ("ulakan", "Ulakan"), ("pauh", "Pauh"), ("pasaman", "Pasaman"),
+)
+
+
+def melaka_variant(year) -> str:
+    """Bagian 7.1: <=1640 Melaka_Portugis; >=1641 Melaka_VOC; tahun tidak diketahui."""
+    try:
+        y = int(year)
+    except (TypeError, ValueError):
+        return "Melaka_tahun_tidak_diketahui"
+    return "Melaka_Portugis" if y <= 1640 else "Melaka_VOC"
+
+
+def map_true_polity(text: str) -> str:
+    """Petakan teks kerajaan-benar hasil penilaian ke daftar Bagian 6.1 (nama pertama yang muncul), selain itu luar_daftar."""
+    low = (text or "").lower()
+    best = None
+    for form, name in _TRUE_NAME_FORMS:
+        i = low.find(form)
+        if i >= 0 and (best is None or i < best[0]):
+            best = (i, name)
+    return best[1] if best else "luar_daftar"
+
+
+def evaluate_attribution_rules(sample_rows: list[dict], by_hit: dict) -> list[dict]:
+    """Bagian 7.2: presisi dan cakupan penarikan per aturan pada hit sampel berpenilaian benar/salah."""
+    judged = []
+    for r in sample_rows:
+        if r["penilaian"] not in ("benar", "salah"):
+            continue
+        truth = r["polity_assigned"] if r["penilaian"] == "benar" else r["polity_benar_menurut_teks"]
+        truth = truth if truth in PB_ALL_POLITY_SET else map_true_polity(truth)
+        if truth not in PB_ALL_POLITY_SET:
+            truth = "luar_daftar"
+        key = (r["file"], int(r["line_no"]), r["title"])
+        judged.append((truth, by_hit.get(key, {})))
+    n_true = sum(1 for tr, _ in judged if tr in PB_ALL_POLITY_SET)
+    out = []
+    for name, key in RULE_KEYS:
+        assigned = [(tr, h.get(key, "tidak_teridentifikasi")) for tr, h in judged]
+        a_list = [(tr, pr) for tr, pr in assigned if pr in PB_ALL_POLITY_SET]
+        tp = sum(1 for tr, pr in a_list if tr == pr)
+        a = len(a_list)
+        lo, hi = wilson_interval(tp, a) if a else (None, None)
+        out.append({
+            "rule": name, "n_judged": str(len(judged)), "n_assigned_in_list": str(a), "tp": str(tp),
+            "precision": f"{tp / a:.3f}" if a else "", "precision_wilson_lo": f"{lo:.3f}" if a else "",
+            "precision_wilson_hi": f"{hi:.3f}" if a else "", "n_true_in_list": str(n_true),
+            "recall": f"{tp / n_true:.3f}" if n_true else "",
+            "label_tafsir": "tidak_dapat_ditafsirkan" if (a < 5 or n_true < 5) else "deskriptif_saja",
+        })
+    return out
+
+
+def run_rules(root: Path = ROOT, db_path: Path | None = None, split_out: Path = DEFAULT_MELAKA_SPLIT,
+              eval_out: Path = DEFAULT_RULE_EVAL, sample_path: Path = DEFAULT_ATTR_SAMPLE):
+    all_rows = extract_pb_all_rules(root, db_path)
+    by_hit = {(r["file"], int(r["line_no"]), r["title"]): {"win2": r["polity_win2"], "win4": r["polity"], "win8": r["polity_win8"], "kepala": r["polity_kepala"]}
+              for r in all_rows}
+    split = []
+    for r in all_rows:
+        if r["polity"] != "Melaka":
+            continue
+        split.append({"hit_id": f"MS-{len(split) + 1:05d}", "title": r["title"], "corpus": r["corpus"], "volume": r["volume"], "file": r["file"],
+                      "line_no": r["line_no"], "doc_id": r["doc_id"], "year": r["year"], "polity_win4": r["polity"],
+                      "melaka_variant": melaka_variant(r["year"]), "quote": r["quote"]})
+    with open(sample_path, encoding="utf-8", newline="") as fh:
+        sample = list(csv.DictReader(fh))
+    ev = evaluate_attribution_rules(sample, by_hit)
+    _write_csv(split_out, MELAKA_SPLIT_COLUMNS, split)
+    _write_csv(eval_out, RULE_EVAL_COLUMNS, ev)
+    return split, ev
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         description="Ekstraksi deskriptif hit gelar jabatan negara dan analisis sensitivitas Pantai Barat."
     )
     ap.add_argument(
         "--mode",
-        choices=("pb", "legacy"),
+        choices=("pb", "legacy", "rules"),
         default="pb",
         help="pb: hasilkan subkorpus Pantai Barat + sensitivitas (tanpa mengubah keluaran lama); legacy: hasilkan keluaran penuh lama.",
     )
@@ -727,7 +814,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None):
     args = build_arg_parser().parse_args(argv)
-    if args.mode == "legacy":
+    if args.mode == "rules":
+        split, ev = run_rules()
+        print(f"wrote {len(split)} Melaka split rows to {DEFAULT_MELAKA_SPLIT.relative_to(ROOT)} and {len(ev)} rule rows to {DEFAULT_RULE_EVAL.relative_to(ROOT)}")
+    elif args.mode == "legacy":
         hits, counts = run()
         print(f"wrote {len(hits)} hits to {DEFAULT_HITS.relative_to(ROOT)} and {len(counts)} count rows to {DEFAULT_COUNTS.relative_to(ROOT)}")
     else:

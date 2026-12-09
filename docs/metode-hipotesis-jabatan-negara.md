@@ -183,3 +183,43 @@ Label `stabil` dan `peka` bersifat **deskriptif semata** untuk menunjukkan keter
 ### 6.5 Pengukuran Ulang Presisi Pencarian Kata untuk Pantai Barat
 
 Khusus untuk hit pada kelompok `Pantai Barat` (dengan aturan acuan `win4`), diambil sampel deterministik (seed tetap `20261209`) hingga 20 hit per gelar (atau seluruh hit yang ada bila jumlahnya $< 20$) dan disimpan di `data/research/adat_tree/office_precision_sample_pb.csv`. Setiap butir dinilai `benar` atau `salah` dengan membaca konteks sumber secara langsung, lalu diringkas menggunakan selang kepercayaan Wilson 95% (`wilson_interval`) dan dibandingkan secara deskriptif dengan presisi korpus penuh sebelumnya tanpa menarik kesimpulan atas hipotesis H1–H4.
+
+## 7. Pemisahan "Melaka" dan evaluasi aturan atribusi (pra-pendaftaran Tugas 7; ditulis SEBELUM penghitungan)
+
+Bagian ini ditulis sebelum angka apa pun dihitung. Bagian 1-6 tidak diubah. Status keempat hipotesis tetap **belum ditentukan**; bagian ini hanya memperbaiki alat ukur.
+
+### 7.1 Pemisahan "Melaka"
+
+Bentuk `Malacca/Malaka/Melaka` pada korpus abad ke-17 dan sesudahnya tidak dapat berarti Kesultanan Melaka sebagai kerajaan sezaman: kesultanan itu kehilangan ibu kotanya pada 1511 (penaklukan Portugis), dan VOC merebut kota itu pada 1641 (tanggal sejarah umum, bukan hasil hitungan). Maka setiap hit yang diatribusikan ke "Melaka" dipisah menurut tahun hit:
+
+| Varian | Aturan |
+|---|---|
+| `Melaka_Portugis` | tahun hit <= 1640 (kota di bawah Portugis, atau rujukan retrospektif) |
+| `Melaka_VOC` | tahun hit >= 1641 (kota/gubernemen VOC Malaka) |
+| `Melaka_tahun_tidak_diketahui` | tahun hit tidak dapat ditetapkan |
+
+Konsekuensi yang dicatat di muka: (a) hitungan korpus ini **tidak dapat menguji H1** untuk Kesultanan Melaka, karena kesultanan itu tidak menjadi pihak dalam dokumen sezaman; bukti tentang Kesultanan hanya datang dari teks tradisi dan literatur sekunder (tabel terpisah, Bagian 1-3); (b) rujukan retrospektif ke masa kesultanan dapat muncul di teks mana pun dan tidak dihitung di sini.
+
+### 7.2 Evaluasi empat aturan atribusi
+
+Populasi evaluasi: hit pada `office_attribution_sample.csv` yang berpenilaian `benar` atau `salah` (butir `ambigu` dikecualikan). Label benar `T(h)`: bila `benar`, kerajaan yang ditetapkan pada sampel; bila `salah`, `polity_benar_menurut_teks`. `T(h)` dipetakan ke daftar (Pantai Barat gabungan pembanding, Bagian 6.1) memakai nama persis; selain itu `T(h) = luar_daftar`.
+
+Untuk tiap aturan `r` dalam {`win2`, `win4`, `win8`, `kepala_dokumen`}:
+
+- `A_r`: jumlah hit yang diberi kerajaan di dalam daftar oleh aturan `r`.
+- `TP_r`: jumlah hit dengan kerajaan aturan `r` sama dengan `T(h)` dan di dalam daftar.
+- presisi `P_r = TP_r / A_r` dengan selang Wilson 95% (fungsi yang sama dengan Bagian 4).
+- `R`: jumlah hit dengan `T(h)` di dalam daftar; cakupan penarikan `C_r = TP_r / R`.
+- Label `tidak_dapat_ditafsirkan` bila `A_r < 5` atau `R < 5`.
+
+Larangan: tidak ada skor gabungan, tidak ada peringkat aturan, dan tidak ada pernyataan "aturan terbaik". Hanya `P_r` dan `C_r` yang dilaporkan.
+
+### 7.3 Batas
+
+Sampel atribusi diambil bertingkat menurut atribusi lama (jendela +-4 baris dengan daftar kerajaan lama), sehingga bukan sampel acak seluruh korpus; hit yang tidak pernah diberi kerajaan oleh aturan lama berada di luar kerangka sampel. Angka `P_r` dan `C_r` berlaku untuk sampel ini saja dan tidak boleh diperlakukan sebagai presisi seluruh korpus.
+
+### 7.4 Catatan pasca-penghitungan (ditulis SESUDAH angka dihitung; bukan bagian pra-pendaftaran)
+
+- Pemetaan `T(h)` memakai nama pertama yang muncul pada teks kerajaan-benar. Dua butir bernilai "Minangkabau (hulu Jambi)" terpetakan ke `Jambi` padahal kerajaan yang dimaksud Minangkabau (di luar daftar). Aturan pra-pendaftaran tidak diubah; dampaknya diukur terpisah: bila kedua butir dianggap `luar_daftar`, `TP` dan `R` turun masing-masing 1-2 (misalnya `win4`: presisi 0,469 menjadi 0,455; `R` 110 menjadi 108), tidak mengubah label tafsir.
+- Pada kerangka sampel ini aturan `win4` lebih diuntungkan karena sampel diambil bertingkat menurut atribusi `win4` lama (Bagian 7.3); perbandingan antar aturan tidak boleh dibaca sebagai "aturan mana lebih baik" untuk seluruh korpus.
+- Semua hit yang diatribusikan ke "Melaka" (50 hit pada aturan `win4`) berada pada varian `Melaka_Portugis` (8) atau `Melaka_VOC` (42); tidak ada hit yang dapat diatribusikan ke Kesultanan Melaka sezaman, sesuai konsekuensi 7.1(a).
