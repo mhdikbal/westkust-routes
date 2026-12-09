@@ -36479,6 +36479,7 @@
   "Aceh": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Pasal 7: \"Dato bandara\" ditunjuk atas kehendak Ratu Aceh untuk menjalankan jabatannya di Perak \"tot ... dat bij de vorstinne van Aetchin de Heerschappije van Peragh en hem, Dato bandara, sall werden gemandeert\"; ia bisa dicopot. Bendahara sebagai jabatan yang didelegasikan Aceh atas negeri bawahan (Perak).",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD2.md",
@@ -36500,6 +36501,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Catatan editor Coolhaas: Bendahara Darusalam adalah orang Asia utama pada kontrak 7 Desember 1655 (Corpus II hlm. 81). Bendahara istana Aceh sebagai penandatangan utama.",
     "evidence_class": "SEZAMAN",
     "file": "docs/GM/GeneraleMissiven_4.md",
@@ -36521,6 +36523,9 @@
    },
    {
     "badge": "catatan/pembanding",
+    "badges": [
+     "catatan/pembanding"
+    ],
     "claim": "Lombard: seperti di Malaka, orang kaya Laksamana memegang jabatan laksamana (nama dari India); \"Seyogyanya diadakan penelitian pembandingan secara sistematis mengenai gelar-gelar yang dipakai di negara-negara Melayu jaman itu\". Pengakuan celah penelitian oleh penulis.",
     "evidence_class": "SEKUNDER",
     "file": "docs/KerajaanAcehZamanSultanIskandarMuda.md",
@@ -36542,6 +36547,9 @@
    },
    {
     "badge": "catatan/pembanding",
+    "badges": [
+     "catatan/pembanding"
+    ],
     "claim": "Pembagian tiga (menteri sipil, hulubalang militer, bentara kehormatan) dengan bawahan (syahbandar, karkun, penghulu kawal); mengutip Bustan us-Salatin dan Makota Raja-raja.",
     "evidence_class": "SEKUNDER",
     "file": "docs/KerajaanAcehZamanSultanIskandarMuda.md",
@@ -36560,11 +36568,40 @@
     "note_or_comparison": true,
     "polity": "Aceh",
     "quote": "pembagian yang tegas sekali antara jabatan sipil, militer dan kehormatan"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Bandara Deroesalem (Aceh) hadir pada penutupan kontrak 1655 sebagai saksi/penandatangan.",
+    "doc_id": "CD:CD2:CCXVI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD2.md",
+    "header_or_source": "Malaka-Atjeh, 7 Desember 1655",
+    "holder_id": null,
+    "id": "CM01",
+    "line_end": 4202,
+    "line_start": 4199,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD2.md",
+     "line_end": 4202,
+     "line_start": 4199,
+     "volume": "CD2"
+    },
+    "note_or_comparison": false,
+    "polity": "Aceh",
+    "polity_reading": "Aceh",
+    "quote": "van den bandara Deroesalem",
+    "reading_basis": "HEADER",
+    "role_note": "Bandara Deroesalem (Aceh) hadir pada penutupan kontrak 1655 sebagai saksi/penandatangan.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
    }
   ],
   "Barus": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Radja Bandara termasuk pongoulous Baros yang menandatangani; catatan editor L22168-22169: \"Titels en persoonsnamen zijn in de onderteekening der contracten dikwijls dooreen gebruikt\" (peringatan: Bandara bisa gelar atau nama).",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD2.md",
@@ -36583,11 +36620,152 @@
     "note_or_comparison": false,
     "polity": "Barus",
     "quote": "Radja Bandara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Bandara dan tommongon termasuk pejabat \"regering Baros\" yang bersumpah.",
+    "doc_id": "CD:CD3:CDXXXII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 20 November 1679",
+    "holder_id": null,
+    "id": "CM05",
+    "line_end": 9036,
+    "line_start": 9032,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 9036,
+     "line_start": 9032,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Barus",
+    "polity_reading": "Barus",
+    "quote": "Bandara, radja en tommongon",
+    "reading_basis": "ISI_KONTRAK",
+    "role_note": "Bandara dan tommongon termasuk pejabat \"regering Baros\" yang bersumpah.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara; Temenggung"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Bandhara Radja dan tommagon (di samping gouverneur Poety) menandatangani kontrak Barus.",
+    "doc_id": "CD:CD3:CDXLII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 1 Januari 1681",
+    "holder_id": null,
+    "id": "CM09",
+    "line_end": 10683,
+    "line_start": 10680,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 10683,
+     "line_start": 10680,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Barus",
+    "polity_reading": "Barus",
+    "quote": "Bandhara Radja, den tommagon en gouver",
+    "reading_basis": "HEADER",
+    "role_note": "Bandhara Radja dan tommagon (di samping gouverneur Poety) menandatangani kontrak Barus.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara; Temenggung"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Bandhara Radja disebut sebagai onderregent Barus.",
+    "doc_id": "CD:CD3:CDXLV",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 12 Februari 1681",
+    "holder_id": null,
+    "id": "CM10",
+    "line_end": 11640,
+    "line_start": 11637,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 11640,
+     "line_start": 11637,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Barus",
+    "polity_reading": "Barus",
+    "quote": "de Barosen onderregent Bandhara Radja",
+    "reading_basis": "ISI_KONTRAK",
+    "role_note": "Bandhara Radja disebut sebagai onderregent Barus.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Radia Bandara disebut bersama regen lain pada kontrak Barus 1690.",
+    "doc_id": "CD:CD3:DXXXII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 18 Oktober 1690",
+    "holder_id": null,
+    "id": "CM17",
+    "line_end": 23575,
+    "line_start": 23572,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 23575,
+     "line_start": 23572,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Barus",
+    "polity_reading": "Barus",
+    "quote": "door radia Bandara en Magad de radia",
+    "reading_basis": "ISI_KONTRAK",
+    "role_note": "Radia Bandara disebut bersama regen lain pada kontrak Barus 1690.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Dua penyebutan Bandhara (Radja Bandhara; Bandhara Radja) pada kontrak Barus 1693.",
+    "doc_id": "CD:CD4:DL",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD4.md",
+    "header_or_source": "Sumatra's Westkust, 31 Maret 1693",
+    "holder_id": null,
+    "id": "CM18",
+    "line_end": 1801,
+    "line_start": 1797,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD4.md",
+     "line_end": 1801,
+     "line_start": 1797,
+     "volume": "CD4"
+    },
+    "note_or_comparison": false,
+    "polity": "Barus",
+    "polity_reading": "Barus",
+    "quote": "Radja Bandhara, en Bandhara Radja",
+    "reading_basis": "HEADER",
+    "role_note": "Dua penyebutan Bandhara (Radja Bandhara; Bandhara Radja) pada kontrak Barus 1693.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
    }
   ],
   "Cottatenga": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Gevolmagtigde Bhandara van Cottatenga disebut sebagai pihak: jabatan serupa di Cottatenga.",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD3.md",
@@ -36611,6 +36789,7 @@
   "Indragiri": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Dato Bandhara menulis sendiri kepada Gubernur Jenderal dari Andragiry dan memohon kepada Jan de Petuan (L16052-16053); bandhara sebagai pihak yang berkorespondensi atas nama negeri.",
     "evidence_class": "SEZAMAN",
     "file": "docs/DR/DR1666-1667.md",
@@ -36632,6 +36811,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Raja Indragiri dengan rijksgroten Datokh Bandahara, Datokh Tommangong, dan Datokh Sjabandhar; catatan editor L7095-7097: bandahara (schatmeester, rijksbestuurder), sumenggung (legeraanvoerder), sjahbandar (havenmeester) = jabatan yang lazim di kerajaan Melayu.",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD6.md",
@@ -36650,11 +36830,70 @@
     "note_or_comparison": false,
     "polity": "Indragiri",
     "quote": "Datokh Bandahara Padoeka-radja"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Pejabat Indragiri: Dato Tommongong, Orancaja Laxamana, dan sabandaer berada bersama dalam daftar penerima.",
+    "doc_id": "CD:CD3:CDLXX",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Indragiri, 29 Agustus 1683",
+    "holder_id": null,
+    "id": "CM13",
+    "line_end": 14776,
+    "line_start": 14772,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 14776,
+     "line_start": 14772,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Indragiri",
+    "polity_reading": "Indragiri",
+    "quote": "Dato Tommongong Orancaja Laxamana",
+    "reading_basis": "HEADER",
+    "role_note": "Pejabat Indragiri: Dato Tommongong, Orancaja Laxamana, dan sabandaer berada bersama dalam daftar penerima.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Temenggung; Laksamana; Syahbandar"
+   },
+   {
+    "badge": null,
+    "badges": [
+     "bentuk gelar sama dengan Sillida; TIDAK ditautkan"
+    ],
+    "claim": "Bentuk gelar/nama \"Siry Nara\" ada di banyak kerajaan Melayu; TIDAK ditautkan dengan TITLE:SIRY_NARA (Sillida) atau glosa Sinaro tanpa sumber yang menyatakannya.",
+    "doc_id": "CD:CD3:CDLXX",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Indragiri, 29 Agustus 1683",
+    "holder_id": null,
+    "id": "CM14",
+    "line_end": 14778,
+    "line_start": 14774,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 14778,
+     "line_start": 14774,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Indragiri",
+    "polity_reading": "Indragiri",
+    "quote": "Orancaja Siri Narra",
+    "reading_basis": "HEADER",
+    "role_note": "Bentuk gelar/nama \"Siry Nara\" ada di banyak kerajaan Melayu; TIDAK ditautkan dengan TITLE:SIRY_NARA (Sillida) atau glosa Sinaro tanpa sumber yang menyatakannya.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "(gelar Siri Narra)"
    }
   ],
   "Indrapura": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Radja Bandara bernama Sacomback disebut sebagai salah satu \"grooten\" yang menerima kerajaan Indrapura/Batangcapas dan membangun kota Padang; istrinya Zilaimath dari Indrapura. Pernyataan satu pihak (raja Indrapura memohon pemulihan warisannya); tidak ada klaim keturunan antar-kerajaan.",
     "evidence_class": "SEZAMAN",
     "file": "docs/DR/DR1673.md",
@@ -36676,6 +36915,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Atas permintaan Radja Malaforcha, Radja Bandara menggantikan Panglima Aceh di Indrapura dengan nama Zeychie Zalam, \"oom\" (paman) orangcaya Quitchil (kemudian Panglima Radja). Pernyataan satu pihak; istilah \"oom\" tidak diperinci sehingga tidak dijadikan sisi kerabat.",
     "evidence_class": "SEZAMAN",
     "file": "docs/DR/DR1673.md",
@@ -36699,6 +36939,7 @@
   "Johor": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Utusan Malaka merundingkan kontrak dengan \"den dato bandhara of rijksbestuurder, en de rijksgrooten — de koning was nog minderjarig\". Bendahara sebagai pelaksana pemerintahan saat raja di bawah umur.",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD3.md",
@@ -36720,6 +36961,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Kontrak dibuat \"bij minderjarigheyd van ... Jang di pertuan Abdul Jalil, coning van Johor ... den dato bandara Siry Maharadja, nevens de rijxgrooten\"; disahkan \"met de dato bandharas zegel in 't swart\" (L21963).",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD3.md",
@@ -36738,11 +36980,128 @@
     "note_or_comparison": false,
     "polity": "Johor",
     "quote": "den dato bandara Siry Maharadja"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Segel pejabat Johor: Dato Laxamana, Orangcaya Laxamana, Orancaya Tommagon (kerabat pemegang disebut).",
+    "doc_id": "CD:CD3:CDLXXXI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Malakka-Djohor-Siak, 6 April 1685",
+    "holder_id": null,
+    "id": "CM16",
+    "line_end": 17278,
+    "line_start": 17272,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 17278,
+     "line_start": 17272,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Johor",
+    "polity_reading": "Johor",
+    "quote": "Orancaya Tommagon Paducca Tuan",
+    "reading_basis": "HEADER",
+    "role_note": "Segel pejabat Johor: Dato Laxamana, Orangcaya Laxamana, Orancaya Tommagon (kerabat pemegang disebut).",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Laksamana; Temenggung"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Dato-bandhara Sira Maharadja bersama raden Johor menutup kontrak.",
+    "doc_id": "CD:CD4:DCCVII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD4.md",
+    "header_or_source": "Djohor, 19 Agustus 1713",
+    "holder_id": null,
+    "id": "CM20",
+    "line_end": 19973,
+    "line_start": 19969,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD4.md",
+     "line_end": 19973,
+     "line_start": 19969,
+     "volume": "CD4"
+    },
+    "note_or_comparison": false,
+    "polity": "Johor",
+    "polity_reading": "Johor",
+    "quote": "Dato-bandhara Sira Maharadja",
+    "reading_basis": "HEADER",
+    "role_note": "Dato-bandhara Sira Maharadja bersama raden Johor menutup kontrak.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [
+     "bentuk gelar sama dengan Sillida; TIDAK ditautkan"
+    ],
+    "claim": "Sira Nara di Radja menjadi utusan Johor. Bentuk gelar/nama \"Siry Nara\" ada di banyak kerajaan Melayu; TIDAK ditautkan dengan TITLE:SIRY_NARA (Sillida) atau glosa Sinaro tanpa sumber yang menyatakannya.",
+    "doc_id": "CD:CD4:DCCVII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD4.md",
+    "header_or_source": "Djohor, 19 Agustus 1713",
+    "holder_id": null,
+    "id": "CM21",
+    "line_end": 19963,
+    "line_start": 19959,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD4.md",
+     "line_end": 19963,
+     "line_start": 19959,
+     "volume": "CD4"
+    },
+    "note_or_comparison": false,
+    "polity": "Johor",
+    "polity_reading": "Johor",
+    "quote": "orangcaya Sira Nara",
+    "reading_basis": "HEADER",
+    "role_note": "Sira Nara di Radja menjadi utusan Johor. Bentuk gelar/nama \"Siry Nara\" ada di banyak kerajaan Melayu; TIDAK ditautkan dengan TITLE:SIRY_NARA (Sillida) atau glosa Sinaro tanpa sumber yang menyatakannya.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "(gelar Sira Nara)"
+   },
+   {
+    "badge": "catatan/pembanding",
+    "badges": [
+     "catatan/pembanding"
+    ],
+    "claim": "Pengantar editor: pada 1699 bandara Sri Maharadja ikut berkomplot membunuh sultan lalu naik takhta (teks editor, bukan dokumen sezaman).",
+    "doc_id": "CD:CD4:DCCVII",
+    "evidence_class": "SEKUNDER",
+    "file": "docs/cd/CD4.md",
+    "header_or_source": "Djohor, 19 Agustus 1713 (pengantar editor)",
+    "holder_id": null,
+    "id": "CM25",
+    "line_end": 19764,
+    "line_start": 19761,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD4.md",
+     "line_end": 19764,
+     "line_start": 19761,
+     "volume": "CD4"
+    },
+    "note_or_comparison": true,
+    "polity": "Johor",
+    "polity_reading": "Johor",
+    "quote": "bandara Sri Maharadja, die een der samenzweerders tegen den sultan",
+    "reading_basis": "PENGANTAR_EDITOR",
+    "role_note": "Pengantar editor: pada 1699 bandara Sri Maharadja ikut berkomplot membunuh sultan lalu naik takhta (teks editor, bukan dokumen sezaman).",
+    "source_class": "PENGANTAR_EDITOR",
+    "title": "Bendahara"
    }
   ],
   "Melaka": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Bendahara pertama Singapura menurut narasi: gelar Tun Parpatih Parmuka Barjaja; bila raja tidak tampil, bendahara menempati tempatnya. Narasi tradisi.",
     "evidence_class": "TRADISI",
     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
@@ -36764,6 +37123,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Di bawah bandahara berurutan: pangulu bandahari, hulubalang besar, paramantri dan orang kaya (teks OCR rusak pada \"pangulu bandahari\"; baris ini memakai bagian yang bersih).",
     "evidence_class": "TRADISI",
     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
@@ -36785,6 +37145,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Tata urutan duduk dan upacara: bandahara hadir berarti nobat hadir; urutan: kerabat raja, bandahara, pangulu bandahari, tamangung, empat mantri, kadi, laksamana.",
     "evidence_class": "TRADISI",
     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
@@ -36806,6 +37167,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Adat pelantikan: bandahara, bandahari, temangung atau mantri lain dianugerahi keris dan jubah.",
     "evidence_class": "TRADISI",
     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
@@ -36827,6 +37189,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Dalam terjemahan Leyden, \"Sri Naradi Raja\" (Sri Nara diraja) adalah gelar Pangulu Bandahari, lalu muncul menggantikan tempat bandahara. Kesamaan bentuk dengan Siry Nara di data kita BUKAN dasar penautan.",
     "evidence_class": "TRADISI",
     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
@@ -36848,6 +37211,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Naskah Melayu (Maxwell MS. 47; Raffles MSS. 33, 34, 74) menyebut Bendahara Paduka Sri Maharaja; Sri Nara diraja disebut sebagai Bendahara untuk Sultan Muhammad. Winstedt mencatat salinan naskah tidak konsisten.",
     "evidence_class": "SEKUNDER",
     "file": "docs/winstedt1953.md",
@@ -36869,6 +37233,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Semua Sejarah Melayu cetak dan naskah menisbahkan Undang-Undang Melaka kepada Sultan Muzaffar (1446-1456); Winstedt menerima ini.",
     "evidence_class": "SEKUNDER",
     "file": "docs/winstedt1953.md",
@@ -36890,6 +37255,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Tujuan kitab undang-undang dalam Sejarah Melayu: agar para mantri tidak lagi bersalahan dalam hukum. Teks Melayu dikutip Winstedt (JMBRAS 1938 xvi, 3, hlm. 92).",
     "evidence_class": "SEKUNDER",
     "file": "docs/winstedt1953.md",
@@ -36911,6 +37277,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "Kesimpulan Winstedt: Undang-Undang Melaka bertarikh 1446-1456; ia memadukan hukum Islam dengan hukum istana Hindu lebih tua. Tarikh Maritime Digest: masa Sultan Mahmud (1488-1530).",
     "evidence_class": "SEKUNDER",
     "file": "docs/winstedt1953.md",
@@ -36934,6 +37301,7 @@
   "Padang": [
    {
     "badge": null,
+    "badges": [],
     "claim": "Panglima Radja (gubernur) dan Dato Bandhara, \"eerste raatsheer van Padang\", menyaksikan sumpah; L7644-7645: \"de twee hooftregenten van Padang\".",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD3.md",
@@ -36955,6 +37323,7 @@
    },
    {
     "badge": null,
+    "badges": [],
     "claim": "\"tusschen Panglima Radja en sijn ouder broeder Dato Bandhara\": dua penguasa Padang yang bersaudara; yang tua adalah Dato Bandhara. Catatan editor 7 (L24791-24793): Datu Bandahara disebut dalam kontrak dari 18 Maret 1672 (CD2 CCCXXXVI) sampai 22 Sept 1678 (CD3 CDXXI) sebagai mederegent Padang dan tampaknya masih hidup 1682.",
     "evidence_class": "SEZAMAN",
     "file": "docs/GM/GeneraleMissiven_4.md",
@@ -36973,11 +37342,392 @@
     "note_or_comparison": false,
     "polity": "Padang",
     "quote": "Dato Bandhara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Dato Bandhara disebut sebagai pejabat Padang yang menyaksikan perundingan dengan utusan.",
+    "doc_id": "CD:CD2:CCCXXXVI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD2.md",
+    "header_or_source": "Sumatra's Westkust, 19 Maret 1672",
+    "holder_id": null,
+    "id": "CM03",
+    "line_end": 21253,
+    "line_start": 21250,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD2.md",
+     "line_end": 21253,
+     "line_start": 21250,
+     "volume": "CD2"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "polity_reading": "Padang",
+    "quote": "Padangse Dato Bandhara",
+    "reading_basis": "HEADER",
+    "role_note": "Dato Bandhara disebut sebagai pejabat Padang yang menyaksikan perundingan dengan utusan.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Dua hooftregent Padang: Panglima Radja dan Dato Bandhara.",
+    "doc_id": "CD:CD3:CDXXI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 22 September 1678",
+    "holder_id": null,
+    "id": "CM04",
+    "line_end": 7645,
+    "line_start": 7641,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 7645,
+     "line_start": 7641,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "polity_reading": "Padang",
+    "quote": "twee hooftregenten van Padang, orancayen Panglima Radja en Dato Bandhara",
+    "reading_basis": "HEADER",
+    "role_note": "Dua hooftregent Padang: Panglima Radja dan Dato Bandhara.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [
+     "tommagon = juru tulis VOC, bukan temenggung kerajaan"
+    ],
+    "claim": "\"tommagon\" dipakai bagi Catip Moeda, juru tulis Melayu dalam dinas VOC; bukan temenggung kerajaan.",
+    "doc_id": "CD:CD3:CDXXXIX",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 29 Agustus 1680",
+    "holder_id": null,
+    "id": "CM08",
+    "line_end": 10154,
+    "line_start": 10150,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 10154,
+     "line_start": 10150,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "polity_reading": "Padang (juru tulis VOC)",
+    "quote": "Catip Moeda, Maleyts schryver en tommagon",
+    "reading_basis": "ISI_KONTRAK",
+    "role_note": "\"tommagon\" dipakai bagi Catip Moeda, juru tulis Melayu dalam dinas VOC; bukan temenggung kerajaan.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Temenggung"
+   },
+   {
+    "badge": null,
+    "badges": [
+     "tommagon = juru tulis VOC, bukan temenggung kerajaan"
+    ],
+    "claim": "\"tommagon\" lagi dipakai bagi Catip Moeda (juru tulis).",
+    "doc_id": "CD:CD3:CDXLVI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 27 Februari 1681",
+    "holder_id": null,
+    "id": "CM11",
+    "line_end": 11780,
+    "line_start": 11777,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 11780,
+     "line_start": 11777,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "polity_reading": "Padang (juru tulis VOC)",
+    "quote": "den tommagon Catip Moeda",
+    "reading_basis": "ISI_KONTRAK",
+    "role_note": "\"tommagon\" lagi dipakai bagi Catip Moeda (juru tulis).",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Temenggung"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Dato Bandhara Padang menandatangani.",
+    "doc_id": "CD:CD4:DXCVII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD4.md",
+    "header_or_source": "Sumatra's Westkust, 19 Juni 1698",
+    "holder_id": null,
+    "id": "CM19",
+    "line_end": 6309,
+    "line_start": 6306,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD4.md",
+     "line_end": 6309,
+     "line_start": 6306,
+     "volume": "CD4"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "polity_reading": "Padang",
+    "quote": "Dato Bandhara Padang",
+    "reading_basis": "HEADER",
+    "role_note": "Dato Bandhara Padang menandatangani.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   }
+  ],
+  "Perak": [
+   {
+    "badge": null,
+    "badges": [
+     "header berkas tidak cocok dengan isi; kerajaan dibaca dari isi"
+    ],
+    "claim": "Bendahara di Perak diizinkan tetap menjabat dalam penyelesaian dengan Aceh. Header berkas tidak cocok dengan isi (OCR/urutan halaman); kerajaan dibaca dari isi.",
+    "doc_id": "CD:CD2:CCXXXVII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD2.md",
+    "header_or_source": "header berkas: Formosa, 4 Mei 1659 (isi: perdamaian Aceh-Belanda terkait Perak)",
+    "holder_id": null,
+    "id": "CM02",
+    "line_end": 25735,
+    "line_start": 25732,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD2.md",
+     "line_end": 25735,
+     "line_start": 25732,
+     "volume": "CD2"
+    },
+    "note_or_comparison": false,
+    "polity": "Perak",
+    "polity_reading": "Perak (di bawah Aceh)",
+    "quote": "den bhandara in Peragh soude blijven",
+    "reading_basis": "HEADER_TIDAK_COCOK",
+    "role_note": "Bendahara di Perak diizinkan tetap menjabat dalam penyelesaian dengan Aceh. Header berkas tidak cocok dengan isi (OCR/urutan halaman); kerajaan dibaca dari isi.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Orancaya Laxamana disebut sebagai kepala sekretariat di Perak (urutan: kepala militer, Laksamana kepala sekretariat, kepala imam).",
+    "doc_id": "CD:CD3:CDXXXVII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Malakka-Perak, 11 April 1680",
+    "holder_id": null,
+    "id": "CM06",
+    "line_end": 9911,
+    "line_start": 9907,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 9911,
+     "line_start": 9907,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Perak",
+    "polity_reading": "Perak",
+    "quote": "hooft der secretarie",
+    "reading_basis": "HEADER",
+    "role_note": "Orancaya Laxamana disebut sebagai kepala sekretariat di Perak (urutan: kepala militer, Laksamana kepala sekretariat, kepala imam).",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Laksamana"
+   },
+   {
+    "badge": null,
+    "badges": [
+     "bentuk gelar sama dengan Sillida; TIDAK ditautkan"
+    ],
+    "claim": "Bentuk gelar/nama \"Siry Nara\" ada di banyak kerajaan Melayu; TIDAK ditautkan dengan TITLE:SIRY_NARA (Sillida) atau glosa Sinaro tanpa sumber yang menyatakannya. Di sini Dato Bandara Paducca Siry Nara menerima perintah raja Perak.",
+    "doc_id": "CD:CD3:CDXXXVII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Malakka-Perak, 11 April 1680",
+    "holder_id": null,
+    "id": "CM07",
+    "line_end": 9923,
+    "line_start": 9920,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 9923,
+     "line_start": 9920,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Perak",
+    "polity_reading": "Perak",
+    "quote": "Dato Bandara Paducca Siry Nara",
+    "reading_basis": "HEADER",
+    "role_note": "Bentuk gelar/nama \"Siry Nara\" ada di banyak kerajaan Melayu; TIDAK ditautkan dengan TITLE:SIRY_NARA (Sillida) atau glosa Sinaro tanpa sumber yang menyatakannya. Di sini Dato Bandara Paducca Siry Nara menerima perintah raja Perak.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Empat jabatan hadir bersama pada kontrak Perak 1753 (Bindhara B'saar, Tommegong, Laxamana, Sjabandaar).",
+    "doc_id": "CD:CD6:CMLI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD6.md",
+    "header_or_source": "Malakka-Perak, 13 Maret 1753",
+    "holder_id": null,
+    "id": "CM22",
+    "line_end": 613,
+    "line_start": 608,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD6.md",
+     "line_end": 613,
+     "line_start": 608,
+     "volume": "CD6"
+    },
+    "note_or_comparison": false,
+    "polity": "Perak",
+    "polity_reading": "Perak",
+    "quote": "Tommegong, Laxamana, Sjabandaar",
+    "reading_basis": "HEADER",
+    "role_note": "Empat jabatan hadir bersama pada kontrak Perak 1753 (Bindhara B'saar, Tommegong, Laxamana, Sjabandaar).",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara; Temenggung; Laksamana; Syahbandar"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Radja Bandhara dan Tommagom hadir pada kontrak Perak 1765.",
+    "doc_id": "CD:CD6:MXLVIII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD6.md",
+    "header_or_source": "Malakka-Perak, 17 Oktober 1765",
+    "holder_id": null,
+    "id": "CM24",
+    "line_end": 11096,
+    "line_start": 11093,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD6.md",
+     "line_end": 11096,
+     "line_start": 11093,
+     "volume": "CD6"
+    },
+    "note_or_comparison": false,
+    "polity": "Perak",
+    "polity_reading": "Perak",
+    "quote": "Radja Bandhara, Orangkaya-bazaar, Tommagom",
+    "reading_basis": "HEADER",
+    "role_note": "Radja Bandhara dan Tommagom hadir pada kontrak Perak 1765.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara; Temenggung"
+   }
+  ],
+  "Pesisir barat (kerajaan tidak ditetapkan)": [
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Bandhara Radja Mangadang disebut di antara penandatangan.",
+    "doc_id": "CD:CD3:CDLXIII",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 5 Juli 1682",
+    "holder_id": null,
+    "id": "CM12",
+    "line_end": 13481,
+    "line_start": 13478,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 13481,
+     "line_start": 13478,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Pesisir barat (kerajaan tidak ditetapkan)",
+    "polity_reading": "Sumatra's Westkust (kerajaan tidak ditetapkan teks yang dibaca)",
+    "quote": "Bandhara Radja",
+    "reading_basis": "HEADER",
+    "role_note": "Bandhara Radja Mangadang disebut di antara penandatangan.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   },
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Radja Bandhara disebut dalam daftar penandatangan.",
+    "doc_id": "CD:CD6:CMLXI",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD6.md",
+    "header_or_source": "Sumatra's Westkust, 2 Februari 1755",
+    "holder_id": null,
+    "id": "CM23",
+    "line_end": 1834,
+    "line_start": 1831,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD6.md",
+     "line_end": 1834,
+     "line_start": 1831,
+     "volume": "CD6"
+    },
+    "note_or_comparison": false,
+    "polity": "Pesisir barat (kerajaan tidak ditetapkan)",
+    "polity_reading": "Sumatra's Westkust (kerajaan tidak ditetapkan teks yang dibaca)",
+    "quote": "Radja Bandhara",
+    "reading_basis": "HEADER",
+    "role_note": "Radja Bandhara disebut dalam daftar penandatangan.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
+   }
+  ],
+  "Tiku": [
+   {
+    "badge": null,
+    "badges": [],
+    "claim": "Bandara Moeda termasuk empat kakkijm/onderregent Tiku.",
+    "doc_id": "CD:CD3:CDLXXV",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "Sumatra's Westkust, 20-21 Juni 1684",
+    "holder_id": null,
+    "id": "CM15",
+    "line_end": 15977,
+    "line_start": 15973,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 15977,
+     "line_start": 15973,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Tiku",
+    "polity_reading": "Tiku",
+    "quote": "Bandara Moeda",
+    "reading_basis": "HEADER",
+    "role_note": "Bandara Moeda termasuk empat kakkijm/onderregent Tiku.",
+    "source_class": "KONTRAK_SEZAMAN",
+    "title": "Bendahara"
    }
   ],
   "Troesang": [
    {
     "badge": "catatan/pembanding",
+    "badges": [
+     "catatan/pembanding"
+    ],
     "claim": "Di Troesang: kakak (Radja Nemoeda) memegang urusan luar negeri dan laut, yang kedua mengurus keadilan dan pemerintahan sipil \"naar de Maleytse costuyme en wetten van het land\"; pola pembagian dua penguasa yang sama dengan Padang (L24772-24773).",
     "evidence_class": "SEZAMAN",
     "file": "docs/GM/GeneraleMissiven_4.md",
@@ -37001,6 +37751,9 @@
   "Umum": [
    {
     "badge": "catatan/pembanding",
+    "badges": [
+     "catatan/pembanding"
+    ],
     "claim": "Catatan editor: Bandahara = \"eerste staatsdienaar\" (pejabat negara pertama); nama \"Orancaya Radja Bandara\" ada di L9895.",
     "evidence_class": "SEZAMAN",
     "file": "docs/cd/CD3.md",

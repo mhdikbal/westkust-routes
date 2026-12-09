@@ -384,7 +384,7 @@ class VizExport(unittest.TestCase):
         self.assertIn("offices", self.v)
         offices = self.v["offices"]
         self.assertIsInstance(offices, dict)
-        self.assertTrue({"Aceh", "Johor", "Indragiri", "Padang", "Barus", "Melaka", "Indrapura"} <= set(offices))
+        self.assertTrue({"Aceh", "Johor", "Indragiri", "Padang", "Barus", "Melaka", "Indrapura", "Perak", "Tiku", "Pesisir barat (kerajaan tidak ditetapkan)"} <= set(offices))
         counts = {"SEZAMAN": 0, "TRADISI": 0, "SEKUNDER": 0}
         note_ids = set()
         forbidden_keys = {"derived_from", "descends_from", "model_of"}
@@ -420,8 +420,9 @@ class VizExport(unittest.TestCase):
                 if ent.get("note_or_comparison"):
                     note_ids.add(ent.get("id"))
                     self.assertIsNone(ent.get("holder_id"))
-        self.assertEqual(counts, {"SEZAMAN": 14, "TRADISI": 5, "SEKUNDER": 6})
-        self.assertEqual(note_ids, {"BM09", "BM12", "BM13", "BM14"})
+        # Diperbarui dari 14/5/6 menjadi 38/5/7 karena tambahan 25 kontrak CD manual (CM01-CM24 SEZAMAN + CM25 SEKUNDER pengantar editor)
+        self.assertEqual(counts, {"SEZAMAN": 38, "TRADISI": 5, "SEKUNDER": 7})
+        self.assertEqual(note_ids, {"BM09", "BM12", "BM13", "BM14", "CM25"})
         # Tidak boleh menautkan Bendahara dengan Bandaharo Sungai Tarab atau Sri Naradi Raja dengan TITLE:SIRY_NARA
         bendahara_ids = {"TITLE:BENDAHARA"} | {h["id"] for h in self.v["holders"] if h.get("title_line_id") == "TITLE:BENDAHARA"}
         for e in self.v["edges"]:
@@ -434,6 +435,54 @@ class VizExport(unittest.TestCase):
             if pair & bendahara_ids:
                 self.assertNotIn("TITLE:SIRY_NARA", pair)
                 self.assertNotIn("SEAT:BASA_BANDAHARO", pair)
+
+    def test_cd_manual_office_entries_exported_with_groups_and_badges(self):
+        offices = self.v["offices"]
+        by_id = {ent["id"]: (pol, ent) for pol, entries in offices.items() for ent in entries}
+        for i in range(1, 26):
+            cid = f"CM{i:02d}"
+            self.assertIn(cid, by_id, f"{cid} belum diekspor ke offices")
+            pol, ent = by_id[cid]
+            for k in ("id", "quote", "file", "line_start", "line_end", "polity", "badges", "doc_id", "polity_reading", "reading_basis", "title", "role_note"):
+                self.assertIn(k, ent, (cid, k))
+            self.assertEqual(ent["polity"], pol)
+            self.assertIsInstance(ent["badges"], list)
+            self.assertNotEqual(ent.get("holder_id"), "TITLE:SIRY_NARA")
+
+        # Kelas dan lencana CM25 (pengantar editor -> SEKUNDER + catatan/pembanding)
+        pol25, cm25 = by_id["CM25"]
+        self.assertEqual(pol25, "Johor")
+        self.assertEqual(cm25["evidence_class"], "SEKUNDER")
+        self.assertTrue(cm25["note_or_comparison"])
+        self.assertIn("catatan/pembanding", cm25["badges"])
+
+        # CM08 & CM11: tommagon = juru tulis VOC
+        for cid in ("CM08", "CM11"):
+            pol, ent = by_id[cid]
+            self.assertEqual(pol, "Padang")
+            self.assertTrue(any("tommagon = juru tulis VOC" in b for b in ent["badges"]), (cid, ent["badges"]))
+
+        # CM02: header tidak cocok
+        pol02, cm02 = by_id["CM02"]
+        self.assertEqual(pol02, "Perak")
+        self.assertTrue(any("header berkas tidak cocok dengan isi" in b for b in cm02["badges"]), cm02["badges"])
+
+        # CM07, CM14, CM21: bentuk Siry/Siri/Sira Nara -> TIDAK ditautkan
+        for cid in ("CM07", "CM14", "CM21"):
+            _, ent = by_id[cid]
+            self.assertTrue(any("tidak ditautkan" in b.lower() for b in ent["badges"]), (cid, ent["badges"]))
+
+        # CM12 dan CM23 di kelompok Pesisir barat (kerajaan tidak ditetapkan), bukan Padang atau Barus
+        for cid in ("CM12", "CM23"):
+            pol, ent = by_id[cid]
+            self.assertEqual(pol, "Pesisir barat (kerajaan tidak ditetapkan)")
+            self.assertNotIn(cid, {e["id"] for e in offices.get("Padang", [])})
+            self.assertNotIn(cid, {e["id"] for e in offices.get("Barus", [])})
+
+        # Hitungan kelompok baru Perak (5) dan Tiku (1)
+        self.assertEqual(len(offices["Perak"]), 5)
+        self.assertEqual(len(offices["Tiku"]), 1)
+        self.assertEqual(len(offices["Pesisir barat (kerajaan tidak ditetapkan)"]), 2)
 
     def test_offices_quotes_verified_when_corpus_present(self):
         self.assertIn("offices", self.v)

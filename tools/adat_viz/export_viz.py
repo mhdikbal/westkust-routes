@@ -30,6 +30,7 @@ ALLIANCE_PRIMARY = ROOT / "data/research/adat_tree/alliance_primary_evidence.csv
 ALLIANCE_DL = ROOT / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv"
 BENDAHARA_OFFICES = ROOT / "data/research/adat_tree/bendahara_offices_evidence.csv"
 MELAKA_BENDAHARA = ROOT / "data/research/adat_tree/melaka_bendahara_evidence.csv"
+CD_OFFICES_MANUAL = ROOT / "data/research/adat_tree/cd_office_documents_manual.csv"
 RANJI_GRAPH_CAND = ROOT / "data/research/adat_tree/ranji_graph_candidates.csv"
 TITLE_FORM_CAND = ROOT / "data/research/adat_tree/title_form_candidates.csv"
 GRAPH_SRC = ROOT / "data/research/graph/person_place_graph_source.json"
@@ -343,6 +344,7 @@ def build_offices(seed):
                     "claim": r["claim"],
                     "note_or_comparison": is_note,
                     "badge": "catatan/pembanding" if is_note else None,
+                    "badges": ["catatan/pembanding"] if is_note else [],
                     "holder_id": None if is_note else holder_by_loc.get((r["file"], ls, le)),
                     "locator": {"corpus": corpus, "volume": volume, "file": r["file"], "line_start": ls, "line_end": le},
                 })
@@ -366,6 +368,54 @@ def build_offices(seed):
                     "claim": r["claim"],
                     "note_or_comparison": False,
                     "badge": None,
+                    "badges": [],
+                    "holder_id": None,
+                    "locator": {"corpus": corpus, "volume": volume, "file": r["file"], "line_start": ls, "line_end": le},
+                })
+
+    if CD_OFFICES_MANUAL.exists():
+        with open(CD_OFFICES_MANUAL, newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                ls, le = int(r["line_start"]), int(r["line_end"])
+                _verify_quote_in_file(r["file"], ls, le, r["quote"], r["id"])
+                cid = r["id"]
+                src_cls = r["source_class"].strip()
+                ecls = "SEZAMAN" if src_cls == "KONTRAK_SEZAMAN" else "SEKUNDER"
+                is_note = src_cls == "PENGANTAR_EDITOR"
+                pol_raw = r["polity_reading"].strip()
+                if pol_raw.startswith("Sumatra's Westkust"):
+                    pol_group = "Pesisir barat (kerajaan tidak ditetapkan)"
+                else:
+                    pol_group = pol_raw.split("(")[0].strip()
+                badges = []
+                if is_note:
+                    badges.append("catatan/pembanding")
+                if cid in ("CM08", "CM11"):
+                    badges.append("tommagon = juru tulis VOC, bukan temenggung kerajaan")
+                if cid == "CM02":
+                    badges.append("header berkas tidak cocok dengan isi; kerajaan dibaca dari isi")
+                if cid in ("CM07", "CM14", "CM21"):
+                    badges.append("bentuk gelar sama dengan Sillida; TIDAK ditautkan")
+                corpus, volume = _office_corpus_info(r["file"])
+                add_entry(pol_group, {
+                    "id": cid,
+                    "doc_id": r["doc_id"],
+                    "polity": pol_group,
+                    "polity_reading": pol_raw,
+                    "reading_basis": r["reading_basis"].strip(),
+                    "title": r["title"].strip(),
+                    "source_class": src_cls,
+                    "evidence_class": ecls,
+                    "quote": r["quote"],
+                    "file": r["file"],
+                    "line_start": ls,
+                    "line_end": le,
+                    "header_or_source": r["header"],
+                    "claim": r["role_note"],
+                    "role_note": r["role_note"],
+                    "note_or_comparison": is_note,
+                    "badge": "catatan/pembanding" if is_note else None,
+                    "badges": badges,
                     "holder_id": None,
                     "locator": {"corpus": corpus, "volume": volume, "file": r["file"], "line_start": ls, "line_end": le},
                 })
