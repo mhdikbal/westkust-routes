@@ -2474,6 +2474,24 @@
       "note": "Glosa hipotesis peneliti, bukan temuan sumber; tidak pernah CONFIRMED.",
       "place_note_id": "PLACE:COTTATENGA",
       "source_form": "Cottatenga"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1673.md",
+            "line_end": 8421,
+            "line_start": 8414,
+            "volume": "DR1673"
+          },
+          "quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck van de luyden uyt hetgeberghteaende revierPago"
+        }
+      ],
+      "gloss": "kemungkinan Sungai Pagu (usulan pembacaan; teks menulis 'Pago', bukan 'Songy Pagou')",
+      "gloss_status": "CANDIDATE_READING",
+      "note": "Usulan pembacaan asisten riset, bukan pernyataan peneliti dan bukan temuan sumber; tidak pernah CONFIRMED. Konteks DR1673: keturunan ('geslacht') Mamma Siry Narra berasal dari orang gunung di sungai 'Pago' yang pindah ke Sillida. Identifikasi dengan Sungai Pagu menunggu keputusan peneliti.",
+      "place_note_id": "PLACE:REVIER_PAGO",
+      "source_form": "revier Pago"
     }
   ],
   "schema": "adat_tree/1",

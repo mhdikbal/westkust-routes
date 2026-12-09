@@ -760,7 +760,10 @@ def build(seed_path=SEED):
         "timeline": tl_by_year,
         "timeline_links": tl_links,
         "timeline_unmapped_volumes": tl_unmapped,
-        "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
+        "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"],
+                         "evidence": [{"quote": e["quote"], "locator": {"volume": e["locator"]["volume"], "file": e["locator"]["file"],
+                                                                       "line_start": e["locator"]["line_start"], "line_end": e["locator"]["line_end"]}}
+                                      for e in p.get("evidence", [])]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }
 

@@ -62,6 +62,17 @@ await page.screenshot({ path: SHOTS + '/adat_tabel.png' });
 
 // navigasi baru: pencarian, sisi kiri, sudut pandang, semua nama, literatur sekunder
 await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
+// V-81: place_note berstatus CANDIDATE_READING (usulan pembacaan) tidak boleh berlabel "hipotesis peneliti"
+{
+  await page.locator('#search').fill('revier Pago'); await page.waitForTimeout(200);
+  const hasItem = (await page.locator('#search-results li[data-id="PLACE:REVIER_PAGO"]').count()) === 1;
+  let panelText = '';
+  if (hasItem) { await page.locator('#search-results li[data-id="PLACE:REVIER_PAGO"]').click(); await page.waitForTimeout(300); panelText = await page.locator('#panel-body').innerText(); }
+  ok('V-81 revier Pago: berlabel usulan pembacaan (bukan hipotesis peneliti), memuat kutipan DR1673',
+    hasItem && /usulan pembacaan/i.test(panelText) && !/hipotesis peneliti/i.test(panelText) && /geslaghte/.test(panelText),
+    `item=${hasItem} usulan=${/usulan pembacaan/i.test(panelText)} hipotesisPeneliti=${/hipotesis peneliti/i.test(panelText)}`);
+  await page.locator('#search').fill('');
+}
 await page.locator('#search').fill('Ardimant'); await page.waitForTimeout(150);
 ok('V-17 pencarian menemukan Ardimantchie', (await page.locator('#search-results li[data-id="H:ARDIMANTCHIE_1680"]').count()) === 1);
 await page.keyboard.press('Enter'); await page.waitForTimeout(300);

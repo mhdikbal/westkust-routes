@@ -665,8 +665,9 @@ function renderPlacePanel(pl) {
     ${years.map((y) => `<h4>${y}</h4><ul>${byYear.get(y).map((a) => `<li><a href="#" data-focus="${esc(a.id)}">${esc(a.actor)}</a> <span class="muted">${esc(a.title || '')}</span>${a.relation_phrase.trim() ? `<br><small lang="nl">↳ ${esc(a.relation_phrase.slice(0, 140))}</small>` : ''}</li>`).join('')}</ul>`).join('')}
     ${rel.length ? '' : ''}`;
 }
+const PLACE_STATUS_LABEL = { HYPOTHESIS_RESEARCHER: 'hipotesis peneliti', CANDIDATE_READING: 'usulan pembacaan (bukan pernyataan peneliti, belum diputuskan peneliti)', SOURCE_STATED: 'dinyatakan sumber' };
 function renderPlace(p) {
-  return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>hipotesis peneliti</dd></dl>${secondaryHtml(p.id)}`;
+  return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>${esc(PLACE_STATUS_LABEL[p.status] || p.status)}</dd></dl>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}${p.evidence && p.evidence.length ? `<h3>Kutipan asli</h3>${evidenceHtml(p.evidence)}` : ''}${secondaryHtml(p.id)}`;
 }
 const OFFICE_CLASSES = [
   { id: 'SEZAMAN', label: 'Sezaman (VOC/CD)' },

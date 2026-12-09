@@ -33033,7 +33033,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "7af62546dbaa754baf75063817fb214d8e03c2c6902c49cc933a7e61b7e4271d"
+  "seed_sha256": "77ff00181e5be304bcab5703860cdbfcd8b90bebc46f70de07f8e689853ceb4d"
  },
  "generic_forms": [
   {
@@ -36980,16 +36980,55 @@
  },
  "place_notes": [
   {
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/DR/DR1666-1667.md",
+      "line_end": 6336,
+      "line_start": 6335,
+      "volume": "DR1666-1667"
+     },
+     "quote": "10 banthars, Radja Carbou mette 4 regenten van de plaatsen Pienen, Radja Bonga Passan senden gebiedenissen aen den heer Gouverneur Generael, Joan"
+    }
+   ],
    "gloss": "Bungo Pasang, kawasan Salido yang termasuk Federasi Banda X (Banda Sapuluh), menurut peneliti",
    "id": "PLACE:BONGA_PASSAN",
    "source_form": "Bonga Passan",
    "status": "HYPOTHESIS_RESEARCHER"
   },
   {
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/DR/DR1666-1667.md",
+      "line_end": 19986,
+      "line_start": 19986,
+      "volume": "DR1666-1667"
+     },
+     "quote": "gouverneur in Cottatenga"
+    }
+   ],
    "gloss": "Koto Tangah",
    "id": "PLACE:COTTATENGA",
    "source_form": "Cottatenga",
    "status": "HYPOTHESIS_RESEARCHER"
+  },
+  {
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8421,
+      "line_start": 8414,
+      "volume": "DR1673"
+     },
+     "quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck van de luyden uyt hetgeberghteaende revierPago"
+    }
+   ],
+   "gloss": "kemungkinan Sungai Pagu (usulan pembacaan; teks menulis 'Pago', bukan 'Songy Pagou')",
+   "id": "PLACE:REVIER_PAGO",
+   "source_form": "revier Pago",
+   "status": "CANDIDATE_READING"
   }
  ],
  "places": [

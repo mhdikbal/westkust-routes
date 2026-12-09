@@ -1,5 +1,5 @@
 """Attestasi bentuk 'Siry/Sri Nara' di korpus (daftar perwakilan, dibaca manual): kutipan ada di baris, kelompok bentuk terpisah,
-tidak ada penautan identitas, pernyataan asal-usul DR1673 ditandai belum masuk benih.
+tidak ada penautan identitas, pernyataan asal-usul DR1673 masuk benih sebagai CANDIDATE_READING.
 python3 -B -m unittest tests.test_siry_nara_attestations -v"""
 import csv
 import json
@@ -72,9 +72,10 @@ class SiryNaraAttestations(unittest.TestCase):
         wangsa = [r for r in self.rows if r["form_group"] == "SIRI_NARA_WANGSA_ACEH"]
         self.assertTrue(wangsa and all("tidak disatukan" in r["role_note"] or "terpisah" in r["role_note"] for r in wangsa))
 
-    def test_origin_statement_flagged_not_in_seed_and_hypothesis(self):
+    def test_origin_statement_in_seed_as_candidate_reading(self):
         r = next(x for x in self.rows if x["id"] == "SN06")
-        self.assertEqual(r["in_seed"], "tidak")
+        self.assertEqual(r["in_seed"], "ya")
+        self.assertIn("CANDIDATE_READING", r["role_note"])
         self.assertIn("hipotesis", r["role_note"])
         self.assertIn("keputusan peneliti", r["role_note"])
         self.assertIn("geslaghte", r["quote"])
