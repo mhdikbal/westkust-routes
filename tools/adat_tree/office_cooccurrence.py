@@ -1,0 +1,312 @@
+"""Ekstraksi deskriptif hit dan ko-kemunculan gelar jabatan negara pada korpus VOC (CD, DR, GM).
+
+Hanya menggunakan pustaka standar Python. Membaca indeks SQLite korpus bila tersedia
+(`outputs/corpus-index-v1/20261203T070816/corpus.sqlite`), atau langsung membaca berkas
+`docs/cd/`, `docs/DR/`, `docs/GM/`.
+
+Aturan:
+- Hanya hitungan deskriptif (c, N) dan selang kepercayaan Wilson 95%; TANPA skor, bobot, atau peringkat.
+- Sel dengan n < 5 wajib berlabel `tidak_dapat_ditafsirkan`.
+- Keluaran deterministik (dua kali jalan = byte-identik).
+
+Pemakaian:
+  python3 -B tools/adat_tree/office_cooccurrence.py
+"""
+import csv
+import json
+import math
+import random
+import re
+import sqlite3
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_DB = ROOT / "outputs/corpus-index-v1/20261203T070816/corpus.sqlite"
+DEFAULT_HITS = ROOT / "data/research/adat_tree/office_hits.csv"
+DEFAULT_COUNTS = ROOT / "data/research/adat_tree/office_counts.csv"
+
+# Daftar bentuk gelar EKSPLISIT (jangan ditambah diam-diam; selaras dengan docs/metode-hipotesis-jabatan-negara.md)
+TITLE_FORMS = {
+    "Bendahara": ("Bendahara", "Bandara", "Bandhara", "Bandahara", "Bhandara"),
+    "Temenggung": ("Temenggung", "Tommagon", "Tommangong", "Thumungon"),
+    "Laksamana": ("Laksamana", "Laxamana"),
+    "Syahbandar": ("Syahbandar", "Sabandar", "Sjabandhar", "Schabandar"),
+}
+TITLE_ORDER = ("Bendahara", "Temenggung", "Laksamana", "Syahbandar")
+TITLE_REGEX = {
+    t: re.compile(r"\b(" + "|".join(re.escape(f) for f in forms) + r")\b", re.IGNORECASE)
+    for t, forms in TITLE_FORMS.items()
+}
+
+# Daftar kata kunci kerajaan EKSPLISIT untuk konteks +-4 baris
+POLITY_PATTERNS = [
+    ("Aceh", re.compile(r"\b(atjeh|atchin|atchijn|aetchin|atsjin|aceh|aetsji)\b", re.IGNORECASE)),
+    ("Johor", re.compile(r"\b(johor|johoor|djohor|johor[es]*)\b", re.IGNORECASE)),
+    ("Indragiri", re.compile(r"\b(indragir[iy]|andragir[iy]|anderagir[iy])\b", re.IGNORECASE)),
+    ("Padang", re.compile(r"\bpadang\b", re.IGNORECASE)),
+    ("Barus", re.compile(r"\b(baros|barus|baroes)\b", re.IGNORECASE)),
+    ("Minangkabau", re.compile(r"\b(man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|pagaruy|pagaroy)\b", re.IGNORECASE)),
+    ("Indrapura", re.compile(r"\b(indrapo?u?ra|indrapoera|inderapoera)\b", re.IGNORECASE)),
+    ("Melaka", re.compile(r"\b(malac+a|malak+a|melaka)\b", re.IGNORECASE)),
+    ("Perak", re.compile(r"\b(perak|peragh|perach)\b", re.IGNORECASE)),
+    ("Jambi", re.compile(r"\b(jamb[iy]|djamb[iy])\b", re.IGNORECASE)),
+    ("Palembang", re.compile(r"\bpalembang\b", re.IGNORECASE)),
+    ("Banten", re.compile(r"\b(bantam|banten)\b", re.IGNORECASE)),
+    ("Priaman", re.compile(r"\b(priaman|pariaman|priamon)\b", re.IGNORECASE)),
+    ("Tiku", re.compile(r"\b(ticou|tiko|tiku|tykou|tico)\b", re.IGNORECASE)),
+    ("Painan_Sillida", re.compile(r"\b(painan|paijnang|pienen|pynang|sill?ida|selida|salida)\b", re.IGNORECASE)),
+]
+
+HITS_COLUMNS = ["hit_id", "title", "matched_form", "corpus", "volume", "file", "line_no", "doc_id", "polity", "decade", "quote"]
+COUNTS_COLUMNS = ["metric", "title", "title_2", "polity", "decade", "n", "label_tafsir"]
+
+_CD_HDR = re.compile(r"^(?:#+\s*)?([IVXLCDM]{2,8})\.(?:\s+([A-Z].*))?$")
+_DR_DATE = re.compile(
+    r"^\s*(?:(\d{1,2})\s+)?(Januarij|Februarij|Maert|Maart|April|Mey|Mei|Junij|Julij|Augustus|September|October|November|December)\b",
+    re.IGNORECASE,
+)
+_YEAR_RX = re.compile(r"\b(1[567]\d\d)\b")
+_CD_VOL_YEAR = {"CD2": 1660, "CD3": 1680, "CD4": 1700, "CD5": 1730, "CD6": 1760}
+
+
+def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Selang kepercayaan Wilson untuk proporsi k/n (baku z = 1.96 untuk 95%)."""
+    if n <= 0:
+        return (0.0, 0.0)
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = (z * math.sqrt(p * (1.0 - p) / n + z2 / (4.0 * n * n))) / denom
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
+def _decade_of_year(year: int | None) -> str:
+    if year is None:
+        return "tidak_diketahui"
+    return f"{(year // 10) * 10}s"
+
+
+def _file_for(root: Path, corpus: str, volume: str) -> str:
+    if corpus == "CD":
+        return f"docs/cd/{volume}.md"
+    if corpus == "DR":
+        if (root / "docs/DR" / f"{volume}.md").exists():
+            return f"docs/DR/{volume}.md"
+        return f"docs/{volume}.md"
+    if corpus == "GM":
+        if ":" in volume:
+            return f"docs/thesis/GM/gm_corpus.csv#{volume}"
+        return f"docs/GM/{volume}.md"
+    return volume
+
+
+def _load_volumes(root: Path, db_path: Path | None = None):
+    """Hasilkan daftar (corpus, volume, file_rel, lines_list, meta_dict) secara deterministik."""
+    db = db_path if db_path is not None else (root / "outputs/corpus-index-v1/20261203T070816/corpus.sqlite")
+    if db.exists():
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            cur_key = None
+            cur_lines = []
+            cur_meta = {}
+            q = "SELECT corpus, volume, line_no, text, meta FROM lines WHERE corpus IN ('CD','DR','GM') ORDER BY corpus, volume, line_no"
+            for corpus, volume, line_no, text, meta in con.execute(q):
+                key = (corpus, volume)
+                if key != cur_key:
+                    if cur_key is not None:
+                        yield (cur_key[0], cur_key[1], _file_for(root, cur_key[0], cur_key[1]), cur_lines, cur_meta)
+                    cur_key = key
+                    cur_lines = []
+                    cur_meta = json.loads(meta) if meta else {}
+                cur_lines.append((line_no, text))
+            if cur_key is not None:
+                yield (cur_key[0], cur_key[1], _file_for(root, cur_key[0], cur_key[1]), cur_lines, cur_meta)
+        finally:
+            con.close()
+        return
+
+    # Cadangan langsung dari berkas teks bila corpus.sqlite tidak tersedia
+    sources = []
+    for p in sorted((root / "docs/cd").glob("CD*.md")):
+        sources.append(("CD", p.stem, str(p.relative_to(root)), p))
+    dr_files = sorted((root / "docs/DR").glob("DR*.md"))
+    for extra in ("DR1653.md", "DR1659.md"):
+        ep = root / "docs" / extra
+        if ep.exists():
+            dr_files.append(ep)
+    for p in sorted(dr_files, key=lambda x: x.stem):
+        sources.append(("DR", p.stem, str(p.relative_to(root)), p))
+    for p in sorted((root / "docs/GM").glob("GeneraleMissiven_*.md")):
+        sources.append(("GM", p.stem, str(p.relative_to(root)), p))
+    for corpus, volume, rel, p in sorted(sources, key=lambda x: (x[0], x[1])):
+        lines = [(i, ln) for i, ln in enumerate(p.read_text(encoding="utf-8", errors="replace").split("\n"), 1)]
+        yield (corpus, volume, rel, lines, {})
+
+
+def _dr_year(volume: str) -> int | None:
+    if volume == "DR166":
+        return 1661
+    m = re.search(r"(16\d\d|17\d\d)", volume)
+    return int(m.group(1)) if m else None
+
+
+def _polity_from_window(lines: list[tuple[int, str]], idx: int) -> str:
+    lo = max(0, idx - 4)
+    hi = min(len(lines) - 1, idx + 4)
+    best = None  # (abs_dist, order_idx, polity_name)
+    for j in range(lo, hi + 1):
+        txt = lines[j][1]
+        dist = abs(j - idx)
+        for p_idx, (pname, rx) in enumerate(POLITY_PATTERNS):
+            if rx.search(txt):
+                cand = (dist, p_idx, pname)
+                if best is None or cand < best:
+                    best = cand
+    return best[2] if best else "tidak_teridentifikasi"
+
+
+def _excerpt(line: str, span: tuple[int, int]) -> str:
+    a, b = span
+    s = max(0, a - 70)
+    e = min(len(line), b + 110)
+    q = line[s:e].strip()
+    return q if q in line else line[a:b]
+
+
+def extract_hits(root: Path = ROOT, db_path: Path | None = None) -> list[dict]:
+    hits = []
+    seq = 0
+    for corpus, volume, file_rel, lines, meta in _load_volumes(root, db_path):
+        cur_doc = f"{corpus}:{volume}:PRE"
+        cur_year = None
+        if corpus == "GM":
+            cur_doc = f"GM:{volume}"
+            ty = meta.get("tahun_surat")
+            if ty and re.match(r"^\d{4}$", str(ty)):
+                cur_year = int(ty)
+        elif corpus == "DR":
+            cur_year = _dr_year(volume)
+        elif corpus == "CD":
+            cur_year = _CD_VOL_YEAR.get(volume)
+
+        for idx, (line_no, text) in enumerate(lines):
+            if corpus == "CD":
+                stripped = text.strip()
+                if "...." not in stripped and " . . " not in stripped:
+                    mh = _CD_HDR.match(stripped)
+                    if mh:
+                        cur_doc = f"CD:{volume}:{mh.group(1)}"
+                        my = _YEAR_RX.search(stripped)
+                        if my:
+                            cur_year = int(my.group(1))
+                        elif idx + 1 < len(lines):
+                            my2 = _YEAR_RX.search(lines[idx + 1][1])
+                            if my2:
+                                cur_year = int(my2.group(1))
+            elif corpus == "DR":
+                md = _DR_DATE.match(text)
+                if md:
+                    day = md.group(1) or "00"
+                    mon = md.group(2).lower()[:3]
+                    cur_doc = f"DR:{volume}:{mon}-{day}"
+                my = _YEAR_RX.search(text)
+                if my and cur_year is None:
+                    cur_year = int(my.group(1))
+
+            for title in TITLE_ORDER:
+                m = TITLE_REGEX[title].search(text)
+                if not m:
+                    continue
+                seq += 1
+                polity = _polity_from_window(lines, idx)
+                decade = _decade_of_year(cur_year)
+                hits.append({
+                    "hit_id": f"OH-{seq:05d}",
+                    "title": title,
+                    "matched_form": m.group(1),
+                    "corpus": corpus,
+                    "volume": volume,
+                    "file": file_rel,
+                    "line_no": line_no,
+                    "doc_id": cur_doc,
+                    "polity": polity,
+                    "decade": decade,
+                    "quote": _excerpt(text, m.span()),
+                })
+    return hits
+
+
+def compute_counts(hits: list[dict]) -> list[dict]:
+    c_counts = {}
+    doc_titles = {}  # (doc_id, polity, decade) -> set(titles)
+    for h in hits:
+        ck = (h["title"], h["polity"], h["decade"])
+        c_counts[ck] = c_counts.get(ck, 0) + 1
+        dk = (h["doc_id"], h["polity"], h["decade"])
+        doc_titles.setdefault(dk, set()).add(h["title"])
+
+    n_counts = {}
+    for (_, polity, decade), tset in doc_titles.items():
+        if len(tset) < 2:
+            continue
+        ts = [t for t in TITLE_ORDER if t in tset]
+        for i in range(len(ts)):
+            for j in range(i + 1, len(ts)):
+                nk = (ts[i], ts[j], polity, decade)
+                n_counts[nk] = n_counts.get(nk, 0) + 1
+
+    rows = []
+    for (title, polity, decade), n in sorted(c_counts.items()):
+        rows.append({
+            "metric": "c",
+            "title": title,
+            "title_2": "",
+            "polity": polity,
+            "decade": decade,
+            "n": n,
+            "label_tafsir": "tidak_dapat_ditafsirkan" if n < 5 else "deskriptif_saja",
+        })
+    for (t1, t2, polity, decade), n in sorted(n_counts.items()):
+        rows.append({
+            "metric": "N",
+            "title": t1,
+            "title_2": t2,
+            "polity": polity,
+            "decade": decade,
+            "n": n,
+            "label_tafsir": "tidak_dapat_ditafsirkan" if n < 5 else "deskriptif_saja",
+        })
+    return rows
+
+
+def sample_hits_for_precision(hits: list[dict], per_title: int = 20, seed: int = 20261209) -> list[dict]:
+    rng = random.Random(seed)
+    out = []
+    for title in TITLE_ORDER:
+        pool = [h for h in hits if h["title"] == title]
+        chosen = rng.sample(pool, min(per_title, len(pool)))
+        chosen.sort(key=lambda x: x["hit_id"])
+        out.extend(chosen)
+    return out
+
+
+def _write_csv(path: Path, columns: list[str], rows: list[dict]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=columns, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def run(root: Path = ROOT, hits_out: Path = DEFAULT_HITS, counts_out: Path = DEFAULT_COUNTS, db_path: Path | None = None):
+    hits = extract_hits(root, db_path)
+    counts = compute_counts(hits)
+    _write_csv(hits_out, HITS_COLUMNS, hits)
+    _write_csv(counts_out, COUNTS_COLUMNS, counts)
+    return hits, counts
+
+
+if __name__ == "__main__":
+    hits, counts = run()
+    print(f"wrote {len(hits)} hits to {DEFAULT_HITS.relative_to(ROOT)} and {len(counts)} count rows to {DEFAULT_COUNTS.relative_to(ROOT)}")
