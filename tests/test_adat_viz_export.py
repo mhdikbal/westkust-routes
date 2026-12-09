@@ -305,7 +305,9 @@ class VizExport(unittest.TestCase):
         self.assertEqual((e65["from"], e65["to"], e65["kind"], e65["year"]), ("SUNGAI_PAGU", "BAYANG_LOCAL", "HOSTILE", 1665))
         self.assertTrue(any("berggasten" in q["quote"] for q in e65["evidence"]))
         gap = next(g for g in self.v["evidence_gaps"] if g["id"] == "KUBUANG_BAYANG_MOBILITY")
-        self.assertIn("1727", gap["note"])                                            # istilah Tigablas Kotta baru terlihat 1727 (CD5)
+        self.assertIn("1683", gap["note"])                                            # GM IV: Tigablas Cottas sudah dipakai 1683-1684
+        self.assertIn("1738", gap["note"])                                            # GM X: ponguls Tigablas Cottas bersengketa di Bayang 1738
+        self.assertIn("Cotte Anoe", gap["note"])
         anc = {a["polity"] for a in self.v["polity_anchors"]}
         self.assertTrue({"BAYANG_LOCAL", "KUBUANG_TIGO_BALEH"} <= anc)
 
