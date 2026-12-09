@@ -566,6 +566,7 @@ function renderHolder(h) {
     <h3>Kutipan sumber primer</h3>${evidenceHtml(h.evidence) || '<p class="muted">Tidak ada kutipan pada pemegang ini; lihat sisinya.</p>'}
     ${grafKandidatHtml('holder', h)}
     ${holderTimelineHtml(h)}
+    ${crossreadSectionHtml(h.id)}
     ${secondaryHtml(h.id)}${linkList(d.edges.filter((e) => e.from === h.id || e.to === h.id), h.id)}`;
 }
 function renderTitle(t) {
@@ -581,6 +582,7 @@ function renderTitle(t) {
     ${t.note ? `<p class="muted">${esc(t.note)}</p>` : ''}
     <h3>Pemegang (${hs.length})</h3><ul>${hs.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${periodText(h.period)} · ${esc(h.label)}</a></li>`).join('')}</ul>
     ${grafKandidatHtml('title', t)}
+    ${crossreadSectionHtml(t.id)}
     ${secondaryHtml(t.id)}`;
 }
 function renderEdge(e) {
@@ -667,7 +669,65 @@ function renderPlacePanel(pl) {
 }
 const PLACE_STATUS_LABEL = { HYPOTHESIS_RESEARCHER: 'hipotesis peneliti', CANDIDATE_READING: 'usulan pembacaan (bukan pernyataan peneliti, belum diputuskan peneliti)', SOURCE_STATED: 'dinyatakan sumber' };
 function renderPlace(p) {
-  return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>${esc(PLACE_STATUS_LABEL[p.status] || p.status)}</dd></dl>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}${p.evidence && p.evidence.length ? `<h3>Kutipan asli</h3>${evidenceHtml(p.evidence)}` : ''}${secondaryHtml(p.id)}`;
+  return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>${esc(PLACE_STATUS_LABEL[p.status] || p.status)}</dd></dl>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}${p.evidence && p.evidence.length ? `<h3>Kutipan asli</h3>${evidenceHtml(p.evidence)}` : ''}${crossreadSectionHtml(p.id)}${secondaryHtml(p.id)}`;
+}
+const CROSSREAD_INTRO = 'Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain. Kesesuaian dengan De Leeuw dan Wells belum tentu independen karena bersumber VOC yang sama.';
+const CROSSREAD_REL_ORDER = [
+  { id: 'SESUAI', label: 'sejalan (belum tentu independen)' },
+  { id: 'BERBEDA', label: 'berbeda' },
+  { id: 'KONTEKS_TAMBAHAN', label: 'konteks tambahan' },
+  { id: 'TIDAK_ADA_PADANAN', label: 'tidak ditemukan padanan (hasil pencarian, bukan bukti ketiadaan)' },
+];
+const CROSSREAD_REL_LABEL = Object.fromEntries(CROSSREAD_REL_ORDER.map((x) => [x.id, x.label]));
+function crossreadRowHtml(r, showLinks = true) {
+  const ll = r.letter_locator || {};
+  const letterLoc = `${ll.volume || 'DR1673'} (${ll.file || 'docs/DR/DR1673.md'}) · baris ${ll.line_start}${ll.line_end && ll.line_end !== ll.line_start ? '–' + ll.line_end : ''}`;
+  let otherLoc = '—';
+  if (r.other_locator) {
+    const ol = r.other_locator;
+    otherLoc = `${ol.file} · baris ${ol.line_start}${ol.line_end !== ol.line_start ? '–' + ol.line_end : ''}`;
+  } else if (r.claim_id) {
+    otherLoc = `klaim ${r.claim_id} (secondary_claims.json)`;
+  } else if (r.other_search_scope) {
+    otherLoc = r.other_search_scope;
+  }
+  const relLabel = CROSSREAD_REL_LABEL[r.relation] || r.relation;
+  const linksHtml = showLinks && r.links?.length
+    ? `<p class="cr-links"><small>Terkait ranji: ${r.links.map((lid) => `<a href="#" data-focus="${esc(lid)}">${esc(nameOf(lid))}</a>`).join(' · ')}</small></p>`
+    : '';
+  return `<article class="crossread-row" data-cr-id="${esc(r.id)}" data-relation="${esc(r.relation)}">
+    <div class="cr-head"><b>${esc(r.id)}</b> · ${esc(r.topic)} <span class="badge crossread-rel-badge" data-relation="${esc(r.relation)}">${esc(relLabel)}</span></div>
+    <blockquote class="cr-quote" lang="nl">“${esc(r.letter_quote)}”<span class="loc">${esc(letterLoc)}</span></blockquote>
+    <div class="cr-other"><b>Sumber lain:</b> ${esc(r.other_source)} <span class="muted">(${esc(r.other_kind)})</span>
+      <blockquote class="cr-quote sec">${r.other_quote ? `“${esc(r.other_quote)}”` : '<em>(hasil pencarian)</em>'}<span class="loc">${esc(otherLoc)}</span></blockquote>
+    </div>
+    <p class="cr-indep"><b>Independensi:</b> ${esc(r.independence)}</p>
+    ${linksHtml}
+  </article>`;
+}
+function renderCrossreadPanel() {
+  const rows = state.data.crossread || [];
+  const groupsHtml = CROSSREAD_REL_ORDER.map((rel) => {
+    const items = rows.filter((r) => r.relation === rel.id);
+    return `<div class="crossread-group" data-relation="${esc(rel.id)}">
+      <h3>${esc(rel.label)} (${items.length})</h3>
+      ${items.map((r) => crossreadRowHtml(r, true)).join('')}
+    </div>`;
+  }).join('');
+  return `<section id="crossread-panel" class="crossread-panel" aria-label="Pembacaan silang">
+    <h2>Pembacaan silang (${rows.length})</h2>
+    <p class="warn crossread-intro">${esc(CROSSREAD_INTRO)}</p>
+    ${groupsHtml}
+  </section>`;
+}
+function crossreadSectionHtml(entityId) {
+  const items = (state.data.crossread || []).filter((r) => (r.links || []).includes(entityId));
+  if (!items.length) return '';
+  return `<section id="entity-crossread" class="entity-crossread" aria-label="Pembacaan silang">
+    <h3>Pembacaan silang (${items.length})</h3>
+    <p class="muted crossread-intro">${esc(CROSSREAD_INTRO)}</p>
+    ${items.map((r) => crossreadRowHtml(r, false)).join('')}
+  </section>`;
 }
 const OFFICE_CLASSES = [
   { id: 'SEZAMAN', label: 'Sezaman (VOC/CD)' },
@@ -835,6 +895,7 @@ function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1));
   $('btn-analysis').addEventListener('click', () => { $('panel-body').innerHTML = renderAnalysis(); });
+  $('btn-crossread')?.addEventListener('click', () => { $('panel-body').innerHTML = renderCrossreadPanel(); wirePanelLinks(); });
   $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));

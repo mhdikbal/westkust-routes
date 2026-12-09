@@ -907,6 +907,151 @@ if (webgl) {
   ok('V-85 tanpa kata terlarang, kotak peringatan persis, 0 svg/line/path, 50 entri terjangkau, 0 tumpang-tindih klaster, 0 gulir horizontal 390x844',
     v85Pass,
     `warn=${v85Desk.warnOk} svgs=${v85Desk.svgs} forb=${v85Desk.forb.join(',') || '0'} ov=${v85Desk.overlap} mob(hs=${v85Mob.overflow},co=${v85Mob.cardsOverflow},n=${v85Mob.total},cls=${v85Mob.countsVis.join('/')})`);
+
+  // V-87..V-89: panel Pembacaan silang (15 baris) & bagian per-entitas
+  const WANT_CR_INTRO = 'Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain. Kesesuaian dengan De Leeuw dan Wells belum tentu independen karena bersumber VOC yang sama.';
+  const WANT_CR_LABELS = {
+    SESUAI: 'sejalan (belum tentu independen)',
+    BERBEDA: 'berbeda',
+    KONTEKS_TAMBAHAN: 'konteks tambahan',
+    TIDAK_ADA_PADANAN: 'tidak ditemukan padanan (hasil pencarian, bukan bukti ketiadaan)',
+  };
+  const FORB_V89 = ['terbukti', 'dikonfirmasi', 'membuktikan', 'orang yang sama', 'identik', 'berasal dari', 'diturunkan', 'meniru'];
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(450);
+
+  const crBtn = page.locator('#btn-crossread');
+  const crBtnOk = (await crBtn.count()) === 1 && /Pembacaan silang/i.test(await crBtn.innerText());
+  if (crBtnOk) {
+    await crBtn.click();
+    await page.waitForTimeout(250);
+  }
+  await page.screenshot({ path: SHOTS + '/adat_pembacaan_silang_1440.png' });
+
+  const v87 = await page.evaluate(({ wantIntro, wantLabels }) => {
+    const panel = document.getElementById('crossread-panel');
+    if (!panel) return { exists: false };
+    const intro = panel.querySelector('.crossread-intro')?.innerText.trim() || '';
+    const groups = {};
+    for (const rel of Object.keys(wantLabels)) {
+      const g = panel.querySelector(`.crossread-group[data-relation="${rel}"]`);
+      const h = g?.querySelector('h3')?.innerText || '';
+      groups[rel] = { ok: !!g && h.includes(wantLabels[rel]), n: g ? g.querySelectorAll('.crossread-row').length : 0 };
+    }
+    const rows = [...panel.querySelectorAll('.crossread-row')];
+    const dataById = new Map((window.adatViz.state.data.crossread || []).map((r) => [r.id, r]));
+    let badRows = [];
+    for (const el of rows) {
+      const id = el.dataset.crId;
+      const r = dataById.get(id);
+      const txt = el.innerText || '';
+      const hasLetterQ = r && txt.includes(r.letter_quote);
+      const hasOtherSrc = r && txt.includes(r.other_source);
+      const hasOtherQ = r && (r.other_quote ? txt.includes(r.other_quote) : txt.includes('(hasil pencarian)'));
+      const hasIndep = r && txt.includes(r.independence);
+      const hasLoc = r && txt.includes('DR1673') && txt.includes(String(r.letter_locator.line_start));
+      if (!hasLetterQ || !hasOtherSrc || !hasOtherQ || !hasIndep || !hasLoc) badRows.push(id);
+    }
+    const pr = panel.getBoundingClientRect();
+    const clusterCards = [...document.querySelectorAll('.label.card, .ruler-item')].filter((e) => {
+      const st = getComputedStyle(e); const r = e.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    });
+    let overlap = 0;
+    for (const c of clusterCards) {
+      const r = c.getBoundingClientRect();
+      if (pr.left < r.right - 1 && r.left < pr.right - 1 && pr.top < r.bottom - 1 && r.top < pr.bottom - 1) overlap++;
+    }
+    return {
+      exists: true,
+      introOk: intro === wantIntro,
+      groupsOk: Object.values(groups).every((g) => g.ok && g.n > 0),
+      total: rows.length,
+      badRows,
+      overlap,
+      panelText: panel.innerText || '',
+      negRows: rows.filter((el) => el.dataset.relation === 'TIDAK_ADA_PADANAN').map((el) => ({ id: el.dataset.crId, txt: el.innerText || '' })),
+    };
+  }, { wantIntro: WANT_CR_INTRO, wantLabels: WANT_CR_LABELS });
+
+  ok('V-87 tombol "Pembacaan silang" membuka panel 15 baris dikelompokkan 4 label relation, memuat kutipan, sumber, independence, lokator, dan pengantar persis',
+    crBtnOk && v87.exists && v87.introOk && v87.groupsOk && v87.total === 15 && v87.badRows.length === 0,
+    `btn=${crBtnOk} ex=${v87.exists} intro=${v87.introOk} grp=${v87.groupsOk} n=${v87.total} bad=${v87.badRows?.join(',') || '0'}`);
+
+  // V-88: per-entitas TITLE:SIRY_NARA (8 baris sesuai tabel A1), PLACE:REVIER_PAGO (5 baris), dan dua pemegang Radja Bandara (CR12)
+  const readEntityCr = async (id) => {
+    await page.evaluate((x) => window.adatViz.focus(x), id);
+    await page.waitForTimeout(250);
+    return page.evaluate(() => {
+      const sec = document.getElementById('entity-crossread');
+      if (!sec) return { exists: false, ids: [], text: '', negRows: [] };
+      const rows = [...sec.querySelectorAll('.crossread-row')];
+      return {
+        exists: true,
+        ids: rows.map((r) => r.dataset.crId).sort(),
+        text: sec.innerText || '',
+        negRows: rows.filter((r) => r.dataset.relation === 'TIDAK_ADA_PADANAN').map((r) => ({ id: r.dataset.crId, txt: r.innerText || '' })),
+      };
+    });
+  };
+  const crSiry = await readEntityCr('TITLE:SIRY_NARA');
+  await page.locator('#entity-crossread').scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: SHOTS + '/adat_crossread_siry_1440.png' });
+  const crPago = await readEntityCr('PLACE:REVIER_PAGO');
+  const crSac = await readEntityCr('H:BENDAHARA_INDRAPURA_SACOMBACK_1673');
+  const crZey = await readEntityCr('H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673');
+
+  const wantSiry = ['CR01', 'CR02', 'CR04', 'CR05', 'CR10', 'CR11', 'CR14', 'CR15']; // 8 baris sesuai tabel A1 (koreksi dari 9)
+  const wantPago = ['CR01', 'CR02', 'CR03', 'CR04', 'CR10'];
+  const v88Pass = crSiry.exists && crSiry.ids.join(',') === wantSiry.join(',')
+    && crPago.exists && crPago.ids.join(',') === wantPago.join(',')
+    && crSac.exists && crSac.ids.join(',') === 'CR12' && crSac.text.includes(WANT_CR_LABELS.TIDAK_ADA_PADANAN)
+    && crZey.exists && crZey.ids.join(',') === 'CR12' && crZey.text.includes(WANT_CR_LABELS.TIDAK_ADA_PADANAN);
+  ok('V-88 bagian Pembacaan silang per entitas: TITLE:SIRY_NARA (8 baris tabel A1), PLACE:REVIER_PAGO (5 baris), kedua Radja Bandara Indrapura (CR12)',
+    v88Pass,
+    `siry=${crSiry.ids.length} pago=${crPago.ids.length} sac=${crSac.ids.join(',')} zey=${crZey.ids.join(',')}`);
+
+  // V-89: kata terlarang, hasil negatif wajib "bukan bukti ketiadaan", 0 tumpang-tindih klaster, 390x844 tanpa gulir horizontal
+  const allCrTexts = [v87.panelText || '', crSiry.text, crPago.text, crSac.text, crZey.text];
+  const forbHits89 = [...new Set(FORB_V89.filter((w) => allCrTexts.some((t) => t.toLowerCase().includes(w))))];
+  const allNegRows = [...(v87.negRows || []), ...crSiry.negRows, ...crPago.negRows, ...crSac.negRows, ...crZey.negRows];
+  const badNeg89 = allNegRows.filter((r) => !r.txt.toLowerCase().includes('bukan bukti ketiadaan')).map((r) => r.id);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(350);
+  if ((await page.locator('#btn-crossread').count()) === 1) {
+    await page.locator('#btn-crossread').click();
+    await page.waitForTimeout(200);
+    await page.locator('#crossread-panel').scrollIntoViewIfNeeded().catch(() => {});
+    await page.waitForTimeout(150);
+  }
+  await page.screenshot({ path: SHOTS + '/adat_pembacaan_silang_390.png' });
+  const v89MobList = await page.evaluate(() => ({
+    exists: !!document.getElementById('crossread-panel'),
+    hScroll: document.documentElement.scrollWidth - window.innerWidth,
+  }));
+
+  await page.evaluate(() => window.adatViz.focus('TITLE:SIRY_NARA'));
+  await page.waitForTimeout(250);
+  await page.locator('#entity-crossread').scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: SHOTS + '/adat_crossread_siry_390.png' });
+  const v89MobSiry = await page.evaluate(() => ({
+    exists: !!document.getElementById('entity-crossread'),
+    hScroll: document.documentElement.scrollWidth - window.innerWidth,
+  }));
+
+  const v89Pass = v87.exists && forbHits89.length === 0 && badNeg89.length === 0 && (v87.overlap === 0)
+    && v89MobList.exists && v89MobList.hScroll <= 1 && v89MobSiry.exists && v89MobSiry.hScroll <= 1;
+  ok('V-89 Pembacaan silang tanpa kata terlarang, hasil negatif memuat "bukan bukti ketiadaan", 0 tumpang-tindih klaster, 0 gulir horizontal 390x844',
+    v89Pass,
+    `forb=${forbHits89.join(',') || '0'} badNeg=${badNeg89.join(',') || '0'} ov=${v87.overlap} mobList(ex=${v89MobList.exists},hs=${v89MobList.hScroll}) mobSiry(ex=${v89MobSiry.exists},hs=${v89MobSiry.hScroll})`);
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
