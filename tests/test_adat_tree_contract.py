@@ -675,7 +675,38 @@ class SeedKeyserSuccession1676(unittest.TestCase):
         self.assertEqual(len(lk), 1)
         self.assertEqual((lk[0]["link_type"], lk[0]["status"]), ("POSSIBLE_SAME_HOLDER", "CANDIDATE"))
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
-        self.assertFalse(any("H:COUSIJN_KEYSER_1676" in p or "H:SOON_KEYSER_1676" in p for p in pairs))   # anak dan sepupu tidak ditautkan ke susterszone 1674
+        self.assertFalse(any("H:SUSTERSZONE_KEYSER_1674" in p for p in pairs))   # susterszone 1674 tidak ditautkan ke anak/sepupu 1676 maupun 1679
+
+
+class SeedKeyser1679Division(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+
+    def test_1676_and_1679_divisions_only_candidate_links(self):
+        want = {("H:SOON_KEYSER_1676", "H:GEADOPTEERDE_SOON_1679"), ("H:COUSIJN_KEYSER_1676", "H:NEVE_1679"), ("H:KEYSER_OVERLEDEN_1676", "H:KEYSER_LAMA_1679")}
+        got = {(l["a"], l["b"]) for l in self.d["holder_links"] if (l["a"], l["b"]) in want}
+        self.assertEqual(got, want)
+        for l in self.d["holder_links"]:
+            if (l["a"], l["b"]) in want:
+                self.assertEqual((l["link_type"], l["status"]), ("POSSIBLE_SAME_HOLDER", "CANDIDATE"))
+                self.assertIn("bukan bukti", l["basis"].lower())
+        basis = " ".join(l["basis"] for l in self.d["holder_links"] if (l["a"], l["b"]) in want).lower()
+        self.assertIn("buytenkant", basis); self.assertIn("binnenkant", basis)       # sisi luar/dalam sebagai dasar kecocokan
+
+    def test_califatoela_1679_vassal_of_old_keyser_not_the_keyser(self):
+        c = self.h["H:CALIFATOELA_1679"]
+        self.assertEqual((c["holder_kind"], c["identity_status"]), ("NAMED_UNBOUND", "UNRESOLVED"))
+        self.assertEqual(c["evidence"][0]["locator"]["volume"], "DR1679")
+        e = {x["edge_id"]: x for x in self.d["structure_edges"]}["SE:CALIFATOELA_VASSAL_KEYSER_LAMA_1679"]
+        self.assertEqual((e["kind"], e["from_id"], e["to_id"]), ("MEMBAWAHI", "H:CALIFATOELA_1679", "H:KEYSER_LAMA_1679"))
+        a = self.h["H:AHHMADSCHAAH_1679"]
+        self.assertEqual((a["title_line_id"], a["period"]), ("TITLE:ACHMET_CHIA_MINANGKABAU", "1679"))
+        lk = [l for l in self.d["holder_links"] if {l["a"], l["b"]} == {"H:AHHMADSCHAAH_1679", "H:CALIFATOELA_1679"}]
+        self.assertEqual(len(lk), 1); self.assertEqual(lk[0]["status"], "CANDIDATE")
+        pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertFalse(any("H:AHHMADSCHAAH_1679" in p and "H:KEYSER_LAMA_1679" in p for p in pairs))      # Ahhmadschaah bukan Keyser yang wafat
 
 
 if __name__ == "__main__":

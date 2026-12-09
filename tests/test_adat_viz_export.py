@@ -319,7 +319,7 @@ class VizExport(unittest.TestCase):
 
     def test_ahmad_syah_contexts_exported_without_merging_identity(self):
         a = self.v["ahmad_syah"]
-        self.assertEqual(len(a["contexts"]), 12)
+        self.assertEqual(len(a["contexts"]), 13)
         groups = {g["id"]: g for g in a["groups"]}
         for k in ("INDRAGIRI_1664", "BAYANG", "MINANGKABAU_1679", "MINANGKABAU_1680"):
             self.assertIn(k, groups)

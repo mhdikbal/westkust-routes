@@ -219,6 +219,22 @@
       "status": "CANDIDATE"
     },
     {
+      "a": "H:AHHMADSCHAAH_1679",
+      "b": "H:CALIFATOELA_1679",
+      "basis": "Kandidat saja, bukan bukti: utusan 'Coninck van Manicabo' tiba 25 Jan 1679 lewat Jambi (DR1679 L14727-14731); Hurdt menyebut raja itu Zulthan Califatoela, dan surat 25 Jan ditandatangani Sulthan Ahhmadschaah, yang menyebut dirinya wakil Tuhan (khalifatullah). Surat tidak menyebut nama Califatoela.",
+      "link_id": "LK:AHHMADSCHAAH_CALIFATOELA_1679",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:COUSIJN_KEYSER_1676",
+      "b": "H:NEVE_1679",
+      "basis": "Kandidat saja, bukan bukti: 1676 sepupu memerintah ke timur (binnenkant); 1679 neve memegang binnenkant. 'neve/neef' Belanda abad ke-17 bisa kemenakan atau sepupu.",
+      "link_id": "LK:COUSIJN_1676_NEVE_1679",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
       "a": "H:KEYSER_OVERLEDEN_1676",
       "b": "H:KEYSER_MANICABO_1674",
       "basis": "Kandidat saja: keduanya Keyser Manicabo yang disebut wafat dalam surat 1674 dan 1676; sumber tidak menyatakan satu orang.",
@@ -227,10 +243,26 @@
       "status": "CANDIDATE"
     },
     {
+      "a": "H:KEYSER_OVERLEDEN_1676",
+      "b": "H:KEYSER_LAMA_1679",
+      "basis": "Kandidat saja, bukan bukti: keduanya Keyser Manicabo yang wafat dan pemerintahannya terbagi dua; sumber 1676 dan 1679 tidak saling menyebut.",
+      "link_id": "LK:KEYSER_1676_LAMA_1679",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
       "a": "H:RADJA_MAMOULIA_SILLIDA_1663",
       "b": "H:RADJA_MAMOELIA_1673",
       "basis": "Kandidat saja, bukan bukti: ejaan sama; Batangcapas dan Sillida sama-sama bandar Bandar X (DR1663 L4491-4502); bermaagschap dengan Indrapura selaras dengan Radja Dewi, putri Radja Mamoelia Batangcapas, yang menjadi nenek Sultan Mahometsia (DR1673 L8356-8362). Sumber 1673 menceritakan masa lampau; kesamaan orang tidak dinyatakan.",
       "link_id": "LK:MAMOULIA_SILLIDA_BATANGCAPAS",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:SOON_KEYSER_1676",
+      "b": "H:GEADOPTEERDE_SOON_1679",
+      "basis": "Kandidat saja, bukan bukti: 1676 anak almarhum memerintah dataran tinggi berbatasan Padang; 1679 anak angkat memegang buytenkant. 'soon' bisa anak angkat; keduanya kabar dari pejabat berbeda.",
+      "link_id": "LK:SOON_1676_GEADOPTEERDE_1679",
       "link_type": "POSSIBLE_SAME_HOLDER",
       "status": "CANDIDATE"
     }
@@ -377,6 +409,27 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/DR/DR1679.md",
+            "line_end": 1831,
+            "line_start": 1831,
+            "volume": "DR1679"
+          },
+          "quote": "Ahhmadschaah"
+        }
+      ],
+      "holder_id": "H:AHHMADSCHAAH_1679",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Penulis surat yang diterima VOC 25 Januari 1679 lewat utusan 'Coninck van Manicabo' via Jambi; surat menyebut dia raja atas seluruh 'ryck van Manicabo' dan cucu Alexander (L1806-1827), turun dari gunung Sigertang Mahamirou ke gunung Sigentang Panggiringan di atas Palembang (L1820-1822). Surat sendiri tidak menyebut Califatoela.",
+      "period": "1679",
+      "place_hint": "Minangkabau (menurut surat); perbukitan Jambi-Palembang (menurut Hurdt)",
+      "source_form": "Sulthan Ahhmadschaah",
+      "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1680.md",
             "line_end": 7518,
             "line_start": 7517,
@@ -413,6 +466,27 @@
       "period": "1677",
       "place_hint": "Padang/Cottatenga",
       "source_form": "nachoda Bongsoe",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1679.md",
+            "line_end": 14750,
+            "line_start": 14748,
+            "volume": "DR1679"
+          },
+          "quote": "Zulthan Califatoela genaemt"
+        }
+      ],
+      "holder_id": "H:CALIFATOELA_1679",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "Menurut commandeur Hurdt (surat 5 Juni 1679 dari Padang): orang 'gansch vermetel en opgeblasen' yang menyebut diri Coninck van Manincabo; menguasai pegunungan antara Jambi dan Palembang (L14750-14751); vassal Keyser lama. Califatoela dibaca peneliti sebagai Khalifatullah; belum diverifikasi.",
+      "period": "1679",
+      "place_hint": "perbukitan antara Jambi dan Palembang",
+      "source_form": "Zulthan Califatoela",
       "title_line_id": null
     },
     {
@@ -2405,6 +2479,21 @@
       "note": "Empat Koning \"alle afkomstig van de oude Songypagouers\" (L4510-4513); asal-usul wilayah/kelompok, bukan hubungan orang tua-anak antar orang.",
       "quote": "naem dragen ende werden als vaders erkent.",
       "to_id": "STRUCT:SUNGAI_PAGU"
+    },
+    {
+      "confidence": "MEDIUM",
+      "edge_id": "SE:CALIFATOELA_VASSAL_KEYSER_LAMA_1679",
+      "from_id": "H:CALIFATOELA_1679",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/DR/DR1679.md",
+        "line_end": 14752,
+        "line_start": 14750,
+        "volume": "DR1679"
+      },
+      "note": "Vassal ('vassael geweest zynde van den ouden overleden Keyser van Manincabo') menurut Hurdt 1679; yang dinyatakan bawahan bukan Keyser itu sendiri.",
+      "quote": "vassael geweest zynde van den ouden overleden",
+      "to_id": "H:KEYSER_LAMA_1679"
     },
     {
       "confidence": "MEDIUM",

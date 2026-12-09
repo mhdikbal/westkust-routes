@@ -71,7 +71,7 @@
      "line_start": 1812,
      "volume": "DR1679"
     },
-    "note": "Surat Sulthan Ahhmadschaah: raja atas \"gandsche ryck van Manicabo\" yang mengaku cucu Alexander (L1810-1827). Ejaan \"Ahhmadschaah\" paling dekat dengan \"Ahmad Syah\".",
+    "note": "Surat Sulthan Ahhmadschaah: raja atas \"gandsche ryck van Manicabo\" yang mengaku cucu Alexander (L1810-1827). Ejaan \"Ahhmadschaah\" paling dekat dengan \"Ahmad Syah\". Menurut komandan Hurdt (DR1679 L14748-14755) raja itu Zulthan Califatoela, orang vermetel yang menguasai perbukitan antara Jambi dan Palembang dan vassal Keyser lama yang sudah wafat; jadi bukan Keyser yang wafat.",
     "place": "Minangkabau (surat kepada Capiteyn Moor)",
     "quote": "Ahhmadschaah",
     "year": 1679
@@ -180,6 +180,21 @@
     "place": "Bayang",
     "quote": "by Jang de Pertuan Sultan Achmet-chia tot Bajangh,",
     "year": 1681
+   },
+   {
+    "context": "JAMBI_PALEMBANG_1679",
+    "form": "Zulthan Califatoela",
+    "id": "AS13",
+    "locator": {
+     "corpus": "DR",
+     "line_end": 14749,
+     "line_start": 14749,
+     "volume": "DR1679"
+    },
+    "note": "Hurdt (Padang, 5 Juni 1679): orang yang menyebut diri Coninck van Manincabo, penguasa pegunungan antara Jambi dan Palembang, vassael van den ouden overleden Keyser; setelah wafat Keyser itu kerajaan terbagi dua (buytenkant: anak angkat; binnenkant: neve). Nama Califatoela dan Ahhmadschaah (AS05) belum terbukti satu orang.",
+    "place": "perbukitan antara Jambi dan Palembang",
+    "quote": "Califatoela",
+    "year": 1679
    }
   ],
   "groups": [
@@ -229,6 +244,14 @@
     "id": "MINANGKABAU_1679",
     "n": 1,
     "place": "Minangkabau (surat kepada Capiteyn Moor)",
+    "years": [
+     1679
+    ]
+   },
+   {
+    "id": "JAMBI_PALEMBANG_1679",
+    "n": 1,
+    "place": "perbukitan antara Jambi dan Palembang",
     "years": [
      1679
     ]
@@ -29108,10 +29131,12 @@
   },
   {
    "ids": [
-    "R8-0036"
+    "R8-0036",
+    "H:CALIFATOELA_1679"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
+    "Zulthan Califatoela",
     "Zulthan Califatoela"
    ],
    "place_id": "PLACE:LUAR",
@@ -29538,16 +29563,17 @@
     "R8-0037",
     "R8-0038",
     "R8-0039",
+    "H:AHHMADSCHAAH_1679",
     "H:KEYSER_LAMA_1679"
    ],
-   "n": 6,
+   "n": 7,
    "names": [
     "Sulthan Ahhmadschaah",
     "Chattib Zierie Negrie; Pangoul",
     "(tanpa nama) ouden overleden K",
     "(tanpa nama) des Keysers geado",
     "(tanpa nama) desselffs neve",
-    "den ouden overleden Keyser van"
+    "Sulthan Ahhmadschaah"
    ],
    "place_id": "PLACE:MINANGKABAU",
    "x": 35,
@@ -31864,6 +31890,16 @@
      "polity": null
     },
     {
+     "id": "H:AHHMADSCHAAH_1679",
+     "label": "Sulthan Ahhmadschaah",
+     "period": [
+      1679,
+      1679
+     ],
+     "place_id": "PLACE:MINANGKABAU",
+     "polity": null
+    },
+    {
      "id": "H:ARDIMANTCHIE_1680",
      "label": "Padueca Siry Sulthan Ardimantchie",
      "period": [
@@ -32709,6 +32745,22 @@
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
+   "basis": "Kandidat saja, bukan bukti: utusan 'Coninck van Manicabo' tiba 25 Jan 1679 lewat Jambi (DR1679 L14727-14731); Hurdt menyebut raja itu Zulthan Califatoela, dan surat 25 Jan ditandatangani Sulthan Ahhmadschaah, yang menyebut dirinya wakil Tuhan (khalifatullah). Surat tidak menyebut nama Califatoela.",
+   "from": "H:AHHMADSCHAAH_1679",
+   "id": "LK:AHHMADSCHAAH_CALIFATOELA_1679",
+   "status": "CANDIDATE",
+   "to": "H:CALIFATOELA_1679",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
+   "basis": "Kandidat saja, bukan bukti: 1676 sepupu memerintah ke timur (binnenkant); 1679 neve memegang binnenkant. 'neve/neef' Belanda abad ke-17 bisa kemenakan atau sepupu.",
+   "from": "H:COUSIJN_KEYSER_1676",
+   "id": "LK:COUSIJN_1676_NEVE_1679",
+   "status": "CANDIDATE",
+   "to": "H:NEVE_1679",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
    "basis": "Kandidat saja: keduanya Keyser Manicabo yang disebut wafat dalam surat 1674 dan 1676; sumber tidak menyatakan satu orang.",
    "from": "H:KEYSER_OVERLEDEN_1676",
    "id": "LK:KEYSER_1674_1676",
@@ -32717,11 +32769,27 @@
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
+   "basis": "Kandidat saja, bukan bukti: keduanya Keyser Manicabo yang wafat dan pemerintahannya terbagi dua; sumber 1676 dan 1679 tidak saling menyebut.",
+   "from": "H:KEYSER_OVERLEDEN_1676",
+   "id": "LK:KEYSER_1676_LAMA_1679",
+   "status": "CANDIDATE",
+   "to": "H:KEYSER_LAMA_1679",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
    "basis": "Kandidat saja, bukan bukti: ejaan sama; Batangcapas dan Sillida sama-sama bandar Bandar X (DR1663 L4491-4502); bermaagschap dengan Indrapura selaras dengan Radja Dewi, putri Radja Mamoelia Batangcapas, yang menjadi nenek Sultan Mahometsia (DR1673 L8356-8362). Sumber 1673 menceritakan masa lampau; kesamaan orang tidak dinyatakan.",
    "from": "H:RADJA_MAMOULIA_SILLIDA_1663",
    "id": "LK:MAMOULIA_SILLIDA_BATANGCAPAS",
    "status": "CANDIDATE",
    "to": "H:RADJA_MAMOELIA_1673",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
+   "basis": "Kandidat saja, bukan bukti: 1676 anak almarhum memerintah dataran tinggi berbatasan Padang; 1679 anak angkat memegang buytenkant. 'soon' bisa anak angkat; keduanya kabar dari pejabat berbeda.",
+   "from": "H:SOON_KEYSER_1676",
+   "id": "LK:SOON_1676_GEADOPTEERDE_1679",
+   "status": "CANDIDATE",
+   "to": "H:GEADOPTEERDE_SOON_1679",
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
@@ -32762,7 +32830,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "68fba1036ee47c555fdaf3c71e9b99523bc451b7016a41ebdf856d537bfe1e4a"
+  "seed_sha256": "88927c8d583a4e00ece153b50248cf7c4b9d7ca0bf4221cc9485c063ff931795"
  },
  "generic_forms": [
   {
@@ -33269,6 +33337,41 @@
   },
   {
    "cluster": {
+    "x": 36.038,
+    "y": 54,
+    "z": -10.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1679.md",
+      "line_end": 1831,
+      "line_start": 1831,
+      "volume": "DR1679"
+     },
+     "quote": "Ahhmadschaah"
+    }
+   ],
+   "id": "H:AHHMADSCHAAH_1679",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Sulthan Ahhmadschaah",
+   "note": "Penulis surat yang diterima VOC 25 Januari 1679 lewat utusan 'Coninck van Manicabo' via Jambi; surat menyebut dia raja atas seluruh 'ryck van Manicabo' dan cucu Alexander (L1806-1827), turun dari gunung Sigertang Mahamirou ke gunung Sigentang Panggiringan di atas Palembang (L1820-1822). Surat sendiri tidak menyebut Califatoela.",
+   "period": [
+    1679,
+    1679
+   ],
+   "place_hint": "Minangkabau (menurut surat); perbukitan Jambi-Palembang (menurut Hurdt)",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": null,
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "x": 0.0,
+   "y": 54.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 22.038,
     "y": 55,
     "z": -0.66
@@ -33336,6 +33439,42 @@
    "title_line_id": null,
    "x": 19.2,
    "y": 52.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:AHHMADSCHAAH_1679",
+   "cluster": {
+    "x": 87.594,
+    "y": 54,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1679.md",
+      "line_end": 14750,
+      "line_start": 14748,
+      "volume": "DR1679"
+     },
+     "quote": "Zulthan Califatoela genaemt"
+    }
+   ],
+   "id": "H:CALIFATOELA_1679",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Zulthan Califatoela",
+   "note": "Menurut commandeur Hurdt (surat 5 Juni 1679 dari Padang): orang 'gansch vermetel en opgeblasen' yang menyebut diri Coninck van Manincabo; menguasai pegunungan antara Jambi dan Palembang (L14750-14751); vassal Keyser lama. Califatoela dibaca peneliti sebagai Khalifatullah; belum diverifikasi.",
+   "period": [
+    1679,
+    1679
+   ],
+   "place_hint": "perbukitan antara Jambi dan Palembang",
+   "place_id": "PLACE:LUAR",
+   "polity": null,
+   "title_line_id": null,
+   "x": 1.2,
+   "y": 54.0,
    "z": 1.5
   },
   {
@@ -33766,9 +33905,9 @@
   },
   {
    "cluster": {
-    "x": 36.038,
+    "x": 34.65,
     "y": 54,
-    "z": -10.66
+    "z": -8.699
    },
    "evidence": [
     {
@@ -34013,7 +34152,7 @@
    "z": 0.0
   },
   {
-   "anchor": "H:KEYSER_LAMA_1679",
+   "anchor": "H:COUSIJN_KEYSER_1676",
    "cluster": {
     "x": 94.594,
     "y": 54,
@@ -34044,9 +34183,9 @@
    "place_id": "PLACE:UMUM",
    "polity": null,
    "title_line_id": null,
-   "x": -1.2,
+   "x": 2.4,
    "y": 54.0,
-   "z": -6.5
+   "z": -5.0
   },
   {
    "cluster": {
@@ -34999,7 +35138,7 @@
    "z": 0.0
   },
   {
-   "anchor": "H:KEYSER_OVERLEDEN_1676",
+   "anchor": "H:GEADOPTEERDE_SOON_1679",
    "cluster": {
     "x": 35.068,
     "y": 51,
@@ -35030,9 +35169,9 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": null,
    "title_line_id": null,
-   "x": -1.2,
+   "x": 2.4,
    "y": 51.0,
-   "z": -6.5
+   "z": -5.0
   },
   {
    "cluster": {
@@ -35874,7 +36013,7 @@
    "lane_z": -10,
    "last_year": 1686,
    "n_attestations": 70,
-   "n_holders": 11,
+   "n_holders": 12,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|pagar|pagaroy|pagaru",
    "researcher_glosses": [
     {
@@ -36169,7 +36308,7 @@
    "lane_z": 0,
    "last_year": 1680,
    "n_attestations": 7,
-   "n_holders": 8,
+   "n_holders": 9,
    "pattern": "andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\\bmanna\\b",
    "researcher_glosses": [],
    "slot_x": 88,
@@ -36923,6 +37062,21 @@
     "note": "Empat Koning \"alle afkomstig van de oude Songypagouers\" (L4510-4513); asal-usul wilayah/kelompok, bukan hubungan orang tua-anak antar orang.",
     "quote": "naem dragen ende werden als vaders erkent.",
     "to": "STRUCT:SUNGAI_PAGU"
+   },
+   {
+    "confidence": "MEDIUM",
+    "from": "H:CALIFATOELA_1679",
+    "id": "SE:CALIFATOELA_VASSAL_KEYSER_LAMA_1679",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1679.md",
+     "line_end": 14752,
+     "line_start": 14750,
+     "volume": "DR1679"
+    },
+    "note": "Vassal ('vassael geweest zynde van den ouden overleden Keyser van Manincabo') menurut Hurdt 1679; yang dinyatakan bawahan bukan Keyser itu sendiri.",
+    "quote": "vassael geweest zynde van den ouden overleden",
+    "to": "H:KEYSER_LAMA_1679"
    },
    {
     "confidence": "MEDIUM",
