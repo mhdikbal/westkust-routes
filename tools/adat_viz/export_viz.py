@@ -30,6 +30,19 @@ ALLIANCE_PRIMARY = ROOT / "data/research/adat_tree/alliance_primary_evidence.csv
 ALLIANCE_DL = ROOT / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv"
 BENDAHARA_OFFICES = ROOT / "data/research/adat_tree/bendahara_offices_evidence.csv"
 MELAKA_BENDAHARA = ROOT / "data/research/adat_tree/melaka_bendahara_evidence.csv"
+RANJI_GRAPH_CAND = ROOT / "data/research/adat_tree/ranji_graph_candidates.csv"
+TITLE_FORM_CAND = ROOT / "data/research/adat_tree/title_form_candidates.csv"
+GRAPH_SRC = ROOT / "data/research/graph/person_place_graph_source.json"
+LINIMASA_CSV = ROOT / "data/research/linimasa_events.csv"
+TIMELINE_VOLUME_MAP = {
+    "CD2": "CD2",
+    "CD3": "CD3",
+    "CD4": "CD4",
+    "CD6": "CD6",
+    "DR1666-1667": "1666-1667",
+    "GM04": "gm-vol04-05",
+    "GM05": "gm-vol04-05",
+}
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
 YEAR_MIN, YEAR_MAX = 1625, 1720
 Z_ATTEST = 3.0
@@ -359,6 +372,158 @@ def build_offices(seed):
     return offices
 
 
+def _parse_line_span(s):
+    m = re.match(r"^\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*$", str(s or ""))
+    if not m:
+        return None, None
+    a = int(m.group(1))
+    b = int(m.group(2)) if m.group(2) else a
+    return a, b
+
+
+def build_graph_links(seed, holders):
+    """Bangun tautan kandidat ranji-graf (dua semantik terpisah) dan cakupan graf secara dinamis."""
+    import csv as _csv
+    nodes_by_id = {}
+    actor_place = {}
+    coverage = {
+        "total_nodes": 0,
+        "total_edges": 0,
+        "edges_with_lines": 0,
+        "edges_without_locator": 0,
+        "approved_edges": 0,
+        "passage_pairs": 0,
+    }
+    if GRAPH_SRC.exists():
+        g = json.loads(GRAPH_SRC.read_text(encoding="utf-8"))
+        nodes = g.get("nodes", [])
+        edges = g.get("edges", [])
+        nodes_by_id = {n["id"]: n for n in nodes}
+        coverage["total_nodes"] = len(nodes)
+        coverage["total_edges"] = len(edges)
+        coverage["edges_without_locator"] = sum(1 for e in edges if not e.get("source_locator"))
+        coverage["edges_with_lines"] = sum(
+            1 for e in edges if e.get("source_locator") and e["source_locator"].get("fragment")
+        )
+        coverage["approved_edges"] = sum(1 for e in edges if e.get("status") == "APPROVED")
+        for e in edges:
+            src, tgt = e.get("source", ""), e.get("target", "")
+            if src.startswith("ACT-") and tgt.startswith("TOPONYM:") and src not in actor_place:
+                pl_node = nodes_by_id.get(tgt, {})
+                actor_place[src] = (tgt, pl_node.get("label"))
+
+    passage = []
+    if RANJI_GRAPH_CAND.exists():
+        with open(RANJI_GRAPH_CAND, newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                ls, le = _parse_line_span(r["ranji_lines"])
+                passage.append({
+                    "ranji_kind": r["ranji_kind"],
+                    "ranji_id": r["ranji_id"],
+                    "ranji_period": r["ranji_period"],
+                    "join_semantics": r["join_semantics"],
+                    "mapping_status": r["mapping_status"],
+                    "graph_status": r["graph_status"],
+                    "graph_edge": r["graph_edge"],
+                    "graph_actor": r["graph_actor"],
+                    "graph_actor_label": r["graph_actor_label"],
+                    "graph_place": r["graph_place"] or None,
+                    "graph_place_label": r["graph_place_label"] or None,
+                    "graph_interval": r["graph_interval"],
+                    "graph_lines": r["graph_lines"],
+                    "join_basis": r["join_basis"],
+                    "ranji_quote": r["ranji_quote"],
+                    "ranji_locator": {"volume": r["volume"], "lines": r["ranji_lines"], "line_start": ls, "line_end": le},
+                })
+
+    title_loc = {}
+    for h in sorted(holders, key=lambda x: (x["period"][0], x["id"])):
+        tid = h.get("title_line_id")
+        if tid and tid not in title_loc and h.get("evidence"):
+            loc = h["evidence"][0]["locator"]
+            title_loc[tid] = {
+                "volume": loc["volume"],
+                "line_start": loc["line_start"],
+                "line_end": loc["line_end"],
+            }
+
+    title_form = []
+    if TITLE_FORM_CAND.exists():
+        with open(TITLE_FORM_CAND, newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                aid = r["graph_actor"]
+                anode = nodes_by_id.get(aid, {})
+                gplace, gplabel = actor_place.get(aid, (None, None))
+                title_form.append({
+                    "title_line": r["title_line"],
+                    "join_semantics": r["join_semantics"],
+                    "mapping_status": r["mapping_status"],
+                    "graph_status": anode.get("status", "UNRESOLVED"),
+                    "graph_actor": aid,
+                    "graph_actor_label": r["graph_label"],
+                    "matched_form": r["matched_form"],
+                    "note": r["note"],
+                    "graph_place": gplace,
+                    "graph_place_label": gplabel,
+                    "ranji_locator": title_loc.get(r["title_line"]),
+                })
+
+    coverage["passage_pairs"] = len(passage)
+    return {"passage": passage, "title_form": title_form, "coverage": coverage}
+
+
+def build_timeline(holders):
+    """Bangun linimasa peristiwa per tahun dan tautan kecocokan periode eksplisit (bukan peristiwa yang sama)."""
+    import csv as _csv
+    timeline = {}
+    all_events = []
+    if LINIMASA_CSV.exists():
+        with open(LINIMASA_CSV, newline="", encoding="utf-8") as fh:
+            for idx, r in enumerate(_csv.DictReader(fh), 1):
+                yr = int(r["year"])
+                ev = {
+                    "id": f"LM-{idx:03d}",
+                    "source_document": r["source_document"],
+                    "source_page": r["source_page"],
+                    "year": yr,
+                    "title": r["title"],
+                    "event_type": r["event_type"],
+                }
+                all_events.append(ev)
+                timeline.setdefault(str(yr), []).append(ev)
+
+    timeline_links = {}
+    unmapped_vols = set()
+    for h in sorted(holders, key=lambda x: x["id"]):
+        lo, hi = h["period"][0] - 1, h["period"][1] + 1
+        mapped_vols = set()
+        mapped_docs = set()
+        for ev in h.get("evidence", []):
+            vol = ev["locator"].get("volume")
+            if not vol:
+                continue
+            if vol in TIMELINE_VOLUME_MAP:
+                mapped_vols.add(vol)
+                mapped_docs.add(TIMELINE_VOLUME_MAP[vol])
+            else:
+                unmapped_vols.add(vol)
+        if not mapped_docs:
+            continue
+        matched = [
+            e["id"] for e in all_events
+            if e["source_document"] in mapped_docs and lo <= e["year"] <= hi
+        ]
+        if matched:
+            timeline_links[h["id"]] = {
+                "basis": "KECOCOKAN_PERIODE",
+                "volumes": sorted(mapped_vols),
+                "source_documents": sorted(mapped_docs),
+                "event_ids": matched,
+            }
+
+    return timeline, timeline_links, sorted(unmapped_vols)
+
+
 _PG = json.loads(PLACE_GLOSSES.read_text(encoding="utf-8")) if PLACE_GLOSSES.exists() else {"glosses": [], "source": ""}
 PLACE_GLOSS_LIST = _PG["glosses"]
 PLACE_GLOSS_SRC = _PG["source"]
@@ -574,6 +739,7 @@ def build(seed_path=SEED):
         cards.append({"place_id": pid, "year": year, "n": len(ms), "ids": [t[1] for t in ms],
                       "names": [t[3][:30] for t in ms[:6]], "x": sx, "y": year - YEAR_MIN, "z": sz})
     years = [p for h in holders for p in h["period"]]
+    tl_by_year, tl_links, tl_unmapped = build_timeline(holders)
     return {
         "schema": "adat_viz/1",
         "generated_from": {"seed": str(SEED.relative_to(ROOT)), "seed_sha256": hashlib.sha256(raw).hexdigest()},
@@ -590,6 +756,10 @@ def build(seed_path=SEED):
         "cross_place_titles": cross_place_titles(holders, title_lines),
         "generic_forms": generic_forms(attestations),
         "offices": build_offices(seed),
+        "graph_links": build_graph_links(seed, holders),
+        "timeline": tl_by_year,
+        "timeline_links": tl_links,
+        "timeline_unmapped_volumes": tl_unmapped,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

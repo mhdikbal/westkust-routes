@@ -33272,6 +33272,387 @@
    ]
   }
  ],
+ "graph_links": {
+  "coverage": {
+   "approved_edges": 0,
+   "edges_with_lines": 70,
+   "edges_without_locator": 31,
+   "passage_pairs": 13,
+   "total_edges": 101,
+   "total_nodes": 70
+  },
+  "passage": [
+   {
+    "graph_actor": "ACT-CAND-000022",
+    "graph_actor_label": "Soutan Samporna [Painan ruler and translated correspondent, 25 May; DR",
+    "graph_edge": "PP-000015",
+    "graph_interval": "1661",
+    "graph_lines": "6992-7020",
+    "graph_place": "TOPONYM:TP-C003",
+    "graph_place_label": "Priaman?",
+    "graph_status": "WEAK_CANDIDATE",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SOUTAN_SAMPORNA_1661",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 7000,
+     "line_start": 7000,
+     "lines": "7000-7000",
+     "volume": "DR166"
+    },
+    "ranji_period": "1661",
+    "ranji_quote": "Nae verscheyden complimenten ende groetenissen van Soutan Samporna"
+   },
+   {
+    "graph_actor": "ACT-CAND-000022",
+    "graph_actor_label": "Soutan Samporna [Painan ruler and translated correspondent, 25 May; DR",
+    "graph_edge": "PP-000016",
+    "graph_interval": "1661",
+    "graph_lines": "6992-7020",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "WEAK_CANDIDATE",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SOUTAN_SAMPORNA_1661",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 7000,
+     "line_start": 7000,
+     "lines": "7000-7000",
+     "volume": "DR166"
+    },
+    "ranji_period": "1661",
+    "ranji_quote": "Nae verscheyden complimenten ende groetenissen van Soutan Samporna"
+   },
+   {
+    "graph_actor": "ACT-CAND-000022",
+    "graph_actor_label": "Soutan Samporna [Painan ruler and translated correspondent, 25 May; DR",
+    "graph_edge": "PP-000017",
+    "graph_interval": "1661",
+    "graph_lines": "6992-7020",
+    "graph_place": "TOPONYM:TP-XE2F421651F78A2",
+    "graph_place_label": "Painan",
+    "graph_status": "WEAK_CANDIDATE",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SOUTAN_SAMPORNA_1661",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 7000,
+     "line_start": 7000,
+     "lines": "7000-7000",
+     "volume": "DR166"
+    },
+    "ranji_period": "1661",
+    "ranji_quote": "Nae verscheyden complimenten ende groetenissen van Soutan Samporna"
+   },
+   {
+    "graph_actor": "ACT-CAND-000022",
+    "graph_actor_label": "Soutan Samporna [Painan ruler and translated correspondent, 25 May; DR",
+    "graph_edge": "PP-000018",
+    "graph_interval": "1661",
+    "graph_lines": "6992-7020",
+    "graph_place": "TOPONYM:TP-C002",
+    "graph_place_label": "Tiku?",
+    "graph_status": "WEAK_CANDIDATE",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SOUTAN_SAMPORNA_1661",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 7000,
+     "line_start": 7000,
+     "lines": "7000-7000",
+     "volume": "DR166"
+    },
+    "ranji_period": "1661",
+    "ranji_quote": "Nae verscheyden complimenten ende groetenissen van Soutan Samporna"
+   },
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 J",
+    "graph_edge": "PP-000051",
+    "graph_interval": "1666–1667",
+    "graph_lines": "14682-14702",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:RADJA_MALASHARSA_1667",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 14690,
+     "line_start": 14689,
+     "lines": "14689-14690",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "1667",
+    "ranji_quote": "Maetsuyker, bescherminge myn soon en soons sonen, Sulthan Monghametsa, Radja Malasharsa en Radja Suleman in Indrapoura t"
+   },
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 J",
+    "graph_edge": "PP-000051",
+    "graph_interval": "1666–1667",
+    "graph_lines": "14682-14702",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:RADJA_SULEMAN_1667",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 14690,
+     "line_start": 14689,
+     "lines": "14689-14690",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "1667",
+    "ranji_quote": "Maetsuyker, bescherminge myn soon en soons sonen, Sulthan Monghametsa, Radja Malasharsa en Radja Suleman in Indrapoura t"
+   },
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 J",
+    "graph_edge": "PP-000051",
+    "graph_interval": "1666–1667",
+    "graph_lines": "14682-14702",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SULTHAN_MONGHAMETSA_1667",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 14690,
+     "line_start": 14689,
+     "lines": "14689-14690",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "1667",
+    "ranji_quote": "Maetsuyker, bescherminge myn soon en soons sonen, Sulthan Monghametsa, Radja Malasharsa en Radja Suleman in Indrapoura t"
+   },
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 J",
+    "graph_edge": "PP-000051",
+    "graph_interval": "1666–1667",
+    "graph_lines": "14682-14702",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "K:AGHA_METCHA_INDRAPURA_MALASHARSA_1667",
+    "ranji_kind": "kin",
+    "ranji_locator": {
+     "line_end": 14690,
+     "line_start": 14688,
+     "lines": "14688-14690",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "",
+    "ranji_quote": "Vorders, nae dit, soo stelle ick onder den Gouverneur Generael, Joan Maetsuyker, bescherminge myn soon en soons sonen, S"
+   },
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 J",
+    "graph_edge": "PP-000051",
+    "graph_interval": "1666–1667",
+    "graph_lines": "14682-14702",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "K:AGHA_METCHA_INDRAPURA_MONGHAMETSA_1667",
+    "ranji_kind": "kin",
+    "ranji_locator": {
+     "line_end": 14690,
+     "line_start": 14688,
+     "lines": "14688-14690",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "",
+    "ranji_quote": "Vorders, nae dit, soo stelle ick onder den Gouverneur Generael, Joan Maetsuyker, bescherminge myn soon en soons sonen, S"
+   },
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 J",
+    "graph_edge": "PP-000051",
+    "graph_interval": "1666–1667",
+    "graph_lines": "14682-14702",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "K:AGHA_METCHA_INDRAPURA_SULEMAN_1667",
+    "ranji_kind": "kin",
+    "ranji_locator": {
+     "line_end": 14690,
+     "line_start": 14688,
+     "lines": "14688-14690",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "",
+    "ranji_quote": "Vorders, nae dit, soo stelle ick onder den Gouverneur Generael, Joan Maetsuyker, bescherminge myn soon en soons sonen, S"
+   },
+   {
+    "graph_actor": "ACT-CAND-000043",
+    "graph_actor_label": "Siere/Siery/Siry Nara [Selida governor wording, 26 December 1667]",
+    "graph_edge": "PP-000052",
+    "graph_interval": "1666–1667",
+    "graph_lines": "19956-20009",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SIERE_NARA_SILLIDA_1667",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 19967,
+     "line_start": 19967,
+     "lines": "19967-19967",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "1667",
+    "ranji_quote": "orangcaya Siere Nara, gouverneur in Selida"
+   },
+   {
+    "graph_actor": "ACT-CAND-000044",
+    "graph_actor_label": "Sierinara/Siery Nara [Sillida governor contexts, 1669–1670]",
+    "graph_edge": "PP-000053",
+    "graph_interval": "1666–1667",
+    "graph_lines": "35344-35359",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:AGMETTHA_LETTER_1669",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 35353,
+     "line_start": 35353,
+     "lines": "35353-35353",
+     "volume": "DR1666-1667"
+    },
+    "ranji_period": "1669",
+    "ranji_quote": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos; de"
+   },
+   {
+    "graph_actor": "ACT-CAND-000047",
+    "graph_actor_label": "Sultan Samporna / Radja Carbou [translated correspondence vs Painan de",
+    "graph_edge": "PP-000059",
+    "graph_interval": "1661",
+    "graph_lines": "6996-7013",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "WEAK_CANDIDATE",
+    "join_basis": "LOCATOR_LINE_OVERLAP",
+    "join_semantics": "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)",
+    "mapping_status": "KANDIDAT",
+    "ranji_id": "H:SOUTAN_SAMPORNA_1661",
+    "ranji_kind": "holder",
+    "ranji_locator": {
+     "line_end": 7000,
+     "line_start": 7000,
+     "lines": "7000-7000",
+     "volume": "DR166"
+    },
+    "ranji_period": "1661",
+    "ranji_quote": "Nae verscheyden complimenten ende groetenissen van Soutan Samporna"
+   }
+  ],
+  "title_form": [
+   {
+    "graph_actor": "ACT-CAND-000042",
+    "graph_actor_label": "Siery Nara [Sillida translated-letter signatory/governor wording, 18 June 1667]",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_semantics": "BENTUK_GELAR_SAMA",
+    "mapping_status": "KANDIDAT",
+    "matched_form": "siery nara",
+    "note": "Bentuk gelar sama; identitas individu tidak ditetapkan. Glosa peneliti: Datuak Sutan Sinaro (hipotesis).",
+    "ranji_locator": {
+     "line_end": 34833,
+     "line_start": 34833,
+     "volume": "DR1663"
+    },
+    "title_line": "TITLE:SIRY_NARA"
+   },
+   {
+    "graph_actor": "ACT-CAND-000043",
+    "graph_actor_label": "Siere/Siery/Siry Nara [Selida governor wording, 26 December 1667]",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_semantics": "BENTUK_GELAR_SAMA",
+    "mapping_status": "KANDIDAT",
+    "matched_form": "siry nara",
+    "note": "Bentuk gelar sama; identitas individu tidak ditetapkan. Glosa peneliti: Datuak Sutan Sinaro (hipotesis).",
+    "ranji_locator": {
+     "line_end": 34833,
+     "line_start": 34833,
+     "volume": "DR1663"
+    },
+    "title_line": "TITLE:SIRY_NARA"
+   },
+   {
+    "graph_actor": "ACT-CAND-000044",
+    "graph_actor_label": "Sierinara/Siery Nara [Sillida governor contexts, 1669–1670]",
+    "graph_place": "TOPONYM:TP-C005",
+    "graph_place_label": "Sillida?",
+    "graph_status": "UNRESOLVED",
+    "join_semantics": "BENTUK_GELAR_SAMA",
+    "mapping_status": "KANDIDAT",
+    "matched_form": "sierinara",
+    "note": "Bentuk gelar sama; identitas individu tidak ditetapkan. Glosa peneliti: Datuak Sutan Sinaro (hipotesis).",
+    "ranji_locator": {
+     "line_end": 34833,
+     "line_start": 34833,
+     "volume": "DR1663"
+    },
+    "title_line": "TITLE:SIRY_NARA"
+   },
+   {
+    "graph_actor": "ACT-CAND-000065",
+    "graph_actor_label": "Sulthan Mahomelcha of Indrapoura; Panglima Radja of Padangh; Orangcaya Siry Nara of Sillida; Orangcaya Poety of Colatenga; other grandees and subjects",
+    "graph_place": null,
+    "graph_place_label": null,
+    "graph_status": "UNRESOLVED",
+    "join_semantics": "BENTUK_GELAR_SAMA",
+    "mapping_status": "KANDIDAT",
+    "matched_form": "siry nara",
+    "note": "Bentuk gelar sama; identitas individu tidak ditetapkan. Glosa peneliti: Datuak Sutan Sinaro (hipotesis).",
+    "ranji_locator": {
+     "line_end": 34833,
+     "line_start": 34833,
+     "volume": "DR1663"
+    },
+    "title_line": "TITLE:SIRY_NARA"
+   }
+  ]
+ },
  "groups": [
   {
    "id": "MINANGKABAU",
@@ -38413,6 +38794,2288 @@
    }
   ]
  },
+ "timeline": {
+  "1600": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-001",
+    "source_document": "CD1",
+    "source_page": "47",
+    "title": "Kontrak dagang lada pertama VOC-Atjeh",
+    "year": 1600
+   }
+  ],
+  "1602": [
+   {
+    "event_type": "administratif",
+    "id": "LM-128",
+    "source_document": "lancaster-1601-1603",
+    "source_page": "1",
+    "title": "Armada Lancaster (EIC pertama) singgah di Priaman, temukan kapal Susan sudah muat lada+cengkeh",
+    "year": 1602
+   }
+  ],
+  "1607": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-002",
+    "source_document": "CD1",
+    "source_page": "74",
+    "title": "Traktat pertama: VOC dapat hak bangun pos berbenteng di Atjeh",
+    "year": 1607
+   }
+  ],
+  "1625": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-003",
+    "source_document": "1624-1629",
+    "source_page": "212",
+    "title": "VOC sendiri catat klaim yurisdiksi Atjeh TERLUAS: seluruh Sumatra",
+    "year": 1625
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-004",
+    "source_document": "1624-1629",
+    "source_page": "213",
+    "title": "VOC tarik comptoir sendiri di Atjeh krn takut pembalasan",
+    "year": 1625
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-005",
+    "source_document": "1624-1629",
+    "source_page": "223",
+    "title": "Dagang pepper Tiku dirusak monopoli Atjeh 2x dlm setahun",
+    "year": 1625
+   }
+  ],
+  "1632": [
+   {
+    "event_type": "administratif",
+    "id": "LM-006",
+    "source_document": "1631-1634",
+    "source_page": "140",
+    "title": "Iskandar Muda janji bebas tol 4 tahun, klaim yurisdiksi luas",
+    "year": 1632
+   }
+  ],
+  "1636": [
+   {
+    "event_type": "administratif",
+    "id": "LM-007",
+    "source_document": "1636",
+    "source_page": "264",
+    "title": "Pejabat pungut-tol Atjeh masih aktif di Indrapura",
+    "year": 1636
+   }
+  ],
+  "1637": [
+   {
+    "event_type": "suksesi",
+    "id": "LM-008",
+    "source_document": "1637",
+    "source_page": "99",
+    "title": "Raja Atjeh wafat, cekik putra pewaris ~14 hari sebelumnya",
+    "year": 1637
+   }
+  ],
+  "1641": [
+   {
+    "event_type": "suksesi",
+    "id": "LM-009",
+    "source_document": "CD1",
+    "source_page": "371",
+    "title": "Iskandar Thani wafat, Ratu Atjeh naik takhta",
+    "year": 1641
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-010",
+    "source_document": "CD1",
+    "source_page": "372",
+    "title": "Ratu Atjeh konfirmasi ulang bebas-tol VOC di 4 pelabuhan westkust",
+    "year": 1641
+   }
+  ],
+  "1644": [
+   {
+    "event_type": "suksesi",
+    "id": "LM-011",
+    "source_document": "1643-1644",
+    "source_page": "61",
+    "title": "Ratu Atjeh dikonfirmasi berkuasa, status di atas Pangeran Palembang",
+    "year": 1644
+   }
+  ],
+  "1647": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-012",
+    "source_document": "1647-1648",
+    "source_page": "22",
+    "title": "Surat ratu: Perak & \"segala tanah/pelabuhan\" tunduk di bawah saya",
+    "year": 1647
+   }
+  ],
+  "1648": [
+   {
+    "event_type": "administratif",
+    "id": "LM-013",
+    "source_document": "1647-1648",
+    "source_page": "94",
+    "title": "Panglima Salida undang VOC dagang langsung, sebut \"tempat baru\"",
+    "year": 1648
+   }
+  ],
+  "1649": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-014",
+    "source_document": "CD1",
+    "source_page": "555",
+    "title": "Traktat harga-tetap: monopoli lada Tiku, Priaman, Indrapoura",
+    "year": 1649
+   }
+  ],
+  "1650": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-015",
+    "source_document": "CD1",
+    "source_page": "564",
+    "title": "Traktat monopoli timah Perak (vasal Atjeh)",
+    "year": 1650
+   }
+  ],
+  "1655": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-016",
+    "source_document": "CD2",
+    "source_page": "94",
+    "title": "Damai Perak: ganti rugi 50.000 real + jadwal tol ekspor timah",
+    "year": 1655
+   }
+  ],
+  "1656": [
+   {
+    "event_type": "konflik",
+    "id": "LM-017",
+    "source_document": "1656-1657",
+    "source_page": "101",
+    "title": "VOC & Atjeh buka perang terbuka, ratu perintahkan serang westcust",
+    "year": 1656
+   }
+  ],
+  "1657": [
+   {
+    "event_type": "konflik",
+    "id": "LM-018",
+    "source_document": "1656-1657",
+    "source_page": "101",
+    "title": "Personel VOC kabur dari Sillida, kerugian ~120.000 gulden",
+    "year": 1657
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-019",
+    "source_document": "1656-1657",
+    "source_page": "131",
+    "title": "VOC kirim armada hukuman 200 tentara ke Sillida",
+    "year": 1657
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-020",
+    "source_document": "1656-1657",
+    "source_page": "171",
+    "title": "9 tawanan lolos di Sillida, 10 tetap dipasung di Priaman",
+    "year": 1657
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-021",
+    "source_document": "1656-1657",
+    "source_page": "196",
+    "title": "VOC putuskan lanjutkan perang dgn Atjeh sampai tuntutan terpenuhi",
+    "year": 1657
+   }
+  ],
+  "1659": [
+   {
+    "event_type": "konflik",
+    "id": "LM-022",
+    "source_document": "1659",
+    "source_page": "65",
+    "title": "Perang 1656-57 berlanjut, panglima pantai barat mulai terbelah",
+    "year": 1659
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-023",
+    "source_document": "1659",
+    "source_page": "111",
+    "title": "Perdamaian resmi mengakhiri perang VOC-Atjeh 1656-57",
+    "year": 1659
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-024",
+    "source_document": "CD2",
+    "source_page": "168",
+    "title": "Syarat damai resmi VOC-Atjeh (proses damai 1659)",
+    "year": 1659
+   }
+  ],
+  "1660": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-025",
+    "source_document": "1661",
+    "source_page": "570",
+    "title": "Groenewegen dihormati Ratu Achin dgn gelar & pedang",
+    "year": 1660
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-026",
+    "source_document": "CD2",
+    "source_page": "179",
+    "title": "Kontrak dagang Sillebar dengan Bantam",
+    "year": 1660
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-027",
+    "source_document": "CD2",
+    "source_page": "184",
+    "title": "Klausul yurisdiksi VOC-Indrapoura (cikal bakal lepas dari Aceh)",
+    "year": 1660
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-028",
+    "source_document": "CD2",
+    "source_page": "182",
+    "title": "Jadwal hadiah tahunan VOC ke Raja & bangsawan Indrapoura (kain, cermin/kaca)",
+    "year": 1660
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-029",
+    "source_document": "buku-padang-1718",
+    "source_page": "237",
+    "title": "Koto Tangah buka kantor VOC, sebelumnya musuh terberat Panglima Aceh",
+    "year": 1660
+   }
+  ],
+  "1661": [
+   {
+    "event_type": "konflik",
+    "id": "LM-030",
+    "source_document": "1661",
+    "source_page": "593",
+    "title": "Panglima Atjeh pakai suku Paeuw perangi Padang 4 tahun",
+    "year": 1661
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-031",
+    "source_document": "1661",
+    "source_page": "594",
+    "title": "Panglima Priaman wafat mendadak, dicurigai diracun",
+    "year": 1661
+   }
+  ],
+  "1662": [
+   {
+    "event_type": "konflik",
+    "id": "LM-032",
+    "source_document": "1663",
+    "source_page": "90",
+    "title": "Ticco (Soureradja) putuskan lepas dari mahkota Atjeh, minta lindung VOC",
+    "year": 1662
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-033",
+    "source_document": "1663",
+    "source_page": "92",
+    "title": "Indrapoura (Malafarcha & Sultan Mametcha) ikut lepas dari Atjeh",
+    "year": 1662
+   }
+  ],
+  "1663": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-034",
+    "source_document": "1663",
+    "source_page": "89",
+    "title": "Traktat Painan: pasal-pasal VOC-Songypagouers, akhiri kekuasaan Atjeh",
+    "year": 1663
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-035",
+    "source_document": "1663",
+    "source_page": "93",
+    "title": "Ancaman balas dendam Atjeh, jaringan mata-mata sudah tahu rencana",
+    "year": 1663
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-036",
+    "source_document": "CD2",
+    "source_page": "268",
+    "title": "Songypagouers (Indrapura, Painan, Padang, Tiku) resmi lepas dari Aceh",
+    "year": 1663
+   }
+  ],
+  "1664": [
+   {
+    "event_type": "konflik",
+    "id": "LM-037",
+    "source_document": "1664",
+    "source_page": "540",
+    "title": "Panglima Atjeh di Sillida kabur malam-malam ke Priaman",
+    "year": 1664
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-038",
+    "source_document": "1664",
+    "source_page": "560",
+    "title": "VOC perintahkan pengusiran paksa Achinders dari Indrapoura",
+    "year": 1664
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-039",
+    "source_document": "1664",
+    "source_page": "564",
+    "title": "600-700 orang Atjeh bertahan di benteng Priaman lawan pengusiran",
+    "year": 1664
+   }
+  ],
+  "1665": [
+   {
+    "event_type": "konflik",
+    "id": "LM-040",
+    "source_document": "1665",
+    "source_page": "648",
+    "title": "Kampanye militer tuntaskan pengusiran Atjeh dari pantai barat",
+    "year": 1665
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-041",
+    "source_document": "1665",
+    "source_page": "668",
+    "title": "VOC dirikan factorij Padang, dukung Sultan Mametcha",
+    "year": 1665
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-042",
+    "source_document": "buku-padang-1718",
+    "source_page": "237",
+    "title": "Koto Tangah diterima proteksi VOC, tolak hasutan Aceh",
+    "year": 1665
+   }
+  ],
+  "1666": [
+   {
+    "event_type": "konflik",
+    "id": "LM-184",
+    "source_document": "1666-1667",
+    "source_page": "134",
+    "title": "Batavia menerima kabar kekalahan VOC di negory Pau: 151 orang kulit putih tewas, termasuk komisaris Jacob Gruys dan kapten Jan Pigge",
+    "year": 1666
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-185",
+    "source_document": "1666-1667",
+    "source_page": "138",
+    "title": "Dewan memutuskan mengirim 500 serdadu kulit putih beserta Bugis dan Ambon ke Westkust untuk memulihkan reputasi Kompeni",
+    "year": 1666
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-186",
+    "source_document": "1666-1667",
+    "source_page": "139",
+    "title": "Abraham Verspreet ditunjuk commandeur dan komisaris ekspedisi Westkust; 300 serdadu Belanda dalam 5 kompi masing-masing 60 orang",
+    "year": 1666
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-187",
+    "source_document": "1666-1667",
+    "source_page": "141",
+    "title": "Lima jacht berangkat ke Westkust Sumatra di bawah Verspreet: Nuysenburg, Joncker, Vlielandt, Cabiliauw, Elpendam",
+    "year": 1666
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-188",
+    "source_document": "1666-1667",
+    "source_page": "181",
+    "title": "Batavia menerima missive Verspreet bertanggal 17 Oktober: kemenangan atas \"die van Pau\", reputasi Kompeni pulih",
+    "year": 1666
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-189",
+    "source_document": "1666-1667",
+    "source_page": "183",
+    "title": "Surat Padang: Quitschil menjadi gubernur Padang; Radja Bougys menjadi raja Olakan (tempat yang ditaklukkan commandeur); Radja Ambon diangkat panglima Priaman",
+    "year": 1666
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-190",
+    "source_document": "1666-1667",
+    "source_page": "186",
+    "title": "Dewan memutuskan militer dari Westkust masuk kota dan memberi hadiah kepada Poolman, Radja Palacca, dan Joncker (total f 1146:18:14)",
+    "year": 1666
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-191",
+    "source_document": "1666-1667",
+    "source_page": "189",
+    "title": "Dewan memberi Radja Palacca 20 rds untuk tiap tawanan yang diperolehnya dalam perang di Westkust, dan bersyukur atas kemenangan",
+    "year": 1666
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-192",
+    "source_document": "1666-1667",
+    "source_page": "199",
+    "title": "Armada ke Kawasan Timur berangkat di bawah komando Cornelis Speelman; Nuysenburg dan Vlielant, yang kembali dari Westkust 3 November, termasuk dalam daftar kapal",
+    "year": 1666
+   }
+  ],
+  "1667": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-043",
+    "source_document": "1681",
+    "source_page": "968",
+    "title": "Penyerahan formal Sillida & Pulau Cingkuak ke VOC",
+    "year": 1667
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-044",
+    "source_document": "CD2",
+    "source_page": "385",
+    "title": "Sillida & Pulau Cingkuak diserahkan ke VOC",
+    "year": 1667
+   }
+  ],
+  "1668": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-045",
+    "source_document": "CD2",
+    "source_page": "399",
+    "title": "Barus resmi lepas dari Aceh, sekutu Minangkabau-VOC",
+    "year": 1668
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-046",
+    "source_document": "CD2",
+    "source_page": "426",
+    "title": "Kontrak emas Majutta-Korintji",
+    "year": 1668
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-047",
+    "source_document": "CD2",
+    "source_page": "426",
+    "title": "VOC hadiahkan bendera ke orangkaya Pere",
+    "year": 1668
+   }
+  ],
+  "1670": [
+   {
+    "event_type": "konflik",
+    "id": "LM-048",
+    "source_document": "buku-padang-1718",
+    "source_page": "238",
+    "title": "Koto Tangah memberontak, nagari dibakar VOC",
+    "year": 1670
+   }
+  ],
+  "1671": [
+   {
+    "event_type": "administratif",
+    "id": "LM-049",
+    "source_document": "CD2",
+    "source_page": "449",
+    "title": "Padang serahkan sukarela tol 10% (dulu milik Aceh) ke VOC",
+    "year": 1671
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-050",
+    "source_document": "CD2",
+    "source_page": "454",
+    "title": "Pembaruan tata kelola Padang pasca-lepas Aceh",
+    "year": 1671
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-051",
+    "source_document": "CD2",
+    "source_page": "459",
+    "title": "Priaman resmi lepas dari Aceh, formula bagi-hasil tol",
+    "year": 1671
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-052",
+    "source_document": "buku-padang-1718",
+    "source_page": "238",
+    "title": "Koto Tangah traktat baru pasca pemberontakan 1670",
+    "year": 1671
+   }
+  ],
+  "1672": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-053",
+    "source_document": "CD2",
+    "source_page": "476",
+    "title": "Cinkel (Singkil) gabung aliansi anti-Aceh",
+    "year": 1672
+   }
+  ],
+  "1673": [
+   {
+    "event_type": "administratif",
+    "id": "LM-054",
+    "source_document": "CD2",
+    "source_page": "498",
+    "title": "Penyelesaian sengketa internal dua radja Barus",
+    "year": 1673
+   }
+  ],
+  "1676": [
+   {
+    "event_type": "konflik",
+    "id": "LM-121",
+    "source_document": "gm-vol04-05",
+    "source_page": "101",
+    "title": "Koto Tangah & Pauh serang Padang; Sire Narra dituduh dukung Nachoda Poety",
+    "year": 1676
+   }
+  ],
+  "1678": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-055",
+    "source_document": "CD3",
+    "source_page": "171",
+    "title": "Priaman lepas lagi ke faksi Aceh, lalu diperbarui aliansi VOC",
+    "year": 1678
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-115",
+    "source_document": "buku-vogel-1690",
+    "source_page": "715",
+    "title": "Koto Tangah dihancurkan VOC krn ingkar traktat berulang (siklus ke-2)",
+    "year": 1678
+   }
+  ],
+  "1679": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-056",
+    "source_document": "CD3",
+    "source_page": "188",
+    "title": "Bajang tunduk pasca-perang tambang emas dengan Sillida",
+    "year": 1679
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-057",
+    "source_document": "CD3",
+    "source_page": "208",
+    "title": "Baros perbarui traktat 1668, 1670, 1673",
+    "year": 1679
+   }
+  ],
+  "1680": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-058",
+    "source_document": "CD3",
+    "source_page": "230",
+    "title": "Paoeh dan Kotta-tengah tunduk, dibebaskan dari kuk kekerasan Aceh",
+    "year": 1680
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-059",
+    "source_document": "CD3",
+    "source_page": "231",
+    "title": "Aliansi umum seluruh pantai barat: Seblat sampai Air Bangis bersatu di bawah VOC",
+    "year": 1680
+   }
+  ],
+  "1681": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-060",
+    "source_document": "1681",
+    "source_page": "971",
+    "title": "Traktat Barus: serahkan senjata sisa \"mahkota Aetehe\"",
+    "year": 1681
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-061",
+    "source_document": "CD3",
+    "source_page": "239",
+    "title": "Barus resmi lepas total dari mahkota Aceh, serahkan senjata",
+    "year": 1681
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-062",
+    "source_document": "CD3",
+    "source_page": "244",
+    "title": "Ampliatie: radja Ilir ketahuan sembunyikan agen Aceh, ditahan, wafat",
+    "year": 1681
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-063",
+    "source_document": "CD3",
+    "source_page": "263",
+    "title": "Singkil perbarui lepas dari Aceh, radja pro-Aceh diusir & rumahnya dibakar",
+    "year": 1681
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-064",
+    "source_document": "CD3",
+    "source_page": "269",
+    "title": "Batas presisi tambang emas Sillida & Pulau Cingkuak dikonfirmasi ulang",
+    "year": 1681
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-065",
+    "source_document": "CD3",
+    "source_page": "271",
+    "title": "Painan diserahkan ke VOC untuk akses jalur tambang",
+    "year": 1681
+   }
+  ],
+  "1682": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-066",
+    "source_document": "CD3",
+    "source_page": "301",
+    "title": "Priaman kembali tunduk usai gejolak baru, radja Ebrahim dinyatakan musuh",
+    "year": 1682
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-067",
+    "source_document": "CD3",
+    "source_page": "309",
+    "title": "Kotta-tengah minta ampun, diterima kembali",
+    "year": 1682
+   }
+  ],
+  "1683": [
+   {
+    "event_type": "konflik",
+    "id": "LM-124",
+    "source_document": "gm-vol04-05",
+    "source_page": "600",
+    "title": "Radja Nankajo wafat & Radja Boekit dibunuh; Pauh terpecah dari pemberontak hutan",
+    "year": 1683
+   }
+  ],
+  "1684": [
+   {
+    "event_type": "konflik",
+    "id": "LM-068",
+    "source_document": "CD3",
+    "source_page": "365",
+    "title": "Priaman diserang ulang, ditundukkan lagi di tengah persaingan Inggris",
+    "year": 1684
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-069",
+    "source_document": "CD3",
+    "source_page": "366",
+    "title": "Tiku ditundukkan usai pemberontakan terbuka dipicu faksi Aceh",
+    "year": 1684
+   }
+  ],
+  "1685": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-070",
+    "source_document": "CD3",
+    "source_page": "399",
+    "title": "Sepuluh Pelabuhan (selatan Painan) resmi gabung aliansi umum 1680",
+    "year": 1685
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-140",
+    "source_document": "kathirithamby-1965",
+    "source_page": "364",
+    "title": "York Fort didirikan -- pijakan pertama EIC di Bengkulu",
+    "year": 1685
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-142",
+    "source_document": "kathirithamby-1965",
+    "source_page": "47",
+    "title": "Perjanjian EIC dengan dua penguasa Benkulen: hak pabrik dan monopoli lada; penguasa lemah mencari jaminan terhadap Belanda",
+    "year": 1685
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-143",
+    "source_document": "kathirithamby-1965",
+    "source_page": "49",
+    "title": "Belanda dan Banten menekan EIC di Silebar (500 prajurit Jawa, Des 1685); EIC bertahan karena bentrok internal dan wabah",
+    "year": 1685
+   }
+  ],
+  "1686": [
+   {
+    "event_type": "konflik",
+    "id": "LM-071",
+    "source_document": "buku-vogel-1690",
+    "source_page": "722",
+    "title": "Sultan Mametchia Inderapoura membelot VOC, minta perlindungan Inggris",
+    "year": 1686
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-116",
+    "source_document": "buku-vogel-1690",
+    "source_page": "715",
+    "title": "Koto Tangah dihancurkan VOC krn ingkar traktat berulang (siklus ke-4)",
+    "year": 1686
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-117",
+    "source_document": "buku-vogel-1690",
+    "source_page": "458",
+    "title": "VOC serbu & rebut kembali benteng Inggris di Batang Capas",
+    "year": 1686
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-120",
+    "source_document": "eic-bl-ior-g35",
+    "source_page": "198",
+    "title": "Surat York Fort: konsesi \"Raja Manacabo\" Barus-Silebar & kehilangan pos Batang Capas",
+    "year": 1686
+   }
+  ],
+  "1687": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-072",
+    "source_document": "CD3",
+    "source_page": "436",
+    "title": "Pangeran Minangkabau batalkan konsesi tanah Inggris di Painan",
+    "year": 1687
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-118",
+    "source_document": "buku-vogel-1690",
+    "source_page": "467",
+    "title": "Radja doa Selas, pemimpin pemberontak Sapoelo Boabandaers, ditangkap dekat Painan/Sillida",
+    "year": 1687
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-119",
+    "source_document": "buku-vogel-1690",
+    "source_page": "543",
+    "title": "VOC hancurkan penyulingan garam pesisir Bayang, paksa monopoli beli dari Padang",
+    "year": 1687
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-122",
+    "source_document": "gm-vol04-05",
+    "source_page": "162",
+    "title": "Traktat Radja Itam/Hitam & 12 penghulu Bayang dgn komisaris Lobs",
+    "year": 1687
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-126",
+    "source_document": "buku-vogel-1690",
+    "source_page": "477",
+    "title": "VOC usir 'sarang perompak' Batoe Bannaw, amankan jalur emas Songy Abou-Padang",
+    "year": 1687
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-127",
+    "source_document": "buku-vogel-1690",
+    "source_page": "545",
+    "title": "Kampanye penindasan Sapoelo Boabandaars (Tello-Pongassan) & rebut Moero Lagan dari Inggris",
+    "year": 1687
+   }
+  ],
+  "1688": [
+   {
+    "event_type": "konflik",
+    "id": "LM-123",
+    "source_document": "gm-vol04-05",
+    "source_page": "162",
+    "title": "Rumor simpang siur: Mametchia lari ke gunung diganti Radja Boedjang, ATAU berdamai dgn Majutte",
+    "year": 1688
+   }
+  ],
+  "1689": [
+   {
+    "event_type": "administratif",
+    "id": "LM-073",
+    "source_document": "CD3",
+    "source_page": "490",
+    "title": "Radja Ibrahim (mantan pemberontak Priaman) diampuni ulang",
+    "year": 1689
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-144",
+    "source_document": "kathirithamby-1965",
+    "source_page": "51",
+    "title": "Bendera Inggris dikibarkan di Silebar (1689); orang Melayu enggan berdagang karena intimidasi Belanda (atribusi EIC)",
+    "year": 1689
+   }
+  ],
+  "1690": [
+   {
+    "event_type": "suksesi",
+    "id": "LM-074",
+    "source_document": "CD3",
+    "source_page": "547",
+    "title": "Penerus baru radja d'Ilhier Barus angkat sumpah, tegaskan ulang traktat 1681",
+    "year": 1690
+   }
+  ],
+  "1693": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-075",
+    "source_document": "CD4",
+    "source_page": "24",
+    "title": "Air Bangis diserang lorrendraeyer Aceh, VOC rebut & ikat aliansi",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-076",
+    "source_document": "CD4",
+    "source_page": "28",
+    "title": "Batahan tunduk, wajib kelola ulang pohon kemenyan demi kualitas",
+    "year": 1693
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-077",
+    "source_document": "CD4",
+    "source_page": "35",
+    "title": "Ekspedisi Sas serbu benteng Aceh di Nias (Gido), tundukkan Sillibo",
+    "year": 1693
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-078",
+    "source_document": "CD4",
+    "source_page": "40",
+    "title": "VOC tengahi damai internal Kolang-Sorkam",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-079",
+    "source_document": "CD4",
+    "source_page": "44",
+    "title": "Nay & Lambara (Nias) ikat aliansi anti-Aceh",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-080",
+    "source_document": "CD4",
+    "source_page": "48",
+    "title": "Malakerre & Telok Dalam (Nias) ikat aliansi anti-Aceh",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-081",
+    "source_document": "CD4",
+    "source_page": "51",
+    "title": "Hinako-Maros perbarui traktat 1669 yg hilang, sumpah ulang lepas Aceh",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-082",
+    "source_document": "CD4",
+    "source_page": "55",
+    "title": "Lahomi & Laoesa (Nias) ikat aliansi anti-Aceh",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-083",
+    "source_document": "CD4",
+    "source_page": "59",
+    "title": "Gunung Jarroe (Nias) ikat aliansi anti-Aceh",
+    "year": 1693
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-084",
+    "source_document": "CD4",
+    "source_page": "61",
+    "title": "Gomboe (Nias) ikat aliansi anti-Aceh, tutup rangkaian ekspedisi Sas",
+    "year": 1693
+   }
+  ],
+  "1694": [
+   {
+    "event_type": "konflik",
+    "id": "LM-085",
+    "source_document": "CD4",
+    "source_page": "81",
+    "title": "Baros direstrukturisasi total pasca-pembunuhan pegawai VOC",
+    "year": 1694
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-086",
+    "source_document": "CD4",
+    "source_page": "93",
+    "title": "Batak Dairi berjanji jual kemenyan/kapur barus eksklusif ke Baros",
+    "year": 1694
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-125",
+    "source_document": "gm-vol04-05",
+    "source_page": "599",
+    "title": "Vaandrig Joannes Sas, tokoh ekspedisi Nias 1693, dibunuh di Tiku",
+    "year": 1694
+   }
+  ],
+  "1695": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-145",
+    "source_document": "kathirithamby-1965",
+    "source_page": "163",
+    "title": "Perjanjian 1695 dengan Silebar dan dengan Mendjuto–Ketuan memberi EIC hak mengadili penduduk di wilayah pabrik",
+    "year": 1695
+   }
+  ],
+  "1698": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-087",
+    "source_document": "CD4",
+    "source_page": "146",
+    "title": "Padang & Sillida lepas hak pungut salimoet demi harga peper naik",
+    "year": 1698
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-088",
+    "source_document": "CD4",
+    "source_page": "152",
+    "title": "Radja Minuassa diangkat jadi penengah resmi Batak Dairi",
+    "year": 1698
+   }
+  ],
+  "1705": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-089",
+    "source_document": "CD4",
+    "source_page": "248",
+    "title": "Panglima baru Padang, Mara Laout, perbarui sumpah aliansi 1680",
+    "year": 1705
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-090",
+    "source_document": "buku-padang-1718",
+    "source_page": "238",
+    "title": "Koto Tangah traktat akhiri sengketa berulang soal otoritas Panglima Padang",
+    "year": 1705
+   }
+  ],
+  "1706": [
+   {
+    "event_type": "administratif",
+    "id": "LM-146",
+    "source_document": "kathirithamby-1965",
+    "source_page": "51",
+    "title": "Pabrik didirikan di Seluma untuk mengumpulkan lada",
+    "year": 1706
+   }
+  ],
+  "1707": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-091",
+    "source_document": "CD4",
+    "source_page": "274",
+    "title": "Radja-Baros & Radja Minuassa berdamai usai rivalitas diam-diam",
+    "year": 1707
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-092",
+    "source_document": "CD4",
+    "source_page": "276",
+    "title": "Chincol (Singkil) perbarui traktat 1672/1680, monopoli kapur barus",
+    "year": 1707
+   }
+  ],
+  "1708": [
+   {
+    "event_type": "konflik",
+    "id": "LM-147",
+    "source_document": "kathirithamby-1965",
+    "source_page": "54",
+    "title": "Guilamot mengumumkan perang yang tidak disetujui Kompeni dan mengancam memisahkan diri; pejabat Bantal turun tangan",
+    "year": 1708
+   }
+  ],
+  "1710": [
+   {
+    "event_type": "administratif",
+    "id": "LM-148",
+    "source_document": "kathirithamby-1965",
+    "source_page": "163",
+    "title": "Deputy Governor Robert Skingle menghapus Pengadilan Pangeran, diganti Pengadilan Keadilan; ketidakpuasan berujung non-intervensi",
+    "year": 1710
+   }
+  ],
+  "1712": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-093",
+    "source_document": "CD4",
+    "source_page": "399",
+    "title": "Priaman dkk kembali ke pangkuan Aceh, lalu ditundukkan ulang",
+    "year": 1712
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-094",
+    "source_document": "buku-padang-1718",
+    "source_page": "238",
+    "title": "Koto Tangah dukung VOC dgn senjata & tentara lawan Raja Johan",
+    "year": 1712
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-149",
+    "source_document": "kathirithamby-1965",
+    "source_page": "54",
+    "title": "Musuh Sultan menduduki Mendjuto dan Mukomuko dan mengusir wakil Kompeni; Direktur memerintahkan pemangkasan biaya militer",
+    "year": 1712
+   }
+  ],
+  "1714": [
+   {
+    "event_type": "administratif",
+    "id": "LM-141",
+    "source_document": "kathirithamby-1965",
+    "source_page": "364",
+    "title": "Fort Marlborough menggantikan York Fort, lokasi lama tak sehat",
+    "year": 1714
+   }
+  ],
+  "1716": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-095",
+    "source_document": "CD4",
+    "source_page": "487",
+    "title": "Paoeh ditundukkan usai berontak dukung Sultan Minangkabau",
+    "year": 1716
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-096",
+    "source_document": "CD4",
+    "source_page": "493",
+    "title": "Indrapoera kembali ke VOC usai sempat berpihak Inggris",
+    "year": 1716
+   }
+  ],
+  "1719": [
+   {
+    "event_type": "konflik",
+    "id": "LM-150",
+    "source_document": "kathirithamby-1965",
+    "source_page": "60",
+    "title": "Upaya mengusir Inggris dari Benkulen (1719): Fort Marlborough dibakar; pejabat mengungsi ke Batavia lalu Madras, diundang kembali setahun kemudian",
+    "year": 1719
+   }
+  ],
+  "1727": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-097",
+    "source_document": "CD5",
+    "source_page": "26",
+    "title": "Tigablas & Doeapoeloeh-Kotta perbarui aliansi usai sempat mengungsi ke gunung",
+    "year": 1727
+   }
+  ],
+  "1728": [
+   {
+    "event_type": "suksesi",
+    "id": "LM-151",
+    "source_document": "kathirithamby-1965",
+    "source_page": "61",
+    "title": "Guilamot (Anak Sungai) mundur sukarela setelah rumor pemakzulan; wafat 1728, putranya Gondon Shah menggantikan",
+    "year": 1728
+   }
+  ],
+  "1731": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-098",
+    "source_document": "CD5",
+    "source_page": "108",
+    "title": "Pasariboe & Baros berdamai usai sengketa perangkap ranjau",
+    "year": 1731
+   }
+  ],
+  "1737": [
+   {
+    "event_type": "administratif",
+    "id": "LM-099",
+    "source_document": "CD5",
+    "source_page": "271",
+    "title": "Tambang emas Sillida disewakan, VOC pertahankan hak kedaulatan",
+    "year": 1737
+   }
+  ],
+  "1738": [
+   {
+    "event_type": "konflik",
+    "id": "LM-100",
+    "source_document": "buku-padang-1718",
+    "source_page": "92",
+    "title": "VOC hancurkan pabrik garam Ulakan & Koto Tangah",
+    "year": 1738
+   }
+  ],
+  "1740": [
+   {
+    "event_type": "konflik",
+    "id": "LM-101",
+    "source_document": "buku-padang-1718",
+    "source_page": "93",
+    "title": "Raja Ibrahim, dalang penyulingan garam ilegal, dibunuh di Durian Gadang",
+    "year": 1740
+   }
+  ],
+  "1741": [
+   {
+    "event_type": "konflik",
+    "id": "LM-102",
+    "source_document": "CD5",
+    "source_page": "330",
+    "title": "Tigablas & Doeapoeloeh-Kotta setia di tengah pemberontakan besar 1740",
+    "year": 1741
+   }
+  ],
+  "1750": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-136",
+    "source_document": "kathirithamby-1965",
+    "source_page": "246",
+    "title": "Sultan Minangkabau kirim utusan pertama ke Inggris, minta menetap di Pariaman",
+    "year": 1750
+   }
+  ],
+  "1751": [
+   {
+    "event_type": "administratif",
+    "id": "LM-103",
+    "source_document": "buku-padang-1718",
+    "source_page": "93",
+    "title": "VOC longgarkan monopoli garam, akhiri perang garam gelombang pertama",
+    "year": 1751
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-152",
+    "source_document": "kathirithamby-1965",
+    "source_page": "236",
+    "title": "EIC menduduki Natal dan Tapanuli (1751) dengan alasan permintaan penduduk; Belanda memprotes dan menuntut penarikan",
+    "year": 1751
+   }
+  ],
+  "1753": [
+   {
+    "event_type": "administratif",
+    "id": "LM-153",
+    "source_document": "kathirithamby-1965",
+    "source_page": "67",
+    "title": "Pybus dan Walsh dari Madras memeriksa Benkulen (Des 1753); Deputy Governor Hindley dipecat karena menyuap pendahulunya",
+    "year": 1753
+   }
+  ],
+  "1754": [
+   {
+    "event_type": "administratif",
+    "id": "LM-154",
+    "source_document": "kathirithamby-1965",
+    "source_page": "68",
+    "title": "Walsh pulang (Agu 1754); Pybus memutuskan tidak mengunjungi pos luar karena waktu dan biaya",
+    "year": 1754
+   }
+  ],
+  "1755": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-104",
+    "source_document": "CD6",
+    "source_page": "42",
+    "title": "VOC buka rangkaian renovasi besar ~30 negeri westkust akibat cemas Inggris",
+    "year": 1755
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-105",
+    "source_document": "CD6",
+    "source_page": "47",
+    "title": "Raja Salida minta & terima gelar kehormatan Siri-nara",
+    "year": 1755
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-106",
+    "source_document": "CD6",
+    "source_page": "62",
+    "title": "Indrapoura perbarui traktat, satu-satunya yg sebut ancaman Atjeh eksplisit",
+    "year": 1755
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-107",
+    "source_document": "buku-padang-1718",
+    "source_page": "238",
+    "title": "Koto Tangah kontrak lama diperbarui",
+    "year": 1755
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-155",
+    "source_document": "kathirithamby-1965",
+    "source_page": "238",
+    "title": "Pos EIC di Natal merugikan dagang VOC; VOC menarik pos Pariaman dan Barus dan memperbarui perjanjian (1755)",
+    "year": 1755
+   }
+  ],
+  "1759": [
+   {
+    "event_type": "administratif",
+    "id": "LM-108",
+    "source_document": "buku-padang-1718",
+    "source_page": "94",
+    "title": "VOC tutup kembali pelayaran & perdagangan bebas Pantai Barat",
+    "year": 1759
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-156",
+    "source_document": "kathirithamby-1965",
+    "source_page": "72",
+    "title": "Setelah merebut Gambroon (Okt 1759), skuadron Prancis d'Estaing berlayar ke Pantai Barat Sumatra",
+    "year": 1759
+   }
+  ],
+  "1760": [
+   {
+    "event_type": "konflik",
+    "id": "LM-109",
+    "source_document": "CD6",
+    "source_page": "210",
+    "title": "Prancis rebut benteng Natal dari Inggris, serahkan ke VOC lewat penguasa lokal",
+    "year": 1760
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-110",
+    "source_document": "CD6",
+    "source_page": "223",
+    "title": "Natal resmi kembali ke VOC usai sempat menyimpang ke pengaruh Inggris",
+    "year": 1760
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-111",
+    "source_document": "buku-padang-1718",
+    "source_page": "94",
+    "title": "Batavia tegaskan monopoli garam penuh kembali ke VOC",
+    "year": 1760
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-157",
+    "source_document": "kathirithamby-1965",
+    "source_page": "72",
+    "title": "Natal dan Tapanuli menyerah kepada Prancis tanpa perlawanan (Feb 1760 menurut surat EIC; VOC mencatat Maret 1760)",
+    "year": 1760
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-158",
+    "source_document": "kathirithamby-1965",
+    "source_page": "73",
+    "title": "Fort Marlborough dan permukiman selatan jatuh ke Prancis (April 1760); pejabat Inggris dievakuasi ke Batavia",
+    "year": 1760
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-159",
+    "source_document": "kathirithamby-1965",
+    "source_page": "70",
+    "title": "Direktur EIC menetapkan rencana administrasi Presidensi baru untuk Benkulen (Court Minutes 30 Juli 1760)",
+    "year": 1760
+   }
+  ],
+  "1761": [
+   {
+    "event_type": "konflik",
+    "id": "LM-160",
+    "source_document": "kathirithamby-1965",
+    "source_page": "73",
+    "title": "Maret 1761 d'Estaing mundur ke Mauritius membawa semua lada yang tersedia setelah meratakan benteng dan bangunan",
+    "year": 1761
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-161",
+    "source_document": "kathirithamby-1965",
+    "source_page": "74",
+    "title": "Misi Joseph Austin memulihkan kepercayaan Melayu (1761): pesisir kacau, Krui terawat berkat Nakhoda Samboa",
+    "year": 1761
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-162",
+    "source_document": "kathirithamby-1965",
+    "source_page": "76",
+    "title": "Tiga kapal India tiba di Benkulen (24 Juli 1761); Kapten Vincent mengawasi pemulihan; Austin wafat setelah menyerahkan urusan",
+    "year": 1761
+   }
+  ],
+  "1762": [
+   {
+    "event_type": "administratif",
+    "id": "LM-163",
+    "source_document": "kathirithamby-1965",
+    "source_page": "79",
+    "title": "Gubernur Carter kembali (Sep 1762); Presidensi Benkulen lengkap dengan Dewan delapan anggota dan komite rahasia dan keuangan",
+    "year": 1762
+   }
+  ],
+  "1763": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-112",
+    "source_document": "CD6",
+    "source_page": "239",
+    "title": "VOC janji hadiah tahunan ke Tigablas Cottas demi jaga jalur gunung, larang dagang Inggris",
+    "year": 1763
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-164",
+    "source_document": "kathirithamby-1965",
+    "source_page": "245",
+    "title": "Perjanjian dengan Korinchi (Juli 1763): kassia eksklusif; pos hulu Mendjuto terhambat gejolak Korinchi",
+    "year": 1763
+   }
+  ],
+  "1764": [
+   {
+    "event_type": "suksesi",
+    "id": "LM-165",
+    "source_document": "kathirithamby-1965",
+    "source_page": "39",
+    "title": "Sultan Anak Sungai wafat (Feb 1764); Raja Muda menggantikan; Raja Kechil dibuang EIC (tempat dan waktu pembuangan tidak konsisten dalam tesis)",
+    "year": 1764
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-166",
+    "source_document": "kathirithamby-1965",
+    "source_page": "165",
+    "title": "Susunan Dewan Pangeran di Fort Marlborough: pangeran, kepala Bugis, Kapitan China, empat dato Benkulen (30 Apr 1764)",
+    "year": 1764
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-167",
+    "source_document": "kathirithamby-1965",
+    "source_page": "129",
+    "title": "Residen Idell dipindah ke Krui (akhir 1764); dicatat menganjurkan utang-budak bagi adipati penghutang (tuduhan dalam Dewan)",
+    "year": 1764
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-168",
+    "source_document": "kathirithamby-1965",
+    "source_page": "129",
+    "title": "Rumor Residen Darvall akan memakzulkan Sultan Mukomuko (Sep 1764); Sultan curiga dan memihak Residen Idell",
+    "year": 1764
+   }
+  ],
+  "1767": [
+   {
+    "event_type": "konflik",
+    "id": "LM-113",
+    "source_document": "CD6",
+    "source_page": "301",
+    "title": "Pemberontakan Klein-Pasaman ditumpas, dua sekutu VOC ikut membelot",
+    "year": 1767
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-137",
+    "source_document": "kathirithamby-1965",
+    "source_page": "246",
+    "title": "Sultan Minangkabau tawarkan Pariaman-Natal ke EIC utk usir VOC dari Padang",
+    "year": 1767
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-169",
+    "source_document": "kathirithamby-1965",
+    "source_page": "136",
+    "title": "Gubernur Carter mundur akibat perselisihan dengan Dewan dalam kasus Idell; Richard Wyatt menggantikan (Jan 1767)",
+    "year": 1767
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-170",
+    "source_document": "kathirithamby-1965",
+    "source_page": "110",
+    "title": "Komite 1767 (Hay, Nairne, Chalmers) mengkritik Komite 1759; Carter, baru mundur, membantah",
+    "year": 1767
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-171",
+    "source_document": "kathirithamby-1965",
+    "source_page": "34",
+    "title": "Kepala Pulau Pisang menuduh Nakhoda Samboa dan Residen mencabut gelar pangerannya (tuduhan, belum dibuktikan)",
+    "year": 1767
+   }
+  ],
+  "1768": [
+   {
+    "event_type": "administratif",
+    "id": "LM-172",
+    "source_document": "kathirithamby-1965",
+    "source_page": "37",
+    "title": "Permintaan para calippah Alas, Talo, dan Seluma untuk gelar lebih tinggi ditolak agar mereka tidak menantang Kompeni",
+    "year": 1768
+   }
+  ],
+  "1771": [
+   {
+    "event_type": "administratif",
+    "id": "LM-173",
+    "source_document": "kathirithamby-1965",
+    "source_page": "138",
+    "title": "Penduduk Ketuan memetisi Dewan melawan Residen Terry soal riba 150% dan utang-budak (1771); Terry diperingatkan",
+    "year": 1771
+   }
+  ],
+  "1772": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-138",
+    "source_document": "kathirithamby-1965",
+    "source_page": "246",
+    "title": "Petisi Sultan Minangkabau diulang, akhirnya ditolak Marlborough Council",
+    "year": 1772
+   }
+  ],
+  "1773": [
+   {
+    "event_type": "administratif",
+    "id": "LM-139",
+    "source_document": "kathirithamby-1965",
+    "source_page": "247",
+    "title": "Direksi EIC London perintahkan Benkulen putus semua hubungan dgn Sultan Minangkabau",
+    "year": 1773
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-174",
+    "source_document": "kathirithamby-1965",
+    "source_page": "142",
+    "title": "Penduduk Mukomuko memprotes aturan Robert Hay soal kebun lada dan buku lada (1773), yang melanggar adat matrilineal",
+    "year": 1773
+   }
+  ],
+  "1774": [
+   {
+    "event_type": "konflik",
+    "id": "LM-175",
+    "source_document": "kathirithamby-1965",
+    "source_page": "140",
+    "title": "Penduduk Luas menyerang pos jaga dan membebaskan tahanan (Juli 1774); penyelidikan menyalahkan Fivey (penipuan dan utang-budak)",
+    "year": 1774
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-176",
+    "source_document": "kathirithamby-1965",
+    "source_page": "144",
+    "title": "1774: EIC menindak kaum yang dituduh merencanakan serangan; Sultan dan menteri dibujuk menjatuhkan hukuman mati (tuduhan EIC)",
+    "year": 1774
+   }
+  ],
+  "1775": [
+   {
+    "event_type": "administratif",
+    "id": "LM-114",
+    "source_document": "CD6",
+    "source_page": "404",
+    "title": "VOC tarik mundur dari Baros, kalah saing dagang dgn Inggris Bengkulu",
+    "year": 1775
+   }
+  ],
+  "1777": [
+   {
+    "event_type": "administratif",
+    "id": "LM-177",
+    "source_document": "kathirithamby-1965",
+    "source_page": "35",
+    "title": "Residen Seluma mengganti Shahbandar Keneli dengan orang Bugis; protes adat; penunjukan ditarik (Agu–Sep 1777)",
+    "year": 1777
+   }
+  ],
+  "1778": [
+   {
+    "event_type": "konflik",
+    "id": "LM-178",
+    "source_document": "kathirithamby-1965",
+    "source_page": "149",
+    "title": "Juli 1778 penduduk dusun Tubun menghunus keris terhadap Surveyor yang mengancam menghukum yang mengabaikan kebun",
+    "year": 1778
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-179",
+    "source_document": "kathirithamby-1965",
+    "source_page": "37",
+    "title": "Kepala Pulau Pisang dinaikkan menjadi pangeran",
+    "year": 1778
+   }
+  ],
+  "1779": [
+   {
+    "event_type": "konflik",
+    "id": "LM-180",
+    "source_document": "kathirithamby-1965",
+    "source_page": "159",
+    "title": "Rumor palsu di Mana (Jan 1779) memicu kericuhan pasar; pasukan Bugis Diang Marupah memulihkan perdamaian",
+    "year": 1779
+   }
+  ],
+  "1781": [
+   {
+    "event_type": "konflik",
+    "id": "LM-129",
+    "source_document": "kathirithamby-1965",
+    "source_page": "314",
+    "title": "EIC (Henry Botham) rebut Pulau Cingkuak dari VOC",
+    "year": 1781
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-130",
+    "source_document": "botham-letter-1781",
+    "source_page": "1",
+    "title": "Padang jatuh ke EIC tanpa perlawanan, Gubernur VOC menyerah",
+    "year": 1781
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-131",
+    "source_document": "botham-letter-1781",
+    "source_page": "1",
+    "title": "Pariaman diambil alih sbg subordinat Padang oleh EIC",
+    "year": 1781
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-132",
+    "source_document": "botham-letter-1781",
+    "source_page": "1",
+    "title": "\"Ayer Adjee\" diambil alih sbg subordinat Padang oleh EIC (diduga Air Haji)",
+    "year": 1781
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-181",
+    "source_document": "botham-letter-1781",
+    "source_page": "1",
+    "title": "Botham melaporkan pos bawahan Padang (Pulau Chinco, Air Haji, Priamang) \"sedang dihancurkan\" setelah merebut Padang; urutan menurut Botham: Padang dulu",
+    "year": 1781
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-182",
+    "source_document": "kathirithamby-1965",
+    "source_page": "315",
+    "title": "Setelah Padang menyerah, penduduk berkumpul di benteng menekan Botham; ia menunda evakuasi dan membawa Tengku Bendahara serta lima kepala ke Fort Marlborough (Agu–Sep 1781)",
+    "year": 1781
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-193",
+    "source_document": "plakaatboek-10",
+    "source_page": "499",
+    "title": "Batavia mengumumkan kepada penduduk pernyataan perang Inggris atas Belanda tertanggal 20 Desember 1780 (hanya judul termuat)",
+    "year": 1781
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-194",
+    "source_document": "plakaatboek-10",
+    "source_page": "514",
+    "title": "Surat edaran ke gubernur Ambon, Banda, Ternate, Makassar, opperhoofd Timor, serta Banjarmasin dan Pontianak: hentikan hubungan dengan Inggris, perlakukan sebagai musuh",
+    "year": 1781
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-195",
+    "source_document": "plakaatboek-10",
+    "source_page": "521",
+    "title": "Ordonansi bagi pimpinan kapal VOC: sita kapal Inggris atau yang diduga milik Inggris, bahkan berbendera lain, karena perang yang dinyatakan Inggris 20 Desember 1780",
+    "year": 1781
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-196",
+    "source_document": "plakaatboek-10",
+    "source_page": "530",
+    "title": "Dewan membuka rekening baru \"trains- en oorlogs-ongelden\" untuk semua biaya sejak diterimanya kabar perang Inggris-Belanda",
+    "year": 1781
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-197",
+    "source_document": "plakaatboek-10",
+    "source_page": "532",
+    "title": "Dewan Hindia memutuskan bertindak melawan Inggris di kawasan ini, offensif dan defensif, sesuai surat para Bewindhebber 19 Februari 1781",
+    "year": 1781
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-198",
+    "source_document": "plakaatboek-10",
+    "source_page": "539",
+    "title": "Izin bagi swasta memasang kapal kaper melawan Inggris (kaapvaart) di wilayah VOC",
+    "year": 1781
+   }
+  ],
+  "1782": [
+   {
+    "event_type": "konflik",
+    "id": "LM-133",
+    "source_document": "kathirithamby-1965",
+    "source_page": "318",
+    "title": "Panglima Jelel digulingkan penduduk Pauh & Koto Tangah stlh EIC pergi",
+    "year": 1782
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-183",
+    "source_document": "kathirithamby-1965",
+    "source_page": "318",
+    "title": "Padang dan Pulau Chinco dibongkar (paling lambat 1 Juni 1782); Air Haji dibiarkan dan menjadi sub-residensi Mukomuko",
+    "year": 1782
+   }
+  ],
+  "1783": [
+   {
+    "event_type": "administratif",
+    "id": "LM-134",
+    "source_document": "kathirithamby-1965",
+    "source_page": "320",
+    "title": "EIC kuasai seluruh pesisir Air Bangis-Inderapura, John Crisp Residen Padang",
+    "year": 1783
+   }
+  ],
+  "1784": [
+   {
+    "event_type": "perjanjian",
+    "id": "LM-135",
+    "source_document": "kathirithamby-1965",
+    "source_page": "320",
+    "title": "VOC kuasai kembali Padang & seluruh pesisir psca traktat damai Inggris-Belanda",
+    "year": 1784
+   }
+  ]
+ },
+ "timeline_links": {
+  "H:ACHMETCHIA_BAYANG_1681": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-058",
+    "LM-059",
+    "LM-061",
+    "LM-062",
+    "LM-063",
+    "LM-064",
+    "LM-065",
+    "LM-066",
+    "LM-067"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:ACHMETCHIA_SEAL_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-044",
+    "LM-045",
+    "LM-046",
+    "LM-047"
+   ],
+   "source_documents": [
+    "CD2",
+    "CD3"
+   ],
+   "volumes": [
+    "CD2",
+    "CD3"
+   ]
+  },
+  "H:AGAMATH_SAGH_INDRAGIRI_1664": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-036"
+   ],
+   "source_documents": [
+    "CD2"
+   ],
+   "volumes": [
+    "CD2"
+   ]
+  },
+  "H:AGHA_METCHA_LETTER_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:AGMETCHIA_OVERLEDEN_1680": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-056",
+    "LM-057",
+    "LM-058",
+    "LM-059",
+    "LM-061",
+    "LM-062",
+    "LM-063",
+    "LM-064",
+    "LM-065"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:BENDAHARA_ACEH_PERAK_1655": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-016"
+   ],
+   "source_documents": [
+    "CD2",
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "CD2",
+    "GM04"
+   ]
+  },
+  "H:BENDAHARA_INDRAGIRI_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:BENDAHARA_JOHOR_1689": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-073",
+    "LM-074"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:BENDAHARA_PADANG_1678": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-055",
+    "LM-056",
+    "LM-057"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:BENDAHARA_PADANG_1683": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-124"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM04"
+   ]
+  },
+  "H:BONGSOE_1677": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-055"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:COUSIJN_KEYSER_1676": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-121"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM04"
+   ]
+  },
+  "H:DAUGHTER_OF_RADJA_CARBOU_1666": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:JDP_INDRAGIRI_1664": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-036"
+   ],
+   "source_documents": [
+    "CD2"
+   ],
+   "volumes": [
+    "CD2"
+   ]
+  },
+  "H:JDP_NANG_MOEDA_1687": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-072"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:JDP_NANG_SATIE_1687": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-072"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:JDP_PRETENDER_1686": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-122"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
+   ]
+  },
+  "H:KEYSER_OVERLEDEN_1676": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-121"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM04"
+   ]
+  },
+  "H:LETTER_WRITER_1666": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:POETI_1677": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-055"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:RADJA_BALEY_MESIANGH_1666": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:RADJA_BANDARA_BARUS_1673": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-053",
+    "LM-054"
+   ],
+   "source_documents": [
+    "CD2"
+   ],
+   "volumes": [
+    "CD2"
+   ]
+  },
+  "H:RADJA_CARBOU_PIENEN_1666": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:RADJA_MALASHARSA_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:RADJA_SULEMAN_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:SIERE_NARA_SILLIDA_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:SIERY_RADJA_OULOBALANGH_1666": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
+  "H:SIRRE_NARRA_SILLIDA_1680": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-056",
+    "LM-057",
+    "LM-058",
+    "LM-059",
+    "LM-061",
+    "LM-062",
+    "LM-063",
+    "LM-064",
+    "LM-065"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:SOON_KEYSER_1676": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-121"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM04"
+   ]
+  },
+  "H:SULTAN_MAMOULIA_BAYANG_1681": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-058",
+    "LM-059",
+    "LM-061",
+    "LM-062",
+    "LM-063",
+    "LM-064",
+    "LM-065",
+    "LM-066",
+    "LM-067"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
+  "H:SULTHAN_MONGHAMETSA_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  }
+ },
+ "timeline_unmapped_volumes": [
+  "DR1640-1641",
+  "DR166",
+  "DR1663",
+  "DR1664",
+  "DR1668-1669",
+  "DR1672",
+  "DR1673",
+  "DR1679",
+  "DR1680",
+  "DR1681",
+  "GM03"
+ ],
  "title_lines": [
   {
    "exonym_candidate_of": [],

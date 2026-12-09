@@ -453,6 +453,122 @@ class VizExport(unittest.TestCase):
                     f"kutipan tidak cocok: {ent.get('id')} di {ent['file']}:{a}-{b}",
                 )
 
+    def test_graph_links_exported_with_two_semantics_and_verified_endpoints(self):
+        self.assertIn("graph_links", self.v, "viz_data.json harus punya kunci graph_links")
+        gl = self.v["graph_links"]
+        self.assertIsInstance(gl, dict)
+        passage = gl.get("passage", [])
+        title_form = gl.get("title_form", [])
+        self.assertEqual(len(passage), 13)
+        self.assertEqual(len(title_form), 4)
+
+        forbidden = {"same_person", "identity", "score", "confirmed", "skor", "bobot", "weight", "peringkat"}
+
+        def check_no_forbidden(obj):
+            if isinstance(obj, dict):
+                self.assertFalse(forbidden & {k.lower() for k in obj}, f"kunci terlarang: {forbidden & {k.lower() for k in obj}}")
+                for val in obj.values():
+                    check_no_forbidden(val)
+            elif isinstance(obj, list):
+                for val in obj:
+                    check_no_forbidden(val)
+
+        check_no_forbidden(gl)
+
+        seed_holders = {h["holder_id"] for h in SEED["holders"]}
+        seed_kin = {k["edge_id"] for k in SEED["kin_edges"]}
+        seed_titles = {t["title_line_id"] for t in SEED["title_lines"]}
+
+        for ent in passage:
+            self.assertEqual(ent["mapping_status"], "KANDIDAT")
+            self.assertEqual(ent["join_semantics"], "DISEBUT_DALAM_BAGIAN_YANG_SAMA (bukan kandidat identitas)")
+            self.assertIn(ent["graph_status"], ("UNRESOLVED", "WEAK_CANDIDATE"))
+            self.assertIn(ent["ranji_id"], seed_holders | seed_kin, ent["ranji_id"])
+            for k in ("graph_actor", "graph_actor_label", "graph_edge", "ranji_locator"):
+                self.assertTrue(ent.get(k), (ent["ranji_id"], k))
+            loc = ent["ranji_locator"]
+            self.assertTrue(loc.get("volume") and loc.get("line_start") and loc.get("line_end"))
+
+        for ent in title_form:
+            self.assertEqual(ent["mapping_status"], "KANDIDAT")
+            self.assertEqual(ent["join_semantics"], "BENTUK_GELAR_SAMA")
+            self.assertIn(ent["graph_status"], ("UNRESOLVED", "WEAK_CANDIDATE"))
+            self.assertIn(ent["title_line"], seed_titles, ent["title_line"])
+            for k in ("graph_actor", "graph_actor_label", "ranji_locator"):
+                self.assertTrue(ent.get(k), (ent["title_line"], k))
+
+        cov = gl.get("coverage", {})
+        self.assertEqual(cov.get("passage_pairs"), 13)
+        self.assertEqual(cov.get("edges_with_lines"), 70)
+        self.assertEqual(cov.get("edges_without_locator"), 31)
+        self.assertEqual(cov.get("total_edges"), 101)
+        self.assertEqual(cov.get("total_nodes"), 70)
+
+        graph_src = ROOT / "data/research/graph/person_place_graph_source.json"
+        if not graph_src.exists():
+            self.skipTest("sumber graf tidak ada")
+        g = json.loads(graph_src.read_text(encoding="utf-8"))
+        g_nodes = {n["id"] for n in g["nodes"]}
+        g_edges = {e["id"] for e in g["edges"]}
+        for ent in passage:
+            self.assertIn(ent["graph_actor"], g_nodes, ent["graph_actor"])
+            self.assertIn(ent["graph_edge"], g_edges, ent["graph_edge"])
+        for ent in title_form:
+            self.assertIn(ent["graph_actor"], g_nodes, ent["graph_actor"])
+
+    def test_timeline_and_period_matched_links_exported(self):
+        import csv
+        self.assertIn("timeline", self.v, "viz_data.json harus punya kunci timeline")
+        self.assertIn("timeline_links", self.v, "viz_data.json harus punya kunci timeline_links")
+        self.assertIn("timeline_unmapped_volumes", self.v, "viz_data.json harus punya kunci timeline_unmapped_volumes")
+
+        csv_path = ROOT / "data/research/linimasa_events.csv"
+        with open(csv_path, newline="", encoding="utf-8") as fh:
+            expected_total = sum(1 for _ in csv.DictReader(fh))
+        self.assertEqual(expected_total, 198)
+
+        tl = self.v["timeline"]
+        self.assertIsInstance(tl, dict)
+        all_evs = {}
+        forbidden = {"same_person", "identity", "score", "confirmed", "skor", "bobot", "weight", "peringkat"}
+        for yr_s, evs in tl.items():
+            yr = int(yr_s)
+            for ev in evs:
+                self.assertFalse(forbidden & {k.lower() for k in ev}, ev)
+                for k in ("id", "source_document", "source_page", "year", "title", "event_type"):
+                    self.assertIn(k, ev, ev)
+                self.assertEqual(ev["year"], yr)
+                all_evs[ev["id"]] = ev
+        self.assertEqual(len(all_evs), expected_total)
+        self.assertTrue(any(1600 <= int(y) <= 1700 for y in tl))
+
+        vol_map = {"CD2": "CD2", "CD3": "CD3", "CD4": "CD4", "CD6": "CD6", "DR1666-1667": "1666-1667", "GM04": "gm-vol04-05", "GM05": "gm-vol04-05"}
+        tlinks = self.v["timeline_links"]
+        self.assertIsInstance(tlinks, dict)
+        self.assertTrue(len(tlinks) > 0)
+        for hid, rec in tlinks.items():
+            self.assertIn(hid, self.h, hid)
+            self.assertEqual(rec["basis"], "KECOCOKAN_PERIODE")
+            h = self.h[hid]
+            lo, hi = h["period"][0] - 1, h["period"][1] + 1
+            h_docs = {vol_map[ev["locator"]["volume"]] for ev in h["evidence"] if ev["locator"].get("volume") in vol_map}
+            self.assertTrue(h_docs, f"{hid} tidak punya volume berpadanan")
+            self.assertTrue(len(rec["event_ids"]) > 0, hid)
+            for eid in rec["event_ids"]:
+                self.assertIn(eid, all_evs, eid)
+                ev = all_evs[eid]
+                self.assertIn(ev["source_document"], h_docs, (hid, eid))
+                self.assertTrue(lo <= ev["year"] <= hi, (hid, eid, ev["year"], lo, hi))
+
+        unmapped = set(self.v["timeline_unmapped_volumes"])
+        for vol in ("DR1663", "DR1673", "DR1679", "DR1680", "DR1681", "GM03"):
+            self.assertIn(vol, unmapped)
+        self.assertFalse(unmapped & set(vol_map))
+        for hid, h in self.h.items():
+            vols = {ev["locator"].get("volume") for ev in h["evidence"] if ev["locator"].get("volume")}
+            if vols and not (vols & set(vol_map)):
+                self.assertNotIn(hid, tlinks, f"{hid} hanya punya volume tanpa padanan {vols}")
+
 
 if __name__ == "__main__":
     unittest.main()
