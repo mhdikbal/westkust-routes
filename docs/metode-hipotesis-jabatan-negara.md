@@ -235,3 +235,26 @@ Aturan operasional:
 2. Hasil uji silang memakai kosakata tetap: `PERLU_UJI`, `BERBEDA`, `SEJALAN`, `TIDAK_ADA_PADANAN`. `SEJALAN` tidak berarti terkonfirmasi; ia hanya mencatat bahwa tidak ada pertentangan pada hal yang diuji.
 3. Kemiripan nama atau kata bukan bukti identitas.
 4. Gejala tambo tidak dimasukkan ke benih sebagai pemegang, sisi kerabat, atau sisi struktur tanpa sumber lain yang menyatakannya.
+
+## 9. Garis penurunan gelar: lewat ayah atau lewat ibu? (pra-pendaftaran; ditulis SEBELUM penghitungan, 2026-12-09)
+
+**Pertanyaan.** Pada pernyataan kekerabatan naskah lokal, apakah dua orang yang sama-sama menyandang gelar lebih sering dihubungkan oleh istilah garis ayah (ayah, bapak) atau garis ibu (mande, anduang, kemenakan)? Dalam adat Minangkabau gelar pusako lazim turun lewat garis ibu; temuan sebaliknya hanya akan menjadi gejala yang perlu diuji, bukan kesimpulan.
+
+**Satuan.** Satu baris pernyataan pada berkas pernyataan kekerabatan (`uu_padang_kinship_statements.csv` untuk UU Adat Lembaga; berkas setara untuk Tambo Inderapura). Dua sumber dilaporkan **terpisah**, tidak digabung, karena keduanya mungkin berbagi tradisi salinan.
+
+**Baris layak (semua syarat harus terpenuhi).**
+1. `person_a` dan `person_b` masing-masing mengandung salah satu penanda gelar: `bergelar`, `Tuanku`, `Datuk`, `Datuak`, `Bandaharo`, `Panglimo`, `Raja`, `Maharaja`, `Imam`, `Pendito`, `Bagindo`. Kata `Sutan`, `Marah`, `Puti`, dan `si` tidak dihitung sebagai penanda gelar (nama pribadi atau sebutan kelahiran).
+2. `person_b` satu nama (tanpa tanda `;`).
+3. Istilah pada `term_as_written` (huruf kecil) tergolong **garis ayah**: `ayah`, `bapak`; atau **garis ibu**: `mande`, `mandenyo`, `mandenya`, `anduang`, `kemenakan`, `niniak`, `ninik`. Istilah lain (anak, baranak, beranak, sumando, saudara, sampu, berlaki) tidak ikut karena tidak menentukan garis.
+4. Baris tidak ditandai pada `uu_padang_kinship_audit.csv` dengan masalah `PARSE_INFERRED` atau `ARAH_PEMBACAAN_LEMAH`, dan tidak berarah `TIDAK_JELAS` pada `uu_padang_kinship_direction.csv`.
+
+**Keluaran.** n = jumlah baris layak; k = jumlah yang bergaris ayah; proporsi k/n dengan interval Wilson 95%. Daftar baris layak dan baris yang tersisih (dengan alasan) ditulis ke berkas hasil.
+
+**Aturan tafsir (ditetapkan sekarang).**
+- Jika n < 10: hasil dilaporkan sebagai "sampel terlalu kecil untuk disimpulkan", apa pun nilai k/n.
+- Jika n ≥ 10 dan batas bawah Wilson untuk garis ayah > 0,5: dicatat sebagai "gejala garis ayah pada sumber ini", perlu uji pada sumber lain.
+- Jika n ≥ 10 dan batas atas Wilson < 0,5: dicatat sebagai "gejala garis ibu pada sumber ini".
+- Selain itu: "tidak menentukan".
+- Dilarang mengubah daftar penanda, daftar istilah, atau ambang n sesudah penghitungan. Perubahan hanya sebagai analisis sensitivitas yang diberi label pasca-hoc.
+
+**Batasan.** Pernyataan memuat kata istilah, bukan pewarisan gelar; dua orang bergelar yang berayah-anak belum berarti gelar itu turun dari ayah. Penyalin menulis silsilah dari sudut pandang keluarga tertentu, sehingga sampel bias oleh siapa yang diceritakan. Hasil ini hanya menguji pola penyebutan.
