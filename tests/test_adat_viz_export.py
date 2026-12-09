@@ -308,6 +308,9 @@ class VizExport(unittest.TestCase):
         self.assertIn("1683", gap["note"])                                            # GM IV: Tigablas Cottas sudah dipakai 1683-1684
         self.assertIn("1738", gap["note"])                                            # GM X: ponguls Tigablas Cottas bersengketa di Bayang 1738
         self.assertIn("Cotte Anoe", gap["note"])
+        tw = next(g for g in self.v["evidence_gaps"] if g["id"] == "TWO_AHMAD_SYAH_MINANGKABAU")
+        for k in ("Wells 1970", "Wells 1976", "Andaya", "Agmettha", "Califatoela", "Raja Sakti", "hipotesis"):
+            self.assertIn(k, tw["note"])
         kd = next(g for g in self.v["evidence_gaps"] if g["id"] == "KEYSER_DEATH_DATE")
         for k in ("1674", "1676", "1680", "Marsden", "Bickmore", "Wells", "Alif"):
             self.assertIn(k, kd["note"])                                             # tiga tanggal wafat yang tidak cocok dicatat, tidak didamaikan
