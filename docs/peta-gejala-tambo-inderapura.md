@@ -94,6 +94,20 @@ Hasil: **7 tidak ditemukan padanan**, **4 perlu diuji**, **2 sejalan**, **1 berb
 - **Dua selingan sejarah dunia (TD047, TD048):** Pengepungan Wina 1683 dan penutupan Jepang 1638-1853 sejalan dengan pengetahuan umum (tidak diverifikasi di korpus repo). Keduanya berada pada halaman 242-243 dan konsisten dengan dugaan adanya penyusun yang memakai pengetahuan sejarah Eropa/Asia modern, bukan teks asal Indrapura.
 - **Dua yang paling layak ditindaklanjuti:** TD011 (Sultan Sidi Alam Syah ditikam di Muara Urai, 1692): tahun berdekatan dengan British Fort Inderapura (1685-31 Des 1692) dan dengan laporan kematian Raja Sakti 1691 pada Wells, tetapi tokoh dan tempat berbeda; TD024 (Sultan Muhammad Syah, 1660): bunyi gelar mirip Sulthan Mametcha pada DR, tanpa bukti identitas.
 
+### 5c. Rantai suksesi internal (langkah 1)
+
+Data: `data/research/adat_tree/tambo_inderapura_internal_chain.csv` (29 pernyataan pergantian dibaca manual dari konteks; ditambahkan pembacaan "dari siapa ke siapa" sebagaimana tertulis). Daftar 25 sultan yang menurut catatan harian 1936 diserahkan kepada Tuanku Regent **tidak termuat** pada teks naskah yang kita miliki; yang tersedia hanya rantai penyebutan ini.
+
+- **Isi rantai:** 25 pergantian takhta Indrapura (satu lagi bertahun 1546: Sultan Gagar Alam Syah), tiga pernyataan lain (keluarga Pangkalan Jambu, Aceh, kaidah mamak-kemenakan). Gelar penerus: Muhammad Syah 11, Firman Syah 5, lain 9. Gelar takhta bergantian antara Muhammad Syah dan Firman Syah, tetapi tidak murni berselang-seling.
+- **Hubungan kerabat yang dinyatakan sangat sedikit:** hanya mamak (Sultan Muhammad Syah digantikan "mamaknya" Sultan Alim bergelar Sultan Melapar Syah, TS003), saudara (TS004), anak (TS007), dan "wakil" (TS024). Selebihnya (21 dari 25) tidak menyebut hubungan, dan sebelas tidak menyebut nama pendahulu.
+- **Ulangan:** TS028 mengulang TS013 (Sultan Sidi Alam Syah), TS029 mengulang TS019 (Sultan Ahmad Syah, "titel kepada regent"), dan TS024 mengulang TS023; ada bagian-bagian paralel pada naskah.
+- **Urutan halaman bertentangan dengan penanda era di dalam teks sendiri:**
+  - TS010 (Sultan Firman Syah di Pungguk, dikaitkan 1660 pada TD018 dan TD053) disusul langsung TS011 (zaman "Tuan Rafles" di Bengkulu, era Raffles abad ke-19; dokumen Inggris menempatkan Raffles pada abad ke-19, `docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md` baris 6389): satu langkah suksesi harus mencakup sekitar 160 tahun bila 1660 benar.
+  - TS012 ("Tuanku Pulang Dari Jawa", dikaitkan 1660 pada TD024) berada **sesudah** TS011.
+  - TS015 (Pulau Cingkuk dan "kompeni Ulanda") berada sesudah zaman Raffles, padahal Pulau Cingkuk diserahkan ke VOC pada 1667 (linimasa 1667, CD2) dan direbut EIC 1781; VOC tercatat aktif pada korpus sampai 1780-an.
+  - Jabatan "regent" (TS020, TS023, TS024) adalah istilah era Belanda.
+  Kesimpulan yang sah: **urutan penyebutan bukan kronologi**, sejalan dengan pengakuan penyalin bahwa urutan melompat (bagian 2b). Rantai ini tidak boleh dibaca sebagai silsilah berurutan, dan tidak masuk benih.
+
 ## 6. Larangan
 
 - Jangan menetapkan tahun suatu peristiwa dari angka tambo saja.
