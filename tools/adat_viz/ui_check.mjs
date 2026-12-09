@@ -73,6 +73,17 @@ await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => docu
     `item=${hasItem} usulan=${/usulan pembacaan/i.test(panelText)} hipotesisPeneliti=${/hipotesis peneliti/i.test(panelText)}`);
   await page.locator('#search').fill('');
 }
+// V-82: Radja Bandara Indrapura (DR1673) tampil di lapisan Jabatan negara sebagai pernyataan satu pihak, bukan pemegang bersumber ranji
+{
+  await page.getByRole('button', { name: /Jabatan negara/i }).first().click(); await page.waitForTimeout(400);
+  const has = await page.locator('#offices-host .office-entry[data-office-id="BM15"]').count() === 1 && await page.locator('#offices-host .office-entry[data-office-id="BM16"]').count() === 1;
+  let panel = '';
+  if (has) { await page.locator('#offices-host .office-entry[data-office-id="BM16"]').click(); await page.waitForTimeout(250); panel = await page.locator('#panel-body').innerText(); }
+  ok('V-82 Radja Bandara Indrapura (BM15, BM16) tampil di lapisan Jabatan negara; panel memuat kutipan DR1673 dan label pernyataan satu pihak',
+    has && /Zeychie Zalam/.test(panel) && /DR1673\.md/.test(panel) && /pernyataan satu pihak/i.test(panel) && !/berasal dari|diturunkan|meniru/i.test(panel),
+    `ada=${has} kutipan=${/Zeychie Zalam/.test(panel)} label=${/pernyataan satu pihak/i.test(panel)}`);
+  await page.getByRole('button', { name: /Jabatan negara/i }).first().click().catch(() => {});
+}
 await page.locator('#search').fill('Ardimant'); await page.waitForTimeout(150);
 ok('V-17 pencarian menemukan Ardimantchie', (await page.locator('#search-results li[data-id="H:ARDIMANTCHIE_1680"]').count()) === 1);
 await page.keyboard.press('Enter'); await page.waitForTimeout(300);
@@ -380,9 +391,9 @@ if (officesOpen) {
   const panelAfterClick = await page.locator('#panel-body').innerText();
   const warnStillVisible = await page.locator('#offices-warning').isVisible();
   const distinctColors = new Set([offInfo.sez?.color, offInfo.trad?.color, offInfo.sek?.color].filter(Boolean)).size === 3;
-  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (12/5/6), kotak peringatan persis, dan klik entri membuka panel bukti',
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (14/5/6), kotak peringatan persis, dan klik entri membuka panel bukti',
     hasBtnOffices && officesOpen &&
-    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 12 && /\b12\b/.test(offInfo.sez?.text || '') &&
+    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 14 && /\b14\b/.test(offInfo.sez?.text || '') &&
     /Tradisi \(Sejarah Melayu\)/.test(offInfo.trad?.text || '') && offInfo.trad?.count === 5 && /\b5\b/.test(offInfo.trad?.text || '') &&
     /Literatur sekunder \(Winstedt 1953; Lombard\)/.test(offInfo.sek?.text || '') && offInfo.sek?.count === 6 && /\b6\b/.test(offInfo.sek?.text || '') &&
     distinctColors && offInfo.badges === 4 &&
@@ -423,7 +434,7 @@ if (officesOpen) {
     deskOverlap.overlap === 0 && mob.overflow <= 1 && mob.hostVis && mob.warnVis && mob.cardsOverflow === 0,
     `tumpang=${deskOverlap.overlap} (label=${deskOverlap.labels}) overflow390=${mob.overflow} cardsOverflow=${mob.cardsOverflow}`);
 } else {
-  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (12/5/6), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (14/5/6), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
   ok('V-69 tidak ada elemen lapisan Jabatan negara yang memuat kata terlarang atau garis/tautan terlarang', false, 'lapisan Jabatan negara belum ada');
   ok('V-70 lapisan Jabatan negara tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada lebar 390 px', false, 'lapisan Jabatan negara belum ada');
 }

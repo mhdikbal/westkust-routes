@@ -46,6 +46,17 @@ class BendaharaOffices(unittest.TestCase):
         for r in self.rows:
             self.assertNotRegex(r["claim"].lower(), r"berasal dari (aceh|johor)")
 
+    def test_indrapura_radja_bandara_rows_from_dr1673(self):
+        by = {r["id"]: r for r in self.rows}
+        for i in ("BM15", "BM16"):
+            self.assertEqual(by[i]["polity"], "Indrapura")
+            self.assertEqual(by[i]["file"], "docs/DR/DR1673.md")
+            self.assertIn("pernyataan satu pihak", by[i]["claim"].lower())
+        self.assertIn("Sacomback", by["BM15"]["quote"])
+        self.assertIn("Zeychie Zalam", by["BM16"]["quote"])
+        self.assertIn("tidak dijadikan sisi kerabat", by["BM16"]["claim"])      # "oom" tidak diperinci
+        self.assertNotRegex(by["BM16"]["claim"].lower(), r"(berasal dari|menurunkan|identik dengan)")
+
     def test_seed_has_office_without_descent_claims(self):
         import json
         seed = json.loads((ROOT / "data/research/adat_tree/adat_tree_seed.json").read_text(encoding="utf-8"))

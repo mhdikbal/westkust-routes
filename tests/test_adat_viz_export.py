@@ -384,7 +384,7 @@ class VizExport(unittest.TestCase):
         self.assertIn("offices", self.v)
         offices = self.v["offices"]
         self.assertIsInstance(offices, dict)
-        self.assertTrue({"Aceh", "Johor", "Indragiri", "Padang", "Barus", "Melaka"} <= set(offices))
+        self.assertTrue({"Aceh", "Johor", "Indragiri", "Padang", "Barus", "Melaka", "Indrapura"} <= set(offices))
         counts = {"SEZAMAN": 0, "TRADISI": 0, "SEKUNDER": 0}
         note_ids = set()
         forbidden_keys = {"derived_from", "descends_from", "model_of"}
@@ -420,7 +420,7 @@ class VizExport(unittest.TestCase):
                 if ent.get("note_or_comparison"):
                     note_ids.add(ent.get("id"))
                     self.assertIsNone(ent.get("holder_id"))
-        self.assertEqual(counts, {"SEZAMAN": 12, "TRADISI": 5, "SEKUNDER": 6})
+        self.assertEqual(counts, {"SEZAMAN": 14, "TRADISI": 5, "SEKUNDER": 6})
         self.assertEqual(note_ids, {"BM09", "BM12", "BM13", "BM14"})
         # Tidak boleh menautkan Bendahara dengan Bandaharo Sungai Tarab atau Sri Naradi Raja dengan TITLE:SIRY_NARA
         bendahara_ids = {"TITLE:BENDAHARA"} | {h["id"] for h in self.v["holders"] if h.get("title_line_id") == "TITLE:BENDAHARA"}
