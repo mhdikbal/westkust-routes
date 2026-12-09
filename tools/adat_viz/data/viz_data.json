@@ -28927,12 +28927,14 @@
     "R7-123",
     "R7-124",
     "R7-129",
+    "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+    "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
     "H:POETY_INDRAPURA_1673",
     "H:RADJA_BESAER_1673",
     "H:RADJA_MALAFARCHA_1673",
     "H:SULTHAN_MAHOMETSIA_1673"
    ],
-   "n": 28,
+   "n": 30,
    "names": [
     "Sultan Mahometchia, Koninck va",
     "Sulthan Mahometsia",
@@ -31832,6 +31834,26 @@
      "polity": "INDRAGIRI"
     },
     {
+     "id": "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+     "label": "Radja Bandara, genaemt Sacomback",
+     "period": [
+      1673,
+      1673
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": "INDRAPURA"
+    },
+    {
+     "id": "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
+     "label": "Radja Bandara ... met den naem van Zeychie Zalam",
+     "period": [
+      1673,
+      1673
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": "INDRAPURA"
+    },
+    {
      "id": "H:BENDAHARA_PADANG_1678",
      "label": "Dato Bandhara, eerste raatsheer van Padang",
      "period": [
@@ -31863,9 +31885,10 @@
     }
    ],
    "label": "Bendahara / Bandara / Bandahara / Dato Bandhara",
-   "n_places": 4,
+   "n_places": 5,
    "place_ids": [
     "PLACE:BAROS",
+    "PLACE:INDRAPURA",
     "PLACE:LUAR",
     "PLACE:PADANG"
    ],
@@ -33033,7 +33056,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "2169a62a98f1945741bc0c10e44a237bf478f0002252070239070767b3098bd3"
+  "seed_sha256": "7a149e6fd8a4c3b3f4cd3ca6a3e973ef17f90f07672a3d7897ea77202907ddf9"
  },
  "generic_forms": [
   {
@@ -34141,6 +34164,76 @@
   },
   {
    "cluster": {
+    "x": 78.34,
+    "y": 48,
+    "z": 2.338
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8343,
+      "line_start": 8340,
+      "volume": "DR1673"
+     },
+     "quote": "Radja Bandara, genaemt Sacomback en syn vrouw Zilaimath, die van Indrapoera was"
+    }
+   ],
+   "id": "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Bandara, genaemt Sacomback",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Tokoh masa lampau menurut surat; waktu menjabat tidak diketahui, periode mengikuti tahun surat. Identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain. Disebut menerima kerajaan dan membangun kota Padang.",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": "TITLE:BENDAHARA",
+   "x": 26.0,
+   "y": 48.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 74.38,
+    "y": 48,
+    "z": -0.836
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8398,
+      "line_start": 8394,
+      "volume": "DR1673"
+     },
+     "quote": "Radja Bandara soude in plaetse van den Panglima van Atchin gestelt werden met den naem van Zeychie Zalam, den oom van orangcaya Quitchil"
+    }
+   ],
+   "id": "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Bandara ... met den naem van Zeychie Zalam",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Tokoh masa lampau menurut surat; waktu menjabat tidak diketahui, periode mengikuti tahun surat. Identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain. Disebut menggantikan Panglima Aceh di Indrapura; istilah \"oom\" (paman orangcaya Quitchil) tidak diperinci sehingga tidak dijadikan sisi kerabat.",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": "TITLE:BENDAHARA",
+   "x": 26.0,
+   "y": 48.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
     "x": 95.0,
     "y": 64,
     "z": 0.0
@@ -35083,9 +35176,9 @@
   },
   {
    "cluster": {
-    "x": 78.34,
+    "x": 79.546,
     "y": 48,
-    "z": 2.338
+    "z": -1.176
    },
    "evidence": [
     {
@@ -35221,13 +35314,13 @@
    "title_line_id": "TITLE:BENDAHARA",
    "x": 26.0,
    "y": 48.0,
-   "z": 0.0
+   "z": 1.2
   },
   {
    "cluster": {
-    "x": 74.38,
+    "x": 75.897,
     "y": 48,
-    "z": -0.836
+    "z": 2.636
    },
    "evidence": [
     {
@@ -35402,9 +35495,9 @@
   },
   {
    "cluster": {
-    "x": 79.546,
+    "x": 76.015,
     "y": 48,
-    "z": -1.176
+    "z": -2.739
    },
    "evidence": [
     {
@@ -36362,9 +36455,9 @@
   {
    "anchor": "H:DEWI_GROOTMOEDER_1673",
    "cluster": {
-    "x": 75.897,
+    "x": 79.622,
     "y": 48,
-    "z": 2.636
+    "z": 1.378
    },
    "evidence": [
     {
@@ -36900,7 +36993,7 @@
     "evidence_class": "SEZAMAN",
     "file": "docs/DR/DR1673.md",
     "header_or_source": "DR1673, surat ke-3 Sulthan Mahometsia dan raja-raja Indrapura kepada Gubernur Jenderal (diterima 20 Juni 1673)",
-    "holder_id": null,
+    "holder_id": "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
     "id": "BM15",
     "line_end": 8343,
     "line_start": 8340,
@@ -36922,7 +37015,7 @@
     "evidence_class": "SEZAMAN",
     "file": "docs/DR/DR1673.md",
     "header_or_source": "DR1673, surat ke-3 Sulthan Mahometsia dan raja-raja Indrapura kepada Gubernur Jenderal (diterima 20 Juni 1673)",
-    "holder_id": null,
+    "holder_id": "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
     "id": "BM16",
     "line_end": 8398,
     "line_start": 8394,
@@ -38231,7 +38324,7 @@
    "lane_z": 0,
    "last_year": 1681,
    "n_attestations": 128,
-   "n_holders": 13,
+   "n_holders": 15,
    "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,

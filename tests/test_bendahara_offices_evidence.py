@@ -57,6 +57,27 @@ class BendaharaOffices(unittest.TestCase):
         self.assertIn("tidak dijadikan sisi kerabat", by["BM16"]["claim"])      # "oom" tidak diperinci
         self.assertNotRegex(by["BM16"]["claim"].lower(), r"(berasal dari|menurunkan|identik dengan)")
 
+    def test_indrapura_bandara_holders_in_seed_without_kin_or_links(self):
+        import json
+        seed = json.loads((ROOT / "data/research/adat_tree/adat_tree_seed.json").read_text(encoding="utf-8"))
+        h = {x["holder_id"]: x for x in seed["holders"]}
+        ids = ("H:BENDAHARA_INDRAPURA_SACOMBACK_1673", "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673")
+        for i in ids:
+            x = h[i]
+            self.assertEqual((x["holder_kind"], x["title_line_id"], x["polity"], x["identity_status"]),
+                             ("TITLED_AT_TIME", "TITLE:BENDAHARA", "INDRAPURA", "UNRESOLVED"))
+            self.assertIn("pernyataan satu pihak", x["note"].lower())
+            self.assertIn("waktu menjabat tidak diketahui", x["note"].lower())
+            self.assertEqual(x["evidence"][0]["locator"]["volume"], "DR1673")
+        self.assertIn("Sacomback", h[ids[0]]["evidence"][0]["quote"])
+        self.assertIn("Zeychie Zalam", h[ids[1]]["evidence"][0]["quote"])
+        for e in seed["kin_edges"]:
+            self.assertNotIn(e["from_id"], ids)
+            self.assertNotIn(e["to_id"], ids)
+        for lk in seed.get("holder_links", []):
+            self.assertNotIn(lk["a"], ids)
+            self.assertNotIn(lk["b"], ids)
+
     def test_seed_has_office_without_descent_claims(self):
         import json
         seed = json.loads((ROOT / "data/research/adat_tree/adat_tree_seed.json").read_text(encoding="utf-8"))
