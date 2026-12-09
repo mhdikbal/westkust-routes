@@ -223,3 +223,15 @@ Sampel atribusi diambil bertingkat menurut atribusi lama (jendela +-4 baris deng
 - Pemetaan `T(h)` memakai nama pertama yang muncul pada teks kerajaan-benar. Dua butir bernilai "Minangkabau (hulu Jambi)" terpetakan ke `Jambi` padahal kerajaan yang dimaksud Minangkabau (di luar daftar). Aturan pra-pendaftaran tidak diubah; dampaknya diukur terpisah: bila kedua butir dianggap `luar_daftar`, `TP` dan `R` turun masing-masing 1-2 (misalnya `win4`: presisi 0,469 menjadi 0,455; `R` 110 menjadi 108), tidak mengubah label tafsir.
 - Pada kerangka sampel ini aturan `win4` lebih diuntungkan karena sampel diambil bertingkat menurut atribusi `win4` lama (Bagian 7.3); perbandingan antar aturan tidak boleh dibaca sebagai "aturan mana lebih baik" untuk seluruh korpus.
 - Semua hit yang diatribusikan ke "Melaka" (50 hit pada aturan `win4`) berada pada varian `Melaka_Portugis` (8) atau `Melaka_VOC` (42); tidak ada hit yang dapat diatribusikan ke Kesultanan Melaka sezaman, sesuai konsekuensi 7.1(a).
+
+## 8. Status sumber lokal: tambo sebagai himpunan gejala (pernyataan peneliti, 2026-12-09)
+
+Naskah lokal seperti *Tambo Inderapura* (transliterasi Pramono dan Chairullah, 2023; `docs/TAMBO INDERAPURA_2023.md`) diperlakukan sebagai **himpunan gejala-gejala**, bukan sebagai bukti. Gejala adalah bahan untuk membentuk dan menguji hipotesis: nama, gelar, peristiwa, dan tempat yang disebut tambo dicatat apa adanya, lalu diuji silang dengan sumber lain. Peristiwa dan tokoh dapat terkonfirmasi lewat uji silang itu; kalimat tambo sendiri tidak pernah menjadi dasar konfirmasi.
+
+Peneliti mencatat bahwa tradisi lisan pembacaan tambo dibuka dengan ungkapan *"kaba urang kami kabakan, duto urang kami indak sato"* ("kabar orang kami kabarkan, dusta orang kami tidak serta"). Ungkapan ini diperlakukan sebagai syarat dan ketentuan pembacaan: pendengar atau pembaca diminta menelaah, mengkritik sumber, dan menguji silang. Metode di dokumen ini mengikuti sikap itu.
+
+Aturan operasional:
+1. Setiap gejala tambo dicatat di `data/research/adat_tree/tambo_inderapura_symptoms.csv` dengan kutipan dan lokator, berstatus `GEJALA_BELUM_TERKONFIRMASI` (tes menjaga status itu).
+2. Hasil uji silang memakai kosakata tetap: `PERLU_UJI`, `BERBEDA`, `SEJALAN`, `TIDAK_ADA_PADANAN`. `SEJALAN` tidak berarti terkonfirmasi; ia hanya mencatat bahwa tidak ada pertentangan pada hal yang diuji.
+3. Kemiripan nama atau kata bukan bukti identitas.
+4. Gejala tambo tidak dimasukkan ke benih sebagai pemegang, sisi kerabat, atau sisi struktur tanpa sumber lain yang menyatakannya.
