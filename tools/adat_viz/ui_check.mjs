@@ -777,6 +777,123 @@ if (webgl) {
   ok('V-80 panel Graf kandidat dan penanda linimasa tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada 390x844 tanpa gulir horizontal',
     v80Desk.ov === 0 && v80Mob1.exists && v80Mob1.hScroll <= 1 && v80Mob2.exists && v80Mob2.hScroll <= 1,
     `desk(cards=${v80Desk.cards},ov=${v80Desk.ov}) | mobSiere(ex=${v80Mob1.exists},hs=${v80Mob1.hScroll}) | mobSiry(ex=${v80Mob2.exists},hs=${v80Mob2.hScroll})`);
+
+  // V-83..V-85: 25 kontrak CD manual (CM01-CM25) pada lapisan Jabatan negara
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(450);
+  await page.locator('#btn-offices').click();
+  await page.waitForTimeout(300);
+
+  const v83 = await page.evaluate(() => {
+    const host = document.getElementById('offices-host');
+    const clsCount = (cls) => host.querySelectorAll(`[data-evidence-class="${cls}"] .office-entry`).length;
+    const polIds = (pol) => [...host.querySelectorAll(`.office-kingdom-card[data-polity="${pol}"] .office-entry`)].map((b) => b.dataset.officeId);
+    const perak = polIds('Perak');
+    const tiku = polIds('Tiku');
+    const coast = polIds('Pesisir barat (kerajaan tidak ditetapkan)');
+    const padang = polIds('Padang');
+    const barus = polIds('Barus');
+    return {
+      sez: clsCount('SEZAMAN'),
+      trad: clsCount('TRADISI'),
+      sek: clsCount('SEKUNDER'),
+      total: host.querySelectorAll('.office-entry').length,
+      perak, tiku, coast, padang, barus,
+    };
+  });
+  const v83Pass = v83.sez === 38 && v83.trad === 5 && v83.sek === 7 && v83.total === 50
+    && v83.perak.length === 5 && v83.tiku.length === 1 && v83.coast.includes('CM12') && v83.coast.includes('CM23')
+    && !v83.padang.includes('CM12') && !v83.padang.includes('CM23')
+    && !v83.barus.includes('CM12') && !v83.barus.includes('CM23');
+  ok('V-83 lapisan Jabatan negara menampilkan 38/5/7, kelompok Perak, Tiku, dan Pesisir barat (kerajaan tidak ditetapkan), CM12/CM23 tidak di Padang/Barus',
+    v83Pass,
+    `counts=${v83.sez}/${v83.trad}/${v83.sek} perak=${v83.perak.length} tiku=${v83.tiku.length} coast=${v83.coast.join(',')}`);
+
+  const cm08Btn = page.locator('#offices-host .office-entry[data-office-id="CM08"]');
+  await cm08Btn.scrollIntoViewIfNeeded();
+  await cm08Btn.click();
+  await page.waitForTimeout(200);
+  const v84Cm08 = await page.evaluate(() => ({
+    cardText: document.querySelector('#offices-host .office-entry[data-office-id="CM08"]')?.innerText || '',
+    panelText: document.getElementById('panel-body')?.innerText || '',
+  }));
+
+  const cm07Btn = page.locator('#offices-host .office-entry[data-office-id="CM07"]');
+  await cm07Btn.scrollIntoViewIfNeeded();
+  await cm07Btn.click();
+  await page.waitForTimeout(200);
+  const v84Cm07 = await page.evaluate(() => {
+    const panel = document.getElementById('panel-body');
+    const badLinks = [...(panel?.querySelectorAll('a, [data-focus]') || [])].filter((el) => /SILLIDA|SIRY_NARA/i.test((el.dataset.focus || '') + ' ' + (el.getAttribute('href') || '') + ' ' + el.textContent)).length;
+    return {
+      cardText: document.querySelector('#offices-host .office-entry[data-office-id="CM07"]')?.innerText || '',
+      panelText: panel?.innerText || '',
+      badLinks,
+    };
+  });
+  const v84Pass = v84Cm08.panelText.includes('Catip Moeda, Maleyts schryver en tommagon')
+    && /CD3\.md|CD:CD3:CDXXXIX/.test(v84Cm08.panelText)
+    && /dari isi kontrak/i.test(v84Cm08.panelText)
+    && v84Cm08.panelText.includes('tommagon = juru tulis VOC')
+    && v84Cm08.cardText.includes('tommagon = juru tulis VOC')
+    && v84Cm07.panelText.includes('TIDAK ditautkan')
+    && v84Cm07.cardText.includes('TIDAK ditautkan')
+    && /kerajaan dibaca dari header/i.test(v84Cm07.panelText)
+    && v84Cm07.badLinks === 0;
+  ok('V-84 klik CM08 tampilkan kutipan Catip Moeda, lokator CD3, dasar pembacaan, dan lencana tommagon; klik CM07 tampilkan TIDAK ditautkan tanpa tautan ke Sillida/TITLE:SIRY_NARA',
+    v84Pass,
+    `cm08(basis=${/dari isi kontrak/i.test(v84Cm08.panelText)},badge=${v84Cm08.cardText.includes('tommagon = juru tulis VOC')}) | cm07(badge=${v84Cm07.cardText.includes('TIDAK ditautkan')},basis=${/kerajaan dibaca dari header/i.test(v84Cm07.panelText)},badLinks=${v84Cm07.badLinks})`);
+
+  // Tangkapan layar desktop 1440 (Perak & Tiku + lencana tampak jelas)
+  await page.locator('#offices-host .office-kingdom-card[data-polity="Perak"]').first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: SHOTS + '/adat_jabatan_negara_cd_1440.png' });
+
+  const v85Desk = await page.evaluate((wantWarn) => {
+    const host = document.getElementById('offices-host');
+    const warn = document.getElementById('offices-warning');
+    const hr = host.getBoundingClientRect();
+    const svgs = host.querySelectorAll('svg, line, path').length;
+    const raw = host.innerText || '';
+    const cleaned = raw.toLowerCase().replaceAll('belum terbukti', '');
+    const forb = ['berasal dari', 'diturunkan', 'meniru', 'orang yang sama', 'dikonfirmasi', 'terbukti', 'identik'].filter((w) => cleaned.includes(w));
+    const labels = [...document.querySelectorAll('.label.card, .ruler-item')].filter((e) => {
+      const st = getComputedStyle(e); const r = e.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    });
+    let overlap = 0;
+    for (const el of labels) {
+      const r = el.getBoundingClientRect();
+      if (hr.left < r.right - 1 && r.left < hr.right - 1 && hr.top < r.bottom - 1 && r.top < hr.bottom - 1) overlap++;
+    }
+    return {
+      warnOk: (warn?.innerText.trim() || '') === wantWarn,
+      svgs,
+      forb,
+      overlap,
+      total: host.querySelectorAll('.office-entry').length,
+    };
+  }, WANT_WARN);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  await page.locator('#offices-host .office-kingdom-card[data-polity="Perak"]').first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: SHOTS + '/adat_jabatan_negara_cd_390.png' });
+  const v85Mob = await page.evaluate(() => {
+    const host = document.getElementById('offices-host');
+    const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    const cardsOverflow = [...host.querySelectorAll('.office-kingdom-card, .office-entry')].filter((c) => c.scrollWidth > c.clientWidth + 1).length;
+    const countsVis = [...host.querySelectorAll('.office-count')].map((el) => el.innerText.trim());
+    return { overflow, cardsOverflow, total: host.querySelectorAll('.office-entry').length, countsVis };
+  });
+  const v85Pass = v85Desk.warnOk && v85Desk.svgs === 0 && v85Desk.forb.length === 0 && v85Desk.overlap === 0 && v85Desk.total === 50
+    && v85Mob.overflow <= 1 && v85Mob.cardsOverflow === 0 && v85Mob.total === 50 && v85Mob.countsVis.join('/') === '38/5/7';
+  ok('V-85 tanpa kata terlarang, kotak peringatan persis, 0 svg/line/path, 50 entri terjangkau, 0 tumpang-tindih klaster, 0 gulir horizontal 390x844',
+    v85Pass,
+    `warn=${v85Desk.warnOk} svgs=${v85Desk.svgs} forb=${v85Desk.forb.join(',') || '0'} ov=${v85Desk.overlap} mob(hs=${v85Mob.overflow},co=${v85Mob.cardsOverflow},n=${v85Mob.total},cls=${v85Mob.countsVis.join('/')})`);
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));

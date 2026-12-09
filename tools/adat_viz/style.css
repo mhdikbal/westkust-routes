@@ -172,7 +172,10 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .office-entry-meta { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-bottom: 4px; font-size: 11px; }
 .office-polity { font-weight: 700; }
 .office-id { color: var(--muted); font-family: ui-monospace, monospace; font-size: 10px; }
+.office-title { font-size: 10px; color: var(--muted); }
 .office-badge-note { border-color: var(--mar); color: var(--mar); }
+.office-badge-extra { border-color: var(--l1); color: var(--l1); white-space: normal; overflow-wrap: anywhere; max-width: 100%; line-height: 1.25; padding: 1px 5px; }
+.office-panel-badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .office-quote { margin: 0 0 4px; padding-left: 6px; border-left: 2px solid var(--line); font-style: italic; font-size: 12px; overflow-wrap: anywhere; }
 .office-loc { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 900px) {

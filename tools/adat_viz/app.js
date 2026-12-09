@@ -675,16 +675,33 @@ const OFFICE_CLASSES = [
   { id: 'SEKUNDER', label: 'Literatur sekunder (Winstedt 1953; Lombard)' },
 ];
 const OFFICE_WARNING = 'Hipotesis kerja: Melaka sebagai acuan bersama belum terbukti oleh sumber yang dibaca. Sejarah Melayu adalah teks tradisi yang disusun belakangan, bukan bukti sezaman. Gelar dan nama sering tertukar pada tanda tangan kontrak (catatan editor CD2).';
+const OFFICE_BASIS_LABEL = {
+  HEADER: 'kerajaan dibaca dari header',
+  ISI_KONTRAK: 'dari isi kontrak',
+  HEADER_TIDAK_COCOK: 'header berkas tidak cocok dengan isi; kerajaan dibaca dari isi',
+  PENGANTAR_EDITOR: 'pengantar editor edisi modern (bukan dokumen sezaman)',
+};
+function officeExtraBadgesHtml(ent) {
+  const extras = (ent.badges || []).filter((b) => b !== 'catatan/pembanding');
+  return extras.map((b) => ` <span class="badge office-badge-extra">${esc(b)}</span>`).join('');
+}
 function renderOfficeEntry(o) {
   const clsLabel = OFFICE_CLASSES.find((c) => c.id === o.evidence_class)?.label || o.evidence_class;
   const locStr = `${o.file} · baris ${o.line_start}${o.line_end !== o.line_start ? '–' + o.line_end : ''}`;
+  const basisLabel = o.reading_basis ? (OFFICE_BASIS_LABEL[o.reading_basis] || o.reading_basis) : '';
   return `<h2>${esc(o.polity)} — ${esc(o.id)}</h2>
-    <p><span class="badge">${esc(clsLabel)}</span>${o.note_or_comparison ? ' <span class="badge office-badge-note">catatan/pembanding</span>' : ''}</p>
+    <p class="office-panel-badges"><span class="badge">${esc(clsLabel)}</span>${o.note_or_comparison ? ' <span class="badge office-badge-note">catatan/pembanding</span>' : ''}${officeExtraBadgesHtml(o)}</p>
     ${o.note_or_comparison ? '<p class="warn">Catatan editor atau pembanding; bukan pemegang jabatan.</p>' : ''}
-    <dl class="kv"><dt>Polity</dt><dd>${esc(o.polity)}</dd><dt>Kelas bukti</dt><dd>${esc(clsLabel)}</dd>
-    <dt>Sumber</dt><dd>${esc(o.header_or_source || '—')}</dd><dt>Berkas &amp; baris</dt><dd>${esc(locStr)}</dd></dl>
+    <dl class="kv">
+      ${o.doc_id ? `<dt>Dokumen</dt><dd>${esc(o.doc_id)}</dd>` : ''}
+      <dt>Header / sumber</dt><dd>${esc(o.header_or_source || '—')}</dd>
+      <dt>Kerajaan</dt><dd>${esc(o.polity_reading || o.polity)}${basisLabel ? ` <span class="muted">(${esc(basisLabel)})</span>` : ''}</dd>
+      ${o.title ? `<dt>Gelar</dt><dd>${esc(o.title)}</dd>` : ''}
+      <dt>Kelas bukti</dt><dd>${esc(clsLabel)}</dd>
+      <dt>Berkas &amp; baris</dt><dd>${esc(locStr)}</dd>
+    </dl>
     <h3>Kutipan asli</h3><blockquote class="${o.evidence_class === 'SEKUNDER' ? 'sec' : ''}">“${esc(o.quote)}”<span class="loc">${esc(locStr)}</span></blockquote>
-    <h3>Catatan</h3><p class="muted">${esc(o.claim)}</p>
+    <h3>${o.role_note ? 'Catatan peran' : 'Catatan'}</h3><p class="muted">${esc(o.role_note || o.claim)}</p>
     ${o.holder_id ? `<p><a href="#" data-focus="${esc(o.holder_id)}">Buka pemegang di ranji (${esc(nameOf(o.holder_id))})</a></p>` : ''}`;
 }
 function focus(id, push = true) {
@@ -933,7 +950,7 @@ function buildOffices() {
         ${list.map((ent) => {
           const locStr = `${ent.file} · baris ${ent.line_start}${ent.line_end !== ent.line_start ? '–' + ent.line_end : ''}`;
           return `<button type="button" class="office-entry" data-office-id="${esc(ent.id)}">
-            <div class="office-entry-meta"><span class="office-polity">${esc(ent.polity)}</span><span class="office-id">${esc(ent.id)}</span>${ent.note_or_comparison ? '<span class="badge office-badge-note">catatan/pembanding</span>' : ''}</div>
+            <div class="office-entry-meta"><span class="office-polity">${esc(ent.polity)}</span><span class="office-id">${esc(ent.id)}</span>${ent.title ? `<span class="office-title">${esc(ent.title)}</span>` : ''}${ent.note_or_comparison ? '<span class="badge office-badge-note">catatan/pembanding</span>' : ''}${officeExtraBadgesHtml(ent)}</div>
             <blockquote class="office-quote">“${esc(ent.quote)}”</blockquote>
             <span class="office-loc">${esc(locStr)}</span>
           </button>`;
