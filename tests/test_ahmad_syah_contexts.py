@@ -8,7 +8,7 @@ SRC = {"DR1666-1667": "docs/DR/DR1666-1667.md", "DR1679": "docs/DR/DR1679.md", "
 class T(unittest.TestCase):
     def test_quotes_exact_and_no_identity_merge(self):
         rows = list(csv.DictReader(open(R / "data/research/adat_tree/ahmad_syah_contexts.csv", newline="", encoding="utf-8")))
-        self.assertEqual(len(rows), 11)
+        self.assertEqual(len(rows), 12)
         cache = {}
         for r in rows:
             ln = cache.setdefault(r["volume"], (R / SRC[r["volume"]]).read_text(encoding="utf-8").split("\n"))

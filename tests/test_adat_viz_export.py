@@ -308,6 +308,10 @@ class VizExport(unittest.TestCase):
         self.assertIn("1683", gap["note"])                                            # GM IV: Tigablas Cottas sudah dipakai 1683-1684
         self.assertIn("1738", gap["note"])                                            # GM X: ponguls Tigablas Cottas bersengketa di Bayang 1738
         self.assertIn("Cotte Anoe", gap["note"])
+        kd = next(g for g in self.v["evidence_gaps"] if g["id"] == "KEYSER_DEATH_DATE")
+        for k in ("1674", "1676", "1680", "Marsden", "Bickmore", "Wells", "Alif"):
+            self.assertIn(k, kd["note"])                                             # tiga tanggal wafat yang tidak cocok dicatat, tidak didamaikan
+        self.assertIn("1681", kd["note"])                                            # akta 27 Feb 1681 ditandatangani sultan Bayang, bukan bukti Minangkabau
         self.assertIn("Morepane", gap["note"])                                       # GM IV 1683: dua regent Morepane dan dua Cotta Anou "die voor desen Bajang beheerscht hebben"
         self.assertIn("Tigabelas", gap["note"])
         anc = {a["polity"] for a in self.v["polity_anchors"]}
@@ -315,7 +319,7 @@ class VizExport(unittest.TestCase):
 
     def test_ahmad_syah_contexts_exported_without_merging_identity(self):
         a = self.v["ahmad_syah"]
-        self.assertEqual(len(a["contexts"]), 11)
+        self.assertEqual(len(a["contexts"]), 12)
         groups = {g["id"]: g for g in a["groups"]}
         for k in ("INDRAGIRI_1664", "BAYANG", "MINANGKABAU_1679", "MINANGKABAU_1680"):
             self.assertIn(k, groups)

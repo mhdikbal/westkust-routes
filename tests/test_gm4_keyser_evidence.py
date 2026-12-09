@@ -16,6 +16,8 @@ class T(unittest.TestCase):
             self.assertIn(norm(r["quote"]), norm("".join(lines[int(r["line_start"]) - 1:int(r["line_end"])])), r["id"])
         ed = [r for r in rows if "catatan editor" in r["header"]]
         self.assertEqual({r["id"] for r in ed}, {"GK02", "GK04", "GK06", "GK09"})
-        self.assertIn("Pandangan editor", [r for r in rows if r["id"] == "GK09"][0]["claim"])      # petualang: pendapat editor, berbeda dari Wells
+        self.assertIn("Pandangan editor", [r for r in rows if r["id"] == "GK09"][0]["claim"])
+        self.assertIn("Koreksi", [r for r in rows if r["id"] == "GK02"][0]["claim"])            # catatan 2 = Sultan Bayang, bukan raja Minangkabau yang terbelah
+        self.assertIn("Sultan Bayang", [r for r in rows if r["id"] == "GK02"][0]["claim"])      # petualang: pendapat editor, berbeda dari Wells
 if __name__ == "__main__":
     unittest.main()
