@@ -46,6 +46,17 @@ class Constellation(unittest.TestCase):
         self.assertIn("Radja Zakty", self.by["IC07"]["quote"])
         self.assertIn("tidak dinyatakan sama", self.by["IC05"]["reading"])
 
+    def test_later_gm_chain_1689_1697(self):
+        self.assertEqual([r["id"] for r in self.R][-10:], ["IC%d" % i for i in range(14, 24)])
+        self.assertIn("Parampouan", self.by["IC17"]["quote"])
+        self.assertIn("Keyserinne", self.by["IC18"]["quote"])
+        self.assertIn("sustera", self.by["IC20"]["quote"])
+        self.assertIn("Radja Passysier", self.by["IC22"]["quote"])
+        self.assertIn("Parampoang", self.by["IC22"]["quote"])
+        self.assertIn("tidak disamakan dengan Jang de Pertuan Minangkabau", self.by["IC06"]["reading"] + self.by["IC07"]["reading"])
+        for i in range(14, 24):
+            self.assertTrue(self.by["IC%d" % i]["locator"].startswith("docs/GM/GeneraleMissiven_5.md:"))
+
     def test_tambo_rows_are_symptoms(self):
         for r in self.R:
             if r["source"] == "TAMBO":
