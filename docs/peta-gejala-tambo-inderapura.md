@@ -83,6 +83,17 @@ Tema dan tabelnya:
 2. **Uji konsistensi internal:** apakah pernyataan suksesi pada bagian naskah yang berbeda menyebut urutan yang sama.
 3. **Uji gejala per tema** terhadap sumber lain, dengan kosakata hasil tetap: `PERLU_UJI`, `BERBEDA`, `SEJALAN`, `TIDAK_ADA_PADANAN`. `SEJALAN` tidak berarti terkonfirmasi.
 
+### 5b. Hasil uji jangkar abad ke-17 (langkah 2)
+
+Data: `data/research/adat_tree/tambo_anchor_tests_1600s.csv` (14 jangkar tahun 1600-an; uji sebagian pada korpus repo).
+
+Hasil: **7 tidak ditemukan padanan**, **4 perlu diuji**, **2 sejalan**, **1 berbeda**. Hasil negatif hanya berarti nama atau tempat tidak ada di korpus kita, bukan bahwa klaimnya keliru.
+
+- **Kelompok "1660" (tujuh penyebutan: TD018, TD024, TD030, TD031, TD035, TD036, TD053):** tujuh cerita berbeda (wafat dan makam sultan di Pungguk, kedatangan Tuanku dari Jawa, sumpah dupati Kerinci, Putri Gumala Intan, pasukan Aceh) semuanya dikaitkan dengan "1660". Frasa yang menyertainya sering "zaman" ("1660 zaman kerajaan Inderapura", "tahun 1660 zaman Tuanku hilang"), sehingga 1660 tampak berfungsi sebagai **penanda zaman**, bukan tahun peristiwa yang tepat. Ini dugaan dari pola kata.
+- **Satu uji hari-bulan-tahun (TD036):** "hari Selasa 17 Jumadil Awal Tahun 1660". Dengan kalender tabular, 17 Jumadil Awal 1070 H (Januari 1660) jatuh pada Jumat; hari Selasa justru cocok untuk 1071 H (Januari 1661). Kalender tabular bisa meleset 1-2 hari menurut pengamatan, tetapi selisih empat hari melampaui itu: salah tahun atau salah hari pada penyalinan.
+- **Dua selingan sejarah dunia (TD047, TD048):** Pengepungan Wina 1683 dan penutupan Jepang 1638-1853 sejalan dengan pengetahuan umum (tidak diverifikasi di korpus repo). Keduanya berada pada halaman 242-243 dan konsisten dengan dugaan adanya penyusun yang memakai pengetahuan sejarah Eropa/Asia modern, bukan teks asal Indrapura.
+- **Dua yang paling layak ditindaklanjuti:** TD011 (Sultan Sidi Alam Syah ditikam di Muara Urai, 1692): tahun berdekatan dengan British Fort Inderapura (1685-31 Des 1692) dan dengan laporan kematian Raja Sakti 1691 pada Wells, tetapi tokoh dan tempat berbeda; TD024 (Sultan Muhammad Syah, 1660): bunyi gelar mirip Sulthan Mametcha pada DR, tanpa bukti identitas.
+
 ## 6. Larangan
 
 - Jangan menetapkan tahun suatu peristiwa dari angka tambo saja.
