@@ -91,8 +91,8 @@ class KomondorCrosscheck(unittest.TestCase):
             self.assertIn(_n(r["manuscript_quote"]), _n(" ".join(L[a - 1:b])), r["id"])
 
     def test_later_period_cd_rows(self):
-        # Diperluas dari KC01-KC21 menjadi KC01-KC36 karena penambahan KL042-KL056 (Tugas 18 Bagian A).
-        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 37)])
+        # Diperluas dari KC01-KC36 menjadi KC01-KC41 karena penambahan KL036-KL040 (Tugas 20).
+        self.assertEqual([r["id"] for r in self.R], ["KC%02d" % i for i in range(1, 42)])
         for i in ("KC08", "KC09", "KC12", "KC13"):
             self.assertEqual(self.by[i]["result"], "SEJALAN", i)
         self.assertEqual(self.by["KC15"]["result"], "BERBEDA")
@@ -111,6 +111,26 @@ class KomondorCrosscheck(unittest.TestCase):
             self.assertEqual(r["manuscript_quote"], kl["quote"], r["id"])
             self.assertIn("bukan bukti", r["caveat"], r["id"])
             self.assertIn("CD6", r["caveat"], r["id"])
+            if r["result"] == "TIDAK_ADA_PADANAN":
+                self.assertEqual(r["corpus_evidence"], "", r["id"])
+                self.assertEqual(r["corpus_quote"], "", r["id"])
+                self.assertIn("hasil negatif bukan bukti keliru", r["note"].lower(), r["id"])
+            else:
+                self.assertTrue(r["corpus_evidence"], r["id"])
+                self.assertTrue(r["corpus_quote"], r["id"])
+
+    def test_1780_1786_rows(self):
+        expected_kl = [f"KL{i:03d}" for i in range(36, 41)]
+        new_rows = [self.by[f"KC{i:02d}"] for i in range(37, 42)]
+        self.assertEqual([r["manuscript_id"] for r in new_rows], expected_kl)
+        self.assertEqual(self.by["KC37"]["manuscript_year"], "1786")
+        self.assertIn("terbalik", self.by["KC37"]["note"].lower())
+        for r in new_rows:
+            kl = self.KL[r["manuscript_id"]]
+            self.assertEqual(r["manuscript_year"], kl["year_written"], r["id"])
+            self.assertEqual(r["manuscript_lines"], f"{kl['line_start']}-{kl['line_end']}", r["id"])
+            self.assertEqual(r["manuscript_quote"], kl["quote"], r["id"])
+            self.assertIn("bukan bukti", r["caveat"], r["id"])
             if r["result"] == "TIDAK_ADA_PADANAN":
                 self.assertEqual(r["corpus_evidence"], "", r["id"])
                 self.assertEqual(r["corpus_quote"], "", r["id"])
