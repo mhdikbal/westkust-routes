@@ -323,6 +323,100 @@ ok('V-14 tidak ada klaim identitas terkonfirmasi', !/identitas\s*:?\s*(terkonfir
 await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300);
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 ok('V-15 layar ponsel tanpa gulir horizontal halaman', overflow <= 1, 'overflow=' + overflow);
+
+// lapisan Jabatan negara (Bendahara per kerajaan)
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(URL0 + (webgl ? '?tanpabantuan=1&mode=klaster&tahun=1663' : '?tanpabantuan=1'));
+await page.waitForFunction(() => document.body.dataset.ready === '1');
+await page.waitForTimeout(webgl ? 600 : 200);
+const btnOffices = page.locator('#btn-offices');
+const hasBtnOffices = (await btnOffices.count()) === 1 && /Jabatan negara/.test(await btnOffices.innerText());
+let officesOpen = false;
+if (hasBtnOffices) {
+  await btnOffices.click();
+  await page.waitForTimeout(300);
+  officesOpen = await page.locator('#offices-host').isVisible().catch(() => false);
+}
+const WANT_WARN = 'Hipotesis kerja: Melaka sebagai acuan bersama belum terbukti oleh sumber yang dibaca. Sejarah Melayu adalah teks tradisi yang disusun belakangan, bukan bukti sezaman. Gelar dan nama sering tertukar pada tanda tangan kontrak (catatan editor CD2).';
+if (officesOpen) {
+  const offInfo = await page.evaluate(() => {
+    const host = document.getElementById('offices-host');
+    const warn = document.getElementById('offices-warning');
+    const warnRect = warn ? warn.getBoundingClientRect() : null;
+    const grp = (cls) => {
+      const el = host.querySelector(`[data-evidence-class="${cls}"]`);
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return { text: el.innerText, count: el.querySelectorAll('.office-entry').length, color: cs.borderTopColor || cs.borderLeftColor || cs.backgroundColor };
+    };
+    const badges = host.querySelectorAll('.office-badge-note').length;
+    const svgs = host.querySelectorAll('svg, line, path').length;
+    const linksToForbidden = [...host.querySelectorAll('a, button')].filter((x) => /SIRY_NARA|BASA_BANDAHARO|Sungai Tarab/i.test((x.dataset.focus || '') + ' ' + x.textContent)).length;
+    return {
+      text: host.innerText,
+      warnText: warn ? warn.innerText.trim() : '',
+      warnVisible: !!(warnRect && warnRect.height > 0 && warnRect.top >= 0 && warnRect.bottom <= window.innerHeight),
+      sez: grp('SEZAMAN'),
+      trad: grp('TRADISI'),
+      sek: grp('SEKUNDER'),
+      badges,
+      svgs,
+      linksToForbidden
+    };
+  });
+  await page.locator('#offices-host .office-entry[data-office-id="BM01"]').click();
+  await page.waitForTimeout(200);
+  const panelAfterClick = await page.locator('#panel-body').innerText();
+  const warnStillVisible = await page.locator('#offices-warning').isVisible();
+  const distinctColors = new Set([offInfo.sez?.color, offInfo.trad?.color, offInfo.sek?.color].filter(Boolean)).size === 3;
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (14/5/4), kotak peringatan persis, dan klik entri membuka panel bukti',
+    hasBtnOffices && officesOpen &&
+    /Sezaman \(VOC\/CD\)/.test(offInfo.sez?.text || '') && offInfo.sez?.count === 14 && /\b14\b/.test(offInfo.sez?.text || '') &&
+    /Tradisi \(Sejarah Melayu\)/.test(offInfo.trad?.text || '') && offInfo.trad?.count === 5 && /\b5\b/.test(offInfo.trad?.text || '') &&
+    /Literatur sekunder \(Winstedt 1953\)/.test(offInfo.sek?.text || '') && offInfo.sek?.count === 4 && /\b4\b/.test(offInfo.sek?.text || '') &&
+    distinctColors && offInfo.badges === 4 &&
+    offInfo.warnText === WANT_WARN && offInfo.warnVisible && warnStillVisible &&
+    /Dato bandara/i.test(panelAfterClick) && /CD2\.md|baris 4162/.test(panelAfterClick),
+    `sez=${offInfo.sez?.count} trad=${offInfo.trad?.count} sek=${offInfo.sek?.count} badges=${offInfo.badges} colors=${distinctColors} warn=${offInfo.warnText === WANT_WARN}`);
+  ok('V-69 tidak ada elemen lapisan Jabatan negara yang memuat kata terlarang atau garis/tautan terlarang',
+    !/berasal dari|diturunkan|meniru/i.test(offInfo.text) && offInfo.svgs === 0 && offInfo.linksToForbidden === 0,
+    `svgs=${offInfo.svgs} forbiddenLinks=${offInfo.linksToForbidden}`);
+  await page.screenshot({ path: SHOTS + '/adat_jabatan_negara_1440.png' });
+  const deskOverlap = await page.evaluate(() => {
+    const host = document.getElementById('offices-host');
+    const hr = host.getBoundingClientRect();
+    const labels = [...document.querySelectorAll('.label.card, .ruler-item')].filter((e) => {
+      const st = getComputedStyle(e); const r = e.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    });
+    let overlap = 0;
+    for (const el of labels) {
+      const r = el.getBoundingClientRect();
+      if (hr.left < r.right - 1 && r.left < hr.right - 1 && hr.top < r.bottom - 1 && r.top < hr.bottom - 1) overlap++;
+    }
+    return { overlap, labels: labels.length };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  const mob = await page.evaluate(() => {
+    const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    const host = document.getElementById('offices-host');
+    const warn = document.getElementById('offices-warning');
+    const hr = host.getBoundingClientRect();
+    const wr = warn.getBoundingClientRect();
+    const cardsOverflow = [...host.querySelectorAll('.office-kingdom-card, .office-entry')].filter((c) => c.scrollWidth > c.clientWidth + 1).length;
+    return { overflow, hostVis: hr.width > 0 && hr.height > 0 && hr.right <= 391, warnVis: wr.width > 0 && wr.height > 0 && wr.right <= 391, cardsOverflow };
+  });
+  await page.screenshot({ path: SHOTS + '/adat_jabatan_negara_390.png' });
+  ok('V-70 lapisan Jabatan negara tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada lebar 390 px',
+    deskOverlap.overlap === 0 && mob.overflow <= 1 && mob.hostVis && mob.warnVis && mob.cardsOverflow === 0,
+    `tumpang=${deskOverlap.overlap} (label=${deskOverlap.labels}) overflow390=${mob.overflow} cardsOverflow=${mob.cardsOverflow}`);
+} else {
+  ok('V-68 tombol "Jabatan negara" membuka lapisan dengan tiga kelompok bukti (14/5/4), kotak peringatan persis, dan klik entri membuka panel bukti', false, 'tombol/lapisan Jabatan negara belum ada');
+  ok('V-69 tidak ada elemen lapisan Jabatan negara yang memuat kata terlarang atau garis/tautan terlarang', false, 'lapisan Jabatan negara belum ada');
+  ok('V-70 lapisan Jabatan negara tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada lebar 390 px', false, 'lapisan Jabatan negara belum ada');
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();

@@ -28,6 +28,8 @@ PLACE_GLOSSES = ROOT / "data/research/adat_tree/place_glosses.json"
 AHMAD_SYAH = ROOT / "data/research/adat_tree/ahmad_syah_contexts.csv"
 ALLIANCE_PRIMARY = ROOT / "data/research/adat_tree/alliance_primary_evidence.csv"
 ALLIANCE_DL = ROOT / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv"
+BENDAHARA_OFFICES = ROOT / "data/research/adat_tree/bendahara_offices_evidence.csv"
+MELAKA_BENDAHARA = ROOT / "data/research/adat_tree/melaka_bendahara_evidence.csv"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
 YEAR_MIN, YEAR_MAX = 1625, 1720
 Z_ATTEST = 3.0
@@ -262,6 +264,101 @@ def build_alliances(claims):
     return E, gaps
 
 
+def _verify_quote_in_file(rel_file, line_start, line_end, quote, row_id):
+    p = ROOT / rel_file
+    if not p.exists():
+        return
+    lines = p.read_text(encoding="utf-8").split("\n")
+    if not (1 <= line_start <= line_end <= len(lines)):
+        raise ValueError(f"rentang baris di luar berkas untuk {row_id}: {rel_file}:{line_start}-{line_end}")
+    seg_raw = "".join(lines[line_start - 1:line_end])
+    seg_clean = re.sub(r"\s+", " ", " ".join(lines[line_start - 1:line_end])).replace("- ", "")
+    nq = re.sub(r"\s+", "", quote).lower()
+    if nq not in re.sub(r"\s+", "", seg_raw).lower() and nq not in re.sub(r"\s+", "", seg_clean).lower():
+        raise ValueError(f"kutipan tidak ditemukan untuk {row_id} di {rel_file}:{line_start}-{line_end}")
+
+
+def _office_corpus_info(rel_file):
+    name = Path(rel_file).stem
+    if rel_file.startswith("docs/cd/"):
+        return "CD", name
+    if rel_file.startswith("docs/DR/"):
+        return "DR", name
+    if rel_file.startswith("docs/GM/"):
+        return "GM", "GM04" if "GeneraleMissiven_4" in name else name
+    if "Leyden1821" in name:
+        return "Tradisi", "Leyden 1821 (Malay Annals)"
+    if "winstedt1953" in name:
+        return "Sekunder", "Winstedt 1953"
+    return "Literatur", name
+
+
+def build_offices(seed):
+    """Bangun data lapisan Jabatan negara (Bendahara per kerajaan) dari dua CSV dan benih, dengan 3 kelas bukti terpisah."""
+    import csv as _csv
+    if not any(t["title_line_id"] == "TITLE:BENDAHARA" for t in seed.get("title_lines", [])):
+        raise ValueError("TITLE:BENDAHARA tidak ditemukan di benih")
+    holder_by_loc = {}
+    for h in seed.get("holders", []):
+        if h.get("title_line_id") == "TITLE:BENDAHARA":
+            for ev in h.get("evidence", []):
+                loc = ev["locator"]
+                holder_by_loc[(loc["file"], int(loc["line_start"]), int(loc["line_end"]))] = h["holder_id"]
+
+    note_ids = {"BM09", "BM12", "BM13", "BM14"}
+    offices = {}
+
+    def add_entry(polity, ent):
+        offices.setdefault(polity, []).append(ent)
+
+    if BENDAHARA_OFFICES.exists():
+        with open(BENDAHARA_OFFICES, newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                ls, le = int(r["line_start"]), int(r["line_end"])
+                _verify_quote_in_file(r["file"], ls, le, r["quote"], r["id"])
+                is_note = r["id"] in note_ids
+                corpus, volume = _office_corpus_info(r["file"])
+                add_entry(r["polity"], {
+                    "id": r["id"],
+                    "polity": r["polity"],
+                    "evidence_class": "SEZAMAN",
+                    "quote": r["quote"],
+                    "file": r["file"],
+                    "line_start": ls,
+                    "line_end": le,
+                    "header_or_source": r["header"],
+                    "claim": r["claim"],
+                    "note_or_comparison": is_note,
+                    "badge": "catatan/pembanding" if is_note else None,
+                    "holder_id": None if is_note else holder_by_loc.get((r["file"], ls, le)),
+                    "locator": {"corpus": corpus, "volume": volume, "file": r["file"], "line_start": ls, "line_end": le},
+                })
+
+    if MELAKA_BENDAHARA.exists():
+        with open(MELAKA_BENDAHARA, newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                ls, le = int(r["line_start"]), int(r["line_end"])
+                _verify_quote_in_file(r["file"], ls, le, r["quote"], r["id"])
+                ecls = "TRADISI" if r["id"].startswith("SM") else "SEKUNDER"
+                corpus, volume = _office_corpus_info(r["file"])
+                add_entry("Melaka", {
+                    "id": r["id"],
+                    "polity": "Melaka",
+                    "evidence_class": ecls,
+                    "quote": r["quote"],
+                    "file": r["file"],
+                    "line_start": ls,
+                    "line_end": le,
+                    "header_or_source": r["source"],
+                    "claim": r["claim"],
+                    "note_or_comparison": False,
+                    "badge": None,
+                    "holder_id": None,
+                    "locator": {"corpus": corpus, "volume": volume, "file": r["file"], "line_start": ls, "line_end": le},
+                })
+    return offices
+
+
 _PG = json.loads(PLACE_GLOSSES.read_text(encoding="utf-8")) if PLACE_GLOSSES.exists() else {"glosses": [], "source": ""}
 PLACE_GLOSS_LIST = _PG["glosses"]
 PLACE_GLOSS_SRC = _PG["source"]
@@ -492,6 +589,7 @@ def build(seed_path=SEED):
                       "edges": [{"id": x["edge_id"], "kind": x["kind"], "from": x["from_id"], "to": x["to_id"], "quote": x["quote"], "locator": x["locator"], "confidence": x["confidence"], "note": x.get("note", "")} for x in seed.get("structure_edges", [])]},
         "cross_place_titles": cross_place_titles(holders, title_lines),
         "generic_forms": generic_forms(attestations),
+        "offices": build_offices(seed),
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
     }

@@ -36094,6 +36094,509 @@
   "z_local": 0.0
  },
  "notice": "Pohon adat kandidat dari sumber VOC. Garis gelar bukan orang; pemegang adalah atestasi pada satu waktu. Tautan 'mungkin sama' dan alias bukan identitas; tidak ada identitas yang dikonfirmasi. Istilah kerabat Belanda adalah lapisan sumber, bukan silsilah adat terkonfirmasi.",
+ "offices": {
+  "Aceh": [
+   {
+    "badge": null,
+    "claim": "Pasal 7: \"Dato bandara\" ditunjuk atas kehendak Ratu Aceh untuk menjalankan jabatannya di Perak \"tot ... dat bij de vorstinne van Aetchin de Heerschappije van Peragh en hem, Dato bandara, sall werden gemandeert\"; ia bisa dicopot. Bendahara sebagai jabatan yang didelegasikan Aceh atas negeri bawahan (Perak).",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD2.md",
+    "header_or_source": "1655-1656 (CD2 CCXVI, 7 Des 1655, Malaka–Atjeh)",
+    "holder_id": "H:BENDAHARA_ACEH_PERAK_1655",
+    "id": "BM01",
+    "line_end": 4171,
+    "line_start": 4162,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD2.md",
+     "line_end": 4171,
+     "line_start": 4162,
+     "volume": "CD2"
+    },
+    "note_or_comparison": false,
+    "polity": "Aceh",
+    "quote": "Dato bandara"
+   },
+   {
+    "badge": null,
+    "claim": "Catatan editor Coolhaas: Bendahara Darusalam adalah orang Asia utama pada kontrak 7 Desember 1655 (Corpus II hlm. 81). Bendahara istana Aceh sebagai penandatangan utama.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/GM/GeneraleMissiven_4.md",
+    "header_or_source": "GM IV hlm. 551, catatan editor 6 (surat 19 Maret 1683)",
+    "holder_id": "H:BENDAHARA_ACEH_PERAK_1655",
+    "id": "BM02",
+    "line_end": 24465,
+    "line_start": 24464,
+    "locator": {
+     "corpus": "GM",
+     "file": "docs/GM/GeneraleMissiven_4.md",
+     "line_end": 24465,
+     "line_start": 24464,
+     "volume": "GM04"
+    },
+    "note_or_comparison": false,
+    "polity": "Aceh",
+    "quote": "Bendahara Darusalam"
+   },
+   {
+    "badge": "catatan/pembanding",
+    "claim": "Lombard: seperti di Malaka, orang kaya Laksamana memegang jabatan laksamana (nama dari India); \"Seyogyanya diadakan penelitian pembandingan secara sistematis mengenai gelar-gelar yang dipakai di negara-negara Melayu jaman itu\". Pengakuan celah penelitian oleh penulis.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/KerajaanAcehZamanSultanIskandarMuda.md",
+    "header_or_source": "Lombard, Kerajaan Aceh hlm. 109, catatan 3",
+    "holder_id": null,
+    "id": "BM13",
+    "line_end": 5652,
+    "line_start": 5648,
+    "locator": {
+     "corpus": "Literatur",
+     "file": "docs/KerajaanAcehZamanSultanIskandarMuda.md",
+     "line_end": 5652,
+     "line_start": 5648,
+     "volume": "KerajaanAcehZamanSultanIskandarMuda"
+    },
+    "note_or_comparison": true,
+    "polity": "Aceh",
+    "quote": "Seperti juga di Malaka, orang kaya Laksamana"
+   },
+   {
+    "badge": "catatan/pembanding",
+    "claim": "Pembagian tiga (menteri sipil, hulubalang militer, bentara kehormatan) dengan bawahan (syahbandar, karkun, penghulu kawal); mengutip Bustan us-Salatin dan Makota Raja-raja.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/KerajaanAcehZamanSultanIskandarMuda.md",
+    "header_or_source": "Lombard, Kerajaan Aceh (bab organisasi negara)",
+    "holder_id": null,
+    "id": "BM14",
+    "line_end": 5310,
+    "line_start": 5305,
+    "locator": {
+     "corpus": "Literatur",
+     "file": "docs/KerajaanAcehZamanSultanIskandarMuda.md",
+     "line_end": 5310,
+     "line_start": 5305,
+     "volume": "KerajaanAcehZamanSultanIskandarMuda"
+    },
+    "note_or_comparison": true,
+    "polity": "Aceh",
+    "quote": "pembagian yang tegas sekali antara jabatan sipil, militer dan kehormatan"
+   }
+  ],
+  "Barus": [
+   {
+    "badge": null,
+    "claim": "Radja Bandara termasuk pongoulous Baros yang menandatangani; catatan editor L22168-22169: \"Titels en persoonsnamen zijn in de onderteekening der contracten dikwijls dooreen gebruikt\" (peringatan: Bandara bisa gelar atau nama).",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD2.md",
+    "header_or_source": "5 Jan 1673 (CD2, kontrak Baros)",
+    "holder_id": "H:RADJA_BANDARA_BARUS_1673",
+    "id": "BM11",
+    "line_end": 22165,
+    "line_start": 22164,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD2.md",
+     "line_end": 22165,
+     "line_start": 22164,
+     "volume": "CD2"
+    },
+    "note_or_comparison": false,
+    "polity": "Barus",
+    "quote": "Radja Bandara"
+   }
+  ],
+  "Cottatenga": [
+   {
+    "badge": null,
+    "claim": "Gevolmagtigde Bhandara van Cottatenga disebut sebagai pihak: jabatan serupa di Cottatenga.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "CD3 L3389 (kontrak Padang)",
+    "holder_id": null,
+    "id": "BM10",
+    "line_end": 3389,
+    "line_start": 3389,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 3389,
+     "line_start": 3389,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Cottatenga",
+    "quote": "Bhandara van Cottatenga"
+   }
+  ],
+  "Indragiri": [
+   {
+    "badge": null,
+    "claim": "Dato Bandhara menulis sendiri kepada Gubernur Jenderal dari Andragiry dan memohon kepada Jan de Petuan (L16052-16053); bandhara sebagai pihak yang berkorespondensi atas nama negeri.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/DR/DR1666-1667.md",
+    "header_or_source": "Juni 1667 (DR1666-1667)",
+    "holder_id": "H:BENDAHARA_INDRAGIRI_1667",
+    "id": "BM05",
+    "line_end": 16033,
+    "line_start": 16026,
+    "locator": {
+     "corpus": "DR",
+     "file": "docs/DR/DR1666-1667.md",
+     "line_end": 16033,
+     "line_start": 16026,
+     "volume": "DR1666-1667"
+    },
+    "note_or_comparison": false,
+    "polity": "Indragiri",
+    "quote": "Dato Bandhara van Andragiry"
+   },
+   {
+    "badge": null,
+    "claim": "Raja Indragiri dengan rijksgroten Datokh Bandahara, Datokh Tommangong, dan Datokh Sjabandhar; catatan editor L7095-7097: bandahara (schatmeester, rijksbestuurder), sumenggung (legeraanvoerder), sjahbandar (havenmeester) = jabatan yang lazim di kerajaan Melayu.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD6.md",
+    "header_or_source": "1 Okt 1758 (CD6 MXIII)",
+    "holder_id": "H:BENDAHARA_INDRAGIRI_1758",
+    "id": "BM06",
+    "line_end": 7069,
+    "line_start": 7066,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD6.md",
+     "line_end": 7069,
+     "line_start": 7066,
+     "volume": "CD6"
+    },
+    "note_or_comparison": false,
+    "polity": "Indragiri",
+    "quote": "Datokh Bandahara Padoeka-radja"
+   }
+  ],
+  "Johor": [
+   {
+    "badge": null,
+    "claim": "Utusan Malaka merundingkan kontrak dengan \"den dato bandhara of rijksbestuurder, en de rijksgrooten — de koning was nog minderjarig\". Bendahara sebagai pelaksana pemerintahan saat raja di bawah umur.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "7 Maret 1689 (CD3, kontrak Malaka–Johor)",
+    "holder_id": "H:BENDAHARA_JOHOR_1689",
+    "id": "BM03",
+    "line_end": 21739,
+    "line_start": 21737,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 21739,
+     "line_start": 21737,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Johor",
+    "quote": "dato bandhara ofrijksbestuurder"
+   },
+   {
+    "badge": null,
+    "claim": "Kontrak dibuat \"bij minderjarigheyd van ... Jang di pertuan Abdul Jalil, coning van Johor ... den dato bandara Siry Maharadja, nevens de rijxgrooten\"; disahkan \"met de dato bandharas zegel in 't swart\" (L21963).",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "9 April 1689 (CD3, kontrak Malaka–Johor)",
+    "holder_id": "H:BENDAHARA_JOHOR_1689",
+    "id": "BM04",
+    "line_end": 21780,
+    "line_start": 21776,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 21780,
+     "line_start": 21776,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Johor",
+    "quote": "den dato bandara Siry Maharadja"
+   }
+  ],
+  "Melaka": [
+   {
+    "badge": null,
+    "claim": "Bendahara pertama Singapura menurut narasi: gelar Tun Parpatih Parmuka Barjaja; bila raja tidak tampil, bendahara menempati tempatnya. Narasi tradisi.",
+    "evidence_class": "TRADISI",
+    "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+    "header_or_source": "Leyden 1821, Malay Annals (terjemahan; teks tradisi Sejarah Melayu, bukan sumber sezaman Melaka)",
+    "holder_id": null,
+    "id": "SM01",
+    "line_end": 2090,
+    "line_start": 2078,
+    "locator": {
+     "corpus": "Tradisi",
+     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+     "line_end": 2090,
+     "line_start": 2078,
+     "volume": "Leyden 1821 (Malay Annals)"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "Raja Kichil Muda became his bandahara, or prime minister"
+   },
+   {
+    "badge": null,
+    "claim": "Di bawah bandahara berurutan: pangulu bandahari, hulubalang besar, paramantri dan orang kaya (teks OCR rusak pada \"pangulu bandahari\"; baris ini memakai bagian yang bersih).",
+    "evidence_class": "TRADISI",
+    "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+    "header_or_source": "Leyden 1821, Malay Annals (terjemahan; teks tradisi Sejarah Melayu, bukan sumber sezaman Melaka)",
+    "holder_id": null,
+    "id": "SM02",
+    "line_end": 2114,
+    "line_start": 2098,
+    "locator": {
+     "corpus": "Tradisi",
+     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+     "line_end": 2114,
+     "line_start": 2098,
+     "volume": "Leyden 1821 (Malay Annals)"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "was the chief Hulubalang, or champion"
+   },
+   {
+    "badge": null,
+    "claim": "Tata urutan duduk dan upacara: bandahara hadir berarti nobat hadir; urutan: kerabat raja, bandahara, pangulu bandahari, tamangung, empat mantri, kadi, laksamana.",
+    "evidence_class": "TRADISI",
+    "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+    "header_or_source": "Leyden 1821, Malay Annals (terjemahan; teks tradisi Sejarah Melayu, bukan sumber sezaman Melaka)",
+    "holder_id": null,
+    "id": "SM03",
+    "line_end": 3940,
+    "line_start": 3935,
+    "locator": {
+     "corpus": "Tradisi",
+     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+     "line_end": 3940,
+     "line_start": 3935,
+     "volume": "Leyden 1821 (Malay Annals)"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "If the bandahara be present"
+   },
+   {
+    "badge": null,
+    "claim": "Adat pelantikan: bandahara, bandahari, temangung atau mantri lain dianugerahi keris dan jubah.",
+    "evidence_class": "TRADISI",
+    "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+    "header_or_source": "Leyden 1821, Malay Annals (terjemahan; teks tradisi Sejarah Melayu, bukan sumber sezaman Melaka)",
+    "holder_id": null,
+    "id": "SM04",
+    "line_end": 9240,
+    "line_start": 9232,
+    "locator": {
+     "corpus": "Tradisi",
+     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+     "line_end": 9240,
+     "line_start": 9232,
+     "volume": "Leyden 1821 (Malay Annals)"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "at the appointment of the bandahara, or bandahari, or temangung, or any other mantri, to invest him with a creese and a robe"
+   },
+   {
+    "badge": null,
+    "claim": "Dalam terjemahan Leyden, \"Sri Naradi Raja\" (Sri Nara diraja) adalah gelar Pangulu Bandahari, lalu muncul menggantikan tempat bandahara. Kesamaan bentuk dengan Siry Nara di data kita BUKAN dasar penautan.",
+    "evidence_class": "TRADISI",
+    "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+    "header_or_source": "Leyden 1821, Malay Annals (terjemahan; teks tradisi Sejarah Melayu, bukan sumber sezaman Melaka)",
+    "holder_id": null,
+    "id": "SM05",
+    "line_end": 3596,
+    "line_start": 3590,
+    "locator": {
+     "corpus": "Tradisi",
+     "file": "docs/SM/Leyden1821_MalayAnnals.txt",
+     "line_end": 3596,
+     "line_start": 3590,
+     "volume": "Leyden 1821 (Malay Annals)"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "Tun Parpatih Besar, also assuming the title of Sri Naradi Raja, became Pangulu Bandahari"
+   },
+   {
+    "badge": null,
+    "claim": "Naskah Melayu (Maxwell MS. 47; Raffles MSS. 33, 34, 74) menyebut Bendahara Paduka Sri Maharaja; Sri Nara diraja disebut sebagai Bendahara untuk Sultan Muhammad. Winstedt mencatat salinan naskah tidak konsisten.",
+    "evidence_class": "SEKUNDER",
+    "file": "docs/winstedt1953.md",
+    "header_or_source": "Winstedt 1953, \"The Date of the Malacca Legal Codes\", JRAS 85(1-2), hlm. 31-33",
+    "holder_id": null,
+    "id": "WN01",
+    "line_end": 14,
+    "line_start": 6,
+    "locator": {
+     "corpus": "Sekunder",
+     "file": "docs/winstedt1953.md",
+     "line_end": 14,
+     "line_start": 6,
+     "volume": "Winstedt 1953"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "relates how sea-captains went to Bendahara Paduka Sri Maharaja"
+   },
+   {
+    "badge": null,
+    "claim": "Semua Sejarah Melayu cetak dan naskah menisbahkan Undang-Undang Melaka kepada Sultan Muzaffar (1446-1456); Winstedt menerima ini.",
+    "evidence_class": "SEKUNDER",
+    "file": "docs/winstedt1953.md",
+    "header_or_source": "Winstedt 1953, \"The Date of the Malacca Legal Codes\", JRAS 85(1-2), hlm. 31-33",
+    "holder_id": null,
+    "id": "WN02",
+    "line_end": 79,
+    "line_start": 72,
+    "locator": {
+     "corpus": "Sekunder",
+     "file": "docs/winstedt1953.md",
+     "line_end": 79,
+     "line_start": 72,
+     "volume": "Winstedt 1953"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "ascribe the Digest to Muzaffar, Sultan of Malacca 1446-56"
+   },
+   {
+    "badge": null,
+    "claim": "Tujuan kitab undang-undang dalam Sejarah Melayu: agar para mantri tidak lagi bersalahan dalam hukum. Teks Melayu dikutip Winstedt (JMBRAS 1938 xvi, 3, hlm. 92).",
+    "evidence_class": "SEKUNDER",
+    "file": "docs/winstedt1953.md",
+    "header_or_source": "Winstedt 1953, \"The Date of the Malacca Legal Codes\", JRAS 85(1-2), hlm. 31-33",
+    "holder_id": null,
+    "id": "WN03",
+    "line_end": 78,
+    "line_start": 76,
+    "locator": {
+     "corpus": "Sekunder",
+     "file": "docs/winstedt1953.md",
+     "line_end": 78,
+     "line_start": 76,
+     "volume": "Winstedt 1953"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "supaya jangan lagi bersalahan segala hukum manteri-nya"
+   },
+   {
+    "badge": null,
+    "claim": "Kesimpulan Winstedt: Undang-Undang Melaka bertarikh 1446-1456; ia memadukan hukum Islam dengan hukum istana Hindu lebih tua. Tarikh Maritime Digest: masa Sultan Mahmud (1488-1530).",
+    "evidence_class": "SEKUNDER",
+    "file": "docs/winstedt1953.md",
+    "header_or_source": "Winstedt 1953, \"The Date of the Malacca Legal Codes\", JRAS 85(1-2), hlm. 31-33",
+    "holder_id": null,
+    "id": "WN04",
+    "line_end": 106,
+    "line_start": 105,
+    "locator": {
+     "corpus": "Sekunder",
+     "file": "docs/winstedt1953.md",
+     "line_end": 106,
+     "line_start": 105,
+     "volume": "Winstedt 1953"
+    },
+    "note_or_comparison": false,
+    "polity": "Melaka",
+    "quote": "Undung-Undang Melaka may be safely assigned to the period 1446-1456"
+   }
+  ],
+  "Padang": [
+   {
+    "badge": null,
+    "claim": "Panglima Radja (gubernur) dan Dato Bandhara, \"eerste raatsheer van Padang\", menyaksikan sumpah; L7644-7645: \"de twee hooftregenten van Padang\".",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "22 Sept 1678 (CD3 CDXXI)",
+    "holder_id": "H:BENDAHARA_PADANG_1678",
+    "id": "BM07",
+    "line_end": 7635,
+    "line_start": 7631,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 7635,
+     "line_start": 7631,
+     "volume": "CD3"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "quote": "Dato Bandhara, eerste raatsheer van Padang"
+   },
+   {
+    "badge": null,
+    "claim": "\"tusschen Panglima Radja en sijn ouder broeder Dato Bandhara\": dua penguasa Padang yang bersaudara; yang tua adalah Dato Bandhara. Catatan editor 7 (L24791-24793): Datu Bandahara disebut dalam kontrak dari 18 Maret 1672 (CD2 CCCXXXVI) sampai 22 Sept 1678 (CD3 CDXXI) sebagai mederegent Padang dan tampaknya masih hidup 1682.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/GM/GeneraleMissiven_4.md",
+    "header_or_source": "19 Maret 1683 (GM IV hlm. 667)",
+    "holder_id": "H:BENDAHARA_PADANG_1683",
+    "id": "BM08",
+    "line_end": 24773,
+    "line_start": 24772,
+    "locator": {
+     "corpus": "GM",
+     "file": "docs/GM/GeneraleMissiven_4.md",
+     "line_end": 24773,
+     "line_start": 24772,
+     "volume": "GM04"
+    },
+    "note_or_comparison": false,
+    "polity": "Padang",
+    "quote": "Dato Bandhara"
+   }
+  ],
+  "Troesang": [
+   {
+    "badge": "catatan/pembanding",
+    "claim": "Di Troesang: kakak (Radja Nemoeda) memegang urusan luar negeri dan laut, yang kedua mengurus keadilan dan pemerintahan sipil \"naar de Maleytse costuyme en wetten van het land\"; pola pembagian dua penguasa yang sama dengan Padang (L24772-24773).",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/GM/GeneraleMissiven_4.md",
+    "header_or_source": "19 Maret 1683 (GM IV hlm. 667)",
+    "holder_id": null,
+    "id": "BM09",
+    "line_end": 24771,
+    "line_start": 24766,
+    "locator": {
+     "corpus": "GM",
+     "file": "docs/GM/GeneraleMissiven_4.md",
+     "line_end": 24771,
+     "line_start": 24766,
+     "volume": "GM04"
+    },
+    "note_or_comparison": true,
+    "polity": "Troesang",
+    "quote": "naar de Maleytse costuyme en wetten"
+   }
+  ],
+  "Umum": [
+   {
+    "badge": "catatan/pembanding",
+    "claim": "Catatan editor: Bandahara = \"eerste staatsdienaar\" (pejabat negara pertama); nama \"Orancaya Radja Bandara\" ada di L9895.",
+    "evidence_class": "SEZAMAN",
+    "file": "docs/cd/CD3.md",
+    "header_or_source": "CD3 catatan editor 4 (surat 1680)",
+    "holder_id": null,
+    "id": "BM12",
+    "line_end": 9899,
+    "line_start": 9899,
+    "locator": {
+     "corpus": "CD",
+     "file": "docs/cd/CD3.md",
+     "line_end": 9899,
+     "line_start": 9899,
+     "volume": "CD3"
+    },
+    "note_or_comparison": true,
+    "polity": "Umum",
+    "quote": "Bandahara: eerste staatsdienaar"
+   }
+  ]
+ },
  "place_notes": [
   {
    "gloss": "Bungo Pasang, kawasan Salido yang termasuk Federasi Banda X (Banda Sapuluh), menurut peneliti",

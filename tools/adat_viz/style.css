@@ -2,6 +2,7 @@
   --bg: #f4efe4; --ink: #2b2620; --muted: #6f655a; --card: #fffaf0; --line: #d8ccb6;
   --local: #1f7a72; --l1: #c0791b; --pc: #8a4b2a; --sib: #2f5fa8; --mar: #b23a48; --suc: #6b4aa0; --oth: #7d7d7d;
   --focus: #e0b100; --sec: #5b6b8c;
+  --off-sezaman: #1f7a72; --off-tradisi: #c0791b; --off-sekunder: #5b6b8c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #1b1916; --ink: #ece5d8; --muted: #a99f92; --card: #24211d; --line: #3a352e; }
@@ -126,3 +127,38 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .pan-bar { position: absolute; left: 10px; bottom: 6px; display: flex; align-items: center; gap: 6px; z-index: 3; background: color-mix(in srgb, var(--card) 88%, transparent); padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line); }
 .pan-bar input[type=range] { width: 160px; }
 @media (max-width: 900px) { .pan-bar input[type=range] { width: 90px; } .hint { display: none; } }
+
+.offices-host { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); z-index: 4; overflow: hidden; }
+.offices-host[hidden] { display: none; }
+.offices-warning { flex-shrink: 0; margin: 10px 12px 6px; padding: 10px 12px; border: 2px solid var(--mar); border-left-width: 5px; border-radius: 6px; background: color-mix(in srgb, var(--mar) 10%, var(--card)); color: var(--ink); font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.offices-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 6px 12px 14px; }
+.offices-groups { display: grid; gap: 14px; }
+.office-group { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.office-group[data-evidence-class="SEZAMAN"] { border-top-color: var(--off-sezaman); }
+.office-group[data-evidence-class="TRADISI"] { border-top-color: var(--off-tradisi); }
+.office-group[data-evidence-class="SEKUNDER"] { border-top-color: var(--off-sekunder); }
+.office-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.office-group-head h3 { margin: 0; font-size: 14px; }
+.office-group[data-evidence-class="SEZAMAN"] .office-group-head h3 { color: var(--off-sezaman); }
+.office-group[data-evidence-class="TRADISI"] .office-group-head h3 { color: var(--off-tradisi); }
+.office-group[data-evidence-class="SEKUNDER"] .office-group-head h3 { color: var(--off-sekunder); }
+.office-count { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; }
+.office-group[data-evidence-class="SEZAMAN"] .office-count { color: var(--off-sezaman); }
+.office-group[data-evidence-class="TRADISI"] .office-count { color: var(--off-tradisi); }
+.office-group[data-evidence-class="SEKUNDER"] .office-count { color: var(--off-sekunder); }
+.offices-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.office-kingdom-card { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 8px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.office-kingdom-card h4 { margin: 0; font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.office-entry { display: block; width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 5px; background: var(--card); padding: 6px 8px; font-size: 12px; overflow-wrap: anywhere; white-space: normal; }
+.office-entry:hover, .office-entry.active { border-color: var(--focus); background: color-mix(in srgb, var(--focus) 14%, var(--card)); }
+.office-entry-meta { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-bottom: 4px; font-size: 11px; }
+.office-polity { font-weight: 700; }
+.office-id { color: var(--muted); font-family: ui-monospace, monospace; font-size: 10px; }
+.office-badge-note { border-color: var(--mar); color: var(--mar); }
+.office-quote { margin: 0 0 4px; padding-left: 6px; border-left: 2px solid var(--line); font-style: italic; font-size: 12px; overflow-wrap: anywhere; }
+.office-loc { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .offices-cards { grid-template-columns: 1fr; }
+  .offices-warning { margin: 8px 8px 4px; padding: 8px 10px; font-size: 12px; }
+  .offices-scroll { padding: 4px 8px 10px; }
+}

@@ -40,6 +40,7 @@ async function main() {
   data.plById = new Map((data.places || []).map((p) => [p.id, p]));
   data.cById = new Map((data.secondary?.claims || []).map((c) => [c.claim_id, c]));
   data.attestations = data.attestations || []; data.aById = new Map(data.attestations.map((a) => [a.id, a]));
+  data.oById = new Map(Object.values(data.offices || {}).flat().map((o) => [o.id, o]));
   const ay = data.attestations.map((a) => a.year); data.span = { min: Math.min(data.years.attested_min, ...ay), max: Math.max(data.years.attested_max, ...ay) };
   const kin = data.edges.filter((e) => e.type === 'KIN').length;
   $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.attestations.length} atestasi nama · ${data.secondary?.claims?.length || 0} klaim sekunder · ${data.span.min}–${data.span.max}`;
@@ -47,10 +48,11 @@ async function main() {
   const params = new URLSearchParams(location.search);
   state.webgl = hasWebGL();
   if (state.webgl) buildScene(); else { setView('table'); $('btn-view').disabled = true; $('btn-view').textContent = 'Tabel (WebGL tidak tersedia)'; }
-  buildTable(); buildRibbon(); buildTitleNav(); buildPlaceNav(); wireUi();
+  buildTable(); buildOffices(); buildRibbon(); buildTitleNav(); buildPlaceNav(); wireUi();
   setYear(params.has('tahun') ? +params.get('tahun') : 1663, false);
   if (params.get('fokus')) focus(params.get('fokus'), false);
   if (params.get('tampilan') === 'tabel') setView('table');
+  else if (params.get('tampilan') === 'jabatan') setView('offices');
   if (params.get('mode') === 'klaster' && state.webgl) setMode('cluster', false);
   let seen = false; try { seen = localStorage.getItem('adatviz-help-seen') === '1'; } catch { /* penyimpanan tidak tersedia */ }
   if (!seen && !params.has('fokus') && !params.has('tanpabantuan')) showHelp(true);
@@ -350,6 +352,7 @@ function buildCluster() {
 }
 function setMode(mode, push = true) {
   state.mode = mode; document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+  if (state.view !== '3d' && state.webgl) setView('3d', false);
   if (camera) preset('depan');
   highlight(); if (push) syncUrl();
 }
@@ -516,14 +519,33 @@ function renderPlacePanel(pl) {
 function renderPlace(p) {
   return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>hipotesis peneliti</dd></dl>${secondaryHtml(p.id)}`;
 }
+const OFFICE_CLASSES = [
+  { id: 'SEZAMAN', label: 'Sezaman (VOC/CD)' },
+  { id: 'TRADISI', label: 'Tradisi (Sejarah Melayu)' },
+  { id: 'SEKUNDER', label: 'Literatur sekunder (Winstedt 1953)' },
+];
+const OFFICE_WARNING = 'Hipotesis kerja: Melaka sebagai acuan bersama belum terbukti oleh sumber yang dibaca. Sejarah Melayu adalah teks tradisi yang disusun belakangan, bukan bukti sezaman. Gelar dan nama sering tertukar pada tanda tangan kontrak (catatan editor CD2).';
+function renderOfficeEntry(o) {
+  const clsLabel = OFFICE_CLASSES.find((c) => c.id === o.evidence_class)?.label || o.evidence_class;
+  const locStr = `${o.file} · baris ${o.line_start}${o.line_end !== o.line_start ? '–' + o.line_end : ''}`;
+  return `<h2>${esc(o.polity)} — ${esc(o.id)}</h2>
+    <p><span class="badge">${esc(clsLabel)}</span>${o.note_or_comparison ? ' <span class="badge office-badge-note">catatan/pembanding</span>' : ''}</p>
+    ${o.note_or_comparison ? '<p class="warn">Catatan editor atau pembanding; bukan pemegang jabatan.</p>' : ''}
+    <dl class="kv"><dt>Polity</dt><dd>${esc(o.polity)}</dd><dt>Kelas bukti</dt><dd>${esc(clsLabel)}</dd>
+    <dt>Sumber</dt><dd>${esc(o.header_or_source || '—')}</dd><dt>Berkas &amp; baris</dt><dd>${esc(locStr)}</dd></dl>
+    <h3>Kutipan asli</h3><blockquote class="${o.evidence_class === 'SEKUNDER' ? 'sec' : ''}">“${esc(o.quote)}”<span class="loc">${esc(locStr)}</span></blockquote>
+    <h3>Catatan</h3><p class="muted">${esc(o.claim)}</p>
+    ${o.holder_id ? `<p><a href="#" data-focus="${esc(o.holder_id)}">Buka pemegang di ranji (${esc(nameOf(o.holder_id))})</a></p>` : ''}`;
+}
 function focus(id, push = true) {
-  const d = state.data; const h = d.hById.get(id); const t = d.tById.get(id); const e = d.edges.find((x) => x.id === id); const p = d.pById.get(id); const a = d.aById.get(id); const pl = d.plById.get(id);
-  if (!h && !t && !e && !p && !a && !pl) return;
+  const d = state.data; const h = d.hById.get(id); const t = d.tById.get(id); const e = d.edges.find((x) => x.id === id); const p = d.pById.get(id); const a = d.aById.get(id); const pl = d.plById.get(id); const o = d.oById?.get(id);
+  if (!h && !t && !e && !p && !a && !pl && !o) return;
   state.focus = id; state.place = pl ? pl.id : (h || a ? (h || a).place_id : null);
-  $('panel-body').innerHTML = pl ? renderPlacePanel(pl) : h ? renderHolder(h) : t ? renderTitle(t) : e ? renderEdge(e) : a ? renderAttest(a) : renderPlace(p);
+  $('panel-body').innerHTML = o ? renderOfficeEntry(o) : pl ? renderPlacePanel(pl) : h ? renderHolder(h) : t ? renderTitle(t) : e ? renderEdge(e) : a ? renderAttest(a) : renderPlace(p);
   wirePanelLinks();
   document.querySelectorAll('#title-nav button').forEach((b) => b.classList.toggle('active', b.dataset.id === id || b.dataset.id === h?.title_line_id));
   document.querySelectorAll('#place-nav button').forEach((b) => b.classList.toggle('active', b.dataset.id === state.place));
+  document.querySelectorAll('#offices-host .office-entry').forEach((b) => b.classList.toggle('active', b.dataset.officeId === id));
   if (camera && (h || t)) {
     const target = h ? new THREE.Vector3(h.x, h.y, h.z) : new THREE.Vector3(t.x, (colObj.get(t.id)?.top + colObj.get(t.id)?.bottom) / 2 || 0, t.z);
     const off = camera.position.clone().sub(controls.target); controls.target.copy(target); camera.position.copy(target.clone().add(off.setLength(Math.min(off.length(), 40)))); controls.update();
@@ -615,16 +637,20 @@ function updateCluster() {
   }
 }
 function syncUrl() {
-  const p = new URLSearchParams(); p.set('tahun', state.year); if (state.mode === 'cluster') p.set('mode', 'klaster'); if (state.focus) p.set('fokus', state.focus); if (state.view === 'table') p.set('tampilan', 'tabel');
+  const p = new URLSearchParams(); p.set('tahun', state.year); if (state.mode === 'cluster') p.set('mode', 'klaster'); if (state.focus) p.set('fokus', state.focus);
+  if (state.view === 'table') p.set('tampilan', 'tabel'); else if (state.view === 'offices') p.set('tampilan', 'jabatan');
   history.replaceState(null, '', '?' + p.toString());
 }
-function setView(v) {
-  state.view = v; const table = v === 'table';
-  $('table-host').hidden = !table; $('canvas-host').hidden = table; $('hint').hidden = table;
-  $('btn-view').setAttribute('aria-pressed', String(table)); $('btn-view').textContent = table ? '3D' : 'Tabel';
-  if (!state.webgl) $('btn-view').textContent = 'Tabel (WebGL tidak tersedia)';
-  if (!table) requestAnimationFrame(onResize);
-  syncUrl();
+function setView(v, push = true) {
+  if (!state.webgl && v === '3d') v = 'table';
+  state.view = v; const table = v === 'table'; const offices = v === 'offices'; const is3d = v === '3d';
+  $('table-host').hidden = !table; $('offices-host').hidden = !offices; $('canvas-host').hidden = !is3d; $('hint').hidden = !is3d;
+  const ruler = $('place-ruler'); if (ruler) ruler.hidden = !is3d;
+  const pan = document.querySelector('.pan-bar'); if (pan) pan.hidden = !is3d;
+  $('btn-view').setAttribute('aria-pressed', String(table)); $('btn-view').textContent = table ? '3D' : (state.webgl ? 'Tabel' : 'Tabel (WebGL tidak tersedia)');
+  const bo = $('btn-offices'); if (bo) { bo.setAttribute('aria-pressed', String(offices)); bo.classList.toggle('active', offices); }
+  if (!is3d) clearClusterLeaders(); else requestAnimationFrame(onResize);
+  if (push) syncUrl();
 }
 function showHelp(on) {
   $('help').hidden = !on;
@@ -637,6 +663,7 @@ function wireUi() {
   $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));
+  $('btn-offices').addEventListener('click', () => setView(state.view === 'offices' ? '3d' : 'offices'));
   $('btn-names').addEventListener('click', () => { state.allNames = !state.allNames; $('btn-names').setAttribute('aria-pressed', String(state.allNames)); highlight(); });
   $('btn-pan-left').addEventListener('click', () => panX(-12)); $('btn-pan-right').addEventListener('click', () => panX(12));
   $('pan-slider').addEventListener('input', (ev) => { const dx = Number(ev.target.value) - controls.target.x; camera.position.x += dx; controls.target.x += dx; controls.update(); });
@@ -664,6 +691,7 @@ function wireUi() {
     else if (k === '1') preset('depan'); else if (k === '2') preset('samping'); else if (k === '3') preset('miring');
     else if (k === '+' || k === '=') zoom(0.8); else if (k === '-') zoom(1.25);
     else if (k.toLowerCase() === 'n') $('btn-names').click();
+    else if (k.toLowerCase() === 'j') $('btn-offices').click();
     else if (k.toLowerCase() === 't' && state.webgl) $('btn-view').click();
   });
 }
@@ -728,6 +756,39 @@ function buildTable() {
     r.addEventListener('click', () => focus(r.dataset.id));
     r.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); focus(r.dataset.id); } });
   });
+}
+
+// ---------------- lapisan Jabatan negara (Bendahara per kerajaan) ----------------
+function buildOffices() {
+  const d = state.data; const host = $('offices-host'); if (!host) return;
+  const all = Object.entries(d.offices || {}).flatMap(([polity, list]) => list.map((ent) => ({ ...ent, polity })));
+  const sections = OFFICE_CLASSES.map((cls) => {
+    const items = all.filter((x) => x.evidence_class === cls.id);
+    const byPolity = new Map();
+    for (const ent of items) {
+      if (!byPolity.has(ent.polity)) byPolity.set(ent.polity, []);
+      byPolity.get(ent.polity).push(ent);
+    }
+    const cards = [...byPolity.entries()].map(([polity, list]) => `
+      <article class="office-kingdom-card" data-polity="${esc(polity)}">
+        <h4>${esc(polity)}</h4>
+        ${list.map((ent) => {
+          const locStr = `${ent.file} · baris ${ent.line_start}${ent.line_end !== ent.line_start ? '–' + ent.line_end : ''}`;
+          return `<button type="button" class="office-entry" data-office-id="${esc(ent.id)}">
+            <div class="office-entry-meta"><span class="office-polity">${esc(ent.polity)}</span><span class="office-id">${esc(ent.id)}</span>${ent.note_or_comparison ? '<span class="badge office-badge-note">catatan/pembanding</span>' : ''}</div>
+            <blockquote class="office-quote">“${esc(ent.quote)}”</blockquote>
+            <span class="office-loc">${esc(locStr)}</span>
+          </button>`;
+        }).join('')}
+      </article>`).join('');
+    return `<section class="office-group" data-evidence-class="${esc(cls.id)}">
+      <div class="office-group-head"><h3>${esc(cls.label)}</h3><span class="office-count">${items.length}</span></div>
+      <div class="offices-cards">${cards}</div>
+    </section>`;
+  }).join('');
+  host.innerHTML = `<div id="offices-warning" class="offices-warning" role="note">${esc(OFFICE_WARNING)}</div>
+    <div class="offices-scroll"><div class="offices-groups">${sections}</div></div>`;
+  host.querySelectorAll('.office-entry').forEach((btn) => btn.addEventListener('click', () => focus(btn.dataset.officeId)));
 }
 
 // ---------------- pita waktu per garis gelar ----------------

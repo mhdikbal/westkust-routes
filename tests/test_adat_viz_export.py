@@ -380,6 +380,75 @@ class VizExport(unittest.TestCase):
     def test_size_budget(self):
         self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_000_000)
 
+    def test_offices_layer_exported_with_three_evidence_classes_and_no_descent_fields(self):
+        self.assertIn("offices", self.v)
+        offices = self.v["offices"]
+        self.assertIsInstance(offices, dict)
+        self.assertTrue({"Aceh", "Johor", "Indragiri", "Padang", "Barus", "Melaka"} <= set(offices))
+        counts = {"SEZAMAN": 0, "TRADISI": 0, "SEKUNDER": 0}
+        note_ids = set()
+        forbidden_keys = {"derived_from", "descends_from", "model_of"}
+
+        def check_no_forbidden(obj):
+            if isinstance(obj, dict):
+                self.assertFalse(forbidden_keys & set(obj), f"kunci terlarang ditemukan: {forbidden_keys & set(obj)}")
+                for val in obj.values():
+                    check_no_forbidden(val)
+            elif isinstance(obj, list):
+                for val in obj:
+                    check_no_forbidden(val)
+
+        check_no_forbidden(offices)
+        for polity, entries in offices.items():
+            self.assertIsInstance(entries, list, polity)
+            self.assertTrue(len(entries) >= 1, polity)
+            for ent in entries:
+                for key in ("evidence_class", "quote", "file", "line_start", "line_end", "polity"):
+                    self.assertIn(key, ent, ent)
+                self.assertIn(ent["evidence_class"], counts)
+                self.assertTrue(ent["quote"].strip(), ent)
+                self.assertTrue(ent["file"].strip(), ent)
+                self.assertIsInstance(ent["line_start"], int)
+                self.assertIsInstance(ent["line_end"], int)
+                self.assertGreaterEqual(ent["line_end"], ent["line_start"])
+                self.assertEqual(ent["polity"], polity)
+                counts[ent["evidence_class"]] += 1
+                if ent.get("note_or_comparison"):
+                    note_ids.add(ent.get("id"))
+                    self.assertIsNone(ent.get("holder_id"))
+        self.assertEqual(counts, {"SEZAMAN": 14, "TRADISI": 5, "SEKUNDER": 4})
+        self.assertEqual(note_ids, {"BM09", "BM12", "BM13", "BM14"})
+        # Tidak boleh menautkan Bendahara dengan Bandaharo Sungai Tarab atau Sri Naradi Raja dengan TITLE:SIRY_NARA
+        bendahara_ids = {"TITLE:BENDAHARA"} | {h["id"] for h in self.v["holders"] if h.get("title_line_id") == "TITLE:BENDAHARA"}
+        for e in self.v["edges"]:
+            pair = {e["from"], e["to"]}
+            if pair & bendahara_ids:
+                self.assertNotIn("TITLE:SIRY_NARA", pair)
+                self.assertNotIn("SEAT:BASA_BANDAHARO", pair)
+        for e in self.v["structure"]["edges"]:
+            pair = {e["from"], e["to"]}
+            if pair & bendahara_ids:
+                self.assertNotIn("TITLE:SIRY_NARA", pair)
+                self.assertNotIn("SEAT:BASA_BANDAHARO", pair)
+
+    def test_offices_quotes_verified_when_corpus_present(self):
+        self.assertIn("offices", self.v)
+        for entries in self.v["offices"].values():
+            for ent in entries:
+                p = ROOT / ent["file"]
+                if not p.exists():
+                    self.skipTest(f"korpus tidak ada: {ent['file']}")
+                lines = p.read_text(encoding="utf-8").split("\n")
+                a, b = ent["line_start"], ent["line_end"]
+                self.assertTrue(1 <= a <= b <= len(lines), ent.get("id"))
+                seg_raw = "".join(lines[a - 1:b])
+                seg_clean = re.sub(r"\s+", " ", " ".join(lines[a - 1:b])).replace("- ", "")
+                nq = re.sub(r"\s+", "", ent["quote"]).lower()
+                self.assertTrue(
+                    nq in re.sub(r"\s+", "", seg_raw).lower() or nq in re.sub(r"\s+", "", seg_clean).lower(),
+                    f"kutipan tidak cocok: {ent.get('id')} di {ent['file']}:{a}-{b}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
