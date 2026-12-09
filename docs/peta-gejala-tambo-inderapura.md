@@ -1,0 +1,70 @@
+# Peta gejala Tambo Inderapura (bahan uji, bukan bukti)
+
+Dokumen ini menyusun *Tambo Inderapura* (transliterasi Pramono dan Chairullah, 2023; `docs/TAMBO INDERAPURA_2023.md`) sebagai **himpunan gejala yang perlu diuji**. Dasarnya sikap peneliti pada Bagian 8 `docs/metode-hipotesis-jabatan-negara.md`: tambo dibuka dengan ungkapan *"kaba urang kami kabakan, duto urang kami indak sato"*, yaitu syarat agar pembaca menelaah, mengkritik sumber, dan menguji silang. Angka pada dokumen ini dihitung dari tabel data di bawah, bukan ditulis tangan (tes menjaga kecocokannya).
+
+## 1. Struktur buku dan lapisan
+
+| Bagian | Baris pada berkas | Lapisan |
+|---|---|---|
+| Prakata, pengantar, daftar isi | 38-152 | modern (editor dan penerbit) |
+| Bagian Satu: Pendahuluan | 153-289 | modern (pengantar editor) |
+| Bagian Dua: Pedoman transliterasi | 290-434 | modern (kaidah penyuntingan) |
+| **Bagian Tiga: Transliterasi naskah** | **435-9371** | **teks tambo** (303 halaman naskah, penanda `/n/` dipakai sebagai lokator halaman naskah) |
+| Bagian Empat: Penutup, daftar pustaka, indeks | 9372-9786 | modern |
+
+Hanya Bagian Tiga yang dihitung sebagai gejala tambo. Lapisan modern tidak dihitung sebagai sumber tambo. Di dalam Bagian Tiga terdapat pergantian bagian teks (misalnya judul "Mula-Mula Orang Menunggu Negeri Ipu", halaman naskah 199, baris 6287), sehingga naskah ini bukan satu tutur tunggal.
+
+## 2. Rentetan waktu: apa yang ada dan apa yang tidak
+
+Editor menyebut tambo ini "berisi kronologis peristiwa" (baris 9380). Pengukuran pada Bagian Tiga memberi gambaran yang lebih rumit:
+
+- **67 penyebutan tahun** tercatat (`tambo_inderapura_date_anchors.csv`), tersebar pada **49 dari 303 halaman naskah** (sisanya tanpa tahun).
+- **Rentang 1347 sampai 1936.** Sebaran per abad: 1300-an 2, 1400-an 4, 1500-an 7, 1600-an 14, 1700-an 3, 1800-an 13, 1900-an 24 penyebutan.
+- **Urutan tidak linear:** bila penyebutan tahun diurutkan menurut halaman naskah, **39% pasangan terbalik** (tahun yang lebih awal muncul sesudah tahun yang lebih akhir). Tahun 1660 disebut 7 kali di halaman berbeda.
+- **Label kalender membingungkan:** dari 67 penyebutan, 13 berlabel "hijrah", 6 berlabel Masehi/Almasih, dan 48 tanpa label. Label "hijrah" sering dipasangkan dengan angka yang berada di rentang Masehi ("1560 hijrah Isa", "1660 hijrah Almasih", "1833 hijrah Almasih": TD008, TD031, TD034, TD054), jadi "hijrah" di sini tampaknya berarti tahun kelahiran/"hijrah" Isa, bukan tahun Hijriah. Tahun Hijriah sungguhan baru terlihat pada bagian abad ke-20 ("9 Rajab sanah 1355" bersama 1936, TD063). Tafsir ini adalah **dugaan dari pola kata, belum dibaca per baris**.
+- **Lapisan abad ke-20:** 24 penyebutan jatuh pada 1900-1936 (catatan pemilik, penyalin, atau peristiwa kemudian, mis. 1903, 1911, 1933, 1935, 1936). Artinya naskah ini diteruskan atau dicatati sampai 1936; ia bukan teks yang selesai pada satu waktu.
+- **Suksesi disebut tanpa tanggal:** 29 pernyataan pergantian (`tambo_inderapura_succession_stated.csv`) tercatat menurut urutan penyebutan; 27 dari 29 tidak memiliki tahun dalam delapan baris di sekitarnya. Urutan penyebutan **bukan** kronologi.
+
+## 3. Kelemahan sebagai sumber sejarah (kritik sumber)
+
+1. **Tidak ada rentetan waktu tunggal.** Hanya sekitar seperenam halaman naskah bertanggal, dan urutan tahun terbalik pada sepertiga lebih pasangan.
+2. **Naskah berlapis.** Dari abad ke-14 (1347) sampai 1936; bagian lama dan catatan baru bercampur. Pengarang, penyalin, dan tarikh penyusunan tidak dapat ditetapkan dari bahan yang dibaca di sini (pengantar editor belum dibaca untuk ini).
+3. **Kalender ambigu** (bagian 2).
+4. **Bentuk nama dan gelar berubah ejaan,** dan satu gelar dapat dipegang beberapa tokoh (mis. "Sultan Muhammad Syah" untuk Sultan Mansur dan Sutan Perhimpunan Alam; TG05 dan TG06 pada `tambo_inderapura_symptoms.csv`). Satu nama tidak otomatis satu orang.
+5. **Transliterasi modern memuat tanda editor** (tanda tanya, tanda hubung, penggalan), jadi kutipan harus diperiksa pada naskah aslinya bila dipakai lebih jauh.
+6. **Tidak ada rujukan eksternal di dalam teks** untuk hampir semua peristiwa; rujukan tahun adalah satu-satunya jangkar.
+
+## 4. Peta gejala per tema
+
+Jumlah penyebutan kata kunci pada Bagian Tiga (untuk menunjukkan di mana gejala menumpuk, **bukan** bobot kebenaran):
+
+| Kata kunci | Penyebutan |
+|---|---|
+| Aceh | 171 |
+| Muhammad Syah | 70 |
+| Kerinci | 37 |
+| Bandaharo/Bandaro | 30 |
+| Pagaruyung | 22 |
+| Panglima | 17 |
+| Jambi | 11 |
+| Sungai Pagu | 6 |
+| Painan | 6 |
+| Batang Kapas | 5 |
+
+Tema dan tabelnya:
+- **Tokoh dan gelar:** `tambo_inderapura_symptoms.csv` (11 gejala; mis. Si Kacik panglima raja, Datuk Raja Sinaro dari Selayo, Raja Bandaro asal Perak).
+- **Peristiwa bertanggal:** `tambo_inderapura_date_anchors.csv` (67 penyebutan tahun).
+- **Suksesi menurut tambo:** `tambo_inderapura_succession_stated.csv` (29 pernyataan).
+- **Hubungan luar** (Aceh, Jambi, Kerinci, Pagaruyung): belum diekstrak; tema berikutnya.
+
+## 5. Rencana uji bertahap
+
+1. **Jangkar tahun yang jatuh pada cakupan korpus kita.** Penyebutan 1600-an ada 14 (TD005, TD011, TD018, TD024, TD025, TD030, TD031, TD035, TD036, TD039, TD040, TD047, TD048, TD053); seluruh yang bertahun sampai 1800 ada 30. Korpus kita (DR, CD, GM, Plakaatboek, dokumen Inggris) dapat menguji sebagian besar; penyebutan 1801-1899 ada 13 dan sebagian besar berada di luar korpus kita (perjanjian abad ke-19), dan penyebutan 1900-an adalah lapisan catatan kemudian.
+2. **Uji konsistensi internal:** apakah pernyataan suksesi pada bagian naskah yang berbeda menyebut urutan yang sama.
+3. **Uji gejala per tema** terhadap sumber lain, dengan kosakata hasil tetap: `PERLU_UJI`, `BERBEDA`, `SEJALAN`, `TIDAK_ADA_PADANAN`. `SEJALAN` tidak berarti terkonfirmasi.
+
+## 6. Larangan
+
+- Jangan menetapkan tahun suatu peristiwa dari angka tambo saja.
+- Jangan memasukkan gejala tambo ke benih sebagai pemegang, sisi kerabat, atau struktur tanpa sumber lain yang menyatakannya.
+- Jangan menyamakan tokoh berdasarkan kemiripan nama.
