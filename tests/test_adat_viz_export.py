@@ -323,8 +323,10 @@ class VizExport(unittest.TestCase):
 
     def test_structure_and_cross_place_titles_exported(self):
         st = self.v["structure"]
-        self.assertEqual(len(st["seats"]), 4)
-        self.assertEqual({x["gloss"] for x in st["seats"]}, {"Raja Palangai", "Raja Kambang", "Raja Bungo Pasang", "Raja Air Haji"})
+        bx = [x for x in st["seats"] if x["structure_id"] == "STRUCT:BANDAR_X"]
+        self.assertEqual(len(bx), 4)
+        self.assertEqual(len([x for x in st["seats"] if x["structure_id"] == "STRUCT:BASA_AMPEK_BALAI"]), 5)
+        self.assertEqual({x["gloss"] for x in bx}, {"Raja Palangai", "Raja Kambang", "Raja Bungo Pasang", "Raja Air Haji"})
         self.assertTrue(any(e["kind"] == "ASAL_USUL_WILAYAH" for e in st["edges"]))
         cp = {x["title_line_id"]: x for x in self.v["cross_place_titles"]}
         jdp = cp["TITLE:JANG_DE_PERTUAN"]

@@ -21,10 +21,11 @@ GLOSS_STATUSES = {"HYPOTHESIS_RESEARCHER", "SOURCE_STATED"}
 CAVEAT_TERMS = {"soon", "zoon", "dochter"}
 ALIAS_SCOPE = "HOLDER_AT_TIME"
 POLITIES = {"MINANGKABAU", "BAYANG", "INDRAGIRI", "INDRAPURA", "BANDAR_X", "SUNGAI_PAGU", "PADANG", "OTHER", "ACEH"}
-STRUCT_EDGE_KINDS = {"MEMBAWAHI", "ASAL_USUL_WILAYAH"}   # bukan relasi kerabat; ASAL_USUL_WILAYAH hanya antar struktur
+STRUCT_EDGE_KINDS = {"MEMBAWAHI", "ASAL_USUL_WILAYAH", "RANTAU_PENGARUH"}
+SEAT_DESIGNATIONS = {"DESIGNASI_TOPONIMIK", "JABATAN_ADAT_BERTEMPAT"}   # kursi: disebut menurut tempat, atau jabatan adat yang melekat pada tempat; bukan orang   # bukan relasi kerabat; ASAL_USUL_WILAYAH hanya antar struktur
 UNCLE_NEPHEW_TERMS_NEED_CORROBORATION = 2
 _PERIOD = re.compile(r"^(\d{4})(?:-(\d{4}))?$")
-_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2})$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (letter_id, atau berkas teks volume yang cocok)
+_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2}|LIT-WESTENENK)$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (letter_id, atau berkas teks volume yang cocok)
 
 
 def _s(x):
@@ -53,6 +54,7 @@ def _gm_ok(loc):
 def _locator_ok(loc):
     return (isinstance(loc, dict) and isinstance(loc.get("volume"), str) and _VOLUME.match(loc["volume"])
             and (not loc["volume"].startswith("GM") or _gm_ok(loc))
+            and (loc["volume"] != "LIT-WESTENENK" or loc.get("file") == "docs/westenenk_nagari.md")
             and _s(loc.get("file")) and isinstance(loc.get("line_start"), int) and isinstance(loc.get("line_end"), int)
             and not isinstance(loc["line_start"], bool) and 1 <= loc["line_start"] <= loc["line_end"])
 
@@ -169,7 +171,7 @@ def validate(doc, allow_confirmed=False):
             add("E_REF_MISSING", f"{x.get('structure_id')}: bukti kutipan+locator wajib")
     for x in seats:
         sid = x.get("seat_id")
-        if x.get("designation_kind") != "DESIGNASI_TOPONIMIK" or x.get("individual_identity_claimed") is not False:
+        if x.get("designation_kind") not in SEAT_DESIGNATIONS or x.get("individual_identity_claimed") is not False:
             add("E_SEAT_AS_TITLE", f"{sid}: kursi hanya penyebutan menurut tempat, bukan gelar atau orang")
         if ids.get(x.get("structure_id")) != "STRUCTURE":
             add("E_REF_MISSING", f"{sid}: structure_id tidak ada ({x.get('structure_id')!r})")
@@ -194,6 +196,8 @@ def validate(doc, allow_confirmed=False):
             add("E_STRUCT_EDGE_ENDPOINT", f"{eid}: ASAL_USUL_WILAYAH hanya antar struktur")
         if x.get("kind") == "MEMBAWAHI" and not (ka == "HOLDER" and kb in ("HOLDER", "SEAT")):
             add("E_STRUCT_EDGE_ENDPOINT", f"{eid}: MEMBAWAHI hanya dari Holder ke Holder atau Kursi")
+        if x.get("kind") == "RANTAU_PENGARUH" and not (ka == "SEAT" and kb == "STRUCTURE"):
+            add("E_STRUCT_EDGE_ENDPOINT", f"{eid}: RANTAU_PENGARUH hanya dari Kursi ke Struktur")
 
     pc_edges = []
     for k in kes:

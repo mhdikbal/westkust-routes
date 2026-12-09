@@ -339,11 +339,15 @@ function polHtml(p) {
   const sig = [p.common_enemy !== 'NONE' ? `sinyal musuh bersama: ${p.common_enemy}` : '', p.voc_signal !== 'NONE' ? `sinyal VOC: ${p.voc_signal}` : ''].filter(Boolean);
   return head + (sig.length ? `<p class="warn">${esc(sig.join(' · '))} (tertulis dalam sumber)</p>` : '') + (p.basis ? `<p class="muted" lang="nl">dasar: “${esc(p.basis)}”</p>` : '') + `<p class="muted">${esc(p.rationale)}</p>`;
 }
-function renderStructure() {
+function renderStructure(structureId) {
   const st = state.data.structure; const lbl = (id) => state.data.hById.get(id)?.label || st.seats.find((x) => x.id === id)?.label || st.structures.find((x) => x.id === id)?.label || id;
-  return `<h3>Struktur: empat kursi, sepuluh bandar</h3><p class="muted">Kursi disebut menurut nama bandarnya (penyebutan menurut tempat), bukan gelar atau nama orang.</p>
-    <ul>${st.seats.map((x) => `<li><span lang="nl">${esc(x.label)}</span> = <b>${esc(x.gloss)}</b> <small>(hipotesis peneliti) · ${esc(locText(x.locator))}</small></li>`).join('')}</ul>
-    <h4>Hubungan antar-bagian</h4><ul>${st.edges.map((e) => `<li>${e.kind === 'MEMBAWAHI' ? 'berada di bawah' : 'asal-usul wilayah'}: <b>${esc(lbl(e.from))}</b> → <b>${esc(lbl(e.to))}</b> <small>${esc(locText(e.locator))}</small></li>`).join('')}</ul>`;
+  const seats = st.seats.filter((x) => x.structure_id === structureId); const ids = new Set([structureId, ...seats.map((x) => x.id)]);
+  const edges = st.edges.filter((e) => ids.has(e.from) || ids.has(e.to) || (e.kind === 'MEMBAWAHI' && seats.length && e.to === seats[0].id));
+  const sdef = st.structures.find((x) => x.id === structureId);
+  const KIND = { MEMBAWAHI: 'berada di bawah', ASAL_USUL_WILAYAH: 'asal-usul wilayah', RANTAU_PENGARUH: 'rantau (ruang pengaruh)' };
+  return `<h3>Struktur: ${esc(sdef?.label || structureId)}</h3>${sdef?.note ? `<p class="muted">${esc(sdef.note)}</p>` : '<p class="muted">Kursi disebut menurut nama tempatnya, bukan gelar atau nama orang.</p>'}
+    <ul>${seats.map((x) => `<li><span lang="nl">${esc(x.label)}</span>${x.gloss ? ` = <b>${esc(x.gloss)}</b> <small>(hipotesis peneliti)</small>` : ''} <small>${esc(locText(x.locator))}</small></li>`).join('')}</ul>
+    <h4>Hubungan antar-bagian</h4><ul>${edges.map((e) => `<li>${KIND[e.kind] || e.kind}: <b>${esc(lbl(e.from))}</b> → <b>${esc(lbl(e.to))}</b> <small>${esc(locText(e.locator))}</small>${e.note ? ` <small class="muted">${esc(e.note)}</small>` : ''}</li>`).join('')}</ul>`;
 }
 function renderAlliance(e) {
   const ln = state.data.polity_anchors.find((x) => x.polity === e.from)?.label, tn = state.data.polity_anchors.find((x) => x.polity === e.to)?.label;
@@ -382,7 +386,8 @@ function renderPlacePanel(pl) {
     <dl class="kv"><dt>Glosa</dt><dd>${esc(pl.gloss)}${pl.status === 'HYPOTHESIS_RESEARCHER' ? ' <span class="muted">(hipotesis peneliti)</span>' : ''}</dd>
     <dt>Rentang</dt><dd>${pl.first_year ?? '—'}–${pl.last_year ?? '—'}</dd><dt>Atestasi nama</dt><dd>${pl.n_attestations}</dd><dt>Pemegang garis gelar</dt><dd>${pl.n_holders}</dd>
     ${pl.variants?.length ? `<dt>Ejaan sumber</dt><dd lang="nl">${pl.variants.map(esc).join(', ')}</dd>` : ''}</dl>
-    ${pl.id === 'PLACE:BANDAR_X' ? renderStructure() : ''}
+    ${pl.id === 'PLACE:BANDAR_X' ? renderStructure('STRUCT:BANDAR_X') : ''}
+    ${pl.id === 'PLACE:MINANGKABAU' ? renderStructure('STRUCT:BASA_AMPEK_BALAI') : ''}
     ${pl.researcher_glosses?.length ? `<h3>Glosa peneliti <span class="muted">(hipotesis, bukan temuan sumber)</span></h3><ul>${pl.researcher_glosses.map((g) => `<li><span lang="nl">${esc(g.form)}</span> = <b>${esc(g.modern)}</b>${g.kind === 'DESIGNASI_TOPONIMIK' ? ' <span class="badge">penyebutan menurut tempat</span>' : ''}${g.note ? ` <small>${esc(g.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}
     <p class="muted">Penguasa lokal yang disebut di tempat ini menurut sumber, per tahun. Sebutan bukan identitas; kedudukan menurut frasa sumber ada di bawah tiap nama.</p>
     ${secondaryHtml(pl.id)}

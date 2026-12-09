@@ -1234,6 +1234,50 @@
         {
           "locator": {
             "file": "docs/DR/DR1666-1667.md",
+            "line_end": 19967,
+            "line_start": 19967,
+            "volume": "DR1666-1667"
+          },
+          "quote": "orangcaya Siere Nara, gouverneur in Selida"
+        }
+      ],
+      "holder_id": "H:SIERE_NARA_SILLIDA_1667",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Penandatangan surat 26 Des 1667 bersama 8 raetsheeren Selida.",
+      "period": "1667",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "orangcaya Siere Nara, gouverneur in Selida",
+      "title_line_id": "TITLE:SIRY_NARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1668-1669.md",
+            "line_end": 14211,
+            "line_start": 14211,
+            "volume": "DR1668-1669"
+          },
+          "quote": "Sierinara, gouverneur in Selida"
+        }
+      ],
+      "holder_id": "H:SIERI_NARA_SILLIDA_1669",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Salam dalam surat para penguasa pesisir 1669.",
+      "period": "1669",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "Sierinara, gouverneur in Selida",
+      "title_line_id": "TITLE:SIRY_NARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1666-1667.md",
             "line_end": 35413,
             "line_start": 35412,
             "volume": "DR1666-1667"
@@ -1271,6 +1315,50 @@
       "polity": "BANDAR_X",
       "source_form": "Sire Indra Palawang",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1663.md",
+            "line_end": 34833,
+            "line_start": 34833,
+            "volume": "DR1663"
+          },
+          "quote": "welcke van wegen die van Songey Pagou over een gehucht, genaemt Bongepassang,"
+        }
+      ],
+      "holder_id": "H:SIRE_NARE_BONGE_PASSANG_1663",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Berkuasa atas nama orang Songey Pagou di Bongepassang, setengah mil di luar Sillida (DR1663 L34830-34835); 'sangat ditakuti di Sillida'.",
+      "period": "1663",
+      "place_hint": "Bonge Passang (dekat Sillida)",
+      "polity": "BANDAR_X",
+      "source_form": "Dato Siere Nare",
+      "title_line_id": "TITLE:SIRY_NARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/DR/DR1672.md",
+            "line_end": 15710,
+            "line_start": 15710,
+            "volume": "DR1672"
+          },
+          "quote": "orangkaya gouverneur, Siry"
+        }
+      ],
+      "holder_id": "H:SIRY_NARA_SILLIDA_1672",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "DR1672 L15710-15711; baris kedua memuat 'Nara'.",
+      "period": "1672",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "orangkaya gouverneur, Siry Nara",
+      "title_line_id": "TITLE:SIRY_NARA"
     },
     {
       "evidence": [
@@ -1981,6 +2069,117 @@
   "schema": "adat_tree/1",
   "seats": [
     {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1549,
+            "line_start": 1549,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "Titah) van Soengai Taro5,"
+        }
+      ],
+      "individual_identity_claimed": false,
+      "label": "Bandaharo (of Titah) van Soengai Taro(b)",
+      "seat_id": "SEAT:BAB:BANDAHARO_TITAH",
+      "source_forms": [
+        "Bandaharo",
+        "Titah",
+        "Soengai Taro5"
+      ],
+      "structure_id": "STRUCT:BASA_AMPEK_BALAI"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1552,
+            "line_start": 1552,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "van Soeroeaso;"
+        }
+      ],
+      "individual_identity_claimed": false,
+      "label": "Indomo van Soeroeaso",
+      "seat_id": "SEAT:BAB:INDOMO",
+      "source_forms": [
+        "Indomo",
+        "Soeroeaso"
+      ],
+      "structure_id": "STRUCT:BASA_AMPEK_BALAI"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1550,
+            "line_start": 1550,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "Ganting,"
+        }
+      ],
+      "individual_identity_claimed": false,
+      "label": "Kali van Padang Ganting",
+      "seat_id": "SEAT:BAB:KALI",
+      "source_forms": [
+        "Kali",
+        "Padang Ganting"
+      ],
+      "structure_id": "STRUCT:BASA_AMPEK_BALAI"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1551,
+            "line_start": 1551,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "Machoedoem van Soeman^,"
+        }
+      ],
+      "individual_identity_claimed": false,
+      "label": "Machoedoem van Soemanik",
+      "seat_id": "SEAT:BAB:MACHOEDOEM",
+      "source_forms": [
+        "Machoedoem",
+        "Soeman^"
+      ],
+      "structure_id": "STRUCT:BASA_AMPEK_BALAI"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1553,
+            "line_start": 1553,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "nog de Toean"
+        }
+      ],
+      "individual_identity_claimed": false,
+      "label": "Toean Gadang van Batipoeh",
+      "seat_id": "SEAT:BAB:TOEAN_GADANG",
+      "source_forms": [
+        "Toean Gadang",
+        "Batipoeh"
+      ],
+      "structure_id": "STRUCT:BASA_AMPEK_BALAI"
+    },
+    {
       "designation_kind": "DESIGNASI_TOPONIMIK",
       "evidence": [
         {
@@ -2093,6 +2292,21 @@
       "to_id": "STRUCT:SUNGAI_PAGU"
     },
     {
+      "confidence": "MEDIUM",
+      "edge_id": "SE:INDOMO_RANTAU_PADANG_PRIAMAN",
+      "from_id": "SEAT:BAB:INDOMO",
+      "kind": "RANTAU_PENGARUH",
+      "locator": {
+        "file": "docs/westenenk_nagari.md",
+        "line_end": 1610,
+        "line_start": 1610,
+        "volume": "LIT-WESTENENK"
+      },
+      "note": "'rantau Indomo singgan Padang Priaman kamari': Padang dan Pariaman termasuk rantau Indomo menurut teks ini, bukan rantau Titah.",
+      "quote": "Indomo singgan",
+      "to_id": "STRUCT:PADANG_PRIAMAN"
+    },
+    {
       "confidence": "HIGH",
       "edge_id": "SE:INDRA_PALAWANG_DI_BAWAH_KENDE",
       "from_id": "H:SIRE_INDRA_PALAWANG_1663",
@@ -2134,6 +2348,36 @@
       },
       "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
       "to_id": "H:PONGELOU_KENDE_MARADJE_1663"
+    },
+    {
+      "confidence": "LOW",
+      "edge_id": "SE:TITAH_RANTAU_BANDA_SAPULUH",
+      "from_id": "SEAT:BAB:BANDAHARO_TITAH",
+      "kind": "RANTAU_PENGARUH",
+      "locator": {
+        "file": "docs/westenenk_nagari.md",
+        "line_end": 1606,
+        "line_start": 1604,
+        "volume": "LIT-WESTENENK"
+      },
+      "note": "'Rantau toeankoe Titah ka Simpang Banda Sapoe(loeah)': batas 'Simpang Banda Sapuluh'; identifikasi dengan Bandar X (Sapuluah Buah Banda) adalah pembacaan peneliti. Tradisi, bukan atestasi sezaman.",
+      "quote": "Simpang Banda Sapoe-",
+      "to_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "confidence": "MEDIUM",
+      "edge_id": "SE:TITAH_RANTAU_BAYANG",
+      "from_id": "SEAT:BAB:BANDAHARO_TITAH",
+      "kind": "RANTAU_PENGARUH",
+      "locator": {
+        "file": "docs/westenenk_nagari.md",
+        "line_end": 1606,
+        "line_start": 1606,
+        "volume": "LIT-WESTENENK"
+      },
+      "note": "'lapeh ka Bajang nan Toedjoeah': rantau Tuanku Titah sampai Bayang nan Tujuh. Tradisi, bukan atestasi sezaman.",
+      "quote": "Toedjoeah;",
+      "to_id": "STRUCT:BAYANG"
     }
   ],
   "structures": [
@@ -2153,6 +2397,54 @@
       "label": "Bandar X (Sapuluah Buah Banda)",
       "researcher_gloss": "Sapuluah Buah Banda",
       "structure_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1548,
+            "line_start": 1548,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "vier rijksgrooten zijn:"
+        }
+      ],
+      "label": "Basa Ampek Balai (empat rijksgrooten menurut Westenenk)",
+      "note": "Tradisi (overlevering) yang dikutip Westenenk dari Tjindoer Mato (Van der Toorn, hlm. 8): bukan atestasi sezaman; Westenenk menaksir bahan semacam ini jauh lebih muda dari 1550-1600 (L1540-1544). Daftar: Bandaharo (of Titah) van Soengai Taro(b); Kali van Padang Ganting; Machoedoem van Soemanik; Indomo van Soeroeaso; ditambah Toean Gadang van Batipoeh yang menganggap diri bebas.",
+      "structure_id": "STRUCT:BASA_AMPEK_BALAI"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1606,
+            "line_start": 1606,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "Toedjoeah;"
+        }
+      ],
+      "label": "Bayang nan Tujuh",
+      "note": "Bentuk 'Bajang nan Toedjoeah' dalam ungkapan rantau (L1606).",
+      "structure_id": "STRUCT:BAYANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 1610,
+            "line_start": 1610,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "Indomo singgan"
+        }
+      ],
+      "label": "Padang dan Pariaman (rantau Indomo)",
+      "note": "Ungkapan rantau Indomo: 'singgan Padang Priaman kamari' (L1610); OCR 'I^iaman' dibaca Priaman.",
+      "structure_id": "STRUCT:PADANG_PRIAMAN"
     },
     {
       "evidence": [
@@ -2362,6 +2654,29 @@
         "Sultan Sampurna"
       ],
       "title_line_id": "TITLE:SAMPORNA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Siry Nara / Sire Nare / Sierinara",
+      "layer": "LOCAL_GELAR",
+      "multi_polity": true,
+      "note": "Gubernur/orangkaya Sillida (Salida) 1663-1672. Bentuk 'Siry Nara Wangsa' (utusan Aceh, DR1659) adalah bentuk lain dan tidak dimasukkan atau disatukan di sini. Kesamaan dengan Datuak Sutan Sinaro adalah hipotesis peneliti.",
+      "researcher_gloss": {
+        "date": "2026-12-09",
+        "gloss": "Datuak Sutan Sinaro, Suku Melayu, raja di Salido (pernyataan peneliti)",
+        "secondary_support": "Wells 1976 hlm. 75: Sri Nara, kepala Bunga Pasang, gubernur Salida (klaim W-SRI-NARA-BUNGA-PASANG)",
+        "status": "HYPOTHESIS_RESEARCHER"
+      },
+      "source_forms": [
+        "Siry Nara",
+        "Sire Nare",
+        "Siere Nara",
+        "Sierinara",
+        "Dato Sierenare",
+        "Siery Nara"
+      ],
+      "title_line_id": "TITLE:SIRY_NARA"
     }
   ]
 }

@@ -464,7 +464,7 @@ class SeedStructures(unittest.TestCase):
         cls.d = json.loads(SEED.read_text(encoding="utf-8"))
 
     def test_bandar_x_four_seats_toponymic_with_researcher_gloss(self):
-        seats = {x["seat_id"]: x for x in self.d["seats"]}
+        seats = {x["seat_id"]: x for x in self.d["seats"] if x["structure_id"] == "STRUCT:BANDAR_X"}
         self.assertEqual(set(seats), {"SEAT:BANDAR_X:PALANGAI", "SEAT:BANDAR_X:KAMBANG", "SEAT:BANDAR_X:BUNGO_PASANG", "SEAT:BANDAR_X:AIR_HAJI"})
         for x in seats.values():
             self.assertEqual(x["structure_id"], "STRUCT:BANDAR_X")
@@ -473,7 +473,7 @@ class SeedStructures(unittest.TestCase):
             self.assertEqual(x["gloss_status"], "HYPOTHESIS_RESEARCHER")
         self.assertEqual(seats["SEAT:BANDAR_X:BUNGO_PASANG"]["researcher_gloss"], "Raja Bungo Pasang")
         self.assertEqual(seats["SEAT:BANDAR_X:AIR_HAJI"]["researcher_gloss"], "Raja Air Haji")
-        self.assertEqual({x["structure_id"] for x in self.d["structures"]}, {"STRUCT:BANDAR_X", "STRUCT:SUNGAI_PAGU"})
+        self.assertTrue({"STRUCT:BANDAR_X", "STRUCT:SUNGAI_PAGU"} <= {x["structure_id"] for x in self.d["structures"]})
 
     def test_origin_edge_sungai_pagu_is_territorial_not_kin(self):
         e = [x for x in self.d["structure_edges"] if x["kind"] == "ASAL_USUL_WILAYAH"]
@@ -584,6 +584,61 @@ class SeedSusterszone(unittest.TestCase):
         self.assertFalse(any("H:SUSTERSZONE_KEYSER_1674" in p or "H:KEYSER_MANICABO_1674" in p for p in pairs))
         al = [a for a in self.d["alias_statements"] if a["holder_id"] in ("H:SUSTERSZONE_KEYSER_1674", "H:KEYSER_MANICABO_1674")]
         self.assertEqual(al, [])
+
+
+class WestenenkStructure(unittest.TestCase):
+    def test_lit_westenenk_locator_and_rantau_edge(self):
+        loc = {"volume": "LIT-WESTENENK", "file": "docs/westenenk_nagari.md", "line_start": 1549, "line_end": 1549}
+        d = structured(); d["structure_edges"][0]["locator"] = loc
+        self.assertEqual(S.validate(d), [])
+        d = structured(); d["structure_edges"][0]["locator"] = dict(loc, file="docs/other.md")
+        self.assertIn("E_STRUCT_EDGE_NO_QUOTE", codes(d))
+        d = structured(); d["seats"][0]["designation_kind"] = "JABATAN_ADAT_BERTEMPAT"
+        self.assertEqual(S.validate(d), [])
+        d = structured(); d["structure_edges"].append({"edge_id": "SE:3", "kind": "RANTAU_PENGARUH", "from_id": "SEAT:X:1", "to_id": "STRUCT:Y",
+                                                       "quote": "kutipan uji", "locator": ev()["locator"], "confidence": "LOW"})
+        self.assertEqual(S.validate(d), [])
+        d["structure_edges"][-1]["from_id"] = "H:A1"
+        self.assertIn("E_STRUCT_EDGE_ENDPOINT", codes(d))                      # rantau hanya dari kursi ke struktur
+
+
+class SeedBasaAmpekBalai(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.seats = {x["seat_id"]: x for x in cls.d["seats"]}
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+
+    def test_basa_ampek_balai_seats_from_westenenk(self):
+        bab = {k: v for k, v in self.seats.items() if v["structure_id"] == "STRUCT:BASA_AMPEK_BALAI"}
+        self.assertEqual(set(bab), {"SEAT:BAB:BANDAHARO_TITAH", "SEAT:BAB:KALI", "SEAT:BAB:MACHOEDOEM", "SEAT:BAB:INDOMO", "SEAT:BAB:TOEAN_GADANG"})
+        for v in bab.values():
+            self.assertEqual(v["designation_kind"], "JABATAN_ADAT_BERTEMPAT")
+            self.assertFalse(v["individual_identity_claimed"])
+            self.assertEqual(v["evidence"][0]["locator"]["volume"], "LIT-WESTENENK")
+        self.assertIn("Soengai", bab["SEAT:BAB:BANDAHARO_TITAH"]["source_forms"][0] + " ".join(bab["SEAT:BAB:BANDAHARO_TITAH"]["source_forms"]))
+        st = {x["structure_id"]: x for x in self.d["structures"]}["STRUCT:BASA_AMPEK_BALAI"]
+        self.assertIn("overlevering", st["note"].lower())                    # tradisi dicatat Westenenk, bukan atestasi sezaman
+
+    def test_titah_rantau_reaches_banda_sapuluh_and_bayang_not_padang(self):
+        r = [e for e in self.d["structure_edges"] if e["kind"] == "RANTAU_PENGARUH" and e["from_id"] == "SEAT:BAB:BANDAHARO_TITAH"]
+        self.assertEqual({e["to_id"] for e in r}, {"STRUCT:BANDAR_X", "STRUCT:BAYANG"})
+        self.assertFalse(any("PADANG" in e["to_id"] for e in r))             # Padang termasuk rantau Indomo menurut teks, bukan Titah
+        indomo = [e for e in self.d["structure_edges"] if e["from_id"] == "SEAT:BAB:INDOMO"]
+        self.assertTrue(indomo and all(e["kind"] == "RANTAU_PENGARUH" for e in indomo))
+
+    def test_siry_nara_title_line_with_researcher_gloss_and_no_forced_link(self):
+        t = {x["title_line_id"]: x for x in self.d["title_lines"]}["TITLE:SIRY_NARA"]
+        self.assertFalse(t["individual_identity_claimed"])
+        self.assertEqual(t["researcher_gloss"]["status"], "HYPOTHESIS_RESEARCHER")
+        self.assertIn("Sutan Sinaro", t["researcher_gloss"]["gloss"])
+        self.assertIn("Wangsa", t["note"])                                   # 'Siry Nara Wangsa' (utusan Aceh 1659) dicatat sebagai bentuk lain yang tidak disatukan
+        mine = {k: v for k, v in self.h.items() if v.get("title_line_id") == "TITLE:SIRY_NARA"}
+        self.assertEqual({v["polity"] for v in mine.values()}, {"BANDAR_X"})
+        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672"})
+        self.assertEqual(mine["H:SIRE_NARE_BONGE_PASSANG_1663"]["place_hint"], "Bonge Passang (dekat Sillida)")
+        pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertFalse(any(k in p for k in mine for p in pairs))           # tidak ada tautan otomatis antar-tahun; hanya garis gelar yang sama
 
 
 if __name__ == "__main__":

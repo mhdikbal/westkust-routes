@@ -42,7 +42,7 @@ class ExportNeo4j(unittest.TestCase):
         s = self.seed
         self.assertEqual(len(self.rels("KIN")), len(s["kin_edges"]))
         self.assertEqual(len(self.rels("POSSIBLE_SAME_HOLDER")), len(s["holder_links"]))
-        self.assertEqual(len(self.rels("MEMBAWAHI")) + len(self.rels("ASAL_USUL_WILAYAH")), len(s["structure_edges"]))
+        self.assertEqual(sum(len(self.rels(k)) for k in ("MEMBAWAHI", "ASAL_USUL_WILAYAH", "RANTAU_PENGARUH")), len(s["structure_edges"]))
         self.assertEqual(len(self.rels("SEAT_IN")), len(s["seats"]))
         titled = [h for h in s["holders"] if h["holder_kind"] == "TITLED_AT_TIME"]
         self.assertEqual(len(self.rels("HOLDS_TITLE")), len(titled))
@@ -73,7 +73,7 @@ class ExportNeo4j(unittest.TestCase):
 
     def test_no_invented_relationship_types(self):
         allowed = {"HOLDS_TITLE", "KIN", "POSSIBLE_SAME_HOLDER", "EXONYM_OF", "EXONYM_CANDIDATE_OF", "SEAT_IN", "MEMBAWAHI",
-                   "ASAL_USUL_WILAYAH", "ATTESTED_BY", "ALIAS_OF", "ABOUT"}
+                   "ASAL_USUL_WILAYAH", "RANTAU_PENGARUH", "ATTESTED_BY", "ALIAS_OF", "ABOUT"}
         self.assertTrue({r["type"] for r in self.g["rels"]} <= allowed)
         self.assertNotIn("MAMAK_DARI", self.cy)          # mamak-kemenakan tidak pernah disimpulkan tanpa pernyataan sumber
         self.assertNotIn("MEMVALIDASI", self.cy)
