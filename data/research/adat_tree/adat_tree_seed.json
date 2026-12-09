@@ -2208,6 +2208,50 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 33279,
+            "line_start": 33278,
+            "volume": "GM05"
+          },
+          "quote": "ten vollen aen syn neeff Mansoersjah overgegeven"
+        }
+      ],
+      "holder_id": "H:SULTAN_MANSOERSJAH_1695",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "GM 1695: menerima kerajaan Indrapura dari 'syn neeff'-nya; pada surat yang sama (L33267) namanya ditulis Mangsorsjah, jadi dua ejaan pada surat yang sama. Pernyataan peneliti 2026-12-09 (Mangsor sama dengan Mansur) tetap hipotesis peneliti. Tidak ditautkan dengan Radja Mangsor 1692 atau pemegang lain.",
+      "period": "1695",
+      "place_hint": "Padang / Majutte / Indrapura",
+      "polity": "INDRAPURA",
+      "source_form": "Sultan Mansoersjah",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 33275,
+            "line_start": 33273,
+            "volume": "GM05"
+          },
+          "quote": "dat de gevluchte SuÜan Mohammadsjdh ; den Sultan Mansoersjah van Padang na Majutte opontboden heeft"
+        }
+      ],
+      "holder_id": "H:SULTAN_MOHAMMADSJAH_1695",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "GM 1695 (kutipan surat Panglima Radja): sultan yang 'gevluchte' memanggil Mansoersjah dari Padang ke Majutte dan menyerahkan kerajaan Indrapura beserta mantri. Ejaan OCR dikutip apa adanya. Kemiripan dengan Mametchia/Mamet Sjah tidak dinyatakan sumber; tidak ditautkan.",
+      "period": "1695",
+      "place_hint": "Majutte / Indrapura",
+      "polity": "INDRAPURA",
+      "source_form": "Sultan Mohammadsjah (gevluchte)",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1663.md",
             "line_end": 4479,
             "line_start": 4479,
@@ -2790,6 +2834,23 @@
       "quote": "Coningen van Indrapoura en Bayang vermaegschapt was",
       "relation_type": "OTHER",
       "to_id": "H:KONING_INDRAPURA_1664"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "LOW",
+      "edge_id": "K:MOHAMMADSJAH_MANSOERSJAH_NEEFF_1695",
+      "from_id": "H:SULTAN_MOHAMMADSJAH_1695",
+      "interpretation_caveat": "'neeff' (Belanda) bisa berarti kemenakan atau keponakan atau sepupu; satu istilah; tidak dibaca sebagai UNCLE_NEPHEW karena validator menuntut dua kutipan.",
+      "kin_term_source": "neeff",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 33279,
+        "line_start": 33278,
+        "volume": "GM05"
+      },
+      "quote": "ten vollen aen syn neeff Mansoersjah overgegeven",
+      "relation_type": "OTHER",
+      "to_id": "H:SULTAN_MANSOERSJAH_1695"
     },
     {
       "attested_by_source": true,

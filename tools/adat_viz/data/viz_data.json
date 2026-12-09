@@ -29409,6 +29409,20 @@
   },
   {
    "ids": [
+    "H:SULTAN_MOHAMMADSJAH_1695"
+   ],
+   "n": 1,
+   "names": [
+    "Sultan Mohammadsjah (gevluchte"
+   ],
+   "place_id": "PLACE:MENJUTA",
+   "x": 84,
+   "y": 70,
+   "year": 1695,
+   "z": 0
+  },
+  {
+   "ids": [
     "R5-1632-003"
    ],
    "n": 1,
@@ -30182,6 +30196,20 @@
    "x": 21,
    "y": 67,
    "year": 1692,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SULTAN_MANSOERSJAH_1695"
+   ],
+   "n": 1,
+   "names": [
+    "Sultan Mansoersjah"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 70,
+   "year": 1695,
    "z": 0
   },
   {
@@ -33258,6 +33286,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "'neeff' (Belanda) bisa berarti kemenakan atau keponakan atau sepupu; satu istilah; tidak dibaca sebagai UNCLE_NEPHEW karena validator menuntut dua kutipan.",
+   "confidence": "LOW",
+   "from": "H:SULTAN_MOHAMMADSJAH_1695",
+   "id": "K:MOHAMMADSJAH_MANSOERSJAH_NEEFF_1695",
+   "kin_term": "neeff",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_5.md",
+    "line_end": 33279,
+    "line_start": 33278,
+    "volume": "GM05"
+   },
+   "quote": "ten vollen aen syn neeff Mansoersjah overgegeven",
+   "relation_type": "OTHER",
+   "to": "H:SULTAN_MANSOERSJAH_1695",
+   "type": "KIN"
+  },
+  {
    "caveat": "Istilah kerabat Belanda (L1); bisa anak, kemenakan, pewaris, atau sapaan; tidak menentukan garis matrilineal/patrilineal.",
    "confidence": "MEDIUM",
    "from": "H:SIERY_RADJA_OULOBALANGH_1666",
@@ -33650,7 +33696,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "0ed5942876c66c17858cb5e223d96d14c7095864ef8b7f67d0d06f7ed5a290cd"
+  "seed_sha256": "6d1458e7447bf3c0782840003032b9d08275926d2cf1ac9be9dcb705aade00e5"
  },
  "generic_forms": [
   {
@@ -34310,7 +34356,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 103.2,
+   "x_end": 105.6,
    "x_start": 96.0
   }
  ],
@@ -37396,6 +37442,78 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 70,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 33279,
+      "line_start": 33278,
+      "volume": "GM05"
+     },
+     "quote": "ten vollen aen syn neeff Mansoersjah overgegeven"
+    }
+   ],
+   "id": "H:SULTAN_MANSOERSJAH_1695",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sultan Mansoersjah",
+   "note": "GM 1695: menerima kerajaan Indrapura dari 'syn neeff'-nya; pada surat yang sama (L33267) namanya ditulis Mangsorsjah, jadi dua ejaan pada surat yang sama. Pernyataan peneliti 2026-12-09 (Mangsor sama dengan Mansur) tetap hipotesis peneliti. Tidak ditautkan dengan Radja Mangsor 1692 atau pemegang lain.",
+   "period": [
+    1695,
+    1695
+   ],
+   "place_hint": "Padang / Majutte / Indrapura",
+   "place_id": "PLACE:PADANG",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 103.2,
+   "y": 70.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 84.0,
+    "y": 70,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 33275,
+      "line_start": 33273,
+      "volume": "GM05"
+     },
+     "quote": "dat de gevluchte SuÜan Mohammadsjdh ; den Sultan Mansoersjah van Padang na Majutte opontboden heeft"
+    }
+   ],
+   "id": "H:SULTAN_MOHAMMADSJAH_1695",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sultan Mohammadsjah (gevluchte)",
+   "note": "GM 1695 (kutipan surat Panglima Radja): sultan yang 'gevluchte' memanggil Mansoersjah dari Padang ke Majutte dan menyerahkan kerajaan Indrapura beserta mantri. Ejaan OCR dikutip apa adanya. Kemiripan dengan Mametchia/Mamet Sjah tidak dinyatakan sumber; tidak ditautkan.",
+   "period": [
+    1695,
+    1695
+   ],
+   "place_hint": "Majutte / Indrapura",
+   "place_id": "PLACE:MENJUTA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 104.4,
+   "y": 70.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 53.734,
     "y": 38,
@@ -37676,7 +37794,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 103.2,
+   "x": 105.6,
    "y": 48.0,
    "z": 1.5
   }
@@ -39167,9 +39285,9 @@
    "id": "PLACE:MENJUTA",
    "label": "Menjuta / Majuta",
    "lane_z": 0,
-   "last_year": 1689,
+   "last_year": 1695,
    "n_attestations": 14,
-   "n_holders": 1,
+   "n_holders": 2,
    "pattern": "menj?utt?a|manjutt?a|ma?jutt?[ae]|muko-?muko",
    "researcher_glosses": [],
    "slot_x": 84,
@@ -39263,9 +39381,9 @@
    "id": "PLACE:PADANG",
    "label": "Padang",
    "lane_z": 0,
-   "last_year": 1692,
+   "last_year": 1695,
    "n_attestations": 95,
-   "n_holders": 8,
+   "n_holders": 9,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -43157,6 +43275,30 @@
    ],
    "volumes": [
     "CD3"
+   ]
+  },
+  "H:SULTAN_MANSOERSJAH_1695": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-125"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
+   ]
+  },
+  "H:SULTAN_MOHAMMADSJAH_1695": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-125"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
    ]
   },
   "H:SULTHAN_MONGHAMETSA_1667": {
