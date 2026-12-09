@@ -108,6 +108,15 @@ Data: `data/research/adat_tree/tambo_inderapura_internal_chain.csv` (29 pernyata
   - Jabatan "regent" (TS020, TS023, TS024) adalah istilah era Belanda.
   Kesimpulan yang sah: **urutan penyebutan bukan kronologi**, sejalan dengan pengakuan penyalin bahwa urutan melompat (bagian 2b). Rantai ini tidak boleh dibaca sebagai silsilah berurutan, dan tidak masuk benih.
 
+### 5d. Uji hari-bulan-tahun pada tanggal lengkap (langkah 2)
+
+Data: `data/research/adat_tree/tambo_weekday_tests.csv`. Hanya tujuh tanggal di Bagian Tiga yang memuat nama hari bersama tanggal; hasil: **5 cocok, 1 selisih satu hari, 1 tidak cocok**.
+
+- **Lapisan 1930-an konsisten** (DW01 sampai DW04 dan DW06): Sabtu 14/3/36, Selasa 17/3, Kamis 19/3, Jumat 20/3 (1936), dan Jumat 25 September 1936 yang tertulis bersama 9 Rajab 1355. Konversi Hijriah juga cocok: 9 Rajab 1355 H jatuh pada Jumat 25 September 1936 menurut kalender tabular. Satu selisih (DW05): "Kamis malam Jumat jalan 3 April 1935", sedangkan 3 April 1935 adalah Rabu.
+- **Satu-satunya tanggal abad ke-17 tidak cocok** (DW07): "hari Selasa 17 Jumadil Awal Tahun 1660"; 17 Jumadil Awal 1070 H (Januari 1660) jatuh pada Jumat, sedangkan Selasa cocok untuk 1071 H (Januari 1661).
+- **Pola yang bisa diuji lebih lanjut:** catatan sezaman penyusun (1930-an) akurat sampai hari dan konversi kalendernya, sedangkan angka pada bahan yang disalin dari buku lama tidak. Itu konsisten dengan pengakuan penyalin (bagian 2b), tetapi dengan tujuh baris ini hanya dugaan.
+- Kecocokan hari tidak menjadi bukti bahwa peristiwanya benar; ia hanya menunjukkan bahwa tanggal tertulisnya konsisten.
+
 ## 6. Larangan
 
 - Jangan menetapkan tahun suatu peristiwa dari angka tambo saja.
