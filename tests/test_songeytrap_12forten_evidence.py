@@ -4,6 +4,11 @@ import csv, json, unittest
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 class T(unittest.TestCase):
+    def setUp(self):
+        for rel in ["docs/DR/DR1666-1667.md", "docs/DR/DR1668-1669.md"]:
+            if not (R / rel).exists():
+                self.skipTest("korpus tidak dilacak git dan tidak ada: " + rel)
+
     def test_quotes_exact_and_gloss_labeled(self):
         rows = list(csv.DictReader(open(R / "data/research/adat_tree/songeytrap_12forten_evidence.csv", newline="", encoding="utf-8")))
         self.assertEqual(len(rows), 6)

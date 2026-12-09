@@ -6,6 +6,11 @@ R = Path(__file__).resolve().parents[1]
 SRC = {"DR1664": "docs/DR/DR1664.md", "DR1666-1667": "docs/DR/DR1666-1667.md", "DR1677": "docs/DR/DR1677.md", "DR1678": "docs/DR/DR1678.md",
        "DR1680": "docs/DR/DR1680.md", "DR1668-1669": "docs/DR/DR1668-1669.md", "CD3": "docs/cd/CD3.md"}
 class T(unittest.TestCase):
+    def setUp(self):
+        for rel in SRC.values():
+            if not (R / rel).exists():
+                self.skipTest("korpus tidak dilacak git dan tidak ada: " + rel)
+
     def test_quotes_exact(self):
         rows = list(csv.DictReader(open(R / "data/research/adat_tree/indragiri_minangkabau_evidence.csv", newline="", encoding="utf-8")))
         self.assertEqual(len(rows), 9)

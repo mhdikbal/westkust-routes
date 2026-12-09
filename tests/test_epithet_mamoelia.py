@@ -4,6 +4,11 @@ import csv, re, unittest
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 class T(unittest.TestCase):
+    def setUp(self):
+        for rel in ["docs/DJAJADININGRAT.md", "docs/KerajaanAcehZamanSultanIskandarMuda.md"]:
+            if not (R / rel).exists():
+                self.skipTest("korpus tidak dilacak git dan tidak ada: " + rel)
+
     def test_quotes_in_range_and_claims_hedged(self):
         rows = list(csv.DictReader(open(R / "data/research/adat_tree/epithet_mamoelia_evidence.csv", newline="", encoding="utf-8")))
         self.assertEqual(len(rows), 3)

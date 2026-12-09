@@ -4,6 +4,11 @@ import csv, unittest
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 class T(unittest.TestCase):
+    def setUp(self):
+        for rel in ["docs/HetPainanschContract.md"]:
+            if not (R / rel).exists():
+                self.skipTest("korpus tidak dilacak git dan tidak ada: " + rel)
+
     def test_quotes_exact_and_layers(self):
         lines = (R / "docs/HetPainanschContract.md").read_text(encoding="utf-8").split("\n")
         rows = list(csv.DictReader(open(R / "data/research/adat_tree/secondary_alliances_deleeuw1926.csv", newline="", encoding="utf-8")))
