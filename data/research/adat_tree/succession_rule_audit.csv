@@ -1,0 +1,4 @@
+id,statement_id,issue,explanation,handling
+SA01,SR043,BUKAN_PERALIHAN_GELAR,"Kutipan menyebut pusaka harta (harto, banda, sawah, ladang) dikembalikan kepada kemenakan; itu harta, bukan gelar atau takhta, sedangkan Bagian 10 hanya mengumpulkan peralihan gelar dan takhta.",Keluarkan dari hitungan jalur gelar; disimpan sebagai catatan aturan harta.
+SA02,SR021,JALUR_ANAK_TIDAK_TEGAS,"Frasa ""turun kepada anak"" tidak menyatakan ayah atau ibu; LEWAT_AYAH dibaca dari syarat ""raja beristeri bukan ahli"" dan itu pembacaan, bukan kata di kalimat.",Perlakukan sebagai DALAM_SATU_GARIS_TANPA_JALUR bila dihitung ketat.
+SA03,SR046,JALUR_CAMPUR,"Kutipan Westenenk menyebut pengganti ""zijn jongeren broeder of door een kamanakan"": dua jalur sekaligus (saudara dan kemenakan); OCR juga rusak.","Hitung sebagai campuran LEWAT_SAUDARA dan LEWAT_IBU, bukan satu jalur."
