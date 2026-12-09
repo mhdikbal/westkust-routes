@@ -1,7 +1,9 @@
 """Tes kontrak untuk ekstraksi hit dan ko-kemunculan gelar jabatan negara (Bagian C).
 python3 -B -m unittest tests.test_office_cooccurrence -v"""
 import csv
+import hashlib
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,6 +18,19 @@ COUNTS_CSV = ROOT / "data/research/adat_tree/office_counts.csv"
 SAMPLE_CSV = ROOT / "data/research/adat_tree/office_precision_sample.csv"
 ATTR_SAMPLE_CSV = ROOT / "data/research/adat_tree/office_attribution_sample.csv"
 ATTR_PREC_CSV = ROOT / "data/research/adat_tree/office_attribution_precision.csv"
+PB_HITS_CSV = ROOT / "data/research/adat_tree/office_hits_pb.csv"
+PB_COUNTS_CSV = ROOT / "data/research/adat_tree/office_counts_pb.csv"
+PB_SENS_CSV = ROOT / "data/research/adat_tree/office_sensitivity.csv"
+PB_PREC_CSV = ROOT / "data/research/adat_tree/office_precision_sample_pb.csv"
+
+PB_POLITIES = {
+    "Padang", "Priaman", "Tiku", "Barus", "Indrapura",
+    "Cottatenga", "Painan_Sillida", "Bayang", "Ulakan", "Pauh", "Pasaman",
+}
+PEMBANDING_POLITIES = {"Aceh", "Johor", "Melaka", "Indragiri", "Jambi", "Palembang"}
+ALLOWED_PB_ALL = PB_POLITIES | PEMBANDING_POLITIES
+ALLOWED_POOLED_PERIODS = {"1640-1669", "1670-1699"}
+ALLOWED_POOLED_TITLES = {"Bendahara", "Temenggung", "Laksamana", "Syahbandar", "SEMUA_GELAR"}
 
 FORBIDDEN_COLS = {"skor", "score", "weight", "peringkat", "bobot", "rank"}
 
@@ -234,6 +249,109 @@ class OfficeCooccurrenceContract(unittest.TestCase):
                 self.assertEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r["polity"])
             else:
                 self.assertNotEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r["polity"])
+
+    def test_cli_help_does_not_run_computation_or_modify_csvs(self):
+        tracked = [p for p in (HITS_CSV, COUNTS_CSV, SAMPLE_CSV) if p.exists()]
+        before = {p: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in tracked}
+        res = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "tools/adat_tree/office_cooccurrence.py"), "--help"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("usage:", res.stdout.lower(), "CLI --help harus menampilkan bantuan argparse")
+        after = {p: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in tracked}
+        self.assertEqual(before, after, "--help tidak boleh menyentuh atau menimpa berkas CSV")
+
+    def test_west_coast_subcorpus_and_sensitivity_contract(self):
+        if not _corpus_available():
+            self.skipTest("korpus tidak ada (clean checkout)")
+        from adat_tree import office_cooccurrence as OC
+
+        self.assertTrue(hasattr(OC, "run_pb"), "run_pb belum ada di office_cooccurrence.py")
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2:
+            p1_h, p1_c, p1_s = Path(d1) / "h.csv", Path(d1) / "c.csv", Path(d1) / "s.csv"
+            p2_h, p2_c, p2_s = Path(d2) / "h.csv", Path(d2) / "c.csv", Path(d2) / "s.csv"
+            OC.run_pb(ROOT, p1_h, p1_c, p1_s)
+            OC.run_pb(ROOT, p2_h, p2_c, p2_s)
+            self.assertEqual(p1_h.read_bytes(), p2_h.read_bytes(), "office_hits_pb.csv harus byte-identik")
+            self.assertEqual(p1_c.read_bytes(), p2_c.read_bytes(), "office_counts_pb.csv harus byte-identik")
+            self.assertEqual(p1_s.read_bytes(), p2_s.read_bytes(), "office_sensitivity.csv harus byte-identik")
+
+        for p in (PB_HITS_CSV, PB_COUNTS_CSV, PB_SENS_CSV):
+            self.assertTrue(p.exists(), f"{p.name} belum dihasilkan")
+            with open(p, newline="", encoding="utf-8") as fh:
+                cols = next(csv.reader(fh))
+            self.assertFalse(FORBIDDEN_COLS & {c.lower() for c in cols}, f"kolom terlarang di {p.name}: {cols}")
+
+        with open(PB_HITS_CSV, newline="", encoding="utf-8") as fh:
+            hrows = list(csv.DictReader(fh))
+        self.assertTrue(len(hrows) > 0)
+        for r in hrows:
+            self.assertIn(r["polity"], ALLOWED_PB_ALL, f"kerajaan di luar daftar pra-pendaftaran: {r['polity']}")
+            expected_grp = "Pantai Barat" if r["polity"] in PB_POLITIES else "Pembanding"
+            self.assertEqual(r["kelompok"], expected_grp, r["hit_id"])
+
+        with open(PB_COUNTS_CSV, newline="", encoding="utf-8") as fh:
+            crows = list(csv.DictReader(fh))
+        self.assertTrue(len(crows) > 0)
+        saw_tunggal = saw_gabungan = saw_small = False
+        for r in crows:
+            js = r["jenis_sel"]
+            self.assertIn(js, ("tunggal", "gabungan"), r)
+            if js == "tunggal":
+                saw_tunggal = True
+                self.assertIn(r["polity"], ALLOWED_PB_ALL, r)
+            else:
+                saw_gabungan = True
+                self.assertEqual(r["polity"], "Pantai Barat", f"sel gabungan di luar pra-pendaftaran: {r}")
+                self.assertIn(r["periode"], ALLOWED_POOLED_PERIODS, f"periode gabungan dilarang: {r}")
+                self.assertIn(r["title"], ALLOWED_POOLED_TITLES, f"gelar gabungan dilarang: {r}")
+            n = int(r["n"])
+            if n < 5:
+                saw_small = True
+                self.assertEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r)
+            else:
+                self.assertNotEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r)
+        self.assertTrue(saw_tunggal and saw_gabungan and saw_small)
+
+        with open(PB_SENS_CSV, newline="", encoding="utf-8") as fh:
+            srows = list(csv.DictReader(fh))
+        self.assertTrue(len(srows) > 0)
+        for r in srows:
+            vals = [int(r["n_win2"]), int(r["n_win4"]), int(r["n_win8"]), int(r["n_kepala"])]
+            nmax, nmin = max(vals), min(vals)
+            rel = 0.0 if nmax == 0 else (nmax - nmin) / nmax
+            expected_lbl = "stabil" if rel <= 0.20 + 1e-12 else "peka"
+            self.assertEqual(r["label_sensitivitas"], expected_lbl, r)
+            if int(r["n_win4"]) < 5:
+                self.assertEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r)
+            else:
+                self.assertNotEqual(r["label_tafsir"], "tidak_dapat_ditafsirkan", r)
+
+    def test_west_coast_precision_sample_contract(self):
+        if not _corpus_available():
+            self.skipTest("korpus tidak ada (clean checkout)")
+        from adat_tree import office_cooccurrence as OC
+
+        self.assertTrue(PB_PREC_CSV.exists(), "office_precision_sample_pb.csv belum dihasilkan")
+        with open(PB_HITS_CSV, newline="", encoding="utf-8") as fh:
+            pb_only = [r for r in csv.DictReader(fh) if r["kelompok"] == "Pantai Barat"]
+        hit_by_id = {r["hit_id"]: r for r in pb_only}
+        expected = OC.sample_hits_for_precision(pb_only, per_title=20, seed=20261209)
+        expected_ids = [r["hit_id"] for r in expected]
+
+        with open(PB_PREC_CSV, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            cols = reader.fieldnames or []
+            self.assertFalse(FORBIDDEN_COLS & {c.lower() for c in cols}, cols)
+            rows = list(reader)
+        self.assertEqual([r["hit_id"] for r in rows], expected_ids)
+        for r in rows:
+            self.assertIn(r["hit_id"], hit_by_id)
+            self.assertIn(r["penilaian"], ("benar", "salah"), r["hit_id"])
+            self.assertTrue(r["alasan"].strip(), r["hit_id"])
 
 
 if __name__ == "__main__":

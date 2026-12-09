@@ -110,3 +110,76 @@ Setiap sel hitungan dengan $n < 5$ **wajib** diberi label **`tidak dapat ditafsi
 2. **Tidak ada skor, bobot, atau peringkat buatan.** Skrip dan berkas keluaran dilarang memuat kolom `skor`, `score`, `weight`, `bobot`, atau `peringkat`.
 3. **Tidak ada klaim keturunan atau penularan antar-kerajaan.** Kemunculan gelar yang sama di dua kerajaan atau ko-kemunculan dalam kontrak VOC tidak membuktikan bahwa satu kerajaan menurunkan atau meniru jabatan dari kerajaan lain.
 4. **Status seluruh hipotesis (H1–H4) tetap `"belum ditentukan"`** kecuali dan sampai bukti primer sezaman secara eksplisit menyatakannya.
+
+## 6. Pra-pendaftaran Subkorpus Pantai Barat, Penggabungan Sel, dan Analisis Sensitivitas
+
+Bagian ini ditetapkan **sebelum** penghitungan subkorpus Pantai Barat dan analisis sensitivitas dijalankan, guna mencegah pemilihan penggabungan sel (*post-hoc pooling*) setelah melihat angka. Seluruh berkas keluaran lama (`office_hits.csv`, `office_counts.csv`, `office_precision_sample.csv`) tetap dipertahankan tanpa perubahan; analisis ini menulis ke berkas terpisah (`office_hits_pb.csv`, `office_counts_pb.csv`, `office_sensitivity.csv`, `office_precision_sample_pb.csv`). Status seluruh hipotesis (H1–H4) tetap **`belum ditentukan`**.
+
+### 6.1 Daftar Eksplisit Kerajaan Pantai Barat dan Pembanding
+
+Hanya hit yang terhubung ke salah satu kerajaan pada dua daftar di bawah ini yang masuk ke subkorpus analisis Pantai Barat (`office_hits_pb.csv` dan `office_counts_pb.csv`). Kerajaan di Jawa (Mataram, Pati, Demak, Surabaya, Gresik, Cirebon, Karawang), Banten, Batavia, Perak, serta hit `tidak_teridentifikasi` **dikecualikan** dari analisis Pantai Barat (tetap ada di berkas lama).
+
+**Daftar Pantai Barat (`kelompok = Pantai Barat`, 11 negeri/kerajaan):**
+
+| Kerajaan ($k$) | Pola kata kunci (case-insensitive) |
+|---|---|
+| `Padang` | `\b(padangh?\|paddangh?)\b` |
+| `Priaman` | `\b(priaman\|pariaman\|priamon)\b` |
+| `Tiku` | `\b(ticou\|tiko\|tiku\|tykou\|tico\|tycou)\b` |
+| `Barus` | `\b(baros\|barus\|baroes)\b` |
+| `Indrapura` | `\b(indrapo?u?ra\|indrapoera\|inderapoera)\b` |
+| `Cottatenga` | `\b(cottateng\w*\|kotateng\w*\|kota\s+teng\w*\|cotateng\w*)\b` |
+| `Painan_Sillida` | `\b(painan\|paijnang\|pienen\|sill?ida\|selida\|salida\|zillida)\b` *(kata `pynang` dikeluarkan karena audit atribusi menemukan kecocokan keliru dengan pinang sirih)* |
+| `Bayang` | `\b(bayangh?\|bajangh?)\b` |
+| `Ulakan` | `\b(oelacan\|oelakan\|ulakan\|oelaccan\|ulacan)\b` |
+| `Pauh` | `\b(pauh\|pouh)\b` *(bentuk `pauw` tidak dipakai agar tidak keliru menangkap nama kapal VOC `de Pauw`)* |
+| `Pasaman` | `\b(pas+aman\|passaman\|passamman)\b` |
+
+**Daftar Pembanding (`kelompok = Pembanding`, 6 kerajaan):**
+
+| Kerajaan ($k$) | Pola kata kunci (case-insensitive) |
+|---|---|
+| `Aceh` | `\b(atjeh\|atchin\|atchijn\|aetchin\|atsjin\|aceh\|aetsji)\b` |
+| `Johor` | `\b(johor\|johoor\|djohor\|johor[es]*)\b` |
+| `Melaka` | `\b(malac+a\|malak+a\|melaka)\b` |
+| `Indragiri` | `\b(indragir[iy]\|andragir[iy]\|anderagir[iy])\b` |
+| `Jambi` | `\b(jamb[iy]\|djamb[iy])\b` |
+| `Palembang` | `\b(palembangh?\|palimbangh?)\b` |
+
+Urutan pemecahan seri jarak baris pada satu jendela mengikuti urutan daftar di atas (Pantai Barat lalu Pembanding).
+
+### 6.2 Aturan Penggabungan Sel (Pra-terdaftar)
+
+Pada `office_counts_pb.csv`, setiap baris diberi kolom `jenis_sel` bernilai `tunggal` atau `gabungan`:
+- **`tunggal`**: hitungan $c(t, k, p)$ untuk satu gelar $t \in \{\text{Bendahara}, \text{Temenggung}, \text{Laksamana}, \text{Syahbandar}\}$, satu kerajaan $k$ pada daftar 6.1, dan satu dekade $p$.
+- **`gabungan`**: **hanya** sel gabungan berikut yang diizinkan (penggabungan lain **dilarang**):
+  1. Gabungan kerajaan `Pantai Barat` (menggabungkan ke-11 kerajaan Pantai Barat) $\times$ tiap gelar $t \in \{\text{Bendahara}, \text{Temenggung}, \text{Laksamana}, \text{Syahbandar}\}$ $\times$ jendela periode `1640-1669` dan `1670-1699`;
+  2. Gabungan kerajaan `Pantai Barat` $\times$ gabungan semua gelar (`SEMUA_GELAR`) $\times$ jendela periode `1640-1669` dan `1670-1699`.
+
+Aturan batas kelayakan tafsir dari Bagian 4.6 tetap berlaku untuk seluruh sel tunggal maupun gabungan: setiap sel dengan $n < 5$ wajib berlabel `tidak_dapat_ditafsirkan`, dan sel dengan $n \ge 5$ berlabel `deskriptif_saja`.
+
+### 6.3 Empat Aturan Atribusi untuk Analisis Sensitivitas
+
+Untuk mengukur kepekaan hitungan $c(t, k, p)$ terhadap aturan penetapan kerajaan, setiap hit pada korpus CD, DR, dan GM dievaluasi menggunakan empat aturan atribusi:
+1. **`win2` (jendela $\pm 2$ baris)**: pencocokan daftar 6.1 pada baris $[i - 2, i + 2]$, jarak baris terkecil dipilih.
+2. **`win4` (jendela $\pm 4$ baris, aturan acuan)**: pencocokan daftar 6.1 pada baris $[i - 4, i + 4]$, jarak baris terkecil dipilih.
+3. **`win8` (jendela $\pm 8$ baris)**: pencocokan daftar 6.1 pada baris $[i - 8, i + 8]$, jarak baris terkecil dipilih.
+4. **`kepala_dokumen`**: kerajaan ditetapkan dari judul/kepala dokumen yang memuat hit (daftar 6.1 dicocokkan pada kepala dokumen tersebut; bila tidak ada kecocokan, bernilai `tidak_teridentifikasi`):
+   - **CD**: baris tajuk kontrak Romawi beserta hingga 5 baris pembuka kontrak tepat di bawahnya;
+   - **DR**: baris pembuka entri tanggal beserta hingga 5 baris pertama entri tersebut, atau baris tajuk surat/bagian terdekat sebelumnya (`MISSIVE`, `TRANSLAAT`, nama wilayah kapital) dalam entri yang sama;
+   - **GM**: judul/metadata surat (`title`) beserta hingga 5 baris pembuka surat/rekaman.
+
+### 6.4 Kriteria Label Deskriptif `stabil` dan `peka`
+
+Untuk setiap sel $(t, k, p)$ pada `office_sensitivity.csv` dengan himpunan empat hitungan $\{n_{\text{win2}}, n_{\text{win4}}, n_{\text{win8}}, n_{\text{kepala}}\}$:
+$$n_{\min} = \min(n_{\text{win2}}, n_{\text{win4}}, n_{\text{win8}}, n_{\text{kepala}}), \qquad n_{\max} = \max(n_{\text{win2}}, n_{\text{win4}}, n_{\text{win8}}, n_{\text{kepala}})$$
+$$\Delta_{\text{rel}} = \begin{cases} 0 & \text{bila } n_{\max} = 0 \\ \dfrac{n_{\max} - n_{\min}}{n_{\max}} & \text{bila } n_{\max} > 0 \end{cases}$$
+
+- Sel diberi label **`stabil`** bila $\Delta_{\text{rel}} \le 0{,}20$ (perubahan maksimum antar-aturan $\le 20\%$);
+- Sel diberi label **`peka`** bila $\Delta_{\text{rel}} > 0{,}20$.
+
+Label `stabil` dan `peka` bersifat **deskriptif semata** untuk menunjukkan ketergantungan hitungan pada aturan atribusi; keduanya **bukan** skor, bobot, peringkat, ataupun bukti bagi hipotesis mana pun.
+
+### 6.5 Pengukuran Ulang Presisi Pencarian Kata untuk Pantai Barat
+
+Khusus untuk hit pada kelompok `Pantai Barat` (dengan aturan acuan `win4`), diambil sampel deterministik (seed tetap `20261209`) hingga 20 hit per gelar (atau seluruh hit yang ada bila jumlahnya $< 20$) dan disimpan di `data/research/adat_tree/office_precision_sample_pb.csv`. Setiap butir dinilai `benar` atau `salah` dengan membaca konteks sumber secara langsung, lalu diringkas menggunakan selang kepercayaan Wilson 95% (`wilson_interval`) dan dibandingkan secara deskriptif dengan presisi korpus penuh sebelumnya tanpa menarik kesimpulan atas hipotesis H1–H4.

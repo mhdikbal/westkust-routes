@@ -12,6 +12,7 @@ Aturan:
 Pemakaian:
   python3 -B tools/adat_tree/office_cooccurrence.py
 """
+import argparse
 import csv
 import json
 import math
@@ -24,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB = ROOT / "outputs/corpus-index-v1/20261203T070816/corpus.sqlite"
 DEFAULT_HITS = ROOT / "data/research/adat_tree/office_hits.csv"
 DEFAULT_COUNTS = ROOT / "data/research/adat_tree/office_counts.csv"
+DEFAULT_PB_HITS = ROOT / "data/research/adat_tree/office_hits_pb.csv"
+DEFAULT_PB_COUNTS = ROOT / "data/research/adat_tree/office_counts_pb.csv"
+DEFAULT_PB_SENS = ROOT / "data/research/adat_tree/office_sensitivity.csv"
 
 # Daftar bentuk gelar EKSPLISIT (jangan ditambah diam-diam; selaras dengan docs/metode-hipotesis-jabatan-negara.md)
 TITLE_FORMS = {
@@ -59,6 +63,51 @@ POLITY_PATTERNS = [
 
 HITS_COLUMNS = ["hit_id", "title", "matched_form", "corpus", "volume", "file", "line_no", "doc_id", "polity", "decade", "quote"]
 COUNTS_COLUMNS = ["metric", "title", "title_2", "polity", "decade", "n", "label_tafsir"]
+
+# Daftar kerajaan PRA-TERDAFTAR (Bagian 6.1 docs/metode-hipotesis-jabatan-negara.md)
+PB_POLITY_NAMES = (
+    "Padang", "Priaman", "Tiku", "Barus", "Indrapura",
+    "Cottatenga", "Painan_Sillida", "Bayang", "Ulakan", "Pauh", "Pasaman",
+)
+PEMBANDING_POLITY_NAMES = ("Aceh", "Johor", "Melaka", "Indragiri", "Jambi", "Palembang")
+PB_POLITY_SET = set(PB_POLITY_NAMES)
+PEMBANDING_POLITY_SET = set(PEMBANDING_POLITY_NAMES)
+PB_ALL_POLITY_SET = PB_POLITY_SET | PEMBANDING_POLITY_SET
+
+PB_POLITY_PATTERNS = [
+    ("Padang", re.compile(r"\b(padangh?|paddangh?)\b", re.IGNORECASE)),
+    ("Priaman", re.compile(r"\b(priaman|pariaman|priamon)\b", re.IGNORECASE)),
+    ("Tiku", re.compile(r"\b(ticou|tiko|tiku|tykou|tico|tycou)\b", re.IGNORECASE)),
+    ("Barus", re.compile(r"\b(baros|barus|baroes)\b", re.IGNORECASE)),
+    ("Indrapura", re.compile(r"\b(indrapo?u?ra|indrapoera|inderapoera)\b", re.IGNORECASE)),
+    ("Cottatenga", re.compile(r"\b(cottateng\w*|kotateng\w*|kota\s+teng\w*|cotateng\w*)\b", re.IGNORECASE)),
+    ("Painan_Sillida", re.compile(r"\b(painan|paijnang|pienen|sill?ida|selida|salida|zillida)\b", re.IGNORECASE)),
+    ("Bayang", re.compile(r"\b(bayangh?|bajangh?)\b", re.IGNORECASE)),
+    ("Ulakan", re.compile(r"\b(oelacan|oelakan|ulakan|oelaccan|ulacan)\b", re.IGNORECASE)),
+    ("Pauh", re.compile(r"\b(pauh|pouh)\b", re.IGNORECASE)),
+    ("Pasaman", re.compile(r"\b(pas+aman|passaman|passamman)\b", re.IGNORECASE)),
+    ("Aceh", re.compile(r"\b(atjeh|atchin|atchijn|aetchin|atsjin|aceh|aetsji)\b", re.IGNORECASE)),
+    ("Johor", re.compile(r"\b(johor|johoor|djohor|johor[es]*)\b", re.IGNORECASE)),
+    ("Melaka", re.compile(r"\b(malac+a|malak+a|melaka)\b", re.IGNORECASE)),
+    ("Indragiri", re.compile(r"\b(indragir[iy]|andragir[iy]|anderagir[iy])\b", re.IGNORECASE)),
+    ("Jambi", re.compile(r"\b(jamb[iy]|djamb[iy])\b", re.IGNORECASE)),
+    ("Palembang", re.compile(r"\b(palembangh?|palimbangh?)\b", re.IGNORECASE)),
+]
+
+PB_POOLED_WINDOWS = (("1640-1669", 1640, 1669), ("1670-1699", 1670, 1699))
+PB_HITS_COLUMNS = [
+    "hit_id", "title", "matched_form", "corpus", "volume", "file", "line_no", "doc_id",
+    "polity", "kelompok", "decade", "year", "polity_win2", "polity_win8", "polity_kepala", "quote",
+]
+PB_COUNTS_COLUMNS = ["jenis_sel", "kelompok", "title", "polity", "periode", "n", "label_tafsir"]
+PB_SENS_COLUMNS = [
+    "jenis_sel", "kelompok", "title", "polity", "periode",
+    "n_win2", "n_win4", "n_win8", "n_kepala", "delta_rel", "label_sensitivitas", "label_tafsir",
+]
+_DR_SUBHDR = re.compile(
+    r"^\s*(?:MISSIVE|TRANSLA[AE]T|BRIEF|CONTRACT|ARTYCULEN|ATJEH|MALAKA|SUMATRA|PADANG|BAROS|JAMBY|PALEMBANG|JOHOR)\b",
+    re.IGNORECASE,
+)
 
 _CD_HDR = re.compile(r"^(?:#+\s*)?([IVXLCDM]{2,8})\.(?:\s+([A-Z].*))?$")
 _DR_DATE = re.compile(
@@ -418,6 +467,277 @@ def run(root: Path = ROOT, hits_out: Path = DEFAULT_HITS, counts_out: Path = DEF
     return hits, counts
 
 
+def _polity_from_window_patterns(lines: list[tuple[int, str]], idx: int, radius: int, patterns) -> str:
+    lo = max(0, idx - radius)
+    hi = min(len(lines) - 1, idx + radius)
+    best = None
+    for j in range(lo, hi + 1):
+        txt = lines[j][1]
+        dist = abs(j - idx)
+        for p_idx, (pname, rx) in enumerate(patterns):
+            if rx.search(txt):
+                cand = (dist, p_idx, pname)
+                if best is None or cand < best:
+                    best = cand
+    return best[2] if best else "tidak_teridentifikasi"
+
+
+def _polity_from_header_text(header_text: str, patterns) -> str:
+    if not header_text:
+        return "tidak_teridentifikasi"
+    for pname, rx in patterns:
+        if rx.search(header_text):
+            return pname
+    return "tidak_teridentifikasi"
+
+
+def _kelompok_of(polity: str) -> str:
+    if polity in PB_POLITY_SET:
+        return "Pantai Barat"
+    if polity in PEMBANDING_POLITY_SET:
+        return "Pembanding"
+    return "luar_daftar"
+
+
+def _pb_period_of_year(year: int | None) -> str | None:
+    if year is None:
+        return None
+    for label, lo, hi in PB_POOLED_WINDOWS:
+        if lo <= year <= hi:
+            return label
+    return None
+
+
+def extract_pb_all_rules(root: Path = ROOT, db_path: Path | None = None) -> list[dict]:
+    """Pindai korpus dan evaluasi keempat aturan atribusi pra-terdaftar (win2, win4, win8, kepala_dokumen)."""
+    all_rows = []
+    for corpus, volume, file_rel, lines, meta in _load_volumes(root, db_path):
+        cur_doc = f"{corpus}:{volume}:PRE"
+        cur_year = None
+        entry_hdr = ""
+        sub_hdr = ""
+        if corpus == "GM":
+            cur_doc = f"GM:{volume}"
+            ty = meta.get("tahun_surat")
+            if ty and re.match(r"^\d{4}$", str(ty)):
+                cur_year = int(ty)
+            head_lines = "\n".join(t for _, t in lines[:5])
+            entry_hdr = f"{meta.get('title', '')}\n{head_lines}"
+        elif corpus == "DR":
+            cur_year = _dr_year(volume)
+        elif corpus == "CD":
+            cur_year = _CD_VOL_YEAR.get(volume)
+
+        for idx, (line_no, text) in enumerate(lines):
+            if corpus == "CD":
+                stripped = text.strip()
+                if "...." not in stripped and " . . " not in stripped:
+                    mh = _CD_HDR.match(stripped)
+                    if mh:
+                        cur_doc = f"CD:{volume}:{mh.group(1)}"
+                        entry_hdr = "\n".join(t for _, t in lines[idx : min(len(lines), idx + 6)])
+                        sub_hdr = ""
+                        my = _YEAR_RX.search(stripped)
+                        if my:
+                            cur_year = int(my.group(1))
+                        elif idx + 1 < len(lines):
+                            my2 = _YEAR_RX.search(lines[idx + 1][1])
+                            if my2:
+                                cur_year = int(my2.group(1))
+            elif corpus == "DR":
+                md = _DR_DATE.match(text)
+                if md:
+                    day = md.group(1) or "00"
+                    mon = md.group(2).lower()[:3]
+                    cur_doc = f"DR:{volume}:{mon}-{day}"
+                    entry_hdr = "\n".join(t for _, t in lines[idx : min(len(lines), idx + 6)])
+                    sub_hdr = ""
+                elif _DR_SUBHDR.match(text):
+                    sub_hdr = "\n".join(t for _, t in lines[idx : min(len(lines), idx + 4)])
+                my = _YEAR_RX.search(text)
+                if my and cur_year is None:
+                    cur_year = int(my.group(1))
+
+            for title in TITLE_ORDER:
+                m = TITLE_REGEX[title].search(text)
+                if not m:
+                    continue
+                p2 = _polity_from_window_patterns(lines, idx, 2, PB_POLITY_PATTERNS)
+                p4 = _polity_from_window_patterns(lines, idx, 4, PB_POLITY_PATTERNS)
+                p8 = _polity_from_window_patterns(lines, idx, 8, PB_POLITY_PATTERNS)
+                pk = _polity_from_header_text(sub_hdr, PB_POLITY_PATTERNS)
+                if pk == "tidak_teridentifikasi":
+                    pk = _polity_from_header_text(entry_hdr, PB_POLITY_PATTERNS)
+                if not ({p2, p4, p8, pk} & PB_ALL_POLITY_SET):
+                    continue
+                all_rows.append({
+                    "title": title,
+                    "matched_form": m.group(1),
+                    "corpus": corpus,
+                    "volume": volume,
+                    "file": file_rel,
+                    "line_no": line_no,
+                    "doc_id": cur_doc,
+                    "polity": p4,
+                    "kelompok": _kelompok_of(p4),
+                    "decade": _decade_of_year(cur_year),
+                    "year": "" if cur_year is None else cur_year,
+                    "polity_win2": p2,
+                    "polity_win8": p8,
+                    "polity_kepala": pk,
+                    "quote": _excerpt(text, m.span()),
+                })
+    return all_rows
+
+
+def _count_for_rule(all_rows: list[dict], rule_key: str):
+    tunggal = {}
+    gabungan = {}
+    for w_label, _, _ in PB_POOLED_WINDOWS:
+        for t in (*TITLE_ORDER, "SEMUA_GELAR"):
+            gabungan[(t, "Pantai Barat", w_label)] = 0
+
+    for r in all_rows:
+        pol = r[rule_key]
+        if pol not in PB_ALL_POLITY_SET:
+            continue
+        tk = (r["title"], pol, r["decade"])
+        tunggal[tk] = tunggal.get(tk, 0) + 1
+        if pol in PB_POLITY_SET:
+            yr = int(r["year"]) if r["year"] != "" else None
+            w = _pb_period_of_year(yr)
+            if w is not None:
+                gabungan[(r["title"], "Pantai Barat", w)] += 1
+                gabungan[("SEMUA_GELAR", "Pantai Barat", w)] += 1
+    return tunggal, gabungan
+
+
+def build_pb_outputs(all_rows: list[dict]):
+    pb_hits = []
+    seq = 0
+    for r in all_rows:
+        if r["polity"] not in PB_ALL_POLITY_SET:
+            continue
+        seq += 1
+        row = dict(r)
+        row["hit_id"] = f"OHPB-{seq:05d}"
+        pb_hits.append(row)
+
+    t2, g2 = _count_for_rule(all_rows, "polity_win2")
+    t4, g4 = _count_for_rule(all_rows, "polity")
+    t8, g8 = _count_for_rule(all_rows, "polity_win8")
+    tk, gk = _count_for_rule(all_rows, "polity_kepala")
+
+    pb_counts = []
+    for (title, polity, decade), n in sorted(t4.items()):
+        pb_counts.append({
+            "jenis_sel": "tunggal",
+            "kelompok": _kelompok_of(polity),
+            "title": title,
+            "polity": polity,
+            "periode": decade,
+            "n": n,
+            "label_tafsir": "tidak_dapat_ditafsirkan" if n < 5 else "deskriptif_saja",
+        })
+    for w_label, _, _ in PB_POOLED_WINDOWS:
+        for t in (*TITLE_ORDER, "SEMUA_GELAR"):
+            n = g4[(t, "Pantai Barat", w_label)]
+            pb_counts.append({
+                "jenis_sel": "gabungan",
+                "kelompok": "Pantai Barat",
+                "title": t,
+                "polity": "Pantai Barat",
+                "periode": w_label,
+                "n": n,
+                "label_tafsir": "tidak_dapat_ditafsirkan" if n < 5 else "deskriptif_saja",
+            })
+
+    sens_rows = []
+    all_tkeys = sorted(set(t2) | set(t4) | set(t8) | set(tk))
+    for key in all_tkeys:
+        title, polity, decade = key
+        vals = (t2.get(key, 0), t4.get(key, 0), t8.get(key, 0), tk.get(key, 0))
+        nmax, nmin = max(vals), min(vals)
+        rel = 0.0 if nmax == 0 else (nmax - nmin) / nmax
+        sens_rows.append({
+            "jenis_sel": "tunggal",
+            "kelompok": _kelompok_of(polity),
+            "title": title,
+            "polity": polity,
+            "periode": decade,
+            "n_win2": vals[0],
+            "n_win4": vals[1],
+            "n_win8": vals[2],
+            "n_kepala": vals[3],
+            "delta_rel": f"{rel:.3f}",
+            "label_sensitivitas": "stabil" if rel <= 0.20 + 1e-12 else "peka",
+            "label_tafsir": "tidak_dapat_ditafsirkan" if vals[1] < 5 else "deskriptif_saja",
+        })
+    for w_label, _, _ in PB_POOLED_WINDOWS:
+        for t in (*TITLE_ORDER, "SEMUA_GELAR"):
+            key = (t, "Pantai Barat", w_label)
+            vals = (g2[key], g4[key], g8[key], gk[key])
+            nmax, nmin = max(vals), min(vals)
+            rel = 0.0 if nmax == 0 else (nmax - nmin) / nmax
+            sens_rows.append({
+                "jenis_sel": "gabungan",
+                "kelompok": "Pantai Barat",
+                "title": t,
+                "polity": "Pantai Barat",
+                "periode": w_label,
+                "n_win2": vals[0],
+                "n_win4": vals[1],
+                "n_win8": vals[2],
+                "n_kepala": vals[3],
+                "delta_rel": f"{rel:.3f}",
+                "label_sensitivitas": "stabil" if rel <= 0.20 + 1e-12 else "peka",
+                "label_tafsir": "tidak_dapat_ditafsirkan" if vals[1] < 5 else "deskriptif_saja",
+            })
+
+    return pb_hits, pb_counts, sens_rows
+
+
+def run_pb(
+    root: Path = ROOT,
+    hits_out: Path = DEFAULT_PB_HITS,
+    counts_out: Path = DEFAULT_PB_COUNTS,
+    sens_out: Path = DEFAULT_PB_SENS,
+    db_path: Path | None = None,
+):
+    all_rows = extract_pb_all_rules(root, db_path)
+    pb_hits, pb_counts, sens_rows = build_pb_outputs(all_rows)
+    _write_csv(hits_out, PB_HITS_COLUMNS, pb_hits)
+    _write_csv(counts_out, PB_COUNTS_COLUMNS, pb_counts)
+    _write_csv(sens_out, PB_SENS_COLUMNS, sens_rows)
+    return pb_hits, pb_counts, sens_rows
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(
+        description="Ekstraksi deskriptif hit gelar jabatan negara dan analisis sensitivitas Pantai Barat."
+    )
+    ap.add_argument(
+        "--mode",
+        choices=("pb", "legacy"),
+        default="pb",
+        help="pb: hasilkan subkorpus Pantai Barat + sensitivitas (tanpa mengubah keluaran lama); legacy: hasilkan keluaran penuh lama.",
+    )
+    return ap
+
+
+def main(argv: list[str] | None = None):
+    args = build_arg_parser().parse_args(argv)
+    if args.mode == "legacy":
+        hits, counts = run()
+        print(f"wrote {len(hits)} hits to {DEFAULT_HITS.relative_to(ROOT)} and {len(counts)} count rows to {DEFAULT_COUNTS.relative_to(ROOT)}")
+    else:
+        pb_hits, pb_counts, sens_rows = run_pb()
+        print(
+            f"wrote {len(pb_hits)} PB/comparison hits to {DEFAULT_PB_HITS.relative_to(ROOT)}, "
+            f"{len(pb_counts)} count rows to {DEFAULT_PB_COUNTS.relative_to(ROOT)}, "
+            f"and {len(sens_rows)} sensitivity rows to {DEFAULT_PB_SENS.relative_to(ROOT)}"
+        )
+
+
 if __name__ == "__main__":
-    hits, counts = run()
-    print(f"wrote {len(hits)} hits to {DEFAULT_HITS.relative_to(ROOT)} and {len(counts)} count rows to {DEFAULT_COUNTS.relative_to(ROOT)}")
+    main()
