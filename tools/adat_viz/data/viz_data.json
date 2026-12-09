@@ -33405,11 +33405,27 @@
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
+   "basis": "Kandidat saja (aturan sempit: glosa peneliti 'Raja Mansursyah' dan kelompok raja Indrapura); jarak 10 tahun dan komposisi kelompok berubah; sumber tidak menyatakan satu orang. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan.",
+   "from": "H:RADJA_MANSOR_CHIA_1663",
+   "id": "LK:MANSOR_1663_MANSOURCHA_1673",
+   "status": "CANDIDATE",
+   "to": "H:RADJA_MANSOURCHA_1673",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
    "basis": "Kandidat saja, bukan bukti: 1676 anak almarhum memerintah dataran tinggi berbatasan Padang; 1679 anak angkat memegang buytenkant. 'soon' bisa anak angkat; keduanya kabar dari pejabat berbeda.",
    "from": "H:SOON_KEYSER_1676",
    "id": "LK:SOON_1676_GEADOPTEERDE_1679",
    "status": "CANDIDATE",
    "to": "H:GEADOPTEERDE_SOON_1679",
+   "type": "CANDIDATE_SAME_HOLDER"
+  },
+  {
+   "basis": "Kandidat saja (aturan sempit: glosa peneliti 'Raja Sulaiman' dan kelompok raja Indrapura); jarak 6 tahun dan komposisi kelompok berubah; sumber tidak menyatakan satu orang. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan.",
+   "from": "H:RADJA_SULEMAN_1667",
+   "id": "LK:SULEMAN_1667_SELEMAN_1673",
+   "status": "CANDIDATE",
+   "to": "H:RADJA_SELEMAN_1673",
    "type": "CANDIDATE_SAME_HOLDER"
   },
   {
@@ -33455,7 +33471,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "f8f65d9529a587468d90db9e41f5c245e102bef581b6c559466773dacb22124e"
+  "seed_sha256": "63e4d589fda807a049f185f67028fa0b1056e597baa59ac6487a8eae7370618f"
  },
  "generic_forms": [
   {
@@ -34115,7 +34131,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 101.6,
+   "x_end": 99.2,
    "x_start": 92.0
   }
  ],
@@ -36191,7 +36207,7 @@
    "z": 0.0
   },
   {
-   "anchor": null,
+   "anchor": "H:RADJA_MANSOR_CHIA_1663",
    "cluster": {
     "x": 74.087,
     "y": 48,
@@ -36213,7 +36229,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "NAMED_UNBOUND",
    "label": "Radja Mansourcha",
-   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Mansursyah. Bentuk serupa ada pada 1663 (Radja Mansor Chia); TIDAK ditautkan (aturan benih: ejaan berbeda tidak ditautkan tanpa bukti).",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Mansursyah. Bentuk serupa ada pada 1663 (Radja Mansor Chia); tertaut sebagai KANDIDAT saja (aturan sempit: berglosa peneliti, kelompok raja Indrapura yang sama; sumber tidak menyatakan satu orang).",
    "period": [
     1673,
     1673
@@ -36222,7 +36238,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 96.8,
+   "x": 38.8,
    "y": 48.0,
    "z": 1.5
   },
@@ -36297,7 +36313,7 @@
    "z": 0.0
   },
   {
-   "anchor": null,
+   "anchor": "H:RADJA_SULEMAN_1667",
    "cluster": {
     "x": 78.656,
     "y": 48,
@@ -36319,7 +36335,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "NAMED_UNBOUND",
    "label": "Radja Seleman",
-   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Sulaiman. Bentuk serupa ada pada surat 1667 (Radja Suleman); TIDAK ditautkan (aturan benih: ejaan berbeda tidak ditautkan tanpa bukti).",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Sulaiman. Bentuk serupa ada pada surat 1667 (Radja Suleman); tertaut sebagai KANDIDAT saja (aturan sempit: berglosa peneliti, kelompok raja Indrapura yang sama; sumber tidak menyatakan satu orang).",
    "period": [
     1673,
     1673
@@ -36328,9 +36344,9 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 98.0,
+   "x": 0.0,
    "y": 48.0,
-   "z": 1.5
+   "z": 3.0
   },
   {
    "anchor": "H:RADJA_MALAPHAR_1663",
@@ -36541,7 +36557,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 99.2,
+   "x": 96.8,
    "y": 41.5,
    "z": 1.5
   },
@@ -36577,7 +36593,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 100.4,
+   "x": 98.0,
    "y": 38.0,
    "z": 1.5
   },
@@ -37129,7 +37145,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 101.6,
+   "x": 99.2,
    "y": 48.0,
    "z": 1.5
   }
@@ -38445,6 +38461,7 @@
  },
  "place_notes": [
   {
+   "decision_note": "",
    "evidence": [
     {
      "locator": {
@@ -38462,6 +38479,7 @@
    "status": "HYPOTHESIS_RESEARCHER"
   },
   {
+   "decision_note": "",
    "evidence": [
     {
      "locator": {
@@ -38479,6 +38497,7 @@
    "status": "HYPOTHESIS_RESEARCHER"
   },
   {
+   "decision_note": "Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan.",
    "evidence": [
     {
      "locator": {
@@ -38508,10 +38527,10 @@
      "quote": "Zongipago"
     }
    ],
-   "gloss": "kemungkinan Sungai Pagu (usulan pembacaan; teks menulis 'Pago', bukan 'Songy Pagou')",
+   "gloss": "Sungai Pagu (hipotesis peneliti; teks DR1673 L8421 menulis 'revier Pago', L8438 menulis 'Zongipago')",
    "id": "PLACE:REVIER_PAGO",
    "source_form": "revier Pago",
-   "status": "CANDIDATE_READING"
+   "status": "HYPOTHESIS_RESEARCHER"
   }
  ],
  "places": [

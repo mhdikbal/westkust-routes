@@ -891,6 +891,7 @@ def build(seed_path=SEED):
         "timeline_links": tl_links,
         "timeline_unmapped_volumes": tl_unmapped,
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"],
+                         "decision_note": " ".join(s.strip() for s in re.split(r"(?<=\.)\s+", p.get("note") or "") if "delegasi peneliti" in s),
                          "evidence": [{"quote": e["quote"], "locator": {"volume": e["locator"]["volume"], "file": e["locator"]["file"],
                                                                        "line_start": e["locator"]["line_start"], "line_end": e["locator"]["line_end"]}}
                                       for e in p.get("evidence", [])]}

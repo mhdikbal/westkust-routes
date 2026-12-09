@@ -63,14 +63,14 @@ await page.screenshot({ path: SHOTS + '/adat_tabel.png' });
 
 // navigasi baru: pencarian, sisi kiri, sudut pandang, semua nama, literatur sekunder
 await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
-// V-81: place_note berstatus CANDIDATE_READING (usulan pembacaan) tidak boleh berlabel "hipotesis peneliti"
+// V-81: place_note revier Pago naik ke HYPOTHESIS_RESEARCHER pada 2026-12-09 atas delegasi peneliti (memo opsi a): kini berlabel "hipotesis peneliti" dan tidak lagi "usulan pembacaan"
 {
   await page.locator('#search').fill('revier Pago'); await page.waitForTimeout(200);
   const hasItem = (await page.locator('#search-results li[data-id="PLACE:REVIER_PAGO"]').count()) === 1;
   let panelText = '';
   if (hasItem) { await page.locator('#search-results li[data-id="PLACE:REVIER_PAGO"]').click(); await page.waitForTimeout(300); panelText = await page.locator('#panel-body').innerText(); }
-  ok('V-81 revier Pago: berlabel usulan pembacaan (bukan hipotesis peneliti), memuat kutipan DR1673',
-    hasItem && /usulan pembacaan/i.test(panelText) && !/hipotesis peneliti/i.test(panelText) && /geslaghte/.test(panelText),
+  ok('V-81 revier Pago: berlabel hipotesis peneliti (ditetapkan atas delegasi peneliti), memuat kutipan DR1673',
+    hasItem && /hipotesis peneliti/i.test(panelText) && !/usulan pembacaan/i.test(panelText) && /atas delegasi peneliti/i.test(panelText) && /geslaghte/.test(panelText),
     `item=${hasItem} usulan=${/usulan pembacaan/i.test(panelText)} hipotesisPeneliti=${/hipotesis peneliti/i.test(panelText)}`);
   await page.locator('#search').fill('');
 }
@@ -105,7 +105,7 @@ await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => docu
   const zey = await open('Zeychie', 'H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673');
   await page.locator('#search').fill('');
   ok('V-90 glosa peneliti (Sulaiman; Ziridie(?) Warmansyah Radja) berlabel hipotesis peneliti; rantai Bandara berlabel usulan asisten riset, bukan sisi kerabat',
-    !!sel && !!zir && !!zey && /Raja Sulaiman/.test(sel) && /hipotesis peneliti/i.test(sel) && /TIDAK ditautkan/.test(sel) &&
+    !!sel && !!zir && !!zey && /Raja Sulaiman/.test(sel) && /hipotesis peneliti/i.test(sel) && /KANDIDAT saja/.test(sel) &&
     /Ziridie\(\?\) Warmansyah Radja/.test(zir) && /tanda tanya dari peneliti/.test(zir) &&
     /usulan asisten riset/i.test(zey) && /bukan sisi kerabat/i.test(zey) && /Quitchil/.test(zey),
     `sel=${!!sel} zir=${!!zir} zey=${!!zey}`);

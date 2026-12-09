@@ -275,10 +275,26 @@
       "status": "CANDIDATE"
     },
     {
+      "a": "H:RADJA_MANSOR_CHIA_1663",
+      "b": "H:RADJA_MANSOURCHA_1673",
+      "basis": "Kandidat saja (aturan sempit: glosa peneliti 'Raja Mansursyah' dan kelompok raja Indrapura); jarak 10 tahun dan komposisi kelompok berubah; sumber tidak menyatakan satu orang. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan.",
+      "link_id": "LK:MANSOR_1663_MANSOURCHA_1673",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
       "a": "H:SOON_KEYSER_1676",
       "b": "H:GEADOPTEERDE_SOON_1679",
       "basis": "Kandidat saja, bukan bukti: 1676 anak almarhum memerintah dataran tinggi berbatasan Padang; 1679 anak angkat memegang buytenkant. 'soon' bisa anak angkat; keduanya kabar dari pejabat berbeda.",
       "link_id": "LK:SOON_1676_GEADOPTEERDE_1679",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:RADJA_SULEMAN_1667",
+      "b": "H:RADJA_SELEMAN_1673",
+      "basis": "Kandidat saja (aturan sempit: glosa peneliti 'Raja Sulaiman' dan kelompok raja Indrapura); jarak 6 tahun dan komposisi kelompok berubah; sumber tidak menyatakan satu orang. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan.",
+      "link_id": "LK:SULEMAN_1667_SELEMAN_1673",
       "link_type": "POSSIBLE_SAME_HOLDER",
       "status": "CANDIDATE"
     }
@@ -1569,7 +1585,7 @@
       "holder_id": "H:RADJA_MANSOURCHA_1673",
       "holder_kind": "NAMED_UNBOUND",
       "identity_status": "UNRESOLVED",
-      "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Mansursyah. Bentuk serupa ada pada 1663 (Radja Mansor Chia); TIDAK ditautkan (aturan benih: ejaan berbeda tidak ditautkan tanpa bukti).",
+      "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Mansursyah. Bentuk serupa ada pada 1663 (Radja Mansor Chia); tertaut sebagai KANDIDAT saja (aturan sempit: berglosa peneliti, kelompok raja Indrapura yang sama; sumber tidak menyatakan satu orang).",
       "period": "1673",
       "place_hint": "Indrapura",
       "polity": "INDRAPURA",
@@ -1631,7 +1647,7 @@
       "holder_id": "H:RADJA_SELEMAN_1673",
       "holder_kind": "NAMED_UNBOUND",
       "identity_status": "UNRESOLVED",
-      "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Sulaiman. Bentuk serupa ada pada surat 1667 (Radja Suleman); TIDAK ditautkan (aturan benih: ejaan berbeda tidak ditautkan tanpa bukti).",
+      "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Sulaiman. Bentuk serupa ada pada surat 1667 (Radja Suleman); tertaut sebagai KANDIDAT saja (aturan sempit: berglosa peneliti, kelompok raja Indrapura yang sama; sumber tidak menyatakan satu orang).",
       "period": "1673",
       "place_hint": "Indrapura",
       "polity": "INDRAPURA",
@@ -2664,9 +2680,9 @@
           "quote": "Zongipago"
         }
       ],
-      "gloss": "kemungkinan Sungai Pagu (usulan pembacaan; teks menulis 'Pago', bukan 'Songy Pagou')",
-      "gloss_status": "CANDIDATE_READING",
-      "note": "Usulan pembacaan asisten riset, bukan pernyataan peneliti dan bukan temuan sumber; tidak pernah CONFIRMED. Konteks DR1673: keturunan ('geslacht') Mamma Siry Narra berasal dari orang gunung di sungai 'Pago' yang pindah ke Sillida. Identifikasi dengan Sungai Pagu menunggu keputusan peneliti.",
+      "gloss": "Sungai Pagu (hipotesis peneliti; teks DR1673 L8421 menulis 'revier Pago', L8438 menulis 'Zongipago')",
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "note": "Hipotesis peneliti, bukan temuan sumber; tidak pernah CONFIRMED. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan. Konteks DR1673: keturunan ('geslacht') Mamma Siry Narra disebut dari orang gunung di sungai 'Pago' yang pindah ke Sillida, dan pada surat sama Siry Narra disebut pelayan 'Radja Zongipago'. Sejalan dengan praktik terjemahan 'revier Pagoe' (DR1663 L7019-7020), 'Songy' = sungai, dan saksi independen Vogel (Songy Pagoe).",
       "place_note_id": "PLACE:REVIER_PAGO",
       "source_form": "revier Pago"
     }

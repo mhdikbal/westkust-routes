@@ -1,5 +1,5 @@
 """Raja-raja Indrapura pada surat DR1673 (Seleman, Mansourcha, Ziridie Wamacha Radje, Radja Macotta) dan catatan hipotesis rantai Bandara:
-glosa peneliti berlabel hipotesis (tanda tanya dipertahankan), tanpa tautan (ejaan serupa tidak ditautkan), rantai Bandara bukan sisi kerabat.
+glosa peneliti berlabel hipotesis (tanda tanya dipertahankan), tautan hanya dua pasangan kandidat sempit, rantai Bandara bukan sisi kerabat.
 python3 -B -m unittest tests.test_indrapura_royals_1673 -v"""
 import json
 import re
@@ -48,13 +48,25 @@ class IndrapuraRoyals(unittest.TestCase):
                 a, b = int(e["locator"]["line_start"]), int(e["locator"]["line_end"])
                 self.assertIn(_n(e["quote"]), _n(" ".join(L[a - 1:b])), hid)
 
-    def test_no_links_for_similar_spellings(self):
-        # aturan benih yang sudah ada: ejaan berbeda tidak ditautkan tanpa bukti; keempat pemegang baru tidak punya tautan
-        for l in self.seed["holder_links"]:
-            self.assertNotIn(l["a"], IDS)
-            self.assertNotIn(l["b"], IDS)
+    def test_narrow_candidate_links_only(self):
+        # keputusan 2026-12-09 atas delegasi peneliti (memo opsi a): hanya dua pasangan berglosa peneliti pada kelompok raja Indrapura
+        links = [l for l in self.seed["holder_links"] if l["a"] in IDS or l["b"] in IDS]
+        pairs = {frozenset((l["a"], l["b"])) for l in links}
+        self.assertEqual(pairs, {frozenset(("H:RADJA_SULEMAN_1667", "H:RADJA_SELEMAN_1673")),
+                                 frozenset(("H:RADJA_MANSOR_CHIA_1663", "H:RADJA_MANSOURCHA_1673"))})
+        for l in links:
+            self.assertEqual((l["link_type"], l["status"]), ("POSSIBLE_SAME_HOLDER", "CANDIDATE"))
+            self.assertIn("sumber tidak menyatakan satu orang", l["basis"])
         for hid in ("H:RADJA_SELEMAN_1673", "H:RADJA_MANSOURCHA_1673"):
-            self.assertIn("TIDAK ditautkan", self.h[hid]["note"])
+            self.assertIn("KANDIDAT saja", self.h[hid]["note"])
+            self.assertNotIn("TIDAK ditautkan", self.h[hid]["note"])
+            self.assertEqual(self.h[hid]["identity_status"], "UNRESOLVED")
+        banned = [frozenset(("H:SULTHAN_MAHOMETSIA_1673", "H:SULTHAN_MONGHAMETSA_1667")), frozenset(("H:RADJA_MALAFARCHA_1673", "H:RADJA_MALASHARSA_1667"))]
+        got = {frozenset((l["a"], l["b"])) for l in self.seed["holder_links"]}
+        for b in banned:
+            self.assertNotIn(b, got)
+        for hid in ("H:SULTHAN_MONGHAMETSA_1667", "H:RADJA_MALASHARSA_1667"):          # larangan tetap
+            self.assertFalse(any(hid in pr for pr in got), hid)
 
     def test_bandara_chain_note_is_hypothesis_not_kin_edge(self):
         for hid in ("H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673", "H:BENDAHARA_PADANG_1683"):

@@ -669,7 +669,7 @@ function renderPlacePanel(pl) {
 }
 const PLACE_STATUS_LABEL = { HYPOTHESIS_RESEARCHER: 'hipotesis peneliti', CANDIDATE_READING: 'usulan pembacaan (bukan pernyataan peneliti, belum diputuskan peneliti)', SOURCE_STATED: 'dinyatakan sumber' };
 function renderPlace(p) {
-  return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>${esc(PLACE_STATUS_LABEL[p.status] || p.status)}</dd></dl>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}${p.evidence && p.evidence.length ? `<h3>Kutipan asli</h3>${evidenceHtml(p.evidence)}` : ''}${crossreadSectionHtml(p.id)}${secondaryHtml(p.id)}`;
+  return `<h2>${esc(p.source_form)}</h2><dl class="kv"><dt>Glosa</dt><dd>${esc(p.gloss)}</dd><dt>Status</dt><dd>${esc(PLACE_STATUS_LABEL[p.status] || p.status)}</dd></dl>${p.decision_note ? `<p class="muted">${esc(p.decision_note)}</p>` : ''}${p.evidence && p.evidence.length ? `<h3>Kutipan asli</h3>${evidenceHtml(p.evidence)}` : ''}${crossreadSectionHtml(p.id)}${secondaryHtml(p.id)}`;
 }
 const CROSSREAD_INTRO = 'Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain. Kesesuaian dengan De Leeuw dan Wells belum tentu independen karena bersumber VOC yang sama.';
 const CROSSREAD_REL_ORDER = [

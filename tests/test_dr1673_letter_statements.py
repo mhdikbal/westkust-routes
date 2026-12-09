@@ -72,9 +72,9 @@ class Dr1673Letter(unittest.TestCase):
         self.assertIn("Manangcabo", by["DL15"]["quote"])
         self.assertIn("tribuyt", by["DL16"]["quote"])
 
-    def test_pago_note_has_zongipago_evidence_and_stays_candidate(self):
+    def test_pago_note_has_zongipago_evidence_and_status_after_decision(self):
         pn = {p["place_note_id"]: p for p in self.seed["place_notes"]}["PLACE:REVIER_PAGO"]
-        self.assertEqual(pn["gloss_status"], "CANDIDATE_READING")
+        self.assertEqual(pn["gloss_status"], "HYPOTHESIS_RESEARCHER")
         self.assertTrue(any("Zongipago" in e["quote"] for e in pn["evidence"]))
         self.assertGreaterEqual(len(pn["evidence"]), 3)
 

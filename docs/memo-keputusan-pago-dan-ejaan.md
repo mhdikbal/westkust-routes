@@ -197,3 +197,13 @@ Acuan komposisi diambil dari `data/research/adat_tree/empat_raja_pola.csv` (dive
 ### 2.4 Rekomendasi Butir 2
 
 **Rekomendasi model, bukan keputusan peneliti**: pilih opsi **(a) longgarkan secara sempit** dengan menambahkan tautan `POSSIBLE_SAME_HOLDER` berstatus `CANDIDATE` khusus bagi pasangan berglosa peneliti pada kelompok raja Indrapura (`Seleman 1673 ↔ Suleman 1667` dan `Mansourcha 1673 ↔ Mansor Chia 1663`) tanpa menggabungkan pemegang, sambil mempertahankan larangan tes untuk `Malasharsa 1667` dan `Monghametsa 1667`.
+
+---
+
+## Keputusan yang diterapkan (2026-12-09, atas delegasi peneliti)
+
+Peneliti meminta keputusan atas kedua butir dikerjakan. Diterapkan opsi yang direkomendasikan memo:
+
+- **Butir 1 (opsi a):** `PLACE:REVIER_PAGO` naik dari `CANDIDATE_READING` ke `HYPOTHESIS_RESEARCHER` (glosa "Sungai Pagu"). Catatan pada benih memuat kalimat "Ditetapkan atas delegasi peneliti (2026-12-09) ... peneliti dapat membatalkan", dan kalimat itu tampil pada panel. Dukungan: surat DR1673 ("Radja Zongipago" dan "revier Pago" pada satu surat), "Songy" = sungai, "revier Pagoe" pada DR1663 L7019-7020 (surat penguasa Banda X), dan Vogel (Songy Pagoe). Tetap hipotesis, bukan temuan sumber.
+- **Butir 2 (opsi a):** dua tautan `POSSIBLE_SAME_HOLDER` berstatus `CANDIDATE`: Suleman 1667 dengan Seleman 1673, dan Mansor Chia 1663 dengan Mansourcha 1673. Pemegang tidak digabung (tetap `UNRESOLVED`), tidak ada sisi kerabat. Larangan tetap berlaku untuk Malasharsa 1667 dan Monghametsa 1667 (tidak ada tautan ke Malafarcha atau Mahometsia/Mametchia).
+- **Membatalkan:** hapus dua entri `holder_links` (`LK:MANSOR_1663_MANSOURCHA_1673`, `LK:SULEMAN_1667_SELEMAN_1673`) dan kembalikan status Pago ke `CANDIDATE_READING`; tes dan uji UI terkait diubah kembali (V-81, V-90, dan tes kontrak benih).

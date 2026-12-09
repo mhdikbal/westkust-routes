@@ -366,8 +366,11 @@ class Seed(unittest.TestCase):
             self.assertTrue(x["interpretation_caveat"])
             self.assertNotEqual(x["relation_type"], "PARENT_CHILD")
         links = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
-        for hid in ("H:SULTHAN_MONGHAMETSA_1667", "H:RADJA_MALASHARSA_1667", "H:RADJA_SULEMAN_1667"):
-            self.assertFalse(any(hid in pair for pair in links), hid)  # ejaan berbeda tidak ditautkan ke Mametchia/Malafarcha/Silleman
+        for hid in ("H:SULTHAN_MONGHAMETSA_1667", "H:RADJA_MALASHARSA_1667"):
+            self.assertFalse(any(hid in pair for pair in links), hid)  # tetap dilarang tanpa glosa penyatu
+        suleman_links = [l for l in self.d["holder_links"] if "H:RADJA_SULEMAN_1667" in (l["a"], l["b"])]   # dilonggarkan sempit 2026-12-09 (memo opsi a)
+        self.assertTrue(all(l["status"] == "CANDIDATE" and l["link_type"] == "POSSIBLE_SAME_HOLDER" for l in suleman_links))
+        self.assertEqual(h["H:RADJA_SULEMAN_1667"]["holder_kind"], "NAMED_UNBOUND")
         # Poeti 1677 (CD3): gouverneur Cottatenga dan 'oom van nachoda Poeti'
         p = h["H:POETI_1677"]
         self.assertEqual((p["title_line_id"], p["evidence"][0]["locator"]["volume"]), ("TITLE:POETY", "CD3"))

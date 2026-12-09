@@ -26,7 +26,7 @@ class PlaceNotePago(unittest.TestCase):
         cls.pn = {p["place_note_id"]: p for p in cls.seed["place_notes"]}
 
     def test_candidate_reading_status_allowed_but_confirmed_never(self):
-        self.assertIn("CANDIDATE_READING", S.GLOSS_STATUSES)
+        self.assertIn("CANDIDATE_READING", S.GLOSS_STATUSES)                          # kosakata tetap ada walau catatan ini sudah naik
         self.assertEqual(S.validate(self.seed), [])
         bad = json.loads(json.dumps(self.seed))
         for p in bad["place_notes"]:
@@ -36,13 +36,13 @@ class PlaceNotePago(unittest.TestCase):
 
     def test_note_content(self):
         p = self.pn["PLACE:REVIER_PAGO"]
-        self.assertEqual(p["gloss_status"], "CANDIDATE_READING")
+        self.assertEqual(p["gloss_status"], "HYPOTHESIS_RESEARCHER")                 # keputusan 2026-12-09 atas delegasi peneliti (memo opsi a)
         self.assertEqual(p["source_form"], "revier Pago")
-        self.assertIn("Sungai Pagu", p["gloss"])
-        self.assertIn("usulan", p["gloss"].lower())
-        self.assertIn("bukan pernyataan peneliti", p["note"])
+        self.assertTrue(p["gloss"].startswith("Sungai Pagu (hipotesis peneliti"))
+        self.assertIn("atas delegasi peneliti", p["note"])
+        self.assertIn("2026-12-09", p["note"])
         self.assertIn("tidak pernah CONFIRMED", p["note"])
-        self.assertNotIn("hipotesis peneliti", p["note"].lower().replace("bukan pernyataan peneliti", ""))
+        self.assertIn("peneliti dapat membatalkan", p["note"])
 
     def test_quote_at_locator(self):
         ev = self.pn["PLACE:REVIER_PAGO"]["evidence"][0]
@@ -58,11 +58,16 @@ class PlaceNotePago(unittest.TestCase):
     def test_viz_export_keeps_actual_status(self):
         v = json.loads(VIZ.read_text(encoding="utf-8"))
         pn = {p["id"]: p for p in v["place_notes"]}
-        self.assertEqual(pn["PLACE:REVIER_PAGO"]["status"], "CANDIDATE_READING")
+        self.assertEqual(pn["PLACE:REVIER_PAGO"]["status"], "HYPOTHESIS_RESEARCHER")
         self.assertEqual(pn["PLACE:COTTATENGA"]["status"], "HYPOTHESIS_RESEARCHER")
         ev = pn["PLACE:REVIER_PAGO"]["evidence"]
         self.assertTrue(ev and "revierPago" in re.sub(r"\s+", "", ev[0]["quote"]))      # panel menampilkan kutipan asli
         self.assertEqual(ev[0]["locator"]["volume"], "DR1673")
+        dn = pn["PLACE:REVIER_PAGO"].get("decision_note", "")
+        self.assertIn("atas delegasi peneliti", dn)                                   # jejak keputusan tampil di panel
+        self.assertIn("peneliti dapat membatalkan", dn)
+        self.assertNotIn("CONFIRMED", dn)
+        self.assertEqual(pn["PLACE:COTTATENGA"].get("decision_note", ""), "")
 
 
 if __name__ == "__main__":
