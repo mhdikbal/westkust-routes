@@ -61,6 +61,17 @@ class Dr1673Letter(unittest.TestCase):
         for r in self.rows:
             self.assertNotRegex(r["claim"].lower(), r"(adalah orang yang sama|identik dengan)", r["id"])
 
+    def test_sender_identified_and_history_in_third_letter(self):
+        by = {r["id"]: r for r in self.rows}
+        self.assertIn("Koninck van Indrapoura", by["DL12"]["quote"])
+        self.assertIn("Sulthan Mahometsia", by["DL13"]["quote"])
+        for r in self.rows:
+            self.assertIn("3de BRIEF", r["source_note"])
+            self.assertIn("pernyataan satu pihak", r["source_note"])
+        self.assertGreaterEqual(len(self.rows), 16)
+        self.assertIn("Manangcabo", by["DL15"]["quote"])
+        self.assertIn("tribuyt", by["DL16"]["quote"])
+
     def test_pago_note_has_zongipago_evidence_and_stays_candidate(self):
         pn = {p["place_note_id"]: p for p in self.seed["place_notes"]}["PLACE:REVIER_PAGO"]
         self.assertEqual(pn["gloss_status"], "CANDIDATE_READING")
