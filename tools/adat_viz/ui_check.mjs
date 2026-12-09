@@ -208,6 +208,35 @@ if (webgl) {
     indCards.visible === indCards.total && indCards.placeYears >= 24 && indCards.clipped === 0 && indCards.overlap === 0 && indCards.rulerHit === 0 && indCards.outOfStage === 0,
     `kartu=${indCards.placeYears} terpotong=${indCards.clipped} tumpang=${indCards.overlap} penggaris=${indCards.rulerHit} luar=${indCards.outOfStage}` + (indCards.clippedSample.length ? ' [' + indCards.clippedSample.join('; ') + ']' : ''));
   await page.screenshot({ path: SHOTS + '/adat_klaster_indrapura.png' });
+  const measureLayoutRotation = () => page.evaluate(async () => {
+    const st = window.adatViz.layoutStats;
+    st.runs = 0; st.totalMs = 0; st.maxMs = 0; st.lastMs = 0;
+    const presets = ['samping', 'miring', 'depan'];
+    const samples = [];
+    for (let i = 0; i < 30; i++) {
+      const prevRuns = st.runs;
+      window.adatViz.preset(presets[i % 3]);
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (st.runs > prevRuns) samples.push(st.lastMs);
+    }
+    const sorted = [...samples].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const medianMs = sorted.length ? (sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2) : 0;
+    const avgMs = st.runs ? st.totalMs / st.runs : 0;
+    return { runs: st.runs, totalMs: st.totalMs, maxMs: st.maxMs, lastMs: st.lastMs, items: st.items, avgMs, medianMs };
+  });
+  // Hasil ukur pertama (2026-12-09; Apple M2 Pro 10-core, Chrome headless SwiftShader, nice, load avg 3.61 / 5.11 / 4.89):
+  // - PLACE:INDRAPURA (36 item, 30 putaran): runs=30, median=1.30 ms, avg=1.48 ms, max=3.00 ms (4x median = 5.20 ms)
+  // - tahun=1663      (29 item, 30 putaran): runs=30, median=0.75 ms, avg=0.95 ms, max=2.80 ms (4x median = 3.00 ms)
+  // Batas lulus V-67 = max(4 * median_ukur_pertama, 50) = max(5.20, 50) = 50 ms (maxMs <= 16 ms -> cabang tanpa optimasi).
+  const LAYOUT_MAX_MS_LIMIT = 50;
+  const perfIndrapura = await measureLayoutRotation();
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
+  const perf1663 = await measureLayoutRotation();
+  ok('V-67 waktu tata letak label klaster (30 putaran kamera Indrapura & 1663) di bawah batas',
+    perfIndrapura.runs >= 30 && perf1663.runs >= 30 && perfIndrapura.maxMs <= LAYOUT_MAX_MS_LIMIT && perf1663.maxMs <= LAYOUT_MAX_MS_LIMIT,
+    `INDRAPURA(runs=${perfIndrapura.runs}, items=${perfIndrapura.items}, max=${perfIndrapura.maxMs.toFixed(2)}ms, avg=${perfIndrapura.avgMs.toFixed(2)}ms, med=${perfIndrapura.medianMs.toFixed(2)}ms) | ` +
+    `1663(runs=${perf1663.runs}, items=${perf1663.items}, max=${perf1663.maxMs.toFixed(2)}ms, avg=${perf1663.avgMs.toFixed(2)}ms, med=${perf1663.medianMs.toFixed(2)}ms) <= ${LAYOUT_MAX_MS_LIMIT}ms`);
 }
 
 // relasi politik dan analisis

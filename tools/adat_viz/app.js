@@ -54,7 +54,7 @@ async function main() {
   if (params.get('mode') === 'klaster' && state.webgl) setMode('cluster', false);
   let seen = false; try { seen = localStorage.getItem('adatviz-help-seen') === '1'; } catch { /* penyimpanan tidak tersedia */ }
   if (!seen && !params.has('fokus') && !params.has('tanpabantuan')) showHelp(true);
-  window.adatViz = { state, focus, setYear, setView, preset, setMode, ready: true, targetX: () => controls.target.x, rulerNames: () => [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none').map((e) => e.textContent) };
+  window.adatViz = { state, focus, setYear, setView, preset, setMode, layoutStats, ready: true, targetX: () => controls.target.x, rulerNames: () => [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none').map((e) => e.textContent) };
   document.body.dataset.ready = '1';
 }
 
@@ -178,6 +178,7 @@ function updateRuler() {
 // Susun ulang posisi layar label kartu tempat-tahun dan label aliansi di mode klaster agar tidak saling menimpa,
 // dengan garis penunjuk tipis ke jangkar 3D aslinya.
 let lastClusterLayoutKey = ''; let cachedClusterTransforms = [];
+const layoutStats = { runs: 0, totalMs: 0, maxMs: 0, lastMs: 0, items: 0 };
 function clearClusterLeaders() { if (leaderSvg) leaderSvg.textContent = ''; lastClusterLayoutKey = ''; cachedClusterTransforms = []; }
 function layoutClusterLabels() {
   const host = $('canvas-host'); if (!camera || !host) return;
@@ -199,6 +200,7 @@ function layoutClusterLabels() {
     pe[0].toFixed(3), pe[5].toFixed(3)
   ].join('|');
   if (key === lastClusterLayoutKey) { for (const t of cachedClusterTransforms) t.el.style.transform = t.tf; return; }
+  const t0 = performance.now();
   const leftSafe = 6, rightSafe = W - 6, bottomSafe = H - 40;
   const GAP_X = 6, GAP_Y = 5;
   const v = new THREE.Vector3(); const items = [];
@@ -283,6 +285,9 @@ function layoutClusterLabels() {
   }
   if (leaderSvg) leaderSvg.innerHTML = lines.join('');
   lastClusterLayoutKey = key;
+  const dt = performance.now() - t0;
+  const st = window.adatViz?.layoutStats || layoutStats;
+  st.runs += 1; st.totalMs += dt; if (dt > st.maxMs) st.maxMs = dt; st.lastMs = dt; st.items = items.length;
 }
 function focusRulerGroup(sp) { const t = controls.target; const dx = sp.x - t.x; camera.position.x += dx; t.x += dx; controls.update(); }
 // Geser ke kiri/kanan (bidang layar) dan penggeser posisi; tidak mengubah tahun atau pilihan.
