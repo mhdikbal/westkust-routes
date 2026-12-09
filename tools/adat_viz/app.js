@@ -160,7 +160,8 @@ function rulerSpec() {
 }
 function updateRuler() {
   const host = $('place-ruler'); if (!host || !camera) return;
-  const spec = rulerSpec(); const key = state.mode + spec.length;
+  const narrow = window.innerWidth <= 900;
+  const spec = rulerSpec(); const key = state.mode + spec.length + (narrow ? 'n' : 'w');
   if (key !== rulerKey) {
     rulerKey = key; host.textContent = ''; rulerItems = spec.map((sp) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'ruler-item'; el.textContent = sp.label.split(/\s*[(]/)[0]; el.title = sp.label;
       el.addEventListener('click', () => { if (state.mode === 'cluster') focus(sp.id); else focusRulerGroup(sp); }); host.appendChild(el); return { sp, el, w: 0 }; });
@@ -168,7 +169,7 @@ function updateRuler() {
   }
   const W = host.clientWidth; const v = new THREE.Vector3(); const placed = [];
   const order = rulerItems.map((it) => { v.set(it.sp.x, 0, it.sp.z).project(camera); return { it, sx: (v.x * 0.5 + 0.5) * W, vis: v.z < 1 }; }).sort((a, b) => a.sx - b.sx);
-  const rows = [-Infinity, -Infinity, -Infinity, -Infinity, -Infinity];
+  const rows = narrow ? [-Infinity, -Infinity] : [-Infinity, -Infinity, -Infinity, -Infinity, -Infinity];
   for (const o of order) {
     const w = o.it.w || 80; const left = o.sx - w / 2; let r = rows.findIndex((end) => end + 4 <= left);
     const inView = o.vis && o.sx > -w && o.sx < W + w;
@@ -203,8 +204,9 @@ function layoutClusterLabels() {
   ].join('|');
   if (key === lastClusterLayoutKey) { for (const t of cachedClusterTransforms) t.el.style.transform = t.tf; return; }
   const t0 = performance.now();
-  const leftSafe = 6, rightSafe = W - 6, bottomSafe = H - 40;
-  const GAP_X = 6, GAP_Y = 5;
+  const narrow = window.innerWidth <= 900;
+  const leftSafe = narrow ? 4 : 6, rightSafe = W - (narrow ? 4 : 6), bottomSafe = H - (narrow ? 44 : 40);
+  const GAP_X = narrow ? 4 : 6, GAP_Y = narrow ? 3 : 5;
   const v = new THREE.Vector3(); const items = [];
   const collect = (list, kind) => {
     for (const o of list) {
@@ -258,7 +260,8 @@ function layoutClusterLabels() {
     const minY = topSafe + it.h / 2, maxY = bottomSafe - it.h / 2;
     const tx = clamp(it.tx, minX, maxX), ty = clamp(it.ty, minY, maxY);
     const candXs = new Set([Math.round(tx), Math.ceil(minX), Math.floor(maxX)]);
-    for (let d = 18; d <= W; d += 22) {
+    const stepX = narrow ? 12 : 22;
+    for (let d = narrow ? 10 : 18; d <= W; d += stepX) {
       candXs.add(Math.round(clamp(tx - d, minX, maxX)));
       candXs.add(Math.round(clamp(tx + d, minX, maxX)));
     }
@@ -374,6 +377,7 @@ function onResize() {
   const host = $('canvas-host'); if (!camera || !host.clientWidth) return;
   camera.aspect = host.clientWidth / host.clientHeight; camera.updateProjectionMatrix();
   renderer.setSize(host.clientWidth, host.clientHeight); labelRenderer.setSize(host.clientWidth, host.clientHeight);
+  lastClusterLayoutKey = '';
 }
 function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
@@ -625,6 +629,14 @@ function updateCluster() {
   }
   for (const c of cardObjs) clusterGroup.remove(c); cardObjs.length = 0;
   clearClusterLeaders();
+  const stageEl = $('stage');
+  if (stageEl) {
+    const wantDense = state.mode === 'cluster' && state.view === '3d' && !!pf;
+    if (stageEl.classList.contains('mobile-place-focus') !== wantDense) {
+      stageEl.classList.toggle('mobile-place-focus', wantDense);
+      onResize();
+    }
+  }
   if (state.mode !== 'cluster') return;
   const cards = d.cluster_cards.filter((c) => pf ? c.place_id === pf : c.year === y);
   for (const c of cards) {
@@ -649,7 +661,7 @@ function setView(v, push = true) {
   const pan = document.querySelector('.pan-bar'); if (pan) pan.hidden = !is3d;
   $('btn-view').setAttribute('aria-pressed', String(table)); $('btn-view').textContent = table ? '3D' : (state.webgl ? 'Tabel' : 'Tabel (WebGL tidak tersedia)');
   const bo = $('btn-offices'); if (bo) { bo.setAttribute('aria-pressed', String(offices)); bo.classList.toggle('active', offices); }
-  if (!is3d) clearClusterLeaders(); else requestAnimationFrame(onResize);
+  if (!is3d) { $('stage')?.classList.remove('mobile-place-focus'); clearClusterLeaders(); } else requestAnimationFrame(onResize);
   if (push) syncUrl();
 }
 function showHelp(on) {

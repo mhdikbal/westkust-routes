@@ -417,6 +417,95 @@ if (officesOpen) {
   ok('V-70 lapisan Jabatan negara tidak menimpa label klaster (0 tumpang-tindih) dan tampil benar pada lebar 390 px', false, 'lapisan Jabatan negara belum ada');
 }
 
+// mode klaster di layar ponsel (360-412 px dan miring 844x390)
+if (webgl) {
+  const measureMobileCluster = async (width, height, query, shotPath = null) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(URL0 + query);
+    await page.waitForFunction(() => document.body.dataset.ready === '1');
+    await page.waitForTimeout(600);
+    if (shotPath) await page.locator('#stage').screenshot({ path: shotPath });
+    return page.evaluate(() => {
+      const stage = document.getElementById('stage').getBoundingClientRect();
+      const els = [...document.querySelectorAll('.label.card')];
+      const items = els.map((e) => {
+        const st = getComputedStyle(e);
+        const r = e.getBoundingClientRect();
+        const vis = st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+        const clip = vis && e.scrollWidth > e.clientWidth;
+        return { text: e.textContent.trim(), vis, clip, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      });
+      const visible = items.filter((x) => x.vis);
+      let overlap = 0;
+      for (let i = 0; i < visible.length; i++) {
+        for (let j = i + 1; j < visible.length; j++) {
+          const a = visible[i], b = visible[j];
+          if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlap++;
+        }
+      }
+      const rulerRects = [...document.querySelectorAll('.ruler-item')]
+        .filter((e) => e.style.display !== 'none')
+        .map((e) => e.getBoundingClientRect());
+      let rulerHit = 0;
+      let outOfStage = 0;
+      for (const x of visible) {
+        if (x.left < stage.left - 1 || x.right > stage.right + 1 || x.top < stage.top - 1 || x.bottom > stage.bottom + 1) outOfStage++;
+        if (rulerRects.some((rr) => x.left < rr.right - 1 && rr.left < x.right - 1 && x.top < rr.bottom - 1 && rr.top < x.bottom - 1)) rulerHit++;
+      }
+      const clipped = visible.filter((x) => x.clip).length;
+      const pageOverflow = document.documentElement.scrollWidth - window.innerWidth;
+      const maxMs = window.adatViz?.layoutStats?.maxMs || 0;
+      return {
+        total: items.length, visible: visible.length, overlap, outOfStage, rulerHit, clipped, pageOverflow, maxMs,
+        pass: visible.length === items.length && items.length > 0 && overlap === 0 && outOfStage === 0 && rulerHit === 0 && clipped === 0 && pageOverflow <= 1
+      };
+    });
+  };
+  const fmtMob = (lbl, m) => `${lbl}(${m.visible}/${m.total} ov=${m.overlap} out=${m.outOfStage} rul=${m.rulerHit} clip=${m.clipped} hs=${m.pageOverflow} maxMs=${m.maxMs.toFixed(1)})`;
+
+  const m390_1663 = await measureMobileCluster(390, 844, '?tanpabantuan=1&mode=klaster&tahun=1663', SHOTS + '/adat_klaster_390_1663.png');
+  const m390_1667 = await measureMobileCluster(390, 844, '?tanpabantuan=1&mode=klaster&tahun=1667');
+  const m390_ind = await measureMobileCluster(390, 844, '?tanpabantuan=1&mode=klaster&fokus=PLACE:INDRAPURA', SHOTS + '/adat_klaster_390_indrapura.png');
+  const m390_sil = await measureMobileCluster(390, 844, '?tanpabantuan=1&mode=klaster&fokus=PLACE:SILLIDA');
+  ok('V-71 mode klaster pada 390x844 (1663, 1667, INDRAPURA, SILLIDA): semua label tampak, 0 tumpang-tindih, 0 luar bidang, 0 penggaris, 0 terpotong, 0 gulir horizontal',
+    m390_1663.pass && m390_1667.pass && m390_ind.pass && m390_sil.pass,
+    [fmtMob('1663', m390_1663), fmtMob('1667', m390_1667), fmtMob('IND', m390_ind), fmtMob('SIL', m390_sil)].join(' | '));
+
+  const m360_1663 = await measureMobileCluster(360, 740, '?tanpabantuan=1&mode=klaster&tahun=1663');
+  const m360_ind = await measureMobileCluster(360, 740, '?tanpabantuan=1&mode=klaster&fokus=PLACE:INDRAPURA');
+  const m844_1663 = await measureMobileCluster(844, 390, '?tanpabantuan=1&mode=klaster&tahun=1663', SHOTS + '/adat_klaster_844x390_1663.png');
+  const m844_ind = await measureMobileCluster(844, 390, '?tanpabantuan=1&mode=klaster&fokus=PLACE:INDRAPURA', SHOTS + '/adat_klaster_844x390_indrapura.png');
+  ok('V-72 mode klaster pada 360x740 dan 844x390 (1663, INDRAPURA): semua label tampak, 0 tumpang-tindih, 0 luar bidang, 0 penggaris, 0 terpotong, 0 gulir horizontal',
+    m360_1663.pass && m360_ind.pass && m844_1663.pass && m844_ind.pass,
+    [fmtMob('360-1663', m360_1663), fmtMob('360-IND', m360_ind), fmtMob('844-1663', m844_1663), fmtMob('844-IND', m844_ind)].join(' | '));
+
+  const checkClickable = async (query) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(URL0 + query);
+    await page.waitForFunction(() => document.body.dataset.ready === '1');
+    await page.waitForTimeout(500);
+    return page.evaluate(() => {
+      const sels = ['#btn-pan-left', '#btn-pan-right', '#pan-slider', '[data-mode="title"]', '[data-mode="cluster"]', '#btn-prev', '#btn-next', '#year'];
+      const bad = [];
+      for (const sel of sels) {
+        const el = document.querySelector(sel);
+        if (!el) { bad.push(sel + ':missing'); continue; }
+        el.scrollIntoView({ block: 'center', inline: 'center' });
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) { bad.push(sel + ':hidden'); continue; }
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (!hit || (hit !== el && !el.contains(hit))) bad.push(`${sel}->${hit ? (hit.id || hit.className || hit.tagName) : 'null'}`);
+      }
+      return { ok: bad.length === 0, bad };
+    });
+  };
+  const clk1663 = await checkClickable('?tanpabantuan=1&mode=klaster&tahun=1663');
+  const clkInd = await checkClickable('?tanpabantuan=1&mode=klaster&fokus=PLACE:INDRAPURA');
+  ok('V-73 tombol geser, tombol mode, dan kontrol tahun dapat diklik pada 390x844 di mode klaster',
+    clk1663.ok && clkInd.ok,
+    `1663=${clk1663.ok ? 'OK' : clk1663.bad.join(',')} | IND=${clkInd.ok ? 'OK' : clkInd.bad.join(',')}`);
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();
