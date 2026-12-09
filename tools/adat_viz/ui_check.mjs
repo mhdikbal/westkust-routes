@@ -20,7 +20,7 @@ await page.waitForTimeout(1200);
 ok('V-0 bantuan "Cara membaca" tampil pada kunjungan pertama dan bisa ditutup', await page.locator('#help').isVisible() && /Waktu adalah sumbu tegak/.test(await page.locator('#help').innerText()));
 await page.locator('#btn-help-close').click(); await page.waitForTimeout(200);
 ok('V-0b bantuan tertutup', await page.locator('#help').isHidden());
-ok('V-1 statistik data tampil', /16 garis gelar · 78 pemegang · 27 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
+ok('V-1 statistik data tampil', /16 garis gelar · 82 pemegang · 27 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
 const webgl = await page.evaluate(() => window.adatViz.state.webgl);
 ok('V-2 kanvas WebGL ada (atau cadangan tabel aktif)', webgl ? (await page.locator('#canvas-host canvas').count()) === 1 : !(await page.locator('#table-host').isHidden()), 'webgl=' + webgl);
 const pixels = webgl ? await page.evaluate(() => { const c = document.querySelector('#canvas-host canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
@@ -54,8 +54,8 @@ ok('V-11 penyaring lapisan dapat dimatikan tanpa galat', hidden === 'ok' || hidd
 await page.locator('[data-layer="L1_VOC_EXONYM"]').check();
 // tampilan tabel
 await page.locator('#btn-view').click(); await page.waitForTimeout(200);
-// 76 -> 78 pemegang: tambahan Radja Bandara Indrapura (Sacomback, Zeychie Zalam; DR1673)
-ok('V-12 tampilan tabel: 78 baris, bisa difokus', (await page.locator('#table-host tbody tr').count()) === 78);
+// 76 -> 78 (Radja Bandara Indrapura) -> 82 pemegang: tambahan pengirim/pembawa surat Indrapura 1673 (Seleman, Mansourcha, Ziridie Wamacha Radje, Radja Macotta)
+ok('V-12 tampilan tabel: 82 baris, bisa difokus', (await page.locator('#table-host tbody tr').count()) === 82);
 await page.locator('#table-host tr[data-id="H:POETI_1677"]').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
 p = await page.locator('#panel-body').innerText();
 ok('V-13 keyboard Enter pada tabel membuka bukti CD3 Poeti', /CD3/.test(p) && /Cottatenga/.test(p));
@@ -97,6 +97,19 @@ await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => docu
     found && /Sacomback/.test(txt) && /pernyataan satu pihak/i.test(txt) && /DR1673/.test(txt) && kin === 0, `ada=${found} label=${/pernyataan satu pihak/i.test(txt)} sisi=${kin}`);
   await page.locator('#search').fill('');
 }
+// V-90: glosa peneliti pada pemegang surat Indrapura berlabel hipotesis; catatan rantai Bandara berlabel usulan asisten riset dan bukan sisi kerabat
+{
+  const open = async (q, id) => { await page.locator('#search').fill(q); await page.waitForTimeout(200); const ok1 = (await page.locator(`#search-results li[data-id="${id}"]`).count()) === 1; if (!ok1) return null; await page.locator(`#search-results li[data-id="${id}"]`).click(); await page.waitForTimeout(250); return await page.locator('#panel-body').innerText(); };
+  const sel = await open('Radja Seleman', 'H:RADJA_SELEMAN_1673');
+  const zir = await open('Ziridie', 'H:ZIRIDIE_WAMACHA_RADJE_1673');
+  const zey = await open('Zeychie', 'H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673');
+  await page.locator('#search').fill('');
+  ok('V-90 glosa peneliti (Sulaiman; Ziridie(?) Warmansyah Radja) berlabel hipotesis peneliti; rantai Bandara berlabel usulan asisten riset, bukan sisi kerabat',
+    !!sel && !!zir && !!zey && /Raja Sulaiman/.test(sel) && /hipotesis peneliti/i.test(sel) && /TIDAK ditautkan/.test(sel) &&
+    /Ziridie\(\?\) Warmansyah Radja/.test(zir) && /tanda tanya dari peneliti/.test(zir) &&
+    /usulan asisten riset/i.test(zey) && /bukan sisi kerabat/i.test(zey) && /Quitchil/.test(zey),
+    `sel=${!!sel} zir=${!!zir} zey=${!!zey}`);
+}
 await page.locator('#search').fill('Ardimant'); await page.waitForTimeout(150);
 ok('V-17 pencarian menemukan Ardimantchie', (await page.locator('#search-results li[data-id="H:ARDIMANTCHIE_1680"]').count()) === 1);
 await page.keyboard.press('Enter'); await page.waitForTimeout(300);
@@ -116,7 +129,7 @@ if (webgl) {
   const before = await page.locator('.label.holder:visible').count();
   await page.locator('#btn-names').click(); await page.waitForTimeout(200);
   const after = await page.locator('.label.holder:visible').count();
-  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 78 && after > before, `sebelum=${before} sesudah=${after}`);
+  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 82 && after > before, `sebelum=${before} sesudah=${after}`);
   await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100);
   ok('V-24 tombol panah mengganti tahun', /tahun=/.test(page.url()));
   await page.screenshot({ path: SHOTS + '/adat_nav.png' });

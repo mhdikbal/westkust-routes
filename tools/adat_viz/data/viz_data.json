@@ -28931,10 +28931,14 @@
     "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
     "H:POETY_INDRAPURA_1673",
     "H:RADJA_BESAER_1673",
+    "H:RADJA_MACOTTA_1673",
     "H:RADJA_MALAFARCHA_1673",
-    "H:SULTHAN_MAHOMETSIA_1673"
+    "H:RADJA_MANSOURCHA_1673",
+    "H:RADJA_SELEMAN_1673",
+    "H:SULTHAN_MAHOMETSIA_1673",
+    "H:ZIRIDIE_WAMACHA_RADJE_1673"
    ],
-   "n": 30,
+   "n": 34,
    "names": [
     "Sultan Mahometchia, Koninck va",
     "Sulthan Mahometsia",
@@ -33451,7 +33455,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "abe9b045330aa7f84f813cc552f16cb0e85ff073088bd6a68e33f9fb2f10538a"
+  "seed_sha256": "f8f65d9529a587468d90db9e41f5c245e102bef581b6c559466773dacb22124e"
  },
  "generic_forms": [
   {
@@ -34111,7 +34115,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 96.8,
+   "x_end": 101.6,
    "x_start": 92.0
   }
  ],
@@ -34614,7 +34618,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "Radja Bandara ... met den naem van Zeychie Zalam",
-   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Tokoh masa lampau menurut surat; waktu menjabat tidak diketahui, periode mengikuti tahun surat. Identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain. Disebut menggantikan Panglima Aceh di Indrapura; istilah \"oom\" (paman orangcaya Quitchil) tidak diperinci sehingga tidak dijadikan sisi kerabat.",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Tokoh masa lampau menurut surat; waktu menjabat tidak diketahui, periode mengikuti tahun surat. Identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain. Disebut menggantikan Panglima Aceh di Indrapura; istilah \"oom\" (paman orangcaya Quitchil) tidak diperinci sehingga tidak dijadikan sisi kerabat. Usulan asisten riset (belum diputuskan peneliti), BUKAN sisi kerabat: rantai bersyarat dari tiga sumber terpisah. (1) DR1666-1667 L16272: orangcaya Quitchil kini bernama Panglima Radja. (2) DR1673 (surat Indrapura, satu pihak): Radja Bandara Zeychie Zalam adalah \"oom\" Quitchil. (3) GM IV 1683: Panglima Radja dan \"sijn ouder broeder Dato Bandhara\" di Padang. Bila ketiganya menunjuk orang yang sama, Dato Bandhara Padang adalah kakak Panglima Radja dan keponakan Radja Bandara Indrapura. \"oom\" tidak diperinci; kesamaan orang hanya diandaikan dari nama jabatan.",
    "period": [
     1673,
     1673
@@ -34729,7 +34733,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "Dato Bandhara (oudere broeder van Panglima Radja)",
-   "note": "Pemegang jabatan pada waktu itu; identitas individu tidak ditetapkan dan tidak ditautkan dengan pemegang di kerajaan lain.",
+   "note": "Pemegang jabatan pada waktu itu; identitas individu tidak ditetapkan dan tidak ditautkan dengan pemegang di kerajaan lain. Usulan asisten riset (belum diputuskan peneliti), BUKAN sisi kerabat: rantai bersyarat dari tiga sumber terpisah. (1) DR1666-1667 L16272: orangcaya Quitchil kini bernama Panglima Radja. (2) DR1673 (surat Indrapura, satu pihak): Radja Bandara Zeychie Zalam adalah \"oom\" Quitchil. (3) GM IV 1683: Panglima Radja dan \"sijn ouder broeder Dato Bandhara\" di Padang. Bila ketiganya menunjuk orang yang sama, Dato Bandhara Padang adalah kakak Panglima Radja dan keponakan Radja Bandara Indrapura. \"oom\" tidak diperinci; kesamaan orang hanya diandaikan dari nama jabatan.",
    "period": [
     1683,
     1683
@@ -35909,10 +35913,46 @@
    "z": -6.5
   },
   {
+   "anchor": null,
    "cluster": {
     "x": 76.015,
     "y": 48,
     "z": -2.739
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8063,
+      "line_start": 8061,
+      "volume": "DR1673"
+     },
+     "quote": "orangcaya Ziridie Wamacha Radje en Radja Macotta"
+    }
+   ],
+   "id": "H:RADJA_MACOTTA_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Macotta",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Disebut sebagai salah satu pembawa surat ke Batavia (dengan Ziridie Wamacha Radje). Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Radja Makuto? (tanda tanya dari peneliti).",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 95.6,
+   "y": 48.0,
+   "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 79.622,
+    "y": 48,
+    "z": 1.378
    },
    "evidence": [
     {
@@ -36151,6 +36191,42 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 74.087,
+    "y": 48,
+    "z": 0.768
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 7997,
+      "line_start": 7995,
+      "volume": "DR1673"
+     },
+     "quote": "Radja Seleman, Radja Malafarcha, Radja Mansourcha"
+    }
+   ],
+   "id": "H:RADJA_MANSOURCHA_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mansourcha",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Mansursyah. Bentuk serupa ada pada 1663 (Radja Mansor Chia); TIDAK ditautkan (aturan benih: ejaan berbeda tidak ditautkan tanpa bukti).",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 96.8,
+   "y": 48.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 96.461,
     "y": 38,
@@ -36219,6 +36295,42 @@
    "x": 58.0,
    "y": 48.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 78.656,
+    "y": 48,
+    "z": -2.576
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 7997,
+      "line_start": 7995,
+      "volume": "DR1673"
+     },
+     "quote": "Radja Seleman, Radja Malafarcha, Radja Mansourcha"
+    }
+   ],
+   "id": "H:RADJA_SELEMAN_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Seleman",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Pengirim surat bersama Sulthan Mahometsia dan raja Indrapura lain. Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Raja Sulaiman. Bentuk serupa ada pada surat 1667 (Radja Suleman); TIDAK ditautkan (aturan benih: ejaan berbeda tidak ditautkan tanpa bukti).",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 98.0,
+   "y": 48.0,
+   "z": 1.5
   },
   {
    "anchor": "H:RADJA_MALAPHAR_1663",
@@ -36429,7 +36541,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 95.6,
+   "x": 99.2,
    "y": 41.5,
    "z": 1.5
   },
@@ -36465,7 +36577,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 96.8,
+   "x": 100.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -36880,9 +36992,9 @@
   {
    "anchor": "H:DEWI_GROOTMOEDER_1673",
    "cluster": {
-    "x": 79.622,
+    "x": 77.527,
     "y": 48,
-    "z": 1.378
+    "z": 3.066
    },
    "evidence": [
     {
@@ -36984,6 +37096,42 @@
    "x": 1.2,
    "y": 49.0,
    "z": -6.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 74.502,
+    "y": 48,
+    "z": -1.935
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8063,
+      "line_start": 8061,
+      "volume": "DR1673"
+     },
+     "quote": "orangcaya Ziridie Wamacha Radje en Radja Macotta"
+    }
+   ],
+   "id": "H:ZIRIDIE_WAMACHA_RADJE_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "orangcaya Ziridie Wamacha Radje",
+   "note": "Pernyataan satu pihak (surat raja-raja Indrapura, diterima 20 Juni 1673). Identitas tidak ditetapkan. Disebut sebagai salah satu pembawa surat ke Batavia (dengan Radja Macotta). Glosa peneliti (2026-12-09), hipotesis peneliti, bukan temuan sumber: Ziridie(?) Warmansyah Radja (tanda tanya dari peneliti).",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 101.6,
+   "y": 48.0,
+   "z": 1.5
   }
  ],
  "layout": {
@@ -38749,7 +38897,7 @@
    "lane_z": 0,
    "last_year": 1681,
    "n_attestations": 128,
-   "n_holders": 15,
+   "n_holders": 19,
    "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
