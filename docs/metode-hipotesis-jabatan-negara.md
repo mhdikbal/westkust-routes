@@ -301,3 +301,14 @@ Aturan operasional:
 - Kemenakan, saudara, dan anak dilaporkan sebagai tiga kategori; tidak ada penggabungan kategori setelah penghitungan.
 
 **Batasan.** Pemeran VOC memakai istilah Eropa; neef bisa berarti kemenakan atau sepupu dan tidak dibedakan di sini. Istilah "zoon" bagi VOC kadang berarti anak angkat atau sebutan kehormatan. Pergantian yang disebut tanpa istilah kerabat tidak masuk, sehingga sampel bias ke peristiwa yang dipandang penting oleh juru tulis.
+
+## 12. Konvensi pembacaan naskah tanpa tanda baca (komunikasi pribadi, 2026-12-10)
+
+Penerjemah naskah UU Adat Lembaga (Yulfira Riza) menjelaskan secara pribadi pada 10 Desember 2026: naskah tidak bertanda baca; pembaca naskah menentukan jeda dan akhir kalimat sesuai konteks. Penanda yang lazim: kalimat baru dengan kata "maka"; paragraf baru dengan "baramulo", "syahdan", atau rubrikasi (kata bertinta merah); peralihan topik dengan kata "fasal".
+
+Akibat bagi register ini:
+1. Titik dan koma pada transliterasi adalah **keputusan pembaca naskah**, bukan fitur naskah. Pembacaan yang bertumpu pada tanda baca itu (misalnya "X, ayah Y" sebagai aposisi) adalah pembacaan bertingkat dua: naskah, lalu pembacaan transliterator, lalu pembacaan kita.
+2. Ke-13 pembacaan arah (`uu_padang_kinship_direction.csv`) bergantung pada tanda baca transliterator; tidak satu pun memuat penanda naskah "maka" pada kutipannya (`uu_padang_kinship_punctuation_dependence.csv`). Arah itu tetap dipakai sebagai gejala, bukan pembacaan pasti.
+3. PK010 ("oleh anaknya. Marah Dahan") adalah kasus pokok: titik antara "anaknya" dan "Marah Dahan" adalah pilihan pembaca; pembacaan kita yang menolak menyimpulkan hubungan tetap hati-hati.
+4. Penanda topik "Pasal" (pada transliterasi) berguna untuk membatasi satuan baca; pernyataan lintas "Pasal" tidak dianggap satu kalimat.
+5. Nama dan istilah kekerabatan yang berdiri sendiri (tanpa bergantung pada jeda) lebih kuat daripada hubungan yang hanya terbaca dari jeda.
