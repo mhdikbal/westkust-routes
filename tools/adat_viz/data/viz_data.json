@@ -30278,6 +30278,20 @@
   },
   {
    "ids": [
+    "H:RADJA_DARAT_BENDAHARA_PADANG_1705"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Darat (datou bandhara va"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 80,
+   "year": 1705,
+   "z": 0
+  },
+  {
+   "ids": [
     "R1-0016",
     "R1-0017",
     "R1-0018",
@@ -32191,6 +32205,16 @@
      ],
      "place_id": "PLACE:BAROS",
      "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+     "label": "Radja Darat (datou bandhara van Padang)",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
     }
    ],
    "label": "Bendahara / Bandara / Bandahara / Dato Bandhara",
@@ -34056,7 +34080,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "9cdd3b3734c16d6ffdd5fd725432cb63f0ea5531f6c4653c66967b258b1314c1"
+  "seed_sha256": "ef2364d37d1bdb8846002eda80636887d9b380c86a408618f20527c901598ecb"
  },
  "generic_forms": [
   {
@@ -36970,6 +36994,41 @@
    "x": 58.0,
    "y": 41.5,
    "z": -8.0
+  },
+  {
+   "cluster": {
+    "x": 21.0,
+    "y": 80,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16291,
+      "line_start": 16290,
+      "volume": "GM06"
+     },
+     "quote": "den eersten van voorsz. ses. Radja Darat genaamt, laten optreden tot datou bandhara van Padang"
+    }
+   ],
+   "id": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Darat (datou bandhara van Padang)",
+   "note": "GM6 1705: diangkat datou bandhara Padang karena ayahnya dahulu memegang jabatan itu di bawah panglima lama; nama ayah tidak disebut. Nama 'Radja Darat' juga ada pada daftar Padang 1698 (CD4) dan 'Tuanku Raja Darat' pada silsilah UU; kesamaan nama tidak menyatukan. Tidak ditautkan dengan pemegang lain.",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:BENDAHARA",
+   "x": 26.0,
+   "y": 80.0,
+   "z": 0.0
   },
   {
    "anchor": "H:RADJA_MAMOELIA_1673",
@@ -40541,9 +40600,9 @@
    "id": "PLACE:PADANG",
    "label": "Padang",
    "lane_z": 0,
-   "last_year": 1695,
+   "last_year": 1705,
    "n_attestations": 95,
-   "n_holders": 15,
+   "n_holders": 16,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -44766,7 +44825,8 @@
   "DR1679",
   "DR1680",
   "DR1681",
-  "GM03"
+  "GM03",
+  "GM06"
  ],
  "title_lines": [
   {
