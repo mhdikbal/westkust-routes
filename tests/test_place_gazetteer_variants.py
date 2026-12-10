@@ -13,10 +13,13 @@ CASES = {
     "PLACE:BAYANG": ["Bqjang", "Bayang", "Bajang"],
     "PLACE:PADANG": ["Padatig", "Padaug", "Padangh", "Padang"],
     "PLACE:BATANGCAPAS": ["Batang Kapas", "Batangcapas", "Batan Capas", "Battang Cappas"],
-    "PLACE:PAUH": ["Paeuw", "Pauw", "Pauh"],
-    "PLACE:MENJUTA": ["Mandjuta", "Manjuta", "Menjuta", "Majulte"],
+    "PLACE:MENJUTA": ["Mandjuta", "Manjuta", "Menjuta", "Majulte", "Majulle"],
+    # kelompok A usulan simpul (ejaan jelas dari simpul yang sudah ada; diterapkan 2026-12-10 atas arahan peneliti "lakukan itu")
+    "PLACE:MINANGKABAU": ["Menangkabau", "Manangcaboe", "Maningcabou", "Minangcaboe", "Manincabou", "Minangkabau"],
+    "PLACE:ULAKAN": ["Ulaka", "Oulacca", "Oulaccan", "Oulacka", "Ulakan"],
+    "PLACE:PAUH": ["Paeuw", "Pauw", "Pauh", "Paoeh"],
 }
-NEGATIVE = {"Chincol": "UNMAPPED", "Natal": "UNMAPPED", "Natter": "UNMAPPED", "Sikilang": "UNMAPPED", "Tarusan": "PLACE:TARUSAN", "Baros": "PLACE:BAROS",
+NEGATIVE = {"Chincol": "UNMAPPED", "Natal": "UNMAPPED", "Natter": "UNMAPPED", "Sikilang": "UNMAPPED", "Vlakan": "UNMAPPED", "Pankandang": "UNMAPPED", "Piesang": "UNMAPPED", "Suruaso": "UNMAPPED", "Ayerbangis": "UNMAPPED", "Tarusan": "PLACE:TARUSAN", "Baros": "PLACE:BAROS",
             "Priaman": "PLACE:PRIAMAN", "Tiku": "PLACE:TIKU", "Atchin": "PLACE:LUAR"}
 
 

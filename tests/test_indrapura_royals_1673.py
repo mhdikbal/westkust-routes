@@ -85,7 +85,7 @@ class IndrapuraRoyals(unittest.TestCase):
                 self.assertNotIn(hid, (k["from_id"], k["to_id"]))
 
     def test_counts(self):
-        self.assertEqual(len(self.seed["holders"]), 285)   # 82 + 3 pemegang Panglima Tsiaya/Taya/Tsjaja Radja (2026-12-09) + 36 pemegang Padang 1700-1715 + 15 pemegang pesisir 1700-1712 + 102 pemegang 1700-1790 dari tugas 37 + 6 pemegang wilayah dari tugas 38 + 8 pemegang borgtocht Cambang dan Indrapura 1682 (2026-12-10)
+        self.assertEqual(len(self.seed["holders"]), 356)   # 82 + 3 pemegang Panglima Tsiaya/Taya/Tsjaja Radja (2026-12-09) + 36 pemegang Padang 1700-1715 + 15 pemegang pesisir 1700-1712 + 102 pemegang 1700-1790 dari tugas 37 + 6 pemegang wilayah dari tugas 38 + 8 pemegang borgtocht Cambang dan Indrapura 1682 + 71 pemegang jabatan kolektif 1700-1790 (2026-12-10)
 
 
 if __name__ == "__main__":

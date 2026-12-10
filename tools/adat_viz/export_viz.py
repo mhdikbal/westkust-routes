@@ -84,7 +84,7 @@ GROUPS = [
                                  "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA", "TITLE:RADJA_PARAMPOWAN"]),
     ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU", "TITLE:SIRY_NARA"]),
     ("PADANG_UTARA", "Padang, Priaman, Tiku, Barus", ["TITLE:MAHARADJA_NENDA_PRIAMAN", "TITLE:PANGLIMA_RADJA_PADANG", "TITLE:PANGLIMA_TSIAYA_RADJA", "TITLE:SIRI_NARA_PESISIR_UTARA", "TITLE:TOMMONGON_PESISIR_UTARA"]),
-    ("PESISIR_LAIN", "Pesisir lain / tempat tak tentu", []),
+    ("PESISIR_LAIN", "Pesisir lain / tempat tak tentu", ["TITLE:PENGHULU_PONGLOU", "TITLE:MANTRI", "TITLE:REGENT"]),  # jabatan kolektif 1700-1790 (lintas tempat)
 ]
 # Pemetaan tempat atestasi roster ke kelompok tata letak (pola ejaan sumber; urutan penting).
 PLACE_GROUPS = [
@@ -102,7 +102,7 @@ PLACE_DEFS = [
     ("PLACE:COTTATENGA", "Cottatenga", r"cott?a\s*-?t[ae]ng|cotat|cota\s*tenga|kota\s*teng|koto",
      "Koto Tangah (kini kecamatan di Kota Padang), menurut peneliti", "HYPOTHESIS_RESEARCHER"),
     ("PLACE:SILLIDA", "Sillida / Salida", r"[sz]ill?[ie]da|selida|sileda|salida|salido|cillida", "Salido (Banda X); ejaan sumber Sillida/Selida/Salida", "SUMBER"),
-    ("PLACE:MENJUTA", "Menjuta / Majuta", r"menj?utt?a|mandj?utt?a|manjutt?a|ma?j[ul]+tt?[ae]|muko-?muko", "Menjuta (ejaan sumber); Majutte dicatat 'Muko-Muko?' oleh pembaca, belum pasti", "SUMBER"),
+    ("PLACE:MENJUTA", "Menjuta / Majuta", r"menj?utt?a|mandj?utt?a|manjutt?a|ma?j[ul]+[tl][tl]?[ae]|muko-?muko", "Menjuta (ejaan sumber); Majutte dicatat 'Muko-Muko?' oleh pembaca, belum pasti", "SUMBER"),
     ("PLACE:BATANGCAPAS", "Batangcapas", r"bat+an?g?\s*-?[ck]app?as|bantaen\s*capas|bantancapas", "Batangcapas (Indrapura selatan); ejaan sumber", "SUMBER"),
     ("PLACE:PAINAN", "Painan", r"pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\s*kwartier",
      "Painan; varian sumber Paijnang, Pienen, Pynen, Pajenan", "SUMBER"),
@@ -114,16 +114,16 @@ PLACE_DEFS = [
     ("PLACE:BAYANG", "Bayang", r"b[aq][yj]ang", "Bayang", "SUMBER"),
     ("PLACE:INDRAPURA", "Indrapura", r"[iïf]?ndra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
     ("PLACE:BAROS", "Barus (Baros)", r"baros|barus|sinckel|singkel|sillebar|celebar", "Barus; ejaan sumber Baros", "SUMBER"),
-    ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
+    ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|m[ea]nang\w*[ck]ab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
     ("PLACE:BANDAR_X", "Bandar X",
      r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
      r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|a[iy]?j?e?r\s*-?had[gj]|[ck]ambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
      "Bandar X: sepuluh bandar antara Indrapura dan Padang di bawah empat Koning (DR1663 L4488-4525; Wells 1976 hlm. 75). Nama bandar diambil dari daftar DR1663 L4491-4502; 'Serante' dicocokkan dengan Schierante (ejaan berbeda, kepercayaan sedang)", "SUMBER"),
     ("PLACE:KUBUANG_TIGO_BALEH", "Kubuang Tigo Baleh", r"tigablas|tiga\s*blas|13\s*kota|\btello\b|\bsolock\b|\bgougo\b|sierokam|tchoupac|moorha\s*panas|\banou\b|\btalang\b|kubuang|cubuang",
      "Kubuang Tigo Baleh, wilayah pedalaman; arsip VOC menulis 'tiga blas kota' (Tigablas Cotas)", "HYPOTHESIS_RESEARCHER"),
-    ("PLACE:PAUH", "Pauw / Pauh", r"pa+e?uw|pauh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
+    ("PLACE:PAUH", "Pauw / Pauh", r"pa+e?uw|pauh|paoeh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
     ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
-    ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
+    ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan|ou?lacc?[ak]n?|ulaka\b", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
     ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\bmanna\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
     ("PLACE:UMUM", "Pesisir barat (tempat tak tentu)", r"$^", "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan", "SUMBER"),
 ]
