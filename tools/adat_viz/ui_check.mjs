@@ -1113,6 +1113,97 @@ if (webgl) {
   }
 }
 
+// ---- V-102..V-104: sistem visual Tugas 33 (legenda bukti permanen, bantuan tidak menutup kanvas, kontras WCAG AA terang & gelap) ----
+{
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.evaluate(() => { try { localStorage.removeItem('adatviz-help-seen'); } catch { /* abaikan */ } });   // prasyarat: bantuan tampil lagi seperti kunjungan pertama
+  await page.goto(URL0);
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(400);
+
+  // V-102: legenda jenis bukti permanen terlihat dengan tiga kelas & bentuk berbeda, tanpa tumpang-tindih
+  const leg1440 = await page.evaluate(() => {
+    const el = document.getElementById('ev-legend');
+    const st = document.getElementById('stage');
+    if (!el || !st) return { ok: false };
+    const r = el.getBoundingClientRect();
+    const sr = st.getBoundingClientRect();
+    const txt = el.innerText || '';
+    const marks = ['.ev-mark-sezaman', '.ev-mark-tradisi', '.ev-mark-sekunder'].every((s) => !!el.querySelector(s));
+    const noOverlap = r.bottom <= sr.top + 1 || r.top >= sr.bottom - 1;
+    return { ok: r.height > 0 && r.width > 0 && marks && noOverlap && /Sezaman/.test(txt) && /Tradisi/.test(txt) && /Sekunder/.test(txt), h: Math.round(r.height), noOverlap };
+  });
+
+  // V-103: laci bantuan tidak menutup tengah kanvas pada 1440x900; kontrol kamera di dalam #stage; ciutkan panel memperluas kanvas
+  const helpLayout = await page.evaluate(() => {
+    const h = document.getElementById('help');
+    const st = document.getElementById('stage');
+    const cam = document.querySelector('#stage .cam-bar');
+    if (!h || !st || !cam) return { ok: false };
+    const hr = h.getBoundingClientRect();
+    const sr = st.getBoundingClientRect();
+    const stageCenterX = sr.left + sr.width / 2;
+    const doesNotBlockCenter = hr.left > stageCenterX;
+    return { ok: doesNotBlockCenter && cam.getBoundingClientRect().width > 0, helpLeft: Math.round(hr.left), stageCenterX: Math.round(stageCenterX), stageW0: Math.round(sr.width) };
+  });
+  await page.locator('#btn-help-close').click(); await page.waitForTimeout(150);
+  await page.locator('#btn-toggle-left').click(); await page.waitForTimeout(150);
+  const stageWExpanded = await page.evaluate(() => Math.round(document.getElementById('stage').getBoundingClientRect().width));
+  await page.locator('#btn-toggle-left').click(); await page.waitForTimeout(150);
+  ok('V-103 laci bantuan tidak menutup tengah kanvas (1440x900), kontrol kamera di kanvas, panel kiri dapat diciutkan',
+    helpLayout.ok && stageWExpanded > helpLayout.stageW0 + 100,
+    `helpLeft=${helpLayout.helpLeft} > center=${helpLayout.stageCenterX} | stageW=${helpLayout.stageW0}->${stageWExpanded}`);
+
+  // V-104: kontras teks utama (--ink) dan sekunder (--muted) >= 4.5:1 pada terang dan gelap
+  const measureContrast = async (theme) => {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    await page.waitForTimeout(100);
+    return page.evaluate(() => {
+      const parseRgb = (str) => {
+        const c = document.createElement('canvas'); c.width = c.height = 1;
+        const ctx = c.getContext('2d'); ctx.fillStyle = str; ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r, g, b];
+      };
+      const lum = ([r, g, b]) => {
+        const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const cr = (a, b) => { const la = lum(parseRgb(a)), lb = lum(parseRgb(b)); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+      const cs = getComputedStyle(document.documentElement);
+      const bg = cs.getPropertyValue('--bg').trim();
+      const sf = cs.getPropertyValue('--surface').trim();
+      const ink = cs.getPropertyValue('--ink').trim();
+      const muted = cs.getPropertyValue('--muted').trim();
+      return {
+        inkBg: Number(cr(ink, bg).toFixed(2)),
+        inkSf: Number(cr(ink, sf).toFixed(2)),
+        mutedBg: Number(cr(muted, bg).toFixed(2)),
+        mutedSf: Number(cr(muted, sf).toFixed(2)),
+      };
+    });
+  };
+  const cLight = await measureContrast('light');
+  const cDark = await measureContrast('dark');
+  await page.evaluate(() => { delete document.documentElement.dataset.theme; });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  const leg390 = await page.evaluate(() => {
+    const el = document.getElementById('ev-legend');
+    const ov = document.documentElement.scrollWidth - window.innerWidth;
+    return { vis: !!(el && el.getBoundingClientRect().height > 0), ov };
+  });
+  ok('V-102 legenda jenis bukti permanen (3 kelas dengan bentuk & warna) terlihat pada 1440px dan 390px tanpa gulir horizontal',
+    leg1440.ok && leg390.vis && leg390.ov <= 1,
+    `h1440=${leg1440.h} noOverlap=${leg1440.noOverlap} mobVis=${leg390.vis} mobOv=${leg390.ov}`);
+
+  const cPass = Math.min(cLight.inkBg, cLight.inkSf, cLight.mutedBg, cLight.mutedSf, cDark.inkBg, cDark.inkSf, cDark.mutedBg, cDark.mutedSf) >= 4.5;
+  ok('V-104 kontras teks utama dan sekunder memenuhi WCAG AA (>= 4.5:1) pada mode terang dan gelap',
+    cPass,
+    `terang(ink=${cLight.inkBg}/${cLight.inkSf}, muted=${cLight.mutedBg}/${cLight.mutedSf}) | gelap(ink=${cDark.inkBg}/${cDark.inkSf}, muted=${cDark.mutedBg}/${cDark.mutedSf})`);
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();

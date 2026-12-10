@@ -179,13 +179,13 @@ function updateRuler() {
   }
   const W = host.clientWidth; const v = new THREE.Vector3(); const placed = [];
   const order = rulerItems.map((it) => { v.set(it.sp.x, 0, it.sp.z).project(camera); return { it, sx: (v.x * 0.5 + 0.5) * W, vis: v.z < 1 }; }).sort((a, b) => a.sx - b.sx);
-  const rows = [-Infinity, -Infinity, -Infinity, -Infinity, -Infinity];
+  const rows = [-Infinity, -Infinity, -Infinity, -Infinity, -Infinity, -Infinity];   // enam baris (gaya baru: label lebih rapat, jarak baris 19 px)
   for (const o of order) {
     const w = o.it.w || 80; const left = o.sx - w / 2; let r = rows.findIndex((end) => end + 4 <= left);
     const inView = o.vis && o.sx > -w && o.sx < W + w;
     if (!inView) { o.it.el.style.display = 'none'; continue; }
     if (r < 0) { o.it.el.style.display = 'none'; continue; }   // tidak muat di baris mana pun: sembunyikan, jangan menimpa (geser atau perbesar untuk melihat)
-    rows[r] = left + w; o.it.el.style.display = ''; o.it.el.style.transform = `translate(${Math.round(left)}px, ${r * 22}px)`;
+    rows[r] = left + w; o.it.el.style.display = ''; o.it.el.style.transform = `translate(${Math.round(left)}px, ${r * 19}px)`;
   }
 }
 /*
@@ -662,7 +662,7 @@ function renderCrosstest() {
   const xt = state.data.crosstest; const s = xt.summary;
   const side = (x, lang) => x && x.quote ? `<blockquote lang="${lang}">“${esc(x.quote)}”<span class="loc">${esc(x.ref)} · ${esc(x.locator_text)}</span></blockquote>` : '<p class="muted">Tidak ada kutipan naskah (belum dicari atau hasil negatif).</p>';
   return `<h2>${esc(xt.label)}</h2><p class="muted">${esc(xt.caveat)}</p>
-    <p class="warn"><b>${s.SEJALAN} sejalan, ${s.PERLU_UJI} perlu diuji, ${s.BERBEDA} berbeda, ${s.TIDAK_ADA_PADANAN} tidak ada padanan</b> dari 16 sel. Kosakata hasil tetap; sel tidak diberi angka penilaian.</p>
+    <p class="xt-summary"><b>${s.SEJALAN} sejalan, ${s.PERLU_UJI} perlu diuji, ${s.BERBEDA} berbeda, ${s.TIDAK_ADA_PADANAN} tidak ada padanan</b> dari 16 sel. Kosakata hasil tetap; sel tidak diberi angka penilaian.</p>
     ${xt.groups.map((g) => `<section class="xt-gejala"><h3>${esc(g.id)} · ${esc(g.label)}</h3>
       ${g.cells.map((c) => `<article class="xt-cell"><h4>${esc(c.naskah === 'TAMBO' ? 'Tambo Inderapura' : 'UU Adat Lembaga')} <span class="evbadge xt-${esc(c.result)}">${esc(XT_RESULT[c.result] || c.result)}</span>
         ${c.searched === 'BELUM' ? '<span class="evbadge ev-ARSIP_BELUM_TERBACA">belum dicari</span>' : ''}${c.punct_flag ? '<span class="evbadge ev-HIPOTESIS_PENELITI">bergantung tanda baca</span>' : ''}</h4>
@@ -802,6 +802,8 @@ function renderOfficeEntry(o) {
 function focus(id, push = true) {
   const d = state.data; const h = d.hById.get(id); const t = d.tById.get(id); const e = d.edges.find((x) => x.id === id); const p = d.pById.get(id); const a = d.aById.get(id); const pl = d.plById.get(id); const o = d.oById?.get(id);
   if (!h && !t && !e && !p && !a && !pl && !o) return;
+  if (document.body.classList.contains('hide-right')) { document.body.classList.remove('hide-right'); $('btn-toggle-right')?.setAttribute('aria-pressed', 'false'); requestAnimationFrame(onResize); }
+  setActivePanelTab(null);
   state.focus = id; state.place = pl ? pl.id : (h || a ? (h || a).place_id : null);
   $('panel-body').innerHTML = o ? renderOfficeEntry(o) : pl ? renderPlacePanel(pl) : h ? renderHolder(h) : t ? renderTitle(t) : e ? renderEdge(e) : a ? renderAttest(a) : renderPlace(p);
   wirePanelLinks();
@@ -832,6 +834,7 @@ function setYear(y, push = true) {
 function highlight() {
   const d = state.data; const y = state.year; const T = state.mode === 'title'; const Cm = state.mode === 'cluster';
   if (clusterGroup) clusterGroup.visible = Cm;
+  for (const o of allianceObjs) { o.visible = Cm; if (o.element) o.element.style.display = Cm ? '' : 'none'; }
   for (const o of treeObjs) o.visible = T;
   for (const [id, o] of nodeObj) {
     const h = d.hById.get(id); const active = h.period[0] <= y && y <= h.period[1]; const near = h.period[0] - 2 <= y && y <= h.period[1] + 2;
@@ -917,6 +920,7 @@ function setView(v, push = true) {
   $('table-host').hidden = !table; $('offices-host').hidden = !offices; $('canvas-host').hidden = !is3d; $('hint').hidden = !is3d;
   const ruler = $('place-ruler'); if (ruler) ruler.hidden = !is3d;
   const pan = document.querySelector('.pan-bar'); if (pan) pan.hidden = !is3d;
+  const cam = document.querySelector('.cam-bar'); if (cam) cam.hidden = !is3d;
   $('btn-view').setAttribute('aria-pressed', String(table)); $('btn-view').textContent = table ? '3D' : (state.webgl ? 'Tabel' : 'Tabel (WebGL tidak tersedia)');
   const bo = $('btn-offices'); if (bo) { bo.setAttribute('aria-pressed', String(offices)); bo.classList.toggle('active', offices); }
   if (!is3d) { $('stage')?.classList.remove('mobile-place-focus'); clearClusterLeaders(); } else requestAnimationFrame(onResize);
@@ -926,15 +930,57 @@ function showHelp(on) {
   $('help').hidden = !on;
   if (on) $('btn-help-close').focus(); else { try { localStorage.setItem('adatviz-help-seen', '1'); } catch { /* abaikan */ } }
 }
+const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-crossread', 'btn-analysis'];
+function setActivePanelTab(activeId) {
+  for (const tid of PANEL_TAB_IDS) {
+    const el = $(tid); if (!el) continue;
+    const on = tid === activeId;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-pressed', String(on));
+  }
+}
+function openRightPanel(activeId, html, wireLinks = false) {
+  if (document.body.classList.contains('hide-right')) {
+    document.body.classList.remove('hide-right');
+    $('btn-toggle-right')?.setAttribute('aria-pressed', 'false');
+    requestAnimationFrame(onResize);
+  }
+  setActivePanelTab(activeId);
+  $('panel-body').innerHTML = html;
+  if (wireLinks) wirePanelLinks();
+}
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const btn = $('btn-theme');
+  if (btn) btn.textContent = theme === 'dark' ? 'Terang' : 'Gelap';
+  if (scene) scene.background = new THREE.Color(css('--bg'));
+  if (state.data) buildRibbon();
+}
 function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1));
-  $('btn-analysis').addEventListener('click', () => { $('panel-body').innerHTML = renderAnalysis(); });
-  $('btn-findings')?.addEventListener('click', () => { $('panel-body').innerHTML = renderFindings(); wirePanelLinks(); });
-  $('btn-patterns')?.addEventListener('click', () => { $('panel-body').innerHTML = renderPatterns(); wirePanelLinks(); });
-  $('btn-crosstest')?.addEventListener('click', () => { $('panel-body').innerHTML = renderCrosstest(); wirePanelLinks(); });
-  $('btn-crossread')?.addEventListener('click', () => { $('panel-body').innerHTML = renderCrossreadPanel(); wirePanelLinks(); });
-  $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
+  $('btn-analysis').addEventListener('click', () => openRightPanel('btn-analysis', renderAnalysis(), true));
+  $('btn-findings')?.addEventListener('click', () => openRightPanel('btn-findings', renderFindings(), true));
+  $('btn-patterns')?.addEventListener('click', () => openRightPanel('btn-patterns', renderPatterns(), true));
+  $('btn-crosstest')?.addEventListener('click', () => openRightPanel('btn-crosstest', renderCrosstest(), true));
+  $('btn-crossread')?.addEventListener('click', () => openRightPanel('btn-crossread', renderCrossreadPanel(), true));
+  $('btn-yearlist').addEventListener('click', () => openRightPanel(null, renderYearList(state.year), true));
+  $('btn-toggle-left')?.addEventListener('click', () => {
+    const on = document.body.classList.toggle('hide-left');
+    $('btn-toggle-left').setAttribute('aria-pressed', String(on));
+    requestAnimationFrame(onResize);
+  });
+  $('btn-toggle-right')?.addEventListener('click', () => {
+    const on = document.body.classList.toggle('hide-right');
+    $('btn-toggle-right').setAttribute('aria-pressed', String(on));
+    requestAnimationFrame(onResize);
+  });
+  const initDark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  if ($('btn-theme')) $('btn-theme').textContent = initDark ? 'Terang' : 'Gelap';
+  $('btn-theme')?.addEventListener('click', () => {
+    const isDark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(isDark ? 'light' : 'dark');
+  });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));
   $('btn-offices').addEventListener('click', () => setView(state.view === 'offices' ? '3d' : 'offices'));

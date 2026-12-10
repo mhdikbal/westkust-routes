@@ -15,35 +15,49 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <h1>Pohon Adat Pantai Barat <span class="tag">prototipe</span></h1>
-    <span id="stats" class="stats" aria-live="polite"></span>
+  <div class="top-row">
+    <div class="brand">
+      <h1>Pohon Adat Pantai Barat <span class="tag">prototipe</span></h1>
+      <span id="stats" class="stats" aria-live="polite"></span>
+    </div>
+    <div class="top-primary" role="group" aria-label="Mode tampilan utama">
+      <div class="seg seg-primary" role="group" aria-label="Mode tata letak">
+        <button type="button" data-mode="title" class="active" title="Kolom per garis gelar (K untuk berganti)">Garis gelar</button>
+        <button type="button" data-mode="cluster" title="Klaster per tempat dan tahun, tersambung garis hubungan (K)">Klaster tempat</button>
+      </div>
+      <div class="top-utils">
+        <button id="btn-toggle-left" class="util-btn" type="button" aria-pressed="false" title="Ciutkan atau buka panel kiri">Jelajah</button>
+        <button id="btn-toggle-right" class="util-btn" type="button" aria-pressed="false" title="Ciutkan atau buka panel bukti">Bukti</button>
+        <button id="btn-theme" class="util-btn" type="button" title="Ganti tema terang atau gelap">Gelap</button>
+        <button id="btn-help" class="util-btn help-trigger" type="button" title="Cara membaca dan tombol pintas (?)">? Cara membaca</button>
+      </div>
+    </div>
   </div>
-  <nav class="top-actions" aria-label="Tampilan">
-    <div class="seg" role="group" aria-label="Mode tata letak">
-      <button type="button" data-mode="title" class="active" title="Kolom per garis gelar (K untuk berganti)">Garis gelar</button>
-      <button type="button" data-mode="cluster" title="Klaster per tempat dan tahun, tersambung garis hubungan (K)">Klaster tempat</button>
+
+  <nav class="top-tabs" aria-label="Lapisan dan panel analisis">
+    <div class="tab-group" role="group" aria-label="Tampilan dan lapisan">
+      <button id="btn-names" class="tab-btn" type="button" aria-pressed="false" title="Tampilkan nama semua pemegang (N)">Semua nama</button>
+      <button id="btn-view" class="tab-btn" type="button" aria-pressed="false" title="Tabel yang bisa dibaca keyboard (T)">Tabel</button>
+      <button id="btn-offices" class="tab-btn" type="button" aria-pressed="false" title="Lapisan Jabatan negara: Bendahara per kerajaan (J)">Jabatan negara</button>
     </div>
-    <div class="seg" role="group" aria-label="Sudut pandang">
-      <button type="button" data-preset="depan" title="Waktu tegak, garis gelar berjajar (tombol 1)">Depan</button>
-      <button type="button" data-preset="samping" title="Bidang lokal dan eksonim berdampingan (tombol 2)">Samping</button>
-      <button type="button" data-preset="miring" title="Pandangan miring tiga perempat (tombol 3)">Miring</button>
+    <span class="tab-sep" aria-hidden="true"></span>
+    <div class="tab-group" role="group" aria-label="Panel analisis">
+      <button id="btn-findings" class="tab-btn" type="button" title="Kartu temuan penting dari register yang sudah diverifikasi">Temuan penting</button>
+      <button id="btn-crosstest" class="tab-btn" type="button" title="Uji silang delapan gejala antara register VOC dan dua naskah lokal (Bagian 15)">Uji silang naskah</button>
+      <button id="btn-patterns" class="tab-btn" type="button" title="Tabel pola peralihan jabatan (Bagian 11, 13, 14) dengan label n kecil">Pola peralihan</button>
+      <button id="btn-crossread" class="tab-btn" type="button" title="Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain">Pembacaan silang</button>
+      <button id="btn-analysis" class="tab-btn" type="button" title="Ringkasan relasi politik per periode (musuh bersama, VOC)">Analisis politik</button>
     </div>
-    <div class="seg" role="group" aria-label="Perbesar">
-      <button type="button" id="btn-zoom-in" title="Perbesar (+)" aria-label="Perbesar">＋</button>
-      <button type="button" id="btn-zoom-out" title="Perkecil (−)" aria-label="Perkecil">－</button>
-    </div>
-    <button id="btn-names" type="button" aria-pressed="false" title="Tampilkan nama semua pemegang (N)">Semua nama</button>
-    <button id="btn-view" type="button" aria-pressed="false" title="Tabel yang bisa dibaca keyboard (T)">Tabel</button>
-    <button id="btn-offices" type="button" aria-pressed="false" title="Lapisan Jabatan negara: Bendahara per kerajaan (J)">Jabatan negara</button>
-    <button id="btn-crossread" type="button" title="Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain">Pembacaan silang</button>
-    <button id="btn-analysis" type="button" title="Ringkasan relasi politik per periode (musuh bersama, VOC)">Analisis politik</button>
-    <button id="btn-findings" type="button" title="Kartu temuan penting dari register yang sudah diverifikasi">Temuan penting</button>
-    <button id="btn-patterns" type="button" title="Tabel pola peralihan jabatan (Bagian 11, 13, 14) dengan label n kecil">Pola peralihan</button>
-    <button id="btn-crosstest" type="button" title="Uji silang delapan gejala antara register VOC dan dua naskah lokal (Bagian 15)">Uji silang naskah</button>
-    <button id="btn-help" type="button" title="Cara membaca dan tombol pintas (?)">? Cara membaca</button>
   </nav>
 </header>
+
+<div id="ev-legend" class="ev-legend" role="region" aria-label="Penanda jenis bukti">
+  <span class="ev-legend-title">Jenis bukti</span>
+  <span class="ev-key ev-key-sezaman"><i class="ev-mark ev-mark-sezaman" aria-hidden="true"></i>Sezaman (VOC/CD)</span>
+  <span class="ev-key ev-key-tradisi"><i class="ev-mark ev-mark-tradisi" aria-hidden="true"></i>Tradisi lokal (Tambo / UU / SM)</span>
+  <span class="ev-key ev-key-sekunder"><i class="ev-mark ev-mark-sekunder" aria-hidden="true"></i>Sekunder / Catatan editor</span>
+  <span class="ev-legend-note">Semua identitas pemegang belum terselesaikan · kesamaan ejaan bukan identitas</span>
+</div>
 
 <main class="layout">
   <aside class="sidebar" aria-label="Jelajah">
@@ -84,6 +98,17 @@
     <div id="canvas-host" class="canvas-host"></div>
     <div id="place-ruler" class="place-ruler" aria-label="Penggaris nama wilayah"></div>
     <div class="pan-bar" role="group" aria-label="Geser tampilan"><button type="button" id="btn-pan-left" title="Geser ke kiri (A atau Shift+←)" aria-label="Geser ke kiri">◀ Geser</button><input id="pan-slider" type="range" min="-20" max="115" step="1" value="45" aria-label="Posisi horizontal"><button type="button" id="btn-pan-right" title="Geser ke kanan (D atau Shift+→)" aria-label="Geser ke kanan">Geser ▶</button></div>
+    <div class="cam-bar" role="group" aria-label="Kamera dan pembesaran">
+      <div class="seg seg-cam" role="group" aria-label="Sudut pandang">
+        <button type="button" data-preset="depan" title="Waktu tegak, garis gelar berjajar (tombol 1)">Depan</button>
+        <button type="button" data-preset="samping" title="Bidang lokal dan eksonim berdampingan (tombol 2)">Samping</button>
+        <button type="button" data-preset="miring" title="Pandangan miring tiga perempat (tombol 3)">Miring</button>
+      </div>
+      <div class="seg seg-zoom" role="group" aria-label="Perbesar">
+        <button type="button" id="btn-zoom-in" title="Perbesar (+)" aria-label="Perbesar">＋</button>
+        <button type="button" id="btn-zoom-out" title="Perkecil (−)" aria-label="Perkecil">－</button>
+      </div>
+    </div>
     <div id="table-host" class="table-host" hidden></div>
     <div id="offices-host" class="offices-host" hidden aria-label="Lapisan Jabatan negara"></div>
     <div id="hover" class="hover" hidden></div>
@@ -111,9 +136,12 @@
   <div id="ribbon" class="ribbon" aria-label="Pita waktu per garis gelar"></div>
 </footer>
 
-<div id="help" class="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+<div id="help" class="help" role="dialog" aria-modal="false" aria-labelledby="help-title" hidden>
   <div class="help-card">
-    <h2 id="help-title">Cara membaca pohon adat ini</h2>
+    <div class="help-head">
+      <h2 id="help-title">Cara membaca pohon adat ini</h2>
+      <button id="btn-help-close" type="button">Mengerti</button>
+    </div>
     <ol>
       <li><b>Waktu adalah sumbu tegak</b>: makin tinggi makin muda (1625 di bawah, 1720 di atas). Bidang kuning = tahun yang dipilih di bawah layar.</li>
       <li><b>Kolom = garis gelar</b>, bukan orang. Gelar diwariskan; pemegang ke berapa sering tidak diketahui.</li>
@@ -128,7 +156,6 @@
       <li><kbd>1</kbd> Depan · <kbd>2</kbd> Samping · <kbd>3</kbd> Miring · <kbd>←</kbd><kbd>→</kbd> ganti tahun</li>
       <li><kbd>A</kbd>/<kbd>D</kbd> atau <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> atau <kbd>Shift</kbd>+gulir geser kiri-kanan · <kbd>K</kbd> garis gelar/klaster tempat · <kbd>/</kbd> cari · <kbd>N</kbd> semua nama · <kbd>T</kbd> tabel · <kbd>?</kbd> bantuan · <kbd>Esc</kbd> tutup</li>
     </ul>
-    <button id="btn-help-close" type="button">Mengerti</button>
   </div>
 </div>
 
