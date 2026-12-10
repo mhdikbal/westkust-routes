@@ -1067,6 +1067,37 @@ if (webgl) {
     `forb=${forbHits89.join(',') || '0'} badNeg=${badNeg89.join(',') || '0'} ov=${v87.overlap} mobList(ex=${v89MobList.exists},hs=${v89MobList.hScroll}) mobSiry(ex=${v89MobSiry.exists},hs=${v89MobSiry.hScroll})`);
 }
 
+// ---- V-94..V-98: panel "Temuan penting" dan "Pola peralihan" (2026-12-10) ----
+{
+  const fb = page.locator('#btn-findings');
+  const fbOk = (await fb.count()) === 1 && /Temuan penting/i.test(await fb.innerText());
+  ok('V-94 tombol "Temuan penting" ada', fbOk);
+  if (fbOk) {
+    await fb.click(); await page.waitForTimeout(300);
+    const cards = await page.locator('#panel-body .finding-card').count();
+    const badges = await page.locator('#panel-body .finding-card .evbadge').count();
+    ok('V-95 panel Temuan penting memuat 6 kartu, masing-masing dengan lencana jenis bukti', cards === 6 && badges === 6, `kartu=${cards} lencana=${badges}`);
+    const txt = await page.locator('#panel-body').innerText();
+    ok('V-96 kartu menjaga jarak fakta dan dugaan: lencana "Hipotesis peneliti" dan "Arsip belum terbaca", "tidak ditautkan", tanpa kata terlarang',
+      /Hipotesis peneliti/i.test(txt) && /Arsip belum terbaca/i.test(txt) && /tidak ditautkan/i.test(txt) && !/(terbukti|dikonfirmasi|membuktikan|CONFIRMED)/.test(txt));
+    await page.locator('#panel-body .finding-card[data-id="F01"] [data-focus]').first().click(); await page.waitForTimeout(500);
+    ok('V-97 tautan kartu memfokuskan pemegang (URL memuat fokus)', /fokus=H(%3A|:)RADJA_PARAMPOWAN_1688/.test(page.url()), page.url());
+  }
+  const pb = page.locator('#btn-patterns');
+  const pbOk = (await pb.count()) === 1 && /Pola peralihan/i.test(await pb.innerText());
+  if (pbOk) {
+    await pb.click(); await page.waitForTimeout(300);
+    const ptxt = await page.locator('#panel-body').innerText();
+    const rows13 = await page.locator('#panel-body .pattern-b13 tbody tr').count();
+    ok('V-98 Pola peralihan: tabel Bagian 13 punya 5 baris, label "terlalu kecil untuk disimpulkan" dan "tidak menentukan", tanpa klaim dominasi atau kata terlarang',
+      rows13 === 5 && /terlalu kecil untuk disimpulkan/i.test(ptxt) && /tidak menentukan/i.test(ptxt) && !/(dominan\b|terbukti|dikonfirmasi|membuktikan)/i.test(ptxt), `baris13=${rows13}`);
+    const rows14 = await page.locator('#panel-body .pattern-b14 tbody tr').count();
+    ok('V-99 Pola peralihan: tabel Bagian 14 punya 14 baris, menyebut negeri, "tanpa pernyataan kerabat", dan tanpa klaim dominasi', rows14 === 14 && /n = 14/.test(ptxt) && /\(indrapura\)/i.test(ptxt) && /tanpa pernyataan kerabat/i.test(ptxt) && !/dominan\b/i.test(ptxt), `baris14=${rows14}`);
+  } else {
+    ok('V-98 Pola peralihan: tombol ada', false);
+  }
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();

@@ -211,3 +211,13 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .cr-other { margin-top: 4px; font-size: 11.5px; }
 .cr-indep { margin: 5px 0 2px; font-size: 11.5px; color: var(--muted); }
 .cr-links { margin: 4px 0 0; }
+
+.finding-card { margin: 10px 0; padding: 8px 10px; border: 1px solid var(--sec); border-radius: 8px; background: var(--bg); }
+.finding-card h3 { margin: 0 0 4px; font-size: 14px; }
+.finding-card .small { font-size: 12px; }
+.evbadge { display: inline-block; font-size: 10px; padding: 0 6px; border-radius: 6px; border: 1px solid currentColor; font-style: normal; font-weight: normal; vertical-align: middle; }
+.ev-SUMBER_VOC { color: var(--l1); }
+.ev-CATATAN_EDITOR { color: var(--sec); }
+.ev-GEJALA_NASKAH_LOKAL { color: #a06a00; }
+.ev-HIPOTESIS_PENELITI { color: #b0392b; }
+.ev-ARSIP_BELUM_TERBACA { color: #666; border-style: dashed; }

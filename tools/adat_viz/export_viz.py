@@ -661,6 +661,70 @@ for _g in PLACE_GLOSS_LIST:
     _g.setdefault("status", "HYPOTHESIS_RESEARCHER"); _g.setdefault("note", "")
 
 
+UI_FINDINGS = ROOT / "data/research/adat_tree/ui_findings.csv"
+PADANG_SUCC = ROOT / "data/research/adat_tree/padang_office_successions.csv"
+PADANG_SUCC_SUMMARY = ROOT / "data/research/adat_tree/padang_office_successions_summary.csv"
+ROYAL_RESULT = ROOT / "data/research/adat_tree/royal_succession_result.json"
+ROYAL_DR = ROOT / "data/research/adat_tree/royal_succession_statements_dr.csv"
+ROYAL_CD = ROOT / "data/research/adat_tree/royal_succession_statements_cd.csv"
+COASTAL_SUCC = ROOT / "data/research/adat_tree/coastal_head_successions_table.csv"
+COASTAL_SUCC_SUMMARY = ROOT / "data/research/adat_tree/coastal_head_successions_summary.csv"
+
+
+def _read_csv(path):
+    import csv
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def build_findings(holder_ids):
+    """Kartu 'Temuan penting' dari ui_findings.csv; id pemegang harus ada pada benih."""
+    out = []
+    for r in _read_csv(UI_FINDINGS):
+        hs = [x for x in r["holder_ids"].split(";") if x]
+        missing = [x for x in hs if x not in holder_ids]
+        if missing:
+            raise ValueError("ui_findings: pemegang tidak ada: %s" % missing)
+        out.append({"id": r["id"], "title": r["title"], "summary": r["summary"], "badge": r["badge"], "holder_ids": hs,
+                    "caution": r["caution"], "evidence": json.loads(r["evidence"])})
+    return out
+
+
+def _succ_table(rows_path, summary_path, label, lead, reading=None):
+    rows = _read_csv(rows_path)
+    summ = _read_csv(summary_path)
+    return {"label": label, "lead": lead, "n": len(rows),
+            "reading": reading or ("n = %d: terlalu kecil untuk disimpulkan; tidak ada klaim dominasi" % len(rows) if len(rows) < 10 else "lihat dokumen metode"),
+            "rows": [{"id": r["id"], "layer": r["layer"], "year": r["year"], "office": r.get("office", ""), "negeri": r.get("negeri", ""), "new_holder": r["new_holder"], "predecessor": r["predecessor"],
+                      "route_class": r["route_class"], "quote": r["quote"], "locator": r["locator"], "note": r["note"]} for r in rows],
+            "summary": [{"layer": s["layer"], "route_class": s["route_class"], "count": int(s["count"]), "n": int(s["n"])} for s in summ]}
+
+
+def build_succession_patterns():
+    """Tabel pola peralihan (Bagian 11, 13, 14) dari berkas hasil; deskriptif, tanpa klaim dominasi."""
+    res = json.loads(ROYAL_RESULT.read_text(encoding="utf-8"))
+    g = res["primary"]["gabungan"]
+    excl = set(res["excluded_primary"])
+    ev = []
+    for path, vol in ((ROYAL_DR, "DR"), (ROYAL_CD, "CD")):
+        for r in _read_csv(path):
+            if r["claim_status"] != "DINYATAKAN" or r["id"] in excl:
+                continue
+            ev.append({"id": r["id"], "year": r["year"], "polity": r["polity"], "route_class": r["route_class"], "quote": r["quote"],
+                       "locator": "%s:%s-%s" % (r["file"], r["line_start"], r["line_end"])})
+    b11 = {"label": "Bagian 11: peralihan raja pada sumber VOC, 1650-1700", "n": g["n"], "anak": g["anak"], "saudara": g["saudara"], "kemenakan": g["kemenakan"],
+           "wilson95": g["wilson95"], "interpretation": g["interpretation"], "rows": ev,
+           "lead": "Hasil menurut aturan terkunci: tidak menentukan (batas bawah Wilson untuk garis anak 0,47 < 0,5); satu peristiwa duplikat dan satu peristiwa dua jalur dikeluarkan."}
+    b13 = _succ_table(PADANG_SUCC, PADANG_SUCC_SUMMARY, "Bagian 13: Panglima Radja dan Datou Bandhara Padang, 1666-1715",
+                      "Lapisan 1698-1715 eksploratif (aturan ditulis setelah Tugas 26 dibaca); lapisan 1666-1697 pra-terdaftar.")
+    b14 = None
+    if COASTAL_SUCC.exists() and COASTAL_SUCC_SUMMARY.exists():
+        b14 = _succ_table(COASTAL_SUCC, COASTAL_SUCC_SUMMARY, "Bagian 14: kepala negeri Indrapura, Priaman, Baros, Tiku, 1666-1715",
+                          "Indrapura (semua peristiwa) berlabel eksploratif karena dibaca sebelum aturan ditulis; Priaman, Baros, dan Tiku pra-terdaftar. 56 baris Tugas 28 dikecualikan dengan alasan tertulis.",
+                          reading="n = 14: 8 tanpa pernyataan kerabat, 4 lewat kemenakan, 1 anak, 1 saudara. Aturan tidak mendefinisikan uji untuk n >= 10, sehingga hanya hitungan deskriptif; tidak ada klaim dominasi.")
+    return {"bagian_11": b11, "bagian_13": b13, "bagian_14": b14}
+
+
 def build(seed_path=SEED):
     raw = Path(seed_path).read_bytes()
     seed = json.loads(raw.decode("utf-8"))
@@ -878,6 +942,8 @@ def build(seed_path=SEED):
         "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
         "attestations": attestations, "places": places, "cluster_cards": cards,
         "political_summary": political_summary, "polity_anchors": anchors,
+        "findings": build_findings({h["id"] for h in holders}),
+        "succession_patterns": build_succession_patterns(),
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
         "structure": {"structures": [{"id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "note": x.get("note", "")} for x in seed.get("structures", [])],
                       "seats": [{"id": x["seat_id"], "structure_id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "forms": x["source_forms"], "locator": x["evidence"][0]["locator"], "quote": x["evidence"][0]["quote"]} for x in seed.get("seats", [])],

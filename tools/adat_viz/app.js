@@ -640,6 +640,30 @@ function renderAnalysis() {
     <h3>Cara membaca</h3><ul>${ps.caveats.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
     <p class="muted">Pola yang tampak: sebelum 1660 relasi politik hampir seluruhnya ke Aceh sebagai atasan; pada 1660–1663 pangsa Aceh turun dan permusuhan serta sinyal anti-Aceh muncul, bersama kontrak VOC pertama; sesudahnya VOC menjadi pihak utama. Ini sejalan dengan hipotesis, tetapi sinyal anti-Aceh yang tertulis hanya ${ps.periods.reduce((s0, p) => s0 + p.anti_aceh, 0)} baris dan satu di antaranya (1659) menyebut pesisir terbelah, bukan satu suara.</p>`;
 }
+const EVBADGE = { SUMBER_VOC: 'Sumber VOC', CATATAN_EDITOR: 'Catatan editor', GEJALA_NASKAH_LOKAL: 'Gejala naskah lokal', HIPOTESIS_PENELITI: 'Hipotesis peneliti', ARSIP_BELUM_TERBACA: 'Arsip belum terbaca' };
+const fileLoc = (l) => l ? `${String(l.file || '').split('/').pop()} · baris ${l.line_start}${l.line_end && l.line_end !== l.line_start ? '–' + l.line_end : ''}` : '';
+function renderFindings() {
+  const d = state.data; const F = d.findings || [];
+  const hl = (id) => d.hById.get(id)?.label || id;
+  return `<h2>Temuan penting</h2><p class="muted">Kartu ringkas dari register yang sudah diperiksa terhadap berkas sumber. Lencana menunjukkan jenis bukti; tautan membuka pemegang pada pohon. Nama dan hubungan seperti ditulis sumber; tidak ada penyatuan tokoh.</p>
+    ${F.map((f) => `<article class="finding-card" data-id="${esc(f.id)}"><h3>${esc(f.title)} <span class="evbadge ev-${esc(f.badge)}">${esc(EVBADGE[f.badge] || f.badge)}</span></h3>
+      <p>${esc(f.summary)}</p><p class="warn small">${esc(f.caution)}</p>
+      ${f.holder_ids.length ? `<p class="small">Pemegang: ${f.holder_ids.map((id) => `<a href="#" data-focus="${esc(id)}">${esc(hl(id))}</a>`).join(' · ')}</p>` : ''}
+      <details><summary>Kutipan sumber (${f.evidence.length})</summary>${f.evidence.map((e) => `<blockquote lang="nl">“${esc(e.quote)}”<span class="loc">${esc(fileLoc(e.locator))}</span></blockquote>`).join('')}</details></article>`).join('')}`;
+}
+function patternTable(b, cls) {
+  const cols = b.rows[0] && 'layer' in b.rows[0];
+  return `<h3>${esc(b.label)}</h3><p class="muted">${esc(b.lead || '')}</p><p class="warn">${esc(b.reading || '')}</p>
+    <table class="an ${cls}"><thead><tr><th>Id</th>${cols ? '<th>Lapisan</th>' : ''}<th>Tahun</th><th>Pemegang baru</th><th>Pendahulu</th><th>Jalur</th><th>Kutipan</th></tr></thead><tbody>
+    ${b.rows.map((r) => `<tr><td>${esc(r.id)}</td>${cols ? `<td>${esc(r.layer.startsWith('PRA') ? 'pra-terdaftar' : 'eksploratif')}</td>` : ''}<td>${esc(r.year)}</td><td>${esc(r.new_holder || r.polity || '')}${r.negeri ? ` <small>(${esc(r.negeri.toLowerCase())})</small>` : ''}</td><td>${esc(r.predecessor || '')}</td><td>${esc(r.route_class)}</td><td><span lang="nl">“${esc(r.quote)}”</span> <small>${esc(r.locator.replace(/^.*\//, ''))}</small></td></tr>`).join('')}</tbody></table>`;
+}
+function renderPatterns() {
+  const sp = state.data.succession_patterns; const b11 = sp.bagian_11;
+  return `<h2>Pola peralihan jabatan</h2><p class="muted">Penghitungan deskriptif menurut aturan yang dikunci sebelum data dihitung (dokumen metode, Bagian 11, 13, 14). Bukan uji sebab dan bukan kesimpulan tentang adat; hanya apa yang dinyatakan sumber VOC.</p>
+    <h3>${esc(b11.label)}</h3><p class="muted">${esc(b11.lead)}</p><p class="warn">n = ${b11.n}: anak ${b11.anak}, saudara ${b11.saudara}, kemenakan ${b11.kemenakan}; interval Wilson 95% untuk garis anak ${b11.wilson95[0]}–${b11.wilson95[1]}; hasil menurut aturan: <b>${esc(b11.interpretation)}</b>.</p>
+    ${patternTable(sp.bagian_13, 'pattern-b13')}
+    ${sp.bagian_14 ? patternTable(sp.bagian_14, 'pattern-b14') : '<h3>Bagian 14: kepala negeri Indrapura, Priaman, Baros, Tiku</h3><p class="muted">Menunggu pengumpulan Tugas 28; aturan hitung sudah terkunci.</p>'}`;
+}
 function renderYearList(y) {
   const d = state.data; const hs = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const as = d.attestations.filter((a) => a.year === y);
   const grp = new Map(); for (const a of as) { if (!grp.has(a.group)) grp.set(a.group, []); grp.get(a.group).push(a); }
@@ -895,6 +919,8 @@ function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1));
   $('btn-analysis').addEventListener('click', () => { $('panel-body').innerHTML = renderAnalysis(); });
+  $('btn-findings')?.addEventListener('click', () => { $('panel-body').innerHTML = renderFindings(); wirePanelLinks(); });
+  $('btn-patterns')?.addEventListener('click', () => { $('panel-body').innerHTML = renderPatterns(); wirePanelLinks(); });
   $('btn-crossread')?.addEventListener('click', () => { $('panel-body').innerHTML = renderCrossreadPanel(); wirePanelLinks(); });
   $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));

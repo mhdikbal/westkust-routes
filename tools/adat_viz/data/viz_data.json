@@ -34112,6 +34112,198 @@
    "note": "Belum ada teks yang menghubungkan keduanya. Satu-satunya petunjuk adalah letak geografis (Vogel: pegunungan emas Songy Pagoe di belakang Indrapura dan Majutta)."
   }
  ],
+ "findings": [
+  {
+   "badge": "SUMBER_VOC",
+   "caution": "Satu pihak (VOC); catatan editor GM menafsirkan \"Radja Perampuan\" sebagai penguasa perempuan; belum diuji dengan sumber Inggris.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 10961,
+      "line_start": 10960
+     },
+     "quote": "aen zijn nigt Radja Parampowan heeft overgedragen"
+    },
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 16875,
+      "line_start": 16874
+     },
+     "quote": "offwel de Keyserinne, de suster van Mametsia"
+    }
+   ],
+   "holder_ids": [
+    "H:RADJA_PARAMPOWAN_1688",
+    "H:RADJA_PARAMPOWAN_1689",
+    "H:RADJA_PARAMPOWAN_1696",
+    "H:RADJA_PARAMPOWAN_1697",
+    "H:RADJA_PASSYSIER_1697"
+   ],
+   "id": "F01",
+   "summary": "GM menyebut kerajaan Indrapura diserahkan sultan kepada kemenakan perempuannya, Radja Parampowan (1688); ia mundur ke Padang (1689), menulis kepada commandeur (1696), dan menjadi wali bersama Panglima Radja bagi sultan kecil Radja Passysier (1697). Tambo tidak memuat penguasa perempuan pada dekade itu.",
+   "title": "Penguasa perempuan Indrapura, 1688-1697"
+  },
+  {
+   "badge": "SUMBER_VOC",
+   "caution": "Setiap baris satu pernyataan satu dokumen; \"zoon\" dan \"broeder\" pada sumber VOC tidak menentukan garis ayah atau ibu; panglima tahun berbeda tidak disatukan.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_4.md",
+      "line_end": 24773,
+      "line_start": 24772
+     },
+     "quote": "sijn ouder broeder Dato Bandhara"
+    },
+    {
+     "locator": {
+      "file": "docs/cd/CD3.md",
+      "line_end": 15964,
+      "line_start": 15962
+     },
+     "quote": "tweede soon van Panglima Radja van Padang"
+    },
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 19069,
+      "line_start": 19067
+     },
+     "quote": "sijn vader panglima radja"
+    }
+   ],
+   "holder_ids": [
+    "H:PANGLIMA_RADJA_PADANG_1683",
+    "H:BENDAHARA_PADANG_1683",
+    "H:RADJA_EBRAIM_TIKU_1684",
+    "H:RADJA_KETJIL_1688",
+    "H:RADJA_KITCHIL_1691",
+    "H:RADJA_EBRAHIM_TIKU_1695"
+   ],
+   "id": "F02",
+   "summary": "Dato Bandhara disebut saudara tua Panglima Radja (1683); anak kedua, Radja Ebraim, menjadi wakil commandeur di Tiku (1684); Radja Ketjil/Kitchil anak yang meminta jabatan ayahnya (1689) dan diusulkan di Priaman (1691); Radja Mangsor menikah dengan putri Panglima Radja (1692).",
+   "title": "Kerabat Panglima Radja Padang menurut sumber VOC"
+  },
+  {
+   "badge": "SUMBER_VOC",
+   "caution": "n = 5 peristiwa: terlalu kecil untuk disimpulkan (lihat Pola peralihan).",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 5771,
+      "line_start": 5770
+     },
+     "quote": "Radja Alam, een susters soon, ook getrouwt met een dogter van den overledene"
+    },
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16291,
+      "line_start": 16290
+     },
+     "quote": "Radja Darat genaamt, laten optreden tot datou bandhara van Padang"
+    },
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16260,
+      "line_start": 16259
+     },
+     "quote": "een jonger broeder van voorsz. Maharadja Indra, genaamt Mahara Lauwt"
+    }
+   ],
+   "holder_ids": [
+    "H:PANGLIMA_RADJA_PADANG_1700",
+    "H:RADJA_ALAM_PADANG_1700",
+    "H:RADJA_DARAT_BENDAHARA_PADANG_1705"
+   ],
+   "id": "F03",
+   "summary": "1700: Radja Alam, susters soon dan menantu pemegang yang wafat, dipilih provisional; 1705: Maharadja Indra diangkat lalu dibunuh, adiknya Marah Laut dilantik, dan Radja Darat menjadi datou bandhara karena ayahnya dahulu memegang jabatan itu.",
+   "title": "Pergantian jabatan Padang 1700 dan 1705"
+  },
+  {
+   "badge": "SUMBER_VOC",
+   "caution": "Kesinambungan Maharadja Nenda 1671-1691 hanya catatan editor GM; ejaan serupa bukan bukti satu orang.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/cd/CD4.md",
+      "line_end": 3651,
+      "line_start": 3650
+     },
+     "quote": "tweede poungelschap op Sire Narra,"
+    },
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_4.md",
+      "line_end": 6742,
+      "line_start": 6741
+     },
+     "quote": "den tommagon tot Priaman Catip Moeda"
+    }
+   ],
+   "holder_ids": [
+    "H:CATIP_MOEDA_PRIAMAN_1676",
+    "H:TOMMONGON_BAROS_1679",
+    "H:SIRE_NARRA_BAROS_1694",
+    "H:MAHARADJA_NANDA_PRIAMAN_1691"
+   ],
+   "id": "F04",
+   "summary": "Gelar tommongon (Priaman dan Baros), bentuk Sire/Siry Narra pada daftar Priaman dan Baros, dan hoofdregent Maharadja Nenda/Nanda di Priaman (1671-1691). Semuanya dicatat per waktu dan tidak disatukan dengan Siry Nara di Salida atau antar tahun.",
+   "title": "Gelar pesisir utara: tommongon, Sire Narra, Maharadja Nenda"
+  },
+  {
+   "badge": "ARSIP_BELUM_TERBACA",
+   "caution": "Hanya deskripsi katalog; isi dokumen belum ada pada korpus; hubungan dengan pengampunan Bayang dan Troesang adalah dugaan.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/cd/CD3.md",
+      "line_end": 13450,
+      "line_start": 13448
+     },
+     "quote": "met den E. heer Joan van Leene, commandant en oppergebieder deser cust, in dato 5 July 1682"
+    }
+   ],
+   "holder_ids": [],
+   "id": "F05",
+   "summary": "Katalog Nationaal Archief (1.04.02, inv. 8488, hlm. 396-397) mencatat dua translaat borgtogt untuk Van Leenen, 26 Juni dan 7 Juli 1682. Teks dokumennya belum terbaca; konteks pada CD3 (kontrak 5 Juli 1682) dan GM 1683.",
+   "title": "Rujukan arsip 1682: jaminan Radja Cambang, gubernur Sillida, dan Sultan Indrapura"
+  },
+  {
+   "badge": "HIPOTESIS_PENELITI",
+   "caution": "Kesamaan ejaan bukan bukti satu orang; \"neeff\" tidak menentukan kemenakan atau sepupu.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 33267,
+      "line_start": 33267
+     },
+     "quote": "Sulthan Mangsorsjah"
+    },
+    {
+     "locator": {
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 33275,
+      "line_start": 33275
+     },
+     "quote": "Sultan Mansoersjah van Padang"
+    }
+   ],
+   "holder_ids": [
+    "H:RADJA_MANGSOR_1692",
+    "H:SULTAN_MANSOERSJAH_1695",
+    "H:SULTAN_MOHAMMADSJAH_1695"
+   ],
+   "id": "F06",
+   "summary": "GM 1695 menulis \"Sulthan Mangsorsjah\" dan \"Sultan Mansoersjah van Padang\" pada surat yang sama; pernyataan peneliti (2026-12-09) bahwa Mangsor sama dengan Mansur adalah hipotesis, dan pemegang 1692, 1695 tidak ditautkan.",
+   "title": "Mangsor dan Mansur: dua ejaan pada satu surat"
+  }
+ ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
   "seed_sha256": "9529c615de1398d61be728fbfb0da29949c0adb8de45710071632fc44a279350"
@@ -42306,6 +42498,642 @@
     "note": ""
    }
   ]
+ },
+ "succession_patterns": {
+  "bagian_11": {
+   "anak": 12,
+   "interpretation": "tidak menentukan",
+   "kemenakan": 1,
+   "label": "Bagian 11: peralihan raja pada sumber VOC, 1650-1700",
+   "lead": "Hasil menurut aturan terkunci: tidak menentukan (batas bawah Wilson untuk garis anak 0,47 < 0,5); satu peristiwa duplikat dan satu peristiwa dua jalur dikeluarkan.",
+   "n": 17,
+   "rows": [
+    {
+     "id": "RD001",
+     "locator": "docs/DR/DR166.md:23236-23238",
+     "polity": "Tartaria",
+     "quote": "Ondertusschen loopt de tyding, dat de Keyser van Tartaria overleden en zyn zoon, omtrent 6 jaren oud, in zyn plaets getreden zoude zyn;",
+     "route_class": "ANAK",
+     "year": "1661"
+    },
+    {
+     "id": "RD002",
+     "locator": "docs/DR/DR1665.md:220-223",
+     "polity": "Solor",
+     "quote": "approberen de verkiesingh, die de overleden Vorstinne, Injau Chily, heeft gedaen in den persoon van haer susters dochter om deselve nae haer overlyden in de regeringe te laten succederen, welcke verkiesing naederhandt oock by alle de grooten is geconfirmeert;",
+     "route_class": "KEMENAKAN",
+     "year": "1665"
+    },
+    {
+     "id": "RD003",
+     "locator": "docs/DR/DR1673.md:8145-8146",
+     "polity": "Indrapoera",
+     "quote": "en daernaer is Radja Besaer komentestervenensyn broederRadja Poety, Konincq van Indrapoera is in syn plaetse geworden;",
+     "route_class": "SAUDARA",
+     "year": "1673"
+    },
+    {
+     "id": "RD004",
+     "locator": "docs/DR/DR1673.md:15051-15053",
+     "polity": "Bouton",
+     "quote": "Ten vierden, soo seyt de Compe van'tlantvanPansianaenBouton,dat de soon van Radja Maes Koninck is geworden; wert by myngeoordeeltvoor wel gedaen, te meer, hy een navolger van zyn vader is;",
+     "route_class": "ANAK",
+     "year": "1673"
+    },
+    {
+     "id": "RD005",
+     "locator": "docs/DR/DR1674.md:9637-9640",
+     "polity": "Goa (Makassar)",
+     "quote": "waerby onder anderen werd geadviseert, hoe dat Maggasomba, zynde de jonge Koning van Goa, overleden ende desselfs broeder, Crain Bissé, weder in syn plaetse tot Koning van Makassar by de haere aengenomen was, doch alles op haer Ede approbatie volgens de contracten;",
+     "route_class": "SAUDARA",
+     "year": "1674"
+    },
+    {
+     "id": "RD006",
+     "locator": "docs/DR/DR1675.md:9097-9099",
+     "polity": "Ternaten",
+     "quote": "item van den doot des ouden Ternataansen Coniux, Mandar Saha, op 7 January en in wiens plaatse ingevolge van desselfs begeerte syn soone, genaamt Amsterdam, 29 dagen daarna wederomme tot Conink ware gekroont,",
+     "route_class": "ANAK",
+     "year": "1675"
+    },
+    {
+     "id": "RD007",
+     "locator": "docs/DR/DR1677.md:2226-2227",
+     "polity": "Cambodia",
+     "quote": "maer daerna is de oude Jan de Pertuan komen te overlyden en zyn soon is in des vaders plaetse gesuccedeert;",
+     "route_class": "ANAK",
+     "year": "1677"
+    },
+    {
+     "id": "RD008",
+     "locator": "docs/DR/DR1677.md:13050-13053",
+     "polity": "Tidore",
+     "quote": "de Conincq van Tidore, hadt kort naer *t vertreck van den heer, Anthony Hurt, van daer op 15 February deses jaars, sonder kennisse en voorweten van d’onse in Ternaten, zynen soone. Quitchil Ceram, by zyn leven in desselfs plaatse tot Conincq laten kroonen",
+     "route_class": "ANAK",
+     "year": "1677"
+    },
+    {
+     "id": "RD009",
+     "locator": "docs/DR/DR1677.md:19554-19555",
+     "polity": "Sumbawa",
+     "quote": "tot Sumbawa was de broeder van den afgesetten Maas Goa, genaemt Maas Bantam, weder tot Conineq verkoren",
+     "route_class": "SAUDARA",
+     "year": "1677"
+    },
+    {
+     "id": "RD010",
+     "locator": "docs/DR/DR1678.md:28798-28801",
+     "polity": "Mattaram",
+     "quote": "hoedanigen arbeyt, moeyte en costen Haer Ed. waeren aenwendende om den Pangiran Depatty, outste zoone van den jongst overleden ouden Vorst, de croon weder op het hooft te stellen ende in zyn wettich erffdeel te helpen.",
+     "route_class": "ANAK",
+     "year": "1678"
+    },
+    {
+     "id": "RD011",
+     "locator": "docs/DR/DR1679.md:13499-13503",
+     "polity": "Tambora",
+     "quote": "Nogh maeke ick aen mynheer den Gouverneur Generael en de Raaden van India bekent, dat ieq myn soon tot Coninck van U stedeken Tambora heb gemaekt, en dat met toestemminge van alle de grooten van Tambora, die ook alle seer verheught waaren dat myn soon Conink geworden was, want icq ben out;",
+     "route_class": "ANAK",
+     "year": "1679"
+    },
+    {
+     "id": "RD014",
+     "locator": "docs/DR/DR1679.md:24946-24951",
+     "polity": "Jamby",
+     "quote": "zynde middelerwyle staende dese beroerte den ouden Jambyzen Coninck Sulthan Agon (*) komen te overlyden en zyn soon, den jongen Coninck, voor desen Pangiran Depatty genaemt en nu over ongevaer 5 jaer verleden met de eernaem van Sulthan Mameth Soffy door de Coninck van Bantam (daer hy om een speelreyse was geweest terughgekomen) (7) in zyn plaetze gesuccedeert,",
+     "route_class": "ANAK",
+     "year": "1679"
+    },
+    {
+     "id": "RD016",
+     "locator": "docs/DR/DR1680.md:37712-37716",
+     "polity": "Banjer",
+     "quote": "waertegeus de 2 zonnen des onden Sultans han propposvert en ma diverse voorgevallene sctien eyndeliagh met hun oom bevrodight wesende, denselsens evens zyn zoon outrent 4 maroden geleden onder den vchyn van vruntschopp. gedood hadden, alsoo dat den oudsten brosder vu voor de 3 mel op len Maleytzen zate was siitende",
+     "route_class": "ANAK",
+     "year": "1680"
+    },
+    {
+     "id": "RD017",
+     "locator": "docs/DR/DR1681.md:17944-17946",
+     "polity": "Baros",
+     "quote": "den ouden d'lheer om zyn onwilligheyt ete’. in de logie gegysselt, dogh kort daeraan overleden zynde, soo was desselfs oudste soone op approb: van Haer Bit. in syne plaetse weder aangestelt;",
+     "route_class": "ANAK",
+     "year": "1681"
+    },
+    {
+     "id": "RD018",
+     "locator": "docs/DR/DR1681.md:41369-41373",
+     "polity": "Jamby",
+     "quote": "Zoo is dan Pangeran Gade comen te overleyden, en zynen oudsten zoone, genaamt Pangeran Dipalty Anom, tot Palembangh getrouwt, die daarnae, wederom uyt Paleumbangh vertrocken zynde, op Jamby is comen te sterven; soo is zyn jongste broeder Conineq geworden, genaamt Sultan Agongb van Jamby,",
+     "route_class": "SAUDARA",
+     "year": "1681"
+    },
+    {
+     "id": "RC002",
+     "locator": "docs/cd/CD3.md:16028-16031",
+     "polity": "Tagoelandang",
+     "quote": "Na den dood van den radja Anthony Bapias trok diens zoon naar Ternate",
+     "route_class": "ANAK",
+     "year": "1677"
+    },
+    {
+     "id": "RC003",
+     "locator": "docs/cd/CD3.md:7849-7852",
+     "polity": "Grootmogol (Bengalen)",
+     "quote": "Alem-sjah, zoon en opvolger van den Grootmogol Aurengzib",
+     "route_class": "ANAK",
+     "year": "1678"
+    }
+   ],
+   "saudara": 4,
+   "wilson95": [
+    0.4687,
+    0.8672
+   ]
+  },
+  "bagian_13": {
+   "label": "Bagian 13: Panglima Radja dan Datou Bandhara Padang, 1666-1715",
+   "lead": "Lapisan 1698-1715 eksploratif (aturan ditulis setelah Tugas 26 dibaca); lapisan 1666-1697 pra-terdaftar.",
+   "n": 5,
+   "reading": "n = 5: terlalu kecil untuk disimpulkan; tidak ada klaim dominasi",
+   "rows": [
+    {
+     "id": "PS01",
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "locator": "docs/DR/DR1666-1667.md:8753-8756",
+     "negeri": "",
+     "new_holder": "orangcaya Quitchil (gouverneur over Padangh, \"nu genaemt Panglima Radja\")",
+     "note": "DR1666-1667: diangkat dengan gelar Gouverneur over Padang (1666); DR1666-1667 L16272 menyebutnya \"nu genaemt Panglima Radja\" (1667). Pendahulu tidak disebut.",
+     "office": "PANGLIMA_RADJA_PADANG",
+     "predecessor": "TIDAK_DISEBUT",
+     "quote": "orangcay Quitchil den titul Gouverneur over Padangh te geven",
+     "route_class": "TANPA_KERABAT",
+     "year": "1666"
+    },
+    {
+     "id": "PS02",
+     "layer": "EKSPLORATIF_1698_1715",
+     "locator": "docs/GM/GeneraleMissiven_6.md:5770-5771",
+     "negeri": "",
+     "new_holder": "Radja Alam",
+     "note": "GM6 1700: dipilih provisional dengan persetujuan ponglous enam negeri; susters soon dan menantu pendahulu.",
+     "office": "PANGLIMA_RADJA_PADANG",
+     "predecessor": "panglima radja yang wafat 2 Juni 1700 (tanpa nama)",
+     "quote": "Radja Alam, een susters soon, ook getrouwt met een dogter van den overledene",
+     "route_class": "KEMENAKAN_MENANTU",
+     "year": "1700"
+    },
+    {
+     "id": "PS03",
+     "layer": "EKSPLORATIF_1698_1715",
+     "locator": "docs/GM/GeneraleMissiven_6.md:32069-32069",
+     "negeri": "",
+     "new_holder": "Maharadja Indra",
+     "note": "GM6 1711: diangkat 1705 tetapi dibunuh sebelum memegang jabatan (13-14 Juni 1705; GM6 L16253-16256); penghulu Padang mengusulkannya \"als van het geslagte der oude wettige Padangse panglous\" (L16247-16248), pernyataan garis keturunan tanpa istilah kerabat.",
+     "office": "PANGLIMA_RADJA_PADANG",
+     "predecessor": "Radja Alam (dipecat 1705)",
+     "quote": "door dese Tafel tot panglima radja aangesteld zijnde",
+     "route_class": "TANPA_KERABAT",
+     "year": "1705"
+    },
+    {
+     "id": "PS04",
+     "layer": "EKSPLORATIF_1698_1715",
+     "locator": "docs/GM/GeneraleMissiven_6.md:16259-16260",
+     "negeri": "",
+     "new_holder": "Mahara Lauwt (Marah Laut)",
+     "note": "GM6 1705: dipilih 19 Juni 1705, dilantik 21 Juli; adik laki-laki Maharadja Indra; hubungan dengan Radja Alam (pemegang dipecat) tidak disebut.",
+     "office": "PANGLIMA_RADJA_PADANG",
+     "predecessor": "Maharadja Indra (diangkat lalu dibunuh)",
+     "quote": "een jonger broeder van voorsz. Maharadja Indra, genaamt Mahara Lauwt",
+     "route_class": "SAUDARA",
+     "year": "1705"
+    },
+    {
+     "id": "PS05",
+     "layer": "EKSPLORATIF_1698_1715",
+     "locator": "docs/GM/GeneraleMissiven_6.md:16293-16294",
+     "negeri": "",
+     "new_holder": "Radja Darat",
+     "note": "GM6 1705: diangkat datou bandhara karena ayahnya dahulu memegang jabatan itu; ayah adalah pemegang terdahulu (belum tentu pendahulu langsung); nama ayah tidak disebut.",
+     "office": "DATOU_BANDHARA_PADANG",
+     "predecessor": "tidak disebut (datou bandhara sebelumnya)",
+     "quote": "zijnen vader dat ampt voormaals onder den ouden panglima met lof hadde bekleot",
+     "route_class": "ANAK",
+     "year": "1705"
+    }
+   ],
+   "summary": [
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "n": 1,
+     "route_class": "ANAK"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "n": 1,
+     "route_class": "SAUDARA"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "n": 1,
+     "route_class": "KEMENAKAN"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "n": 1,
+     "route_class": "KEMENAKAN_MENANTU"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "n": 1,
+     "route_class": "ANAK_DARI_ANAK_PEREMPUAN"
+    },
+    {
+     "count": 1,
+     "layer": "PRA_TERDAFTAR_1666_1697",
+     "n": 1,
+     "route_class": "TANPA_KERABAT"
+    },
+    {
+     "count": 1,
+     "layer": "EKSPLORATIF_1698_1715",
+     "n": 4,
+     "route_class": "ANAK"
+    },
+    {
+     "count": 1,
+     "layer": "EKSPLORATIF_1698_1715",
+     "n": 4,
+     "route_class": "SAUDARA"
+    },
+    {
+     "count": 0,
+     "layer": "EKSPLORATIF_1698_1715",
+     "n": 4,
+     "route_class": "KEMENAKAN"
+    },
+    {
+     "count": 1,
+     "layer": "EKSPLORATIF_1698_1715",
+     "n": 4,
+     "route_class": "KEMENAKAN_MENANTU"
+    },
+    {
+     "count": 0,
+     "layer": "EKSPLORATIF_1698_1715",
+     "n": 4,
+     "route_class": "ANAK_DARI_ANAK_PEREMPUAN"
+    },
+    {
+     "count": 1,
+     "layer": "EKSPLORATIF_1698_1715",
+     "n": 4,
+     "route_class": "TANPA_KERABAT"
+    },
+    {
+     "count": 1,
+     "layer": "GABUNGAN",
+     "n": 5,
+     "route_class": "ANAK"
+    },
+    {
+     "count": 1,
+     "layer": "GABUNGAN",
+     "n": 5,
+     "route_class": "SAUDARA"
+    },
+    {
+     "count": 0,
+     "layer": "GABUNGAN",
+     "n": 5,
+     "route_class": "KEMENAKAN"
+    },
+    {
+     "count": 1,
+     "layer": "GABUNGAN",
+     "n": 5,
+     "route_class": "KEMENAKAN_MENANTU"
+    },
+    {
+     "count": 0,
+     "layer": "GABUNGAN",
+     "n": 5,
+     "route_class": "ANAK_DARI_ANAK_PEREMPUAN"
+    },
+    {
+     "count": 2,
+     "layer": "GABUNGAN",
+     "n": 5,
+     "route_class": "TANPA_KERABAT"
+    }
+   ]
+  },
+  "bagian_14": {
+   "label": "Bagian 14: kepala negeri Indrapura, Priaman, Baros, Tiku, 1666-1715",
+   "lead": "Indrapura (semua peristiwa) berlabel eksploratif karena dibaca sebelum aturan ditulis; Priaman, Baros, dan Tiku pra-terdaftar. 56 baris Tugas 28 dikecualikan dengan alasan tertulis.",
+   "n": 14,
+   "reading": "n = 14: 8 tanpa pernyataan kerabat, 4 lewat kemenakan, 1 anak, 1 saudara. Aturan tidak mendefinisikan uji untuk n >= 10, sehingga hanya hitungan deskriptif; tidak ada klaim dominasi.",
+   "rows": [
+    {
+     "id": "CS01",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/DR/DR1673.md:8145-8147",
+     "negeri": "INDRAPURA",
+     "new_holder": "Radja Poety",
+     "note": "CH001; Radja Besaer wafat, saudaranya Radja Poety menjadi Konincq.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Radja Besaer",
+     "quote": "Radja Besaer komentestervenensyn broederRadja Poety, Konincq van Indrapoera is in syn plaetse geworden",
+     "route_class": "SAUDARA",
+     "year": "1673"
+    },
+    {
+     "id": "CS02",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/GM/GeneraleMissiven_5.md:10923-10928",
+     "negeri": "INDRAPURA",
+     "new_holder": "Soutan Larangan dan Lilla Maradja (dua orang asing)",
+     "note": "CH010, CH011; pengambilalihan pemerintahan setelah sultan pergi pada Maret 1688; bersifat de facto dan sementara menurut kalimat; dihitung karena sumber menyebut \"regeeringe in handen\".",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Sulthan Mametchia (pergi ke Majutta)",
+     "quote": "is de regeeringe in han den van twee vremdelingen, namentl. eenen Soutan Larangan",
+     "route_class": "TANPA_KERABAT",
+     "year": "1688"
+    },
+    {
+     "id": "CS03",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/GM/GeneraleMissiven_5.md:10960-10961",
+     "negeri": "INDRAPURA",
+     "new_holder": "Radja Parampowan",
+     "note": "Dari register Indrapura (IC03), bukan dari Tugas 28; pernyataan sultan yang dilaporkan GM bahwa ia telah menyerahkan kerajaan kepada nigt (kemenakan perempuan); peralihan oleh pernyataan satu pihak.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Sulthan Mametchia",
+     "quote": "aen zijn nigt Radja Parampowan heeft overgedragen",
+     "route_class": "KEMENAKAN",
+     "year": "1688"
+    },
+    {
+     "id": "CS04",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/GM/GeneraleMissiven_5.md:21797-21798",
+     "negeri": "INDRAPURA",
+     "new_holder": "Radja Mangsor (Sultan Mangsoor Sa)",
+     "note": "CH017; hubungan \"sustera soon\" dinyatakan pada GM5 L24696-24698 (surat yang sama), peralihan pada L21781-21783 dan L21797-21798; juga menikah dengan putri panglima radja (bukan putri pendahulu), sehingga bukan KEMENAKAN_MENANTU.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Keyser Indrapura yang mundur karena usia",
+     "quote": "den Radja Mangsoor, nu genaamd Sultan Mangsoor Sa",
+     "route_class": "KEMENAKAN",
+     "year": "1692"
+    },
+    {
+     "id": "CS05",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/GM/GeneraleMissiven_5.md:33285-33286",
+     "negeri": "INDRAPURA",
+     "new_holder": "Mansursjah (Sultan Mansoersjah)",
+     "note": "CH021, CH022; catatan editor GM5: ia menggantikan \"moeder's broeder\"; teks surat: \"syn neeff Mansoersjah\". Mungkin tahap lain dari peralihan 1692; tidak disatukan.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Mohammad Sjah (Mohammadsjah)",
+     "quote": "Mansursjah was kort tevoren sijn moeder's broeder Mohammad Sjah opgevolgd",
+     "route_class": "KEMENAKAN",
+     "year": "1695"
+    },
+    {
+     "id": "CS06",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/GM/GeneraleMissiven_5.md:36284-36285",
+     "negeri": "INDRAPURA",
+     "new_holder": "Radja Passysier (6 tahun)",
+     "note": "CH023; \"vermaegtschapt\" dengan Panglima Radja dan Radja Parampoang tidak menyebut hubungan dengan pendahulu; dasar: \"volgens de Maleytse wetten daertoe de geregtigste\".",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Sulthan Mangsor Sjah (wafat)",
+     "quote": "in desselfs plaats verkoren eenen Radja Passysier",
+     "route_class": "TANPA_KERABAT",
+     "year": "1697"
+    },
+    {
+     "id": "CS07",
+     "layer": "EKSPLORATIF",
+     "locator": "docs/GM/GeneraleMissiven_6.md:19440-19441",
+     "negeri": "INDRAPURA",
+     "new_holder": "Radzja Passisser",
+     "note": "CH027; satu peralihan lagi pada anak yang sama; hubungan dengan Mametchia tidak disebut.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Zulthan Mametchia (wafat)",
+     "quote": "Tot Indrapoura is overleden den ouden Zulthan Mametchia en dat r\\jk alsoo geraakt aan den jongen Radzja Passisser",
+     "route_class": "TANPA_KERABAT",
+     "year": "1706"
+    },
+    {
+     "id": "CS08",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/DR/DR1666-1667.md:8756-8757",
+     "negeri": "PRIAMAN",
+     "new_holder": "Radja Ambon (Coninck van Ambon)",
+     "note": "CH031, CH032.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "tidak disebut",
+     "quote": "den Coninck van Ambon is gemaeckt Gouverneur of panglima van de stadt Priaman",
+     "route_class": "TANPA_KERABAT",
+     "year": "1666"
+    },
+    {
+     "id": "CS09",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/cd/CD3.md:7605-7610",
+     "negeri": "PRIAMAN",
+     "new_holder": "Maharadja Nanda (gesubstitueerde)",
+     "note": "CH033, CH034; ditetapkan sebagai pengganti (kuasa) commandeur atas daerah hulu dan hilir; jabatan substitusi, dihitung karena sumber menyebut kuasa atas dua bagian negeri.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "tidak disebut",
+     "quote": "den orangcay maharadja Nanda1) als Sijn Es gesubstitueerde",
+     "route_class": "TANPA_KERABAT",
+     "year": "1678"
+    },
+    {
+     "id": "CS10",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/GM/GeneraleMissiven_6.md:33107-33108",
+     "negeri": "PRIAMAN",
+     "new_holder": "hoofdregent baru (kemudian disebut Radja Ibrahim)",
+     "note": "CH041, CH042, CH043; Radja Ibrahim disebut \"de nieuwe regent van Priaman\" pada GM6 L34566; nama pada surat 1711 berbeda tempat penyebutannya.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "Siry Amar (melarikan diri)",
+     "quote": "Siry Amar govlugt en by provisie een andere hoofdregent in sijn plaats was aangesteld",
+     "route_class": "TANPA_KERABAT",
+     "year": "1711"
+    },
+    {
+     "id": "CS11",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/DR/DR1681.md:17944-17946",
+     "negeri": "BAROS",
+     "new_holder": "anak sulung radja d'Ilheer",
+     "note": "CH045, CH046, CH050 (editor GM4 menyebut Ibrahim, zoon en opvolger).",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "radja d'Ilheer (wafat setelah ditahan)",
+     "quote": "kort daeraan overleden zynde, soo was desselfs oudste soone",
+     "route_class": "ANAK",
+     "year": "1681"
+    },
+    {
+     "id": "CS12",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/cd/CD3.md:23579-23585",
+     "negeri": "BAROS",
+     "new_holder": "Mage Radia (Maege radia)",
+     "note": "CH053, CH054, CH055; \"broederssoon\" (anak saudara laki-laki), bukan \"susters soon\": dihitung KEMENAKAN menurut aturan \"kerabat serupa\"; sensitivitas pasca-hoc: bila tidak dihitung, KEMENAKAN berkurang satu.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "radja d'Ilhier (wafat November 1689)",
+     "quote": "sijnde broederssoon van den overleeden radia d’Ilhier, en tot de successie gewet- en geregtigt",
+     "route_class": "KEMENAKAN",
+     "year": "1690"
+    },
+    {
+     "id": "CS13",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/cd/CD4.md:3641-3645",
+     "negeri": "BAROS",
+     "new_holder": "radja d'Ilheer sebagai coninck (radja-Baros)",
+     "note": "CH058, CH061, CH062; pemerintahan dua kepala diganti satu kepala.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "radja d'Houlou (pemerintahan dua kepala berakhir)",
+     "quote": "is gekomen op den persoon van radja d’Ilheer als coninck, met de naem van radja-Baros",
+     "route_class": "TANPA_KERABAT",
+     "year": "1694"
+    },
+    {
+     "id": "CS14",
+     "layer": "PRA_TERDAFTAR",
+     "locator": "docs/cd/CD4.md:17656-17659",
+     "negeri": "TIKU",
+     "new_holder": "radja-Malapper",
+     "note": "CH081.",
+     "office": "KEPALA_NEGERI",
+     "predecessor": "tidak disebut",
+     "quote": "den nieuw aengestelden panglima- Ticou, genaemt radja-Malapper",
+     "route_class": "TANPA_KERABAT",
+     "year": "1712"
+    }
+   ],
+   "summary": [
+    {
+     "count": 1,
+     "layer": "PRA_TERDAFTAR",
+     "n": 7,
+     "route_class": "ANAK"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR",
+     "n": 7,
+     "route_class": "SAUDARA"
+    },
+    {
+     "count": 1,
+     "layer": "PRA_TERDAFTAR",
+     "n": 7,
+     "route_class": "KEMENAKAN"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR",
+     "n": 7,
+     "route_class": "KEMENAKAN_MENANTU"
+    },
+    {
+     "count": 0,
+     "layer": "PRA_TERDAFTAR",
+     "n": 7,
+     "route_class": "ANAK_DARI_ANAK_PEREMPUAN"
+    },
+    {
+     "count": 5,
+     "layer": "PRA_TERDAFTAR",
+     "n": 7,
+     "route_class": "TANPA_KERABAT"
+    },
+    {
+     "count": 0,
+     "layer": "EKSPLORATIF",
+     "n": 7,
+     "route_class": "ANAK"
+    },
+    {
+     "count": 1,
+     "layer": "EKSPLORATIF",
+     "n": 7,
+     "route_class": "SAUDARA"
+    },
+    {
+     "count": 3,
+     "layer": "EKSPLORATIF",
+     "n": 7,
+     "route_class": "KEMENAKAN"
+    },
+    {
+     "count": 0,
+     "layer": "EKSPLORATIF",
+     "n": 7,
+     "route_class": "KEMENAKAN_MENANTU"
+    },
+    {
+     "count": 0,
+     "layer": "EKSPLORATIF",
+     "n": 7,
+     "route_class": "ANAK_DARI_ANAK_PEREMPUAN"
+    },
+    {
+     "count": 3,
+     "layer": "EKSPLORATIF",
+     "n": 7,
+     "route_class": "TANPA_KERABAT"
+    },
+    {
+     "count": 1,
+     "layer": "GABUNGAN",
+     "n": 14,
+     "route_class": "ANAK"
+    },
+    {
+     "count": 1,
+     "layer": "GABUNGAN",
+     "n": 14,
+     "route_class": "SAUDARA"
+    },
+    {
+     "count": 4,
+     "layer": "GABUNGAN",
+     "n": 14,
+     "route_class": "KEMENAKAN"
+    },
+    {
+     "count": 0,
+     "layer": "GABUNGAN",
+     "n": 14,
+     "route_class": "KEMENAKAN_MENANTU"
+    },
+    {
+     "count": 0,
+     "layer": "GABUNGAN",
+     "n": 14,
+     "route_class": "ANAK_DARI_ANAK_PEREMPUAN"
+    },
+    {
+     "count": 8,
+     "layer": "GABUNGAN",
+     "n": 14,
+     "route_class": "TANPA_KERABAT"
+    }
+   ]
+  }
  },
  "timeline": {
   "1600": [
