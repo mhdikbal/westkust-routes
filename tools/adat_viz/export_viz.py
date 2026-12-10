@@ -598,6 +598,69 @@ def build_timeline(holders):
     return timeline, timeline_links, sorted(unmapped_vols)
 
 
+READING_SOURCES = [
+    ("padang_offices_1666_1697", "form_as_written", "role_as_written", "place_as_written"),
+    ("padang_offices_1698_1715", "form_as_written", "role_as_written", "place_as_written"),
+    ("coastal_head_successions_1666_1715", "form_as_written", "role_as_written", "negeri"),
+    ("indrapura_1693_1699_gm", "actors", None, None),
+    ("padang_office_successions", "new_holder", "office", None),
+]
+PATTERN_GROUP = "POLA_LINTAS_DUA_TEMPAT"
+PATTERN_STATUS = "gejala, belum uji"
+PATTERN_ROWS = {  # baris tabel docs/lintas-dua-tempat.jpg -> id penanda anggota (gejala, bukan aturan)
+    "Indrapura 1692": ["CH017", "PQ111"],
+    "Padang 1700": ["PO005", "PO006", "PS02"],
+    "Padang 1698": ["PO002"],
+    "Padang 1689": ["PQ100", "PQ102"],
+    "Padang 1701": ["PO008"],
+}
+
+
+def build_reading_markers(holders):
+    """Penanda 'bacaan ranji' dari CSV pembacaan peneliti apa adanya (bukan peristiwa linimasa; tanpa klaim identitas).
+    Tautan ke pemegang hanya bila lokator beririsan (file sama, rentang baris beririsan): basis TUMPANG_LOKATOR."""
+    import csv as _csv
+    pat_of = {mid: row for row, ids in PATTERN_ROWS.items() for mid in ids}
+    ev_loc = {}
+    for h in holders:
+        for e in h.get("evidence", []):
+            lc = e["locator"]
+            if lc.get("file") and lc.get("line_start") is not None:
+                ev_loc.setdefault(h["id"], []).append((lc["file"], int(lc["line_start"]), int(lc["line_end"])))
+    out = []
+    for name, f_label, f_role, f_place in READING_SOURCES:
+        with open(ROOT / f"data/research/adat_tree/{name}.csv", newline="", encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                if "file" in r:
+                    loc = {"file": r["file"], "line_start": int(r["line_start"]), "line_end": int(r["line_end"])}
+                else:
+                    fpath, rng = r["locator"].rsplit(":", 1)
+                    a, b = rng.split("-")
+                    loc = {"file": fpath, "line_start": int(a), "line_end": int(b)}
+                label = r[f_label]
+                if f_role and r.get(f_role) and name != "padang_office_successions":
+                    label = f"{label} ({r[f_role]})"
+                elif f_role and r.get(f_role):
+                    label = f"{label} [{r[f_role]}]"
+                place = r.get(f_place, "") if f_place else ""
+                m = {"id": r["id"], "layer": "BACAAN_RANJI", "source_csv": f"{name}.csv", "year": int(r["year"]),
+                     "locator": loc, "status": r["status"], "label": label, "place": place,
+                     "quote": r["quote"], "caveat": r["caveat"]}
+                if r.get("reading") or r.get("note"):
+                    m["reading"] = r.get("reading") or r.get("note")
+                if r["id"] in pat_of:
+                    m["pattern_group"] = PATTERN_GROUP
+                    m["pattern_status"] = PATTERN_STATUS
+                    m["pattern_row"] = pat_of[r["id"]]
+                links = sorted(hid for hid, locs in ev_loc.items()
+                               if any(f == loc["file"] and a <= loc["line_end"] and loc["line_start"] <= b for f, a, b in locs))
+                if links:
+                    m["holder_links"] = [{"holder_id": hid, "basis": "TUMPANG_LOKATOR"} for hid in links]
+                out.append(m)
+    out.sort(key=lambda x: (x["year"], x["id"]))
+    return out
+
+
 def build_crossread(seed, claims):
     """Bangun daftar pembacaan silang surat raja-raja Indrapura (DR1673) dengan tautan ranji eksplisit."""
     import csv as _csv
@@ -985,6 +1048,7 @@ def build(seed_path=SEED):
         "timeline": tl_by_year,
         "timeline_links": tl_links,
         "timeline_unmapped_volumes": tl_unmapped,
+        "reading_markers": build_reading_markers(holders),
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"],
                          "decision_note": " ".join(s.strip() for s in re.split(r"(?<=\.)\s+", p.get("note") or "") if "delegasi peneliti" in s),
                          "evidence": [{"quote": e["quote"], "locator": {"volume": e["locator"]["volume"], "file": e["locator"]["file"],
