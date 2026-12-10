@@ -30204,6 +30204,20 @@
   },
   {
    "ids": [
+    "H:PANGLIMA_RADJA_PADANG_1684"
+   ],
+   "n": 1,
+   "names": [
+    "Panglima Radja van Padang"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 59,
+   "year": 1684,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:PANGLIMA_RADJA_PADANG_1688",
     "H:RADJA_KETJIL_1688"
    ],
@@ -30248,10 +30262,12 @@
   },
   {
    "ids": [
+    "H:PANGLIMA_RADJA_PADANG_1695",
     "H:SULTAN_MANSOERSJAH_1695"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
+    "panglima radja",
     "Sultan Mansoersjah"
    ],
    "place_id": "PLACE:PADANG",
@@ -31832,6 +31848,34 @@
   },
   {
    "ids": [
+    "H:RADJA_EBRAIM_TIKU_1684"
+   ],
+   "n": 1,
+   "names": [
+    "radja Ebraim"
+   ],
+   "place_id": "PLACE:TIKU",
+   "x": 7,
+   "y": 59,
+   "year": 1684,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_EBRAHIM_TIKU_1695"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Ebrahim"
+   ],
+   "place_id": "PLACE:TIKU",
+   "x": 7,
+   "y": 70,
+   "year": 1695,
+   "z": 0
+  },
+  {
+   "ids": [
     "R3-029"
    ],
    "n": 1,
@@ -32047,6 +32091,20 @@
    "x": 95,
    "y": 64,
    "year": 1689,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SETONGEL_BATAHAN_1693"
+   ],
+   "n": 1,
+   "names": [
+    "Setongel"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 68,
+   "year": 1693,
    "z": 0
   }
  ],
@@ -33552,6 +33610,42 @@
    "type": "KIN"
   },
   {
+   "caveat": "Istilah Belanda dalam dokumen VOC; 'soon' bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu dokumen.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_RADJA_PADANG_1695",
+   "id": "K:PANGLIMA_RADJA_RADJA_EBRAHIM_PARENT_CHILD_1695",
+   "kin_term": "zoon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_5.md",
+    "line_end": 33298,
+    "line_start": 33297,
+    "volume": "GM05"
+   },
+   "quote": "hooftponglou van Ticcu, genaemt Radja Ebrahim, zijnde den zoon van panglima radja",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_EBRAHIM_TIKU_1695",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Istilah Belanda dalam dokumen VOC; 'soon' bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu dokumen.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_RADJA_PADANG_1684",
+   "id": "K:PANGLIMA_RADJA_RADJA_EBRAIM_PARENT_CHILD_1684",
+   "kin_term": "tweede soon",
+   "locator": {
+    "corpus": "CD",
+    "file": "docs/cd/CD3.md",
+    "line_end": 15964,
+    "line_start": 15962,
+    "volume": "CD3"
+   },
+   "quote": "radja Ebraim, tweede soon van Panglima Radja van Padang",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_EBRAIM_TIKU_1684",
+   "type": "KIN"
+  },
+  {
    "caveat": "Istilah Belanda dalam surat GM; 'zoon'/'vader' pada sumber VOC bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu surat.",
    "confidence": "MEDIUM",
    "from": "H:PANGLIMA_RADJA_PADANG_1688",
@@ -33962,7 +34056,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "f25b420d7d6b35f4c99e26a02e38d092d9f460c089a7140f07b583e4aeae3f5c"
+  "seed_sha256": "9cdd3b3734c16d6ffdd5fd725432cb63f0ea5531f6c4653c66967b258b1314c1"
  },
  "generic_forms": [
   {
@@ -34622,7 +34716,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 121.6,
+   "x_end": 122.8,
    "x_start": 112.0
   }
  ],
@@ -36313,6 +36407,41 @@
   {
    "cluster": {
     "x": 21.0,
+    "y": 59,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD3.md",
+      "line_end": 15964,
+      "line_start": 15962,
+      "volume": "CD3"
+     },
+     "quote": "radja Ebraim, tweede soon van Panglima Radja van Padang"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_PADANG_1684",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Panglima Radja van Padang",
+   "note": "CD3 1684: ayah Radja Ebraim ('tweede soon'); anak pertama tidak disebut nama pada kalimat itu. Tidak ditautkan dengan Panglima Radja pada tahun lain.",
+   "period": [
+    1684,
+    1684
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 59.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.0,
     "y": 63,
     "z": 0.0
    },
@@ -36388,6 +36517,41 @@
    "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
    "x": 80.0,
    "y": 66.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.0,
+    "y": 70,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 33298,
+      "line_start": 33297,
+      "volume": "GM05"
+     },
+     "quote": "hooftponglou van Ticcu, genaemt Radja Ebrahim, zijnde den zoon van panglima radja"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_PADANG_1695",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "panglima radja",
+   "note": "GM5 1695: ayah hooftponglou Tiku Radja Ebrahim menurut kalimat yang sama. Tidak ditautkan dengan Panglima Radja pada tahun lain.",
+   "period": [
+    1695,
+    1695
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 70.0,
    "z": 0.0
   },
   {
@@ -36842,6 +37006,78 @@
    "x": 25.6,
    "y": 48.0,
    "z": 3.0
+  },
+  {
+   "anchor": "H:PANGLIMA_RADJA_PADANG_1695",
+   "cluster": {
+    "x": 7.0,
+    "y": 70,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 33298,
+      "line_start": 33297,
+      "volume": "GM05"
+     },
+     "quote": "hooftponglou van Ticcu, genaemt Radja Ebrahim, zijnde den zoon van panglima radja"
+    }
+   ],
+   "id": "H:RADJA_EBRAHIM_TIKU_1695",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ebrahim",
+   "note": "GM5 1695: hooftponglou Tiku, dikeluhkan karena kekerasan; disebut anak Panglima Radja. Tidak ditautkan dengan Radja Ebraim 1684. Tidak disamakan dengan Radja Ibrahim, ex-radja Priaman yang memberontak (CD3 1684, GM5 1687), atau dengan pemegang lain; kesamaan ejaan bukan bukti satu orang.",
+   "period": [
+    1695,
+    1695
+   ],
+   "place_hint": "Tiku",
+   "place_id": "PLACE:TIKU",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 81.2,
+   "y": 70.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:PANGLIMA_RADJA_PADANG_1684",
+   "cluster": {
+    "x": 7.0,
+    "y": 59,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD3.md",
+      "line_end": 15964,
+      "line_start": 15962,
+      "volume": "CD3"
+     },
+     "quote": "radja Ebraim, tweede soon van Panglima Radja van Padang"
+    }
+   ],
+   "id": "H:RADJA_EBRAIM_TIKU_1684",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Ebraim",
+   "note": "CD3 kontrak Priaman 1684 (CDLXXIV): 'tweede soon' Panglima Radja Padang, ditetapkan sebagai wakil atau kuasa commandeur di Tiku. Tidak disamakan dengan Radja Ibrahim, ex-radja Priaman yang memberontak (CD3 1684, GM5 1687), atau dengan pemegang lain; kesamaan ejaan bukan bukti satu orang.",
+   "period": [
+    1684,
+    1684
+   ],
+   "place_hint": "Tiku",
+   "place_id": "PLACE:TIKU",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 81.2,
+   "y": 59.0,
+   "z": 1.5
   },
   {
    "anchor": "H:KEYSER_INDRAPOERA_1680",
@@ -37691,6 +37927,42 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 68,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 1253,
+      "line_start": 1251,
+      "volume": "CD4"
+     },
+     "quote": "Setongel, alias Radja Kitchil, Radja Katiep"
+    }
+   ],
+   "id": "H:SETONGEL_BATAHAN_1693",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Setongel",
+   "note": "CD4 kontrak Batahan 1693: pongelous bernama Setongel dengan alias Radja Kitchil dan Radja Katiep (urutan nama pada kalimat tidak menentukan apakah dua alias atau dua orang). Pernyataan alias satu dokumen; tidak disamakan dengan Radja Kitchil 1691 anak Panglima Radja atau tokoh lain.",
+   "period": [
+    1693,
+    1693
+   ],
+   "place_hint": "Batahan",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 116.8,
+   "y": 68.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 56.737,
     "y": 42,
@@ -37792,7 +38064,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 116.8,
+   "x": 118.0,
    "y": 41.5,
    "z": 1.5
   },
@@ -37828,7 +38100,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 118.0,
+   "x": 119.2,
    "y": 38.0,
    "z": 1.5
   },
@@ -38297,9 +38569,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 21.0,
+    "x": 20.594,
     "y": 70,
-    "z": 0.0
+    "z": 0.372
    },
    "evidence": [
     {
@@ -38326,7 +38598,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 119.2,
+   "x": 120.4,
    "y": 70.0,
    "z": 1.5
   },
@@ -38362,7 +38634,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 120.4,
+   "x": 121.6,
    "y": 70.0,
    "z": 1.5
   },
@@ -38682,7 +38954,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 121.6,
+   "x": 122.8,
    "y": 48.0,
    "z": 1.5
   }
@@ -40271,7 +40543,7 @@
    "lane_z": 0,
    "last_year": 1695,
    "n_attestations": 95,
-   "n_holders": 13,
+   "n_holders": 15,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -40327,9 +40599,9 @@
    "id": "PLACE:TIKU",
    "label": "Tiku",
    "lane_z": 0,
-   "last_year": 1672,
+   "last_year": 1695,
    "n_attestations": 48,
-   "n_holders": 0,
+   "n_holders": 2,
    "pattern": "ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\\s*cal|bandhaer\\s*gal",
    "researcher_glosses": [],
    "slot_x": 7,
@@ -40828,9 +41100,9 @@
    "id": "PLACE:UMUM",
    "label": "Pesisir barat (tempat tak tentu)",
    "lane_z": 0,
-   "last_year": 1689,
+   "last_year": 1693,
    "n_attestations": 19,
-   "n_holders": 7,
+   "n_holders": 8,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,
@@ -44008,11 +44280,37 @@
     "GM04"
    ]
   },
+  "H:PANGLIMA_RADJA_PADANG_1684": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-068",
+    "LM-069",
+    "LM-070"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
   "H:PANGLIMA_RADJA_PADANG_1688": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
     "LM-122",
     "LM-123"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
+   ]
+  },
+  "H:PANGLIMA_RADJA_PADANG_1695": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-125"
    ],
    "source_documents": [
     "gm-vol04-05"
@@ -44106,6 +44404,32 @@
     "DR1666-1667"
    ]
   },
+  "H:RADJA_EBRAHIM_TIKU_1695": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-125"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
+   ]
+  },
+  "H:RADJA_EBRAIM_TIKU_1684": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-068",
+    "LM-069",
+    "LM-070"
+   ],
+   "source_documents": [
+    "CD3"
+   ],
+   "volumes": [
+    "CD3"
+   ]
+  },
   "H:RADJA_KETJIL_1688": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -44182,6 +44506,29 @@
    ],
    "volumes": [
     "DR1666-1667"
+   ]
+  },
+  "H:SETONGEL_BATAHAN_1693": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-075",
+    "LM-076",
+    "LM-077",
+    "LM-078",
+    "LM-079",
+    "LM-080",
+    "LM-081",
+    "LM-082",
+    "LM-083",
+    "LM-084",
+    "LM-085",
+    "LM-086"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
    ]
   },
   "H:SIERE_NARA_SILLIDA_1667": {

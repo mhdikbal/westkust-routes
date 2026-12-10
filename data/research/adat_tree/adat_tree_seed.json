@@ -172,6 +172,27 @@
       ],
       "holder_id": "H:SULTAN_SAMPORNA_1681",
       "scope": "HOLDER_AT_TIME"
+    },
+    {
+      "alias_forms": [
+        "Setongel",
+        "Radja Kitchil"
+      ],
+      "alias_id": "AL:SETONGEL_RADJA_KITCHIL_BATAHAN_1693",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD4.md",
+            "line_end": 1253,
+            "line_start": 1251,
+            "volume": "CD4"
+          },
+          "quote": "Setongel, alias Radja Kitchil, Radja Katiep"
+        }
+      ],
+      "holder_id": "H:SETONGEL_BATAHAN_1693",
+      "note": "CD4 1693 (Batahan): 'Setongel, alias Radja Kitchil, Radja Katiep'; tanda koma tidak menentukan apakah Radja Katiep alias ketiga atau orang lain. Satu dokumen; tidak disamakan dengan Radja Kitchil 1691 anak Panglima Radja.",
+      "scope": "HOLDER_AT_TIME"
     }
   ],
   "holder_links": [
@@ -1362,6 +1383,28 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 15964,
+            "line_start": 15962,
+            "volume": "CD3"
+          },
+          "quote": "radja Ebraim, tweede soon van Panglima Radja van Padang"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_RADJA_PADANG_1684",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "CD3 1684: ayah Radja Ebraim ('tweede soon'); anak pertama tidak disebut nama pada kalimat itu. Tidak ditautkan dengan Panglima Radja pada tahun lain.",
+      "period": "1684",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "Panglima Radja van Padang",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/GM/GeneraleMissiven_5.md",
             "line_end": 12850,
             "line_start": 12849,
@@ -1406,6 +1449,28 @@
       "identity_status": "UNRESOLVED",
       "note": "GM5 26 Maret 1691: disebut 'vader' Kitchil; dua putranya disebut: yang satu diusulkan sebagai hoofd-regent Priaman dan yang lain 'onder sodanigen titul 't gesag tot Ticou voert' (Tiku), tanpa nama. Tidak ditautkan dengan Panglima Radja 1683 atau 1688.",
       "period": "1691",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "panglima radja",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 33298,
+            "line_start": 33297,
+            "volume": "GM05"
+          },
+          "quote": "hooftponglou van Ticcu, genaemt Radja Ebrahim, zijnde den zoon van panglima radja"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_RADJA_PADANG_1695",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM5 1695: ayah hooftponglou Tiku Radja Ebrahim menurut kalimat yang sama. Tidak ditautkan dengan Panglima Radja pada tahun lain.",
+      "period": "1695",
       "place_hint": "Padang",
       "polity": "PADANG",
       "source_form": "panglima radja",
@@ -1686,6 +1751,50 @@
       "period": "1673",
       "place_hint": "Batangcapas/Indrapura",
       "source_form": "Radja Dewi",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 33298,
+            "line_start": 33297,
+            "volume": "GM05"
+          },
+          "quote": "hooftponglou van Ticcu, genaemt Radja Ebrahim, zijnde den zoon van panglima radja"
+        }
+      ],
+      "holder_id": "H:RADJA_EBRAHIM_TIKU_1695",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "GM5 1695: hooftponglou Tiku, dikeluhkan karena kekerasan; disebut anak Panglima Radja. Tidak ditautkan dengan Radja Ebraim 1684. Tidak disamakan dengan Radja Ibrahim, ex-radja Priaman yang memberontak (CD3 1684, GM5 1687), atau dengan pemegang lain; kesamaan ejaan bukan bukti satu orang.",
+      "period": "1695",
+      "place_hint": "Tiku",
+      "polity": "OTHER",
+      "source_form": "Radja Ebrahim",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 15964,
+            "line_start": 15962,
+            "volume": "CD3"
+          },
+          "quote": "radja Ebraim, tweede soon van Panglima Radja van Padang"
+        }
+      ],
+      "holder_id": "H:RADJA_EBRAIM_TIKU_1684",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "CD3 kontrak Priaman 1684 (CDLXXIV): 'tweede soon' Panglima Radja Padang, ditetapkan sebagai wakil atau kuasa commandeur di Tiku. Tidak disamakan dengan Radja Ibrahim, ex-radja Priaman yang memberontak (CD3 1684, GM5 1687), atau dengan pemegang lain; kesamaan ejaan bukan bukti satu orang.",
+      "period": "1684",
+      "place_hint": "Tiku",
+      "polity": "OTHER",
+      "source_form": "radja Ebraim",
       "title_line_id": null
     },
     {
@@ -2199,6 +2308,28 @@
       "place_hint": "Painan/Sillida",
       "source_form": "Radja van Pandjang",
       "title_line_id": "TITLE:RADJA_PANJANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD4.md",
+            "line_end": 1253,
+            "line_start": 1251,
+            "volume": "CD4"
+          },
+          "quote": "Setongel, alias Radja Kitchil, Radja Katiep"
+        }
+      ],
+      "holder_id": "H:SETONGEL_BATAHAN_1693",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "CD4 kontrak Batahan 1693: pongelous bernama Setongel dengan alias Radja Kitchil dan Radja Katiep (urutan nama pada kalimat tidak menentukan apakah dua alias atau dua orang). Pernyataan alias satu dokumen; tidak disamakan dengan Radja Kitchil 1691 anak Panglima Radja atau tokoh lain.",
+      "period": "1693",
+      "place_hint": "Batahan",
+      "polity": "OTHER",
+      "source_form": "Setongel",
+      "title_line_id": null
     },
     {
       "evidence": [
@@ -3287,6 +3418,40 @@
       "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara",
       "relation_type": "SIBLING",
       "to_id": "H:BENDAHARA_PADANG_1683"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:PANGLIMA_RADJA_RADJA_EBRAHIM_PARENT_CHILD_1695",
+      "from_id": "H:PANGLIMA_RADJA_PADANG_1695",
+      "interpretation_caveat": "Istilah Belanda dalam dokumen VOC; 'soon' bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu dokumen.",
+      "kin_term_source": "zoon",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 33298,
+        "line_start": 33297,
+        "volume": "GM05"
+      },
+      "quote": "hooftponglou van Ticcu, genaemt Radja Ebrahim, zijnde den zoon van panglima radja",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_EBRAHIM_TIKU_1695"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:PANGLIMA_RADJA_RADJA_EBRAIM_PARENT_CHILD_1684",
+      "from_id": "H:PANGLIMA_RADJA_PADANG_1684",
+      "interpretation_caveat": "Istilah Belanda dalam dokumen VOC; 'soon' bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu dokumen.",
+      "kin_term_source": "tweede soon",
+      "locator": {
+        "file": "docs/cd/CD3.md",
+        "line_end": 15964,
+        "line_start": 15962,
+        "volume": "CD3"
+      },
+      "quote": "radja Ebraim, tweede soon van Panglima Radja van Padang",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_EBRAIM_TIKU_1684"
     },
     {
       "attested_by_source": true,
