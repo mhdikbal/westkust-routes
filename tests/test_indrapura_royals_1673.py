@@ -74,12 +74,18 @@ class IndrapuraRoyals(unittest.TestCase):
             self.assertIn("usulan asisten riset", n.lower(), hid)
             self.assertIn("bukan sisi kerabat", n.lower(), hid)
             self.assertIn("Quitchil", n, hid)
+        # Satu-satunya sisi yang boleh menyentuh Bendahara Padang 1683: SIBLING dari pernyataan GM4 langsung
+        # ("sijn ouder broeder Dato Bandhara"), bukan dari rantai bersyarat Quitchil / Radja Bandara (2026-12-10).
+        allowed = {"K:PANGLIMA_RADJA_BENDAHARA_PADANG_SIBLING_1683"}
         for k in self.seed["kin_edges"]:
             for hid in ("H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673", "H:BENDAHARA_PADANG_1683"):
+                if hid == "H:BENDAHARA_PADANG_1683" and k["edge_id"] in allowed:
+                    self.assertEqual((k["relation_type"], k["locator"]["volume"]), ("SIBLING", "GM04"))
+                    continue
                 self.assertNotIn(hid, (k["from_id"], k["to_id"]))
 
     def test_counts(self):
-        self.assertEqual(len(self.seed["holders"]), 96)   # 82 + 3 pemegang Panglima Tsiaya/Taya/Tsjaja Radja (2026-12-09)
+        self.assertEqual(len(self.seed["holders"]), 97)   # 82 + 3 pemegang Panglima Tsiaya/Taya/Tsjaja Radja (2026-12-09)
 
 
 if __name__ == "__main__":

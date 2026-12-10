@@ -708,7 +708,7 @@
       "holder_id": "H:BENDAHARA_PADANG_1683",
       "holder_kind": "TITLED_AT_TIME",
       "identity_status": "UNRESOLVED",
-      "note": "Pemegang jabatan pada waktu itu; identitas individu tidak ditetapkan dan tidak ditautkan dengan pemegang di kerajaan lain. Usulan asisten riset (belum diputuskan peneliti), BUKAN sisi kerabat: rantai bersyarat dari tiga sumber terpisah. (1) DR1666-1667 L16272: orangcaya Quitchil kini bernama Panglima Radja. (2) DR1673 (surat Indrapura, satu pihak): Radja Bandara Zeychie Zalam adalah \"oom\" Quitchil. (3) GM IV 1683: Panglima Radja dan \"sijn ouder broeder Dato Bandhara\" di Padang. Bila ketiganya menunjuk orang yang sama, Dato Bandhara Padang adalah kakak Panglima Radja dan keponakan Radja Bandara Indrapura. \"oom\" tidak diperinci; kesamaan orang hanya diandaikan dari nama jabatan.",
+      "note": "Pemegang jabatan pada waktu itu; identitas individu tidak ditetapkan dan tidak ditautkan dengan pemegang di kerajaan lain. Usulan asisten riset (belum diputuskan peneliti), BUKAN sisi kerabat: rantai bersyarat dari tiga sumber terpisah. (1) DR1666-1667 L16272: orangcaya Quitchil kini bernama Panglima Radja. (2) DR1673 (surat Indrapura, satu pihak): Radja Bandara Zeychie Zalam adalah \"oom\" Quitchil. (3) GM IV 1683: Panglima Radja dan \"sijn ouder broeder Dato Bandhara\" di Padang. Bila ketiganya menunjuk orang yang sama, Dato Bandhara Padang adalah kakak Panglima Radja dan keponakan Radja Bandara Indrapura. \"oom\" tidak diperinci; kesamaan orang hanya diandaikan dari nama jabatan. Sisi SIBLING dengan Panglima Radja Padang 1683 dicatat terpisah (K:PANGLIMA_RADJA_BENDAHARA_PADANG_SIBLING_1683) hanya dari pernyataan GM4 'sijn ouder broeder Dato Bandhara'; rantai ke Quitchil dan Radja Bandara Indrapura di atas tetap hipotesis.",
       "period": "1683",
       "place_hint": "Padang",
       "polity": "PADANG",
@@ -1212,6 +1212,28 @@
       "place_hint": "binnenkant (sisi dalam)",
       "source_form": "desselffs neve",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_4.md",
+            "line_end": 24773,
+            "line_start": 24772,
+            "volume": "GM04"
+          },
+          "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_RADJA_PADANG_1683",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM4 19 Maret 1683: pembagian tugas pemerintahan ganda di Padang antara Panglima Radja dan 'sijn ouder broeder Dato Bandhara'. Pemegang pada waktu itu; identitas tidak ditetapkan dan tidak ditautkan dengan pemegang lain.",
+      "period": "1683",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "Panglima Radja",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
     },
     {
       "evidence": [
@@ -2925,6 +2947,23 @@
     },
     {
       "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:PANGLIMA_RADJA_BENDAHARA_PADANG_SIBLING_1683",
+      "from_id": "H:PANGLIMA_RADJA_PADANG_1683",
+      "interpretation_caveat": "'ouder broeder' (saudara lebih tua; GM menulis 'sijn ouder broeder Dato Bandhara' dari sudut Panglima Radja); istilah Belanda tidak menentukan saudara kandung atau sepersusuan, dan tidak menentukan garis matrilineal atau patrilineal; sisi ini hanya antara dua pemegang pada 1683.",
+      "kin_term_source": "ouder broeder",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_4.md",
+        "line_end": 24773,
+        "line_start": 24772,
+        "volume": "GM04"
+      },
+      "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara",
+      "relation_type": "SIBLING",
+      "to_id": "H:BENDAHARA_PADANG_1683"
+    },
+    {
+      "attested_by_source": true,
       "confidence": "LOW",
       "edge_id": "K:PASSYSIER_PARAMPOWAN_1697",
       "from_id": "H:RADJA_PASSYSIER_1697",
@@ -3631,6 +3670,20 @@
         "Mamvelia"
       ],
       "title_line_id": "TITLE:MAMOULIA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Panglima Radja (Padang)",
+      "layer": "LOCAL_GELAR",
+      "note": "Pemimpin Padang yang disebut bersama Dato Bandhara (jabatan Bendahara) pada banyak dokumen VOC 1666-1698; GM4 19 Maret 1683 menggambarkan pembagian tugas antara keduanya. Garis gelar ini dibuat untuk atestasi 1683; atestasi lain (DR, CD) belum dimasukkan. Tidak ada glosa peneliti dan tidak disamakan dengan Panglima Tsiaya/Taya/Tsjaja Radja.",
+      "source_forms": [
+        "Panglima Radja",
+        "Pangliema Radja",
+        "PangUma Radja",
+        "Panglima Radia"
+      ],
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
     },
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
