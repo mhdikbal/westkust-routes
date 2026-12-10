@@ -362,3 +362,19 @@ Akibat bagi register ini:
 - `TIDAK_ADA_PADANAN`: pencarian pada naskah tidak menemukan pernyataan terkait; hasil negatif bukan bukti ketiadaan.
 
 **Aturan tambahan.** (1) Setiap sel hasil harus merujuk kutipan pada kedua sisi. (2) Pembacaan UU yang bergantung pada tanda baca transliterasi (Bagian 12) ditandai `BERGANTUNG_TANDA_BACA` dan tidak dihitung sebagai `SEJALAN` penuh; ia berstatus `PERLU_UJI`. (3) Tambo tidak berurutan waktu; hasil tidak boleh memakai urutan tambo untuk menetapkan sebab atau waktu. (4) Tidak ada skor atau peringkat; hanya kosakata di atas. (5) Perubahan hasil sesudah penyusunan hanya sebagai catatan berlabel pasca-hoc.
+
+## 16. Bentuk nama pada daftar bernama UU Adat Lembaga dan nama Padang pada register VOC 1698-1715 (pra-pendaftaran deskriptif; ditulis 2026-12-10 SEBELUM penghitungan dan SEBELUM Tugas 32 dikumpulkan)
+
+**Keterbukaan.** Penulis sudah membaca kedua daftar UU (Tugas 31B: LST01 dan LST02) dan daftar nama VOC (50 bentuk pada `padang_offices_1698_1715.csv`) dan sudah melihat bahwa beberapa nama tampak mirip (Marah Laut, Raja Alam, Rajo Darat, Rajo di Hilir, Rajo Jambi, Rajo Mansyur). Aturan di bawah ditulis sesudah itu dan karena itu bersifat penelusuran bentuk nama, bukan uji.
+
+**Pertanyaan.** Berapa nama pada daftar bernama UU (LST01, 18 nama; LST02, 11 nama) yang bentuk namanya (setelah lipatan ejaan) sama dengan bentuk nama pada register VOC Padang 1698-1715?
+
+**Lipatan ejaan (tetap).** Huruf kecil; buang `tuanku`, `nan`, `datuk`, `dato`, `datou`, `datoe`, `di`, `de`, `d'`, tanda baca dan kata laras (`koto piliang`, `caniago`, `bodi caniago`); lipat `rajo`, `radja`, `raja` menjadi `raja`; `maharajo`, `maharadja`, `mahara` menjadi `maharaja`; `sultan`, `soutan`, `sutan` menjadi `sutan`; `mansyur`, `mansur`, `mangsor` menjadi `mansur`; `ilier`, `hilir` menjadi `hilir`; `laout`, `lauwt`, `laut` menjadi `laut`; `darad`, `darat` menjadi `darat`; `jamby`, `jambi` menjadi `jambi`; `mara`, `marah` menjadi `marah`; satu kata `maralaut` atau `moaralaout` menjadi `marah laut`. Tidak ada lipatan lain.
+
+**Kunci bentuk.** Dua kata pertama sesudah lipatan (gelar dan julukan, misalnya `raja alam`, `marah laut`). Nama dengan kurang dari dua kata sesudah lipatan tidak dihitung.
+
+**Hasil per nama UU (kosakata tetap).** `BENTUK_SAMA` (kunci sama dengan kunci minimal satu bentuk VOC; dicatat bentuk VOC dan tahun dokumennya), `TIDAK_ADA_BENTUK_SAMA`, `TIDAK_DIHITUNG` (kurang dari dua kata). Hasil `BENTUK_SAMA` adalah kesamaan ejaan, bukan identitas orang, bukan jabatan yang sama, dan bukan konfirmasi; tanggal naskah dan dokumen VOC tidak bersandingan.
+
+**Tidak dilakukan.** Tidak ada skor, peringkat, uji kemaknaan, atau kesimpulan bahwa daftar UU menyalin atau menyatakan daftar VOC. Daftar UU mana pun dengan kurang dari 10 nama dilabeli terlalu kecil untuk disimpulkan. Hanya dua daftar (LST01, LST02) yang dihitung; daftar lain tidak dimasukkan sebelum aturan ini diperluas lewat bagian baru.
+
+**Catatan naskah.** LST01 berjudul "penghulu nan duo belas" tetapi memuat 18 nama; LST02 melompati kata urut `keenam` (dari `kelima` ke `ketujuh`); keduanya dicatat sebagai keadaan naskah, bukan kesalahan yang diperbaiki. Pembacaan batas nama bergantung pada koma dan titik transliterasi (Bagian 12).
