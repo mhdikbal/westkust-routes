@@ -18,6 +18,7 @@ const GRAPH_BASE = 'http://127.0.0.1:8089/__prototype/hetpainancontract/graph/';
 const GRAPH_STATUS_LABEL = { UNRESOLVED: 'Belum terselesaikan', WEAK_CANDIDATE: 'Kandidat lemah' };
 const GRAF_STATUS_TEXT = 'Belum disetujui peneliti. Pemetaan ini kandidat, bukan identitas.';
 const TIMELINE_BASIS_TEXT = 'Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama';
+const READING_BASIS_TEXT = 'Pembacaan, bukan peristiwa yang sama dengan linimasa';
 
 const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM', 'POLITICAL']) };
@@ -46,6 +47,19 @@ async function main() {
   data.attestations = data.attestations || []; data.aById = new Map(data.attestations.map((a) => [a.id, a]));
   data.oById = new Map(Object.values(data.offices || {}).flat().map((o) => [o.id, o]));
   data.tlById = new Map(Object.values(data.timeline || {}).flat().map((ev) => [ev.id, ev]));
+  data.reading_markers = data.reading_markers || [];
+  data.rmByYear = new Map();
+  for (const rm of data.reading_markers) {
+    if (!data.rmByYear.has(rm.year)) data.rmByYear.set(rm.year, []);
+    data.rmByYear.get(rm.year).push(rm);
+  }
+  const patRows = [...new Set(data.reading_markers.filter((m) => m.pattern_group === 'POLA_LINTAS_DUA_TEMPAT').map((m) => m.pattern_row).filter(Boolean))];
+  const patBtn = $('btn-rm-pattern');
+  if (patBtn && patRows.length) {
+    patBtn.hidden = false;
+    patBtn.textContent = `Gejala lintas dua tempat (${patRows.length})`;
+    patBtn.title = 'Sorot 5 baris kelompok gejala lintas dua tempat (gejala, belum uji) pada pita waktu';
+  }
   const ay = data.attestations.map((a) => a.year); data.span = { min: Math.min(data.years.attested_min, ...ay), max: Math.max(data.years.attested_max, ...ay) };
   const kin = data.edges.filter((e) => e.type === 'KIN').length;
   $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.attestations.length} atestasi nama · ${data.secondary?.claims?.length || 0} klaim sekunder · ${data.span.min}–${data.span.max}`;
@@ -569,7 +583,7 @@ function holderTimelineHtml(h) {
   const unmapped = new Set(d.timeline_unmapped_volumes || []);
   const hasUnmappedVol = vols.some((v) => unmapped.has(v));
   const gapNote = hasUnmappedVol
-    ? '<p class="tl-gap-note"><span class="evbadge ev-ARSIP_BELUM_TERBACA">Celah ekstraksi</span> Volume ini belum diekstrak ke linimasa (celah ekstraksi); bukan bukti ketiadaan peristiwa.</p>'
+    ? '<p class="tl-gap-note"><span class="evbadge">Tanpa padanan linimasa</span> Volume ini tidak punya dokumen padanan di linimasa (linimasa_events.csv); pemegang ini berasal dari pembacaan di lapisan ranji. Ketiadaan tautan bukan bukti ketiadaan peristiwa.</p>'
     : '';
   let body = '';
   if (link && link.event_ids?.length) {
@@ -592,6 +606,53 @@ function renderTimelineYear(y) {
     <p class="warn tl-basis-label">${esc(TIMELINE_BASIS_TEXT)}.</p>
     ${evs.length ? `<ul>${evs.map((ev) => `<li><b>${ev.year}</b> · ${esc(ev.title)}<br><small>${esc(ev.source_document)} · hlm. ${esc(ev.source_page)} · ${esc(ev.event_type)}</small></li>`).join('')}</ul>`
       : '<p class="muted">Tidak ada peristiwa linimasa pada tahun ini.</p>'}`;
+}
+function rmLocText(loc) {
+  if (!loc) return '—';
+  const file = String(loc.file || '').split('/').pop();
+  return `${file} · baris ${loc.line_start}${loc.line_end && loc.line_end !== loc.line_start ? '–' + loc.line_end : ''}`;
+}
+function renderReadingCard(m) {
+  const isEd = m.status === 'CATATAN_EDITOR';
+  const statusBadge = isEd
+    ? '<span class="evbadge ev-CATATAN_EDITOR">Catatan editor (bukan pernyataan sumber)</span>'
+    : '<span class="evbadge ev-SUMBER_VOC">Pernyataan sumber VOC</span>';
+  const patBadge = m.pattern_group === 'POLA_LINTAS_DUA_TEMPAT' && m.pattern_status
+    ? ` <span class="evbadge ev-POLA_GEJALA">${esc(m.pattern_status)}</span>${m.pattern_row ? ` <span class="muted small">(${esc(m.pattern_row)})</span>` : ''}`
+    : '';
+  const linksHtml = m.holder_links?.length
+    ? `<p class="rm-holder-links">Tautan pemegang (<b>tumpang lokator</b>, bukan kecocokan periode dan bukan identitas): ${m.holder_links.map((hl) => `<a href="#" data-focus="${esc(hl.holder_id)}">${esc(nameOf(hl.holder_id))}</a>`).join(' · ')}</p>`
+    : '';
+  return `<article class="rm-card" data-rm-id="${esc(m.id)}" data-status="${esc(m.status)}"${m.pattern_group ? ` data-pattern-group="${esc(m.pattern_group)}"` : ''}>
+    <div class="rm-card-head"><span class="rm-id">${esc(m.id)}</span> <b>${esc(m.label)}</b>${m.place ? ` <span class="rm-place">· ${esc(m.place)}</span>` : ''} ${statusBadge}${patBadge}</div>
+    <blockquote lang="nl" class="${isEd ? 'sec' : ''}">“${esc(m.quote)}”<span class="loc">${esc(rmLocText(m.locator))} · ${esc(m.source_csv)}</span></blockquote>
+    ${m.reading ? `<p class="small"><b>Catatan bacaan:</b> ${esc(m.reading)}</p>` : ''}
+    <p class="muted small">${esc(m.caveat)}</p>
+    ${linksHtml}
+  </article>`;
+}
+function renderReadingYear(y) {
+  const items = state.data.rmByYear?.get(y) || [];
+  const nEd = items.filter((m) => m.status === 'CATATAN_EDITOR').length;
+  const nVoc = items.length - nEd;
+  return `<h2>Pembacaan ranji tahun ${y} (${items.length})</h2>
+    <p class="muted rm-basis-label">${esc(READING_BASIS_TEXT)}.</p>
+    <p class="small muted">${nVoc} pernyataan sumber VOC · ${nEd} catatan editor (bukan pernyataan sumber)</p>
+    ${items.length ? items.map(renderReadingCard).join('') : '<p class="muted">Tidak ada penanda pembacaan ranji pada tahun ini.</p>'}`;
+}
+function renderReadingPatternGroup() {
+  const items = (state.data.reading_markers || []).filter((m) => m.pattern_group === 'POLA_LINTAS_DUA_TEMPAT');
+  const byRow = new Map();
+  for (const m of items) {
+    const key = m.pattern_row || String(m.year);
+    if (!byRow.has(key)) byRow.set(key, []);
+    byRow.get(key).push(m);
+  }
+  const rows = [...byRow.entries()].sort((a, b) => (a[1][0]?.year || 0) - (b[1][0]?.year || 0));
+  return `<h2>Kelompok gejala lintas dua tempat (${rows.length} baris · ${items.length} penanda)</h2>
+    <p class="muted rm-basis-label">${esc(READING_BASIS_TEXT)}.</p>
+    <p class="rm-pattern-note">Kelompok gejala (sampel kecil, satu sumber VOC per baris); belum diuji terhadap aturan terkunci. Bukan aturan, bukan kesimpulan, dan bukan hubungan identitas.</p>
+    ${rows.map(([row, list]) => `<section class="rm-group" data-pattern-row="${esc(row)}"><h3>${esc(row)}</h3>${list.map(renderReadingCard).join('')}</section>`).join('')}`;
 }
 function renderHolder(h) {
   const d = state.data; const t = h.title_line_id ? d.tById.get(h.title_line_id) : null;
@@ -1010,6 +1071,11 @@ function wireUi() {
   $('btn-crosstest')?.addEventListener('click', () => openRightPanel('btn-crosstest', renderCrosstest(), true));
   $('btn-crossread')?.addEventListener('click', () => openRightPanel('btn-crossread', renderCrossreadPanel(), true));
   $('btn-yearlist').addEventListener('click', () => openRightPanel(null, renderYearList(state.year), true));
+  $('btn-rm-pattern')?.addEventListener('click', () => {
+    const on = $('ribbon').classList.toggle('rm-pattern-highlight');
+    $('btn-rm-pattern').setAttribute('aria-pressed', String(on));
+    if (on) openRightPanel(null, renderReadingPatternGroup(), true);
+  });
   $('btn-toggle-left')?.addEventListener('click', () => {
     const on = document.body.classList.toggle('hide-left');
     $('btn-toggle-left').setAttribute('aria-pressed', String(on));
@@ -1164,11 +1230,33 @@ function buildRibbon() {
   const lines = [...d.title_lines].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.layer > b.layer ? 1 : -1));
   const W = Math.max(host.clientWidth, 700); const rowH = 14; const left = 230;
   RB = { left, w: W - left - 20, y0: d.years.min, y1: d.years.max };
-  const H = lines.length * rowH + 30;
-  let s = `<svg width="${W}" height="${H}" role="group" aria-label="Pita waktu: atestasi pemegang per garis gelar dan penanda linimasa">`;
-  for (let y = d.years.min; y <= d.years.max; y += 5) s += `<line x1="${ribbonX(y)}" x2="${ribbonX(y)}" y1="0" y2="${H - 22}" stroke="${css('--line')}"/><text x="${ribbonX(y) - 10}" y="${H - 2}">${y}</text>`;
+  const topBand = 64;
+  const H = topBand + lines.length * rowH + 8;
+  let s = `<svg width="${W}" height="${H}" role="group" aria-label="Pita waktu: penanda linimasa, pembacaan ranji, dan atestasi pemegang per garis gelar">`;
+  for (let y = d.years.min; y <= d.years.max; y += 5) s += `<line x1="${ribbonX(y)}" x2="${ribbonX(y)}" y1="14" y2="${H - 4}" stroke="${css('--line')}"/><text x="${ribbonX(y) - 10}" y="10">${y}</text>`;
+  const tlY = 23;
+  s += `<text class="rb-row-lbl" x="4" y="${tlY + 3}">Linimasa (event)</text>`;
+  for (let y = d.years.min; y <= d.years.max; y++) {
+    const evs = d.timeline?.[String(y)];
+    if (!evs?.length) continue;
+    const tx = ribbonX(y);
+    s += `<g class="tl-marker" tabindex="0" role="button" data-year="${y}" aria-label="Linimasa tahun ${y} (${evs.length} peristiwa)"><polygon points="${tx},${tlY - 5} ${tx + 5},${tlY} ${tx},${tlY + 5} ${tx - 5},${tlY}"/><title>Linimasa ${y} (${evs.length} peristiwa) — ${esc(TIMELINE_BASIS_TEXT)}</title></g>`;
+  }
+  const rmY = 39;
+  s += `<text class="rb-row-lbl" x="4" y="${rmY + 3}">Pembacaan ranji</text>`;
+  for (let y = d.years.min; y <= d.years.max; y++) {
+    const items = d.rmByYear?.get(y);
+    if (!items?.length) continue;
+    const tx = ribbonX(y);
+    const hasPat = items.some((m) => m.pattern_group === 'POLA_LINTAS_DUA_TEMPAT');
+    const onlyEd = items.every((m) => m.status === 'CATATAN_EDITOR');
+    const cls = `rm-marker${hasPat ? ' has-pattern' : ''}${onlyEd ? ' only-editor' : ''}`;
+    const patHint = hasPat ? ' · memuat gejala lintas dua tempat (gejala, belum uji)' : '';
+    s += `<g class="${cls}" tabindex="0" role="button" data-year="${y}" data-count="${items.length}" aria-label="Pembacaan ranji tahun ${y} (${items.length} penanda${patHint})">${hasPat ? `<circle class="rm-pat-ring" cx="${tx}" cy="${rmY}" r="7.5"/>` : ''}<polygon class="rm-tri" points="${tx},${rmY - 5} ${tx + 5},${rmY + 4} ${tx - 5},${rmY + 4}"/>${items.length > 1 ? `<text class="rm-count" x="${tx}" y="${rmY + 13}" text-anchor="middle">${items.length}</text>` : ''}<title>Pembacaan ranji ${y} (${items.length} penanda${patHint}) — ${esc(READING_BASIS_TEXT)}</title></g>`;
+  }
+  s += `<line x1="0" x2="${W}" y1="57" y2="57" stroke="${css('--line')}"/>`;
   lines.forEach((t, i) => {
-    const yy = i * rowH + 10; const color = t.layer === 'LOCAL_GELAR' ? css('--local') : css('--l1');
+    const yy = topBand + i * rowH + 6; const color = t.layer === 'LOCAL_GELAR' ? css('--local') : css('--l1');
     s += `<text x="4" y="${yy + 4}">${esc(t.label.length > 34 ? t.label.slice(0, 33) + '…' : t.label)}</text>`;
     for (const h of d.holders.filter((h) => h.title_line_id === t.id)) {
       const x0 = ribbonX(h.period[0]); const x1 = ribbonX(h.period[1]);
@@ -1176,14 +1264,8 @@ function buildRibbon() {
       s += `<circle class="dot" tabindex="0" role="button" data-id="${esc(h.id)}" cx="${(x0 + x1) / 2}" cy="${yy}" r="4" fill="${color}" aria-label="${esc(h.label)}, ${periodText(h.period)}"><title>${esc(h.label)} (${periodText(h.period)})</title></circle>`;
     }
   });
-  const tlY = H - 17;
-  for (let y = d.years.min; y <= d.years.max; y++) {
-    const evs = d.timeline?.[String(y)];
-    if (!evs?.length) continue;
-    const tx = ribbonX(y);
-    s += `<g class="tl-marker" tabindex="0" role="button" data-year="${y}" aria-label="Linimasa tahun ${y} (${evs.length} peristiwa)"><polygon points="${tx},${tlY - 5} ${tx + 5},${tlY} ${tx},${tlY + 5} ${tx - 5},${tlY}"/><title>Linimasa ${y} (${evs.length} peristiwa) — ${esc(TIMELINE_BASIS_TEXT)}</title></g>`;
-  }
-  s += `<line class="yearline" x1="0" x2="0" y1="0" y2="${H - 22}" stroke="${css('--focus')}" stroke-width="2"/></svg>`;
+  const initX = state.year != null ? ribbonX(state.year) : 0;
+  s += `<line class="yearline" x1="${initX}" x2="${initX}" y1="14" y2="${H - 4}" stroke="${css('--focus')}" stroke-width="2"/></svg>`;
   host.innerHTML = s;
   host.querySelectorAll('.dot').forEach((c) => {
     c.addEventListener('click', () => focus(c.dataset.id));
@@ -1191,6 +1273,11 @@ function buildRibbon() {
   });
   host.querySelectorAll('.tl-marker').forEach((m) => {
     const open = () => { const yr = Number(m.dataset.year); setYear(yr, false); openRightPanel(null, renderTimelineYear(yr), true); };
+    m.addEventListener('click', open);
+    m.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
+  });
+  host.querySelectorAll('.rm-marker').forEach((m) => {
+    const open = () => { const yr = Number(m.dataset.year); setYear(yr, false); openRightPanel(null, renderReadingYear(yr), true); };
     m.addEventListener('click', open);
     m.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
   });

@@ -1262,7 +1262,7 @@ if (webgl) {
     `${bot.widths} ov=${bot.overlap} theme=${themeBefore}->${afterTheme.theme} x1=${Math.round(afterTheme.x1)}`);
 }
 
-// ---- V-108..V-109: cakupan linimasa & catatan celah ekstraksi (Tugas 34) ----
+// ---- V-108..V-109: cakupan linimasa & catatan tanpa padanan linimasa (Tugas 34) ----
 {
   const FORB_T34 = /(terbukti|dikonfirmasi|membuktikan|skor\b|peringkat|orang yang sama|identik|disetujui)/i;
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -1351,13 +1351,171 @@ if (webgl) {
     const tl = document.getElementById('holder-timeline');
     return { gapCount: tl?.querySelectorAll('.tl-gap-note').length ?? -1, tlTxt: tl?.innerText || '' };
   });
-  const WANT_GAP = 'Volume ini belum diekstrak ke linimasa (celah ekstraksi); bukan bukti ketiadaan peristiwa.';
+  const WANT_GAP = 'Volume ini tidak punya dokumen padanan di linimasa (linimasa_events.csv); pemegang ini berasal dari pembacaan di lapisan ranji. Ketiadaan tautan bukan bukti ketiadaan peristiwa.';
   const crOk = Math.min(crT34Light.covCr, crT34Light.gapCr, crT34Dark.covCr, crT34Dark.gapCr) >= 4.5;
-  ok('V-109 catatan celah ekstraksi muncul untuk pemegang DR1673, tidak muncul untuk DR1663 & volume berpadanan, kontras AA terang/gelap, tanpa kata terlarang',
+  ok('V-109 catatan tanpa padanan linimasa muncul untuk pemegang DR1673, tidak muncul untuk DR1663 & volume berpadanan, kontras AA terang/gelap, tanpa kata terlarang',
     gap1673.hasGapEl && gap1673.tlTxt.includes('Tidak ada padanan sumber di linimasa') && gap1673.gapTxt.includes(WANT_GAP) && !FORB_T34.test(gap1673.tlTxt) &&
-    gap1663.gapCount === 0 && !gap1663.tlTxt.includes('Volume ini belum diekstrak ke linimasa') &&
-    gapMappedEmpty.gapCount === 0 && !gapMappedEmpty.tlTxt.includes('Volume ini belum diekstrak ke linimasa') && crOk,
+    gap1663.gapCount === 0 && !gap1663.tlTxt.includes('Volume ini tidak punya dokumen padanan di linimasa') &&
+    gapMappedEmpty.gapCount === 0 && !gapMappedEmpty.tlTxt.includes('Volume ini tidak punya dokumen padanan di linimasa') && crOk,
     `dr1673=${gap1673.hasGapEl} dr1663=${gap1663.gapCount} mappedEmpty=${gapMappedEmpty.gapCount} crL=${crT34Light.covCr}/${crT34Light.gapCr} crD=${crT34Dark.covCr}/${crT34Dark.gapCr}`);
+}
+
+// ---- V-110..V-112: penanda pembacaan ranji di pita waktu & kelompok gejala lintas dua tempat (Tugas 35) ----
+{
+  const FORB_T35 = /(terbukti|dikonfirmasi|membuktikan|skor\b|peringkat|orang yang sama|identik|disetujui)/i;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(400);
+
+  const rmDesk = await page.evaluate(() => {
+    const leg = document.getElementById('ev-legend');
+    const st = document.getElementById('stage');
+    const legKey = leg?.querySelector('.ev-key-ranji');
+    const legMark = leg?.querySelector('.ev-mark-ranji');
+    const legR = leg?.getBoundingClientRect();
+    const stR = st?.getBoundingClientRect();
+    const d = window.adatViz.state.data;
+    const expectedYears = new Set((d.reading_markers || []).map((m) => m.year)).size;
+    const markers = [...document.querySelectorAll('#ribbon .rm-marker')];
+    const allTri = markers.every((m) => !!m.querySelector('.rm-tri'));
+    const noLine = markers.every((m) => m.querySelectorAll('line, path').length === 0);
+    const c1705 = document.querySelector('#ribbon .rm-marker[data-year="1705"] .rm-count')?.textContent?.trim();
+    const c1667 = document.querySelector('#ribbon .rm-marker[data-year="1667"] .rm-count')?.textContent?.trim();
+    const rbR = document.getElementById('ribbon')?.getBoundingClientRect();
+    const cards = [...document.querySelectorAll('.label.card')].filter((c) => {
+      const cs = getComputedStyle(c); const cr = c.getBoundingClientRect();
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && cr.width > 0 && cr.height > 0;
+    }).map((c) => c.getBoundingClientRect());
+    let ov = 0;
+    for (const cr of cards) {
+      if (rbR && rbR.left < cr.right - 1 && cr.left < rbR.right - 1 && rbR.top < cr.bottom - 1 && cr.top < rbR.bottom - 1) ov++;
+    }
+    return {
+      legOk: !!(legKey && legMark && /Pembacaan ranji/.test(legKey.innerText) && legR && stR && legR.bottom <= stR.top + 1),
+      expectedYears,
+      markerCount: markers.length,
+      allTri,
+      noLine,
+      c1705,
+      c1667,
+      ov,
+    };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  const rmMob = await page.evaluate(() => {
+    const k = document.querySelector('#ev-legend .ev-key-ranji')?.getBoundingClientRect();
+    return { vis: !!(k && k.width > 0 && k.height > 0), hScroll: document.documentElement.scrollWidth - window.innerWidth };
+  });
+  ok('V-110 legenda pembacaan ranji, baris penanda segitiga pada pita waktu dikelompokkan per tahun dengan jumlah, tanpa garis antar penanda, tanpa tumpang-tindih atau gulir 390px',
+    rmDesk.legOk && rmDesk.markerCount === rmDesk.expectedYears && rmDesk.markerCount === 43 && rmDesk.allTri && rmDesk.noLine &&
+    rmDesk.c1705 === '31' && rmDesk.c1667 === '21' && rmDesk.ov === 0 && rmMob.vis && rmMob.hScroll <= 1,
+    `markers=${rmDesk.markerCount}/${rmDesk.expectedYears} c1705=${rmDesk.c1705} c1667=${rmDesk.c1667} ov=${rmDesk.ov} mobVis=${rmMob.vis} mobHs=${rmMob.hScroll}`);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(350);
+
+  await page.locator('#ribbon .rm-marker[data-year="1689"]').click();
+  await page.waitForTimeout(250);
+  const rm1689 = await page.evaluate(() => {
+    const pb = document.getElementById('panel-body');
+    const txt = pb?.innerText || '';
+    const pq100 = (window.adatViz.state.data.reading_markers || []).find((m) => m.id === 'PQ100');
+    return {
+      txt,
+      hasBasis: /pembacaan, bukan peristiwa yang sama dengan linimasa/i.test(txt),
+      hasQuote: !!(pq100 && txt.includes(pq100.quote)),
+      hasLoc: /baris\s+\d+/.test(txt),
+      hasCaveat: !!(pq100 && txt.includes(pq100.caveat)),
+      hasEdBadge: /Catatan editor \(bukan pernyataan sumber\)/.test(txt),
+      hasPatBadge: /gejala, belum uji/.test(txt),
+    };
+  });
+
+  await page.locator('#ribbon .rm-marker[data-year="1667"]').click();
+  await page.waitForTimeout(250);
+  const rm1667 = await page.evaluate(() => {
+    const pb = document.getElementById('panel-body');
+    const txt = pb?.innerText || '';
+    const pq022 = (window.adatViz.state.data.reading_markers || []).find((m) => m.id === 'PQ022');
+    return {
+      txt,
+      hasVocBadge: /Pernyataan sumber VOC/.test(txt),
+      hasOverlapBasis: /tumpang lokator/i.test(txt),
+      hasQuote: !!(pq022 && txt.includes(pq022.quote)),
+    };
+  });
+  ok('V-111 klik penanda pembacaan ranji membuka panel dengan kutipan Belanda, lokator, caveat, lencana catatan editor tersendiri, dan tautan tumpang lokator tanpa kata terlarang',
+    rm1689.hasBasis && rm1689.hasQuote && rm1689.hasLoc && rm1689.hasCaveat && rm1689.hasEdBadge && rm1689.hasPatBadge && !FORB_T35.test(rm1689.txt) &&
+    rm1667.hasVocBadge && rm1667.hasOverlapBasis && rm1667.hasQuote && !FORB_T35.test(rm1667.txt),
+    `1689(basis=${rm1689.hasBasis},q=${rm1689.hasQuote},ed=${rm1689.hasEdBadge},pat=${rm1689.hasPatBadge}) 1667(voc=${rm1667.hasVocBadge},tumpang=${rm1667.hasOverlapBasis},q=${rm1667.hasQuote})`);
+
+  await page.locator('#btn-rm-pattern').click();
+  await page.waitForTimeout(250);
+  const patState = await page.evaluate(() => {
+    const rb = document.getElementById('ribbon');
+    const pb = document.getElementById('panel-body');
+    const cards = [...(pb?.querySelectorAll('.rm-card') || [])];
+    const groups = [...(pb?.querySelectorAll('.rm-group') || [])];
+    const edIds = cards.filter((c) => /Catatan editor \(bukan pernyataan sumber\)/.test(c.innerText)).map((c) => c.dataset.rmId);
+    const allHaveBadge = cards.length === 9 && cards.every((c) => (c.querySelector('.ev-POLA_GEJALA')?.innerText?.trim() || '') === 'gejala, belum uji');
+    const txt = pb?.innerText || '';
+    return {
+      highlighted: !!(rb && rb.classList.contains('rm-pattern-highlight')),
+      yearMarkers: document.querySelectorAll('#ribbon .rm-marker.has-pattern').length,
+      groups: groups.length,
+      cards: cards.length,
+      allHaveBadge,
+      edIds,
+      noRuleFraming: /bukan aturan/i.test(txt) && /bukan kesimpulan/i.test(txt) && /bukan hubungan identitas/i.test(txt),
+      txt,
+    };
+  });
+
+  const measureT35Contrast = async (theme) => {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    await page.waitForTimeout(100);
+    return page.evaluate(() => {
+      const parseRgb = (str) => {
+        const c = document.createElement('canvas'); c.width = c.height = 1;
+        const ctx = c.getContext('2d'); ctx.fillStyle = str; ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r, g, b];
+      };
+      const lum = ([r, g, b]) => {
+        const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const cr = (a, b) => { const la = lum(parseRgb(a)), lb = lum(parseRgb(b)); return Number(((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)).toFixed(2)); };
+      const leg = document.getElementById('ev-legend');
+      const key = leg.querySelector('.ev-key-ranji');
+      const card = document.querySelector('#panel-body .rm-card');
+      const badge = card.querySelector('.ev-POLA_GEJALA');
+      const btn = document.getElementById('btn-rm-pattern');
+      const tb = document.querySelector('.timebar');
+      return {
+        legCr: cr(getComputedStyle(key).color, getComputedStyle(leg).backgroundColor),
+        cardCr: cr(getComputedStyle(card).color, getComputedStyle(card).backgroundColor),
+        badgeCr: cr(getComputedStyle(badge).color, getComputedStyle(card).backgroundColor),
+        btnCr: cr(getComputedStyle(btn).color, getComputedStyle(tb).backgroundColor),
+      };
+    });
+  };
+  const crT35Light = await measureT35Contrast('light');
+  const crT35Dark = await measureT35Contrast('dark');
+  await page.evaluate(() => { delete document.documentElement.dataset.theme; });
+  await page.locator('#btn-rm-pattern').click();
+  await page.waitForTimeout(100);
+
+  const crT35Ok = Math.min(crT35Light.legCr, crT35Light.cardCr, crT35Light.badgeCr, crT35Light.btnCr,
+    crT35Dark.legCr, crT35Dark.cardCr, crT35Dark.badgeCr, crT35Dark.btnCr) >= 4.5;
+  ok('V-112 kelompok pola lintas dua tempat (5 baris, 9 penanda) menyorot penanda, memakai lencana persis "gejala, belum uji", kontras AA terang/gelap, tanpa kata terlarang',
+    patState.highlighted && patState.yearMarkers === 5 && patState.groups === 5 && patState.cards === 9 && patState.allHaveBadge &&
+    ['PQ100', 'PQ102', 'PO008'].every((id) => patState.edIds.includes(id)) && patState.noRuleFraming && !FORB_T35.test(patState.txt) && crT35Ok,
+    `yrs=${patState.yearMarkers} grp=${patState.groups} cards=${patState.cards} crL=${crT35Light.legCr}/${crT35Light.cardCr}/${crT35Light.badgeCr}/${crT35Light.btnCr} crD=${crT35Dark.legCr}/${crT35Dark.cardCr}/${crT35Dark.badgeCr}/${crT35Dark.btnCr}`);
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
