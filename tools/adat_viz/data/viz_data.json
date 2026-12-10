@@ -34115,7 +34115,7 @@
  "findings": [
   {
    "badge": "SUMBER_VOC",
-   "caution": "Satu pihak (VOC); catatan editor GM menafsirkan \"Radja Perampuan\" sebagai penguasa perempuan; belum diuji dengan sumber Inggris.",
+   "caution": "Sisi VOC satu pihak; sisi Tambo gejala tanpa tahun; kesamaan \"ada penguasa perempuan\" tidak menyatukan Radja Parampowan dengan tokoh Tambo mana pun; belum diuji dengan sumber Inggris.",
    "evidence": [
     {
      "locator": {
@@ -34132,6 +34132,14 @@
       "line_start": 16874
      },
      "quote": "offwel de Keyserinne, de suster van Mametsia"
+    },
+    {
+     "locator": {
+      "file": "docs/TAMBO INDERAPURA_2023.md",
+      "line_end": 8808,
+      "line_start": 8807
+     },
+     "quote": "Kerajaan Raja Perempuan tidak berapa lama tiga tahun"
     }
    ],
    "holder_ids": [
@@ -34142,7 +34150,7 @@
     "H:RADJA_PASSYSIER_1697"
    ],
    "id": "F01",
-   "summary": "GM menyebut kerajaan Indrapura diserahkan sultan kepada kemenakan perempuannya, Radja Parampowan (1688); ia mundur ke Padang (1689), menulis kepada commandeur (1696), dan menjadi wali bersama Panglima Radja bagi sultan kecil Radja Passysier (1697). Tambo tidak memuat penguasa perempuan pada dekade itu.",
+   "summary": "GM menyebut kerajaan Indrapura diserahkan sultan kepada kemenakan perempuannya, Radja Parampowan (1688); ia mundur ke Padang (1689), menulis kepada commandeur (1696), dan menjadi wali bersama Panglima Radja bagi sultan kecil Radja Passysier (1697). Tambo Inderapura juga memuat raja-raja perempuan (Putri Narailan, Putri Saniah, Maharaja Perempuan Putri Siyah) dan satu \"Kerajaan Raja Perempuan tiga tahun\" yang disebut sesudah Sultan Sidi Alam Syah, tetapi tanpa tahun dan urutan Tambo bukan waktu.",
    "title": "Penguasa perempuan Indrapura, 1688-1697"
   },
   {
