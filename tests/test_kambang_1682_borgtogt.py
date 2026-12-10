@@ -28,8 +28,8 @@ class Kambang1682(unittest.TestCase):
 
     def test_columns_ids_and_year(self):
         self.assertEqual(list(self.rows[0]), COLS)
-        self.assertEqual(len(self.rows), 10)
-        self.assertEqual([r["id"] for r in self.rows], [f"KB{i:02d}" for i in range(1, 11)])
+        self.assertEqual(len(self.rows), 16)
+        self.assertEqual([r["id"] for r in self.rows], [f"KB{i:02d}" for i in range(1, 17)])
         for r in self.rows:
             self.assertEqual(r["year"], "1682")
             self.assertEqual(r["status"], "PERNYATAAN_SUMBER_VOC")
@@ -50,16 +50,26 @@ class Kambang1682(unittest.TestCase):
         self.assertIn("stellen ons tot borgen", by["KB08"]["quote"])
         self.assertEqual(by["KB02"]["form_as_written"], "TANPA_NAMA")
         # klausa penutup: pengesahan salinan 8 Juli 1682 oleh jurutulis VOC (ditulis tanpa spasi persis seperti dikirim peneliti)
-        self.assertIn("gecollationeert AccordeertPaganghdesen8Julij1682", by["KB10"]["quote"])
+        self.assertIn("gecollationeert AccordeertPadanghdesen8Julij1682", by["KB10"]["quote"])  # Padangh (d): dikoreksi peneliti setelah memeriksa scan; sebelumnya terbaca Pagangh
+        self.assertEqual(by["KB10"]["place_as_written"], "Padangh")
+        self.assertNotIn("Pagangh", by["KB10"]["quote"] + by["KB10"]["caveat"].replace("bukan Pagangh", ""))
         self.assertEqual(by["KB10"]["form_as_written"], "Jordaen Tedingh")
         self.assertIn("Eerste Clercq", by["KB10"]["role_as_written"])
         self.assertIn("1682", by["KB10"]["quote"])
+        # borgtocht kedua (7 Juli): Sulthan van Indrapoura menjamin Radja Adil; tempat Padang; klausa penutup memakai 'Padangh' (d)
+        self.assertIn("tot borgh voor Radja Adil", by["KB12"]["quote"])
+        self.assertEqual(by["KB11"]["place_as_written"], "Padang")
+        self.assertIn("onlusten of vorwerringh", by["KB13"]["quote"])
+        self.assertIn("onder werpenalleschuldigetrouw", by["KB14"]["quote"])
+        self.assertEqual(by["KB15"]["form_as_written"], "sultganmametchia")
+        self.assertIn("Padanghdesen8Julij1682", by["KB16"]["quote"])
+        self.assertEqual(by["KB16"]["form_as_written"], "Joedaen Tedingh")
         for rid in ("KB07", "KB09"):  # daftar tanda tangan: tidak dipecah
             self.assertIn(";", by[rid]["form_as_written"])
 
     def test_seed_validates_and_has_six_new_holders(self):
         self.assertEqual(S.validate(self.seed), [])
-        self.assertEqual(len(M.HOLDERS), 6)
+        self.assertEqual(len(M.HOLDERS), 8)
         for s in M.HOLDERS:
             self.assertIn(s["holder_id"], self.h)
         self.assertEqual(len(self.seed["kin_edges"]), 43)
@@ -84,13 +94,21 @@ class Kambang1682(unittest.TestCase):
             self.assertIn(k, n)
         self.assertIn("tidak ditautkan dengan radja cambang 1663", n)
 
+    def test_second_surety_holders_and_no_cross_year_merge(self):
+        a = self.h["H:RADJA_ADIL_1682"]
+        self.assertIn("tidak ditautkan dengan radja adil majulte 1716", a["note"].lower())
+        s = self.h["H:SULTHAN_INDRAPOURA_1682"]
+        self.assertEqual(s["polity"], "INDRAPURA")
+        self.assertIn("tidak ditautkan dengan sultan mametchia 1663", s["note"].lower())
+        self.assertTrue(any("sultganmametchia" in e["quote"] for e in s["evidence"]))
+
     def test_sirrenarra_is_a_title_line_attestation_not_a_merge(self):
         h = self.h["H:SIRRENARRA_SILLIDA_1682"]
         self.assertEqual((h["holder_kind"], h["title_line_id"], h["polity"]), ("TITLED_AT_TIME", "TITLE:SIRY_NARA", "BANDAR_X"))
         self.assertIn("tidak ditautkan dengan sirre narra sillida 1680", h["note"].lower())
 
     def test_list_names_and_voc_commandant_are_not_holders(self):
-        for forbidden in ("H:JOAN_VAN_LEENE", "H:JORDAEN_TEDINGH", "H:CHATIB_SULLIMAN", "H:RADJA_SAKOTO", "H:RADJA_COPAN", "H:RADJA_LOJA"):
+        for forbidden in ("H:JOAN_VAN_LEENE", "H:JORDAEN_TEDINGH", "H:JOEDAEN_TEDINGH", "H:CHATIB_SULLIMAN", "H:RADJA_SAKOTO", "H:RADJA_COPAN", "H:RADJA_LOJA"):
             self.assertFalse(any(k.startswith(forbidden) for k in self.h), forbidden)
 
     def test_apply_is_idempotent(self):

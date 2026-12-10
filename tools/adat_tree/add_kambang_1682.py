@@ -33,6 +33,14 @@ HOLDERS = [
        ["bent vens den gouverneur Siri Narra tot SilLida en Pounglous", "getekent de gouverneur Sirrenarra (Sri Nara/Sinaro)"],
        "Gubernur Sillida yang bersama pounglous Sillida menjadi penjamin bagi Radja dan regenten Cambangh; ejaan 'Siri Narra' dan 'Sirrenarra (Sri Nara/Sinaro)' dalam satu dokumen. "
        "Tidak ditautkan dengan Sirre Narra Sillida 1680 atau pemegang lain pada garis gelar yang sama."),
+    _h("H:SULTHAN_INDRAPOURA_1682", "NAMED_UNBOUND", None, "Sulthan van Indrapoura", "Indrapoura", "INDRAPURA",
+       ["Den Sulthan van Indrapoura verbint sigh mits desen tot borgh voor Radja Adil", "wasgetekentsultganmametchia"],
+       "Sulthan van Indrapoura yang menjadi penjamin Radja Adil pada borgtocht kedua (7 Juli 1682, dilewatkan di Padang); tanda tangan tertulis 'sultganmametchia' (HTR tanpa spasi, belum diperiksa ulang terhadap scan). "
+       "Tidak ditautkan dengan Sultan Mametchia 1663 atau pemegang Indrapura lain; kesamaan bunyi nama bukan penyatuan."),
+    _h("H:RADJA_ADIL_1682", "NAMED_UNBOUND", None, "Radja Adil", None, "OTHER",
+       ["voor den persoon Radja Adil", "dat den selven niet meer sal over tweden noch mitdoen tegen d’ E Compagnie"],
+       "Orang yang dijamin oleh Sulthan van Indrapoura; tempat kedudukannya tidak tertulis. Tidak ditautkan dengan Radja Adil Majulte 1716 (hoofdregent van Majulte) meskipun namanya sama: "
+       "selisih 34 tahun dan dokumen berbeda."),
     _h("H:RADJA_CARBOU_1682", "NAMED_UNBOUND", None, "Radja Carbou", None, "OTHER", ["(Sri Nara/Sinaro) Radja Carbou"],
        "Penandatangan borg bersama gubernur Sillida; tempat kedudukannya tidak tertulis. Tidak ditautkan dengan garis gelar TITLE:RADJA_CARBOU atau pemegang lain."),
     _h("H:SULTAN_NENWEDA_1682", "NAMED_UNBOUND", None, "Sultan Nenweda", None, "OTHER", ["Sultan Nenweda ende Sultan Langit"],

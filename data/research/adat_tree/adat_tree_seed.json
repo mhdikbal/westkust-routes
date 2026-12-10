@@ -2782,6 +2782,37 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
+            "line_end": 19,
+            "line_start": 19,
+            "volume": "NA8488"
+          },
+          "quote": "voor den persoon Radja Adil"
+        },
+        {
+          "locator": {
+            "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
+            "line_end": 19,
+            "line_start": 19,
+            "volume": "NA8488"
+          },
+          "quote": "dat den selven niet meer sal over tweden noch mitdoen tegen d’ E Compagnie"
+        }
+      ],
+      "holder_id": "H:RADJA_ADIL_1682",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "Bacaan kambang_1682_borgtogt_statements.csv. Pernyataan borgtocht 26 Juni 1682 (translaat). Nama menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Orang yang dijamin oleh Sulthan van Indrapoura; tempat kedudukannya tidak tertulis. Tidak ditautkan dengan Radja Adil Majulte 1716 (hoofdregent van Majulte) meskipun namanya sama: selisih 34 tahun dan dokumen berbeda. Tahun 1682 berasal dari deskripsi arsip dan dikuatkan oleh klausa penutup (salinan disahkan 8 Juli 1682 oleh jurutulis VOC); transkripsi dirapikan dan diperiksa peneliti terhadap scan.",
+      "period": "1682",
+      "place_hint": null,
+      "polity": "OTHER",
+      "source_form": "Radja Adil",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/GM/GeneraleMissiven_7.md",
             "line_end": 10731,
             "line_start": 10729,
@@ -6570,6 +6601,37 @@
       "place_hint": "Indrapura (menyingkir ke Manjuta)",
       "source_form": "afgeweken Sulthan van Indrapoura",
       "title_line_id": "TITLE:KEYSER_INDRAPOERA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
+            "line_end": 19,
+            "line_start": 19,
+            "volume": "NA8488"
+          },
+          "quote": "Den Sulthan van Indrapoura verbint sigh mits desen tot borgh voor Radja Adil"
+        },
+        {
+          "locator": {
+            "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
+            "line_end": 19,
+            "line_start": 19,
+            "volume": "NA8488"
+          },
+          "quote": "wasgetekentsultganmametchia"
+        }
+      ],
+      "holder_id": "H:SULTHAN_INDRAPOURA_1682",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "Bacaan kambang_1682_borgtogt_statements.csv. Pernyataan borgtocht 26 Juni 1682 (translaat). Nama menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Sulthan van Indrapoura yang menjadi penjamin Radja Adil pada borgtocht kedua (7 Juli 1682, dilewatkan di Padang); tanda tangan tertulis 'sultganmametchia' (HTR tanpa spasi, belum diperiksa ulang terhadap scan). Tidak ditautkan dengan Sultan Mametchia 1663 atau pemegang Indrapura lain; kesamaan bunyi nama bukan penyatuan. Tahun 1682 berasal dari deskripsi arsip dan dikuatkan oleh klausa penutup (salinan disahkan 8 Juli 1682 oleh jurutulis VOC); transkripsi dirapikan dan diperiksa peneliti terhadap scan.",
+      "period": "1682",
+      "place_hint": "Indrapoura",
+      "polity": "INDRAPURA",
+      "source_form": "Sulthan van Indrapoura",
+      "title_line_id": null
     },
     {
       "evidence": [
