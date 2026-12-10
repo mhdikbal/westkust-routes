@@ -595,7 +595,7 @@ class VizExport(unittest.TestCase):
         self.assertEqual(len(all_evs), expected_total)
         self.assertTrue(any(1600 <= int(y) <= 1700 for y in tl))
 
-        vol_map = {"CD2": "CD2", "CD3": "CD3", "CD4": "CD4", "CD6": "CD6", "DR1666-1667": "1666-1667", "GM04": "gm-vol04-05", "GM05": "gm-vol04-05"}
+        vol_map = {"CD2": "CD2", "CD3": "CD3", "CD4": "CD4", "CD6": "CD6", "DR1666-1667": "1666-1667", "DR1663": "1663", "DR1664": "1664", "DR1681": "1681", "GM04": "gm-vol04-05", "GM05": "gm-vol04-05"}
         tlinks = self.v["timeline_links"]
         self.assertIsInstance(tlinks, dict)
         self.assertTrue(len(tlinks) > 0)
@@ -614,7 +614,7 @@ class VizExport(unittest.TestCase):
                 self.assertTrue(lo <= ev["year"] <= hi, (hid, eid, ev["year"], lo, hi))
 
         unmapped = set(self.v["timeline_unmapped_volumes"])
-        for vol in ("DR1663", "DR1673", "DR1679", "DR1680", "DR1681", "GM03"):
+        for vol in ("DR1673", "DR1679", "DR1680", "GM03", "GM06"):
             self.assertIn(vol, unmapped)
         self.assertFalse(unmapped & set(vol_map))
         for hid, h in self.h.items():
