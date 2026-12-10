@@ -6641,6 +6641,23 @@
   "kin_edges": [
     {
       "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:ABDUL_JALIEL_SOUROUASSA_1718",
+      "from_id": "H:SULTHAN_ABDUL_JALIEL_PADANG_1718",
+      "interpretation_caveat": "'gem. prince' menunjuk kembali ke Radja Sourouassa pada kalimat yang sama; ejaan nama pada tahun lain (mis. Soeroeassa 1717) tidak ditautkan.",
+      "kin_term_source": "ouder broeder",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_7.md",
+        "line_end": 14941,
+        "line_start": 14937,
+        "volume": "GM07"
+      },
+      "quote": "Den Maningcaboescn Prince Radja Sourouassa van meeninge soude zijn een nader be- sendinge na Padang te doen en daartoe te gebruyken sijnen neef. Radja Pasissir gen.', die dan aldaar meteenen stond te trouwen met de dogter van den panglima, dog dit berigt is ten deele onwaar bevonden, dewijl op den 27*^\" octob. uyi de bovenlanden tot Padang ver scheen Sulthan Abdul Jaliel *), ouder broeder van gem. prince",
+      "relation_type": "SIBLING",
+      "to_id": "H:RADJA_SOUROUASSA_MINANGKABAU_1718"
+    },
+    {
+      "attested_by_source": true,
       "confidence": "LOW",
       "edge_id": "K:AGHA_METCHA_INDRAPURA_MALASHARSA_1667",
       "from_id": "H:AGHA_METCHA_LETTER_1667",
@@ -6774,6 +6791,23 @@
       "quote": "dat ick 5 vrouwen, kinders van groote lieden soude nemen, gelyck ick gedaen heb, een uyt de stadt Ticcou en een dochter van Radja Carbou in de stadt Pienen",
       "relation_type": "PARENT_CHILD",
       "to_id": "H:DAUGHTER_OF_RADJA_CARBOU_1666"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:DATOUW_MAHARADJA_LELLO_1711",
+      "from_id": "H:DATOUW_MAHARAJA_AYOR_BANGIS_1711",
+      "interpretation_caveat": "Pada kutipan yang sama nama ditulis 'Datouw Maharaja' (sebelumnya) dan 'Datouw Maharadja'; 'gesz.' (gemelde) pada kalimat itu menunjuk kembali ke Datouw yang disebut sebelumnya; ejaan berbeda dicatat apa adanya. 'on' pada teks adalah galat OCR dari 'en'.",
+      "kin_term_source": "broeder",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_6.md",
+        "line_end": 33047,
+        "line_start": 33046,
+        "volume": "GM06"
+      },
+      "quote": "gesz. Datouw Maharadja on dessolfs broeder Maharadja Lello",
+      "relation_type": "SIBLING",
+      "to_id": "H:MAHARADJA_LELLO_AYOR_BANGIS_1711"
     },
     {
       "attested_by_source": true,
@@ -6944,6 +6978,40 @@
       "quote": "te recht te helpen; daerna quam Sulthan Magol, den broedervandenKoninck van Atchin, in dese quartieren van de West, willende trouwen met de grootmoedervanSulthan Mahometsia, Dewigenaemt,enhyquam opBatangcapas en hy troude; en lange tyt na zyn trouwen vertrock hy nae Atchin,",
       "relation_type": "MARRIAGE_ALLIANCE",
       "to_id": "H:DEWI_GROOTMOEDER_1673"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:MAHARADJA_INDRA_MAHARA_LAUWT_1705",
+      "from_id": "H:MAHARADJA_INDRA_PADANG_1705",
+      "interpretation_caveat": "Pemilihan 19 Juni 1705 jatuh pada 'jonger broeder' dari Maharadja Indra yang terbunuh. Maharadja Indra tahun lain (1702, 1703, 1711) tidak ditautkan.",
+      "kin_term_source": "jonger broeder",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_6.md",
+        "line_end": 16260,
+        "line_start": 16259,
+        "volume": "GM06"
+      },
+      "quote": "jonger broeder van voorsz. Maharadja Indra, genaamt Mahara Lauwt",
+      "relation_type": "SIBLING",
+      "to_id": "H:MAHARA_LAUWT_PADANG_1705"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "LOW",
+      "edge_id": "K:MAHKOTA_SULAIMAN_1717",
+      "from_id": "H:RADJA_MAHKOTA_NOPLACE_1717",
+      "interpretation_caveat": "Catatan kaki editor GM, bukan pernyataan sumber VOC. Kalimat itu menyebut Radja Mahkota sebagai stiefvader (ayah tiri) Gulemai dan Sulaiman sebagai 'zoon' Mahkota; istilah 'zoon' tidak menyatakan ayah kandung atau tiri.",
+      "kin_term_source": "zoon",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_7.md",
+        "line_end": 12244,
+        "line_start": 12244,
+        "volume": "GM07"
+      },
+      "quote": "Radja Sulaiman was de zoon van Gulemai's stiefvader. Radja Mahkota",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_SULAIMAN_NOPLACE_1717"
     },
     {
       "attested_by_source": true,
@@ -7197,6 +7265,23 @@
     {
       "attested_by_source": true,
       "confidence": "LOW",
+      "edge_id": "K:PASISSIR_SOUROUASSA_NEEF_1718",
+      "from_id": "H:RADJA_PASISSIR_PADANG_1718",
+      "interpretation_caveat": "'neef' dalam bahasa Belanda abad ke-18 dapat berarti keponakan atau sepupu; tidak ditentukan. Hubungan ini tidak dibaca sebagai UNCLE_NEPHEW (validator menuntut dua kutipan korroborasi). Kalimat yang sama menyatakan berita pengiriman Radja Pasissir itu 'ten deele onwaar bevonden' (sebagian tidak benar). Ejaan Pasissir 1718 tidak ditautkan dengan Pasisir 1719.",
+      "kin_term_source": "neef",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_7.md",
+        "line_end": 14941,
+        "line_start": 14937,
+        "volume": "GM07"
+      },
+      "quote": "Den Maningcaboescn Prince Radja Sourouassa van meeninge soude zijn een nader be- sendinge na Padang te doen en daartoe te gebruyken sijnen neef. Radja Pasissir gen.', die dan aldaar meteenen stond te trouwen met de dogter van den panglima, dog dit berigt is ten deele onwaar bevonden, dewijl op den 27*^\" octob. uyi de bovenlanden tot Padang ver scheen Sulthan Abdul Jaliel *), ouder broeder van gem. prince",
+      "relation_type": "OTHER",
+      "to_id": "H:RADJA_SOUROUASSA_MINANGKABAU_1718"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "LOW",
       "edge_id": "K:PASSYSIER_PARAMPOWAN_1697",
       "from_id": "H:RADJA_PASSYSIER_1697",
       "interpretation_caveat": "'vermaegtschapt' = berkerabat; jenis hubungan tidak disebut; Panglima Radja juga disebut tetapi bukan pemegang pada benih.",
@@ -7249,6 +7334,23 @@
     {
       "attested_by_source": true,
       "confidence": "LOW",
+      "edge_id": "K:SOUIAN_ABDUI_JAHL_SOEROEASSA_1717",
+      "from_id": "H:SOUIAN_ABDUI_JAHL_PADANG_1717",
+      "interpretation_caveat": "Pernyataan 'gezegd te zijn' (dikatakan). Kalimat berikutnya pada bagian yang sama mencatat desas-desus di kalangan penduduk bahwa ia bukan saudara pangeran itu melainkan seorang yang palsu ('geen broeder [was] van gem. Vorst, maar een valsche'): sumber sendiri mempersengketakan klaim ini, jadi sisi ini mencatat apa yang dikatakan, tanpa menyatakan hubungan itu ada atau tidak ada.",
+      "kin_term_source": "ouder broeder",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_7.md",
+        "line_end": 12807,
+        "line_start": 12806,
+        "volume": "GM07"
+      },
+      "quote": "Souian AbduI Jahl.diegezegl wierd te zijn de ouder broeder van den Maningcaboese prins Radja Soeroeassa",
+      "relation_type": "SIBLING",
+      "to_id": "H:RADJA_SOEROEASSA_MINANGKABAU_1717"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "LOW",
       "edge_id": "K:SULTHAN_1692_MANGSOR_SUSTERA_SOON",
       "from_id": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
       "interpretation_caveat": "'sustera soon' = anak saudara perempuan; istilah Belanda (L1) satu kali; tidak dibaca sebagai UNCLE_NEPHEW karena validator menuntut dua kutipan untuk kemenakan/mamak.",
@@ -7262,6 +7364,23 @@
       "quote": "sijn sustera soon Radja Mangsor ^), die hem dog succederen moet",
       "relation_type": "OTHER",
       "to_id": "H:RADJA_MANGSOR_1692"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "LOW",
+      "edge_id": "K:SURUASO_PASISIR_NEEF_1719",
+      "from_id": "H:RADJA_PASISIR_SURUASO_1719",
+      "interpretation_caveat": "'neef' dalam bahasa Belanda abad ke-18 dapat berarti keponakan atau sepupu; tidak ditentukan. Hubungan ini tidak dibaca sebagai UNCLE_NEPHEW (validator menuntut dua kutipan korroborasi). Kutipan ini bagian dari catatan editor GM; ejaan Pasisir 1719 tidak ditautkan dengan Pasissir 1718.",
+      "kin_term_source": "neef",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_7.md",
+        "line_end": 17404,
+        "line_start": 17403,
+        "volume": "GM07"
+      },
+      "quote": "Radja Suruaso zond geen gezantschap, maar een brief door middel van zijn neef Radja Pasisir",
+      "relation_type": "OTHER",
+      "to_id": "H:RADJA_SURUASO_SURUASO_1719"
     }
   ],
   "note": "Benih kecil berbasis kutipan sumber. Garis gelar bukan orang; Holder = pemegang pada satu waktu (tidak digabung lintas tahun). Istilah kerabat Belanda = lapisan sumber L1, bukan silsilah adat terkonfirmasi. Tidak ada identitas CONFIRMED.",

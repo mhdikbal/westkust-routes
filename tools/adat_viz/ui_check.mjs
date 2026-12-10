@@ -20,7 +20,7 @@ await page.waitForTimeout(1200);
 ok('V-0 bantuan "Cara membaca" tampil pada kunjungan pertama dan bisa ditutup', await page.locator('#help').isVisible() && /Waktu adalah sumbu tegak/.test(await page.locator('#help').innerText()));
 await page.locator('#btn-help-close').click(); await page.waitForTimeout(200);
 ok('V-0b bantuan tertutup', await page.locator('#help').isHidden());
-ok('V-1 statistik data tampil', /22 garis gelar · 277 pemegang · 36 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
+ok('V-1 statistik data tampil', /22 garis gelar · 277 pemegang · 43 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
 const webgl = await page.evaluate(() => window.adatViz.state.webgl);
 ok('V-2 kanvas WebGL ada (atau cadangan tabel aktif)', webgl ? (await page.locator('#canvas-host canvas').count()) === 1 : !(await page.locator('#table-host').isHidden()), 'webgl=' + webgl);
 const pixels = webgl ? await page.evaluate(() => { const c = document.querySelector('#canvas-host canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');

@@ -94,7 +94,7 @@ class Ranji1700To1790Holders(unittest.TestCase):
         self.assertIsNone(by_row["RS163"]["place_hint"])            # tanpa tempat tertulis
 
     def test_no_new_links_and_notes(self):
-        self.assertEqual(len(self.seed["kin_edges"]), 36)
+        self.assertEqual(len(self.seed["kin_edges"]), 43)  # 36 lama + 7 dari add_kin_1700_1790 (modul pemegang ini tidak menambah sisi)
         for s in self.specs:
             h = self.h[s["holder_id"]]
             self.assertIn("tidak ditautkan", h["note"].lower(), s["holder_id"])

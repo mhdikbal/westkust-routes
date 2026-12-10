@@ -58,7 +58,7 @@ class Coastal1700Holders(unittest.TestCase):
                 self.assertEqual(e["locator"]["volume"], "GM06" if "GeneraleMissiven_6" in r["file"] else "CD4", r["id"])
 
     def test_no_new_links_no_merge_flags(self):
-        self.assertEqual(len(self.seed["kin_edges"]), 36)
+        self.assertEqual(len(self.seed["kin_edges"]), 43)  # 36 lama + 7 dari add_kin_1700_1790 (modul pemegang ini tidak menambah sisi)
         for s in M.HOLDERS:
             h = self.h[s["holder_id"]]
             self.assertIn("tidak ditautkan", h["note"].lower(), s["holder_id"])
