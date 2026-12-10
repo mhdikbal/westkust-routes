@@ -30278,6 +30278,22 @@
   },
   {
    "ids": [
+    "H:PANGLIMA_RADJA_PADANG_1700",
+    "H:RADJA_ALAM_PADANG_1700"
+   ],
+   "n": 2,
+   "names": [
+    "panglima radja",
+    "Radja Alam"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 75,
+   "year": 1700,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:RADJA_DARAT_BENDAHARA_PADANG_1705"
    ],
    "n": 1,
@@ -33634,6 +33650,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "'susters soon' = anak saudara perempuan; istilah Belanda (L1) satu kali pada surat ini; tidak dibaca sebagai UNCLE_NEPHEW karena validator menuntut dua kutipan; kalimat yang sama menyatakan Radja Alam menikah dengan putri pemegang yang wafat; hubungan nikah tidak dicatat sebagai sisi karena putri tidak disebut nama.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_RADJA_PADANG_1700",
+   "id": "K:PANGLIMA_RADJA_RADJA_ALAM_SUSTERS_SOON_1700",
+   "kin_term": "susters soon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_6.md",
+    "line_end": 5771,
+    "line_start": 5770,
+    "volume": "GM06"
+   },
+   "quote": "Radja Alam, een susters soon, ook getrouwt met een dogter van den overledene",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_ALAM_PADANG_1700",
+   "type": "KIN"
+  },
+  {
    "caveat": "Istilah Belanda dalam dokumen VOC; 'soon' bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu dokumen.",
    "confidence": "MEDIUM",
    "from": "H:PANGLIMA_RADJA_PADANG_1695",
@@ -34080,7 +34114,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "ef2364d37d1bdb8846002eda80636887d9b380c86a408618f20527c901598ecb"
+  "seed_sha256": "9529c615de1398d61be728fbfb0da29949c0adb8de45710071632fc44a279350"
  },
  "generic_forms": [
   {
@@ -36580,6 +36614,41 @@
   },
   {
    "cluster": {
+    "x": 21.0,
+    "y": 75,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 5766,
+      "line_start": 5766,
+      "volume": "GM06"
+     },
+     "quote": "de panglima radja stierf 2 juni 1700"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_PADANG_1700",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "panglima radja",
+   "note": "GM6 (surat 1700): pemegang jabatan yang wafat 2 Juni 1700. Tidak disebut nama pada kalimat itu; tidak ditautkan dengan Panglima Radja pada tahun lain.",
+   "period": [
+    1700,
+    1700
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 75.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 21.58,
     "y": 46,
     "z": 0.756
@@ -36808,6 +36877,41 @@
    "x": 113.2,
    "y": 38.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 20.594,
+    "y": 75,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 5771,
+      "line_start": 5770,
+      "volume": "GM06"
+     },
+     "quote": "Radja Alam, een susters soon, ook getrouwt met een dogter van den overledene"
+    }
+   ],
+   "id": "H:RADJA_ALAM_PADANG_1700",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Alam",
+   "note": "GM6 (surat 1700): dipilih provisional sebagai pengganti 'als de wettigste', dengan persetujuan ponglous ofte mederegenten Bajang, Bongus, Paauw, Cottatenga, Oulackan dan Priaman bersama Padang; 'susters soon' pemegang yang wafat dan menantu (menikah dengan putri yang wafat). Catatan editor: wewenangnya sementara lebih kecil daripada pamannya. Tidak ditautkan dengan Radja Alam 1705 atau 1709 atau pemegang lain.",
+   "period": [
+    1700,
+    1700
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 75.0,
+   "z": 0.6
   },
   {
    "anchor": null,
@@ -40602,7 +40706,7 @@
    "lane_z": 0,
    "last_year": 1705,
    "n_attestations": 95,
-   "n_holders": 16,
+   "n_holders": 18,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,

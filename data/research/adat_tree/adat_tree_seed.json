@@ -1480,6 +1480,28 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_6.md",
+            "line_end": 5766,
+            "line_start": 5766,
+            "volume": "GM06"
+          },
+          "quote": "de panglima radja stierf 2 juni 1700"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_RADJA_PADANG_1700",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM6 (surat 1700): pemegang jabatan yang wafat 2 Juni 1700. Tidak disebut nama pada kalimat itu; tidak ditautkan dengan Panglima Radja pada tahun lain.",
+      "period": "1700",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "panglima radja",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1670-1671.md",
             "line_end": 21731,
             "line_start": 21725,
@@ -1619,6 +1641,28 @@
       "polity": "BANDAR_X",
       "source_form": "pongelou Kende Maradje",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_6.md",
+            "line_end": 5771,
+            "line_start": 5770,
+            "volume": "GM06"
+          },
+          "quote": "Radja Alam, een susters soon, ook getrouwt met een dogter van den overledene"
+        }
+      ],
+      "holder_id": "H:RADJA_ALAM_PADANG_1700",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM6 (surat 1700): dipilih provisional sebagai pengganti 'als de wettigste', dengan persetujuan ponglous ofte mederegenten Bajang, Bongus, Paauw, Cottatenga, Oulackan dan Priaman bersama Padang; 'susters soon' pemegang yang wafat dan menantu (menikah dengan putri yang wafat). Catatan editor: wewenangnya sementara lebih kecil daripada pamannya. Tidak ditautkan dengan Radja Alam 1705 atau 1709 atau pemegang lain.",
+      "period": "1700",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "Radja Alam",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
     },
     {
       "evidence": [
@@ -3440,6 +3484,23 @@
       "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara",
       "relation_type": "SIBLING",
       "to_id": "H:BENDAHARA_PADANG_1683"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:PANGLIMA_RADJA_RADJA_ALAM_SUSTERS_SOON_1700",
+      "from_id": "H:PANGLIMA_RADJA_PADANG_1700",
+      "interpretation_caveat": "'susters soon' = anak saudara perempuan; istilah Belanda (L1) satu kali pada surat ini; tidak dibaca sebagai UNCLE_NEPHEW karena validator menuntut dua kutipan; kalimat yang sama menyatakan Radja Alam menikah dengan putri pemegang yang wafat; hubungan nikah tidak dicatat sebagai sisi karena putri tidak disebut nama.",
+      "kin_term_source": "susters soon",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_6.md",
+        "line_end": 5771,
+        "line_start": 5770,
+        "volume": "GM06"
+      },
+      "quote": "Radja Alam, een susters soon, ook getrouwt met een dogter van den overledene",
+      "relation_type": "OTHER",
+      "to_id": "H:RADJA_ALAM_PADANG_1700"
     },
     {
       "attested_by_source": true,
