@@ -120,6 +120,21 @@ class TestPageAndTargets(Fixture):
         self.assertTrue(err)
 
 
+class TestFlagsInPage(Fixture):
+    def test_get_page_adds_flags_only_when_lexicon_present_and_keeps_text(self):
+        from collections import Counter
+        lex = Counter({"radja": 100, "hooft": 80, "regent": 90, "tweeden": 60, "aldaar": 50, "corlangh": 10})
+        srv = M.Server(zip_dir=str(self.dir), lexicon=lex)
+        err, p = self.call("htr_get_page", {"scan_id": "NL-HaNA_1.04.02_8365_0600"}, srv=srv)
+        self.assertFalse(err)
+        self.assertEqual(p["baris"][0]["teks"], "bij ons Radja Jadong hooft regent tot Corlangh")
+        flagged = {t["token"] for l in p["baris"] for t in l.get("ragu", [])}
+        self.assertIn("Jadong", flagged)
+        self.assertIn("ragu", p["catatan_ragu"])
+        err, p0 = self.call("htr_get_page", {"scan_id": "NL-HaNA_1.04.02_8365_0600"})
+        self.assertTrue(all("ragu" not in l for l in p0["baris"]))
+
+
 class TestStdioSmoke(Fixture):
     def test_subprocess_roundtrip(self):
         env = dict(os.environ, HTR_ZIP_DIR=str(self.dir))

@@ -20,14 +20,18 @@ TOOLS = [
     {"name": "htr_run_target", "description": "Jalankan target terdaftar (mis. KOLANG_SORKAM, AIR_HAJI, BANDA_SAPULUAH) dengan ejaan varian dan kata peran yang sudah diuji.",
      "inputSchema": {"type": "object", "properties": {"target_id": {"type": "string"}, "inventories": {"type": "array", "items": {"type": "string"}}, "max_results": {"type": "integer"}}, "required": ["target_id"]}},
     {"name": "htr_list_targets", "description": "Daftar target pencarian terdaftar.", "inputSchema": {"type": "object", "properties": {}}},
-    {"name": "htr_get_page", "description": "Ambil seluruh baris satu halaman HTR menurut scan_id, mis. NL-HaNA_1.04.02_8365_0599.",
+    {"name": "htr_get_page", "description": "Ambil seluruh baris satu halaman HTR menurut scan_id, mis. NL-HaNA_1.04.02_8365_0599. Bila HTR_LEXICON diatur, token yang diragukan ditandai ('ragu'); teks tidak pernah diubah.",
      "inputSchema": {"type": "object", "properties": {"scan_id": {"type": "string"}}, "required": ["scan_id"]}},
 ]
 
 
 class Server:
-    def __init__(self, zip_dir=None):
+    def __init__(self, zip_dir=None, lexicon=None):
         self.zip_dir = os.environ.get("HTR_ZIP_DIR", "") if zip_dir is None else zip_dir
+        if lexicon is None and os.environ.get("HTR_LEXICON"):
+            from htr_index import clean
+            lexicon = clean.load_lexicon(os.environ["HTR_LEXICON"])
+        self.lexicon = lexicon
 
     def _call(self, name, a):
         if name == "htr_search":
@@ -37,7 +41,7 @@ class Server:
         if name == "htr_list_targets":
             return V.list_targets()
         if name == "htr_get_page":
-            return V.get_page(self.zip_dir, a.get("scan_id"))
+            return V.get_page(self.zip_dir, a.get("scan_id"), lexicon=self.lexicon)
         raise V.ToolError(f"alat tidak dikenal: {name}")
 
     def handle(self, req):

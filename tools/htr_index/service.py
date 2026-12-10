@@ -5,6 +5,7 @@ import time
 import zipfile
 from pathlib import Path
 
+from htr_index import clean
 from htr_index import pagexml as P
 from htr_index import search as S
 
@@ -114,7 +115,7 @@ def run_target(zip_dir, target_id, inventories=None, max_results=50, max_seconds
     raise ToolError(f"target tidak dikenal: {target_id}")
 
 
-def get_page(zip_dir, scan_id):
+def get_page(zip_dir, scan_id, lexicon=None):
     d = _zip_dir(zip_dir)
     m = SCAN_ID_RE.match(scan_id or "")
     if not m:
@@ -122,8 +123,18 @@ def get_page(zip_dir, scan_id):
     zp = d / f"{m.group(1)}.zip"
     if not zp.is_file():
         raise ToolError(f"halaman tidak ditemukan: zip inventaris {m.group(1)} tidak ada")
-    for scan in P.iter_txt_zip(zp):
+    scans = list(P.iter_txt_zip(zp))
+    for scan in scans:
         if scan["scan_id"] == scan_id:
-            return {"status": STATUS, "catatan": CATATAN, "scan_id": scan_id, "inventory": scan["inventory"], "scan": scan["scan"],
-                    "baris": [{"id": l["id"], "teks": l["text"]} for l in scan["lines"]]}
+            out = {"status": STATUS, "catatan": CATATAN, "scan_id": scan_id, "inventory": scan["inventory"], "scan": scan["scan"],
+                   "baris": [{"id": l["id"], "teks": l["text"]} for l in scan["lines"]]}
+            if lexicon:
+                from collections import Counter
+                local = Counter(m.group(0).lower() for s in scans for l in s["lines"] for m in clean.TOKEN.finditer(l["text"]))
+                for row in out["baris"]:
+                    f = clean.flag_tokens(row["teks"], lexicon, local)
+                    if f:
+                        row["ragu"] = f
+                out["catatan_ragu"] = "Token 'ragu' = tak ada di kamus edisi cetak dan jarang dalam inventaris; terukur 43% memang salah (dasar 4,8%). Penanda, bukan koreksi; teks tidak diubah."
+            return out
     raise ToolError(f"halaman tidak ditemukan: {scan_id}")
