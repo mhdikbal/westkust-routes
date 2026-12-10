@@ -365,7 +365,8 @@ function layoutClusterLabels() {
   const t0 = performance.now();
   const narrow = window.innerWidth <= 900;
   const leftSafe = narrow ? 4 : 6, rightSafe = W - (narrow ? 4 : 6), bottomSafe = H - (narrow ? 44 : 40);
-  const GAP_X = narrow ? 4 : 6, GAP_Y = narrow ? 3 : 5;
+  const GAP_X0 = narrow ? 4 : 6, GAP_Y0 = narrow ? 3 : 5;
+  let GAP_X = GAP_X0, GAP_Y = GAP_Y0;
   const v = new THREE.Vector3(); const items = [];
   const collect = (list, kind) => {
     for (const o of list) {
@@ -386,7 +387,7 @@ function layoutClusterLabels() {
     if (a.kind !== b.kind) return a.kind === 'card' ? -1 : 1;
     return a.ax - b.ax || a.ay - b.ay;
   });
-  const placed = [];
+  let placed = [];
   const clamp = (val, lo, hi) => (lo <= hi ? Math.max(lo, Math.min(hi, val)) : (lo + hi) / 2);
   const bestYAtX = (cx, targetY, w, h, minY, maxY) => {
     const xL = cx - w / 2 - GAP_X, xR = cx + w / 2 + GAP_X;
@@ -414,30 +415,48 @@ function layoutClusterLabels() {
     return bestY;
   };
   cachedClusterTransforms = []; const lines = [];
-  for (const it of items) {
-    const minX = leftSafe + it.w / 2, maxX = rightSafe - it.w / 2;
-    const minY = topSafe + it.h / 2, maxY = bottomSafe - it.h / 2;
-    const tx = clamp(it.tx, minX, maxX), ty = clamp(it.ty, minY, maxY);
-    const candXs = new Set([Math.round(tx), Math.ceil(minX), Math.floor(maxX)]);
-    const stepX = narrow ? 12 : 22;
-    for (let d = narrow ? 10 : 18; d <= W; d += stepX) {
-      candXs.add(Math.round(clamp(tx - d, minX, maxX)));
-      candXs.add(Math.round(clamp(tx + d, minX, maxX)));
-    }
-    for (const p of placed) {
-      const rEdge = p.right + GAP_X + it.w / 2, lEdge = p.left - GAP_X - it.w / 2;
-      if (rEdge >= minX && rEdge <= maxX) candXs.add(Math.ceil(rEdge));
-      if (lEdge >= minX && lEdge <= maxX) candXs.add(Math.floor(lEdge));
-    }
-    let best = null;
+  // Putaran penempatan: bila ada kartu yang tidak mendapat celah (best === null), ulangi dengan kisi kandidat lebih rapat, kartu terbesar lebih dulu, dan jarak lebih kecil;
+  // hasil dengan kegagalan paling sedikit dipakai. Pada tata letak yang sudah lolos, hasil putaran pertama tidak berubah.
+  const placeAll = (order, stepXv, gx, gy) => {
+    GAP_X = gx; GAP_Y = gy; placed = []; const out = []; let failed = 0;
+    for (const it of order) {
+      const minX = leftSafe + it.w / 2, maxX = rightSafe - it.w / 2;
+      const minY = topSafe + it.h / 2, maxY = bottomSafe - it.h / 2;
+      const tx = clamp(it.tx, minX, maxX), ty = clamp(it.ty, minY, maxY);
+      const candXs = new Set([Math.round(tx), Math.ceil(minX), Math.floor(maxX)]);
+      for (let d = narrow ? Math.min(10, stepXv) : Math.min(18, stepXv); d <= W; d += stepXv) {
+        candXs.add(Math.round(clamp(tx - d, minX, maxX)));
+        candXs.add(Math.round(clamp(tx + d, minX, maxX)));
+      }
+      for (const p of placed) {
+        const rEdge = p.right + GAP_X + it.w / 2, lEdge = p.left - GAP_X - it.w / 2;
+        if (rEdge >= minX && rEdge <= maxX) candXs.add(Math.ceil(rEdge));
+        if (lEdge >= minX && lEdge <= maxX) candXs.add(Math.floor(lEdge));
+      }
+      let best = null;
     for (const cx of candXs) {
       const cy = bestYAtX(cx, ty, it.w, it.h, minY, maxY);
       if (cy === null) continue;
       const cost = Math.abs(cx - tx) * 1.85 + Math.abs(cy - ty);
       if (!best || cost < best.cost) best = { cx, cy, cost };
     }
-    const rx = Math.round(best ? best.cx : tx), ry = Math.round(best ? best.cy : ty);
-    placed.push({ left: rx - it.w / 2, right: rx + it.w / 2, top: ry - it.h / 2, bottom: ry + it.h / 2 });
+      if (!best) failed++;
+      const rx = Math.round(best ? best.cx : tx), ry = Math.round(best ? best.cy : ty);
+      placed.push({ left: rx - it.w / 2, right: rx + it.w / 2, top: ry - it.h / 2, bottom: ry + it.h / 2 });
+      out.push({ it, rx, ry });
+    }
+    return { out, failed };
+  };
+  const bigFirst = [...items].sort((a, b) => b.w * b.h - a.w * a.h);
+  const passes = [
+    () => placeAll(items, narrow ? 12 : 22, GAP_X0, GAP_Y0),
+    () => placeAll(items, 8, GAP_X0, GAP_Y0),
+    () => placeAll(bigFirst, 6, GAP_X0, GAP_Y0),
+    () => placeAll(bigFirst, 5, Math.max(2, GAP_X0 - 3), Math.max(1, GAP_Y0 - 2)),
+  ];
+  let result = null;
+  for (const run of passes) { const r = run(); if (!result || r.failed < result.failed) result = r; if (result.failed === 0) break; }
+  for (const { it, rx, ry } of result.out) {
     const tf = `translate(-50%, -50%) translate(${rx}px, ${ry}px)`;
     it.el.style.transform = tf; it.el.dataset.ax = it.ax.toFixed(1); it.el.dataset.ay = it.ay.toFixed(1); cachedClusterTransforms.push({ el: it.el, tf });
     if (Math.hypot(rx - it.ax, ry - it.ay) > 10 && it.ax >= 0 && it.ax <= W && it.ay >= 0 && it.ay <= H) {
