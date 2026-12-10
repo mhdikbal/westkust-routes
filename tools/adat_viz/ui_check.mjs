@@ -1262,6 +1262,104 @@ if (webgl) {
     `${bot.widths} ov=${bot.overlap} theme=${themeBefore}->${afterTheme.theme} x1=${Math.round(afterTheme.x1)}`);
 }
 
+// ---- V-108..V-109: cakupan linimasa & catatan celah ekstraksi (Tugas 34) ----
+{
+  const FORB_T34 = /(terbukti|dikonfirmasi|membuktikan|skor\b|peringkat|orang yang sama|identik|disetujui)/i;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&mode=klaster&tahun=1663');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(400);
+  const cov1440 = await page.evaluate(() => {
+    const el = document.getElementById('tl-coverage');
+    if (!el) return { ok: false };
+    const r = el.getBoundingClientRect();
+    const d = window.adatViz.state.data;
+    const linked = d.holders.filter((h) => (d.timeline_links?.[h.id]?.event_ids?.length || 0) > 0).length;
+    const expected = `Linimasa: ${linked} dari ${d.holders.length} pemegang bertaut`;
+    const cards = [...document.querySelectorAll('.label.card')].filter((c) => {
+      const st = getComputedStyle(c); const cr = c.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && cr.width > 0 && cr.height > 0;
+    }).map((c) => c.getBoundingClientRect());
+    let ov = 0;
+    for (const cr of cards) {
+      if (r.left < cr.right - 1 && cr.left < r.right - 1 && r.top < cr.bottom - 1 && cr.top < r.bottom - 1) ov++;
+    }
+    const txt = el.innerText.trim();
+    return { vis: r.width > 0 && r.height > 0, txt, expected, match: txt === expected, ov };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  const cov390 = await page.evaluate(() => {
+    const el = document.getElementById('tl-coverage');
+    const r = el ? el.getBoundingClientRect() : null;
+    return { vis: !!(r && r.width > 0 && r.height > 0), hScroll: document.documentElement.scrollWidth - window.innerWidth };
+  });
+  ok('V-108 ringkasan cakupan linimasa tampil dengan angka dari data, tanpa tumpang-tindih klaster, tanpa kata terlarang, tanpa gulir horizontal 390x844',
+    cov1440.vis && cov1440.match && cov1440.ov === 0 && !FORB_T34.test(cov1440.txt) && cov390.vis && cov390.hScroll <= 1,
+    `txt="${cov1440.txt}" exp="${cov1440.expected}" ov=${cov1440.ov} mobVis=${cov390.vis} mobHs=${cov390.hScroll}`);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&fokus=H:POETY_INDRAPURA_1673');
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(350);
+  const gap1673 = await page.evaluate(() => {
+    const tl = document.getElementById('holder-timeline');
+    const gap = tl?.querySelector('.tl-gap-note');
+    return {
+      tlTxt: tl?.innerText || '',
+      gapTxt: gap?.innerText || '',
+      hasGapEl: !!gap,
+    };
+  });
+  const measureT34Contrast = async (theme) => {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    await page.waitForTimeout(100);
+    return page.evaluate(() => {
+      const parseRgb = (str) => {
+        const c = document.createElement('canvas'); c.width = c.height = 1;
+        const ctx = c.getContext('2d'); ctx.fillStyle = str; ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r, g, b];
+      };
+      const lum = ([r, g, b]) => {
+        const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const cr = (a, b) => { const la = lum(parseRgb(a)), lb = lum(parseRgb(b)); return Number(((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)).toFixed(2)); };
+      const covEl = document.getElementById('tl-coverage');
+      const tbEl = document.querySelector('.timebar');
+      const gapEl = document.querySelector('#holder-timeline .tl-gap-note');
+      return {
+        covCr: cr(getComputedStyle(covEl).color, getComputedStyle(tbEl).backgroundColor),
+        gapCr: cr(getComputedStyle(gapEl).color, getComputedStyle(gapEl).backgroundColor),
+      };
+    });
+  };
+  const crT34Light = await measureT34Contrast('light');
+  const crT34Dark = await measureT34Contrast('dark');
+  await page.evaluate(() => { delete document.documentElement.dataset.theme; });
+
+  await page.evaluate(() => window.adatViz.focus('H:RADJA_CARBAO_1663'));
+  await page.waitForTimeout(200);
+  const gap1663 = await page.evaluate(() => {
+    const tl = document.getElementById('holder-timeline');
+    return { gapCount: tl?.querySelectorAll('.tl-gap-note').length ?? -1, tlTxt: tl?.innerText || '' };
+  });
+  await page.evaluate(() => window.adatViz.focus('H:AGMETTHA_LETTER_1669'));
+  await page.waitForTimeout(200);
+  const gapMappedEmpty = await page.evaluate(() => {
+    const tl = document.getElementById('holder-timeline');
+    return { gapCount: tl?.querySelectorAll('.tl-gap-note').length ?? -1, tlTxt: tl?.innerText || '' };
+  });
+  const WANT_GAP = 'Volume ini belum diekstrak ke linimasa (celah ekstraksi); bukan bukti ketiadaan peristiwa.';
+  const crOk = Math.min(crT34Light.covCr, crT34Light.gapCr, crT34Dark.covCr, crT34Dark.gapCr) >= 4.5;
+  ok('V-109 catatan celah ekstraksi muncul untuk pemegang DR1673, tidak muncul untuk DR1663 & volume berpadanan, kontras AA terang/gelap, tanpa kata terlarang',
+    gap1673.hasGapEl && gap1673.tlTxt.includes('Tidak ada padanan sumber di linimasa') && gap1673.gapTxt.includes(WANT_GAP) && !FORB_T34.test(gap1673.tlTxt) &&
+    gap1663.gapCount === 0 && !gap1663.tlTxt.includes('Volume ini belum diekstrak ke linimasa') &&
+    gapMappedEmpty.gapCount === 0 && !gapMappedEmpty.tlTxt.includes('Volume ini belum diekstrak ke linimasa') && crOk,
+    `dr1673=${gap1673.hasGapEl} dr1663=${gap1663.gapCount} mappedEmpty=${gapMappedEmpty.gapCount} crL=${crT34Light.covCr}/${crT34Light.gapCr} crD=${crT34Dark.covCr}/${crT34Dark.gapCr}`);
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();

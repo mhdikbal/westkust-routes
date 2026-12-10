@@ -1144,6 +1144,15 @@ body.hide-right .panel { display: none; }
 }
 .tl-basis-label { font-size: 11.5px; margin: 2px 0 6px; }
 .tl-unmapped-note { font-size: 12.5px; font-style: italic; }
+.tl-gap-note {
+  margin: 6px 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 2px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.45;
+}
 
 .crossread-panel,
 .entity-crossread { overflow-wrap: anywhere; min-width: 0; }
@@ -1218,12 +1227,26 @@ body.hide-right .panel { display: none; }
   font-size: var(--fs-xs);
   overflow-wrap: anywhere;
 }
+.tl-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-3);
+  margin: 4px 0 2px;
+}
 .tl-axis-label {
   font-size: 11px;
   color: var(--muted);
   line-height: 1.35;
-  margin: 4px 0 2px;
+  margin: 0;
   overflow-wrap: anywhere;
+}
+.tl-coverage {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
 }
 .ribbon {
   height: 76px;
@@ -1405,6 +1428,7 @@ kbd {
   }
 }
 @media (max-width: 520px) {
+  .tl-coverage { white-space: normal; }
   .stage.mobile-place-focus { height: max(60vh, 760px); }
   .canvas-host .label.card.mini.place-year { max-width: 164px; }
   .pan-bar input[type=range] { width: 42px; }

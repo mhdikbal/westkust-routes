@@ -49,6 +49,9 @@ async function main() {
   const ay = data.attestations.map((a) => a.year); data.span = { min: Math.min(data.years.attested_min, ...ay), max: Math.max(data.years.attested_max, ...ay) };
   const kin = data.edges.filter((e) => e.type === 'KIN').length;
   $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.attestations.length} atestasi nama · ${data.secondary?.claims?.length || 0} klaim sekunder · ${data.span.min}–${data.span.max}`;
+  const tlLinked = data.holders.filter((h) => (data.timeline_links?.[h.id]?.event_ids?.length || 0) > 0).length;
+  const tlCov = $('tl-coverage');
+  if (tlCov) tlCov.textContent = `Linimasa: ${tlLinked} dari ${data.holders.length} pemegang bertaut`;
   const yr = $('year'); yr.min = data.years.min; yr.max = data.years.max;
   const params = new URLSearchParams(location.search);
   state.webgl = hasWebGL();
@@ -564,14 +567,18 @@ function holderTimelineHtml(h) {
   const link = d.timeline_links?.[h.id];
   const vols = [...new Set((h.evidence || []).map((e) => e.locator?.volume).filter(Boolean))];
   const unmapped = new Set(d.timeline_unmapped_volumes || []);
+  const hasUnmappedVol = vols.some((v) => unmapped.has(v));
+  const gapNote = hasUnmappedVol
+    ? '<p class="tl-gap-note"><span class="evbadge ev-ARSIP_BELUM_TERBACA">Celah ekstraksi</span> Volume ini belum diekstrak ke linimasa (celah ekstraksi); bukan bukti ketiadaan peristiwa.</p>'
+    : '';
   let body = '';
   if (link && link.event_ids?.length) {
     const evs = link.event_ids.map((id) => d.tlById?.get(id)).filter(Boolean);
     body = `<ul>${evs.map((ev) => `<li><b>${ev.year}</b> · ${esc(ev.title)}<br><small>${esc(ev.source_document)} · hlm. ${esc(ev.source_page)} · ${esc(ev.event_type)}</small></li>`).join('')}</ul>`;
   } else if (!vols.length || vols.every((v) => unmapped.has(v))) {
-    body = `<p class="muted tl-unmapped-note">Tidak ada padanan sumber di linimasa (volume ${esc(vols.join(', ') || '—')} tidak memiliki padanan di linimasa).</p>`;
+    body = `<p class="muted tl-unmapped-note">Tidak ada padanan sumber di linimasa (volume ${esc(vols.join(', ') || '—')} tidak memiliki padanan di linimasa).</p>${gapNote}`;
   } else {
-    body = '<p class="muted">Tidak ada peristiwa linimasa pada dokumen berpadanan dalam rentang tahun berdekatan.</p>';
+    body = `<p class="muted">Tidak ada peristiwa linimasa pada dokumen berpadanan dalam rentang tahun berdekatan.</p>${gapNote}`;
   }
   return `<section class="timeline-section" id="holder-timeline" aria-label="Penanda linimasa">
     <h3>Penanda linimasa</h3>
