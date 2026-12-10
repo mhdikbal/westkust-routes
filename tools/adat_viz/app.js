@@ -19,8 +19,9 @@ const GRAPH_STATUS_LABEL = { UNRESOLVED: 'Belum terselesaikan', WEAK_CANDIDATE: 
 const GRAF_STATUS_TEXT = 'Belum disetujui peneliti. Pemetaan ini kandidat, bukan identitas.';
 const TIMELINE_BASIS_TEXT = 'Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama';
 const READING_BASIS_TEXT = 'Pembacaan, bukan peristiwa yang sama dengan linimasa';
+const NO_LOCAL_SOURCE_TEXT = 'Tidak ada sumber lokal pada tahun ini di korpus yang dibaca; bukan bukti ketiadaan peristiwa.';
 
-const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
+const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', preset: 'depan', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'EXONYM', 'POLITICAL']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
 const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; const cardObjs = []; const allianceObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = []; let leaderSvg = null;
@@ -71,7 +72,7 @@ async function main() {
   state.webgl = hasWebGL();
   if (state.webgl) buildScene(); else { setView('table'); $('btn-view').disabled = true; $('btn-view').textContent = 'Tabel (WebGL tidak tersedia)'; }
   buildTable(); buildOffices(); buildRibbon(); buildTitleNav(); buildPlaceNav(); wireUi();
-  setYear(params.has('tahun') ? +params.get('tahun') : 1663, false);
+  setYear(params.has('tahun') ? +params.get('tahun') : 1663, false, true);
   if (params.get('fokus')) focus(params.get('fokus'), false);
   if (params.get('tampilan') === 'tabel') setView('table');
   else if (params.get('tampilan') === 'jabatan') setView('offices');
@@ -86,6 +87,11 @@ function hasWebGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
 function holderLayer(h) { return h.title_line_id ? state.data.tById.get(h.title_line_id).layer : 'LOCAL_GELAR'; }
+function yearHasLocalSource(y) {
+  const d = state.data;
+  if (!d) return true;
+  return d.holders.some((h) => h.period[0] <= y && y <= h.period[1]) || d.attestations.some((a) => a.year === y);
+}
 
 // ---------------- adegan 3D ----------------
 function buildScene() {
@@ -106,6 +112,11 @@ function buildScene() {
   raycaster = new THREE.Raycaster(); raycaster.params.Line.threshold = 0.25; pointer = new THREE.Vector2();
   const xs = d.holders.map((h) => h.x); const xmin = Math.min(...xs) - 3; const xmax = Math.max(...xs) + 3;
   state.bounds = { xmin, xmax };
+  const titledGroups = d.groups.filter((g) => g.id !== 'TANPA_GARIS');
+  state.titledBounds = titledGroups.length
+    ? { xmin: Math.min(...titledGroups.map((g) => g.x_start)) - 4, xmax: Math.max(...titledGroups.map((g) => g.x_end)) + 4 }
+    : { xmin, xmax };
+  syncPanBounds();
   for (let y = d.years.min; y <= d.years.max; y += 5) {
     const yy = y - d.years.min;
     scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(xmin, yy, 2), new THREE.Vector3(xmax, yy, 2)]),
@@ -194,20 +205,57 @@ function declutterColumnLabels() {
   const key = camera.matrixWorldInverse.elements.map((x) => x.toFixed(2)).join(',') + '|' + state.focus + '|' + state.year + '|' + [...state.layers].sort().join(',') + '|' + state.allNames + '|' + attLabels.length + '|' + W + 'x' + H;
   if (key === declutterKey) return; declutterKey = key;
   const d = state.data; const focusTitle = d.hById?.get(state.focus)?.title_line_id || state.focus;
-  const cols = [...colObj.entries()].filter(([, c]) => c.label.visible).sort(([ia, a], [ib, b]) => (ib === focusTitle) - (ia === focusTitle) || (b.top - b.bottom) - (a.top - a.bottom) || (ia < ib ? -1 : 1)).map(([, c]) => c.label);
-  const holders = [...nodeObj.entries()].filter(([, o]) => o.label?.visible).sort(([ia], [ib]) => (ib === state.focus) - (ia === state.focus)).map(([, o]) => o.label);
-  const atts = attLabels.slice().sort((a, b) => b.element.classList.contains('focus') - a.element.classList.contains('focus'));
-  const v = new THREE.Vector3(); const placed = []; const PAD = 3;
-  for (const lab of [...cols, ...holders, ...atts]) {
+  const yNow = state.year ?? 1663; const yy = yNow - d.years.min;
+  const cols = [...colObj.entries()].filter(([, c]) => c.label.visible)
+    .sort(([ia, a], [ib, b]) => (ib === focusTitle) - (ia === focusTitle)
+      || ((b.bottom <= yy + 2.5 && yy - 2.5 <= b.top) - (a.bottom <= yy + 2.5 && yy - 2.5 <= a.top))
+      || (b.top - b.bottom) - (a.top - a.bottom)
+      || (ia < ib ? -1 : 1))
+    .map(([, c]) => ({ lab: c.label, kind: 'col' }));
+  const holders = [...nodeObj.entries()].filter(([, o]) => o.label?.visible)
+    .sort(([ia], [ib]) => {
+      if (ib === state.focus || ia === state.focus) return (ib === state.focus) - (ia === state.focus);
+      const ha = d.hById?.get(ia); const hb = d.hById?.get(ib);
+      const actA = ha && ha.period[0] <= yNow && yNow <= ha.period[1] ? 1 : 0;
+      const actB = hb && hb.period[0] <= yNow && yNow <= hb.period[1] ? 1 : 0;
+      return (actB - actA) || ((ha?.x ?? 0) - (hb?.x ?? 0));
+    })
+    .map(([, o]) => ({ lab: o.label, kind: 'holder' }));
+  const atts = attLabels.slice().sort((a, b) => b.element.classList.contains('focus') - a.element.classList.contains('focus'))
+    .map((a) => ({ lab: a, kind: 'att' }));
+  const stageRect = $('stage').getBoundingClientRect();
+  let topSafe = 8;
+  for (const it of rulerItems) {
+    if (it.el.style.display === 'none') continue;
+    topSafe = Math.max(topSafe, Math.ceil(it.el.getBoundingClientRect().bottom - stageRect.top) + 4);
+  }
+  const bottomSafe = H - 36;
+  const v = new THREE.Vector3(); const placed = []; const PAD = 4;
+  const offsets = [0, -22, 22, -44, 44, -66, 66, -88, 88];
+  for (const { lab, kind } of [...cols, ...holders, ...atts]) {
     const el = lab.element; let sz = labelSize.get(el);
     if (!sz || !sz.w) { sz = { w: el.offsetWidth, h: el.offsetHeight }; if (sz.w) labelSize.set(el, sz); }
     v.copy(lab.position).project(camera);
     const cx = (v.x * 0.5 + 0.5) * W, cy = (-v.y * 0.5 + 0.5) * H; const w = sz.w || 90, h = sz.h || 18;
-    const r = { l: cx - w / 2 - PAD, r: cx + w / 2 + PAD, t: cy - h / 2 - PAD, b: cy + h / 2 + PAD };
-    const off = v.z > 1 || r.r < 0 || r.l > W || r.b < 0 || r.t > H;
-    const hit = !off && placed.some((p) => r.l < p.r && p.l < r.r && r.t < p.b && p.t < r.b);
-    el.classList.toggle('dim', hit);
-    if (!hit && !off) placed.push(r);
+    const offBase = v.z > 1 || cx + w / 2 < 0 || cx - w / 2 > W || cy + h / 2 < 0 || cy - h / 2 > H;
+    if (offBase) { el.style.marginTop = ''; el.classList.toggle('dim', true); continue; }
+    const tryOffsets = (!state.allNames && kind === 'holder') ? offsets : [0];
+    let chosen = null; let chosenRect = null;
+    for (const dy of tryOffsets) {
+      const yCenter = cy + dy;
+      const r = { l: cx - w / 2 - PAD, r: cx + w / 2 + PAD, t: yCenter - h / 2 - PAD, b: yCenter + h / 2 + PAD };
+      if (dy !== 0 && (yCenter - h / 2 < topSafe || yCenter + h / 2 > bottomSafe)) continue;
+      const hit = placed.some((p) => r.l < p.r && p.l < r.r && r.t < p.b && p.t < r.b);
+      if (!hit) { chosen = dy; chosenRect = r; break; }
+    }
+    if (chosen !== null) {
+      el.style.marginTop = chosen ? `${chosen}px` : '';
+      el.classList.toggle('dim', false);
+      placed.push(chosenRect);
+    } else {
+      el.style.marginTop = '';
+      el.classList.toggle('dim', true);
+    }
   }
 }
 function updateRuler() {
@@ -405,9 +453,16 @@ function layoutClusterLabels() {
   const st = window.adatViz?.layoutStats || layoutStats;
   st.runs += 1; st.totalMs += dt; if (dt > st.maxMs) st.maxMs = dt; st.lastMs = dt; st.items = items.length;
 }
-function focusRulerGroup(sp) { const t = controls.target; const dx = sp.x - t.x; camera.position.x += dx; t.x += dx; controls.update(); }
+function focusRulerGroup(sp) { const t = controls.target; const dx = sp.x - t.x; camera.position.x += dx; t.x += dx; controls.update(); syncPanSlider(); declutterKey = ''; }
 // Geser ke kiri/kanan (bidang layar) dan penggeser posisi; tidak mengubah tahun atau pilihan.
 function panX(dx) { if (!camera) return; const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize(); camera.position.addScaledVector(right, dx); controls.target.addScaledVector(right, dx); controls.update(); syncPanSlider(); }
+function syncPanBounds() {
+  const s0 = $('pan-slider');
+  if (!s0) return;
+  if (state.mode === 'cluster') { s0.min = '-20'; s0.max = '115'; }
+  else if (state.bounds) { s0.min = String(Math.floor(state.bounds.xmin)); s0.max = String(Math.ceil(state.bounds.xmax)); }
+  syncPanSlider();
+}
 function syncPanSlider() { const s0 = $('pan-slider'); if (s0 && controls) s0.value = String(Math.round(controls.target.x)); }
 
 function buildCluster() {
@@ -467,7 +522,8 @@ function buildCluster() {
 function setMode(mode, push = true) {
   state.mode = mode; document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   if (state.view !== '3d' && state.webgl) setView('3d', false);
-  if (camera) preset('depan');
+  syncPanBounds();
+  if (camera) preset(state.preset || 'depan');
   highlight(); if (push) syncUrl();
 }
 function attColor(a, active) {
@@ -475,12 +531,66 @@ function attColor(a, active) {
   return active ? base : new THREE.Color(base).lerp(new THREE.Color(css('--bg')), 0.55).getStyle();
 }
 function label(text, cls, pos) { const el = document.createElement('div'); el.className = 'label ' + cls; el.textContent = text; const o = new CSS2DObject(el); o.position.copy(pos); return o; }
+function titleFrameForYear(y) {
+  const d = state.data;
+  if (state.allNames) {
+    return { xmin: state.bounds.xmin, xmax: state.bounds.xmax, cy: (d.span.min + d.span.max) / 2 - d.years.min };
+  }
+  const tb = state.titledBounds || state.bounds;
+  const titledMax = tb.xmax;
+  const actH = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]);
+  const nearH = d.holders.filter((h) => h.period[0] - 2 <= y && y <= h.period[1] + 2);
+  const attY = state.layers.has('ATTEST') ? d.attestations.filter((a) => a.year === y) : [];
+  const z1Act = actH.filter((h) => h.x <= titledMax);
+  const z2Act = actH.filter((h) => h.x > titledMax);
+  const z1Near = nearH.filter((h) => h.x <= titledMax);
+  const z2Near = nearH.filter((h) => h.x > titledMax);
+  const z1AttCount = attY.filter((a) => a.x <= titledMax).length;
+  const z1Count = z1Near.length + z1AttCount;
+  let xmin, xmax;
+  if (z1Count === 0 && z2Near.length === 0) {
+    xmin = tb.xmin; xmax = tb.xmax;
+  } else if ((z2Act.length === 0 && (z1Count > 0 || z2Near.length === 0)) || (z1Count >= 4 && z1Count > z2Near.length * 2)) {
+    const z1Xs = [...z1Near.map((h) => h.x), ...attY.filter((a) => a.x <= titledMax).map((a) => a.x)];
+    xmin = Math.min(tb.xmin, ...(z1Xs.length ? z1Xs : [tb.xmin]));
+    xmax = Math.max(tb.xmax, ...(z1Xs.length ? z1Xs : [tb.xmax]));
+  } else if (z1Act.length === 0 && z1Near.length === 0) {
+    const xs = (z2Act.length ? z2Act : z2Near).map((h) => h.x);
+    xmin = Math.min(...xs) - 8; xmax = Math.max(...xs) + 8;
+  } else {
+    const xs = (actH.length ? actH : nearH).map((h) => h.x);
+    xmin = Math.min(...xs) - 8; xmax = Math.max(...xs) + 8;
+  }
+  if (xmax - xmin < 70) {
+    const mid = (xmin + xmax) / 2;
+    xmin = mid - 35; xmax = mid + 35;
+  }
+  return { xmin, xmax, cy: (y ?? 1663) - d.years.min };
+}
 function preset(name) {
-  if (!camera) return; const d = state.data; const { xmin, xmax } = state.mode === 'cluster' ? { xmin: -8, xmax: 103 } : state.bounds;
-  const cx = (xmin + xmax) / 2; const cy = (d.span.min + d.span.max) / 2 - d.years.min; const cz = state.mode === 'cluster' ? -4 : (d.layout.z_local + d.layout.z_exonym) / 2;
-  const span = xmax - xmin;
-  const pos = { depan: [cx, cy + 4, span * 0.95 + 12], samping: [xmax + span * 0.75, cy + 6, cz + 6], miring: [cx + span * 0.55, cy + span * 0.45, span * 0.75] }[name] || [cx, cy, 60];
-  camera.position.set(...pos); controls.target.set(cx, cy, cz); controls.update();
+  state.preset = name;
+  if (!camera) return; const d = state.data;
+  if (state.mode === 'cluster') {
+    const { xmin, xmax } = { xmin: -8, xmax: 103 };
+    const cx = (xmin + xmax) / 2;
+    const cy = (d.span.min + d.span.max) / 2 - d.years.min;
+    const cz = -4; const span = xmax - xmin;
+    const pos = { depan: [cx, cy + 4, span * 0.95 + 12], samping: [xmax + span * 0.75, cy + 6, cz + 6], miring: [cx + span * 0.55, cy + span * 0.45, span * 0.75] }[name] || [cx, cy, 60];
+    camera.position.set(...pos); controls.target.set(cx, cy, cz); controls.update();
+    syncPanSlider(); declutterKey = '';
+  } else {
+    const { xmin, xmax, cy } = titleFrameForYear(state.year ?? 1663);
+    const cx = (xmin + xmax) / 2; const cz = (d.layout.z_local + d.layout.z_exonym) / 2;
+    const span = xmax - xmin;
+    const halfFov = (camera.fov * Math.PI) / 360;
+    const aspect = Math.max(0.65, camera.aspect || 1.33);
+    const dist = Math.max(48, (span * 0.56) / (Math.tan(halfFov) * aspect) + 8);
+    const pos = span > 160
+      ? ({ depan: [cx, cy + 4, span * 0.95 + 12], samping: [xmax + span * 0.75, cy + 6, cz + 6], miring: [cx + span * 0.55, cy + span * 0.45, span * 0.75] }[name] || [cx, cy, dist])
+      : ({ depan: [cx, cy + 4, dist], samping: [xmax + dist * 0.65, cy + 6, cz + 6], miring: [cx + dist * 0.45, cy + dist * 0.35, dist * 0.72] }[name] || [cx, cy, dist]);
+    camera.position.set(...pos); controls.target.set(cx, cy, cz); controls.update();
+    syncPanSlider(); declutterKey = '';
+  }
   document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active', b.dataset.preset === name));
 }
 function zoom(f) { if (!camera) return; const v = camera.position.clone().sub(controls.target).multiplyScalar(f); camera.position.copy(controls.target.clone().add(v)); controls.update(); }
@@ -778,8 +888,10 @@ function renderYearList(y) {
   const d = state.data; const hs = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const as = d.attestations.filter((a) => a.year === y);
   const grp = new Map(); for (const a of as) { if (!grp.has(a.group)) grp.set(a.group, []); grp.get(a.group).push(a); }
   const gl = new Map(d.groups.map((g) => [g.id, g.label]));
+  const placeOf = (h) => d.plById.get(h.place_id)?.label || h.place_hint || '';
   return `<h2>Tahun ${y}</h2><p class="muted">${hs.length} pemegang garis gelar · ${as.length} atestasi nama</p>
-    ${hs.length ? `<h3>Pemegang garis gelar</h3><ul>${hs.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${esc(h.label)}</a></li>`).join('')}</ul>` : ''}
+    ${!hs.length && !as.length ? `<p class="year-nosource-panel">${esc(NO_LOCAL_SOURCE_TEXT)}</p>` : ''}
+    ${hs.length ? `<h3>Pemegang garis gelar</h3><ul>${hs.map((h) => { const pl = placeOf(h); return `<li><a href="#" data-focus="${esc(h.id)}">${esc(h.label)}</a>${pl ? ` <span class="muted">(${esc(pl)})</span>` : ''}</li>`; }).join('')}</ul>` : ''}
     ${[...grp].map(([g, list]) => `<h3>${esc(gl.get(g) || g)} (${list.length})</h3><ul>${list.map((a) => `<li><a href="#" data-focus="${esc(a.id)}">${esc(a.actor)}</a> <span class="muted">${esc(a.title || '')}</span></li>`).join('')}</ul>`).join('')}`;
 }
 function renderPlacePanel(pl) {
@@ -912,26 +1024,42 @@ function focus(id, push = true) {
   if (camera && (h || t)) {
     const target = h ? new THREE.Vector3(h.x, h.y, h.z) : new THREE.Vector3(t.x, (colObj.get(t.id)?.top + colObj.get(t.id)?.bottom) / 2 || 0, t.z);
     const off = camera.position.clone().sub(controls.target); controls.target.copy(target); camera.position.copy(target.clone().add(off.setLength(Math.min(off.length(), 40)))); controls.update();
+    syncPanSlider(); declutterKey = '';
   }
-  if (camera && a) { const tg = new THREE.Vector3(a.x, a.y, a.z); const off = camera.position.clone().sub(controls.target); controls.target.copy(tg); camera.position.copy(tg.clone().add(off.setLength(Math.min(off.length(), 30)))); controls.update(); }
-  if (h) setYear(h.period[0], false); else if (a) setYear(a.year, false); else highlight();
-  if (pl && camera) { const g = d.attestations.filter((x) => x.place_id === pl.id); if (g.length) { const cx = g.reduce((s0, x) => s0 + x.x, 0) / g.length; const cy = g.reduce((s0, x) => s0 + x.y, 0) / g.length; controls.target.set(cx, cy, d.layout.z_attest); controls.update(); } }
+  if (camera && a) { const tg = new THREE.Vector3(a.x, a.y, a.z); const off = camera.position.clone().sub(controls.target); controls.target.copy(tg); camera.position.copy(tg.clone().add(off.setLength(Math.min(off.length(), 30)))); controls.update(); syncPanSlider(); declutterKey = ''; }
+  if (h) setYear(h.period[0], false, false); else if (a) setYear(a.year, false, false); else highlight();
+  if (pl && camera) { const g = d.attestations.filter((x) => x.place_id === pl.id); if (g.length) { const cx = g.reduce((s0, x) => s0 + x.x, 0) / g.length; const cy = g.reduce((s0, x) => s0 + x.y, 0) / g.length; controls.target.set(cx, cy, d.layout.z_attest); controls.update(); syncPanSlider(); declutterKey = ''; } }
   if (push) syncUrl();
 }
 
 function wirePanelLinks() { $('panel-body').querySelectorAll('[data-focus]').forEach((x) => x.addEventListener('click', (ev) => { ev.preventDefault(); focus(x.dataset.focus); })); }
 // ---------------- waktu, penyaring, tampilan ----------------
-function setYear(y, push = true) {
-  const d = state.data; y = Math.max(d.years.min, Math.min(d.years.max, Math.round(y)));
+function setYear(y, push = true, reframe = false) {
+  const d = state.data; const prevY = state.year;
+  y = Math.max(d.years.min, Math.min(d.years.max, Math.round(y)));
   state.year = y; $('year').value = y; $('year-out').textContent = y;
   const act = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const na = d.attestations.filter((a) => a.year === y).length;
-  $('year-count').textContent = act.length || na ? `${act.length} pemegang diatestasikan pada ${y}${act.length ? ': ' + act.slice(0, 3).map((h) => h.label.split(/[,(]/)[0].trim()).join('; ') + (act.length > 3 ? '…' : '') : ''} · ${na} atestasi nama` : `tidak ada atestasi pada ${y}`;
+  const hasLocal = act.length > 0 || na > 0;
+  $('year-count').textContent = hasLocal
+    ? `${act.length} pemegang diatestasikan pada ${y}${act.length ? ': ' + act.slice(0, 3).map((h) => h.label.split(/[,(]/)[0].trim()).join('; ') + (act.length > 3 ? '…' : '') : ''} · ${na} atestasi nama`
+    : `0 pemegang · 0 atestasi nama pada ${y}`;
+  const nsEl = $('year-nosource');
+  if (nsEl) { nsEl.hidden = hasLocal; nsEl.textContent = hasLocal ? '' : NO_LOCAL_SOURCE_TEXT; }
   if (yearPlane) yearPlane.position.y = y - d.years.min;
   document.querySelectorAll('#ribbon .yearline').forEach((l) => { const x = ribbonX(y); l.setAttribute('x1', x); l.setAttribute('x2', x); });
+  if (reframe && camera) {
+    if (state.mode === 'title') preset(state.preset || 'depan');
+    else if (state.mode === 'cluster' && ((y > 1720) || (prevY != null && prevY > 1720))) {
+      const targetY = y > 1720 ? (y - d.years.min) : ((d.span.min + d.span.max) / 2 - d.years.min);
+      const dy = targetY - controls.target.y;
+      camera.position.y += dy; controls.target.y = targetY; controls.update();
+    }
+  }
   highlight(); if (push) syncUrl();
 }
 function highlight() {
   const d = state.data; const y = state.year; const T = state.mode === 'title'; const Cm = state.mode === 'cluster';
+  declutterKey = '';
   if (clusterGroup) clusterGroup.visible = Cm;
   for (const o of allianceObjs) { o.visible = Cm; if (o.element) o.element.style.display = Cm ? '' : 'none'; }
   for (const o of treeObjs) o.visible = T;
@@ -1063,8 +1191,8 @@ function applyTheme(theme) {
   }
 }
 function wireUi() {
-  $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
-  $('btn-prev').addEventListener('click', () => setYear(state.year - 1));
+  $('year').addEventListener('input', (ev) => setYear(+ev.target.value, true, true));
+  $('btn-prev').addEventListener('click', () => setYear(state.year - 1, true, true));
   $('btn-analysis').addEventListener('click', () => openRightPanel('btn-analysis', renderAnalysis(), true));
   $('btn-findings')?.addEventListener('click', () => openRightPanel('btn-findings', renderFindings(), true));
   $('btn-patterns')?.addEventListener('click', () => openRightPanel('btn-patterns', renderPatterns(), true));
@@ -1092,10 +1220,10 @@ function wireUi() {
     const isDark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
     applyTheme(isDark ? 'light' : 'dark');
   });
-  $('btn-next').addEventListener('click', () => setYear(state.year + 1));
+  $('btn-next').addEventListener('click', () => setYear(state.year + 1, true, true));
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));
   $('btn-offices').addEventListener('click', () => setView(state.view === 'offices' ? '3d' : 'offices'));
-  $('btn-names').addEventListener('click', () => { state.allNames = !state.allNames; $('btn-names').setAttribute('aria-pressed', String(state.allNames)); highlight(); });
+  $('btn-names').addEventListener('click', () => { state.allNames = !state.allNames; $('btn-names').setAttribute('aria-pressed', String(state.allNames)); if (state.mode === 'title' && camera) preset(state.preset || 'depan'); highlight(); });
   $('btn-pan-left').addEventListener('click', () => panX(-12)); $('btn-pan-right').addEventListener('click', () => panX(12));
   $('pan-slider').addEventListener('input', (ev) => { const dx = Number(ev.target.value) - controls.target.x; camera.position.x += dx; controls.target.x += dx; controls.update(); });
   $('stage').addEventListener('wheel', (ev) => { if (ev.shiftKey) { ev.preventDefault(); panX(Math.sign(ev.deltaY || ev.deltaX) * 6); } }, { passive: false });
@@ -1116,8 +1244,8 @@ function wireUi() {
     else if (k === '?') showHelp(true);
     else if ((k === 'ArrowLeft' || k === 'ArrowRight') && ev.shiftKey) panX(k === 'ArrowLeft' ? -12 : 12);
     else if (k.toLowerCase() === 'a') panX(-12); else if (k.toLowerCase() === 'd') panX(12);
-    else if (k === 'ArrowLeft') setYear(state.year - 1);
-    else if (k === 'ArrowRight') setYear(state.year + 1);
+    else if (k === 'ArrowLeft') setYear(state.year - 1, true, true);
+    else if (k === 'ArrowRight') setYear(state.year + 1, true, true);
     else if (k.toLowerCase() === 'k') setMode(state.mode === 'cluster' ? 'title' : 'cluster');
     else if (k === '1') preset('depan'); else if (k === '2') preset('samping'); else if (k === '3') preset('miring');
     else if (k === '+' || k === '=') zoom(0.8); else if (k === '-') zoom(1.25);
@@ -1228,12 +1356,35 @@ function ribbonX(y) { return RB.left + ((y - RB.y0) / (RB.y1 - RB.y0)) * RB.w; }
 function buildRibbon() {
   const d = state.data; const host = $('ribbon'); const order = d.groups.map((g) => g.id);
   const lines = [...d.title_lines].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.layer > b.layer ? 1 : -1));
+  const looseHolders = d.holders.filter((h) => !h.title_line_id);
   const W = Math.max(host.clientWidth, 700); const rowH = 14; const left = 230;
   RB = { left, w: W - left - 20, y0: d.years.min, y1: d.years.max };
   const topBand = 64;
-  const H = topBand + lines.length * rowH + 8;
+  const nRows = lines.length + (looseHolders.length ? 1 : 0);
+  const H = topBand + nRows * rowH + 8;
   let s = `<svg width="${W}" height="${H}" role="group" aria-label="Pita waktu: penanda linimasa, pembacaan ranji, dan atestasi pemegang per garis gelar">`;
-  for (let y = d.years.min; y <= d.years.max; y += 5) s += `<line x1="${ribbonX(y)}" x2="${ribbonX(y)}" y1="14" y2="${H - 4}" stroke="${css('--line')}"/><text x="${ribbonX(y) - 10}" y="10">${y}</text>`;
+  // Pita latar untuk periode tanpa sumber lokal di korpus yang dibaca (dihitung dari data)
+  let gapStart = null;
+  for (let y = d.years.min; y <= d.years.max + 1; y++) {
+    const empty = y <= d.years.max && !yearHasLocalSource(y);
+    if (empty && gapStart === null) gapStart = y;
+    else if (!empty && gapStart !== null) {
+      const gx0 = ribbonX(gapStart - 0.5); const gx1 = ribbonX(y - 0.5);
+      s += `<rect class="rb-nosource" x="${gx0}" y="14" width="${Math.max(1, gx1 - gx0)}" height="${H - 18}" data-from="${gapStart}" data-to="${y - 1}"><title>${gapStart === y - 1 ? gapStart : `${gapStart}–${y - 1}`}: Periode tanpa sumber lokal di korpus yang dibaca (bukan bukti ketiadaan peristiwa)</title></rect>`;
+      gapStart = null;
+    }
+  }
+  const tickStep = RB.w / ((RB.y1 - RB.y0) / 5) < 34 ? 10 : 5;
+  for (let y = d.years.min; y <= d.years.max; y += 5) {
+    const x = ribbonX(y);
+    const showLbl = (y - d.years.min) % tickStep === 0 || y === d.years.max;
+    s += `<line x1="${x}" x2="${x}" y1="14" y2="${H - 4}" stroke="${css('--line')}"/>`;
+    if (showLbl) s += `<text x="${Math.min(x - 10, W - 26)}" y="10">${y}</text>`;
+  }
+  if ((d.years.max - d.years.min) % 5 !== 0) {
+    const x = ribbonX(d.years.max);
+    s += `<line x1="${x}" x2="${x}" y1="14" y2="${H - 4}" stroke="${css('--line')}"/><text x="${Math.min(x - 10, W - 26)}" y="10">${d.years.max}</text>`;
+  }
   const tlY = 23;
   s += `<text class="rb-row-lbl" x="4" y="${tlY + 3}">Linimasa (event)</text>`;
   for (let y = d.years.min; y <= d.years.max; y++) {
@@ -1264,6 +1415,15 @@ function buildRibbon() {
       s += `<circle class="dot" tabindex="0" role="button" data-id="${esc(h.id)}" cx="${(x0 + x1) / 2}" cy="${yy}" r="4" fill="${color}" aria-label="${esc(h.label)}, ${periodText(h.period)}"><title>${esc(h.label)} (${periodText(h.period)})</title></circle>`;
     }
   });
+  if (looseHolders.length) {
+    const yy = topBand + lines.length * rowH + 6; const color = css('--local');
+    s += `<text x="4" y="${yy + 4}">Nama tanpa garis gelar (${looseHolders.length})</text>`;
+    for (const h of looseHolders) {
+      const x0 = ribbonX(h.period[0]); const x1 = ribbonX(h.period[1]);
+      if (x1 > x0) s += `<line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" stroke="${color}" stroke-width="3" opacity=".4"/>`;
+      s += `<circle class="dot" tabindex="0" role="button" data-id="${esc(h.id)}" cx="${(x0 + x1) / 2}" cy="${yy}" r="3.5" fill="${color}" opacity=".85" aria-label="${esc(h.label)}, ${periodText(h.period)}"><title>${esc(h.label)} (${periodText(h.period)})</title></circle>`;
+    }
+  }
   const initX = state.year != null ? ribbonX(state.year) : 0;
   s += `<line class="yearline" x1="${initX}" x2="${initX}" y1="14" y2="${H - 4}" stroke="${css('--focus')}" stroke-width="2"/></svg>`;
   host.innerHTML = s;

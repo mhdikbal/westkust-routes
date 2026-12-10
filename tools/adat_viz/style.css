@@ -860,6 +860,15 @@ body.hide-right .panel { display: none; }
   margin-top: 6px;
 }
 
+.panel .year-nosource-panel {
+  margin: var(--sp-2) 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--ev-sekunder);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
 .panel .warn {
   font-size: 12.5px;
   line-height: 1.45;
@@ -1262,6 +1271,17 @@ body.hide-right .panel { display: none; }
   font-size: var(--fs-xs);
   overflow-wrap: anywhere;
 }
+.year-nosource {
+  margin: 4px 0 2px;
+  padding: 4px 10px;
+  border-left: 3px solid var(--ev-sekunder);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.year-nosource[hidden] { display: none; }
 .tl-meta-row {
   display: flex;
   align-items: baseline;
@@ -1310,7 +1330,12 @@ body.hide-right .panel { display: none; }
 }
 .ribbon {
   height: 76px;
+  max-width: 100%;
   overflow: auto;
+}
+.ribbon .rb-nosource {
+  fill: var(--surface-2);
+  opacity: 0.72;
 }
 .ribbon svg text { fill: var(--muted); font-size: 10px; }
 .ribbon svg text.rb-row-lbl { fill: var(--ink); font-size: 10px; font-weight: 600; }
