@@ -28,7 +28,7 @@ class Padang1700Holders(unittest.TestCase):
 
     def test_exactly_the_mapped_holders_were_added(self):
         self.assertEqual(len(M.HOLDERS), 36)
-        self.assertEqual(len(self.seed["holders"]), N_BEFORE + len(M.HOLDERS))
+        self.assertGreaterEqual(len(self.seed["holders"]), N_BEFORE + len(M.HOLDERS))  # total pasti dikunci di test_dr1673_holder_evidence
         for spec in M.HOLDERS:
             self.assertIn(spec["holder_id"], self.h)
 

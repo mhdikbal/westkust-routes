@@ -28055,6 +28055,80 @@
   },
   {
    "ids": [
+    "H:MAGA_INKAN_BAROS_1700"
+   ],
+   "n": 1,
+   "names": [
+    "Maga Inkan"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 75,
+   "year": 1700,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADZJA_MANNUARSSA_BAROS_1706"
+   ],
+   "n": 1,
+   "names": [
+    "Radzja Mannuarssa"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 81,
+   "year": 1706,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_MINUASSA_BAROS_1707"
+   ],
+   "n": 1,
+   "names": [
+    "radja Minuassa"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 82,
+   "year": 1707,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MANGAT_SOUCA_BAROS_1709"
+   ],
+   "n": 1,
+   "names": [
+    "Mangat Souca"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 84,
+   "year": 1709,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_BONGSOU_BAROS_1712",
+    "H:RADJA_MINUASA_BAROS_1712",
+    "H:RADJA_MINUASSA_BAROS_1712"
+   ],
+   "n": 3,
+   "names": [
+    "Radja Bongsou (alias Magat Sou",
+    "Radja Minuasa",
+    "Radja Minuassa"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 87,
+   "year": 1712,
+   "z": 0
+  },
+  {
+   "ids": [
     "R1-0066",
     "R1-0067",
     "R1-0070",
@@ -29107,6 +29181,62 @@
    "x": 77,
    "y": 72,
    "year": 1697,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASSISSER_INDRAPURA_1704"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Passisser"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 79,
+   "year": 1704,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADZJA_PASSISSER_INDRAPURA_1706"
+   ],
+   "n": 1,
+   "names": [
+    "Radzja Passisser"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 81,
+   "year": 1706,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:KADJA_MAHKUTA_INDRAPURA_1711"
+   ],
+   "n": 1,
+   "names": [
+    "Kadja Mahkuta"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 86,
+   "year": 1711,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_SULAIMAN_INDRAPURA_1712"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Sulaiman"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 87,
+   "year": 1712,
    "z": 0
   },
   {
@@ -31198,6 +31328,48 @@
   },
   {
    "ids": [
+    "H:MAHARADJA_NANDA_PRIAMAN_1705"
+   ],
+   "n": 1,
+   "names": [
+    "Maharadja Nanda"
+   ],
+   "place_id": "PLACE:PRIAMAN",
+   "x": 14,
+   "y": 80,
+   "year": 1705,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SIRY_AMAR_BERBENGSA_DIRADJA_PRIAMAN_1709"
+   ],
+   "n": 1,
+   "names": [
+    "Siry Amar Berbengsa Diradja"
+   ],
+   "place_id": "PLACE:PRIAMAN",
+   "x": 14,
+   "y": 84,
+   "year": 1709,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_IBRAHIM_PRIAMAN_1711"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Ibrahim"
+   ],
+   "place_id": "PLACE:PRIAMAN",
+   "x": 14,
+   "y": 86,
+   "year": 1711,
+   "z": 0
+  },
+  {
+   "ids": [
     "R6-044",
     "R6-063",
     "R6-064",
@@ -32046,6 +32218,20 @@
    "x": 7,
    "y": 70,
    "year": 1695,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_MALAPPER_TIKU_1712"
+   ],
+   "n": 1,
+   "names": [
+    "radja-Malapper"
+   ],
+   "place_id": "PLACE:TIKU",
+   "x": 7,
+   "y": 87,
+   "year": 1712,
    "z": 0
   },
   {
@@ -34816,7 +35002,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "e117590d3a18ac0deb058dcefcd35debd35888f7db274fbc8b84d1dee0224586"
+  "seed_sha256": "9c434258a7288bac4fbf97441a3f5863c01dfa5b5c6f6c4358daa7dba0ec005a"
  },
  "generic_forms": [
   {
@@ -35476,7 +35662,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 150.4,
+   "x_end": 168.4,
    "x_start": 112.0
   }
  ],
@@ -36688,6 +36874,42 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 86,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 33084,
+      "line_start": 33082,
+      "volume": "GM06"
+     },
+     "quote": "2) Kadja Mahkuta, hoofd uit Mandjuta, nl. het vierde hoofd van de federatie der Proatin nan Duabelaa, een gebied, dat in naam onder den Vorst van Indrapura stond» hij wau tevens de stiefvader van Sultan Gulemat."
+    }
+   ],
+   "id": "H:KADJA_MAHKUTA_INDRAPURA_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Kadja Mahkuta",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH028: vierde hoofd van Proatin nan Duabelas in Mandjuta; stiefvader van Sultan Gulemat (catatan editor)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 115.6,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 75.917,
     "y": 55,
@@ -36938,6 +37160,42 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 0.0,
+    "y": 75,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 5778,
+      "line_start": 5775,
+      "volume": "GM06"
+     },
+     "quote": "Sijnde door ons ook goedgekeurt de aanstelling tot Baros van eenen Maga Inkan tot ponglou aldaar in plaatse van den overleden Orangkaya Baleeuw, omdat men ona denselven daartoe almede als de naaste en wettigste heeft voor- gestelt."
+    }
+   ],
+   "id": "H:MAGA_INKAN_BAROS_1700",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maga Inkan",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH065: ponglou tot Baros in plaatse van overleden Orangkaya Baleeuw (als de naaste en wettigste)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1700,
+    1700
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 116.8,
+   "y": 75.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 21.068,
     "y": 86,
     "z": -0.775
@@ -36967,7 +37225,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 115.6,
+   "x": 118.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -37003,7 +37261,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 116.8,
+   "x": 119.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -37039,7 +37297,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 118.0,
+   "x": 120.4,
    "y": 77.0,
    "z": 1.5
   },
@@ -37075,7 +37333,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 119.2,
+   "x": 121.6,
    "y": 78.0,
    "z": 1.5
   },
@@ -37111,7 +37369,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 120.4,
+   "x": 122.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -37147,7 +37405,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 121.6,
+   "x": 124.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -37218,7 +37476,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 122.8,
+   "x": 125.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -37301,6 +37559,42 @@
    "x": 76.0,
    "y": 66.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 14.0,
+    "y": 80,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 15123,
+      "line_start": 15123,
+      "volume": "GM06"
+     },
+     "quote": "Maharadja Nanda, hoofdpenghvlu van Priaman, zal daar komen,"
+    }
+   ],
+   "id": "H:MAHARADJA_NANDA_PRIAMAN_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Nanda",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH039: hoofdpenghulu van Priaman (catatan editor)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 126.4,
+   "y": 80.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -37486,6 +37780,42 @@
    "x": 22.0,
    "y": 15.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 84,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 26540,
+      "line_start": 26536,
+      "volume": "GM06"
+     },
+     "quote": "door de bewe- ginge van eenen Mangat Souca *), een soon van den gewesen en voormaels afgeset- ten Radja Dhoulou, die sig door de aanstooldnge van andere misnoegde, speciael sekeren uytgeweeken ponglou van Cincol *), Haccum Marasay genaamt, getragt heeft in sijn vaders plaatse weder in te dringen."
+    }
+   ],
+   "id": "H:MANGAT_SOUCA_BAROS_1709",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Mangat Souca",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH068: soon van gewesen en afgesetten Radja Dhoulou (berusaha masuk in sijn vaders plaatse)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: AYAH_ANAK (tanpa sisi kerabat).",
+   "period": [
+    1709,
+    1709
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 127.6,
+   "y": 84.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -37714,7 +38044,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 124.0,
+   "x": 128.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -38201,7 +38531,7 @@
    "place_id": "PLACE:BATANGCAPAS",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 125.2,
+   "x": 130.0,
    "y": 38.0,
    "z": 1.5
   },
@@ -38237,7 +38567,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 126.4,
+   "x": 131.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -38433,7 +38763,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 127.6,
+   "x": 132.4,
    "y": 41.5,
    "z": 1.5
   },
@@ -38504,7 +38834,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 128.8,
+   "x": 133.6,
    "y": 81.0,
    "z": 1.5
   },
@@ -38556,6 +38886,52 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 0.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38741,
+      "line_start": 38737,
+      "volume": "GM06"
+     },
+     "quote": "uyt een zedigo eerbiedigheyt van Radja Manuassa jogen zijn oom Radja Bongsou (alias Magat Souccat) , denwelken hij gaarne zoude cederen sijn eerste poungoulouschap,"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38742,
+      "line_start": 38740,
+      "volume": "GM06"
+     },
+     "quote": "om aijn evengen. oom den weg te baanen tot d'optroodinge in het ampt van sijn verjaagden vader, Radja Dhoulou,"
+    }
+   ],
+   "id": "H:RADJA_BONGSOU_BAROS_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Bongsou (alias Magat Souccat)",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH071: oom van Radja Manuassa (usulan penyerahan eerste poungoulouschap); CH072: zoon van verjaagden Radja Dhoulou (upaya masuk ke ampt van sijn verjaagden vader)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: AYAH_ANAK, KEMENAKAN_OOM (tanpa sisi kerabat).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 134.8,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 20.65,
     "y": 86,
     "z": 1.301
@@ -38585,7 +38961,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 130.0,
+   "x": 136.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -38621,7 +38997,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 131.2,
+   "x": 137.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -38807,7 +39183,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 132.4,
+   "x": 138.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -38879,7 +39255,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 133.6,
+   "x": 139.6,
    "y": 77.0,
    "z": 1.5
   },
@@ -38987,8 +39363,44 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 134.8,
+   "x": 140.8,
    "y": 76.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 14.0,
+    "y": 86,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 34567,
+      "line_start": 34566,
+      "volume": "GM06"
+     },
+     "quote": "de nieuwe regent van Priaman, Radja Ibrahim, vraagt om een V.O.C, versterking"
+    }
+   ],
+   "id": "H:RADJA_IBRAHIM_PRIAMAN_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ibrahim",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH043: de nieuwe regent van Priaman (catatan editor)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 142.0,
+   "y": 86.0,
    "z": 1.5
   },
   {
@@ -39023,7 +39435,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 136.0,
+   "x": 143.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -39095,7 +39507,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 137.2,
+   "x": 144.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -39203,7 +39615,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 138.4,
+   "x": 145.6,
    "y": 48.0,
    "z": 1.5
   },
@@ -39296,6 +39708,42 @@
    "x": 36.0,
    "y": 38.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 7.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 17659,
+      "line_start": 17656,
+      "volume": "CD4"
+     },
+     "quote": "den nieuw aengestelden panglima- Ticou, genaemt radja-Malapper,"
+    }
+   ],
+   "id": "H:RADJA_MALAPPER_TIKU_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja-Malapper",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH081: nieuw aengestelden panglima-Ticou). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Tiku",
+   "place_id": "PLACE:TIKU",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 146.8,
+   "y": 87.0,
+   "z": 1.5
   },
   {
    "anchor": "H:AGHA_METCHA_LETTER_1667",
@@ -39482,7 +39930,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 139.6,
+   "x": 148.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -39518,7 +39966,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 140.8,
+   "x": 149.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -39625,8 +40073,116 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 142.0,
+   "x": 150.4,
    "y": 80.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": -0.406,
+    "y": 87,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 37686,
+      "line_start": 37684,
+      "volume": "GM06"
+     },
+     "quote": "1) Radja Minuaaa, kleinzoon van Ksdja Dihulu, wordt reeds in 1694 in een contraot genoemd, Corpus IV, nr. DLXII, hij was vrijwel voortdurend in oppositie tegen Radja Baros of Radja Dihilir. d.i. het hoofd van Beneden-BEtros."
+    }
+   ],
+   "id": "H:RADJA_MINUASA_BAROS_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Minuasa",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH070: kleinzoon van Radja Dihulu (catatan editor)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 151.6,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 82,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 11919,
+      "line_start": 11917,
+      "volume": "CD4"
+     },
+     "quote": "Zekereradja Minuassa, schoonzoon vandenafgezettenradjad’Hoeloe en zwager van radja-Baros,"
+    }
+   ],
+   "id": "H:RADJA_MINUASSA_BAROS_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Minuassa",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH067: schoonzoon van afgezetten radja d'Hoeloe en zwager van radja-Baros (catatan editor)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat).",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 152.8,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.068,
+    "y": 87,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 37671,
+      "line_start": 37669,
+      "volume": "GM06"
+     },
+     "quote": "Radja Minuassa*), oudste broodors-soon van Magat Souckat, als voorspraek van de Diryse Battassors *) on hooft der negotie van dat volck, in alles, sijn ampt betreffende, door Radja Baros sal moeten werden gemainctineert"
+    }
+   ],
+   "id": "H:RADJA_MINUASSA_BAROS_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Minuassa",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH069: oudste broeders-soon van Magat Souckat (voorspraek van de Diryse Battassors)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 154.0,
+   "y": 87.0,
    "z": 1.5
   },
   {
@@ -39731,7 +40287,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 143.2,
+   "x": 155.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -39946,6 +40502,42 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 79,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 13706,
+      "line_start": 13702,
+      "volume": "GM06"
+     },
+     "quote": "bestierders van den jongen Radja Passisser 3), wiens voogt, den ouden Sulthan Mametchia, hem de sorge ovor desselvs persoon en land heeft onttrocken,"
+    }
+   ],
+   "id": "H:RADJA_PASSISSER_INDRAPURA_1704",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Passisser",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH026: jongen Radja Passisser (voogt: ouden Sulthan Mametchia)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1704,
+    1704
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 156.4,
+   "y": 79.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:RADJA_PARAMPOWAN_1697",
    "cluster": {
     "x": 76.594,
@@ -40054,6 +40646,42 @@
    "z": 1.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38765,
+      "line_start": 38765,
+      "volume": "GM06"
+     },
+     "quote": "1) Radja Sulaiman, de zoon van Radja Mahkota."
+    }
+   ],
+   "id": "H:RADJA_SULAIMAN_INDRAPURA_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Sulaiman",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH029: de zoon van Radja Mahkota (catatan editor)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: AYAH_ANAK (tanpa sisi kerabat).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 157.6,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:AGHA_METCHA_LETTER_1667",
    "cluster": {
     "x": 78.038,
@@ -40127,6 +40755,78 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 0.0,
+    "y": 81,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 19459,
+      "line_start": 19455,
+      "volume": "GM06"
+     },
+     "quote": "van Radzja Mannuarssa het boste getuygenisse niet gegeven, maar dat hij die van Chincol tegena de goede debvoiren en aangewende vlijt van Radzja Baros soude stijven in haare quaadwiUigheyt en sluykhandel met die van Aatchin en andere, ook dat hij in de praosente onlusten te deser custe woeder soude tragten te geraken tot de waardigheyt van sijnen grootvader Radzja d'Oulou."
+    }
+   ],
+   "id": "H:RADZJA_MANNUARSSA_BAROS_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radzja Mannuarssa",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH066: berusaha meraih waardigheyt van sijnen grootvader Radzja d'Oulou). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat).",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 158.8,
+   "y": 81.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 81,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 19442,
+      "line_start": 19440,
+      "volume": "GM06"
+     },
+     "quote": "Tot Indrapoura is overleden den ouden Zulthan Mametchia en dat r\\jk alsoo geraakt aan den jongen Radzja Passisser,"
+    }
+   ],
+   "id": "H:RADZJA_PASSISSER_INDRAPURA_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radzja Passisser",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH027: penerima rijk Indrapoura setelah wafatnya ouden Zulthan Mametchia). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 160.0,
+   "y": 81.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 95.0,
     "y": 68,
     "z": 0.0
@@ -40156,7 +40856,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 144.4,
+   "x": 161.2,
    "y": 68.0,
    "z": 1.5
   },
@@ -40262,7 +40962,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 145.6,
+   "x": 162.4,
    "y": 41.5,
    "z": 1.5
   },
@@ -40298,7 +40998,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 146.8,
+   "x": 163.6,
    "y": 38.0,
    "z": 1.5
   },
@@ -40451,6 +41151,42 @@
    "x": 66.0,
    "y": 55.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 14.0,
+    "y": 84,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 26568,
+      "line_start": 26565,
+      "volume": "GM06"
+     },
+     "quote": "tot Priaman aangeweest en gctragt souden hebben aldaar in te dringen in den handel, was de onse tot Padang bekent gemaekt door den hooftponglou van die plaats, Siry Amar Berbengsa Diradja,"
+    }
+   ],
+   "id": "H:SIRY_AMAR_BERBENGSA_DIRADJA_PRIAMAN_1709",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Siry Amar Berbengsa Diradja",
+   "note": "Bacaan coastal_head_successions_1666_1715.csv (CH040: hooftponglou van Priaman). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1709,
+    1709
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 164.8,
+   "y": 84.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -40796,7 +41532,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 148.0,
+   "x": 166.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -40832,7 +41568,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 149.2,
+   "x": 167.2,
    "y": 70.0,
    "z": 1.5
   },
@@ -41152,7 +41888,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 150.4,
+   "x": 168.4,
    "y": 48.0,
    "z": 1.5
   }
@@ -42768,9 +43504,9 @@
    "id": "PLACE:PRIAMAN",
    "label": "Priaman / Pariaman",
    "lane_z": 0,
-   "last_year": 1691,
+   "last_year": 1711,
    "n_attestations": 94,
-   "n_holders": 10,
+   "n_holders": 13,
    "pattern": "pr[iy]?aman|pariaman|priamon",
    "researcher_glosses": [],
    "slot_x": 14,
@@ -42797,9 +43533,9 @@
    "id": "PLACE:TIKU",
    "label": "Tiku",
    "lane_z": 0,
-   "last_year": 1695,
+   "last_year": 1712,
    "n_attestations": 48,
-   "n_holders": 2,
+   "n_holders": 3,
    "pattern": "ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\\s*cal|bandhaer\\s*gal",
    "researcher_glosses": [],
    "slot_x": 7,
@@ -42921,9 +43657,9 @@
    "id": "PLACE:INDRAPURA",
    "label": "Indrapura",
    "lane_z": 0,
-   "last_year": 1697,
+   "last_year": 1712,
    "n_attestations": 128,
-   "n_holders": 24,
+   "n_holders": 28,
    "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
@@ -42955,9 +43691,9 @@
    "id": "PLACE:BAROS",
    "label": "Barus (Baros)",
    "lane_z": 0,
-   "last_year": 1694,
+   "last_year": 1712,
    "n_attestations": 22,
-   "n_holders": 3,
+   "n_holders": 10,
    "pattern": "baros|barus|sinckel|singkel|sillebar|celebar",
    "researcher_glosses": [],
    "slot_x": 0,
@@ -47934,6 +48670,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAGA_INKAN_BAROS_1700"
+    }
+   ],
    "id": "CH065",
    "label": "Maga Inkan (ponglou tot Baros in plaatse van overleden Orangkaya Baleeuw (als de naaste en wettigste))",
    "layer": "BACAAN_RANJI",
@@ -48211,6 +48953,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_PASSISSER_INDRAPURA_1704"
+    }
+   ],
    "id": "CH026",
    "label": "Radja Passisser (jongen Radja Passisser (voogt: ouden Sulthan Mametchia))",
    "layer": "BACAAN_RANJI",
@@ -48291,6 +49039,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_NANDA_PRIAMAN_1705"
+    }
+   ],
    "id": "CH039",
    "label": "Maharadja Nanda (hoofdpenghulu van Priaman (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -48984,6 +49738,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADZJA_PASSISSER_INDRAPURA_1706"
+    }
+   ],
    "id": "CH027",
    "label": "Radzja Passisser (penerima rijk Indrapoura setelah wafatnya ouden Zulthan Mametchia)",
    "layer": "BACAAN_RANJI",
@@ -49000,6 +49760,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADZJA_MANNUARSSA_BAROS_1706"
+    }
+   ],
    "id": "CH066",
    "label": "Radzja Mannuarssa (berusaha meraih waardigheyt van sijnen grootvader Radzja d'Oulou)",
    "layer": "BACAAN_RANJI",
@@ -49192,6 +49958,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MINUASSA_BAROS_1707"
+    }
+   ],
    "id": "CH067",
    "label": "radja Minuassa (schoonzoon van afgezetten radja d'Hoeloe en zwager van radja-Baros (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -49208,6 +49980,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:SIRY_AMAR_BERBENGSA_DIRADJA_PRIAMAN_1709"
+    }
+   ],
    "id": "CH040",
    "label": "Siry Amar Berbengsa Diradja (hooftponglou van Priaman)",
    "layer": "BACAAN_RANJI",
@@ -49224,6 +50002,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MANGAT_SOUCA_BAROS_1709"
+    }
+   ],
    "id": "CH068",
    "label": "Mangat Souca (soon van gewesen en afgesetten Radja Dhoulou (berusaha masuk in sijn vaders plaatse))",
    "layer": "BACAAN_RANJI",
@@ -49310,6 +50094,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:KADJA_MAHKUTA_INDRAPURA_1711"
+    }
+   ],
    "id": "CH028",
    "label": "Kadja Mahkuta (vierde hoofd van Proatin nan Duabelas in Mandjuta; stiefvader van Sultan Gulemat (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -49358,6 +50148,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_IBRAHIM_PRIAMAN_1711"
+    }
+   ],
    "id": "CH043",
    "label": "Radja Ibrahim (de nieuwe regent van Priaman (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -49726,6 +50522,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_SULAIMAN_INDRAPURA_1712"
+    }
+   ],
    "id": "CH029",
    "label": "Radja Sulaiman (de zoon van Radja Mahkota (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -49758,6 +50560,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MINUASSA_BAROS_1712"
+    }
+   ],
    "id": "CH069",
    "label": "Radja Minuassa (oudste broeders-soon van Magat Souckat (voorspraek van de Diryse Battassors))",
    "layer": "BACAAN_RANJI",
@@ -49774,6 +50582,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MINUASA_BAROS_1712"
+    }
+   ],
    "id": "CH070",
    "label": "Radja Minuasa (kleinzoon van Radja Dihulu (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -49790,6 +50604,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BONGSOU_BAROS_1712"
+    }
+   ],
    "id": "CH071",
    "label": "Radja Bongsou (alias Magat Souccat) (oom van Radja Manuassa (usulan penyerahan eerste poungoulouschap))",
    "layer": "BACAAN_RANJI",
@@ -49806,6 +50626,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BONGSOU_BAROS_1712"
+    }
+   ],
    "id": "CH072",
    "label": "Radja Bongsou (alias Magat Souccat) (zoon van verjaagden Radja Dhoulou (upaya masuk ke ampt van sijn verjaagden vader))",
    "layer": "BACAAN_RANJI",
@@ -49838,6 +50664,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MALAPPER_TIKU_1712"
+    }
+   ],
    "id": "CH081",
    "label": "radja-Malapper (nieuw aengestelden panglima-Ticou)",
    "layer": "BACAAN_RANJI",
@@ -53946,6 +54778,18 @@
     "DR1663"
    ]
   },
+  "H:RADJA_MALAPPER_TIKU_1712": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-093"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
   "H:RADJA_MALASHARSA_1667": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -53999,6 +54843,19 @@
    ],
    "volumes": [
     "DR1663"
+   ]
+  },
+  "H:RADJA_MINUASSA_BAROS_1707": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-091",
+    "LM-092"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
    ]
   },
   "H:RADJA_PANJANG_1663": {

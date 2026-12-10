@@ -32,7 +32,7 @@ class HolderEvidence(unittest.TestCase):
             self.assertGreaterEqual(len(quotes), 2, hid)
 
     def test_holder_count_and_no_new_kin_edges(self):
-        self.assertEqual(len(self.seed["holders"]), 154)          # 78 + 4 pengirim/pembawa surat Indrapura (test_indrapura_royals_1673) + 36 pemegang Padang 1700-1715 (2026-12-10)
+        self.assertEqual(len(self.seed["holders"]), 169)          # 78 + 4 pengirim/pembawa surat Indrapura (test_indrapura_royals_1673) + 36 pemegang Padang 1700-1715 + 15 pemegang pesisir 1700-1712 (2026-12-10)
         self.assertEqual(len(self.seed["kin_edges"]), 36)
         for h in self.h.values():
             self.assertEqual(h["identity_status"], "UNRESOLVED")
