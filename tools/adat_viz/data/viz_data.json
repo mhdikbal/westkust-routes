@@ -30294,16 +30294,160 @@
   },
   {
    "ids": [
-    "H:RADJA_DARAT_BENDAHARA_PADANG_1705"
+    "H:RADJA_IBRAHIM_PADANG_1701"
    ],
    "n": 1,
    "names": [
-    "Radja Darat (datou bandhara va"
+    "Radja Ibrahim"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 76,
+   "year": 1701,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MAHARADJA_INDRA_PADANG_1702",
+    "H:RADJA_EBRAHIM_PADANG_1702"
+   ],
+   "n": 2,
+   "names": [
+    "Maharadja Indra",
+    "Radja Ebrahim ofte panglima Ti"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 77,
+   "year": 1702,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MAHARADJA_INDRA_PADANG_1703"
+   ],
+   "n": 1,
+   "names": [
+    "Maharadja Indra"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 78,
+   "year": 1703,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MAHARADJA_INDRA_PADANG_1705",
+    "H:MAHARADJA_LEUI_PADANG_1705",
+    "H:MAHARA_LAUWT_PADANG_1705",
+    "H:MARAH_LAUT_PADANG_1705",
+    "H:MARA_LAOUT_PADANG_1705",
+    "H:NACHODA_LELA_PADANG_1705",
+    "H:PONGLOU_MOARA_PADANG_1705",
+    "H:RADJA_ALAM_PADANG_1705",
+    "H:RADJA_BUDJANG_PADANG_1705",
+    "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+    "H:RADJA_DARAT_PADANG_1705",
+    "H:RADJA_MANORSSA_PADANG_1705",
+    "H:RADJA_MANSUR_PADANG_1705",
+    "H:RADJA_NANGSATTY_PADANG_1705"
+   ],
+   "n": 14,
+   "names": [
+    "Maharadja Indra",
+    "Maharadja LeUi",
+    "Mahara Lauwt",
+    "Marah Laut",
+    "Mara Laout",
+    "Nachoda Lela"
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
    "y": 80,
    "year": 1705,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MAHARADJA_HESAR_PADANG_1706",
+    "H:MARAH_LAUT_PADANG_1706",
+    "H:RADJA_ALAM_PADANG_1706",
+    "H:RADJA_BESAAR_PADANG_1706",
+    "H:RADJA_DARAD_BENDAHARA_PADANG_1706"
+   ],
+   "n": 5,
+   "names": [
+    "Maharadja Hesar",
+    "Marah Laut",
+    "Radja Alam",
+    "Radja Besaar",
+    "Radja Darad"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 81,
+   "year": 1706,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ALAM_PADANG_1709"
+   ],
+   "n": 1,
+   "names": [
+    "radja Alam"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 84,
+   "year": 1709,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:ABDUL_CARIM_PADANG_1711",
+    "H:DATOU_MAHARADJA_PADANG_1711",
+    "H:MAHARADJA_BASAAR_PADANG_1711",
+    "H:MAHARADJA_INDRA_PADANG_1711",
+    "H:MAHARADJA_LAUT_PADANG_1711",
+    "H:MARALAUT_PADANG_1711",
+    "H:RADJA_BOUMY_PADANG_1711",
+    "H:RADJA_INDRABOUMY_PADANG_1711",
+    "H:RADJA_JAMBY_PADANG_1711",
+    "H:RADJA_MANNINGTAN_PADANG_1711"
+   ],
+   "n": 10,
+   "names": [
+    "Abdul Carim",
+    "Datou Maharadja",
+    "Maharadja Basaar",
+    "Maharadja Indra",
+    "Maharadja Laut",
+    "Maralaut"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 86,
+   "year": 1711,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MOARA_LAOUT_PADANG_1712",
+    "H:RADJA_MOARA_LAOUT_PADANG_1712",
+    "H:RADJA_MOARA_LAOUWT_PADANG_1712"
+   ],
+   "n": 3,
+   "names": [
+    "Moara-laout",
+    "Radja Moara Laout",
+    "Radja Moara Laouwt"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 87,
+   "year": 1712,
    "z": 0
   },
   {
@@ -32221,6 +32365,16 @@
      ],
      "place_id": "PLACE:BAROS",
      "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_DARAD_BENDAHARA_PADANG_1706",
+     "label": "Radja Darad",
+     "period": [
+      1706,
+      1706
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
     },
     {
      "id": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
@@ -34662,7 +34816,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "9529c615de1398d61be728fbfb0da29949c0adb8de45710071632fc44a279350"
+  "seed_sha256": "e117590d3a18ac0deb058dcefcd35debd35888f7db274fbc8b84d1dee0224586"
  },
  "generic_forms": [
   {
@@ -35322,11 +35476,47 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 122.8,
+   "x_end": 150.4,
    "x_start": 112.0
   }
  ],
  "holders": [
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 86,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 34548,
+      "line_start": 34544,
+      "volume": "GM06"
+     },
+     "quote": "De Padangse poungoulous Radja Manningtan') en Abdul Carim, welke bene vens Radja Indraboumy door den gesaghebbor en raad gesonden waeren na Ayerbangia, Passaman, Nassir en Siklag*) om de afgebroke handeling van Datou Maharadja tot het voortsetten van de peporhandel met die volkeren te hervatten"
+    }
+   ],
+   "id": "H:ABDUL_CARIM_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Abdul Carim",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO060: Padangse poungoulou (afgezonden naar Ayerbangis e.a.)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 112.0,
+   "y": 86.0,
+   "z": 1.5
+  },
   {
    "cluster": {
     "x": 36.038,
@@ -35474,7 +35664,7 @@
    "place_id": "PLACE:LUAR",
    "polity": "INDRAGIRI",
    "title_line_id": null,
-   "x": 112.0,
+   "x": 113.2,
    "y": 39.0,
    "z": 1.5
   },
@@ -36107,6 +36297,42 @@
    "z": -6.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 86,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 34548,
+      "line_start": 34546,
+      "volume": "GM06"
+     },
+     "quote": "om de afgebroke handeling van Datou Maharadja tot het voortsetten van de peporhandel met die volkeren te hervatten"
+    }
+   ],
+   "id": "H:DATOU_MAHARADJA_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Datou Maharadja",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO062: gezant / handeling peperhandel). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 114.4,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:RADJA_CARBOU_PIENEN_1666",
    "cluster": {
     "x": 49.068,
@@ -36710,6 +36936,293 @@
    "z": -5.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 21.068,
+    "y": 86,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 33106,
+      "line_start": 33104,
+      "volume": "GM06"
+     },
+     "quote": "den datou Bandhara en poungoulou Maharadja Basaar, welkers goede officie"
+    }
+   ],
+   "id": "H:MAHARADJA_BASAAR_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Basaar",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO058: poungoulou (mediateur)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 115.6,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 81,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 17794,
+      "line_start": 17793,
+      "volume": "GM06"
+     },
+     "quote": "2) Als mede-ondertekenaar van het contract van 19 juni 1698, Corpus IV, p. 137, komt een penghulu Maharadja Hesar voor."
+    }
+   ],
+   "id": "H:MAHARADJA_HESAR_PADANG_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Hesar",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO040: penghulu (catatan editor, contract 19 juni 1698)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 116.8,
+   "y": 81.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 77,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 9110,
+      "line_start": 9106,
+      "volume": "GM06"
+     },
+     "quote": "den presenten panglima de voet te ligten en in die waardigheyt in te dringen óf den bekenden Radja Ebrahim ofte panglima Ticou ofwel sekeren Maharadja Indra, dewelke voor eenige jaren om sijn ongerustheyt van geest her waarts gesonden is"
+    }
+   ],
+   "id": "H:MAHARADJA_INDRA_PADANG_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Indra",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO011: kandidaat panglima (ingedrongen door rebellen)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat). Disebut sebagai kandidat; tidak tertulis sebagai pemegang jabatan.",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 118.0,
+   "y": 77.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 78,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 10093,
+      "line_start": 10092,
+      "volume": "GM06"
+     },
+     "quote": "(Vele Padangse penghultia blijven aandringen op het verheffen van Maharadja Indra tot panglima, Teding is voor het handhaven van den huidigen panglima"
+    }
+   ],
+   "id": "H:MAHARADJA_INDRA_PADANG_1703",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Indra",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO012: kandidaat panglima (voorgesteld door Padangse penghulus)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat). Disebut sebagai kandidat; tidak tertulis sebagai pemegang jabatan.",
+   "period": [
+    1703,
+    1703
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 119.2,
+   "y": 78.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 80,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16249,
+      "line_start": 16246,
+      "volume": "GM06"
+     },
+     "quote": "dat Maharadja Indra als van het geslagte der oude wettige Padangse panglous ten beste en gerusth.' van die negorije tot voorsz. waardigh.' verheven en wederom derwaart gosonden mogte werden."
+    }
+   ],
+   "id": "H:MAHARADJA_INDRA_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Indra",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO024: kandidaat panglima (van het geslagte der oude wettige Padangse panglous)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat). Disebut sebagai kandidat; tidak tertulis sebagai pemegang jabatan.",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 120.4,
+   "y": 80.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.58,
+    "y": 86,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 32070,
+      "line_start": 32068,
+      "volume": "GM06"
+     },
+     "quote": "Maharadja Indra, a.** 1705 door dese Tafel tot panglima radja aangesteld zijnde, voor 't bekleden des gesz. ampts al hier is vermoord geworden"
+    }
+   ],
+   "id": "H:MAHARADJA_INDRA_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Indra",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO051: panglima radja (a. 1705 aangesteld, vermoord voor bekleden)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 121.6,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 19.917,
+    "y": 86,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 34573,
+      "line_start": 34571,
+      "volume": "GM06"
+     },
+     "quote": "Hofman klaagt over den Padangsen panglima Maharadja Laut, tegen wie alle andere Padangse regenten gekant zouden zijn,"
+    }
+   ],
+   "id": "H:MAHARADJA_LAUT_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Maharadja Laut",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO063: Padangsen panglima (beklaagd door Hofman en Padangse regenten)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 86.0,
+   "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 80,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16264,
+      "line_start": 16262,
+      "volume": "GM06"
+     },
+     "quote": "bovendien toerden de te Batavia vertoevende Maharadja LeUi en Radja Budjang tot penghulus benoemd;"
+    }
+   ],
+   "id": "H:MAHARADJA_LEUI_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja LeUi",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO026: penghulu (benoemd)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 122.8,
+   "y": 80.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 13.594,
     "y": 53,
@@ -36906,6 +37419,41 @@
   },
   {
    "cluster": {
+    "x": 21.068,
+    "y": 80,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16260,
+      "line_start": 16253,
+      "volume": "GM06"
+     },
+     "quote": "den gem. Maharadja Indra door eenige Chineesen en andere inlandeien overvallen, deerlijk vermoort en sijne wooninge van het waardigste berooft geworden zijnde, waren wij genootsaakt weder te nemen andere mesures en te doen een nieuwe verkiesingh, die na ingenomen advijs van onsen capitain der Maleyers Wan Abdul Bagus en voorsz. hier aanwesende Padangse afgesondone op den 19*^ der gem. maand junij is gevallen op een jonger broeder van voorsz. Maharadja Indra, genaamt Mahara Lauwt\")."
+    }
+   ],
+   "id": "H:MAHARA_LAUWT_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Mahara Lauwt",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO025: panglima (nieuw verkoren op 19 juni 1705; jonger broeder van Maharadja Indra)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: SAUDARA (tanpa sisi kerabat).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 80.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 88.0,
     "y": 15,
     "z": 0.0
@@ -36938,6 +37486,237 @@
    "x": 22.0,
    "y": 15.0,
    "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.58,
+    "y": 80,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16274,
+      "line_start": 16272,
+      "volume": "GM06"
+     },
+     "quote": "2) Marah Laut, dio 13 aug. 1705 het contract tekende, afgedrukt Corpus IV, nr. DCXXXII; op verzoek der penghulus werd hy in 1713 afgezet als panglima radja en naar Banda verbannen."
+    }
+   ],
+   "id": "H:MARAH_LAUT_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Marah Laut",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO033: panglima radja (tekende 13 aug. 1705; in 1713 afgezet)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 80.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
+    "x": 20.594,
+    "y": 81,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 17803,
+      "line_start": 17801,
+      "volume": "GM06"
+     },
+     "quote": "op 21 juli werd Marah Laut als panglima te Padang beëdigd,"
+    }
+   ],
+   "id": "H:MARAH_LAUT_PADANG_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Marah Laut",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO041: panglima te Padang (op 21 juli beëdigd)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 81.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 22.038,
+    "y": 86,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 32109,
+      "line_start": 32106,
+      "volume": "GM06"
+     },
+     "quote": "Klagten, welke Radja Paroumpouang aan den gezaghebber hadde gedaan, speciaal over de kwade handelingen van den pangHma radja Maralaut, die niet alleen hare zaylandon onder hom haddo geslagen, maar daarenboven door schraap- zugt ook d'arme luyden beroofde,"
+    }
+   ],
+   "id": "H:MARALAUT_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Maralaut",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO055: pangHma radja (klagten van Radja Paroumpouang)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 86.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
+    "x": 19.917,
+    "y": 80,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 10853,
+      "line_start": 10851,
+      "volume": "CD4"
+     },
+     "quote": "bevestigt ende afgelegt door den nieuw ver- koren panglima van Padangh, Mara Laout,"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 10867,
+      "line_start": 10866,
+      "volume": "CD4"
+     },
+     "quote": "Wy, Mara Laout, verkoren panglima en de 11 ponglous van Padang,"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 10884,
+      "line_start": 10881,
+      "volume": "CD4"
+     },
+     "quote": "wy, Mara Laout, doordegunstigedispositievan Zijn Edelheyt, den heer Gouverneur-Generaal Joan van Hoorn en d’Ed. heeren Raden van Indianieuw verkoren panglima, ende ponglous"
+    }
+   ],
+   "id": "H:MARA_LAOUT_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Mara Laout",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO096: nieuw verkoren panglima van Padangh; PO098: verkoren panglima; 11 ponglous van Padang; PO099: nieuw verkoren panglima; ponglous). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 80.0,
+   "z": 1.2
+  },
+  {
+   "cluster": {
+    "x": 21.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 17496,
+      "line_start": 17495,
+      "volume": "CD4"
+     },
+     "quote": "in onsen rade en byzijn van den panglima-radja Moara-laout en de 12 pongoulous van Padang,"
+    }
+   ],
+   "id": "H:MOARA_LAOUT_PADANG_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Moara-laout",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO101: panglima-radja). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 87.0,
+   "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 22.038,
+    "y": 80,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16269,
+      "line_start": 16265,
+      "volume": "GM06"
+     },
+     "quote": "vier Maleyers, met name Radja Manorssa ^), Nachoda Lela, Ponglou Moara en Radja Nangsatty, die den capitain Wan Abdul Bagus op sijn terug- komsto van Padang hadde medegebragt als instrumenten, die ter gem. custe geheel ondienstig waren en in de voorgaande quade regeringh van den panglima Radja Alam"
+    }
+   ],
+   "id": "H:NACHODA_LELA_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Nachoda Lela",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO029: instrument onder panglima Radja Alam (verbannen naar de Kaap)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 124.0,
+   "y": 80.0,
+   "z": 1.5
   },
   {
    "anchor": "H:COUSIJN_KEYSER_1676",
@@ -37422,8 +38201,44 @@
    "place_id": "PLACE:BATANGCAPAS",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 113.2,
+   "x": 125.2,
    "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.65,
+    "y": 80,
+    "z": 1.301
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16269,
+      "line_start": 16265,
+      "volume": "GM06"
+     },
+     "quote": "vier Maleyers, met name Radja Manorssa ^), Nachoda Lela, Ponglou Moara en Radja Nangsatty, die den capitain Wan Abdul Bagus op sijn terug- komsto van Padang hadde medegebragt als instrumenten, die ter gem. custe geheel ondienstig waren en in de voorgaande quade regeringh van den panglima Radja Alam"
+    }
+   ],
+   "id": "H:PONGLOU_MOARA_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Ponglou Moara",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO030: instrument onder panglima Radja Alam (verbannen naar de Kaap)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 126.4,
+   "y": 80.0,
    "z": 1.5
   },
   {
@@ -37462,6 +38277,131 @@
    "z": 0.6
   },
   {
+   "cluster": {
+    "x": 20.329,
+    "y": 80,
+    "z": -1.291
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16206,
+      "line_start": 16198,
+      "volume": "GM06"
+     },
+     "quote": "het quaad bestier van den jongst gew.^ panglima Radja Alam en dat densclven, tot de regeringe onbequaam geweest zijnde, daarmede hadde laten omspringen andere quade instrumenten, dewelke door allerhande onbehoorelijcke schraperijen en har- dighceden niet alleen de gem. hare gebuurvolkeren, maar ook hunne eyge mede regenten en onderdanen getergt en baloorig gemaakt en alsoo aan het branden gebragt hadden het vuur van ongenoegen, dat al van langen tijd en bij het leven van den ouden panglima radja"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16238,
+      "line_start": 16238,
+      "volume": "GM06"
+     },
+     "quote": "(Panglivm Radja Alam zal worden ontslagen)."
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16298,
+      "line_start": 16295,
+      "volume": "GM06"
+     },
+     "quote": "Padangse ponglous tegens den gem. Radja Alam over het aanslaan en eygenen van hare agtergelaten huysen en goederen door den gem. panglima of desselvs quade instrumenten."
+    }
+   ],
+   "id": "H:RADJA_ALAM_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Alam",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO020: jongst gew. panglima; PO022: Panglivm (ontslagen); PO037: gem. panglima (pretentie van Padangse ponglous)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 80.0,
+   "z": 1.8
+  },
+  {
+   "cluster": {
+    "x": 21.068,
+    "y": 81,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 17805,
+      "line_start": 17803,
+      "volume": "GM06"
+     },
+     "quote": "de afgezette panglima Radja Alam was twee maanden afwezig en kivam met enige honderden volgelingen uit de 13 Kota terug,"
+    }
+   ],
+   "id": "H:RADJA_ALAM_PADANG_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Alam",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO043: afgezette panglima). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 81.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
+    "x": 21.0,
+    "y": 84,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 27364,
+      "line_start": 27364,
+      "volume": "GM06"
+     },
+     "quote": "panglima radja Alam stierf er 15 febr.;"
+    }
+   ],
+   "id": "H:RADJA_ALAM_PADANG_1709",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja Alam",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO049: panglima (stierf 15 febr.)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1709,
+    1709
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 84.0,
+   "z": 0.0
+  },
+  {
    "anchor": null,
    "cluster": {
     "x": 28.58,
@@ -37493,7 +38433,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 114.4,
+   "x": 127.6,
    "y": 41.5,
    "z": 1.5
   },
@@ -37531,6 +38471,42 @@
    "x": 26.0,
    "y": 48.0,
    "z": 1.2
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.58,
+    "y": 81,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 17778,
+      "line_start": 17776,
+      "volume": "GM06"
+     },
+     "quote": "den Padangsen ponglou Radja Besaar*) de gem.^ volkeren van Priaman hebben gestyft"
+    }
+   ],
+   "id": "H:RADJA_BESAAR_PADANG_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Besaar",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO039: Padangsen ponglou). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 128.8,
+   "y": 81.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -37576,6 +38552,78 @@
    "x": 44.0,
    "y": 48.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.65,
+    "y": 86,
+    "z": 1.301
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 32104,
+      "line_start": 32100,
+      "volume": "GM06"
+     },
+     "quote": "Ook had men Radja Boumy, wiens persoon ons bevorens afgeschilderd was als onwaardig om do pounglousplaats te beklecden, maar die behoorde afgeset to werden, van die blaam ontheft,"
+    }
+   ],
+   "id": "H:RADJA_BOUMY_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Boumy",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO053: pounglou (van blaam ontheft)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 130.0,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 22.461,
+    "y": 80,
+    "z": 0.534
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16264,
+      "line_start": 16262,
+      "volume": "GM06"
+     },
+     "quote": "bovendien toerden de te Batavia vertoevende Maharadja LeUi en Radja Budjang tot penghulus benoemd;"
+    }
+   ],
+   "id": "H:RADJA_BUDJANG_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Budjang",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO027: penghulu (benoemd)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 131.2,
+   "y": 80.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -37649,9 +38697,44 @@
   },
   {
    "cluster": {
-    "x": 21.0,
+    "x": 19.917,
+    "y": 81,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 19450,
+      "line_start": 19448,
+      "volume": "GM06"
+     },
+     "quote": "den Padangsen datou bandhara Radja Darad, die aldaar bekend en vermaagschapt, ia, een togtje der waarts te laten doen."
+    }
+   ],
+   "id": "H:RADJA_DARAD_BENDAHARA_PADANG_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Darad",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO045: Padangsen datou bandhara). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat).",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:BENDAHARA",
+   "x": 26.0,
+   "y": 81.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 19.475,
     "y": 80,
-    "z": 0.0
+    "z": 0.63
    },
    "evidence": [
     {
@@ -37681,6 +38764,52 @@
    "x": 26.0,
    "y": 80.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.737,
+    "y": 80,
+    "z": -1.575
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16244,
+      "line_start": 16242,
+      "volume": "GM06"
+     },
+     "quote": "onderwijlen het bestier der inlandse regeringe tot Padangh to laten waarnemen door Radja Darat ^), als eerste en de verdere ponglous."
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16271,
+      "line_start": 16270,
+      "volume": "GM06"
+     },
+     "quote": "1) Radja Darat komt voor als ondertekenaar van een contract van 19 juni 1698, Corpu* IV, p. 137."
+    }
+   ],
+   "id": "H:RADJA_DARAT_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Darat",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO023: eerste ponglou (waarnemend bestier der inlandse regeringe); PO032: ondertekenaar contract 19 juni 1698 (catatan editor)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 132.4,
+   "y": 80.0,
+   "z": 1.5
   },
   {
    "anchor": "H:RADJA_MAMOELIA_1673",
@@ -37717,6 +38846,42 @@
    "x": 25.6,
    "y": 48.0,
    "z": 3.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 77,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 9108,
+      "line_start": 9106,
+      "volume": "GM06"
+     },
+     "quote": "den presenten panglima de voet te ligten en in die waardigheyt in te dringen óf den bekenden Radja Ebrahim ofte panglima Ticou"
+    }
+   ],
+   "id": "H:RADJA_EBRAHIM_PADANG_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ebrahim ofte panglima Ticou",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO010: kandidaat panglima (ingedrongen door rebellen)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: PENGGANTIAN (tanpa sisi kerabat). Disebut sebagai kandidat; tidak tertulis sebagai pemegang jabatan.",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 133.6,
+   "y": 77.0,
+   "z": 1.5
   },
   {
    "anchor": "H:PANGLIMA_RADJA_PADANG_1695",
@@ -37791,6 +38956,78 @@
    "z": 1.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 76,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 7523,
+      "line_start": 7516,
+      "volume": "GM06"
+     },
+     "quote": "men stelde hem itidertijd om zijn slechte gedrag niet tot opvolger van zijn vader tot panglima radja aan;"
+    }
+   ],
+   "id": "H:RADJA_IBRAHIM_PADANG_1701",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ibrahim",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO008: kandidaat opvolger tot panglima radja (niet aangesteld)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: AYAH_ANAK (tanpa sisi kerabat). Disebut sebagai kandidat; tidak tertulis sebagai pemegang jabatan.",
+   "period": [
+    1701,
+    1701
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 134.8,
+   "y": 76.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.329,
+    "y": 86,
+    "z": -1.291
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 34548,
+      "line_start": 34544,
+      "volume": "GM06"
+     },
+     "quote": "De Padangse poungoulous Radja Manningtan') en Abdul Carim, welke bene vens Radja Indraboumy door den gesaghebbor en raad gesonden waeren na Ayerbangia, Passaman, Nassir en Siklag*) om de afgebroke handeling van Datou Maharadja tot het voortsetten van de peporhandel met die volkeren te hervatten"
+    }
+   ],
+   "id": "H:RADJA_INDRABOUMY_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Indraboumy",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO061: Padangse poungoulou (afgezonden naar Ayerbangis e.a.)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 136.0,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:KEYSER_INDRAPOERA_1680",
    "cluster": {
     "x": 87.594,
@@ -37825,6 +39062,42 @@
    "x": 41.2,
    "y": 55.0,
    "z": -6.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 22.461,
+    "y": 86,
+    "z": 0.534
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 32104,
+      "line_start": 32102,
+      "volume": "GM06"
+     },
+     "quote": "dat sulx alleen geschied was door kuyporijen om den besoUicitoerden Radja Jamby, schoonzoon van Soutan Amas, tot die bedieninge in te dringen."
+    }
+   ],
+   "id": "H:RADJA_JAMBY_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Jamby",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO054: kandidaat pounglousplaats (schoonzoon van Soutan Amas)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penanda kerabat pada CSV bacaan: KERABAT_LAIN (tanpa sisi kerabat). Disebut sebagai kandidat; tidak tertulis sebagai pemegang jabatan.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 137.2,
+   "y": 86.0,
+   "z": 1.5
   },
   {
    "anchor": "H:PANGLIMA_RADJA_PADANG_1688",
@@ -37930,7 +39203,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 115.6,
+   "x": 138.4,
    "y": 48.0,
    "z": 1.5
   },
@@ -38178,6 +39451,78 @@
    "z": -6.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 19.475,
+    "y": 86,
+    "z": 0.63
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 34548,
+      "line_start": 34544,
+      "volume": "GM06"
+     },
+     "quote": "De Padangse poungoulous Radja Manningtan') en Abdul Carim, welke bene vens Radja Indraboumy door den gesaghebbor en raad gesonden waeren na Ayerbangia, Passaman, Nassir en Siklag*) om de afgebroke handeling van Datou Maharadja tot het voortsetten van de peporhandel met die volkeren te hervatten"
+    }
+   ],
+   "id": "H:RADJA_MANNINGTAN_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Manningtan",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO059: Padangse poungoulou (afgezonden naar Ayerbangis e.a.)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 139.6,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.546,
+    "y": 80,
+    "z": 1.741
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16269,
+      "line_start": 16265,
+      "volume": "GM06"
+     },
+     "quote": "vier Maleyers, met name Radja Manorssa ^), Nachoda Lela, Ponglou Moara en Radja Nangsatty, die den capitain Wan Abdul Bagus op sijn terug- komsto van Padang hadde medegebragt als instrumenten, die ter gem. custe geheel ondienstig waren en in de voorgaande quade regeringh van den panglima Radja Alam"
+    }
+   ],
+   "id": "H:RADJA_MANORSSA_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Manorssa",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO028: instrument onder panglima Radja Alam (verbannen naar de Kaap)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 140.8,
+   "y": 80.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 94.329,
     "y": 38,
@@ -38246,6 +39591,148 @@
    "title_line_id": null,
    "x": 38.8,
    "y": 48.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 19.352,
+    "y": 80,
+    "z": -0.955
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16276,
+      "line_start": 16275,
+      "volume": "GM06"
+     },
+     "quote": "3) Mogelijk do Radja Mansur, die ala penghulu van Padang in 1698 een contrcuit mede ondertekende (Corpus IV, p. 137)."
+    }
+   ],
+   "id": "H:RADJA_MANSUR_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mansur",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO034: penghulu van Padang (catatan editor, mogelijk Radja Manorssa)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 142.0,
+   "y": 80.0,
+   "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 20.594,
+    "y": 87,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38713,
+      "line_start": 38712,
+      "volume": "GM06"
+     },
+     "quote": "welke den panglima Radja Moara Laout niet als te moer hadde verhaast door sijn verslagendheyt en groot misbaor,"
+    }
+   ],
+   "id": "H:RADJA_MOARA_LAOUT_PADANG_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Moara Laout",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO070: panglima). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 87.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
+    "x": 21.068,
+    "y": 87,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38649,
+      "line_start": 38647,
+      "volume": "GM06"
+     },
+     "quote": "tegens den panglima van Padang Radja Moara Laouwt, wanneer hij zig met eenige poungoulous"
+    }
+   ],
+   "id": "H:RADJA_MOARA_LAOUWT_PADANG_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Moara Laouwt",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO068: panglima van Padang). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 87.0,
+   "z": 1.2
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 22.937,
+    "y": 80,
+    "z": -0.426
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 16269,
+      "line_start": 16265,
+      "volume": "GM06"
+     },
+     "quote": "vier Maleyers, met name Radja Manorssa ^), Nachoda Lela, Ponglou Moara en Radja Nangsatty, die den capitain Wan Abdul Bagus op sijn terug- komsto van Padang hadde medegebragt als instrumenten, die ter gem. custe geheel ondienstig waren en in de voorgaande quade regeringh van den panglima Radja Alam"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTY_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Nangsatty",
+   "note": "Bacaan padang_offices_1698_1715.csv (PO031: instrument onder panglima Radja Alam (verbannen naar de Kaap)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 143.2,
+   "y": 80.0,
    "z": 1.5
   },
   {
@@ -38669,7 +40156,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 116.8,
+   "x": 144.4,
    "y": 68.0,
    "z": 1.5
   },
@@ -38775,7 +40262,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 118.0,
+   "x": 145.6,
    "y": 41.5,
    "z": 1.5
   },
@@ -38811,7 +40298,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 119.2,
+   "x": 146.8,
    "y": 38.0,
    "z": 1.5
   },
@@ -39309,7 +40796,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 120.4,
+   "x": 148.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -39345,7 +40832,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 121.6,
+   "x": 149.2,
    "y": 70.0,
    "z": 1.5
   },
@@ -39665,7 +41152,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 122.8,
+   "x": 150.4,
    "y": 48.0,
    "z": 1.5
   }
@@ -41252,9 +42739,9 @@
    "id": "PLACE:PADANG",
    "label": "Padang",
    "lane_z": 0,
-   "last_year": 1705,
+   "last_year": 1712,
    "n_attestations": 95,
-   "n_holders": 18,
+   "n_holders": 54,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -46577,6 +48064,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_IBRAHIM_PADANG_1701"
+    }
+   ],
    "id": "PO008",
    "label": "Radja Ibrahim (kandidaat opvolger tot panglima radja (niet aangesteld))",
    "layer": "BACAAN_RANJI",
@@ -46612,6 +48105,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1702"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_EBRAHIM_PADANG_1702"
+    }
+   ],
    "id": "PO010",
    "label": "Radja Ebrahim ofte panglima Ticou (kandidaat panglima (ingedrongen door rebellen))",
    "layer": "BACAAN_RANJI",
@@ -46628,6 +48131,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1702"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_EBRAHIM_PADANG_1702"
+    }
+   ],
    "id": "PO011",
    "label": "Maharadja Indra (kandidaat panglima (ingedrongen door rebellen))",
    "layer": "BACAAN_RANJI",
@@ -46644,6 +48157,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1703"
+    }
+   ],
    "id": "PO012",
    "label": "Maharadja Indra (kandidaat panglima (voorgesteld door Padangse penghulus))",
    "layer": "BACAAN_RANJI",
@@ -46804,6 +48323,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1705"
+    }
+   ],
    "id": "PO020",
    "label": "Radja Alam (jongst gew. panglima)",
    "layer": "BACAAN_RANJI",
@@ -46836,6 +48361,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1705"
+    }
+   ],
    "id": "PO022",
    "label": "Radja Alam (Panglivm (ontslagen))",
    "layer": "BACAAN_RANJI",
@@ -46852,6 +48383,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_DARAT_PADANG_1705"
+    }
+   ],
    "id": "PO023",
    "label": "Radja Darat (eerste ponglou (waarnemend bestier der inlandse regeringe))",
    "layer": "BACAAN_RANJI",
@@ -46868,6 +48405,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1705"
+    }
+   ],
    "id": "PO024",
    "label": "Maharadja Indra (kandidaat panglima (van het geslagte der oude wettige Padangse panglous))",
    "layer": "BACAAN_RANJI",
@@ -46884,6 +48427,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARA_LAUWT_PADANG_1705"
+    }
+   ],
    "id": "PO025",
    "label": "Mahara Lauwt (panglima (nieuw verkoren op 19 juni 1705; jonger broeder van Maharadja Indra))",
    "layer": "BACAAN_RANJI",
@@ -46900,6 +48449,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_LEUI_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BUDJANG_PADANG_1705"
+    }
+   ],
    "id": "PO026",
    "label": "Maharadja LeUi (penghulu (benoemd))",
    "layer": "BACAAN_RANJI",
@@ -46916,6 +48475,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_LEUI_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BUDJANG_PADANG_1705"
+    }
+   ],
    "id": "PO027",
    "label": "Radja Budjang (penghulu (benoemd))",
    "layer": "BACAAN_RANJI",
@@ -46932,6 +48501,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:NACHODA_LELA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:PONGLOU_MOARA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANORSSA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_NANGSATTY_PADANG_1705"
+    }
+   ],
    "id": "PO028",
    "label": "Radja Manorssa (instrument onder panglima Radja Alam (verbannen naar de Kaap))",
    "layer": "BACAAN_RANJI",
@@ -46948,6 +48535,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:NACHODA_LELA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:PONGLOU_MOARA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANORSSA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_NANGSATTY_PADANG_1705"
+    }
+   ],
    "id": "PO029",
    "label": "Nachoda Lela (instrument onder panglima Radja Alam (verbannen naar de Kaap))",
    "layer": "BACAAN_RANJI",
@@ -46964,6 +48569,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:NACHODA_LELA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:PONGLOU_MOARA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANORSSA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_NANGSATTY_PADANG_1705"
+    }
+   ],
    "id": "PO030",
    "label": "Ponglou Moara (instrument onder panglima Radja Alam (verbannen naar de Kaap))",
    "layer": "BACAAN_RANJI",
@@ -46980,6 +48603,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:NACHODA_LELA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:PONGLOU_MOARA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANORSSA_PADANG_1705"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_NANGSATTY_PADANG_1705"
+    }
+   ],
    "id": "PO031",
    "label": "Radja Nangsatty (instrument onder panglima Radja Alam (verbannen naar de Kaap))",
    "layer": "BACAAN_RANJI",
@@ -46996,6 +48637,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_DARAT_PADANG_1705"
+    }
+   ],
    "id": "PO032",
    "label": "Radja Darat (ondertekenaar contract 19 juni 1698 (catatan editor))",
    "layer": "BACAAN_RANJI",
@@ -47012,6 +48659,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARAH_LAUT_PADANG_1705"
+    }
+   ],
    "id": "PO033",
    "label": "Marah Laut (panglima radja (tekende 13 aug. 1705; in 1713 afgezet))",
    "layer": "BACAAN_RANJI",
@@ -47028,6 +48681,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANSUR_PADANG_1705"
+    }
+   ],
    "id": "PO034",
    "label": "Radja Mansur (penghulu van Padang (catatan editor, mogelijk Radja Manorssa))",
    "layer": "BACAAN_RANJI",
@@ -47088,6 +48747,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1705"
+    }
+   ],
    "id": "PO037",
    "label": "Radja Alam (gem. panglima (pretentie van Padangse ponglous))",
    "layer": "BACAAN_RANJI",
@@ -47152,6 +48817,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARA_LAOUT_PADANG_1705"
+    }
+   ],
    "id": "PO096",
    "label": "Mara Laout (nieuw verkoren panglima van Padangh)",
    "layer": "BACAAN_RANJI",
@@ -47168,6 +48839,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARA_LAOUT_PADANG_1705"
+    }
+   ],
    "id": "PO097",
    "label": "TANPA_NAMA (elf ponglous ofte raedsheeren)",
    "layer": "BACAAN_RANJI",
@@ -47184,6 +48861,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARA_LAOUT_PADANG_1705"
+    }
+   ],
    "id": "PO098",
    "label": "Mara Laout (verkoren panglima; 11 ponglous van Padang)",
    "layer": "BACAAN_RANJI",
@@ -47200,6 +48883,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARA_LAOUT_PADANG_1705"
+    }
+   ],
    "id": "PO099",
    "label": "Mara Laout (nieuw verkoren panglima; ponglous)",
    "layer": "BACAAN_RANJI",
@@ -47232,6 +48921,12 @@
   },
   {
    "caveat": "Penghitungan deskriptif Bagian 13; satu peristiwa satu kali; kelas ditentukan dari kata pada kalimat; tidak ada penyatuan pemegang lintas tahun; bukan uji hipotesis.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1711"
+    }
+   ],
    "id": "PS03",
    "label": "Maharadja Indra [PANGLIMA_RADJA_PADANG]",
    "layer": "BACAAN_RANJI",
@@ -47249,6 +48944,12 @@
   },
   {
    "caveat": "Penghitungan deskriptif Bagian 13; satu peristiwa satu kali; kelas ditentukan dari kata pada kalimat; tidak ada penyatuan pemegang lintas tahun; bukan uji hipotesis.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARA_LAUWT_PADANG_1705"
+    }
+   ],
    "id": "PS04",
    "label": "Mahara Lauwt (Marah Laut) [PANGLIMA_RADJA_PADANG]",
    "layer": "BACAAN_RANJI",
@@ -47315,6 +49016,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BESAAR_PADANG_1706"
+    }
+   ],
    "id": "PO039",
    "label": "Radja Besaar (Padangsen ponglou)",
    "layer": "BACAAN_RANJI",
@@ -47331,6 +49038,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_HESAR_PADANG_1706"
+    }
+   ],
    "id": "PO040",
    "label": "Maharadja Hesar (penghulu (catatan editor, contract 19 juni 1698))",
    "layer": "BACAAN_RANJI",
@@ -47347,6 +49060,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARAH_LAUT_PADANG_1706"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1706"
+    }
+   ],
    "id": "PO041",
    "label": "Marah Laut (panglima te Padang (op 21 juli beëdigd))",
    "layer": "BACAAN_RANJI",
@@ -47363,6 +49086,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARAH_LAUT_PADANG_1706"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1706"
+    }
+   ],
    "id": "PO042",
    "label": "TANPA_NAMA (datu bendahara (tweede in rang, bevestigd))",
    "layer": "BACAAN_RANJI",
@@ -47379,6 +49112,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARAH_LAUT_PADANG_1706"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1706"
+    }
+   ],
    "id": "PO043",
    "label": "Radja Alam (afgezette panglima)",
    "layer": "BACAAN_RANJI",
@@ -47411,6 +49154,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_DARAD_BENDAHARA_PADANG_1706"
+    }
+   ],
    "id": "PO045",
    "label": "Radja Darad (Padangsen datou bandhara)",
    "layer": "BACAAN_RANJI",
@@ -47523,6 +49272,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ALAM_PADANG_1709"
+    }
+   ],
    "id": "PO049",
    "label": "radja Alam (panglima (stierf 15 febr.))",
    "layer": "BACAAN_RANJI",
@@ -47619,6 +49374,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1711"
+    }
+   ],
    "id": "PO051",
    "label": "Maharadja Indra (panglima radja (a. 1705 aangesteld, vermoord voor bekleden))",
    "layer": "BACAAN_RANJI",
@@ -47651,6 +49412,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BOUMY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_JAMBY_PADANG_1711"
+    }
+   ],
    "id": "PO053",
    "label": "Radja Boumy (pounglou (van blaam ontheft))",
    "layer": "BACAAN_RANJI",
@@ -47667,6 +49438,16 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_BOUMY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_JAMBY_PADANG_1711"
+    }
+   ],
    "id": "PO054",
    "label": "Radja Jamby (kandidaat pounglousplaats (schoonzoon van Soutan Amas))",
    "layer": "BACAAN_RANJI",
@@ -47683,6 +49464,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MARALAUT_PADANG_1711"
+    }
+   ],
    "id": "PO055",
    "label": "Maralaut (pangHma radja (klagten van Radja Paroumpouang))",
    "layer": "BACAAN_RANJI",
@@ -47715,6 +49502,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_BASAAR_PADANG_1711"
+    }
+   ],
    "id": "PO057",
    "label": "TANPA_NAMA (datou Bandhara (mediateur))",
    "layer": "BACAAN_RANJI",
@@ -47731,6 +49524,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_BASAAR_PADANG_1711"
+    }
+   ],
    "id": "PO058",
    "label": "Maharadja Basaar (poungoulou (mediateur))",
    "layer": "BACAAN_RANJI",
@@ -47747,6 +49546,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:ABDUL_CARIM_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:DATOU_MAHARADJA_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_INDRABOUMY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANNINGTAN_PADANG_1711"
+    }
+   ],
    "id": "PO059",
    "label": "Radja Manningtan (Padangse poungoulou (afgezonden naar Ayerbangis e.a.))",
    "layer": "BACAAN_RANJI",
@@ -47763,6 +49580,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:ABDUL_CARIM_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:DATOU_MAHARADJA_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_INDRABOUMY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANNINGTAN_PADANG_1711"
+    }
+   ],
    "id": "PO060",
    "label": "Abdul Carim (Padangse poungoulou (afgezonden naar Ayerbangis e.a.))",
    "layer": "BACAAN_RANJI",
@@ -47779,6 +49614,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:ABDUL_CARIM_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:DATOU_MAHARADJA_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_INDRABOUMY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANNINGTAN_PADANG_1711"
+    }
+   ],
    "id": "PO061",
    "label": "Radja Indraboumy (Padangse poungoulou (afgezonden naar Ayerbangis e.a.))",
    "layer": "BACAAN_RANJI",
@@ -47795,6 +49648,24 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:ABDUL_CARIM_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:DATOU_MAHARADJA_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_INDRABOUMY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MANNINGTAN_PADANG_1711"
+    }
+   ],
    "id": "PO062",
    "label": "Datou Maharadja (gezant / handeling peperhandel)",
    "layer": "BACAAN_RANJI",
@@ -47811,6 +49682,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_LAUT_PADANG_1711"
+    }
+   ],
    "id": "PO063",
    "label": "Maharadja Laut (Padangsen panglima (beklaagd door Hofman en Padangse regenten))",
    "layer": "BACAAN_RANJI",
@@ -47827,6 +49704,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MAHARADJA_LAUT_PADANG_1711"
+    }
+   ],
    "id": "PO064",
    "label": "TANPA_NAMA (Datuk Bandahara (kandidaat vervanger panglima, niet recommandabel))",
    "layer": "BACAAN_RANJI",
@@ -48019,6 +49902,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MOARA_LAOUWT_PADANG_1712"
+    }
+   ],
    "id": "PO068",
    "label": "Radja Moara Laouwt (panglima van Padang)",
    "layer": "BACAAN_RANJI",
@@ -48051,6 +49940,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_MOARA_LAOUT_PADANG_1712"
+    }
+   ],
    "id": "PO070",
    "label": "Radja Moara Laout (panglima)",
    "layer": "BACAAN_RANJI",
@@ -48083,6 +49978,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MOARA_LAOUT_PADANG_1712"
+    }
+   ],
    "id": "PO101",
    "label": "Moara-laout (panglima-radja)",
    "layer": "BACAAN_RANJI",
@@ -48099,6 +50000,12 @@
   },
   {
    "caveat": "Penyebutan satu dokumen; ejaan dan jabatan seperti ditulis; tidak ada penyatuan lintas dokumen.",
+   "holder_links": [
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:MOARA_LAOUT_PADANG_1712"
+    }
+   ],
    "id": "PO102",
    "label": "TANPA_NAMA (12 pongoulous van Padang)",
    "layer": "BACAAN_RANJI",
@@ -51793,6 +53700,30 @@
    ],
    "volumes": [
     "CD3"
+   ]
+  },
+  "H:MARA_LAOUT_PADANG_1705": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-089"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
+  "H:MOARA_LAOUT_PADANG_1712": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-093"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
    ]
   },
   "H:PANGLIMA_RADJA_PADANG_1683": {
