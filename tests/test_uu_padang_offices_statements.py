@@ -145,7 +145,7 @@ class TestUUPadangOfficesStatements(unittest.TestCase):
     def test_statements_quotes_verified_in_uu(self):
         self.assertTrue(STATEMENTS_CSV.exists(), f"Missing {STATEMENTS_CSV}")
         self.assertTrue(UU_PATH.exists(), f"Missing {UU_PATH}")
-        lines = UU_PATH.read_text(encoding="utf-8").splitlines()
+        lines = UU_PATH.read_text(encoding="utf-8").split("\n")  # penomoran baris seperti grep -n dan seluruh register lain (splitlines menggeser nomor)
 
         with STATEMENTS_CSV.open("r", encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
