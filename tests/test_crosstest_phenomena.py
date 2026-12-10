@@ -14,6 +14,7 @@ RESULTS = {"SEJALAN", "BERBEDA", "PERLU_UJI", "TIDAK_ADA_PADANAN"}
 
 def _n(s):
     s = re.sub(r"//[^/]*//", "", s)
+    s = s.replace("|", " ")      # pengecualian sempit: Tambo tercetak sebagai tabel markdown pada sebagian halaman (artefak OCR); kata dan urutannya tidak diubah
     return re.sub(r"\s+", "", s.replace("­", "").replace("- ", "").replace("’", "'")).lower()
 
 
@@ -59,7 +60,15 @@ class Crosstest(unittest.TestCase):
         for r in self.R:
             if r["searched"] == "YA" and r["result"] != "TIDAK_ADA_PADANAN":
                 self.assertTrue(r["naskah_quote"], r["id"])
-        self.assertEqual({r["id"] for r in self.R if r["searched"] == "BELUM"}, {"X07", "X09"})
+        self.assertEqual({r["id"] for r in self.R if r["searched"] == "BELUM"}, set())   # Tugas 31A mencari sisi Tambo G4 dan G5
+        by = {r["id"]: r for r in self.R}
+        self.assertEqual(by["X11"]["result"], "SEJALAN")                    # Tambo L7850: anak cucu Rangkayo Maharaja Kacik menjadi Raja di Padang (Tugas 32)
+        self.assertIn("Rangkayo", by["X11"]["naskah_quote"])
+        self.assertIn("panglima", by["X07"]["naskah_quote"].lower())       # Tambo L7833: Si Kacik diangkat menjadi panglima (Tugas 32)
+        self.assertEqual(by["X07"]["result"], "PERLU_UJI")                  # tanpa pasangan bandaharo pada Tambo
+        x10 = [r for r in self.R if r["id"] == "X10"][0]
+        self.assertEqual(x10["result"], "PERLU_UJI")                        # judul "dua belas" tetapi daftar 18 nama (Tugas 31B)
+        self.assertIn("18 nama", x10["note"])
 
     def test_rules_of_bagian_15(self):
         for r in self.R:

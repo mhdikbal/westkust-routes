@@ -1108,8 +1108,8 @@ if (webgl) {
     const groups = await page.locator('#panel-body .xt-gejala').count();
     const cells = await page.locator('#panel-body .xt-cell').count();
     const xtxt = await page.locator('#panel-body').innerText();
-    ok('V-101 panel uji silang: 8 gejala, 16 sel, "7 sejalan, 9 perlu diuji, 0 berbeda", "bukan identitas", sel belum dicari dan bergantung tanda baca ditandai, tanpa kata terlarang',
-      groups === 8 && cells === 16 && /7 sejalan/i.test(xtxt) && /9 perlu diuji/i.test(xtxt) && /0 berbeda/i.test(xtxt) && /bukan identitas/i.test(xtxt) && /belum dicari/i.test(xtxt) && /bergantung tanda baca/i.test(xtxt) && !/(terbukti|dikonfirmasi|membuktikan|skor\b|peringkat)/i.test(xtxt), `gejala=${groups} sel=${cells}`);
+    ok('V-101 panel uji silang: 8 gejala, 16 sel, "7 sejalan, 9 perlu diuji, 0 berbeda", "bukan identitas", tidak ada sel belum dicari, sel bergantung tanda baca ditandai, tanpa kata terlarang',
+      groups === 8 && cells === 16 && /7 sejalan/i.test(xtxt) && /9 perlu diuji/i.test(xtxt) && /0 berbeda/i.test(xtxt) && /bukan identitas/i.test(xtxt) && !/belum dicari/i.test(xtxt) && /bergantung tanda baca/i.test(xtxt) && !/(terbukti|dikonfirmasi|membuktikan|skor\b|peringkat)/i.test(xtxt), `gejala=${groups} sel=${cells}`);
   }
 }
 

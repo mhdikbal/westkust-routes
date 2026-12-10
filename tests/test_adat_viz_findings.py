@@ -75,7 +75,7 @@ class Findings(unittest.TestCase):
         flags = [(g["id"], c["naskah"]) for g in xt["groups"] for c in g["cells"] if c["punct_flag"]]
         self.assertEqual(flags, [("G6", "UU")])
         belum = [(g["id"], c["naskah"]) for g in xt["groups"] for c in g["cells"] if c["searched"] == "BELUM"]
-        self.assertEqual(belum, [("G4", "TAMBO"), ("G5", "TAMBO")])
+        self.assertEqual(belum, [])
 
     def test_no_forbidden_claims_in_new_keys(self):
         t = json.dumps({"f": self.d["findings"], "s": self.d["succession_patterns"], "x": self.d["crosstest"]}, ensure_ascii=False)
