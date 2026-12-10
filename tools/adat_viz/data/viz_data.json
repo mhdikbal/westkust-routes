@@ -29431,16 +29431,32 @@
   },
   {
    "ids": [
+    "H:RADJA_PASISIR_BARAT_INDRAPURA_1717",
     "H:RADJA_PASISSER_INDRAPURA_1717"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
+    "Radja Pasisir Barat",
     "Radja Pasisser"
    ],
    "place_id": "PLACE:INDRAPURA",
    "x": 77,
    "y": 92,
    "year": 1717,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASISIR_INDRAPURA_1721"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Pasisir"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 96,
+   "year": 1721,
    "z": 0
   },
   {
@@ -29797,6 +29813,34 @@
    "x": 84,
    "y": 70,
    "year": 1695,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ADIL_MAJULTE_1716"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Adil"
+   ],
+   "place_id": "PLACE:MENJUTA",
+   "x": 84,
+   "y": 91,
+   "year": 1716,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SULTAN_GULEMAT_MANDJUTA_1717"
+   ],
+   "n": 1,
+   "names": [
+    "Sultan Gulemat"
+   ],
+   "place_id": "PLACE:MENJUTA",
+   "x": 84,
+   "y": 92,
+   "year": 1717,
    "z": 0
   },
   {
@@ -31380,6 +31424,20 @@
    "x": 24.5,
    "y": 82,
    "year": 1707,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_SOEROEWASSA_PAEUW_1713"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Soeroewassa"
+   ],
+   "place_id": "PLACE:PAUH",
+   "x": 24.5,
+   "y": 88,
+   "year": 1713,
    "z": 0
   },
   {
@@ -33125,17 +33183,15 @@
     "H:RADJA_DIHILIR_NOPLACE_1713",
     "H:RADJA_GAGARALAM_MINANGKABAU_1713",
     "H:RADJA_PERA_PAOEH_1713",
-    "H:RADJA_SAUROUASSA_MINANGKABAU_1713",
-    "H:RADJA_SOEROEWASSA_PAEUW_1713"
+    "H:RADJA_SAUROUASSA_MINANGKABAU_1713"
    ],
-   "n": 6,
+   "n": 5,
    "names": [
     "radjaGagarAlam",
     "Radja Dihilir",
     "Radja Gagaralam",
     "radja Pera",
-    "Radja Saurouassa",
-    "Radja Soeroewassa"
+    "Radja Saurouassa"
    ],
    "place_id": "PLACE:UMUM",
    "x": 95,
@@ -33175,34 +33231,17 @@
   },
   {
    "ids": [
-    "H:RADJA_ADIL_MAJULTE_1716"
-   ],
-   "n": 1,
-   "names": [
-    "Radja Adil"
-   ],
-   "place_id": "PLACE:UMUM",
-   "x": 95,
-   "y": 91,
-   "year": 1716,
-   "z": 0
-  },
-  {
-   "ids": [
     "H:RADJA_ACHMATSJAH_NOPLACE_1717",
     "H:RADJA_ALAM_TOBOH_1717",
     "H:RADJA_MAHKOTA_NOPLACE_1717",
-    "H:RADJA_PASISIR_BARAT_INDRAPURA_1717",
     "H:RADJA_SULAIMAN_NOPLACE_1717",
-    "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
-    "H:SULTAN_GULEMAT_MANDJUTA_1717"
+    "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717"
    ],
-   "n": 7,
+   "n": 5,
    "names": [
     "Radja Achmatsjah",
     "Radja Alam",
     "Radja Mahkota",
-    "Radja Pasisir Barat",
     "Radja Sulaiman",
     "Sultan Glomat"
    ],
@@ -33265,14 +33304,12 @@
   {
    "ids": [
     "H:RADJA_ALAM_NOPLACE_1721",
-    "H:RADJA_PASISIR_INDRAPURA_1721",
     "H:RADJA_PEREMPUAN_NOPLACE_1721",
     "H:RADJA_SURUASO_SURUASO_1721"
    ],
-   "n": 4,
+   "n": 3,
    "names": [
     "Radja Alam",
-    "Radja Pasisir",
     "Radja Perempuan",
     "Radja Suruaso"
    ],
@@ -40554,7 +40591,7 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.0,
+    "x": 84.0,
     "y": 91,
     "z": 0.0
    },
@@ -40580,7 +40617,7 @@
     1716
    ],
    "place_hint": "Majulte",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:MENJUTA",
    "polity": "OTHER",
    "title_line_id": null,
    "x": 160.0,
@@ -44010,9 +44047,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.58,
+    "x": 77.0,
     "y": 92,
-    "z": 0.756
+    "z": 0.0
    },
    "evidence": [
     {
@@ -44036,7 +44073,7 @@
     1717
    ],
    "place_hint": "fndrapura",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
    "x": 233.2,
@@ -44082,9 +44119,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 94.594,
+    "x": 77.0,
     "y": 96,
-    "z": 0.372
+    "z": 0.0
    },
    "evidence": [
     {
@@ -44108,7 +44145,7 @@
     1721
    ],
    "place_hint": "ïndrapura",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
    "x": 235.6,
@@ -44190,9 +44227,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 77.0,
+    "x": 76.594,
     "y": 92,
-    "z": 0.0
+    "z": 0.372
    },
    "evidence": [
     {
@@ -44478,9 +44515,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.068,
+    "x": 94.594,
     "y": 96,
-    "z": -0.775
+    "z": 0.372
    },
    "evidence": [
     {
@@ -44766,9 +44803,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 96.038,
+    "x": 24.5,
     "y": 88,
-    "z": -0.66
+    "z": 0.0
    },
    "evidence": [
     {
@@ -44792,7 +44829,7 @@
     1713
    ],
    "place_hint": "Paeuw",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
    "x": 254.8,
@@ -44956,9 +44993,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 93.917,
+    "x": 95.58,
     "y": 92,
-    "z": -0.192
+    "z": 0.756
    },
    "evidence": [
     {
@@ -45064,9 +45101,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.58,
+    "x": 95.068,
     "y": 96,
-    "z": 0.756
+    "z": -0.775
    },
    "evidence": [
     {
@@ -46081,9 +46118,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 96.038,
+    "x": 93.917,
     "y": 92,
-    "z": -0.66
+    "z": -0.192
    },
    "evidence": [
     {
@@ -46117,9 +46154,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 94.65,
+    "x": 84.0,
     "y": 92,
-    "z": 1.301
+    "z": 0.0
    },
    "evidence": [
     {
@@ -46143,7 +46180,7 @@
     1717
    ],
    "place_hint": "Mandjuta",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:MENJUTA",
    "polity": "OTHER",
    "title_line_id": null,
    "x": 283.6,
@@ -48314,7 +48351,7 @@
    "last_year": 1721,
    "n_attestations": 70,
    "n_holders": 9,
-   "pattern": "sill?[ie]da|selida|sileda|salida|salido|cillida",
+   "pattern": "[sz]ill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [],
    "slot_x": 56,
    "source_forms": [
@@ -48345,10 +48382,10 @@
    "id": "PLACE:MENJUTA",
    "label": "Menjuta / Majuta",
    "lane_z": 0,
-   "last_year": 1695,
+   "last_year": 1717,
    "n_attestations": 14,
-   "n_holders": 2,
-   "pattern": "menj?utt?a|manjutt?a|ma?jutt?[ae]|muko-?muko",
+   "n_holders": 4,
+   "pattern": "menj?utt?a|mandj?utt?a|manjutt?a|ma?j[ul]+tt?[ae]|muko-?muko",
    "researcher_glosses": [],
    "slot_x": 84,
    "source_forms": [
@@ -48382,7 +48419,7 @@
    "last_year": 1673,
    "n_attestations": 10,
    "n_holders": 4,
-   "pattern": "batan?g?\\s*-?capas|bantaen\\s*capas|bantancapas",
+   "pattern": "bat+an?g?\\s*-?[ck]app?as|bantaen\\s*capas|bantancapas",
    "researcher_glosses": [],
    "slot_x": 70,
    "source_forms": [
@@ -48444,7 +48481,7 @@
    "last_year": 1767,
    "n_attestations": 95,
    "n_holders": 74,
-   "pattern": "padang",
+   "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 21,
    "source_forms": [
@@ -48599,7 +48636,7 @@
    "last_year": 1681,
    "n_attestations": 27,
    "n_holders": 4,
-   "pattern": "ba[yj]ang",
+   "pattern": "b[aq][yj]ang",
    "researcher_glosses": [],
    "slot_x": 35,
    "source_forms": [
@@ -48625,8 +48662,8 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 128,
-   "n_holders": 36,
-   "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
+   "n_holders": 38,
+   "pattern": "[iïf]?ndra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
    "source_forms": [
@@ -48917,10 +48954,10 @@
    "id": "PLACE:PAUH",
    "label": "Pauw / Pauh",
    "lane_z": 0,
-   "last_year": 1707,
+   "last_year": 1713,
    "n_attestations": 9,
-   "n_holders": 2,
-   "pattern": "pa+uw|pauh",
+   "n_holders": 3,
+   "pattern": "pa+e?uw|pauh",
    "researcher_glosses": [],
    "slot_x": 24.5,
    "source_forms": [
@@ -49002,7 +49039,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 19,
-   "n_holders": 45,
+   "n_holders": 40,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,
