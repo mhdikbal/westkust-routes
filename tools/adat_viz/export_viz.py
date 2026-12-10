@@ -116,7 +116,7 @@ PLACE_DEFS = [
     ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
     ("PLACE:BANDAR_X", "Bandar X",
      r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
-     r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|ajer\s*had[gj]|cambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
+     r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|a[iy]?j?e?r\s*-?had[gj]|[ck]ambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
      "Bandar X: sepuluh bandar antara Indrapura dan Padang di bawah empat Koning (DR1663 L4488-4525; Wells 1976 hlm. 75). Nama bandar diambil dari daftar DR1663 L4491-4502; 'Serante' dicocokkan dengan Schierante (ejaan berbeda, kepercayaan sedang)", "SUMBER"),
     ("PLACE:KUBUANG_TIGO_BALEH", "Kubuang Tigo Baleh", r"tigablas|tiga\s*blas|13\s*kota|\btello\b|\bsolock\b|\bgougo\b|sierokam|tchoupac|moorha\s*panas|\banou\b|\btalang\b|kubuang|cubuang",
      "Kubuang Tigo Baleh, wilayah pedalaman; arsip VOC menulis 'tiga blas kota' (Tigablas Cotas)", "HYPOTHESIS_RESEARCHER"),
