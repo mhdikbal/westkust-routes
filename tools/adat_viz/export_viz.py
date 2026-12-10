@@ -616,6 +616,16 @@ PATTERN_ROWS = {  # baris tabel docs/lintas-dua-tempat.jpg -> id penanda anggota
 }
 
 
+def _read_layer(name):
+    """Lapisan turunan jabatan/lokasi (dibangun oleh tools/adat_tree/build_office_layer.py); kosong bila belum dibangun."""
+    import csv as _csv
+    p = ROOT / "data/research/adat_tree" / name
+    if not p.exists():
+        return []
+    with open(p, newline="", encoding="utf-8") as fh:
+        return [dict(r) for r in _csv.DictReader(fh)]
+
+
 def build_reading_markers(holders):
     """Penanda 'bacaan ranji' dari CSV pembacaan peneliti apa adanya (bukan peristiwa linimasa; tanpa klaim identitas).
     Tautan ke pemegang hanya bila lokator beririsan (file sama, rentang baris beririsan): basis TUMPANG_LOKATOR."""
@@ -1049,6 +1059,8 @@ def build(seed_path=SEED):
         "timeline_links": tl_links,
         "timeline_unmapped_volumes": tl_unmapped,
         "reading_markers": build_reading_markers(holders),
+        "office_statements": _read_layer("office_statements_1700_1790.csv"),
+        "place_attributions": _read_layer("place_attributions_1700_1790.csv"),
         "place_notes": [{"id": p["place_note_id"], "source_form": p["source_form"], "gloss": p["gloss"], "status": p["gloss_status"],
                          "decision_note": " ".join(s.strip() for s in re.split(r"(?<=\.)\s+", p.get("note") or "") if "delegasi peneliti" in s),
                          "evidence": [{"quote": e["quote"], "locator": {"volume": e["locator"]["volume"], "file": e["locator"]["file"],
