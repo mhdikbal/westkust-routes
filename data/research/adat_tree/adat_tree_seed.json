@@ -2093,6 +2093,59 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/cd/CD4.md",
+            "line_end": 3614,
+            "line_start": 3611,
+            "volume": "CD4"
+          },
+          "quote": "orangkaya-soudagere, Sire Narra, als tweede poungel"
+        },
+        {
+          "locator": {
+            "file": "docs/cd/CD4.md",
+            "line_end": 3651,
+            "line_start": 3650,
+            "volume": "CD4"
+          },
+          "quote": "tweede poungelschap op Sire Narra,"
+        }
+      ],
+      "holder_id": "H:SIRE_NARRA_BAROS_1694",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Kontrak Baros 12 Maret 1694 (DLXII): Sire Narra sebagai poungel kedua (orangkay-baley), dengan tugas fiscael. Tidak ditautkan dengan Siry Nara Salida atau pemegang lain.",
+      "period": "1694",
+      "place_hint": "Baros",
+      "polity": "OTHER",
+      "source_form": "Sire Narra",
+      "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 13192,
+            "line_start": 13190,
+            "volume": "CD3"
+          },
+          "quote": "Mameer Sirre Narra Maharadja,"
+        }
+      ],
+      "holder_id": "H:SIRRE_NARRA_PRIAMAN_1682",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Kontrak Priaman 17 Maret 1682 (CDLIX): disebut dalam daftar penanda tangan. Kata 'Mameer' dikutip apa adanya dan tidak ditafsirkan. Tidak ditautkan dengan pemegang lain.",
+      "period": "1682",
+      "place_hint": "Priaman",
+      "polity": "OTHER",
+      "source_form": "Mameer Sirre Narra Maharadja",
+      "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/cd/CD3.md",
             "line_end": 10154,
             "line_start": 10150,
@@ -2132,6 +2185,59 @@
       "polity": "BANDAR_X",
       "source_form": "orangkaya gouverneur, Siry Nara",
       "title_line_id": "TITLE:SIRY_NARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD2.md",
+            "line_end": 20331,
+            "line_start": 20331,
+            "volume": "CD2"
+          },
+          "quote": "6. Siry Narra Maradja."
+        },
+        {
+          "locator": {
+            "file": "docs/cd/CD2.md",
+            "line_end": 20691,
+            "line_start": 20688,
+            "volume": "CD2"
+          },
+          "quote": "Dato bassaar, Sire Narra Maradja, radja Indra Wangsa"
+        }
+      ],
+      "holder_id": "H:SIRY_NARRA_PRIAMAN_1671",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Kontrak Priaman 6 Desember 1671 (CCCXXXIII): urutan ke-6 pada daftar dan penanda tangan 'Sire Narra Maradja'. Ejaan dikutip apa adanya. Tidak ditautkan dengan pemegang lain.",
+      "period": "1671",
+      "place_hint": "Priaman",
+      "polity": "OTHER",
+      "source_form": "Siry Narra Maradja",
+      "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 15867,
+            "line_start": 15865,
+            "volume": "CD3"
+          },
+          "quote": "Siry Narra Pouti, Orancay Toua"
+        }
+      ],
+      "holder_id": "H:SIRY_NARRA_PRIAMAN_1684",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "Kontrak Priaman 19-20 Juni 1684 (CDLXXIV): penanda tangan pounglous Priaman. Tidak ditautkan dengan pemegang lain.",
+      "period": "1684",
+      "place_hint": "Priaman",
+      "polity": "OTHER",
+      "source_form": "Siry Narra Pouti",
+      "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA"
     },
     {
       "evidence": [
@@ -3798,6 +3904,21 @@
         "Sultan Sampurna"
       ],
       "title_line_id": "TITLE:SAMPORNA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Sire / Siry / Sirre Narra (Priaman, Baros)",
+      "layer": "LOCAL_GELAR",
+      "multi_polity": true,
+      "note": "Bentuk Sire/Siry/Sirre Narra pada daftar kepala negeri Priaman (1671, 1682, 1684) dan Baros (1694); pada Baros 1694 dengan sebutan orangkay-baley, poungelschap kedua, dan tugas fiscael. Garis gelar ini terpisah dari TITLE:SIRY_NARA (Salida/Sillida 1663-1680): kesamaan ejaan tidak menyatukan keduanya, seperti bentuk 'Siry Nara Wangsa' yang sengaja tidak disatukan. Tidak ada glosa peneliti. Polity pemegang bernilai OTHER; tempat pada place_hint.",
+      "source_forms": [
+        "Siry Narra Maradja",
+        "Sirre Narra Maharadja",
+        "Siry Narra Pouti",
+        "Sire Narra"
+      ],
+      "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA"
     },
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
