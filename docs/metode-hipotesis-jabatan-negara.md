@@ -384,3 +384,24 @@ Akibat bagi register ini:
 **Keterbukaan.** Penghitungan menurut aturan 16 (tidak diubah) menghasilkan LST01: 6 `BENTUK_SAMA`, 10 `TIDAK_ADA_BENTUK_SAMA`, 2 `TIDAK_DIHITUNG`; LST02: 11 `TIDAK_ADA_BENTUK_SAMA`. Setelah itu penulis melihat bahwa kata jabatan `Bandaharo` (dan `Mandahari`) pada setiap nama LST02 menjadi kata pertama kunci sehingga semua nama LST02 berkunci `bandaharo ...` dan tidak mungkin cocok dengan bentuk VOC. Itu cacat rancangan aturan 16, bukan hasil yang bermakna. Varian B ditulis sesudah melihat hasil itu, jadi pengaruh pengetahuan tersebut pada rancangan harus diperhitungkan pembaca.
 
 **Varian B.** Sama dengan aturan 16, ditambah membuang kata jabatan `bandaharo`, `mandahari`, dan `bendahara` sebelum kunci diambil. Hasil kedua varian dilaporkan berdampingan pada kolom `result` (aturan 16) dan `result_b` (varian B); tidak ada yang dipilih sebagai "yang benar". Batasan lain aturan 16 tetap berlaku (bukan identitas, tanpa skor, kurang dari 10 nama dilabeli terlalu kecil).
+
+## 17. Panglima Padang berjulukan Kecil: uji silang tiga sumber (pra-pendaftaran deskriptif; ditulis 2026-12-10 SEBELUM tabel disusun)
+
+**Keterbukaan.** Penulis sudah membaca register `radja_kitchil_mentions.csv` (40 penyebutan VOC 1666-1699), kemunculan nama pada Tugas 32 (`name_occurrences_tambo_uu.csv`), dan kutipan kunci pada ketiga sumber, termasuk Tambo L7850-7861 yang menyebut gelar Rangkayo Maharaja Kacik ditukar cucunya dengan Tuanku Sembah, lalu diberi "Tuanku Panglima Kaya". Lima atribut di bawah dipilih sesudah itu; karena itu hasilnya penelusuran bentuk dan jenis pernyataan, bukan uji.
+
+**Dasar bahasa (masukan peneliti, 2026-12-10).** Kitchil/Quitchil/Ketjil pada VOC sama artinya dengan Kecil; `orangcaya` adalah bentuk Belanda untuk orang kaya, dalam ejaan Minang `rangkayo`. Ini dicatat sebagai pembacaan ejaan; kesamaan kata bukan kesamaan tokoh.
+
+**Sumber (tiga, tidak digabung).** VOC: `radja_kitchil_mentions.csv` dan tabel Padang 1698-1715 yang sudah ada. UU: kemunculan "Rangkayo Kecil" (Tugas 32: NO033-NO038) dan UO047, UO055. Tambo: kemunculan "Kacik" dan "Panglima Kaya" (Tugas 32: NO001-NO005; Tambo L7850-7861). Sumber lain tidak ditambahkan sebelum aturan ini diperluas lewat bagian baru.
+
+**Lima atribut (tetap).**
+- A1 jabatan: tokoh berjulukan Kecil memegang jabatan panglima, gubernur, wakil, atau raja di Padang.
+- A2 julukan: julukan Kecil (ejaan apa pun) dan gelar orang kaya (`orangcaya`, `rangkayo`) berdampingan.
+- A3 pengangkat: siapa yang menyatakan mengangkat atau menjadikan tokoh itu.
+- A4 gelar Kaya: bentuk "Panglima Kaya" (Kaya, Tsiaya, Taya, Kayo) pada gelar panglima.
+- A5 keturunan: pernyataan bahwa jabatan atau gelar itu dimintakan, diwarisi, atau dipegang anak, cucu, atau saudara.
+
+**Hasil per atribut (kosakata tetap).** `SEJALAN` (ketiga sumber menyatakan jenis yang sama tanpa pertentangan), `BERBEDA` (dua sumber atau lebih menyatakan hal yang bertentangan pada atribut yang sama), `PERLU_UJI` (sebagian sumber menyatakan, sebagian tidak, atau hanya kesamaan nama), `TIDAK_ADA_PADANAN` (hanya satu sumber menyatakan). Setiap sel harus memuat kutipan dan lokator; sel yang tidak dicari ditandai `BELUM_DICARI`, sel yang dicari tanpa hasil `TIDAK_DITEMUKAN`. Hasil negatif bukan bukti ketiadaan.
+
+**Tidak dilakukan.** Tidak ada skor, peringkat, atau pernyataan bahwa ketiga sumber menyebut orang yang sama. Dugaan peneliti (Panglima Kaya Radja) dan kaitan Radja Kitchil dengan Rangkayo Kecil tetap hipotesis peneliti dan tidak ditautkan di benih. Pembacaan UU yang bergantung pada tanda baca (Bagian 12) paling tinggi `PERLU_UJI`.
+
+**Catatan struktural dari sumber VOC.** Pada 1666-1667 "orangcaya Quitchil" disebut Gouverneur over Padang dan "nu genaemt Panglima Radja" (RK004, RK007, RK015); pada 1688-1695 "Radja Ketjil" disebut anak panglima radja (RK025-RK034). Julukan Kitchil/Ketjil pada VOC dipakai ayah (1666-1667) dan anak (1688-1695); karena itu A2 tidak dapat dibaca sebagai penanda satu orang.
