@@ -1096,6 +1096,7 @@ class TestEicKathirithamby1965Layer:
 
     def test_total_rows_200(self, raw_rows):
         # 198 + 2 borgtocht Nationaal Archief 8488 (Juni dan Juli 1682), diterapkan atas persetujuan peneliti 2026-12-10
+        # (kontrak Indrapura 15 Februari 1755 sudah ada; hanya diperkaya dengan pasal 13, bukan baris baru)
         assert len(raw_rows) == 200
 
     def test_previous_kathirithamby_rows_untouched(self, raw_rows, eic):
@@ -1303,3 +1304,39 @@ class TestNationaalArchief8488Rows:
                 assert bad not in t
         assert "Sillida" in rows[0]["title"] and "Radja Adil" in rows[1]["title"]
 
+
+
+class TestCD6Indrapura1755Contract:
+    """Kontrak Indrapura 15 Februari 1755 (CD6 CMLXX, cetakan hlm. 49-50; pindaian PDF hlm. 63-64 diperiksa).
+    Baris sudah ada sejak awal (pasal 3 dan 8); diperkaya dengan pasal 13: pengganti pejabat lokal diajukan ke commandeur dan raad di Padang
+    'ter nadere approbatie van Haar HoogEdelhedens'. Tidak menambah baris."""
+
+    @pytest.fixture(scope="class")
+    def row(self):
+        with CSV_FILE.open(newline="", encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r["source_document"] == "CD6" and r["event_date_raw"].startswith("15 Februari 1755")]
+        assert len(rows) == 1
+        return rows[0]
+
+    def test_row_passes_seed_validation_and_keeps_existing_fields(self, row):
+        parse_row(row)
+        assert row["year"] == "1755" and row["event_type"] == "perjanjian" and row["fort_name"] == "Inderapura"
+        assert row["era_slug"] == "pengusiran-penataan" and row["dominion_status"] == "voc_alliance"  # tidak diubah
+        assert row["book_page"] == "49-50"
+        assert "Atjeh" in row["title"]  # judul lama dipertahankan
+
+    def test_original_dutch_text_includes_article_13_and_witnesses(self, row):
+        t = row["text_asli"]
+        assert "Waarentegen de Comp[agnie] aanneemt haar van alle overlast" in t  # teks lama tetap
+        assert "ter nadere approbatie van Haar HoogEdelhedens" in t
+        assert "door ouderdom sig van de regeering sal willen ontdoen" in t
+        assert "commandeur en raad tot Padang voordraagen" in t
+        assert "panglima-moedo van Padang" in t and "Radja Lingang" in t
+
+    def test_notes_record_approbatie_and_manca_boemie_reading(self, row):
+        n = row["notes"]
+        assert "Satu-satunya traktat rangkaian ini" in n  # catatan lama tetap
+        assert "pasal 13" in n.lower() and "approbatie" in n
+        assert "bukan salah OCR" in n and "bacaan juru tulis" in n and "naamen" in n and "belum tentu jabatan" in n
+        assert "mangkubumi" in n and "tidak diberi glosa" in n
+        assert "Manca-boemie" in row["ruler_actor"]  # ejaan sumber apa adanya
