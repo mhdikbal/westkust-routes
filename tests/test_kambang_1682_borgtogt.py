@@ -28,12 +28,13 @@ class Kambang1682(unittest.TestCase):
 
     def test_columns_ids_and_year(self):
         self.assertEqual(list(self.rows[0]), COLS)
-        self.assertEqual(len(self.rows), 9)
-        self.assertEqual([r["id"] for r in self.rows], [f"KB{i:02d}" for i in range(1, 10)])
+        self.assertEqual(len(self.rows), 10)
+        self.assertEqual([r["id"] for r in self.rows], [f"KB{i:02d}" for i in range(1, 11)])
         for r in self.rows:
             self.assertEqual(r["year"], "1682")
             self.assertEqual(r["status"], "PERNYATAAN_SUMBER_VOC")
-            self.assertIn("deskripsi arsip", r["caveat"].lower())  # tahun 1682 berasal dari deskripsi arsip; teks hanya memuat hari dan bulan
+            self.assertIn("deskripsi arsip", r["caveat"].lower())  # tahun 1682 dari deskripsi arsip, dikuatkan oleh klausa penutup 'Julij1682'
+            self.assertIn("klausa penutup", r["caveat"].lower())
             self.assertFalse(FORBIDDEN.search(json.dumps(r, ensure_ascii=False)), r["id"])
 
     def test_quotes_exist_at_locators_in_the_checked_transcription(self):
@@ -48,6 +49,11 @@ class Kambang1682(unittest.TestCase):
         self.assertIn("nergens anders als tot Sillida off tot Cambangh", by["KB06"]["quote"])
         self.assertIn("stellen ons tot borgen", by["KB08"]["quote"])
         self.assertEqual(by["KB02"]["form_as_written"], "TANPA_NAMA")
+        # klausa penutup: pengesahan salinan 8 Juli 1682 oleh jurutulis VOC (ditulis tanpa spasi persis seperti dikirim peneliti)
+        self.assertIn("gecollationeert AccordeertPaganghdesen8Julij1682", by["KB10"]["quote"])
+        self.assertEqual(by["KB10"]["form_as_written"], "Jordaen Tedingh")
+        self.assertIn("Eerste Clercq", by["KB10"]["role_as_written"])
+        self.assertIn("1682", by["KB10"]["quote"])
         for rid in ("KB07", "KB09"):  # daftar tanda tangan: tidak dipecah
             self.assertIn(";", by[rid]["form_as_written"])
 
@@ -84,7 +90,7 @@ class Kambang1682(unittest.TestCase):
         self.assertIn("tidak ditautkan dengan sirre narra sillida 1680", h["note"].lower())
 
     def test_list_names_and_voc_commandant_are_not_holders(self):
-        for forbidden in ("H:JOAN_VAN_LEENE", "H:CHATIB_SULLIMAN", "H:RADJA_SAKOTO", "H:RADJA_COPAN", "H:RADJA_LOJA"):
+        for forbidden in ("H:JOAN_VAN_LEENE", "H:JORDAEN_TEDINGH", "H:CHATIB_SULLIMAN", "H:RADJA_SAKOTO", "H:RADJA_COPAN", "H:RADJA_LOJA"):
             self.assertFalse(any(k.startswith(forbidden) for k in self.h), forbidden)
 
     def test_apply_is_idempotent(self):

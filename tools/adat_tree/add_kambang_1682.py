@@ -12,7 +12,7 @@ SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CSV = ROOT / "data/research/adat_tree/kambang_1682_borgtogt_statements.csv"
 DOC = "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md"
 MARK = "Bacaan kambang_1682_borgtogt_statements.csv"
-TAIL = " Tahun 1682 berasal dari deskripsi arsip; transkripsi dirapikan dan diperiksa peneliti terhadap scan."
+TAIL = " Tahun 1682 berasal dari deskripsi arsip dan dikuatkan oleh klausa penutup (salinan disahkan 8 Juli 1682 oleh jurutulis VOC); transkripsi dirapikan dan diperiksa peneliti terhadap scan."
 CAMBANG = (" Penetapan peneliti: Kambang bagian dari Bandar X (Sapuluah Buah Banda); itu hipotesis peneliti, bukan temuan sumber, dan tetap berstatus hipotesis. "
            "Tidak ditautkan dengan Radja Cambang 1663 atau 1667 (tahun dan dokumen berbeda). Pada dokumen ini sang tahanan Baginda Sattij hanya boleh tinggal di Sillida atau Cambangh, "
            "dan gubernur serta pounglous Sillida menjadi penjamin bagi Radja dan regenten Cambangh: lokasi berpori, polity hanya penunjuk, bukan batas tertutup.")
