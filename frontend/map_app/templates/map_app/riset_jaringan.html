@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
 <title>Jaringan Pelabuhan — Pesisir Barat Sumatra (VOC)</title>
 <style>
 /* ============================ TOKENS ============================ */
@@ -191,6 +193,7 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
       <a class="sib" href="../../linimasa/">Linimasa suksesi</a>
     </div>
     <span class="brand">Salido</span>
+    {% include "map_app/includes/research_logout.html" with logout_href="../../accounts/logout/" %}
   </nav>
   <header>
     <p class="eyebrow">Network Graph · Fase 1</p>

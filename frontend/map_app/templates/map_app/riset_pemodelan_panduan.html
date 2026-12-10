@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
 <title>Panduan Model 3 — Pemodelan Dinamika Kekuasaan (VOC)</title>
 <style>
 :root{
@@ -94,290 +95,69 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
       <a class="sib" href="../../tema/">Tema korpus</a>
     </div>
     <span class="brand">Salido</span>
+    {% include "map_app/includes/research_logout.html" with logout_href="../../../accounts/logout/" %}
   </nav>
 
   <header>
-    <h1 class="title">Panduan Membaca <em>Model 3</em></h1>
-    <p class="lede">Penjelasan lengkap, tanpa jargon, untuk halaman
-      <a href="../">Pemodelan Dinamika Kekuasaan</a> — apa yang sedang diuji, apa
-      yang bisa dan tidak bisa disimpulkan, dan apa langkah pemodelan berikutnya.</p>
+    <h1 class="title">Panduan Status Temporal</h1>
+    <p class="lede">Panduan ini memisahkan registri peristiwa historis, cara tanggal direpresentasikan, analisis Hawkes eksploratif terdahulu, dan keputusan analisis berikutnya.</p>
   </header>
 
   {% if backend_error %}
-  <div class="empty-panel"><b>Ringkasan statistik sedang tak tersedia.</b><br>Backend tidak merespons — angka di §13 tak bisa dimuat, tapi penjelasan di bawah tetap bisa dibaca.</div>
+  <div class="empty-panel"><b>Backend sedang tak tersedia.</b><br>Catatan transisi di bawah tetap dapat dibaca.</div>
   {% endif %}
 
-  <section class="section">
-    <h2>1. Apa yang sedang diuji?</h2>
-    <p>Pertanyaannya sederhana: apakah peristiwa politik di Pantai Barat Sumatra
-      abad ke-17—18 (traktat, konflik, suksesi, diplomasi) cenderung
-      <b>mengelompok dalam waktu</b> — muncul berdekatan, bukan tersebar acak
-      sepanjang tahun — dengan cara yang bisa diukur secara statistik?</p>
-    <p>Analoginya seperti gempa susulan: satu gempa besar membuat gempa
-      berikutnya lebih mungkin terjadi dalam waktu dekat, lalu kemungkinan itu
-      meluruh seiring waktu. Model yang dipakai di sini (proses Hawkes)
-      awalnya dikembangkan untuk pola semacam itu — <i>bukan</i> untuk pola
-      "penularan" (satu peristiwa menyebabkan peristiwa lain secara langsung),
-      karena analogi penularan sudah menyiratkan mekanisme sebab-akibat yang
-      belum tentu benar untuk data ini.</p>
+  <section class="section" aria-labelledby="transition-status-heading">
+    <h2 id="transition-status-heading">Status saat ini</h2>
+    <div class="transition-panel" role="region" aria-labelledby="transition-summary-title">
+      <h3 id="transition-summary-title">Batas waktu dan episode</h3>
+      <p>Registri historis memuat 141 peristiwa. Sebanyak 62 peristiwa memiliki waktu kejadian tepat yang didukung sumber; 21 memerlukan perlakuan interval; dan 58 tidak memenuhi kontrak model waktu-titik. Tiga belas konflik identitas episode tetap dicatat sebagai batasan.</p>
+      <p>Jalur Hawkes historis waktu-titik ditangguhkan untuk dasar bukti saat ini. Analisis temporal deskriptif yang mempertahankan tanggal dan interval adalah jalur penerus yang disarankan, tetapi belum dilaksanakan. Belum ada model pengganti yang dipilih.</p>
+      <p>Audit sumber menghasilkan nol sisi kausal yang berlandaskan sumber. Ketergantungan statistik tidak dengan sendirinya membuktikan sebab-akibat, pemicuan, penularan, atau difusi historis.</p>
+    </div>
   </section>
 
   <section class="section">
-    <h2>2. Dari arsip menjadi event</h2>
-    <p>Model ini dijalankan atas <span class="mono">linimasa_events.csv</span>,
-      141 baris. Setiap baris adalah satu peristiwa bertanggal, disarikan dari
-      pembacaan langsung Corpus Diplomaticum (CD1–CD6), Generale Missiven (GM),
-      dan Daghregister — bukan data buatan atau simulasi.</p>
-    <p>141 peristiwa ini adalah <b>event campuran</b>: traktat aliansi,
-      konflik bersenjata, suksesi jabatan, dan kunjungan diplomatik semua
-      digabung jadi satu daftar tanggal. Model tidak membedakan jenis
-      peristiwa satu sama lain — ia hanya melihat KAPAN sesuatu terjadi, bukan
-      APA yang terjadi.</p>
+    <h2>1. Registri historis</h2>
+    <p>Registri 141 peristiwa adalah lapisan sumber historis. Jumlah ini tidak sama dengan jumlah catatan pada indeks publik atau jumlah peristiwa yang memenuhi kontrak waktu-titik. Kualifikasi model tidak menentukan apakah suatu peristiwa benar-benar terjadi.</p>
   </section>
 
   <section class="section">
-    <h2>3. Apa itu proses Hawkes?</h2>
-    <p>Proses Hawkes menghitung <b>intensitas kondisional</b> λ(t) — semacam
-      "suhu" kemungkinan-terjadi-peristiwa pada tahun t, yang naik sesaat
-      setelah sebuah peristiwa terjadi lalu meluruh perlahan. Sifat "naik
-      setelah peristiwa lalu meluruh" ini disebut <b>self-excitation</b>
-      (peristiwa "menyalakan" kemungkinan peristiwa berikutnya, secara
-      statistik, tanpa model tahu ATAU peduli mekanisme historisnya).</p>
-    <p>Rumus lengkap dan parameter numerik dijelaskan di §13, dalam kotak
-      yang bisa dibuka terpisah — tidak perlu dibaca untuk memahami sisa
-      halaman ini.</p>
-  </section>
-
-  <section class="section">
-    <h2>4. Cara membaca grafik</h2>
-    <p>Grafik Model 3 di halaman utama punya dua elemen: sebuah <b>kurva</b>
-      (λ(t), intensitas terhitung sepanjang waktu) dan <b>titik-titik</b> yang
-      ditumpangkan di atasnya (141 peristiwa nyata dari arsip, pada tahun
-      masing-masing terjadi). Sumbu mendatar adalah tahun (1600–1784), sumbu
-      tegak adalah nilai λ(t).</p>
-    <p>Kurva naik tajam biasanya berarti beberapa peristiwa terjadi berdekatan
-      waktu; kurva landai berarti jeda panjang tanpa peristiwa. Arahkan kursor
-      ke kurva atau titik untuk melihat nilai persisnya. Kurva yang naik
-      TIDAK dengan sendirinya berarti satu peristiwa menyebabkan yang lain —
-      itu baru kesimpulan yang bisa diambil, dijelaskan di §6–§7.</p>
-  </section>
-
-  <section class="section">
-    <h2>5. Arti setiap parameter</h2>
+    <h2>2. Representasi temporal</h2>
+    <p>Tanggal tepat, rentang, tahun, bulan, dan waktu yang belum terselesaikan harus tetap dibedakan. Tanggal dokumen atau laporan tidak otomatis menjadi tanggal kejadian. Urutan buatan di dalam tahun tidak boleh dibaca sebagai kronologi historis.</p>
     <ul>
-      <li><b>μ (mu)</b> — intensitas dasar: seberapa sering peristiwa terjadi
-        kalau TIDAK ada efek susulan sama sekali (baseline, bukan nol krn
-        sejarah tak pernah benar-benar diam).</li>
-      <li><b>α (alpha)</b> — kekuatan eksitasi: seberapa besar lonjakan
-        kemungkinan segera setelah satu peristiwa terjadi.</li>
-      <li><b>β (beta)</b> — kecepatan peluruhan: seberapa cepat lonjakan itu
-        mereda kembali ke baseline.</li>
-      <li><b>Branching ratio (α/β)</b> — rasio rata-rata "anak peristiwa" yang
-        dipicu tiap satu peristiwa "induk", secara statistik murni. Ini
-        <b>BUKAN persentase peristiwa</b> yang merupakan defeksi, resistensi,
-        atau pelanggaran apa pun — ia murni ukuran seberapa kuat pola
-        pengelompokan waktu dalam model matematis.</li>
+      <li>62 catatan memiliki waktu kejadian tepat yang didukung sumber.</li>
+      <li>21 catatan memerlukan representasi interval.</li>
+      <li>58 catatan lain tidak memenuhi kontrak waktu-titik saat ini.</li>
     </ul>
   </section>
 
   <section class="section">
-    <h2>6. Apa yang dapat disimpulkan?</h2>
-    <p>Model mendeteksi pengelompokan temporal (self-excitation) yang
-      signifikan secara statistik (p&lt;0,0001) — dengan kata lain, pola
-      "peristiwa cenderung berdekatan waktu" ini kemungkinan besar BUKAN
-      kebetulan acak dalam data 141 peristiwa yang tersedia.</p>
+    <h2>3. Analisis Hawkes eksploratif terdahulu</h2>
+    <p>Hasil Hawkes waktu-titik terdahulu disimpan sebagai arsip metodologis. Masukan lama menggunakan jitter dalam tahun untuk sebagian tanggal berpresisi kasar; jitter tersebut bukan urutan historis. Karena kontrak waktu-titik tidak didukung oleh keseluruhan bukti temporal, jalur itu ditangguhkan untuk dasar bukti saat ini.</p>
+    <p>Visualisasi arsip dipertahankan untuk transparansi metodologis. Hasil tersebut tidak tervalidasi untuk inferensi historis dan tidak membuktikan kausalitas, pemicuan, penularan, atau difusi. Klaim signifikansi terdahulu tidak dipertahankan sebagai hasil tervalidasi.</p>
+    <p><a href="{% url 'riset_pemodelan' %}">Buka halaman pemodelan untuk melihat panel arsip yang dapat dibuka secara eksplisit.</a></p>
   </section>
 
   <section class="section">
-    <h2>7. Apa yang tidak dapat disimpulkan?</h2>
-    <p>Sepuluh batasan berikut berlaku, sama seperti yang tercantum ringkas
-      di panel "Batas Interpretasi" pada halaman utama:</p>
-    <ol>
-      <li><b>141 peristiwa campuran.</b> Traktat, konflik, suksesi, dan
-        diplomasi semuanya digabung — model tidak tahu bedanya.</li>
-      <li><b>Hawkes univariat pooled.</b> Satu model untuk seluruh Pantai
-        Barat, bukan per-lokasi atau per-jenis peristiwa (lihat §12, Tahap
-        5–6 untuk rencana pemisahan ini).</li>
-      <li><b>Mendeteksi pengelompokan waktu, bukan penyebabnya.</b> Model
-        hanya mengukur POLA waktu, tidak pernah membaca ISI dokumen.</li>
-      <li><b>Branching ratio bukan persentase defeksi.</b> Lihat §5 — ini
-        murni ukuran statistik pola waktu.</li>
-      <li><b>Tidak mengidentifikasi satu mekanisme historis tunggal.</b>
-        §9 menunjukkan empat kasus dengan mekanisme yang benar-benar berbeda.</li>
-      <li><b>Tidak membuktikan hubungan kausal.</b> "Terjadi berdekatan
-        waktu" tidak sama dengan "yang satu menyebabkan yang lain".</li>
-      <li><b>Tidak membuktikan resistensi atau pembangkangan.</b> Model tidak
-        tahu apakah suatu peristiwa adalah tindakan melawan VOC, konflik
-        internal, atau sekadar administrasi rutin.</li>
-      <li><b>Process tracing menemukan mekanisme yang heterogen.</b> Lihat §9.</li>
-      <li><b>Marked Hawkes belum siap digunakan.</b> Model per-jenis-mekanisme
-        belum dibangun — lihat §12 Tahap 5.</li>
-      <li><b>Multivariate Hawkes belum siap digunakan.</b> Model
-        antar-lokasi belum dibangun — lihat §12 Tahap 6.</li>
-    </ol>
+    <h2>4. Episode dan ketergantungan sumber</h2>
+    <p>Tiga belas konflik episode tetap menjadi batasan. Representasi episode tidak dipilih diam-diam sebagai satu-satunya kronologi yang benar. Pengulangan laporan juga tidak dihitung sebagai konfirmasi independen tanpa bukti provenance yang memadai.</p>
   </section>
 
   <section class="section">
-    <h2>8. Mengapa process tracing diperlukan?</h2>
-    <p>Model statistik seperti Hawkes hanya bisa menjawab "APAKAH ada pola
-      waktu yang signifikan" — ia buta terhadap isi dokumen. Untuk menjawab
-      "APA sebenarnya pola itu" (konflik bersenjata? sengketa kontrak?
-      administrasi VOC yang menggabungkan aktor berbeda?), diperlukan
-      pembacaan langsung dokumen primer per peristiwa — itulah <i>process
-      tracing</i>: menelusuri rantai sebab-akibat lewat sumber arsip asli,
-      bukan lewat angka.</p>
-    <p>Bagian §9 menunjukkan hasil process tracing untuk empat lokasi — dan
-      hasilnya BUKAN satu pola tunggal, melainkan empat susunan mekanisme
-      yang berbeda satu sama lain.</p>
+    <h2>5. Batas inferensi</h2>
+    <p>Analisis statistik temporal, bila digunakan, hanya dapat mendeskripsikan pola yang sesuai dengan representasi data dan asumsi modelnya. Audit sumber saat ini menetapkan <span class="mono">SOURCE_GROUNDED_CAUSAL_EDGES=0</span>; tidak ada dasar untuk menyatakan satu peristiwa menyebabkan atau memicu peristiwa lain.</p>
   </section>
 
   <section class="section">
-    <h2>9. Empat kasus dengan susunan mekanisme yang berbeda</h2>
-    <p class="caption">Diringkas dari dossier penelusuran arsip — lihat
-      <span class="mono">dossier_reference</span> tiap kartu untuk sumber
-      lengkap (dokumen internal, bukan tautan publik).</p>
-
-    <p><b>Barus (1668–1690)</b> — <span class="status-chip">Didukung sumber</span><br>
-      Mekanisme yang didukung: pelanggaran kontraktual oleh faksi Radja
-      d'Ilheer dalam konflik internal Barus.<br>
-      <i>Batasan:</i> tindakan hanya terbukti untuk faksi Radja d'Ilheer,
-      BUKAN Barus sebagai keseluruhan. Klaim resistensi strategis:
-      tidak didukung.</p>
-
-    <p><b>Indrapura (1665–1716)</b> — <span class="status-chip">Didukung sumber</span>
-      / <span class="status-chip">Didukung sebagian</span><br>
-      Mekanisme yang didukung: peralihan strategis bertahap kepada EIC
-      setelah kegagalan VOC memenuhi janji bantuan (kegagalan VOC dan
-      sengketa kontrak: didukung sumber; peralihan itu sendiri bertahap,
-      bukan simultan: didukung sebagian).<br>
-      <i>Batasan:</i> serangan VOC yang terverifikasi menyasar Batang Kapas
-      dan Sepuluh Bandar, BUKAN Indrapura secara langsung. Klaim resistensi
-      strategis: belum dinilai sebagai kesimpulan final.</p>
-
-    <p><b>Pariaman (1705–1713)</b> — <span class="status-chip">Interpretif</span><br>
-      Hipotesis agregasi administratif, masih interpretif — tidak ada
-      mekanisme yang berstatus terdukung penuh.<br>
-      <i>Temuan utama:</i> Tiku, Pariaman, Saruaso, "sommiger regenten", dan
-      "de vijanden" TIDAK TERBUKTI sebagai satu aktor — administrasi VOC
-      kemungkinan menggabungkan beberapa pihak berbeda di bawah satu label.
-      Klaim resistensi strategis dan defeksi: tidak didukung.</p>
-
-    <p><b>Sillida/Salido (1679–1681)</b> — <span class="status-chip">Didukung sumber</span><br>
-      Mekanisme yang didukung: konflik terbuka, rekonsiliasi perdagangan,
-      dan perubahan tata kelola sumber daya (tiga mekanisme terdeteksi).
-      <b>Catatan penting:</b> hanya hubungan perdamaian → pemulihan
-      perdagangan yang berstatus mekanisme eksplisit (tertulis langsung
-      dalam dokumen); dua hubungan lain (konflik→perdamaian, pemulihan
-      dagang→konfirmasi batas tambang) tetap berstatus urutan yang masuk
-      akal tapi belum eksplisit.<br>
-      <i>Batasan:</i> hanya 1 episode terverifikasi (n=1) — belum cukup
-      untuk estimasi parameter model. Klaim resistensi strategis dan
-      defeksi: tidak didukung.</p>
-  </section>
-
-  <section class="section">
-    <h2>10. Masalah kepadatan arsip</h2>
-    <p>Lokasi yang punya lebih banyak dokumen tersimpan (arsip lebih
-      lengkap) akan tampak "lebih aktif" dalam data — bukan karena lebih
-      banyak kejadian sungguhan terjadi di sana, tapi karena lebih banyak
-      yang tercatat. Ini disebut <i>archival-density confound</i> — dan
-      belum dikoreksi secara kuantitatif dalam model saat ini (lihat §12,
-      Tahap 2).</p>
-  </section>
-
-  <section class="section">
-    <h2>11. Masalah laporan ganda</h2>
-    <p>Satu peristiwa sejarah kadang dilaporkan lewat lebih dari satu surat
-      arsip — misalnya ekspedisi laut Pariaman 1713, yang dilaporkan dalam
-      dua surat GM terpisah (13 Januari dan 20 November 1713). Kalau tidak
-      hati-hati, ini bisa terhitung sebagai DUA peristiwa padahal aslinya
-      SATU. Dossier Pariaman sudah memverifikasi kedua laporan tsb sebagai
-      satu peristiwa yang sama, bukan dua — tapi verifikasi semacam ini
-      belum dilakukan untuk seluruh 141 peristiwa (lihat §12, Tahap 3).</p>
-  </section>
-
-  <section class="section">
-    <h2>12. Roadmap model berikutnya</h2>
-    <table class="roadmap-table">
-      <tr><th>Tahap</th><th>Status</th></tr>
-      <tr><td>1 — Pooled Hawkes Baseline</td><td><span class="status-chip">tersedia</span></td></tr>
-      <tr><td>2 — Kontrol kepadatan arsip (Model 3B-CD V1)</td><td><span class="status-chip">dicoba, ditutup setelah gagal validasi</span></td></tr>
-      <tr><td>3 — Deduplikasi episode</td><td><span class="status-chip">sedang dipersiapkan</span></td></tr>
-      <tr><td>4 — Stratified descriptive analysis</td><td><span class="status-chip">belum dijalankan</span></td></tr>
-      <tr><td>5 — Marked Hawkes</td><td><span class="status-chip">belum siap</span></td></tr>
-      <tr><td>6 — Multivariate Hawkes</td><td><span class="status-chip">belum siap</span></td></tr>
-    </table>
-    <p><b>Tahap 1</b> — model yang ditampilkan di halaman utama saat ini:
-      satu model Hawkes untuk seluruh 141 peristiwa, tanpa pembedaan lokasi
-      atau mekanisme.</p>
-    <p><b>Tahap 2</b> — status <i>dicoba, ditutup setelah gagal validasi</i>:
-      model Model 3B-CD V1 (kontrol kepadatan arsip per lokasi/dekade)
-      SUDAH dibangun dan dijalankan lewat uji validasi simulasi-pemulihan
-      (simulation-recovery validation) untuk memastikan model bisa memulihkan
-      parameter yang diketahui dari data simulasi sebelum dipercaya pada data
-      arsip nyata. Uji ini GAGAL — model tidak lolos memulihkan parameternya
-      sendiri secara andal. Karena itu, Model 3B-CD V1 DITUTUP dan TIDAK
-      pernah diterapkan pada 141 peristiwa historis nyata (lihat §10).
-      Kegagalan ini adalah temuan tentang pendekatan model tersebut, BUKAN
-      bukti bahwa kepadatan arsip menjelaskan seluruh pengelompokan waktu
-      yang terdeteksi Model 3 — pertanyaan itu tetap terbuka.</p>
-    <p><b>Tahap 3</b> — status <i>sedang dipersiapkan</i>: struktur untuk
-      mencegah laporan ganda (lihat §11) sudah dirancang dan sudah
-      diterapkan pada 2 dossier (Pariaman, Sillida/Salido), tapi belum
-      diterapkan ke seluruh 141 peristiwa.</p>
-    <p><b>Tahap 4</b> — mengelompokkan peristiwa berdasarkan mekanisme yang
-      terverifikasi (§9) sebagai analisis deskriptif, sebelum mencoba model
-      formal per-mekanisme.</p>
-    <p><b>Tahap 5 (Marked Hawkes)</b> dan <b>Tahap 6 (Multivariate
-      Hawkes)</b> — model yang bisa membedakan jenis mekanisme dan/atau
-      lokasi secara terpisah. Keduanya BELUM SIAP — memerlukan Tahap 2–4
-      selesai lebih dulu.</p>
-  </section>
-
-  <section class="section">
-    <h2>13. Rumus dan catatan teknis</h2>
-    <details>
-      <summary>Buka rumus dan nilai parameter (opsional, untuk pembaca teknis)</summary>
-      <div class="mono-block">λ(t) = μ + Σ α·e^(-β(t - tᵢ))
-branching ratio = α / β</div>
-      {% if dashboard.hawkes.params %}
-      <ul class="stats-list mono">
-        <li>Event: {{ dashboard.hawkes.params.n_events }}</li>
-        <li>μ: {{ dashboard.hawkes.params.mu }}</li>
-        <li>α: {{ dashboard.hawkes.params.alpha }}</li>
-        <li>β: {{ dashboard.hawkes.params.beta }}</li>
-        <li>Branching ratio α/β: {{ dashboard.hawkes.params.branching_ratio }}</li>
-        <li>Kernel produksi: {{ dashboard.hawkes.params.kernel }}</li>
-      </ul>
-      {% else %}
-      <p class="caption">Data belum cukup — Model 3 belum pernah dijalankan.</p>
-      {% endif %}
-    </details>
-  </section>
-
-  <section class="section">
-    <h2>14. Status penelitian saat ini</h2>
-    <p>Model 3 (Pooled Exploratory Hawkes Baseline) tersedia dan
-      terverifikasi. Marked Hawkes dan Multivariate Hawkes belum dibangun.
-      Empat dossier penelusuran arsip (Barus, Indrapura, Pariaman,
-      Sillida/Salido) sudah diverifikasi terhadap sumber primer sesi
-      penelitian ini — ringkasannya ada di §9. Penelitian lanjutan berfokus
-      pada Tahap 2–4 di atas sebelum model per-mekanisme (Tahap 5–6)
-      diizinkan dijalankan.</p>
+    <h2>6. Jalur penelitian berikutnya</h2>
+    <p>Analisis temporal deskriptif yang mempertahankan tanggal tepat dan interval disarankan sebagai arah berikutnya. Analisis itu belum dilaksanakan pada halaman ini. Pemilihan model atau visual penerus memerlukan keputusan terpisah dan belum dilakukan.</p>
   </section>
 
   <footer>
-    <h3>Metode &amp; batas</h3>
-    <p>Halaman ini TIDAK menghitung ulang model apa pun dan TIDAK membaca
-      graph pengetahuan (<span class="mono">graphify-out/graph.json</span>)
-      — seluruh angka statistik bersumber dari endpoint yang sama dengan
-      halaman utama.</p>
-    <p>
-      <span class="tag">thesis-only · noindex</span>
-      <span class="tag">route: /riset/pemodelan/panduan (tidak di navbar publik)</span>
-      <span class="tag">endpoint: /api/research/pemodelan-dashboard (reuse)</span>
-      <span class="tag">design: salido.my.id (EB Garamond · Space Grotesk)</span>
-    </p>
+    <h3>Metode dan batas</h3>
+    <p>Halaman ini menjelaskan status transisi bukti. Hasil Hawkes lama merupakan analisis eksploratif yang diarsipkan, bukan keluaran inferensial aktif.</p>
+    <p><span class="tag">thesis-only · noindex</span> <span class="tag">route: /riset/pemodelan/panduan</span></p>
   </footer>
 </div>
 </body>

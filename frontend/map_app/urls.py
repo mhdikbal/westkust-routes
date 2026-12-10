@@ -1,14 +1,24 @@
 from django.urls import path
+from django.urls import re_path
 from django.contrib.auth import views as auth_views
 from . import views
 
 urlpatterns = [
+    path("internal/auth-check/", views.internal_auth_check, name="internal_auth_check"),
     path("", views.index, name="index"),
+    path("atlas/", views.index, name="atlas"),
     path("riset/tema/", views.riset_tema, name="riset_tema"),
     path("riset/petunjuk-arsip/", views.riset_petunjuk_arsip, name="riset_petunjuk_arsip"),
     path("riset/jaringan/", views.riset_jaringan, name="riset_jaringan"),
     path("riset/atjeh-dagang/", views.riset_atjeh, name="riset_atjeh"),
+    path("riset/kontrak-dagang/", views.riset_kontrak_dagang, name="riset_kontrak_dagang"),
+    path("riset/hetpainantractat/", views.riset_het_painan, name="riset_het_painan"),
     path("riset/pemodelan/", views.riset_pemodelan, name="riset_pemodelan"),
+    path("riset/letter/pemodelan/", views.riset_letter, name="riset_letter_modeling"),
+    path("riset/letter-model/", views.riset_letter, name="riset_letter_model"),
+    path("riset/letter/data/", views.letter_corpus_data, name="riset_letter_data"),
+    path("riset/letter/", views.riset_letter, name="riset_letter"),
+    re_path(r"^riset/bukti/(?P<evidence_id>[A-Za-z0-9_.-]{1,80})/$", views.research_evidence_detail, name="research_evidence_detail"),
     path("riset/pemodelan/panduan/", views.riset_pemodelan_panduan, name="riset_pemodelan_panduan"),
     path("riset/enclave-1682/", views.riset_enclave_1682, name="riset_enclave_1682"),
     path("linimasa/", views.linimasa, name="linimasa"),

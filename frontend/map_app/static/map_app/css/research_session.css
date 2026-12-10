@@ -1,0 +1,41 @@
+.research-session-logout {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0 0 0 12px;
+}
+
+.research-session-logout button {
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.research-session-logout button:hover {
+  background: rgb(127 127 127 / 12%);
+}
+
+.research-session-logout button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .research-session-logout {
+    margin-left: auto;
+  }
+
+  .research-session-logout button {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+}

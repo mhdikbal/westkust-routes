@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
 <title>Linimasa Suksesi Atjeh — Pesisir Barat Sumatra (VOC)</title>
 <script>
 /* Gerbang motion (docs/ui-ux-mockup-kronik-pantai-barat.md §12/§17): kelas js-anim hanya
@@ -776,6 +777,7 @@ button.tile--filter:focus-visible{outline:2px solid #e4c888;outline-offset:3px}
       <a class="sib" href="../riset/pemodelan/">Pemodelan kekuasaan</a>
     </div>
     <span class="brand">Salido</span>
+    {% include "map_app/includes/research_logout.html" with logout_href="../accounts/logout/" %}
   </nav>
   <div class="hero-content">
     <p class="hero-eyebrow">Kronik Pantai Barat &middot; 1600&ndash;1775</p>
@@ -821,6 +823,10 @@ button.tile--filter:focus-visible{outline:2px solid #e4c888;outline-offset:3px}
       dirender, tapi daftar peristiwa di bawah kosong. Coba muat ulang halaman.</p>
   </div>
   {% endif %}
+
+  <div class="caveat" role="note" data-provenance-warning="dual-pipeline-1663">
+    <p>Catatan provenance: sebagian entri tahun 1663 berasal dari jalur ekstraksi tematik yang berbeda dari linimasa utama. Entri tersebut tetap ditampilkan, tetapi harus dibandingkan berdasarkan sumber, locator, dan status verifikasinya sebelum digunakan sebagai bukti lintas-peristiwa.</p>
+  </div>
 
   {% if eras %}
   <!-- Panggung Kronik 3 kolom (mockup §4): DIBANGUN JS dari #linimasa-data + #era-meta.

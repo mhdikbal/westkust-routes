@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'map_app/css/riset_kontrak_dagang.css' %}">
+<link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
+<title>Kontrak Dagang CD2–CD6 — Westkust Routes</title>
+</head>
+<body>
+<main class="contract-page">
+  <nav class="topnav" aria-label="Navigasi riset">
+    <div class="nav-links">
+      <a class="nav-link nav-home" href="/">← Peta VOC</a>
+      <a class="nav-link" href="{% url 'riset_tema' %}">Tema korpus</a>
+      <a class="nav-link" href="{% url 'riset_atjeh' %}">Dagang Atjeh</a>
+      <a class="nav-link" href="{% url 'riset_pemodelan' %}">Pemodelan</a>
+      <span class="nav-current" aria-current="page">Kontrak CD2–CD6</span>
+    </div>
+    <span class="brand">Salido</span>
+    {% include "map_app/includes/research_logout.html" with logout_href="../../accounts/logout/" %}
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">ARSIP DIPLOMATIK · CD2–CD6</p>
+    <h1>Kontrak dagang dan hubungan dokumen</h1>
+    <p class="lede">
+      Peta bukti statis dari audit dokumen Corpus Diplomaticum Neerlando-Indicum.
+      Visual ini memisahkan 14 dokumen Trade-14 dari 27 kontrak lain dan
+      mempertahankan identitas dokumen, kelas, tanggal sumber, serta rujukan bukti.
+    </p>
+    <dl class="count-strip" aria-label="Cakupan data peta">
+      <div><dt>Kontrak terverifikasi</dt><dd>41</dd></div>
+      <div><dt>Trade-14</dt><dd>14</dd></div>
+      <div><dt>Kontrak lainnya</dt><dd>27</dd></div>
+      <div><dt>Relasi keluarga</dt><dd>4</dd></div>
+      <div><dt>Node publik</dt><dd>87</dd></div>
+      <div><dt>Sisi berbukti</dt><dd>223</dd></div>
+    </dl>
+  </header>
+
+  <aside class="evidence-boundary" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">Cara membaca peta bukti</h2>
+    <p>
+      Sisi publik menggunakan bukti langsung dari badan dokumen dan dilengkapi
+      evidence ID serta locator. Klausul kontrak menunjukkan ketentuan tertulis;
+      klausul itu sendiri tidak membuktikan pelaksanaan atau motif pribadi
+      penanda tangan. Relasi dokumen bukan klaim sebab-akibat.
+    </p>
+    <p>
+      Sebelas near miss tetap dikecualikan dan 14 keputusan detail masih tertunda;
+      keduanya tidak ditampilkan sebagai klasifikasi yang disetujui.
+    </p>
+  </aside>
+
+  <nav class="section-nav" aria-label="Bagian peta kontrak">
+    <a href="#trade14">01 · Trade-14</a>
+    <a href="#contract41">02 · Ikhtisar 41 kontrak</a>
+    <a href="#family4">03 · Relasi keluarga</a>
+  </nav>
+
+  <section id="trade14" class="visual-section" aria-labelledby="trade14-heading">
+    <div class="section-copy">
+      <p class="section-number">01 / TRADE-14</p>
+      <h2 id="trade14-heading">Empat belas dokumen dalam cakupan dagang</h2>
+      <p>Dokumen diurutkan secara deterministik menurut tanggal sumber yang didukung dan identitas dokumen.</p>
+    </div>
+    <figure class="visual-frame">
+      <picture>
+        <source media="(max-width: 639px)" srcset="{% static 'map_app/img/cd2-cd6-contracts/12_TRADE14_MOBILE_CARDS.svg' %}">
+        <img src="{% static 'map_app/img/cd2-cd6-contracts/11_TRADE14_FLOW_DESKTOP.svg' %}"
+             alt="Alur 14 dokumen Trade-14: volume, tanggal, label, kelas kontrak, mekanisme atau komoditas, pihak atau tempat, evidence ID, dan locator."
+             loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        Alur Trade-14. <a href="{% static 'map_app/img/cd2-cd6-contracts/11_TRADE14_FLOW_DESKTOP.svg' %}">Buka SVG desktop</a>
+        <a href="{% static 'map_app/img/cd2-cd6-contracts/12_TRADE14_MOBILE_CARDS.svg' %}">Buka kartu mobile</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="contract41" class="visual-section" aria-labelledby="contract41-heading">
+    <div class="section-copy">
+      <p class="section-number">02 / CONTRACT-41</p>
+      <h2 id="contract41-heading">Semua kontrak menurut kelas utama</h2>
+      <p>Empat belas kontrak Trade-14 dan 27 kontrak non-Trade-14 tetap dibedakan tanpa mengubah denominator.</p>
+    </div>
+    <figure class="visual-frame">
+      <picture>
+        <source media="(max-width: 639px)" srcset="{% static 'map_app/img/cd2-cd6-contracts/14_CONTRACT41_MOBILE_GROUPED_LIST.svg' %}">
+        <img src="{% static 'map_app/img/cd2-cd6-contracts/13_CONTRACT41_OVERVIEW_DESKTOP.svg' %}"
+             alt="Ikhtisar 41 kontrak yang dikelompokkan menurut kelas utama, dengan penanda Trade-14 dan non-Trade-14."
+             loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        Ikhtisar Contract-41. <a href="{% static 'map_app/img/cd2-cd6-contracts/13_CONTRACT41_OVERVIEW_DESKTOP.svg' %}">Buka SVG desktop</a>
+        <a href="{% static 'map_app/img/cd2-cd6-contracts/14_CONTRACT41_MOBILE_GROUPED_LIST.svg' %}">Buka daftar mobile</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="family4" class="visual-section" aria-labelledby="family4-heading">
+    <div class="section-copy">
+      <p class="section-number">03 / FAMILY-4</p>
+      <h2 id="family4-heading">Empat relasi keluarga kontrak</h2>
+      <p>Setiap relasi mempertahankan label, tanggal sumber, evidence ID, dan locator yang disetujui.</p>
+    </div>
+    <figure class="visual-frame">
+      <picture>
+        <source media="(max-width: 639px)" srcset="{% static 'map_app/img/cd2-cd6-contracts/16_FAMILY4_MOBILE_RELATION_CARDS.svg' %}">
+        <img src="{% static 'map_app/img/cd2-cd6-contracts/15_FAMILY4_TIMELINE_DESKTOP.svg' %}"
+             alt="Empat relasi keluarga kontrak yang didukung bukti sumber; garis tidak menyatakan kausalitas."
+             loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        Relasi keluarga. <a href="{% static 'map_app/img/cd2-cd6-contracts/15_FAMILY4_TIMELINE_DESKTOP.svg' %}">Buka SVG desktop</a>
+        <a href="{% static 'map_app/img/cd2-cd6-contracts/16_FAMILY4_MOBILE_RELATION_CARDS.svg' %}">Buka kartu mobile</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <footer class="page-footer">
+    <p>Visualisasi ini menggunakan paket bukti yang dibekukan. Tidak ada near miss yang dipromosikan dan tidak ada keputusan detail tertunda yang ditampilkan sebagai final.</p>
+    <a href="/">Kembali ke peta pelayaran VOC</a>
+  </footer>
+</main>
+</body>
+</html>

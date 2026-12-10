@@ -231,6 +231,7 @@ const PAGE_SIZE = 20;
    State
    ───────────────────────────────────────────────────────────────────────────── */
 let map, routeLines = [], powerStatusLayers = [], eicRouteLayers = [];
+let atlasPlaceRegistry = {}, bandaLayer = null, bandaLine = null, bandaPointMarkers = [];
 let powerStatusEnabled = false;  // layer status kekuasaan -- opt-in, default OFF
 let eicRoutesEnabled = false;    // layer rute historis EIC/Inggris -- opt-in, default OFF
 let activeMarker = null, allFortsData = [];
@@ -357,7 +358,10 @@ function fortIcon(f, active) {
   // f.is_fortified === false (bukan cuma falsy) -- default aman ke ikon
   // benteng kalau field belum ada di response (skema lama/cache basi).
   const isNegeri = !isArrival && f.is_fortified === false;
-  const html = isArrival
+  const isContext = f._atlasPlace && !f._atlasPlace.port_denominator;
+  const html = isContext
+    ? `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z" fill="white" stroke="${f.color}" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="${f.color}"/></svg>`
+    : isArrival
     ? createAnchorSVG(f.color, active)
     : isNegeri
       ? createNegeriSVG(f.color, active)
@@ -365,8 +369,8 @@ function fortIcon(f, active) {
   return L.divIcon({
     html,
     className: "fort-marker-icon",
-    iconSize: (isArrival || isNegeri) ? [26, 26] : [28, 36],
-    iconAnchor: (isArrival || isNegeri) ? [13, 24] : [14, 34],
+    iconSize: (isContext || isArrival || isNegeri) ? [24, 24] : [28, 36],
+    iconAnchor: (isContext || isArrival || isNegeri) ? [12, 12] : [14, 34],
   });
 }
 
@@ -585,7 +589,7 @@ const CLUSTER_LABELS = {
 // Provenance badge (Atlas Implementation Phase 1, keputusan peneliti #1/#2) --
 // progressive disclosure: HANYA muncul di dalam popup yg SUDAH terbuka via
 // klik (bukan lapisan hover baru, bukan marker/rute/legenda baru). Sumber
-// data: /api/forts/power-status?year= mengembalikan field
+// Endpoint detail terautentikasi mengembalikan
 // `as_of_event.provenance` (join read-only ke docs/thesis/colab/
 // MODEL_3B_EVENT_SOURCE_PROVENANCE_WORKING.csv via
 // data/provenance/provenance_artifact.json -- linimasa_events.csv & skema DB
@@ -722,7 +726,7 @@ function spreadClusteredMarkers(items, mapInstance) {
    Beda dari garis Aceh->fort statis sebelumnya: status baru (voc_withdrawal,
    foreign_orbit, dst) tak selalu melibatkan Aceh sbg "titik asal", jadi
    direpresentasikan sbg lingkaran warna di titik fort itu sendiri, bukan
-   garis. Fetch fresh dari /api/forts/power-status tiap dipanggil (pola sama
+   garis. Fetch fresh dari /api/forts/power-status-summary tiap dipanggil (pola sama
    drawRoutes, BUKAN fetch-sekali spt loadPoliticalNotes lama) supaya ikut
    berubah tiap slider tahun digeser. Opt-in -- cuma gambar kalau
    powerStatusEnabled true (docs/prd/prd-atlas-power-model.md §7.1: data jauh
@@ -774,7 +778,7 @@ async function drawPowerStatus(year) {
 
   let data;
   try {
-    const res = await fetch(`${API}/forts/power-status?year=${year}`);
+    const res = await fetch(`${API}/forts/power-status-summary?year=${year}`);
     if (!res.ok) throw new Error("power-status fetch failed");
     data = await res.json();
   } catch (e) {
@@ -823,7 +827,7 @@ async function drawPowerStatus(year) {
          <div class="dominion-popup-status">${esc(label)}</div>
          ${clusterChip}
          <div class="dominion-popup-event">${esc(item.as_of_event.title)}</div>
-         <div class="dominion-popup-meta">${item.as_of_event.year ?? "?"} &middot; ${esc(item.as_of_event.source_document)}</div>
+         <div class="dominion-popup-meta">${item.as_of_event.year ?? "?"}</div>
          ${provenanceBadgeHTML(item.as_of_event.provenance)}
          ${sparkline ? `<div class="dwell-spark-wrap">${sparkline}</div>` : ""}
        </div>`,
@@ -896,7 +900,18 @@ async function loadFortsAndRoutes() {
     return;
   }
 
+  try {
+    const response = await fetch("/static/map_app/data/atlas_place_classes_v1.json");
+    if (!response.ok) throw new Error(`place classification HTTP ${response.status}`);
+    const registry = await response.json();
+    atlasPlaceRegistry = Object.fromEntries((registry.records || []).map(row => [row.name, row]));
+  } catch (e) {
+    console.error("Atlas place-class registry unavailable; port cards and port analytics are suppressed.", e);
+    atlasPlaceRegistry = {};
+  }
+
   allFortsData = forts;
+  forts.forEach(f => { f._atlasPlace = atlasPlaceRegistry[f.name] || null; });
 
   // FORT_COORDS hardcode hanya mencakup 9 pelabuhan awal — fort yg ditambah belakangan
   // (Tiku, Pariaman, Salido, Bayang, Painan, node regional Pantai Barat Sumatra) diisi
@@ -929,10 +944,11 @@ async function loadFortsAndRoutes() {
 
   // Welcome port grid
   const grid = document.getElementById("port-grid");
-  if (forts.length === 0) {
+  const auditedPorts = forts.filter(f => f._atlasPlace && f._atlasPlace.port_denominator === true);
+  if (auditedPorts.length === 0) {
     grid.innerHTML = `<div class="port-card" style="grid-column:span 3; color:var(--text-muted); font-size:.75rem;">Tidak ada data port.</div>`;
   } else {
-    grid.innerHTML = forts.map(f => {
+    grid.innerHTML = auditedPorts.map(f => {
       const icon = PORT_ICONS[f.name] || "ti-anchor";
       return `<div class="port-card" role="listitem" tabindex="0"
                aria-label="Pelabuhan ${esc(f.name)}, ${f.outbound_count} keluar, ${f.inbound_count} masuk"
@@ -958,6 +974,8 @@ async function loadFortsAndRoutes() {
     f._marker = marker;
   });
 
+  await loadBandaSapuluahLayer();
+
   // Draw routes for default year range
   await drawRoutes(yearFrom, yearTo);
 
@@ -966,6 +984,238 @@ async function loadFortsAndRoutes() {
   // (powerStatusEnabled default false), jadi no-op di load awal kecuali user
   // sudah aktifkan toggle sebelumnya di sesi ini.
   await drawPowerStatus(yearTo);
+}
+
+async function loadBandaSapuluahLayer() {
+  const toggle = document.getElementById("banda-sapuluah-toggle");
+  const status = document.getElementById("banda-layer-status");
+  try {
+    const [geoResponse, registryResponse] = await Promise.all([
+      fetch("/static/map_app/data/banda_sapuluah_v1.geojson"),
+      fetch("/static/map_app/data/atlas_place_classes_v1.json"),
+    ]);
+    if (!geoResponse.ok || !registryResponse.ok) throw new Error("Banda Sapuluah layer asset unavailable");
+    const geo = await geoResponse.json();
+    const registry = await registryResponse.json();
+    const pointById = Object.fromEntries((registry.banda_sapuluah.points || []).map(p => [p.place_id, p]));
+    if ((geo.features || []).length !== 10) throw new Error("Banda Sapuluah layer requires exactly ten frozen point features");
+    bandaLayer = L.layerGroup();
+    const sorted = [...geo.features].sort((a, b) => b.geometry.coordinates[1] - a.geometry.coordinates[1]);
+    const positions = sorted.map(feature => [feature.geometry.coordinates[1], feature.geometry.coordinates[0]]);
+    bandaLine = L.polyline(positions, {
+      color: "#246b61", weight: 2.5, opacity: .88, dashArray: "7 7", interactive: true,
+    });
+    // Klik, bukan hover: kebijakan proyek tanpa tooltip hover pada layer peta.
+    bandaLine.bindPopup("<strong>Koridor hubungan/pengaruh historis</strong><br>Bukan batas kedaulatan.");
+    const markers = sorted.map(feature => {
+      const point = pointById[feature.properties.place_id];
+      if (!point) throw new Error(`Unknown Banda point ${feature.properties.place_id}`);
+      const [lng, lat] = feature.geometry.coordinates;
+      const popup = `<strong>${esc(point.label_display)}</strong><br>`
+        + `Nama sumber yang mungkin: ${esc(point.normalized_candidate)}<br>`
+        + `Kelas: ${esc(point.primary_class)}<br>`
+        + `Hubungan Banda Sapuluah: ${esc(point.banda_sapuluah_status)}<br>`
+        + `Hubungan Sungai Pagu: ${esc(point.sungai_pagu_relation_status)}<br>`
+        + `Status pelabuhan: ${esc(point.port_status)}<br>`
+        + `Koordinat yang disediakan: ${lat.toFixed(6)}, ${lng.toFixed(6)}<br>`
+        + `ID silang-bukti lokal: ${esc((point.evidence_ids || []).join(", "))}<br>`
+        + `Lokator: ${esc((point.source_locators || []).join("; "))}<br>`
+        + `<em>${esc(point.requires_place_check)}</em>`;
+      const marker = L.circleMarker([lat, lng], {
+        radius: 5, color: "#174d48", weight: 2, fillColor: "#73b8a9", fillOpacity: .95,
+        title: point.label_display, alt: `Titik konteks historis ${point.label_display}`, keyboard: true,
+      });
+      marker.bindPopup(popup, { maxWidth: 300 });
+      marker.feature = feature;
+      return marker;
+    });
+    bandaPointMarkers = markers;
+    // ── Interaksi sadar-tabrakan (UX-MAP-BSP-001; DC-UX1..UX4) ──────────────────────────────
+    // Marker visual tetap di koordinat sebenarnya. Proxy transparan hanya target klik, di-offset radial
+    // ketika kotak ikon benteng (24x24 px + padding 6 px) bertabrakan dengan marker; hilang per marker
+    // ketika tabrakan berakhir. Tidak ada batas zoom tetap (DC-UX2). Tanpa tooltip hover.
+    const BC = window.BandaCollision;
+    const BANDA_PANE = "bandaInteractionPane";
+    if (!map.getPane(BANDA_PANE)) {
+      const pane = map.createPane(BANDA_PANE);
+      pane.style.zIndex = "660";          // di atas markerPane (600), di bawah popupPane (700)
+      pane.style.pointerEvents = "none";  // hanya anak interaktif yang menerima klik
+    }
+    const PAIR_IDS = ["BSP-02", "BSP-03"], PAIR_ID = "BSP-02+BSP-03";
+    const bandaProxyLayer = L.layerGroup();
+    const bandaProxies = new Map();       // id -> { layer, placement }
+    const markerById = new Map(markers.map(m => [m.feature.properties.place_id, m]));
+    const bandaListEl = document.getElementById("banda-location-list");
+    const bandaLiveEl = document.getElementById("banda-list-live");
+    let bandaLeader = null, bandaFrameQueued = false, bandaGroupedMarker = null;
+    const bandaLabel = id => (id === PAIR_ID ? "Sungai Tunu + Palangai" : (pointById[id] || {}).label_display || id);
+    function clearBandaLeader() { if (bandaLeader) { map.removeLayer(bandaLeader); bandaLeader = null; } }
+    function bandaViewportRect() {
+      const s = map.getSize(), a = map.containerPointToLayerPoint([0, 0]), b = map.containerPointToLayerPoint([s.x, s.y]);
+      return { x0: a.x, y0: a.y, x1: b.x, y1: b.y };
+    }
+    function domRectToLayerRect(r) {
+      const c = map.getContainer().getBoundingClientRect();
+      const a = map.containerPointToLayerPoint([r.left - c.left, r.top - c.top]);
+      const b = map.containerPointToLayerPoint([r.right - c.left, r.bottom - c.top]);
+      return { x0: a.x, y0: a.y, x1: b.x, y1: b.y };
+    }
+    function bandaFortRects() {
+      const rects = [];
+      (typeof allFortsData !== "undefined" ? allFortsData : []).forEach(f => {
+        const mk = f._marker;
+        if (!mk || !map.hasLayer(mk)) return;
+        let r = null;
+        const el = mk._icon;
+        if (el && el.isConnected) { const d = el.getBoundingClientRect(); if (d.width > 0 && d.height > 0) r = domRectToLayerRect(d); }
+        if (!r) { const p = map.latLngToLayerPoint(mk.getLatLng()); r = BC.rectFromCenter(p.x, p.y, BC.CFG.FORT_BOX, BC.CFG.FORT_BOX); }
+        rects.push(r);
+      });
+      return rects;
+    }
+    function bandaObstacleRects() {
+      return Array.from(map.getContainer().querySelectorAll(".leaflet-control"))
+        .map(el => domRectToLayerRect(el.getBoundingClientRect())).filter(r => r.x1 > r.x0 && r.y1 > r.y0);
+    }
+    function bandaEntities() {
+      const grouped = map.getZoom() <= 13;   // sama dengan renderPointMarkers: pasangan tampil sebagai marker gabungan
+      const out = [];
+      markers.forEach(m => {
+        const id = m.feature.properties.place_id;
+        if (grouped && PAIR_IDS.includes(id)) return;
+        const p = map.latLngToLayerPoint(m.getLatLng());
+        out.push({ id, x: p.x, y: p.y, w: BC.CFG.MARKER_BOX, h: BC.CFG.MARKER_BOX });
+      });
+      if (grouped && bandaGroupedMarker) {
+        const p = map.latLngToLayerPoint(bandaGroupedMarker.getLatLng());
+        out.push({ id: PAIR_ID, x: p.x, y: p.y, w: BC.CFG.PAIR_BOX, h: BC.CFG.PAIR_BOX });
+      }
+      return out;
+    }
+    function clearBandaProxies() {
+      bandaProxies.forEach(px => bandaProxyLayer.removeLayer(px.layer));
+      bandaProxies.clear();
+      if (bandaListEl) bandaListEl.setAttribute("data-banda-unplaced", "");
+    }
+    function computeBandaProxies() {
+      if (!map.hasLayer(bandaLayer)) { clearBandaProxies(); return; }
+      const forts = bandaFortRects();
+      const viewport = bandaViewportRect();
+      const inView = BC.filterInViewport(bandaEntities(), viewport, 0);    // entitas di luar layar tidak diproses (tidak terlihat, tidak perlu proxy)
+      const detected = BC.detectCollisions(inView, forts, BC.CFG.PADDING);
+      const clusters = BC.clusterCollisions(detected.filter(e => e.collides));
+      const res = BC.layoutAll(clusters, { fortRects: forts, viewport, obstacles: bandaObstacleRects(), placed: [] });
+      const diff = BC.diffProxies([...bandaProxies.keys()], res.placements);
+      diff.remove.forEach(id => { bandaProxyLayer.removeLayer(bandaProxies.get(id).layer); bandaProxies.delete(id); });
+      res.placements.forEach(pl => {
+        const ll = map.layerPointToLatLng(L.point(pl.x, pl.y));
+        const ex = bandaProxies.get(pl.id);
+        if (ex) { ex.layer.setLatLng(ll); ex.placement = pl; return; }
+        const layer = L.circleMarker(ll, {
+          pane: BANDA_PANE, radius: BC.CFG.PROXY_RADIUS, stroke: false, opacity: 0,
+          fill: true, fillColor: "#000000", fillOpacity: 0, interactive: true,
+          bubblingMouseEvents: false, className: "banda-hit-proxy",
+        });
+        layer.on("click", () => activateBanda(pl.id, "proxy"));
+        layer.addTo(bandaProxyLayer);
+        if (layer._path) layer._path.setAttribute("data-banda-proxy", pl.id);
+        bandaProxies.set(pl.id, { layer, placement: pl });
+      });
+      if (bandaListEl) bandaListEl.setAttribute("data-banda-unplaced", res.unplaced.join(","));
+    }
+    function refreshBandaProxies() {
+      computeBandaProxies();
+      // posisi ikon benteng dapat bergeser setelah zoom (declutter); satu pemeriksaan ulang pada frame berikutnya
+      if (!bandaFrameQueued) { bandaFrameQueued = true; requestAnimationFrame(() => { bandaFrameQueued = false; computeBandaProxies(); }); }
+    }
+    function showBandaLeader(id) {
+      clearBandaLeader();
+      const grouped = map.getZoom() <= 13;
+      const proxyId = (grouped && (PAIR_IDS.includes(id) || id === PAIR_ID)) ? PAIR_ID : id;
+      const target = id === PAIR_ID ? (bandaGroupedMarker && bandaGroupedMarker.getLatLng()) : markerById.get(id).getLatLng();
+      if (!target) return;
+      const px = bandaProxies.get(proxyId);
+      const opts = { pane: BANDA_PANE, interactive: false, className: "banda-leader-line", color: "#174d48", weight: 1.5, opacity: .9 };
+      // garis pemandu hanya alat bantu interaksi: bukan relasi historis, tidak disimpan di data
+      bandaLeader = px
+        ? L.polyline([px.layer.getLatLng(), target], Object.assign(opts, { dashArray: "2 4" }))
+        : L.circleMarker(target, Object.assign(opts, { radius: 10, fill: false, className: "banda-leader-line banda-leader-ring" }));
+      bandaLeader.addTo(map);
+      map.once("popupclose", clearBandaLeader);
+    }
+    function activateBanda(id, source) {
+      const label = bandaLabel(id);
+      if (source === "list" && !map.hasLayer(bandaLayer)) { toggle.checked = true; toggle.dispatchEvent(new Event("change")); }
+      const ll = id === PAIR_ID ? (bandaGroupedMarker && bandaGroupedMarker.getLatLng()) : markerById.get(id).getLatLng();
+      if (!ll) return;
+      let moved = false;
+      if (source === "list" && !map.getBounds().pad(-0.1).contains(ll)) { map.panTo(ll, { animate: false }); moved = true; }
+      if (id === PAIR_ID) bandaGroupedMarker.openPopup();
+      else {
+        const m = markerById.get(id);
+        if (map.hasLayer(m)) m.openPopup();
+        else L.popup({ maxWidth: 300 }).setLatLng(ll).setContent(m.getPopup().getContent()).openOn(map);
+      }
+      showBandaLeader(id);
+      BC.announce(bandaLiveEl, (moved ? "Peta dipindahkan ke " + label + ". " : "") + "Popup dibuka: " + label
+        + (source === "proxy" ? " (lewat target di samping ikon benteng)" : "") + ".");
+    }
+    if (bandaListEl) {
+      BC.buildLocationList({
+        document, listEl: bandaListEl, mapId: "map", onActivate: activateBanda,
+        points: BC.sortPointsNatural(markers.map(m => ({ id: m.feature.properties.place_id, label: bandaLabel(m.feature.properties.place_id) }))),
+      });
+    }
+    const pairIds = new Set(["BSP-02", "BSP-03"]);
+    function renderPointMarkers() {
+      if (!bandaLayer || !map.hasLayer(bandaLayer)) return;
+      bandaLayer.clearLayers();
+      bandaGroupedMarker = null;
+      const pair = markers.filter(m => pairIds.has(m.feature.properties.place_id));
+      const others = markers.filter(m => !pairIds.has(m.feature.properties.place_id));
+      others.forEach(m => bandaLayer.addLayer(m));
+      if (map.getZoom() > 13) {
+        pair.forEach(m => bandaLayer.addLayer(m));
+      } else if (pair.length === 2) {
+        const c1 = pair[0].getLatLng(), c2 = pair[1].getLatLng();
+        const center = L.latLng((c1.lat + c2.lat) / 2, (c1.lng + c2.lng) / 2);
+        const grouped = L.marker(center, {
+          keyboard: true,
+          zIndexOffset: -1000,   // di bawah ikon benteng (zIndexOffset 500); hanya elemen Banda, bukan benteng
+          title: "Dua titik terpisah: Sungai Tunu dan Palangai; zoom untuk membuka titik masing-masing",
+          icon: L.divIcon({ className: "banda-close-pair", html: "<span aria-hidden='true'>2</span>", iconSize: [28, 28], iconAnchor: [14, 14] }),
+        });
+        grouped.bindPopup("<strong>Sungai Tunu + Palangai</strong><br>Dua titik sumber berbeda, berjarak sekitar 80 m. Titik tidak digabung. Perbesar peta untuk membuka masing-masing marker.");
+        bandaLayer.addLayer(grouped);
+        bandaGroupedMarker = grouped;
+      }
+    }
+    map.on("zoomend", renderPointMarkers);
+    map.on("zoomend", refreshBandaProxies);
+    map.on("moveend", refreshBandaProxies);
+    map.on("resize", refreshBandaProxies);
+    toggle.addEventListener("change", () => {
+      if (toggle.checked) {
+        bandaLine.addTo(map);
+        bandaLayer.addTo(map);
+        renderPointMarkers();
+        bandaProxyLayer.addTo(map);
+        refreshBandaProxies();
+        status.textContent = "Lapisan aktif: 10 titik peneliti dan koridor putus-putus; bukan batas kedaulatan. Dua titik berdekatan tetap terpisah.";
+      } else {
+        clearBandaLeader();
+        clearBandaProxies();
+        map.removeLayer(bandaProxyLayer);
+        map.removeLayer(bandaLine);
+        map.removeLayer(bandaLayer);
+        status.textContent = "Lapisan nonaktif. Hubungan titik-per-titik masih berkualifikasi.";
+      }
+    });
+  } catch (e) {
+    console.error("Banda Sapuluah layer failed to load", e);
+    if (toggle) toggle.disabled = true;
+    if (status) status.textContent = "Lapisan tidak tersedia: data titik atau lokator tidak lengkap.";
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -1291,22 +1541,6 @@ async function loadGlobalStats() {
 /* ─────────────────────────────────────────────────────────────────────────────
    Year range filter with debounce
    ───────────────────────────────────────────────────────────────────────────── */
-function downloadCSV() {
-    const params = new URLSearchParams();
-    params.set("year_from", yearFrom);
-    params.set("year_to",   yearTo);
-    if (activeDirection && activeDirection !== "all") {
-        params.set("direction", activeDirection);
-    }
-    const url = `${API}/voyages/export?${params.toString()}`;
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "voyages_westkust.csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-}
-
 function setupYearFilter() {
   const fromEl    = document.getElementById("year-from");
   const toEl      = document.getElementById("year-to");
@@ -1503,7 +1737,7 @@ async function loadGrafikData() {
     });
 
     // Chart 2 — Port Value (horizontal bar)
-    const ports = (d.ports || []).filter(p => (p.value || 0) > 0).slice(0, 8);
+    const ports = (d.ports || []).filter(p => atlasPlaceRegistry[p.name]?.port_denominator === true && (p.value || 0) > 0).slice(0, 8);
     if (chartPorts) chartPorts.destroy();
     chartPorts = new Chart(document.getElementById("chart-ports"), {
       type: "bar",

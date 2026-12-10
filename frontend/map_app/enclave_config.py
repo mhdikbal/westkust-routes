@@ -39,8 +39,8 @@ class EnclavePaths:
 
 
 def _repo_root() -> Path:
-    """Return the repository root (three levels up from frontend/map_app/)."""
-    return Path(__file__).resolve().parents[3]
+    """Return the repository root (two levels up from frontend/map_app/)."""
+    return Path(__file__).resolve().parents[2]
 
 
 def _resolve_local_data_dir() -> Path:

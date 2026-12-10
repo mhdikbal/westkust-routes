@@ -1,0 +1,841 @@
+{
+  "schema_version": "1.0",
+  "source_registry": "backend/seed_data.py:FORTS_META",
+  "records": [
+    {
+      "place_id": "ATLAS-PLACE-01",
+      "name": "Barus",
+      "primary_class": "VERIFIED_HISTORICAL_PORT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "VOC_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-01"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 46; CD2 p.399 / book pp.383-384",
+        "data/Data_Westkust_Map.json:Barus voyage endpoint records"
+      ],
+      "status_note": "Trade and treaty evidence is source-attributed; maritime use is also represented in the existing voyage endpoint registry.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-02",
+      "name": "Air Bangis",
+      "primary_class": "VERIFIED_COASTAL_TRADING_PLACE",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "VOC_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-02"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 76; CD4 p.24 / book pp.14-17",
+        "data/Data_Westkust_Map.json:Air Bangis voyage endpoint records"
+      ],
+      "status_note": "The cited treaty and voyage endpoints support maritime trade use; political control remains separately represented.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-03",
+      "name": "Padang",
+      "primary_class": "VERIFIED_HISTORICAL_PORT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "TRADE_ROUTE_DESTINATION",
+        "POWER_CENTER",
+        "VOC_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-03"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 42; source page 668",
+        "data/Data_Westkust_Map.json:Padang voyage endpoint records"
+      ],
+      "status_note": "A fort and port label are kept distinct from claims about territorial control.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-04",
+      "name": "Pulau Cingkuak",
+      "primary_class": "ISLAND_OR_ROADSTEAD",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "VOC_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-04"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 45; CD2 p.385 / book p.369",
+        "data/Data_Westkust_Map.json:Pulau Cingkuak voyage endpoint records"
+      ],
+      "status_note": "Island anchorage/fort function is distinct from sovereign status.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-05",
+      "name": "Air Haji",
+      "primary_class": "VERIFIED_COASTAL_TRADING_PLACE",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "BANDA_SAPULUAH_MEMBER"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-05"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 133; Botham letter source page 1",
+        "data/Data_Westkust_Map.json:Air Haji voyage endpoint records",
+        "docs/DR1663.md:L4503-L4535"
+      ],
+      "status_note": "The existing Atlas port coordinate and the new researcher-supplied Banda-layer point differ by about 1.28 km; they remain separate layers and are not merged.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-06",
+      "name": "Tiku",
+      "primary_class": "VERIFIED_COASTAL_TRADING_PLACE",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "ACEH_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-06"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 6; source volume 1624-1629 p.223 / book pp.210"
+      ],
+      "status_note": "Coastal pepper commerce is supported; this does not assert administrative control.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-07",
+      "name": "Pariaman",
+      "primary_class": "VERIFIED_COASTAL_TRADING_PLACE",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "ACEH_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-07"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 21; source volume 1656-1657 p.171 / book p.157"
+      ],
+      "status_note": "The source locates a maritime/coastal episode; no generalized recognition claim is made.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-08",
+      "name": "Salido",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "POWER_CENTER",
+        "SOURCE_MENTION_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-08"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 14; source volume 1647-1648 p.94 / book pp.80-81"
+      ],
+      "status_note": "A trading invitation and gold-mining context do not by themselves establish a port facility.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-09",
+      "name": "Bayang",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "POWER_CENTER",
+        "SOURCE_MENTION_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-09"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 57; CD3 p.188 / book pp.177-178"
+      ],
+      "status_note": "Coastal polity and pepper context are retained outside the port denominator pending specific maritime-function evidence.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-10",
+      "name": "Painan",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "POWER_CENTER",
+        "SOURCE_MENTION_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-10"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 35; source page 89 / book p.89"
+      ],
+      "status_note": "A treaty center is not automatically a port.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-11",
+      "name": "Inderapura",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": false,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "POWER_CENTER",
+        "SOURCE_MENTION_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-11"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 35; source page 89 / book p.89"
+      ],
+      "status_note": "Historical trade is present, but the seed coordinate is explicitly indicative and fails place-to-coordinate identity.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-12",
+      "name": "Koto Tangah",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": false,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "INLAND_POLITICAL_CENTER",
+        "POWER_CENTER"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-12"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 30; book p.237"
+      ],
+      "status_note": "Seed coordinates are indicative; the source identifies a polity/office, not a verified port facility.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-13",
+      "name": "Pauh",
+      "primary_class": "INLAND_POLITICAL_CENTER",
+      "port_gate": {
+        "coastal_or_navigable_access": false,
+        "source_identification": true,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "POWER_CENTER",
+        "HINTERLAND_SOURCE_AREA"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-13"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 96; CD4 p.487 / book pp.477-482",
+        "backend/seed_data.py:FORTS_META entry Pauh"
+      ],
+      "status_note": "Explicitly inland in the current place registry; preserved as political/hinterland context, never counted as a port.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-14",
+      "name": "Nias",
+      "primary_class": "ISLAND_OR_ROADSTEAD",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": false,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "CONTEXT_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-14"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 78; CD4 p.35 / book pp.25-30"
+      ],
+      "status_note": "The seed coordinate is an island-level aggregate, not a verified port or named port facility.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-15",
+      "name": "Natal",
+      "primary_class": "VERIFIED_HISTORICAL_PORT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_ORIGIN",
+        "VOC_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-15"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 110; CD6 p.210 / book pp.198-199"
+      ],
+      "status_note": "Treaty and fort transfer establish a maritime function, not continuous sovereignty.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-16",
+      "name": "Singkil",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "POWER_CENTER",
+        "SOURCE_MENTION_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-16"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 54; CD2 p.476 / book p.460"
+      ],
+      "status_note": "A treaty relation and coastal polity reference do not establish a port function in the bounded evidence used here.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-17",
+      "name": "Sorkam",
+      "primary_class": "COASTAL_POLITY_OR_SETTLEMENT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": false,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": false,
+      "secondary_roles": [
+        "CONTEXT_ONLY"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-17"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 79; CD4 p.40 / book pp.30-33"
+      ],
+      "status_note": "A coastal dispute and settlement reference are retained as context; no port statistic is inferred.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-18",
+      "name": "Fort York",
+      "primary_class": "VOC_OR_EIC_FORT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "OTHER_EUROPEAN_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-18"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 141; Kathirithamby 1965 p.364; EIC correspondence bibliography"
+      ],
+      "status_note": "An EIC fort and coastal factory context; not a VOC fort.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-19",
+      "name": "Fort Marlborough",
+      "primary_class": "VOC_OR_EIC_FORT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "OTHER_EUROPEAN_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-19"
+      ],
+      "source_locators": [
+        "data/research/linimasa_events.csv:row 142; Kathirithamby 1965 p.364"
+      ],
+      "status_note": "An EIC maritime fort; not part of the VOC port count except where metrics explicitly include EIC forts.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    },
+    {
+      "place_id": "ATLAS-PLACE-20",
+      "name": "Batavia",
+      "primary_class": "VERIFIED_HISTORICAL_PORT",
+      "port_gate": {
+        "coastal_or_navigable_access": true,
+        "source_identification": true,
+        "maritime_function": true,
+        "historical_period": true,
+        "locator": true
+      },
+      "port_denominator": true,
+      "secondary_roles": [
+        "TRADE_ROUTE_DESTINATION",
+        "POWER_CENTER",
+        "VOC_AXIS"
+      ],
+      "evidence_ids": [
+        "ATLAS-XWALK-PLACE-20"
+      ],
+      "source_locators": [
+        "data/Data_Westkust_Map.json:Batavia voyage destination records"
+      ],
+      "status_note": "A route destination and administrative center; excluded from default west-coast map bounds but remains a maritime endpoint.",
+      "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+    }
+  ],
+  "banda_sapuluah": {
+    "layer_id": "BANDA_SAPULUAH_SUNGAI_PAGU_INFLUENCE",
+    "source_claim": "Banda Sapuluah is represented as a source-attributed regional relationship, not a boundary or uniform sovereignty claim.",
+    "time_scope": "Collective references in DR1663 (entry of 27 March 1663) and CD3 (1680/1685/1687 instruments); individual point-to-historical-name matches remain qualified.",
+    "source_passage": "docs/DR1663.md:L4503-L4603",
+    "source_evidence_id": "EV-DR1663-BANDAR-LIST",
+    "source_quote": "tusschen Indrapoura en Sillida incluys syn gelegen 10 banders, met namen:",
+    "relation_quote": "oude Songypagouers, daer van sy oock noch den naem dragen ende werden als vaders erkent",
+    "interpretation_boundary": "Historical point locations are researcher-supplied. The 1663 collective list and source-attributed Songy Pagou relation do not verify each modern point, port function, continuous administration, or a sovereign boundary.",
+    "points": [
+      {
+        "place_id": "BSP-01",
+        "label_supplied": "Air Haji",
+        "label_display": "Air Haji",
+        "normalized_candidate": "Ajerhadgy",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.86901602277943,
+          -1.945259562464709
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-01"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "BPS 2020 village-code directory, p.150, 13 02 040 code 001"
+        ],
+        "requires_place_check": "Historical-to-modern alias candidate; supplied point is about 1.28 km from Atlas Air Haji port registry coordinate.",
+        "researcher_approval": "",
+        "latitude": -1.945259562464709,
+        "longitude": 100.86901602277943,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-02",
+        "label_supplied": "Sungai Tunu",
+        "label_display": "Sungai Tunu",
+        "normalized_candidate": "Songeytouna",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.77266634907097,
+          -1.798111639557921
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-02"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "BPS 2020 village-code directory, p.150, 13 02 050 code 001"
+        ],
+        "requires_place_check": "Distinct from Palangai in the 1663 enumeration and separate in the modern BPS directory; coordinate pair is 80.48 m apart and is rendered as a zoom-dependent pair, not merged.",
+        "researcher_approval": "",
+        "latitude": -1.798111639557921,
+        "longitude": 100.77266634907097,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL",
+        "distinct_place_status": "SEPARATE_FROM_BSP-03; source list names both separately; modern BPS village codes differ"
+      },
+      {
+        "place_id": "BSP-03",
+        "label_supplied": "Palangai",
+        "label_display": "Palangai",
+        "normalized_candidate": "Plangley",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.77232753457956,
+          -1.797472027864706
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-03"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "BPS 2020 village-code directory, p.150, 13 02 050 code 002"
+        ],
+        "requires_place_check": "Separate named unit in DR1663 and BPS; historical spelling-to-modern identity remains a candidate, not a silent normalization.",
+        "researcher_approval": "",
+        "latitude": -1.797472027864706,
+        "longitude": 100.77232753457956,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL",
+        "distinct_place_status": "SEPARATE_FROM_BSP-02; source list names both separately; modern BPS village codes differ"
+      },
+      {
+        "place_id": "BSP-04",
+        "label_supplied": "Pungasan",
+        "label_display": "Pungasan",
+        "normalized_candidate": "Pangasan / Punggasan",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.84838603262206,
+          -1.8951948212973209
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-04"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "BPS 2020 village-code directory, p.150, 13 02 040 code 002"
+        ],
+        "requires_place_check": "Modern administrative identity and Dutch spelling variant do not prove port status or exact historical continuity.",
+        "researcher_approval": "",
+        "latitude": -1.8951948212973209,
+        "longitude": 100.84838603262206,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-05",
+        "label_supplied": "Lakitan",
+        "label_display": "Lakitan",
+        "normalized_candidate": "Lakithan",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.74275057193047,
+          -1.7447735822160546
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-05"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535"
+        ],
+        "requires_place_check": "Dutch form is a candidate crosswalk; individual place identity and maritime role are not promoted.",
+        "researcher_approval": "",
+        "latitude": -1.7447735822160546,
+        "longitude": 100.74275057193047,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-06",
+        "label_supplied": "Kambang",
+        "label_display": "Kambang",
+        "normalized_candidate": "Cambang",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.70318030629082,
+          -1.6930029920578376
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-06"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535"
+        ],
+        "requires_place_check": "Dutch form is a candidate crosswalk; no alias is silently adopted.",
+        "researcher_approval": "",
+        "latitude": -1.6930029920578376,
+        "longitude": 100.70318030629082,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-07",
+        "label_supplied": "Ampiang Parak",
+        "label_display": "Ampiang Parak",
+        "normalized_candidate": "Amping Parak (BPS: AMPING PARAK)",
+        "alias_status": "MODERN_VARIANT_SOURCE_SUPPORTED_HISTORIC_MEMBERSHIP_UNRESOLVED",
+        "coordinates": [
+          100.67147418108303,
+          -1.6459357852996697
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "NOT_IN_1663_ENUMERATION_RETAINED_AS_RESEARCHER_SUPPLIED_CONTEXT",
+        "sungai_pagu_relation_status": "UNRESOLVED",
+        "evidence_status": "TERMINAL_DEFER",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-07"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "BPS 2020 village-code directory, p.150, 13 02 070 code 001"
+        ],
+        "requires_place_check": "BPS spelling variant is recorded; no direct match in the ten names enumerated in the cited 1663 passage.",
+        "researcher_approval": "",
+        "latitude": -1.6459357852996697,
+        "longitude": 100.67147418108303,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-08",
+        "label_supplied": "Surnatiah",
+        "label_display": "Surnatiah",
+        "normalized_candidate": "Surantih / Schierante",
+        "alias_status": "CANDIDATE_UNRESOLVED",
+        "coordinates": [
+          100.6359180383379,
+          -1.580044983728031
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "POSSIBLE_MATCH_NOT_CONFIRMED",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "TERMINAL_DEFER",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-08"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "BPS 2020 village-code directory, p.150, 13 02 070 code 002"
+        ],
+        "requires_place_check": "Keep supplied spelling; Surantih and Schierante remain candidates only.",
+        "researcher_approval": "",
+        "latitude": -1.580044983728031,
+        "longitude": 100.6359180383379,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-09",
+        "label_supplied": "Batang Kapeh",
+        "label_display": "Batang Kapeh",
+        "normalized_candidate": "Batancapas / Batang Kapas",
+        "alias_status": "SOURCE_VARIANT_CANDIDATE",
+        "coordinates": [
+          100.57932316581737,
+          -1.4634311986156172
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "sungai_pagu_relation_status": "SOURCE_ATTRIBUTED_COLLECTIVE_NOT_POINT_SPECIFIC",
+        "evidence_status": "QUALIFIED",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-09"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4535",
+          "docs/CD3.md:L17328-L17361",
+          "docs/CD3.md:L18927-L18970",
+          "docs/CD6.md:L2035-L2037"
+        ],
+        "requires_place_check": "Historical and modern forms are candidate variants; retain supplied display label and do not treat a collective contractual reference as a port facility proof.",
+        "researcher_approval": "",
+        "latitude": -1.4634311986156172,
+        "longitude": 100.57932316581737,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      },
+      {
+        "place_id": "BSP-10",
+        "label_supplied": "Bungo Pasang",
+        "label_display": "Bungo Pasang",
+        "normalized_candidate": "Bungo Pasang Salido / Radja Bonge Passang (not assumed identical)",
+        "alias_status": "CANDIDATE_UNRESOLVED",
+        "coordinates": [
+          100.55791491653153,
+          -1.3236190426588375
+        ],
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "historical_role": "CONTEXT_ONLY",
+        "primary_class": "CONTEXT_ONLY",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "banda_sapuluah_status": "NOT_IN_1663_PLACE_ENUMERATION_RETAINED_AS_RESEARCHER_SUPPLIED_CONTEXT",
+        "sungai_pagu_relation_status": "UNRESOLVED",
+        "evidence_status": "TERMINAL_DEFER",
+        "evidence_ids": [
+          "BANDA-XWALK-POINT-10"
+        ],
+        "source_locators": [
+          "docs/DR1663.md:L4503-L4574",
+          "BPS 2020 village-code directory, p.150, 13 02 090 code 005"
+        ],
+        "requires_place_check": "BPS identifies a modern Bungo Pasang Salido; DR1663 names Radja Bonge Passang as a ruler, not a Bandar in its enumerated list. These are not merged.",
+        "researcher_approval": "",
+        "latitude": -1.3236190426588375,
+        "longitude": 100.55791491653153,
+        "evidence_id_scope": "LOCAL_SOURCE_CROSSWALK_NOT_CANONICAL"
+      }
+    ],
+    "nearest_northern_extent": {
+      "label": "Salido",
+      "existing_atlas_place_id": "ATLAS-PLACE-08",
+      "atlas_api_id": 8,
+      "atlas_coordinates": [
+        100.57240227882507,
+        -1.3371097960700769
+      ],
+      "relationship": "CONTEXTUAL_ANCHOR_ONLY",
+      "new_point_added": false,
+      "narrative_extent": "Salido",
+      "plotted_northern_point": "Bungo Pasang",
+      "boundary_completeness": "PARTIAL"
+    }
+  },
+  "evidence_reference_scope": "Local source-crosswalk IDs for this Atlas implementation; they are not canonical project evidence-registry IDs."
+}

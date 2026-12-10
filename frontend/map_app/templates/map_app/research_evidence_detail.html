@@ -1,0 +1,89 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ record.evidence_label }} · Bukti penelitian</title>
+  <style>
+    :root{color-scheme:light;--ink:#17201e;--paper:#f6f4ee;--line:#66716d;--accent:#193f39}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}main{min-width:0}
+    a{color:#063f7a;text-decoration-thickness:.1em;text-underline-offset:.16em}a:focus-visible,button:focus-visible{outline:3px solid #9b3d00;outline-offset:3px}
+    .skip{position:absolute;left:-10000px;top:auto}.skip:focus{left:1rem;top:1rem;background:white;padding:.6rem;z-index:10}
+    header,main,footer{width:min(100% - 2rem,68rem);margin-inline:auto}header{padding:1.2rem 0 .5rem}main{padding:1rem 0 3rem}footer{border-top:1px solid var(--line);padding:1rem 0 2rem}
+    nav ol{display:flex;gap:.5rem;list-style:none;padding:0;flex-wrap:wrap}h1{font:600 clamp(1.8rem,4vw,2.8rem)/1.15 Georgia,serif}h2{font-size:1.25rem;margin-top:1.8rem}
+    .notice,.boundary,.excerpt,.meta{border:1px solid var(--line);border-radius:.45rem;padding:1rem;background:#fff}.notice{border-left:5px solid var(--accent)}.boundary{border-left:5px solid #8b3f00}
+    blockquote{margin:.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere;font:1.1rem/1.75 Georgia,serif}.excerpt p{margin:0}.tag{display:inline-block;max-width:100%;border:1px solid var(--ink);padding:.12rem .45rem;border-radius:99px;font-size:.82rem;overflow-wrap:anywhere}
+    dl{display:grid;grid-template-columns:minmax(10rem,.7fr) 2fr;gap:.35rem 1rem;min-width:0}dt{font-weight:700;min-width:0;overflow-wrap:anywhere}dd{margin:0;min-width:0;overflow-wrap:anywhere}.meta{min-width:0}.edge-list{padding-left:1.2rem;min-width:0}code{overflow-wrap:anywhere;word-break:break-word}
+    @media(max-width:600px){header,main,footer{width:min(100% - 1.2rem,68rem)}dl{grid-template-columns:1fr;gap:.1rem}dd{margin:0 0 .6rem}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main-content">Lewati ke isi</a>
+<header>
+  <nav aria-label="Jejak navigasi"><ol><li><a href="{% url 'riset_pemodelan' %}#jaringan-aktor-lokus-fiskal">Pemodelan</a></li><li aria-current="page">Bukti</li></ol></nav>
+  {% include "map_app/includes/research_logout.html" with logout_href="../../../accounts/logout/" %}
+</header>
+<main id="main-content">
+  <p class="tag">Record bukti baca-saja · {{ record.approval_status }}</p>
+  <h1>{{ record.evidence_label }}</h1>
+  <p><strong>ID bukti:</strong> <code>{{ record.evidence_id }}</code></p>
+  <section aria-labelledby="relation-heading">
+    <h2 id="relation-heading">Relasi jaringan</h2>
+    <ul class="edge-list">{% for edge in related_edges %}<li><code>{{ edge.edge_id }}</code> · {{ edge.relation_type }}</li>{% endfor %}</ul>
+  </section>
+  <section aria-labelledby="excerpt-heading">
+    <h2 id="excerpt-heading">Kutipan sumber</h2>
+    {% if record.excerpt_display_policy == "BOUNDED_APPROVED_EXCERPT" %}
+      <div class="excerpt" lang="{{ record.excerpt_language }}"><blockquote>{{ record.excerpt_text }}</blockquote><p><span class="tag">{{ record.excerpt_role }}</span></p></div>
+    {% else %}<div class="excerpt">Metadata saja; kutipan tidak dipublikasikan.</div>{% endif %}
+    {% if record.translation_role == "VOC_DUTCH_TRANSLATION" %}<p class="notice">Teks Belanda ini merupakan translasi atau representasi administratif VOC dan tidak diperlakukan sebagai suara lokal yang tidak termediasi.</p>{% endif %}
+    <p class="notice">Passage ini bertahan melalui translasi, ringkasan, atau representasi administratif. Isi ditampilkan bersama peran tekstual dan rantai sumbernya.</p>
+  </section>
+  <section aria-labelledby="source-heading">
+    <h2 id="source-heading">Lokator sumber</h2>
+    <dl class="meta">
+      <dt>Judul sumber</dt><dd>{{ record.source_title }}</dd>
+      <dt>Jenis sumber</dt><dd>{{ record.source_type }}</dd>
+      <dt>Unit / entri</dt><dd>{{ record.volume_or_unit }}</dd>
+      <dt>Tanggal sumber</dt><dd>{{ record.entry_or_document_date_text }}</dd>
+      <dt>Peran tanggal</dt><dd>{{ record.date_role }}</dd>
+      <dt>Interval waktu-historis</dt><dd>{% if record.valid_time_start or record.valid_time_end %}{{ record.valid_time_start|default:"tidak ditentukan" }} – {{ record.valid_time_end|default:"tidak ditentukan" }}{% else %}Tidak ditetapkan dalam record bukti beku.{% endif %}</dd>
+      <dt>Presisi</dt><dd>{{ record.date_precision }}</dd>
+      <dt>Lokator yang dapat diverifikasi</dt><dd>{{ record.locator_display }}</dd>
+      <dt>Peran tekstual</dt><dd>{{ record.textual_role }}</dd>
+      <dt>Peran terjemahan</dt><dd>{{ record.translation_role }}</dd>
+      <dt>Suara sumber</dt><dd>{{ record.source_voice }}</dd>
+      <dt>Ketergantungan sumber</dt><dd>{{ record.source_dependency_cluster }}</dd>
+      <dt>Aktor / atribusi</dt><dd>{{ record.actor_attribution_status }} · {{ record.actor_ids|join:", "|default:"tidak ditetapkan" }}</dd>
+      <dt>Lingkup kolektif</dt><dd>{{ record.representation_scope }}</dd>
+      <dt>Lokus</dt><dd>{{ record.locus_ids|join:", "|default:"tidak ditetapkan" }}</dd>
+      <dt>Fase</dt><dd>{{ record.phase_ids|join:", "|default:"tidak ditetapkan" }}</dd>
+      <dt>Jenis klaim / relasi</dt><dd>{{ record.claim_or_relation_type }}</dd>
+    </dl>
+    <p class="notice">Sumber telah dilokasikan dalam korpus penelitian, tetapi berkas sumber tidak disajikan melalui situs ini. Gunakan lokator untuk verifikasi pada salinan arsip atau edisi yang berwenang.</p>
+  </section>
+  <section aria-labelledby="evidence-status-heading">
+    <h2 id="evidence-status-heading">Status bukti</h2>
+    <dl class="meta">{% for item in evidence_vector_rows %}<dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>{% endfor %}</dl>
+  </section>
+  <section aria-labelledby="uncertainty-heading">
+    <h2 id="uncertainty-heading">Ketidakpastian</h2>
+    <dl class="meta">{% for item in uncertainty_rows %}<dt>{{ item.label }}</dt><dd>{{ item.value }}</dd>{% endfor %}</dl>
+  </section>
+  <section aria-labelledby="decision-heading">
+    <h2 id="decision-heading">Keputusan peneliti</h2>
+    <p><strong>{{ record.researcher_decision }}</strong> · {{ record.approval_status }}</p>
+  </section>
+  <section class="boundary" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">Batas interpretasi</h2>
+    <p>{{ record.interpretation_boundary }}</p>
+    {% if record.reopening_condition %}<p><strong>Syarat pembukaan:</strong> {{ record.reopening_condition }}</p>{% endif %}
+  </section>
+  <p><a href="{{ modeling_url }}">Kembali ke halaman pemodelan</a></p>
+</main>
+<footer><p>Halaman detail ini hanya menyajikan metadata registry bukti versi-beku dan kutipan terbatas yang telah disetujui. Berkas sumber lengkap tidak disediakan.</p></footer>
+</body>
+</html>

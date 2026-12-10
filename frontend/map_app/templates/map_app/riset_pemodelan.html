@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'map_app/css/six_locus_network.css' %}">
+<link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
 <title>Pemodelan Dinamika Kekuasaan — Pesisir Barat Sumatra (VOC)</title>
 <script src="{% static 'map_app/vendor/bokeh-3.9.1.min.js' %}"></script>
 <script src="{% static 'map_app/vendor/bokeh-widgets-3.9.1.min.js' %}"></script>
@@ -57,6 +59,17 @@ header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26p
   padding:16px;overflow-x:auto}
 .empty-panel{border:1px dashed var(--line);border-radius:10px;padding:34px 20px;
   text-align:center;color:var(--muted)}
+.transition-panel{border:2px solid var(--ink);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--panel-2)}
+.transition-panel h3{font-family:var(--serif);font-size:1.18rem;margin:0 0 8px}
+.transition-panel p{max-width:78ch;margin:0 0 10px}
+.transition-panel ul{margin:8px 0;padding-left:1.35rem}
+.archive-details{margin-top:18px;border:1px solid var(--muted-dark);border-radius:10px;padding:14px 18px}
+.archive-details summary{cursor:pointer;font-weight:700;text-decoration:underline}
+.archive-details summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.archive-note{border-left:4px solid var(--ink);padding:10px 14px;margin:12px 0;background:var(--panel-2)}
+.archive-visual{margin:14px 0 0}
+.archive-visual img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.archive-visual figcaption{margin-top:8px;font-size:.82rem;color:var(--muted-dark)}
 .empty-panel b{color:var(--ink);font-weight:600}
 .subtitle{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--muted);
   margin:0 0 10px}
@@ -71,6 +84,13 @@ header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26p
 .limits-list li{margin-bottom:4px}
 .intro-block{margin-bottom:36px;padding-bottom:26px;border-bottom:1px solid var(--line)}
 .intro-block .lede{font-size:1.02rem}
+.model-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin:14px 0 18px}
+.model-status-grid>div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--muted-dark);border-radius:9px;background:var(--panel-2)}
+.model-status-grid strong,.model-status-grid span{font-family:var(--mono);font-size:.73rem;overflow-wrap:anywhere}
+.model-status-grid span{font-weight:700}
+.model-status-grid small{font-size:.82rem;color:var(--muted-dark);line-height:1.45}
+.status-chip{display:inline-block;border:1px solid var(--muted-dark);border-radius:999px;padding:3px 9px;font:600 .68rem var(--mono);overflow-wrap:anywhere}
+.markov-status-panel{margin-top:10px}
 .case-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:16px;margin:14px 0}
 .case-card{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
@@ -114,38 +134,113 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
       <a class="sib" href="../../linimasa/">Linimasa suksesi</a>
     </div>
     <span class="brand">Salido</span>
+    {% include "map_app/includes/research_logout.html" with logout_href="../../accounts/logout/" %}
   </nav>
 
   <header>
     <h1 class="title">Pemodelan Dinamika <em>Kekuasaan</em> Pesisir Barat</h1>
-    <p class="lede">Empat model matematis atas data <span class="mono">dominion_status</span> (siapa berkuasa atas
-      tiap pos dagang, dari tahun ke tahun) — Rantai Markov, Proses Hawkes, System Dynamics, dan Game Theory.
-      Halaman ini TIDAK menghitung ulang model apa pun; ia cuma memvisualisasikan lebih kaya angka yang sudah
-      dihasilkan Model 2/3/5/6 (bandingkan bendera+popup ringkas di layer "Kekuasaan" pada peta utama).</p>
+    <p class="lede">Halaman ini menampilkan keluaran pemodelan yang tersimpan dan catatan batas metodologisnya.
+      Status audit setiap model berbeda; halaman ini tidak menghitung ulang model dan tidak menyatakan seluruh
+      rangkaian pemodelan telah tervalidasi.</p>
   </header>
 
   <div class="intro-block">
-    <h2>Apakah peristiwa politik di Pantai Barat cenderung berantai?</h2>
-    <p class="lede">Peristiwa-peristiwa politik dalam dataset cenderung mengelompok dalam waktu, tetapi
-      pembacaan arsip menunjukkan bahwa pengelompokan tersebut berasal dari mekanisme sejarah yang
-      berbeda-beda.</p>
+    <h2>Status model dan analisis temporal</h2>
+    <p class="lede">Status berlaku pada bukti dan keluaran yang saat ini dapat diverifikasi. Ketiadaan paket validasi terminal tidak ditafsirkan sebagai validasi.</p>
+    <div class="model-status-grid" aria-label="Ringkasan status model">
+      <div><strong>MODEL2_MARKOV</strong><span>MARKOV_STATUS_UNVERIFIED</span><small>Status validasi dan denominator sumber belum ditautkan ke paket terminal yang terverifikasi.</small></div>
+      <div><strong>MODEL3_HAWKES</strong><span>ARCHIVED_EXPLORATORY_DEPRECATED</span><small>Jalur Hawkes waktu-titik didepresiasi untuk dasar bukti saat ini.</small></div>
+      <div><strong>MODEL3_DESCRIPTIVE_TRANSITION</strong><span>ACTIVE_RECOMMENDED_PATH</span><small>Jalur yang direkomendasikan; visualisasi temporal deskriptif belum dinyatakan selesai.</small></div>
+      <div><strong>MODEL5</strong><span>REVIEW_STATUS_UNVERIFIED</span><small>Status validasi terkini belum diverifikasi dari paket terminal.</small></div>
+      <div><strong>MODEL6</strong><span>REVIEW_STATUS_UNVERIFIED</span><small>Status validasi terkini belum diverifikasi dari paket terminal.</small></div>
+    </div>
+    <p class="lede">Hasil Hawkes lama dipertahankan sebagai arsip eksploratif, bukan inferensi historis yang tervalidasi untuk bukti saat ini.</p>
     <h3 style="margin-top:18px;font-family:var(--serif);font-size:1.05rem;font-weight:600">Cara Membaca Grafik</h3>
-    <p class="caption">Tiap grafik di bawah punya kurva (nilai terhitung sepanjang waktu) dan/atau titik
-      (event nyata dari arsip). Arahkan kursor untuk melihat nilai persis. Grafik Model 3 secara khusus
-      menunjukkan pengelompokan waktu — bukan bukti sebab-akibat. Penjelasan lengkap ada di
+    <p class="caption">Grafik model lain tetap mengikuti status masing-masing. Grafik Hawkes lama disimpan tertutup sebagai arsip eksploratif dan bukan hasil historis yang tervalidasi. Penjelasan lengkap ada di
       <a class="panduan-link" href="{% url 'riset_pemodelan_panduan' %}">halaman panduan →</a></p>
   </div>
+
+  <main class="slx" data-six-locus-network
+        data-json-url="{% static 'map_app/data/six_locus_network_v1.json' %}"
+        data-source-base="/">
+    {{ evidence_links_json|json_script:"evidence-link-registry" }}
+    <section class="section" aria-labelledby="slx-network-title">
+      <div class="section-head"><h2 id="slx-network-title">Jaringan Aktor, Lokus, dan Hubungan Fiskal</h2></div>
+      <p class="caption">Jaringan berbasis overlay yang telah disetujui. Node, relasi, kutipan, dan locator mempertahankan identitas bukti; susunan berlapis deterministik, bukan force-directed.</p>
+      <div class="slx-status" role="list" aria-label="Status analisis jaringan dan model">
+        <div role="listitem">Layered evidence network: READY FOR RESEARCH INTERPRETATION</div>
+        <div role="listitem">Comparative locus profiles: 6 SUBSTANTIVE / 8 ARCHIVAL-GAP</div>
+        <div role="listitem">Sequence candidates: 3</div>
+        <div role="listitem">Eligible transitions: 0</div>
+        <div role="listitem">Markov matrix: NOT AUTHORIZED</div>
+        <div role="listitem">Hawkes fitting: NOT AUTHORIZED</div>
+      </div>
+      <div class="slx-boundary" role="note">
+        <strong>Batas interpretasi.</strong>
+        <p>Jaringan ini tidak memperlakukan masyarakat Pantai Barat sebagai satu aktor politik yang seragam. Relasi ditampilkan menurut aktor atau faksi, lokus, fase, praktik fiskal, akses perdagangan, perlindungan, otonomi, dan rantai sumber. Persetujuan pembesar tidak dipakai sebagai bukti persetujuan seluruh penduduk, dan terjemahan Belanda VOC tidak diperlakukan sebagai suara lokal tanpa mediasi. Enam lokus memiliki cakupan sumber yang cukup untuk perbandingan terbatas; delapan lokus lainnya tetap ditampilkan sebagai profil kesenjangan arsip. Tiga pasangan urutan tidak memenuhi seluruh gate transisi, sehingga matriks Markov dan pemodelan Hawkes tidak dijalankan.</p>
+        <p>6 dari 14 lokus yang ditinjau memiliki cakupan memadai atau memadai dengan kualifikasi. Ini adalah ukuran cakupan korpus, bukan prevalensi historis di seluruh Pantai Barat.</p>
+      </div>
+      <p class="caption" data-network-count aria-live="polite">Memuat denominator node dan relasi…</p>
+      <div class="slx-controls" aria-label="Filter jaringan bukti">
+        <fieldset><legend>Filter jaringan dan profil</legend>
+          <label>Lokus <input data-filter="locus" list="slx-loci" type="search" autocomplete="off"></label>
+          <datalist id="slx-loci"><option>Bayang</option><option>Salido</option><option>Padang</option><option>Tiku</option><option>Pariaman</option><option>Sungai Pagu</option></datalist>
+          <label>Aktor/faksi <input data-filter="actor" type="search" autocomplete="off"></label>
+          <label>Keluarga relasi <input data-filter="relation" type="search" autocomplete="off"></label>
+          <label>Status bukti <input data-filter="evidence" type="search" autocomplete="off"></label>
+          <label>Peran sumber <input data-filter="role" type="search" autocomplete="off"></label>
+          <label>Hipotesis <select data-filter="hyp"><option value="">Semua H-F1–H-F6</option><option>H-F1</option><option>H-F2</option><option>H-F3</option><option>H-F4</option><option>H-F5</option><option>H-F6</option></select></label>
+          <label>Pencarian ID/locator <input data-filter="search" type="search" autocomplete="off"></label>
+        </fieldset>
+        <div class="slx-control-row">
+          <label><input type="checkbox" data-toggle-provenance checked> Tampilkan lapisan provenance</label>
+          <label><input type="checkbox" data-toggle-defers checked> Tampilkan keputusan berkualifikasi/defer</label>
+          <button type="button" data-clear>Hapus filter</button>
+        </div>
+      </div>
+      <div data-load-error class="slx-empty" role="alert" hidden></div>
+      <h3>Jaringan berlapis — 14 node overlay yang disetujui</h3>
+      <p class="slx-network-caption">Urutan kolom tetap mengelompokkan sumber/teks, aktor/lokus, praktik/tahap, dan hipotesis/batas. Relasi ditampilkan terpisah dengan ID bukti dan locator; garis atau arah tidak menambah klaim baru.</p>
+      <div class="slx-network-desktop" data-network-layers aria-label="Empat lapisan jaringan"></div>
+      <div class="slx-relations"><h3>Relasi evidence-linked</h3><div class="slx-relation-list" data-relations></div></div>
+      <div class="slx-mobile-network" data-mobile-network aria-label="Jaringan berlapis dalam daftar responsif"></div>
+    </section>
+
+    <section class="section" aria-labelledby="slx-profiles-title">
+      <div class="section-head"><h2 id="slx-profiles-title">Enam Profil Lokus dengan Cakupan Memadai</h2><span class="status-chip">DENOMINATOR 6</span></div>
+      <p class="caption">Small multiples kualitatif: cakupan, aktor/representasi, konfigurasi, H-F1–H-F6, bukti yang hilang, dan batas interpretasi. Label hipotesis mengikuti status pada ledger dan tidak menjadi skor.</p>
+      <div class="slx-locus-grid" data-substantive aria-live="polite"></div>
+    </section>
+
+    <section class="section" aria-labelledby="slx-gaps-title">
+      <details class="slx-details">
+        <summary id="slx-gaps-title">Lokus dengan cakupan sumber belum memadai (8; terpisah dari denominator substantif)</summary>
+        <p class="caption">Lokus ini dipertahankan sebagai gap arsip. Status tidak ditafsirkan sebagai temuan negatif; H-F1–H-F6 tidak ditampilkan sebagai keputusan substantif.</p>
+        <div data-archival></div>
+      </details>
+    </section>
+
+    <section class="section" aria-labelledby="slx-sequence-title">
+      <div class="section-head"><h2 id="slx-sequence-title">Mengapa Tiga Urutan Belum Menjadi Transisi</h2><span class="status-chip">0 ELIGIBLE</span></div>
+      <p class="caption">Ketiga pasangan memiliki hubungan urutan atau konteks yang dapat ditelusuri, tetapi tidak memenuhi seluruh persyaratan untuk disebut transisi keadaan. Karena denominator transisi tetap nol, matriks Markov tidak dihitung dan data tidak digunakan untuk Hawkes.</p>
+      <div class="slx-sequences" data-sequences></div>
+    </section>
+    <dialog class="slx-drawer" aria-labelledby="slx-drawer-title"><h2 data-drawer-title id="slx-drawer-title">Konteks bukti</h2><div data-drawer-body></div><form method="dialog"><button type="submit">Tutup panel bukti</button></form></dialog>
+  </main>
 
   {% if backend_error %}
   <div class="empty-panel"><b>Dashboard sedang tak tersedia.</b><br>Backend tidak merespons — coba muat ulang halaman beberapa saat lagi.</div>
   {% else %}
 
   <section class="section">
-    <div class="section-head"><h2>Model 2 — Transisi Rantai Markov</h2></div>
-    <p class="caption">Probabilitas berpindah dari satu <span class="mono">dominion_status</span> ke status lain,
-      dihitung dari seluruh event linimasa. Sel kosong (bukan 0%) berarti belum ada observasi transisi sama
-      sekali dari status itu — bukan "diamati tak pernah pindah". Arahkan kursor ke sel untuk lihat probabilitas
-      dan jumlah observasi persis.</p>
+    <div class="section-head"><h2>Model 2 — Eksplorasi Transisi Rantai Markov</h2><span class="status-chip">MARKOV_STATUS_UNVERIFIED</span></div>
+    <div class="transition-panel markov-status-panel" role="note" aria-label="Status dan batas interpretasi matriks Markov">
+      <h3>Apa yang direpresentasikan matriks</h3>
+      <p>Matriks menampilkan probabilitas transisi antarstatus <span class="mono">dominion_status</span> pada representasi data yang dipakai. Unit transisinya adalah perpindahan antarstatus tercatat dalam urutan data, bukan perpindahan kausal masyarakat atau perubahan yang diamati secara berkelanjutan.</p>
+      <p><strong>Denominator sumber dan paket validasi:</strong> belum dapat diverifikasi dari paket Model 2 terminal yang tersedia. Karena itu matriks ditampilkan sebagai eksplorasi, bukan hasil inferensial tervalidasi; statusnya masih dalam tinjauan metodologis.</p>
+      <p>Probabilitas transisi menggambarkan perpindahan antarstatus dalam representasi data yang digunakan. Nilai tersebut tidak dengan sendirinya membuktikan mekanisme kausal, pilihan politik kolektif, atau perubahan keadaan historis yang benar-benar diamati pada tingkat masyarakat.</p>
+    </div>
+    <p class="caption">Sel kosong (bukan 0%) berarti keluaran tidak mencatat observasi transisi untuk sel itu; bukan bukti bahwa perpindahan tidak pernah terjadi. Arahkan kursor ke sel untuk melihat angka keluaran tersimpan. Nilai matriks tidak diubah dalam pembaruan status ini.</p>
     {% if dashboard.markov %}
       <div class="plate">{{ dashboard.markov.div|safe }}</div>
     {% else %}
@@ -153,51 +248,26 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
     {% endif %}
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Model 3 — Baseline Hawkes Eksploratif</h2></div>
-    <p class="subtitle mono">Pooled Exploratory Hawkes Baseline</p>
-    <p class="caption">Model Hawkes univariat ini mengevaluasi pengelompokan temporal pada 141 peristiwa
-      campuran. Model tidak mengidentifikasi satu mekanisme historis yang seragam dan tidak membuktikan
-      defeksi, resistensi, ataupun kausalitas.</p>
-    {% if dashboard.hawkes %}
-      <div class="plate">{{ dashboard.hawkes.div|safe }}</div>
-
-      {% if dashboard.hawkes.params %}
-      <div class="stats-panel">
-        <h3>Ringkasan Statistik</h3>
-        <ul class="stats-list mono">
-          <li>Event: {{ dashboard.hawkes.params.n_events }}</li>
-          <li>μ: {{ dashboard.hawkes.params.mu }}</li>
-          <li>α: {{ dashboard.hawkes.params.alpha }}</li>
-          <li>β: {{ dashboard.hawkes.params.beta }}</li>
-          <li>Branching ratio α/β: {{ dashboard.hawkes.params.branching_ratio }}</li>
-          <li>Kernel produksi: {{ dashboard.hawkes.params.kernel }}</li>
-        </ul>
+  <section class="section" aria-labelledby="model3-transition-heading">
+    <div class="section-head"><h2 id="model3-transition-heading">Model 3 — Status transisi</h2></div>
+    <div class="transition-panel" role="region" aria-labelledby="transition-panel-title">
+      <h3 id="transition-panel-title">Penjelasan transisi temporal</h3>
+      <p>Registri historis tetap memuat 141 peristiwa. Kualifikasi tanggal untuk model waktu-titik menunjukkan 62 peristiwa memiliki waktu kejadian tepat yang didukung sumber, 21 memerlukan perlakuan interval, dan 58 tidak memenuhi kontrak waktu-titik. Tiga belas konflik episode tetap menjadi batasan eksplisit.</p>
+      <p>Jalur Hawkes historis waktu-titik ditangguhkan untuk dasar bukti saat ini. Analisis temporal deskriptif yang mempertahankan tanggal dan interval adalah jalur penerus yang disarankan, tetapi belum dilaksanakan. Belum ada model pengganti yang dipilih.</p>
+      <p>Hubungan ketergantungan statistik tidak membuktikan sebab-akibat historis. Audit sumber menetapkan <span class="mono">SOURCE_GROUNDED_CAUSAL_EDGES=0</span> dan <span class="mono">HAWKES_AUTHORIZED_ROWS=0</span>.</p>
+    </div>
+    <details class="archive-details">
+      <summary>Hawkes waktu-titik terdahulu — arsip eksploratif; artefak asli dipertahankan</summary>
+      <div class="archive-note" role="note">
+        <strong>Analisis eksploratif warisan.</strong> Materi Hawkes waktu-titik dipertahankan untuk transparansi metodologis. Representasi yang mendasari materi itu tidak tervalidasi untuk inferensi historis berdasarkan dasar bukti saat ini, sehingga visualisasi interaktif tidak lagi dimuat sebagai hasil analitis aktif. Artefak asli beserta nilainya tetap dipertahankan tanpa perubahan. Urutan buatan di dalam tahun bukan urutan historis. Materi ini tidak membuktikan sebab-akibat, pemicuan, penularan, atau difusi.
       </div>
-      {% endif %}
-
-      <div class="limits-panel">
-        <h3>Batas Interpretasi</h3>
-        <ol class="limits-list">
-          <li>Dataset mencakup 141 peristiwa campuran.</li>
-          <li>Model menggunakan Hawkes univariat pooled.</li>
-          <li>Model mendeteksi temporal clustering atau self-excitation.</li>
-          <li>Branching ratio 0,677 bukan persentase defeksi.</li>
-          <li>Hasil tidak mengidentifikasi mekanisme historis tunggal.</li>
-          <li>Hasil tidak membuktikan hubungan kausal.</li>
-          <li>Hasil tidak membuktikan resistensi atau pembangkangan.</li>
-          <li>Process tracing menemukan mekanisme yang heterogen.</li>
-          <li>Marked Hawkes belum siap digunakan.</li>
-          <li>Multivariate Hawkes belum siap digunakan.</li>
-          <li>Model dasar (Model 3) mendeteksi pengelompokan waktu, tetapi model
-            terkontrol-densitas-arsip (Model 3B-CD V1) tidak lolos uji validasi
-            simulasi-pemulihan. Karena itu, model terkontrol tersebut tidak
-            diterapkan pada data 141 peristiwa historis.</li>
-        </ol>
-      </div>
-    {% else %}
-      <div class="empty-panel">Data belum cukup — Model 3 belum pernah dijalankan.</div>
-    {% endif %}
+      <figure class="archive-visual">
+        <img src="{% static 'map_app/img/hawkes-baseline-archived.png' %}"
+             width="1100" height="480" loading="lazy" decoding="async"
+             alt="Grafik statis arsip Model 3 — Baseline Hawkes Eksploratif. Garis merah menunjukkan intensitas kondisi Hawkes lama dan titik biru menunjukkan event nyata pada linimasa. Grafik dipertahankan sebagai artefak eksploratif; bukan inferensi historis tervalidasi atau bukti sebab-akibat.">
+        <figcaption>Visual statis dari tangkapan grafik asli yang tersimpan; ditampilkan sebagai artefak arsip eksploratif, bukan hasil analitis aktif.</figcaption>
+      </figure>
+    </details>
   </section>
 
   <section class="section">
@@ -266,21 +336,18 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
     </div>
     <a class="panduan-link" href="{% url 'riset_pemodelan_panduan' %}">Baca penjelasan lengkap →</a>
 
-    <ul class="roadmap-mini">
-      <li>Tahap 1 — Pooled Hawkes Baseline<span class="stage-status">tersedia</span></li>
-      <li>Tahap 2 — Kontrol kepadatan arsip (Model 3B-CD V1)<span class="stage-status">dicoba, ditutup setelah gagal validasi</span></li>
-      <li>Tahap 3 — Deduplikasi episode<span class="stage-status">sedang dipersiapkan</span></li>
-      <li>Tahap 4 — Stratified descriptive analysis<span class="stage-status">belum dijalankan</span></li>
-      <li>Tahap 5 — Marked Hawkes<span class="stage-status">belum siap</span></li>
-      <li>Tahap 6 — Multivariate Hawkes<span class="stage-status">belum siap</span></li>
+    <ul class="roadmap-mini" aria-label="Status analisis temporal">
+      <li>Hawkes waktu-titik<span class="stage-status">diarsipkan; ditangguhkan untuk bukti saat ini</span></li>
+      <li>Analisis temporal deskriptif<span class="stage-status">disarankan; belum dilaksanakan</span></li>
+      <li>Keputusan analisis penerus<span class="stage-status">belum dipilih</span></li>
     </ul>
   </section>
 
   <footer>
     <h3>Metode &amp; batas</h3>
-    <p>Keempat model dibangun dari <span class="mono">dominion_status</span> per event linimasa (backfill
-      bertahap, belum menjangkau semua pos dagang). Fort dengan &lt;2 event tercatat ("data belum cukup")
-      sengaja TIDAK dipaksa masuk simulasi — lihat klaster "Tipis" di legenda peta utama.</p>
+    <p>Halaman ini menggabungkan ringkasan beberapa analisis historis. Model Hawkes waktu-titik yang ditampilkan
+      di sini merupakan keluaran eksploratif lama yang diarsipkan, bukan hasil historis tervalidasi atau bukti
+      sebab-akibat. Panel transisi mencatat batas temporal registri dan jalur deskriptif yang disarankan.</p>
     <p>
       <span class="tag">thesis-only · noindex</span>
       <span class="tag">route: /riset/pemodelan (tidak di navbar publik)</span>
@@ -292,8 +359,8 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
 </div>
 
 {{ dashboard.markov.script|safe }}
-{{ dashboard.hawkes.script|safe }}
 {{ dashboard.dynamics.script|safe }}
 {{ dashboard.game_theory.script|safe }}
 </body>
+<script src="{% static 'map_app/js/six_locus_network.js' %}" defer></script>
 </html>

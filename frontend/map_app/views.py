@@ -2,10 +2,25 @@ import json
 import os
 import httpx
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import render
-from django.http import Http404
+from django.http import Http404, HttpResponse, JsonResponse
+from django.views.decorators.http import require_safe
+from django.views.decorators.cache import never_cache
+from django.urls import reverse
+from .evidence_registry import load_registry, public_link_context
+from .letter_corpus_b6 import load_letter_corpus, letter_by_id
+from .het_painan_data import FrozenPackageError, load_het_painan_page_data
 
 API_BASE = os.getenv("API_BASE_URL", "http://voc_backend:8000")
+
+
+@require_safe
+def internal_auth_check(request):
+    """Nginx auth_request target; return status only, never redirect or user data."""
+    if request.user.is_authenticated:
+        return HttpResponse(status=204)
+    return HttpResponse(status=401)
 
 # source_document="CD1".."CD6" (kode file scan internal) -> judul buku asli.
 # Baris Dagh-register pakai source_document spt "1624-1629" -- bukan kode CD,
@@ -155,6 +170,71 @@ def riset_atjeh(request):
 
 
 @login_required
+def riset_kontrak_dagang(request):
+    """Static evidence-map review for the frozen CD2-CD6 contract audit."""
+    return render(request, "map_app/riset_kontrak_dagang.html")
+
+
+@require_safe
+@never_cache
+def riset_het_painan(request):
+    """Authenticated, read-only participation page over the frozen HPT package."""
+    if not request.user.is_authenticated:
+        next_url = request.get_full_path()
+        # Astro strips the browser-facing /atlas mount before forwarding.
+        # Preserve it across Django login so the browser returns to the
+        # canonical local route instead of an unproxied backend path.
+        if request.META.get("HTTP_X_FORWARDED_PREFIX") == "/atlas":
+            next_url = f"/atlas{next_url}"
+        return redirect_to_login(next_url, login_url=reverse("login"))
+    try:
+        page_data = load_het_painan_page_data()
+    except (FrozenPackageError, OSError, ValueError):
+        # Fail closed without returning local paths, package details, or a traceback.
+        return HttpResponse("Paket bukti lokal tidak dapat diverifikasi.", status=503, content_type="text/plain; charset=utf-8")
+    page_data["total_locus_rows"] = len(page_data["formal_parties"]) + len(page_data["related_loci"]) + len(page_data["unresolved_loci"])
+    # json_script performs the JSON serialization in the template. Passing
+    # pre-serialized strings here would double-encode the payload and make the
+    # browser parse a string instead of the expected object/array.
+    page_data["network_payload"] = {
+        "nodes": page_data["network_nodes"],
+        "edges": page_data["network_edges"],
+    }
+    page_data["evidence_payload"] = page_data["evidence"]
+    response = render(request, "map_app/riset_het_painan.html", page_data)
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@login_required
+def riset_letter(request):
+    """Read-only, locally generated correspondence corpus and layered network."""
+    corpus = load_letter_corpus()
+    return render(request, "map_app/riset_letter.html", {
+        # Relative URL remains under /atlas/ or /westkust/ when the host proxy
+        # strips that external mount before Django resolves the request.
+        "letter_data_url": "../letter/data/",
+        "letter_count": corpus["canonicalLetterCount"],
+        "node_count": corpus["networkNodeCount"],
+        "edge_count": corpus["networkEdgeCount"],
+    })
+
+
+@require_safe
+@login_required
+@never_cache
+def letter_corpus_data(request):
+    """Serve the frozen letter graph only to authenticated research users."""
+    response = JsonResponse(load_letter_corpus())
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@login_required
 def riset_pemodelan(request):
     """Dashboard Bokeh interaktif Model 2/3/5/6 (thesis-only, /riset/pemodelan).
     Beda dari riset_tema/riset_jaringan/riset_atjeh (client-side fetch JSON):
@@ -171,8 +251,66 @@ def riset_pemodelan(request):
     except Exception:
         backend_error = True
 
-    context = {"dashboard": dashboard, "backend_error": backend_error}
+    context = {
+        "dashboard": dashboard,
+        "backend_error": backend_error,
+        "evidence_links_json": public_link_context(
+            lambda evidence_id: reverse("research_evidence_detail", kwargs={"evidence_id": evidence_id})
+        ),
+    }
     return render(request, "map_app/riset_pemodelan.html", context)
+
+
+@require_safe
+@login_required
+@never_cache
+def research_evidence_detail(request, evidence_id):
+    """Authenticated read-only detail for a frozen evidence registry record."""
+    if not evidence_id.isascii() or ".." in evidence_id or "\\" in evidence_id or "/" in evidence_id:
+        raise Http404("Evidence record not found")
+    letter = letter_by_id(evidence_id)
+    if letter is not None:
+        if request.GET.get("format") == "json":
+            response = JsonResponse(letter)
+        else:
+            response = render(request, "map_app/letter_evidence_detail.html", {"letter": letter})
+        response["X-Robots-Tag"] = "noindex, nofollow"
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Cache-Control"] = "private, no-store"
+        return response
+    record = load_registry().get(evidence_id)
+    if record is None:
+        raise Http404("Evidence record not found")
+    related_edges = [
+        {"edge_id": edge_id, "relation_type": relation}
+        for edge_id, relation in zip(record["edge_ids"], record["relation_types"])
+    ]
+    evidence_labels = {
+        "D_directness": "Keterusterangan bukti",
+        "I_independence": "Independensi sumber",
+        "A_actor_attribution": "Atribusi aktor",
+        "L_locator_completeness": "Kelengkapan lokator",
+        "R_source_role_clarity": "Kejelasan peran sumber",
+        "T_temporal_role_clarity": "Kejelasan peran temporal",
+    }
+    uncertainty_labels = {
+        "OCR": "OCR", "Transcription": "Transkripsi", "Translation": "Terjemahan",
+        "Actor identity": "Identitas aktor", "Representation scope": "Lingkup representasi",
+        "Place identity": "Identitas lokus", "Date": "Tanggal", "Occurrence status": "Status kejadian",
+        "Source dependency": "Ketergantungan sumber", "Mechanism support": "Dukungan mekanisme",
+    }
+    evidence_vector_rows = [{"label": evidence_labels.get(k, k), "value": v} for k, v in record["evidence_vector"].items()]
+    uncertainty_rows = [{"label": uncertainty_labels.get(k, k), "value": v} for k, v in record["uncertainty_vector"].items()]
+    response = render(request, "map_app/research_evidence_detail.html", {
+        "record": record,
+        "related_edges": related_edges,
+        "evidence_vector_rows": evidence_vector_rows,
+        "uncertainty_rows": uncertainty_rows,
+        "modeling_url": reverse("riset_pemodelan") + "#jaringan-aktor-lokus-fiskal",
+    })
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 @login_required

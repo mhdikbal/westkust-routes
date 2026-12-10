@@ -1,0 +1,222 @@
+{% load static %}
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Het Painan Tractaat — Atlas Riset</title>
+  <link rel="stylesheet" href="{% static 'map_app/css/riset_kontrak_dagang.css' %}">
+  <link rel="stylesheet" href="{% static 'map_app/css/research_session.css' %}">
+  <link rel="stylesheet" href="{% static 'map_app/css/het_painan_research.css' %}?v=20261023-hpt-timeline-dates-v1">
+</head>
+<body>
+<a class="hpt-skip" href="#hpt-main">Lewati ke isi</a>
+<main class="hpt-page" id="hpt-main">
+  <nav class="hpt-topnav" aria-label="Navigasi riset">
+    <div class="hpt-nav-links">
+      <a href="/atlas/">← Atlas</a>
+      <a href="{% url 'riset_letter' %}">Korespondensi</a>
+      <a href="/atlas/riset/">Indeks riset</a>
+      <span aria-current="page">Het Painan Tractaat</span>
+    </div>
+    {% include "map_app/includes/research_logout.html" with logout_href="../../../accounts/logout/" %}
+  </nav>
+
+  <header class="hpt-hero">
+    <a class="hpt-hero-archive" href="{% static 'map_app/img/het-painan/dr1663-6-juli-anri.webp' %}" target="_blank" rel="noopener noreferrer" aria-label="Buka citra arsip 6 Juli 1663 ukuran penuh">
+      <span>Buka citra penuh ↗</span>
+    </a>
+    <p class="hpt-eyebrow">Atlas Riset · Pantai Barat Sumatra · Abad ke-17</p>
+    <p class="hpt-release-status"><span aria-hidden="true"></span> Riset lokal selesai · {{ counts.adjudication_rows }} keputusan tetap ditangguhkan</p>
+    <h1>Het Painan Tractaat</h1>
+    <p class="hpt-deck">Siapa yang terlibat, dalam kapasitas apa, dan kepentingan apa yang dinegosiasikan?</p>
+    <p class="hpt-intro">Painansch Contract sering mudah dibaca sebagai kesepakatan bersama masyarakat Pantai Barat untuk menolak Aceh. Pembacaan sumber yang lebih ketat menunjukkan gambaran yang lebih terbatas dan berlapis. Empat nama wilayah tampil sebagai pihak dalam teks perjanjian, sementara wilayah lain muncul melalui surat, klaim perdagangan, ratifikasi, laporan, atau hubungan yang belum dapat dipastikan.</p>
+    <ul class="hpt-chips" aria-label="Cakupan paket bukti">
+      <li>{{ formal_parties|length }} pihak tekstual</li><li>{{ counts.evidence_passages }} passage bukti</li>
+      <li>{{ counts.candidate_loci }} lokus kandidat</li><li>{{ counts.adjudication_rows }} baris menunggu adjudikasi</li>
+    </ul>
+    <details class="hpt-package-audit">
+      <summary>Rincian integritas dan isi paket</summary>
+      <dl class="hpt-package-counts" aria-label="Rekonsiliasi paket sumber">
+        <div><dt>Aktor</dt><dd>{{ counts.actors }}</dd></div><div><dt>Tahap/peristiwa</dt><dd>{{ counts.events }}</dd></div>
+        <div><dt>Kepentingan institusional</dt><dd>{{ counts.institutional_interests }}</dd></div>
+        <div><dt>Node proposal-only</dt><dd>{{ counts.proposal_nodes }}</dd></div><div><dt>Edge proposal-only</dt><dd>{{ counts.proposal_edges }}</dd></div>
+        <div><dt>Paket input terverifikasi</dt><dd>{{ counts.verified_input_packages }}</dd></div><div><dt>Entri manifest keluaran</dt><dd>{{ counts.manifest_entries }}</dd></div>
+      </dl>
+    </details>
+    <p class="hpt-hero-archive-note">Sumber visual: reproduksi halaman bertanggal 6 Juli 1663; watermark menyebut Arsip Nasional Republik Indonesia (ANRI). Terkait passage <code>P-DR-06JUL</code>. Nomor inventaris dan status autograf tidak ditetapkan dari citra ini.</p>
+  </header>
+
+  <nav class="hpt-section-nav" aria-label="Lompat ke bagian halaman">
+    <a href="#formal-parties">Pihak dalam teks</a><a href="#locus-matrix">Matriks lokus</a>
+    <a href="#chronology">Kronologi</a><a href="#configuration">Jaringan bukti</a>
+    <a href="#hypothesis-title">Hipotesis</a><a href="#evidence-title">Sumber</a>
+  </nav>
+
+  <section class="hpt-conclusion" aria-labelledby="hpt-conclusion-title">
+    <p class="hpt-section-kicker">Temuan utama</p>
+    <h2 id="hpt-conclusion-title">Kesimpulan sementara</h2>
+    <p>Bukti yang tersedia belum memungkinkan Painansch Contract dibaca sebagai ekspresi penolakan seragam seluruh masyarakat Pantai Barat terhadap Aceh. Yang dapat ditunjukkan dengan lebih aman adalah konfigurasi berbeda antara wilayah, pejabat, kepentingan fiskal, akses perdagangan, perlindungan, otonomi, dan mediasi VOC.</p>
+    <p class="hpt-status"><strong>Status:</strong> hipotesis penolakan seragam belum dapat diuji dari korpus ini.</p>
+    <button class="hpt-evidence-button" type="button" data-evidence="P-CCLXXV-PARTIES">Lihat dasar bukti · P-CCLXXV-PARTIES</button>
+  </section>
+
+  <section class="hpt-section" id="formal-parties" aria-labelledby="formal-title">
+    <p class="hpt-section-kicker">01 · Teks perjanjian</p>
+    <h2 id="formal-title">Wilayah yang tertulis sebagai pihak</h2>
+    <p>CCLXXV menyebut empat label wilayah dalam formula pihak. Ini adalah label tekstual, bukan bukti bahwa seluruh penduduk memberi mandat atau bahwa setiap ketentuan dilaksanakan.</p>
+    <div class="hpt-party-grid">
+      {% for party in formal_parties %}
+      <article class="hpt-party-card">
+        <p class="hpt-source-label">Bentuk dalam teks</p><h3>{{ party.source_label }}</h3>
+        <p class="hpt-normalized">Label indeks pada registry (belum berarti penyamaan nama): {{ party.normalized_label }}</p>
+        <dl><div><dt>Kelas</dt><dd>{{ party.participation_class }}</dd></div>
+          <div><dt>Instrumen</dt><dd>{{ party.document_id }}</dd></div>
+          <div><dt>Passage</dt><dd><button type="button" class="hpt-inline-evidence" data-evidence="{{ party.passage_id }}">{{ party.passage_id }}</button></dd></div>
+          <div><dt>Locator</dt><dd>{{ party.locator }}</dd></div>
+          <div><dt>Kolektif dalam baris</dt><dd>{{ party.representative|default:"Belum ditetapkan" }}</dd></div>
+          <div><dt>Kepastian</dt><dd>{{ party.certainty }}</dd></div></dl>
+        <p class="hpt-caveat">Status sebagai pihak dalam teks tidak dengan sendirinya membuktikan mandat seluruh penduduk atau pelaksanaan seluruh ketentuan.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="hpt-section" aria-labelledby="categories-title">
+    <p class="hpt-section-kicker">02 · Kategori partisipasi</p><h2 id="categories-title">Partisipasi bukan satu kategori</h2>
+    <div class="hpt-category-grid">
+      <article><h3>Pihak formal dalam teks</h3><p>Label yang muncul pada formula pihak CCLXXV.</p></article>
+      <article><h3>Diwakili atau terkait perundingan</h3><p>Hubungan yang tercatat tetapi cakupan mandat atau perwakilannya masih terbatas.</p></article>
+      <article><h3>Terdampak kepentingannya</h3><p>Ketentuan menyebut kepentingan; hal ini tidak otomatis membuktikan pelaksanaan.</p></article>
+      <article><h3>Disebut dalam sumber terkait</h3><p>Penyebutan menunjukkan hubungan dokumenter, bukan otomatis partisipasi.</p></article>
+      <article><h3>Belum dapat dipastikan</h3><p>Status yang belum selesai bukan berarti lokus tersebut tidak terlibat.</p></article>
+    </div>
+  </section>
+
+  <section class="hpt-section" id="locus-matrix" aria-labelledby="matrix-title">
+    <p class="hpt-section-kicker">03 · Matriks lokus</p><h2 id="matrix-title">Apa yang ditunjukkan sumber untuk tiap lokus?</h2>
+    <div class="hpt-filter-bar" role="group" aria-label="Filter kategori partisipasi">
+      <button type="button" class="hpt-filter is-active" data-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="hpt-filter" data-filter="formal" aria-pressed="false">Pihak formal</button>
+      <button type="button" class="hpt-filter" data-filter="related" aria-pressed="false">Terkait perundingan</button>
+      <button type="button" class="hpt-filter" data-filter="affected" aria-pressed="false">Kepentingan terdampak</button>
+      <button type="button" class="hpt-filter" data-filter="mentioned" aria-pressed="false">Disebut</button>
+      <button type="button" class="hpt-filter" data-filter="unresolved" aria-pressed="false">Belum dipastikan</button>
+    </div>
+    <p id="hpt-filter-count" class="hpt-filter-count" aria-live="polite">Menampilkan {{ matrix_rows|length }} dari {{ counts.candidate_loci }} lokus kandidat</p>
+    <div class="hpt-table-scroll" tabindex="0" aria-label="Matriks partisipasi lokus; geser mendatar untuk membaca seluruh kolom">
+      <table class="hpt-table"><thead><tr><th scope="col">Lokus</th><th scope="col">Ejaan sumber</th><th scope="col">Kelas/relasi</th><th scope="col">Waktu atau tahap</th><th scope="col">Aktor terkait</th><th scope="col">Kepentingan</th><th scope="col">Passage</th><th scope="col">Kepastian dan batas</th></tr></thead><tbody>
+        {% for item in matrix_rows %}<tr data-category="{{ item.category }}"><th scope="row">{{ item.label }}<span class="hpt-record-id">{{ item.locus_id }}</span></th><td>{{ item.source_spelling }}</td><td>{{ item.category_label }}</td><td>{{ item.phase }}</td><td>{{ item.representative|default:"Belum ditetapkan pada baris ini" }}</td><td>{{ item.interests|default:"Belum ditetapkan pada baris ini" }}</td><td>{% for passage_id in item.passage_ids %}<button type="button" class="hpt-inline-evidence" data-evidence="{{ passage_id }}">{{ passage_id }}</button> {% empty %}Belum ada passage spesifik{% endfor %}</td><td>{{ item.certainty }} · {{ item.limitations }}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    <p class="hpt-note">Tidak ada kolom biner “peserta/bukan peserta”; nilai yang belum terselesaikan tidak diperlakukan sebagai nol.</p>
+    <p class="hpt-note">ID kandidat lokus tetap ditampilkan karena beberapa ejaan atau label registri belum direkonsiliasi. Tampilan ini tidak menyatukan dua ID hanya berdasarkan kemiripan nama.</p>
+  </section>
+
+  <section class="hpt-section" aria-labelledby="beyond-title">
+    <p class="hpt-section-kicker">04 · Hubungan di luar daftar pihak</p><h2 id="beyond-title">Relasi lain yang tercatat</h2>
+    <div class="hpt-related-grid">{% for item in related_loci %}<article class="hpt-related-card"><p class="hpt-relation-type">{{ item.relation }}</p><h3>{{ item.label }}</h3><p>{{ item.summary }}</p><p class="hpt-source-locator">{{ item.source_id }} · {{ item.locator }}</p><button type="button" class="hpt-evidence-button" data-evidence="{{ item.passage_id }}">Buka passage {{ item.passage_id }}</button></article>{% endfor %}</div>
+    <p class="hpt-note">Tiku juga muncul dalam klaim izin dagang surat Aceh 1615. Pariaman/Priaman tidak digabung dengan Paijnang/Painan. Batavia adalah tempat ratifikasi. Songy Pangouwers disebut dalam laporan 6 Juli, tetapi cakupan perwakilannya belum ditetapkan.</p>
+  </section>
+
+  <section class="hpt-section" aria-labelledby="interests-title">
+    <p class="hpt-section-kicker">05 · Ketentuan dan kepentingan</p><h2 id="interests-title">Lima kepentingan institusional yang dicatat</h2>
+    <p>Kategori berikut dibaca sebagai kepentingan atau ketentuan yang tercatat. Status “provision/claim” tidak berarti pelaksanaan telah diamati.</p>
+    <div class="hpt-related-grid">{% for item in institutional_interests %}<article class="hpt-related-card"><p class="hpt-relation-type">{{ item.direction }} · {{ item.certainty }}</p><h3>{{ item.interest_type|cut:"_" }}</h3><p>{{ item.status_note }}</p><p class="hpt-source-locator">{{ item.passage_id }} · {{ item.locus_id }} · {{ item.event_id }}</p><button type="button" class="hpt-evidence-button" data-evidence="{{ item.passage_id }}">Lihat bukti {{ item.passage_id }}</button></article>{% endfor %}</div>
+  </section>
+
+  <section class="hpt-section" id="unresolved" aria-labelledby="unresolved-title">
+    <p class="hpt-section-kicker">05 · Batas geografis</p><h2 id="unresolved-title">Nama yang belum dapat dipastikan</h2>
+    <p>Nama-nama berikut ditemukan dalam cakupan sumber atau audit terkait, tetapi bukti pada pass ini belum cukup untuk menetapkan bentuk keterlibatannya dalam Painansch Contract. Status belum pasti tidak berarti tidak terlibat.</p>
+    <ul class="hpt-unresolved-list">{% for item in unresolved_loci %}<li><strong>{{ item.label }}</strong><span>{{ item.reason }}</span></li>{% endfor %}</ul>
+    <p class="hpt-note">Painan tidak disamakan dengan Salido/Sillida. “Sepuluh bandar” tidak otomatis menjadi Banda Sapuluah. CCXLI Sillebar/Bantam tetap terpisah dari CCXLII Indrapura.</p>
+  </section>
+
+  <section class="hpt-section" id="chronology" aria-labelledby="chronology-title">
+    <p class="hpt-section-kicker">06 · Kronologi dokumen</p><h2 id="chronology-title">Klaim, laporan, dan ratifikasi adalah tahap berbeda</h2>
+    <ol class="hpt-timeline">{% for item in timeline %}<li id="timeline-{{ item.event_id }}"><div class="hpt-timeline-date"><span>Tanggal</span><time datetime="{{ item.machine_date }}">{{ item.date }}</time></div><div><p class="hpt-timeline-date-visible"><span>Tanggal pada rekaman</span><time datetime="{{ item.machine_date }}">{{ item.date }}</time></p><h3>{{ item.title }}</h3><p class="hpt-date-role">Peran: {{ item.date_role }} · presisi: {{ item.precision }}</p><p>{{ item.explanation }}</p><p class="hpt-source-locator">{{ item.source_family }} · {{ item.locator }}</p><button type="button" class="hpt-inline-evidence" data-evidence="{{ item.passage_id }}" aria-label="Buka bukti sumber {{ item.passage_id }}: {{ item.title }}">Buka bukti sumber · {{ item.passage_id }}</button></div></li>{% endfor %}</ol>
+    <p class="hpt-note">Tanggal laporan, tanggal perjanjian, tanggal ratifikasi, dan tanggal publikasi tidak dipertukarkan. Tidak ada tanggal implementasi yang ditambahkan tanpa bukti.</p>
+  </section>
+
+  <section class="hpt-section" id="configuration" aria-labelledby="configuration-title">
+    <p class="hpt-section-kicker">07 · Konfigurasi institusional</p><h2 id="configuration-title">Pihak, tahap, lokus, kepentingan, dan bukti</h2>
+    <p>Diagram berikut memakai lapisan tetap dan hubungan dari proposal beku. Garis putus-putus menandai status proposal-only; ia bukan fakta graph yang telah diterapkan. Ukuran node tidak menunjukkan kepentingan historis.</p>
+    <fieldset class="hpt-layer-controls"><legend>Pilih lapisan yang ingin ditampilkan</legend>
+      <label><input type="checkbox" value="DOCUMENT" checked> Dokumen</label>
+      <label><input type="checkbox" value="EVIDENCE_PASSAGE" checked> Passage bukti</label>
+      <label><input type="checkbox" value="LOCUS"> Lokus</label>
+      <label><input type="checkbox" value="CONTRACT_CLAUSE"> Klausul</label>
+      <label><input type="checkbox" value="CLAIM_MADE"> Klaim</label>
+      <label><input type="checkbox" value="CONTRACT_DRAFTED"> Tahap kontrak</label>
+      <label><input type="checkbox" value="CONTRACT_AGREED"> Tahap laporan/dewan</label>
+      <label><input type="checkbox" value="CONTRACT_RATIFIED"> Ratifikasi</label>
+      <label><input type="checkbox" value="INSTITUTION"> Institusi</label>
+      <label><input type="checkbox" value="PERSON"> Individu</label>
+      <label><input type="checkbox" value="COLLECTIVE_ACTOR"> Kolektif</label>
+      <label><input type="checkbox" value="POLITY"> Politi</label>
+    </fieldset>
+    <div class="hpt-graph-layout">
+      <div class="hpt-graph-scroll" tabindex="0" aria-label="Diagram berlapis; geser untuk menjelajah">
+        <svg id="hpt-network" role="img" aria-labelledby="network-title network-desc"><title id="network-title">Jaringan bukti Painansch</title><desc id="network-desc">Hubungan proposal antara dokumen, klausul, tahap, lokus, dan passage. Setiap garis merujuk ke passage sumber.</desc></svg>
+      </div>
+      <aside id="hpt-inspector" class="hpt-inspector" aria-labelledby="inspector-title" hidden>
+        <button type="button" id="hpt-inspector-close" class="hpt-close">Tutup bukti</button>
+        <h3 id="inspector-title">Pilih hubungan untuk melihat bukti</h3><div id="hpt-inspector-content"></div>
+      </aside>
+    </div>
+    <p id="hpt-network-count" class="hpt-note" aria-live="polite">Diagram ringkas, {{ default_network_edges|length }} hubungan dari {{ counts.proposal_edges }} proposal tersimpan.</p>
+    <details class="hpt-fallback"><summary>Daftar lengkap hubungan proposal-only dan locator</summary>
+      <div class="hpt-table-scroll" tabindex="0"><table class="hpt-table"><thead><tr><th>ID</th><th>Dari</th><th>Relasi</th><th>Ke</th><th>Passage</th><th>Dukungan dokumenter</th><th>Locator</th></tr></thead><tbody>{% for edge in network_edges %}<tr><td>{{ edge.edge_id }}</td><td>{{ edge.source_node_id }}</td><td>{{ edge.relation }}</td><td>{{ edge.target_node_id }}</td><td><button type="button" class="hpt-inline-evidence" data-evidence="{{ edge.passage_id }}">{{ edge.passage_id }}</button></td><td>{{ edge.documentary_support_score }} <span class="hpt-note">(bukan probabilitas)</span></td><td>{{ edge.source_locator }}</td></tr>{% endfor %}</tbody></table></div>
+    </details>
+  </section>
+
+  <section class="hpt-section" aria-labelledby="hypothesis-title">
+    <p class="hpt-section-kicker">08 · Pembacaan yang bersaing</p><h2 id="hypothesis-title">Hipotesis dan batas dukungannya</h2>
+    <div class="hpt-hypotheses">{% for item in hypotheses %}<article><p class="hpt-hypothesis-id">{{ item.hypothesis_id }}</p><h3>{{ item.hypothesis }}</h3><p class="hpt-status-pill">{{ item.status }}</p><p>{{ item.reason }}</p><p class="hpt-note">Batas: {{ item.scope_limit }}</p>{% if item.supporting_passage_ids %}<p>Passage terkait: {{ item.supporting_passage_ids }}</p>{% endif %}</article>{% endfor %}</div>
+    <p class="hpt-note">H1 berstatus NOT_TESTABLE: bahan ini tidak cukup untuk menguji penolakan seragam. Itu bukan berarti hipotesis tersebut dibantah.</p>
+  </section>
+
+  <section class="hpt-section" aria-labelledby="models-title">
+    <p class="hpt-section-kicker">09 · Kelayakan model</p><h2 id="models-title">Mengapa Markov dan Hawkes tidak dijalankan?</h2>
+    <p>Jumlah dan ketepatan waktu peristiwa belum memenuhi ambang yang telah ditetapkan sebelumnya. Karena itu, proyek tidak membangun matriks transisi atau melakukan fitting Hawkes. Penghentian ini menjaga agar keterbatasan korpus tidak diubah menjadi kepastian statistik semu.</p>
+    <div class="hpt-model-grid"><article><h3>Urutan deskriptif</h3><p>NOT_ELIGIBLE</p></article><article><h3>Markov</h3><p>NOT_ELIGIBLE · matriks tidak dihitung</p></article><article><h3>Hawkes</h3><p>HAWKES_NOT_ELIGIBLE · fitting/simulasi tidak dilakukan</p></article></div>
+    <details><summary>Catatan kelayakan paket</summary><pre>{{ model_eligibility }}</pre></details>
+  </section>
+
+  <section class="hpt-section" id="evidence" aria-labelledby="evidence-title">
+    <p class="hpt-section-kicker">10 · Sumber dan passage</p><h2 id="evidence-title">Penjelajah bukti</h2>
+    <p>Teks asli, normalisasi, terjemahan, ringkasan klaim, dan interpretasi dipisahkan. Kosong berarti tidak tersedia pada paket ini.</p>
+    <details class="hpt-evidence-archive">
+      <summary>Buka semua {{ evidence|length }} passage bukti dan transkripsinya</summary>
+      <div class="hpt-evidence-list">{% for item in evidence %}<article class="hpt-evidence-row" id="evidence-{{ item.passage_id }}">
+      <div><p class="hpt-source-locator">{{ item.source_id }} · {{ item.source_family }} · {{ item.locator }}</p><h3>{{ item.passage_id }}</h3><p><strong>{{ item.document_title }}</strong>{% if item.document_date_written %} · tanggal tertulis {{ item.document_date_written }}{% endif %}</p>
+      {% if item.original_text %}<p><strong>Teks sumber/reproduksi</strong><blockquote>{{ item.original_text }}</blockquote></p>{% else %}<p class="hpt-note">Teks asli tidak direproduksi pada baris paket ini.</p>{% endif %}
+      {% if item.normalized_text %}<p><strong>Normalisasi</strong><blockquote>{{ item.normalized_text }}</blockquote></p>{% endif %}
+      {% if item.translation %}<p><strong>Terjemahan</strong></p><blockquote>{{ item.translation }}</blockquote>{% endif %}
+      <p><strong>Ringkasan klaim pada paket</strong> {{ item.claim_summary }}</p>
+      <p class="hpt-note">Bahasa: {{ item.language|default:"tidak tercatat" }} · status transkripsi: {{ item.transcription_status|default:"tidak tercatat" }} · status terjemahan: {{ item.translation_status|default:"tidak tercatat" }} · directness: {{ item.evidence_directness }} · kepastian identitas: {{ item.identity_certainty }} · pemeriksaan folio diperlukan: {{ item.requires_folio_check }}</p>
+      <button type="button" class="hpt-evidence-button" data-evidence="{{ item.passage_id }}">Buka di panel bukti</button></div></article>{% endfor %}</div>
+    </details>
+  </section>
+
+  <section class="hpt-boundary" aria-labelledby="boundary-title">
+    <p class="hpt-section-kicker">11 · Batas interpretasi</p><h2 id="boundary-title">Apa yang belum dapat diputuskan</h2>
+    <p>{{ counts.adjudication_rows }} baris masih menunggu adjudikasi peneliti. Node dan edge dari baris tersebut tetap berstatus proposal-only dan belum diterapkan ke graph utama.</p>
+    <p>Label pihak tidak menetapkan mandat populasi; ketentuan kontrak tidak membuktikan implementasi; transfer terjadwal CCXLII tidak sama dengan bukti penyerahan selesai; laporan 6 Juli dan ratifikasi 27 Juli tetap tahap berbeda.</p>
+    <details><summary>Rincian antrean adjudikasi</summary><ul>{% for row in queue %}<li><strong>{{ row.queue_id }}</strong> · {{ row.question }} · status graph: {{ row.graph_status }}</li>{% endfor %}</ul></details>
+  </section>
+
+  <footer class="hpt-footer">
+    <p><strong>Provenance:</strong> {{ source_status }} · {{ source_package_timestamp }} · {{ counts.manifest_entries }} manifest entries · SHA-256 <code>{{ source_manifest_sha256 }}</code> · {{ counts.verified_input_packages }} input packages verified.</p>
+    <p>Halaman ini tidak mengubah source corpus, registry, atau graph utama. Seluruh graph items tetap proposal-only; model tidak dijalankan.</p>
+    <a href="/atlas/">Kembali ke Atlas</a>
+  </footer>
+</main>
+
+{{ network_payload|json_script:"hpt-data" }}
+{{ evidence_payload|json_script:"hpt-evidence-data" }}
+<script src="{% static 'map_app/js/het_painan_research.js' %}?v=20261023-network-payload-fix-v1" defer></script>
+</body>
+</html>

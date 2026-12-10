@@ -1,0 +1,1844 @@
+{
+  "metadata": {
+    "source_manifest_sha256": "cea37b18e87b5364bb10dc536dd07a0209d2dbc9254920ccd3d785a569cbd8f3",
+    "node_count": 14,
+    "edge_count": 9,
+    "tkg_metadata_applications": 3,
+    "locus_total": 14,
+    "substantive_loci": 6,
+    "archival_gap_loci": 8,
+    "sequence_candidates": 3,
+    "eligible_transitions": 0,
+    "markov": "NOT AUTHORIZED",
+    "hawkes": "NOT AUTHORIZED"
+  },
+  "substantive_loci": [
+    {
+      "locus_id": "BAYANG",
+      "label": "Bayang",
+      "coverage_status": "ADEQUATE_FOR_DECISION",
+      "periods_covered": "1661 and/or 1662-1663 only",
+      "actors": [
+        {
+          "id": "ACT-BAYANG-ELITES",
+          "name": "Radja Poety, Sultan Mamoulia, Maradja Lilla; Dato Pekepia authorization",
+          "type": "local elites/pepper producers",
+          "represented_scope": "Three named leaders said to have full authority from Dato Pekepia; not population",
+          "source_voice": "VOC merchant’s report transcribed in Daghregister"
+        }
+      ],
+      "local_voice_status": "VOC-translated/reported; no local-language original in cited records.",
+      "source_mediation": "DEPENDENT_OR_MEDIATED",
+      "aceh_mediation": "No Aceh collector identified in passage",
+      "collection_authority": "not identified",
+      "payer_identity": "Bayang pepper producers/elite as reported",
+      "revenue_beneficiary": "VOC Company receives reported pepper",
+      "fiscal_configuration": "No tax/tribute claim; pepper arrangement only",
+      "trade_configuration": "exclusive pepper promise to VOC",
+      "protection_configuration": "exclusive pepper promise to VOC",
+      "local_autonomy": "named Bayang leaders authorized by Dato Pekepia (reported)",
+      "factional_configuration": "Radja Poety, Sultan Mamoulia, Maradja Lilla",
+      "voc_intermediation": "VOC translated or reported source",
+      "contractual_stage": "Reported pepper agreement, not fiscal treaty",
+      "implementation_status": "pepper delivery reported by VOC; not fiscal collection",
+      "hypotheses": {
+        "H-F1": "NOT_TESTABLE",
+        "H-F2": "NOT_TESTABLE",
+        "H-F3": "NOT_TESTABLE",
+        "H-F4": "NOT_TESTABLE",
+        "H-F5": "NOT_TESTABLE",
+        "H-F6": "NOT_TESTABLE"
+      },
+      "most_supported_configuration": "TRADE_ONLY_NO_FISCAL_CONFLICT",
+      "strongest_rival": "commercial debt, market access, office-specific claim, factional politics, or VOC justification may explain observed relation independently of generalized fiscal grievance",
+      "missing_evidence": "Independent local-language witness; direct collection or implementation evidence; bounded actor mandate and continuity",
+      "transition_eligibility": "NOT_ELIGIBLE_CURRENT_PREFLIGHT",
+      "interpretation_boundary": "No population-wide attitude or direct fiscal-causation inference; scope limited to audited source passage/period",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-005",
+          "quote": "haare peper aen niemand anders te leveren als aen de Comp.",
+          "source_role": "VOC merchant report of trade promise/delivery.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "source_ids": [
+        "EVID-DLF-005"
+      ],
+      "source_locators": "docs/DR1663.md:L4255-L4295"
+    },
+    {
+      "locus_id": "SALIDO",
+      "label": "Salido/Sillida",
+      "coverage_status": "ADEQUATE_FOR_DECISION",
+      "periods_covered": "1661 and/or 1662-1663 only",
+      "actors": [
+        {
+          "id": "ACT-RAJA-PANJANG",
+          "name": "Radja Panjang",
+          "type": "envoy/representative as reported",
+          "represented_scope": "Sillida grandees (as attributed by VOC report)",
+          "source_voice": "Mandate scope not independently verified"
+        },
+        {
+          "id": "ACT-SILLIDA-GRANDEES",
+          "name": "“alle de grooten van Sillida”",
+          "type": "reported local elite collective",
+          "represented_scope": "Only the collective claimed by VOC summary",
+          "source_voice": "Underlying letter not reproduced"
+        },
+        {
+          "id": "ACT-KENDE-MARADJA",
+          "name": "Kende Maradja",
+          "type": "speaker/leader in report",
+          "represented_scope": "Speaks “uyt den name van haar alle” for group; scope reported, not independently verified",
+          "source_voice": "Reported speech mediated through VOC Dutch narrative"
+        },
+        {
+          "id": "ACT-SONGYPAGOU-LEADERS",
+          "name": "Four rulers/pongelous and ten bandar leadership",
+          "type": "local political collective",
+          "represented_scope": "Ten bandars between Sillida and Indrapura as described by VOC report",
+          "source_voice": "Do not equate with all residents"
+        },
+        {
+          "id": "ACT-GROENEWEGEN",
+          "name": "Jan van Groenewegen",
+          "type": "VOC merchant/reporting actor",
+          "represented_scope": "Company merchant, speaker/negotiator",
+          "source_voice": "Company-authored interpretation and report"
+        }
+      ],
+      "local_voice_status": "VOC-translated/reported; no local-language original in cited records.",
+      "source_mediation": "DEPENDENT_OR_MEDIATED",
+      "aceh_mediation": "Queen’s reported mandate and local panglima/regents; specific authorization dispute",
+      "collection_authority": "not identified",
+      "payer_identity": "not identified",
+      "revenue_beneficiary": "not identified",
+      "fiscal_configuration": "“lasten en vexatien” summarized in report; amount/collector absent",
+      "trade_configuration": "Company protection and contract negotiation",
+      "protection_configuration": "Company protection and contract negotiation",
+      "local_autonomy": "Panglima and regents reported; elite local polity represented",
+      "factional_configuration": "Sillida grandees (reported)",
+      "voc_intermediation": "VOC translated or reported source",
+      "contractual_stage": "Reported Sillida petition and Songy Pagu provisional contract",
+      "implementation_status": "residence permission and trade reported; fiscal collection not shown",
+      "hypotheses": {
+        "H-F1": "NOT_TESTABLE",
+        "H-F2": "NOT_TESTABLE",
+        "H-F3": "NOT_TESTABLE",
+        "H-F4": "NOT_TESTABLE",
+        "H-F5": "NOT_TESTABLE",
+        "H-F6": "NOT_TESTABLE"
+      },
+      "most_supported_configuration": "REPORT_AND_CONTRACT_ONLY_NOT_GENERALIZED",
+      "strongest_rival": "commercial debt, market access, office-specific claim, factional politics, or VOC justification may explain observed relation independently of generalized fiscal grievance",
+      "missing_evidence": "Independent local-language witness; direct collection or implementation evidence; bounded actor mandate and continuity",
+      "transition_eligibility": "NOT_ELIGIBLE_CURRENT_PREFLIGHT",
+      "interpretation_boundary": "No population-wide attitude or direct fiscal-causation inference; scope limited to audited source passage/period",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-003",
+          "quote": "de lasten en vexatien ... langer onverdraeglyck waeren geworden.",
+          "source_role": "VOC summary of unavailable Sillida letter; dependent report.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "source_ids": [
+        "EVID-DLF-003",
+        "EVID-DLF-004",
+        "EVID-DLF-008"
+      ],
+      "source_locators": "docs/DR1663.md:L4420-L4438;L4590-L4655"
+    },
+    {
+      "locus_id": "PADANG",
+      "label": "Padang",
+      "coverage_status": "ADEQUATE_FOR_DECISION",
+      "periods_covered": "1661 and/or 1662-1663 only",
+      "actors": [
+        {
+          "id": "ACT-ACEH-SULTAN-NULMA",
+          "name": "Paducca Siry Sultan Nulma Alam",
+          "type": "ruler/title in translated text",
+          "represented_scope": "Acehnese court/realm as asserted by translated letter",
+          "source_voice": "Attributed ruler voice mediated by VOC Dutch translation"
+        },
+        {
+          "id": "ACT-BINTHARA-LELAMAHARADIA",
+          "name": "Binthara Siry Lelamaharadia",
+          "type": "official/messenger",
+          "represented_scope": "No larger collective beyond named dispatch",
+          "source_voice": "Order carrier, not independently identified beyond text"
+        },
+        {
+          "id": "ACT-PADANG-PANGLIMA",
+          "name": "Panglima of Padang",
+          "type": "local office",
+          "represented_scope": "Padang panglima and several grandees (not population)",
+          "source_voice": "Translated collective letter"
+        },
+        {
+          "id": "ACT-PADANG-GRANDEES",
+          "name": "“verscheyden andere grooten” of Padang",
+          "type": "local elite collective",
+          "represented_scope": "Several Padang grandees only",
+          "source_voice": "No popular consent inference"
+        },
+        {
+          "id": "ACT-JACOB-DE-KOUTER",
+          "name": "Jacob de Kouter / de Couter",
+          "type": "VOC trader",
+          "represented_scope": "VOC Company trader in Padang",
+          "source_voice": "Name spelling varies in OCR/transcription; exact variant retained"
+        }
+      ],
+      "local_voice_status": "VOC-translated/reported; no local-language original in cited records.",
+      "source_mediation": "DEPENDENT_OR_MEDIATED",
+      "aceh_mediation": "Aceh ruler’s translated order to panglimas/grandees, but not local tax collector evidence",
+      "collection_authority": "not identified for Aceh; local rent due from VOC trader",
+      "payer_identity": "Jacob de Kouter (reported debtor)",
+      "revenue_beneficiary": "local office/rent recipient not fully specified",
+      "fiscal_configuration": "Local letter complains of VOC trader rent/anchorage arrears; no Aceh tax grievance",
+      "trade_configuration": "requests earlier cloth prices and arrears attention",
+      "protection_configuration": "requests earlier cloth prices and arrears attention",
+      "local_autonomy": "Panglima and several grandees act as local interlocutors",
+      "factional_configuration": "Panglima and several grandees (translated letter)",
+      "voc_intermediation": "VOC translated or reported source",
+      "contractual_stage": "DR1661 translated ruler and Padang letters",
+      "implementation_status": "DR1661 translated letters; payment partially reported, exact figures require folio check",
+      "hypotheses": {
+        "H-F1": "NOT_TESTABLE",
+        "H-F2": "NOT_TESTABLE",
+        "H-F3": "NOT_TESTABLE",
+        "H-F4": "NOT_TESTABLE",
+        "H-F5": "NOT_TESTABLE",
+        "H-F6": "NOT_TESTABLE"
+      },
+      "most_supported_configuration": "SPECIFIC_LOCAL_COMMERCIAL_DUE_NOT_ACEH_FISCAL_OPPOSITION",
+      "strongest_rival": "commercial debt, market access, office-specific claim, factional politics, or VOC justification may explain observed relation independently of generalized fiscal grievance",
+      "missing_evidence": "Independent local-language witness; direct collection or implementation evidence; bounded actor mandate and continuity",
+      "transition_eligibility": "NOT_ELIGIBLE_CURRENT_PREFLIGHT",
+      "interpretation_boundary": "No population-wide attitude or direct fiscal-causation inference; scope limited to audited source passage/period",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-001",
+          "quote": "Oversulks hebbe nu gelast te voldoen alle ’sComps middelen op de Westcust.",
+          "source_role": "VOC Dutch translation of attributed ruler letter; normative order, not completed collection.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-002",
+          "quote": "d’Anckeragie gelden ende huyshuer heeft hy niet voldaen.",
+          "source_role": "VOC Dutch translation of Padang elite letter; not population voice.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DR1663-MANDATE",
+          "quote": "",
+          "source_role": "See source ledger",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "DEPENDENT_OR_MEDIATED"
+        }
+      ],
+      "source_ids": [
+        "EVID-DLF-001",
+        "EVID-DLF-002",
+        "EVID-DR1663-MANDATE"
+      ],
+      "source_locators": "docs/DR166.md:L1147-L1256"
+    },
+    {
+      "locus_id": "TIKU",
+      "label": "Tiku/Ticco",
+      "coverage_status": "ADEQUATE_FOR_DECISION",
+      "periods_covered": "1661 and/or 1662-1663 only",
+      "actors": [],
+      "local_voice_status": "VOC-translated/reported; no local-language original in cited records.",
+      "source_mediation": "DEPENDENT_OR_MEDIATED",
+      "aceh_mediation": "Panglima/Company debt relations mentioned, not tax collector",
+      "collection_authority": "VOC Company is creditor",
+      "payer_identity": "local debtors/officials in company account",
+      "revenue_beneficiary": "VOC Company",
+      "fiscal_configuration": "Company pepper/reals arrears; not Acehnese tax",
+      "trade_configuration": "trade access and contract terms",
+      "protection_configuration": "trade access and contract terms",
+      "local_autonomy": "local actors identified by source only in debt context",
+      "factional_configuration": "VOC report",
+      "voc_intermediation": "VOC translated or reported source",
+      "contractual_stage": "DR1663 debt report and contract clauses",
+      "implementation_status": "repayment promise reported; no tax implementation",
+      "hypotheses": {
+        "H-F1": "NOT_TESTABLE",
+        "H-F2": "NOT_TESTABLE",
+        "H-F3": "NOT_TESTABLE",
+        "H-F4": "NOT_TESTABLE",
+        "H-F5": "NOT_TESTABLE",
+        "H-F6": "NOT_TESTABLE"
+      },
+      "most_supported_configuration": "COMPANY_DEBT_NOT_PUBLIC_TAX",
+      "strongest_rival": "commercial debt, market access, office-specific claim, factional politics, or VOC justification may explain observed relation independently of generalized fiscal grievance",
+      "missing_evidence": "Independent local-language witness; direct collection or implementation evidence; bounded actor mandate and continuity",
+      "transition_eligibility": "NOT_ELIGIBLE_CURRENT_PREFLIGHT",
+      "interpretation_boundary": "No population-wide attitude or direct fiscal-causation inference; scope limited to audited source passage/period",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DR1663-DEBT",
+          "quote": "die van Ticco ... peper dit jaer ... realen het volgende saisoen sullen afleggen.",
+          "source_role": "VOC creditor report; commercial debt, not public tax.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "source_ids": [
+        "EVID-DR1663-DEBT",
+        "EVID-DLF-008"
+      ],
+      "source_locators": "docs/DR1663.md:L4303-L4312;L4634-L4655"
+    },
+    {
+      "locus_id": "PARIAMAN",
+      "label": "Pariaman/Priaman",
+      "coverage_status": "ADEQUATE_FOR_DECISION",
+      "periods_covered": "1661 and/or 1662-1663 only",
+      "actors": [],
+      "local_voice_status": "VOC-translated/reported; no local-language original in cited records.",
+      "source_mediation": "DEPENDENT_OR_MEDIATED",
+      "aceh_mediation": "Panglima debt relationship reported, no tax collector identified",
+      "collection_authority": "VOC Company creditor",
+      "payer_identity": "reported local debtor estate/official",
+      "revenue_beneficiary": "VOC Company",
+      "fiscal_configuration": "Company debt/pepper arrears; no Aceh fiscal claim",
+      "trade_configuration": "trade and debt settlement context",
+      "protection_configuration": "trade and debt settlement context",
+      "local_autonomy": "not established beyond debt context",
+      "factional_configuration": "VOC report",
+      "voc_intermediation": "VOC translated or reported source",
+      "contractual_stage": "DR1663 debt report",
+      "implementation_status": "arrears status reported only",
+      "hypotheses": {
+        "H-F1": "NOT_TESTABLE",
+        "H-F2": "NOT_TESTABLE",
+        "H-F3": "NOT_TESTABLE",
+        "H-F4": "NOT_TESTABLE",
+        "H-F5": "NOT_TESTABLE",
+        "H-F6": "NOT_TESTABLE"
+      },
+      "most_supported_configuration": "COMPANY_DEBT_NOT_PUBLIC_TAX",
+      "strongest_rival": "commercial debt, market access, office-specific claim, factional politics, or VOC justification may explain observed relation independently of generalized fiscal grievance",
+      "missing_evidence": "Independent local-language witness; direct collection or implementation evidence; bounded actor mandate and continuity",
+      "transition_eligibility": "NOT_ELIGIBLE_CURRENT_PREFLIGHT",
+      "interpretation_boundary": "No population-wide attitude or direct fiscal-causation inference; scope limited to audited source passage/period",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DR1663-DEBT",
+          "quote": "die van Ticco ... peper dit jaer ... realen het volgende saisoen sullen afleggen.",
+          "source_role": "VOC creditor report; commercial debt, not public tax.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "source_ids": [
+        "EVID-DR1663-DEBT"
+      ],
+      "source_locators": "docs/DR1663.md:L4303-L4312"
+    },
+    {
+      "locus_id": "SUNGAY_PAGOU",
+      "label": "Songy Pagu/Sungai Pagu",
+      "coverage_status": "ADEQUATE_FOR_DECISION",
+      "periods_covered": "1661 and/or 1662-1663 only",
+      "actors": [
+        {
+          "id": "ACT-KENDE-MARADJA",
+          "name": "Kende Maradja",
+          "type": "speaker/leader in report",
+          "represented_scope": "Speaks “uyt den name van haar alle” for group; scope reported, not independently verified",
+          "source_voice": "Reported speech mediated through VOC Dutch narrative"
+        },
+        {
+          "id": "ACT-SONGYPAGOU-LEADERS",
+          "name": "Four rulers/pongelous and ten bandar leadership",
+          "type": "local political collective",
+          "represented_scope": "Ten bandars between Sillida and Indrapura as described by VOC report",
+          "source_voice": "Do not equate with all residents"
+        }
+      ],
+      "local_voice_status": "VOC-translated/reported; no local-language original in cited records.",
+      "source_mediation": "DEPENDENT_OR_MEDIATED",
+      "aceh_mediation": "Prior Aceh relation/annual assessment reported; no named collector",
+      "collection_authority": "not identified",
+      "payer_identity": "households (as reported)",
+      "revenue_beneficiary": "not specified",
+      "fiscal_configuration": "Annual pethè per household alleged in leader speech",
+      "trade_configuration": "trade, no-toll and protection clauses in provisional contract",
+      "protection_configuration": "trade, no-toll and protection clauses in provisional contract",
+      "local_autonomy": "four rulers/pongelous and leaders reported",
+      "factional_configuration": "Kende Maradja speaking for leaders",
+      "voc_intermediation": "VOC translated or reported source",
+      "contractual_stage": "DR1663 provisional contract",
+      "implementation_status": "normative clauses recorded; collection/remittance unverified",
+      "hypotheses": {
+        "H-F1": "NOT_TESTABLE",
+        "H-F2": "NOT_TESTABLE",
+        "H-F3": "NOT_TESTABLE",
+        "H-F4": "NOT_TESTABLE",
+        "H-F5": "NOT_TESTABLE",
+        "H-F6": "NOT_TESTABLE"
+      },
+      "most_supported_configuration": "REPORTED_CLAIM_AND_NORMATIVE_CONTRACT_ONLY",
+      "strongest_rival": "commercial debt, market access, office-specific claim, factional politics, or VOC justification may explain observed relation independently of generalized fiscal grievance",
+      "missing_evidence": "Independent local-language witness; direct collection or implementation evidence; bounded actor mandate and continuity",
+      "transition_eligibility": "NOT_ELIGIBLE_CURRENT_PREFLIGHT",
+      "interpretation_boundary": "No population-wide attitude or direct fiscal-causation inference; scope limited to audited source passage/period",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "source_ids": [
+        "EVID-DLF-004",
+        "EVID-DLF-008"
+      ],
+      "source_locators": "docs/DR1663.md:L4590-L4655"
+    }
+  ],
+  "archival_gap_loci": [
+    {
+      "locus_id": "INDRAPURA",
+      "label": "Indrapura",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "No fiscal collector identified"
+        },
+        {
+          "field": "tribute_or_tax_claim",
+          "note": "No tax claim in the relevant 1663 account"
+        },
+        {
+          "field": "local_internal_government",
+          "note": "ruler/mandoryn factional politics reported"
+        },
+        {
+          "field": "voc_offer",
+          "note": "VOC contracts/mediation described in regional setting"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "Regional DR1663 report only; no fiscal treaty text for this locus"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "PAINAN",
+      "label": "Painan",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "tribute_or_tax_claim",
+          "note": "No specific burden claim located"
+        },
+        {
+          "field": "voc_offer",
+          "note": "CCLXXV trade and ratification context elsewhere; no fiscal complaint in this sample"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "Later CCLXXV context, no local fiscal letter in this sample"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "BATANG_KAPAS",
+      "label": "Batang Kapas",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "No fiscal collector identified"
+        },
+        {
+          "field": "tribute_or_tax_claim",
+          "note": "No tax/tribute claim; locus appears in trade/negotiation geography"
+        },
+        {
+          "field": "local_internal_government",
+          "note": "leaders/officials in negotiated regional arrangements only"
+        },
+        {
+          "field": "voc_offer",
+          "note": "VOC trade arrangement context"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "Regional Songy Pagu contract geography"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "BANDA_SAPULUAH",
+      "label": "Banda Sapuluah / ten bandars",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "No locus-specific fiscal collection passage in this sample"
+        },
+        {
+          "field": "voc_offer",
+          "note": "regional/contract coverage only"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "No linked fiscal letter/treaty passage"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "TARUSAN",
+      "label": "Tarusan",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "No locus-specific passage located"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "No linked fiscal letter/treaty passage"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "BARUS",
+      "label": "Barus/Baros",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "No fiscal coverage in selected registers"
+        },
+        {
+          "field": "tribute_or_tax_claim",
+          "note": "No claim in bounded source set"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "No linked fiscal letter/treaty passage"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "NATAL",
+      "label": "Natal",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "No fiscal coverage in selected registers"
+        },
+        {
+          "field": "tribute_or_tax_claim",
+          "note": "No claim in bounded source set"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "No linked fiscal letter/treaty passage"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    },
+    {
+      "locus_id": "SILLEBAR",
+      "label": "Sillebar/Bengkulu",
+      "coverage_status": "INSUFFICIENT_RETAIN_DEFER",
+      "known_source_mentions": [
+        {
+          "field": "aceh_panglima_presence",
+          "note": "Separate named west-coast locus; no relevant fiscal letter in bounded passage set"
+        },
+        {
+          "field": "tribute_or_tax_claim",
+          "note": "No claim in bounded source set"
+        },
+        {
+          "field": "treaty_or_letter_relation",
+          "note": "No linked fiscal letter/treaty passage"
+        }
+      ],
+      "key_missing_evidence": "No sufficient locus-specific fiscal/actor/implementation passage located in the audited local set",
+      "reopening_condition": "Direct locus-specific passage, actor/relation, date role, exact locator, and terminal source-dependency status.",
+      "excluded_from_substantive_denominator_reason": "Coverage gate=0; no H-F1–H-F6 negative finding is inferred."
+    }
+  ],
+  "sequences": [
+    {
+      "id": "SMD-001",
+      "locus": "Salido/Sillida",
+      "actor_faction": "No terminal actor-state unit assigned; source scope retained.",
+      "episode_or_process": "Earlier Sillida petition (reported, date imprecise “over 2 years” before 27 Mar 1663) → Groenewegen report and subsequent contract discussion",
+      "state_a": "Earlier Sillida petition (reported, date imprecise “over 2 years” before 27 Mar 1663) — no terminal state assigned",
+      "state_b": "Groenewegen report and subsequent contract discussion — no terminal state assigned",
+      "ordering_evidence_id": "EVID-DLF-003",
+      "ordering_relation": "REPORTED_PRECEDENT_FOR_NEGOTIATION",
+      "time_a": "REPORTED_PAST_EVENT; NOT_EXACT_DATE",
+      "time_b": "No independently established event-time interval",
+      "decision": "NOT TRANSITION ELIGIBLE",
+      "terminal_decision": "SEQUENCE_ONLY_NOT_TRANSITION_ELIGIBLE",
+      "primary_failed_gate": "State A",
+      "failed_gate_explanation": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession",
+      "gates": [
+        {
+          "gate": "G_state-a",
+          "label": "State A",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_state-b",
+          "label": "State B",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_successor",
+          "label": "Successor",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_same-unit",
+          "label": "Same unit",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_temporal-order",
+          "label": "Temporal order",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_nonduplicate",
+          "label": "Nonduplicate",
+          "result": "PASS",
+          "rationale": "no duplicate transition detected in this candidate"
+        },
+        {
+          "gate": "G_source-dependency",
+          "label": "Source dependency",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_nonteleology",
+          "label": "Nonteleology",
+          "result": "PASS",
+          "rationale": "no duplicate transition detected in this candidate"
+        }
+      ],
+      "reopening_condition": "Only after occurrence/state endpoints, same actor-locus-relation unit, temporal ordering, nonduplicate source, and source-dependency status are terminal",
+      "markov_eligibility": "NO",
+      "hawkes_eligibility": "NO",
+      "evidence_id": "EVID-DLF-003",
+      "source_locator": "docs/DR1663.md:L4420-L4438",
+      "date_role": "REPORTED_PAST_EVENT; NOT_EXACT_DATE"
+    },
+    {
+      "id": "SMD-002",
+      "locus": "Songy Pagu / ten bandars",
+      "actor_faction": "No terminal actor-state unit assigned; source scope retained.",
+      "episode_or_process": "2 May 1662 Songy Pagu negotiation (reported) → Provisional trade/toll contract clauses",
+      "state_a": "2 May 1662 Songy Pagu negotiation (reported) — no terminal state assigned",
+      "state_b": "Provisional trade/toll contract clauses — no terminal state assigned",
+      "ordering_evidence_id": "EVID-DLF-004;EVID-DLF-008",
+      "ordering_relation": "FOLLOWED_BY_NORMATIVE_CONTRACT_TEXT",
+      "time_a": "REPORTED_NEGOTIATION_DATE",
+      "time_b": "No independently established event-time interval",
+      "decision": "NOT TRANSITION ELIGIBLE",
+      "terminal_decision": "SEQUENCE_ONLY_NOT_TRANSITION_ELIGIBLE",
+      "primary_failed_gate": "State A",
+      "failed_gate_explanation": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession",
+      "gates": [
+        {
+          "gate": "G_state-a",
+          "label": "State A",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_state-b",
+          "label": "State B",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_successor",
+          "label": "Successor",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_same-unit",
+          "label": "Same unit",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_temporal-order",
+          "label": "Temporal order",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_nonduplicate",
+          "label": "Nonduplicate",
+          "result": "PASS",
+          "rationale": "no duplicate transition detected in this candidate"
+        },
+        {
+          "gate": "G_source-dependency",
+          "label": "Source dependency",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_nonteleology",
+          "label": "Nonteleology",
+          "result": "PASS",
+          "rationale": "no duplicate transition detected in this candidate"
+        }
+      ],
+      "reopening_condition": "Only after occurrence/state endpoints, same actor-locus-relation unit, temporal ordering, nonduplicate source, and source-dependency status are terminal",
+      "markov_eligibility": "NO",
+      "hawkes_eligibility": "NO",
+      "evidence_id": "EVID-DLF-004;EVID-DLF-008",
+      "source_locator": "docs/DR1663.md:L4474-L4660",
+      "date_role": "REPORTED_NEGOTIATION_DATE"
+    },
+    {
+      "id": "SMD-003",
+      "locus": "Padang",
+      "actor_faction": "No terminal actor-state unit assigned; source scope retained.",
+      "episode_or_process": "DR1661 Padang translated letter complaint of VOC rent/anchorage arrears → Padang commercial relation",
+      "state_a": "DR1661 Padang translated letter complaint of VOC rent/anchorage arrears — no terminal state assigned",
+      "state_b": "Padang commercial relation — no terminal state assigned",
+      "ordering_evidence_id": "EVID-DLF-002",
+      "ordering_relation": "CLAIM_ABOUT_ARREARS",
+      "time_a": "LETTER_DATE_UNSPECIFIED; REGISTER_ENTRY_28_JAN_1661",
+      "time_b": "No independently established event-time interval",
+      "decision": "NOT TRANSITION ELIGIBLE",
+      "terminal_decision": "SEQUENCE_ONLY_NOT_TRANSITION_ELIGIBLE",
+      "primary_failed_gate": "State A",
+      "failed_gate_explanation": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession",
+      "gates": [
+        {
+          "gate": "G_state-a",
+          "label": "State A",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_state-b",
+          "label": "State B",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_successor",
+          "label": "Successor",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_same-unit",
+          "label": "Same unit",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_temporal-order",
+          "label": "Temporal order",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_nonduplicate",
+          "label": "Nonduplicate",
+          "result": "PASS",
+          "rationale": "no duplicate transition detected in this candidate"
+        },
+        {
+          "gate": "G_source-dependency",
+          "label": "Source dependency",
+          "result": "FAIL",
+          "rationale": "candidate endpoints are document/claim/normative/report records rather than two terminal states; sequence relation does not establish state succession"
+        },
+        {
+          "gate": "G_nonteleology",
+          "label": "Nonteleology",
+          "result": "PASS",
+          "rationale": "no duplicate transition detected in this candidate"
+        }
+      ],
+      "reopening_condition": "Only after occurrence/state endpoints, same actor-locus-relation unit, temporal ordering, nonduplicate source, and source-dependency status are terminal",
+      "markov_eligibility": "NO",
+      "hawkes_eligibility": "NO",
+      "evidence_id": "EVID-DLF-002",
+      "source_locator": "docs/DR166.md:L1244-L1254",
+      "date_role": "LETTER_DATE_UNSPECIFIED; REGISTER_ENTRY_28_JAN_1661"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "af_dr1661_register",
+      "node_type": "SOURCE_DOCUMENT",
+      "label": "Daghregister 1661 entry, 28 January (register date; letter dates unstated)",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR166.md",
+      "passage_id": "af_dr1661_register",
+      "evidence_id": "EVID-DLF-001;EVID-DLF-002",
+      "source_locator": "L1147-L1256",
+      "source_role": "SourceDocument",
+      "translation_role": "NORMATIVE_TEXT_OR_CLAIM",
+      "source_dependency_cluster": "DR1661 printed translation; register date only",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-001",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-001",
+          "quote": "Oversulks hebbe nu gelast te voldoen alle ’sComps middelen op de Westcust.",
+          "source_role": "VOC Dutch translation of attributed ruler letter; normative order, not completed collection.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-002",
+          "quote": "d’Anckeragie gelden ende huyshuer heeft hy niet voldaen.",
+          "source_role": "VOC Dutch translation of Padang elite letter; not population voice.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-ACEH-SULTAN-NULMA",
+        "ACT-BINTHARA-LELAMAHARADIA",
+        "ACT-JACOB-DE-KOUTER",
+        "ACT-PADANG-GRANDEES",
+        "ACT-PADANG-PANGLIMA"
+      ]
+    },
+    {
+      "node_id": "af_aceh_ruler_letter_translation",
+      "node_type": "TRANSLATED_PASSAGE",
+      "label": "Aceh ruler letter as Dutch translation in DR1661 (DLF-001)",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR166.md",
+      "passage_id": "af_aceh_ruler_letter_translation",
+      "evidence_id": "EVID-DLF-001",
+      "source_locator": "L1147-L1226; PDF p.32",
+      "source_role": "TranslatedText",
+      "translation_role": "VOC_DUTCH_TRANSLATION",
+      "source_dependency_cluster": "Original Malay object not locally present",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-002",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-001",
+          "quote": "Oversulks hebbe nu gelast te voldoen alle ’sComps middelen op de Westcust.",
+          "source_role": "VOC Dutch translation of attributed ruler letter; normative order, not completed collection.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-ACEH-SULTAN-NULMA",
+        "ACT-BINTHARA-LELAMAHARADIA"
+      ]
+    },
+    {
+      "node_id": "af_padang_elite_letter_translation",
+      "node_type": "TRANSLATED_PASSAGE",
+      "label": "Padang panglima and grandees letter as Dutch translation (DLF-002)",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR166.md",
+      "passage_id": "af_padang_elite_letter_translation",
+      "evidence_id": "EVID-DLF-002",
+      "source_locator": "L1227-L1256; PDF p.33",
+      "source_role": "TranslatedText",
+      "translation_role": "VOC_DUTCH_TRANSLATION",
+      "source_dependency_cluster": "Original Malay object not locally present; specific VOC trader arrears/prices",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-003",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-002",
+          "quote": "d’Anckeragie gelden ende huyshuer heeft hy niet voldaen.",
+          "source_role": "VOC Dutch translation of Padang elite letter; not population voice.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-JACOB-DE-KOUTER",
+        "ACT-PADANG-GRANDEES",
+        "ACT-PADANG-PANGLIMA"
+      ]
+    },
+    {
+      "node_id": "af_groenewegen_report_1663",
+      "node_type": "SOURCE_DOCUMENT",
+      "label": "Groenewegen report represented in DR1663, 27 March 1663 entry",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_groenewegen_report_1663",
+      "evidence_id": "EVID-DLF-003",
+      "source_locator": "L4420-L4438; printed p.83/PDF p.94",
+      "source_role": "SourceDocument",
+      "translation_role": "VOC_REPORT_OR_NARRATIVE",
+      "source_dependency_cluster": "VOC report chain; not independent local letter",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-004",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-003",
+          "quote": "de lasten en vexatien ... langer onverdraeglyck waeren geworden.",
+          "source_role": "VOC summary of unavailable Sillida letter; dependent report.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO"
+      ],
+      "actor_ids": [
+        "ACT-GROENEWEGEN",
+        "ACT-RAJA-PANJANG",
+        "ACT-SILLIDA-GRANDEES"
+      ]
+    },
+    {
+      "node_id": "af_sillida_letter_reported",
+      "node_type": "REPORTED_DOCUMENT_MENTION",
+      "label": "Earlier Sillida letter reported as arriving “over 2 jaaren” earlier; underlying letter unavailable",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_sillida_letter_reported",
+      "evidence_id": "EVID-DLF-003",
+      "source_locator": "L4420-L4438; printed p.83/PDF p.94",
+      "source_role": "ReportedDocumentMention",
+      "translation_role": "VOC_REPORT_OR_NARRATIVE",
+      "source_dependency_cluster": "Reported mention only; no exact letter date or direct wording",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-005",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "MEDIATED_TEXT_OR_CLAIM",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-003",
+          "quote": "de lasten en vexatien ... langer onverdraeglyck waeren geworden.",
+          "source_role": "VOC summary of unavailable Sillida letter; dependent report.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO"
+      ],
+      "actor_ids": [
+        "ACT-GROENEWEGEN",
+        "ACT-RAJA-PANJANG",
+        "ACT-SILLIDA-GRANDEES"
+      ]
+    },
+    {
+      "node_id": "af_dr1663_reported_negotiation",
+      "node_type": "SOURCE_ATTRIBUTED_CLAIM",
+      "label": "Songy Pagu leaders’ fiscal/trade statement reported in DR1663",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_dr1663_reported_negotiation",
+      "evidence_id": "EVID-DLF-004",
+      "source_locator": "L4589-L4604; printed p.88",
+      "source_role": "SourceAttributedStatement",
+      "translation_role": "VOC_REPORT_OR_NARRATIVE",
+      "source_dependency_cluster": "VOC-rendered reported speech; not verified collection or nonelite response",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-006",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "MEDIATED_TEXT_OR_CLAIM",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU"
+      ],
+      "actor_ids": [
+        "ACT-KENDE-MARADJA",
+        "ACT-SONGYPAGOU-LEADERS"
+      ]
+    },
+    {
+      "node_id": "af_songypagou_pethe_claim",
+      "node_type": "SOURCE_ATTRIBUTED_CLAIM",
+      "label": "Reported household pethè claim attributed to Songy Pagu leaders",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_songypagou_pethe_claim",
+      "evidence_id": "EVID-DLF-004",
+      "source_locator": "L4589-L4604; printed p.88",
+      "source_role": "SourceAttributedClaim",
+      "translation_role": "VOC_REPORT_OR_NARRATIVE",
+      "source_dependency_cluster": "Claim about practice, not evidence that collection occurred",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-007",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "MEDIATED_TEXT_OR_CLAIM",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU"
+      ],
+      "actor_ids": [
+        "ACT-KENDE-MARADJA",
+        "ACT-SONGYPAGOU-LEADERS"
+      ]
+    },
+    {
+      "node_id": "af_songypagou_provisional_contract",
+      "node_type": "NORMATIVE_ACT",
+      "label": "Provisional Songy Pagu contract articles reproduced in DR1663",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_songypagou_provisional_contract",
+      "evidence_id": "EVID-DLF-008",
+      "source_locator": "L4630-L4660; printed pp.88-89/PDF pp.97-98",
+      "source_role": "NormativeInstrumentText",
+      "translation_role": "NORMATIVE_TEXT_OR_CLAIM",
+      "source_dependency_cluster": "Normative provisions; implementation not established by clause text",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-008",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU",
+        "TIKU"
+      ],
+      "actor_ids": []
+    },
+    {
+      "node_id": "af_no_toll_trade_privilege",
+      "node_type": "CONTRACTUAL_PROVISION",
+      "label": "No-toll and trade privilege in reproduced provisional articles",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_no_toll_trade_privilege",
+      "evidence_id": "EVID-DLF-008",
+      "source_locator": "L4630-L4655; printed pp.88-89",
+      "source_role": "ContractualProvision",
+      "translation_role": "NORMATIVE_TEXT_OR_CLAIM",
+      "source_dependency_cluster": "Contractual provision only; not occurrence or motive",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-009",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU",
+        "TIKU"
+      ],
+      "actor_ids": []
+    },
+    {
+      "node_id": "af_bayang_leaders",
+      "node_type": "REPRESENTED_ACTORS",
+      "label": "Bayang leaders represented in Groenewegen account",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_bayang_leaders",
+      "evidence_id": "EVID-DLF-005",
+      "source_locator": "L4255-L4295; printed p.85/PDF p.92",
+      "source_role": "ReportedActors",
+      "translation_role": "NORMATIVE_TEXT_OR_CLAIM",
+      "source_dependency_cluster": "Bounded named/represented leaders; no population-wide mandate",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-010",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-005",
+          "quote": "haare peper aen niemand anders te leveren als aen de Comp.",
+          "source_role": "VOC merchant report of trade promise/delivery.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "BAYANG"
+      ],
+      "actor_ids": [
+        "ACT-BAYANG-ELITES"
+      ]
+    },
+    {
+      "node_id": "af_pepper_delivery_report",
+      "node_type": "REPORTED_COMMERCIAL_ACTIVITY",
+      "label": "Pepper exclusivity promise and delivery as reported by VOC account",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_pepper_delivery_report",
+      "evidence_id": "EVID-DLF-005",
+      "source_locator": "L4255-L4295; printed p.85/PDF p.92",
+      "source_role": "ReportedCommercialActivity",
+      "translation_role": "VOC_REPORT_OR_NARRATIVE",
+      "source_dependency_cluster": "Company report; trade activity, not fiscal grievance",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-011",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "MEDIATED_TEXT_OR_CLAIM",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-005",
+          "quote": "haare peper aen niemand anders te leveren als aen de Comp.",
+          "source_role": "VOC merchant report of trade promise/delivery.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "BAYANG"
+      ],
+      "actor_ids": [
+        "ACT-BAYANG-ELITES"
+      ]
+    },
+    {
+      "node_id": "af_padang_commercial_relation",
+      "node_type": "SOURCE_ATTRIBUTED_CLAIM",
+      "label": "Padang elite claim concerning cloth prices and VOC trader rent/anchorage arrears",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR166.md",
+      "passage_id": "af_padang_commercial_relation",
+      "evidence_id": "EVID-DLF-002",
+      "source_locator": "L1244-L1254; printed pp.22-23/PDF p.33",
+      "source_role": "SourceAttributedClaim",
+      "translation_role": "NORMATIVE_TEXT_OR_CLAIM",
+      "source_dependency_cluster": "Translated elite claim; precise OCR numerals remain qualified",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-012",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-002",
+          "quote": "d’Anckeragie gelden ende huyshuer heeft hy niet voldaen.",
+          "source_role": "VOC Dutch translation of Padang elite letter; not population voice.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-JACOB-DE-KOUTER",
+        "ACT-PADANG-GRANDEES",
+        "ACT-PADANG-PANGLIMA"
+      ]
+    },
+    {
+      "node_id": "af_songypagou_negotiation_1662",
+      "node_type": "REPORTEDNEGOTIATION",
+      "label": "Songy Pagu negotiation represented as 2 May 1662 in DR1663 narrative",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_songypagou_negotiation_1662",
+      "evidence_id": "EVID-DLF-004;EVID-DLF-008",
+      "source_locator": "L4474-L4660; printed pp.87-89",
+      "source_role": "ReportedNegotiation",
+      "translation_role": "NORMATIVE_TEXT_OR_CLAIM",
+      "source_dependency_cluster": "Narrated negotiation date; separate from later reproduced normative clauses",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-013",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU",
+        "TIKU"
+      ],
+      "actor_ids": [
+        "ACT-KENDE-MARADJA",
+        "ACT-SONGYPAGOU-LEADERS"
+      ]
+    },
+    {
+      "node_id": "af_sillida_burden_claim",
+      "node_type": "SOURCE_ATTRIBUTED_CLAIM",
+      "label": "Sillida burden/vexation allegation as summarized by VOC report",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_id": "",
+      "source_id": "docs/DR1663.md",
+      "passage_id": "af_sillida_burden_claim",
+      "evidence_id": "EVID-DLF-003",
+      "source_locator": "L4420-L4438; printed p.83/PDF p.94",
+      "source_role": "SourceAttributedClaim",
+      "translation_role": "VOC_REPORT_OR_NARRATIVE",
+      "source_dependency_cluster": "Source-attributed VOC summary; no independent local corroboration",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "graph_transaction_time": "20261020T104540WIB",
+      "uncertainty_vector_id": "U-014",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "public_eligibility": "QUALIFIED",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_NODE_NO_MUTATION",
+      "layer": "NORMATIVE_OR_REPORTED_ACTIVITY",
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-003",
+          "quote": "de lasten en vexatien ... langer onverdraeglyck waeren geworden.",
+          "source_role": "VOC summary of unavailable Sillida letter; dependent report.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "locus_ids": [
+        "SALIDO"
+      ],
+      "actor_ids": [
+        "ACT-GROENEWEGEN",
+        "ACT-RAJA-PANJANG",
+        "ACT-SILLIDA-GRANDEES"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "af_edge_enp_001",
+      "source_node_id": "af_dr1661_register",
+      "relation_type": "CONTAINS_TRANSLATED_LETTER",
+      "target_node_id": "af_aceh_ruler_letter_translation",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Add only relation from DR1661 entry to translated-letter textual layer; preserve normative order, no completed collection.",
+      "evidence_id": "EVID-DLF-001",
+      "source_locator": "docs/DR166.md:L1147-L1226; PDF p.32",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Add only relation from DR1661 entry to translated-letter textual layer; preserve normative order, no completed collection.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Add only relation from DR1661 entry to translated-letter textual layer; preserve normative order, no completed collection.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-ACEH-SULTAN-NULMA",
+        "ACT-BINTHARA-LELAMAHARADIA"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-001",
+          "quote": "Oversulks hebbe nu gelast te voldoen alle ’sComps middelen op de Westcust.",
+          "source_role": "VOC Dutch translation of attributed ruler letter; normative order, not completed collection.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "CONTAINS_TRANSLATED_LETTER",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_enp_002",
+      "source_node_id": "af_dr1661_register",
+      "relation_type": "CONTAINS_TRANSLATED_LETTER",
+      "target_node_id": "af_padang_elite_letter_translation",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Add bounded translated Padang elite letter; target is VOC trader arrears/prices, not Acehnese taxation or popular grievance.",
+      "evidence_id": "EVID-DLF-002",
+      "source_locator": "docs/DR166.md:L1227-L1256; PDF p.33",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Add bounded translated Padang elite letter; target is VOC trader arrears/prices, not Acehnese taxation or popular grievance.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Add bounded translated Padang elite letter; target is VOC trader arrears/prices, not Acehnese taxation or popular grievance.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-JACOB-DE-KOUTER",
+        "ACT-PADANG-GRANDEES",
+        "ACT-PADANG-PANGLIMA"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-002",
+          "quote": "d’Anckeragie gelden ende huyshuer heeft hy niet voldaen.",
+          "source_role": "VOC Dutch translation of Padang elite letter; not population voice.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "CONTAINS_TRANSLATED_LETTER",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_enp_003",
+      "source_node_id": "af_groenewegen_report_1663",
+      "relation_type": "REPORTS_LETTER_SUMMARY",
+      "target_node_id": "af_sillida_letter_reported",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Represent only that Groenewegen/VOC report summarizes an unavailable Sillida letter; retain dependency and no direct local-voice node.",
+      "evidence_id": "EVID-DLF-003",
+      "source_locator": "docs/DR1663.md:L4420-L4438; printed p.83/PDF p.94",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Represent only that Groenewegen/VOC report summarizes an unavailable Sillida letter; retain dependency and no direct local-voice node.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Represent only that Groenewegen/VOC report summarizes an unavailable Sillida letter; retain dependency and no direct local-voice node.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "SALIDO"
+      ],
+      "actor_ids": [
+        "ACT-GROENEWEGEN",
+        "ACT-RAJA-PANJANG",
+        "ACT-SILLIDA-GRANDEES"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-003",
+          "quote": "de lasten en vexatien ... langer onverdraeglyck waeren geworden.",
+          "source_role": "VOC summary of unavailable Sillida letter; dependent report.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "REPORTS_LETTER_SUMMARY",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_enp_004",
+      "source_node_id": "af_dr1663_reported_negotiation",
+      "relation_type": "ATTRIBUTES_REPORTED_CLAIM",
+      "target_node_id": "af_songypagou_pethe_claim",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Represent reported pethè claim as VOC-attributed speech; do not turn into verified collection or non-elite response.",
+      "evidence_id": "EVID-DLF-004",
+      "source_locator": "docs/DR1663.md:L4590-L4604; printed p.88",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Represent reported pethè claim as VOC-attributed speech; do not turn into verified collection or non-elite response.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Represent reported pethè claim as VOC-attributed speech; do not turn into verified collection or non-elite response.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU"
+      ],
+      "actor_ids": [
+        "ACT-KENDE-MARADJA",
+        "ACT-SONGYPAGOU-LEADERS"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "ATTRIBUTES_REPORTED_CLAIM",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_enp_005",
+      "source_node_id": "af_songypagou_provisional_contract",
+      "relation_type": "CONTRACTUAL_PROVISION",
+      "target_node_id": "af_no_toll_trade_privilege",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Represent no-toll/exclusivity as normative contract provision; no implementation or private motive.",
+      "evidence_id": "EVID-DLF-008",
+      "source_locator": "docs/DR1663.md:L4630-L4655; printed pp.88-89",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Represent no-toll/exclusivity as normative contract provision; no implementation or private motive.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Represent no-toll/exclusivity as normative contract provision; no implementation or private motive.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU",
+        "TIKU"
+      ],
+      "actor_ids": [],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "CONTRACTUAL_PROVISION",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_enp_006",
+      "source_node_id": "af_bayang_leaders",
+      "relation_type": "REPORTED_TRADE_IMPLEMENTATION",
+      "target_node_id": "af_pepper_delivery_report",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Represent VOC-reported pepper promise/delivery only as commercial report; not tax grievance or population consent.",
+      "evidence_id": "EVID-DLF-005",
+      "source_locator": "docs/DR1663.md:L4255-L4295; printed p.85",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Represent VOC-reported pepper promise/delivery only as commercial report; not tax grievance or population consent.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Represent VOC-reported pepper promise/delivery only as commercial report; not tax grievance or population consent.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "BAYANG"
+      ],
+      "actor_ids": [
+        "ACT-BAYANG-ELITES"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-005",
+          "quote": "haare peper aen niemand anders te leveren als aen de Comp.",
+          "source_role": "VOC merchant report of trade promise/delivery.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "REPORTED_TRADE_IMPLEMENTATION",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_smd_001",
+      "source_node_id": "af_sillida_letter_reported",
+      "relation_type": "REPORTED_PRECEDENT_FOR_NEGOTIATION",
+      "target_node_id": "af_groenewegen_report_1663",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Retain as report-stated precedence only; relative “over 2 years” is not an exact date and does not establish causality.",
+      "evidence_id": "EVID-DLF-003",
+      "source_locator": "docs/DR1663.md:L4420-L4438",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Retain as report-stated precedence only; relative “over 2 years” is not an exact date and does not establish causality.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Retain as report-stated precedence only; relative “over 2 years” is not an exact date and does not establish causality.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "SALIDO"
+      ],
+      "actor_ids": [
+        "ACT-GROENEWEGEN",
+        "ACT-RAJA-PANJANG",
+        "ACT-SILLIDA-GRANDEES"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-003",
+          "quote": "de lasten en vexatien ... langer onverdraeglyck waeren geworden.",
+          "source_role": "VOC summary of unavailable Sillida letter; dependent report.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "REPORTED_PRECEDENT_FOR_NEGOTIATION",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_smd_002",
+      "source_node_id": "af_songypagou_negotiation_1662",
+      "relation_type": "FOLLOWED_BY_NORMATIVE_CONTRACT_TEXT",
+      "target_node_id": "af_songypagou_provisional_contract",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Separate reported negotiation from reproduced normative clauses; do not infer ratification or implementation.",
+      "evidence_id": "EVID-DLF-004;EVID-DLF-008",
+      "source_locator": "docs/DR1663.md:L4474-L4660",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Separate reported negotiation from reproduced normative clauses; do not infer ratification or implementation.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Separate reported negotiation from reproduced normative clauses; do not infer ratification or implementation.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "SALIDO",
+        "SUNGAY_PAGOU",
+        "TIKU"
+      ],
+      "actor_ids": [
+        "ACT-KENDE-MARADJA",
+        "ACT-SONGYPAGOU-LEADERS"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-004",
+          "quote": "een pethè ... omtrent 2 Hollandse stuyvers yder huysgesin.",
+          "source_role": "Reported speech in VOC register narrative; not independently verified response.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        },
+        {
+          "evidence_id": "EVID-DLF-008",
+          "quote": "sal geen tol betaalen van al ’tgeene in haar land gekocht wordt, peper, goud.",
+          "source_role": "Reproduced normative contract clause; not proof of implementation.",
+          "source_locator": "docs/DR1663.md:L4255-L4660",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "FOLLOWED_BY_NORMATIVE_CONTRACT_TEXT",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    },
+    {
+      "edge_id": "af_edge_smd_003",
+      "source_node_id": "af_padang_elite_letter_translation",
+      "relation_type": "CLAIM_ABOUT_ARREARS",
+      "target_node_id": "af_padang_commercial_relation",
+      "locus_id": "",
+      "phase_id": "",
+      "actor_scope": "Retain reported arrears claim and register-entry date separately; no causal link to later Sillida fiscal claims.",
+      "evidence_id": "EVID-DLF-002",
+      "source_locator": "docs/DR166.md:L1244-L1254",
+      "source_role": "VOC-mediated record or normative text as qualified",
+      "translation_role": "MEDIATED_OR_NORMATIVE_AS_SPECIFIED",
+      "source_dependency_cluster": "Retain reported arrears claim and register-entry date separately; no causal link to later Sillida fiscal claims.",
+      "D_directness": "QUALIFIED",
+      "I_independence": "QUALIFIED",
+      "A_actor_attribution": "QUALIFIED",
+      "L_locator_completeness": "PASS",
+      "R_source_role_clarity": "PASS",
+      "T_temporal_role_clarity": "QUALIFIED",
+      "valid_time_start": "",
+      "valid_time_end": "",
+      "date_precision": "UNKNOWN",
+      "approval_status": "RESEARCHER_APPROVED_QUALIFIED",
+      "interpretation_boundary": "Retain reported arrears claim and register-entry date separately; no causal link to later Sillida fiscal claims.",
+      "proposal_disposition": "FROZEN_APPROVED_OVERLAY_EDGE_NO_MUTATION",
+      "locus_ids": [
+        "PADANG"
+      ],
+      "actor_ids": [
+        "ACT-JACOB-DE-KOUTER",
+        "ACT-PADANG-GRANDEES",
+        "ACT-PADANG-PANGLIMA"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-DLF-002",
+          "quote": "d’Anckeragie gelden ende huyshuer heeft hy niet voldaen.",
+          "source_role": "VOC Dutch translation of Padang elite letter; not population voice.",
+          "source_locator": "docs/DR166.md:L1147-L1256",
+          "dependency": "VOC register/translation/report chain"
+        }
+      ],
+      "relation_family": "CLAIM_ABOUT_ARREARS",
+      "evidence_status": "RESEARCHER_APPROVED_QUALIFIED"
+    }
+  ]
+}

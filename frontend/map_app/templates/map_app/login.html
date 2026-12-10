@@ -1,25 +1,322 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <title>Login — Peneliti</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Masuk — Linimasa Suksesi Atjeh | Atlas Maritim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4efe3;
+      --ink: #202a28;
+      --muted: #69716c;
+      --sea: #25494a;
+      --sea-dark: #183638;
+      --gold: #a77a3c;
+      --line: #ded7c8;
+      --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; background: #132d30; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .login-scene {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      background: #142f32;
+    }
+    .login-scene img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 52%;
+    }
+    .login-scene::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(8, 23, 25, .80) 0%, rgba(8, 23, 25, .66) 31%, rgba(8, 23, 25, .24) 60%, rgba(8, 23, 25, .04) 100%),
+        linear-gradient(0deg, rgba(8, 23, 25, .52) 0%, transparent 35%, rgba(8, 23, 25, .08) 100%);
+    }
+
+    .login-layout {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(22px, 5vw, 72px);
+    }
+    .login-card {
+      width: min(100%, 454px);
+      padding: clamp(30px, 4vw, 48px);
+      border: 1px solid rgba(255, 255, 255, .72);
+      border-radius: 5px;
+      background: rgba(248, 245, 237, .97);
+      box-shadow: 0 26px 90px rgba(4, 17, 18, .32);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand img { width: 43px; height: 43px; object-fit: contain; }
+    .brand-copy { display: grid; gap: 1px; }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: .61rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 42px 0 13px;
+      color: var(--gold);
+      font-size: .69rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 1px; background: var(--gold); content: ""; }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 6vw, 3.65rem);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: .96;
+      text-wrap: balance;
+    }
+    h1 em { color: var(--sea); font-weight: 500; }
+    .intro {
+      max-width: 34ch;
+      margin: 20px 0 28px;
+      color: #58615c;
+      font-size: .94rem;
+      line-height: 1.7;
+    }
+
+    .form-error {
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      border: 1px solid #c77f68;
+      border-left: 3px solid #a94b35;
+      background: #f8e9e2;
+      color: #733526;
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+    .field { margin: 0 0 18px; }
+    .field label {
+      display: block;
+      margin: 0 0 7px;
+      color: #414a45;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      min-height: 49px;
+      padding: 11px 13px;
+      border: 1px solid #cfc8b9;
+      border-radius: 2px;
+      outline: none;
+      background: #fffdf8;
+      color: var(--ink);
+      font: 500 .94rem var(--sans);
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .field input::placeholder { color: #9a9b91; }
+    .field input:focus-visible {
+      border-color: var(--sea);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 73, 74, .15);
+    }
+
+    .submit-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 27px;
+      padding: 0 17px;
+      border: 1px solid var(--sea);
+      border-radius: 2px;
+      background: var(--sea);
+      color: #fffaf0;
+      cursor: pointer;
+      font: 600 .9rem var(--sans);
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .submit-button:hover { border-color: var(--sea-dark); background: var(--sea-dark); }
+    .submit-button:active { transform: translateY(1px); }
+    .submit-button:focus-visible, .back-link:focus-visible, .brand:focus-visible {
+      outline: 3px solid #c69855;
+      outline-offset: 4px;
+    }
+    .submit-arrow { font-size: 1.25rem; line-height: 1; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+    .access-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.55;
+    }
+    .back-link {
+      flex: 0 0 auto;
+      color: var(--sea);
+      font-size: .74rem;
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .scene-caption {
+      position: fixed;
+      right: clamp(22px, 4vw, 56px);
+      bottom: clamp(20px, 3vw, 40px);
+      z-index: 1;
+      display: grid;
+      gap: 5px;
+      color: rgba(255, 250, 239, .88);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-align: right;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .4);
+      text-transform: uppercase;
+    }
+    .scene-caption span:last-child { color: rgba(255, 250, 239, .68); font-size: .58rem; }
+
+    @media (max-width: 700px) {
+      .login-scene img { object-position: 70% center; }
+      .login-scene::after {
+        background: linear-gradient(90deg, rgba(8, 23, 25, .66), rgba(8, 23, 25, .28)),
+          linear-gradient(0deg, rgba(8, 23, 25, .34), transparent 45%);
+      }
+      .login-layout { justify-content: center; padding: 18px; }
+      .login-card { padding: 30px 25px; }
+      .eyebrow { margin-top: 34px; }
+      .scene-caption { display: none; }
+    }
+    @media (max-width: 380px) {
+      .login-card { padding: 26px 20px; }
+      .card-footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Login</h1>
-  {% if form.errors %}
-    <p>Username atau password salah.</p>
-  {% endif %}
-  {# No action= attribute: this app is served in production behind a path
-     prefix (/atlas/, /westkust/) that Django never sees (nginx strips it
-     before proxying), and host nginx's sub_filter only rewrites href=/src=,
-     never a form action=. Submitting to the current URL (no action) keeps
-     whatever prefix the browser is actually on. #}
-  <form method="post">
-    {% csrf_token %}
-    {{ form.username.label_tag }} {{ form.username }}
-    {{ form.password.label_tag }} {{ form.password }}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit">Login</button>
-  </form>
+  <div class="login-scene" aria-hidden="true">
+    <img src="{% static 'map_app/img/DesignerAtlasLogin.png' %}" alt="">
+  </div>
+
+  <main class="login-layout">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="brand" href="/atlas/" aria-label="Kembali ke Atlas Maritim Salido">
+        <img src="{% static 'map_app/img/icon.png' %}" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">Salido</span>
+          <span class="brand-subtitle">Atlas Maritim</span>
+        </span>
+      </a>
+
+      <p class="eyebrow">Ruang riset</p>
+      <h1 id="login-title">Masuk ke<br><em>Linimasa.</em></h1>
+      <p class="intro">Telusuri catatan peristiwa dan perubahan kuasa di pesisir barat Sumatra.</p>
+
+      {% if form.errors %}
+        <p class="form-error" role="alert">Username atau password salah. Silakan coba kembali.</p>
+      {% endif %}
+
+      {# Keep action omitted: production serves this Django app under /atlas/ and /westkust/. #}
+      <form method="post" autocomplete="on">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div class="field">
+          <label for="id_username">Nama pengguna</label>
+          <input
+            id="id_username"
+            type="text"
+            name="username"
+            value="{{ form.username.value|default_if_none:'' }}"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            autofocus>
+        </div>
+
+        <div class="field">
+          <label for="id_password">Kata sandi</label>
+          <input
+            id="id_password"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <button class="submit-button" type="submit">
+          <span>Masuk ke linimasa</span>
+          <span class="submit-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="card-footer">
+        <p class="access-note">Akses ini disediakan untuk peneliti yang telah terdaftar.</p>
+        <a class="back-link" href="/atlas/">Kembali ke Atlas</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="scene-caption" aria-hidden="true">
+    <span>Linimasa Suksesi Atjeh</span>
+    <span>Pesisir Barat Sumatra</span>
+  </div>
 </body>
 </html>

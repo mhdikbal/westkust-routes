@@ -1,0 +1,97 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Korespondensi lokal–VOC · Riset</title>
+  <link rel="stylesheet" href="{% static 'map_app/css/letter_corpus_b6.css' %}">
+  <script defer src="{% static 'map_app/js/letter_corpus_b6.js' %}"></script>
+</head>
+<body data-letter-data-url="{{ letter_data_url }}">
+  <a class="skip-link" href="#main-content">Lewati ke isi utama</a>
+  <header class="page-header">
+    <nav aria-label="Navigasi situs"><a href="../../">← Atlas</a><span aria-current="page">Korespondensi lokal–VOC</span><form class="logout-form" action="../../accounts/logout/" method="post">{% csrf_token %}<button type="submit">Keluar</button></form></nav>
+    <p class="eyebrow">KORPUS SURAT · MODEL INTERNAL BATCH 5</p>
+    <h1>Surat penguasa lokal dan VOC</h1>
+    <p class="lede">Ringkasan ini mengikuti surat kanonis yang telah disetujui. Entri register, salinan, ringkasan, dan terjemahan tidak dihitung sebagai surat terpisah.</p>
+  </header>
+  <main id="main-content">
+    <section aria-labelledby="scope-title" class="intro-section">
+      <h2 id="scope-title">1. Apa yang dihitung</h2>
+      <p>Unit hitung adalah <strong><span id="canonical-total">13</span> surat kanonis</strong>, bukan jumlah kemunculan dokumen atau source object. Dalam korpus ini terdapat 11 resolved sender actors dan 8 resolved recipient actors. Registry menyimpan 13 label pengirim dan 13 label penerima pada tingkat surat; terdapat 13 teks label pengirim dan 8 teks label penerima yang berbeda. Actor ID yang terselesaikan dapat mewakili lebih dari satu label; label beku per surat tetap dipertahankan.</p>
+      <p class="boundary-note">Semua jumlah pada halaman ini berarti <strong>dalam korpus 13 surat</strong>. Korpus ini bukan sensus seluruh komunikasi historis.</p>
+    </section>
+    <section aria-labelledby="registry-title" class="section-block" id="registry-section">
+      <h2 id="registry-title">1b. Registry surat (13 surat teradjudikasi)</h2>
+      <p>Cari dan saring registry 13 surat kanonis. Registry ini dibangun dari proyeksi otoritatif
+      <code>02_AUTHORITATIVE_13_LETTER_REGISTRY.csv</code>; tidak ada surat baru yang ditambahkan di sini.</p>
+      <div class="registry-controls">
+        <div class="registry-search">
+          <label for="registry-search-input">Cari surat (label, pengirim, penerima, lokus)</label>
+          <input id="registry-search-input" type="search" autocomplete="off">
+        </div>
+        <div class="registry-filters">
+          <label>Tahun arsip (dari ID batch, bukan tanggal surat)<select id="filter-year"><option value="">Semua</option></select></label>
+          <label>Keluarga sumber<select id="filter-source-family"><option value="">Semua</option></select></label>
+          <label>Jenis dokumenter<select id="filter-doc-unit"><option value="">Semua</option></select></label>
+          <label>Pengirim<select id="filter-sender"><option value="">Semua</option></select></label>
+          <label>Penerima<select id="filter-recipient"><option value="">Semua</option></select></label>
+          <label>Toponim<select id="filter-toponym"><option value="">Semua</option></select></label>
+          <label>Status terjemahan<select id="filter-translation"><option value="">Semua</option></select></label>
+          <label>Status review<select id="filter-review"><option value="">Semua</option></select></label>
+        </div>
+      </div>
+      <p id="registry-result-count" class="muted" role="status" aria-live="polite"></p>
+      <div id="registry-cards" class="registry-cards"></div>
+    </section>
+    <section aria-labelledby="direction-title" class="section-block">
+      <h2 id="direction-title">2. Arah korespondensi</h2>
+      <p class="stat-line"><strong id="direction-stat">13/13</strong> <span><code>LOCAL_TO_VOC</code> · Dari aktor lokal kepada VOC</span></p>
+      <p>Dalam korpus teradjudikasi ini, ketiga belas surat bergerak dari aktor lokal menuju VOC. Pola ini menggambarkan dokumen yang bertahan dan terpilih, bukan keseluruhan sistem komunikasi saat itu.</p>
+    </section>
+    <section aria-labelledby="actors-title" class="section-block">
+      <h2 id="actors-title">3. Siapa menulis kepada siapa</h2>
+      <div class="summary-grid">
+        <p><strong id="sender-stat">13 label pengirim</strong><br>Setiap label yang tampil terikat pada satu surat pada filter ini.</p>
+        <p><strong id="recipient-stat">4/13 surat diterima</strong><br>Label penerima “Gouverneur Generael and Raden van India”.</p>
+        <p><strong id="dyad-stat">13 dyad, masing-masing 1 surat</strong><br>Ikatan pengirim–penerima yang tercatat pada filter ini.</p>
+        <p><strong id="max-recipient-stat">Maksimum 1 penerima unik per pengirim</strong><br>Dalam surat yang sedang ditampilkan.</p>
+      </div>
+      <p class="boundary-note">Statistik sender/recipient memakai label beku dan actor ID pada tingkat berbeda. Keduanya tidak menunjukkan kuasa, pengaruh, atau intensitas komunikasi di luar korpus 13 surat.</p>
+    </section>
+    <section id="network-section" aria-labelledby="network-title" class="section-block network-section">
+      <div class="section-heading"><div><h2 id="network-title">4. Jaringan korespondensi</h2><p>Tampilan awal hanya menunjukkan pengirim → surat → penerima. Pilih lapisan tambahan untuk melihat relasi beranotasi.</p></div></div>
+      <fieldset class="layer-controls" aria-describedby="layer-help">
+        <legend>Lapisan jaringan</legend>
+        <label><input type="checkbox" data-layer="topic"> Topik</label>
+        <label><input type="checkbox" data-layer="speech"> Tindak tutur</label>
+        <label><input type="checkbox" data-layer="request"> Tindakan yang diminta</label>
+        <label><input type="checkbox" data-layer="locus"> Lokus</label>
+        <label><input type="checkbox" data-layer="commodity"> Komoditas</label>
+      </fieldset>
+      <p id="layer-help" class="muted">Lapisan tambahan dibuka satu per satu. Setiap simpul surat dapat dipilih untuk melihat lokator sumber.</p>
+      <p id="network-status-visible" class="muted">Menampilkan 13 dari 13 surat; tanpa filter.</p>
+      <p id="result-count" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="network-shell" id="network-shell" aria-label="Jaringan korespondensi berlapis"></div>
+      <aside id="letter-inspector" class="inspector" aria-labelledby="inspector-title" aria-hidden="true" inert>
+        <div class="inspector-backdrop" data-inspector-close></div>
+        <section class="inspector-panel" role="dialog" aria-modal="false" aria-labelledby="inspector-title" tabindex="-1">
+          <header class="inspector-header"><div><p class="eyebrow">DETAIL SURAT</p><h2 id="inspector-title">Pilih surat</h2></div><button type="button" class="inspector-close" data-inspector-close aria-label="Tutup detail surat">Tutup</button></header>
+          <div class="inspector-content" id="inspector-content" tabindex="0" aria-label="Detail surat yang dapat digulir"><p>Pilih simpul surat atau tautan bukti untuk melihat sumber dan catatan representasinya.</p></div>
+          <footer class="inspector-footer"><a id="inspector-direct-link" href="#" hidden>Buka halaman bukti</a></footer>
+        </section>
+      </aside>
+      <details class="table-alternative"><summary>Alternatif tabel korespondensi</summary><div class="table-scroll"><table><thead><tr><th>Surat</th><th>Label pengirim</th><th>Label penerima</th><th>Arah</th><th>Bukti</th></tr></thead><tbody id="letter-table"></tbody></table></div></details>
+    </section>
+    <section aria-labelledby="topics-title" class="section-block"><h2 id="topics-title">5. Apa yang dibicarakan</h2><div id="topic-profile"></div><p>Warna membedakan kategori topik yang disetujui; label tetap ditampilkan agar makna tidak bergantung pada warna. Topik bersifat multi-label: satu surat dapat memiliki beberapa topik dan jumlahnya tidak membentuk distribusi eksklusif.</p></section>
+    <section aria-labelledby="speech-title" class="section-block"><h2 id="speech-title">6. Apa yang dilakukan melalui surat</h2><div id="speech-profile"></div><p>Tindak tutur merangkum tindakan komunikasi yang dikodekan, bukan hasil yang terjadi sesudahnya.</p></section>
+    <section aria-labelledby="request-title" class="section-block"><h2 id="request-title">7. Apa yang diminta</h2><div id="request-profile"></div><p>Permintaan yang tercatat tidak berarti permintaan tersebut dipenuhi.</p></section>
+    <section aria-labelledby="mentions-title" class="section-block"><h2 id="mentions-title">8. Tempat dan komoditas yang disebut</h2><p>Lokus dan komoditas ditampilkan sebagai mention dalam surat. Penyebutan tidak otomatis menetapkan kontrol, asal, tujuan, atau transaksi yang selesai.</p><div class="mention-controls"><label for="mention-filter">Filter surat, aktor, lokus, atau komoditas di seluruh tampilan</label><input id="mention-filter" type="search" autocomplete="off"><button type="button" id="clear-filter">Hapus filter</button></div><p id="global-filter-state" class="muted">Menampilkan seluruh korpus: 13 surat.</p><div id="mention-results" class="mention-list"></div></section>
+    <section aria-labelledby="mediation-title" class="section-block"><h2 id="mediation-title">9. Bagaimana dokumen bertahan</h2><p>Dokumen yang tersedia dapat berupa teks penuh, bagian teks, ringkasan register, salinan, atau terjemahan. Halaman bukti menjelaskan representasi tiap surat dan tidak mengklaim menyediakan naskah asli jika bukti yang tersedia tidak mendukung klaim itu.</p></section>
+    <section aria-labelledby="limits-title" class="section-block boundary-note"><h2 id="limits-title">10. Batas analisis</h2><ul><li>Jumlah kanonis: 13 surat.</li><li>Tanggal surat yang aman: 0; tanggal laporan tidak dipakai sebagai tanggal surat.</li><li>Analisis pra/pasca-Traktat Painan belum dilakukan dan tetap tertutup.</li><li>Jumlah surat bukan ukuran kuasa atau pengaruh.</li></ul></section>
+    <section aria-labelledby="evidence-title" class="section-block"><h2 id="evidence-title">11. Lihat bukti</h2><p>Pilih simpul surat di jaringan atau buka salah satu catatan berikut.</p><ul id="evidence-index" class="evidence-index"></ul></section>
+  </main>
+</body>
+</html>

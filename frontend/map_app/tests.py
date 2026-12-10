@@ -18,6 +18,7 @@ from FastAPI backend via httpx (mocked in tests that hit view logic).
 """
 import json
 import os
+import unittest
 import re
 from pathlib import Path
 from unittest.mock import patch, MagicMock
@@ -39,6 +40,207 @@ class LoggedInTestCase(TestCase):
         User = get_user_model()
         self.user = User.objects.create_user(username="peneliti-test")
         self.client.force_login(self.user)
+
+
+class ReadOnlyResearchEvidenceRouteTests(LoggedInTestCase):
+    """Security and source-boundary checks for the frozen evidence registry."""
+
+    def test_valid_evidence_route_is_authenticated_and_bounded(self):
+        response = self.client.get(reverse("research_evidence_detail", kwargs={"evidence_id": "EVID-DLF-001"}))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8")
+        self.assertIn("EVID-DLF-001", body)
+        self.assertIn("PDF page 32", body)
+        self.assertIn("tidak diperlakukan sebagai suara lokal", body)
+        self.assertNotIn("source_artifact_path_internal", body)
+        self.assertNotIn("/app/map_app/evidence_registry", body)
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+
+    def test_unknown_id_is_404(self):
+        response = self.client.get("/riset/bukti/UNKNOWN-999/")
+        self.assertEqual(response.status_code, 404)
+
+    def test_head_is_read_only_and_allowed(self):
+        response = self.client.head(reverse("research_evidence_detail", kwargs={"evidence_id": "EVID-DLF-001"}))
+        self.assertEqual(response.status_code, 200)
+
+    def test_bad_route_segments_are_404(self):
+        for url in [
+            "/riset/bukti/%2Fetc%2Fpasswd/",
+            "/riset/bukti/../settings.py/",
+            "/riset/bukti/%5Cetc%5Cpasswd/",
+            "/riset/bukti/" + ("A" * 81) + "/",
+        ]:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_write_methods_are_rejected(self):
+        url = reverse("research_evidence_detail", kwargs={"evidence_id": "EVID-DLF-001"})
+        for method in ("post", "put", "patch", "delete"):
+            with self.subTest(method=method):
+                response = getattr(self.client, method)(url, data={"source_path": "/etc/passwd"})
+                self.assertEqual(response.status_code, 405)
+
+    def test_query_path_parameter_is_not_reflected_or_read(self):
+        response = self.client.get("/riset/bukti/EVID-DLF-001/?source_path=/etc/passwd")
+        body = response.content.decode("utf-8")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("/etc/passwd", body)
+        self.assertNotIn("/app/", body)
+
+    def test_anonymous_user_follows_existing_login_policy(self):
+        response = Client().get("/riset/bukti/EVID-DLF-001/")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response["Location"])
+
+
+class ResearchLogoutControlCoverageTests(SimpleTestCase):
+    """Every authenticated research page and the timeline must expose POST logout."""
+
+    def test_authenticated_research_templates_include_logout_form(self):
+        template_dir = Path(__file__).parent / "templates" / "map_app"
+        expected = {
+            "riset_tema.html": "../../accounts/logout/",
+            "riset_petunjuk_arsip.html": "../../accounts/logout/",
+            "riset_jaringan.html": "../../accounts/logout/",
+            "riset_atjeh.html": "../../accounts/logout/",
+            "riset_kontrak_dagang.html": "../../accounts/logout/",
+            "riset_pemodelan.html": "../../accounts/logout/",
+            "riset_pemodelan_panduan.html": "../../../accounts/logout/",
+            "riset_enclave_1682.html": "../../accounts/logout/",
+            "linimasa.html": "../accounts/logout/",
+            "research_evidence_detail.html": "../../../accounts/logout/",
+        }
+        for filename, href in expected.items():
+            with self.subTest(template=filename):
+                source = (template_dir / filename).read_text(encoding="utf-8")
+                self.assertIn('include "map_app/includes/research_logout.html"', source)
+                self.assertIn(f'logout_href="{href}"', source)
+
+    def test_existing_letter_pages_keep_their_logout_control(self):
+        template_dir = Path(__file__).parent / "templates" / "map_app"
+        for filename in ("riset_letter.html", "letter_evidence_detail.html"):
+            with self.subTest(template=filename):
+                source = (template_dir / filename).read_text(encoding="utf-8")
+                self.assertIn('class="logout-form"', source)
+                self.assertIn('method="post"', source)
+                self.assertIn("{% csrf_token %}", source)
+
+    def test_shared_logout_form_is_post_and_csrf_protected(self):
+        source = (Path(__file__).parent / "templates" / "map_app" / "includes" / "research_logout.html").read_text(encoding="utf-8")
+        self.assertIn('method="post"', source)
+        self.assertIn("{% csrf_token %}", source)
+        self.assertIn('type="submit"', source)
+
+
+class HetPainanResearchPageTests(LoggedInTestCase):
+    """Bounded route, source-derived rows, and interpretation safeguards."""
+
+    def test_anonymous_request_uses_existing_authentication_policy(self):
+        response = Client().get(reverse("riset_het_painan"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response["Location"])
+
+    def test_astro_proxy_anonymous_redirect_preserves_atlas_route_after_login(self):
+        response = Client().get(
+            reverse("riset_het_painan"),
+            HTTP_X_FORWARDED_PREFIX="/atlas",
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/atlas/riset/hetpainantractat/", response["Location"])
+
+    def test_route_renders_source_derived_parties_and_package_counts(self):
+        response = self.client.get(reverse("riset_het_painan"))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8")
+        for label in ("Indrapoura", "Paijnang", "Padang", "Tico"):
+            self.assertIn(label, body)
+        self.assertIn("16 passage bukti", body)
+        self.assertIn("19 lokus kandidat", body)
+        self.assertIn("66", body)
+        self.assertIn("49", body)
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        self.assertIn("private", response["Cache-Control"])
+        self.assertIn("no-store", response["Cache-Control"])
+
+    def test_stage_dates_and_historical_boundaries_remain_distinct(self):
+        body = self.client.get(reverse("riset_het_painan")).content.decode("utf-8")
+        self.assertEqual(body.count('class="hpt-timeline-date-visible"'), 5)
+        for date in ("1615", "16 augustus 1660", "6 juli 1663", "27 juli 1663"):
+            self.assertIn(date, body)
+        self.assertIn('<time datetime="1615">1615</time>', body)
+        self.assertIn("Peran: LETTER_CLAIM_DATE · presisi: year", body)
+        self.assertIn("6 juli 1663", body)
+        self.assertIn("27 juli 1663", body)
+        self.assertIn("NOT_TESTABLE", body)
+        self.assertIn("tidak sama dengan bukti penyerahan selesai", body)
+        self.assertIn("Pariaman/Priaman", body)
+        self.assertIn("Paijnang/Painan", body)
+        self.assertIn("CCXLI Sillebar/Bantam tetap terpisah dari CCXLII Indrapura", body)
+
+    def test_read_only_evidence_drawer_and_no_javascript_fallback_are_present(self):
+        body = self.client.get(reverse("riset_het_painan")).content.decode("utf-8")
+        self.assertIn('id="hpt-inspector"', body)
+        self.assertIn('id="hpt-network"', body)
+        self.assertIn("Daftar lengkap hubungan proposal-only", body)
+        self.assertIn('data-evidence="P-CCLXXV-PARTIES"', body)
+        self.assertIn("P-DR-06JUL", body)
+        self.assertIn("P-CD-27JUL", body)
+
+    def test_network_and_evidence_json_script_payloads_are_objects_not_json_strings(self):
+        body = self.client.get(reverse("riset_het_painan")).content.decode("utf-8")
+        network_match = re.search(r'<script id="hpt-data" type="application/json">(.*?)</script>', body, re.S)
+        evidence_match = re.search(r'<script id="hpt-evidence-data" type="application/json">(.*?)</script>', body, re.S)
+        self.assertIsNotNone(network_match)
+        self.assertIsNotNone(evidence_match)
+        network = json.loads(network_match.group(1))
+        evidence = json.loads(evidence_match.group(1))
+        self.assertIsInstance(network, dict)
+        self.assertEqual(len(network["nodes"]), 66)
+        self.assertEqual(len(network["edges"]), 49)
+        self.assertIsInstance(evidence, list)
+        self.assertEqual(len(evidence), 16)
+
+    def test_timeline_evidence_actions_dispatch_and_aceh_claim_has_a_valid_target(self):
+        body = self.client.get(reverse("riset_het_painan")).content.decode("utf-8")
+        self.assertIn('id="timeline-EV-1615"', body)
+        self.assertIn('data-evidence="P-ACEH-1615"', body)
+        self.assertIn('aria-label="Buka bukti sumber P-ACEH-1615: Klaim perdagangan Aceh dalam surat"', body)
+        static_dir = Path(__file__).parent / "static" / "map_app"
+        js = (static_dir / "js" / "het_painan_research.js").read_text(encoding="utf-8")
+        self.assertIn('document.addEventListener("click"', js)
+        self.assertIn('openEvidence(control.dataset.evidence, control)', js)
+        self.assertIn('inspector.scrollIntoView({ block: "start", behavior: "auto" })', js)
+
+    def test_page_does_not_disclose_absolute_package_paths(self):
+        body = self.client.get(reverse("riset_het_painan")).content.decode("utf-8")
+        self.assertNotIn("/Users/", body)
+        self.assertNotIn("/app/", body)
+        self.assertNotIn("source_artifact_path_internal", body)
+
+    def test_write_methods_are_not_supported(self):
+        response = self.client.post(reverse("riset_het_painan"), data={"mutation": "1"})
+        self.assertEqual(response.status_code, 405)
+
+    def test_source_derived_locus_matrix_has_nineteen_distinct_registry_rows(self):
+        from .het_painan_data import load_het_painan_page_data
+
+        data = load_het_painan_page_data()
+        self.assertEqual(len(data["matrix_rows"]), 19)
+        self.assertEqual(len({row["locus_id"] for row in data["matrix_rows"]}), 19)
+        self.assertEqual([row["source_label"] for row in data["formal_parties"]], ["Indrapoura", "Paijnang", "Padang", "Tico"])
+        self.assertEqual(len(data["unresolved_loci"]), 10)
+
+    def test_filter_drawer_and_mobile_interactions_have_static_accessible_fallbacks(self):
+        static_dir = Path(__file__).parent / "static" / "map_app"
+        css = (static_dir / "css" / "het_painan_research.css").read_text(encoding="utf-8")
+        js = (static_dir / "js" / "het_painan_research.js").read_text(encoding="utf-8")
+        self.assertIn("90dvh", css)
+        self.assertIn("prefers-reduced-motion", css)
+        self.assertIn("Escape", js)
+        self.assertIn("scrollBeforeOpen", js)
+        self.assertIn("aria-pressed", js)
+        self.assertIn("hpt-fallback", (Path(__file__).parent / "templates" / "map_app" / "riset_het_painan.html").read_text(encoding="utf-8"))
 
 
 class IndexViewStatusTest(SimpleTestCase):
@@ -436,6 +638,10 @@ class SourceToggleTest(SimpleTestCase):
         self.assertNotIn("marker.bindTooltip(", ATLAS_JS)
         self.assertNotIn("ant.bindTooltip(", ATLAS_JS)
         self.assertNotIn("line.bindTooltip(", ATLAS_JS)
+        # Penjaga umum: nama variabel apa pun (mis. bandaLine/grouped) tidak boleh
+        # memakai bindTooltip hover; detail harus lewat bindPopup (klik).
+        import re
+        self.assertIsNone(re.search(r"\.bindTooltip\(", ATLAS_JS), "bindTooltip( (hover) ditemukan")
 
     def test_power_status_uses_click_popup_not_hover(self):
         """Layer status kekuasaan (drawPowerStatus) HARUS pakai bindPopup (klik),
@@ -819,33 +1025,28 @@ class AmhGalleryTemplateTest(SimpleTestCase):
         self.assertIn(_AMH_IMAGE_ITEM["page_url"], content)
 
 
-# ─── US-19: CSV Export Button ────────────────────────────────────────────────
+# ─── Atlas data export is not exposed as a public UI action ──────────────────
 
 class CsvExportButtonTest(SimpleTestCase):
-    """Verifikasi tombol Unduh CSV dan fungsi downloadCSV di atlas.js (US-19)."""
+    """CSV stays unavailable from the public Atlas navigation."""
 
     def setUp(self):
         self.client = Client()
         self.content = self.client.get("/").content.decode("utf-8")
 
-    def test_csv_export_button_exists(self):
-        """#btn-export-csv harus ada di navbar sebagai tombol download."""
-        self.assertIn('id="btn-export-csv"', self.content)
+    def test_csv_export_button_is_removed(self):
+        self.assertNotIn('id="btn-export-csv"', self.content)
 
-    def test_atlas_js_has_download_csv_function(self):
-        """atlas.js harus mengandung fungsi downloadCSV untuk trigger browser download."""
-        self.assertIn("function downloadCSV(", ATLAS_JS)
+    def test_browser_csv_download_handler_is_removed(self):
+        self.assertNotIn("function downloadCSV(", ATLAS_JS)
 
-    def test_csv_export_button_uses_download_csv(self):
-        """Tombol Unduh CSV harus memanggil downloadCSV() via onclick."""
-        idx = self.content.find('id="btn-export-csv"')
-        self.assertNotEqual(idx, -1, "#btn-export-csv tidak ditemukan di HTML")
-        block = self.content[max(0, idx - 20): idx + 200]
-        self.assertIn("downloadCSV", block)
+    def test_power_map_uses_public_summary_endpoint(self):
+        self.assertIn("forts/power-status-summary", ATLAS_JS)
+        self.assertNotIn("forts/power-status?year=", ATLAS_JS)
 
-    def test_atlas_js_download_uses_api_export_endpoint(self):
-        """downloadCSV di atlas.js harus menggunakan /voyages/export sebagai URL endpoint."""
-        self.assertIn("voyages/export", ATLAS_JS)
+    def test_narrow_desktop_nav_reserves_visible_search_width(self):
+        self.assertIn("@media (min-width: 769px) and (max-width: 1920px)", self.content)
+        self.assertIn("#ship-search { width: 120px; }", self.content)
 
 
 # ─── US-17: Commodity Timeline Slider ────────────────────────────────────────
@@ -1210,10 +1411,22 @@ class LinimasaViewTest(LoggedInTestCase):
         self.assertIn("Painan", html)
 
     def test_flags_dual_pipeline_provenance(self):
-        """Baris 1663 sumbernya beda pipeline (korpus_tema_slim.csv, terjemahan)
-        dari baris lain (OCR docs/ kita) -- caveat wajib eksplisit."""
+        """Entri 1663 berasal dari jalur ekstraksi tematik berbeda dari linimasa
+        utama -- caveat wajib eksplisit, TANPA membuka path internal atau nama
+        berkas korpus pada HTML publik."""
+        import re
         html = self.client.get(reverse("linimasa")).content.decode()
-        self.assertIn("korpus_tema_slim.csv", html)
+        m = re.search(r'<[^>]*data-provenance-warning="dual-pipeline-1663"[^>]*>(.*?)</div>', html, re.S)
+        self.assertIsNotNone(m, "elemen data-provenance-warning=dual-pipeline-1663 tidak ada")
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).strip()
+        self.assertIn("Catatan provenance", text)
+        self.assertIn("sebagian entri tahun 1663", text)
+        self.assertIn("jalur ekstraksi tematik yang berbeda dari linimasa utama", text)
+        self.assertIn("sumber, locator, dan status verifikasinya", text)
+        self.assertIn("lintas-peristiwa", text)
+        self.assertNotIn("korpus_tema_slim", html)
+        self.assertNotIn("docs/thesis", html)
+        self.assertNotIn(".csv", text)
 
     def test_event_type_filter_options_present(self):
         html = self.client.get(reverse("linimasa")).content.decode()
@@ -1412,17 +1625,20 @@ class RisetPemodelanViewTest(LoggedInTestCase):
         self.assertIn("/api/research/pemodelan-dashboard", called_url)
 
     @patch("map_app.views.httpx.get")
-    def test_renders_all_four_chart_divs_and_scripts(self, mock_get):
+    def test_renders_active_chart_divs_and_scripts_hawkes_archived(self, mock_get):
+        """Jalur Hawkes waktu-titik didepresiasi (ARCHIVED_EXPLORATORY_DEPRECATED):
+        grafiknya tidak lagi dirender; tiga grafik lain tetap."""
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         html = self.client.get(reverse("riset_pemodelan")).content.decode()
         self.assertIn("markov-div", html)
-        self.assertIn("hawkes-div", html)
         self.assertIn("dynamics-div", html)
         self.assertIn("gt-div", html)
         self.assertIn("MARKOV_SCRIPT", html)
-        self.assertIn("HAWKES_SCRIPT", html)
         self.assertIn("DYNAMICS_SCRIPT", html)
         self.assertIn("GT_SCRIPT", html)
+        self.assertNotIn("hawkes-div", html)
+        self.assertNotIn("HAWKES_SCRIPT", html)
+        self.assertIn("ARCHIVED_EXPLORATORY_DEPRECATED", html)
 
     @patch("map_app.views.httpx.get")
     def test_graceful_when_a_chart_source_missing(self, mock_get):
@@ -1464,11 +1680,8 @@ class RisetPemodelanViewTest(LoggedInTestCase):
     def test_plain_language_intro_present(self, mock_get):
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         html = self.client.get(reverse("riset_pemodelan")).content.decode()
-        self.assertIn(
-            "Peristiwa-peristiwa politik dalam dataset cenderung mengelompok "
-            "dalam waktu",
-            html,
-        )
+        self.assertIn("Status model dan analisis temporal", html)
+        self.assertIn("Ketiadaan paket validasi terminal tidak ditafsirkan sebagai validasi", html)
         self.assertIn("Cara Membaca Grafik", html)
 
     @patch("map_app.views.httpx.get")
@@ -1494,9 +1707,10 @@ class RisetPemodelanViewTest(LoggedInTestCase):
         self.assertIn("Model 2", html)
         self.assertIn("Model 5", html)
         self.assertIn("Model 6", html)
+        self.assertIn("Model 3", html)
         self.assertIn("Baseline Hawkes Eksploratif", html)
-        self.assertIn("Batas Interpretasi", html)
-        self.assertIn("Ringkasan Statistik", html)
+        self.assertIn("Metode &amp; batas", html)
+        self.assertIn("Status model dan analisis temporal", html)
 
     @patch("map_app.views.httpx.get")
     def test_no_kaskade_defeksi_label(self, mock_get):
@@ -1527,20 +1741,16 @@ class RisetPemodelanPanduanViewTest(LoggedInTestCase):
     }
 
     SECTION_TITLES = [
-        "Apa yang sedang diuji?",
-        "Dari arsip menjadi event",
-        "Apa itu proses Hawkes?",
-        "Cara membaca grafik",
-        "Arti setiap parameter",
-        "Apa yang dapat disimpulkan?",
-        "Apa yang tidak dapat disimpulkan?",
-        "Mengapa process tracing diperlukan?",
-        "Empat kasus dengan susunan mekanisme yang berbeda",
-        "Masalah kepadatan arsip",
-        "Masalah laporan ganda",
-        "Roadmap model berikutnya",
-        "Rumus dan catatan teknis",
-        "Status penelitian saat ini",
+        "Panduan Status Temporal",
+        "Status saat ini",
+        "Batas waktu dan episode",
+        "1. Registri historis",
+        "2. Representasi temporal",
+        "3. Analisis Hawkes eksploratif terdahulu",
+        "4. Episode dan ketergantungan sumber",
+        "5. Batas inferensi",
+        "6. Jalur penelitian berikutnya",
+        "Metode dan batas",
     ]
 
     FORBIDDEN_TERMS = [
@@ -1566,7 +1776,7 @@ class RisetPemodelanPanduanViewTest(LoggedInTestCase):
         self.assertIn('name="robots"', html)
 
     @patch("map_app.views.httpx.get")
-    def test_all_14_sections_present(self, mock_get):
+    def test_all_sections_present(self, mock_get):
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         html = self.client.get(reverse("riset_pemodelan_panduan")).content.decode()
         for title in self.SECTION_TITLES:
@@ -1580,13 +1790,16 @@ class RisetPemodelanPanduanViewTest(LoggedInTestCase):
             self.assertNotIn(term, html)
 
     @patch("map_app.views.httpx.get")
-    def test_stats_match_main_page(self, mock_get):
+    def test_hawkes_statistics_not_published_as_current(self, mock_get):
+        """Angka Hawkes lama (0,257 dst.) tidak lagi ditampilkan sebagai hasil terkini
+        pada kedua halaman; status arsip tampil di halaman utama."""
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         panduan_html = self.client.get(reverse("riset_pemodelan_panduan")).content.decode()
         main_html = self.client.get(reverse("riset_pemodelan")).content.decode()
-        for value in ["0,257", "0,421", "0,622", "0,677", "eksponensial"]:
-            self.assertIn(value, panduan_html)
-            self.assertIn(value, main_html)
+        for value in ["0,257", "0,421", "0,622", "0,677"]:
+            self.assertNotIn(value, panduan_html)
+            self.assertNotIn(value, main_html)
+        self.assertIn("ARCHIVED_EXPLORATORY_DEPRECATED", main_html)
 
     @patch("map_app.views.httpx.get")
     def test_backend_error_graceful(self, mock_get):
@@ -1596,23 +1809,19 @@ class RisetPemodelanPanduanViewTest(LoggedInTestCase):
         self.assertIn("tak tersedia", resp.content.decode().lower())
 
     @patch("map_app.views.httpx.get")
-    def test_case_cards_have_limitation(self, mock_get):
+    def test_inference_limits_section_present(self, mock_get):
+        """Kartu kasus pindah ke halaman utama (diuji di RisetPemodelanViewTest); panduan
+        memuat bagian batas inferensi."""
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         html = self.client.get(reverse("riset_pemodelan_panduan")).content.decode()
-        self.assertIn("Batasan", html)
-        for loc in ["Barus", "Indrapura", "Pariaman", "Sillida"]:
-            self.assertIn(loc, html)
+        self.assertIn("5. Batas inferensi", html)
 
     @patch("map_app.views.httpx.get")
-    def test_formula_in_disclosure(self, mock_get):
+    def test_hawkes_formulas_not_presented_as_current(self, mock_get):
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         html = self.client.get(reverse("riset_pemodelan_panduan")).content.decode()
-        details_start = html.find("<details>")
-        details_end = html.find("</details>")
-        formula_pos = html.find("branching ratio = ")
-        self.assertNotEqual(details_start, -1)
-        self.assertGreater(formula_pos, details_start)
-        self.assertLess(formula_pos, details_end)
+        self.assertNotIn("branching ratio = ", html)
+        self.assertIn("terdahulu", html)
 
     @patch("map_app.views.httpx.get")
     def test_no_causal_or_resistance_claims(self, mock_get):
@@ -1627,10 +1836,10 @@ class RisetPemodelanPanduanViewTest(LoggedInTestCase):
             self.assertNotIn(phrase, html)
 
     @patch("map_app.views.httpx.get")
-    def test_section_title_is_mekanisme_berbeda(self, mock_get):
+    def test_hawkes_section_marked_prior(self, mock_get):
         mock_get.return_value = _make_httpx_response(self.FAKE_DASHBOARD)
         html = self.client.get(reverse("riset_pemodelan_panduan")).content.decode()
-        self.assertIn("Empat kasus dengan susunan mekanisme yang berbeda", html)
+        self.assertIn("3. Analisis Hawkes eksploratif terdahulu", html)
         self.assertNotIn("Empat mekanisme historis", html)
 
 
@@ -1726,6 +1935,7 @@ class EnclaveConfigTest(SimpleTestCase):
         self.assertEqual(paths.scenario_dir, Path("/app/data/salido_solver_snapshot"))
         self.assertEqual(paths.cache_dir, Path("/tmp/salido-hdt-cache"))
 
+    @unittest.skipUnless(Path("/app/data/salido_hdt_model_v0_4_1").is_dir(), "butuh mount read-only /app/data (hanya di container)")
     def test_canonical_dataset_readable_check(self):
         """Canonical dataset properties: readable, required files exist, validation succeeds."""
         from map_app.enclave_config import load_enclave_paths
@@ -1744,6 +1954,7 @@ class EnclaveConfigTest(SimpleTestCase):
         self.assertTrue(valid)
         self.assertEqual(issues, [])
 
+    @unittest.skipUnless(Path("/app/data/salido_hdt_model_v0_4_1").is_dir(), "butuh mount read-only /app/data (hanya di container)")
     def test_scenario_snapshot_available_when_mounted(self):
         """Mounted solver snapshot is available with 5 scenarios + validation summary."""
         from map_app.enclave_config import load_enclave_paths
@@ -1775,6 +1986,7 @@ class EnclaveConfigTest(SimpleTestCase):
         paths = load_enclave_paths()
         self.assertEqual(paths.scenario_snapshot_status, "unavailable")
 
+    @unittest.skipUnless(Path("/app/data/salido_hdt_model_v0_4_1").is_dir(), "butuh mount read-only /app/data (hanya di container)")
     def test_canonical_dataset_not_writable_from_container(self):
         """Canonical dataset path must not be writable (enforced by :ro mount)."""
         from map_app.enclave_config import load_enclave_paths
@@ -3023,6 +3235,32 @@ class AuthLoginLogoutTest(TestCase):
         response = self.client.get(reverse("login"))
         self.assertEqual(response.status_code, 200)
 
+    def test_login_session_and_csrf_cookies_are_securely_scoped(self):
+        from django.conf import settings
+        self.assertNotIn("*", settings.ALLOWED_HOSTS)
+        self.assertTrue(settings.SESSION_COOKIE_HTTPONLY)
+        self.assertEqual(settings.SESSION_COOKIE_SAMESITE, "Lax")
+        self.assertTrue(settings.CSRF_COOKIE_HTTPONLY)
+        self.assertEqual(settings.CSRF_COOKIE_SAMESITE, "Lax")
+        self.assertTrue(settings.SESSION_COOKIE_SECURE)
+        self.assertEqual(settings.SESSION_IDLE_TIMEOUT_SECONDS, 30 * 60)
+        self.assertEqual(settings.SESSION_ABSOLUTE_TIMEOUT_SECONDS, 8 * 60 * 60)
+        self.assertEqual(settings.SESSION_COOKIE_AGE, 8 * 60 * 60)
+        self.assertTrue(settings.SESSION_EXPIRE_AT_BROWSER_CLOSE)
+        self.assertTrue(settings.CSRF_COOKIE_SECURE)
+        response = self.client.get(reverse("login"))
+        csrf_cookie = response.cookies[settings.CSRF_COOKIE_NAME]
+        self.assertTrue(csrf_cookie["httponly"])
+        self.assertTrue(csrf_cookie["secure"])
+        self.assertEqual(csrf_cookie["samesite"], "Lax")
+
+    def test_external_next_url_is_not_used_after_login(self):
+        response = self.client.post(
+            reverse("login"),
+            {"username": "peneliti", "password": "a-strong-test-password-123", "next": "https://evil.example/"},
+        )
+        self.assertNotIn("evil.example", response["Location"])
+
     def test_login_form_action_is_relative_not_absolute(self):
         """Production serves this app behind a path prefix (/atlas/, /westkust/) that
         Django itself is unaware of (nginx strips it before proxying). Host nginx's
@@ -3034,6 +3272,15 @@ class AuthLoginLogoutTest(TestCase):
         content = response.content.decode("utf-8")
         self.assertNotIn('action="/accounts/login/"', content)
         self.assertNotIn("action='/accounts/login/'", content)
+
+    def test_letter_model_has_visible_post_logout_control(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("riset_letter_model"))
+        content = response.content.decode("utf-8")
+        self.assertIn('class="logout-form"', content)
+        self.assertIn('action="../../accounts/logout/"', content)
+        self.assertIn('method="post"', content)
+        self.assertIn('name="csrfmiddlewaretoken"', content)
 
     def test_login_wrong_credentials_does_not_authenticate(self):
         response = self.client.post(reverse("login"), {"username": "peneliti", "password": "wrong"})
@@ -3054,6 +3301,59 @@ class AuthLoginLogoutTest(TestCase):
         self.assertIn("_auth_user_id", self.client.session)
         response = self.client.post(reverse("logout"))
         self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_logout_get_is_not_allowed(self):
+        self.client.login(username="peneliti", password="a-strong-test-password-123")
+        response = self.client.get(reverse("logout"))
+        self.assertEqual(response.status_code, 405)
+        self.assertIn("_auth_user_id", self.client.session)
+
+
+class AuthenticatedSessionTimeoutTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = get_user_model().objects.create_user(username="session-test")
+
+    def test_authenticated_session_records_idle_and_absolute_deadlines(self):
+        self.client.force_login(self.user)
+        with patch("map_app.middleware.time.time", return_value=100_000):
+            response = self.client.get(reverse("riset_letter_model"))
+        self.assertEqual(response.status_code, 200)
+        session = self.client.session
+        self.assertEqual(session["_auth_session_started_at"], 100_000)
+        self.assertEqual(session["_auth_session_last_activity_at"], 100_000)
+        self.assertEqual(session.get_expiry_age(), 8 * 60 * 60)
+        self.assertNotIn("_session_expiry", session)
+
+    def test_idle_session_is_logged_out(self):
+        self.client.force_login(self.user)
+        session = self.client.session
+        session["_auth_session_started_at"] = 100_000
+        session["_auth_session_last_activity_at"] = 100_000
+        session.save()
+        with patch("map_app.middleware.time.time", return_value=100_000 + 30 * 60):
+            response = self.client.get(reverse("riset_letter_model"))
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_absolute_session_lifetime_is_enforced_despite_recent_activity(self):
+        self.client.force_login(self.user)
+        session = self.client.session
+        session["_auth_session_started_at"] = 100_000
+        session["_auth_session_last_activity_at"] = 100_000 + 8 * 60 * 60 - 1
+        session.save()
+        with patch("map_app.middleware.time.time", return_value=100_000 + 8 * 60 * 60):
+            response = self.client.get(reverse("riset_letter_model"))
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_letter_model_has_csrf_protected_logout_control(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("riset_letter_model"))
+        content = response.content.decode("utf-8")
+        self.assertIn('class="logout-form"', content)
+        self.assertIn('method="post"', content)
+        self.assertIn('name="csrfmiddlewaretoken"', content)
 
 
 class CSRFTrustedOriginsForProductionProxyTest(TestCase):
@@ -3093,6 +3393,10 @@ class CSRFTrustedOriginsForProductionProxyTest(TestCase):
     def test_www_silida_org_origin_is_trusted(self):
         response = self._login_post_with_origin("https://www.silida.org")
         self.assertNotEqual(response.status_code, 403)
+
+    def test_untrusted_login_origin_is_rejected(self):
+        response = self._login_post_with_origin("https://evil.example")
+        self.assertEqual(response.status_code, 403)
 
 
 class GatedRouteRedirectsAnonymousTest(SimpleTestCase):
@@ -3135,3 +3439,141 @@ class GatedRouteRedirectsAnonymousTest(SimpleTestCase):
     def test_port_detail_stays_public(self):
         response = self.client.get(reverse("port_detail", kwargs={"slug": "nonexistent-slug"}))
         self.assertNotEqual(response.status_code, 302)
+
+
+# ─── Lapisan EIC pada /linimasa (tesis Kathirithamby 1965; disisipkan 2026-11-26) ──
+class LinimasaEicLayerRenderTest(LoggedInTestCase):
+    """Data linimasa dibaca dari CSV riset (sumber seed DB), dibentuk menjadi
+    payload API palsu; view harus merender 39 baris lapisan EIC baru di babak
+    'pengusiran-penataan', dengan label sumber sekunder dan jejak kritik sumber."""
+
+    @classmethod
+    def _items(cls):
+        import csv as _csv
+        p = Path(__file__).resolve().parents[2] / "data" / "research" / "linimasa_events.csv"
+        with p.open(newline="", encoding="utf-8") as f:
+            rows = list(_csv.DictReader(f))
+        items = []
+        for i, r in enumerate(rows, 1):
+            it = dict(r)
+            it["id"] = i
+            it["year"] = int(r["year"]) if r["year"] else None
+            it["tags"] = [t for t in (r["tags"] or "").split("|") if t]
+            it["confidence_flag"] = "unverified"
+            items.append(it)
+        return items
+
+    def _html(self):
+        with patch("map_app.views.httpx.get") as g:
+            g.return_value = _make_httpx_response({"items": self._items(), "meta": {}})
+            return self.client.get(reverse("linimasa")).content.decode()
+
+    def test_csv_has_39_new_eic_rows(self):
+        eic = [i for i in self._items() if "Lapisan EIC BWS-" in (i["notes"] or "")]
+        self.assertEqual(len(eic), 39)
+
+    def test_page_renders_all_183_items_status_200(self):
+        html = self._html()
+        self.assertIn("Fort Marlborough", html)
+        self.assertGreaterEqual(html.count("kathirithamby-1965"), 51)
+
+    def test_eic_rows_appear_under_pengusiran_penataan_era(self):
+        eic_titles = [i["title"] for i in self._items() if "Lapisan EIC BWS-" in (i["notes"] or "")]
+        html = self._html()
+        from django.utils.html import escape
+        missing = [t for t in eic_titles if escape(t) not in html and t not in html]
+        self.assertEqual(missing, [])
+
+    def test_secondary_source_and_gate_trace_visible(self):
+        html = self._html()
+        self.assertIn("sumber sekunder", html.lower())
+        self.assertIn("Lapisan EIC BWS-", html)
+
+    def test_held_rows_not_rendered(self):
+        html = self._html()
+        for held in ("BWS-087", "BWS-216", "BWS-218", "BWS-243", "BWS-024"):
+            self.assertNotIn(f"Lapisan EIC {held}", html)
+
+    def test_unverified_caveat_still_present(self):
+        self.assertIn("belum diverifikasi", self._html().lower())
+
+
+# ---------------------------------------------------------------------------
+# Banda Sapuluah: interaksi sadar-tabrakan (UX-MAP-BSP-001; DC-UX1..UX4)
+# ---------------------------------------------------------------------------
+
+_BANDA_COLLISION_JS_PATH = Path(__file__).resolve().parent / "static" / "map_app" / "js" / "banda_collision.js"
+BANDA_COLLISION_JS = _BANDA_COLLISION_JS_PATH.read_text(encoding="utf-8") if _BANDA_COLLISION_JS_PATH.exists() else ""
+
+
+class BandaCollisionAwareInteractionStaticTest(LoggedInTestCase):
+    """Pemeriksaan statis integrasi proxy ber-offset, daftar persisten, dan kebijakan tanpa hover."""
+
+    def _index(self):
+        return self.client.get(reverse("index")).content.decode()
+
+    def test_collision_module_loaded_before_atlas(self):
+        html = self._index()
+        self.assertIn("map_app/js/banda_collision.js", html)
+        self.assertLess(html.index("banda_collision.js"), html.index("map_app/js/atlas.js"))
+
+    def test_atlas_uses_dynamic_collision_not_fixed_zoom_cutoff(self):
+        self.assertIn("const BC = window.BandaCollision;", ATLAS_JS)
+        self.assertIn("BC.detectCollisions", ATLAS_JS)
+        self.assertIn("BC.layoutAll", ATLAS_JS)
+        self.assertIn("bandaInteractionPane", ATLAS_JS)
+        self.assertIn('map.on("zoomend", refreshBandaProxies)', ATLAS_JS)
+        self.assertIn('map.on("moveend", refreshBandaProxies)', ATLAS_JS)
+        # keputusan DC-UX2: aktivasi proxy ditentukan tabrakan, bukan batas zoom tetap
+        body = ATLAS_JS.split("function computeBandaProxies()")[1].split("function refreshBandaProxies()")[0]
+        self.assertNotIn("getZoom", body)
+
+    def test_proxies_are_never_visible_and_do_not_bubble(self):
+        self.assertIn("banda-hit-proxy", ATLAS_JS)
+        self.assertIn("fillOpacity: 0", ATLAS_JS)
+        self.assertIn("bubblingMouseEvents: false", ATLAS_JS)
+
+    def test_leader_line_is_interaction_aid_only(self):
+        self.assertIn("banda-leader-line", ATLAS_JS)
+        self.assertIn("popupclose", ATLAS_JS)
+        self.assertIn("interactive: false", ATLAS_JS)
+
+    def test_persistent_location_list_in_markup(self):
+        html = self._index()
+        self.assertIn('id="banda-location-list"', html)
+        self.assertIn('id="banda-list-live"', html)
+        self.assertIn('aria-live="polite"', html)
+        self.assertEqual(html.count("<li>Air Haji</li>"), 1, "fallback tanpa-JS tetap ada")
+        self.assertIn("BC.buildLocationList", ATLAS_JS)
+
+    def test_no_hover_tooltip_in_new_code(self):
+        import re
+        self.assertIsNone(re.search(r"\.bindTooltip\(", ATLAS_JS))
+        self.assertIsNone(re.search(r"\.bindTooltip\(", BANDA_COLLISION_JS))
+
+    def test_entities_outside_viewport_are_skipped(self):
+        self.assertIn("BC.filterInViewport(", ATLAS_JS)
+
+    def test_list_order_is_natural_place_id_order(self):
+        self.assertIn("BC.sortPointsNatural(", ATLAS_JS)
+
+    def test_grouped_marker_does_not_cover_fort_icons(self):
+        """Marker gabungan (elemen Banda) diturunkan di bawah ikon benteng; z-index benteng tidak diubah."""
+        self.assertIn("zIndexOffset: -1000", ATLAS_JS)
+
+    def test_popup_wording_and_corridor_unchanged(self):
+        self.assertIn("Koridor hubungan/pengaruh historis", ATLAS_JS)
+        self.assertIn("Bukan batas kedaulatan", ATLAS_JS)
+
+
+@unittest.skipUnless(__import__("shutil").which("node"), "node tidak tersedia")
+class BandaCollisionJsUnitTests(SimpleTestCase):
+    """Menjalankan uji unit Node (geometri, cluster, daftar persisten) dari dalam suite Django."""
+
+    def test_node_unit_tests_pass(self):
+        import subprocess
+        root = Path(__file__).resolve().parent.parent
+        if not (root / "node_modules" / "jsdom").exists():
+            self.skipTest("jsdom tidak terpasang")
+        p = subprocess.run(["node", "--test", "map_app/tests_js/"], cwd=root, capture_output=True, text=True, timeout=120)
+        self.assertEqual(p.returncode, 0, p.stdout[-1500:] + p.stderr[-500:])
