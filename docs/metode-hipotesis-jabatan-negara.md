@@ -312,3 +312,23 @@ Akibat bagi register ini:
 3. PK010 ("oleh anaknya. Marah Dahan") adalah kasus pokok: titik antara "anaknya" dan "Marah Dahan" adalah pilihan pembaca; pembacaan kita yang menolak menyimpulkan hubungan tetap hati-hati.
 4. Penanda topik "Pasal" (pada transliterasi) berguna untuk membatasi satuan baca; pernyataan lintas "Pasal" tidak dianggap satu kalimat.
 5. Nama dan istilah kekerabatan yang berdiri sendiri (tanpa bergantung pada jeda) lebih kuat daripada hubungan yang hanya terbaca dari jeda.
+
+## 13. Peralihan jabatan Panglima Radja dan Datou Bandhara Padang, 1666-1715: jalur pewaris (pra-pendaftaran deskriptif; ditulis 2026-12-10 SEBELUM Tugas 27 dibaca dan SEBELUM penghitungan)
+
+**Keterbukaan.** Aturan ini ditulis setelah Tugas 26 (1698-1715) dibaca; bagian 1698-1715 karena itu berlabel **eksploratif**. Bagian 1666-1697 (Tugas 27) belum dibaca saat aturan ditulis dan berlabel **pra-terdaftar**. Keduanya dilaporkan terpisah dan bersama. Ini penghitungan deskriptif, bukan uji hipotesis.
+
+**Pertanyaan.** Bila sumber VOC menyatakan siapa menggantikan atau diangkat pada jabatan Panglima Radja atau Datou Bandhara di Padang, jalur apa yang dinyatakan terhadap pemegang sebelumnya?
+
+**Satuan.** Satu peristiwa pergantian atau pengangkatan pemegang baru pada salah satu dari dua jabatan itu di Padang, yang dinyatakan terjadi (bukan sekadar usulan atau pencalonan), dengan kalimat yang menyebut pemegang baru. Satu peristiwa dihitung satu kali (surat yang sama atau kutipan yang sama bukan peristiwa baru). Jabatan lain (ponglou, wackil, penghulu) tidak ikut; kasus negeri lain (Lakitan, Indrapura, Priaman, Tiku) tidak ikut.
+
+**Kelas jalur (tetap, ditentukan hanya dari kata pada kalimat).**
+- `ANAK`: zoon, soon, dochter dari pemegang sebelumnya.
+- `SAUDARA`: broeder, zuster.
+- `KEMENAKAN`: susters soon, sustera soon, neef, nicht, oom, nigt (anak saudara perempuan atau kerabat serupa yang disebut).
+- `KEMENAKAN_MENANTU`: kemenakan seperti di atas yang kalimatnya juga menyebut ia menikah dengan putri pemegang sebelumnya.
+- `ANAK_DARI_ANAK_PEREMPUAN`: dogters zoon.
+- `TANPA_KERABAT`: sumber menyatakan pergantian tanpa istilah kerabat dengan pendahulu.
+
+**Keluaran.** Tabel peristiwa (id, tahun, jabatan, pemegang baru, pendahulu, kelas jalur, kutipan, lokator) dan hitungan per kelas, per lapisan (eksploratif, pra-terdaftar, gabungan). Dilarang menghitung proporsi dengan interval atau menyebut "dominan" bila n gabungan < 10. Penambahan kelas atau pergeseran peristiwa antar kelas sesudah penghitungan hanya sebagai analisis sensitivitas berlabel pasca-hoc.
+
+**Batasan.** Sumber VOC hanya mencatat pergantian yang menyentuh VOC; peristiwa tanpa istilah kerabat masuk `TANPA_KERABAT` walaupun hubungan kerabat mungkin ada; ejaan dan istilah Belanda (soon, neef) tidak menentukan garis ayah atau ibu.
