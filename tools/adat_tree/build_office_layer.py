@@ -29,7 +29,7 @@ def build():
             place = r.get("place_as_written") or r.get("negeri", "")
             role = r["role_as_written"]
             if r["form_as_written"] == "TANPA_NAMA":
-                a = O.analyse(role, place)
+                a = O.analyse(role, place, O.window_text(r["file"], r["line_start"], r["line_end"]))
                 os_rows.append({"id": f"OS{len(os_rows) + 1:03d}", "source_csv": f + ".csv", "row_id": r["id"], "year": r["year"], "file": r["file"],
                                 "line_start": r["line_start"], "line_end": r["line_end"],
                                 "classes": "|".join(o["class"] for o in a["offices"]),
@@ -38,7 +38,7 @@ def build():
                                 "relative": "YA" if a["relative"] else "TIDAK", "events": "|".join(a["events"]),
                                 "unclassified": "YA" if a["unclassified"] else "TIDAK", "role_as_written": role, "quote": r["quote"], "status": r["status"]})
             if place and place != "TIDAK_ADA":
-                for x in O.attribute_places(role, place):
+                for x in O.attribute_places(role, place, O.window_text(r["file"], r["line_start"], r["line_end"])):
                     pa_rows.append({"id": f"PA{len(pa_rows) + 1:04d}", "source_csv": f + ".csv", "row_id": r["id"],
                                     "kind": "TANPA_NAMA" if r["form_as_written"] == "TANPA_NAMA" else "BERNAMA", "year": r["year"],
                                     "place": x["place"], "place_id": x["place_id"], "scope": x["scope"], "rule": x["rule"], "confidence": x["confidence"]})

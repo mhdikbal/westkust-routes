@@ -52,7 +52,8 @@ class OfficeAlgorithm(unittest.TestCase):
 
     def test_anaphora_and_region_and_multi_seat(self):
         a = O.analyse("regenten van genoemde plaats", "Singkel; Baros")
-        self.assertEqual(seats(a), {"Singkel": ("SEAT", "MEDIUM"), "Baros": ("MENTIONED", "LOW")})
+        # gold independen: rujukan anafora umumnya di luar jendela baca, jadi tidak dijadikan kedudukan (hanya disebut)
+        self.assertEqual(seats(a), {"Singkel": ("MENTIONED", "LOW"), "Baros": ("MENTIONED", "LOW")})
         self.assertEqual(seats(O.analyse("de gezamenlijke regenten en inwoonders van de Tigablas Cottas", "Tigablas Cottas; Padang"))["Tigablas Cottas"][0], "REGION")
         m = seats(O.analyse("regenten van Cottatenga, Priaman, Bayang en Troussang", "Cottatenga; Priaman; Bayang; Troussang"))
         self.assertEqual({v[0] for v in m.values()}, {"SEAT"})  # lokasi berpori: satu jabatan, beberapa tempat
