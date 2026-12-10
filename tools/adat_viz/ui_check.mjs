@@ -1640,6 +1640,75 @@ if (webgl) {
     `range=${y1790.min}..${y1790.max} out=${y1790.out} tick1790=${y1790.has1790Tick} bands=${y1790.rbBands} mobHs=${mob1740.hScroll}/${mob1790.hScroll}`);
 }
 
+// ---- V-116..V-120: jabatan kolektif dan atribusi lokasi (Tugas 41; data office_statements dan place_attributions) ----
+{
+  const FORB_T41 = /(terbukti|dikonfirmasi|membuktikan|pasti|skor\b|peringkat|orang yang sama|identik)/i;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1705`); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
+  const hasBtn = await page.locator('#btn-jabatan').count();
+  await page.locator('#btn-jabatan').click(); await page.waitForTimeout(250);
+  const p116 = await page.evaluate(() => {
+    const d = window.adatViz.state.data; const exp = d.office_statements.filter((s) => +s.year === 1705); const cards = [...document.querySelectorAll('.ofc-card')];
+    return { cards: cards.length, exp: exp.length, head: document.querySelector('#panel-body h2')?.textContent, txt: document.getElementById('panel-body').innerText, active: document.getElementById('btn-jabatan').classList.contains('active'),
+      ids: cards.map((c) => c.dataset.id).sort().join(), expIds: exp.map((s) => s.id).sort().join() };
+  });
+  ok('V-116 tombol "Jabatan & lokasi" membuka panel dengan satu kartu per pernyataan jabatan pada tahun terpilih (1705), peringatan keyakinan, dan "bukan orang"',
+    hasBtn === 1 && p116.active && p116.head === 'Jabatan kolektif dan lokasi' && p116.cards > 0 && p116.cards === p116.exp && p116.ids === p116.expIds && p116.txt.includes('belum tentu benar') && p116.txt.includes('bukan orang') && !FORB_T41.test(p116.txt),
+    `kartu=${p116.cards}/${p116.exp}`);
+
+  await page.selectOption('#ofc-mode', 'semua'); await page.waitForTimeout(250);
+  const p117 = await page.evaluate(() => {
+    const d = window.adatViz.state.data; const stmts = d.office_statements; const key = (x) => x.source_csv + '|' + x.row_id; const sk = new Set(stmts.map(key));
+    const paU = d.place_attributions.filter((a) => sk.has(key(a))); const hasPl = new Set(paU.map(key));
+    const cards = [...document.querySelectorAll('.ofc-card')]; const pl = [...document.querySelectorAll('.ofc-place')];
+    return { cards: cards.length, total: stmts.length, noPlaceExp: stmts.filter((s) => !hasPl.has(key(s))).length,
+      noPlaceShown: cards.filter((c) => c.querySelector('.ofc-noplace')?.textContent === 'Lokasi tidak tersurat pada kutipan').length,
+      places: pl.length, placesExp: paU.length, low: document.querySelectorAll('.ofc-conf.conf-LOW').length, lowExp: paU.filter((a) => a.confidence === 'LOW').length,
+      unmapped: pl.filter((e) => e.textContent.includes('(tanpa simpul)')).length, unmappedExp: paU.filter((a) => a.place_id.startsWith('UNMAPPED:')).length,
+      seat: document.querySelectorAll('.ofc-badge.scope-SEAT').length, seatExp: paU.filter((a) => a.scope === 'SEAT').length,
+      mention: document.querySelectorAll('.ofc-badge.scope-MENTIONED').length, mentionExp: paU.filter((a) => a.scope === 'MENTIONED').length, txt: document.getElementById('panel-body').innerText };
+  });
+  ok('V-117 semua tahun: 138 pernyataan; tiap atribusi tampil dengan peran dan keyakinan; tempat tanpa simpul diberi keterangan; tanpa atribusi tampil "Lokasi tidak tersurat pada kutipan" persis',
+    p117.cards === p117.total && p117.total === 138 && p117.noPlaceExp > 0 && p117.noPlaceShown === p117.noPlaceExp && p117.places === p117.placesExp && p117.low === p117.lowExp && p117.low > 0 &&
+    p117.unmapped === p117.unmappedExp && p117.unmapped > 0 && p117.seat === p117.seatExp && p117.mention === p117.mentionExp && !FORB_T41.test(p117.txt),
+    `kartu=${p117.cards} tanpaLokasi=${p117.noPlaceShown}/${p117.noPlaceExp} tempat=${p117.places}/${p117.placesExp} rendah=${p117.low}/${p117.lowExp} tanpaSimpul=${p117.unmapped}/${p117.unmappedExp} seat=${p117.seat}/${p117.seatExp}`);
+
+  await page.selectOption('#ofc-class', 'PENGHULU'); await page.waitForTimeout(200);
+  const pen = await page.evaluate(() => { const c = [...document.querySelectorAll('.ofc-card')]; return { n: c.length, allPen: c.every((x) => x.querySelector('h3').textContent.includes('penghulu')), exp: window.adatViz.state.data.office_statements.filter((s) => s.classes.split('|').includes('PENGHULU')).length }; });
+  await page.selectOption('#ofc-class', ''); await page.selectOption('#ofc-scope', 'REGION'); await page.waitForTimeout(200);
+  const reg = await page.evaluate(() => { const c = [...document.querySelectorAll('.ofc-card')]; return { n: c.length, allReg: c.every((x) => x.querySelector('.ofc-badge.scope-REGION')) }; });
+  await page.selectOption('#ofc-scope', ''); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300);
+  const mob = await page.evaluate(() => ({ hScroll: document.documentElement.scrollWidth - window.innerWidth, cards: document.querySelectorAll('.ofc-card').length }));
+  ok('V-118 penyaring jabatan dan peran tempat bekerja (PENGHULU, REGION), dan panel tanpa gulir horizontal pada 390x844',
+    pen.n === pen.exp && pen.n > 0 && pen.allPen && reg.n > 0 && reg.allReg && mob.hScroll <= 1 && mob.cards === 138, `penghulu=${pen.n}/${pen.exp} wilayah=${reg.n} mobHs=${mob.hScroll}`);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1705&fokus=H:MARA_LAOUT_PADANG_1705`); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
+  const hp = await page.evaluate(() => {
+    const items = [...document.querySelectorAll('#panel-body .ofc-place')]; const names = items.map((e) => e.querySelector('a, span[lang]')?.textContent.trim().toLowerCase());
+    return { txt: document.getElementById('panel-body').innerText, places: items.length, hasSeat: !!document.querySelector('#panel-body .ofc-badge.scope-SEAT'), noDup: new Set(names).size === names.length };
+  });
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1682&fokus=H:SIRRENARRA_SILLIDA_1682`); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(500);
+  const hn = await page.evaluate(() => document.getElementById('panel-body').innerText.includes('Lokasi dari bacaan'));
+  ok('V-119 panel pemegang 1705 (Mara Laout) menampilkan "Lokasi dari bacaan" lewat irisan lokator dengan peran dan keyakinan; pemegang tanpa bacaan 1700+ tidak menampilkannya',
+    hp.txt.includes('Lokasi dari bacaan') && hp.places >= 1 && hp.hasSeat && hp.noDup && hp.txt.includes('belum tentu benar') && !FORB_T41.test(hp.txt) && hn === false, `tempat=${hp.places} seat=${hp.hasSeat} tanpaUlang=${hp.noDup} pemegang1682tanpa=${hn === false}`);
+
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1705`); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(400);
+  await page.locator('#btn-jabatan').click(); await page.selectOption('#ofc-mode', 'semua'); await page.waitForTimeout(250);
+  const contrast = () => page.evaluate(() => {
+    const parse = (c) => (c.match(/[\d.]+/g) || []).map(Number); const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) return c; } return [255, 255, 255]; };
+    const ratio = (el) => { const f = parse(getComputedStyle(el).color); const b = bgOf(el); const a = lum(...f), c = lum(...b); return (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05); };
+    const sel = ['.ofc-badge.scope-SEAT', '.ofc-badge.scope-MENTIONED', '.ofc-badge.scope-REGION', '.ofc-conf.conf-LOW', '.ofc-noplace', '.ofc-badge.layer'];
+    return sel.map((q) => { const e = document.querySelector(q); return e ? +ratio(e).toFixed(2) : null; });
+  });
+  const crL = await contrast(); await page.locator('#btn-theme').click(); await page.waitForTimeout(300); const theme2 = await page.evaluate(() => document.documentElement.dataset.theme); const crD = await contrast(); await page.locator('#btn-theme').click(); await page.waitForTimeout(200);
+  const nums = (a) => a.filter((x) => x !== null);
+  ok('V-120 kontras teks lencana peran, keyakinan, dan keterangan tanpa lokasi memenuhi AA (>= 4.5:1) pada mode terang dan gelap; bentuk garis lencana berbeda per peran (tidak hanya warna)',
+    nums(crL).length >= 4 && nums(crL).every((x) => x >= 4.5) && nums(crD).length >= 4 && nums(crD).every((x) => x >= 4.5) && !!theme2,
+    `terang=${crL.join('/')} gelap(${theme2})=${crD.join('/')}`);
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();

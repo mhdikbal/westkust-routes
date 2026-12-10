@@ -12,7 +12,7 @@ from adat_tree import office_place as O  # noqa: E402
 AT = ROOT / "data/research/adat_tree"
 SOURCES = ["ranji_1700_1790_statements", "padang_offices_1698_1715", "coastal_head_successions_1666_1715"]
 OS_COLS = ["id", "source_csv", "row_id", "year", "file", "line_start", "line_end", "classes", "counts", "plural", "relative", "events", "unclassified", "role_as_written", "quote", "status"]
-PA_COLS = ["id", "source_csv", "row_id", "kind", "year", "place", "place_id", "scope", "rule", "confidence"]
+PA_COLS = ["id", "source_csv", "row_id", "kind", "year", "file", "line_start", "line_end", "place", "place_id", "scope", "rule", "confidence"]
 
 
 def _rows(f):
@@ -41,6 +41,7 @@ def build():
                 for x in O.attribute_places(role, place, O.window_text(r["file"], r["line_start"], r["line_end"])):
                     pa_rows.append({"id": f"PA{len(pa_rows) + 1:04d}", "source_csv": f + ".csv", "row_id": r["id"],
                                     "kind": "TANPA_NAMA" if r["form_as_written"] == "TANPA_NAMA" else "BERNAMA", "year": r["year"],
+                                    "file": r["file"], "line_start": r["line_start"], "line_end": r["line_end"],
                                     "place": x["place"], "place_id": x["place_id"], "scope": x["scope"], "rule": x["rule"], "confidence": x["confidence"]})
     return os_rows, pa_rows
 

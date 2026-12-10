@@ -70,6 +70,18 @@ class OfficePlaceLayer(unittest.TestCase):
                 if r["year"].isdigit() and int(r["year"]) >= 1700 and (r.get("place_as_written") or r.get("negeri", "")) in ("", "TIDAK_ADA")}
         self.assertFalse(none & {(r["source_csv"], r["row_id"]) for r in self.pa})
 
+    def test_place_attributions_carry_the_source_locator(self):
+        """Lokator berkas (file, line_start, line_end) ikut diekspor agar panel pemegang dapat menautkan lewat irisan lokator."""
+        src = {}
+        for f in B.SOURCES:
+            for r in _csv(AT / f"{f}.csv"):
+                src[(f + ".csv", r["id"])] = r
+        for r in self.pa:
+            s = src[(r["source_csv"], r["row_id"])]
+            self.assertEqual((r["file"], r["line_start"], r["line_end"]), (s["file"], s["line_start"], s["line_end"]), r["id"])
+        for r in self.viz["place_attributions"]:
+            self.assertTrue(r["file"].startswith("docs/") and r["line_start"].isdigit() and r["line_end"].isdigit(), r["id"])
+
     def test_viz_exports_both_layers_with_same_counts(self):
         self.assertEqual(len(self.viz["office_statements"]), len(self.os))
         self.assertEqual(len(self.viz["place_attributions"]), len(self.pa))

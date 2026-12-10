@@ -792,6 +792,7 @@ function renderHolder(h) {
     ${t?.researcher_gloss ? `<p class="gloss"><b>Glosa peneliti:</b> ${esc(t.researcher_gloss.gloss)}</p>` : ''}
     ${h.note ? `<p class="muted">${esc(h.note)}</p>` : ''}
     <h3>Kutipan sumber primer</h3>${evidenceHtml(h.evidence) || '<p class="muted">Tidak ada kutipan pada pemegang ini; lihat sisinya.</p>'}
+    ${holderPlaceAttrHtml(h)}
     ${grafKandidatHtml('holder', h)}
     ${holderTimelineHtml(h)}
     ${crossreadSectionHtml(h.id)}
@@ -895,6 +896,67 @@ function renderCrosstest() {
       ${g.cells.map((c) => `<article class="xt-cell"><h4>${esc(c.naskah === 'TAMBO' ? 'Tambo Inderapura' : 'UU Adat Lembaga')} <span class="evbadge xt-${esc(c.result)}">${esc(XT_RESULT[c.result] || c.result)}</span>
         ${c.searched === 'BELUM' ? '<span class="evbadge ev-ARSIP_BELUM_TERBACA">belum dicari</span>' : ''}${c.punct_flag ? '<span class="evbadge ev-HIPOTESIS_PENELITI">bergantung tanda baca</span>' : ''}</h4>
         <p class="small">${esc(c.note)}</p><details><summary>Kutipan kedua sisi</summary><h5>Sisi VOC</h5>${side(c.voc, 'nl')}<h5>Sisi naskah</h5>${side(c.naskah_side, 'id')}</details></article>`).join('')}</section>`).join('')}`;
+}
+// ---------------- jabatan kolektif dan atribusi lokasi (Tugas 41; algoritma tools/adat_tree/office_place.py) ----------------
+// Pernyataan sumber yang tidak menyebut nama adalah JABATAN (sering kolektif, dengan jumlah), bukan orang. Atribusi lokasi dihitung algoritma dan diukur terhadap
+// anotasi independen; keyakinan selalu ditampilkan. Satu pernyataan boleh punya beberapa tempat dengan peran berbeda (lokasi berpori).
+const OFFICE_LABEL = { PANGLIMA: 'panglima', BENDAHARA: 'datu bendahara', PENGHULU: 'penghulu (ponglou)', MANTRI: 'mantri', REGENT: 'regent', HOOFD: 'hoofd (kepala)', RAADSLID: 'raadslid', RADJA: 'radja (sebutan menurut tempat)', SULTAN_KEYSER: 'sultan atau keyser', UTUSAN: 'utusan', LAIN: 'jabatan lain' };
+const OFFICE_L1 = new Set(['REGENT', 'SULTAN_KEYSER']);
+const OFFICE_EVENT = { DIANGKAT: 'diangkat', DISINGKIRKAN: 'disingkirkan', WAFAT: 'wafat', KOSONG: 'kosong' };
+const PLACE_SCOPE_LABEL = { SEAT: 'kedudukan', REGION: 'wilayah gabungan', EXTERNAL: 'luar pesisir', MENTIONED: 'hanya disebut' };
+const CONF_LABEL = { HIGH: 'keyakinan tinggi', MEDIUM: 'keyakinan sedang', LOW: 'keyakinan rendah' };
+const NO_PLACE_TEXT = 'Lokasi tidak tersurat pada kutipan';
+const OFFICE_CAUTION = 'Pernyataan tanpa nama adalah jabatan, bukan orang; satu pernyataan boleh memuat beberapa jabatan dan beberapa tempat (lokasi berpori). Kelas jabatan dan lokasi dihitung oleh algoritma dan diukur terhadap anotasi independen (kelas jabatan sekitar 90%, kedudukan sekitar 76 sampai 79%): keyakinan ditampilkan, dan atribusi belum tentu benar. "Ringkasan peneliti" bukan teks sumber.';
+const officeUi = { all: false, cls: '', scope: '' };
+const placeAttrsFor = (s) => (state.data.place_attributions || []).filter((a) => a.row_id === s.row_id && a.source_csv === s.source_csv);
+function placeBadgeHtml(a) {
+  const pl = a.place_id.startsWith('PLACE:') ? state.data.plById.get(a.place_id) : null;
+  const nm = pl ? `<a href="#" data-focus="${esc(a.place_id)}" lang="nl">${esc(a.place)}</a>` : `<span lang="nl">${esc(a.place)}</span> <span class="muted">(tanpa simpul)</span>`;
+  return `<li class="ofc-place"><span class="ofc-badge scope-${esc(a.scope)}">${esc(PLACE_SCOPE_LABEL[a.scope] || a.scope)}</span> ${nm} <span class="ofc-conf conf-${esc(a.confidence)}">${esc(CONF_LABEL[a.confidence] || a.confidence)}</span></li>`;
+}
+function officeCardHtml(s) {
+  const cl = s.classes ? s.classes.split('|') : []; const cn = s.counts ? s.counts.split('|') : []; const pl = s.plural ? s.plural.split('|') : [];
+  const offs = cl.map((c, i) => `${cn[i] ? cn[i] + ' ' : (pl[i] === 'YA' ? 'beberapa ' : '')}${OFFICE_LABEL[c] || c}`);
+  const l1 = cl.some((c) => OFFICE_L1.has(c));
+  const evs = (s.events || '').split('|').filter(Boolean).map((e) => `<span class="ofc-badge ev">${esc(OFFICE_EVENT[e] || e)}</span>`).join(' ');
+  const pas = placeAttrsFor(s);
+  return `<article class="ofc-card" data-id="${esc(s.id)}"><h3>${esc(offs.join(' · ') || 'jabatan belum terklasifikasi')} <span class="muted">${esc(s.year)}</span></h3>
+    <p class="ofc-badges"><span class="ofc-badge layer">${l1 ? 'eksonim VOC (L1)' : 'istilah sumber'}</span> ${s.relative === 'YA' ? '<span class="ofc-badge rel">tentang kerabat pemegang</span> ' : ''}${evs}
+    <span class="evbadge ev-${s.status === 'CATATAN_EDITOR' ? 'CATATAN_EDITOR' : 'SUMBER_VOC'}">${esc(s.status === 'CATATAN_EDITOR' ? EVBADGE.CATATAN_EDITOR : EVBADGE.SUMBER_VOC)}</span></p>
+    ${pas.length ? `<ul class="ofc-places">${pas.map(placeBadgeHtml).join('')}</ul>` : `<p class="ofc-noplace muted">${esc(NO_PLACE_TEXT)}</p>`}
+    <details><summary>Kutipan sumber</summary><blockquote lang="nl">“${esc(s.quote)}”<span class="loc">${esc(fileLoc({ file: s.file, line_start: s.line_start, line_end: s.line_end }))}</span></blockquote>
+    <p class="small muted">Ringkasan peneliti (bukan teks sumber): ${esc(s.role_as_written)}</p></details></article>`;
+}
+function renderOfficePanel() {
+  const d = state.data; const all = d.office_statements || []; const y = state.year;
+  let list = all.filter((s) => officeUi.all || Number(s.year) === y);
+  if (officeUi.cls) list = list.filter((s) => (s.classes || '').split('|').includes(officeUi.cls));
+  if (officeUi.scope) list = list.filter((s) => placeAttrsFor(s).some((a) => a.scope === officeUi.scope));
+  const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+  return `<h2>Jabatan kolektif dan lokasi</h2><p class="muted">${esc(OFFICE_CAUTION)}</p>
+    <div class="ofc-filters"><label>Tahun <select id="ofc-mode">${opt('tahun', `tahun terpilih (${y})`, officeUi.all ? 'semua' : 'tahun')}${opt('semua', 'semua tahun', officeUi.all ? 'semua' : 'tahun')}</select></label>
+    <label>Jabatan <select id="ofc-class">${opt('', 'semua jabatan', officeUi.cls)}${Object.keys(OFFICE_LABEL).map((c) => opt(c, OFFICE_LABEL[c], officeUi.cls)).join('')}</select></label>
+    <label>Peran tempat <select id="ofc-scope">${opt('', 'semua peran', officeUi.scope)}${Object.keys(PLACE_SCOPE_LABEL).map((c) => opt(c, PLACE_SCOPE_LABEL[c], officeUi.scope)).join('')}</select></label></div>
+    <p class="small" id="ofc-count">${list.length} pernyataan jabatan${officeUi.all ? '' : ` pada ${y}`} dari ${all.length} yang tercatat (1700 dan sesudahnya).</p>
+    ${list.length ? list.map(officeCardHtml).join('') : `<p class="muted">Tidak ada pernyataan jabatan tak bernama yang tercatat pada penyaring ini.</p>`}`;
+}
+function bindOfficePanel() {
+  const bind = (id, key, conv = (v) => v) => $(id)?.addEventListener('change', (ev) => { officeUi[key] = conv(ev.target.value); paintOfficePanel(); $(id)?.focus(); });
+  bind('ofc-mode', 'all', (v) => v === 'semua'); bind('ofc-class', 'cls'); bind('ofc-scope', 'scope');
+}
+function paintOfficePanel() { $('panel-body').innerHTML = renderOfficePanel(); wirePanelLinks(); bindOfficePanel(); }
+function openOfficePanel() { openRightPanel('btn-jabatan', renderOfficePanel(), true); bindOfficePanel(); }
+function holderPlaceAttrHtml(h) {
+  const as = state.data.place_attributions || []; if (!as.length || !h.evidence?.length) return '';
+  // peran terkuat per ejaan tempat: kedudukan > wilayah > luar pesisir > hanya disebut (tempat yang sama tidak diulang dengan peran lebih lemah)
+  const RANK = { SEAT: 4, REGION: 3, EXTERNAL: 2, MENTIONED: 1 }; const best = new Map();
+  for (const a of as) {
+    if (!h.evidence.some((e) => e.locator?.file === a.file && +a.line_start <= e.locator.line_end && e.locator.line_start <= +a.line_end)) continue;
+    const k = String(a.place).toLowerCase(); const cur = best.get(k);
+    if (!cur || RANK[a.scope] > RANK[cur.scope] || (RANK[a.scope] === RANK[cur.scope] && a.confidence === 'HIGH' && cur.confidence !== 'HIGH')) best.set(k, a);
+  }
+  const hit = [...best.values()];
+  return hit.length ? `<h3>Lokasi dari bacaan</h3><p class="muted small">Atribusi algoritma pada baris bacaan yang beririsan dengan kutipan pemegang ini; keyakinan ditampilkan dan belum tentu benar. Tempat lain pada pernyataan yang sama bukan pernyataan tentang pemegang ini.</p><ul class="ofc-places">${hit.map(placeBadgeHtml).join('')}</ul>` : '';
 }
 function renderPatterns() {
   const sp = state.data.succession_patterns; const b11 = sp.bagian_11;
@@ -1057,6 +1119,7 @@ function setYear(y, push = true, reframe = false) {
   const d = state.data; const prevY = state.year;
   y = Math.max(d.years.min, Math.min(d.years.max, Math.round(y)));
   state.year = y; $('year').value = y; $('year-out').textContent = y;
+  if (!officeUi.all && $('btn-jabatan')?.classList.contains('active') && state.data?.office_statements) paintOfficePanel();
   const act = d.holders.filter((h) => h.period[0] <= y && y <= h.period[1]); const na = d.attestations.filter((a) => a.year === y).length;
   const hasLocal = act.length > 0 || na > 0;
   $('year-count').textContent = hasLocal
@@ -1176,7 +1239,7 @@ function showHelp(on) {
   $('help').hidden = !on;
   if (on) $('btn-help-close').focus(); else { try { localStorage.setItem('adatviz-help-seen', '1'); } catch { /* abaikan */ } }
 }
-const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-crossread', 'btn-analysis'];
+const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-analysis'];
 function setActivePanelTab(activeId) {
   for (const tid of PANEL_TAB_IDS) {
     const el = $(tid); if (!el) continue;
@@ -1215,6 +1278,7 @@ function wireUi() {
   $('btn-analysis').addEventListener('click', () => openRightPanel('btn-analysis', renderAnalysis(), true));
   $('btn-findings')?.addEventListener('click', () => openRightPanel('btn-findings', renderFindings(), true));
   $('btn-patterns')?.addEventListener('click', () => openRightPanel('btn-patterns', renderPatterns(), true));
+  $('btn-jabatan')?.addEventListener('click', () => openOfficePanel());
   $('btn-crosstest')?.addEventListener('click', () => openRightPanel('btn-crosstest', renderCrosstest(), true));
   $('btn-crossread')?.addEventListener('click', () => openRightPanel('btn-crossread', renderCrossreadPanel(), true));
   $('btn-yearlist').addEventListener('click', () => openRightPanel(null, renderYearList(state.year), true));
