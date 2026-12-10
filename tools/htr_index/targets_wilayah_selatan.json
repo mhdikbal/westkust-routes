@@ -1,0 +1,295 @@
+{
+ "catatan": "Wilayah Pantai Barat bagian selatan dan tengah: Banda Sapuluah, Air Haji, Bayang, Kambang, Salido, Indrapura, Painan, Tarusan, Cingkuak, Koto Tangah, Kolang dan Sorkam. Setiap hasil harus memuat kata peran (radja, ponglou, panglima, regent, sultan, orangkaya, bendahara, mantri, datu) pada konteks tiga baris. Hasil = halaman kandidat, bukan bacaan.",
+ "targets": [
+  {
+   "id": "BANDA_SAPULUAH",
+   "label": "Banda Sapuluah / Sapoulou Boabandhaars",
+   "regexes": [
+    "sap\\w{0,6}l[ou]\\w{0,3} ?b[ou]\\w{0,4} ?ban\\w{1,6}"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "AIR_HAJI",
+   "label": "Air Haji",
+   "regexes": [
+    "a[yij]{1,2}e?r ?ha[dj]+[ijea]\\w?"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "BAYANG",
+   "label": "Bayang",
+   "regexes": [
+    "\\bba[jy]ang\\w*"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "KAMBANG",
+   "label": "Kambang / Cambang",
+   "regexes": [
+    "\\b[ck]ambangh?\\b"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "SALIDO",
+   "label": "Salido / Sillida",
+   "regexes": [
+    "\\b[sz]+[iy]l+[iy]dah?\\b",
+    "\\bsalida\\b",
+    "\\bsalido\\b"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "INDRAPURA",
+   "label": "Indrapura",
+   "regexes": [
+    "inde?ra?po?u?e?ra?\\b",
+    "inde?rapoer\\w*",
+    "indrapura\\b",
+    "inderapura\\b"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "PAINAN",
+   "label": "Painan",
+   "regexes": [
+    "\\bp[aey][iyj]{1,2}[nm]a[nm]\\b",
+    "\\bpaynan\\b"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "TARUSAN",
+   "label": "Tarusan / Troesang",
+   "regexes": [
+    "tro?e?u?[sz]ang\\b",
+    "\\btarusan\\b",
+    "\\btrusan\\b"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "CINGKUAK",
+   "label": "Cingkuak / Poulo Chinco",
+   "regexes": [
+    "\\bchin[ck]o\\b",
+    "cingkuk",
+    "tjin[ck]o"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "KOTO_TANGAH",
+   "label": "Koto Tangah / Cotatenga",
+   "regexes": [
+    "cotatenga",
+    "cota ?tenga",
+    "cottatenga",
+    "koto ?tangah"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  },
+  {
+   "id": "KOLANG_SORKAM",
+   "label": "Kolang dan Sorkam",
+   "regexes": [
+    "\\b(?:cor|coe|kor|ko|co|qu[ae]e?|cou)langh?\\b",
+    "\\bsu?r[ck]am\\b",
+    "\\bsorkam\\b"
+   ],
+   "near": [
+    "ra[dj]+i?a\\w{0,2}\\b",
+    "pon?[gh]?e?lou\\w*",
+    "pounglou\\w*",
+    "pongloe\\w*",
+    "pang?hulu\\w*",
+    "pangl[ij]e?ma\\w*",
+    "regent\\w*",
+    "sul[ft]h?[aeo]n\\w*",
+    "\\bsutan\\b",
+    "orang ?kay?a\\w*",
+    "orangkaij\\w*",
+    "orancaij\\w*",
+    "b[ah]+n?d[ah]+ra\\w*",
+    "\\bd[ao]to?u?\\b",
+    "mantr\\w+",
+    "mentr\\w+"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "catatan": "Ejaan varian untuk aktor celah ranji 1670-1699 (docs/audit_celah_pemegang_1670_1699.csv). Regex dijalankan pada teks huruf kecil; pemenggalan kata sudah disambung. Hasil = halaman kandidat, bukan bacaan.",
+ "targets": [
+  {
+   "id": "DOA_SELAS",
+   "label": "Radja doa Selas (1687)",
+   "regexes": [
+    "d?oa ?se+l+as"
+   ]
+  },
+  {
+   "id": "MAGE_RADIA",
+   "label": "Mage Radia, radja d'Ilhier Baros (1690)",
+   "regexes": [
+    "\\bma[gj]e ?ra[dj]+i?a\\b"
+   ]
+  },
+  {
+   "id": "INDERMARADJA",
+   "label": "Indermaradja, Air Bangis (1693)",
+   "regexes": [
+    "inde?r?a?-?ma?ra[dj]+a",
+    "indermara"
+   ]
+  },
+  {
+   "id": "SILLIBO",
+   "label": "Radja Sillibo, Nias (1693)",
+   "regexes": [
+    "ra[dj]+a\\w{0,2} (?:van )?(?:de )?s[iy]l+[iy]bo"
+   ]
+  },
+  {
+   "id": "GOENONG_MAINIATAI",
+   "label": "radja Goenong dan Mainiatai, Sorkam (1693)",
+   "regexes": [
+    "ra[dj]+a[a-z]{0,2} (?:van )?(?:de )?goe?u?nong\\b",
+    "ma[iy]nia?ta[iy]"
+   ]
+  },
+  {
+   "id": "GADON_MANTOGA",
+   "label": "radja Gadon dan Mantoga, Kolang (1693)",
+   "regexes": [
+    "ra[dj]+a\\w{0,2} (?:van )?(?:de )?gadon\\b",
+    "\\bmantoga\\b"
+   ]
+  },
+  {
+   "id": "SILATOERE",
+   "label": "orangkaya Silatoere, Hinako (1693)",
+   "regexes": [
+    "s[iy]latoe?re?"
+   ]
+  },
+  {
+   "id": "NIAMOELIA",
+   "label": "sulthan Niamoelia, Bayang (1679)",
+   "regexes": [
+    "n[iy]amoe?l[iy]?a"
+   ]
+  },
+  {
+   "id": "SITTIA_MOEDA",
+   "label": "radja Sittia-moeda, Baros (1679)",
+   "regexes": [
+    "s[iy]t+i?a-? ?moe?da"
+   ]
+  }
+ ]
+}
