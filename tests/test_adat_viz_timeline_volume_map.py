@@ -23,6 +23,7 @@ class TimelineVolumeMap(unittest.TestCase):
         self.assertEqual(X.TIMELINE_VOLUME_MAP.get("DR1663"), "1663")
         self.assertEqual(X.TIMELINE_VOLUME_MAP.get("DR1664"), "1664")
         self.assertEqual(X.TIMELINE_VOLUME_MAP.get("DR1681"), "1681")
+        self.assertEqual(X.TIMELINE_VOLUME_MAP.get("NA8488"), "na-8488")  # dua borgtocht 1682 (Nationaal Archief 1.04.02 inv. 8488)
 
     def test_gap_volumes_are_not_mapped(self):
         for vol in GAP_VOLUMES:
@@ -30,7 +31,7 @@ class TimelineVolumeMap(unittest.TestCase):
             self.assertIn(vol, self.v["timeline_unmapped_volumes"], vol)
 
     def test_holders_of_dr1663_with_matching_events_get_links(self):
-        for vol, doc in (("DR1663", "1663"), ("DR1664", "1664"), ("DR1681", "1681")):
+        for vol, doc in (("DR1663", "1663"), ("DR1664", "1664"), ("DR1681", "1681"), ("NA8488", "na-8488")):
             for h in self.v["holders"]:
                 vols = {e["locator"].get("volume") for e in h.get("evidence", [])}
                 if vol not in vols:

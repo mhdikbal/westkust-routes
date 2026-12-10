@@ -1094,8 +1094,9 @@ class TestEicKathirithamby1965Layer:
     def test_39_rows_inserted(self, eic):
         assert len(eic) == 39
 
-    def test_total_rows_198(self, raw_rows):
-        assert len(raw_rows) == 198
+    def test_total_rows_200(self, raw_rows):
+        # 198 + 2 borgtocht Nationaal Archief 8488 (Juni dan Juli 1682), diterapkan atas persetujuan peneliti 2026-12-10
+        assert len(raw_rows) == 200
 
     def test_previous_kathirithamby_rows_untouched(self, raw_rows, eic):
         kath = [r for r in raw_rows if r["source_document"] == "kathirithamby-1965"]
@@ -1250,3 +1251,55 @@ class TestDaghregister1666AndPlakaatRows:
     def test_plakaat_dates_in_order(self, raw_rows):
         d = [r["event_date_raw"] for r in raw_rows if r["source_document"] == "plakaatboek-10"]
         assert d[0] == "12 Juni 1781" and d[-1] == "11 September 1781"
+
+
+class TestNationaalArchief8488Rows:
+    """Dua borgtocht 1682 (Nationaal Archief 1.04.02 inv. 8488 hlm. 396-397; transkripsi Transkribus diperiksa peneliti terhadap scan):
+    26 Juni (Radja Cambang, dilewatkan di redoubt Sillida) dan 7 Juli (Sultan Indrapura menjamin Radja Adil, dilewatkan di Padang).
+    Pernyataan sumber terperinci ada di data/research/adat_tree/kambang_1682_borgtogt_statements.csv; pemegang pada ranji."""
+
+    @pytest.fixture(scope="class")
+    def rows(self):
+        with CSV_FILE.open(newline="", encoding="utf-8") as f:
+            return [r for r in csv.DictReader(f) if r["source_document"] == "na-8488"]
+
+    def test_source_is_allowed_and_two_rows(self, rows):
+        assert "na-8488" in ALLOWED_SOURCE_DOCUMENTS
+        assert len(rows) == 2
+
+    def test_rows_pass_seed_validation(self, rows):
+        for r in rows:
+            parse_row(r)
+
+    def test_dates_forts_and_neutral_dominion_status(self, rows):
+        a, b = rows
+        assert a["event_date_raw"].startswith("26 Juni 1682") and b["event_date_raw"].startswith("7 Juli 1682")
+        assert {a["year"], b["year"]} == {"1682"}
+        assert (a["fort_name"], b["fort_name"]) == ("Salido", "Padang")
+        assert a["dominion_status"] == "" and b["dominion_status"] == ""  # tidak mengubah model kekuasaan; peneliti yang menetapkan
+        assert a["era_slug"] == b["era_slug"] == "pengusiran-penataan"
+        assert a["event_type"] == b["event_type"] == "perjanjian"
+
+    def test_original_dutch_text_is_kept(self, rows):
+        a, b = rows
+        assert "Radja van Cambang" in a["text_asli"] and "Baginda Sattij" in a["text_asli"] and "Redouwt tot Sillida" in a["text_asli"]
+        assert "nergens anders als tot Sillida off tot Cambangh" in a["text_asli"]
+        assert "Sulthan van Indrapoura" in b["text_asli"] and "tot borgh voor Radja Adil" in b["text_asli"] and "tot Padang gepasseert" in b["text_asli"]
+
+    def test_provenance_and_caveats_in_notes(self, rows):
+        for r in rows:
+            n = r["notes"]
+            assert "Paket NA8488 v1" in n and "1.04.02" in n and "8488" in n and "NL-HaNA_1.04.02_8488_0412" in n
+            assert "diperiksa peneliti terhadap scan" in n
+            assert "kambang_1682_borgtogt_statements.csv" in n
+        a, b = rows
+        assert "hipotesis peneliti" in a["notes"] and "bukan temuan sumber" in a["notes"]  # Kambang bagian Bandar X
+        assert "tidak ditautkan" in b["notes"].lower() and "1716" in b["notes"]  # Radja Adil 1682 bukan Radja Adil Majulte 1716
+
+    def test_titles_do_not_overclaim(self, rows):
+        for r in rows:
+            t = r["title"].lower()
+            for bad in ("terbukti", "dikonfirmasi", "membuktikan"):
+                assert bad not in t
+        assert "Sillida" in rows[0]["title"] and "Radja Adil" in rows[1]["title"]
+

@@ -581,7 +581,7 @@ class VizExport(unittest.TestCase):
         csv_path = ROOT / "data/research/linimasa_events.csv"
         with open(csv_path, newline="", encoding="utf-8") as fh:
             expected_total = sum(1 for _ in csv.DictReader(fh))
-        self.assertEqual(expected_total, 198)
+        self.assertEqual(expected_total, 200)  # 198 + 2 borgtocht Nationaal Archief 8488 (1682)
 
         tl = self.v["timeline"]
         self.assertIsInstance(tl, dict)
@@ -598,7 +598,7 @@ class VizExport(unittest.TestCase):
         self.assertEqual(len(all_evs), expected_total)
         self.assertTrue(any(1600 <= int(y) <= 1700 for y in tl))
 
-        vol_map = {"CD2": "CD2", "CD3": "CD3", "CD4": "CD4", "CD6": "CD6", "DR1666-1667": "1666-1667", "DR1663": "1663", "DR1664": "1664", "DR1681": "1681", "GM04": "gm-vol04-05", "GM05": "gm-vol04-05"}
+        vol_map = {"CD2": "CD2", "CD3": "CD3", "CD4": "CD4", "CD6": "CD6", "DR1666-1667": "1666-1667", "DR1663": "1663", "DR1664": "1664", "DR1681": "1681", "NA8488": "na-8488", "GM04": "gm-vol04-05", "GM05": "gm-vol04-05"}
         tlinks = self.v["timeline_links"]
         self.assertIsInstance(tlinks, dict)
         self.assertTrue(len(tlinks) > 0)

@@ -65640,6 +65640,22 @@
     "source_page": "309",
     "title": "Kotta-tengah minta ampun, diterima kembali",
     "year": 1682
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-199",
+    "source_document": "na-8488",
+    "source_page": "396",
+    "title": "Radja Cambang dan regennya berjanji kepada VOC atas tahanan Baginda Sattij (pounglou Sillida): ia dibatasi tinggal di Sillida atau Cambang; gubernur Sillida menjadi penjamin",
+    "year": 1682
+   },
+   {
+    "event_type": "perjanjian",
+    "id": "LM-200",
+    "source_document": "na-8488",
+    "source_page": "397",
+    "title": "Sultan Indrapura menjamin Radja Adil kepada VOC di Padang: tidak akan lagi ikut campur melawan Compagnie atau menimbulkan onlusten",
+    "year": 1682
    }
   ],
   "1683": [
@@ -66816,6 +66832,19 @@
     "CD6"
    ]
   },
+  "H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
+   ]
+  },
   "H:BENDAHARA_ACEH_PERAK_1655": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -67314,6 +67343,19 @@
     "CD4"
    ]
   },
+  "H:RADJA_ADIL_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
+   ]
+  },
   "H:RADJA_ANGKE_VII_KOTTAS_1755": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -67422,6 +67464,19 @@
     "DR1666-1667"
    ]
   },
+  "H:RADJA_CAMBANG_BANDAR_X_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
+   ]
+  },
   "H:RADJA_CARBAO_1663": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -67435,6 +67490,19 @@
    ],
    "volumes": [
     "DR1663"
+   ]
+  },
+  "H:RADJA_CARBOU_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
    ]
   },
   "H:RADJA_CARBOU_PIENEN_1666": {
@@ -67901,6 +67969,19 @@
     "CD4"
    ]
   },
+  "H:SIRRENARRA_SILLIDA_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
+   ]
+  },
   "H:SIRRE_NARRA_PRIAMAN_1682": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -67992,6 +68073,19 @@
     "GM04"
    ]
   },
+  "H:SULTAN_LANGIT_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
+   ]
+  },
   "H:SULTAN_MAMETCHIA_1663": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -68069,6 +68163,19 @@
     "GM05"
    ]
   },
+  "H:SULTAN_NENWEDA_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
+   ]
+  },
   "H:SULTAN_SAMPORNA_1663": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -68094,6 +68201,19 @@
    ],
    "volumes": [
     "DR1681"
+   ]
+  },
+  "H:SULTHAN_INDRAPOURA_1682": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-199",
+    "LM-200"
+   ],
+   "source_documents": [
+    "na-8488"
+   ],
+   "volumes": [
+    "NA8488"
    ]
   },
   "H:SULTHAN_MAHAMET_SCHA_INDRAPURA_1767": {
@@ -68184,8 +68304,7 @@
   "DR1680",
   "GM03",
   "GM06",
-  "GM07",
-  "NA8488"
+  "GM07"
  ],
  "title_lines": [
   {
