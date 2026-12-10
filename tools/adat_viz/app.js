@@ -107,7 +107,7 @@ function buildScene() {
     const color = t.layer === 'LOCAL_GELAR' ? css('--local') : css('--l1');
     const col = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, y1 - y0, 8), new THREE.MeshStandardMaterial({ color, transparent: true, opacity: 0.55 }));
     col.position.set(t.x, (y0 + y1) / 2, t.z); col.userData = { kind: 'title', id: t.id }; scene.add(col); pickables.push(col);
-    const lab = label(t.label, t.layer === 'LOCAL_GELAR' ? '' : 'l1', new THREE.Vector3(t.x, y0 - 0.8, t.z)); scene.add(lab);
+    const lab = label(t.label, 'col' + (t.layer === 'LOCAL_GELAR' ? '' : ' l1'), new THREE.Vector3(t.x, y0 - 0.8, t.z)); scene.add(lab);
     colObj.set(t.id, { mesh: col, label: lab, layer: t.layer, top: y1, bottom: y0 });
   }
   for (const h of d.holders) {
@@ -154,7 +154,7 @@ function buildScene() {
   addEventListener('resize', onResize);
   renderer.domElement.addEventListener('pointermove', onMove);
   renderer.domElement.addEventListener('click', onClick);
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); updateRuler(); layoutClusterLabels(); });
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); updateRuler(); layoutClusterLabels(); declutterColumnLabels(); });
 }
 // Penggaris nama wilayah di atas layar: selalu terbaca, tersusun tiga baris agar tidak bertumpuk, ikut bergeser bersama kamera.
 let rulerItems = []; let rulerKey = '';
@@ -162,6 +162,36 @@ function rulerSpec() {
   const d = state.data;
   if (state.mode === 'cluster') return d.places.filter((p) => p.n_attestations > 0 || p.n_holders > 0).map((p) => ({ id: p.id, label: p.label, x: p.slot_x, z: p.lane_z }));
   return d.groups.filter((g) => g.id !== 'TANPA_GARIS').map((g) => ({ id: g.id, label: g.label, x: (g.x_start + g.x_end) / 2, z: 0 }));
+}
+/*
+ * Label di kanvas 3D (kolom garis gelar `col`, pemegang `holder`, atestasi nama `att`): penempatan serakah di ruang layar. Urutan prioritas:
+ * label terpilih (kolom atau pemegang atau atestasi), kolom dengan rentang waktu terpanjang, pemegang, atestasi. Label yang menabrak label yang
+ * sudah ditempatkan (celah 3 px) diredupkan (kelas `dim`, tetap ada di DOM); label itu muncul lagi saat kamera diperbesar sampai tidak menabrak,
+ * atau saat dipilih. Hanya mode pohon 3D; mode klaster memakai `layoutClusterLabels`.
+ */
+let declutterKey = ''; const labelSize = new Map();
+function declutterColumnLabels() {
+  if (!camera || !state.data || state.mode === 'cluster' || state.view !== '3d') return;
+  const host = $('canvas-host'); if (!host) return;
+  const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
+  const key = camera.matrixWorldInverse.elements.map((x) => x.toFixed(2)).join(',') + '|' + state.focus + '|' + state.year + '|' + [...state.layers].sort().join(',') + '|' + state.allNames + '|' + attLabels.length + '|' + W + 'x' + H;
+  if (key === declutterKey) return; declutterKey = key;
+  const d = state.data; const focusTitle = d.hById?.get(state.focus)?.title_line_id || state.focus;
+  const cols = [...colObj.entries()].filter(([, c]) => c.label.visible).sort(([ia, a], [ib, b]) => (ib === focusTitle) - (ia === focusTitle) || (b.top - b.bottom) - (a.top - a.bottom) || (ia < ib ? -1 : 1)).map(([, c]) => c.label);
+  const holders = [...nodeObj.entries()].filter(([, o]) => o.label?.visible).sort(([ia], [ib]) => (ib === state.focus) - (ia === state.focus)).map(([, o]) => o.label);
+  const atts = attLabels.slice().sort((a, b) => b.element.classList.contains('focus') - a.element.classList.contains('focus'));
+  const v = new THREE.Vector3(); const placed = []; const PAD = 3;
+  for (const lab of [...cols, ...holders, ...atts]) {
+    const el = lab.element; let sz = labelSize.get(el);
+    if (!sz || !sz.w) { sz = { w: el.offsetWidth, h: el.offsetHeight }; if (sz.w) labelSize.set(el, sz); }
+    v.copy(lab.position).project(camera);
+    const cx = (v.x * 0.5 + 0.5) * W, cy = (-v.y * 0.5 + 0.5) * H; const w = sz.w || 90, h = sz.h || 18;
+    const r = { l: cx - w / 2 - PAD, r: cx + w / 2 + PAD, t: cy - h / 2 - PAD, b: cy + h / 2 + PAD };
+    const off = v.z > 1 || r.r < 0 || r.l > W || r.b < 0 || r.t > H;
+    const hit = !off && placed.some((p) => r.l < p.r && p.l < r.r && r.t < p.b && p.t < r.b);
+    el.classList.toggle('dim', hit);
+    if (!hit && !off) placed.push(r);
+  }
 }
 function updateRuler() {
   const host = $('place-ruler'); if (!host || !camera) return;
@@ -392,7 +422,7 @@ function buildCluster() {
     const mat = sec ? new THREE.LineDashedMaterial({ color, dashSize: 0.8, gapSize: 0.5 }) : new THREE.LineBasicMaterial({ color });
     const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(24)), mat); ln.computeLineDistances(); clusterGroup.add(ln);
     const el = document.createElement('div'); el.className = 'label card mini al' + (sec ? ' sec' : ''); el.textContent = `${e.year} ${AL_KIND[e.kind] || e.kind}`; el.title = e.label; el.tabIndex = 0;
-    const show = () => { $('panel-body').innerHTML = renderAlliance(e); };
+    const show = () => openRightPanel(null, renderAlliance(e), true);
     el.addEventListener('click', show); el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') show(); });
     const o = new CSS2DObject(el); o.position.copy(mid); o.position.y += 0.9; o.userData = { anchor: mid.clone(), sec }; clusterGroup.add(o); allianceObjs.push(o);
   }
@@ -442,6 +472,7 @@ function onResize() {
   camera.aspect = host.clientWidth / host.clientHeight; camera.updateProjectionMatrix();
   renderer.setSize(host.clientWidth, host.clientHeight); labelRenderer.setSize(host.clientWidth, host.clientHeight);
   lastClusterLayoutKey = '';
+  declutterKey = '';
 }
 function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
@@ -948,13 +979,20 @@ function openRightPanel(activeId, html, wireLinks = false) {
   setActivePanelTab(activeId);
   $('panel-body').innerHTML = html;
   if (wireLinks) wirePanelLinks();
+  if (window.innerWidth <= 900) document.querySelector('.panel')?.scrollIntoView({ behavior: 'auto', block: 'start' });
 }
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const btn = $('btn-theme');
   if (btn) btn.textContent = theme === 'dark' ? 'Terang' : 'Gelap';
   if (scene) scene.background = new THREE.Color(css('--bg'));
-  if (state.data) buildRibbon();
+  if (state.data) {
+    buildRibbon();
+    if (state.year != null) {
+      const x = ribbonX(state.year);
+      document.querySelectorAll('#ribbon .yearline').forEach((l) => { l.setAttribute('x1', x); l.setAttribute('x2', x); });
+    }
+  }
 }
 function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value));
@@ -1145,7 +1183,7 @@ function buildRibbon() {
     c.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); focus(c.dataset.id); } });
   });
   host.querySelectorAll('.tl-marker').forEach((m) => {
-    const open = () => { const yr = Number(m.dataset.year); setYear(yr, false); $('panel-body').innerHTML = renderTimelineYear(yr); };
+    const open = () => { const yr = Number(m.dataset.year); setYear(yr, false); openRightPanel(null, renderTimelineYear(yr), true); };
     m.addEventListener('click', open);
     m.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
   });

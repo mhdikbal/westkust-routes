@@ -14,34 +14,34 @@
   --line: #d4dad5;
   --line-strong: #b4beb8;
 
-  /* Aksen tindakan utama (hijau-pinus arsip, berbagi rumpun warna bukti sezaman) */
+  /* Aksen tindakan utama (hijau-pinus arsip, berbagi warna bukti sezaman) */
   --accent: #1b4d3e;
   --accent-ink: #ffffff;
   --focus: #1b4d3e;
 
   /* 6 warna semantik (bukan dekorasi):
-   * 1. Sezaman VOC / gelar lokal (#0f6258)
-   * 2. Tradisi lokal / eksonim VOC (#8f4f00)
-   * 3. Literatur sekunder / catatan editor (#3f507a)
-   * 4. Peringatan / berbeda / pernikahan (#9e2a35)
-   * 5. Saudara / jangkar VOC (#24508a)
-   * 6. Orang tua-anak (#7c4120) & suksesi (#5b428a -> selaras ungu arsip lembut)
+   * 1. Aksen utama, bukti sezaman (VOC/CD), gelar lokal (#1b4d3e)
+   * 2. Tradisi lokal (Tambo / UU / SM), eksonim VOC (L1) (#8f4f00)
+   * 3. Literatur sekunder, catatan editor, saudara (garis kerabat), jangkar VOC (#3f507a)
+   * 4. Peringatan, berbeda, aliansi pernikahan, permusuhan (#9e2a35)
+   * 5. Orang tua-anak (garis kerabat) (#7c4120)
+   * 6. Suksesi dalam kerabat (garis kerabat) (#5b428a)
    */
-  --ev-sezaman: #0f6258;
+  --ev-sezaman: #1b4d3e;
   --ev-tradisi: #8f4f00;
   --ev-sekunder: #3f507a;
   --warn: #9e2a35;
 
-  --local: #0f6258;
+  --local: #1b4d3e;
   --l1: #8f4f00;
   --sec: #3f507a;
   --mar: #9e2a35;
-  --sib: #24508a;
+  --sib: #3f507a;
   --pc: #7c4120;
   --suc: #5b428a;
   --oth: #4e5854;
 
-  --off-sezaman: #0f6258;
+  --off-sezaman: #1b4d3e;
   --off-tradisi: #8f4f00;
   --off-sekunder: #3f507a;
 
@@ -76,9 +76,9 @@
     --line: #2d353e;
     --line-strong: #45505c;
 
-    --accent: #63b99f;
+    --accent: #58c4b4;
     --accent-ink: #0e1614;
-    --focus: #63b99f;
+    --focus: #58c4b4;
 
     --ev-sezaman: #58c4b4;
     --ev-tradisi: #e2a24a;
@@ -89,7 +89,7 @@
     --l1: #e2a24a;
     --sec: #96aee0;
     --mar: #eb808a;
-    --sib: #7aa8e8;
+    --sib: #96aee0;
     --pc: #d89066;
     --suc: #b49ce2;
     --oth: #9ba7a2;
@@ -110,9 +110,9 @@
   --line: #2d353e;
   --line-strong: #45505c;
 
-  --accent: #63b99f;
+  --accent: #58c4b4;
   --accent-ink: #0e1614;
-  --focus: #63b99f;
+  --focus: #58c4b4;
 
   --ev-sezaman: #58c4b4;
   --ev-tradisi: #e2a24a;
@@ -123,7 +123,7 @@
   --l1: #e2a24a;
   --sec: #96aee0;
   --mar: #eb808a;
-  --sib: #7aa8e8;
+  --sib: #96aee0;
   --pc: #d89066;
   --suc: #b49ce2;
   --oth: #9ba7a2;
@@ -586,10 +586,10 @@ body.hide-right .panel { display: none; }
   transform: translateX(-50%);
   bottom: 8px;
   margin: 0;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--muted);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
-  padding: 2px 8px;
+  padding: 2px 6px;
   border-radius: var(--radius-sm);
   pointer-events: none;
   white-space: nowrap;
@@ -598,14 +598,14 @@ body.hide-right .panel { display: none; }
 /* Kamera & zoom mengambang di kanvas (bukan di bilah atas) */
 .cam-bar {
   position: absolute;
-  right: 10px;
+  right: 8px;
   bottom: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   z-index: 3;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
-  padding: 3px 6px;
+  padding: 2px 5px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
 }
@@ -614,8 +614,8 @@ body.hide-right .panel { display: none; }
 .seg-zoom button {
   border-radius: 0;
   margin-left: -1px;
-  padding: 3px 8px;
-  font-size: var(--fs-xs);
+  padding: 2px 7px;
+  font-size: 11px;
   background: transparent;
   border-color: var(--line);
 }
@@ -638,24 +638,24 @@ body.hide-right .panel { display: none; }
 
 .pan-bar {
   position: absolute;
-  left: 10px;
+  left: 8px;
   bottom: 6px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   z-index: 3;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
-  padding: 3px 6px;
+  padding: 2px 5px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
 }
 .pan-bar[hidden] { display: none; }
 .pan-bar button {
-  padding: 3px 8px;
-  font-size: var(--fs-xs);
+  padding: 2px 6px;
+  font-size: 11px;
 }
 .pan-bar input[type=range] {
-  width: 140px;
+  width: 76px;
   accent-color: var(--accent);
 }
 
@@ -1314,6 +1314,9 @@ kbd {
 }
 
 /* ---------------- Responsif ---------------- */
+@media (max-width: 1360px) {
+  .hint { display: none; }
+}
 @media (max-width: 1150px) {
   .canvas-host .label.card.mini.place-year { max-width: 225px; }
 }
@@ -1423,3 +1426,9 @@ kbd {
   background: var(--surface-2);
   color: var(--ink);
 }
+
+/* Label kolom yang menabrak label lain diredupkan (tetap di DOM); muncul saat diperbesar atau kolomnya dipilih */
+.canvas-host .label.col,
+.canvas-host .label.holder,
+.canvas-host .label.att { transition: opacity 0.15s ease; }
+.canvas-host .label.dim { opacity: 0; pointer-events: none; }

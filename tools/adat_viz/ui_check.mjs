@@ -1204,6 +1204,64 @@ if (webgl) {
     `terang(ink=${cLight.inkBg}/${cLight.inkSf}, muted=${cLight.mutedBg}/${cLight.mutedSf}) | gelap(ink=${cDark.inkBg}/${cDark.inkSf}, muted=${cDark.mutedBg}/${cDark.mutedSf})`);
 }
 
+// ---- V-105..V-106: label kolom garis gelar tidak saling menimpa pada tampilan padat; memilih kolom memunculkannya (2026-12-10) ----
+if (webgl) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1&tahun=1678'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(900);
+  const colState = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('.canvas-host .label.col, .canvas-host .label.holder, .canvas-host .label.att')];
+    const shown = els.filter((e) => !e.classList.contains('dim') && e.getBoundingClientRect().width > 0);
+    const rects = shown.map((e) => e.getBoundingClientRect());
+    let overlaps = 0;
+    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const a = rects[i], b = rects[j];
+      if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlaps++;
+    }
+    return { total: els.length, shown: shown.length, dim: els.length - shown.length, overlaps };
+  });
+  ok('V-105 label kolom, pemegang, dan atestasi: yang tampil tidak saling menimpa, minimal 6 tampil, yang tersisa tetap ada di DOM',
+    colState.total >= 20 && colState.overlaps === 0 && colState.shown >= 6, JSON.stringify(colState));
+  const target = await page.evaluate(() => { const e = [...document.querySelectorAll('.canvas-host .label.col.dim')][0]; return e ? e.textContent : null; });
+  let revealed = target === null;   // tidak ada yang diredupkan: tidak ada yang perlu dimunculkan
+  if (target) {
+    await page.locator('#search').fill(target.slice(0, 12)); await page.waitForTimeout(350);
+    const hit = page.locator('#search-results button, #search-results li, #search-results a').first();
+    if (await hit.count()) { await hit.click(); await page.waitForTimeout(500); }
+    revealed = await page.evaluate((txt) => { const e = [...document.querySelectorAll('.canvas-host .label.col')].find((x) => x.textContent === txt); return !!e && !e.classList.contains('dim'); }, target);
+  }
+  ok('V-106 label kolom yang diredupkan muncul saat kolomnya dipilih', revealed, 'target=' + target);
+}
+
+// ---- V-107: kontrol kanvas (#hint, .pan-bar, .cam-bar) tidak saling menimpa pada 1440x900 dan tombol tema menjaga garis tahun pita waktu ----
+if (webgl) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(URL0 + '?tanpabantuan=1'); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(400);
+  const bot = await page.evaluate(() => {
+    const sels = ['#hint', '.pan-bar', '.cam-bar'];
+    const rects = sels.map((s) => {
+      const el = document.querySelector(s);
+      const r = el ? el.getBoundingClientRect() : null;
+      return { s, ok: !!(r && r.width > 0 && r.height > 0), r };
+    });
+    let overlap = 0;
+    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const a = rects[i].r, b = rects[j].r;
+      if (a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlap++;
+    }
+    return { visOk: rects.every((x) => x.ok), overlap, widths: rects.map((x) => x.s + '=' + Math.round(x.r?.width || 0)).join(',') };
+  });
+  const themeBefore = await page.evaluate(() => document.documentElement.dataset.theme || '');
+  await page.locator('#btn-theme').click(); await page.waitForTimeout(150);
+  const afterTheme = await page.evaluate(() => {
+    const yl = document.querySelector('#ribbon .yearline');
+    return { theme: document.documentElement.dataset.theme || '', x1: yl ? Number(yl.getAttribute('x1')) : 0 };
+  });
+  await page.locator('#btn-theme').click(); await page.waitForTimeout(150);
+  ok('V-107 kontrol kanvas (#hint, .pan-bar, .cam-bar) tidak saling menimpa pada 1440x900 dan tombol tema menjaga garis tahun pita waktu',
+    bot.visOk && bot.overlap === 0 && afterTheme.theme !== themeBefore && afterTheme.x1 > 200,
+    `${bot.widths} ov=${bot.overlap} theme=${themeBefore}->${afterTheme.theme} x1=${Math.round(afterTheme.x1)}`);
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();
