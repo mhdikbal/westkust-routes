@@ -25,7 +25,7 @@ STRUCT_EDGE_KINDS = {"MEMBAWAHI", "ASAL_USUL_WILAYAH", "RANTAU_PENGARUH"}
 SEAT_DESIGNATIONS = {"DESIGNASI_TOPONIMIK", "JABATAN_ADAT_BERTEMPAT"}   # kursi: disebut menurut tempat, atau jabatan adat yang melekat pada tempat; bukan orang   # bukan relasi kerabat; ASAL_USUL_WILAYAH hanya antar struktur
 UNCLE_NEPHEW_TERMS_NEED_CORROBORATION = 2
 _PERIOD = re.compile(r"^(\d{4})(?:-(\d{4}))?$")
-_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2}|LIT-WESTENENK)$")  # DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (letter_id, atau berkas teks volume yang cocok)
+_VOLUME = re.compile(r"^(?:DR\d{3,4}(?:-\d{4})?|CD[2-6]|GM\d{2}|LIT-WESTENENK|NA\d{4})$")  # NAnnnn = arsip Nationaal Archief (inventaris nnnn, mis. NA8488 = 1.04.02 inv. 8488); DR166 = Dagh-Register 1661; CD2-CD6; GMnn = Generale Missiven (letter_id, atau berkas teks volume yang cocok)
 
 
 def _s(x):

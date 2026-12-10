@@ -647,7 +647,7 @@ class SeedBasaAmpekBalai(unittest.TestCase):
         self.assertIn("Wangsa", t["note"])                                   # 'Siry Nara Wangsa' (utusan Aceh 1659) dicatat sebagai bentuk lain yang tidak disatukan
         mine = {k: v for k, v in self.h.items() if v.get("title_line_id") == "TITLE:SIRY_NARA"}
         self.assertEqual({v["polity"] for v in mine.values()}, {"BANDAR_X"})
-        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672", "H:SIRRE_NARRA_SILLIDA_1680"})
+        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672", "H:SIRRE_NARRA_SILLIDA_1680", "H:SIRRENARRA_SILLIDA_1682"})  # 1682: gouverneur Siri Narra tot Sillida (borgtocht 26 Juni 1682, NA 1.04.02 inv. 8488), tidak ditautkan dengan yang lain
         self.assertEqual(mine["H:SIRE_NARE_BONGE_PASSANG_1663"]["place_hint"], "Bonge Passang (dekat Sillida)")
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any(k in p for k in mine for p in pairs))           # tidak ada tautan otomatis antar-tahun; hanya garis gelar yang sama
