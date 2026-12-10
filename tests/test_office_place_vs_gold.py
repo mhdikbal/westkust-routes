@@ -28,8 +28,8 @@ class VsGold(unittest.TestCase):
         self.assertGreaterEqual(self.frac("counts"), 0.95)
         self.assertGreaterEqual(self.frac("relative"), 0.94)
         self.assertGreaterEqual(self.frac("events"), 0.88)
-        self.assertGreaterEqual(self.frac("seat"), 0.75)
-        self.assertGreaterEqual(self.frac("seat", un), 0.77)
+        self.assertGreaterEqual(self.frac("seat"), 0.78)
+        self.assertGreaterEqual(self.frac("seat", un), 0.80)
         self.assertGreaterEqual(self.frac("region"), 0.97)
         self.assertEqual(self.frac("external"), 1.0)
 

@@ -172,7 +172,7 @@ def attribute_places(role, place_as_written, quote=None):
                     res(p, "SEAT", "LANJUTAN_DAFTAR_TEMPAT", "MEDIUM"); used.add(i); continue
             if re.search(r"(panglima|pangl\w*|radja|raja|racija|datou?\s*\w+)\s+" + re.escape(stem), t):
                 res(p, "SEAT", "DESIGNASI_JABATAN_TEMPAT", "HIGH"); used.add(i); continue
-            res(p, "MENTIONED", "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI", "LOW"); used.add(i); continue
+            res(p, "SEAT", "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI", "LOW"); used.add(i); continue
     win = re.sub(r"[^a-z ]", " ", _fold(quote)) if quote else ""
     for i in [i for i in range(len(cands)) if i not in used]:  # jabatan tanpa tempat pada teks jabatan: cari 'jabatan + preposisi + tempat' pada jendela baca
         st = re.sub(r"[^a-z]", "", _fold(cands[i]))
@@ -180,7 +180,7 @@ def attribute_places(role, place_as_written, quote=None):
         roles_here = [rx for cls, rx in OFFICES if re.search(rx, t)]
         office_here = "(?:" + "|".join(roles_here) + ")" if roles_here else None
         if office_here and win and st and re.search(office_here + r"\s+(?:\w+\s+){0,3}" + PREP + r"\s+(?:\w+\s+){0,2}" + re.escape(st), win):
-            res(cands[i], "SEAT", "PREPOSISI_PADA_JENDELA_BACA", "MEDIUM"); used.add(i)
+            res(cands[i], "MENTIONED", "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA", "LOW"); used.add(i)
     rest = [i for i in range(len(cands)) if i not in used]
     if rest and anaphoric and not any(o["scope"] == "SEAT" for o in out):
         i = rest.pop(0); res(cands[i], "MENTIONED", "ANAFORA_RUJUKAN_TIDAK_TERSELESAIKAN", "LOW")

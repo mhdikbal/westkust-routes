@@ -51353,14 +51353,14 @@
    "year": "1760"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0056",
    "kind": "BERNAMA",
    "place": "Natter",
    "place_id": "UNMAPPED:NATTER",
    "row_id": "RS049",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1760"
   },
@@ -51516,7 +51516,7 @@
    "place_id": "PLACE:PADANG",
    "row_id": "RS059",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1767"
   },
@@ -51708,7 +51708,7 @@
    "place_id": "PLACE:TIKU",
    "row_id": "RS069",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1704"
   },
@@ -51881,14 +51881,14 @@
    "year": "1707"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0100",
    "kind": "BERNAMA",
    "place": "Pauw",
    "place_id": "PLACE:PAUH",
    "row_id": "RS080",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1707"
   },
@@ -52037,14 +52037,14 @@
    "year": "1712"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0113",
    "kind": "BERNAMA",
    "place": "Pauw",
    "place_id": "PLACE:PAUH",
    "row_id": "RS094",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1713"
   },
@@ -52145,14 +52145,14 @@
    "year": "1713"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0122",
    "kind": "BERNAMA",
    "place": "Padang",
    "place_id": "PLACE:PADANG",
    "row_id": "RS102",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1713"
   },
@@ -52332,7 +52332,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "row_id": "RS111",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1714"
   },
@@ -52416,7 +52416,7 @@
    "place_id": "PLACE:BANDAR_X",
    "row_id": "RS116",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1714"
   },
@@ -52512,7 +52512,7 @@
    "place_id": "UNMAPPED:OULACKA",
    "row_id": "RS120",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1714"
   },
@@ -52877,14 +52877,14 @@
    "year": "1715"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0183",
    "kind": "TANPA_NAMA",
    "place": "Padang",
    "place_id": "PLACE:PADANG",
    "row_id": "RS141",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1715"
   },
@@ -52925,14 +52925,14 @@
    "year": "1716"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0187",
    "kind": "TANPA_NAMA",
    "place": "Priaman",
    "place_id": "PLACE:PRIAMAN",
    "row_id": "RS144",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1716"
   },
@@ -53352,7 +53352,7 @@
    "place_id": "PLACE:PADANG",
    "row_id": "RS169",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1717"
   },
@@ -53400,7 +53400,7 @@
    "place_id": "PLACE:INDRAPURA",
    "row_id": "RS173",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1718"
   },
@@ -53412,7 +53412,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "row_id": "RS174",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1718"
   },
@@ -53700,7 +53700,7 @@
    "place_id": "PLACE:BAROS",
    "row_id": "RS191",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1719"
   },
@@ -53712,7 +53712,7 @@
    "place_id": "UNMAPPED:TRUMON",
    "row_id": "RS191",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1719"
   },
@@ -53724,7 +53724,7 @@
    "place_id": "UNMAPPED:BOUKONGAN",
    "row_id": "RS191",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1719"
   },
@@ -53952,7 +53952,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "row_id": "RS207",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1721"
   },
@@ -54096,7 +54096,7 @@
    "place_id": "UNMAPPED:AIRHA_I",
    "row_id": "RS217",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1724"
   },
@@ -54233,14 +54233,14 @@
    "year": "1724"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0296",
    "kind": "TANPA_NAMA",
    "place": "Bqjang",
    "place_id": "PLACE:BAYANG",
    "row_id": "RS227",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "ranji_1700_1790_statements.csv",
    "year": "1724"
   },
@@ -54749,14 +54749,14 @@
    "year": "1706"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0339",
    "kind": "BERNAMA",
    "place": "Padang",
    "place_id": "PLACE:PADANG",
    "row_id": "PO043",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "padang_offices_1698_1715.csv",
    "year": "1706"
   },
@@ -55181,14 +55181,14 @@
    "year": "1711"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0375",
    "kind": "BERNAMA",
    "place": "INDRAPURA",
    "place_id": "PLACE:INDRAPURA",
    "row_id": "CH028",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "coastal_head_successions_1666_1715.csv",
    "year": "1711"
   },
@@ -55260,7 +55260,7 @@
    "place_id": "PLACE:TIKU",
    "row_id": "CH044",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "coastal_head_successions_1666_1715.csv",
    "year": "1712"
   },
@@ -55296,19 +55296,19 @@
    "place_id": "PLACE:BAROS",
    "row_id": "CH067",
    "rule": "DISEBUT_PADA_JABATAN_TANPA_PREPOSISI",
-   "scope": "MENTIONED",
+   "scope": "SEAT",
    "source_csv": "coastal_head_successions_1666_1715.csv",
    "year": "1707"
   },
   {
-   "confidence": "MEDIUM",
+   "confidence": "LOW",
    "id": "PA0385",
    "kind": "BERNAMA",
    "place": "BAROS",
    "place_id": "PLACE:BAROS",
    "row_id": "CH068",
-   "rule": "PREPOSISI_PADA_JENDELA_BACA",
-   "scope": "SEAT",
+   "rule": "KANDIDAT_PREPOSISI_PADA_JENDELA_BACA",
+   "scope": "MENTIONED",
    "source_csv": "coastal_head_successions_1666_1715.csv",
    "year": "1709"
   },
