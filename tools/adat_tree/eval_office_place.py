@@ -34,7 +34,7 @@ def compare(sheet, gold):
         s = sheet[g["no"]]
         a = O.analyse(s["role_as_written"], s["place_as_written"], O.window_text(s["file"], s["line_start"], s["line_end"]))
         gc = [c for c in g["office_classes"].split("|") if c not in SENTINEL]
-        ac = [o["class"] for o in a["offices"]]
+        ac = [("SULTAN_KEYSER" if o["class"] in ("SULTAN", "KEYSER_KONING") else o["class"]) for o in a["offices"]]  # gold Neon memakai kelas gabungan
         gcnt = [c for c in g["office_counts"].split("|")] if gc else []
         acnt = ["TIDAK_TERTULIS" if o["count"] is None else str(o["count"]) for o in a["offices"]]
         by = {k: set() for k in ("SEAT", "REGION", "EXTERNAL", "MENTIONED")}

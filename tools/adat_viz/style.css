@@ -1566,6 +1566,8 @@ kbd {
 .ofc-badge.scope-EXTERNAL { border: 1px dotted var(--ink); border-width: 2px; }
 .ofc-badge.scope-MENTIONED { border: 1px dashed var(--muted); color: var(--muted); }
 .ofc-badge.layer { border-style: dashed; }
+.ofc-badge.pem { border: 1px solid var(--ev-tradisi); color: var(--ev-tradisi); }
+.ofc-pem { margin: 2px 0; }
 .ofc-places { list-style: none; margin: var(--sp-1) 0; padding: 0; }
 .ofc-place { margin: 2px 0; font-size: 13px; line-height: 1.5; }
 .ofc-conf { font: 11.5px/1.3 var(--font-ui); color: var(--muted); }

@@ -59,6 +59,18 @@ class OfficePlaceLayer(unittest.TestCase):
         self.assertEqual(len(with_place), 304)
         self.assertLessEqual(len(with_place - keys), 20)  # saat ini 15: ejaan kolom tempat berbeda dari teks atau tempat di luar jendela baca
 
+    def test_conferral_column_matches_the_quote_verbs_independently(self):
+        allowed = {"DIPILIH", "DISETUJUI_VOC", "DIKUKUHKAN", "DIANGKAT", "DISUMPAH", "DIPECAT_DIBUANG", "TIDAK_DINYATAKAN"}
+        approb = re.compile(r"approb", re.I)
+        for r in self.os:
+            codes = set(r["pemberian"].split("|"))
+            self.assertTrue(codes <= allowed and codes, r["id"])
+            self.assertEqual("DISETUJUI_VOC" in codes, bool(approb.search(r["quote"])), r["id"])
+            if "TIDAK_DINYATAKAN" in codes:
+                self.assertEqual(codes, {"TIDAK_DINYATAKAN"}, r["id"])
+        self.assertGreater(sum(1 for r in self.os if "DISETUJUI_VOC" in r["pemberian"]), 0)
+        self.assertGreater(sum(1 for r in self.os if "DISUMPAH" in r["pemberian"]), 0)
+
     def test_scopes_confidence_and_no_invented_place(self):
         for r in self.pa:
             self.assertIn(r["scope"], ("SEAT", "REGION", "EXTERNAL", "MENTIONED"))

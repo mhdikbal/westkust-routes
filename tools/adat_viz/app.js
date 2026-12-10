@@ -900,14 +900,15 @@ function renderCrosstest() {
 // ---------------- jabatan kolektif dan atribusi lokasi (Tugas 41; algoritma tools/adat_tree/office_place.py) ----------------
 // Pernyataan sumber yang tidak menyebut nama adalah JABATAN (sering kolektif, dengan jumlah), bukan orang. Atribusi lokasi dihitung algoritma dan diukur terhadap
 // anotasi independen; keyakinan selalu ditampilkan. Satu pernyataan boleh punya beberapa tempat dengan peran berbeda (lokasi berpori).
-const OFFICE_LABEL = { PANGLIMA: 'panglima', BENDAHARA: 'datu bendahara', PENGHULU: 'penghulu (ponglou)', MANTRI: 'mantri', REGENT: 'regent', HOOFD: 'hoofd (kepala)', RAADSLID: 'raadslid', RADJA: 'radja (sebutan menurut tempat)', SULTAN_KEYSER: 'sultan atau keyser', UTUSAN: 'utusan', LAIN: 'jabatan lain' };
-const OFFICE_L1 = new Set(['REGENT', 'SULTAN_KEYSER']);
+const OFFICE_LABEL = { PANGLIMA: 'panglima', BENDAHARA: 'datu bendahara', PENGHULU: 'penghulu (ponglou)', MANTRI: 'mantri', REGENT: 'regent', HOOFD: 'hoofd (kepala)', RAADSLID: 'raadslid', RADJA: 'radja (sebutan menurut tempat)', SULTAN: 'sultan (istilah Melayu-Arab)', KEYSER_KONING: 'keyser, koning, vorst, prins (label Belanda)', UTUSAN: 'utusan', LAIN: 'jabatan lain' };
+const OFFICE_L1 = new Set(['REGENT', 'KEYSER_KONING']);
+const PEMBERIAN_LABEL = { DIPILIH: 'dipilih', DIANGKAT: 'diangkat', DIKUKUHKAN: 'dikukuhkan', DISETUJUI_VOC: 'disetujui VOC (approbatie)', DISUMPAH: 'disumpah', DIPECAT_DIBUANG: 'dipecat atau dibuang', TIDAK_DINYATAKAN: 'tidak dinyatakan pada kutipan' };
 const OFFICE_EVENT = { DIANGKAT: 'diangkat', DISINGKIRKAN: 'disingkirkan', WAFAT: 'wafat', KOSONG: 'kosong' };
 const PLACE_SCOPE_LABEL = { SEAT: 'kedudukan', REGION: 'wilayah gabungan', EXTERNAL: 'luar pesisir', MENTIONED: 'hanya disebut' };
 const CONF_LABEL = { HIGH: 'keyakinan tinggi', MEDIUM: 'keyakinan sedang', LOW: 'keyakinan rendah' };
 const NO_PLACE_TEXT = 'Lokasi tidak tersurat pada kutipan';
-const OFFICE_CAUTION = 'Pernyataan tanpa nama adalah jabatan, bukan orang; satu pernyataan boleh memuat beberapa jabatan dan beberapa tempat (lokasi berpori). Kelas jabatan dan lokasi dihitung oleh algoritma dan diukur terhadap anotasi independen (kelas jabatan sekitar 90%, kedudukan sekitar 76 sampai 79%): keyakinan ditampilkan, dan atribusi belum tentu benar. "Ringkasan peneliti" bukan teks sumber.';
-const officeUi = { all: false, cls: '', scope: '' };
+const OFFICE_CAUTION = 'Pernyataan tanpa nama adalah jabatan, bukan orang; satu pernyataan boleh memuat beberapa jabatan dan beberapa tempat (lokasi berpori). Kelas jabatan dan lokasi dihitung oleh algoritma dan diukur terhadap anotasi independen (kelas jabatan sekitar 90%, kedudukan sekitar 76 sampai 79%): keyakinan ditampilkan, dan atribusi belum tentu benar. "Ringkasan peneliti" bukan teks sumber. "Regent", "keyser", dan "koning" adalah label Belanda (L1), bukan nama jabatan adat. Pemberian jabatan (dipilih, diangkat, disetujui VOC, disumpah, dipecat) hanya dari kata kerja pada kutipan; pelaku pemilihan atau pengangkatan tidak disimpulkan.';
+const officeUi = { all: false, cls: '', scope: '', pem: '' };
 const placeAttrsFor = (s) => (state.data.place_attributions || []).filter((a) => a.row_id === s.row_id && a.source_csv === s.source_csv);
 function placeBadgeHtml(a) {
   const pl = a.place_id.startsWith('PLACE:') ? state.data.plById.get(a.place_id) : null;
@@ -919,10 +920,13 @@ function officeCardHtml(s) {
   const offs = cl.map((c, i) => `${cn[i] ? cn[i] + ' ' : (pl[i] === 'YA' ? 'beberapa ' : '')}${OFFICE_LABEL[c] || c}`);
   const l1 = cl.some((c) => OFFICE_L1.has(c));
   const evs = (s.events || '').split('|').filter(Boolean).map((e) => `<span class="ofc-badge ev">${esc(OFFICE_EVENT[e] || e)}</span>`).join(' ');
+  const pems = (s.pemberian || 'TIDAK_DINYATAKAN').split('|').filter(Boolean); const pemSet = pems.filter((x) => x !== 'TIDAK_DINYATAKAN');
+  const pemBadges = pemSet.map((x) => `<span class="ofc-badge pem" title="kata kerja pada kutipan; pelaku tidak disimpulkan">${esc(PEMBERIAN_LABEL[x] || x)}</span>`).join(' ');
   const pas = placeAttrsFor(s);
   return `<article class="ofc-card" data-id="${esc(s.id)}"><h3>${esc(offs.join(' · ') || 'jabatan belum terklasifikasi')} <span class="muted">${esc(s.year)}</span></h3>
     <p class="ofc-badges"><span class="ofc-badge layer">${l1 ? 'eksonim VOC (L1)' : 'istilah sumber'}</span> ${s.relative === 'YA' ? '<span class="ofc-badge rel">tentang kerabat pemegang</span> ' : ''}${evs}
-    <span class="evbadge ev-${s.status === 'CATATAN_EDITOR' ? 'CATATAN_EDITOR' : 'SUMBER_VOC'}">${esc(s.status === 'CATATAN_EDITOR' ? EVBADGE.CATATAN_EDITOR : EVBADGE.SUMBER_VOC)}</span></p>
+    ${pemBadges}${pemBadges ? ' ' : ''}<span class="evbadge ev-${s.status === 'CATATAN_EDITOR' ? 'CATATAN_EDITOR' : 'SUMBER_VOC'}">${esc(s.status === 'CATATAN_EDITOR' ? EVBADGE.CATATAN_EDITOR : EVBADGE.SUMBER_VOC)}</span></p>
+    ${pemSet.length ? '' : `<p class="ofc-pem muted small">Pemberian jabatan: ${esc(PEMBERIAN_LABEL.TIDAK_DINYATAKAN)}.</p>`}
     ${pas.length ? `<ul class="ofc-places">${pas.map(placeBadgeHtml).join('')}</ul>` : `<p class="ofc-noplace muted">${esc(NO_PLACE_TEXT)}</p>`}
     <details><summary>Kutipan sumber</summary><blockquote lang="nl">“${esc(s.quote)}”<span class="loc">${esc(fileLoc({ file: s.file, line_start: s.line_start, line_end: s.line_end }))}</span></blockquote>
     <p class="small muted">Ringkasan peneliti (bukan teks sumber): ${esc(s.role_as_written)}</p></details></article>`;
@@ -932,17 +936,19 @@ function renderOfficePanel() {
   let list = all.filter((s) => officeUi.all || Number(s.year) === y);
   if (officeUi.cls) list = list.filter((s) => (s.classes || '').split('|').includes(officeUi.cls));
   if (officeUi.scope) list = list.filter((s) => placeAttrsFor(s).some((a) => a.scope === officeUi.scope));
+  if (officeUi.pem) list = list.filter((s) => (s.pemberian || 'TIDAK_DINYATAKAN').split('|').includes(officeUi.pem));
   const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
   return `<h2>Jabatan kolektif dan lokasi</h2><p class="muted">${esc(OFFICE_CAUTION)}</p>
     <div class="ofc-filters"><label>Tahun <select id="ofc-mode">${opt('tahun', `tahun terpilih (${y})`, officeUi.all ? 'semua' : 'tahun')}${opt('semua', 'semua tahun', officeUi.all ? 'semua' : 'tahun')}</select></label>
     <label>Jabatan <select id="ofc-class">${opt('', 'semua jabatan', officeUi.cls)}${Object.keys(OFFICE_LABEL).map((c) => opt(c, OFFICE_LABEL[c], officeUi.cls)).join('')}</select></label>
+    <label>Pemberian <select id="ofc-pem">${opt('', 'semua', officeUi.pem)}${Object.keys(PEMBERIAN_LABEL).map((c) => opt(c, PEMBERIAN_LABEL[c], officeUi.pem)).join('')}</select></label>
     <label>Peran tempat <select id="ofc-scope">${opt('', 'semua peran', officeUi.scope)}${Object.keys(PLACE_SCOPE_LABEL).map((c) => opt(c, PLACE_SCOPE_LABEL[c], officeUi.scope)).join('')}</select></label></div>
     <p class="small" id="ofc-count">${list.length} pernyataan jabatan${officeUi.all ? '' : ` pada ${y}`} dari ${all.length} yang tercatat (1700 dan sesudahnya).</p>
     ${list.length ? list.map(officeCardHtml).join('') : `<p class="muted">Tidak ada pernyataan jabatan tak bernama yang tercatat pada penyaring ini.</p>`}`;
 }
 function bindOfficePanel() {
   const bind = (id, key, conv = (v) => v) => $(id)?.addEventListener('change', (ev) => { officeUi[key] = conv(ev.target.value); paintOfficePanel(); $(id)?.focus(); });
-  bind('ofc-mode', 'all', (v) => v === 'semua'); bind('ofc-class', 'cls'); bind('ofc-scope', 'scope');
+  bind('ofc-mode', 'all', (v) => v === 'semua'); bind('ofc-class', 'cls'); bind('ofc-scope', 'scope'); bind('ofc-pem', 'pem');
 }
 function paintOfficePanel() { $('panel-body').innerHTML = renderOfficePanel(); wirePanelLinks(); bindOfficePanel(); }
 function openOfficePanel() { openRightPanel('btn-jabatan', renderOfficePanel(), true); bindOfficePanel(); }

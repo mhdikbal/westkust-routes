@@ -35,9 +35,27 @@ class OfficeAlgorithm(unittest.TestCase):
 
     def test_exonym_and_external_ruler_are_flagged_not_local_office(self):
         a = O.analyse("de koning van Atchin", "Atchin; Padang")
-        self.assertEqual(classes(a), [("SULTAN_KEYSER", 1)])
+        self.assertEqual(classes(a), [("KEYSER_KONING", 1)])
         self.assertEqual(seats(a)["Atchin"][0], "EXTERNAL")
         self.assertEqual(seats(a)["Padang"][0], "MENTIONED")
+
+    def test_sultan_and_dutch_labels_are_separate_classes(self):
+        """sultan/sulthan/sutan (istilah Melayu-Arab) dipisah dari keyser/koning/vorst/prins (label Belanda, L1)."""
+        self.assertEqual([o["class"] for o in O.classify_office("Sulthan van Indrapoura")["offices"]], ["SULTAN"])
+        self.assertEqual([o["class"] for o in O.classify_office("de sutan en de 10 panghulus van de V Kotta's")["offices"]], ["SULTAN", "PENGHULU"])
+        self.assertEqual([o["class"] for o in O.classify_office("de „keyser” en zijn „ponglous”")["offices"]], ["KEYSER_KONING", "PENGHULU"])
+        self.assertEqual([o["class"] for o in O.classify_office("den Koning van Atjeh")["offices"]], ["KEYSER_KONING"])
+        self.assertEqual([o["class"] for o in O.classify_office("Maningcaboese prins")["offices"]], ["KEYSER_KONING"])
+
+    def test_conferral_comes_only_from_source_verbs(self):
+        """'pemberian' hanya dari kata kerja yang tertulis pada kutipan; pelaku pemilihan atau pengangkatan tidak disimpulkan."""
+        q133 = "maar hadde deselve unanimiter en met con currentie der ouderlingen des volks bij provisie en op onse approbatie tot sijn successeur verkoren den daiou bandhara Radja Manuwassa"
+        self.assertEqual(O.conferral(q133), ["DIPILIH", "DISETUJUI_VOC"])
+        self.assertEqual(O.conferral("Aldus gedaan, verbonden en beëedigd in de negory Pauw, den 3 Maart 1755"), ["DISUMPAH"])
+        self.assertEqual(O.conferral("daarom weder hersteld waren op onse nadere approbatie"), ["DISETUJUI_VOC"])
+        self.assertEqual(O.conferral("is door de Padangse ponglous tot panglima aengestelt en bevestigd"), ["DIANGKAT", "DIKUKUHKAN"])
+        self.assertEqual(O.conferral("de panglima werd afgezet en naar de Kaap verbannen"), ["DIPECAT_DIBUANG"])
+        self.assertEqual(O.conferral("de regenten van Padang kwamen bijeen"), [])  # tidak dinyatakan: kosong, tidak diisi
 
     def test_events(self):
         self.assertEqual(O.analyse("de afgevallen regenten", "Padang")["events"], ["DISINGKIRKAN"])

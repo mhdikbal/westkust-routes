@@ -1709,6 +1709,41 @@ if (webgl) {
     `terang=${crL.join('/')} gelap(${theme2})=${crD.join('/')}`);
 }
 
+// ---- V-121: pemberian jabatan (hanya dari kata kerja sumber) dan pemisahan istilah Melayu-Arab (sultan) dari label Belanda (keyser, koning, prins) ----
+{
+  const FORB_T121 = /(terbukti|dikonfirmasi|membuktikan|pasti|skor\b|peringkat|orang yang sama|identik)/i;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1705`); await page.waitForFunction(() => document.body.dataset.ready === '1'); await page.waitForTimeout(400);
+  await page.locator('#btn-jabatan').click(); await page.selectOption('#ofc-mode', 'semua'); await page.waitForTimeout(250);
+  const r121 = await page.evaluate(() => {
+    const os = window.adatViz.state.data.office_statements; const codes = (s) => (s.pemberian || 'TIDAK_DINYATAKAN').split('|');
+    const cards = new Map([...document.querySelectorAll('.ofc-card')].map((c) => [c.dataset.id, c]));
+    const l1Ok = os.filter((s) => s.classes.split('|').includes('KEYSER_KONING')).every((s) => cards.get(s.id)?.innerText.includes('eksonim VOC (L1)'));
+    const sultanOnly = os.filter((s) => s.classes.split('|').includes('SULTAN') && !s.classes.split('|').some((c) => ['KEYSER_KONING', 'REGENT'].includes(c)));
+    const sultanOk = sultanOnly.length > 0 && sultanOnly.every((s) => !cards.get(s.id)?.innerText.includes('eksonim VOC (L1)') && cards.get(s.id)?.innerText.includes('istilah sumber'));
+    const opts = [...document.querySelectorAll('#ofc-class option')].map((o) => o.textContent);
+    return { badges: document.querySelectorAll('.ofc-badge.pem').length, expBadges: os.reduce((n, s) => n + codes(s).filter((c) => c !== 'TIDAK_DINYATAKAN').length, 0),
+      none: document.querySelectorAll('.ofc-pem').length, expNone: os.filter((s) => codes(s).every((c) => c === 'TIDAK_DINYATAKAN')).length, l1Ok, sultanOk,
+      optSultan: opts.includes('sultan (istilah Melayu-Arab)'), optKeyser: opts.includes('keyser, koning, vorst, prins (label Belanda)'), optOld: opts.includes('sultan atau keyser'),
+      caution: document.getElementById('panel-body').innerText };
+  });
+  await page.selectOption('#ofc-pem', 'DISETUJUI_VOC'); await page.waitForTimeout(200);
+  const apr = await page.evaluate(() => ({ n: document.querySelectorAll('.ofc-card').length, exp: window.adatViz.state.data.office_statements.filter((s) => (s.pemberian || '').split('|').includes('DISETUJUI_VOC')).length,
+    all: [...document.querySelectorAll('.ofc-card')].every((c) => c.innerText.includes('disetujui VOC (approbatie)')) }));
+  await page.selectOption('#ofc-pem', ''); await page.waitForTimeout(150);
+  const crPem = async () => page.evaluate(() => {
+    const parse = (c) => (c.match(/[\d.]+/g) || []).map(Number); const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) return c; } return [255, 255, 255]; };
+    const e = document.querySelector('.ofc-badge.pem'); if (!e) return null; const a = lum(...parse(getComputedStyle(e).color)), b = lum(...bgOf(e)); return +((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2);
+  });
+  const cL = await crPem(); await page.locator('#btn-theme').click(); await page.waitForTimeout(250); const cD = await crPem(); await page.locator('#btn-theme').click(); await page.waitForTimeout(150);
+  ok('V-121 pemberian jabatan hanya dari kata kerja kutipan (lencana sesuai data, "tidak dinyatakan" bila kosong, penyaring disetujui VOC), sultan dipisah dari keyser/koning (label Belanda L1), peringatan label Belanda, kontras AA terang dan gelap',
+    r121.badges === r121.expBadges && r121.badges > 0 && r121.none === r121.expNone && r121.l1Ok && r121.sultanOk && r121.optSultan && r121.optKeyser && !r121.optOld &&
+    r121.caution.includes('label Belanda (L1)') && r121.caution.includes('pelaku pemilihan atau pengangkatan tidak disimpulkan') && !FORB_T121.test(r121.caution) &&
+    apr.n === apr.exp && apr.n > 0 && apr.all && cL !== null && cL >= 4.5 && cD !== null && cD >= 4.5,
+    `lencana=${r121.badges}/${r121.expBadges} tanpa=${r121.none}/${r121.expNone} l1=${r121.l1Ok} sultan=${r121.sultanOk} disetujui=${apr.n}/${apr.exp} kontras=${cL}/${cD}`);
+}
+
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
 console.log(JSON.stringify(res));
 await browser.close();

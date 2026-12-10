@@ -11,7 +11,7 @@ from adat_tree import office_place as O  # noqa: E402
 
 AT = ROOT / "data/research/adat_tree"
 SOURCES = ["ranji_1700_1790_statements", "padang_offices_1698_1715", "coastal_head_successions_1666_1715"]
-OS_COLS = ["id", "source_csv", "row_id", "year", "file", "line_start", "line_end", "classes", "counts", "plural", "relative", "events", "unclassified", "role_as_written", "quote", "status"]
+OS_COLS = ["id", "source_csv", "row_id", "year", "file", "line_start", "line_end", "classes", "counts", "plural", "relative", "events", "pemberian", "unclassified", "role_as_written", "quote", "status"]
 PA_COLS = ["id", "source_csv", "row_id", "kind", "year", "file", "line_start", "line_end", "place", "place_id", "scope", "rule", "confidence"]
 
 
@@ -36,6 +36,7 @@ def build():
                                 "counts": "|".join("" if o["count"] is None else str(o["count"]) for o in a["offices"]),
                                 "plural": "|".join("YA" if o["plural"] else "TIDAK" for o in a["offices"]),
                                 "relative": "YA" if a["relative"] else "TIDAK", "events": "|".join(a["events"]),
+                                "pemberian": "|".join(O.conferral(r["quote"]) or ["TIDAK_DINYATAKAN"]),
                                 "unclassified": "YA" if a["unclassified"] else "TIDAK", "role_as_written": role, "quote": r["quote"], "status": r["status"]})
             if place and place != "TIDAK_ADA":
                 for x in O.attribute_places(role, place, O.window_text(r["file"], r["line_start"], r["line_end"])):

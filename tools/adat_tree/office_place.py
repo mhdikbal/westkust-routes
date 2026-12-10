@@ -22,7 +22,8 @@ OFFICES = [
     ("HOOFD", r"hoofden|hoofd\b|grooten"),
     ("RAADSLID", r"raetsheer\w*|raedsheer\w*|raetsh\w*"),
     ("RADJA", r"\bradja\b|\braja\b|racua|racija"),
-    ("SULTAN_KEYSER", r"sulthan|sultan|\bsutan\b|keyser|keizer|keyzer|kaiser|[ck]oning\b|vorst|prins\b|prince"),
+    ("SULTAN", r"sulthan|sultan|\bsutan\b"),  # istilah Melayu-Arab (dieja Belanda)
+    ("KEYSER_KONING", r"keyser|keizer|keyzer|kaiser|[ck]oning\b|vorst|prins\b|prince"),  # label Belanda (L1): bukan nama jabatan lokal
     ("UTUSAN", r"afgezond\w*|gezant\w*|af+gesant\w*"),
 ]
 RELATIVE = r"\b(weduwe|zoon|zwager|swager|neef|oom|broeder|schoonzoon|dochter)\b"
@@ -59,6 +60,23 @@ def _main(folded):
 
 def _aside(folded):
     return " ".join(re.findall(r"\(([^)]*)\)?", folded))
+
+
+CONFERRAL = [
+    ("DIPILIH", r"verkoren|gekoren|verkiez|verkies"),
+    ("DIANGKAT", r"aengestel|aangestel|aenstel|benoemd|gesteld tot|aengestelt"),
+    ("DIKUKUHKAN", r"bevestig|gecontinu|bekrachtig"),
+    ("DISETUJUI_VOC", r"approb"),
+    ("DISUMPAH", r"be[ëe]+edig|beeyd"),
+    ("DIPECAT_DIBUANG", r"afgezet|afsett|afgesetten|ontslagen|ontheft|verbann"),
+]
+
+
+def conferral(quote):
+    """Kata kerja pemberian pada KUTIPAN sumber (bukan ringkasan peneliti): dipilih, disetujui VOC (approbatie), diangkat, dikukuhkan, disumpah, dipecat atau dibuang.
+    Pelaku pemilihan atau pengangkatan TIDAK disimpulkan; hanya kata kerja yang tertulis. Kosong = tidak dinyatakan pada kutipan."""
+    t = _fold(quote or "")
+    return [code for code, rx in CONFERRAL if re.search(rx, t)]
 
 
 def classify_office(role):
