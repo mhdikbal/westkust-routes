@@ -357,6 +357,7 @@ a:focus-visible {
 .ev-key-sezaman { color: var(--ev-sezaman); }
 .ev-key-tradisi { color: var(--ev-tradisi); }
 .ev-key-sekunder { color: var(--ev-sekunder); }
+.ev-key-ranji { color: var(--pc); }
 .ev-mark {
   display: inline-block;
   width: 9px;
@@ -374,6 +375,12 @@ a:focus-visible {
   border: 2px solid var(--ev-sekunder);
   border-radius: 50%;
   background: transparent;
+}
+.ev-mark-ranji {
+  width: 10px;
+  height: 9px;
+  background: var(--pc);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
 }
 .ev-legend-note {
   margin-left: auto;
@@ -907,6 +914,7 @@ body.hide-right .panel { display: none; }
 .ev-GEJALA_NASKAH_LOKAL { color: var(--ev-tradisi); background: color-mix(in srgb, var(--ev-tradisi) 9%, transparent); }
 .ev-HIPOTESIS_PENELITI { color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, transparent); }
 .ev-ARSIP_BELUM_TERBACA { color: var(--muted); border-style: dashed; }
+.ev-POLA_GEJALA { color: var(--suc); background: color-mix(in srgb, var(--suc) 9%, transparent); }
 
 .finding-card {
   margin: 0;
@@ -1153,6 +1161,33 @@ body.hide-right .panel { display: none; }
   font-size: 12px;
   line-height: 1.45;
 }
+.rm-basis-label { font-size: 12px; line-height: 1.45; margin: 4px 0 var(--sp-2); }
+.rm-pattern-note {
+  margin: 6px 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--suc);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.rm-group { margin: var(--sp-3) 0 0; padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+.rm-group h3 { margin: 0 0 var(--sp-2); font: 600 14px/1.3 var(--font-serif); }
+.rm-card {
+  margin: var(--sp-2) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 2px solid var(--pc);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.rm-card[data-status="CATATAN_EDITOR"] { border-left-color: var(--ev-sekunder); border-left-style: dashed; }
+.rm-card[data-pattern-group="POLA_LINTAS_DUA_TEMPAT"] { border-left-color: var(--suc); }
+.rm-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 4px; }
+.rm-id { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.rm-place { font-size: 11.5px; color: var(--muted); }
+.rm-holder-links { font-size: 12px; margin: 4px 0 0; }
 
 .crossread-panel,
 .entity-crossread { overflow-wrap: anywhere; min-width: 0; }
@@ -1242,23 +1277,59 @@ body.hide-right .panel { display: none; }
   margin: 0;
   overflow-wrap: anywhere;
 }
+.tl-meta-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px var(--sp-2);
+}
 .tl-coverage {
   font-size: 11px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
 }
+.rm-pattern-btn {
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--suc);
+  color: var(--suc);
+  background: transparent;
+  border-radius: var(--radius-sm);
+}
+.rm-pattern-btn:hover {
+  border-color: var(--suc);
+  background: color-mix(in srgb, var(--suc) 10%, var(--surface));
+}
+.rm-pattern-btn[aria-pressed="true"] {
+  border-color: var(--suc);
+  color: var(--suc);
+  background: color-mix(in srgb, var(--suc) 14%, var(--surface));
+  font-weight: 600;
+}
 .ribbon {
   height: 76px;
   overflow: auto;
 }
 .ribbon svg text { fill: var(--muted); font-size: 10px; }
+.ribbon svg text.rb-row-lbl { fill: var(--ink); font-size: 10px; font-weight: 600; }
 .ribbon .dot { cursor: pointer; }
 .ribbon .dot:focus { outline: none; stroke: var(--accent); stroke-width: 2; }
 .ribbon .tl-marker { cursor: pointer; }
 .ribbon .tl-marker polygon { fill: var(--ev-sekunder); stroke: var(--surface); stroke-width: 1; }
 .ribbon .tl-marker:hover polygon,
 .ribbon .tl-marker:focus polygon { fill: var(--accent); }
+.ribbon .rm-marker { cursor: pointer; }
+.ribbon .rm-marker .rm-tri { fill: var(--pc); stroke: var(--surface); stroke-width: 0.8; }
+.ribbon .rm-marker.only-editor .rm-tri { fill: var(--ev-sekunder); }
+.ribbon .rm-marker:hover .rm-tri,
+.ribbon .rm-marker:focus .rm-tri { fill: var(--accent); }
+.ribbon .rm-marker .rm-pat-ring { fill: none; stroke: var(--suc); stroke-width: 1.4; }
+.ribbon .rm-marker .rm-count { fill: var(--muted); font-size: 8.5px; font-family: var(--font-mono); pointer-events: none; }
+.ribbon.rm-pattern-highlight .rm-marker:not(.has-pattern) { opacity: 0.22; }
+.ribbon.rm-pattern-highlight .rm-marker.has-pattern .rm-tri { fill: var(--suc); }
+.ribbon.rm-pattern-highlight .rm-marker.has-pattern .rm-pat-ring { stroke-width: 2; }
 
 /* ---------------- Bantuan "Cara membaca" sebagai laci samping (tidak menutup kanvas) ---------------- */
 .help {

@@ -56,6 +56,7 @@
   <span class="ev-key ev-key-sezaman"><i class="ev-mark ev-mark-sezaman" aria-hidden="true"></i>Sezaman (VOC/CD)</span>
   <span class="ev-key ev-key-tradisi"><i class="ev-mark ev-mark-tradisi" aria-hidden="true"></i>Tradisi lokal (Tambo / UU / SM)</span>
   <span class="ev-key ev-key-sekunder"><i class="ev-mark ev-mark-sekunder" aria-hidden="true"></i>Sekunder / Catatan editor</span>
+  <span class="ev-key ev-key-ranji"><i class="ev-mark ev-mark-ranji" aria-hidden="true"></i>Pembacaan ranji</span>
   <span class="ev-legend-note">Semua identitas pemegang belum terselesaikan · kesamaan ejaan bukan identitas</span>
 </div>
 
@@ -134,7 +135,10 @@
   </div>
   <div class="tl-meta-row">
     <div id="tl-axis-label" class="tl-axis-label">Linimasa: Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama · klik penanda berlian di sumbu tahun</div>
-    <span id="tl-coverage" class="tl-coverage" aria-live="polite"></span>
+    <div class="tl-meta-right">
+      <span id="tl-coverage" class="tl-coverage" aria-live="polite"></span>
+      <button type="button" id="btn-rm-pattern" class="rm-pattern-btn" aria-pressed="false" hidden></button>
+    </div>
   </div>
   <div id="ribbon" class="ribbon" aria-label="Pita waktu per garis gelar"></div>
 </footer>
