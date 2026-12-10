@@ -68,7 +68,7 @@ TIMELINE_VOLUME_MAP = {
     "GM05": "gm-vol04-05",
 }
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
-YEAR_MIN, YEAR_MAX = 1625, 1720
+YEAR_MIN, YEAR_MAX = 1625, 1790
 Z_ATTEST = 3.0
 Z_LOCAL, Z_EXONYM = 0.0, -8.0
 COL_GAP, GROUP_GAP = 4.0, 6.0

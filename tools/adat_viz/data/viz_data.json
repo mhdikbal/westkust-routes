@@ -27899,6 +27899,20 @@
   },
   {
    "ids": [
+    "H:GAMPON_MELANGIT_DERTHIEN_HANDELPLAETSEN_1713"
+   ],
+   "n": 1,
+   "names": [
+    "Gampon Melangit"
+   ],
+   "place_id": "PLACE:BANDAR_X",
+   "x": 52.5,
+   "y": 88,
+   "year": 1713,
+   "z": 0
+  },
+  {
+   "ids": [
     "R5-1633-002"
    ],
    "n": 1,
@@ -28083,11 +28097,21 @@
   },
   {
    "ids": [
-    "H:RADJA_MINUASSA_BAROS_1707"
+    "H:MINUASSA_BAROS_1707",
+    "H:RADJA_BAROS_BAROS_1707",
+    "H:RADJA_BAROS_BAROS_1707_2",
+    "H:RADJA_MINUASSA_BAROS_1707",
+    "H:RADJA_MINUASSA_BAROS_1707_2",
+    "H:SUTAN_DJAMBU_BAROS_1707"
    ],
-   "n": 1,
+   "n": 6,
    "names": [
-    "radja Minuassa"
+    "Minuassa",
+    "Radja-Baros",
+    "radja-Baros",
+    "radja Minuassa",
+    "Radja Minuassa",
+    "Sutan Djambu"
    ],
    "place_id": "PLACE:BAROS",
    "x": 0,
@@ -28111,12 +28135,14 @@
   },
   {
    "ids": [
+    "H:MEGAT_SUKA_BAROS_1712",
     "H:RADJA_BONGSOU_BAROS_1712",
     "H:RADJA_MINUASA_BAROS_1712",
     "H:RADJA_MINUASSA_BAROS_1712"
    ],
-   "n": 3,
+   "n": 4,
    "names": [
+    "Megat Suka",
     "Radja Bongsou (alias Magat Sou",
     "Radja Minuasa",
     "Radja Minuassa"
@@ -28125,6 +28151,64 @@
    "x": 0,
    "y": 87,
    "year": 1712,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_MANUASSA_VAN_BAROS_BAROS_1713"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Manuassa van Baros"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 88,
+   "year": 1713,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_MANUWASSA_BAROS_UYT_HET_HUYS_VAN_DILHEER_IN_DAT_VAN_DHOULOE_1714",
+    "H:RADJA_OESSON_BAROS_DILHEERSE_1714"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Manuwassa",
+    "Radja Oesson"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 89,
+   "year": 1714,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_BAROS_BAROS_1719"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Baros"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 94,
+   "year": 1719,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_BAROS_BAROS_1720"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Baros"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 95,
+   "year": 1720,
    "z": 0
   },
   {
@@ -28604,6 +28688,20 @@
    "x": 28,
    "y": 56,
    "year": 1681,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:BANDARA_PUTIH_KOTA_TENGAH_1703"
+   ],
+   "n": 1,
+   "names": [
+    "Bandara Putih"
+   ],
+   "place_id": "PLACE:COTTATENGA",
+   "x": 28,
+   "y": 78,
+   "year": 1703,
    "z": 0
   },
   {
@@ -29185,10 +29283,14 @@
   },
   {
    "ids": [
+    "H:MOHAMMADSJAH_INDRAPURA_1704",
+    "H:RADJA_PASISIR_INDRAPURA_1704",
     "H:RADJA_PASSISSER_INDRAPURA_1704"
    ],
-   "n": 1,
+   "n": 3,
    "names": [
+    "Mohammadsjah",
+    "Radja Pasisir",
     "Radja Passisser"
    ],
    "place_id": "PLACE:INDRAPURA",
@@ -29237,6 +29339,90 @@
    "x": 77,
    "y": 87,
    "year": 1712,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASSISSIR_BARAI_INDRAPURA_1713"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Passissir Barai"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 88,
+   "year": 1713,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASSISSIR_BARAT_INDRAPURA_1714"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Passissir Barat"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 89,
+   "year": 1714,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASSISIR_BARAT_INDRAPURA_1716"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Passisir Barat"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 91,
+   "year": 1716,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASISSER_INDRAPURA_1717"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Pasisser"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 92,
+   "year": 1717,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SULTHAN_MAMET_CHIA_INDRAPURA_1755"
+   ],
+   "n": 1,
+   "names": [
+    "Sulthan Mamet-chia"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 130,
+   "year": 1755,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SULTHAN_MAHAMET_SCHA_INDRAPURA_1767"
+   ],
+   "n": 1,
+   "names": [
+    "Sulthan Mahamet-scha"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 142,
+   "year": 1767,
    "z": 0
   },
   {
@@ -29937,6 +30123,110 @@
   },
   {
    "ids": [
+    "H:RACIJA_GAGARAIAM_MINANGKABAU_1714",
+    "H:RADJA_GAGARALAM_PAGAROEDJANG_MINANGKABAU_1714",
+    "H:RADJA_GAGAR_ALAM_MINANGKABAU_1714",
+    "H:RADJA_SOUROEASSA_MINANGKABAU_1714"
+   ],
+   "n": 4,
+   "names": [
+    "Racija Gagaraiam",
+    "Radja Gagaralam Pagaroedjang",
+    "Radja Gagar Alam",
+    "Radja Souroeassa"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 89,
+   "year": 1714,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_SOUROEASSA_MINANGKABAU_1716"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Souroeassa"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 91,
+   "year": 1716,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_SOEROEASSA_MINANGKABAU_1717"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Soeroeassa"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 92,
+   "year": 1717,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_SOUROUASSA_MINANGKABAU_1718"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Sourouassa"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 93,
+   "year": 1718,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_MINANGKABAU_MINANGKABAU_1720"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Minangkabau"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 95,
+   "year": 1720,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_SOEROEASSA_MINANGKABAU_1721"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Soeroeassa"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 96,
+   "year": 1721,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_PAMINGER_LAUT_MINANGKABAU_1767"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Paminger Laut"
+   ],
+   "place_id": "PLACE:MINANGKABAU",
+   "x": 35,
+   "y": 142,
+   "year": 1767,
+   "z": -10
+  },
+  {
+   "ids": [
     "R6-029",
     "R6-030",
     "R6-031",
@@ -30582,6 +30872,154 @@
   },
   {
    "ids": [
+    "H:MARADJA_BESAER_PADANG_1713",
+    "H:MARAH_LAUT_PADANG_1713"
+   ],
+   "n": 2,
+   "names": [
+    "Maradja Besaer",
+    "Marah Laut"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 88,
+   "year": 1713,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:BERBANGSA_DIRADJA_PADANG_1714",
+    "H:BERBANGSA_DI_RADJA_PADANG_1714",
+    "H:DATOU_MARADJA_BASAR_PADANG_1714",
+    "H:MARAH_LAUT_PADANG_1714",
+    "H:MOARA_LAOUT_PADANG_1714",
+    "H:RADJA_DARAT_PADANG_1714"
+   ],
+   "n": 6,
+   "names": [
+    "Berbangsa Diradja",
+    "Berbangsa di Radja",
+    "Datou Maradja Basar",
+    "Marah Laut",
+    "Moara Laout",
+    "Radja Darat"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 89,
+   "year": 1714,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_MANUASA_PADANG_1715"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Manuasa"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 90,
+   "year": 1715,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:ORANGKAJA_KITCHIL_PADANG_1717",
+    "H:SOUIAN_ABDUI_JAHL_PADANG_1717"
+   ],
+   "n": 2,
+   "names": [
+    "Orangkaja Kitchil",
+    "Souian AbduI Jahl"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 92,
+   "year": 1717,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PASISSIR_PADANG_1718",
+    "H:SULTHAN_ABDUL_JALIEL_PADANG_1718"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Pasissir",
+    "Sulthan Abdul Jaliel"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 93,
+   "year": 1718,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:MAHARADJA_BESAR_PADANG_1719"
+   ],
+   "n": 1,
+   "names": [
+    "Maharadja Besar"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 94,
+   "year": 1719,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RA_JA_IBRAHIM_PADANG_1724"
+   ],
+   "n": 1,
+   "names": [
+    "Ra^ja ïbrahim"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 99,
+   "year": 1724,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_I_INGANG_PADANG_1755",
+    "H:RADJA_LINGANGH_PADANG_1755",
+    "H:RADJA_LINGANG_PADANG_1755",
+    "H:RADJA_LINGANG_PADANG_1755_2"
+   ],
+   "n": 4,
+   "names": [
+    "radja I.ingang",
+    "radja Lingangh",
+    "Radja Lingang",
+    "radja Lingang"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 130,
+   "year": 1755,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SOETANG_BONGSOE_PADANG_1767"
+   ],
+   "n": 1,
+   "names": [
+    "Soetang Bongsoe"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 142,
+   "year": 1767,
+   "z": 0
+  },
+  {
+   "ids": [
     "R1-0016",
     "R1-0017",
     "R1-0018",
@@ -30880,6 +31318,22 @@
    "x": 24.5,
    "y": 55,
    "year": 1680,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_POUTY_PAUW_1707",
+    "H:RADJA_PUTIH_PAUH_1707"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Pouty",
+    "Radja Putih"
+   ],
+   "place_id": "PLACE:PAUH",
+   "x": 24.5,
+   "y": 82,
+   "year": 1707,
    "z": 0
   },
   {
@@ -31370,6 +31824,38 @@
   },
   {
    "ids": [
+    "H:RADJA_IBRAHIM_PRIAMAN_1712"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Ibrahim"
+   ],
+   "place_id": "PLACE:PRIAMAN",
+   "x": 14,
+   "y": 87,
+   "year": 1712,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_DJOUHAN_PRIAMAN_1714",
+    "H:RADJA_IBRAHIM_PRIAMAN_1714",
+    "H:SIJOENJOE_PRIAMAN_1714"
+   ],
+   "n": 3,
+   "names": [
+    "Radja Djouhan",
+    "Radja Ibrahim",
+    "Sijoenjoe"
+   ],
+   "place_id": "PLACE:PRIAMAN",
+   "x": 14,
+   "y": 89,
+   "year": 1714,
+   "z": 0
+  },
+  {
+   "ids": [
     "R6-044",
     "R6-063",
     "R6-064",
@@ -31723,6 +32209,20 @@
   },
   {
    "ids": [
+    "H:SRI_NARA_SALIDA_1721"
+   ],
+   "n": 1,
+   "names": [
+    "Sri Nara"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 96,
+   "year": 1721,
+   "z": 0
+  },
+  {
+   "ids": [
     "R1-0025"
    ],
    "n": 1,
@@ -31912,6 +32412,80 @@
    "x": 42,
    "y": 56,
    "year": 1681,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:QAMPON_MALANGIT_TARUSAN_1707"
+   ],
+   "n": 1,
+   "names": [
+    "Qampon Malangit"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 42,
+   "y": 82,
+   "year": 1707,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ITAM_HIJ_TROUSSANG_1716",
+    "H:RADJA_ITAM_TROUSSANG_1716"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Itam [hij]",
+    "Radja Itam"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 42,
+   "y": 91,
+   "year": 1716,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_HITAM_TE_TARUSAN_TARUSAN_1718",
+    "H:RADJA_TROUSSANG_TROUSSANG_1718"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Hitam te Tarusan",
+    "Radja Troussang"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 42,
+   "y": 93,
+   "year": 1718,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:JAN_DU_PERTHUANG_BAGINDO_SOUTHAN_LARANQUE_TROUSSANG_1755"
+   ],
+   "n": 1,
+   "names": [
+    "Jan du Perthuang Bagindo South"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 42,
+   "y": 130,
+   "year": 1755,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:JAWALOU_ALAM_TROUSANG_1767"
+   ],
+   "n": 1,
+   "names": [
+    "Jawalou-alam"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 42,
+   "y": 142,
+   "year": 1767,
    "z": 0
   },
   {
@@ -32465,6 +33039,259 @@
    "x": 95,
    "y": 68,
    "year": 1693,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:DATOUW_MAHARAJA_AYOR_BANGIS_1711",
+    "H:MAHARADJA_LELLO_AYOR_BANGIS_1711"
+   ],
+   "n": 2,
+   "names": [
+    "Datouw Maharaja",
+    "Maharadja Lello"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 86,
+   "year": 1711,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_DI_HILIR_NOPLACE_1712"
+   ],
+   "n": 1,
+   "names": [
+    "Radja di Hilir"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 87,
+   "year": 1712,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJAGAGARALAM_MINANGKABAU_1713",
+    "H:RADJA_DIHILIR_NOPLACE_1713",
+    "H:RADJA_GAGARALAM_MINANGKABAU_1713",
+    "H:RADJA_PERA_PAOEH_1713",
+    "H:RADJA_SAUROUASSA_MINANGKABAU_1713",
+    "H:RADJA_SOEROEWASSA_PAEUW_1713"
+   ],
+   "n": 6,
+   "names": [
+    "radjaGagarAlam",
+    "Radja Dihilir",
+    "Radja Gagaralam",
+    "radja Pera",
+    "Radja Saurouassa",
+    "Radja Soeroewassa"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 88,
+   "year": 1713,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_DJOUHAN_PAHALAWAN_ALAM_OULACKA_1714",
+    "H:RADJA_DJOUHAN_PALAWAN_ALAM_OULACCA_1714"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Djouhan Pahalawan Alam",
+    "Radja Djouhan Palawan Alam"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 89,
+   "year": 1714,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_GAGAR_ALAM_OOK_RA_JA_SURASOAN_GEHETEN_WESTKUST_1715"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Gagar Alam, ook Ra^ja Su"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 90,
+   "year": 1715,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ADIL_MAJULTE_1716"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Adil"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 91,
+   "year": 1716,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ACHMATSJAH_NOPLACE_1717",
+    "H:RADJA_ALAM_TOBOH_1717",
+    "H:RADJA_MAHKOTA_NOPLACE_1717",
+    "H:RADJA_PASISIR_BARAT_INDRAPURA_1717",
+    "H:RADJA_SULAIMAN_NOPLACE_1717",
+    "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
+    "H:SULTAN_GULEMAT_MANDJUTA_1717"
+   ],
+   "n": 7,
+   "names": [
+    "Radja Achmatsjah",
+    "Radja Alam",
+    "Radja Mahkota",
+    "Radja Pasisir Barat",
+    "Radja Sulaiman",
+    "Sultan Glomat"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 92,
+   "year": 1717,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
+    "H:RADJA_PASISIR_SURUASO_1718",
+    "H:SRI_NARA_NOPLACE_1718"
+   ],
+   "n": 3,
+   "names": [
+    "Rac^a Pasisir Barat",
+    "Radja Pasisir",
+    "Sri Nara"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 93,
+   "year": 1718,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RA4IA_GELUMAT_ANAK_SUNGAI_1719",
+    "H:RADJA_PASISIR_SURUASO_1719",
+    "H:RADJA_SURUASO_SURUASO_1719"
+   ],
+   "n": 3,
+   "names": [
+    "Ra4ia Gelumat",
+    "Radja Pasisir",
+    "Radja Suruaso"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 94,
+   "year": 1719,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_SURUASSO_SURUASSO_1720"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Suruasso"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 95,
+   "year": 1720,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ALAM_NOPLACE_1721",
+    "H:RADJA_PASISIR_INDRAPURA_1721",
+    "H:RADJA_PEREMPUAN_NOPLACE_1721",
+    "H:RADJA_SURUASO_SURUASO_1721"
+   ],
+   "n": 4,
+   "names": [
+    "Radja Alam",
+    "Radja Pasisir",
+    "Radja Perempuan",
+    "Radja Suruaso"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 96,
+   "year": 1721,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RA_JA_MINANGKELANG_AIRHA_I_1724"
+   ],
+   "n": 1,
+   "names": [
+    "Ra^ja Minangkelang"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 99,
+   "year": 1724,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_ANGKE_VII_KOTTAS_1755",
+    "H:SUTAN_MARADJA_LELLO_XII_KOTTAS_1755"
+   ],
+   "n": 2,
+   "names": [
+    "radja Angke",
+    "sutan Maradja Lello"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 130,
+   "year": 1755,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:BAGINDA_MAHARADJA_LELLO_NATTER_1760",
+    "H:RADJA_DARAT_NATTER_1760"
+   ],
+   "n": 2,
+   "names": [
+    "Baginda Maharadja Lello",
+    "radja Darat"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 135,
+   "year": 1760,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767"
+   ],
+   "n": 1,
+   "names": [
+    "Iman Maharadja Sulthan I.awi A"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 142,
+   "year": 1767,
    "z": 0
   }
  ],
@@ -35002,7 +35829,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "9c434258a7288bac4fbf97441a3f5863c01dfa5b5c6f6c4358daa7dba0ec005a"
+  "seed_sha256": "93c33be6cdca479866729e584d6b5bf33aae51ce3c986eff9b66114f5322929e"
  },
  "generic_forms": [
   {
@@ -35662,7 +36489,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 168.4,
+   "x_end": 287.2,
    "x_start": 112.0
   }
  ],
@@ -36030,6 +36857,78 @@
    "z": 0.6
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 135,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 9196,
+      "line_start": 9193,
+      "volume": "CD6"
+     },
+     "quote": "en den hoofdregent Baginda Maharadja Lello, dies tweede, radja Darat, en de 7 panghoulou’s van den lande Natter en dies onderhoorige districten ter andere zyde."
+    }
+   ],
+   "id": "H:BAGINDA_MAHARADJA_LELLO_NATTER_1760",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Baginda Maharadja Lello",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS049: hoofdregent). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Natter.",
+   "period": [
+    1760,
+    1760
+   ],
+   "place_hint": "Natter",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 114.4,
+   "y": 135.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 28.0,
+    "y": 78,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 11079,
+      "line_start": 11078,
+      "volume": "GM06"
+     },
+     "quote": "het volk van Kota Tengah stelde eigenmachtig Bandara Putih tot hoofd aan;"
+    }
+   ],
+   "id": "H:BANDARA_PUTIH_KOTA_TENGAH_1703",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Bandara Putih",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS066: hoofd (eigenmachtig ... tot hoofd aan)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Kota Tengah. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1703,
+    1703
+   ],
+   "place_hint": "Kota Tengah",
+   "place_id": "PLACE:COTTATENGA",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 115.6,
+   "y": 78.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 88.0,
     "y": 30,
@@ -36330,6 +37229,78 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 89,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2538,
+      "line_start": 2534,
+      "volume": "GM07"
+     },
+     "quote": "'t Verongelucken van de patchallangs de Wind en de Zalpetersoeker, van welk d'eerst- gen. op den T\" may jongsleden in 't wederkeren van p.\" Auwer') (werwaard deselve ge- sonden was om een gedeelte van de persoenen, welke haar met den herwaart gesondenen panglima Moara Laout en den poungoulou Berbangsa Diradja in al te groten getale hadden g'embarqueerd, terug te halen) tusschen Padang en p.\" Chinco"
+    }
+   ],
+   "id": "H:BERBANGSA_DIRADJA_PADANG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Berbangsa Diradja",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS118: poungoulou). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; p.\" Chinco.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 116.8,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 89,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3282,
+      "line_start": 3279,
+      "volume": "GM07"
+     },
+     "quote": "den Padangsen panglima radja Moara Laout en den pangouloe Berbangsa di Radja, welke sedert haar aankomst alhier op het eyland Edam sijn geplaast geweest, met haar gevolg samen ten getale van 14 koppen met de jongst vertrockene schepen na Banda te versenden."
+    }
+   ],
+   "id": "H:BERBANGSA_DI_RADJA_PADANG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Berbangsa di Radja",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS126: pangouloe). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Edam; Banda.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 118.0,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:POETI_1677",
    "cluster": {
     "x": 21.0,
@@ -36485,6 +37456,42 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 95.0,
+    "y": 86,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 33047,
+      "line_start": 33043,
+      "volume": "GM06"
+     },
+     "quote": "den uytgesondeno Datouw Maharaja tot Ayor Bangis hem geporsuadeert had om na Padang te vertrecken en aldaar persoonel. pardon te versooken van don nieuwen gesaghebber, dog naderhand vomomon hobbendo het veroveren van sijn vaartuyg en sig inbeeldende verraden te sijn door gesz. Datouw Maharadja on dessolfs broeder Maharadja Lello, soo had hij den laastgen. uyt wraake van dien vermoord,"
+    }
+   ],
+   "id": "H:DATOUW_MAHARAJA_AYOR_BANGIS_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Datouw Maharaja",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS082: uytgesondeno). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Ayor Bangis. Penanda kerabat pada CSV bacaan: dessolfs broeder Maharadja Lello (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Ayor Bangis",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 119.2,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 20.594,
     "y": 86,
     "z": 0.372
@@ -36514,8 +37521,44 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 114.4,
+   "x": 120.4,
    "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.068,
+    "y": 89,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3268,
+      "line_start": 3267,
+      "volume": "GM07"
+     },
+     "quote": "met ingenomen advis van den Padangsen datou bandhara en den poungoeloe Da- tou Maradja Basar, welke hem op dien togt verselt hadden,"
+    }
+   ],
+   "id": "H:DATOU_MARADJA_BASAR_PADANG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Datou Maradja Basar",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS122: poungoeloe). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Priaman.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 121.6,
+   "y": 89.0,
    "z": 1.5
   },
   {
@@ -36591,6 +37634,42 @@
    "z": 4.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 52.5,
+    "y": 88,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 40529,
+      "line_start": 40526,
+      "volume": "GM06"
+     },
+     "quote": "een van de vier hoofdregenten van de bergvolkeren der derthien handolplaetsen, Gampon Melangit gen.*, die door de vijanden mede aengezogt, dog in plaetse van tot deselve over te gaon integendeel voor d'oerste maal personel. over Pauw tot Padang verschenen was"
+    }
+   ],
+   "id": "H:GAMPON_MELANGIT_DERTHIEN_HANDELPLAETSEN_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Gampon Melangit",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS094: een van de vier hoofdregenten van de bergvolkeren der derthien handelplaetsen). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: derthien handelplaetsen; Pauw; Padang.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "derthien handelplaetsen",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 122.8,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:KEYSER_LAMA_1679",
    "cluster": {
     "x": 95.0,
@@ -36627,6 +37706,42 @@
    "z": -6.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 142,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 12423,
+      "line_start": 12415,
+      "volume": "CD6"
+     },
+     "quote": "Iman Maharadja Sulthan I.awi Apy Gampong Alam Sinaro Soetan-moedo, als volmagt hebbende van op- gedagte regeering en de daaronder sorteerende in- woonders. 1. Eerstelijk houden sy, regenten, in volle kragt en waarde het jongst aangegane contract met den geweesene Ayerbangiesche resident Jan Boudewijnsz, in dato 11 September 1765, 505) beloo- vende hetselve in allen deelen heyliglijk te sullen onderhouden navolgens den daarop gedaane eed."
+    }
+   ],
+   "id": "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Iman Maharadja Sulthan I.awi Apy Gampong Alam Sinaro Soetan-moedo",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS055: als volmagt hebbende van opgedagte regeering [regenten]). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
+   "period": [
+    1767,
+    1767
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 124.0,
+   "y": 142.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:RADJA_MANSOR_CHIA_1663",
    "cluster": {
     "x": 79.546,
@@ -36660,6 +37775,78 @@
    "title_line_id": null,
    "x": 41.2,
    "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 42.0,
+    "y": 130,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 1821,
+      "line_start": 1815,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, gecontracteert en b’eedigt door voormelde Jan du Perthuang Bagindo Southan Laranque in de negory Troussang, den 2d9° February 1755 en na de Maleytse reekening den 21 van de maand Arbiolaschia 63“) van den iare na de vlugt van Mahometh 1168, ter presentie van den panglima-moedo van Padang, radja Lingangh, en de panghoulous dato Cavo Mara Hindo Bagindo- radja en radja Mangsor als getuygen"
+    }
+   ],
+   "id": "H:JAN_DU_PERTHUANG_BAGINDO_SOUTHAN_LARANQUE_TROUSSANG_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Jan du Perthuang Bagindo Southan Laranque",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS015: voormelde [coning van den lande van Troussang]). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Troussang.",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Troussang",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 125.2,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 42.0,
+    "y": 142,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 12511,
+      "line_start": 12504,
+      "volume": "CD6"
+     },
+     "quote": "Aldus nader gecontracteert, beëedigt en geteekendt door voor­ noemde regenten, aan boord van ’s E. Comp1\" schip IJselmonde, ter rheede voor Moara Tanjong, den 19 Juli 1767, en na de Maleydsche reekening den 21e° dag der maand Saffer na de vlugt van Mahometh, ten overstaan van den affgesant van ’t Minang- cabosche hoff, Radja Paminger Laut, den keyser van Indrapoura, Sulthan Mahamet-scha, den koning van Trousang, Jawalou-alam, den Padangschen ponghulu Soetang Bongsoe,"
+    }
+   ],
+   "id": "H:JAWALOU_ALAM_TROUSANG_1767",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Jawalou-alam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS058: den koning van Trousang). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Trousang; Moara Tanjong.",
+   "period": [
+    1767,
+    1767
+   ],
+   "place_hint": "Trousang",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 126.4,
+   "y": 142.0,
    "z": 1.5
   },
   {
@@ -36905,7 +38092,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 115.6,
+   "x": 127.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -37189,7 +38376,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 116.8,
+   "x": 128.8,
    "y": 75.0,
    "z": 1.5
   },
@@ -37225,8 +38412,44 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 118.0,
+   "x": 130.0,
    "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 94,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 17452,
+      "line_start": 17451,
+      "volume": "GM07"
+     },
+     "quote": "volgens Patras is het misverstand tussen den panglima radja en datu bandar Maharadja Besar aan den laatste te wijten:"
+    }
+   ],
+   "id": "H:MAHARADJA_BESAR_PADANG_1719",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Besar",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS195: datu bandar). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1719,
+    1719
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 131.2,
+   "y": 94.0,
    "z": 1.5
   },
   {
@@ -37261,7 +38484,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 119.2,
+   "x": 132.4,
    "y": 81.0,
    "z": 1.5
   },
@@ -37297,7 +38520,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 120.4,
+   "x": 133.6,
    "y": 77.0,
    "z": 1.5
   },
@@ -37333,7 +38556,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 121.6,
+   "x": 134.8,
    "y": 78.0,
    "z": 1.5
   },
@@ -37369,7 +38592,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 122.8,
+   "x": 136.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -37405,7 +38628,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 124.0,
+   "x": 137.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -37447,6 +38670,42 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 94.594,
+    "y": 86,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 33047,
+      "line_start": 33043,
+      "volume": "GM06"
+     },
+     "quote": "den uytgesondeno Datouw Maharaja tot Ayor Bangis hem geporsuadeert had om na Padang te vertrecken en aldaar persoonel. pardon te versooken van don nieuwen gesaghebber, dog naderhand vomomon hobbendo het veroveren van sijn vaartuyg en sig inbeeldende verraden te sijn door gesz. Datouw Maharadja on dessolfs broeder Maharadja Lello, soo had hij den laastgen. uyt wraake van dien vermoord,"
+    }
+   ],
+   "id": "H:MAHARADJA_LELLO_AYOR_BANGIS_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maharadja Lello",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS083: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Ayor Bangis. Penanda kerabat pada CSV bacaan: dessolfs broeder [van Datouw Maharadja] (tanpa sisi kerabat).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Ayor Bangis",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 138.4,
+   "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 20.594,
     "y": 80,
     "z": 0.372
@@ -37476,7 +38735,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 125.2,
+   "x": 139.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -37592,7 +38851,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 126.4,
+   "x": 140.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -37813,8 +39072,44 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 127.6,
+   "x": 142.0,
    "y": 84.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 88,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 887,
+      "line_start": 884,
+      "volume": "GM07"
+     },
+     "quote": "het eyland Nias, welkers volkeren op de komst van den Padangsen pounghouloe Maradja Besaer, met 's Comp.* patchallangs en eenige andre vaertuygen derw.' gecommitt.', haerzelve seer blijmoedig aen d'E. Comp. hadden onderworpen."
+    }
+   ],
+   "id": "H:MARADJA_BESAER_PADANG_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Maradja Besaer",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS106: Padangsen pounghouloe). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Nias.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 143.2,
+   "y": 88.0,
    "z": 1.5
   },
   {
@@ -37885,6 +39180,76 @@
    "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
    "x": 80.0,
    "y": 81.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 20.594,
+    "y": 88,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 820,
+      "line_start": 819,
+      "volume": "GM07"
+     },
+     "quote": "4 mei de pantjalang Pinksterbloem en de sloep Maleier met den Padangsen panglima ra^ja Marah Laut en gevolg:"
+    }
+   ],
+   "id": "H:MARAH_LAUT_PADANG_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Marah Laut",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS099: Padangsen panglima ra^ja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 88.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.58,
+    "y": 89,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2512,
+      "line_start": 2511,
+      "volume": "GM07"
+     },
+     "quote": "(Hij zal wel niet terugkomen, hy had steun van den panglima Marah Laut, waarom diens opzending naar Batavia juist was; de 10 penghulus van Padang gedragen zich goed)."
+    }
+   ],
+   "id": "H:MARAH_LAUT_PADANG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Marah Laut",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS112: panglima). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 89.0,
    "z": 0.0
   },
   {
@@ -37978,6 +39343,78 @@
    "z": 1.2
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 36590,
+      "line_start": 36589,
+      "volume": "GM06"
+     },
+     "quote": "de twist tussen den Radja van Baros en Megat Suka eindigde ermee,)"
+    }
+   ],
+   "id": "H:MEGAT_SUKA_BAROS_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Megat Suka",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS085: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 144.4,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 82,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 12005,
+      "line_start": 12005,
+      "volume": "CD4"
+     },
+     "quote": "Barosaangenomen,watmenweetaanstokerijenvan Minuassa.Naeenige"
+    }
+   ],
+   "id": "H:MINUASSA_BAROS_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Minuassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS006: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 145.6,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 21.0,
     "y": 87,
@@ -38013,6 +39450,87 @@
    "z": 0.0
   },
   {
+   "cluster": {
+    "x": 19.917,
+    "y": 89,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2538,
+      "line_start": 2534,
+      "volume": "GM07"
+     },
+     "quote": "'t Verongelucken van de patchallangs de Wind en de Zalpetersoeker, van welk d'eerst- gen. op den T\" may jongsleden in 't wederkeren van p.\" Auwer') (werwaard deselve ge- sonden was om een gedeelte van de persoenen, welke haar met den herwaart gesondenen panglima Moara Laout en den poungoulou Berbangsa Diradja in al te groten getale hadden g'embarqueerd, terug te halen) tusschen Padang en p.\" Chinco"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3282,
+      "line_start": 3279,
+      "volume": "GM07"
+     },
+     "quote": "den Padangsen panglima radja Moara Laout en den pangouloe Berbangsa di Radja, welke sedert haar aankomst alhier op het eyland Edam sijn geplaast geweest, met haar gevolg samen ten getale van 14 koppen met de jongst vertrockene schepen na Banda te versenden."
+    }
+   ],
+   "id": "H:MOARA_LAOUT_PADANG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Moara Laout",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS117: panglima; RS125: Padangsen panglima radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Edam; Banda | Padang; p.\" Chinco.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 89.0,
+   "z": 0.6
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 79,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 13729,
+      "line_start": 13728,
+      "volume": "GM06"
+     },
+     "quote": "3) Radja Pasisir word als zesjarige „Keizer\" van Indrapura, aanvankelijk onder regent schap van Mohammadsjah, hij regeerde tot omtrent 1723."
+    }
+   ],
+   "id": "H:MOHAMMADSJAH_INDRAPURA_1704",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Mohammadsjah",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS071: regentschap). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapura. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1704,
+    1704
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 146.8,
+   "y": 79.0,
+   "z": 1.5
+  },
+  {
    "anchor": null,
    "cluster": {
     "x": 22.038,
@@ -38044,7 +39562,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 128.8,
+   "x": 148.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -38083,6 +39601,42 @@
    "x": 2.4,
    "y": 54.0,
    "z": -5.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 92,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12821,
+      "line_start": 12820,
+      "volume": "GM07"
+     },
+     "quote": "dat zeeker Padanger, Orangkaja Kitchil genaamd, aldaer in de regering mogte werden ge- trocken"
+    }
+   ],
+   "id": "H:ORANGKAJA_KITCHIL_PADANG_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Orangkaja Kitchil",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS169: Padanger). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang.",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 149.2,
+   "y": 92.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -38531,7 +40085,7 @@
    "place_id": "PLACE:BATANGCAPAS",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 130.0,
+   "x": 150.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -38567,8 +40121,296 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 131.2,
+   "x": 151.6,
    "y": 80.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 42.0,
+    "y": 82,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 21081,
+      "line_start": 21080,
+      "volume": "GM06"
+     },
+     "quote": "bij Tarusan is Qampon Malangit een slecht element;"
+    }
+   ],
+   "id": "H:QAMPON_MALANGIT_TARUSAN_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Qampon Malangit",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS079: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Tarusan. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Tarusan",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 152.8,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 94,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 17449,
+      "line_start": 17448,
+      "volume": "GM07"
+     },
+     "quote": "oorlog tussen de Engelsen en de streek van Anak Sungai onder Ra4ia Gelumat:"
+    }
+   ],
+   "id": "H:RA4IA_GELUMAT_ANAK_SUNGAI_1719",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Ra4ia Gelumat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS193: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Anak Sungai. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1719,
+    1719
+   ],
+   "place_hint": "Anak Sungai",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 154.0,
+   "y": 94.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.0,
+    "y": 89,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3285,
+      "line_start": 3284,
+      "volume": "GM07"
+     },
+     "quote": "(Hofman ontving te Priaman een brie/, zogenaamd van den ,.Koning van Minangcaboe\" Racija Gagaraiamj."
+    }
+   ],
+   "id": "H:RACIJA_GAGARAIAM_MINANGKABAU_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Racija Gagaraiam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS127: „Koning van Minangcaboe\"). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Minangcaboe; Priaman. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Minangcaboe",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 155.2,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 93,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 15569,
+      "line_start": 15567,
+      "volume": "GM07"
+     },
+     "quote": "een geschil tussen Rac^a Pasisir Barat en enige van zijn mantris werd met behulp van het V.O.C, personeel beëindigd: een andere Radja Pasisir, neef van Suruaso, trouwde te Padang met de dochter van den panglima: zf/n gevolg van 60 mensen ging naar het bovenland terug)."
+    }
+   ],
+   "id": "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Rac^a Pasisir Barat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS182: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 156.4,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 88,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 21381,
+      "line_start": 21379,
+      "volume": "CD4"
+     },
+     "quote": "In1713wasdeCompagnieinmoeilijkhedengeraaktmetdensultanvan Menangkabau, radjaGagarAlam, wat aan heel de Westkust onrustver­ oorzaakte."
+    }
+   ],
+   "id": "H:RADJAGAGARALAM_MINANGKABAU_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radjaGagarAlam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS009: sultan van Menangkabau). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Menangkabau; Westkust. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Menangkabau",
+   "place_id": "PLACE:UMUM",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 157.6,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 92,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12246,
+      "line_start": 12246,
+      "volume": "GM07"
+     },
+     "quote": "4) Radja Achmatsjah wordt dl. VI, p. 306 als Engels gezind vermeld."
+    }
+   ],
+   "id": "H:RADJA_ACHMATSJAH_NOPLACE_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Achmatsjah",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS165: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 158.8,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 91,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 10731,
+      "line_start": 10729,
+      "volume": "GM07"
+     },
+     "quote": "Ook hadde sig tot Padang vervoegd den hoofdregent van Majulte Radja Adil en aldaar verhaal gedaan wegens de gepleegde geweldenarijen der Engelse in sijne landen, mitsgaders hoe sij hem uyt deselve en sijne besiilinge verjaagd hadden,"
+    }
+   ],
+   "id": "H:RADJA_ADIL_MAJULTE_1716",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Adil",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS152: hoofdregent van Majulte). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Majulte; Padang.",
+   "period": [
+    1716,
+    1716
+   ],
+   "place_hint": "Majulte",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 160.0,
+   "y": 91.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 96,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 25433,
+      "line_start": 25433,
+      "volume": "GM07"
+     },
+     "quote": "panglima Radja Alam. zonden brieven en geschenkjes aan de Hoge Regering:"
+    }
+   ],
+   "id": "H:RADJA_ALAM_NOPLACE_1721",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Alam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS216: panglima). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: weduwe [Radja Perempuan, baris 25428] (tanpa sisi kerabat).",
+   "period": [
+    1721,
+    1721
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 161.2,
+   "y": 96.0,
    "z": 1.5
   },
   {
@@ -38734,6 +40576,78 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 94.594,
+    "y": 92,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12206,
+      "line_start": 12205,
+      "volume": "GM07"
+     },
+     "quote": "gestelden hoofdregent Radja Alam onder den anderen wel verdeeld geworden, dog in een beroepene land vergadering wederom bevredigt waren"
+    }
+   ],
+   "id": "H:RADJA_ALAM_TOBOH_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Alam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS157: gestelden hoofdregent). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Toboh.",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Toboh",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 162.4,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 130,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 3223,
+      "line_start": 3215,
+      "volume": "CD6"
+     },
+     "quote": "Op dezelfde dag en terzelfder plaatse tekenden de sutan en de 10 panghulus van de V Kotta’s een geheel gelijkluidende over­ eenkomst. Wij volstaan met de verwijzing naar het vorige docu­ ment. Hetzelfde geschiedt ten aanzien van radja Angke en de zes panghulus van de VII Kotta’s; van sutan Maradja Lello en de 4 panghulus der XII Kotta’s; van de twee hoofdregenten en de 6 panghulus van Tiku; en voor den radja en 6 panghulus van Ulaka, die respectievelijk op 13, 13, 13, 14 en 15 October 1755 volkomen gelijkluidende overeenkomsten tekenden."
+    }
+   ],
+   "id": "H:RADJA_ANGKE_VII_KOTTAS_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Angke",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS044: radja; de zes panghulus van de VII Kotta’s). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: VII Kotta’s. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "VII Kotta’s",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 163.6,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 28.58,
     "y": 41,
     "z": 0.756
@@ -38763,7 +40677,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 132.4,
+   "x": 164.8,
    "y": 41.5,
    "z": 1.5
   },
@@ -38805,6 +40719,150 @@
   {
    "anchor": null,
    "cluster": {
+    "x": -0.406,
+    "y": 82,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 11976,
+      "line_start": 11972,
+      "volume": "CD4"
+     },
+     "quote": "Baros op Sumatra’s Westcust den 17°\" dag van de maand May a° 1707, en naar de Mahometaansche wyse in ’t jaar 1123, op den 15e“ dag der maand Saphar,3) was geteykend in Maleytse letteren: Radja-Baros en Radja Minuassa."
+    }
+   ],
+   "id": "H:RADJA_BAROS_BAROS_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja-Baros",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS001: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros.",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 166.0,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.068,
+    "y": 82,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 12002,
+      "line_start": 12000,
+      "volume": "CD4"
+     },
+     "quote": "zonden de gecommitteerden radja-Baros met gevolgnaar Singkel, om de regentenvangenoemdeplaatsuitte noodigen naar Baros te komen,wat geschiedde."
+    }
+   ],
+   "id": "H:RADJA_BAROS_BAROS_1707_2",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja-Baros",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS004: met gevolg). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros; Singkel. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 167.2,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 94,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 17408,
+      "line_start": 17405,
+      "volume": "GM07"
+     },
+     "quote": "in de maend april met de 2 medegegeve patchallangs van d'E. Comp.' en 25 wel bemande inlandse vaartuygen ondernomen en na wensch uytgevoerd was. alsoo de regenten van die 2 plaatsen benevens de nabijgelege negorie Boukongan ') haerzelve op de verschijninge van Radja Baros niet alleen hadden onderworpen,"
+    }
+   ],
+   "id": "H:RADJA_BAROS_BAROS_1719",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Baros",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS190: Radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros; Singkel; Trumon; Boukongan.",
+   "period": [
+    1719,
+    1719
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 168.4,
+   "y": 94.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 95,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 21209,
+      "line_start": 21207,
+      "volume": "GM07"
+     },
+     "quote": "Tot Baros hadden de Zuyderbatassers*) eenige rebelliën aangeregt en al verscheyde Barosse ingesetenen om hals gebragt, tegens welcke Radja Baros in persoon meende op te trecken,"
+    }
+   ],
+   "id": "H:RADJA_BAROS_BAROS_1720",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Baros",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS197: Radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros.",
+   "period": [
+    1720,
+    1720
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 169.6,
+   "y": 95.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 21.58,
     "y": 81,
     "z": 0.756
@@ -38834,7 +40892,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 133.6,
+   "x": 170.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -38886,9 +40944,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 0.0,
+    "x": -0.406,
     "y": 87,
-    "z": 0.0
+    "z": 0.372
    },
    "evidence": [
     {
@@ -38925,7 +40983,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 134.8,
+   "x": 172.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -38961,7 +41019,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 136.0,
+   "x": 173.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -38997,7 +41055,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 137.2,
+   "x": 174.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -39144,6 +41202,42 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 94.594,
+    "y": 135,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 9196,
+      "line_start": 9193,
+      "volume": "CD6"
+     },
+     "quote": "en den hoofdregent Baginda Maharadja Lello, dies tweede, radja Darat, en de 7 panghoulou’s van den lande Natter en dies onderhoorige districten ter andere zyde."
+    }
+   ],
+   "id": "H:RADJA_DARAT_NATTER_1760",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Darat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS050: dies tweede). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Natter.",
+   "period": [
+    1760,
+    1760
+   ],
+   "place_hint": "Natter",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 175.6,
+   "y": 135.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 21.737,
     "y": 80,
     "z": -1.575
@@ -39183,8 +41277,44 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 138.4,
+   "x": 176.8,
    "y": 80.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 22.038,
+    "y": 89,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4706,
+      "line_start": 4705,
+      "volume": "GM07"
+     },
+     "quote": "te Padang werd het college van penghuius met 3 tot de gebruikelijke 13 aangevuld, terwijl de eerste penghulu datuk bendahara Radja Darat pang-"
+    }
+   ],
+   "id": "H:RADJA_DARAT_PADANG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Darat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS129: eerste penghulu datuk bendahara [panglima di baris 4714]). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 178.0,
+   "y": 89.0,
    "z": 1.5
   },
   {
@@ -39226,6 +41356,186 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 94.594,
+    "y": 88,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 40635,
+      "line_start": 40633,
+      "volume": "GM06"
+     },
+     "quote": "Radja Dihilir kwam weer te voorschijn en hield zich rustig evenals de ook gepardonneerde Sri Amar en StUan Padang Mangia, de hoofden te Baros waren onderling in goede verhouding;"
+    }
+   ],
+   "id": "H:RADJA_DIHILIR_NOPLACE_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Dihilir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS096: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 179.2,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38814,
+      "line_start": 38812,
+      "volume": "GM06"
+     },
+     "quote": "het pardon aan Sri Amar en Sutan Padang Mangis uxis niet uitgereikt, daar zij in de Tnacht der vijanden zijn; Radja di Hilir is uit het gezicht geraakt;"
+    }
+   ],
+   "id": "H:RADJA_DI_HILIR_NOPLACE_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja di Hilir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS093: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 180.4,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 89,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3263,
+      "line_start": 3260,
+      "volume": "GM07"
+     },
+     "quote": "De gesaghebber') soo haest niet op Praiman verschenen was. of de hoofden der omhergelegene negorijen waeren haarselve mede komen onderwerpen, excepto alleen de volkeren van Salappan en Sambilang Cottas, die den Oulackansen regent Radja Djouhan Pahalawan Alam onafscheydelijk bleven aankleven"
+    }
+   ],
+   "id": "H:RADJA_DJOUHAN_PAHALAWAN_ALAM_OULACKA_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Djouhan Pahalawan Alam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS120: Oulackansen regent). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Oulacka; Salappan en Sambilang Cottas.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Oulacka",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 181.6,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.594,
+    "y": 89,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2518,
+      "line_start": 2513,
+      "volume": "GM07"
+     },
+     "quote": "d'Eenigste volkeren, welke haar doenmaals nog eenigsints veriegen maakte, waren die van Toedjoe. Salapan en Sambilan Cottas, uytmakende de bovenlanden van Priaman, die wel genegen waren om bij hare jongste vernieuwde contracten met d'E. Comp. te volhar den, maar aan d'andere zijde haar niet konden separeeren van den verjaagden Oulaccasen hoofdregent Radja Djouhan Palawan Alam, op wiens herstellinge sij gedurigh aandrongen, als zijnde deselve regenten wel ten meerendeele aan hem vermaagschapt"
+    }
+   ],
+   "id": "H:RADJA_DJOUHAN_PALAWAN_ALAM_OULACCA_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Djouhan Palawan Alam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS114: verjaagden Oulaccasen hoofdregent). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Oulacca; Toedjoe, Salapan en Sambilan Cottas (bovenlanden van Priaman). Penanda kerabat pada CSV bacaan: als zijnde deselve regenten wel ten meerendeele aan hem vermaagschapt (tanpa sisi kerabat).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Oulacca",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 182.8,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 14.0,
+    "y": 89,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3276,
+      "line_start": 3270,
+      "volume": "GM07"
+     },
+     "quote": "dat men de herstellinge van de twee hoofdregenlen van dese Regering soude versoeken, onder conditie dat sij haar vooraf per- sonelijk tot Priaman aen den gesaghebber souden hebben te onderwerpen en den eed aen d' E. Comp.*^ te vernieuwen, gelijk ook kort daerop was geschiet, eerst door de regenten der Salappan en Sambilangh Cottas en daags daeraan door Radja Djouhan met een gevolg van ruym 2000 man, alle met assagajen en houwers gewapend, dog meest met schrik en vrees beladen."
+    }
+   ],
+   "id": "H:RADJA_DJOUHAN_PRIAMAN_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Djouhan",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS124: twee hoofdregenlen). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Priaman.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 184.0,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 20.594,
     "y": 77,
     "z": 0.372
@@ -39255,7 +41565,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 139.6,
+   "x": 185.2,
    "y": 77.0,
    "z": 1.5
   },
@@ -39334,6 +41644,186 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 95.068,
+    "y": 88,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 825,
+      "line_start": 822,
+      "volume": "GM07"
+     },
+     "quote": "door 2 Manangcaboese Vorsten, gen.' Radja Gagaralam en Radja Saurouas- sa'), gepretendeerde afVomelingen uyl het huys der oude Kfcyseren van dal rijk. welke op zet door de rebellen uyl dien hoofde met een grote magt uyt het gebergte waren afgekomen met intentie om (aen) de strand vol keren weder onder dat rijk te brengen"
+    }
+   ],
+   "id": "H:RADJA_GAGARALAM_MINANGKABAU_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Gagaralam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS100: Manangcaboese Vorsten). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Manangcaboe. Penanda kerabat pada CSV bacaan: gepretendeerde afVomelingen uyl het huys der oude Kfcyseren van dal rijk (tanpa sisi kerabat).",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Manangcaboe",
+   "place_id": "PLACE:UMUM",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 186.4,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 34.594,
+    "y": 89,
+    "z": -9.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4719,
+      "line_start": 4717,
+      "volume": "GM07"
+     },
+     "quote": "De Maningcaboese Vorst Radja Gagaralam Pagaroedjang tegens verwagtinge een nader attentaat hadde ondernomen op de landen en 's Comp. veldschans tot Priaman onder 't beleyd van den priesterlijcken veldheer Sijoenjoe'),"
+    }
+   ],
+   "id": "H:RADJA_GAGARALAM_PAGAROEDJANG_MINANGKABAU_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Gagaralam Pagaroedjang",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS130: Maningcaboese Vorst). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Maningcaboe; Priaman.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Maningcaboe",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 187.6,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.068,
+    "y": 89,
+    "z": -10.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2494,
+      "line_start": 2491,
+      "volume": "GM07"
+     },
+     "quote": "De Maningcabousen Vorst Radja Gagar Alam sed.' geen beweginge gemaakt hadde om sijne afkomst na de benedenlanden te hervatten en verscheyde voorname bo- venlandse negorijen haar gesubmitteert en vergiffenisse versogt hadden, overdat sij de vijandlijke ondernemingen van Radja Souroeassa hadden ondersteund,"
+    }
+   ],
+   "id": "H:RADJA_GAGAR_ALAM_MINANGKABAU_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Gagar Alam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS108: Maningcabousen Vorst). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Maningcabou.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Maningcabou",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 188.8,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 90,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 6554,
+      "line_start": 6552,
+      "volume": "GM07"
+     },
+     "quote": "het was rustig ter Westkust: men trachtte door een zending van enige regenten rechtstreeks contact met Radja Gagar Alam, ook Ra^ja Surasoan geheten,"
+    }
+   ],
+   "id": "H:RADJA_GAGAR_ALAM_OOK_RA_JA_SURASOAN_GEHETEN_WESTKUST_1715",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Gagar Alam, ook Ra^ja Surasoan geheten",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS138: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Westkust. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1715,
+    1715
+   ],
+   "place_hint": "Westkust",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 190.0,
+   "y": 90.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 42.0,
+    "y": 93,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 16365,
+      "line_start": 16362,
+      "volume": "GM07"
+     },
+     "quote": "aan Radja Hitam te Tarusan werden dezelfde eerbewijzen toegekend als aan den Radja van Baros wegens zijn,, voormalige vrije heer- schapplje\"; de mant ris van Indrapura blijven klagen over den Sultan, die zich ook mengde in de twisten in Mandjuta;"
+    }
+   ],
+   "id": "H:RADJA_HITAM_TE_TARUSAN_TARUSAN_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Hitam te Tarusan",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS185: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Tarusan. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Tarusan",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 191.2,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 21.0,
     "y": 76,
     "z": 0.0
@@ -39363,7 +41853,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 140.8,
+   "x": 192.4,
    "y": 76.0,
    "z": 1.5
   },
@@ -39399,8 +41889,80 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 142.0,
+   "x": 193.6,
    "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 14.0,
+    "y": 87,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 36646,
+      "line_start": 36646,
+      "volume": "GM06"
+     },
+     "quote": "(Men gaf den hoofdregent aldaar. Radja Ibrahim, daarom geen geschenk;"
+    }
+   ],
+   "id": "H:RADJA_IBRAHIM_PRIAMAN_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ibrahim",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS086: hoofdregent aldaar). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Priaman. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 194.8,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 13.594,
+    "y": 89,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 3259,
+      "line_start": 3258,
+      "volume": "GM07"
+     },
+     "quote": "Radja Ibrahim. van Priaman. kwam zich te Padang onderwerpen)."
+    }
+   ],
+   "id": "H:RADJA_IBRAHIM_PRIAMAN_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ibrahim",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS119: van Priaman). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Priaman; Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 196.0,
+   "y": 89.0,
    "z": 1.5
   },
   {
@@ -39435,8 +41997,116 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 143.2,
+   "x": 197.2,
    "y": 86.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 42.0,
+    "y": 91,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 10755,
+      "line_start": 10753,
+      "volume": "GM07"
+     },
+     "quote": "dal de seduclie door hem oftewel door desselvs soon off haar toedoen was geschied en dat hij uyt vreese voor siraf derwaard gevlugl was."
+    }
+   ],
+   "id": "H:RADJA_ITAM_HIJ_TROUSSANG_1716",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Itam [hij]",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS155: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Troussang; Tigaballa Cotta. Penanda kerabat pada CSV bacaan: door hem oftewel door desselvs soon (tanpa sisi kerabat).",
+   "period": [
+    1716,
+    1716
+   ],
+   "place_hint": "Troussang",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 198.4,
+   "y": 91.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 41.594,
+    "y": 91,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 10747,
+      "line_start": 10743,
+      "volume": "GM07"
+     },
+     "quote": "Den hoofdregent van Troussang, Radja Itam, had sig drie maanden bevorens buyten communicatie der Padangse regeering begeven na de Tigaballa ') Colta en sig daardoor sus pect gemaakt aan seekere menschendieverij. hoewel naderhand hadde genotifi ceerd, wat reden hem tot vertrek bewogen hadde, namentlijk de liefde tot zijn vaderland, als zijnde een afstammeling uyt voorsz. district."
+    }
+   ],
+   "id": "H:RADJA_ITAM_TROUSSANG_1716",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Itam",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS153: hoofdregent van Troussang). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Troussang; Tigaballa Cotta. Penanda kerabat pada CSV bacaan: zijnde een afstammeling uyt voorsz. district (tanpa sisi kerabat).",
+   "period": [
+    1716,
+    1716
+   ],
+   "place_hint": "Troussang",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 199.6,
+   "y": 91.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 130,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2744,
+      "line_start": 2739,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, gecontracteert en beëedigd door voornoemde panghoulous van Cottatenga, den 31 Maart anno 1755, en na de Maleidsche reeckening den 18 van de maand Djumadilachir, jaar 1168 na de vlucht van Mahomed, ter presentie van den panglima- moeda van Padang, radja I.ingang en panghoeloes Marahindo Baginda radja en radja Mangsoer als getuigen."
+    }
+   ],
+   "id": "H:RADJA_I_INGANG_PADANG_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja I.ingang",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS038: panglima-moeda van Padang). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Cottatenga.",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 200.8,
+   "y": 130.0,
    "z": 1.5
   },
   {
@@ -39507,7 +42177,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 144.4,
+   "x": 202.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -39586,6 +42256,164 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 20.594,
+    "y": 130,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 1821,
+      "line_start": 1815,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, gecontracteert en b’eedigt door voormelde Jan du Perthuang Bagindo Southan Laranque in de negory Troussang, den 2d9° February 1755 en na de Maleytse reekening den 21 van de maand Arbiolaschia 63“) van den iare na de vlugt van Mahometh 1168, ter presentie van den panglima-moedo van Padang, radja Lingangh, en de panghoulous dato Cavo Mara Hindo Bagindo- radja en radja Mangsor als getuygen"
+    }
+   ],
+   "id": "H:RADJA_LINGANGH_PADANG_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Lingangh",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS016: panglima-moedo van Padang). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Troussang.",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 203.2,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.068,
+    "y": 130,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 1953,
+      "line_start": 1948,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, b’eedigt en opnieuw opgedragen in de negorie Zillida, den 5dc° February 1755, en na de Maleytse reekening den 24'\"° van de maand Arbiolachir, na de vlugt van Mahomet 1168, ter presentie van den panglima-moeda van Padang, Radja Lin- gang, en de ponghoulous Dato Cajo Mara Hindo Bagindo-radja en Radja Mangsor, als getuygen"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2011,
+      "line_start": 2006,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, be-eedigt en opnieuw opgedragen in de negorie Peynang, den 6den February 1755, en na de Maleytse reekening den 25ste\" van de maand Arbiolachir 1168, ’t jaar na de vlugt van Mahometh, ter presentie van den panglima-moedo van Padang, Radja Lingang, en de ponghoulous Dato Cayo Mara Hindo Bagindo-radja, en Radja Mangsor, als getuygen"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2048,
+      "line_start": 2044,
+      "volume": "CD6"
+     },
+     "quote": "Aldus vernieuwt, g’amplieert en be-eedigt in de negorie Bat- tang Cappas, op de groote bale, den 9de\" February anno 1755, ter presentie van den panglima-moedo van Padang, Radja Lingang, en de ponghoulous Dato Cayo Mara Hindo Bagindo-radja, en Radja Mangsor, als getuvgen"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2088,
+      "line_start": 2083,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, gecontracteert en b’eedigt door voormelde ponghoulous van Tello den 9 Februari 1755, en na de Maleydse reekening den 1' van de maand Jumadielawal, 1168 jaeren na de vlugt van Mahometh,79) ter presentie van den ponglima-moedo van Padang, Radja Lingang, en de ponghoulous Dato Cajo Mara Hindo Bagindo-radja en Radia Mangsor als getuygen"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2586,
+      "line_start": 2583,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, gecontracteert en b’eedigt in de negorie Indra­ poura, den 15d\" February 1755, ter presentie van den panglima- moedo van Padang, Radja Lingang, en de ponghoulous Dato Cayo Mara Hindo Bagindo-radja en Radja Mangsor, als getuygen"
+    }
+   ],
+   "id": "H:RADJA_LINGANG_PADANG_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Lingang",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS019: panglima-moeda van Padang; RS021: panglima-moedo van Padang; RS024: panglima-moedo van Padang; RS027: ponglima-moedo van Padang; RS031: panglima-moedo van Padang). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Battang Cappas | Padang; Indrapoura | Padang; Peynang | Padang; Tello | Padang; Zillida.",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 204.4,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.58,
+    "y": 130,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2651,
+      "line_start": 2647,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gedaan, verbonden en beëedigd in de negory Pauw, den 3‘\"° Maart 1755, en na de Maleidsche reecquening den 18 van de maand Djumadilakir 1168, ter presentie van pangliema-moeda van Padang, radja Lingang en de panghoeloes Bangbansa de radja, radja Bahien, radja d’Helje 110) en radja Gandrin als getuigen"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 3198,
+      "line_start": 3192,
+      "volume": "CD6"
+     },
+     "quote": "Aldus gecontracteerd, beëedigd en geteekend door voor­ noemde regenten ten poste Priamang, in de veldschans Vreden- burg, den 13 October 1755, na de Maleidsche reekening den 8 van de maand Atmaharim,131*) van den jare na de vlucht van Mahomed 1169, ten overstaan van den tuanco pangliema van Padang, radja Lingang en de 4 panghoeloes, dato Cayo, radja Mangsoe, radja d’Hillier en radja Boevang, als getuigen"
+    }
+   ],
+   "id": "H:RADJA_LINGANG_PADANG_1755_2",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Lingang",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS035: pangliema-moeda van Padang; RS041: tuanco pangliema van Padang). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Pauw | Padang; Priamang.",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 205.6,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 76.015,
     "y": 48,
     "z": -2.739
@@ -39615,8 +42443,44 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 145.6,
+   "x": 206.8,
    "y": 48.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.068,
+    "y": 92,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12244,
+      "line_start": 12244,
+      "volume": "GM07"
+     },
+     "quote": "2) Radja Sulaiman was de zoon van Gulemai's stiefvader. Radja Mahkota, vgl. dl. VI, p. 863."
+    }
+   ],
+   "id": "H:RADJA_MAHKOTA_NOPLACE_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mahkota",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS164: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: Gulemai's stiefvader; vader van Radja Sulaiman (tanpa sisi kerabat).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 208.0,
+   "y": 92.0,
    "z": 1.5
   },
   {
@@ -39741,7 +42605,7 @@
    "place_id": "PLACE:TIKU",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 146.8,
+   "x": 209.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -39930,7 +42794,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 148.0,
+   "x": 210.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -39966,7 +42830,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 149.2,
+   "x": 211.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -40073,16 +42937,160 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 150.4,
+   "x": 212.8,
    "y": 80.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": -0.406,
+    "x": 21.0,
+    "y": 90,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 7062,
+      "line_start": 7061,
+      "volume": "GM07"
+     },
+     "quote": "men bood Radja Manuasa V aan als vriend naar Pa dang te komen:"
+    }
+   ],
+   "id": "H:RADJA_MANUASA_PADANG_1715",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Manuasa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS139: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1715,
+    1715
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 214.0,
+   "y": 90.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 88,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 840,
+      "line_start": 836,
+      "volume": "GM07"
+     },
+     "quote": "door Radja Soeroewassa, die men vernam, dal middelerwijle met zijn bijhebben de magt gemarcheerd was na de negorij Paeuw, ontrent Vh uuren gaens boven Padang gelegen, weshalven men goedgevonden had ook aen hem af te vaerdigen den Sulthan van Indrapoura benevens Radja Manuassa van Baros, als sijnde twee neutrale persoonen ten eynde desen prins des doenelijk mede in datselve verstand te brengen,"
+    }
+   ],
+   "id": "H:RADJA_MANUASSA_VAN_BAROS_BAROS_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Manuassa van Baros",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS105: neutrale persoonen). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros; Paeuw.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 215.2,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 89,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4737,
+      "line_start": 4733,
+      "volume": "GM07"
+     },
+     "quote": "Zelfs was'er door de dood van Radja Baros op die plaatse^) geen de minste opschuddinge veroorsaakt onder de regenten, maar hadde deselve unanimiter en met con currentie der ouderlingen des volks bij provisie en op onse approbatie tot sijn successeur verkoren den daiou bandhara Radja Manuwassa en, dewijl de regering van die landen daar door uyt het huys van Dilheer overging in dat van Dhouloe."
+    }
+   ],
+   "id": "H:RADJA_MANUWASSA_BAROS_UYT_HET_HUYS_VAN_DILHEER_IN_DAT_VAN_DHOULOE_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Manuwassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS134: datou bandhara; successeur [van Radja Baros]). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros (uyt het huys van Dilheer in dat van Dhouloe).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Baros (uyt het huys van Dilheer in dat van Dhouloe)",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 216.4,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.0,
+    "y": 95,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 22424,
+      "line_start": 22423,
+      "volume": "GM07"
+     },
+     "quote": "(Volgens geruchten uit Baros zou een.. abouchement'' hebben plaats gehad tussen den Ko • ning van Atjeh en Radja Minangkabau:"
+    }
+   ],
+   "id": "H:RADJA_MINANGKABAU_MINANGKABAU_1720",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Minangkabau",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS205: Radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Minangkabau. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1720,
+    1720
+   ],
+   "place_hint": "Minangkabau",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 217.6,
+   "y": 95.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.068,
     "y": 87,
-    "z": 0.372
+    "z": -0.775
    },
    "evidence": [
     {
@@ -40109,16 +43117,16 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 151.6,
+   "x": 218.8,
    "y": 87.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 0.0,
+    "x": 0.58,
     "y": 82,
-    "z": 0.0
+    "z": 0.756
    },
    "evidence": [
     {
@@ -40145,16 +43153,52 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 152.8,
+   "x": 220.0,
    "y": 82.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 0.068,
+    "x": -1.083,
+    "y": 82,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 11976,
+      "line_start": 11972,
+      "volume": "CD4"
+     },
+     "quote": "Baros op Sumatra’s Westcust den 17°\" dag van de maand May a° 1707, en naar de Mahometaansche wyse in ’t jaar 1123, op den 15e“ dag der maand Saphar,3) was geteykend in Maleytse letteren: Radja-Baros en Radja Minuassa."
+    }
+   ],
+   "id": "H:RADJA_MINUASSA_BAROS_1707_2",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Minuassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS002: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros.",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 221.2,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.58,
     "y": 87,
-    "z": -0.775
+    "z": 0.756
    },
    "evidence": [
     {
@@ -40181,7 +43225,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 154.0,
+   "x": 222.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -40287,8 +43331,80 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 155.2,
+   "x": 223.6,
    "y": 80.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": -0.406,
+    "y": 89,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4740,
+      "line_start": 4737,
+      "volume": "GM07"
+     },
+     "quote": "soo hadden de Padangse mi nisters ons voorgedragen tot datou bandhara eenen Radja Oesson*), zijnde een broeders- soon en bij gebrek van mannelijcke descendenten ook de naaste erfgenaam van den over ledenen Radja, eendeels om daardoor eenig genoegen toe te brengen aan de Dilheerse,"
+    }
+   ],
+   "id": "H:RADJA_OESSON_BAROS_DILHEERSE_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Oesson",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS135: voorgedragen tot datou bandhara). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros (Dilheerse). Penanda kerabat pada CSV bacaan: zijnde een broeders-soon en bij gebrek van mannelijcke descendenten ook de naaste erfgenaam van den overledenen Radja (tanpa sisi kerabat).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Baros (Dilheerse)",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 224.8,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.0,
+    "y": 142,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 12511,
+      "line_start": 12504,
+      "volume": "CD6"
+     },
+     "quote": "Aldus nader gecontracteert, beëedigt en geteekendt door voor­ noemde regenten, aan boord van ’s E. Comp1\" schip IJselmonde, ter rheede voor Moara Tanjong, den 19 Juli 1767, en na de Maleydsche reekening den 21e° dag der maand Saffer na de vlugt van Mahometh, ten overstaan van den affgesant van ’t Minang- cabosche hoff, Radja Paminger Laut, den keyser van Indrapoura, Sulthan Mahamet-scha, den koning van Trousang, Jawalou-alam, den Padangschen ponghulu Soetang Bongsoe,"
+    }
+   ],
+   "id": "H:RADJA_PAMINGER_LAUT_MINANGKABAU_1767",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Paminger Laut",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS056: den affgesant van ’t Minangcabosche hoff). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Minangcabosche hoff; Moara Tanjong.",
+   "period": [
+    1767,
+    1767
+   ],
+   "place_hint": "Minangcabosche hoff",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 226.0,
+   "y": 142.0,
    "z": 1.5
   },
   {
@@ -40504,9 +43620,297 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 77.0,
+    "x": 95.58,
+    "y": 92,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 13608,
+      "line_start": 13606,
+      "volume": "GM07"
+     },
+     "quote": "bij fndrapura zouden 34 pepertuinen zijn. waarvan de opbrengst echter maar gering is. waarom niet wordt ingegaan op het verzoek van Radja Pasisir Barat er een factory op te richten.)"
+    }
+   ],
+   "id": "H:RADJA_PASISIR_BARAT_INDRAPURA_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasisir Barat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS171: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: fndrapura. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "fndrapura",
+   "place_id": "PLACE:UMUM",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 227.2,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 76.594,
     "y": 79,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 13729,
+      "line_start": 13728,
+      "volume": "GM06"
+     },
+     "quote": "3) Radja Pasisir word als zesjarige „Keizer\" van Indrapura, aanvankelijk onder regent schap van Mohammadsjah, hij regeerde tot omtrent 1723."
+    }
+   ],
+   "id": "H:RADJA_PASISIR_INDRAPURA_1704",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasisir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS070: „Keizer\" van Indrapura). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapura. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1704,
+    1704
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 228.4,
+   "y": 79.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.594,
+    "y": 96,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 25428,
+      "line_start": 25424,
+      "volume": "GM07"
+     },
+     "quote": "het gebruikelijke gezantschap van Radja Suruaso verscheen nog niet te Padang. mogelijk wegens een oorlog tussen Minangkabau en Limakaum: Radja Pasisir, Ko ning van ïndrapura. vertrok 5 maart na zijn jaarlijks bezoek aan Padang naar zijn rijk, hij be loofde het nodige hout voor het onderhoud van de pagar te I. te leveren: depanglima van Padang met 12 penghulus. de Radja en de penghulus van Baros en Radja Perempuan. weduwe van"
+    }
+   ],
+   "id": "H:RADJA_PASISIR_INDRAPURA_1721",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasisir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS212: Koning van ïndrapura). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: ïndrapura; Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1721,
+    1721
+   ],
+   "place_hint": "ïndrapura",
+   "place_id": "PLACE:UMUM",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 229.6,
+   "y": 96.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.594,
+    "y": 93,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 15569,
+      "line_start": 15567,
+      "volume": "GM07"
+     },
+     "quote": "een geschil tussen Rac^a Pasisir Barat en enige van zijn mantris werd met behulp van het V.O.C, personeel beëindigd: een andere Radja Pasisir, neef van Suruaso, trouwde te Padang met de dochter van den panglima: zf/n gevolg van 60 mensen ging naar het bovenland terug)."
+    }
+   ],
+   "id": "H:RADJA_PASISIR_SURUASO_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasisir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS183: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Suruaso; Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: neef van Suruaso; trouwde te Padang met de dochter van den panglima (tanpa sisi kerabat).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 230.8,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.594,
+    "y": 94,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 17404,
+      "line_start": 17403,
+      "volume": "GM07"
+     },
+     "quote": "(Radja Suruaso zond geen gezantschap, maar een brief door middel van zijn neef Radja Pasisir om zün vriendschap te betuigen:"
+    }
+   ],
+   "id": "H:RADJA_PASISIR_SURUASO_1719",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasisir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS189: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Suruaso. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: zijn neef [van Radja Suruaso] (tanpa sisi kerabat).",
+   "period": [
+    1719,
+    1719
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 232.0,
+   "y": 94.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 92,
     "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12232,
+      "line_start": 12227,
+      "volume": "GM07"
+     },
+     "quote": "Ook had den Sultan van Indrapoura Radja Pasisser bij zijn aanwesen op Padang ver haald, hoe gem. Engelse natie hem bij een brief aangeboden hadden de geheele landstreek van Anak Songije aan hem te restitueeren. ingevalle hij imand sijner bloedmagen op Ma- julle als hoofd wilde plaatsen, dog dat hij sulx, als een bondgenoot van d'E. Comp. en ge- noegsaam van de irouweloosheyt der Engelse bewust zijnde. hadde afgeslagen en den brief gescheurd."
+    }
+   ],
+   "id": "H:RADJA_PASISSER_INDRAPURA_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasisser",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS161: den Sultan van Indrapoura). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapoura; Padang; Anak Songije; Majulle. Penanda kerabat pada CSV bacaan: imand sijner bloedmagen (tanpa sisi kerabat).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Indrapoura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 233.2,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 93,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 14942,
+      "line_start": 14937,
+      "volume": "GM07"
+     },
+     "quote": "Den Maningcaboescn Prince Radja Sourouassa van meeninge soude zijn een nader be- sendinge na Padang te doen en daartoe te gebruyken sijnen neef. Radja Pasissir gen.', die dan aldaar meteenen stond te trouwen met de dogter van den panglima, dog dit berigt is ten deele onwaar bevonden, dewijl op den 27*^\" octob. uyi de bovenlanden tot Padang ver scheen Sulthan Abdul Jaliel *), ouder broeder van gem. prince, verseld van 8 man- trys en 80 andere Maningcabers."
+    }
+   ],
+   "id": "H:RADJA_PASISSIR_PADANG_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pasissir",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS175: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Penanda kerabat pada CSV bacaan: sijnen neef [van Radja Sourouassa]; stond te trouwen met de dogter van den panglima (tanpa sisi kerabat).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 234.4,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 91,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 21646,
+      "line_start": 21641,
+      "volume": "CD4"
+     },
+     "quote": "Inwylen is den secretaris Bernard Draypon uyt syne com­ missie van Indrapoera ook weder teruggecomen met berigt, dat den sultan, Radja Passisir Barat en syne 20 mantrijs ’t contract, in den jare 1663 met d’E. Comp,c aengegaen, op een plegtige wyse door aflegginge van den eed op haren alcoran vernieuwt"
+    }
+   ],
+   "id": "H:RADJA_PASSISIR_BARAT_INDRAPURA_1716",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Passisir Barat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS013: den sultan). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapoera.",
+   "period": [
+    1716,
+    1716
+   ],
+   "place_hint": "Indrapoera",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 235.6,
+   "y": 91.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.068,
+    "y": 79,
+    "z": -0.775
    },
    "evidence": [
     {
@@ -40533,8 +43937,80 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 156.4,
+   "x": 236.8,
    "y": 79.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 88,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 828,
+      "line_start": 827,
+      "volume": "GM07"
+     },
+     "quote": "had men Radja Passissir Barai, Sulthan van Indrapoura. doenmaels tot Padang zijn"
+    }
+   ],
+   "id": "H:RADJA_PASSISSIR_BARAI_INDRAPURA_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Passissir Barai",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS102: Sulthan van Indrapoura). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapoura; Padang.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Indrapoura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 238.0,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 89,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4731,
+      "line_start": 4729,
+      "volume": "GM07"
+     },
+     "quote": "ook waren die in 'l Majutse rijck mede geëynigt en de meeste volckeren van daer nae Indrapoura onder Radja Passissir Barat geretireert om de gedurige vexatie der Engelse te ontgaan,"
+    }
+   ],
+   "id": "H:RADJA_PASSISSIR_BARAT_INDRAPURA_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Passissir Barat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS132: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapoura; Majutte.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Indrapoura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 239.2,
+   "y": 89.0,
    "z": 1.5
   },
   {
@@ -40571,6 +44047,186 @@
    "title_line_id": null,
    "x": 49.2,
    "y": 72.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.58,
+    "y": 88,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD4.md",
+      "line_end": 21382,
+      "line_start": 21381,
+      "volume": "CD4"
+     },
+     "quote": "Natuurlijk waren de bewoners van Paoeh, onder hun roof- zuchtigen radja Pera, er dadelijk bij om die gelegenheid te profiteeren."
+    }
+   ],
+   "id": "H:RADJA_PERA_PAOEH_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Pera",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS010: radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Paoeh. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Paoeh",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 240.4,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.068,
+    "y": 96,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 25428,
+      "line_start": 25424,
+      "volume": "GM07"
+     },
+     "quote": "het gebruikelijke gezantschap van Radja Suruaso verscheen nog niet te Padang. mogelijk wegens een oorlog tussen Minangkabau en Limakaum: Radja Pasisir, Ko ning van ïndrapura. vertrok 5 maart na zijn jaarlijks bezoek aan Padang naar zijn rijk, hij be loofde het nodige hout voor het onderhoud van de pagar te I. te leveren: depanglima van Padang met 12 penghulus. de Radja en de penghulus van Baros en Radja Perempuan. weduwe van"
+    }
+   ],
+   "id": "H:RADJA_PEREMPUAN_NOPLACE_1721",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Perempuan",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS215: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: weduwe van [panglima Radja Alam, baris 25433] (tanpa sisi kerabat).",
+   "period": [
+    1721,
+    1721
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 241.6,
+   "y": 96.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 24.5,
+    "y": 82,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 22053,
+      "line_start": 22051,
+      "volume": "GM06"
+     },
+     "quote": "De rust onder den inlander continueert, hoewel de oneenigheden tusschen den hoofdponglou Radja Pouty tot Pauw met sijne medeponglous nog niet schijnt op te houden"
+    }
+   ],
+   "id": "H:RADJA_POUTY_PAUW_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Pouty",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS080: hoofdponglou (en sijne medeponglous)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Pauw.",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Pauw",
+   "place_id": "PLACE:PAUH",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 242.8,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 24.094,
+    "y": 82,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 21079,
+      "line_start": 21077,
+      "volume": "GM06"
+     },
+     "quote": "de hoofdpenghulu van Pauh Radja Putih bezocht 8 dec. Padang met vele ongegronde klachten, zijn aanmatiging heeft de andere penghulus van hem vervreemd, zodat geen gevaar van hem dreigt;"
+    }
+   ],
+   "id": "H:RADJA_PUTIH_PAUH_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Putih",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS076: hoofdpenghulu van Pauh). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Pauh; Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Pauh",
+   "place_id": "PLACE:PAUH",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 244.0,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 93.917,
+    "y": 88,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 825,
+      "line_start": 822,
+      "volume": "GM07"
+     },
+     "quote": "door 2 Manangcaboese Vorsten, gen.' Radja Gagaralam en Radja Saurouas- sa'), gepretendeerde afVomelingen uyl het huys der oude Kfcyseren van dal rijk. welke op zet door de rebellen uyl dien hoofde met een grote magt uyt het gebergte waren afgekomen met intentie om (aen) de strand vol keren weder onder dat rijk te brengen"
+    }
+   ],
+   "id": "H:RADJA_SAUROUASSA_MINANGKABAU_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Saurouassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS101: Manangcaboese Vorsten). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Manangcaboe. Penanda kerabat pada CSV bacaan: gepretendeerde afVomelingen uyl het huys der oude Kfcyseren van dal rijk (tanpa sisi kerabat).",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Manangcaboe",
+   "place_id": "PLACE:UMUM",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 245.2,
+   "y": 88.0,
    "z": 1.5
   },
   {
@@ -40648,6 +44304,232 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 35.0,
+    "y": 92,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12810,
+      "line_start": 12805,
+      "volume": "GM07"
+     },
+     "quote": "Op den 6^\" november laastleden was met een kleen gevolg tol Padang verschenen zee keren Souian AbduI Jahl.diegezegl wierd te zijn de ouder broeder van den Maningcaboese prins Radja Soeroeassa, ten eynde om te betuygen de waere neyginge van 't gem.'\" huys om de vriendschap met d'E. Comp. opreglelijck te onderhouden en nademael hij niet vóór den 10*^\" december daaraanvolgende sijn inireede hadde gedaan, was'r onder den inlander een gerugt ontstaan, alsdai hij geen broeder [was] van gem. Vorst, maar een valsche"
+    }
+   ],
+   "id": "H:RADJA_SOEROEASSA_MINANGKABAU_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Soeroeassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS168: Maningcaboese prins). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Maningcaboe. Penanda kerabat pada CSV bacaan: gezegl ... de ouder broeder [Souian AbduI Jahl] (tanpa sisi kerabat).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Maningcaboe",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 246.4,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.0,
+    "y": 96,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 24396,
+      "line_start": 24394,
+      "volume": "GM07"
+     },
+     "quote": "Van de Manincaboesen Prins Radja Soeroeassa was in het gepasseerde jaar geen ge- sandschap affgekomen, 'tgeen bij gerugte wierd toegeschreven aan een geresen oorlog tus- schen sijne volkeren en die van Limacaon ')."
+    }
+   ],
+   "id": "H:RADJA_SOEROEASSA_MINANGKABAU_1721",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Soeroeassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS207: Manincaboesen Prins). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Manincabou; Limacaon.",
+   "period": [
+    1721,
+    1721
+   ],
+   "place_hint": "Manincabou",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 247.6,
+   "y": 96.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 96.038,
+    "y": 88,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 840,
+      "line_start": 836,
+      "volume": "GM07"
+     },
+     "quote": "door Radja Soeroewassa, die men vernam, dal middelerwijle met zijn bijhebben de magt gemarcheerd was na de negorij Paeuw, ontrent Vh uuren gaens boven Padang gelegen, weshalven men goedgevonden had ook aen hem af te vaerdigen den Sulthan van Indrapoura benevens Radja Manuassa van Baros, als sijnde twee neutrale persoonen ten eynde desen prins des doenelijk mede in datselve verstand te brengen,"
+    }
+   ],
+   "id": "H:RADJA_SOEROEWASSA_PAEUW_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Soeroewassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS103: desen prins). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Paeuw; Padang.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Paeuw",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 248.8,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.58,
+    "y": 89,
+    "z": -9.244
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2494,
+      "line_start": 2491,
+      "volume": "GM07"
+     },
+     "quote": "De Maningcabousen Vorst Radja Gagar Alam sed.' geen beweginge gemaakt hadde om sijne afkomst na de benedenlanden te hervatten en verscheyde voorname bo- venlandse negorijen haar gesubmitteert en vergiffenisse versogt hadden, overdat sij de vijandlijke ondernemingen van Radja Souroeassa hadden ondersteund,"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 2503,
+      "line_start": 2500,
+      "volume": "GM07"
+     },
+     "quote": "lijk ook de verjaagde regenten van Ticou en Mangopo reets tol Padang hadden gedaan en daarom weder hersteld waren op onse nadere approbatie en niettegenstaande de Maning- cabose prins Radja Souroeassa bij het voornemen was gebleven om de strandlanden, wel kers eygendom hij sig toeschrijft, onder zijn gebied te brengen"
+    }
+   ],
+   "id": "H:RADJA_SOUROEASSA_MINANGKABAU_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Souroeassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS109: TIDAK_ADA; RS111: Maningcabose prins). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Maningcabou | Maningcabou; Padang.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Maningcabou",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 250.0,
+   "y": 89.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.0,
+    "y": 91,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 9443,
+      "line_start": 9442,
+      "volume": "GM07"
+     },
+     "quote": "last hadden uyt name van den Maningcabousen Vorst en den prince Radja Souroeassa"
+    }
+   ],
+   "id": "H:RADJA_SOUROEASSA_MINANGKABAU_1716",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Souroeassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS145: prince (met den Maningcabousen Vorst)). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Maningcabou.",
+   "period": [
+    1716,
+    1716
+   ],
+   "place_hint": "Maningcabou",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 251.2,
+   "y": 91.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 35.0,
+    "y": 93,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 14942,
+      "line_start": 14937,
+      "volume": "GM07"
+     },
+     "quote": "Den Maningcaboescn Prince Radja Sourouassa van meeninge soude zijn een nader be- sendinge na Padang te doen en daartoe te gebruyken sijnen neef. Radja Pasissir gen.', die dan aldaar meteenen stond te trouwen met de dogter van den panglima, dog dit berigt is ten deele onwaar bevonden, dewijl op den 27*^\" octob. uyi de bovenlanden tot Padang ver scheen Sulthan Abdul Jaliel *), ouder broeder van gem. prince, verseld van 8 man- trys en 80 andere Maningcabers."
+    }
+   ],
+   "id": "H:RADJA_SOUROUASSA_MINANGKABAU_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Sourouassa",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS174: Maningcaboescn Prince). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Maningcabou. Penanda kerabat pada CSV bacaan: sijnen neef. Radja Pasissir; ouder broeder Sulthan Abdul Jaliel (tanpa sisi kerabat).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Maningcabou",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "x": 252.4,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 77.0,
     "y": 87,
     "z": 0.0
@@ -40677,8 +44559,44 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 157.6,
+   "x": 253.6,
    "y": 87.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 93.917,
+    "y": 92,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12244,
+      "line_start": 12244,
+      "volume": "GM07"
+     },
+     "quote": "2) Radja Sulaiman was de zoon van Gulemai's stiefvader. Radja Mahkota, vgl. dl. VI, p. 863."
+    }
+   ],
+   "id": "H:RADJA_SULAIMAN_NOPLACE_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Sulaiman",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS163: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: de zoon van Gulemai's stiefvader. Radja Mahkota (tanpa sisi kerabat).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 254.8,
+   "y": 92.0,
    "z": 1.5
   },
   {
@@ -40715,6 +44633,150 @@
    "title_line_id": null,
    "x": -1.2,
    "y": 42.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.068,
+    "y": 94,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 17404,
+      "line_start": 17403,
+      "volume": "GM07"
+     },
+     "quote": "(Radja Suruaso zond geen gezantschap, maar een brief door middel van zijn neef Radja Pasisir om zün vriendschap te betuigen:"
+    }
+   ],
+   "id": "H:RADJA_SURUASO_SURUASO_1719",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Suruaso",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS188: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Suruaso. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC). Penanda kerabat pada CSV bacaan: zijn neef Radja Pasisir (tanpa sisi kerabat).",
+   "period": [
+    1719,
+    1719
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 256.0,
+   "y": 94.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.58,
+    "y": 96,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 25428,
+      "line_start": 25424,
+      "volume": "GM07"
+     },
+     "quote": "het gebruikelijke gezantschap van Radja Suruaso verscheen nog niet te Padang. mogelijk wegens een oorlog tussen Minangkabau en Limakaum: Radja Pasisir, Ko ning van ïndrapura. vertrok 5 maart na zijn jaarlijks bezoek aan Padang naar zijn rijk, hij be loofde het nodige hout voor het onderhoud van de pagar te I. te leveren: depanglima van Padang met 12 penghulus. de Radja en de penghulus van Baros en Radja Perempuan. weduwe van"
+    }
+   ],
+   "id": "H:RADJA_SURUASO_SURUASO_1721",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Suruaso",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS211: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Suruaso; Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1721,
+    1721
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 257.2,
+   "y": 96.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 95,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 21244,
+      "line_start": 21243,
+      "volume": "GM07"
+     },
+     "quote": "(Radja Suruasso schreef de vriendschap met de V.O.C, te willen onderhouden, men zond hem een geschenk, waard 50 rsd., voor de helft voor rekening der Padangse regenten)."
+    }
+   ],
+   "id": "H:RADJA_SURUASSO_SURUASSO_1720",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Suruasso",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS200: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Suruasso. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1720,
+    1720
+   ],
+   "place_hint": "Suruasso",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 258.4,
+   "y": 95.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 41.594,
+    "y": 93,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 14990,
+      "line_start": 14989,
+      "volume": "GM07"
+     },
+     "quote": "Om de zuyd had Radja Troussang aangehaald en na Padang opgesonden seeker in lands vaartuyg,"
+    }
+   ],
+   "id": "H:RADJA_TROUSSANG_TROUSSANG_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Troussang",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS179: Radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Troussang; Padang.",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Troussang",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 259.6,
+   "y": 93.0,
    "z": 1.5
   },
   {
@@ -40784,7 +44846,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 158.8,
+   "x": 260.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -40820,8 +44882,80 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 160.0,
+   "x": 262.0,
    "y": 81.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 99,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 32391,
+      "line_start": 32389,
+      "volume": "GM07"
+     },
+     "quote": "de panglima en penghulus van Padang klagen over De Groot en den maleisen schrijver Ra^ja ïbrahim: 4 overleden penghulus. nl. te Kota Tengah, Bqjang, Kinari en Baros werden vervan gen;"
+    }
+   ],
+   "id": "H:RA_JA_IBRAHIM_PADANG_1724",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Ra^ja ïbrahim",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS226: maleisen schrijver). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1724,
+    1724
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 263.2,
+   "y": 99.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.0,
+    "y": 99,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 31336,
+      "line_start": 31334,
+      "volume": "GM07"
+     },
+     "quote": "een geschil tussen den ouden Racüa Airha(^i en een van zijn penghulus over zekeren moordenaar Ra^ja Minangkelang. dien de oude Vorst uit het gebied der bondgenoten verbande:"
+    }
+   ],
+   "id": "H:RA_JA_MINANGKELANG_AIRHA_I_1724",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Ra^ja Minangkelang",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS218: moordenaar). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Airha(^i. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1724,
+    1724
+   ],
+   "place_hint": "Airha(^i",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 264.4,
+   "y": 99.0,
    "z": 1.5
   },
   {
@@ -40856,7 +44990,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 161.2,
+   "x": 265.6,
    "y": 68.0,
    "z": 1.5
   },
@@ -40962,8 +45096,44 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 162.4,
+   "x": 266.8,
    "y": 41.5,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 14.068,
+    "y": 89,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4719,
+      "line_start": 4717,
+      "volume": "GM07"
+     },
+     "quote": "De Maningcaboese Vorst Radja Gagaralam Pagaroedjang tegens verwagtinge een nader attentaat hadde ondernomen op de landen en 's Comp. veldschans tot Priaman onder 't beleyd van den priesterlijcken veldheer Sijoenjoe'),"
+    }
+   ],
+   "id": "H:SIJOENJOE_PRIAMAN_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sijoenjoe",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS131: priesterlijcken veldheer). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Priaman.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 268.0,
+   "y": 89.0,
    "z": 1.5
   },
   {
@@ -40998,7 +45168,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 163.6,
+   "x": 269.2,
    "y": 38.0,
    "z": 1.5
   },
@@ -41184,7 +45354,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 164.8,
+   "x": 270.4,
    "y": 84.0,
    "z": 1.5
   },
@@ -41304,6 +45474,42 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 21.0,
+    "y": 142,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 12511,
+      "line_start": 12504,
+      "volume": "CD6"
+     },
+     "quote": "Aldus nader gecontracteert, beëedigt en geteekendt door voor­ noemde regenten, aan boord van ’s E. Comp1\" schip IJselmonde, ter rheede voor Moara Tanjong, den 19 Juli 1767, en na de Maleydsche reekening den 21e° dag der maand Saffer na de vlugt van Mahometh, ten overstaan van den affgesant van ’t Minang- cabosche hoff, Radja Paminger Laut, den keyser van Indrapoura, Sulthan Mahamet-scha, den koning van Trousang, Jawalou-alam, den Padangschen ponghulu Soetang Bongsoe,"
+    }
+   ],
+   "id": "H:SOETANG_BONGSOE_PADANG_1767",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Soetang Bongsoe",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS059: den Padangschen ponghulu). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Moara Tanjong.",
+   "period": [
+    1767,
+    1767
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 271.6,
+   "y": 142.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:GEADOPTEERDE_SOON_1679",
    "cluster": {
     "x": 35.068,
@@ -41340,6 +45546,42 @@
    "z": -5.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 92,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12810,
+      "line_start": 12805,
+      "volume": "GM07"
+     },
+     "quote": "Op den 6^\" november laastleden was met een kleen gevolg tol Padang verschenen zee keren Souian AbduI Jahl.diegezegl wierd te zijn de ouder broeder van den Maningcaboese prins Radja Soeroeassa, ten eynde om te betuygen de waere neyginge van 't gem.'\" huys om de vriendschap met d'E. Comp. opreglelijck te onderhouden en nademael hij niet vóór den 10*^\" december daaraanvolgende sijn inireede hadde gedaan, was'r onder den inlander een gerugt ontstaan, alsdai hij geen broeder [was] van gem. Vorst, maar een valsche"
+    }
+   ],
+   "id": "H:SOUIAN_ABDUI_JAHL_PADANG_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Souian AbduI Jahl",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS167: TIDAK_ADA). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang; Maningcaboe. Penanda kerabat pada CSV bacaan: die gezegl wierd te zijn de ouder broeder van den Maningcaboese prins Radja Soeroeassa (gerucht betwist: geen broeder van gem. Vorst) (tanpa sisi kerabat).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 272.8,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 47.352,
     "y": 36,
@@ -41373,6 +45615,150 @@
    "x": 58.0,
    "y": 36.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 95.068,
+    "y": 93,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 15006,
+      "line_start": 15005,
+      "volume": "GM07"
+     },
+     "quote": "de goudmijn werd voor 80 rsd. verhuurd aan den panglima Sri Nara:"
+    }
+   ],
+   "id": "H:SRI_NARA_NOPLACE_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sri Nara",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS180: panglima). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": null,
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 274.0,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 56.0,
+    "y": 96,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 24456,
+      "line_start": 24454,
+      "volume": "GM07"
+     },
+     "quote": "panglima Sri Nara kreeg de goudmijn van Salida weer voor 80 rsd. voor eenjaar, maar wegens de komst van bergmeester Mettenius zag hij daarvan qf:"
+    }
+   ],
+   "id": "H:SRI_NARA_SALIDA_1721",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sri Nara",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS208: panglima). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Salida. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1721,
+    1721
+   ],
+   "place_hint": "Salida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 275.2,
+   "y": 96.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 96.038,
+    "y": 92,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12213,
+      "line_start": 12212,
+      "volume": "GM07"
+     },
+     "quote": "in een hevigen oorlog waren geraakt legens haren groolsten bondgenoot Sul tan Glomat') en de volkeren van Anak Songije."
+    }
+   ],
+   "id": "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sultan Glomat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS159: grootsten bondgenoot [der Engelsen]). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Anak Songije.",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Anak Songije",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 276.4,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.65,
+    "y": 92,
+    "z": 1.301
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12243,
+      "line_start": 12241,
+      "volume": "GM07"
+     },
+     "quote": "t) Sultan Gulemat, een door de Engelsen gesteunde pretendent-Vorst van Mandjuta, In 1695 nog minderjarig, In 1713 door de Engelsen na een opstand van de bevolking hersteld, waarop hij een verdrag met hen sloot {British. nr. 32); nadat hij mei hen in strijd raakte, werd hij in 1717 afgezet."
+    }
+   ],
+   "id": "H:SULTAN_GULEMAT_MANDJUTA_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sultan Gulemat",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS162: een door de Engelsen gesteunde pretendent-Vorst van Mandjuta). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Mandjuta. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Mandjuta",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 277.6,
+   "y": 92.0,
+   "z": 1.5
   },
   {
    "anchor": "H:RADJA_MALAPHAR_1663",
@@ -41532,7 +45918,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 166.0,
+   "x": 278.8,
    "y": 70.0,
    "z": 1.5
   },
@@ -41568,7 +45954,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 167.2,
+   "x": 280.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -41643,6 +46029,42 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 93,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 14942,
+      "line_start": 14937,
+      "volume": "GM07"
+     },
+     "quote": "Den Maningcaboescn Prince Radja Sourouassa van meeninge soude zijn een nader be- sendinge na Padang te doen en daartoe te gebruyken sijnen neef. Radja Pasissir gen.', die dan aldaar meteenen stond te trouwen met de dogter van den panglima, dog dit berigt is ten deele onwaar bevonden, dewijl op den 27*^\" octob. uyi de bovenlanden tot Padang ver scheen Sulthan Abdul Jaliel *), ouder broeder van gem. prince, verseld van 8 man- trys en 80 andere Maningcabers."
+    }
+   ],
+   "id": "H:SULTHAN_ABDUL_JALIEL_PADANG_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sulthan Abdul Jaliel",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS177: Sulthan). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Padang. Penanda kerabat pada CSV bacaan: ouder broeder van gem. prince [Radja Sourouassa] (tanpa sisi kerabat).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 281.2,
+   "y": 93.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 77.0,
     "y": 67,
@@ -41714,6 +46136,42 @@
    "z": 6.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 142,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 12511,
+      "line_start": 12504,
+      "volume": "CD6"
+     },
+     "quote": "Aldus nader gecontracteert, beëedigt en geteekendt door voor­ noemde regenten, aan boord van ’s E. Comp1\" schip IJselmonde, ter rheede voor Moara Tanjong, den 19 Juli 1767, en na de Maleydsche reekening den 21e° dag der maand Saffer na de vlugt van Mahometh, ten overstaan van den affgesant van ’t Minang- cabosche hoff, Radja Paminger Laut, den keyser van Indrapoura, Sulthan Mahamet-scha, den koning van Trousang, Jawalou-alam, den Padangschen ponghulu Soetang Bongsoe,"
+    }
+   ],
+   "id": "H:SULTHAN_MAHAMET_SCHA_INDRAPURA_1767",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sulthan Mahamet-scha",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS057: den keyser van Indrapoura). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapoura; Moara Tanjong.",
+   "period": [
+    1767,
+    1767
+   ],
+   "place_hint": "Indrapoura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 282.4,
+   "y": 142.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:DEWI_GROOTMOEDER_1673",
    "cluster": {
     "x": 77.527,
@@ -41748,6 +46206,52 @@
    "x": 25.6,
    "y": 48.0,
    "z": 6.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.0,
+    "y": 130,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2562,
+      "line_start": 2560,
+      "volume": "CD6"
+     },
+     "quote": "1. Dragen den Sulthan Mamet-chia, den Manca-boemie en twin­ tig mentries van Indrapoura hare landen in volle eygendom en gehoorsaamheid op aan de Comp"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 2591,
+      "line_start": 2589,
+      "volume": "CD6"
+     },
+     "quote": "Lager diverse Maleydse carracters, beteekenende de naamen van de indeesen vermelden Sulthan Mamet-chia, den Manca-boemi en twintig mantries van Indrapoura."
+    }
+   ],
+   "id": "H:SULTHAN_MAMET_CHIA_INDRAPURA_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sulthan Mamet-chia",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS029: Sulthan; RS033: Sulthan). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Indrapoura.",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Indrapoura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 283.6,
+   "y": 130.0,
+   "z": 1.5
   },
   {
    "anchor": "H:AGHA_METCHA_LETTER_1667",
@@ -41822,6 +46326,78 @@
    "z": -6.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 1.038,
+    "y": 82,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 21080,
+      "line_start": 21079,
+      "volume": "GM06"
+     },
+     "quote": "te Baros werd Sutan Djambu „ufochiel ofte volmacht\" van den Radja;"
+    }
+   ],
+   "id": "H:SUTAN_DJAMBU_BAROS_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sutan Djambu",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS077: „ufochiel ofte volmacht\" van den Radja). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: Baros. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 284.8,
+   "y": 82.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.594,
+    "y": 130,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD6.md",
+      "line_end": 3223,
+      "line_start": 3215,
+      "volume": "CD6"
+     },
+     "quote": "Op dezelfde dag en terzelfder plaatse tekenden de sutan en de 10 panghulus van de V Kotta’s een geheel gelijkluidende over­ eenkomst. Wij volstaan met de verwijzing naar het vorige docu­ ment. Hetzelfde geschiedt ten aanzien van radja Angke en de zes panghulus van de VII Kotta’s; van sutan Maradja Lello en de 4 panghulus der XII Kotta’s; van de twee hoofdregenten en de 6 panghulus van Tiku; en voor den radja en 6 panghulus van Ulaka, die respectievelijk op 13, 13, 13, 14 en 15 October 1755 volkomen gelijkluidende overeenkomsten tekenden."
+    }
+   ],
+   "id": "H:SUTAN_MARADJA_LELLO_XII_KOTTAS_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "sutan Maradja Lello",
+   "note": "Bacaan ranji_1700_1790_statements.csv (RS045: sutan; de 4 panghulus der XII Kotta’s). Nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Tempat tertulis: XII Kotta’s. Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC).",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "XII Kotta’s",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "x": 286.0,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 1.038,
     "y": 54,
@@ -41888,7 +46464,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 168.4,
+   "x": 287.2,
    "y": 48.0,
    "z": 1.5
   }
@@ -43314,9 +47890,9 @@
    "id": "PLACE:COTTATENGA",
    "label": "Cottatenga",
    "lane_z": 0,
-   "last_year": 1681,
+   "last_year": 1703,
    "n_attestations": 29,
-   "n_holders": 3,
+   "n_holders": 4,
    "pattern": "cott?a\\s*-?t[ae]ng|cotat|cota\\s*tenga|kota\\s*teng|koto",
    "researcher_glosses": [],
    "slot_x": 28,
@@ -43345,9 +47921,9 @@
    "id": "PLACE:SILLIDA",
    "label": "Sillida / Salida",
    "lane_z": 0,
-   "last_year": 1681,
+   "last_year": 1721,
    "n_attestations": 70,
-   "n_holders": 7,
+   "n_holders": 8,
    "pattern": "sill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [],
    "slot_x": 56,
@@ -43475,9 +48051,9 @@
    "id": "PLACE:PADANG",
    "label": "Padang",
    "lane_z": 0,
-   "last_year": 1712,
+   "last_year": 1767,
    "n_attestations": 95,
-   "n_holders": 54,
+   "n_holders": 74,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -43504,9 +48080,9 @@
    "id": "PLACE:PRIAMAN",
    "label": "Priaman / Pariaman",
    "lane_z": 0,
-   "last_year": 1711,
+   "last_year": 1714,
    "n_attestations": 94,
-   "n_holders": 13,
+   "n_holders": 17,
    "pattern": "pr[iy]?aman|pariaman|priamon",
    "researcher_glosses": [],
    "slot_x": 14,
@@ -43597,9 +48173,9 @@
    "id": "PLACE:TARUSAN",
    "label": "Tarusan",
    "lane_z": 0,
-   "last_year": 1681,
+   "last_year": 1767,
    "n_attestations": 8,
-   "n_holders": 0,
+   "n_holders": 7,
    "pattern": "tarus|troes+an|trous+an|troessang|trusan|trou?sh?an",
    "researcher_glosses": [
     {
@@ -43657,9 +48233,9 @@
    "id": "PLACE:INDRAPURA",
    "label": "Indrapura",
    "lane_z": 0,
-   "last_year": 1712,
+   "last_year": 1767,
    "n_attestations": 128,
-   "n_holders": 28,
+   "n_holders": 36,
    "pattern": "indra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
@@ -43691,9 +48267,9 @@
    "id": "PLACE:BAROS",
    "label": "Barus (Baros)",
    "lane_z": 0,
-   "last_year": 1712,
+   "last_year": 1720,
    "n_attestations": 22,
-   "n_holders": 10,
+   "n_holders": 21,
    "pattern": "baros|barus|sinckel|singkel|sillebar|celebar",
    "researcher_glosses": [],
    "slot_x": 0,
@@ -43717,9 +48293,9 @@
    "id": "PLACE:MINANGKABAU",
    "label": "Minangkabau (pedalaman)",
    "lane_z": -10,
-   "last_year": 1686,
+   "last_year": 1767,
    "n_attestations": 70,
-   "n_holders": 13,
+   "n_holders": 23,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|pagar|pagaroy|pagaru",
    "researcher_glosses": [
     {
@@ -43756,9 +48332,9 @@
    "id": "PLACE:BANDAR_X",
    "label": "Bandar X",
    "lane_z": 0,
-   "last_year": 1678,
+   "last_year": 1713,
    "n_attestations": 12,
-   "n_holders": 0,
+   "n_holders": 1,
    "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|ajer\\s*had[gj]|cambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
    "researcher_glosses": [
     {
@@ -43951,9 +48527,9 @@
    "id": "PLACE:PAUH",
    "label": "Pauw / Pauh",
    "lane_z": 0,
-   "last_year": 1680,
+   "last_year": 1707,
    "n_attestations": 9,
-   "n_holders": 0,
+   "n_holders": 2,
    "pattern": "pa+uw|pauh",
    "researcher_glosses": [],
    "slot_x": 24.5,
@@ -44034,9 +48610,9 @@
    "id": "PLACE:UMUM",
    "label": "Pesisir barat (tempat tak tentu)",
    "lane_z": 0,
-   "last_year": 1693,
+   "last_year": 1767,
    "n_attestations": 19,
-   "n_holders": 8,
+   "n_holders": 45,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,
@@ -54221,6 +58797,19 @@
     "CD3"
    ]
   },
+  "H:BAGINDA_MAHARADJA_LELLO_NATTER_1760": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-109",
+    "LM-110"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:BENDAHARA_ACEH_PERAK_1655": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54350,6 +58939,18 @@
     "DR1666-1667"
    ]
   },
+  "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-113"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:INDRAPURA_LETTER_COLLECTIVE_1663": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54363,6 +58964,32 @@
    ],
    "volumes": [
     "DR1663"
+   ]
+  },
+  "H:JAN_DU_PERTHUANG_BAGINDO_SOUTHAN_LARANQUE_TROUSSANG_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
+  "H:JAWALOU_ALAM_TROUSANG_1767": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-113"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
    ]
   },
   "H:JDP_INDRAGIRI_1664": {
@@ -54546,6 +59173,19 @@
     "CD4"
    ]
   },
+  "H:MINUASSA_BAROS_1707": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-091",
+    "LM-092"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
   "H:MOARA_LAOUT_PADANG_1712": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54656,6 +59296,32 @@
     "DR1663"
    ]
   },
+  "H:RADJAGAGARALAM_MINANGKABAU_1713": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-093"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
+  "H:RADJA_ANGKE_VII_KOTTAS_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:RADJA_BALEY_MESIANGH_1666": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54687,6 +59353,32 @@
    ],
    "volumes": [
     "CD2"
+   ]
+  },
+  "H:RADJA_BAROS_BAROS_1707": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-091",
+    "LM-092"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
+  "H:RADJA_BAROS_BAROS_1707_2": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-091",
+    "LM-092"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
    ]
   },
   "H:RADJA_CARBAO_1663": {
@@ -54724,6 +59416,19 @@
     "DR1666-1667"
    ]
   },
+  "H:RADJA_DARAT_NATTER_1760": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-109",
+    "LM-110"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:RADJA_EBRAHIM_TIKU_1695": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54750,6 +59455,20 @@
     "CD3"
    ]
   },
+  "H:RADJA_I_INGANG_PADANG_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:RADJA_KETJIL_1688": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54761,6 +59480,48 @@
    ],
    "volumes": [
     "GM05"
+   ]
+  },
+  "H:RADJA_LINGANGH_PADANG_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
+  "H:RADJA_LINGANG_PADANG_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
+  "H:RADJA_LINGANG_PADANG_1755_2": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
    ]
   },
   "H:RADJA_MALAPHAR_1663": {
@@ -54858,6 +59619,31 @@
     "CD4"
    ]
   },
+  "H:RADJA_MINUASSA_BAROS_1707_2": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-091",
+    "LM-092"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
+  "H:RADJA_PAMINGER_LAUT_MINANGKABAU_1767": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-113"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:RADJA_PANJANG_1663": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -54896,6 +59682,31 @@
    ],
    "volumes": [
     "GM05"
+   ]
+  },
+  "H:RADJA_PASSISIR_BARAT_INDRAPURA_1716": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-095",
+    "LM-096"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
+   ]
+  },
+  "H:RADJA_PERA_PAOEH_1713": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-093"
+   ],
+   "source_documents": [
+    "CD4"
+   ],
+   "volumes": [
+    "CD4"
    ]
   },
   "H:RADJA_SILLEMAN_1663": {
@@ -55116,6 +59927,18 @@
     "CD3"
    ]
   },
+  "H:SOETANG_BONGSOE_PADANG_1767": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-113"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:SOON_KEYSER_1676": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -55232,6 +60055,32 @@
     "DR1681"
    ]
   },
+  "H:SULTHAN_MAHAMET_SCHA_INDRAPURA_1767": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-113"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
+  "H:SULTHAN_MAMET_CHIA_INDRAPURA_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:SULTHAN_MONGHAMETSA_1667": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -55250,6 +60099,20 @@
    ],
    "volumes": [
     "DR1666-1667"
+   ]
+  },
+  "H:SUTAN_MARADJA_LELLO_XII_KOTTAS_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
    ]
   },
   "H:TOMMONGON_BAROS_1679": {
@@ -55279,7 +60142,8 @@
   "DR1679",
   "DR1680",
   "GM03",
-  "GM06"
+  "GM06",
+  "GM07"
  ],
  "title_lines": [
   {
@@ -55710,9 +60574,9 @@
   }
  ],
  "years": {
-  "attested_max": 1758,
+  "attested_max": 1767,
   "attested_min": 1640,
-  "max": 1720,
+  "max": 1790,
   "min": 1625
  }
 }
