@@ -378,3 +378,9 @@ Akibat bagi register ini:
 **Tidak dilakukan.** Tidak ada skor, peringkat, uji kemaknaan, atau kesimpulan bahwa daftar UU menyalin atau menyatakan daftar VOC. Daftar UU mana pun dengan kurang dari 10 nama dilabeli terlalu kecil untuk disimpulkan. Hanya dua daftar (LST01, LST02) yang dihitung; daftar lain tidak dimasukkan sebelum aturan ini diperluas lewat bagian baru.
 
 **Catatan naskah.** LST01 berjudul "penghulu nan duo belas" tetapi memuat 18 nama; LST02 melompati kata urut `keenam` (dari `kelima` ke `ketujuh`); keduanya dicatat sebagai keadaan naskah, bukan kesalahan yang diperbaiki. Pembacaan batas nama bergantung pada koma dan titik transliterasi (Bagian 12).
+
+### 16b. Varian pasca-hitung (ditulis SESUDAH hasil aturan Bagian 16 dilihat; tidak menggantikannya)
+
+**Keterbukaan.** Penghitungan menurut aturan 16 (tidak diubah) menghasilkan LST01: 6 `BENTUK_SAMA`, 10 `TIDAK_ADA_BENTUK_SAMA`, 2 `TIDAK_DIHITUNG`; LST02: 11 `TIDAK_ADA_BENTUK_SAMA`. Setelah itu penulis melihat bahwa kata jabatan `Bandaharo` (dan `Mandahari`) pada setiap nama LST02 menjadi kata pertama kunci sehingga semua nama LST02 berkunci `bandaharo ...` dan tidak mungkin cocok dengan bentuk VOC. Itu cacat rancangan aturan 16, bukan hasil yang bermakna. Varian B ditulis sesudah melihat hasil itu, jadi pengaruh pengetahuan tersebut pada rancangan harus diperhitungkan pembaca.
+
+**Varian B.** Sama dengan aturan 16, ditambah membuang kata jabatan `bandaharo`, `mandahari`, dan `bendahara` sebelum kunci diambil. Hasil kedua varian dilaporkan berdampingan pada kolom `result` (aturan 16) dan `result_b` (varian B); tidak ada yang dipilih sebagai "yang benar". Batasan lain aturan 16 tetap berlaku (bukan identitas, tanpa skor, kurang dari 10 nama dilabeli terlalu kecil).
