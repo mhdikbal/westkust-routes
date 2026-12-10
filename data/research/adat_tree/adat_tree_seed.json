@@ -762,6 +762,37 @@
         {
           "locator": {
             "file": "docs/GM/GeneraleMissiven_4.md",
+            "line_end": 6742,
+            "line_start": 6741,
+            "volume": "GM04"
+          },
+          "quote": "den tommagon tot Priaman Catip Moeda *) den Cottatengsen"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_4.md",
+            "line_end": 6753,
+            "line_start": 6752,
+            "volume": "GM04"
+          },
+          "quote": "Katib Miida komt in contracten tussen 1668 en maart 1681 voor als tumenggung* BOms tevens als „maleyta schrijver\"."
+        }
+      ],
+      "holder_id": "H:CATIP_MOEDA_PRIAMAN_1676",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM4 (surat 28 Nov 1676): disebut tommagon di Priaman yang mengusir pengikut Nachoda Pocty. Catatan editor GM4: Katib Muda (Catip Moeda) dalam kontrak 1668 sampai Maret 1681 tercatat sebagai tumenggung sekaligus juru tulis Melayu. Ejaan OCR dikutip apa adanya. Tidak ditautkan dengan pemegang lain.",
+      "period": "1676",
+      "place_hint": "Priaman",
+      "polity": "OTHER",
+      "source_form": "den tommagon tot Priaman Catip Moeda",
+      "title_line_id": "TITLE:TOMMONGON_PESISIR_UTARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_4.md",
             "line_end": 6785,
             "line_start": 6781,
             "volume": "GM04"
@@ -2397,6 +2428,28 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 9036,
+            "line_start": 9035,
+            "volume": "CD3"
+          },
+          "quote": "Bandara, radja en tommongon, mitsgaders ouderlingen"
+        }
+      ],
+      "holder_id": "H:TOMMONGON_BAROS_1679",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "CD3 (kontrak pembaruan Baros 1679): tommongon disebut pada daftar kepala negeri bersama Bandara dan radja, tanpa nama. Kalimat tidak menentukan apakah 'radja en tommongon' dua jabatan terpisah atau satu sebutan; naskah CD tanpa tanda baca asli. Tidak ditautkan dengan pemegang lain.",
+      "period": "1679",
+      "place_hint": "Baros",
+      "polity": "OTHER",
+      "source_form": "tommongon",
+      "title_line_id": "TITLE:TOMMONGON_PESISIR_UTARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1673.md",
             "line_end": 8063,
             "line_start": 8061,
@@ -3715,6 +3768,20 @@
         "Siery Nara"
       ],
       "title_line_id": "TITLE:SIRY_NARA"
+    },
+    {
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "label": "Tommongon / tumenggung (Priaman, Baros)",
+      "layer": "LOCAL_GELAR",
+      "multi_polity": true,
+      "note": "Ejaan Belanda atas gelar Temenggung pada daftar kepala negeri pesisir utara: Priaman (Catip Moeda, 1676; catatan editor GM4: dalam kontrak 1668-1681 ia tumenggung sekaligus juru tulis Melayu) dan Baros (1679, daftar kepala negeri CD3). Tidak disamakan dengan 'Raddeen Tamonggon' pada surat Inggris Pulau Cingkuk 1781; tidak ada glosa peneliti. Polity pada pemegang bernilai OTHER karena daftar polity tidak memuat Priaman dan Baros; tempat tercatat pada place_hint.",
+      "source_forms": [
+        "tommongon",
+        "tommagon",
+        "tumenggung"
+      ],
+      "title_line_id": "TITLE:TOMMONGON_PESISIR_UTARA"
     }
   ]
 }
