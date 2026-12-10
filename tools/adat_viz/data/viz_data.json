@@ -30204,6 +30204,36 @@
   },
   {
    "ids": [
+    "H:PANGLIMA_RADJA_PADANG_1688",
+    "H:RADJA_KETJIL_1688"
+   ],
+   "n": 2,
+   "names": [
+    "panglima radja",
+    "Radja Ketjil"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 63,
+   "year": 1688,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:PANGLIMA_RADJA_PADANG_1691"
+   ],
+   "n": 1,
+   "names": [
+    "panglima radja"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 66,
+   "year": 1691,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:RADJA_MANGSOR_1692"
    ],
    "n": 1,
@@ -30962,11 +30992,13 @@
   },
   {
    "ids": [
-    "H:MAHARADJA_NANDA_PRIAMAN_1691"
+    "H:MAHARADJA_NANDA_PRIAMAN_1691",
+    "H:RADJA_KITCHIL_1691"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
-    "Macharadja Nanda"
+    "Macharadja Nanda",
+    "Kitchil (Radja Kitchil)"
    ],
    "place_id": "PLACE:PRIAMAN",
    "x": 14,
@@ -33520,6 +33552,42 @@
    "type": "KIN"
   },
   {
+   "caveat": "Istilah Belanda dalam surat GM; 'zoon'/'vader' pada sumber VOC bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu surat.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_RADJA_PADANG_1688",
+   "id": "K:PANGLIMA_RADJA_RADJA_KETJIL_PARENT_CHILD_1688",
+   "kin_term": "zoon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_5.md",
+    "line_end": 12850,
+    "line_start": 12849,
+    "volume": "GM05"
+   },
+   "quote": "Radja Ketjil, zoon van panglima radja, met 82 volgelingen",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_KETJIL_1688",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Istilah Belanda dalam surat GM; 'zoon'/'vader' pada sumber VOC bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu surat.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_RADJA_PADANG_1691",
+   "id": "K:PANGLIMA_RADJA_RADJA_KITCHIL_PARENT_CHILD_1691",
+   "kin_term": "vader",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_5.md",
+    "line_end": 19069,
+    "line_start": 19067,
+    "volume": "GM05"
+   },
+   "quote": "voorn. Kitchil so door de authoriteit van sijn vader panglima radja",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_KITCHIL_1691",
+   "type": "KIN"
+  },
+  {
    "caveat": "'vermaegtschapt' = berkerabat; jenis hubungan tidak disebut; Panglima Radja juga disebut tetapi bukan pemegang pada benih.",
    "confidence": "LOW",
    "from": "H:RADJA_PASSYSIER_1697",
@@ -33894,7 +33962,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "dab1c85fdf70e70a73d3a22de0dc6a12ccc814090ffc59ad38f3319b8db622d9"
+  "seed_sha256": "f25b420d7d6b35f4c99e26a02e38d092d9f460c089a7140f07b583e4aeae3f5c"
  },
  "generic_forms": [
   {
@@ -36244,6 +36312,86 @@
   },
   {
    "cluster": {
+    "x": 21.0,
+    "y": 63,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 12850,
+      "line_start": 12849,
+      "volume": "GM05"
+     },
+     "quote": "Radja Ketjil, zoon van panglima radja, met 82 volgelingen"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_PADANG_1688",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "panglima radja",
+   "note": "GM5 1688: ayah Radja Ketjil menurut kalimat yang sama. Tempat tidak disebut pada kalimat itu; Padang dari penyebutan Panglima Radja pada surat-surat yang sama. Tidak ditautkan dengan Panglima Radja 1683 atau 1691.",
+   "period": [
+    1688,
+    1688
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 63.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.0,
+    "y": 66,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 19069,
+      "line_start": 19067,
+      "volume": "GM05"
+     },
+     "quote": "voorn. Kitchil so door de authoriteit van sijn vader panglima radja"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 19072,
+      "line_start": 19071,
+      "volume": "GM05"
+     },
+     "quote": "sijne eenc soon tot hooft-regent van Priaman gckoren wierd"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_PADANG_1691",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "panglima radja",
+   "note": "GM5 26 Maret 1691: disebut 'vader' Kitchil; dua putranya disebut: yang satu diusulkan sebagai hoofd-regent Priaman dan yang lain 'onder sodanigen titul 't gesag tot Ticou voert' (Tiku), tanpa nama. Tidak ditautkan dengan Panglima Radja 1683 atau 1688.",
+   "period": [
+    1691,
+    1691
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "x": 80.0,
+   "y": 66.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 21.58,
     "y": 46,
     "z": 0.756
@@ -36730,6 +36878,78 @@
    "x": 41.2,
    "y": 55.0,
    "z": -6.5
+  },
+  {
+   "anchor": "H:PANGLIMA_RADJA_PADANG_1688",
+   "cluster": {
+    "x": 20.594,
+    "y": 63,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 12850,
+      "line_start": 12849,
+      "volume": "GM05"
+     },
+     "quote": "Radja Ketjil, zoon van panglima radja, met 82 volgelingen"
+    }
+   ],
+   "id": "H:RADJA_KETJIL_1688",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Ketjil",
+   "note": "GM5 (surat 1688, ringkasan editor): disebut datang ke Batavia dengan 82 pengikut, dan 'zoon van panglima radja'. Tidak ditautkan dengan Radja Kitchil 1691 atau tokoh lain; kesamaan ejaan bukan bukti satu orang.",
+   "period": [
+    1688,
+    1688
+   ],
+   "place_hint": "Padang / Batavia",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 81.2,
+   "y": 63.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:PANGLIMA_RADJA_PADANG_1691",
+   "cluster": {
+    "x": 13.594,
+    "y": 66,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 19069,
+      "line_start": 19067,
+      "volume": "GM05"
+     },
+     "quote": "voorn. Kitchil so door de authoriteit van sijn vader panglima radja"
+    }
+   ],
+   "id": "H:RADJA_KITCHIL_1691",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Kitchil (Radja Kitchil)",
+   "note": "GM5 26 Maret 1691: diusulkan ponglous Priaman sebagai wachil menggantikan Maharadja Nanda; commandeur menyatakan keberatan (satu keluarga memegang terlalu banyak kuasa). Peralihan tidak dinyatakan terlaksana. Tidak ditautkan dengan Radja Ketjil 1688 atau Quitchil 1666-1667; kesamaan ejaan bukan bukti satu orang.",
+   "period": [
+    1691,
+    1691
+   ],
+   "place_hint": "Priaman",
+   "place_id": "PLACE:PRIAMAN",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 81.2,
+   "y": 66.0,
+   "z": 1.5
   },
   {
    "anchor": null,
@@ -40051,7 +40271,7 @@
    "lane_z": 0,
    "last_year": 1695,
    "n_attestations": 95,
-   "n_holders": 10,
+   "n_holders": 13,
    "pattern": "padang",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -40080,7 +40300,7 @@
    "lane_z": 0,
    "last_year": 1691,
    "n_attestations": 94,
-   "n_holders": 9,
+   "n_holders": 10,
    "pattern": "pr[iy]?aman|pariaman|priamon",
    "researcher_glosses": [],
    "slot_x": 14,
@@ -43788,6 +44008,19 @@
     "GM04"
    ]
   },
+  "H:PANGLIMA_RADJA_PADANG_1688": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-122",
+    "LM-123"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
+   ]
+  },
   "H:PANGLIMA_TSIAYA_RADJA_1667": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -43871,6 +44104,19 @@
    ],
    "volumes": [
     "DR1666-1667"
+   ]
+  },
+  "H:RADJA_KETJIL_1688": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-122",
+    "LM-123"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
    ]
   },
   "H:RADJA_MALASHARSA_1667": {

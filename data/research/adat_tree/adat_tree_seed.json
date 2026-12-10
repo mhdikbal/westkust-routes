@@ -1362,6 +1362,59 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 12850,
+            "line_start": 12849,
+            "volume": "GM05"
+          },
+          "quote": "Radja Ketjil, zoon van panglima radja, met 82 volgelingen"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_RADJA_PADANG_1688",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM5 1688: ayah Radja Ketjil menurut kalimat yang sama. Tempat tidak disebut pada kalimat itu; Padang dari penyebutan Panglima Radja pada surat-surat yang sama. Tidak ditautkan dengan Panglima Radja 1683 atau 1691.",
+      "period": "1688",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "panglima radja",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 19069,
+            "line_start": 19067,
+            "volume": "GM05"
+          },
+          "quote": "voorn. Kitchil so door de authoriteit van sijn vader panglima radja"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 19072,
+            "line_start": 19071,
+            "volume": "GM05"
+          },
+          "quote": "sijne eenc soon tot hooft-regent van Priaman gckoren wierd"
+        }
+      ],
+      "holder_id": "H:PANGLIMA_RADJA_PADANG_1691",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "GM5 26 Maret 1691: disebut 'vader' Kitchil; dua putranya disebut: yang satu diusulkan sebagai hoofd-regent Priaman dan yang lain 'onder sodanigen titul 't gesag tot Ticou voert' (Tiku), tanpa nama. Tidak ditautkan dengan Panglima Radja 1683 atau 1688.",
+      "period": "1691",
+      "place_hint": "Padang",
+      "polity": "PADANG",
+      "source_form": "panglima radja",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1670-1671.md",
             "line_end": 21731,
             "line_start": 21725,
@@ -1654,6 +1707,50 @@
       "period": "1680",
       "place_hint": "Jambi/Malaka (surat dibawa kapal Tionghoa dari Malaka)",
       "source_form": "Radja Jamby",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 12850,
+            "line_start": 12849,
+            "volume": "GM05"
+          },
+          "quote": "Radja Ketjil, zoon van panglima radja, met 82 volgelingen"
+        }
+      ],
+      "holder_id": "H:RADJA_KETJIL_1688",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "GM5 (surat 1688, ringkasan editor): disebut datang ke Batavia dengan 82 pengikut, dan 'zoon van panglima radja'. Tidak ditautkan dengan Radja Kitchil 1691 atau tokoh lain; kesamaan ejaan bukan bukti satu orang.",
+      "period": "1688",
+      "place_hint": "Padang / Batavia",
+      "polity": "PADANG",
+      "source_form": "Radja Ketjil",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 19069,
+            "line_start": 19067,
+            "volume": "GM05"
+          },
+          "quote": "voorn. Kitchil so door de authoriteit van sijn vader panglima radja"
+        }
+      ],
+      "holder_id": "H:RADJA_KITCHIL_1691",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "GM5 26 Maret 1691: diusulkan ponglous Priaman sebagai wachil menggantikan Maharadja Nanda; commandeur menyatakan keberatan (satu keluarga memegang terlalu banyak kuasa). Peralihan tidak dinyatakan terlaksana. Tidak ditautkan dengan Radja Ketjil 1688 atau Quitchil 1666-1667; kesamaan ejaan bukan bukti satu orang.",
+      "period": "1691",
+      "place_hint": "Priaman",
+      "polity": "PADANG",
+      "source_form": "Kitchil (Radja Kitchil)",
       "title_line_id": null
     },
     {
@@ -3190,6 +3287,40 @@
       "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara",
       "relation_type": "SIBLING",
       "to_id": "H:BENDAHARA_PADANG_1683"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:PANGLIMA_RADJA_RADJA_KETJIL_PARENT_CHILD_1688",
+      "from_id": "H:PANGLIMA_RADJA_PADANG_1688",
+      "interpretation_caveat": "Istilah Belanda dalam surat GM; 'zoon'/'vader' pada sumber VOC bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu surat.",
+      "kin_term_source": "zoon",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 12850,
+        "line_start": 12849,
+        "volume": "GM05"
+      },
+      "quote": "Radja Ketjil, zoon van panglima radja, met 82 volgelingen",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_KETJIL_1688"
+    },
+    {
+      "attested_by_source": true,
+      "confidence": "MEDIUM",
+      "edge_id": "K:PANGLIMA_RADJA_RADJA_KITCHIL_PARENT_CHILD_1691",
+      "from_id": "H:PANGLIMA_RADJA_PADANG_1691",
+      "interpretation_caveat": "Istilah Belanda dalam surat GM; 'zoon'/'vader' pada sumber VOC bisa berarti anak kandung atau sebutan lain; pernyataan ini garis ayah (anak dari Panglima Radja) dan tidak menentukan garis ibu; satu pernyataan satu surat.",
+      "kin_term_source": "vader",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 19069,
+        "line_start": 19067,
+        "volume": "GM05"
+      },
+      "quote": "voorn. Kitchil so door de authoriteit van sijn vader panglima radja",
+      "relation_type": "PARENT_CHILD",
+      "to_id": "H:RADJA_KITCHIL_1691"
     },
     {
       "attested_by_source": true,
