@@ -27806,14 +27806,16 @@
     "R1-0074",
     "R1-0076",
     "R1-0077",
-    "R1-0152"
+    "R1-0152",
+    "H:RADJA_CAMBANG_BANDAR_X_1663"
    ],
-   "n": 4,
+   "n": 5,
    "names": [
     "Datto Satty (pongelou)",
     "Radja Ajerhadgy",
     "Radja Indra Moeda",
-    "panglima van de thien Bandaers"
+    "panglima van de thien Bandaers",
+    "Radja Cambang"
    ],
    "place_id": "PLACE:BANDAR_X",
    "x": 52.5,
@@ -27840,14 +27842,16 @@
     "R3-062",
     "R3-064",
     "R3-065",
-    "R3-102"
+    "R3-102",
+    "H:RADJA_CAMBANG_BANDAR_X_1667"
    ],
-   "n": 4,
+   "n": 5,
    "names": [
     "Maradia Setia",
     "Radja Cambang; Radja Lakitay; ",
     "Radja Ebrahem; d'Hato Beshar",
-    "4 Coningen van de thien handel"
+    "4 Coningen van de thien handel",
+    "Radja Cambang"
    ],
    "place_id": "PLACE:BANDAR_X",
    "x": 52.5,
@@ -35873,7 +35877,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "16f4f2143262fa3f6fed186b3ecc626cb36f28ac92fa88cf814fe98d1af91def"
+  "seed_sha256": "e44380749e7528874585f624f659a8b7011b4500b3d219d50e168b4be77d736a"
  },
  "generic_forms": [
   {
@@ -36533,7 +36537,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 292.0,
+   "x_end": 294.4,
    "x_start": 112.0
   }
  ],
@@ -41212,6 +41216,78 @@
    "z": 1.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 51.417,
+    "y": 38,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4521,
+      "line_start": 4518,
+      "volume": "DR1663"
+     },
+     "quote": "De tweede is genaemt Radja Cambang ende heeft onder sich den pongelou Radja Couto in Batancapas en Radja Mamet, in Sillida woonachtig."
+    }
+   ],
+   "id": "H:RADJA_CAMBANG_BANDAR_X_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Cambang",
+   "note": "Bacaan wilayah_1660_1790_statements.csv (WL039: Radja; pongelou). Sebutan menurut tempat atau nama pada waktu itu seperti tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penetapan peneliti: Kambang bagian dari Bandar X (Sapuluah Buah Banda); itu hipotesis peneliti, bukan temuan sumber, dan tetap berstatus hipotesis. Catatan sumber: DR1663 L4488-4525 mencantumkan Cambang pada daftar sepuluh bandar dan kursi Radja Cambang sudah ada pada struktur Bandar X; catatan editor GM 1686 (WL042) hanya menyebut Kambang sebagai dorp di Pantai Barat. Tahun tidak tertulis pada kutipan: tahun mengikuti penanggalan pemegang lain pada bagian volume yang sama, bukan penanggalan sumber. Konstelasi politik Pantai Barat berpori: polity hanya penunjuk, bukan batas tertutup. Menurut kutipan, Radja Cambang memiliki di bawahnya pongelou Radja Couto di Batancapas dan Radja Mamet yang tinggal di Sillida: bawahan tertulis bertempat di negeri lain, jadi hubungan ini tidak mengikuti batas tempat. Nama Radja Couto dan Radja Mamet dicatat apa adanya di sini; tidak dijadikan pemegang dan tidak ditautkan.",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Cambang",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "x": 179.2,
+   "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 51.417,
+    "y": 42,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1666-1667.md",
+      "line_end": 14707,
+      "line_start": 14706,
+      "volume": "DR1666-1667"
+     },
+     "quote": "met de nedrigheyt van Radja Cambang en de vier raetsheeren van de stadt Cambang"
+    }
+   ],
+   "id": "H:RADJA_CAMBANG_BANDAR_X_1667",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Cambang",
+   "note": "Bacaan wilayah_1660_1790_statements.csv (WL040: Radja; vier raetsheeren). Sebutan menurut tempat atau nama pada waktu itu seperti tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain. Penetapan peneliti: Kambang bagian dari Bandar X (Sapuluah Buah Banda); itu hipotesis peneliti, bukan temuan sumber, dan tetap berstatus hipotesis. Catatan sumber: DR1663 L4488-4525 mencantumkan Cambang pada daftar sepuluh bandar dan kursi Radja Cambang sudah ada pada struktur Bandar X; catatan editor GM 1686 (WL042) hanya menyebut Kambang sebagai dorp di Pantai Barat. Tahun tidak tertulis pada kutipan: tahun mengikuti penanggalan pemegang lain pada bagian volume yang sama, bukan penanggalan sumber. Konstelasi politik Pantai Barat berpori: polity hanya penunjuk, bukan batas tertutup. Kutipan memuat pula empat raetsheeren van de stadt Cambang (kelompok penasihat, tidak dijadikan pemegang).",
+   "period": [
+    1667,
+    1667
+   ],
+   "place_hint": "Cambang",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "x": 180.4,
+   "y": 42.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 94.65,
     "y": 38,
@@ -41383,7 +41459,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 179.2,
+   "x": 181.6,
    "y": 135.0,
    "z": 1.5
   },
@@ -41429,7 +41505,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 180.4,
+   "x": 182.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -41465,7 +41541,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 181.6,
+   "x": 184.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -41537,7 +41613,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 182.8,
+   "x": 185.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -41573,7 +41649,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 184.0,
+   "x": 186.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -41609,7 +41685,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 185.2,
+   "x": 187.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -41645,7 +41721,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 186.4,
+   "x": 188.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -41681,7 +41757,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 187.6,
+   "x": 190.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -41717,7 +41793,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 188.8,
+   "x": 191.2,
    "y": 77.0,
    "z": 1.5
   },
@@ -41825,7 +41901,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 190.0,
+   "x": 192.4,
    "y": 88.0,
    "z": 1.5
   },
@@ -41861,7 +41937,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 191.2,
+   "x": 193.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -41897,7 +41973,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 192.4,
+   "x": 194.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -41933,7 +42009,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 193.6,
+   "x": 196.0,
    "y": 90.0,
    "z": 1.5
   },
@@ -41969,7 +42045,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 194.8,
+   "x": 197.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -42005,7 +42081,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 196.0,
+   "x": 198.4,
    "y": 76.0,
    "z": 1.5
   },
@@ -42041,7 +42117,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 197.2,
+   "x": 199.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -42077,7 +42153,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 198.4,
+   "x": 200.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -42113,7 +42189,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 199.6,
+   "x": 202.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -42149,7 +42225,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 200.8,
+   "x": 203.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -42185,7 +42261,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 202.0,
+   "x": 204.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -42221,7 +42297,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 203.2,
+   "x": 205.6,
    "y": 91.0,
    "z": 1.5
   },
@@ -42257,7 +42333,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 204.4,
+   "x": 206.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -42329,7 +42405,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 205.6,
+   "x": 208.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -42437,7 +42513,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 206.8,
+   "x": 209.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -42513,7 +42589,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 208.0,
+   "x": 210.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -42559,7 +42635,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 209.2,
+   "x": 211.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -42595,7 +42671,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 210.4,
+   "x": 212.8,
    "y": 48.0,
    "z": 1.5
   },
@@ -42631,7 +42707,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 211.6,
+   "x": 214.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -42757,7 +42833,7 @@
    "place_id": "PLACE:TIKU",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 212.8,
+   "x": 215.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -42946,7 +43022,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 214.0,
+   "x": 216.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -42982,7 +43058,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 215.2,
+   "x": 217.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -43089,7 +43165,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 216.4,
+   "x": 218.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -43125,7 +43201,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 217.6,
+   "x": 220.0,
    "y": 90.0,
    "z": 1.5
   },
@@ -43161,7 +43237,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 218.8,
+   "x": 221.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -43197,7 +43273,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 220.0,
+   "x": 222.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -43233,7 +43309,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 221.2,
+   "x": 223.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -43269,7 +43345,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 222.4,
+   "x": 224.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -43305,7 +43381,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 223.6,
+   "x": 226.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -43341,7 +43417,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 224.8,
+   "x": 227.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -43377,7 +43453,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 226.0,
+   "x": 228.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -43483,7 +43559,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 227.2,
+   "x": 229.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -43519,7 +43595,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 228.4,
+   "x": 230.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -43555,7 +43631,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 229.6,
+   "x": 232.0,
    "y": 142.0,
    "z": 1.5
   },
@@ -43801,7 +43877,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 230.8,
+   "x": 233.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -43837,7 +43913,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 232.0,
+   "x": 234.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -43873,7 +43949,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 233.2,
+   "x": 235.6,
    "y": 79.0,
    "z": 1.5
   },
@@ -43909,7 +43985,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 234.4,
+   "x": 236.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -43945,7 +44021,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 235.6,
+   "x": 238.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -43981,7 +44057,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 236.8,
+   "x": 239.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -44017,7 +44093,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 238.0,
+   "x": 240.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -44053,7 +44129,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 239.2,
+   "x": 241.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -44089,7 +44165,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 240.4,
+   "x": 242.8,
    "y": 91.0,
    "z": 1.5
   },
@@ -44125,7 +44201,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 241.6,
+   "x": 244.0,
    "y": 79.0,
    "z": 1.5
   },
@@ -44161,7 +44237,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 242.8,
+   "x": 245.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -44197,7 +44273,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 244.0,
+   "x": 246.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -44269,7 +44345,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 245.2,
+   "x": 247.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -44305,7 +44381,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 246.4,
+   "x": 248.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -44341,7 +44417,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 247.6,
+   "x": 250.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -44377,7 +44453,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 248.8,
+   "x": 251.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -44413,7 +44489,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 250.0,
+   "x": 252.4,
    "y": 88.0,
    "z": 1.5
   },
@@ -44521,7 +44597,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 251.2,
+   "x": 253.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -44557,7 +44633,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 252.4,
+   "x": 254.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -44593,7 +44669,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 253.6,
+   "x": 256.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -44639,7 +44715,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 254.8,
+   "x": 257.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -44675,7 +44751,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 256.0,
+   "x": 258.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -44711,7 +44787,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 257.2,
+   "x": 259.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -44747,7 +44823,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 258.4,
+   "x": 260.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -44783,7 +44859,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 259.6,
+   "x": 262.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -44855,7 +44931,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 260.8,
+   "x": 263.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -44891,7 +44967,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 262.0,
+   "x": 264.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -44927,7 +45003,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 263.2,
+   "x": 265.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -44963,7 +45039,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 264.4,
+   "x": 266.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -45034,7 +45110,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 265.6,
+   "x": 268.0,
    "y": 81.0,
    "z": 1.5
   },
@@ -45070,7 +45146,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 266.8,
+   "x": 269.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -45106,7 +45182,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 268.0,
+   "x": 270.4,
    "y": 99.0,
    "z": 1.5
   },
@@ -45142,7 +45218,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 269.2,
+   "x": 271.6,
    "y": 99.0,
    "z": 1.5
   },
@@ -45178,7 +45254,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 270.4,
+   "x": 272.8,
    "y": 68.0,
    "z": 1.5
   },
@@ -45284,7 +45360,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 271.6,
+   "x": 274.0,
    "y": 41.5,
    "z": 1.5
   },
@@ -45320,7 +45396,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 272.8,
+   "x": 275.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -45356,7 +45432,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 274.0,
+   "x": 276.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -45542,7 +45618,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 275.2,
+   "x": 277.6,
    "y": 84.0,
    "z": 1.5
   },
@@ -45693,7 +45769,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 276.4,
+   "x": 278.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -45765,7 +45841,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 277.6,
+   "x": 280.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -45836,7 +45912,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 278.8,
+   "x": 281.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -45872,7 +45948,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 280.0,
+   "x": 282.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -45908,7 +45984,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 281.2,
+   "x": 283.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -45944,7 +46020,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 282.4,
+   "x": 284.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -46106,7 +46182,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 283.6,
+   "x": 286.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -46142,7 +46218,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 284.8,
+   "x": 287.2,
    "y": 70.0,
    "z": 1.5
   },
@@ -46248,7 +46324,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 286.0,
+   "x": 288.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -46355,7 +46431,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 287.2,
+   "x": 289.6,
    "y": 142.0,
    "z": 1.5
   },
@@ -46437,7 +46513,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 288.4,
+   "x": 290.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -46545,7 +46621,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 289.6,
+   "x": 292.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -46581,7 +46657,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 290.8,
+   "x": 293.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -46652,7 +46728,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 292.0,
+   "x": 294.4,
    "y": 48.0,
    "z": 1.5
   }
@@ -48522,7 +48598,7 @@
    "lane_z": 0,
    "last_year": 1713,
    "n_attestations": 12,
-   "n_holders": 4,
+   "n_holders": 6,
    "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|a[iy]?j?e?r\\s*-?had[gj]|[ck]ambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
    "researcher_glosses": [
     {
@@ -59567,6 +59643,41 @@
    ],
    "volumes": [
     "CD4"
+   ]
+  },
+  "H:RADJA_CAMBANG_BANDAR_X_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
+   ]
+  },
+  "H:RADJA_CAMBANG_BANDAR_X_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
    ]
   },
   "H:RADJA_CARBAO_1663": {

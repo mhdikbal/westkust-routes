@@ -26,14 +26,20 @@ class WilayahHolders(unittest.TestCase):
         errs = S.validate(self.seed)
         self.assertEqual(errs, [], errs[:5])
 
-    def test_four_holders_from_task_38_rows(self):
-        self.assertEqual(len(M.HOLDERS), 4)
-        self.assertEqual(sorted(r for s in M.HOLDERS for r in s["rows"]), ["WL012", "WL015", "WL019", "WL062"])
+    def test_six_holders_from_task_38_rows(self):
+        self.assertEqual(len(M.HOLDERS), 6)
+        self.assertEqual(sorted(r for s in M.HOLDERS for r in s["rows"]), ["WL012", "WL015", "WL019", "WL039", "WL040", "WL062"])
         for s in M.HOLDERS:
             h = self.h[s["holder_id"]]
             rs = [self.rows[r] for r in s["rows"]]
-            self.assertEqual({r["year"] for r in rs}, {str(s["year"])})
-            self.assertEqual({r["form_as_written"] for r in rs}, {s["source_form"]})
+            if s.get("quote"):  # Radja Cambang: nama ada di dalam kolom daftar pada CSV; kutipan dipersempit, tahun mengikuti volume (tidak tertulis)
+                self.assertEqual({r["year"] for r in rs}, {"TIDAK_TERLIHAT"})
+                self.assertIn(s["source_form"], rs[0]["form_as_written"])
+                self.assertIn(re.sub(r"\s+", "", s["quote"]).lower(), re.sub(r"\s+", "", rs[0]["quote"]).lower())
+                self.assertIn("tahun tidak tertulis", h["note"].lower())
+            else:
+                self.assertEqual({r["year"] for r in rs}, {str(s["year"])})
+                self.assertEqual({r["form_as_written"] for r in rs}, {s["source_form"]})
             self.assertEqual(h["period"], str(s["year"]))
             self.assertEqual(h["polity"], "BANDAR_X")
             self.assertEqual(h["holder_kind"], "NAMED_UNBOUND")
@@ -43,7 +49,8 @@ class WilayahHolders(unittest.TestCase):
             self.assertTrue(h["evidence"] and all(e["quote"].strip() for e in h["evidence"]))
             nz = lambda t: re.sub(r"\s+", "", t).replace("­", "").lower()
             for e, r in zip(h["evidence"], rs):
-                self.assertEqual(nz(e["quote"]), nz(r["quote"]), r["id"])
+                if not s.get("quote"):
+                    self.assertEqual(nz(e["quote"]), nz(r["quote"]), r["id"])
                 L = (ROOT / e["locator"]["file"]).read_text(encoding="utf-8").split("\n")
                 seg = re.sub(r"\s+", "", " ".join(L[e["locator"]["line_start"] - 1:e["locator"]["line_end"]])).lower()
                 self.assertIn(re.sub(r"\s+", "", e["quote"]).lower(), seg, r["id"])
@@ -53,11 +60,20 @@ class WilayahHolders(unittest.TestCase):
             n = self.h[s["holder_id"]]["note"].lower()
             self.assertIn("tidak ditautkan", n)
             self.assertFalse(FORBIDDEN.search(n))
-            if s["place_hint"] in ("Air Haji", "Airhadji", "Ayer Hadja"):
+            if s["place_hint"] in ("Air Haji", "Airhadji", "Ayer Hadja", "Cambang"):
                 self.assertIn("bagian dari bandar x", n)
                 self.assertIn("hipotesis peneliti", n)
                 self.assertIn("bukan temuan sumber", n)
                 self.assertIn("catatan sumber", n)  # 1702 membedakan Ayer Hadje dari Sapouloboabandaars; catatan editor 1675
+
+    def test_porous_polity_note_for_radja_cambang(self):
+        n = self.h["H:RADJA_CAMBANG_BANDAR_X_1663"]["note"].lower()
+        self.assertIn("batancapas", n)
+        self.assertIn("sillida", n)
+        self.assertIn("polity hanya penunjuk", n)  # tidak ada batas polity tertutup
+        self.assertEqual(self.h["H:RADJA_CAMBANG_BANDAR_X_1663"]["period"], "1663")
+        self.assertEqual(self.h["H:RADJA_CAMBANG_BANDAR_X_1667"]["period"], "1667")
+        self.assertIn("raetsheeren", self.h["H:RADJA_CAMBANG_BANDAR_X_1667"]["note"].lower())
 
     def test_no_non_persons_became_holders(self):
         for rid in ("WL013", "WL016", "WL017", "WL020", "WL022", "WL007", "WL003"):

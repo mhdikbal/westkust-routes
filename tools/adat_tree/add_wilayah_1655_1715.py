@@ -16,23 +16,34 @@ MARK = "Bacaan wilayah_1660_1790_statements.csv"
 AIR_HAJI_DECISION = (" Penetapan peneliti: Air Haji bagian dari Bandar X (Sapuluah Buah Banda); itu hipotesis peneliti, bukan temuan sumber, dan tetap berstatus hipotesis. "
                      "Catatan sumber yang perlu diperhatikan: GM 1702 (WL008) menyebut 'die van Ayer Hadje' dan 'de Sapouloboabandaars' sebagai dua pihak yang didamaikan, "
                      "dan catatan editor GM 1675 (WL005) menempatkan Air Hadji di selatan Sapuluh Buah Bandar; keduanya dicatat tanpa menyatakan penetapan peneliti keliru.")
+KAMBANG_DECISION = (" Penetapan peneliti: Kambang bagian dari Bandar X (Sapuluah Buah Banda); itu hipotesis peneliti, bukan temuan sumber, dan tetap berstatus hipotesis. "
+                    "Catatan sumber: DR1663 L4488-4525 mencantumkan Cambang pada daftar sepuluh bandar dan kursi Radja Cambang sudah ada pada struktur Bandar X; "
+                    "catatan editor GM 1686 (WL042) hanya menyebut Kambang sebagai dorp di Pantai Barat. Tahun tidak tertulis pada kutipan: tahun mengikuti penanggalan pemegang lain "
+                    "pada bagian volume yang sama, bukan penanggalan sumber. Konstelasi politik Pantai Barat berpori: polity hanya penunjuk, bukan batas tertutup.")
+POROUS_1663 = (" Menurut kutipan, Radja Cambang memiliki di bawahnya pongelou Radja Couto di Batancapas dan Radja Mamet yang tinggal di Sillida: bawahan tertulis bertempat di negeri lain, "
+               "jadi hubungan ini tidak mengikuti batas tempat. Nama Radja Couto dan Radja Mamet dicatat apa adanya di sini; tidak dijadikan pemegang dan tidak ditautkan.")
 SALIDA_NOTE = " Polity BANDAR_X mengikuti pengelompokan Salida/Sillida (Salido, Banda X) yang sudah dipakai pada ranji ini."
 
 
-def _h(hid, form, year, rows, place, extra):
-    return {"holder_id": hid, "source_form": form, "year": year, "rows": rows, "place_hint": place, "extra": extra}
+def _h(hid, form, year, rows, place, extra, quote=None):
+    return {"holder_id": hid, "source_form": form, "year": year, "rows": rows, "place_hint": place, "extra": extra, "quote": quote}
 
 
 HOLDERS = [
     _h("H:RADJA_AIRHADJI_BANDAR_X_1706", "den trouwen Radja van Airhadji", 1706, ["WL012"], "Airhadji", AIR_HAJI_DECISION),
     _h("H:RADJA_PASAISIR_AYER_HADJA_BANDAR_X_1711", "Radja Pasaisir", 1711, ["WL015"], "Ayer Hadja", AIR_HAJI_DECISION),
     _h("H:RADJA_AYER_HADJA_BANDAR_X_1712", "Radja Ayer Hadja", 1712, ["WL019"], "Ayer Hadja", AIR_HAJI_DECISION),
+    _h("H:RADJA_CAMBANG_BANDAR_X_1663", "Radja Cambang", 1663, ["WL039"], "Cambang", KAMBANG_DECISION + POROUS_1663,
+       "De tweede is genaemt Radja Cambang ende heeft onder sich den pongelou Radja Couto in Batancapas en Radja Mamet, in Sillida woonachtig."),
+    _h("H:RADJA_CAMBANG_BANDAR_X_1667", "Radja Cambang", 1667, ["WL040"], "Cambang",
+       KAMBANG_DECISION + " Kutipan memuat pula empat raetsheeren van de stadt Cambang (kelompok penasihat, tidak dijadikan pemegang).",
+       "met de nedrigheyt van Radja Cambang en de vier raetsheeren van de stadt Cambang"),
     _h("H:MAHARADJA_LELO_SALIDA_BANDAR_X_1657", "Maharadja Lelo", 1657, ["WL062"], "Salida", SALIDA_NOTE),
 ]
 
 
 def _entry(spec, rows):
-    rs = [rows[r] for r in spec["rows"]]
+    rs = [dict(rows[r], quote=spec["quote"]) if spec.get("quote") else rows[r] for r in spec["rows"]]
     roles = "; ".join(f'{r["id"]}: {r["role_as_written"]}' for r in rs)
     note = (f"{MARK} ({roles}). Sebutan menurut tempat atau nama pada waktu itu seperti tertulis; "
             "tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.")

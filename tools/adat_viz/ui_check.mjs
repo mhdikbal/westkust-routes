@@ -20,7 +20,7 @@ await page.waitForTimeout(1200);
 ok('V-0 bantuan "Cara membaca" tampil pada kunjungan pertama dan bisa ditutup', await page.locator('#help').isVisible() && /Waktu adalah sumbu tegak/.test(await page.locator('#help').innerText()));
 await page.locator('#btn-help-close').click(); await page.waitForTimeout(200);
 ok('V-0b bantuan tertutup', await page.locator('#help').isHidden());
-ok('V-1 statistik data tampil', /22 garis gelar · 275 pemegang · 36 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
+ok('V-1 statistik data tampil', /22 garis gelar · 277 pemegang · 36 sisi kerabat/.test(await page.locator('#stats').innerText()), await page.locator('#stats').innerText());
 const webgl = await page.evaluate(() => window.adatViz.state.webgl);
 ok('V-2 kanvas WebGL ada (atau cadangan tabel aktif)', webgl ? (await page.locator('#canvas-host canvas').count()) === 1 : !(await page.locator('#table-host').isHidden()), 'webgl=' + webgl);
 const pixels = webgl ? await page.evaluate(() => { const c = document.querySelector('#canvas-host canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
@@ -55,7 +55,7 @@ await page.locator('[data-layer="L1_VOC_EXONYM"]').check();
 // tampilan tabel
 await page.locator('#btn-view').click(); await page.waitForTimeout(200);
 // 76 -> 78 (Radja Bandara Indrapura) -> 82 -> 85 (3 pemegang Panglima Tsiaya/Taya/Tsjaja Radja, 2026-12-09) pemegang: tambahan pengirim/pembawa surat Indrapura 1673 (Seleman, Mansourcha, Ziridie Wamacha Radje, Radja Macotta)
-ok('V-12 tampilan tabel: 275 baris, bisa difokus', (await page.locator('#table-host tbody tr').count()) === 275);
+ok('V-12 tampilan tabel: 277 baris, bisa difokus', (await page.locator('#table-host tbody tr').count()) === 277);
 await page.locator('#table-host tr[data-id="H:POETI_1677"]').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
 p = await page.locator('#panel-body').innerText();
 ok('V-13 keyboard Enter pada tabel membuka bukti CD3 Poeti', /CD3/.test(p) && /Cottatenga/.test(p));
@@ -129,7 +129,7 @@ if (webgl) {
   const before = await page.locator('.label.holder:visible').count();
   await page.locator('#btn-names').click(); await page.waitForTimeout(200);
   const after = await page.locator('.label.holder:visible').count();
-  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 275 && after > before, `sebelum=${before} sesudah=${after}`);
+  ok('V-23 "Semua nama" menampilkan nama seluruh pemegang', after === 277 && after > before, `sebelum=${before} sesudah=${after}`);
   await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100);
   ok('V-24 tombol panah mengganti tahun', /tahun=/.test(page.url()));
   await page.screenshot({ path: SHOTS + '/adat_nav.png' });
@@ -1516,6 +1516,128 @@ if (webgl) {
     patState.highlighted && patState.yearMarkers === 5 && patState.groups === 5 && patState.cards === 9 && patState.allHaveBadge &&
     ['PQ100', 'PQ102', 'PO008'].every((id) => patState.edIds.includes(id)) && patState.noRuleFraming && !FORB_T35.test(patState.txt) && crT35Ok,
     `yrs=${patState.yearMarkers} grp=${patState.groups} cards=${patState.cards} crL=${crT35Light.legCr}/${crT35Light.cardCr}/${crT35Light.badgeCr}/${crT35Light.btnCr} crD=${crT35Dark.legCr}/${crT35Dark.cardCr}/${crT35Dark.badgeCr}/${crT35Dark.btnCr}`);
+}
+
+// ---- V-113..V-115: pembingkaian kamera per tahun, rentang 1625-1790, dan keterangan tahun tanpa sumber lokal (Tugas 39) ----
+{
+  const WANT_NOSRC = 'Tidak ada sumber lokal pada tahun ini di korpus yang dibaca; bukan bukti ketiadaan peristiwa.';
+  const FORB_T39 = /(terbukti|dikonfirmasi|membuktikan|skor\b|peringkat|orang yang sama|identik)/i;
+  if (webgl) {
+    const checkCamYear = async (yr, shotName) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`${URL0}?tanpabantuan=1&tahun=${yr}`);
+      await page.waitForFunction(() => document.body.dataset.ready === '1');
+      await page.waitForTimeout(800);
+      if (shotName) await page.screenshot({ path: `${SHOTS}/${shotName}` });
+      return page.evaluate(() => {
+        const els = [...document.querySelectorAll('.canvas-host .label.col, .canvas-host .label.holder, .canvas-host .label.att')];
+        const shown = els.filter((e) => !e.classList.contains('dim') && e.getBoundingClientRect().width > 0);
+        const rects = shown.map((e) => e.getBoundingClientRect());
+        let overlaps = 0;
+        for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+          const a = rects[i], b = rects[j];
+          if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlaps++;
+        }
+        return { total: els.length, shown: shown.length, overlaps };
+      });
+    };
+    const cam1678 = await checkCamYear(1678, 'tugas39_1678.png');
+    const cam1705 = await checkCamYear(1705, 'tugas39_1705.png');
+    const cam1755 = await checkCamYear(1755, 'tugas39_1755.png');
+    const cam1663 = await checkCamYear(1663, null);
+    ok('V-113 kamera awal 1663, 1678, 1705, dan 1755 memuat >= 6 label tanpa tumpang-tindih',
+      [cam1663, cam1678, cam1705, cam1755].every((c) => c.shown >= 6 && c.overlaps === 0),
+      `1663=${cam1663.shown}(ov=${cam1663.overlaps}) 1678=${cam1678.shown}(ov=${cam1678.overlaps}) 1705=${cam1705.shown}(ov=${cam1705.overlaps}) 1755=${cam1755.shown}(ov=${cam1755.overlaps})`);
+  }
+
+  // V-114: keterangan tanpa sumber lokal tampil pada 1740 (dengan kontras AA terang/gelap), tersembunyi pada 1705 & 1755
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1740`);
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${SHOTS}/tugas39_1740.png` });
+  const ns1740 = await page.evaluate((want) => {
+    const el = document.getElementById('year-nosource');
+    const r = el ? el.getBoundingClientRect() : null;
+    const txt = el ? el.innerText.trim() : '';
+    return { vis: !!(el && !el.hidden && r && r.width > 0 && r.height > 0), txt, match: txt === want };
+  }, WANT_NOSRC);
+  await page.locator('#btn-yearlist').click(); await page.waitForTimeout(250);
+  const yl1740 = await page.locator('#panel-body').innerText();
+  const measureNsContrast = async (theme) => {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    await page.waitForTimeout(100);
+    return page.evaluate(() => {
+      const parseRgb = (str) => {
+        const c = document.createElement('canvas'); c.width = c.height = 1;
+        const ctx = c.getContext('2d'); ctx.fillStyle = str; ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r, g, b];
+      };
+      const lum = ([r, g, b]) => {
+        const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const cr = (a, b) => { const la = lum(parseRgb(a)), lb = lum(parseRgb(b)); return Number(((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)).toFixed(2)); };
+      const ns = document.getElementById('year-nosource');
+      const yp = document.querySelector('#panel-body .year-nosource-panel');
+      return {
+        bar: cr(getComputedStyle(ns).color, getComputedStyle(ns).backgroundColor),
+        panel: cr(getComputedStyle(yp).color, getComputedStyle(yp).backgroundColor),
+      };
+    });
+  };
+  const crNsL = await measureNsContrast('light');
+  const crNsD = await measureNsContrast('dark');
+  await page.evaluate(() => { delete document.documentElement.dataset.theme; });
+
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1705`);
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(300);
+  const ns1705Hidden = await page.evaluate(() => !!document.getElementById('year-nosource')?.hidden);
+
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1755`);
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(300);
+  const ns1755Hidden = await page.evaluate(() => !!document.getElementById('year-nosource')?.hidden);
+
+  const crNsOk = Math.min(crNsL.bar, crNsL.panel, crNsD.bar, crNsD.panel) >= 4.5;
+  ok('V-114 keterangan tahun tanpa sumber lokal tampil persis pada 1740 (kontras AA terang/gelap) dan tersembunyi pada 1705 serta 1755',
+    ns1740.vis && ns1740.match && yl1740.includes(WANT_NOSRC) && !FORB_T39.test(ns1740.txt) && ns1705Hidden && ns1755Hidden && crNsOk,
+    `1740vis=${ns1740.vis} match=${ns1740.match} yl=${yl1740.includes(WANT_NOSRC)} 1705hid=${ns1705Hidden} 1755hid=${ns1755Hidden} cr=${crNsL.bar}/${crNsD.bar}`);
+
+  // V-115: penggeser mencapai 1790, pita waktu memuat 1790 & zona tanpa sumber, 390x844 tanpa gulir horizontal
+  await page.locator('#year').fill('1790'); await page.locator('#year').dispatchEvent('input'); await page.waitForTimeout(250);
+  const y1790 = await page.evaluate((want) => {
+    const sl = document.getElementById('year');
+    const out = document.getElementById('year-out')?.innerText?.trim();
+    const ns = document.getElementById('year-nosource');
+    const rbTexts = [...document.querySelectorAll('#ribbon svg text')].map((t) => t.textContent?.trim());
+    const rbBands = document.querySelectorAll('#ribbon .rb-nosource').length;
+    return {
+      min: sl?.min, max: sl?.max, out,
+      nsVis: !!(ns && !ns.hidden && ns.innerText.trim() === want),
+      has1790Tick: rbTexts.includes('1790'),
+      rbBands,
+    };
+  }, WANT_NOSRC);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${URL0}?tanpabantuan=1&tahun=1740`);
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${SHOTS}/tugas39_390_1740.png` });
+  const mob1740 = await page.evaluate(() => {
+    const ns = document.getElementById('year-nosource')?.getBoundingClientRect();
+    return { hScroll: document.documentElement.scrollWidth - window.innerWidth, nsOk: !!(ns && ns.width > 0 && ns.right <= 391) };
+  });
+  await page.locator('#year').fill('1790'); await page.locator('#year').dispatchEvent('input'); await page.waitForTimeout(200);
+  const mob1790 = await page.evaluate(() => ({ hScroll: document.documentElement.scrollWidth - window.innerWidth }));
+
+  ok('V-115 rentang penggeser dan pita waktu 1625-1790 lengkap dengan zona tanpa sumber, serta 0 gulir horizontal 390x844',
+    y1790.min === '1625' && y1790.max === '1790' && y1790.out === '1790' && y1790.nsVis && y1790.has1790Tick && y1790.rbBands >= 1 &&
+    mob1740.hScroll <= 1 && mob1740.nsOk && mob1790.hScroll <= 1,
+    `range=${y1790.min}..${y1790.max} out=${y1790.out} tick1790=${y1790.has1790Tick} bands=${y1790.rbBands} mobHs=${mob1740.hScroll}/${mob1790.hScroll}`);
 }
 
 ok('V-16 tanpa galat konsol, galat halaman, atau HTTP >= 400', errs.length === 0, errs.slice(0, 3).join(' || '));
