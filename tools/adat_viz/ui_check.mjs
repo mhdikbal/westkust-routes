@@ -750,7 +750,7 @@ if (webgl) {
       });
     }
   }
-  await page.evaluate(() => window.adatViz.focus('H:INDRAPURA_LETTER_COLLECTIVE_1663'));
+  await page.evaluate(() => window.adatViz.focus('H:POETY_INDRAPURA_1673'));
   await page.waitForTimeout(250);
   const unmappedTlText = await page.evaluate(() => document.getElementById('holder-timeline')?.innerText || '');
   const v79Pass = tlMarkersCount > 0 && axisLabelText.includes(EXPECTED_TL_LABEL) && tlClickInfo.ok && unmappedTlText.includes('Tidak ada padanan sumber di linimasa');
