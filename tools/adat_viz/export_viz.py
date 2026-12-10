@@ -725,6 +725,31 @@ def build_succession_patterns():
     return {"bagian_11": b11, "bagian_13": b13, "bagian_14": b14}
 
 
+CROSSTEST_CSV = ROOT / "data/research/adat_tree/crosstest_phenomena.csv"
+
+
+def _loc_text(loc):
+    if not loc:
+        return ""
+    f, rng = loc.rsplit(":", 1)
+    return "%s · baris %s" % (f.split("/")[-1], rng.replace("-", "–"))
+
+
+def build_crosstest():
+    """Panel 'Uji silang naskah': delapan gejala x dua naskah (Bagian 15); kosakata tetap, tanpa skor."""
+    rows = _read_csv(CROSSTEST_CSV)
+    groups = []
+    for g in dict.fromkeys(r["gejala"] for r in rows):
+        sub = [r for r in rows if r["gejala"] == g]
+        groups.append({"id": g, "label": sub[0]["gejala_label"], "cells": [
+            {"naskah": r["naskah"], "result": r["result"], "read_flag": r["read_flag"], "punct_flag": r["punct_flag"], "searched": r["searched"], "note": r["note"],
+             "voc": {"ref": r["voc_ref"], "quote": r["voc_quote"], "locator_text": _loc_text(r["voc_locator"])},
+             "naskah_side": {"ref": r["naskah_ref"], "quote": r["naskah_quote"], "locator_text": _loc_text(r["naskah_locator"])}} for r in sub]})
+    summary = {k: sum(1 for r in rows if r["result"] == k) for k in ("SEJALAN", "PERLU_UJI", "BERBEDA", "TIDAK_ADA_PADANAN")}
+    return {"label": "Uji silang delapan gejala: register VOC dan dua naskah lokal (Bagian 15)", "summary": summary, "groups": groups,
+            "caveat": "Kesejalanan bukan identitas dan bukan konfirmasi; naskah adalah gejala; hasil negatif bukan bukti ketiadaan; hasil tidak diberi angka penilaian atau urutan."}
+
+
 def build(seed_path=SEED):
     raw = Path(seed_path).read_bytes()
     seed = json.loads(raw.decode("utf-8"))
@@ -944,6 +969,7 @@ def build(seed_path=SEED):
         "political_summary": political_summary, "polity_anchors": anchors,
         "findings": build_findings({h["id"] for h in holders}),
         "succession_patterns": build_succession_patterns(),
+        "crosstest": build_crosstest(),
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
         "structure": {"structures": [{"id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "note": x.get("note", "")} for x in seed.get("structures", [])],
                       "seats": [{"id": x["seat_id"], "structure_id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "forms": x["source_forms"], "locator": x["evidence"][0]["locator"], "quote": x["evidence"][0]["quote"]} for x in seed.get("seats", [])],

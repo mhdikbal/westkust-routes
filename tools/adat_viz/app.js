@@ -657,6 +657,17 @@ function patternTable(b, cls) {
     <table class="an ${cls}"><thead><tr><th>Id</th>${cols ? '<th>Lapisan</th>' : ''}<th>Tahun</th><th>Pemegang baru</th><th>Pendahulu</th><th>Jalur</th><th>Kutipan</th></tr></thead><tbody>
     ${b.rows.map((r) => `<tr><td>${esc(r.id)}</td>${cols ? `<td>${esc(r.layer.startsWith('PRA') ? 'pra-terdaftar' : 'eksploratif')}</td>` : ''}<td>${esc(r.year)}</td><td>${esc(r.new_holder || r.polity || '')}${r.negeri ? ` <small>(${esc(r.negeri.toLowerCase())})</small>` : ''}</td><td>${esc(r.predecessor || '')}</td><td>${esc(r.route_class)}</td><td><span lang="nl">“${esc(r.quote)}”</span> <small>${esc(r.locator.replace(/^.*\//, ''))}</small></td></tr>`).join('')}</tbody></table>`;
 }
+const XT_RESULT = { SEJALAN: 'sejalan', PERLU_UJI: 'perlu diuji', BERBEDA: 'berbeda', TIDAK_ADA_PADANAN: 'tidak ada padanan' };
+function renderCrosstest() {
+  const xt = state.data.crosstest; const s = xt.summary;
+  const side = (x, lang) => x && x.quote ? `<blockquote lang="${lang}">“${esc(x.quote)}”<span class="loc">${esc(x.ref)} · ${esc(x.locator_text)}</span></blockquote>` : '<p class="muted">Tidak ada kutipan naskah (belum dicari atau hasil negatif).</p>';
+  return `<h2>${esc(xt.label)}</h2><p class="muted">${esc(xt.caveat)}</p>
+    <p class="warn"><b>${s.SEJALAN} sejalan, ${s.PERLU_UJI} perlu diuji, ${s.BERBEDA} berbeda, ${s.TIDAK_ADA_PADANAN} tidak ada padanan</b> dari 16 sel. Kosakata hasil tetap; sel tidak diberi angka penilaian.</p>
+    ${xt.groups.map((g) => `<section class="xt-gejala"><h3>${esc(g.id)} · ${esc(g.label)}</h3>
+      ${g.cells.map((c) => `<article class="xt-cell"><h4>${esc(c.naskah === 'TAMBO' ? 'Tambo Inderapura' : 'UU Adat Lembaga')} <span class="evbadge xt-${esc(c.result)}">${esc(XT_RESULT[c.result] || c.result)}</span>
+        ${c.searched === 'BELUM' ? '<span class="evbadge ev-ARSIP_BELUM_TERBACA">belum dicari</span>' : ''}${c.punct_flag ? '<span class="evbadge ev-HIPOTESIS_PENELITI">bergantung tanda baca</span>' : ''}</h4>
+        <p class="small">${esc(c.note)}</p><details><summary>Kutipan kedua sisi</summary><h5>Sisi VOC</h5>${side(c.voc, 'nl')}<h5>Sisi naskah</h5>${side(c.naskah_side, 'id')}</details></article>`).join('')}</section>`).join('')}`;
+}
 function renderPatterns() {
   const sp = state.data.succession_patterns; const b11 = sp.bagian_11;
   return `<h2>Pola peralihan jabatan</h2><p class="muted">Penghitungan deskriptif menurut aturan yang dikunci sebelum data dihitung (dokumen metode, Bagian 11, 13, 14). Bukan uji sebab dan bukan kesimpulan tentang adat; hanya apa yang dinyatakan sumber VOC.</p>
@@ -921,6 +932,7 @@ function wireUi() {
   $('btn-analysis').addEventListener('click', () => { $('panel-body').innerHTML = renderAnalysis(); });
   $('btn-findings')?.addEventListener('click', () => { $('panel-body').innerHTML = renderFindings(); wirePanelLinks(); });
   $('btn-patterns')?.addEventListener('click', () => { $('panel-body').innerHTML = renderPatterns(); wirePanelLinks(); });
+  $('btn-crosstest')?.addEventListener('click', () => { $('panel-body').innerHTML = renderCrosstest(); wirePanelLinks(); });
   $('btn-crossread')?.addEventListener('click', () => { $('panel-body').innerHTML = renderCrossreadPanel(); wirePanelLinks(); });
   $('btn-yearlist').addEventListener('click', () => { $('panel-body').innerHTML = renderYearList(state.year); wirePanelLinks(); });
   $('btn-next').addEventListener('click', () => setYear(state.year + 1));

@@ -61,8 +61,24 @@ class Findings(unittest.TestCase):
         self.assertNotIn("terlalu kecil", b14["reading"])
         self.assertEqual({r["negeri"] for r in b14["rows"]}, {"INDRAPURA", "PRIAMAN", "BAROS", "TIKU"})
 
+    def test_crosstest_panel_data(self):
+        xt = self.d["crosstest"]
+        self.assertEqual([g["id"] for g in xt["groups"]], ["G%d" % i for i in range(1, 9)])
+        for g in xt["groups"]:
+            self.assertEqual([c["naskah"] for c in g["cells"]], ["TAMBO", "UU"], g["id"])
+            for c in g["cells"]:
+                self.assertIn(c["result"], {"SEJALAN", "BERBEDA", "PERLU_UJI", "TIDAK_ADA_PADANAN"})
+                self.assertTrue(c["voc"]["quote"] and c["voc"]["locator_text"], (g["id"], c["naskah"]))
+                if c["searched"] == "YA":
+                    self.assertTrue(c["naskah_side"]["quote"], (g["id"], c["naskah"]))
+        self.assertEqual(xt["summary"], {"SEJALAN": 7, "PERLU_UJI": 9, "BERBEDA": 0, "TIDAK_ADA_PADANAN": 0})
+        flags = [(g["id"], c["naskah"]) for g in xt["groups"] for c in g["cells"] if c["punct_flag"]]
+        self.assertEqual(flags, [("G6", "UU")])
+        belum = [(g["id"], c["naskah"]) for g in xt["groups"] for c in g["cells"] if c["searched"] == "BELUM"]
+        self.assertEqual(belum, [("G4", "TAMBO"), ("G5", "TAMBO")])
+
     def test_no_forbidden_claims_in_new_keys(self):
-        t = json.dumps({"f": self.d["findings"], "s": self.d["succession_patterns"]}, ensure_ascii=False)
+        t = json.dumps({"f": self.d["findings"], "s": self.d["succession_patterns"], "x": self.d["crosstest"]}, ensure_ascii=False)
         self.assertNotRegex(t, r"(terbukti|dikonfirmasi|membuktikan|CONFIRMED|dominan\b)")
 
 

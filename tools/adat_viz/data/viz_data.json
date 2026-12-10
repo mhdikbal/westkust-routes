@@ -33162,6 +33162,354 @@
    "topic": "Sire Narra disebut Panglima"
   }
  ],
+ "crosstest": {
+  "caveat": "Kesejalanan bukan identitas dan bukan konfirmasi; naskah adalah gejala; hasil negatif bukan bukti ketiadaan; hasil tidak diberi angka penilaian atau urutan.",
+  "groups": [
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "TAMBO INDERAPURA_2023.md · baris 5941–5945",
+       "quote": "mati mamak berganti kemenakan",
+       "ref": "TSU068"
+      },
+      "note": "Tambo: aturan umum \"mati mamak berganti kemenakan\" (juga TSU053, TSU079); VOC: kemenakan pada 4 dari 6 peralihan raja yang menyebut kerabat (Bagian 14). Aturan Tambo dan praktik VOC sejalan pada garis kemenakan; arah Tambo atas Muhammad Syah berbeda (lihat G8).",
+      "punct_flag": "",
+      "read_flag": "SUDAH_DIBACA",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 33285–33286",
+       "quote": "Mansursjah was kort tevoren sijn moeder's broeder Mohammad Sjah opgevolgd",
+       "ref": "CS05 (Indrapura 1695, catatan editor GM5)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 1286–1287",
+       "quote": "kembalikan kepada kemenakan jua adanya",
+       "ref": "UO012"
+      },
+      "note": "UU menyatakan pusaka (harta) kembali kepada kemenakan, bukan kepada anak cucu; jenis yang dibicarakan harta, bukan gelar atau jabatan; tetangga, belum sama.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 33285–33286",
+       "quote": "Mansursjah was kort tevoren sijn moeder's broeder Mohammad Sjah opgevolgd",
+       "ref": "CS05 (Indrapura 1695, catatan editor GM5)"
+      }
+     }
+    ],
+    "id": "G1",
+    "label": "peralihan gelar atau jabatan dari mamak ke kemenakan"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "TAMBO INDERAPURA_2023.md · baris 1462–1464",
+       "quote": "Kerajaan Inderapura diganti oleh Sultan Inayah Syah anak Sultan Firmansyah",
+       "ref": "TSU023"
+      },
+      "note": "Tambo: praktik raja bercampur (anak 10, saudara 10, mamak-kemenakan 3 pada 83 pernyataan); VOC 1692: kemenakan (sustera soon). Tidak ada pertentangan tegas pada satu peristiwa; tambo tidak berurutan waktu.",
+      "punct_flag": "",
+      "read_flag": "SUDAH_DIBACA",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 21797–21798",
+       "quote": "den Radja Mangsoor, nu genaamd Sultan Mangsoor Sa",
+       "ref": "CS04 (Indrapura 1692)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 4154–4157",
+       "quote": "Maka tiada sekali kepada anak",
+       "ref": "UO037"
+      },
+      "note": "UU menyatakan pusaka tidak kepada anak tetapi kepada kemenakan, pada cerita Parpatiah Sabatang; bukan peralihan takhta Indrapura.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 21797–21798",
+       "quote": "den Radja Mangsoor, nu genaamd Sultan Mangsoor Sa",
+       "ref": "CS04 (Indrapura 1692)"
+      }
+     }
+    ],
+    "id": "G2",
+    "label": "praktik takhta raja lewat anak atau kemenakan"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "TAMBO INDERAPURA_2023.md · baris 8807–8811",
+       "quote": "Kerajaan Raja Perempuan tidak berapa lama tiga tahun",
+       "ref": "TSU082"
+      },
+      "note": "Tambo memuat raja-raja perempuan Inderapura (TSU014, 015, 021, 077, 082) tanpa tahun; VOC: Radja Parampowan 1688-1697. Keberadaan sejalan; tanggal belum bisa disandingkan; tidak menyatukan tokoh.",
+      "punct_flag": "",
+      "read_flag": "SUDAH_DIBACA",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 10960–10961",
+       "quote": "aen zijn nigt Radja Parampowan heeft overgedragen",
+       "ref": "IC03 (Indrapura 1688)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 4863–4869",
+       "quote": "disumandokan kepada raja perempuan suku jambak bergelar penghulu perempuan",
+       "ref": "UO071"
+      },
+      "note": "UU memuat raja perempuan suku Jambak bergelar penghulu perempuan (UO071) dan \"Tuanku Perempuan\" di antara dua belas (UO067); jenis sama dengan VOC; tempat dan tahun berbeda atau tidak disebut.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 10960–10961",
+       "quote": "aen zijn nigt Radja Parampowan heeft overgedragen",
+       "ref": "IC03 (Indrapura 1688)"
+      }
+     }
+    ],
+    "id": "G3",
+    "label": "penguasa perempuan"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "",
+       "quote": "",
+       "ref": ""
+      },
+      "note": "Tugas 29 tidak mencari jabatan Padang; tidak ada pernyataan yang dibandingkan; belum diuji.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "BELUM",
+      "voc": {
+       "locator_text": "GeneraleMissiven_4.md · baris 24772–24773",
+       "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara",
+       "ref": "VL05 (Padang 1683)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 3772–3780",
+       "quote": "Tuanku Ampang Limo dan Tuanku Bandaharo serta Penghulu nan dua belas",
+       "ref": "UO028"
+      },
+      "note": "UU memuat Tuanku Panglimo Raja (UO047) dan Tuanku Bandaharo (UO028, UO048) sebagai jabatan Padang bersama dua belas penghulu; hubungan saudara tidak disebut.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_4.md · baris 24772–24773",
+       "quote": "tusschen PangUma Radja en sijn ouder broeder Dato Bandhara",
+       "ref": "VL05 (Padang 1683)"
+      }
+     }
+    ],
+    "id": "G4",
+    "label": "dua jabatan berpasangan di Padang (panglima dan bandhara)"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "",
+       "quote": "",
+       "ref": ""
+      },
+      "note": "Tugas 29 tidak mencari dewan penghulu; belum diuji.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "BELUM",
+      "voc": {
+       "locator_text": "CD4.md · baris 6270–6271",
+       "quote": "Panglima-radja en 12 pounglous van Padang",
+       "ref": "PO072 (Padang 1698)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 4823–4834",
+       "quote": "penghulu nan duo belas ialah Tuanku Rangkayo Kecil Koto Piliang",
+       "ref": "UO067"
+      },
+      "note": "UU menyatakan dua belas penghulu Padang (UO067, UO028, UO048) dan menyebut nama (Rangkayo Kecil, Raja Alam, Marah Laut, Rajo Darat, Rajo Mansyur, Sultan Basa, Perempuan) yang bentuknya sama dengan nama Padang pada register VOC 1698-1706; kesamaan nama bukan identitas.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "CD4.md · baris 6270–6271",
+       "quote": "Panglima-radja en 12 pounglous van Padang",
+       "ref": "PO072 (Padang 1698)"
+      }
+     }
+    ],
+    "id": "G5",
+    "label": "dewan dua belas penghulu atau ponglous"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "TAMBO INDERAPURA_2023.md · baris 3107–3109",
+       "quote": "maka dikawiankan dengan Sutan Lenggang Alam, anak Sultan. Inilah asak Nek Perak, gelar Raja Bandaro",
+       "ref": "TSU058"
+      },
+      "note": "Tambo menyebut gelar Raja Bandaro pada keturunan; bukan jabatan Padang dan tanpa Radja Darat; tetangga saja.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_6.md · baris 16293–16294",
+       "quote": "zijnen vader dat ampt voormaals onder den ouden panglima met lof hadde bekleot",
+       "ref": "PS05 (Padang 1705)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 4461–4463",
+       "quote": "Sutan Gempur, ayah Tuanku Bandaharo Marah Guguk",
+       "ref": "UO048"
+      },
+      "note": "UU: Sutan Gempur \"ayah\" Tuanku Bandaharo Marah Guguk dan \"Tuanku Rajo Darat Caniago\" pada daftar dua belas (UO067); pembacaan ayah-anak bergantung pada koma transliterasi; nama Raja Darat sama, jabatan Bandaharo diwariskan tidak dinyatakan.",
+      "punct_flag": "BERGANTUNG_TANDA_BACA",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_6.md · baris 16293–16294",
+       "quote": "zijnen vader dat ampt voormaals onder den ouden panglima met lof hadde bekleot",
+       "ref": "PS05 (Padang 1705)"
+      }
+     }
+    ],
+    "id": "G6",
+    "label": "jabatan turun dalam keluarga (Radja Darat)"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "TAMBO INDERAPURA_2023.md · baris 2614–2617",
+       "quote": "berminta supaya ditinggalkan juga dahulu di rumah isteri",
+       "ref": "TSU050"
+      },
+      "note": "Tambo: Sultan meminta tetap tinggal di rumah isteri (TSU050); VOC 1694: hukum Melayu menyatakan suami mengikuti istri; praktik tinggal di pihak istri pada kedua sisi.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "CD4.md · baris 4070–4074",
+       "quote": "dat de man de vrouw volgt",
+       "ref": "CH060 (Baros 1694)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 4506–4511",
+       "quote": "sumando kapado kemenakan yang bernama sigumala",
+       "ref": "UO051"
+      },
+      "note": "UU: istilah sumando (suami yang menetap di pihak istri) berulang (UO026, UO051, UO071, UO072); jenis sama dengan pernyataan VOC.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "SEJALAN",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "CD4.md · baris 4070–4074",
+       "quote": "dat de man de vrouw volgt",
+       "ref": "CH060 (Baros 1694)"
+      }
+     }
+    ],
+    "id": "G7",
+    "label": "aturan perkawinan: suami mengikuti istri"
+   },
+   {
+    "cells": [
+     {
+      "naskah": "TAMBO",
+      "naskah_side": {
+       "locator_text": "TAMBO INDERAPURA_2023.md · baris 949–955",
+       "quote": "diganti oleh mamaknya, yaitu Sultan Alim",
+       "ref": "TSU012"
+      },
+      "note": "Tambo: Muhammad Syah berpulang lalu \"diganti oleh mamaknya\" Sultan Alim; juga \"Sultan Mansur gelar Sultan Muhammad Syah\" (TSU002); GM5: Mansursjah menggantikan \"moeder's broeder Mohammad Sjah\" (kemenakan menggantikan mamak). Hubungan mamak-kemenakan ada di kedua sisi tetapi arahnya berbeda; nama bukan identitas.",
+      "punct_flag": "",
+      "read_flag": "SUDAH_DIBACA",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 33285–33286",
+       "quote": "Mansursjah was kort tevoren sijn moeder's broeder Mohammad Sjah opgevolgd",
+       "ref": "CS05 (Indrapura 1695, catatan editor GM5)"
+      }
+     },
+     {
+      "naskah": "UU",
+      "naskah_side": {
+       "locator_text": "UndangAdatLembagaMinang.md · baris 3709–3713",
+       "quote": "Tuanku Indopuro nan bergelar Sultan Muhammad Sah",
+       "ref": "UO026"
+      },
+      "note": "UU menyebut Sultan Muhammad Sah Inderapura (UO001, UO026) dan Rajo Mansyur (UO067); hanya nama; tanpa pernyataan mamak-kemenakan antara keduanya.",
+      "punct_flag": "",
+      "read_flag": "BARU",
+      "result": "PERLU_UJI",
+      "searched": "YA",
+      "voc": {
+       "locator_text": "GeneraleMissiven_5.md · baris 33285–33286",
+       "quote": "Mansursjah was kort tevoren sijn moeder's broeder Mohammad Sjah opgevolgd",
+       "ref": "CS05 (Indrapura 1695, catatan editor GM5)"
+      }
+     }
+    ],
+    "id": "G8",
+    "label": "Muhammad Syah dan Mansur Syah"
+   }
+  ],
+  "label": "Uji silang delapan gejala: register VOC dan dua naskah lokal (Bagian 15)",
+  "summary": {
+   "BERBEDA": 0,
+   "PERLU_UJI": 9,
+   "SEJALAN": 7,
+   "TIDAK_ADA_PADANAN": 0
+  }
+ },
  "edges": [
   {
    "caveat": "Istilah kerabat Belanda (L1) dalam terjemahan surat; 'myn soon en soons sonen' menyebut tiga nama tanpa memetakan siapa anak dan siapa cucu; 'soon' bisa anak, kemenakan, atau sapaan; klaim penulis sendiri.",

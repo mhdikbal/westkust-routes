@@ -221,3 +221,11 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .ev-GEJALA_NASKAH_LOKAL { color: #a06a00; }
 .ev-HIPOTESIS_PENELITI { color: #b0392b; }
 .ev-ARSIP_BELUM_TERBACA { color: #666; border-style: dashed; }
+.xt-gejala { margin: 10px 0; padding-top: 4px; border-top: 1px solid var(--sec); }
+.xt-cell { margin: 6px 0 6px 8px; }
+.xt-cell h4 { margin: 4px 0; font-size: 13px; }
+.xt-cell h5 { margin: 6px 0 2px; font-size: 11px; color: var(--sec); }
+.xt-SEJALAN { color: var(--l1); }
+.xt-PERLU_UJI { color: #a06a00; }
+.xt-BERBEDA { color: #b0392b; }
+.xt-TIDAK_ADA_PADANAN { color: #666; border-style: dashed; }
