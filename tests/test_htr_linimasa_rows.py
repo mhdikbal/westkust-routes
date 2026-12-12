@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 3)
-        self.assertEqual(len(self.batch), 26)
+        self.assertEqual(len(BATCHES), 4)
+        self.assertEqual(len(self.batch), 32)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 5, "8368": 5, "8491": 7, "8488": 4, "8492": 5})
+        self.assertEqual(inv, {"8366": 5, "8368": 5, "8491": 7, "8488": 4, "8492": 5, "8497": 2, "8498": 4})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 236)
+        self.assertEqual(len(self.lin), 242)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -185,6 +185,30 @@ class HtrLinimasa(unittest.TestCase):
         n = rows["0357"]
         self.assertIn("unsur gelar", n["notes"])
         self.assertIn("nangsattij", n["text_asli"])
+
+    def test_8497_8498_1704_1705_rows(self):
+        rows = {(r["source_document"], r["source_page"]): r for r in self.batch if r["source_document"] in ("8497", "8498")}
+        self.assertEqual(set(rows), {("8497", "0054"), ("8497", "0056"), ("8498", "0157"), ("8498", "0071"), ("8498", "0079"), ("8498", "0085")})
+        for k in (("8497", "0054"), ("8497", "0056")):
+            self.assertEqual(rows[k]["year"], "1704")
+        for k in (("8498", "0157"), ("8498", "0071"), ("8498", "0079"), ("8498", "0085")):
+            self.assertEqual(rows[k]["year"], "1705")
+        r = rows[("8497", "0054")]
+        self.assertIn("sapoeloh bandaer", r["text_asli"])
+        r = rows[("8497", "0056")]
+        self.assertIn("1709", r["notes"])  # tahun header mesin, dikoreksi dari konteks inventaris
+        r = rows[("8498", "0157")]
+        self.assertIn("pagar oedjong", r["text_asli"])
+        self.assertIn("tidak disamakan", r["notes"])
+        self.assertIn("Muhammad Syah", r["notes"])
+        r = rows[("8498", "0071")]
+        self.assertIn("bendahara moeda", r["text_asli"].lower())
+        r = rows[("8498", "0079")]
+        self.assertIn("radzja kitsjil", r["text_asli"])
+        self.assertEqual(r["event_type"], "suksesi")
+        r = rows[("8498", "0085")]
+        self.assertIn("afgegaanen panglima", r["text_asli"])
+        self.assertIn("BELUM diputuskan", r["notes"])
 
     def test_seed_untouched_by_htr_batch(self):
         text = SEED.read_text(encoding="utf-8")
