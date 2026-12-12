@@ -9,9 +9,9 @@ import json
 import re
 
 SCHEMA_ID = "adat_tree/1"
-LAYERS = {"LOCAL_GELAR", "L1_VOC_EXONYM"}
+LAYERS = {"LOCAL_GELAR", "L1_VOC_EXONYM", "ACEH_OFFICE_OBSERVED"}   # ACEH_OFFICE_OBSERVED = jabatan wakil raja Aceh di pantai (bukan gelar adat, bukan eksonim VOC)
 HOLDER_MODELS = {"UNKNOWN_SUCCESSIVE_HOLDERS", "KNOWN_SUCCESSION"}
-HOLDER_KINDS = {"TITLED_AT_TIME", "COLLECTIVE_SPEAKER", "UNNAMED_RELATIVE", "UNNAMED_SPEAKER", "NAMED_UNBOUND"}
+HOLDER_KINDS = {"TITLED_AT_TIME", "COLLECTIVE_SPEAKER", "UNNAMED_RELATIVE", "UNNAMED_SPEAKER", "NAMED_UNBOUND", "EUROPEAN_BESTOWED"}   # EUROPEAN_BESTOWED = orang Eropa yang disebut diberi gelar/nama oleh penguasa lokal; bukan pemegang adat; title_line_id null
 LINK_TYPES = {"POSSIBLE_SAME_HOLDER"}
 IDENTITY_STATUSES = {"UNRESOLVED", "CANDIDATE", "CONFIRMED"}
 RELATIONS = {"PARENT_CHILD", "SIBLING", "SUCCESSION_WITHIN_KIN", "MARRIAGE_ALLIANCE", "UNCLE_NEPHEW", "OTHER"}
@@ -143,7 +143,7 @@ def validate(doc, allow_confirmed=False):
                 add("E_PERSON_FROM_TITLE", f"{hid}: Holder tanpa bukti kutipan+locator bukan pemegang sah")
         elif tid is not None:
             add("E_ENUM", f"{hid}: holder_kind non-gelar harus title_line_id null")
-        if h.get("holder_kind") == "NAMED_UNBOUND" and (not h.get("evidence") or not all(_ev_ok(e) for e in h["evidence"])):
+        if h.get("holder_kind") in ("NAMED_UNBOUND", "EUROPEAN_BESTOWED") and (not h.get("evidence") or not all(_ev_ok(e) for e in h["evidence"])):
             add("E_NAMED_NO_EVIDENCE", f"{hid}: nama dalam sumber tanpa garis gelar wajib bukti kutipan+locator")
         if not _s(h.get("source_form")):
             add("E_REF_MISSING", f"{hid} tanpa source_form")
