@@ -102,7 +102,7 @@ class AcehOfficeLayer(unittest.TestCase):
 
     def test_linimasa_rows_added(self):
         rows = list(csv.DictReader(open(LINIMASA, newline="", encoding="utf-8")))
-        self.assertEqual(len(rows), 210)
+        self.assertEqual(len(rows), 227)  # 210 + 17 baris HTR (add_htr_linimasa_1686_1702)
         by = {(r["source_document"], r["event_date_raw"]): r for r in rows}
         for k in [("GM1", "15 Desember 1633"), ("1673", "20 Juni 1673"), ("CD3", "9 Juni 1687"), ("1661", "5 Desember 1661")]:
             self.assertIn(k, by)

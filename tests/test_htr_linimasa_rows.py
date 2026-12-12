@@ -1,0 +1,150 @@
+"""17 baris linimasa dari surat Melayu HTR (8366 tahun 1695, 8368 tahun 1702, 8491 tahun 1686).
+
+Aturan yang dikunci:
+- setiap baris bertanda [HTR_UNCHECKED] dan bertag 'htr' (teks mesin, belum diperiksa peneliti);
+- locator = berkas ekstrak di data/research/htr_extracts; setiap potongan kutipan (dipisah ' ... ')
+  harus ada di ekstrak halaman yang disebut (huruf/angka saja, tanpa tanda baca);
+- seeder backend mengizinkan source_document baru;
+- tidak ada baris yang menautkan Sirij/Siri Narra Sillida dengan 'Sermarra'/Baros, dan tidak ada
+  perubahan pada seed ranji (hanya linimasa);
+- kolom linimasa tidak berubah.
+
+python3 -B -m unittest tests.test_htr_linimasa_rows -v"""
+import csv
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LINIMASA = ROOT / "data/research/linimasa_events.csv"
+BATCH = ROOT / "data/research/linimasa_htr_batch_1686_1702.csv"
+EXTRACTS = ROOT / "data/research/htr_extracts"
+SEEDER = ROOT / "backend/seed_linimasa_events.py"
+SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
+
+
+def _read(p):
+    with open(p, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _norm(s):
+    return re.sub(r"[\W_]+", "", s.lower().replace("&amp;", ""))
+
+
+def _pages(spec):
+    out = []
+    for part in spec.split(";"):
+        part = part.strip()
+        if "-" in part:
+            a, b = part.split("-")
+            out += [f"{n:04d}" for n in range(int(a), int(b) + 1)]
+        else:
+            out.append(part)
+    return out
+
+
+class HtrLinimasa(unittest.TestCase):
+    @staticmethod
+    def key(r):
+        return (r["source_document"], r["source_page"], r["year"], r["title"])
+
+    @classmethod
+    def setUpClass(cls):
+        cls.batch = _read(BATCH)
+        cls.lin = _read(LINIMASA)
+
+    def test_batch_has_17_rows_in_three_inventories(self):
+        self.assertEqual(len(self.batch), 17)
+        inv = {}
+        for r in self.batch:
+            inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
+        self.assertEqual(inv, {"8366": 5, "8368": 5, "8491": 7})
+
+    def test_batch_columns_equal_linimasa_columns(self):
+        with open(BATCH, encoding="utf-8", newline="") as f:
+            b = next(csv.reader(f))
+        with open(LINIMASA, encoding="utf-8", newline="") as f:
+            a = next(csv.reader(f))
+        self.assertEqual(a, b)
+
+    def test_all_batch_rows_are_in_linimasa(self):
+        have = {self.key(r) for r in self.lin}
+        for r in self.batch:
+            self.assertIn(self.key(r), have, r["title"][:60])
+        self.assertEqual(len(self.lin), 227)
+
+    def test_rows_flag_unchecked_htr(self):
+        for r in self.batch:
+            self.assertTrue(r["notes"].startswith("[HTR_UNCHECKED]"), r["title"][:60])
+            self.assertIn("htr", r["tags"].split("|"))
+            self.assertIn("BELUM_DIPERIKSA_PENELITI", r["notes"])
+
+    def test_quote_fragments_exist_in_extract_pages(self):
+        for r in self.batch:
+            pages = _pages(r["source_page"])
+            text = ""
+            for p in pages:
+                f = EXTRACTS / f"NL-HaNA_1.04.02_{r['source_document']}_{p}.txt"
+                self.assertTrue(f.exists(), f"ekstrak hilang: {f.name}")
+                body = "\n".join(re.sub(r"^L\d+\t", "", ln) for ln in f.read_text(encoding="utf-8").splitlines() if not ln.startswith("#"))
+                text += _norm(body)
+            for frag in r["text_asli"].split(" ... "):
+                frag = re.sub(r"\s*\[[^\]]*\]\s*$", "", frag)  # penanda locator di ujung potongan
+                self.assertRegex(r["text_asli"], r"\[\d{4}_\d{4} L\d+-L\d+\]")
+                n = _norm(frag)
+                if len(n) < 12:
+                    continue
+                self.assertIn(n, text, f"{r['source_document']}_{r['source_page']}: {frag[:70]}")
+
+    def test_extract_files_marked_unchecked(self):
+        files = list(EXTRACTS.glob("NL-HaNA_1.04.02_*.txt"))
+        self.assertGreaterEqual(len(files), 46)
+        for f in files:
+            self.assertIn("HTR_UNCHECKED", f.read_text(encoding="utf-8")[:300], f.name)
+
+    def test_seeder_allows_new_source_documents(self):
+        src = SEEDER.read_text(encoding="utf-8")
+        allowed = set(re.findall(r'"([^"]+)"', re.search(r"ALLOWED_SOURCE_DOCUMENTS = \{([^}]*)\}", src).group(1)))
+        for doc in {r["source_document"] for r in self.lin}:
+            self.assertIn(doc, allowed, f"seeder menolak source_document {doc}")
+
+    def test_fort_names_are_known_or_empty(self):
+        known = {r["fort_name"] for r in self.lin if r not in self.batch}
+        for r in self.batch:
+            self.assertTrue(r["fort_name"] == "" or r["fort_name"] in known, r["fort_name"])
+
+    def test_event_type_era_and_dominion_values_allowed(self):
+        src = SEEDER.read_text(encoding="utf-8")
+        types = set(re.findall(r'"([^"]+)"', re.search(r"ALLOWED_EVENT_TYPES = \{([^}]*)\}", src).group(1)))
+        dom = set(re.findall(r'"([^"]+)"', re.search(r"ALLOWED_DOMINION_STATUS = \{([^}]*)\}", src, re.S).group(1)))
+        for r in self.batch:
+            self.assertIn(r["event_type"], types)
+            self.assertIn(r["dominion_status"], dom | {""})
+
+    def test_researcher_glosses_are_labelled_not_asserted_as_identity(self):
+        by = {(r["source_document"], r["source_page"]): r for r in self.batch}
+        r = by[("8491", "0268")]
+        self.assertIn("hipotesis peneliti", r["notes"])
+        self.assertIn("belum diputuskan", r["notes"])
+        r = by[("8491", "0266")]
+        self.assertIn("Nan Sati", r["notes"])
+        self.assertIn("hipotesis peneliti", r["notes"])
+
+    def test_sermarra_not_linked_to_siry_nara_and_hijri_not_converted(self):
+        r = next(x for x in self.batch if x["source_page"] == "0124-0125")
+        self.assertIn("tidak ditautkan ke Siry Nara", r["notes"])
+        self.assertIn("1107 H", r["event_date_raw"])
+        self.assertIn("Valentijn", r["notes"])
+
+    def test_oom_not_turned_into_kin_edge(self):
+        r = next(x for x in self.batch if x["source_document"] == "8368" and x["source_page"] == "0376")
+        self.assertIn("jangan dijadikan kin edge", r["notes"])
+
+    def test_seed_untouched_by_htr_batch(self):
+        text = SEED.read_text(encoding="utf-8")
+        self.assertNotIn("HTR_UNCHECKED", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
