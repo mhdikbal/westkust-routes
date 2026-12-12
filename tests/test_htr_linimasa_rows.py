@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 4)
-        self.assertEqual(len(self.batch), 32)
+        self.assertEqual(len(BATCHES), 5)
+        self.assertEqual(len(self.batch), 41)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 5, "8368": 5, "8491": 7, "8488": 4, "8492": 5, "8497": 2, "8498": 4})
+        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 1, "8496": 1, "8499": 1})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 242)
+        self.assertEqual(len(self.lin), 251)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -165,7 +165,7 @@ class HtrLinimasa(unittest.TestCase):
 
     def test_8492_1687_rows(self):
         rows = {r["source_page"]: r for r in self.batch if r["source_document"] == "8492"}
-        self.assertEqual(set(rows), {"0176", "0177", "0216-0217;0288", "0123", "0357"})
+        self.assertTrue({"0176", "0177", "0216-0217;0288", "0123", "0357"} <= set(rows))
         self.assertEqual(rows["0216-0217;0288"]["year"], "1686")
         for k in ("0176", "0177", "0123", "0357"):
             self.assertEqual(rows[k]["year"], "1687")
@@ -188,7 +188,7 @@ class HtrLinimasa(unittest.TestCase):
 
     def test_8497_8498_1704_1705_rows(self):
         rows = {(r["source_document"], r["source_page"]): r for r in self.batch if r["source_document"] in ("8497", "8498")}
-        self.assertEqual(set(rows), {("8497", "0054"), ("8497", "0056"), ("8498", "0157"), ("8498", "0071"), ("8498", "0079"), ("8498", "0085")})
+        self.assertTrue({("8497", "0054"), ("8497", "0056"), ("8498", "0157"), ("8498", "0071"), ("8498", "0079"), ("8498", "0085")} <= set(rows))
         for k in (("8497", "0054"), ("8497", "0056")):
             self.assertEqual(rows[k]["year"], "1704")
         for k in (("8498", "0157"), ("8498", "0071"), ("8498", "0079"), ("8498", "0085")):
@@ -209,6 +209,30 @@ class HtrLinimasa(unittest.TestCase):
         r = rows[("8498", "0085")]
         self.assertIn("afgegaanen panglima", r["text_asli"])
         self.assertIn("BELUM diputuskan", r["notes"])
+
+    def test_carbouw_and_parampoan_rows(self):
+        tg = lambda t: [r for r in self.batch if t in r["tags"].split("|")]
+        carb, para = tg("radja-carbouw"), tg("radja-parampoan")
+        self.assertEqual(len(carb), 5)
+        self.assertEqual(len(para), 3)
+        for r in carb + para:
+            self.assertIn("tidak ditautkan", r["notes"])
+        by = {r["source_page"]: r for r in carb}
+        self.assertIn("5. coijangs aen radja carbouw hooft vande pijnangh", by["0281"]["text_asli"])
+        self.assertIn("kepala kerbau", by["0357"]["notes"])
+        self.assertIn("Cousijn van radja Carbo", by["0357"]["text_asli"])
+        self.assertIn("nama tempat", by["0230"]["notes"])  # pattauangan carbouw bukan orang
+        self.assertIn("eksonim", by["0088;0089"]["notes"])
+        pb = {r["source_page"]: r for r in para}
+        self.assertIn("syn vrouw radja parampoan", pb["0077;0078;0079;0081"]["text_asli"])
+        self.assertIn("moeder en dogter", pb["0118"]["text_asli"] + pb["0118"]["notes"])
+        self.assertIn("gelar", pb["0256;0257"]["notes"])
+        self.assertNotIn("Pauh", pb["0077;0078;0079;0081"]["fort_name"])
+
+    def test_8495_1691_row(self):
+        r = [x for x in self.batch if x["source_document"] == "8495"][0]
+        self.assertEqual(r["year"], "1691")
+        self.assertIn("radja aijerhadje", r["text_asli"].lower())
 
     def test_seed_untouched_by_htr_batch(self):
         text = SEED.read_text(encoding="utf-8")
