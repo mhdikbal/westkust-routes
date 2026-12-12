@@ -74,7 +74,7 @@ class Padang1700Holders(unittest.TestCase):
                 self.assertEqual(spec["kind"], "NAMED_UNBOUND", spec["holder_id"])
 
     def test_no_new_links_and_no_cross_year_merge(self):
-        self.assertEqual(len(self.seed["kin_edges"]), 43)  # 36 lama + 7 dari add_kin_1700_1790 (modul pemegang ini tidak menambah sisi)
+        self.assertEqual(len(self.seed["kin_edges"]), 49)  # 36 lama + 7 dari add_kin_1700_1790 (modul pemegang ini tidak menambah sisi)
         ids = [s["holder_id"] for s in M.HOLDERS]
         self.assertEqual(len(ids), len(set(ids)))
         for spec in M.HOLDERS:

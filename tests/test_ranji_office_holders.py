@@ -99,7 +99,7 @@ class OfficeHolders(unittest.TestCase):
                 self.assertIn("catatan editor", n)
 
     def test_no_kin_edges_added(self):
-        self.assertEqual(len(self.seed["kin_edges"]), 43)
+        self.assertEqual(len(self.seed["kin_edges"]), 49)
 
     def test_apply_is_idempotent(self):
         before = SEED.read_text(encoding="utf-8")

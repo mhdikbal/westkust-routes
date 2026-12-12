@@ -26,7 +26,9 @@ class Parampowan(unittest.TestCase):
         self.assertIn("Radja Parampowan", t["source_forms"])
         self.assertIn("Vorst Vrouw", t["note"])          # glosa editor GM
         self.assertIn("bukan nama diri", t["note"])
-        self.assertNotIn("researcher_gloss", t)          # tidak ada glosa peneliti
+        g = t["researcher_gloss"]                        # glosa peneliti ditambahkan 12 Des 2026 (parampoan_1692_1717)
+        self.assertEqual(g["status"], "HYPOTHESIS_RESEARCHER")
+        self.assertIn("Raja Perempuan", g["gloss"])
 
     def test_holder_evidence_and_no_links(self):
         h = self.h

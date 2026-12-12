@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 8)
-        self.assertEqual(len(self.batch), 50)
+        self.assertEqual(len(BATCHES), 9)
+        self.assertEqual(len(self.batch), 53)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 2, "8496": 1, "8499": 1, "8501": 3, "8502": 2, "8504": 1, "8505": 1, "8494": 1})
+        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 2, "8496": 1, "8499": 1, "8501": 3, "8502": 2, "8504": 2, "8503": 2, "8505": 1, "8494": 1})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 261)
+        self.assertEqual(len(self.lin), 264)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -214,7 +214,7 @@ class HtrLinimasa(unittest.TestCase):
         tg = lambda t: [r for r in self.batch if t in r["tags"].split("|")]
         carb, para = tg("radja-carbouw"), tg("radja-parampoan")
         self.assertEqual(len(carb), 5)
-        self.assertEqual(len(para), 10)
+        self.assertEqual(len(para), 13)
         for r in carb + para:
             self.assertIn("tidak ditautkan", r["notes"])
         by = {r["source_page"]: r for r in carb}
@@ -268,9 +268,17 @@ class HtrLinimasa(unittest.TestCase):
         self.assertEqual(r["year"], "1691")
         self.assertIn("radja aijerhadje", r["text_asli"].lower())
 
-    def test_seed_untouched_by_htr_batch(self):
-        text = SEED.read_text(encoding="utf-8")
-        self.assertNotIn("HTR_UNCHECKED", text)
+    def test_seed_only_parampoan_holders_carry_htr_unchecked(self):
+        # keputusan peneliti 12 Des 2026: hanya bahan Parampoan (add_parampoan_1692_1717) boleh masuk seed dengan penanda HTR_UNCHECKED
+        import json
+        seed = json.loads(SEED.read_text(encoding="utf-8"))
+        marked = [h["holder_id"] for h in seed["holders"] if "HTR_UNCHECKED" in json.dumps(h, ensure_ascii=False)]
+        self.assertEqual(len(marked), 16)
+        for h in seed["holders"]:
+            if h["holder_id"] in marked:
+                self.assertIn("[parampoan_1692_1717]", h["note"])
+        rest = {k: v for k, v in seed.items() if k not in ("holders",)}
+        self.assertNotIn("HTR_UNCHECKED", json.dumps(rest, ensure_ascii=False))
 
 
 if __name__ == "__main__":

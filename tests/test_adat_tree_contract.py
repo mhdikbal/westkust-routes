@@ -408,6 +408,8 @@ class Seed(unittest.TestCase):
                 lines = cache[key]
             else:
                 lines = cache.setdefault(loc["file"], p.read_text(encoding="utf-8").split("\n"))  # bukan splitlines (\x0c dsb.)
+            if loc["file"].startswith("data/research/htr_extracts/"):   # berkas ekstrak HTR: buang penanda 'L<n><tab>'
+                lines = [re.sub(r"^L\d+\t", "", x) for x in lines]
             seg = "".join(lines[loc["line_start"] - 1:loc["line_end"]])
             self.assertIn(norm(q), norm(seg), (q, loc))
 

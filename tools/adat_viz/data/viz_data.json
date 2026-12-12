@@ -29387,10 +29387,14 @@
   },
   {
    "ids": [
+    "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+    "H:SULTAN_MANGSORSA_INDRAPURA_1692",
     "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692"
    ],
-   "n": 1,
+   "n": 3,
    "names": [
+    "radja parampoan",
+    "sulthan mangsorsa (haar broede",
     "afgeweken Sulthan van Indrapou"
    ],
    "place_id": "PLACE:INDRAPURA",
@@ -29463,11 +29467,29 @@
   },
   {
    "ids": [
-    "H:KADJA_MAHKUTA_INDRAPURA_1711"
+    "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+    "H:RADJA_PARAMPOAN_B_INDRAPURA_1707"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
-    "Kadja Mahkuta"
+    "de twee radia parampoans (ibu)",
+    "de twee radia parampoans (adik"
+   ],
+   "place_id": "PLACE:INDRAPURA",
+   "x": 77,
+   "y": 82,
+   "year": 1707,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:KADJA_MAHKUTA_INDRAPURA_1711",
+    "H:PANGLIMA_TICOU_SAUDARA_1711"
+   ],
+   "n": 2,
+   "names": [
+    "Kadja Mahkuta",
+    "panglima ticon, gewesen broede"
    ],
    "place_id": "PLACE:INDRAPURA",
    "x": 77,
@@ -30927,10 +30949,12 @@
   },
   {
    "ids": [
+    "H:PANGLIMA_RADJA_SUAMI_1692",
     "H:RADJA_MANGSOR_1692"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
+    "panglima Radja (syn vrouw radj",
     "Radja Mangsor"
    ],
    "place_id": "PLACE:PADANG",
@@ -31049,9 +31073,11 @@
     "H:RADJA_DARAT_PADANG_1705",
     "H:RADJA_MANORSSA_PADANG_1705",
     "H:RADJA_MANSUR_PADANG_1705",
-    "H:RADJA_NANGSATTY_PADANG_1705"
+    "H:RADJA_NANGSATTY_PADANG_1705",
+    "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+    "H:RADJA_PARAMPOAN_OUDE_PADANG_1705"
    ],
-   "n": 17,
+   "n": 19,
    "names": [
     "panglima van Padang",
     "ses Padangse ponglous ofte med",
@@ -31110,6 +31136,26 @@
   },
   {
    "ids": [
+    "H:AYAH_RADJA_PARAMPOAN_PANGLIMA_1710",
+    "H:DATOU_TOMMAGON_KAKEK_1710",
+    "H:PANGLIMA_RADJA_ALAM_ALMARHUM_1710",
+    "H:RADJA_SITTIA_INDRA_PAMAN_1710"
+   ],
+   "n": 4,
+   "names": [
+    "mijnvaders regeringe / den oud",
+    "datou tommagon (van mijn stamm",
+    "gew: panglima radja alam",
+    "radja Sittia indra (mijn oom)"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 21,
+   "y": 85,
+   "year": 1710,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:ABDUL_CARIM_PADANG_1711",
     "H:DATOU_MAHARADJA_PADANG_1711",
     "H:KOLEKTIF_PANGLIMA_PADANG_1711",
@@ -31121,9 +31167,10 @@
     "H:RADJA_BOUMY_PADANG_1711",
     "H:RADJA_INDRABOUMY_PADANG_1711",
     "H:RADJA_JAMBY_PADANG_1711",
-    "H:RADJA_MANNINGTAN_PADANG_1711"
+    "H:RADJA_MANNINGTAN_PADANG_1711",
+    "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711"
    ],
-   "n": 12,
+   "n": 13,
    "names": [
     "Abdul Carim",
     "Datou Maharadja",
@@ -31165,14 +31212,16 @@
     "H:KOLEKTIF_PANGLIMA_PADANG_1713",
     "H:KOLEKTIF_PENGHULU_PADANG_1713",
     "H:MARADJA_BESAER_PADANG_1713",
-    "H:MARAH_LAUT_PADANG_1713"
+    "H:MARAH_LAUT_PADANG_1713",
+    "H:RADJA_PARAMPOAN_MINANGCABOU_1713"
    ],
-   "n": 4,
+   "n": 5,
    "names": [
     "de penghulus van Padang; pangU",
     "de penghulus van Padang; pangU",
     "Maradja Besaer",
-    "Marah Laut"
+    "Marah Laut",
+    "radja parampouan van minangcab"
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
@@ -31245,14 +31294,16 @@
     "H:KOLEKTIF_PENGHULU_PADANG_1717",
     "H:KOLEKTIF_REGENT_PADANG_1717",
     "H:ORANGKAJA_KITCHIL_PADANG_1717",
+    "H:RADJA_PARAMPOETAN_PADANG_1717",
     "H:SOUIAN_ABDUI_JAHL_PADANG_1717"
    ],
-   "n": 5,
+   "n": 6,
    "names": [
     "de panglima en 12 penghu/us va",
     "de panglima en 12 penghu/us va",
     "de Padangse regenten",
     "Orangkaja Kitchil",
+    "Radja parampoetan van Padang",
     "Souian AbduI Jahl"
    ],
    "place_id": "PLACE:PADANG",
@@ -31709,6 +31760,20 @@
    "x": 24.5,
    "y": 82,
    "year": 1707,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_PARAMPOAN_PAUH_1710_1711"
+   ],
+   "n": 1,
+   "names": [
+    "radja parampouan wed: van den "
+   ],
+   "place_id": "PLACE:PAUH",
+   "x": 24.5,
+   "y": 85,
+   "year": 1710,
    "z": 0
   },
   {
@@ -34692,6 +34757,140 @@
    "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR"
   },
   {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+     "label": "radja parampoan",
+     "period": [
+      1692,
+      1692
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": "INDRAPURA"
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+     "label": "de twee radia parampoans (ibu)",
+     "period": [
+      1707,
+      1707
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": "INDRAPURA"
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+     "label": "de twee radia parampoans (adik ibu)",
+     "period": [
+      1707,
+      1707
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": "INDRAPURA"
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+     "label": "Jangeradja Parampoang",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+     "label": "radja parampouan van minangcabou",
+     "period": [
+      1713,
+      1713
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+     "label": "de oude Radja Parampoang",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+     "label": "radja parampouan wed: van den gew: panglima radja alam",
+     "period": [
+      1710,
+      1711
+     ],
+     "place_id": "PLACE:PAUH",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_PARAMPOETAN_PADANG_1717",
+     "label": "Radja parampoetan van Padang",
+     "period": [
+      1717,
+      1717
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1688",
+     "label": "Radja Parampowan",
+     "period": [
+      1688,
+      1688
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1689",
+     "label": "Radja Parampouan",
+     "period": [
+      1689,
+      1689
+     ],
+     "place_id": "PLACE:MENJUTA",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1696",
+     "label": "Radja Parampoean",
+     "period": [
+      1696,
+      1696
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    },
+    {
+     "id": "H:RADJA_PARAMPOWAN_1697",
+     "label": "Radja Parampoang",
+     "period": [
+      1697,
+      1697
+     ],
+     "place_id": "PLACE:INDRAPURA",
+     "polity": null
+    }
+   ],
+   "label": "Radja Parampowan (Radja Perampuan)",
+   "n_places": 4,
+   "place_ids": [
+    "PLACE:INDRAPURA",
+    "PLACE:MENJUTA",
+    "PLACE:PADANG",
+    "PLACE:PAUH"
+   ],
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN"
+  },
+  {
    "caution": "Bentuk ini kemungkinan sebutan kehormatan (Maha Mulia) menurut Djajadiningrat (julukan 'Radja Mahamoelia' dalam surat Indrapura 1673), bukan gelar garis atau nama pribadi; kesamaan nama bukan bukti satu garis atau satu orang.",
    "holders": [
     {
@@ -34889,58 +35088,6 @@
     "PLACE:PAINAN"
    ],
    "title_line_id": "TITLE:RADJA_PANJANG"
-  },
-  {
-   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
-   "holders": [
-    {
-     "id": "H:RADJA_PARAMPOWAN_1688",
-     "label": "Radja Parampowan",
-     "period": [
-      1688,
-      1688
-     ],
-     "place_id": "PLACE:INDRAPURA",
-     "polity": null
-    },
-    {
-     "id": "H:RADJA_PARAMPOWAN_1689",
-     "label": "Radja Parampouan",
-     "period": [
-      1689,
-      1689
-     ],
-     "place_id": "PLACE:MENJUTA",
-     "polity": null
-    },
-    {
-     "id": "H:RADJA_PARAMPOWAN_1696",
-     "label": "Radja Parampoean",
-     "period": [
-      1696,
-      1696
-     ],
-     "place_id": "PLACE:INDRAPURA",
-     "polity": null
-    },
-    {
-     "id": "H:RADJA_PARAMPOWAN_1697",
-     "label": "Radja Parampoang",
-     "period": [
-      1697,
-      1697
-     ],
-     "place_id": "PLACE:INDRAPURA",
-     "polity": null
-    }
-   ],
-   "label": "Radja Parampowan (Radja Perampuan)",
-   "n_places": 2,
-   "place_ids": [
-    "PLACE:INDRAPURA",
-    "PLACE:MENJUTA"
-   ],
-   "title_line_id": "TITLE:RADJA_PARAMPOWAN"
   },
   {
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
@@ -36534,6 +36681,114 @@
    "type": "KIN"
   },
   {
+   "caveat": "'haar broeder' dalam teks bercampur catatan pinggir; jenis saudara tidak dinyatakan.",
+   "confidence": "MEDIUM",
+   "from": "H:SULTAN_MANGSORSA_INDRAPURA_1692",
+   "id": "K:PARAMPOAN_1692_SAUDARA_MANGSORSA",
+   "kin_term": "broeder",
+   "locator": {
+    "corpus": "?",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
+    "line_end": 29,
+    "line_start": 25,
+    "volume": "NA8496"
+   },
+   "quote": "missive van panglima Radja syn vrouw radja parampoan uijt tland van jndrapoera gesz: aan den sulthan mangsorsa aan sulthan mansorsa haar broeder thans alhier tegenwoordig (waarvan het",
+   "relation_type": "SIBLING",
+   "to": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "type": "KIN"
+  },
+  {
+   "caveat": "'syn vrouw' = istrinya; satu kutipan.",
+   "confidence": "HIGH",
+   "from": "H:PANGLIMA_RADJA_SUAMI_1692",
+   "id": "K:PARAMPOAN_1692_SUAMI_PANGLIMA_RADJA",
+   "kin_term": "syn vrouw",
+   "locator": {
+    "corpus": "?",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
+    "line_end": 26,
+    "line_start": 25,
+    "volume": "NA8496"
+   },
+   "quote": "panglima Radja syn vrouw radja parampoan",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "type": "KIN"
+  },
+  {
+   "caveat": "'vader' = bahasa penulis Belanda; tuturan sengketa, bukan silsilah resmi; garis keturunan tidak dinyatakan.",
+   "confidence": "MEDIUM",
+   "from": "H:AYAH_RADJA_PARAMPOAN_PANGLIMA_1710",
+   "id": "K:PARAMPOAN_1710_AYAH",
+   "kin_term": "vader",
+   "locator": {
+    "corpus": "?",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0265.txt",
+    "line_end": 31,
+    "line_start": 30,
+    "volume": "NA8501"
+   },
+   "quote": "den ouden overleden panglima (vader van radja parampoean)",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "type": "KIN"
+  },
+  {
+   "caveat": "'wed:' = weduwe (janda), disebut sebagai penanda kerabat pada judul surat; bacaan mesin.",
+   "confidence": "HIGH",
+   "from": "H:PANGLIMA_RADJA_ALAM_ALMARHUM_1710",
+   "id": "K:PARAMPOAN_1710_JANDA_RADJA_ALAM",
+   "kin_term": "wed:",
+   "locator": {
+    "corpus": "?",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+    "line_end": 17,
+    "line_start": 16,
+    "volume": "NA8501"
+   },
+   "quote": "radja parampouan wed: van den gew: panglima radja alam",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "type": "KIN"
+  },
+  {
+   "caveat": "'broeders kind' = anak saudara laki-lakinya; bukan UNCLE_NEPHEW karena istilah tunggal dan tanpa korroborasi kedua.",
+   "confidence": "MEDIUM",
+   "from": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "id": "K:PARAMPOAN_1711_ANAK_SAUDARA",
+   "kin_term": "broeders kind",
+   "locator": {
+    "corpus": "?",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
+    "line_end": 9,
+    "line_start": 9,
+    "volume": "NA8502"
+   },
+   "quote": "radja passisir barat, haar broeders kind",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711",
+   "type": "KIN"
+  },
+  {
+   "caveat": "'broeder' = saudara laki-laki; saudara kandung atau satu garis tidak dinyatakan.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_TICOU_SAUDARA_1711",
+   "id": "K:PARAMPOAN_1711_SAUDARA_TICOU",
+   "kin_term": "broeder",
+   "locator": {
+    "corpus": "?",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
+    "line_end": 15,
+    "line_start": 14,
+    "volume": "NA8502"
+   },
+   "quote": "panglima ticon, gewesen broeder van gedagt radja Parampouang",
+   "relation_type": "SIBLING",
+   "to": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "type": "KIN"
+  },
+  {
    "caveat": "'neef' dalam bahasa Belanda abad ke-18 dapat berarti keponakan atau sepupu; tidak ditentukan. Hubungan ini tidak dibaca sebagai UNCLE_NEPHEW (validator menuntut dua kutipan korroborasi). Kalimat yang sama menyatakan berita pengiriman Radja Pasissir itu 'ten deele onwaar bevonden' (sebagian tidak benar). Ejaan Pasissir 1718 tidak ditautkan dengan Pasisir 1719.",
    "confidence": "LOW",
    "from": "H:RADJA_PASISSIR_PADANG_1718",
@@ -37192,7 +37447,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "6e8eb34f0affb2ed7d37d13473a8cd2e4f09793c72639e0d9ab7fe792133e456"
+  "seed_sha256": "1950fa5e33726b91e7b7d2c04491c19d8365e1a45a9a40c85a91ad3f55eb6896"
  },
  "generic_forms": [
   {
@@ -37852,7 +38107,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 313.2,
+   "x_end": 315.6,
    "x_start": 120.0
   }
  ],
@@ -38218,6 +38473,52 @@
    "x": 0.0,
    "y": 55.0,
    "z": 0.6
+  },
+  {
+   "anchor": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "cluster": {
+    "x": 21.0,
+    "y": 85,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+      "line_end": 25,
+      "line_start": 22,
+      "volume": "NA8501"
+     },
+     "quote": "E: heer gesaghebber Coenraad frederik hofman, geef ik sijn E: te kennen dat ten tijde van mijnvaders regeringe, gesamentl den Eed van getrouwigheijt aan d’ E: Comp: gedaan hebben, waar onder mijn groot"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0265.txt",
+      "line_end": 31,
+      "line_start": 30,
+      "volume": "NA8501"
+     },
+     "quote": "„men, dog dat den ouden overleden panglima (vader van radja parampoean) gesegde velden na 'tverja„"
+    }
+   ],
+   "id": "H:AYAH_RADJA_PARAMPOAN_PANGLIMA_1710",
+   "identity_status": "UNRESOLVED",
+   "kind": "UNNAMED_RELATIVE",
+   "label": "mijnvaders regeringe / den ouden overleden panglima (vader van radja parampoean)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Ayah tanpa nama; panglima yang menguasai sawah bekas milik orang Aceh sesudah orang Aceh diusir. Panglima yang mana belum diputuskan.",
+   "period": [
+    1710,
+    1710
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": null,
+   "title_line_id": null,
+   "x": 49.2,
+   "y": 85.0,
+   "z": 1.5
   },
   {
    "anchor": null,
@@ -39006,6 +39307,42 @@
    "z": 1.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 20.594,
+    "y": 85,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+      "line_end": 27,
+      "line_start": 24,
+      "volume": "NA8501"
+     },
+     "quote": "regeringe, gesamentl den Eed van getrouwigheijt aan d’ E: Comp: gedaan hebben, waar onder mijn groot „vader datou tommagon (van mijn stamme) mede een van de 12 pougl: is geweest, nawelkers overlijden"
+    }
+   ],
+   "id": "H:DATOU_TOMMAGON_KAKEK_1710",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "datou tommagon (van mijn stamme)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Kakek Radja Parampouan dari sukunya, satu dari 12 penghulu; TUTURAN dalam suratnya (period = tahun dokumen, bukan tahun jabatan). Tidak ditautkan dengan 'tommagon' Priaman/Baros.",
+   "period": [
+    1710,
+    1710
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 132.0,
+   "y": 85.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:RADJA_CARBOU_PIENEN_1666",
    "cluster": {
     "x": 49.068,
@@ -39109,7 +39446,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": null,
    "title_line_id": null,
-   "x": 132.0,
+   "x": 133.2,
    "y": 48.0,
    "z": 1.5
   },
@@ -39145,7 +39482,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 133.2,
+   "x": 134.4,
    "y": 88.0,
    "z": 1.5
   },
@@ -39217,7 +39554,7 @@
    "place_id": "PLACE:PADANG",
    "polity": null,
    "title_line_id": null,
-   "x": 134.4,
+   "x": 135.6,
    "y": 48.0,
    "z": 1.5
   },
@@ -39253,7 +39590,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 135.6,
+   "x": 136.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -39360,7 +39697,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 136.8,
+   "x": 138.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -39396,7 +39733,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 138.0,
+   "x": 139.2,
    "y": 142.0,
    "z": 1.5
   },
@@ -39643,7 +39980,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 139.2,
+   "x": 140.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -42572,7 +42909,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 140.4,
+   "x": 141.6,
    "y": 75.0,
    "z": 1.5
   },
@@ -42608,7 +42945,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 141.6,
+   "x": 142.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -42644,7 +42981,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 142.8,
+   "x": 144.0,
    "y": 94.0,
    "z": 1.5
   },
@@ -42680,7 +43017,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 144.0,
+   "x": 145.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -42716,7 +43053,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 145.2,
+   "x": 146.4,
    "y": 77.0,
    "z": 1.5
   },
@@ -42752,7 +43089,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 146.4,
+   "x": 147.6,
    "y": 78.0,
    "z": 1.5
   },
@@ -42824,7 +43161,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 147.6,
+   "x": 148.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -42895,7 +43232,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 148.8,
+   "x": 150.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -42931,7 +43268,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 150.0,
+   "x": 151.2,
    "y": 32.0,
    "z": 1.5
   },
@@ -42967,7 +43304,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 151.2,
+   "x": 152.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -43083,7 +43420,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 152.4,
+   "x": 153.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -43304,7 +43641,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 153.6,
+   "x": 154.8,
    "y": 84.0,
    "z": 1.5
   },
@@ -43340,7 +43677,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 154.8,
+   "x": 156.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -43641,7 +43978,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 156.0,
+   "x": 157.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -43677,7 +44014,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 157.2,
+   "x": 158.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -43793,7 +44130,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 158.4,
+   "x": 159.6,
    "y": 79.0,
    "z": 1.5
   },
@@ -43829,7 +44166,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": null,
    "title_line_id": null,
-   "x": 159.6,
+   "x": 160.8,
    "y": 48.0,
    "z": 1.5
   },
@@ -43865,7 +44202,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 160.8,
+   "x": 162.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -43937,7 +44274,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 162.0,
+   "x": 163.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -43975,6 +44312,42 @@
    "x": 76.0,
    "y": 16.0,
    "z": -7.4
+  },
+  {
+   "anchor": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "cluster": {
+    "x": 21.068,
+    "y": 85,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+      "line_end": 18,
+      "line_start": 15,
+      "volume": "NA8501"
+     },
+     "quote": "Translaat, van Een maleijts versoek schrift, door radja parampouan wed: van den gew: panglima radja alam, aan den E: heer Coenraat frederick hofman, opper„"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_ALAM_ALMARHUM_1710",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "gew: panglima radja alam",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Suami Radja Parampouan menurut surat 1710. Tidak ditautkan dengan pemegang 'Radja Alam' lain (1700, 1705, 1706, 1709, Toboh 1717).",
+   "period": [
+    1710,
+    1710
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 46.8,
+   "y": 85.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -44197,6 +44570,42 @@
    "z": 0.0
   },
   {
+   "anchor": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "cluster": {
+    "x": 21.0,
+    "y": 67,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
+      "line_end": 26,
+      "line_start": 25,
+      "volume": "NA8496"
+     },
+     "quote": "missive van panglima Radja syn vrouw radja parampoan uijt tland van jndrapoera gesz: aan den sulthan mangsorsa"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_SUAMI_1692",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "panglima Radja (syn vrouw radja parampoan)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Panglima Radja yang beristrikan Radja Parampoan 1692. Tidak ditautkan dengan H:PANGLIMA_RADJA_PADANG_1691 atau pemegang lain.",
+   "period": [
+    1692,
+    1692
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 49.2,
+   "y": 67.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 21.58,
     "y": 46,
@@ -44230,6 +44639,42 @@
    "x": 84.0,
    "y": 46.0,
    "z": 0.0
+  },
+  {
+   "anchor": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "cluster": {
+    "x": 76.594,
+    "y": 86,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
+      "line_end": 15,
+      "line_start": 13,
+      "volume": "NA8502"
+     },
+     "quote": "overhetlijk vanden panglima ticon, gewesen broeder van gedagt radja Parampouang, hebben wij ons geen panglima ticou"
+    }
+   ],
+   "id": "H:PANGLIMA_TICOU_SAUDARA_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "panglima ticon, gewesen broeder van radja Parampouang",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Saudara Radja Parampouang, sakit di Loenang (8501_0324). Tidak ditautkan dengan 'Radja Ebrahim ofte panglima Ticou' 1702.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Loenang (tanah Indrapura)",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 50.4,
+   "y": 86.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -44423,7 +44868,7 @@
    "place_id": "PLACE:BATANGCAPAS",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 163.2,
+   "x": 164.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -44459,7 +44904,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 164.4,
+   "x": 165.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -44495,7 +44940,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 165.6,
+   "x": 166.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -44531,7 +44976,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 166.8,
+   "x": 168.0,
    "y": 94.0,
    "z": 1.5
   },
@@ -44567,7 +45012,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 168.0,
+   "x": 169.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -44603,7 +45048,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 169.2,
+   "x": 170.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -44639,7 +45084,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 170.4,
+   "x": 171.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -44675,7 +45120,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 171.6,
+   "x": 172.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -44721,7 +45166,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 172.8,
+   "x": 174.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -44757,7 +45202,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 174.0,
+   "x": 175.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -44793,7 +45238,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 175.2,
+   "x": 176.4,
    "y": 81.0,
    "z": 1.5
   },
@@ -44829,7 +45274,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 176.4,
+   "x": 177.6,
    "y": 96.0,
    "z": 1.5
   },
@@ -45025,7 +45470,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 177.6,
+   "x": 178.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -45061,7 +45506,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 178.8,
+   "x": 180.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -45097,7 +45542,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 180.0,
+   "x": 181.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -45133,7 +45578,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 181.2,
+   "x": 182.4,
    "y": 41.5,
    "z": 1.5
   },
@@ -45204,7 +45649,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 182.4,
+   "x": 183.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -45240,7 +45685,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 183.6,
+   "x": 184.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -45276,7 +45721,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 184.8,
+   "x": 186.0,
    "y": 94.0,
    "z": 1.5
   },
@@ -45312,7 +45757,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 186.0,
+   "x": 187.2,
    "y": 95.0,
    "z": 1.5
   },
@@ -45348,7 +45793,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 187.2,
+   "x": 188.4,
    "y": 81.0,
    "z": 1.5
   },
@@ -45439,7 +45884,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 188.4,
+   "x": 189.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -45475,7 +45920,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 189.6,
+   "x": 190.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -45511,7 +45956,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 190.8,
+   "x": 192.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -45547,7 +45992,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 192.0,
+   "x": 193.2,
    "y": 38.0,
    "z": 1.5
   },
@@ -45583,7 +46028,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 193.2,
+   "x": 194.4,
    "y": 42.0,
    "z": 1.5
   },
@@ -45629,7 +46074,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 194.4,
+   "x": 195.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -45700,7 +46145,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 195.6,
+   "x": 196.8,
    "y": 57.0,
    "z": 1.5
   },
@@ -45841,7 +46286,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 196.8,
+   "x": 198.0,
    "y": 135.0,
    "z": 1.5
   },
@@ -45887,7 +46332,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 198.0,
+   "x": 199.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -45923,7 +46368,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 199.2,
+   "x": 200.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -45995,7 +46440,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 200.4,
+   "x": 201.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -46031,7 +46476,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 201.6,
+   "x": 202.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -46067,7 +46512,7 @@
    "place_id": "PLACE:ULAKAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 202.8,
+   "x": 204.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -46103,7 +46548,7 @@
    "place_id": "PLACE:ULAKAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 204.0,
+   "x": 205.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -46139,7 +46584,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 205.2,
+   "x": 206.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -46175,7 +46620,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 206.4,
+   "x": 207.6,
    "y": 77.0,
    "z": 1.5
   },
@@ -46283,7 +46728,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 207.6,
+   "x": 208.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -46319,7 +46764,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 208.8,
+   "x": 210.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -46355,7 +46800,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 210.0,
+   "x": 211.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -46391,7 +46836,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 211.2,
+   "x": 212.4,
    "y": 90.0,
    "z": 1.5
   },
@@ -46427,7 +46872,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 212.4,
+   "x": 213.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -46463,7 +46908,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 213.6,
+   "x": 214.8,
    "y": 76.0,
    "z": 1.5
   },
@@ -46499,7 +46944,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 214.8,
+   "x": 216.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -46535,7 +46980,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 216.0,
+   "x": 217.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -46571,7 +47016,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 217.2,
+   "x": 218.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -46607,7 +47052,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 218.4,
+   "x": 219.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -46643,7 +47088,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 219.6,
+   "x": 220.8,
    "y": 91.0,
    "z": 1.5
   },
@@ -46679,7 +47124,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 220.8,
+   "x": 222.0,
    "y": 91.0,
    "z": 1.5
   },
@@ -46715,7 +47160,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 222.0,
+   "x": 223.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -46787,7 +47232,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 223.2,
+   "x": 224.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -46895,7 +47340,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 224.4,
+   "x": 225.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -46971,7 +47416,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 225.6,
+   "x": 226.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -47017,7 +47462,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 226.8,
+   "x": 228.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -47053,7 +47498,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 228.0,
+   "x": 229.2,
    "y": 48.0,
    "z": 1.5
   },
@@ -47089,7 +47534,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 229.2,
+   "x": 230.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -47215,7 +47660,7 @@
    "place_id": "PLACE:TIKU",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 230.4,
+   "x": 231.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -47339,9 +47784,9 @@
   {
    "anchor": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
    "cluster": {
-    "x": 21.0,
+    "x": 20.594,
     "y": 67,
-    "z": 0.0
+    "z": 0.372
    },
    "evidence": [
     {
@@ -47404,7 +47849,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 231.6,
+   "x": 232.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -47440,7 +47885,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 232.8,
+   "x": 234.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -47547,7 +47992,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 234.0,
+   "x": 235.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -47583,7 +48028,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 235.2,
+   "x": 236.4,
    "y": 90.0,
    "z": 1.5
   },
@@ -47619,7 +48064,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 236.4,
+   "x": 237.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -47655,7 +48100,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 237.6,
+   "x": 238.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -47691,7 +48136,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 238.8,
+   "x": 240.0,
    "y": 95.0,
    "z": 1.5
   },
@@ -47727,7 +48172,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 240.0,
+   "x": 241.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -47763,7 +48208,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 241.2,
+   "x": 242.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -47799,7 +48244,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 242.4,
+   "x": 243.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -47835,7 +48280,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 243.6,
+   "x": 244.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -47941,7 +48386,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 244.8,
+   "x": 246.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -47977,7 +48422,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 246.0,
+   "x": 247.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -48013,7 +48458,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 247.2,
+   "x": 248.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -48085,6 +48530,316 @@
    "title_line_id": "TITLE:RADJA_PANJANG",
    "x": 62.0,
    "y": 48.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 77.0,
+    "y": 67,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
+      "line_end": 26,
+      "line_start": 25,
+      "volume": "NA8496"
+     },
+     "quote": "missive van panglima Radja syn vrouw radja parampoan uijt tland van jndrapoera gesz: aan den sulthan mangsorsa"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja parampoan",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Istri Panglima Radja (Padang) dan saudari Sultan Mangsorsa; menulis dari tanah Indrapura. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1692,
+    1692
+   ],
+   "place_hint": "Ayer Haji / tanah Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 67.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 77.0,
+    "y": 82,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0256.txt",
+      "line_end": 28,
+      "line_start": 25,
+      "volume": "NA8499"
+     },
+     "quote": "Translaat Brieff gesz: door de twee radia parampoans de moeder en moeders suster van radia passessir mitsgaders radia jtam en jang de"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "de twee radia parampoans (ibu)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Ibu Radja Passisir (muda). Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 82.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 76.594,
+    "y": 82,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0256.txt",
+      "line_end": 28,
+      "line_start": 25,
+      "volume": "NA8499"
+     },
+     "quote": "Translaat Brieff gesz: door de twee radia parampoans de moeder en moeders suster van radia passessir mitsgaders radia jtam en jang de"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "de twee radia parampoans (adik ibu)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Adik ibu Radja Passisir (muda); dua pemegang gelar serentak. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 82.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
+    "x": 18.734,
+    "y": 80,
+    "z": 0.094
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8498_0118.txt",
+      "line_end": 17,
+      "line_start": 11,
+      "volume": "NA8498"
+     },
+     "quote": "Translaat gesz: door de oude, en Jangeradja Parampoangs vrouw van den overleden, enden tegenwoordigen Panglima radia, aan d’ E: heer gesaghebber en raad. dese naar veele groetenisse gesz: door de oude ende jegenwoordige radja parampolang moeder en dogter doe god gewerden, aande Eheer gesaghebber, en"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Jangeradja Parampoang",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Putri (muda); judul: istri panglima radja yang sekarang ('van den overleden, enden tegenwoordigen Panglima radia'); bacaan mesin ambigu. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 80.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 19.917,
+    "y": 88,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0328.txt",
+      "line_end": 26,
+      "line_start": 24,
+      "volume": "NA8504"
+     },
+     "quote": "Missive van den gesaghebber, en raad aan radja parampouan van minangcabou m dato 10.' mij 1713. afgegaan,"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja parampouan van minangcabou",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Disapa Gesaghebber dan Raad dengan 'van minangcabou' dan 'hare Hooghijt' (label VOC). Dengan 1710-1711 tidak dinyatakan sama. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": null,
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 88.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 22.654,
+    "y": 80,
+    "z": -1.646
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8498_0118.txt",
+      "line_end": 17,
+      "line_start": 11,
+      "volume": "NA8498"
+     },
+     "quote": "Translaat gesz: door de oude, en Jangeradja Parampoangs vrouw van den overleden, enden tegenwoordigen Panglima radia, aan d’ E: heer gesaghebber en raad. dese naar veele groetenisse gesz: door de oude ende jegenwoordige radja parampolang moeder en dogter doe god gewerden, aande Eheer gesaghebber, en"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "de oude Radja Parampoang",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Ibu (tua) dari dua pemegang gelar yang menulis bersama; istri panglima radja yang wafat. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1705,
+    1705
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 80.0,
+   "z": 0.6
+  },
+  {
+   "cluster": {
+    "x": 24.5,
+    "y": 85,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+      "line_end": 19,
+      "line_start": 15,
+      "volume": "NA8501"
+     },
+     "quote": "Translaat, van Een maleijts versoek schrift, door radja parampouan wed: van den gew: panglima radja alam, aan den E: heer Coenraat frederick hofman, opper„ koopman en gesaghebber deser custe"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0263.txt",
+      "line_end": 30,
+      "line_start": 29,
+      "volume": "NA8501"
+     },
+     "quote": "„mentlijk met radja parampoean, wed: van den gew: panglima radja alam verscheenen zijnde,"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0229.txt",
+      "line_end": 37,
+      "line_start": 32,
+      "volume": "NA8502"
+     },
+     "quote": "den voorsz. persoon van sibeda, maar den Panglima radja selfs is, die de arme weduwe radja param „ponang, sedert haar 't vrugt gebruijk derselver van den hooft pougl: radja poeti, uijt een Enkele suijvere toegenegenth:t geduurende haar leven is vergund."
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja parampouan wed: van den gew: panglima radja alam",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Janda Panglima Radja Alam; menyebut silsilahnya sendiri; bersengketa soal sawah di tanah Pauh (Rimbo Piatoe); hak pakai diberikan Radja Poeti (kepala penghulu Pauh). Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1710,
+    1711
+   ],
+   "place_hint": "Pauh / Padang",
+   "place_id": "PLACE:PAUH",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 85.5,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 19.917,
+    "y": 92,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0179.txt",
+      "line_end": 23,
+      "line_start": 22,
+      "volume": "NA8505"
+     },
+     "quote": "Fransl=malaijs Brieije door Radja parampoetan van Padang"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0179.txt",
+      "line_end": 35,
+      "line_start": 34,
+      "volume": "NA8505"
+     },
+     "quote": "menigte, van groetenissen, van wegens radga parampoewan dogter van den overleden orangkaija pangliema radga, komt onder 408 ds"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOETAN_PADANG_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja parampoetan van Padang",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Putri orangkaija panglima radja yang wafat; menulis langsung kepada Gubernur Jenderal. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "x": 48.0,
+   "y": 92.0,
    "z": 0.0
   },
   {
@@ -48259,7 +49014,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 248.4,
+   "x": 249.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -48295,7 +49050,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 249.6,
+   "x": 250.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -48331,7 +49086,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 250.8,
+   "x": 252.0,
    "y": 79.0,
    "z": 1.5
   },
@@ -48367,7 +49122,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 252.0,
+   "x": 253.2,
    "y": 96.0,
    "z": 1.5
   },
@@ -48403,7 +49158,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 253.2,
+   "x": 254.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -48439,7 +49194,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 254.4,
+   "x": 255.6,
    "y": 94.0,
    "z": 1.5
   },
@@ -48475,7 +49230,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 255.6,
+   "x": 256.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -48511,8 +49266,44 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 256.8,
+   "x": 258.0,
    "y": 93.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "cluster": {
+    "x": 19.352,
+    "y": 86,
+    "z": -0.955
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
+      "line_end": 10,
+      "line_start": 7,
+      "volume": "NA8502"
+     },
+     "quote": "Jnde twistsake tusschen radja Parampouang de lwijst lussen radja en radja passisir barat, haar broeders kind parampouang, en"
+    }
+   ],
+   "id": "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja passisir barat (haar broeders kind)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Anak saudara Radja Parampouang, bersengketa tentang jenazah dan harta. Tidak ditautkan dengan 'Radja Passisir Barat' 1716 atau Radja Passisir muda 1706-1707.",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang / Indrapura",
+   "place_id": "PLACE:PADANG",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 45.6,
+   "y": 86.0,
    "z": 1.5
   },
   {
@@ -48547,7 +49338,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 258.0,
+   "x": 259.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -48583,7 +49374,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 259.2,
+   "x": 260.4,
    "y": 79.0,
    "z": 1.5
   },
@@ -48619,7 +49410,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 260.4,
+   "x": 261.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -48655,7 +49446,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 261.6,
+   "x": 262.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -48727,7 +49518,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 262.8,
+   "x": 264.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -48763,7 +49554,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 264.0,
+   "x": 265.2,
    "y": 96.0,
    "z": 1.5
   },
@@ -48799,7 +49590,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 265.2,
+   "x": 266.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -48835,7 +49626,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 266.4,
+   "x": 267.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -48871,7 +49662,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 267.6,
+   "x": 268.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -48950,6 +49741,42 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 21.58,
+    "y": 85,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+      "line_end": 29,
+      "line_start": 27,
+      "volume": "NA8501"
+     },
+     "quote": "van de 12 pougl: is geweest, nawelkers overlijden mijn oom radja Sittia indra tot diewaardigheijt opgetreden is, en ingevalle nu nade regte successie"
+    }
+   ],
+   "id": "H:RADJA_SITTIA_INDRA_PAMAN_1710",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja Sittia indra (mijn oom)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Paman (oom) menurut tuturan Radja Parampouan, naik ke martabat setelah kakeknya; 'oom' tidak dijadikan sisi kerabat. Tidak ditautkan dengan 'Radia Sittia Jndra' 30 Mar 1705 (8498_0295).",
+   "period": [
+    1710,
+    1710
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "x": 270.0,
+   "y": 85.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 35.0,
     "y": 92,
     "z": -10.0
@@ -48979,7 +49806,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 268.8,
+   "x": 271.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -49015,7 +49842,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 270.0,
+   "x": 272.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -49051,7 +49878,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 271.2,
+   "x": 273.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -49097,7 +49924,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 272.4,
+   "x": 274.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -49133,7 +49960,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 273.6,
+   "x": 276.0,
    "y": 91.0,
    "z": 1.5
   },
@@ -49169,7 +49996,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 274.8,
+   "x": 277.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -49205,7 +50032,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 276.0,
+   "x": 278.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -49241,7 +50068,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 277.2,
+   "x": 279.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -49313,7 +50140,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 278.4,
+   "x": 280.8,
    "y": 94.0,
    "z": 1.5
   },
@@ -49349,7 +50176,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 279.6,
+   "x": 282.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -49385,7 +50212,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 280.8,
+   "x": 283.2,
    "y": 95.0,
    "z": 1.5
   },
@@ -49421,7 +50248,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 282.0,
+   "x": 284.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -49492,7 +50319,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 283.2,
+   "x": 285.6,
    "y": 81.0,
    "z": 1.5
   },
@@ -49528,7 +50355,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 284.4,
+   "x": 286.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -49564,7 +50391,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 285.6,
+   "x": 288.0,
    "y": 99.0,
    "z": 1.5
   },
@@ -49600,7 +50427,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 286.8,
+   "x": 289.2,
    "y": 99.0,
    "z": 1.5
   },
@@ -49636,7 +50463,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 288.0,
+   "x": 290.4,
    "y": 68.0,
    "z": 1.5
   },
@@ -49742,7 +50569,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 289.2,
+   "x": 291.6,
    "y": 41.5,
    "z": 1.5
   },
@@ -49778,7 +50605,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 290.4,
+   "x": 292.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -49814,7 +50641,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 291.6,
+   "x": 294.0,
    "y": 38.0,
    "z": 1.5
   },
@@ -50115,7 +50942,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 292.8,
+   "x": 295.2,
    "y": 84.0,
    "z": 1.5
   },
@@ -50266,7 +51093,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 294.0,
+   "x": 296.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -50309,9 +51136,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 19.917,
+    "x": 22.038,
     "y": 92,
-    "z": -0.192
+    "z": -0.66
    },
    "evidence": [
     {
@@ -50338,7 +51165,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 295.2,
+   "x": 297.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -50409,7 +51236,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 296.4,
+   "x": 298.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -50445,7 +51272,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 297.6,
+   "x": 300.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -50481,7 +51308,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 298.8,
+   "x": 301.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -50517,7 +51344,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 300.0,
+   "x": 302.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -50553,7 +51380,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 301.2,
+   "x": 303.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -50684,6 +51511,42 @@
    "z": 0.0
   },
   {
+   "anchor": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "cluster": {
+    "x": 76.594,
+    "y": 67,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
+      "line_end": 29,
+      "line_start": 25,
+      "volume": "NA8496"
+     },
+     "quote": "missive van panglima Radja syn vrouw radja parampoan uijt tland van jndrapoera gesz: aan den sulthan mangsorsa aan sulthan mansorsa haar broeder thans alhier tegenwoordig (waarvan het"
+    }
+   ],
+   "id": "H:SULTAN_MANGSORSA_INDRAPURA_1692",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "sulthan mangsorsa (haar broeder)",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Saudara Radja Parampoan 1692, hadir di Padang. Tidak ditautkan dengan 'Radja Manorssa' 1705 atau pemegang Mangsor lain.",
+   "period": [
+    1692,
+    1692
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "x": 46.8,
+   "y": 67.0,
+   "z": 1.5
+  },
+  {
    "anchor": null,
    "cluster": {
     "x": 20.594,
@@ -50715,7 +51578,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 302.4,
+   "x": 304.8,
    "y": 70.0,
    "z": 1.5
   },
@@ -50751,7 +51614,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 303.6,
+   "x": 306.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -50787,7 +51650,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 304.8,
+   "x": 307.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -50893,15 +51756,15 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 306.0,
+   "x": 308.4,
    "y": 93.0,
    "z": 1.5
   },
   {
    "cluster": {
-    "x": 77.0,
+    "x": 77.068,
     "y": 67,
-    "z": 0.0
+    "z": -0.775
    },
    "evidence": [
     {
@@ -50974,7 +51837,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 307.2,
+   "x": 309.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -51046,7 +51909,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 308.4,
+   "x": 310.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -51128,7 +51991,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 309.6,
+   "x": 312.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -51236,7 +52099,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 310.8,
+   "x": 313.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -51272,7 +52135,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 312.0,
+   "x": 314.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -51413,7 +52276,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 313.2,
+   "x": 315.6,
    "y": 48.0,
    "z": 1.5
   },
@@ -61513,7 +62376,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 95,
-   "n_holders": 108,
+   "n_holders": 118,
    "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -61695,7 +62558,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 128,
-   "n_holders": 45,
+   "n_holders": 50,
    "pattern": "[iïf]?ndra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
@@ -61989,7 +62852,7 @@
    "lane_z": 0,
    "last_year": 1713,
    "n_attestations": 9,
-   "n_holders": 5,
+   "n_holders": 6,
    "pattern": "pa+e?uw|pauh|paoeh",
    "researcher_glosses": [],
    "slot_x": 24.5,
@@ -72154,6 +73017,22 @@
     "source_page": "54",
     "title": "Musuh Sultan menduduki Mendjuto dan Mukomuko dan mengusir wakil Kompeni; Direktur memerintahkan pemangkasan biaya militer",
     "year": 1712
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-262",
+    "source_document": "8503",
+    "source_page": "0174",
+    "title": "Panglima Radja dan Radja Parampouan memohon agar kemenakan nachoda Cadir dikirim menggantikan Lela Maradja sebagai pounghou dagan; Gesaghebber menyetujui",
+    "year": 1712
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-263",
+    "source_document": "8503",
+    "source_page": "0259",
+    "title": "Surat Melayu Panglima Padang dan Radja Parampoean kepada para penguasa Tiku: pemberitahuan bahwa mereka akan bersama VOC menyerang Ulakan dan Tapakis; Tiku diminta menyerang orang Belanda hanya bila ada yang memihak lawan",
+    "year": 1712
    }
   ],
   "1713": [
@@ -72163,6 +73042,14 @@
     "source_document": "8504",
     "source_page": "0328",
     "title": "Surat Gesaghebber dan Raad kepada \"radja parampouan van minangcabou\" (10 Mei 1713); Radja Tana Mera menyampaikan surat \"hare Hooghijt radja parompouan\"",
+    "year": 1713
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-264",
+    "source_document": "8504",
+    "source_page": "0139",
+    "title": "Surat Melayu: para pengirim menyatakan setia pada kontrak dengan Commandeur lama dan Panglima Radja lama, dan menyebut \"onse ponglou radja parampouan\" sebagai borge (penjamin) bagi mereka",
     "year": 1713
    }
   ],
@@ -74635,7 +75522,14 @@
   "DR1680",
   "GM03",
   "GM06",
-  "GM07"
+  "GM07",
+  "NA8496",
+  "NA8498",
+  "NA8499",
+  "NA8501",
+  "NA8502",
+  "NA8504",
+  "NA8505"
  ],
  "title_lines": [
   {
@@ -74838,9 +75732,18 @@
    "id": "TITLE:RADJA_PARAMPOWAN",
    "label": "Radja Parampowan (Radja Perampuan)",
    "layer": "LOCAL_GELAR",
-   "note": "GM 1688 menyebut kemenakan perempuan (nigt) Sultan Indrapura sebagai penerima penyerahan kerajaan Indrapura. Catatan editor GM: Radja Perampuan bukan nama diri; artinya Vorst Vrouw, dus Vorstin (penguasa perempuan). Itu glosa editor, bukan glosa peneliti. Garis gelar ini hanya memuat satu atestasi.",
-   "researcher_gloss": null,
+   "note": "GM 1688 menyebut kemenakan perempuan (nigt) Sultan Indrapura sebagai penerima penyerahan kerajaan Indrapura. Catatan editor GM: Radja Perampuan bukan nama diri; artinya Vorst Vrouw, dus Vorstin (penguasa perempuan). Itu glosa editor, bukan glosa peneliti. [parampoan_1692_1717] Atestasi: GM 1688, 1697; HTR 1692, 1705, 1707, 1710-1713, 1717 (lihat holder). Radja Sarampoang (8366_0121, 1695) = salah baca HTR untuk Parampoan (peneliti). Pemegang berganti (istri, ibu, putri, janda, dua serentak); tidak ada satu orang yang berkesinambungan.",
+   "researcher_gloss": {
+    "date": "2026-12-12",
+    "gloss": "Parampoan = Raja Perempuan (pernyataan peneliti). Hipotesis peneliti: pemegang gelar dapat bertindak sebagai sultanah, baik di Pauh maupun di Indrapura; bukti pendukung: menulis kepada saudaranya Sultan Mangsorsa (1692), pemegang bersama dua orang sebagai wali Radja Passisir muda (1707), menggugat hak sawah di Pauh (1710), penjamin (borge) bagi negeri bawahannya dan ikut menyurat bersama Panglima (1712-1713), disapa 'hare Hooghijt' (1713). Bukti belum membuktikan kekuasaan mandiri atas negeri; dalam semua halaman ada panglima laki-laki yang berkuasa.",
+    "status": "HYPOTHESIS_RESEARCHER"
+   },
    "source_forms": [
+    "Radja Parampoan",
+    "Radja Parampoang",
+    "Radja Parampoean",
+    "Radja Parampoetan",
+    "Radja Parampouan",
     "Radja Parampowan"
    ],
    "x": 48.0,
