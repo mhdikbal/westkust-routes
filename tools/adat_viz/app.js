@@ -475,6 +475,7 @@ function layoutClusterLabels() {
 }
 function focusRulerGroup(sp) { const t = controls.target; const dx = sp.x - t.x; camera.position.x += dx; t.x += dx; controls.update(); syncPanSlider(); declutterKey = ''; }
 // Geser ke kiri/kanan (bidang layar) dan penggeser posisi; tidak mengubah tahun atau pilihan.
+function panY(dy) { if (!camera) return; camera.position.y += dy; controls.target.y += dy; controls.update(); }
 function panX(dx) { if (!camera) return; const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize(); camera.position.addScaledVector(right, dx); controls.target.addScaledVector(right, dx); controls.update(); syncPanSlider(); }
 function syncPanBounds() {
   const s0 = $('pan-slider');
@@ -1315,6 +1316,7 @@ function wireUi() {
   $('btn-view').addEventListener('click', () => setView(state.view === 'table' ? '3d' : 'table'));
   $('btn-offices').addEventListener('click', () => setView(state.view === 'offices' ? '3d' : 'offices'));
   $('btn-names').addEventListener('click', () => { state.allNames = !state.allNames; $('btn-names').setAttribute('aria-pressed', String(state.allNames)); if (state.mode === 'title' && camera) preset(state.preset || 'depan'); highlight(); });
+  $('btn-pan-up').addEventListener('click', () => panY(8)); $('btn-pan-down').addEventListener('click', () => panY(-8));
   $('btn-pan-left').addEventListener('click', () => panX(-12)); $('btn-pan-right').addEventListener('click', () => panX(12));
   $('pan-slider').addEventListener('input', (ev) => { const dx = Number(ev.target.value) - controls.target.x; camera.position.x += dx; controls.target.x += dx; controls.update(); });
   $('stage').addEventListener('wheel', (ev) => { if (ev.shiftKey) { ev.preventDefault(); panX(Math.sign(ev.deltaY || ev.deltaX) * 6); } }, { passive: false });
@@ -1334,6 +1336,8 @@ function wireUi() {
     if (k === '/') { ev.preventDefault(); $('search').focus(); }
     else if (k === '?') showHelp(true);
     else if ((k === 'ArrowLeft' || k === 'ArrowRight') && ev.shiftKey) panX(k === 'ArrowLeft' ? -12 : 12);
+    else if ((k === 'ArrowUp' || k === 'ArrowDown') && ev.shiftKey) { ev.preventDefault(); panY(k === 'ArrowUp' ? 8 : -8); }
+    else if (k.toLowerCase() === 'w') panY(8); else if (k.toLowerCase() === 's') panY(-8);
     else if (k.toLowerCase() === 'a') panX(-12); else if (k.toLowerCase() === 'd') panX(12);
     else if (k === 'ArrowLeft') setYear(state.year - 1, true, true);
     else if (k === 'ArrowRight') setYear(state.year + 1, true, true);
