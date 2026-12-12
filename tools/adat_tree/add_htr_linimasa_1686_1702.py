@@ -1,6 +1,6 @@
-"""Tambahkan 17 baris linimasa dari surat Melayu HTR (8366/1695, 8368/1702, 8491/1686) ke linimasa_events.csv.
+"""Tambahkan baris linimasa dari surat Melayu HTR (8366/1695, 8368/1702, 8491/1686, 8488/1682) ke linimasa_events.csv.
 
-Sumber baris: data/research/linimasa_htr_batch_1686_1702.csv (teks mesin, HTR_UNCHECKED; locator =
+Sumber baris: data/research/linimasa_htr_batch_*.csv (teks mesin, HTR_UNCHECKED; locator =
 data/research/htr_extracts). Idempoten: baris yang sudah ada (kunci source_document, source_page, year, title)
 dilewati. Tidak menyentuh seed ranji.
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LIN = ROOT / "data/research/linimasa_events.csv"
-BATCH = ROOT / "data/research/linimasa_htr_batch_1686_1702.csv"
+BATCHES = sorted((ROOT / "data/research").glob("linimasa_htr_batch_*.csv"))
 
 
 def _key(r):
@@ -22,8 +22,10 @@ def main():
         rd = csv.DictReader(f)
         cols = rd.fieldnames
         rows = list(rd)
-    with open(BATCH, encoding="utf-8", newline="") as f:
-        new = list(csv.DictReader(f))
+    new = []
+    for b in BATCHES:
+        with open(b, encoding="utf-8", newline="") as f:
+            new += list(csv.DictReader(f))
     have = {_key(r) for r in rows}
     added = 0
     for r in new:

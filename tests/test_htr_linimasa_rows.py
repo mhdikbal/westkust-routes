@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LINIMASA = ROOT / "data/research/linimasa_events.csv"
-BATCH = ROOT / "data/research/linimasa_htr_batch_1686_1702.csv"
+BATCHES = sorted((ROOT / "data/research").glob("linimasa_htr_batch_*.csv"))
 EXTRACTS = ROOT / "data/research/htr_extracts"
 SEEDER = ROOT / "backend/seed_linimasa_events.py"
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
@@ -51,28 +51,29 @@ class HtrLinimasa(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.batch = _read(BATCH)
+        cls.batch = [r for b in BATCHES for r in _read(b)]
         cls.lin = _read(LINIMASA)
 
-    def test_batch_has_17_rows_in_three_inventories(self):
-        self.assertEqual(len(self.batch), 17)
+    def test_batch_rows_per_inventory(self):
+        self.assertEqual(len(BATCHES), 2)
+        self.assertEqual(len(self.batch), 21)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 5, "8368": 5, "8491": 7})
+        self.assertEqual(inv, {"8366": 5, "8368": 5, "8491": 7, "8488": 4})
 
     def test_batch_columns_equal_linimasa_columns(self):
-        with open(BATCH, encoding="utf-8", newline="") as f:
-            b = next(csv.reader(f))
         with open(LINIMASA, encoding="utf-8", newline="") as f:
             a = next(csv.reader(f))
-        self.assertEqual(a, b)
+        for bp in BATCHES:
+            with open(bp, encoding="utf-8", newline="") as f:
+                self.assertEqual(a, next(csv.reader(f)), bp.name)
 
     def test_all_batch_rows_are_in_linimasa(self):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 227)
+        self.assertEqual(len(self.lin), 231)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -140,6 +141,27 @@ class HtrLinimasa(unittest.TestCase):
     def test_oom_not_turned_into_kin_edge(self):
         r = next(x for x in self.batch if x["source_document"] == "8368" and x["source_page"] == "0376")
         self.assertIn("jangan dijadikan kin edge", r["notes"])
+
+    def test_8488_1682_rows(self):
+        rows = {r["source_page"]: r for r in self.batch if r["source_document"] == "8488"}
+        self.assertEqual(set(rows), {"0090;0116", "0411", "0428", "0505-0507"})
+        for r in rows.values():
+            self.assertEqual(r["year"], "1682")
+        h = rows["0090;0116"]
+        self.assertIn("1093 H", h["event_date_raw"])
+        self.assertIn("melengkapi CD3 301", h["notes"])
+        self.assertIn("selisih satu hari", h["notes"])
+        c = rows["0411"]
+        self.assertIn("melengkapi CD3 309", c["notes"])
+        self.assertIn("radia Seliman", c["text_asli"])
+        sirae = rows["0428"]
+        self.assertIn("siere narri", sirae["text_asli"])
+        self.assertIn("DAFTAR ISI", sirae["notes"])
+        pr = rows["0505-0507"]
+        self.assertIn("soungij trab", pr["text_asli"])
+        self.assertIn("Sungai Tarab", pr["notes"])
+        self.assertIn("sulthan maas", pr["text_asli"].lower())
+        self.assertIn("tidak disamakan", pr["notes"])
 
     def test_seed_untouched_by_htr_batch(self):
         text = SEED.read_text(encoding="utf-8")
