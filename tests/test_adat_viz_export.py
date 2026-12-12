@@ -24,7 +24,7 @@ class VizExport(unittest.TestCase):
         self.assertEqual(tracked.read_text(encoding="utf-8"), X.dumps(self.v))
 
     def test_every_seed_holder_and_title_line_exported_once(self):
-        self.assertEqual(sorted(self.h), sorted(x["holder_id"] for x in SEED["holders"]))
+        self.assertEqual(sorted(self.h), sorted(x["holder_id"] for x in SEED["holders"] if x["holder_kind"] != "EUROPEAN_BESTOWED"))   # pejabat VOC (EUROPEAN_BESTOWED) tidak di pohon; lihat voc_excluded
         self.assertEqual(sorted(self.t), sorted(x["title_line_id"] for x in SEED["title_lines"]))
 
     def test_no_confirmed_identity_anywhere(self):

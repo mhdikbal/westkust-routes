@@ -862,8 +862,11 @@ def build(seed_path=SEED):
     def y_of(period):
         return round((period[0] + period[1]) / 2 - YEAR_MIN, 3)
 
-    holders, pos = [], {}
+    holders, pos, voc_excluded = [], {}, []
     for h in sorted(seed["holders"], key=lambda h: h["holder_id"]):
+        if h["holder_kind"] == "EUROPEAN_BESTOWED":   # orang Eropa (pejabat VOC) yang disebut diberi gelar: bukan pemegang adat; tetap di seed, tidak di pohon
+            voc_excluded.append({"id": h["holder_id"], "label": h["source_form"], "period": h["period"], "reason": "EUROPEAN_BESTOWED"})
+            continue
         per = _period(h["period"])
         rec = {"id": h["holder_id"], "label": h["source_form"], "kind": h["holder_kind"], "title_line_id": h.get("title_line_id"),
                "place_id": _place_of(h.get("place_hint"), h["source_form"]),
@@ -931,6 +934,17 @@ def build(seed_path=SEED):
             edges.append({"id": f"EXO:{t['id']}->{t['exonym_of']}", "type": "EXONYM_OF", "from": t["id"], "to": t["exonym_of"]})
         for c in t.get("exonym_candidate_of", []):
             edges.append({"id": f"EXOC:{t['id']}->{c}", "type": "EXONYM_CANDIDATE", "from": t["id"], "to": c})
+
+    # garis gelar yang sama: hubungkan pemegang berurutan menurut tahun (bukan suksesi, bukan identitas)
+    by_line = {}
+    for h in holders:
+        if h["title_line_id"]:
+            by_line.setdefault(h["title_line_id"], []).append(h)
+    for tid in sorted(by_line):
+        seq = sorted(by_line[tid], key=lambda h: (h["period"][0], h["period"][1], h["id"]))
+        for a, b in zip(seq, seq[1:]):
+            edges.append({"id": f"TC:{a['id']}->{b['id']}", "type": "TITLE_CHAIN", "from": a["id"], "to": b["id"], "title_line_id": tid,
+                          "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas."})
 
     claims = json.loads(CLAIMS.read_text(encoding="utf-8")) if CLAIMS.exists() else {"sources": {}, "claims": []}
     by_id = {}
@@ -1041,7 +1055,7 @@ def build(seed_path=SEED):
         "notice": NOTICE,
         "years": {"min": YEAR_MIN, "max": YEAR_MAX, "attested_min": min(years), "attested_max": max(years)},
         "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM, "z_attest": Z_ATTEST},
-        "groups": groups, "title_lines": title_lines, "holders": holders, "edges": edges, "secondary": secondary,
+        "groups": groups, "title_lines": title_lines, "holders": holders, "voc_excluded": voc_excluded, "edges": edges, "secondary": secondary,
         "attestations": attestations, "places": places, "cluster_cards": cards,
         "political_summary": political_summary, "polity_anchors": anchors,
         "findings": build_findings({h["id"] for h in holders}),

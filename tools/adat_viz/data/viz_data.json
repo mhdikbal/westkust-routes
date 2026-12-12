@@ -29249,7 +29249,6 @@
     "R7-129",
     "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
     "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
-    "H:MOOR_RADJA_AMAT_TIMOR_TUTURAN_1673",
     "H:POETY_INDRAPURA_1673",
     "H:RADJA_BESAER_1673",
     "H:RADJA_MACOTTA_1673",
@@ -29260,7 +29259,7 @@
     "H:ZIRIDIE_WAMACHA_RADJE_1673",
     "H:ZIRY_INDRA_PHALAWAN_PANGLIMA_TUTURAN_1673"
    ],
-   "n": 36,
+   "n": 35,
    "names": [
     "Sultan Mahometchia, Koninck va",
     "Sulthan Mahometsia",
@@ -29928,14 +29927,12 @@
   {
    "ids": [
     "R7-100",
-    "R7-102",
-    "H:DOLINGH_PANGLIMA_VOC_TUTURAN_1673"
+    "R7-102"
    ],
-   "n": 3,
+   "n": 2,
    "names": [
     "de koopman, Dolingh, die Pangl",
-    "Radja Adil",
-    "koopman Dolingh die Panglima w"
+    "Radja Adil"
    ],
    "place_id": "PLACE:MENJUTA",
    "x": 84,
@@ -30769,10 +30766,9 @@
     "R7-110",
     "R7-112",
     "R7-118",
-    "R7-127",
-    "H:GROENEWEGEN_OULEBALANG_RADJA_TUTURAN_1673"
+    "R7-127"
    ],
-   "n": 11,
+   "n": 10,
    "names": [
     "Panglima Radja",
     "de Panglima van Atchin",
@@ -37221,6 +37217,1262 @@
    "id": "EXOC:TITLE:REGENT->TITLE:PENGHULU_PONGLOU",
    "to": "TITLE:PENGHULU_PONGLOU",
    "type": "EXONYM_CANDIDATE"
+  },
+  {
+   "from": "H:ACHMETCHIA_SEAL_1667",
+   "id": "TC:H:ACHMETCHIA_SEAL_1667->H:AGHA_METCHA_LETTER_1667",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "to": "H:AGHA_METCHA_LETTER_1667",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:AGHA_METCHA_LETTER_1667",
+   "id": "TC:H:AGHA_METCHA_LETTER_1667->H:AGMETTHA_LETTER_1669",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "to": "H:AGMETTHA_LETTER_1669",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:AGMETTHA_LETTER_1669",
+   "id": "TC:H:AGMETTHA_LETTER_1669->H:AHHMADSCHAAH_1679",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "to": "H:AHHMADSCHAAH_1679",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:AHHMADSCHAAH_1679",
+   "id": "TC:H:AHHMADSCHAAH_1679->H:AGMETCHIA_OVERLEDEN_1680",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "to": "H:AGMETCHIA_OVERLEDEN_1680",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:AGMETCHIA_OVERLEDEN_1680",
+   "id": "TC:H:AGMETCHIA_OVERLEDEN_1680->H:ARDIMANTCHIE_1680",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "to": "H:ARDIMANTCHIE_1680",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:ARDIMANTCHIE_1680",
+   "id": "TC:H:ARDIMANTCHIE_1680->H:ACHMETCHIA_SEAL_1681",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
+   "to": "H:ACHMETCHIA_SEAL_1681",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDHARA_SEGOL_KSELAM_PANGLIMA_PADANG_1641",
+   "id": "TC:H:BENDHARA_SEGOL_KSELAM_PANGLIMA_PADANG_1641->H:BENDAHARA_ACEH_PERAK_1655",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_ACEH_PERAK_1655",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_ACEH_PERAK_1655",
+   "id": "TC:H:BENDAHARA_ACEH_PERAK_1655->H:BENDAHARA_INDRAGIRI_1667",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_INDRAGIRI_1667",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_INDRAGIRI_1667",
+   "id": "TC:H:BENDAHARA_INDRAGIRI_1667->H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
+   "id": "TC:H:BENDAHARA_INDRAPURA_SACOMBACK_1673->H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673",
+   "id": "TC:H:BENDAHARA_INDRAPURA_ZEYCHIE_ZALAM_1673->H:RADJA_BANDARA_BARUS_1673",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:RADJA_BANDARA_BARUS_1673",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_BANDARA_BARUS_1673",
+   "id": "TC:H:RADJA_BANDARA_BARUS_1673->H:BENDAHARA_PADANG_1678",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_PADANG_1678",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_PADANG_1678",
+   "id": "TC:H:BENDAHARA_PADANG_1678->H:BENDAHARA_PADANG_1683",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_PADANG_1683",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_PADANG_1683",
+   "id": "TC:H:BENDAHARA_PADANG_1683->H:BENDAHARA_JOHOR_1689",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_JOHOR_1689",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:BENDAHARA_JOHOR_1689",
+   "id": "TC:H:BENDAHARA_JOHOR_1689->H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+   "id": "TC:H:RADJA_DARAT_BENDAHARA_PADANG_1705->H:RADJA_DARAD_BENDAHARA_PADANG_1706",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:RADJA_DARAD_BENDAHARA_PADANG_1706",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_DARAD_BENDAHARA_PADANG_1706",
+   "id": "TC:H:RADJA_DARAD_BENDAHARA_PADANG_1706->H:KOLEKTIF_BENDAHARA_PADANG_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:KOLEKTIF_BENDAHARA_PADANG_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_BENDAHARA_PADANG_1714",
+   "id": "TC:H:KOLEKTIF_BENDAHARA_PADANG_1714->H:BENDAHARA_INDRAGIRI_1758",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:BENDAHARA_INDRAGIRI_1758",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:JDP_INDRAGIRI_1664",
+   "id": "TC:H:JDP_INDRAGIRI_1664->H:JDP_INDRAGIRI_1668",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "to": "H:JDP_INDRAGIRI_1668",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:JDP_INDRAGIRI_1668",
+   "id": "TC:H:JDP_INDRAGIRI_1668->H:JDP_INDRAGIRI_1680",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "to": "H:JDP_INDRAGIRI_1680",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:JDP_INDRAGIRI_1680",
+   "id": "TC:H:JDP_INDRAGIRI_1680->H:ACHMETCHIA_BAYANG_1681",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "to": "H:ACHMETCHIA_BAYANG_1681",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:ACHMETCHIA_BAYANG_1681",
+   "id": "TC:H:ACHMETCHIA_BAYANG_1681->H:JDP_PRETENDER_1686",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "to": "H:JDP_PRETENDER_1686",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:JDP_PRETENDER_1686",
+   "id": "TC:H:JDP_PRETENDER_1686->H:JDP_NANG_MOEDA_1687",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "to": "H:JDP_NANG_MOEDA_1687",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:JDP_NANG_MOEDA_1687",
+   "id": "TC:H:JDP_NANG_MOEDA_1687->H:JDP_NANG_SATIE_1687",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:JANG_DE_PERTUAN",
+   "to": "H:JDP_NANG_SATIE_1687",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KEYSER_INDRAPOERA_1680",
+   "id": "TC:H:KEYSER_INDRAPOERA_1680->H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:KEYSER_INDRAPOERA",
+   "to": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KEYSER_MANICABO_1674",
+   "id": "TC:H:KEYSER_MANICABO_1674->H:KEYSER_OVERLEDEN_1676",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:KEYSER_MINANCABO",
+   "to": "H:KEYSER_OVERLEDEN_1676",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KEYSER_OVERLEDEN_1676",
+   "id": "TC:H:KEYSER_OVERLEDEN_1676->H:KEYSER_LAMA_1679",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:KEYSER_MINANCABO",
+   "to": "H:KEYSER_LAMA_1679",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAHARADJA_NENDA_PRIAMAN_1671",
+   "id": "TC:H:MAHARADJA_NENDA_PRIAMAN_1671->H:MAHARADJA_NANDA_PRIAMAN_1678",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAHARADJA_NENDA_PRIAMAN",
+   "to": "H:MAHARADJA_NANDA_PRIAMAN_1678",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAHARADJA_NANDA_PRIAMAN_1678",
+   "id": "TC:H:MAHARADJA_NANDA_PRIAMAN_1678->H:MAHARADJA_NENDA_PRIAMAN_1682",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAHARADJA_NENDA_PRIAMAN",
+   "to": "H:MAHARADJA_NENDA_PRIAMAN_1682",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAHARADJA_NENDA_PRIAMAN_1682",
+   "id": "TC:H:MAHARADJA_NENDA_PRIAMAN_1682->H:MAHARADJA_NENDA_PRIAMAN_1684",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAHARADJA_NENDA_PRIAMAN",
+   "to": "H:MAHARADJA_NENDA_PRIAMAN_1684",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAHARADJA_NENDA_PRIAMAN_1684",
+   "id": "TC:H:MAHARADJA_NENDA_PRIAMAN_1684->H:MAHARADJA_NANDA_PRIAMAN_1691",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAHARADJA_NENDA_PRIAMAN",
+   "to": "H:MAHARADJA_NANDA_PRIAMAN_1691",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAMOLIA_ACEH_1640",
+   "id": "TC:H:MAMOLIA_ACEH_1640->H:SULTAN_MAMOULIA_BAYANG_1663",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAMOULIA",
+   "to": "H:SULTAN_MAMOULIA_BAYANG_1663",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SULTAN_MAMOULIA_BAYANG_1663",
+   "id": "TC:H:SULTAN_MAMOULIA_BAYANG_1663->H:RADJA_MAMOULIA_SILLIDA_1663",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAMOULIA",
+   "to": "H:RADJA_MAMOULIA_SILLIDA_1663",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_MAMOULIA_SILLIDA_1663",
+   "id": "TC:H:RADJA_MAMOULIA_SILLIDA_1663->H:SULTAN_MAMOULIA_BAYANG_1681",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MAMOULIA",
+   "to": "H:SULTAN_MAMOULIA_BAYANG_1681",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_MANTRI_INDRAPURA_1715",
+   "id": "TC:H:KOLEKTIF_MANTRI_INDRAPURA_1715->H:KOLEKTIF_MANTRI_INDRAPURA_1718",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MANTRI",
+   "to": "H:KOLEKTIF_MANTRI_INDRAPURA_1718",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_MANTRI_INDRAPURA_1718",
+   "id": "TC:H:KOLEKTIF_MANTRI_INDRAPURA_1718->H:KOLEKTIF_MANTRI_INDRAPURA_1755",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:MANTRI",
+   "to": "H:KOLEKTIF_MANTRI_INDRAPURA_1755",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:INDRA_WANGHSA_PANGLIMA_INDRAPURA_1641",
+   "id": "TC:H:INDRA_WANGHSA_PANGLIMA_INDRAPURA_1641->H:PADUCCA_SIRY_PANGLIMA_TIKU_1641",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
+   "to": "H:PADUCCA_SIRY_PANGLIMA_TIKU_1641",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PADUCCA_SIRY_PANGLIMA_TIKU_1641",
+   "id": "TC:H:PADUCCA_SIRY_PANGLIMA_TIKU_1641->H:SIRIBIDJ_PANGLIMA_PRIAMAN_1641",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
+   "to": "H:SIRIBIDJ_PANGLIMA_PRIAMAN_1641",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRIBIDJ_PANGLIMA_PRIAMAN_1641",
+   "id": "TC:H:SIRIBIDJ_PANGLIMA_PRIAMAN_1641->H:MARADJA_DEESSA_PANGLIMA_PRIAMAN_1648",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
+   "to": "H:MARADJA_DEESSA_PANGLIMA_PRIAMAN_1648",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARADJA_DEESSA_PANGLIMA_PRIAMAN_1648",
+   "id": "TC:H:MARADJA_DEESSA_PANGLIMA_PRIAMAN_1648->H:SIRIJ_PADUCCA_MARADJA_PANGLIMA_TIKU_1648",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
+   "to": "H:SIRIJ_PADUCCA_MARADJA_PANGLIMA_TIKU_1648",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRIJ_PADUCCA_MARADJA_PANGLIMA_TIKU_1648",
+   "id": "TC:H:SIRIJ_PADUCCA_MARADJA_PANGLIMA_TIKU_1648->H:ZIRIBIEJE_DE_RADJA_SILLIDA_TUTURAN_1673",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
+   "to": "H:ZIRIBIEJE_DE_RADJA_SILLIDA_TUTURAN_1673",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:ZIRIBIEJE_DE_RADJA_SILLIDA_TUTURAN_1673",
+   "id": "TC:H:ZIRIBIEJE_DE_RADJA_SILLIDA_TUTURAN_1673->H:ZIRY_INDRA_PHALAWAN_PANGLIMA_TUTURAN_1673",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
+   "to": "H:ZIRY_INDRA_PHALAWAN_PANGLIMA_TUTURAN_1673",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_RADJA_PADANG_1683",
+   "id": "TC:H:PANGLIMA_RADJA_PADANG_1683->H:PANGLIMA_RADJA_PADANG_1684",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:PANGLIMA_RADJA_PADANG_1684",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_RADJA_PADANG_1684",
+   "id": "TC:H:PANGLIMA_RADJA_PADANG_1684->H:PANGLIMA_RADJA_PADANG_1688",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:PANGLIMA_RADJA_PADANG_1688",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_RADJA_PADANG_1688",
+   "id": "TC:H:PANGLIMA_RADJA_PADANG_1688->H:PANGLIMA_RADJA_PADANG_1691",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:PANGLIMA_RADJA_PADANG_1691",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_RADJA_PADANG_1691",
+   "id": "TC:H:PANGLIMA_RADJA_PADANG_1691->H:PANGLIMA_RADJA_PADANG_1695",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:PANGLIMA_RADJA_PADANG_1695",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_RADJA_PADANG_1695",
+   "id": "TC:H:PANGLIMA_RADJA_PADANG_1695->H:PANGLIMA_RADJA_PADANG_1700",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:PANGLIMA_RADJA_PADANG_1700",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_RADJA_PADANG_1700",
+   "id": "TC:H:PANGLIMA_RADJA_PADANG_1700->H:RADJA_ALAM_PADANG_1700",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:RADJA_ALAM_PADANG_1700",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_ALAM_PADANG_1700",
+   "id": "TC:H:RADJA_ALAM_PADANG_1700->H:KOLEKTIF_PANGLIMA_PADANG_1704",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1704",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1704",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1704->H:KOLEKTIF_PANGLIMA_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1705",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1705->H:MAHARA_LAUWT_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MAHARA_LAUWT_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAHARA_LAUWT_PADANG_1705",
+   "id": "TC:H:MAHARA_LAUWT_PADANG_1705->H:MARAH_LAUT_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MARAH_LAUT_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARAH_LAUT_PADANG_1705",
+   "id": "TC:H:MARAH_LAUT_PADANG_1705->H:MARA_LAOUT_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MARA_LAOUT_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARA_LAOUT_PADANG_1705",
+   "id": "TC:H:MARA_LAOUT_PADANG_1705->H:RADJA_ALAM_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:RADJA_ALAM_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_ALAM_PADANG_1705",
+   "id": "TC:H:RADJA_ALAM_PADANG_1705->H:KOLEKTIF_PANGLIMA_PADANG_1706",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1706",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1706",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1706->H:MARAH_LAUT_PADANG_1706",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MARAH_LAUT_PADANG_1706",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARAH_LAUT_PADANG_1706",
+   "id": "TC:H:MARAH_LAUT_PADANG_1706->H:RADJA_ALAM_PADANG_1706",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:RADJA_ALAM_PADANG_1706",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_ALAM_PADANG_1706",
+   "id": "TC:H:RADJA_ALAM_PADANG_1706->H:KOLEKTIF_PANGLIMA_PADANG_1709",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1709",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1709",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1709->H:RADJA_ALAM_PADANG_1709",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:RADJA_ALAM_PADANG_1709",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_ALAM_PADANG_1709",
+   "id": "TC:H:RADJA_ALAM_PADANG_1709->H:KOLEKTIF_PANGLIMA_PADANG_1711",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1711",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1711",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1711->H:MAHARADJA_LAUT_PADANG_1711",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MAHARADJA_LAUT_PADANG_1711",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MAHARADJA_LAUT_PADANG_1711",
+   "id": "TC:H:MAHARADJA_LAUT_PADANG_1711->H:MARALAUT_PADANG_1711",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MARALAUT_PADANG_1711",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARALAUT_PADANG_1711",
+   "id": "TC:H:MARALAUT_PADANG_1711->H:KOLEKTIF_PANGLIMA_PADANG_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1712",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1712->H:MOARA_LAOUT_PADANG_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MOARA_LAOUT_PADANG_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MOARA_LAOUT_PADANG_1712",
+   "id": "TC:H:MOARA_LAOUT_PADANG_1712->H:RADJA_MOARA_LAOUT_PADANG_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:RADJA_MOARA_LAOUT_PADANG_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_MOARA_LAOUT_PADANG_1712",
+   "id": "TC:H:RADJA_MOARA_LAOUT_PADANG_1712->H:RADJA_MOARA_LAOUWT_PADANG_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:RADJA_MOARA_LAOUWT_PADANG_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_MOARA_LAOUWT_PADANG_1712",
+   "id": "TC:H:RADJA_MOARA_LAOUWT_PADANG_1712->H:KOLEKTIF_PANGLIMA_PADANG_1713",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1713",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1713",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1713->H:MARAH_LAUT_PADANG_1713",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MARAH_LAUT_PADANG_1713",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARAH_LAUT_PADANG_1713",
+   "id": "TC:H:MARAH_LAUT_PADANG_1713->H:MARAH_LAUT_PADANG_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MARAH_LAUT_PADANG_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MARAH_LAUT_PADANG_1714",
+   "id": "TC:H:MARAH_LAUT_PADANG_1714->H:MOARA_LAOUT_PADANG_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:MOARA_LAOUT_PADANG_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:MOARA_LAOUT_PADANG_1714",
+   "id": "TC:H:MOARA_LAOUT_PADANG_1714->H:KOLEKTIF_PANGLIMA_PADANG_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1716",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1716->H:KOLEKTIF_PANGLIMA_PADANG_1717",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1717",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1717",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1717->H:KOLEKTIF_PANGLIMA_PADANG_1721",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1721",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1721",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1721->H:KOLEKTIF_PANGLIMA_PADANG_1724",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1724",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1724",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1724->H:KOLEKTIF_PANGLIMA_PADANG_1763",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1763",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_TSIAYA_RADJA_1667",
+   "id": "TC:H:PANGLIMA_TSIAYA_RADJA_1667->H:PANGLIMA_TAYA_RADJA_1671",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA",
+   "to": "H:PANGLIMA_TAYA_RADJA_1671",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:PANGLIMA_TAYA_RADJA_1671",
+   "id": "TC:H:PANGLIMA_TAYA_RADJA_1671->H:PANGLIMA_TSJAJA_RADJA_1679",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_TSIAYA_RADJA",
+   "to": "H:PANGLIMA_TSJAJA_RADJA_1679",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1704",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1704->H:KOLEKTIF_PENGHULU_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1705",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1705->H:KOLEKTIF_PENGHULU_CHINCOL_1707",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_CHINCOL_1707",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_CHINCOL_1707",
+   "id": "TC:H:KOLEKTIF_PENGHULU_CHINCOL_1707->H:KOLEKTIF_PENGHULU_PADANG_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1712",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1712->H:KOLEKTIF_PENGHULU_PADANG_1713",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1713",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1713",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1713->H:KOLEKTIF_PENGHULU_PADANG_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1714",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1714->H:KOLEKTIF_PENGHULU_PADANG_1717",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1717",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1717",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1717->H:KOLEKTIF_PENGHULU_SILLIDA_1720",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_SILLIDA_1720",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_SILLIDA_1720",
+   "id": "TC:H:KOLEKTIF_PENGHULU_SILLIDA_1720->H:KOLEKTIF_PENGHULU_TIKU_1720",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_TIKU_1720",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_TIKU_1720",
+   "id": "TC:H:KOLEKTIF_PENGHULU_TIKU_1720->H:KOLEKTIF_PENGHULU_BAROS_1721",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_BAROS_1721",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_BAROS_1721",
+   "id": "TC:H:KOLEKTIF_PENGHULU_BAROS_1721->H:KOLEKTIF_PENGHULU_PADANG_1721",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1721",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1721",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1721->H:KOLEKTIF_PENGHULU_PADANG_1724",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1724",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PADANG_1724",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PADANG_1724->H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
+   "id": "TC:H:KOLEKTIF_PENGHULU_PRIAMAN_1724->H:KOLEKTIF_PENGHULU_COTTATENGA_1755",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_COTTATENGA_1755",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_COTTATENGA_1755",
+   "id": "TC:H:KOLEKTIF_PENGHULU_COTTATENGA_1755->H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755",
+   "id": "TC:H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755->H:KOLEKTIF_PENGHULU_TIKU_1755",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_TIKU_1755",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_TIKU_1755",
+   "id": "TC:H:KOLEKTIF_PENGHULU_TIKU_1755->H:KOLEKTIF_PENGHULU_ULAKAN_1755",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_ULAKAN_1755",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_ULAKAN_1755",
+   "id": "TC:H:KOLEKTIF_PENGHULU_ULAKAN_1755->H:KOLEKTIF_PENGHULU_NATAL_1760",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_NATAL_1760",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_NATAL_1760",
+   "id": "TC:H:KOLEKTIF_PENGHULU_NATAL_1760->H:KOLEKTIF_PENGHULU_NATTER_1760",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_NATTER_1760",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_NATTER_1760",
+   "id": "TC:H:KOLEKTIF_PENGHULU_NATTER_1760->H:KOLEKTIF_PENGHULU_PADANG_1763",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PENGHULU_PONGLOU",
+   "to": "H:KOLEKTIF_PENGHULU_PADANG_1763",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:POETY_INDRAPURA_1673",
+   "id": "TC:H:POETY_INDRAPURA_1673->H:POETI_1677",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:POETY",
+   "to": "H:POETI_1677",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_CARBAO_1663",
+   "id": "TC:H:RADJA_CARBAO_1663->H:RADJA_CARBOU_PIENEN_1666",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_CARBOU",
+   "to": "H:RADJA_CARBOU_PIENEN_1666",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_MALAPHAR_1663",
+   "id": "TC:H:RADJA_MALAPHAR_1663->H:RADJA_MALAFARCHA_1673",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_MALAFARCHA",
+   "to": "H:RADJA_MALAFARCHA_1673",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_VAN_PANDJANG_1661",
+   "id": "TC:H:RADJA_VAN_PANDJANG_1661->H:RADJA_PANJANG_1663",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PANJANG",
+   "to": "H:RADJA_PANJANG_1663",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PANJANG_1663",
+   "id": "TC:H:RADJA_PANJANG_1663->H:RADJA_PANJANG_1673_ATCHIN_REF",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PANJANG",
+   "to": "H:RADJA_PANJANG_1673_ATCHIN_REF",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOWAN_1688",
+   "id": "TC:H:RADJA_PARAMPOWAN_1688->H:RADJA_PARAMPOWAN_1689",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOWAN_1689",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOWAN_1689",
+   "id": "TC:H:RADJA_PARAMPOWAN_1689->H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+   "id": "TC:H:RADJA_PARAMPOAN_AYERHAJI_1692->H:RADJA_PARAMPOWAN_1696",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOWAN_1696",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOWAN_1696",
+   "id": "TC:H:RADJA_PARAMPOWAN_1696->H:RADJA_PARAMPOWAN_1697",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOWAN_1697",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOWAN_1697",
+   "id": "TC:H:RADJA_PARAMPOWAN_1697->H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+   "id": "TC:H:RADJA_PARAMPOAN_JONGE_PADANG_1705->H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+   "id": "TC:H:RADJA_PARAMPOAN_OUDE_PADANG_1705->H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+   "id": "TC:H:RADJA_PARAMPOAN_A_INDRAPURA_1707->H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+   "id": "TC:H:RADJA_PARAMPOAN_B_INDRAPURA_1707->H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+   "id": "TC:H:RADJA_PARAMPOAN_PAUH_1710_1711->H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+   "id": "TC:H:RADJA_PARAMPOAN_MINANGCABOU_1713->H:RADJA_PARAMPOETAN_PADANG_1717",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOETAN_PADANG_1717",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_BAYANG_1704",
+   "id": "TC:H:KOLEKTIF_REGENT_BAYANG_1704->H:KOLEKTIF_REGENT_COTTATENGA_1704",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_COTTATENGA_1704",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_COTTATENGA_1704",
+   "id": "TC:H:KOLEKTIF_REGENT_COTTATENGA_1704->H:KOLEKTIF_REGENT_PRIAMAN_1704",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PRIAMAN_1704",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PRIAMAN_1704",
+   "id": "TC:H:KOLEKTIF_REGENT_PRIAMAN_1704->H:KOLEKTIF_REGENT_TARUSAN_1704",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_TARUSAN_1704",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_TARUSAN_1704",
+   "id": "TC:H:KOLEKTIF_REGENT_TARUSAN_1704->H:KOLEKTIF_REGENT_ULAKAN_1704",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_ULAKAN_1704",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_ULAKAN_1704",
+   "id": "TC:H:KOLEKTIF_REGENT_ULAKAN_1704->H:KOLEKTIF_REGENT_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1705",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1705->H:KOLEKTIF_REGENT_PADANG_1709",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1709",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1709",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1709->H:KOLEKTIF_REGENT_PADANG_1711",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1711",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1711",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1711->H:KOLEKTIF_REGENT_PRIAMAN_1711",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PRIAMAN_1711",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PRIAMAN_1711",
+   "id": "TC:H:KOLEKTIF_REGENT_PRIAMAN_1711->H:KOLEKTIF_REGENT_CHINCOL_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_CHINCOL_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_CHINCOL_1712",
+   "id": "TC:H:KOLEKTIF_REGENT_CHINCOL_1712->H:KOLEKTIF_REGENT_TIKU_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_TIKU_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_TIKU_1712",
+   "id": "TC:H:KOLEKTIF_REGENT_TIKU_1712->H:KOLEKTIF_REGENT_PAUH_1713",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PAUH_1713",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PAUH_1713",
+   "id": "TC:H:KOLEKTIF_REGENT_PAUH_1713->H:KOLEKTIF_REGENT_MANGOPO_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_MANGOPO_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_MANGOPO_1714",
+   "id": "TC:H:KOLEKTIF_REGENT_MANGOPO_1714->H:KOLEKTIF_REGENT_PADANG_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1714",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1714->H:KOLEKTIF_REGENT_PRIAMAN_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PRIAMAN_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PRIAMAN_1714",
+   "id": "TC:H:KOLEKTIF_REGENT_PRIAMAN_1714->H:KOLEKTIF_REGENT_TIKU_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_TIKU_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_TIKU_1714",
+   "id": "TC:H:KOLEKTIF_REGENT_TIKU_1714->H:KOLEKTIF_REGENT_VLAKAN_1714",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_VLAKAN_1714",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_VLAKAN_1714",
+   "id": "TC:H:KOLEKTIF_REGENT_VLAKAN_1714->H:KOLEKTIF_REGENT_PADANG_1715",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1715",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1715",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1715->H:KOLEKTIF_REGENT_AYERBANGIS_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_AYERBANGIS_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_AYERBANGIS_1716",
+   "id": "TC:H:KOLEKTIF_REGENT_AYERBANGIS_1716->H:KOLEKTIF_REGENT_GOEGOE_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_GOEGOE_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_GOEGOE_1716",
+   "id": "TC:H:KOLEKTIF_REGENT_GOEGOE_1716->H:KOLEKTIF_REGENT_LARAGO_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_LARAGO_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_LARAGO_1716",
+   "id": "TC:H:KOLEKTIF_REGENT_LARAGO_1716->H:KOLEKTIF_REGENT_PADANG_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1716",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1716->H:KOLEKTIF_REGENT_SICARBOU_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_SICARBOU_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_SICARBOU_1716",
+   "id": "TC:H:KOLEKTIF_REGENT_SICARBOU_1716->H:KOLEKTIF_REGENT_SIKILANG_1716",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_SIKILANG_1716",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_SIKILANG_1716",
+   "id": "TC:H:KOLEKTIF_REGENT_SIKILANG_1716->H:KOLEKTIF_REGENT_PADANG_1717",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1717",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1717",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1717->H:KOLEKTIF_REGENT_AYERBANGIS_1718",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_AYERBANGIS_1718",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_AYERBANGIS_1718",
+   "id": "TC:H:KOLEKTIF_REGENT_AYERBANGIS_1718->H:KOLEKTIF_REGENT_PADANG_1719",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1719",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1719",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1719->H:KOLEKTIF_REGENT_SILLIDA_1719",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_SILLIDA_1719",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_SILLIDA_1719",
+   "id": "TC:H:KOLEKTIF_REGENT_SILLIDA_1719->H:KOLEKTIF_REGENT_PADANG_1720",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1720",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1720",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1720->H:KOLEKTIF_REGENT_PADANG_1721",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_PADANG_1721",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1721",
+   "id": "TC:H:KOLEKTIF_REGENT_PADANG_1721->H:KOLEKTIF_REGENT_BAROS_1724",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_BAROS_1724",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_BAROS_1724",
+   "id": "TC:H:KOLEKTIF_REGENT_BAROS_1724->H:KOLEKTIF_REGENT_NATAL_1724",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_NATAL_1724",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_NATAL_1724",
+   "id": "TC:H:KOLEKTIF_REGENT_NATAL_1724->H:KOLEKTIF_REGENT_TIKU_1724",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_TIKU_1724",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_TIKU_1724",
+   "id": "TC:H:KOLEKTIF_REGENT_TIKU_1724->H:KOLEKTIF_REGENT_TIKU_1755",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_TIKU_1755",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_TIKU_1755",
+   "id": "TC:H:KOLEKTIF_REGENT_TIKU_1755->H:KOLEKTIF_REGENT_NATAL_1760",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:KOLEKTIF_REGENT_NATAL_1760",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SOUTAN_SAMPORNA_1661",
+   "id": "TC:H:SOUTAN_SAMPORNA_1661->H:SULTAN_SAMPORNA_1663",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SAMPORNA",
+   "to": "H:SULTAN_SAMPORNA_1663",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SULTAN_SAMPORNA_1663",
+   "id": "TC:H:SULTAN_SAMPORNA_1663->H:SULTAN_SAMPORNA_1681",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SAMPORNA",
+   "to": "H:SULTAN_SAMPORNA_1681",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRY_NARRA_PRIAMAN_1671",
+   "id": "TC:H:SIRY_NARRA_PRIAMAN_1671->H:SIRRE_NARRA_PRIAMAN_1682",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA",
+   "to": "H:SIRRE_NARRA_PRIAMAN_1682",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRRE_NARRA_PRIAMAN_1682",
+   "id": "TC:H:SIRRE_NARRA_PRIAMAN_1682->H:SIRY_NARRA_PRIAMAN_1684",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA",
+   "to": "H:SIRY_NARRA_PRIAMAN_1684",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRY_NARRA_PRIAMAN_1684",
+   "id": "TC:H:SIRY_NARRA_PRIAMAN_1684->H:SIRE_NARRA_BAROS_1694",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRI_NARA_PESISIR_UTARA",
+   "to": "H:SIRE_NARRA_BAROS_1694",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRE_NARE_BONGE_PASSANG_1663",
+   "id": "TC:H:SIRE_NARE_BONGE_PASSANG_1663->H:SIERE_NARA_SILLIDA_1667",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "to": "H:SIERE_NARA_SILLIDA_1667",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIERE_NARA_SILLIDA_1667",
+   "id": "TC:H:SIERE_NARA_SILLIDA_1667->H:SIERI_NARA_SILLIDA_1669",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "to": "H:SIERI_NARA_SILLIDA_1669",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIERI_NARA_SILLIDA_1669",
+   "id": "TC:H:SIERI_NARA_SILLIDA_1669->H:SIRY_NARA_SILLIDA_1672",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "to": "H:SIRY_NARA_SILLIDA_1672",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRY_NARA_SILLIDA_1672",
+   "id": "TC:H:SIRY_NARA_SILLIDA_1672->H:SIRRE_NARRA_SILLIDA_1680",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "to": "H:SIRRE_NARRA_SILLIDA_1680",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SIRRE_NARRA_SILLIDA_1680",
+   "id": "TC:H:SIRRE_NARRA_SILLIDA_1680->H:SIRRENARRA_SILLIDA_1682",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "to": "H:SIRRENARRA_SILLIDA_1682",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:CATIP_MOEDA_PRIAMAN_1676",
+   "id": "TC:H:CATIP_MOEDA_PRIAMAN_1676->H:TOMMONGON_BAROS_1679",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:TOMMONGON_PESISIR_UTARA",
+   "to": "H:TOMMONGON_BAROS_1679",
+   "type": "TITLE_CHAIN"
   }
  ],
  "evidence_gaps": [
@@ -38107,7 +39359,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 315.6,
+   "x_end": 312.0,
    "x_start": 120.0
   }
  ],
@@ -39417,42 +40669,6 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 84.068,
-    "y": 48,
-    "z": -0.775
-   },
-   "evidence": [
-    {
-     "locator": {
-      "corpus": "DR",
-      "file": "docs/DR/DR1673.md",
-      "line_end": 8215,
-      "line_start": 8214,
-      "volume": "DR1673"
-     },
-     "quote": "de koopman, Dolingh, die Panglima was"
-    }
-   ],
-   "id": "H:DOLINGH_PANGLIMA_VOC_TUTURAN_1673",
-   "identity_status": "UNRESOLVED",
-   "kind": "EUROPEAN_BESTOWED",
-   "label": "koopman Dolingh die Panglima was",
-   "note": "[aceh_office_1633_1707] TUTURAN pihak Indrapura (surat 20 Juni 1673, pemohon), tanpa tahun jabatan; period = tahun dokumen, bukan tahun jabatan. Orang Belanda yang disebut berjabatan panglima. ",
-   "period": [
-    1673,
-    1673
-   ],
-   "place_hint": "Majutta",
-   "place_id": "PLACE:MENJUTA",
-   "polity": null,
-   "title_line_id": null,
-   "x": 133.2,
-   "y": 48.0,
-   "z": 1.5
-  },
-  {
-   "anchor": null,
-   "cluster": {
     "x": 52.5,
     "y": 88,
     "z": 0.0
@@ -39482,7 +40698,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 134.4,
+   "x": 133.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -39525,42 +40741,6 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 21.737,
-    "y": 48,
-    "z": -1.575
-   },
-   "evidence": [
-    {
-     "locator": {
-      "corpus": "DR",
-      "file": "docs/DR/DR1673.md",
-      "line_end": 8179,
-      "line_start": 8178,
-      "volume": "DR1673"
-     },
-     "quote": "Jan Groen Oulebalangh Radja van den Koninck van Atchin gemaeckt"
-    }
-   ],
-   "id": "H:GROENEWEGEN_OULEBALANG_RADJA_TUTURAN_1673",
-   "identity_status": "UNRESOLVED",
-   "kind": "EUROPEAN_BESTOWED",
-   "label": "Jan Groen Oulebalangh Radja",
-   "note": "[aceh_office_1633_1707] TUTURAN pihak Indrapura (surat 20 Juni 1673, pemohon), tanpa tahun jabatan; period = tahun dokumen, bukan tahun jabatan. Orang Belanda yang diberi gelar oleh raja Aceh; identitas Jan van Groenewegen = pernyataan peneliti (cocok DR1661 dan DR1656-1657). Bukan pemegang adat. ",
-   "period": [
-    1673,
-    1673
-   ],
-   "place_hint": "Padang/Sillida",
-   "place_id": "PLACE:PADANG",
-   "polity": null,
-   "title_line_id": null,
-   "x": 135.6,
-   "y": 48.0,
-   "z": 1.5
-  },
-  {
-   "anchor": null,
-   "cluster": {
     "x": 95.0,
     "y": 142,
     "z": 0.0
@@ -39590,7 +40770,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 136.8,
+   "x": 134.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -39697,7 +40877,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 138.0,
+   "x": 135.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -39733,7 +40913,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 139.2,
+   "x": 136.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -39980,7 +41160,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 140.4,
+   "x": 138.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -42909,7 +44089,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 141.6,
+   "x": 139.2,
    "y": 75.0,
    "z": 1.5
   },
@@ -42945,7 +44125,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 142.8,
+   "x": 140.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -42981,7 +44161,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 144.0,
+   "x": 141.6,
    "y": 94.0,
    "z": 1.5
   },
@@ -43017,7 +44197,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 145.2,
+   "x": 142.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -43053,7 +44233,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 146.4,
+   "x": 144.0,
    "y": 77.0,
    "z": 1.5
   },
@@ -43089,7 +44269,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 147.6,
+   "x": 145.2,
    "y": 78.0,
    "z": 1.5
   },
@@ -43161,7 +44341,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 148.8,
+   "x": 146.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -43232,7 +44412,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 150.0,
+   "x": 147.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -43268,7 +44448,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 151.2,
+   "x": 148.8,
    "y": 32.0,
    "z": 1.5
   },
@@ -43304,7 +44484,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 152.4,
+   "x": 150.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -43420,7 +44600,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 153.6,
+   "x": 151.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -43641,7 +44821,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 154.8,
+   "x": 152.4,
    "y": 84.0,
    "z": 1.5
   },
@@ -43677,7 +44857,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 156.0,
+   "x": 153.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -43978,7 +45158,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 157.2,
+   "x": 154.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -44014,7 +45194,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 158.4,
+   "x": 156.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -44130,44 +45310,8 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 159.6,
+   "x": 157.2,
    "y": 79.0,
-   "z": 1.5
-  },
-  {
-   "anchor": null,
-   "cluster": {
-    "x": 79.546,
-    "y": 48,
-    "z": -1.176
-   },
-   "evidence": [
-    {
-     "locator": {
-      "corpus": "DR",
-      "file": "docs/DR/DR1673.md",
-      "line_end": 8084,
-      "line_start": 8082,
-      "volume": "DR1673"
-     },
-     "quote": "den naem van Radja Amat Timor"
-    }
-   ],
-   "id": "H:MOOR_RADJA_AMAT_TIMOR_TUTURAN_1673",
-   "identity_status": "UNRESOLVED",
-   "kind": "EUROPEAN_BESTOWED",
-   "label": "Radja Amat Timor",
-   "note": "[aceh_office_1633_1707] TUTURAN pihak Indrapura (surat 20 Juni 1673, pemohon), tanpa tahun jabatan; period = tahun dokumen, bukan tahun jabatan. Nama pemberian raja Indrapura untuk kapten Moor; bukan jabatan adat. ",
-   "period": [
-    1673,
-    1673
-   ],
-   "place_hint": "Indrapura",
-   "place_id": "PLACE:INDRAPURA",
-   "polity": null,
-   "title_line_id": null,
-   "x": 160.8,
-   "y": 48.0,
    "z": 1.5
   },
   {
@@ -44202,7 +45346,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 162.0,
+   "x": 158.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -44274,7 +45418,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 163.2,
+   "x": 159.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -44793,9 +45937,9 @@
   },
   {
    "cluster": {
-    "x": 75.897,
+    "x": 79.546,
     "y": 48,
-    "z": 2.636
+    "z": -1.176
    },
    "evidence": [
     {
@@ -44868,7 +46012,7 @@
    "place_id": "PLACE:BATANGCAPAS",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 164.4,
+   "x": 160.8,
    "y": 38.0,
    "z": 1.5
   },
@@ -44904,7 +46048,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 165.6,
+   "x": 162.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -44940,7 +46084,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 166.8,
+   "x": 163.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -44976,7 +46120,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 168.0,
+   "x": 164.4,
    "y": 94.0,
    "z": 1.5
   },
@@ -45012,7 +46156,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 169.2,
+   "x": 165.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -45048,7 +46192,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 170.4,
+   "x": 166.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -45084,7 +46228,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 171.6,
+   "x": 168.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -45120,7 +46264,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 172.8,
+   "x": 169.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -45166,7 +46310,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 174.0,
+   "x": 170.4,
    "y": 57.0,
    "z": 1.5
   },
@@ -45202,7 +46346,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 175.2,
+   "x": 171.6,
    "y": 91.0,
    "z": 1.5
   },
@@ -45238,7 +46382,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 176.4,
+   "x": 172.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -45274,7 +46418,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 177.6,
+   "x": 174.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -45470,7 +46614,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 178.8,
+   "x": 175.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -45506,7 +46650,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 180.0,
+   "x": 176.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -45542,7 +46686,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 181.2,
+   "x": 177.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -45578,7 +46722,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 182.4,
+   "x": 178.8,
    "y": 41.5,
    "z": 1.5
   },
@@ -45649,7 +46793,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 183.6,
+   "x": 180.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -45685,7 +46829,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 184.8,
+   "x": 181.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -45721,7 +46865,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 186.0,
+   "x": 182.4,
    "y": 94.0,
    "z": 1.5
   },
@@ -45757,7 +46901,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 187.2,
+   "x": 183.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -45793,15 +46937,15 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 188.4,
+   "x": 184.8,
    "y": 81.0,
    "z": 1.5
   },
   {
    "cluster": {
-    "x": 76.015,
+    "x": 75.897,
     "y": 48,
-    "z": -2.739
+    "z": 2.636
    },
    "evidence": [
     {
@@ -45884,7 +47028,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 189.6,
+   "x": 186.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -45920,7 +47064,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 190.8,
+   "x": 187.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -45956,7 +47100,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 192.0,
+   "x": 188.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -45992,7 +47136,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 193.2,
+   "x": 189.6,
    "y": 38.0,
    "z": 1.5
   },
@@ -46028,7 +47172,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 194.4,
+   "x": 190.8,
    "y": 42.0,
    "z": 1.5
   },
@@ -46074,7 +47218,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 195.6,
+   "x": 192.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -46145,7 +47289,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 196.8,
+   "x": 193.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -46286,7 +47430,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 198.0,
+   "x": 194.4,
    "y": 135.0,
    "z": 1.5
   },
@@ -46332,7 +47476,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 199.2,
+   "x": 195.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -46368,7 +47512,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 200.4,
+   "x": 196.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -46440,7 +47584,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 201.6,
+   "x": 198.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -46476,7 +47620,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 202.8,
+   "x": 199.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -46512,7 +47656,7 @@
    "place_id": "PLACE:ULAKAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 204.0,
+   "x": 200.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -46548,7 +47692,7 @@
    "place_id": "PLACE:ULAKAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 205.2,
+   "x": 201.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -46584,7 +47728,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 206.4,
+   "x": 202.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -46620,7 +47764,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 207.6,
+   "x": 204.0,
    "y": 77.0,
    "z": 1.5
   },
@@ -46728,7 +47872,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 208.8,
+   "x": 205.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -46764,7 +47908,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 210.0,
+   "x": 206.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -46800,7 +47944,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 211.2,
+   "x": 207.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -46836,7 +47980,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 212.4,
+   "x": 208.8,
    "y": 90.0,
    "z": 1.5
   },
@@ -46872,7 +48016,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 213.6,
+   "x": 210.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -46908,7 +48052,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 214.8,
+   "x": 211.2,
    "y": 76.0,
    "z": 1.5
   },
@@ -46944,7 +48088,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 216.0,
+   "x": 212.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -46980,7 +48124,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 217.2,
+   "x": 213.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -47016,7 +48160,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 218.4,
+   "x": 214.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -47052,7 +48196,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 219.6,
+   "x": 216.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -47088,7 +48232,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 220.8,
+   "x": 217.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -47124,7 +48268,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 222.0,
+   "x": 218.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -47160,7 +48304,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 223.2,
+   "x": 219.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -47232,7 +48376,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 224.4,
+   "x": 220.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -47340,7 +48484,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 225.6,
+   "x": 222.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -47416,7 +48560,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 226.8,
+   "x": 223.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -47462,16 +48606,16 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 228.0,
+   "x": 224.4,
    "y": 130.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 79.622,
+    "x": 76.015,
     "y": 48,
-    "z": 1.378
+    "z": -2.739
    },
    "evidence": [
     {
@@ -47498,7 +48642,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 229.2,
+   "x": 225.6,
    "y": 48.0,
    "z": 1.5
   },
@@ -47534,15 +48678,15 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 230.4,
+   "x": 226.8,
    "y": 92.0,
    "z": 1.5
   },
   {
    "cluster": {
-    "x": 74.087,
+    "x": 79.622,
     "y": 48,
-    "z": 0.768
+    "z": 1.378
    },
    "evidence": [
     {
@@ -47660,7 +48804,7 @@
    "place_id": "PLACE:TIKU",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 231.6,
+   "x": 228.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -47849,7 +48993,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 232.8,
+   "x": 229.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -47885,7 +49029,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 234.0,
+   "x": 230.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -47927,9 +49071,9 @@
   {
    "anchor": "H:RADJA_MANSOR_CHIA_1663",
    "cluster": {
-    "x": 78.656,
+    "x": 74.087,
     "y": 48,
-    "z": -2.576
+    "z": 0.768
    },
    "evidence": [
     {
@@ -47992,7 +49136,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 235.2,
+   "x": 231.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -48028,7 +49172,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 236.4,
+   "x": 232.8,
    "y": 90.0,
    "z": 1.5
   },
@@ -48064,7 +49208,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 237.6,
+   "x": 234.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -48100,7 +49244,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 238.8,
+   "x": 235.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -48136,7 +49280,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 240.0,
+   "x": 236.4,
    "y": 95.0,
    "z": 1.5
   },
@@ -48172,7 +49316,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 241.2,
+   "x": 237.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -48208,7 +49352,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 242.4,
+   "x": 238.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -48244,7 +49388,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 243.6,
+   "x": 240.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -48280,7 +49424,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 244.8,
+   "x": 241.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -48386,7 +49530,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 246.0,
+   "x": 242.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -48422,7 +49566,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 247.2,
+   "x": 243.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -48458,7 +49602,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 248.4,
+   "x": 244.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -49014,7 +50158,7 @@
    "place_id": "PLACE:BANDAR_X",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 249.6,
+   "x": 246.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -49050,7 +50194,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 250.8,
+   "x": 247.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -49086,7 +50230,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 252.0,
+   "x": 248.4,
    "y": 79.0,
    "z": 1.5
   },
@@ -49122,7 +50266,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 253.2,
+   "x": 249.6,
    "y": 96.0,
    "z": 1.5
   },
@@ -49158,7 +50302,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 254.4,
+   "x": 250.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -49194,7 +50338,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 255.6,
+   "x": 252.0,
    "y": 94.0,
    "z": 1.5
   },
@@ -49230,7 +50374,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 256.8,
+   "x": 253.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -49266,7 +50410,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 258.0,
+   "x": 254.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -49338,7 +50482,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 259.2,
+   "x": 255.6,
    "y": 91.0,
    "z": 1.5
   },
@@ -49374,7 +50518,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 260.4,
+   "x": 256.8,
    "y": 79.0,
    "z": 1.5
   },
@@ -49410,7 +50554,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 261.6,
+   "x": 258.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -49446,7 +50590,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 262.8,
+   "x": 259.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -49518,7 +50662,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 264.0,
+   "x": 260.4,
    "y": 88.0,
    "z": 1.5
   },
@@ -49554,7 +50698,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 265.2,
+   "x": 261.6,
    "y": 96.0,
    "z": 1.5
   },
@@ -49590,7 +50734,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 266.4,
+   "x": 262.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -49626,7 +50770,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 267.6,
+   "x": 264.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -49662,16 +50806,16 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 268.8,
+   "x": 265.2,
    "y": 88.0,
    "z": 1.5
   },
   {
    "anchor": "H:RADJA_SULEMAN_1667",
    "cluster": {
-    "x": 77.527,
+    "x": 78.656,
     "y": 48,
-    "z": 3.066
+    "z": -2.576
    },
    "evidence": [
     {
@@ -49770,7 +50914,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 270.0,
+   "x": 266.4,
    "y": 85.0,
    "z": 1.5
   },
@@ -49806,7 +50950,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 271.2,
+   "x": 267.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -49842,7 +50986,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 272.4,
+   "x": 268.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -49878,7 +51022,7 @@
    "place_id": "PLACE:PAUH",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 273.6,
+   "x": 270.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -49924,7 +51068,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 274.8,
+   "x": 271.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -49960,7 +51104,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 276.0,
+   "x": 272.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -49996,7 +51140,7 @@
    "place_id": "PLACE:MINANGKABAU",
    "polity": "MINANGKABAU",
    "title_line_id": null,
-   "x": 277.2,
+   "x": 273.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -50032,7 +51176,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 278.4,
+   "x": 274.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -50068,7 +51212,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 279.6,
+   "x": 276.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -50140,7 +51284,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 280.8,
+   "x": 277.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -50176,7 +51320,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 282.0,
+   "x": 278.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -50212,7 +51356,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 283.2,
+   "x": 279.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -50248,7 +51392,7 @@
    "place_id": "PLACE:TARUSAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 284.4,
+   "x": 280.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -50319,7 +51463,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 285.6,
+   "x": 282.0,
    "y": 81.0,
    "z": 1.5
   },
@@ -50355,7 +51499,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 286.8,
+   "x": 283.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -50391,7 +51535,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 288.0,
+   "x": 284.4,
    "y": 99.0,
    "z": 1.5
   },
@@ -50427,7 +51571,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 289.2,
+   "x": 285.6,
    "y": 99.0,
    "z": 1.5
   },
@@ -50463,7 +51607,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 290.4,
+   "x": 286.8,
    "y": 68.0,
    "z": 1.5
   },
@@ -50569,7 +51713,7 @@
    "place_id": "PLACE:COTTATENGA",
    "polity": null,
    "title_line_id": null,
-   "x": 291.6,
+   "x": 288.0,
    "y": 41.5,
    "z": 1.5
   },
@@ -50605,7 +51749,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 292.8,
+   "x": 289.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -50641,7 +51785,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "BANDAR_X",
    "title_line_id": null,
-   "x": 294.0,
+   "x": 290.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -50942,7 +52086,7 @@
    "place_id": "PLACE:PRIAMAN",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 295.2,
+   "x": 291.6,
    "y": 84.0,
    "z": 1.5
   },
@@ -51093,7 +52237,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 296.4,
+   "x": 292.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -51165,7 +52309,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 297.6,
+   "x": 294.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -51236,7 +52380,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 298.8,
+   "x": 295.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -51272,7 +52416,7 @@
    "place_id": "PLACE:SILLIDA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 300.0,
+   "x": 296.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -51308,7 +52452,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 301.2,
+   "x": 297.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -51344,7 +52488,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 302.4,
+   "x": 298.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -51380,7 +52524,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 303.6,
+   "x": 300.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -51578,7 +52722,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 304.8,
+   "x": 301.2,
    "y": 70.0,
    "z": 1.5
   },
@@ -51614,7 +52758,7 @@
    "place_id": "PLACE:MENJUTA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 306.0,
+   "x": 302.4,
    "y": 70.0,
    "z": 1.5
   },
@@ -51650,7 +52794,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 307.2,
+   "x": 303.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -51756,7 +52900,7 @@
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
    "title_line_id": null,
-   "x": 308.4,
+   "x": 304.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -51837,7 +52981,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 309.6,
+   "x": 306.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -51909,16 +53053,16 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 310.8,
+   "x": 307.2,
    "y": 142.0,
    "z": 1.5
   },
   {
    "anchor": "H:DEWI_GROOTMOEDER_1673",
    "cluster": {
-    "x": 74.502,
+    "x": 77.527,
     "y": 48,
-    "z": -1.935
+    "z": 3.066
    },
    "evidence": [
     {
@@ -51991,7 +53135,7 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 312.0,
+   "x": 308.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -52099,7 +53243,7 @@
    "place_id": "PLACE:BAROS",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 313.2,
+   "x": 309.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -52135,7 +53279,7 @@
    "place_id": "PLACE:UMUM",
    "polity": "OTHER",
    "title_line_id": null,
-   "x": 314.4,
+   "x": 310.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -52247,9 +53391,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 80.196,
+    "x": 74.502,
     "y": 48,
-    "z": -0.265
+    "z": -1.935
    },
    "evidence": [
     {
@@ -52276,15 +53420,15 @@
    "place_id": "PLACE:INDRAPURA",
    "polity": "INDRAPURA",
    "title_line_id": null,
-   "x": 315.6,
+   "x": 312.0,
    "y": 48.0,
    "z": 1.5
   },
   {
    "cluster": {
-    "x": 74.79,
+    "x": 80.196,
     "y": 48,
-    "z": 2.389
+    "z": -0.265
    },
    "evidence": [
     {
@@ -62280,7 +63424,7 @@
    "lane_z": 0,
    "last_year": 1717,
    "n_attestations": 14,
-   "n_holders": 5,
+   "n_holders": 4,
    "pattern": "menj?utt?a|mandj?utt?a|manjutt?a|ma?j[ul]+[tl][tl]?[ae]|muko-?muko",
    "researcher_glosses": [],
    "slot_x": 84,
@@ -62376,7 +63520,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 95,
-   "n_holders": 118,
+   "n_holders": 117,
    "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -62558,7 +63702,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 128,
-   "n_holders": 50,
+   "n_holders": 49,
    "pattern": "[iïf]?ndra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
@@ -76065,6 +77209,26 @@
    ],
    "x": 106.0,
    "z": -8.0
+  }
+ ],
+ "voc_excluded": [
+  {
+   "id": "H:DOLINGH_PANGLIMA_VOC_TUTURAN_1673",
+   "label": "koopman Dolingh die Panglima was",
+   "period": "1673",
+   "reason": "EUROPEAN_BESTOWED"
+  },
+  {
+   "id": "H:GROENEWEGEN_OULEBALANG_RADJA_TUTURAN_1673",
+   "label": "Jan Groen Oulebalangh Radja",
+   "period": "1673",
+   "reason": "EUROPEAN_BESTOWED"
+  },
+  {
+   "id": "H:MOOR_RADJA_AMAT_TIMOR_TUTURAN_1673",
+   "label": "Radja Amat Timor",
+   "period": "1673",
+   "reason": "EUROPEAN_BESTOWED"
   }
  ],
  "years": {
