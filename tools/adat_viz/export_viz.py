@@ -23,6 +23,7 @@ from adat_tree import schema as S  # noqa: E402
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
 VOC_AFF = ROOT / "data/research/adat_tree/voc_affiliation.json"
+PLACE_CTX = ROOT / "data/research/adat_tree/place_context.json"
 ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
 POLITICAL = ROOT / "data/research/adat_tree/political_relations.csv"
 PLACE_GLOSSES = ROOT / "data/research/adat_tree/place_glosses.json"
@@ -138,6 +139,7 @@ PLACE_SLOTS = {
     "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
     "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:KUBUANG_TIGO_BALEH": (47, -10), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
     "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:UMUM": (95, 0),
+    "PLACE:ANAK_SUNGAI": (91, 0),
 }
 GOLDEN = 2.399963229728653
 
@@ -864,6 +866,7 @@ def build(seed_path=SEED):
         return round((period[0] + period[1]) / 2 - YEAR_MIN, 3)
 
     voc_side = json.loads(VOC_AFF.read_text(encoding="utf-8")) if VOC_AFF.exists() else {"holders": {}, "title_lines": {}}
+    place_ctx = json.loads(PLACE_CTX.read_text(encoding="utf-8"))["holders"] if PLACE_CTX.exists() else {}
     holders, pos, voc_excluded = [], {}, []
     for h in sorted(seed["holders"], key=lambda h: h["holder_id"]):
         if h["holder_kind"] == "EUROPEAN_BESTOWED":   # orang Eropa (pejabat VOC) yang disebut diberi gelar: bukan pemegang adat; tetap di seed, tidak di pohon
@@ -875,6 +878,9 @@ def build(seed_path=SEED):
                "period": per, "y": y_of(per), "place_hint": h.get("place_hint"), "identity_status": h["identity_status"],
                "note": h.get("note"), "polity": h.get("polity"), "evidence": [_ev(e) for e in h.get("evidence", [])],
                "voc": voc_side["holders"].get(h["holder_id"])}
+        if h["holder_id"] in place_ctx:   # tempat dari konteks kalimat (bukan dari kutipan holder sendiri)
+            pc = place_ctx[h["holder_id"]]
+            rec["place_id"], rec["place_context"] = pc["place_id"], {"status": pc["status"], "basis": pc["basis"]}
         if rec["title_line_id"]:
             col = tl[rec["title_line_id"]]
             rec["x"], rec["z"] = col["x"], col["z"]
@@ -972,6 +978,30 @@ def build(seed_path=SEED):
         for a, b in zip(seq, seq[1:]):
             edges.append({"id": f"PL:{a['id']}->{b['id']}", "type": "PLACE_LINK", "from": a["id"], "to": b["id"], "place_id": pid,
                           "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi."})
+
+    # sisa nama tanpa sisi apa pun: hubungkan yang disebut pada kutipan sumber yang sama (berkas sama, jarak baris kecil)
+    seen = set()
+    for e in edges:
+        if e["type"] in ("KIN", "CANDIDATE_SAME_HOLDER", "ALIAS", "TITLE_CHAIN", "PLACE_LINK"):
+            seen |= {e["from"], e["to"]}
+    rest = [h for h in holders if h["id"] not in seen and h["evidence"]]
+    byfile = {}
+    for h in holders:
+        if h["evidence"]:
+            loc = h["evidence"][0]["locator"]
+            byfile.setdefault(loc.get("file") or loc.get("corpus") or "", []).append((loc.get("line_start") or 0, h))
+    for h in sorted(rest, key=lambda h: h["id"]):
+        loc = h["evidence"][0]["locator"]
+        cands = [(abs(ln - (loc.get("line_start") or 0)), o["id"], o) for ln, o in byfile.get(loc.get("file") or loc.get("corpus") or "", [])
+                 if o["id"] != h["id"] and abs(ln - (loc.get("line_start") or 0)) <= 5]
+        if not cands:
+            continue
+        o = sorted(cands, key=lambda c: (c[0], c[1]))[0][2]
+        a, b = sorted((h, o), key=lambda x: (x["period"][0], x["id"]))
+        eid = f"SP:{a['id']}->{b['id']}"
+        if not any(x["id"] == eid for x in edges):
+            edges.append({"id": eid, "type": "SAME_PASSAGE", "from": a["id"], "to": b["id"],
+                          "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi."})
 
     claims = json.loads(CLAIMS.read_text(encoding="utf-8")) if CLAIMS.exists() else {"sources": {}, "claims": []}
     by_id = {}

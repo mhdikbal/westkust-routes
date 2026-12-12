@@ -31369,13 +31369,17 @@
    "ids": [
     "H:KOLEKTIF_PANGLIMA_PADANG_1721",
     "H:KOLEKTIF_PENGHULU_PADANG_1721",
-    "H:KOLEKTIF_REGENT_PADANG_1721"
+    "H:KOLEKTIF_REGENT_PADANG_1721",
+    "H:RADJA_ALAM_NOPLACE_1721",
+    "H:RADJA_PEREMPUAN_NOPLACE_1721"
    ],
-   "n": 3,
+   "n": 5,
    "names": [
     "depanglima van Padang met 12 p",
     "depanglima van Padang met 12 p",
-    "eenige Padangse regenten"
+    "eenige Padangse regenten",
+    "Radja Alam",
+    "Radja Perempuan"
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
@@ -32748,6 +32752,20 @@
   },
   {
    "ids": [
+    "H:SRI_NARA_NOPLACE_1718"
+   ],
+   "n": 1,
+   "names": [
+    "Sri Nara"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 93,
+   "year": 1718,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:KOLEKTIF_REGENT_SILLIDA_1719"
    ],
    "n": 1,
@@ -32931,6 +32949,20 @@
    "x": 60,
    "y": 55,
    "year": 1680,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:DATOU_NANG_SATTIJ_TIGALAROS_1712"
+   ],
+   "n": 1,
+   "names": [
+    "datou nang sattij van tigalaro"
+   ],
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "x": 60,
+   "y": 87,
+   "year": 1712,
    "z": -10
   },
   {
@@ -33785,16 +33817,32 @@
   },
   {
    "ids": [
-    "H:KOLEKTIF_PENGHULU_CHINCOL_1707"
+    "H:KOLEKTIF_PENGHULU_CHINCOL_1707",
+    "H:RADJA_NANGSATTI_SEGOENTOR_1707"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
-    "alle de ponglous van Chincol"
+    "alle de ponglous van Chincol",
+    "radia nangsattij van segoentor"
    ],
    "place_id": "PLACE:UMUM",
    "x": 95,
    "y": 82,
    "year": 1707,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATTI_AYER_BANGIS_1710"
+   ],
+   "n": 1,
+   "names": [
+    "radja nang satti datou (regent"
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 85,
+   "year": 1710,
    "z": 0
   },
   {
@@ -33905,15 +33953,13 @@
    "ids": [
     "H:KOLEKTIF_REGENT_AYERBANGIS_1718",
     "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
-    "H:RADJA_PASISIR_SURUASO_1718",
-    "H:SRI_NARA_NOPLACE_1718"
+    "H:RADJA_PASISIR_SURUASO_1718"
    ],
-   "n": 4,
+   "n": 3,
    "names": [
     "De regenten in de Ayerbangis",
     "Rac^a Pasisir Barat",
-    "Radja Pasisir",
-    "Sri Nara"
+    "Radja Pasisir"
    ],
    "place_id": "PLACE:UMUM",
    "x": 95,
@@ -33955,14 +34001,10 @@
   },
   {
    "ids": [
-    "H:RADJA_ALAM_NOPLACE_1721",
-    "H:RADJA_PEREMPUAN_NOPLACE_1721",
     "H:RADJA_SURUASO_SURUASO_1721"
    ],
-   "n": 3,
+   "n": 1,
    "names": [
-    "Radja Alam",
-    "Radja Perempuan",
     "Radja Suruaso"
    ],
    "place_id": "PLACE:UMUM",
@@ -33985,6 +34027,20 @@
    "x": 95,
    "y": 99,
    "year": 1724,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"
+   ],
+   "n": 1,
+   "names": [
+    "den outste van sigountor gen: "
+   ],
+   "place_id": "PLACE:UMUM",
+   "x": 95,
+   "y": 100,
+   "year": 1725,
    "z": 0
   },
   {
@@ -35012,6 +35068,69 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
+     "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+     "label": "datou nang sattij van tigalaros",
+     "period": [
+      1712,
+      1712
+     ],
+     "place_id": "PLACE:SUNGAI_PAGU",
+     "polity": "SUNGAI_PAGU"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
+     "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
+     "period": [
+      1671,
+      1671
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_PRIAMAN_1733",
+     "label": "Radja nangsatti (makker van den dief radja Mage)",
+     "period": [
+      1733,
+      1733
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1728",
+     "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
+     "period": [
+      1728,
+      1728
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1740",
+     "label": "Malim Soetan en Radja Nangsatti (huurders der Sillidale mijnen)",
+     "period": [
+      1740,
+      1740
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    }
+   ],
+   "label": "Radja Nangsatti (Moro Tambang / Sillida)",
+   "n_places": 3,
+   "place_ids": [
+    "PLACE:PRIAMAN",
+    "PLACE:SILLIDA",
+    "PLACE:SUNGAI_PAGU"
+   ],
+   "title_line_id": "TITLE:RADJA_NANGSATTI"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
      "id": "H:ACHMETCHIA_SEAL_1667",
      "label": "Paducca Siry Sulthan Achmet Chia",
      "period": [
@@ -35121,58 +35240,6 @@
     "PLACE:INDRAPURA"
    ],
    "title_line_id": "TITLE:POETY"
-  },
-  {
-   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
-   "holders": [
-    {
-     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-     "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
-     "period": [
-      1671,
-      1671
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_PRIAMAN_1733",
-     "label": "Radja nangsatti (makker van den dief radja Mage)",
-     "period": [
-      1733,
-      1733
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SILLIDA_1728",
-     "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
-     "period": [
-      1728,
-      1728
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SILLIDA_1740",
-     "label": "Malim Soetan en Radja Nangsatti (huurders der Sillidale mijnen)",
-     "period": [
-      1740,
-      1740
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    }
-   ],
-   "label": "Radja Nangsatti (Moro Tambang / Sillida)",
-   "n_places": 2,
-   "place_ids": [
-    "PLACE:PRIAMAN",
-    "PLACE:SILLIDA"
-   ],
-   "title_line_id": "TITLE:RADJA_NANGSATTI"
   },
   {
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
@@ -38241,7 +38308,39 @@
   },
   {
    "from": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1671->H:RADJA_NANGSATTI_SILLIDA_1728",
+   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1671->H:RADJA_NANGSATTI_SEGOENTOR_1707",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
+   "id": "TC:H:RADJA_NANGSATTI_SEGOENTOR_1707->H:RADJA_NANGSATTI_AYER_BANGIS_1710",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTI_AYER_BANGIS_1710",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTI_AYER_BANGIS_1710",
+   "id": "TC:H:RADJA_NANGSATTI_AYER_BANGIS_1710->H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+   "id": "TC:H:DATOU_NANG_SATTIJ_TIGALAROS_1712->H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+   "id": "TC:H:RADJA_NANG_SATIJ_SIGOUNTOR_1725->H:RADJA_NANGSATTI_SILLIDA_1728",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "to": "H:RADJA_NANGSATTI_SILLIDA_1728",
@@ -39385,7 +39484,23 @@
   },
   {
    "from": "H:MAHARADJA_BESAR_PADANG_1719",
-   "id": "PL:H:MAHARADJA_BESAR_PADANG_1719->H:RA_JA_IBRAHIM_PADANG_1724",
+   "id": "PL:H:MAHARADJA_BESAR_PADANG_1719->H:RADJA_ALAM_NOPLACE_1721",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PADANG",
+   "to": "H:RADJA_ALAM_NOPLACE_1721",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_ALAM_NOPLACE_1721",
+   "id": "PL:H:RADJA_ALAM_NOPLACE_1721->H:RADJA_PEREMPUAN_NOPLACE_1721",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PADANG",
+   "to": "H:RADJA_PEREMPUAN_NOPLACE_1721",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_PEREMPUAN_NOPLACE_1721",
+   "id": "PL:H:RADJA_PEREMPUAN_NOPLACE_1721->H:RA_JA_IBRAHIM_PADANG_1724",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PADANG",
    "to": "H:RA_JA_IBRAHIM_PADANG_1724",
@@ -39521,7 +39636,15 @@
   },
   {
    "from": "H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682",
-   "id": "PL:H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682->H:SRI_NARA_SALIDA_1721",
+   "id": "PL:H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682->H:SRI_NARA_NOPLACE_1718",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SILLIDA",
+   "to": "H:SRI_NARA_NOPLACE_1718",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:SRI_NARA_NOPLACE_1718",
+   "id": "PL:H:SRI_NARA_NOPLACE_1718->H:SRI_NARA_SALIDA_1721",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SILLIDA",
    "to": "H:SRI_NARA_SALIDA_1721",
@@ -39590,6 +39713,118 @@
    "place_id": "PLACE:ULAKAN",
    "to": "H:RADJA_DJOUHAN_PALAWAN_ALAM_OULACCA_1714",
    "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:AGAMATH_SAGH_INDRAGIRI_1664",
+   "id": "SP:H:AGAMATH_SAGH_INDRAGIRI_1664->H:JDP_INDRAGIRI_1664",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:JDP_INDRAGIRI_1664",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:BAGINDA_MAHARADJA_LELLO_NATTER_1760",
+   "id": "SP:H:BAGINDA_MAHARADJA_LELLO_NATTER_1760->H:KOLEKTIF_PENGHULU_NATTER_1760",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:KOLEKTIF_PENGHULU_NATTER_1760",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:MAHARADJA_BESAR_PADANG_1719",
+   "id": "SP:H:MAHARADJA_BESAR_PADANG_1719->H:RA4IA_GELUMAT_ANAK_SUNGAI_1719",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RA4IA_GELUMAT_ANAK_SUNGAI_1719",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
+   "id": "SP:H:RAC_A_PASISIR_BARAT_NOPLACE_1718->H:RADJA_PASISIR_SURUASO_1718",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_PASISIR_SURUASO_1718",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:RADJA_ACHMATSJAH_NOPLACE_1717",
+   "id": "SP:H:RADJA_ACHMATSJAH_NOPLACE_1717->H:RADJA_MAHKOTA_NOPLACE_1717",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_MAHKOTA_NOPLACE_1717",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:RADJA_ADIL_1682",
+   "id": "SP:H:RADJA_ADIL_1682->H:SULTHAN_INDRAPOURA_1682",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:SULTHAN_INDRAPOURA_1682",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1717",
+   "id": "SP:H:KOLEKTIF_REGENT_PADANG_1717->H:RADJA_ALAM_TOBOH_1717",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_ALAM_TOBOH_1717",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_TIKU_1755",
+   "id": "SP:H:KOLEKTIF_PENGHULU_TIKU_1755->H:RADJA_ANGKE_VII_KOTTAS_1755",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_ANGKE_VII_KOTTAS_1755",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:RADJA_CARBOU_1682",
+   "id": "SP:H:RADJA_CARBOU_1682->H:SULTAN_LANGIT_1682",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:SULTAN_LANGIT_1682",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:BAGINDA_MAHARADJA_LELLO_NATTER_1760",
+   "id": "SP:H:BAGINDA_MAHARADJA_LELLO_NATTER_1760->H:RADJA_DARAT_NATTER_1760",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_DARAT_NATTER_1760",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1721",
+   "id": "SP:H:KOLEKTIF_PANGLIMA_PADANG_1721->H:RADJA_SURUASO_SURUASO_1721",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_SURUASO_SURUASO_1721",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1720",
+   "id": "SP:H:KOLEKTIF_REGENT_PADANG_1720->H:RADJA_SURUASSO_SURUASSO_1720",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_SURUASSO_SURUASSO_1720",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
+   "id": "SP:H:KOLEKTIF_PENGHULU_PRIAMAN_1724->H:RA_JA_MINANGKELANG_AIRHA_I_1724",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RA_JA_MINANGKELANG_AIRHA_I_1724",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_PADANG_1717",
+   "id": "SP:H:KOLEKTIF_REGENT_PADANG_1717->H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:RADJA_CARBOU_1682",
+   "id": "SP:H:RADJA_CARBOU_1682->H:SULTAN_NENWEDA_1682",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:SULTAN_NENWEDA_1682",
+   "type": "SAME_PASSAGE"
+  },
+  {
+   "from": "H:KOLEKTIF_PENGHULU_TIKU_1755",
+   "id": "SP:H:KOLEKTIF_PENGHULU_TIKU_1755->H:SUTAN_MARADJA_LELLO_XII_KOTTAS_1755",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:SUTAN_MARADJA_LELLO_XII_KOTTAS_1755",
+   "type": "SAME_PASSAGE"
   }
  ],
  "evidence_gaps": [
@@ -39816,7 +40051,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "b8fe10076325f1f37e7a8043c1f8dbfbb9f773fd24261f2cdc0d8befbab55d65"
+  "seed_sha256": "1b5f0c46ae7228e5766e41436a458e6f71de2f76b4427afe02fb36cc298a4aa0"
  },
  "generic_forms": [
   {
@@ -41745,6 +41980,42 @@
    "x": 134.8,
    "y": 89.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 60.0,
+    "y": 87,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8503_0266.txt",
+      "line_end": 31,
+      "line_start": 24,
+      "volume": "NA8503"
+     },
+     "quote": "tot p„lo Chinco aankomende vond ik de vier hooft regenten van songi pagoe gen.t baginda radja boekit, van’t geslagt Campe, orang: „caija maradja lela, van maleijo, datou — bandhara van Panuaij, en datou nang sattij van tigalaros, met een groot aantal mindere regenten, ende gesamentlijke re:"
+    }
+   ],
+   "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "datou nang sattij van tigalaros",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Satu dari empat regent kepala Sungai Pagu yang hadir di Pulau Cingkuak, Mei 1712. Tigalaros belum diidentifikasi. Tidak ditautkan dengan pemegang lain berejaan mirip. ",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Tigalaros (Sungai Pagu)",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "polity": "SUNGAI_PAGU",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 87.0,
+   "z": 0.0
   },
   {
    "anchor": null,
@@ -47819,9 +48090,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.0,
+    "x": 21.58,
     "y": 96,
-    "z": 0.0
+    "z": 0.756
    },
    "evidence": [
     {
@@ -47844,8 +48115,12 @@
     1721,
     1721
    ],
+   "place_context": {
+    "basis": "Kalimat yang sama (GM VII baris 25427-25433): 'panglima Radja Alam' sebagai suami almarhum Radja Perempuan, di Padang; Panglima Radja Alam wafat sebelum 1710 menurut HTR 8501_0211. Tidak ditautkan dengan pemegang Radja Alam lain.",
+    "status": "KONTEKS_KALIMAT"
+   },
    "place_hint": null,
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PADANG",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -49749,7 +50024,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "NAMED_UNBOUND",
    "label": "radja jtam koning van troessang",
-   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Radja Itam, disebut 'koning van troessang' (label VOC, L1) dan ikut menulis bersama Radja Passisir dan Achmetchia. Tidak ditautkan dengan Radja Itam/Hitam 1716, 1718.",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Radja Itam, disebut 'koning van troessang' (label VOC, L1) dan ikut menulis bersama Radja Passisir dan Achmetchia. Troussang = Tarusan (peneliti 13 Des 2026: wilayah yang dibuka Solok/Kubuang Tigo Baleh, antara lain Koto Anau dan Kinari). Tidak ditautkan dengan Radja Itam/Hitam 1716, 1718.",
    "period": [
     1707,
     1707
@@ -51060,6 +51335,42 @@
   },
   {
    "cluster": {
+    "x": 95.0,
+    "y": 85,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0258.txt",
+      "line_end": 27,
+      "line_start": 24,
+      "volume": "NA8501"
+     },
+     "quote": "missive aan datou marajo jndo radja nang satti datou, radja phalouwang, en radja barahiem, regenten tot aijerbangij, den 21„e 7ber: 1710: —"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTI_AYER_BANGIS_1710",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja nang satti datou (regent tot aijerbangij)",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Satu dari regent Ayer Bangis yang disurati Padang 21 September 1710, bersama Datou Marajo Indo, Radja Phalouwang, Radja Barahiem. Bacaan mesin 'radja nang satti datou'. Tidak ditautkan dengan pemegang lain berejaan mirip. ",
+   "period": [
+    1710,
+    1710
+   ],
+   "place_hint": "Ayer Bangis",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 85.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 54.917,
     "y": 46,
     "z": -0.192
@@ -51090,7 +51401,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
-   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Regent/kepala negeri tambang emas Moro Tambang, dilantik Commandeur Jacob Jits 1670/1671 ('gestabileert'), saudara Siri Narra, panglima Sillida. Menurut laporan VOC retrospektif nama Nangsatti kemudian dipakai 'secundum excellentiam' bagi setiap kepala/regent berikutnya. Kepala kerbau diberikan sebagai bukti independensi terhadap panglima Sillida (0101 L23-27). Pernyataan VOC, bukan sumber lokal.",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Regent/kepala negeri tambang emas Moro Tambang (= Muaro Tambang, Salido, menurut peneliti), dilantik Commandeur Jacob Jits 1670/1671 ('gestabileert'), saudara Siri Narra, panglima Sillida. Menurut laporan VOC retrospektif nama Nangsatti kemudian dipakai 'secundum excellentiam' bagi setiap kepala/regent berikutnya. Kepala kerbau diberikan sebagai bukti independensi terhadap panglima Sillida (0101 L23-27). Peneliti 13 Des 2026: Radja Nan Sati = saudara TIRI Siri Nara/Sinaro (hipotesis; sumber hanya 'broeder'). Pernyataan VOC, bukan sumber lokal.",
    "period": [
     1671,
     1671
@@ -51155,6 +51466,42 @@
   },
   {
    "cluster": {
+    "x": 94.594,
+    "y": 82,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8500_0624.txt",
+      "line_end": 33,
+      "line_start": 31,
+      "volume": "NA8500"
+     },
+     "quote": "Op onse komst zijn alle deponglous van bjang radia nangsattij van segoentor enradia poeti van pouw tot toussang gekomen, en door ons gevraagt"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radia nangsattij van segoentor",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Hadir di Troussang (Tarusan) bersama semua penghulu Bayang dan Radja Poeti dari Pauw, April 1707. Sigountor 1725 mungkin tempat sama, belum diverifikasi. Tidak ditautkan dengan pemegang lain berejaan mirip. ",
+   "period": [
+    1707,
+    1707
+   ],
+   "place_hint": "Segoentor (Sigountor)",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 82.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 56.0,
     "y": 103,
     "z": 0.0
@@ -51185,7 +51532,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
-   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Penghulu terkemuka di sekitar tambang; wafat Oktober 1728 menurut laporan harian Padang; penggantinya seorang pemuda Padang dipilih para penghulu (8521_0082). Tidak ditautkan dengan pemegang lain berejaan mirip. ",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Penghulu terkemuka di sekitar tambang; wafat 4 Desember 1728 menurut laporan harian (Jumat 3 dan Sabtu 4 'xber' cocok dengan 1728); 10 Januari 1729 para penghulu negeri di pagar tambang mengajukan seorang pemuda Padang sebagai penggantinya (8521_0082). Tidak ditautkan dengan pemegang lain berejaan mirip. ",
    "period": [
     1728,
     1728
@@ -51274,6 +51621,42 @@
    "x": 250.0,
    "y": 80.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 95.0,
+    "y": 100,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8515_0214.txt",
+      "line_end": 29,
+      "line_start": 27,
+      "volume": "NA8515"
+     },
+     "quote": "maleitse missivens aan de pouglois tot tello pandang en sigountor, den outste van sigountor gen: radja nang satij om te dienen tot gemak"
+    }
+   ],
+   "id": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "den outste van sigountor gen: radja nang satij",
+   "note": "[seed_8499_nangsatti] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Kepala (tertua) Sigountor yang disurati opsir tambang, Oktober 1725 (tahun dari urutan halaman). Tidak ditautkan dengan pemegang lain berejaan mirip. ",
+   "period": [
+    1725,
+    1725
+   ],
+   "place_hint": "Sigountor",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 100.0,
+   "z": 0.0
   },
   {
    "anchor": null,
@@ -52558,9 +52941,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 94.594,
+    "x": 19.917,
     "y": 96,
-    "z": 0.372
+    "z": -0.192
    },
    "evidence": [
     {
@@ -52583,8 +52966,12 @@
     1721,
     1721
    ],
+   "place_context": {
+    "basis": "GM VII (30 Nov 1721), baris 25427-25433: 'de panglima van Padang met 12 penghulus, de Radja en de penghulus van Baros en Radja Perempuan, weduwe van panglima Radja Alam, zonden brieven en geschenkjes aan de Hoge Regering'. Janda Panglima Radja Alam di Padang; padanan Radja Parampoan HTR 1710-1738 (peneliti: Parampoan = Raja Perempuan). Tidak ditautkan sebagai orang yang sama.",
+    "status": "KONTEKS_KALIMAT"
+   },
    "place_hint": null,
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:PADANG",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -53197,9 +53584,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.068,
+    "x": 95.0,
     "y": 96,
-    "z": -0.775
+    "z": 0.0
    },
    "evidence": [
     {
@@ -54322,9 +54709,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.58,
+    "x": 56.0,
     "y": 93,
-    "z": 0.756
+    "z": 0.0
    },
    "evidence": [
     {
@@ -54347,8 +54734,12 @@
     1718,
     1718
    ],
+   "place_context": {
+    "basis": "GM VII baris 15005: 'de goudmijn werd voor 80 rsd. verhuurd aan den panglima Sri Nara'. Tambang emas Kompeni = Tambang/Muaro Tambang Salido (peneliti) dan Siri Narra = panglima Sillida (8514_0100). Hipotesis dari konteks; tidak ditautkan dengan pemegang Siry Nara lain.",
+    "status": "KONTEKS_KALIMAT"
+   },
    "place_hint": null,
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SILLIDA",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -65438,9 +65829,19 @@
    "lane_z": 0,
    "last_year": 1740,
    "n_attestations": 70,
-   "n_holders": 18,
+   "n_holders": 19,
    "pattern": "[sz]ill?[ie]da|selida|sileda|salida|salido|cillida",
-   "researcher_glosses": [],
+   "researcher_glosses": [
+    {
+     "form": "Moro Tambang",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Muaro Tambang, Salido (negeri tambang emas)",
+     "note": "",
+     "place_id": "PLACE:SILLIDA",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
    "slot_x": 56,
    "source_forms": [
     "Cillida / Sileda (Salida)",
@@ -65568,7 +65969,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 95,
-   "n_holders": 120,
+   "n_holders": 122,
    "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -65659,9 +66060,9 @@
    "id": "PLACE:SUNGAI_PAGU",
    "label": "Sungai Pagu",
    "lane_z": -10,
-   "last_year": 1680,
+   "last_year": 1712,
    "n_attestations": 18,
-   "n_holders": 0,
+   "n_holders": 1,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
    "researcher_glosses": [],
    "slot_x": 60,
@@ -65697,6 +66098,15 @@
      "form": "Troushan",
      "kind": "NAMA_TEMPAT",
      "modern": "Tarusan",
+     "note": "",
+     "place_id": "PLACE:TARUSAN",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Troussang / Troessang",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Tarusan; wilayah yang dibuka Solok/Kubuang Tigo Baleh, antara lain Koto Anau dan Kinari",
      "note": "",
      "place_id": "PLACE:TARUSAN",
      "source": "peneliti, komunikasi sesi 2026-12-03",
@@ -76185,6 +76595,14 @@
     "source_page": "0259",
     "title": "Surat Melayu \"magat achmetchia ofte radia Sittia moeda\", \"yang terkecil dan termuda dari semua penghulu di negeri Baros\", kepada Gesaghebber Schepmoes",
     "year": 1707
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-288",
+    "source_document": "8500",
+    "source_page": "0624",
+    "title": "April 1707: semua penghulu Bayang, Radja Nangsattij dari Segoentor, dan Radja Poeti dari Pauw datang ke Troussang; ditanyai apa kesalahan Radja Troussang sehingga diperlakukan demikian",
+    "year": 1707
    }
   ],
   "1708": [
@@ -76220,6 +76638,14 @@
     "source_document": "8501",
     "source_page": "0263;0265",
     "title": "Pemeriksaan sawah di Rimbo Piatoe: ayah Radja Parampoean (panglima lama) menguasai sawah bekas milik orang Aceh sesudah orang Aceh diusir; sengketa dengan Sibeda dan penghulu Pauh",
+    "year": 1710
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-289",
+    "source_document": "8501",
+    "source_page": "0258",
+    "title": "Surat Padang 21 September 1710 kepada para regent Ayer Bangis: Datou Marajo Indo, Radja Nang Satti Datou, Radja Phalouwang, dan Radja Barahiem",
     "year": 1710
    }
   ],
@@ -76288,6 +76714,22 @@
     "source_document": "8503",
     "source_page": "0259",
     "title": "Surat Melayu Panglima Padang dan Radja Parampoean kepada para penguasa Tiku: pemberitahuan bahwa mereka akan bersama VOC menyerang Ulakan dan Tapakis; Tiku diminta menyerang orang Belanda hanya bila ada yang memihak lawan",
+    "year": 1712
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-290",
+    "source_document": "8503",
+    "source_page": "0266",
+    "title": "Mei 1712 di Pulau Cingkuak: empat regent kepala Sungai Pagu (Baginda Radja Boekit, Orangkaya Maradja Lela, Datou Bandara dari Panuaij, dan Datou Nang Sattij dari Tigalaros) hadir bersama para regent Sapoeloeboa Bandaars dan Panglima Sirrinarre dari Sillida",
+    "year": 1712
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-292",
+    "source_document": "GM6",
+    "source_page": "",
+    "title": "GM 1712: Djouhan Palawan Alam mengirim surat atas nama Panglima Radja dan Radja Parompouang, janda panglima terdahulu, berisi pengkhianatan; VOC menilai surat itu rekayasa untuk membawa pantai kembali ke bawah Aceh; Hoofdregent Radja Poety dari Pauw diduga bersekongkol dengan musuh",
     "year": 1712
    }
   ],
@@ -76401,6 +76843,24 @@
     "source_page": "0204",
     "title": "Laporan Padang 18 Januari 1721: Radja Passassir Barat disebut sangat dekat kekerabatannya dengan Radja Parampouang, yang memanfaatkannya sebagai dalih untuk datang ke Padang",
     "year": 1721
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-293",
+    "source_document": "GM7",
+    "source_page": "",
+    "title": "GM 30 November 1721: Panglima Padang dengan 12 penghulu, Radja dan penghulu Baros, serta Radja Perempuan, janda Panglima Radja Alam, mengirim surat dan hadiah kecil kepada Hoge Regering",
+    "year": 1721
+   }
+  ],
+  "1725": [
+   {
+    "event_type": "administratif",
+    "id": "LM-291",
+    "source_document": "8515",
+    "source_page": "0214",
+    "title": "Oktober 1725: surat Melayu dikirim ke penghulu Tello Pandang dan Sigountor, kepala Sigountor bernama Radja Nang Satij",
+    "year": 1725
    }
   ],
   "1726": [
@@ -76437,7 +76897,7 @@
     "id": "LM-283",
     "source_document": "8520",
     "source_page": "0119;0158",
-    "title": "Maret 1728: Radja Nangsatti, kepala penghulu yang \"geaccrediteerste\" di tambang Sillida, diminta menyerahkan bahan rotan dan adap; Oktober 1728: Radja Nangsatti, \"hoofdpongoulos\" negeri itu, wafat",
+    "title": "Maret 1728: Radja Nangsatti, kepala penghulu yang \"geaccrediteerste\" di tambang Sillida, diminta menyerahkan bahan rotan dan adap; Desember 1728: Radja Nangsatti, \"hoofdpongoulos\" negeri itu, wafat",
     "year": 1728
    }
   ],
@@ -76447,7 +76907,7 @@
     "id": "LM-284",
     "source_document": "8521",
     "source_page": "0082",
-    "title": "Para penghulu negeri tambang mengajukan seorang pemuda Padang sebagai pengganti Radja Nangsatti yang wafat, \"tot haaren mede broeder verkooren\"",
+    "title": "Januari 1729: Kompeni mengangkat seorang vigilanten Melayu sebagai penghulu bergaji 4 rd sebulan; pada 10 Januari para penghulu negeri di pagar tambang mengajukan seorang pemuda Padang sebagai pengganti Radja Nangsatti yang wafat, \"tot haaren mede broeder verkooren\"",
     "year": 1729
    }
   ],
@@ -78918,12 +79378,15 @@
   "NA8496",
   "NA8498",
   "NA8499",
+  "NA8500",
   "NA8501",
   "NA8502",
+  "NA8503",
   "NA8504",
   "NA8505",
   "NA8509",
   "NA8514",
+  "NA8515",
   "NA8520",
   "NA8527",
   "NA8539"
@@ -79281,10 +79744,10 @@
    "id": "TITLE:RADJA_NANGSATTI",
    "label": "Radja Nangsatti (Moro Tambang / Sillida)",
    "layer": "LOCAL_GELAR",
-   "note": "[seed_8499_nangsatti] Menurut laporan VOC retrospektif (8514_0101): Nangsatti nama regent pertama negeri tambang Moro Tambang (dilantik 1670/71), kemudian dipakai sebagai nama jabatan bagi setiap kepala/regent berikutnya. Atestasi: 1671 (retrospektif), 1728 (meninggal), 1733, 1738-1740. Pemegang berganti; bukan satu individu.",
+   "note": "[seed_8499_nangsatti] Menurut laporan VOC retrospektif (8514_0101): Nangsatti nama regent pertama negeri tambang Moro Tambang (dilantik 1670/71), kemudian dipakai sebagai nama jabatan bagi setiap kepala/regent berikutnya. Atestasi: 1671 (retrospektif), 1707 (Segoentor), 1710 (Ayer Bangis), 1712 (Tigalaros), 1725 (Sigountor), 1728 (meninggal), 1733 (Priaman), 1740. Pemegang berganti; bukan satu individu.",
    "researcher_gloss": {
     "date": "2026-12-13",
-    "gloss": "Radja Nang Voetij (1716-1720, Padang) kemungkinan Radja Nangsatti (pembacaan HTR berbeda untuk nama yang sama). Hipotesis peneliti, belum diuji; keduanya tidak ditautkan.",
+    "gloss": "Radja Nang Voetij (1716-1720, Padang) kemungkinan Radja Nangsatti (pembacaan HTR berbeda untuk nama yang sama). Hipotesis peneliti, belum diuji; keduanya tidak ditautkan. Peneliti 13 Des 2026 (hipotesis): gelar Nan Sati tidak tunggal; ditemukan di setiap tempat (Moro Tambang/Salido, Segoentor, Ayer Bangis, Tigalaros, Priaman); Raja Nan Sati Moro Tambang = saudara tiri Siri Nara/Sinaro. Ini menguatkan pola gelar Minangkabau yang unik per tempat.",
     "status": "HYPOTHESIS_RESEARCHER"
    },
    "source_forms": [

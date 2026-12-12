@@ -16,7 +16,7 @@ class Seed8499(unittest.TestCase):
         ids = {h["holder_id"] for h in SEED["holders"] if MARK in (h.get("note") or "")}
         self.assertEqual(ids, {"H:SULTAN_MUHAMETCHIA_WAFAT_1706", "H:RADJA_ACHMETCHIA_INDRAPURA_1707", "H:RADJA_PASSISIR_INDRAPURA_1706_1707", "H:SIRI_NARRA_PANGLIMA_ZILLIDA_1671",
                                "H:RADJA_ITAM_TROUSSANG_1707", "H:DATOU_BANDARA_PADANG_1706", "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-                               "H:RADJA_NANGSATTI_SILLIDA_1728", "H:RADJA_NANGSATTI_PRIAMAN_1733", "H:RADJA_NANGSATTI_SILLIDA_1740",
+                               "H:RADJA_NANGSATTI_SILLIDA_1728", "H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANGSATTI_AYER_BANGIS_1710", "H:DATOU_NANG_SATTIJ_TIGALAROS_1712", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725", "H:RADJA_NANGSATTI_PRIAMAN_1733", "H:RADJA_NANGSATTI_SILLIDA_1740",
                                "H:RADJA_NANG_VOETIJ_1716_1720", "H:ISTRI_NANG_VOETIJ_1716"})
 
     def test_kin_edges(self):
@@ -36,7 +36,9 @@ class Seed8499(unittest.TestCase):
         self.assertEqual(t["researcher_gloss"]["status"], "HYPOTHESIS_RESEARCHER")
         self.assertIn("Nang Voetij", t["researcher_gloss"]["gloss"])
         on = {h["holder_id"] for h in SEED["holders"] if h["title_line_id"] == "TITLE:RADJA_NANGSATTI"}
-        self.assertEqual(on, {"H:RADJA_NANGSATTI_MORO_TAMBANG_1671", "H:RADJA_NANGSATTI_SILLIDA_1728", "H:RADJA_NANGSATTI_PRIAMAN_1733", "H:RADJA_NANGSATTI_SILLIDA_1740"})
+        self.assertEqual(on, {"H:RADJA_NANGSATTI_MORO_TAMBANG_1671", "H:RADJA_NANGSATTI_SILLIDA_1728", "H:RADJA_NANGSATTI_PRIAMAN_1733", "H:RADJA_NANGSATTI_SILLIDA_1740", "H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANGSATTI_AYER_BANGIS_1710", "H:DATOU_NANG_SATTIJ_TIGALAROS_1712", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"})
+        self.assertIn("di setiap tempat", t["researcher_gloss"]["gloss"])
+        self.assertIn("saudara tiri", t["researcher_gloss"]["gloss"])
         self.assertIsNone(HM["H:RADJA_NANG_VOETIJ_1716_1720"]["title_line_id"])     # Nang Voetij = Nangsatti hanya hipotesis peneliti
 
     def test_datou_bandara_on_bendahara_line_with_gloss(self):

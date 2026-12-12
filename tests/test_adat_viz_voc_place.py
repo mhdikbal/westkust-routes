@@ -69,3 +69,34 @@ class PlaceLinks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlaceContextAndPassage(unittest.TestCase):
+    def test_radja_perempuan_1721_placed_in_padang_by_context(self):
+        h = HM["H:RADJA_PEREMPUAN_NOPLACE_1721"]
+        self.assertEqual(h["place_id"], "PLACE:PADANG")
+        self.assertEqual(h["place_context"]["status"], "KONTEKS_KALIMAT")
+        self.assertIn("weduwe van panglima Radja Alam", h["place_context"]["basis"])
+        self.assertEqual(HM["H:SRI_NARA_NOPLACE_1718"]["place_id"], "PLACE:SILLIDA")
+
+    def test_natter_and_kottas_stay_unmapped_by_policy(self):
+        self.assertEqual(HM["H:BAGINDA_MAHARADJA_LELLO_NATTER_1760"]["place_id"], "PLACE:UMUM")      # keputusan peneliti belum ada (gazetteer)
+        self.assertEqual(HM["H:RADJA_ANGKE_VII_KOTTAS_1755"]["place_id"], "PLACE:UMUM")
+        self.assertEqual(HM["H:RADJA_SURUASO_SURUASO_1721"]["place_id"], "PLACE:UMUM")      # Suruaso, Ayer Bangis: menunggu keputusan peneliti
+
+    def test_same_passage_links_for_remaining_isolates(self):
+        sp = [e for e in V["edges"] if e["type"] == "SAME_PASSAGE"]
+        self.assertTrue(sp)
+        for e in sp:
+            self.assertIn("bukan kerabat", e["note"])
+            self.assertNotIn("relation_type", e)
+        ends = {x for e in sp for x in (e["from"], e["to"])}
+        self.assertTrue({"H:SULTAN_NENWEDA_1682", "H:SULTAN_LANGIT_1682", "H:RADJA_ADIL_1682", "H:RADJA_CARBOU_1682"} <= ends)
+
+    def test_few_true_singletons_remain(self):
+        touched = set()
+        for e in V["edges"]:
+            if e["type"] in ("KIN", "CANDIDATE_SAME_HOLDER", "TITLE_CHAIN", "PLACE_LINK", "SAME_PASSAGE", "ALIAS"):
+                touched |= {e["from"], e["to"]}
+        left = [h["id"] for h in V["holders"] if h["id"] not in touched]
+        self.assertLessEqual(len(left), 10, left)

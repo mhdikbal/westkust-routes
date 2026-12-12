@@ -1,142 +1,154 @@
 {
-  "schema": "place_glosses/1",
-  "note": "Glosa nama tempat dari peneliti (bukan temuan sumber). Bentuk sumber ditulis menurut ejaan arsip VOC; bentuk modern adalah pembacaan peneliti. Tidak mengonfirmasi identitas orang.",
-  "source": "peneliti, komunikasi sesi 2026-12-03",
-  "glosses": [
-    {
-      "form": "Lakithan",
-      "modern": "Langkitan",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Ajerhadgy",
-      "modern": "Air Haji",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_TEMPAT",
-      "note": "varian sumber: Ajer Hadji, Ajerhadje"
-    },
-    {
-      "form": "Cambang",
-      "modern": "Kambang",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Plangey",
-      "modern": "Palangai",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_TEMPAT",
-      "note": "varian sumber: Plangley, Palangey"
-    },
-    {
-      "form": "Pengashan",
-      "modern": "Pengasahan",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_TEMPAT",
-      "note": "varian sumber: Pangasan"
-    },
-    {
-      "form": "Serante",
-      "modern": "Surantiah",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_TEMPAT",
-      "note": "DR1663 L4491-4502 menulis Schierante"
-    },
-    {
-      "form": "thien Bandaers / 10 Bandar",
-      "modern": "Sapuluah Buah Banda",
-      "place_id": "PLACE:BANDAR_X",
-      "kind": "NAMA_WILAYAH",
-      "note": "juga: 10 handelsplaatsen, 10 negotie plaetsen, Banda Sapuluh"
-    },
-    {
-      "form": "Radja Bonge Passang",
-      "modern": "Raja Bungo Pasang",
-      "place_id": "PLACE:BONGA_PASSAN",
-      "kind": "DESIGNASI_TOPONIMIK",
-      "note": "penyebutan menurut tempat: bukan gelar dan bukan nama kecil. Sejalan dengan Raja nan Empat di Wells 1976 hlm. 75 (Airhaji, Bunga Pasang/Lakitan, Kambang, Pelangkai)."
-    },
-    {
-      "form": "Tello",
-      "modern": "Telo",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Solock",
-      "modern": "Solok",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Gougo",
-      "modern": "Guguak",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Sierokam",
-      "modern": "Sirukam",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Tchoupac",
-      "modern": "Cupak",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Moorha Panas",
-      "modern": "Muaro Paneh",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Anou",
-      "modern": "Anau",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Talang",
-      "modern": "Talang",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Tigablas / tiga blas kota",
-      "modern": "Kubuang Tigo Baleh",
-      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-      "kind": "NAMA_WILAYAH",
-      "note": "wilayah Kubuang Tigo Baleh; arsip VOC sering menulis 'tiga blas kota'"
-    },
-    {
-      "form": "Troushan",
-      "modern": "Tarusan",
-      "place_id": "PLACE:TARUSAN",
-      "kind": "NAMA_TEMPAT"
-    },
-    {
-      "form": "Songeytrap / Songytrap",
-      "modern": "Sungai Tarab",
-      "place_id": "PLACE:MINANGKABAU",
-      "kind": "NAMA_TEMPAT",
-      "note": "toponimi Sungai Tarab menurut peneliti (2026-12-09); Westenenk (L1549) menempatkan 'de Bandaharo (of Titah) van Soengai Taro(b)' dalam Basa Ampek Balai"
-    }
-  ],
-  "assignments": [
-    {
-      "roster_ids": [
-        "R6-054",
-        "R6-055",
-        "R6-056",
-        "R6-057"
-      ],
-      "place_id": "PLACE:PRIAMAN",
-      "status": "HYPOTHESIS_RESEARCHER",
-      "note": "Radja Tanckas diduga di sekitar Priaman: DR1647-1648 L2745 awak jungnya 'wederom op Priamon gecomen'; surat tidak menyebut tempat penulis. Penempatan atas keputusan peneliti 2026-12-04, kepercayaan rendah sampai sedang."
-    }
-  ]
+ "schema": "place_glosses/1",
+ "note": "Glosa nama tempat dari peneliti (bukan temuan sumber). Bentuk sumber ditulis menurut ejaan arsip VOC; bentuk modern adalah pembacaan peneliti. Tidak mengonfirmasi identitas orang.",
+ "source": "peneliti, komunikasi sesi 2026-12-03",
+ "glosses": [
+  {
+   "form": "Lakithan",
+   "modern": "Langkitan",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Ajerhadgy",
+   "modern": "Air Haji",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_TEMPAT",
+   "note": "varian sumber: Ajer Hadji, Ajerhadje"
+  },
+  {
+   "form": "Cambang",
+   "modern": "Kambang",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Plangey",
+   "modern": "Palangai",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_TEMPAT",
+   "note": "varian sumber: Plangley, Palangey"
+  },
+  {
+   "form": "Pengashan",
+   "modern": "Pengasahan",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_TEMPAT",
+   "note": "varian sumber: Pangasan"
+  },
+  {
+   "form": "Serante",
+   "modern": "Surantiah",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_TEMPAT",
+   "note": "DR1663 L4491-4502 menulis Schierante"
+  },
+  {
+   "form": "thien Bandaers / 10 Bandar",
+   "modern": "Sapuluah Buah Banda",
+   "place_id": "PLACE:BANDAR_X",
+   "kind": "NAMA_WILAYAH",
+   "note": "juga: 10 handelsplaatsen, 10 negotie plaetsen, Banda Sapuluh"
+  },
+  {
+   "form": "Radja Bonge Passang",
+   "modern": "Raja Bungo Pasang",
+   "place_id": "PLACE:BONGA_PASSAN",
+   "kind": "DESIGNASI_TOPONIMIK",
+   "note": "penyebutan menurut tempat: bukan gelar dan bukan nama kecil. Sejalan dengan Raja nan Empat di Wells 1976 hlm. 75 (Airhaji, Bunga Pasang/Lakitan, Kambang, Pelangkai)."
+  },
+  {
+   "form": "Tello",
+   "modern": "Telo",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Solock",
+   "modern": "Solok",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Gougo",
+   "modern": "Guguak",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Sierokam",
+   "modern": "Sirukam",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Tchoupac",
+   "modern": "Cupak",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Moorha Panas",
+   "modern": "Muaro Paneh",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Anou",
+   "modern": "Anau",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Talang",
+   "modern": "Talang",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Tigablas / tiga blas kota",
+   "modern": "Kubuang Tigo Baleh",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "kind": "NAMA_WILAYAH",
+   "note": "wilayah Kubuang Tigo Baleh; arsip VOC sering menulis 'tiga blas kota'"
+  },
+  {
+   "form": "Troushan",
+   "modern": "Tarusan",
+   "place_id": "PLACE:TARUSAN",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Songeytrap / Songytrap",
+   "modern": "Sungai Tarab",
+   "place_id": "PLACE:MINANGKABAU",
+   "kind": "NAMA_TEMPAT",
+   "note": "toponimi Sungai Tarab menurut peneliti (2026-12-09); Westenenk (L1549) menempatkan 'de Bandaharo (of Titah) van Soengai Taro(b)' dalam Basa Ampek Balai"
+  },
+  {
+   "form": "Moro Tambang",
+   "modern": "Muaro Tambang, Salido (negeri tambang emas)",
+   "place_id": "PLACE:SILLIDA",
+   "kind": "NAMA_TEMPAT"
+  },
+  {
+   "form": "Troussang / Troessang",
+   "modern": "Tarusan; wilayah yang dibuka Solok/Kubuang Tigo Baleh, antara lain Koto Anau dan Kinari",
+   "place_id": "PLACE:TARUSAN",
+   "kind": "NAMA_TEMPAT"
+  }
+ ],
+ "assignments": [
+  {
+   "roster_ids": [
+    "R6-054",
+    "R6-055",
+    "R6-056",
+    "R6-057"
+   ],
+   "place_id": "PLACE:PRIAMAN",
+   "status": "HYPOTHESIS_RESEARCHER",
+   "note": "Radja Tanckas diduga di sekitar Priaman: DR1647-1648 L2745 awak jungnya 'wederom op Priamon gecomen'; surat tidak menyebut tempat penulis. Penempatan atas keputusan peneliti 2026-12-04, kepercayaan rendah sampai sedang."
+  }
+ ]
 }
