@@ -101,7 +101,7 @@ class OfficePlaceLayer(unittest.TestCase):
 
     def test_seed_and_linimasa_untouched(self):
         raw = (ROOT / "data/research/linimasa_events.csv").read_text(encoding="utf-8")
-        self.assertEqual(len(list(csv.DictReader(raw.splitlines()))), 251)   # +10 Aceh, +17 HTR
+        self.assertEqual(len(list(csv.DictReader(raw.splitlines()))), 253)   # +10 Aceh, +17 HTR
         self.assertEqual(len(json.loads((AT / "adat_tree_seed.json").read_text(encoding="utf-8"))["kin_edges"]), 43)
 
 

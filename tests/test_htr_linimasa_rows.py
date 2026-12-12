@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 5)
-        self.assertEqual(len(self.batch), 41)
+        self.assertEqual(len(BATCHES), 6)
+        self.assertEqual(len(self.batch), 42)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 1, "8496": 1, "8499": 1})
+        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 1, "8496": 1, "8499": 1, "8501": 1})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 251)
+        self.assertEqual(len(self.lin), 253)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -214,20 +214,27 @@ class HtrLinimasa(unittest.TestCase):
         tg = lambda t: [r for r in self.batch if t in r["tags"].split("|")]
         carb, para = tg("radja-carbouw"), tg("radja-parampoan")
         self.assertEqual(len(carb), 5)
-        self.assertEqual(len(para), 3)
+        self.assertEqual(len(para), 4)
         for r in carb + para:
             self.assertIn("tidak ditautkan", r["notes"])
         by = {r["source_page"]: r for r in carb}
         self.assertIn("5. coijangs aen radja carbouw hooft vande pijnangh", by["0281"]["text_asli"])
         self.assertIn("kepala kerbau", by["0357"]["notes"])
         self.assertIn("Cousijn van radja Carbo", by["0357"]["text_asli"])
-        self.assertIn("nama tempat", by["0230"]["notes"])  # pattauangan carbouw bukan orang
+        self.assertIn("Patuanan", by["0230"]["notes"])  # dipertuan (peneliti), bukan tambang
         self.assertIn("eksonim", by["0088;0089"]["notes"])
         pb = {r["source_page"]: r for r in para}
         self.assertIn("syn vrouw radja parampoan", pb["0077;0078;0079;0081"]["text_asli"])
         self.assertIn("moeder en dogter", pb["0118"]["text_asli"] + pb["0118"]["notes"])
         self.assertIn("gelar", pb["0256;0257"]["notes"])
         self.assertNotIn("Pauh", pb["0077;0078;0079;0081"]["fort_name"])
+        for r in para:
+            self.assertIn("salah baca HTR", r["notes"])
+        w = pb["0006;0324"]
+        self.assertEqual(w["year"], "1711")
+        self.assertIn("wed: van den", w["text_asli"])
+        self.assertIn("radja alam", w["text_asli"].lower())
+        self.assertIn("hipotesis", w["notes"].lower())
 
     def test_8495_1691_row(self):
         r = [x for x in self.batch if x["source_document"] == "8495"][0]
