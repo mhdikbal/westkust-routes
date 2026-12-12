@@ -22,6 +22,7 @@ from adat_tree import schema as S  # noqa: E402
 
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CLAIMS = ROOT / "data/research/adat_tree/secondary_claims.json"
+VOC_AFF = ROOT / "data/research/adat_tree/voc_affiliation.json"
 ROSTER = ROOT / "data/research/adat_tree/roster_attestations.csv"
 POLITICAL = ROOT / "data/research/adat_tree/political_relations.csv"
 PLACE_GLOSSES = ROOT / "data/research/adat_tree/place_glosses.json"
@@ -82,7 +83,7 @@ GROUPS = [
     ("LINTAS", "Rumus dan garis lintas tempat", ["TITLE:JANG_DE_PERTUAN", "TITLE:POETY", "TITLE:MAMOULIA", "TITLE:BENDAHARA"]),
     ("INDRAPURA", "Indrapura", ["TITLE:RADJA_MALAFARCHA", "TITLE:RADJA_MANSOR_CHIA", "TITLE:RADJA_BESAER",
                                  "TITLE:KONINCQ_VAN_INDRAPOERA", "TITLE:KEYSER_INDRAPOERA", "TITLE:RADJA_PARAMPOWAN"]),
-    ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU", "TITLE:SIRY_NARA"]),
+    ("PAINAN", "Painan dan Sillida (Banda X)", ["TITLE:SAMPORNA", "TITLE:RADJA_PANJANG", "TITLE:RADJA_CARBOU", "TITLE:SIRY_NARA", "TITLE:RADJA_NANGSATTI"]),
     ("PADANG_UTARA", "Padang, Priaman, Tiku, Barus", ["TITLE:MAHARADJA_NENDA_PRIAMAN", "TITLE:PANGLIMA_RADJA_PADANG", "TITLE:PANGLIMA_TSIAYA_RADJA", "TITLE:PANGLIMA_ACEH_PESISIR", "TITLE:RADJA_SWARRA", "TITLE:SIRI_NARA_PESISIR_UTARA", "TITLE:TOMMONGON_PESISIR_UTARA"]),
     ("PESISIR_LAIN", "Pesisir lain / tempat tak tentu", ["TITLE:PENGHULU_PONGLOU", "TITLE:MANTRI", "TITLE:REGENT"]),  # jabatan kolektif 1700-1790 (lintas tempat)
 ]
@@ -862,6 +863,7 @@ def build(seed_path=SEED):
     def y_of(period):
         return round((period[0] + period[1]) / 2 - YEAR_MIN, 3)
 
+    voc_side = json.loads(VOC_AFF.read_text(encoding="utf-8")) if VOC_AFF.exists() else {"holders": {}, "title_lines": {}}
     holders, pos, voc_excluded = [], {}, []
     for h in sorted(seed["holders"], key=lambda h: h["holder_id"]):
         if h["holder_kind"] == "EUROPEAN_BESTOWED":   # orang Eropa (pejabat VOC) yang disebut diberi gelar: bukan pemegang adat; tetap di seed, tidak di pohon
@@ -871,7 +873,8 @@ def build(seed_path=SEED):
         rec = {"id": h["holder_id"], "label": h["source_form"], "kind": h["holder_kind"], "title_line_id": h.get("title_line_id"),
                "place_id": _place_of(h.get("place_hint"), h["source_form"]),
                "period": per, "y": y_of(per), "place_hint": h.get("place_hint"), "identity_status": h["identity_status"],
-               "note": h.get("note"), "polity": h.get("polity"), "evidence": [_ev(e) for e in h.get("evidence", [])]}
+               "note": h.get("note"), "polity": h.get("polity"), "evidence": [_ev(e) for e in h.get("evidence", [])],
+               "voc": voc_side["holders"].get(h["holder_id"])}
         if rec["title_line_id"]:
             col = tl[rec["title_line_id"]]
             rec["x"], rec["z"] = col["x"], col["z"]
@@ -935,6 +938,15 @@ def build(seed_path=SEED):
         for c in t.get("exonym_candidate_of", []):
             edges.append({"id": f"EXOC:{t['id']}->{c}", "type": "EXONYM_CANDIDATE", "from": t["id"], "to": c})
 
+    # keterangan hubungan VOC pada garis gelar: sidecar dahulu; eksonim VOC dan garis tanpa pemegang ditandai otomatis
+    used = {h["title_line_id"] for h in holders if h["title_line_id"]}
+    for t in title_lines:
+        t["voc"] = voc_side["title_lines"].get(t["id"])
+        if t["voc"] is None and t["id"] not in used:
+            t["voc"] = {"relation": "TANPA_PEMEGANG", "explain": "Garis ini ada di benih tetapi belum punya pemegang (tidak ada atestasi pada pemegang)." + (" Bentuk eksonim VOC (L1), bukan gelar lokal." if t["layer"] == "L1_VOC_EXONYM" else "")}
+        elif t["voc"] is None and t["layer"] == "L1_VOC_EXONYM":
+            t["voc"] = {"relation": "LABEL_VOC", "explain": "Istilah/eksonim VOC (L1): label buatan VOC bagi penguasa lokal, bukan gelar adat; tidak diasumsikan resmi."}
+
     # garis gelar yang sama: hubungkan pemegang berurutan menurut tahun (bukan suksesi, bukan identitas)
     by_line = {}
     for h in holders:
@@ -945,6 +957,21 @@ def build(seed_path=SEED):
         for a, b in zip(seq, seq[1:]):
             edges.append({"id": f"TC:{a['id']}->{b['id']}", "type": "TITLE_CHAIN", "from": a["id"], "to": b["id"], "title_line_id": tid,
                           "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas."})
+
+    # nama tanpa garis gelar dan tanpa sisi lain: hubungkan menurut tempat yang sama (urutan tahun), jelas bukan kerabat
+    linked = set()
+    for e in edges:
+        if e["type"] in ("KIN", "CANDIDATE_SAME_HOLDER", "ALIAS"):
+            linked |= {e["from"], e["to"]}
+    peers = {}
+    for h in holders:
+        if not h["title_line_id"] and h["id"] not in linked and h["place_id"] != "PLACE:UMUM":
+            peers.setdefault(h["place_id"], []).append(h)
+    for pid in sorted(peers):
+        seq = sorted(peers[pid], key=lambda h: (h["period"][0], h["period"][1], h["id"]))
+        for a, b in zip(seq, seq[1:]):
+            edges.append({"id": f"PL:{a['id']}->{b['id']}", "type": "PLACE_LINK", "from": a["id"], "to": b["id"], "place_id": pid,
+                          "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi."})
 
     claims = json.loads(CLAIMS.read_text(encoding="utf-8")) if CLAIMS.exists() else {"sources": {}, "claims": []}
     by_id = {}

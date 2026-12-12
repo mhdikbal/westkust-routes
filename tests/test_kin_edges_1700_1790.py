@@ -26,7 +26,7 @@ class Kin1700To1790(unittest.TestCase):
 
     def test_exactly_seven_new_edges_and_old_untouched(self):
         self.assertEqual(len(M.EDGES), 7)
-        self.assertEqual(len(self.seed["kin_edges"]), 36 + 7 + 6)
+        self.assertEqual(len(self.seed["kin_edges"]), 36 + 7 + 6 + 5)
         for spec in M.EDGES:
             self.assertIn(spec["edge_id"], self.e)
 

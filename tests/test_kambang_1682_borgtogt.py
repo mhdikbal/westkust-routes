@@ -72,7 +72,7 @@ class Kambang1682(unittest.TestCase):
         self.assertEqual(len(M.HOLDERS), 8)
         for s in M.HOLDERS:
             self.assertIn(s["holder_id"], self.h)
-        self.assertEqual(len(self.seed["kin_edges"]), 49)
+        self.assertEqual(len(self.seed["kin_edges"]), 54)
 
     def test_holder_fields(self):
         for s in M.HOLDERS:

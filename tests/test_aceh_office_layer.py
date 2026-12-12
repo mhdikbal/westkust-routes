@@ -95,14 +95,14 @@ class AcehOfficeLayer(unittest.TestCase):
         self.assertIn("HANYA catatan", self.h["H:SIRIBIDJ_PANGLIMA_PRIAMAN_1641"]["note"])
 
     def test_counts(self):
-        self.assertEqual(len(self.seed["title_lines"]), 27)
-        self.assertEqual(len(self.seed["holders"]), 384)
+        self.assertEqual(len(self.seed["title_lines"]), 28)
+        self.assertEqual(len(self.seed["holders"]), 396)
         self.assertEqual(len(self.seed["holder_links"]), 18)
-        self.assertEqual(len(self.seed["kin_edges"]), 49)
+        self.assertEqual(len(self.seed["kin_edges"]), 54)
 
     def test_linimasa_rows_added(self):
         rows = list(csv.DictReader(open(LINIMASA, newline="", encoding="utf-8")))
-        self.assertEqual(len(rows), 279)  # 210 + 17 baris HTR (add_htr_linimasa_1686_1702)
+        self.assertEqual(len(rows), 287)  # 210 + 17 baris HTR (add_htr_linimasa_1686_1702)
         by = {(r["source_document"], r["event_date_raw"]): r for r in rows}
         for k in [("GM1", "15 Desember 1633"), ("1673", "20 Juni 1673"), ("CD3", "9 Juni 1687"), ("1661", "5 Desember 1661")]:
             self.assertIn(k, by)

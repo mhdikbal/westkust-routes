@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 11)
-        self.assertEqual(len(self.batch), 68)
+        self.assertEqual(len(BATCHES), 12)
+        self.assertEqual(len(self.batch), 76)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 2, "8496": 1, "8499": 8, "8507": 1, "8509": 2, "8515": 1, "8530": 1, "8534": 1, "8535": 1, "8537": 1, "8501": 3, "8502": 2, "8504": 2, "8503": 2, "8505": 1, "8494": 1})
+        self.assertEqual(inv, {"8366": 6, "8368": 5, "8491": 7, "8488": 4, "8492": 7, "8497": 2, "8498": 6, "7619": 1, "8495": 2, "8496": 1, "8499": 8, "8507": 1, "8509": 3, "8515": 1, "8530": 1, "8534": 1, "8535": 1, "8537": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 1, "8548": 1, "8501": 3, "8502": 2, "8504": 2, "8503": 2, "8505": 2, "8494": 1})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 279)
+        self.assertEqual(len(self.lin), 287)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -301,10 +301,10 @@ class HtrLinimasa(unittest.TestCase):
         import json
         seed = json.loads(SEED.read_text(encoding="utf-8"))
         marked = [h["holder_id"] for h in seed["holders"] if "HTR_UNCHECKED" in json.dumps(h, ensure_ascii=False)]
-        self.assertEqual(len(marked), 16)
+        self.assertEqual(len(marked), 28)
         for h in seed["holders"]:
             if h["holder_id"] in marked:
-                self.assertIn("[parampoan_1692_1717]", h["note"])
+                self.assertTrue("[parampoan_1692_1717]" in h["note"] or "[seed_8499_nangsatti]" in h["note"])
         rest = {k: v for k, v in seed.items() if k not in ("holders",)}
         self.assertNotIn("HTR_UNCHECKED", json.dumps(rest, ensure_ascii=False))
 

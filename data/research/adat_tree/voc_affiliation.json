@@ -1,0 +1,32 @@
+{
+ "note": "Keterangan hubungan dengan VOC per pemegang/garis gelar. Hanya yang ada dasar teksnya; yang tidak tercantum = belum dinilai (bukan berarti tidak ada hubungan). Garis eksonim VOC dan garis tanpa pemegang ditandai otomatis oleh ekspor.",
+ "updated": "2026-12-13",
+ "holders": {
+  "H:RADJA_PASSISIR_INDRAPURA_1706_1707": {
+   "relation": "DINOBATKAN_PERSETUJUAN_VOC",
+   "explain": "Instruksi Padang 11 Jan 1707: 'den jongen keijser van Indrapoera die met bewilliginge van d'E. Comp: daar toegekroont is' (8499_0296 L26-28). Dinobatkan dengan persetujuan Kompeni; penobat dan upacara tidak dinyatakan. Kompeni juga mengutus Datou Bandara membujuknya (8499_0087) dan memberi hadiah di Pongo (8499_0302)."
+  },
+  "H:RADJA_NANGSATTI_MORO_TAMBANG_1671": {
+   "relation": "DILANTIK_VOC",
+   "explain": "Laporan VOC retrospektif (8514_0100 L14-23): negeri Moro Tambang 'door d: heer Command:r Iacob Iits in den Iaare 1670. off 1671. gestabileert'; Radja Nangsatti dijadikan regent/kepala dan menerima tunjangan Kompeni (8514_0101). Pernyataan VOC ~174x, bukan sumber lokal."
+  },
+  "H:DATOU_BANDARA_PADANG_1706": {
+   "relation": "DIPAKAI_VOC_SEBAGAI_UTUSAN",
+   "explain": "Padang mengutus 'den daton bandara alhier' ke Indrapura 1706 karena bukan kerabat Radja Passisir (8499_0087 L21-26); utusan Kompeni, bukan penunjukan oleh VOC atas jabatannya."
+  },
+  "H:RADJA_NANGSATTI_SILLIDA_1740": {
+   "relation": "BERSEKUTU_VOC",
+   "explain": "Penyewa tambang Sillida dari Kompeni (8539_0268 L33-35): berhubungan dagang dengan VOC lewat kontrak sewa, bukan dilantik VOC."
+  }
+ },
+ "title_lines": {
+  "TITLE:RADJA_NANGSATTI": {
+   "relation": "DILANTIK_VOC",
+   "explain": "Nama regent pertama Moro Tambang dilantik Commandeur Jacob Jits 1670/71 (8514_0100, laporan VOC retrospektif); kemudian dipakai sebagai nama jabatan. Asal-usul garis ini dari laporan VOC; keberadaan gelar secara lokal belum diuji."
+  },
+  "TITLE:PANGLIMA_TSIAYA_RADJA": {
+   "relation": "GELAR_LOKAL_UNTUK_PEJABAT_VOC",
+   "explain": "Keputusan peneliti 13 Des 2026: gelar sah dan lazim di pantai barat (analog gelar-gelar Turki yang diadopsi Aceh), diberikan kepada Commandeur/gemachtigde yang bertugas di pesisir. Tetap di pohon; bukan eksonim VOC."
+  }
+ }
+}

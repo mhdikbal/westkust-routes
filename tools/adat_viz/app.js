@@ -12,7 +12,7 @@ const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-
 const REL_COLOR = { PARENT_CHILD: '--pc', SIBLING: '--sib', MARRIAGE_ALLIANCE: '--mar', SUCCESSION_WITHIN_KIN: '--suc', OTHER: '--oth', UNCLE_NEPHEW: '--oth' };
 const REL_LABEL = { PARENT_CHILD: 'orang tua–anak', SIBLING: 'saudara', MARRIAGE_ALLIANCE: 'aliansi pernikahan', SUCCESSION_WITHIN_KIN: 'suksesi dalam kerabat', OTHER: 'lain', UNCLE_NEPHEW: 'paman–kemenakan' };
 const KIND_LABEL = { TITLED_AT_TIME: 'pemegang gelar pada satu waktu', NAMED_UNBOUND: 'nama tanpa garis gelar', UNNAMED_RELATIVE: 'kerabat tak bernama', COLLECTIVE_SPEAKER: 'pembicara kolektif', UNNAMED_SPEAKER: 'penulis tak bernama' };
-const EDGE_LABEL = { KIN: 'Sisi kerabat', ALIAS: 'Alias (satu pemegang pada satu waktu)', CANDIDATE_SAME_HOLDER: 'Mungkin pemegang yang sama (kandidat)', TITLE_CHAIN: 'Urutan tahun pada garis gelar yang sama', EXONYM_OF: 'Eksonim dari', EXONYM_CANDIDATE: 'Kandidat padanan eksonim' };
+const EDGE_LABEL = { KIN: 'Sisi kerabat', ALIAS: 'Alias (satu pemegang pada satu waktu)', CANDIDATE_SAME_HOLDER: 'Mungkin pemegang yang sama (kandidat)', TITLE_CHAIN: 'Urutan tahun pada garis gelar yang sama', PLACE_LINK: 'Tempat yang sama (bukan kerabat)', EXONYM_OF: 'Eksonim dari', EXONYM_CANDIDATE: 'Kandidat padanan eksonim' };
 const REL2P = { SEJALAN: 'sejalan dengan sumber primer', MEMPERLUAS: 'memperluas sumber primer', BERBEDA: 'berbeda dari sumber primer', KONTEKS: 'konteks' };
 const GRAPH_BASE = 'http://127.0.0.1:8089/__prototype/hetpainancontract/graph/';
 const GRAPH_STATUS_LABEL = { UNRESOLVED: 'Belum terselesaikan', WEAK_CANDIDATE: 'Kandidat lemah' };
@@ -22,7 +22,7 @@ const READING_BASIS_TEXT = 'Pembacaan, bukan peristiwa yang sama dengan linimasa
 const NO_LOCAL_SOURCE_TEXT = 'Tidak ada sumber lokal pada tahun ini di korpus yang dibaca; bukan bukti ketiadaan peristiwa.';
 
 const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', preset: 'depan', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
-  edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'TITLE_CHAIN', 'EXONYM', 'POLITICAL']) };
+  edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'TITLE_CHAIN', 'PLACE_LINK', 'EXONYM', 'POLITICAL']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
 const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; const cardObjs = []; const allianceObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = []; let leaderSvg = null;
 const pickables = [];
@@ -165,13 +165,14 @@ function buildScene() {
   for (const e of d.edges) {
     const a = posOf(e.from); let b = posOf(e.to);
     if (e.type === 'ALIAS') { const t = d.tById.get(e.to); b = new THREE.Vector3(t.x, a.y, t.z); }
-    const mid = a.clone().add(b).multiplyScalar(0.5); mid.z += e.type === 'KIN' ? 2.2 : e.type === 'TITLE_CHAIN' ? 0.2 : 1.0;
+    const mid = a.clone().add(b).multiplyScalar(0.5); mid.z += e.type === 'KIN' ? 2.2 : (e.type === 'TITLE_CHAIN' || e.type === 'PLACE_LINK') ? 0.2 : 1.0;
     const geo = new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(24));
     let mat;
     if (e.type === 'KIN') {
       const color = css(REL_COLOR[e.relation_type] || '--oth'); const op = { HIGH: 1, MEDIUM: 0.75, LOW: 0.45 }[e.confidence] ?? 0.6;
       mat = e.confidence === 'LOW' ? new THREE.LineDashedMaterial({ color, dashSize: 0.4, gapSize: 0.25, transparent: true, opacity: op }) : new THREE.LineBasicMaterial({ color, transparent: true, opacity: op });
-    } else if (e.type === 'TITLE_CHAIN') mat = new THREE.LineBasicMaterial({ color: css('--muted'), transparent: true, opacity: 0.35 });
+    } else if (e.type === 'PLACE_LINK') mat = new THREE.LineDashedMaterial({ color: css('--muted'), dashSize: 0.05, gapSize: 0.25, transparent: true, opacity: 0.3 });
+    else if (e.type === 'TITLE_CHAIN') mat = new THREE.LineBasicMaterial({ color: css('--muted'), transparent: true, opacity: 0.35 });
     else if (e.type === 'CANDIDATE_SAME_HOLDER') mat = new THREE.LineDashedMaterial({ color: css('--muted'), dashSize: 0.08, gapSize: 0.2, transparent: true, opacity: 0.9 });
     else mat = new THREE.LineDashedMaterial({ color: css('--l1'), dashSize: 0.35, gapSize: 0.25, transparent: true, opacity: 0.8 });
     const line = new THREE.Line(geo, mat); line.computeLineDistances(); line.userData = { kind: 'edge', id: e.id };
@@ -785,6 +786,8 @@ function renderReadingPatternGroup() {
     <p class="rm-pattern-note">Kelompok gejala (sampel kecil, satu sumber VOC per baris); belum diuji terhadap aturan terkunci. Bukan aturan, bukan kesimpulan, dan bukan hubungan identitas.</p>
     ${rows.map(([row, list]) => `<section class="rm-group" data-pattern-row="${esc(row)}"><h3>${esc(row)}</h3>${list.map(renderReadingCard).join('')}</section>`).join('')}`;
 }
+const VOC_LABEL = { DINOBATKAN_PERSETUJUAN_VOC: 'Dinobatkan dengan persetujuan VOC', DILANTIK_VOC: 'Dilantik/ditetapkan VOC', DIPAKAI_VOC_SEBAGAI_UTUSAN: 'Dipakai VOC sebagai utusan', BERSEKUTU_VOC: 'Berhubungan/bersekutu dengan VOC', LABEL_VOC: 'Label buatan VOC (L1)', TANPA_PEMEGANG: 'Garis tanpa pemegang', GELAR_LOKAL_UNTUK_PEJABAT_VOC: 'Gelar lokal yang dipakai untuk pejabat VOC' };
+const vocHtml = (v) => (v ? `<p class="warn"><b>Hubungan dengan VOC:</b> ${esc(VOC_LABEL[v.relation] || v.relation)}<br><span class="muted">${esc(v.explain)}</span></p>` : '');
 function renderHolder(h) {
   const d = state.data; const t = h.title_line_id ? d.tById.get(h.title_line_id) : null;
   return `<h2>${esc(h.label)}</h2>
@@ -792,6 +795,7 @@ function renderHolder(h) {
     <dt>Garis gelar</dt><dd>${t ? `<a href="#" data-focus="${esc(t.id)}">${esc(t.label)}</a> (${t.layer === 'LOCAL_GELAR' ? 'gelar lokal' : 'eksonim VOC'})` : '—'}</dd>
     <dt>Periode</dt><dd>${periodText(h.period)}</dd><dt>Tempat</dt><dd>${placeLink(h.place_id)}${h.place_hint ? ' <span class="muted">(' + esc(h.place_hint) + ')</span>' : ''}</dd><dt>Identitas</dt><dd>belum terselesaikan</dd></dl>
     ${t?.researcher_gloss ? `<p class="gloss"><b>Glosa peneliti:</b> ${esc(t.researcher_gloss.gloss)}</p>` : ''}
+    ${vocHtml(h.voc)}
     ${h.note ? `<p class="muted">${esc(h.note)}</p>` : ''}
     <h3>Kutipan sumber primer</h3>${evidenceHtml(h.evidence) || '<p class="muted">Tidak ada kutipan pada pemegang ini; lihat sisinya.</p>'}
     ${holderPlaceAttrHtml(h)}
@@ -809,6 +813,7 @@ function renderTitle(t) {
     ${t.exonym_of ? `<dt>Eksonim dari</dt><dd><a href="#" data-focus="${esc(t.exonym_of)}">${esc(d.tById.get(t.exonym_of)?.label)}</a></dd>` : ''}
     ${t.exonym_candidate_of?.length ? `<dt>Kandidat padanan</dt><dd>${t.exonym_candidate_of.map((c) => `<a href="#" data-focus="${esc(c)}">${esc(d.tById.get(c)?.label || c)}</a>`).join(', ')} (dugaan)</dd>` : ''}</dl>
     <p class="warn">Garis gelar bukan orang.</p>
+    ${vocHtml(t.voc)}
     ${t.researcher_gloss ? `<p class="gloss"><b>Glosa peneliti:</b> ${esc(t.researcher_gloss.gloss)}${t.researcher_gloss.secondary_support ? `<br><span class="muted">${esc(t.researcher_gloss.secondary_support)}</span>` : ''}</p>` : ''}
     ${t.note ? `<p class="muted">${esc(t.note)}</p>` : ''}
     <h3>Pemegang (${hs.length})</h3><ul>${hs.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${periodText(h.period)} · ${esc(h.label)}</a></li>`).join('')}</ul>
@@ -823,7 +828,7 @@ function renderEdge(e) {
     ${e.caveat ? `<p class="warn">${esc(e.caveat)}</p>` : ''}<h3>Kutipan sumber primer</h3>${evidenceHtml([{ quote: e.quote, locator: e.locator }])}`;
   else if (e.type === 'ALIAS') body += `<dt>Bentuk</dt><dd lang="nl">${e.alias_forms.map(esc).join(' = ')}</dd></dl><p class="warn">Alias menautkan satu pemegang pada satu waktu, bukan seluruh garis gelar.</p>${e.note ? `<p class="muted">${esc(e.note)}</p>` : ''}${evidenceHtml(e.evidence)}`;
   else if (e.type === 'CANDIDATE_SAME_HOLDER') body += `<dt>Status</dt><dd>kandidat</dd></dl><p class="warn">Bukan pernyataan identitas.</p><p class="muted">${esc(e.basis)}</p>`;
-  else if (e.type === 'TITLE_CHAIN') body += `</dl><p class="warn">${esc(e.note)}</p>`;
+  else if (e.type === 'TITLE_CHAIN' || e.type === 'PLACE_LINK') body += `</dl><p class="warn">${esc(e.note)}</p>`;
   else body += `</dl><p class="muted">${e.type === 'EXONYM_CANDIDATE' ? 'Padanan eksonim yang diduga; belum ditetapkan peneliti.' : 'Eksonim VOC untuk garis lokal.'}</p>`;
   return body + secondaryHtml(e.id);
 }
