@@ -308,6 +308,37 @@ class HtrLinimasa(unittest.TestCase):
         rest = {k: v for k, v in seed.items() if k not in ("holders",)}
         self.assertNotIn("HTR_UNCHECKED", json.dumps(rest, ensure_ascii=False))
 
+    def test_nangsatti_1724_1729_1740_corrections(self):
+        for fn in ("NL-HaNA_1.04.02_8514_0107.txt", "NL-HaNA_1.04.02_8521_0081.txt", "NL-HaNA_1.04.02_8521_0154.txt"):
+            p = EXTRACTS / fn
+            self.assertTrue(p.exists(), f"ekstrak hilang: {fn}")
+            self.assertIn("HTR_UNCHECKED", p.read_text(encoding="utf-8")[:300], fn)
+
+        by = {(r["source_document"], r["source_page"]): r for r in self.batch}
+        r8514 = by[("8514", "0100;0101;0102;0107")]
+        self.assertIn("27 September 1724", r8514["event_date_raw"])
+        self.assertIn("25 Desember 1724", r8514["event_date_raw"])
+        self.assertNotIn("174x", r8514["event_date_raw"])
+        self.assertIn("27:' September A=o 1724", r8514["text_asli"])
+        self.assertIn("8514_0107", r8514["notes"])
+        self.assertIn("pongoulou-kouwel", r8514["notes"])
+
+        r8520 = by[("8520", "0119;0158")]
+        self.assertIn("10 Januari 1729", r8520["notes"])
+        self.assertIn("8521_0081;0082", r8520["notes"])
+        self.assertNotIn("Maret 1729 (8521_0082)", r8520["notes"])
+
+        r8521 = by[("8521", "0081;0082")]
+        self.assertIn("9-10 Januari 1729", r8521["event_date_raw"])
+        self.assertIn("dog alsoo den hooft pougelen deser negorije", r8521["text_asli"])
+        self.assertIn("qualificatie", r8521["text_asli"])
+        for tok in ("8521_0081", "8521_0154", "ponghoulou Cawel", "Penghulu Kawal", "tidak dinyatakan"):
+            self.assertIn(tok, r8521["notes"])
+
+        r8539 = by[("8539", "0268")]
+        self.assertIn("den Eerstgem", r8539["notes"])
+        self.assertIn("Malim Soetan", r8539["notes"])
+
 
 if __name__ == "__main__":
     unittest.main()

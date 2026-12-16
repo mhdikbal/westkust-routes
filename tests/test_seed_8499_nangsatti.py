@@ -57,6 +57,22 @@ class Seed8499(unittest.TestCase):
                 self.assertIn("HTR_UNCHECKED", h["note"])
                 self.assertTrue(h["evidence"])
 
+    def test_nangsatti_1724_1729_1740_note_corrections(self):
+        self.assertIn("27 September 1724", HM["H:SIRI_NARRA_PANGLIMA_ZILLIDA_1671"]["note"])
+        self.assertNotIn("174x", HM["H:SIRI_NARRA_PANGLIMA_ZILLIDA_1671"]["note"])
+        self.assertIn("27 September 1724", HM["H:RADJA_NANGSATTI_MORO_TAMBANG_1671"]["note"])
+        self.assertIn("8514_0107", HM["H:RADJA_NANGSATTI_MORO_TAMBANG_1671"]["note"])
+        self.assertIn("27 September 1724", KM["K:NANGSATTI_1671_SAUDARA_SIRI_NARRA"]["interpretation_caveat"])
+        self.assertNotIn("174x", KM["K:NANGSATTI_1671_SAUDARA_SIRI_NARRA"]["interpretation_caveat"])
+        self.assertIn("8521_0081;0082", HM["H:RADJA_NANGSATTI_SILLIDA_1728"]["note"])
+        self.assertIn("den Eerstgem", HM["H:RADJA_NANGSATTI_SILLIDA_1740"]["note"])
+        self.assertIn("Malim Soetan", HM["H:RADJA_NANGSATTI_SILLIDA_1740"]["note"])
+        self.assertNotIn("; tinggal di Padang;", HM["H:RADJA_NANGSATTI_SILLIDA_1740"]["note"])
+        voc = json.loads((ROOT / "data/research/adat_tree/voc_affiliation.json").read_text(encoding="utf-8"))
+        expl = voc["holders"]["H:RADJA_NANGSATTI_MORO_TAMBANG_1671"]["explain"]
+        self.assertIn("27 September 1724", expl)
+        self.assertNotIn("174x", expl)
+
 
 if __name__ == "__main__":
     unittest.main()
