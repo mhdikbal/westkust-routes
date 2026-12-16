@@ -100,5 +100,19 @@ class PlaceContextAndPassage(unittest.TestCase):
         for e in V["edges"]:
             if e["type"] in ("KIN", "CANDIDATE_SAME_HOLDER", "TITLE_CHAIN", "PLACE_LINK", "SAME_PASSAGE", "ALIAS"):
                 touched |= {e["from"], e["to"]}
-        left = [h["id"] for h in V["holders"] if h["id"] not in touched]
+        left = [
+            h["id"] for h in V["holders"]
+            if h["id"] not in touched and h.get("title_line_id") != "TITLE:RADJA_NANGSATTI"
+        ]
         self.assertLessEqual(len(left), 10, left)
+
+    def test_nangsatti_chained_strictly_within_same_place(self):
+        self.assertEqual(HM["H:RADJA_NANGSATTI_SEGOENTOR_1707"]["place_id"], "PLACE:SIGUNTUR")
+        self.assertEqual(HM["H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"]["place_id"], "PLACE:SIGUNTUR")
+        tc_ns = [e for e in V["edges"] if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI"]
+        self.assertTrue(tc_ns)
+        pairs = {(e["from"], e["to"]) for e in tc_ns}
+        self.assertIn(("H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"), pairs)
+        for e in tc_ns:
+            self.assertEqual(HM[e["from"]]["place_id"], HM[e["to"]]["place_id"])
+            self.assertNotEqual(HM[e["from"]]["place_id"], "PLACE:UMUM")

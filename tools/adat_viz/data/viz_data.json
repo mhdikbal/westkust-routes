@@ -32375,6 +32375,34 @@
   },
   {
    "ids": [
+    "H:RADJA_NANGSATTI_SEGOENTOR_1707"
+   ],
+   "n": 1,
+   "names": [
+    "radia nangsattij van segoentor"
+   ],
+   "place_id": "PLACE:SIGUNTUR",
+   "x": 38.5,
+   "y": 82,
+   "year": 1707,
+   "z": -4
+  },
+  {
+   "ids": [
+    "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"
+   ],
+   "n": 1,
+   "names": [
+    "den outste van sigountor gen: "
+   ],
+   "place_id": "PLACE:SIGUNTUR",
+   "x": 38.5,
+   "y": 100,
+   "year": 1725,
+   "z": -4
+  },
+  {
+   "ids": [
     "R6-044",
     "R6-063",
     "R6-064",
@@ -33875,13 +33903,11 @@
   },
   {
    "ids": [
-    "H:KOLEKTIF_PENGHULU_CHINCOL_1707",
-    "H:RADJA_NANGSATTI_SEGOENTOR_1707"
+    "H:KOLEKTIF_PENGHULU_CHINCOL_1707"
    ],
-   "n": 2,
+   "n": 1,
    "names": [
-    "alle de ponglous van Chincol",
-    "radia nangsattij van segoentor"
+    "alle de ponglous van Chincol"
    ],
    "place_id": "PLACE:UMUM",
    "x": 95,
@@ -34051,20 +34077,6 @@
    "x": 95,
    "y": 99,
    "year": 1724,
-   "z": 0
-  },
-  {
-   "ids": [
-    "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"
-   ],
-   "n": 1,
-   "names": [
-    "den outste van sigountor gen: "
-   ],
-   "place_id": "PLACE:UMUM",
-   "x": 95,
-   "y": 100,
-   "year": 1725,
    "z": 0
   },
   {
@@ -34737,6 +34749,101 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
+     "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+     "label": "datou nang sattij van tigalaros",
+     "period": [
+      1712,
+      1712
+     ],
+     "place_id": "PLACE:SUNGAI_PAGU",
+     "polity": "SUNGAI_PAGU"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
+     "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
+     "period": [
+      1671,
+      1671
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_PRIAMAN_1733",
+     "label": "Radja nangsatti (makker van den dief radja Mage)",
+     "period": [
+      1733,
+      1733
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
+     "label": "radia nangsattij van segoentor",
+     "period": [
+      1707,
+      1707
+     ],
+     "place_id": "PLACE:SIGUNTUR",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1728",
+     "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
+     "period": [
+      1728,
+      1728
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1740",
+     "label": "Malim Soetan en Radja Nangsatti (huurders der Sillidale mijnen)",
+     "period": [
+      1740,
+      1740
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTY_PADANG_1705",
+     "label": "Radja Nangsatty",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+     "label": "den outste van sigountor gen: radja nang satij",
+     "period": [
+      1725,
+      1725
+     ],
+     "place_id": "PLACE:SIGUNTUR",
+     "polity": "OTHER"
+    }
+   ],
+   "label": "Radja Nangsatti (Moro Tambang / Sillida)",
+   "n_places": 5,
+   "place_ids": [
+    "PLACE:PADANG",
+    "PLACE:PRIAMAN",
+    "PLACE:SIGUNTUR",
+    "PLACE:SILLIDA",
+    "PLACE:SUNGAI_PAGU"
+   ],
+   "title_line_id": "TITLE:RADJA_NANGSATTI"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
      "id": "H:ACHMETCHIA_BAYANG_1681",
      "label": "Jang de Pertuan Sultan Achmet-chia tot Bajangh",
      "period": [
@@ -35087,69 +35194,6 @@
     "PLACE:SILLIDA"
    ],
    "title_line_id": "TITLE:MAMOULIA"
-  },
-  {
-   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
-   "holders": [
-    {
-     "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
-     "label": "datou nang sattij van tigalaros",
-     "period": [
-      1712,
-      1712
-     ],
-     "place_id": "PLACE:SUNGAI_PAGU",
-     "polity": "SUNGAI_PAGU"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-     "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
-     "period": [
-      1671,
-      1671
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_PRIAMAN_1733",
-     "label": "Radja nangsatti (makker van den dief radja Mage)",
-     "period": [
-      1733,
-      1733
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SILLIDA_1728",
-     "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
-     "period": [
-      1728,
-      1728
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SILLIDA_1740",
-     "label": "Malim Soetan en Radja Nangsatti (huurders der Sillidale mijnen)",
-     "period": [
-      1740,
-      1740
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    }
-   ],
-   "label": "Radja Nangsatti (Moro Tambang / Sillida)",
-   "n_places": 3,
-   "place_ids": [
-    "PLACE:PRIAMAN",
-    "PLACE:SILLIDA",
-    "PLACE:SUNGAI_PAGU"
-   ],
-   "title_line_id": "TITLE:RADJA_NANGSATTI"
   },
   {
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
@@ -38331,57 +38375,28 @@
    "type": "TITLE_CHAIN"
   },
   {
-   "from": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1671->H:RADJA_NANGSATTI_SEGOENTOR_1707",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
-   "title_line_id": "TITLE:RADJA_NANGSATTI",
-   "to": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
-   "type": "TITLE_CHAIN"
-  },
-  {
    "from": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
-   "id": "TC:H:RADJA_NANGSATTI_SEGOENTOR_1707->H:RADJA_NANGSATTI_AYER_BANGIS_1710",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
-   "title_line_id": "TITLE:RADJA_NANGSATTI",
-   "to": "H:RADJA_NANGSATTI_AYER_BANGIS_1710",
-   "type": "TITLE_CHAIN"
-  },
-  {
-   "from": "H:RADJA_NANGSATTI_AYER_BANGIS_1710",
-   "id": "TC:H:RADJA_NANGSATTI_AYER_BANGIS_1710->H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
-   "title_line_id": "TITLE:RADJA_NANGSATTI",
-   "to": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
-   "type": "TITLE_CHAIN"
-  },
-  {
-   "from": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
-   "id": "TC:H:DATOU_NANG_SATTIJ_TIGALAROS_1712->H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "id": "TC:H:RADJA_NANGSATTI_SEGOENTOR_1707->H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SIGUNTUR",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "to": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
    "type": "TITLE_CHAIN"
   },
   {
-   "from": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
-   "id": "TC:H:RADJA_NANG_SATIJ_SIGOUNTOR_1725->H:RADJA_NANGSATTI_SILLIDA_1728",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "from": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
+   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1671->H:RADJA_NANGSATTI_SILLIDA_1728",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "to": "H:RADJA_NANGSATTI_SILLIDA_1728",
    "type": "TITLE_CHAIN"
   },
   {
    "from": "H:RADJA_NANGSATTI_SILLIDA_1728",
-   "id": "TC:H:RADJA_NANGSATTI_SILLIDA_1728->H:RADJA_NANGSATTI_PRIAMAN_1733",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
-   "title_line_id": "TITLE:RADJA_NANGSATTI",
-   "to": "H:RADJA_NANGSATTI_PRIAMAN_1733",
-   "type": "TITLE_CHAIN"
-  },
-  {
-   "from": "H:RADJA_NANGSATTI_PRIAMAN_1733",
-   "id": "TC:H:RADJA_NANGSATTI_PRIAMAN_1733->H:RADJA_NANGSATTI_SILLIDA_1740",
-   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "id": "TC:H:RADJA_NANGSATTI_SILLIDA_1728->H:RADJA_NANGSATTI_SILLIDA_1740",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "to": "H:RADJA_NANGSATTI_SILLIDA_1740",
    "type": "TITLE_CHAIN"
@@ -39340,15 +39355,7 @@
   },
   {
    "from": "H:RADJA_MANSUR_PADANG_1705",
-   "id": "PL:H:RADJA_MANSUR_PADANG_1705->H:RADJA_NANGSATTY_PADANG_1705",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:PADANG",
-   "to": "H:RADJA_NANGSATTY_PADANG_1705",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_NANGSATTY_PADANG_1705",
-   "id": "PL:H:RADJA_NANGSATTY_PADANG_1705->H:MAHARADJA_HESAR_PADANG_1706",
+   "id": "PL:H:RADJA_MANSUR_PADANG_1705->H:MAHARADJA_HESAR_PADANG_1706",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PADANG",
    "to": "H:MAHARADJA_HESAR_PADANG_1706",
@@ -39825,6 +39832,13 @@
    "type": "SAME_PASSAGE"
   },
   {
+   "from": "H:NACHODA_LELA_PADANG_1705",
+   "id": "SP:H:NACHODA_LELA_PADANG_1705->H:RADJA_NANGSATTY_PADANG_1705",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_NANGSATTY_PADANG_1705",
+   "type": "SAME_PASSAGE"
+  },
+  {
    "from": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
    "id": "SP:H:KOLEKTIF_PENGHULU_PRIAMAN_1724->H:RA_JA_MINANGKELANG_AIRHA_I_1724",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
@@ -40077,7 +40091,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "7786fde0437f8703b057fdb9071177f795b9694a08ea4c4c5ea51f54aaa3eddc"
+  "seed_sha256": "908742e117a2d2ff463ee564dec0dab39775d77c57fc521dc1a49fbef6847875"
  },
  "generic_forms": [
   {
@@ -40737,7 +40751,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 322.0,
+   "x_end": 320.8,
    "x_start": 124.0
   }
  ],
@@ -51492,9 +51506,9 @@
   },
   {
    "cluster": {
-    "x": 94.594,
+    "x": 38.5,
     "y": 82,
-    "z": 0.372
+    "z": -4.0
    },
    "evidence": [
     {
@@ -51518,7 +51532,7 @@
     1707
    ],
    "place_hint": "Segoentor (Sigountor)",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SIGUNTUR",
    "polity": "OTHER",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "voc": null,
@@ -51612,7 +51626,6 @@
    "z": 0.0
   },
   {
-   "anchor": null,
    "cluster": {
     "x": 22.682,
     "y": 80,
@@ -51632,7 +51645,7 @@
    ],
    "id": "H:RADJA_NANGSATTY_PADANG_1705",
    "identity_status": "UNRESOLVED",
-   "kind": "NAMED_UNBOUND",
+   "kind": "TITLED_AT_TIME",
    "label": "Radja Nangsatty",
    "note": "Bacaan padang_offices_1698_1715.csv (PO031: instrument onder panglima Radja Alam (verbannen naar de Kaap)). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.",
    "period": [
@@ -51642,17 +51655,17 @@
    "place_hint": "Padang",
    "place_id": "PLACE:PADANG",
    "polity": "PADANG",
-   "title_line_id": null,
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
    "voc": null,
-   "x": 250.0,
+   "x": 70.0,
    "y": 80.0,
-   "z": 1.5
+   "z": 0.0
   },
   {
    "cluster": {
-    "x": 95.0,
+    "x": 38.5,
     "y": 100,
-    "z": 0.0
+    "z": -4.0
    },
    "evidence": [
     {
@@ -51676,7 +51689,7 @@
     1725
    ],
    "place_hint": "Sigountor",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SIGUNTUR",
    "polity": "OTHER",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "voc": null,
@@ -51737,7 +51750,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 251.2,
+   "x": 250.0,
    "y": 91.0,
    "z": 1.5
   },
@@ -51774,7 +51787,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 252.4,
+   "x": 251.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -51811,7 +51824,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 253.6,
+   "x": 252.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -52382,7 +52395,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 254.8,
+   "x": 253.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -52419,7 +52432,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 256.0,
+   "x": 254.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -52456,7 +52469,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 257.2,
+   "x": 256.0,
    "y": 79.0,
    "z": 1.5
   },
@@ -52493,7 +52506,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 258.4,
+   "x": 257.2,
    "y": 96.0,
    "z": 1.5
   },
@@ -52530,7 +52543,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 259.6,
+   "x": 258.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -52567,7 +52580,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 260.8,
+   "x": 259.6,
    "y": 94.0,
    "z": 1.5
   },
@@ -52604,7 +52617,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 262.0,
+   "x": 260.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -52641,7 +52654,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 263.2,
+   "x": 262.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -52715,7 +52728,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 264.4,
+   "x": 263.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -52812,7 +52825,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 265.6,
+   "x": 264.4,
    "y": 79.0,
    "z": 1.5
   },
@@ -52849,7 +52862,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 266.8,
+   "x": 265.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -52886,7 +52899,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 268.0,
+   "x": 266.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -52960,7 +52973,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 269.2,
+   "x": 268.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -53001,7 +53014,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 270.4,
+   "x": 269.2,
    "y": 96.0,
    "z": 1.5
   },
@@ -53038,7 +53051,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 271.6,
+   "x": 270.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -53075,7 +53088,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 272.8,
+   "x": 271.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -53112,7 +53125,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 274.0,
+   "x": 272.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -53223,7 +53236,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 275.2,
+   "x": 274.0,
    "y": 85.0,
    "z": 1.5
   },
@@ -53260,7 +53273,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 276.4,
+   "x": 275.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -53297,7 +53310,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 277.6,
+   "x": 276.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -53334,7 +53347,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 278.8,
+   "x": 277.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -53381,7 +53394,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 280.0,
+   "x": 278.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -53418,7 +53431,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 281.2,
+   "x": 280.0,
    "y": 91.0,
    "z": 1.5
   },
@@ -53455,7 +53468,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 282.4,
+   "x": 281.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -53492,7 +53505,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 283.6,
+   "x": 282.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -53529,7 +53542,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 284.8,
+   "x": 283.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -53603,7 +53616,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 286.0,
+   "x": 284.8,
    "y": 94.0,
    "z": 1.5
   },
@@ -53640,7 +53653,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 287.2,
+   "x": 286.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -53677,7 +53690,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 288.4,
+   "x": 287.2,
    "y": 95.0,
    "z": 1.5
   },
@@ -53714,7 +53727,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 289.6,
+   "x": 288.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -53787,7 +53800,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 290.8,
+   "x": 289.6,
    "y": 81.0,
    "z": 1.5
   },
@@ -53824,7 +53837,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 292.0,
+   "x": 290.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -53861,7 +53874,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 293.2,
+   "x": 292.0,
    "y": 99.0,
    "z": 1.5
   },
@@ -53898,7 +53911,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 294.4,
+   "x": 293.2,
    "y": 99.0,
    "z": 1.5
   },
@@ -53935,7 +53948,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 295.6,
+   "x": 294.4,
    "y": 68.0,
    "z": 1.5
   },
@@ -54044,7 +54057,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 296.8,
+   "x": 295.6,
    "y": 41.5,
    "z": 1.5
   },
@@ -54081,7 +54094,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 298.0,
+   "x": 296.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -54118,7 +54131,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 299.2,
+   "x": 298.0,
    "y": 38.0,
    "z": 1.5
   },
@@ -54463,7 +54476,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 300.4,
+   "x": 299.2,
    "y": 84.0,
    "z": 1.5
   },
@@ -54618,7 +54631,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 301.6,
+   "x": 300.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -54692,7 +54705,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 302.8,
+   "x": 301.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -54769,7 +54782,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 304.0,
+   "x": 302.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -54806,7 +54819,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 305.2,
+   "x": 304.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -54843,7 +54856,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 306.4,
+   "x": 305.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -54880,7 +54893,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 307.6,
+   "x": 306.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -54917,7 +54930,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 308.8,
+   "x": 307.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -55120,7 +55133,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 310.0,
+   "x": 308.8,
    "y": 70.0,
    "z": 1.5
   },
@@ -55157,7 +55170,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 311.2,
+   "x": 310.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -55204,7 +55217,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 312.4,
+   "x": 311.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -55241,7 +55254,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 313.6,
+   "x": 312.4,
    "y": 57.0,
    "z": 1.5
   },
@@ -55350,7 +55363,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 314.8,
+   "x": 313.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -55433,7 +55446,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 316.0,
+   "x": 314.8,
    "y": 57.0,
    "z": 1.5
   },
@@ -55507,7 +55520,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 317.2,
+   "x": 316.0,
    "y": 142.0,
    "z": 1.5
   },
@@ -55591,7 +55604,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 318.4,
+   "x": 317.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -55702,7 +55715,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 319.6,
+   "x": 318.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -55739,7 +55752,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 320.8,
+   "x": 319.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -55884,7 +55897,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 322.0,
+   "x": 320.8,
    "y": 48.0,
    "z": 1.5
   },
@@ -66105,7 +66118,7 @@
    "last_year": 1680,
    "n_attestations": 1,
    "n_holders": 0,
-   "pattern": "(?:sungai|sungei|songy|songey|soungy|soengai)\\s*tara[pb]|(?:songy|soungy)\\s*trap",
+   "pattern": "(?:sungai|sungei|songy|songey|soungy|soengai)\\s*tara[pb]|(?:songy|soungy|songij|iongij)\\s*tr?o?a[pb]",
    "researcher_glosses": [],
    "slot_x": 40,
    "source_forms": [
@@ -66140,6 +66153,32 @@
     "Sungai Pagu / 10 Bandar",
     "Sungai Pagu / Sillida"
    ],
+   "status": "SUMBER",
+   "variants": []
+  },
+  {
+   "first_year": 1707,
+   "gloss": "Siguntur (ejaan sumber Segoentor/Sigountor/Sigoentor), wilayah Pesisir Selatan di atas Tarusan (keputusan peneliti 16 Des 2026)",
+   "id": "PLACE:SIGUNTUR",
+   "label": "Siguntur (Segoentor)",
+   "lane_z": -4,
+   "last_year": 1725,
+   "n_attestations": 0,
+   "n_holders": 2,
+   "pattern": "s[ei]go[eu]nt[eo]u?r|siguntur|pegoeintour|sagounter|regontor|higontor",
+   "researcher_glosses": [
+    {
+     "form": "Segoentor / Sigountor / Sigoentor",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Siguntur (Pesisir Selatan, di atas Tarusan)",
+     "note": "keputusan peneliti 2026-12-16",
+     "place_id": "PLACE:SIGUNTUR",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
+   "slot_x": 38.5,
+   "source_forms": [],
    "status": "SUMBER",
    "variants": []
   },
@@ -66320,7 +66359,7 @@
    "last_year": 1713,
    "n_attestations": 12,
    "n_holders": 7,
-   "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|a[iy]?j?e?r\\s*-?had[gj]|[ck]ambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
+   "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|a[iy]?j?e?r\\s*-?had[gj]|[ck]ambang|pal[ae]ng[ei]y|pelangij|plangley|pengashan|pangasan|songeytouna|zongij\\s*toenoe|sungai\\s*tunu|stoeno|spoeno|telho|s[ck]?hi?erante|serante",
    "researcher_glosses": [
     {
      "form": "Lakithan",
@@ -66413,7 +66452,7 @@
    "last_year": 1755,
    "n_attestations": 3,
    "n_holders": 1,
-   "pattern": "tigablas|tiga\\s*blas|13\\s*kota|\\btello\\b|\\bsolock\\b|\\bgougo\\b|sierokam|tchoupac|moorha\\s*panas|\\banou\\b|\\btalang\\b|kubuang|cubuang",
+   "pattern": "tigablas|tiga\\s*blas|13\\s*kota|\\btello\\b|\\bsolock\\b|\\bgougo\\b|siero[mn]?kam|kapayang|tchoupac|moorha\\s*panas|\\banou\\b|\\btalang\\b|kubuang|cubuang",
    "researcher_glosses": [
     {
      "form": "Tello",
@@ -66495,6 +66534,15 @@
      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
      "source": "peneliti, komunikasi sesi 2026-12-03",
      "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "Sieronkam Songey Kapayangh",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Sirukam, Sungai Kapayang (wilayah Solok / Kubuang Tigo Baleh)",
+     "note": "glosa peneliti 2026-12-16; DR1666-1667 L14724-14728 menyebut Nansaty van de stadt Sieronkam Songey Kapayangh",
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
     }
    ],
    "slot_x": 47,
@@ -66504,6 +66552,32 @@
     "Tello"
    ],
    "status": "HYPOTHESIS_RESEARCHER",
+   "variants": []
+  },
+  {
+   "first_year": null,
+   "gloss": "Lubuk Alung (ejaan sumber Loubou-Alang/Sintoe Louboualong), utara Padang (keputusan peneliti 16 Des 2026)",
+   "id": "PLACE:LUBUK_ALUNG",
+   "label": "Lubuk Alung (Loubou-Alang)",
+   "lane_z": -4,
+   "last_year": null,
+   "n_attestations": 0,
+   "n_holders": 0,
+   "pattern": "l[ou]+[be]+[ou]+k?\\s*-?\\s*al[aou]n?g|lubuk\\s*alam|louboualong",
+   "researcher_glosses": [
+    {
+     "form": "Loubou-Alang / Sintoe Louboualong",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Lubuk Alung (utara Padang)",
+     "note": "keputusan peneliti 2026-12-16",
+     "place_id": "PLACE:LUBUK_ALUNG",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
+   "slot_x": 19,
+   "source_forms": [],
+   "status": "SUMBER",
    "variants": []
   },
   {
@@ -66597,7 +66671,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 19,
-   "n_holders": 45,
+   "n_holders": 43,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,
@@ -79806,8 +79880,8 @@
    "layer": "LOCAL_GELAR",
    "note": "[seed_8499_nangsatti] Menurut laporan VOC retrospektif (8514_0101): Nangsatti nama regent pertama negeri tambang Moro Tambang (dilantik 1670/71), kemudian dipakai sebagai nama jabatan bagi setiap kepala/regent berikutnya. Atestasi: 1671 (retrospektif), 1707 (Segoentor), 1710 (Ayer Bangis), 1712 (Tigalaros), 1725 (Sigountor), 1728 (meninggal), 1733 (Priaman), 1740. Pemegang berganti; bukan satu individu.",
    "researcher_gloss": {
-    "date": "2026-12-13",
-    "gloss": "Radja Nang Voetij (1716-1720, Padang) kemungkinan Radja Nangsatti (pembacaan HTR berbeda untuk nama yang sama). Hipotesis peneliti, belum diuji; keduanya tidak ditautkan. Peneliti 13 Des 2026 (hipotesis): gelar Nan Sati tidak tunggal; ditemukan di setiap tempat (Moro Tambang/Salido, Segoentor, Ayer Bangis, Tigalaros, Priaman); Raja Nan Sati Moro Tambang = saudara tiri Siri Nara/Sinaro. Ini menguatkan pola gelar Minangkabau yang unik per tempat.",
+    "date": "2026-12-16",
+    "gloss": "Radja Nang Voetij (1716-1720, Padang) kemungkinan Radja Nangsatti (pembacaan HTR berbeda untuk nama yang sama). Hipotesis peneliti, belum diuji; keduanya tidak ditautkan. Peneliti 13 & 16 Des 2026 (hipotesis): gelar Nan Sati tidak tunggal dan ditemukan di setiap tempat (Sirukam/Kubuang Tigo Baleh, Moro Tambang/Salido, Segoentor/Siguntur, Lubuk Alung, Padang, Ayer Bangis, Tigalaros/Sungai Pagu, Priaman, Palangai/Sungai Tunu, Bayang, Sungai Tarab); Raja Nan Sati Moro Tambang = saudara tiri Siri Nara/Sinaro. Menurut Westenenk (docs/westenenk_nagari.md L74-102, L1808-1965), galar adalah pusako tetap per kaum yang diwariskan matrilineal ('patah tomboeah, hilang baganti') dan menyebar/bercabang lewat migrasi darek ke rantau ('mantjantjang malatih, manambang manaroeko', 'gadang manjoesoeai' / 'djaoeah mantjari hindoe, ampieng mantjari soekoe', serta 'gadang manjimpang'); karena itu penautan hanya dilakukan dalam satu lokasi/nagari, bukan lintas tempat.",
     "status": "HYPOTHESIS_RESEARCHER"
    },
    "source_forms": [

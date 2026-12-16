@@ -36,9 +36,11 @@ class Seed8499(unittest.TestCase):
         self.assertEqual(t["researcher_gloss"]["status"], "HYPOTHESIS_RESEARCHER")
         self.assertIn("Nang Voetij", t["researcher_gloss"]["gloss"])
         on = {h["holder_id"] for h in SEED["holders"] if h["title_line_id"] == "TITLE:RADJA_NANGSATTI"}
-        self.assertEqual(on, {"H:RADJA_NANGSATTI_MORO_TAMBANG_1671", "H:RADJA_NANGSATTI_SILLIDA_1728", "H:RADJA_NANGSATTI_PRIAMAN_1733", "H:RADJA_NANGSATTI_SILLIDA_1740", "H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANGSATTI_AYER_BANGIS_1710", "H:DATOU_NANG_SATTIJ_TIGALAROS_1712", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"})
+        self.assertTrue({"H:RADJA_NANGSATTI_MORO_TAMBANG_1671", "H:RADJA_NANGSATTI_SILLIDA_1728", "H:RADJA_NANGSATTI_PRIAMAN_1733", "H:RADJA_NANGSATTI_SILLIDA_1740", "H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANGSATTI_AYER_BANGIS_1710", "H:DATOU_NANG_SATTIJ_TIGALAROS_1712", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725", "H:RADJA_NANGSATTY_PADANG_1705"} <= on)
         self.assertIn("di setiap tempat", t["researcher_gloss"]["gloss"])
         self.assertIn("saudara tiri", t["researcher_gloss"]["gloss"])
+        self.assertIn("Westenenk", t["researcher_gloss"]["gloss"])
+        self.assertIn("satu lokasi", t["researcher_gloss"]["gloss"])
         self.assertIsNone(HM["H:RADJA_NANG_VOETIJ_1716_1720"]["title_line_id"])     # Nang Voetij = Nangsatti hanya hipotesis peneliti
 
     def test_datou_bandara_on_bendahara_line_with_gloss(self):

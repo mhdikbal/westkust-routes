@@ -21,10 +21,17 @@ class RanjiClean(unittest.TestCase):
             self.assertFalse({e["from"], e["to"]} & euro)
 
     def test_title_chain_connects_each_line_in_year_order(self):
+        per_place_lines = {"TITLE:RADJA_NANGSATTI"}
         by = {}
         for h in V["holders"]:
-            if h["title_line_id"]:
-                by.setdefault(h["title_line_id"], []).append(h)
+            tid = h["title_line_id"]
+            if not tid:
+                continue
+            if tid in per_place_lines:
+                if h["place_id"] != "PLACE:UMUM":
+                    by.setdefault((tid, h["place_id"]), []).append(h)
+            else:
+                by.setdefault((tid, None), []).append(h)
         chain = [e for e in V["edges"] if e["type"] == "TITLE_CHAIN"]
         self.assertEqual(len(chain), sum(len(v) - 1 for v in by.values() if len(v) > 1))
         hm = {h["id"]: h for h in V["holders"]}
@@ -34,18 +41,33 @@ class RanjiClean(unittest.TestCase):
             self.assertLessEqual(a["period"][0], b["period"][0])
             self.assertIn("bukan suksesi", e["note"])
             self.assertNotIn("relation_type", e)
+            if a["title_line_id"] in per_place_lines:
+                self.assertEqual(a["place_id"], b["place_id"])
+                self.assertNotEqual(a["place_id"], "PLACE:UMUM")
 
     def test_no_titled_holder_is_isolated_when_line_has_two_or_more(self):
+        per_place_lines = {"TITLE:RADJA_NANGSATTI"}
         cnt = {}
         for h in V["holders"]:
-            if h["title_line_id"]:
-                cnt[h["title_line_id"]] = cnt.get(h["title_line_id"], 0) + 1
+            tid = h["title_line_id"]
+            if not tid:
+                continue
+            key = (tid, h["place_id"]) if tid in per_place_lines else (tid, None)
+            if tid in per_place_lines and h["place_id"] == "PLACE:UMUM":
+                continue
+            cnt[key] = cnt.get(key, 0) + 1
         touched = set()
         for e in V["edges"]:
             if e["type"] in ("KIN", "CANDIDATE_SAME_HOLDER", "TITLE_CHAIN"):
                 touched |= {e["from"], e["to"]}
         for h in V["holders"]:
-            if h["title_line_id"] and cnt[h["title_line_id"]] > 1:
+            tid = h["title_line_id"]
+            if not tid:
+                continue
+            if tid in per_place_lines and h["place_id"] == "PLACE:UMUM":
+                continue
+            key = (tid, h["place_id"]) if tid in per_place_lines else (tid, None)
+            if cnt.get(key, 0) > 1:
                 self.assertIn(h["id"], touched, h["id"])
 
     def test_chain_is_not_a_kin_or_link_in_seed(self):

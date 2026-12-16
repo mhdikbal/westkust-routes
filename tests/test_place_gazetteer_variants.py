@@ -21,6 +21,10 @@ CASES = {
     # keputusan peneliti 13 Des 2026: Saruaso dan Sungai Tarap ramai disebut, masuk sebagai simpul tempat (pedalaman Minangkabau)
     "PLACE:SURUASO": ["Suruaso", "Suruasso", "Saruaso", "Soeroeaso"],
     "PLACE:SUNGAI_TARAP": ["Sungai Tarap", "Songy Tarap", "Sungai Tarab", "Soungy Trap"],
+    # keputusan peneliti 16 Des 2026: Segoentor = Siguntur (Pesisir Selatan) & Lubuk Alung = Loubou-Alang; Sieronkam = Sirukam (Kubuang Tigo Baleh)
+    "PLACE:SIGUNTUR": ["Segoentor", "Sigountor", "Sigoentor", "Siguntur", "Sagounter"],
+    "PLACE:LUBUK_ALUNG": ["Lubuk Alung", "Loubou-Alang", "Louboualong", "Lubukalam"],
+    "PLACE:KUBUANG_TIGO_BALEH": ["Sierokam", "Sieronkam", "Solock", "Tigablas"],
 }
 NEGATIVE = {"Chincol": "UNMAPPED", "Natal": "UNMAPPED", "Natter": "UNMAPPED", "Sikilang": "UNMAPPED", "Vlakan": "UNMAPPED", "Pankandang": "UNMAPPED", "Piesang": "UNMAPPED", "Surasoan": "UNMAPPED", "Ayerbangis": "UNMAPPED", "Tarusan": "PLACE:TARUSAN", "Baros": "PLACE:BAROS",
             "Priaman": "PLACE:PRIAMAN", "Tiku": "PLACE:TIKU", "Atchin": "PLACE:LUAR"}

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from adat_tree import schema as S  # noqa: E402
 SEED = ROOT / "data/research/adat_tree/adat_tree_seed.json"
 CSV = ROOT / "data/research/adat_tree/padang_offices_1698_1715.csv"
-PR, BD = "TITLE:PANGLIMA_RADJA_PADANG", "TITLE:BENDAHARA"
+PR, BD, NS = "TITLE:PANGLIMA_RADJA_PADANG", "TITLE:BENDAHARA", "TITLE:RADJA_NANGSATTI"
 T, U = "TITLED_AT_TIME", "NAMED_UNBOUND"
 
 
@@ -47,7 +47,7 @@ HOLDERS = [
     _h("H:RADJA_MANORSSA_PADANG_1705", U, None, "Radja Manorssa", 1705, ["PO028"]),
     _h("H:NACHODA_LELA_PADANG_1705", U, None, "Nachoda Lela", 1705, ["PO029"]),
     _h("H:PONGLOU_MOARA_PADANG_1705", U, None, "Ponglou Moara", 1705, ["PO030"]),
-    _h("H:RADJA_NANGSATTY_PADANG_1705", U, None, "Radja Nangsatty", 1705, ["PO031"]),
+    _h("H:RADJA_NANGSATTY_PADANG_1705", T, NS, "Radja Nangsatty", 1705, ["PO031"]),
     _h("H:RADJA_MANSUR_PADANG_1705", U, None, "Radja Mansur", 1705, ["PO034"]),
     _h("H:RADJA_BESAAR_PADANG_1706", U, None, "Radja Besaar", 1706, ["PO039"]),
     _h("H:MAHARADJA_HESAR_PADANG_1706", U, None, "Maharadja Hesar", 1706, ["PO040"]),
@@ -88,10 +88,14 @@ def _entry(spec, rows):
 def apply(raw):
     seed = json.loads(raw)
     rows = {r["id"]: r for r in csv.DictReader(open(CSV, newline="", encoding="utf-8"))}
-    have = {h["holder_id"] for h in seed["holders"]}
+    by_id = {h["holder_id"]: h for h in seed["holders"]}
     for spec in HOLDERS:
-        if spec["holder_id"] not in have:
-            seed["holders"].append(_entry(spec, rows))
+        entry = _entry(spec, rows)
+        if spec["holder_id"] not in by_id:
+            seed["holders"].append(entry)
+        elif (by_id[spec["holder_id"]].get("holder_kind"), by_id[spec["holder_id"]].get("title_line_id")) != (entry["holder_kind"], entry["title_line_id"]):
+            by_id[spec["holder_id"]]["holder_kind"] = entry["holder_kind"]
+            by_id[spec["holder_id"]]["title_line_id"] = entry["title_line_id"]
     seed["holders"].sort(key=lambda h: h["holder_id"])
     return S.canonical_dumps(seed)
 

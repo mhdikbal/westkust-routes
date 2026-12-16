@@ -63,7 +63,7 @@ class Padang1700Holders(unittest.TestCase):
             h = self.h[spec["holder_id"]]
             self.assertEqual(h["holder_kind"], spec["kind"])
             if spec["kind"] == "TITLED_AT_TIME":
-                self.assertIn(spec["title_line_id"], ("TITLE:PANGLIMA_RADJA_PADANG", "TITLE:BENDAHARA"))
+                self.assertIn(spec["title_line_id"], ("TITLE:PANGLIMA_RADJA_PADANG", "TITLE:BENDAHARA", "TITLE:RADJA_NANGSATTI"))
                 self.assertEqual(h["title_line_id"], spec["title_line_id"])
             else:
                 self.assertEqual(spec["kind"], "NAMED_UNBOUND")

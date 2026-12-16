@@ -113,9 +113,11 @@ PLACE_DEFS = [
     ("PLACE:TIKU", "Tiku", r"ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\s*cal|bandhaer\s*gal", "Tiku; 'Bandar Chaliepha/Galiffa' = Tiku menurut catatan kaki penerjemah", "SUMBER"),
     ("PLACE:SURUASO", "Suruaso / Saruaso", r"suruas+o|saruas+o|soeroeas+o",
      "Suruaso (Saruaso), pusat salah satu cabang keluarga penguasa Minangkabau (bergantian dengan Pagarujung sekitar 1680); Putri Djamilan = gelar ibu para penguasa kedua tempat (catatan editor GM VII, baris 859 dan 4516); 'Surasoan' tidak termasuk (gelar kehormatan Banten)", "SUMBER"),
-    ("PLACE:SUNGAI_TARAP", "Sungai Tarap", r"(?:sungai|sungei|songy|songey|soungy|soengai)\s*tara[pb]|(?:songy|soungy)\s*trap",
+    ("PLACE:SUNGAI_TARAP", "Sungai Tarap", r"(?:sungai|sungei|songy|songey|soungy|soengai)\s*tara[pb]|(?:songy|soungy|songij|iongij)\s*tr?o?a[pb]",
      "Sungai Tarap, pusat Bandaharo/Tuanku Tilah, yang pertama dari empat pembesar kerajaan Minangkabau (Basa Ampek Balai); 4 km di utara Batu Sangkar (catatan editor GM VII baris 4799-4801, GM IV baris 24840)", "SUMBER"),
     ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou", "SUMBER"),
+    ("PLACE:SIGUNTUR", "Siguntur (Segoentor)", r"s[ei]go[eu]nt[eo]u?r|siguntur|pegoeintour|sagounter|regontor|higontor",
+     "Siguntur (ejaan sumber Segoentor/Sigountor/Sigoentor), wilayah Pesisir Selatan di atas Tarusan (keputusan peneliti 16 Des 2026)", "SUMBER"),
     ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan|trou?sh?an", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
     ("PLACE:BAYANG", "Bayang", r"b[aq][yj]ang", "Bayang", "SUMBER"),
     ("PLACE:INDRAPURA", "Indrapura", r"[iïf]?ndra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
@@ -123,10 +125,12 @@ PLACE_DEFS = [
     ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|m[ea]nang\w*[ck]ab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
     ("PLACE:BANDAR_X", "Bandar X",
      r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
-     r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|a[iy]?j?e?r\s*-?had[gj]|[ck]ambang|pal[ae]ngey|plangley|pengashan|pangasan|songeytouna|telho|s[ck]?hi?erante|serante",
+     r"|lakith?[ae]n(?!\s*/\s*bong)|lakitay|a[iy]?j?e?r\s*-?had[gj]|[ck]ambang|pal[ae]ng[ei]y|pelangij|plangley|pengashan|pangasan|songeytouna|zongij\s*toenoe|sungai\s*tunu|stoeno|spoeno|telho|s[ck]?hi?erante|serante",
      "Bandar X: sepuluh bandar antara Indrapura dan Padang di bawah empat Koning (DR1663 L4488-4525; Wells 1976 hlm. 75). Nama bandar diambil dari daftar DR1663 L4491-4502; 'Serante' dicocokkan dengan Schierante (ejaan berbeda, kepercayaan sedang)", "SUMBER"),
-    ("PLACE:KUBUANG_TIGO_BALEH", "Kubuang Tigo Baleh", r"tigablas|tiga\s*blas|13\s*kota|\btello\b|\bsolock\b|\bgougo\b|sierokam|tchoupac|moorha\s*panas|\banou\b|\btalang\b|kubuang|cubuang",
+    ("PLACE:KUBUANG_TIGO_BALEH", "Kubuang Tigo Baleh", r"tigablas|tiga\s*blas|13\s*kota|\btello\b|\bsolock\b|\bgougo\b|siero[mn]?kam|kapayang|tchoupac|moorha\s*panas|\banou\b|\btalang\b|kubuang|cubuang",
      "Kubuang Tigo Baleh, wilayah pedalaman; arsip VOC menulis 'tiga blas kota' (Tigablas Cotas)", "HYPOTHESIS_RESEARCHER"),
+    ("PLACE:LUBUK_ALUNG", "Lubuk Alung (Loubou-Alang)", r"l[ou]+[be]+[ou]+k?\s*-?\s*al[aou]n?g|lubuk\s*alam|louboualong",
+     "Lubuk Alung (ejaan sumber Loubou-Alang/Sintoe Louboualong), utara Padang (keputusan peneliti 16 Des 2026)", "SUMBER"),
     ("PLACE:PAUH", "Pauw / Pauh", r"pa+e?uw|pauh|paoeh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
     ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
     ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan|ou?lacc?[ak]n?|ulaka\b", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
@@ -142,7 +146,7 @@ PLACE_SLOTS = {
     "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
     "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
     "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:KUBUANG_TIGO_BALEH": (47, -10), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
-    "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:UMUM": (95, 0),
+    "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:SIGUNTUR": (38.5, -4), "PLACE:LUBUK_ALUNG": (19, -4), "PLACE:UMUM": (95, 0),
     "PLACE:ANAK_SUNGAI": (91, 0),
 }
 GOLDEN = 2.399963229728653
@@ -958,15 +962,27 @@ def build(seed_path=SEED):
             t["voc"] = {"relation": "LABEL_VOC", "explain": "Istilah/eksonim VOC (L1): label buatan VOC bagi penguasa lokal, bukan gelar adat; tidak diasumsikan resmi."}
 
     # garis gelar yang sama: hubungkan pemegang berurutan menurut tahun (bukan suksesi, bukan identitas)
+    # Untuk gelar yang unik per lokasi (PER_PLACE_TITLE_LINES), penautan hanya dalam tempat yang sama (tidak lintas lokasi).
+    PER_PLACE_TITLE_LINES = {"TITLE:RADJA_NANGSATTI"}
     by_line = {}
     for h in holders:
-        if h["title_line_id"]:
-            by_line.setdefault(h["title_line_id"], []).append(h)
-    for tid in sorted(by_line):
-        seq = sorted(by_line[tid], key=lambda h: (h["period"][0], h["period"][1], h["id"]))
+        tid = h["title_line_id"]
+        if not tid:
+            continue
+        if tid in PER_PLACE_TITLE_LINES:
+            if h["place_id"] != "PLACE:UMUM":
+                by_line.setdefault((tid, h["place_id"]), []).append(h)
+        else:
+            by_line.setdefault((tid, None), []).append(h)
+    for tid, pid in sorted(by_line, key=lambda k: (k[0], k[1] or "")):
+        seq = sorted(by_line[(tid, pid)], key=lambda h: (h["period"][0], h["period"][1], h["id"]))
         for a, b in zip(seq, seq[1:]):
-            edges.append({"id": f"TC:{a['id']}->{b['id']}", "type": "TITLE_CHAIN", "from": a["id"], "to": b["id"], "title_line_id": tid,
-                          "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas."})
+            edge = {"id": f"TC:{a['id']}->{b['id']}", "type": "TITLE_CHAIN", "from": a["id"], "to": b["id"], "title_line_id": tid,
+                    "note": ("Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas."
+                             if pid else "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.")}
+            if pid:
+                edge["place_id"] = pid
+            edges.append(edge)
 
     # nama tanpa garis gelar dan tanpa sisi lain: hubungkan menurut tempat yang sama (urutan tahun), jelas bukan kerabat
     linked = set()
