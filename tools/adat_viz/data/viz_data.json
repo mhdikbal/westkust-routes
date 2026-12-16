@@ -29510,13 +29510,15 @@
    "ids": [
     "H:RADJA_PASSISIR_INDRAPURA_1706_1707",
     "H:RADZJA_PASSISSER_INDRAPURA_1706",
-    "H:SULTAN_MUHAMETCHIA_WAFAT_1706"
+    "H:SULTAN_MUHAMETCHIA_WAFAT_1706",
+    "H:ZULTHAN_MAMETCHIA_WAFAT_1706"
    ],
-   "n": 3,
+   "n": 4,
    "names": [
     "radja passisier / jongen vorst",
     "Radzja Passisser",
-    "den ouden sulthan muhametchia "
+    "den ouden sulthan muhametchia ",
+    "den ouden Zulthan Mametchia (o"
    ],
    "place_id": "PLACE:INDRAPURA",
    "x": 77,
@@ -29701,6 +29703,48 @@
    "y": 142,
    "year": 1767,
    "z": 0
+  },
+  {
+   "ids": [
+    "H:DUA_BELAS_DEPATI_CORINCIEN_1668"
+   ],
+   "n": 1,
+   "names": [
+    "de 12 depaus off outsten van C"
+   ],
+   "place_id": "PLACE:KERINCI",
+   "x": 79,
+   "y": 43,
+   "year": 1668,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:CORINTISE_BERGVOLKEREN_1712"
+   ],
+   "n": 1,
+   "names": [
+    "de Corintise bergvolkeren / di"
+   ],
+   "place_id": "PLACE:KERINCI",
+   "x": 79,
+   "y": 87,
+   "year": 1712,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:CRINTJESSE_VOLKEREN_1715"
+   ],
+   "n": 1,
+   "names": [
+    "Crintjesse volkeren / volkeren"
+   ],
+   "place_id": "PLACE:KERINCI",
+   "x": 79,
+   "y": 90,
+   "year": 1715,
+   "z": -10
   },
   {
    "ids": [
@@ -30104,10 +30148,14 @@
   },
   {
    "ids": [
+    "H:RADJA_MANGSOR_MAJUTTA_1717",
+    "H:RADJA_SELEMAN_MAJUTTA_1717",
     "H:SULTAN_GULEMAT_MANDJUTA_1717"
    ],
-   "n": 1,
+   "n": 3,
    "names": [
+    "Radja Mangsor (Majuisen regent",
+    "Radja Seleman (Majuisen regent",
     "Sultan Gulemat"
    ],
    "place_id": "PLACE:MENJUTA",
@@ -33308,6 +33356,20 @@
   },
   {
    "ids": [
+    "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713"
+   ],
+   "n": 1,
+   "names": [
+    "de 4 hooftregenten van Songy P"
+   ],
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "x": 60,
+   "y": 88,
+   "year": 1713,
+   "z": -10
+  },
+  {
+   "ids": [
     "H:DATO_NANSATIE_SUNGAI_PAGU_1779"
    ],
    "n": 1,
@@ -34369,14 +34431,16 @@
   {
    "ids": [
     "H:RADJA_ACHMATSJAH_NOPLACE_1717",
+    "H:RADJA_AGMEICHA_OURY_1717",
     "H:RADJA_ALAM_TOBOH_1717",
     "H:RADJA_MAHKOTA_NOPLACE_1717",
     "H:RADJA_SULAIMAN_NOPLACE_1717",
     "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717"
    ],
-   "n": 5,
+   "n": 6,
    "names": [
     "Radja Achmatsjah",
+    "den hooftregent tot Oury Radja",
     "Radja Alam",
     "Radja Mahkota",
     "Radja Sulaiman",
@@ -39954,7 +40018,15 @@
   },
   {
    "from": "H:RADZJA_PASSISSER_INDRAPURA_1706",
-   "id": "PL:H:RADZJA_PASSISSER_INDRAPURA_1706->H:KADJA_MAHKUTA_INDRAPURA_1711",
+   "id": "PL:H:RADZJA_PASSISSER_INDRAPURA_1706->H:ZULTHAN_MAMETCHIA_WAFAT_1706",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:INDRAPURA",
+   "to": "H:ZULTHAN_MAMETCHIA_WAFAT_1706",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:ZULTHAN_MAMETCHIA_WAFAT_1706",
+   "id": "PL:H:ZULTHAN_MAMETCHIA_WAFAT_1706->H:KADJA_MAHKUTA_INDRAPURA_1711",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:INDRAPURA",
    "to": "H:KADJA_MAHKUTA_INDRAPURA_1711",
@@ -40033,8 +40105,40 @@
    "type": "PLACE_LINK"
   },
   {
+   "from": "H:DUA_BELAS_DEPATI_CORINCIEN_1668",
+   "id": "PL:H:DUA_BELAS_DEPATI_CORINCIEN_1668->H:CORINTISE_BERGVOLKEREN_1712",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:KERINCI",
+   "to": "H:CORINTISE_BERGVOLKEREN_1712",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:CORINTISE_BERGVOLKEREN_1712",
+   "id": "PL:H:CORINTISE_BERGVOLKEREN_1712->H:CRINTJESSE_VOLKEREN_1715",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:KERINCI",
+   "to": "H:CRINTJESSE_VOLKEREN_1715",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:RADJA_ADIL_MAJULTE_1716",
-   "id": "PL:H:RADJA_ADIL_MAJULTE_1716->H:SULTAN_GULEMAT_MANDJUTA_1717",
+   "id": "PL:H:RADJA_ADIL_MAJULTE_1716->H:RADJA_MANGSOR_MAJUTTA_1717",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:MENJUTA",
+   "to": "H:RADJA_MANGSOR_MAJUTTA_1717",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_MANGSOR_MAJUTTA_1717",
+   "id": "PL:H:RADJA_MANGSOR_MAJUTTA_1717->H:RADJA_SELEMAN_MAJUTTA_1717",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:MENJUTA",
+   "to": "H:RADJA_SELEMAN_MAJUTTA_1717",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_SELEMAN_MAJUTTA_1717",
+   "id": "PL:H:RADJA_SELEMAN_MAJUTTA_1717->H:SULTAN_GULEMAT_MANDJUTA_1717",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:MENJUTA",
    "to": "H:SULTAN_GULEMAT_MANDJUTA_1717",
@@ -40651,6 +40755,13 @@
    "type": "SAME_PASSAGE"
   },
   {
+   "from": "H:RADJA_AGMEICHA_OURY_1717",
+   "id": "SP:H:RADJA_AGMEICHA_OURY_1717->H:RADJA_MANGSOR_MAJUTTA_1717",
+   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
+   "to": "H:RADJA_MANGSOR_MAJUTTA_1717",
+   "type": "SAME_PASSAGE"
+  },
+  {
    "from": "H:KOLEKTIF_REGENT_PADANG_1717",
    "id": "SP:H:KOLEKTIF_REGENT_PADANG_1717->H:RADJA_ALAM_TOBOH_1717",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
@@ -40686,8 +40797,8 @@
    "type": "SAME_PASSAGE"
   },
   {
-   "from": "H:KOLEKTIF_REGENT_PADANG_1717",
-   "id": "SP:H:KOLEKTIF_REGENT_PADANG_1717->H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
+   "from": "H:RADJA_MANGSOR_MAJUTTA_1717",
+   "id": "SP:H:RADJA_MANGSOR_MAJUTTA_1717->H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
    "to": "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
    "type": "SAME_PASSAGE"
@@ -40931,7 +41042,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "d962adf0145b8f5111c011abd28ee6856bcf24f78d3efbce70fc57c8fff2c897"
+  "seed_sha256": "0370a34a24f575ca6df102418fe06cd2adb7af6a5a311cbe18479dba0a52c36c"
  },
  "generic_forms": [
   {
@@ -41591,7 +41702,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 320.8,
+   "x_end": 330.4,
    "x_start": 124.0
   }
  ],
@@ -42675,6 +42786,53 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 79.0,
+    "y": 87,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 37722,
+      "line_start": 37721,
+      "volume": "GM06"
+     },
+     "quote": "on de Corintise bergvolkeren meede genegen waren aldaar ton handel te koomon"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 38627,
+      "line_start": 38626,
+      "volume": "GM06"
+     },
+     "quote": "en hadden die van 't Corintsise gebergte meedo toesegginge gedaen"
+    }
+   ],
+   "id": "H:CORINTISE_BERGVOLKEREN_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de Corintise bergvolkeren / die van 't Corintsise gebergte",
+   "note": "[indrapura_kerinci_track2] Kelompok masyarakat pegunungan Kerinci yang dilaporkan GM VI (Feb & Nov 1712, hlm. 840, 861) bersedia kembali berdagang ke Indrapura/VOC. Tidak ditautkan dengan entri tahun lain.",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Kerinci",
+   "place_id": "PLACE:KERINCI",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "voc": null,
+   "x": 132.4,
+   "y": 87.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:KEYSER_OVERLEDEN_1676",
    "cluster": {
     "x": 35.0,
@@ -42714,6 +42872,53 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 79.0,
+    "y": 90,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 8006,
+      "line_start": 7992,
+      "volume": "GM07"
+     },
+     "quote": "soo tot Marangin ') als Crintjesse *), hier"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 8159,
+      "line_start": 8158,
+      "volume": "GM07"
+     },
+     "quote": "dewijl de volkeren van 't Corintische gebergte desel-"
+    }
+   ],
+   "id": "H:CRINTJESSE_VOLKEREN_1715",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "Crintjesse volkeren / volkeren van 't Corintische gebergte",
+   "note": "[indrapura_kerinci_track2] Atestasi ganda Kerinci pada GM VII (28 Nov 1715, hlm. 175-176 & 179): ke arah timur diundang Sultan Jambi (pembebasan upeti 3 tahun), ke arah barat menjadi pertimbangan pos VOC di Indrapura.",
+   "period": [
+    1715,
+    1715
+   ],
+   "place_hint": "Kerinci",
+   "place_id": "PLACE:KERINCI",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "voc": null,
+   "x": 133.6,
+   "y": 90.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 95.0,
     "y": 86,
     "z": 0.0
@@ -42744,7 +42949,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 132.4,
+   "x": 134.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -42820,7 +43025,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 133.6,
+   "x": 136.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -42857,7 +43062,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 134.8,
+   "x": 137.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -42930,7 +43135,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 136.0,
+   "x": 138.4,
    "y": 85.0,
    "z": 1.5
   },
@@ -43083,6 +43288,90 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 79.0,
+    "y": 43,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD2.md",
+      "line_end": 18655,
+      "line_start": 18629,
+      "volume": "CD2"
+     },
+     "quote": "met de 12 depaus 4) off outsten van Corincien"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/cd/CD2.md",
+      "line_end": 18655,
+      "line_start": 18650,
+      "volume": "CD2"
+     },
+     "quote": "sullen gaan, maar ’t selve op Majutta ter marckt"
+    }
+   ],
+   "id": "H:DUA_BELAS_DEPATI_CORINCIEN_1668",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de 12 depaus off outsten van Corincien",
+   "note": "[indrapura_kerinci_track2] Kolektif dua belas depati/penghulu Kerinci dalam traktat emas 1668 bersama Radja Adil Majutta dan tommagon Katip Moeda (CD2 hlm. 410-411). Tanpa tautan identitas atau sisi kerabat.",
+   "period": [
+    1668,
+    1668
+   ],
+   "place_hint": "Kerinci",
+   "place_id": "PLACE:KERINCI",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "voc": null,
+   "x": 139.6,
+   "y": 43.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 60.0,
+    "y": 88,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 880,
+      "line_start": 878,
+      "volume": "GM07"
+     },
+     "quote": "hadden de 4 hooftregenten van Songy Pagy ^) toesegginge gedaen om haer met die van Corintsche"
+    }
+   ],
+   "id": "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de 4 hooftregenten van Songy Pagy",
+   "note": "[indrapura_kerinci_track2] Empat kepala negeri Sungai Pagu (GM VII, 20 Nov 1713, hlm. 16) berjanji turun membantu sekutu VOC bersama masyarakat Kerinci (Corintsche) saat ancaman pasukan Radja Gagaralam/Saurouassa.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Sungai Pagu",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "polity": "SUNGAI_PAGU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 140.8,
+   "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 52.5,
     "y": 88,
     "z": 0.0
@@ -43113,7 +43402,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 137.2,
+   "x": 142.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -43187,7 +43476,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 138.4,
+   "x": 143.2,
    "y": 142.0,
    "z": 1.5
   },
@@ -43297,7 +43586,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 139.6,
+   "x": 144.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -43334,7 +43623,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 140.8,
+   "x": 145.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -43371,7 +43660,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 142.0,
+   "x": 146.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -43625,7 +43914,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 143.2,
+   "x": 148.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -46633,7 +46922,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 144.4,
+   "x": 149.2,
    "y": 75.0,
    "z": 1.5
   },
@@ -46670,7 +46959,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 145.6,
+   "x": 150.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -46707,7 +46996,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 146.8,
+   "x": 151.6,
    "y": 94.0,
    "z": 1.5
   },
@@ -46744,7 +47033,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 148.0,
+   "x": 152.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -46781,7 +47070,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 149.2,
+   "x": 154.0,
    "y": 77.0,
    "z": 1.5
   },
@@ -46818,7 +47107,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 150.4,
+   "x": 155.2,
    "y": 78.0,
    "z": 1.5
   },
@@ -46892,7 +47181,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 151.6,
+   "x": 156.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -46965,7 +47254,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 152.8,
+   "x": 157.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -47002,7 +47291,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 154.0,
+   "x": 158.8,
    "y": 32.0,
    "z": 1.5
   },
@@ -47039,7 +47328,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 155.2,
+   "x": 160.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -47158,7 +47447,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 156.4,
+   "x": 161.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -47385,7 +47674,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 157.6,
+   "x": 162.4,
    "y": 84.0,
    "z": 1.5
   },
@@ -47422,7 +47711,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 158.8,
+   "x": 163.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -47731,7 +48020,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 160.0,
+   "x": 164.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -47768,7 +48057,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 161.2,
+   "x": 166.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -47887,7 +48176,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 162.4,
+   "x": 167.2,
    "y": 79.0,
    "z": 1.5
   },
@@ -47924,7 +48213,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 163.6,
+   "x": 168.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -48044,7 +48333,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 164.8,
+   "x": 169.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -48654,7 +48943,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 166.0,
+   "x": 170.8,
    "y": 38.0,
    "z": 1.5
   },
@@ -48691,7 +48980,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 167.2,
+   "x": 172.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -48728,7 +49017,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 168.4,
+   "x": 173.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -48765,7 +49054,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 169.6,
+   "x": 174.4,
    "y": 94.0,
    "z": 1.5
   },
@@ -48802,7 +49091,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 170.8,
+   "x": 175.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -48839,7 +49128,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 172.0,
+   "x": 176.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -48876,7 +49165,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 173.2,
+   "x": 178.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -48913,7 +49202,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 174.4,
+   "x": 179.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -48960,7 +49249,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 175.6,
+   "x": 180.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -49007,7 +49296,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 176.8,
+   "x": 181.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -49044,8 +49333,45 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 178.0,
+   "x": 182.8,
    "y": 91.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.594,
+    "y": 92,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12216,
+      "line_start": 12215,
+      "volume": "GM07"
+     },
+     "quote": "onthoofden van den hooPdregent tol Oury ') Radja Ag- meicha"
+    }
+   ],
+   "id": "H:RADJA_AGMEICHA_OURY_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den hooftregent tot Oury Radja Agmeicha",
+   "note": "[indrapura_kerinci_track2] Kepala regent Urai yang dipenggal pasukan Inggris (GM VII, 15 Jan 1717, hlm. 270, ejaan cetak OCR 'hooPdregent tol Oury'); dicatat editor GM sama dengan Radja Achmatsjah (hlm. 270 fn. 4). Tanpa tautan identitas antar-periode.",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Urai",
+   "place_id": "PLACE:UMUM",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "voc": null,
+   "x": 184.0,
+   "y": 92.0,
    "z": 1.5
   },
   {
@@ -49081,7 +49407,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 179.2,
+   "x": 185.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -49122,7 +49448,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 180.4,
+   "x": 186.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -49293,9 +49619,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 94.594,
+    "x": 95.068,
     "y": 92,
-    "z": 0.372
+    "z": -0.775
    },
    "evidence": [
     {
@@ -49323,7 +49649,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 181.6,
+   "x": 187.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -49360,7 +49686,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 182.8,
+   "x": 188.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -49397,7 +49723,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 184.0,
+   "x": 190.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -49434,7 +49760,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 185.2,
+   "x": 191.2,
    "y": 41.5,
    "z": 1.5
   },
@@ -49507,7 +49833,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 186.4,
+   "x": 192.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -49544,7 +49870,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 187.6,
+   "x": 193.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -49581,7 +49907,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 188.8,
+   "x": 194.8,
    "y": 94.0,
    "z": 1.5
   },
@@ -49618,7 +49944,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 190.0,
+   "x": 196.0,
    "y": 95.0,
    "z": 1.5
   },
@@ -49655,7 +49981,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 191.2,
+   "x": 197.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -49748,7 +50074,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 192.4,
+   "x": 198.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -49785,7 +50111,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 193.6,
+   "x": 199.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -49822,7 +50148,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 194.8,
+   "x": 200.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -49859,7 +50185,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 196.0,
+   "x": 202.0,
    "y": 38.0,
    "z": 1.5
   },
@@ -49896,7 +50222,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 197.2,
+   "x": 203.2,
    "y": 42.0,
    "z": 1.5
   },
@@ -49943,7 +50269,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 198.4,
+   "x": 204.4,
    "y": 57.0,
    "z": 1.5
   },
@@ -50016,7 +50342,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 199.6,
+   "x": 205.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -50161,7 +50487,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 200.8,
+   "x": 206.8,
    "y": 135.0,
    "z": 1.5
   },
@@ -50208,7 +50534,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 202.0,
+   "x": 208.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -50245,7 +50571,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 203.2,
+   "x": 209.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -50319,7 +50645,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 204.4,
+   "x": 210.4,
    "y": 88.0,
    "z": 1.5
   },
@@ -50356,7 +50682,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 205.6,
+   "x": 211.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -50393,7 +50719,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 206.8,
+   "x": 212.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -50430,7 +50756,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 208.0,
+   "x": 214.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -50467,7 +50793,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 209.2,
+   "x": 215.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -50504,7 +50830,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 210.4,
+   "x": 216.4,
    "y": 77.0,
    "z": 1.5
   },
@@ -50615,7 +50941,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 211.6,
+   "x": 217.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -50652,7 +50978,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 212.8,
+   "x": 218.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -50689,7 +51015,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 214.0,
+   "x": 220.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -50726,7 +51052,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 215.2,
+   "x": 221.2,
    "y": 90.0,
    "z": 1.5
   },
@@ -50763,7 +51089,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 216.4,
+   "x": 222.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -50800,7 +51126,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 217.6,
+   "x": 223.6,
    "y": 76.0,
    "z": 1.5
   },
@@ -50837,7 +51163,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 218.8,
+   "x": 224.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -50874,7 +51200,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 220.0,
+   "x": 226.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -50911,7 +51237,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 221.2,
+   "x": 227.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -50948,7 +51274,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 222.4,
+   "x": 228.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -50985,7 +51311,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 223.6,
+   "x": 229.6,
    "y": 91.0,
    "z": 1.5
   },
@@ -51032,7 +51358,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 224.8,
+   "x": 230.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -51069,7 +51395,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 226.0,
+   "x": 232.0,
    "y": 91.0,
    "z": 1.5
   },
@@ -51106,7 +51432,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 227.2,
+   "x": 233.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -51180,7 +51506,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 228.4,
+   "x": 234.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -51291,7 +51617,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 229.6,
+   "x": 235.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -51368,7 +51694,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 230.8,
+   "x": 236.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -51415,7 +51741,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 232.0,
+   "x": 238.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -51452,16 +51778,16 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 233.2,
+   "x": 239.2,
    "y": 48.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 95.068,
+    "x": 95.58,
     "y": 92,
-    "z": -0.775
+    "z": 0.756
    },
    "evidence": [
     {
@@ -51489,7 +51815,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 234.4,
+   "x": 240.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -51618,7 +51944,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 235.6,
+   "x": 241.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -51782,6 +52108,43 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 84.0,
+    "y": 92,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12215,
+      "line_start": 12214,
+      "volume": "GM07"
+     },
+     "quote": "tegens de Majuisen regenten Radja Seleman ^)en Rad ja Mangsor"
+    }
+   ],
+   "id": "H:RADJA_MANGSOR_MAJUTTA_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mangsor (Majuisen regent)",
+   "note": "[indrapura_kerinci_track2] Regent Manjuta dalam laporan perang EIC-Glomat (GM VII, 15 Jan 1717, hlm. 270). Berbeda wilayah/tahun dan TIDAK ditautkan dengan Radja Mangsor Indrapura 1692 maupun ejaan Mansur lain.",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Menjuta",
+   "place_id": "PLACE:MENJUTA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "voc": null,
+   "x": 242.8,
+   "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 21.546,
     "y": 86,
     "z": 1.741
@@ -51812,7 +52175,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 236.8,
+   "x": 244.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -51849,7 +52212,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 238.0,
+   "x": 245.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -51959,7 +52322,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 239.2,
+   "x": 246.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -51996,7 +52359,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 240.4,
+   "x": 247.6,
    "y": 90.0,
    "z": 1.5
   },
@@ -52033,7 +52396,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 241.6,
+   "x": 248.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -52070,7 +52433,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 242.8,
+   "x": 250.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -52107,7 +52470,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 244.0,
+   "x": 251.2,
    "y": 95.0,
    "z": 1.5
   },
@@ -52144,7 +52507,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 245.2,
+   "x": 252.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -52181,7 +52544,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 246.4,
+   "x": 253.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -52218,7 +52581,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 247.6,
+   "x": 254.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -52255,7 +52618,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 248.8,
+   "x": 256.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -53632,7 +53995,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 250.0,
+   "x": 257.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -53853,7 +54216,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 251.2,
+   "x": 258.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -53890,7 +54253,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 252.4,
+   "x": 259.6,
    "y": 142.0,
    "z": 1.5
   },
@@ -54461,7 +54824,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 253.6,
+   "x": 260.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -54498,7 +54861,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 254.8,
+   "x": 262.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -54535,7 +54898,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 256.0,
+   "x": 263.2,
    "y": 79.0,
    "z": 1.5
   },
@@ -54572,7 +54935,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 257.2,
+   "x": 264.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -54609,7 +54972,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 258.4,
+   "x": 265.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -54646,7 +55009,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 259.6,
+   "x": 266.8,
    "y": 94.0,
    "z": 1.5
   },
@@ -54683,7 +55046,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 260.8,
+   "x": 268.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -54720,7 +55083,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 262.0,
+   "x": 269.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -54794,7 +55157,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 263.2,
+   "x": 270.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -54891,7 +55254,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 264.4,
+   "x": 271.6,
    "y": 79.0,
    "z": 1.5
   },
@@ -54928,7 +55291,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 265.6,
+   "x": 272.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -54965,7 +55328,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 266.8,
+   "x": 274.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -55039,7 +55402,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 268.0,
+   "x": 275.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -55080,7 +55443,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 269.2,
+   "x": 276.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -55117,7 +55480,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 270.4,
+   "x": 277.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -55154,7 +55517,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 271.6,
+   "x": 278.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -55191,7 +55554,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 272.8,
+   "x": 280.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -55231,6 +55594,43 @@
    "x": 0.0,
    "y": 48.0,
    "z": 3.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 83.594,
+    "y": 92,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 12215,
+      "line_start": 12214,
+      "volume": "GM07"
+     },
+     "quote": "tegens de Majuisen regenten Radja Seleman ^)en Rad ja Mangsor"
+    }
+   ],
+   "id": "H:RADJA_SELEMAN_MAJUTTA_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Seleman (Majuisen regent)",
+   "note": "[indrapura_kerinci_track2] Regent Manjuta yang menjadi sasaran tindakan Inggris sebelum pecahnya perang Sultan Glomat (GM VII, 15 Jan 1717, hlm. 270). Tidak ditautkan ke nama Radja Sulaiman tahun lain.",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Menjuta",
+   "place_id": "PLACE:MENJUTA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "voc": null,
+   "x": 281.2,
+   "y": 92.0,
+   "z": 1.5
   },
   {
    "anchor": "H:RADJA_MALAPHAR_1663",
@@ -55302,7 +55702,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 274.0,
+   "x": 282.4,
    "y": 85.0,
    "z": 1.5
   },
@@ -55339,7 +55739,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 275.2,
+   "x": 283.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -55376,7 +55776,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 276.4,
+   "x": 284.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -55413,7 +55813,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 277.6,
+   "x": 286.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -55460,7 +55860,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 278.8,
+   "x": 287.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -55497,7 +55897,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 280.0,
+   "x": 288.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -55534,7 +55934,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 281.2,
+   "x": 289.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -55571,16 +55971,16 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 282.4,
+   "x": 290.8,
    "y": 87.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 95.58,
+    "x": 93.917,
     "y": 92,
-    "z": 0.756
+    "z": -0.192
    },
    "evidence": [
     {
@@ -55608,7 +56008,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 283.6,
+   "x": 292.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -55682,7 +56082,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 284.8,
+   "x": 293.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -55719,7 +56119,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 286.0,
+   "x": 294.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -55756,7 +56156,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 287.2,
+   "x": 295.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -55793,7 +56193,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 288.4,
+   "x": 296.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -55866,7 +56266,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 289.6,
+   "x": 298.0,
    "y": 81.0,
    "z": 1.5
   },
@@ -55903,7 +56303,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 290.8,
+   "x": 299.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -55940,7 +56340,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 292.0,
+   "x": 300.4,
    "y": 99.0,
    "z": 1.5
   },
@@ -55977,7 +56377,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 293.2,
+   "x": 301.6,
    "y": 99.0,
    "z": 1.5
   },
@@ -56014,7 +56414,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 294.4,
+   "x": 302.8,
    "y": 68.0,
    "z": 1.5
   },
@@ -56123,7 +56523,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 295.6,
+   "x": 304.0,
    "y": 41.5,
    "z": 1.5
   },
@@ -56160,7 +56560,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 296.8,
+   "x": 305.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -56197,7 +56597,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 298.0,
+   "x": 306.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -56542,7 +56942,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 299.2,
+   "x": 307.6,
    "y": 84.0,
    "z": 1.5
   },
@@ -56697,7 +57097,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 300.4,
+   "x": 308.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -56853,7 +57253,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 301.6,
+   "x": 310.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -56930,7 +57330,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 302.8,
+   "x": 311.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -56967,16 +57367,16 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 304.0,
+   "x": 312.4,
    "y": 96.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 93.917,
+    "x": 96.038,
     "y": 92,
-    "z": -0.192
+    "z": -0.66
    },
    "evidence": [
     {
@@ -57004,16 +57404,16 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 305.2,
+   "x": 313.6,
    "y": 92.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 84.0,
+    "x": 84.068,
     "y": 92,
-    "z": 0.0
+    "z": -0.775
    },
    "evidence": [
     {
@@ -57041,7 +57441,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 306.4,
+   "x": 314.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -57078,7 +57478,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 307.6,
+   "x": 316.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -57281,7 +57681,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 308.8,
+   "x": 317.2,
    "y": 70.0,
    "z": 1.5
   },
@@ -57318,7 +57718,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 310.0,
+   "x": 318.4,
    "y": 70.0,
    "z": 1.5
   },
@@ -57365,7 +57765,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 311.2,
+   "x": 319.6,
    "y": 81.0,
    "z": 1.5
   },
@@ -57402,7 +57802,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 312.4,
+   "x": 320.8,
    "y": 57.0,
    "z": 1.5
   },
@@ -57511,7 +57911,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 313.6,
+   "x": 322.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -57594,7 +57994,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 314.8,
+   "x": 323.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -57668,7 +58068,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 316.0,
+   "x": 324.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -57752,7 +58152,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 317.2,
+   "x": 325.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -57863,7 +58263,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 318.4,
+   "x": 326.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -57900,7 +58300,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 319.6,
+   "x": 328.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -58045,7 +58445,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 320.8,
+   "x": 329.2,
    "y": 48.0,
    "z": 1.5
   },
@@ -58084,6 +58484,43 @@
    "x": 80.0,
    "y": 48.0,
    "z": -7.4
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 77.58,
+    "y": 81,
+    "z": 0.756
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 19441,
+      "line_start": 19440,
+      "volume": "GM06"
+     },
+     "quote": "Tot Indrapoura is overleden den ouden Zulthan Mametchia en dat r\\jk alsoo geraakt aan den jongen Radzja Passisser"
+    }
+   ],
+   "id": "H:ZULTHAN_MAMETCHIA_WAFAT_1706",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den ouden Zulthan Mametchia (overleden 1706)",
+   "note": "[indrapura_kerinci_track2] Catatan wafatnya Sultan Mametchia tua di Indrapura (GM VI, 30 Nov 1706, hlm. 433) dan beralihnya kerajaan ke Radzja Passisser muda. Disimpan terpisah untuk membedakan kronologi pemegang tanpa menggabungkan tokoh secara otomatis.",
+   "period": [
+    1706,
+    1706
+   ],
+   "place_hint": "Indrapura",
+   "place_id": "PLACE:INDRAPURA",
+   "polity": "INDRAPURA",
+   "title_line_id": null,
+   "voc": null,
+   "x": 330.4,
+   "y": 81.0,
+   "z": 1.5
   }
  ],
  "layout": {
@@ -68060,7 +68497,7 @@
    "lane_z": 0,
    "last_year": 1717,
    "n_attestations": 14,
-   "n_holders": 4,
+   "n_holders": 6,
    "pattern": "menj?utt?a|mandj?utt?a|manjutt?a|ma?j[ul]+[tl][tl]?[ae]|muko-?muko",
    "researcher_glosses": [],
    "slot_x": 84,
@@ -68283,7 +68720,7 @@
    "lane_z": -10,
    "last_year": 1779,
    "n_attestations": 17,
-   "n_holders": 2,
+   "n_holders": 3,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
    "researcher_glosses": [],
    "slot_x": 60,
@@ -68407,7 +68844,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 128,
-   "n_holders": 52,
+   "n_holders": 53,
    "pattern": "[iïf]?ndra\\s*-?\\s*p[a-z]{0,3}r|indera",
    "researcher_glosses": [],
    "slot_x": 77,
@@ -68790,6 +69227,29 @@
    "variants": []
   },
   {
+   "first_year": 1668,
+   "gloss": "Kerinci; ejaan sumber Corincien, Corintise gebergte, Corintsche, Crintjesse, Corintijs gebergte",
+   "id": "PLACE:KERINCI",
+   "label": "Kerinci (Corincien / Corintise)",
+   "lane_z": -10,
+   "last_year": 1715,
+   "n_attestations": 0,
+   "n_holders": 3,
+   "pattern": "corin\\w*|crintj\\w*|kerinc\\w*|korint\\w*",
+   "researcher_glosses": [],
+   "slot_x": 79,
+   "source_forms": [],
+   "status": "SUMBER",
+   "variants": [
+    "Corincien",
+    "Corintise gebergte",
+    "Corintsise gebergte",
+    "Corintsche",
+    "Crintjesse",
+    "Corintijs gebergte"
+   ]
+  },
+  {
    "first_year": 1637,
    "gloss": "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang",
    "id": "PLACE:LUAR",
@@ -68819,7 +69279,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 19,
-   "n_holders": 43,
+   "n_holders": 44,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,
@@ -74591,6 +75051,10 @@
     {
      "basis": "TUMPANG_LOKATOR",
      "holder_id": "H:RADZJA_PASSISSER_INDRAPURA_1706"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:ZULTHAN_MAMETCHIA_WAFAT_1706"
     }
    ],
    "id": "CH027",
@@ -78195,6 +78659,14 @@
     "source_page": "0344;0347",
     "title": "1685: laporan VOC mencatat kekecualian Spoeno milik Soetang Nangsatij dan Dato Marra di Sapuloh Bandar serta ikrar setia Soetang Nansatij dari Palangai",
     "year": 1685
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-323",
+    "source_document": "GM4",
+    "source_page": "813-814",
+    "title": "Indrapura membuka akses Inggris usai gagal memperoleh bantuan vs Manjuta dan sengketa cukai dari Van Leene",
+    "year": 1685
    }
   ],
   "1686": [
@@ -78536,6 +79008,14 @@
     "source_document": "GM5",
     "source_page": "413;473-474;540",
     "title": "1691-1692: Perang Radja Nangsatti dari Siguntur dan Raja Hitam Tarusan hingga kabar Nangsatti tewas tertimbun longsor gunung",
+    "year": 1692
+   },
+   {
+    "event_type": "suksesi",
+    "id": "LM-324",
+    "source_document": "GM5",
+    "source_page": "538-539",
+    "title": "Mametchia alihkan pemerintahan ke kemenakan Radja Mangsor akibat utang ke Inggris; 3 oknum Pulau Cingkuak langgar perintah Padang",
     "year": 1692
    }
   ],
@@ -78915,6 +79395,14 @@
     "source_page": "0086;0087",
     "title": "Laporan April 1706: Sultan Muhametchia Indrapura wafat; penggantinya yang muda, Radja Passisier, menurut Ayer Haji berpihak pada Inggris; Padang mengutus Datou Bandara yang bukan kerabatnya untuk membujuknya",
     "year": 1706
+   },
+   {
+    "event_type": "suksesi",
+    "id": "LM-325",
+    "source_document": "GM6",
+    "source_page": "433",
+    "title": "Wafatnya Sultan Mametchia tua di Indrapura dan beralihnya takhta kepada Radja Passisser muda",
+    "year": 1706
    }
   ],
   "1707": [
@@ -79133,6 +79621,22 @@
     "source_page": "",
     "title": "GM 1712: Djouhan Palawan Alam mengirim surat atas nama Panglima Radja dan Radja Parompouang, janda panglima terdahulu, berisi pengkhianatan; VOC menilai surat itu rekayasa untuk membawa pantai kembali ke bawah Aceh; Hoofdregent Radja Poety dari Pauw diduga bersekongkol dengan musuh",
     "year": 1712
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-326",
+    "source_document": "GM6",
+    "source_page": "840",
+    "title": "Radja Pasissir Barat ajukan pemulihan pos VOC Indrapura seiring penyatuan Manjuta dan minat dagang Kerinci",
+    "year": 1712
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-327",
+    "source_document": "GM6",
+    "source_page": "861",
+    "title": "Janji dagang pegunungan Kerinci mendorong usulan pemindahan faktorij Air Haji ke muara Indrapura",
+    "year": 1712
    }
   ],
   "1713": [
@@ -79151,6 +79655,14 @@
     "source_page": "0139",
     "title": "Surat Melayu: para pengirim menyatakan setia pada kontrak dengan Commandeur lama dan Panglima Radja lama, dan menyebut \"onse ponglou radja parampouan\" sebagai borge (penjamin) bagi mereka",
     "year": 1713
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-328",
+    "source_document": "GM7",
+    "source_page": "16",
+    "title": "Sultan Indrapura mediasi krisis Padang 1713; empat kepala Sungai Pagu dan Kerinci berjanji membantu sekutu VOC",
+    "year": 1713
    }
   ],
   "1714": [
@@ -79161,6 +79673,32 @@
     "source_page": "364",
     "title": "Fort Marlborough menggantikan York Fort, lokasi lama tak sehat",
     "year": 1714
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-329",
+    "source_document": "GM7",
+    "source_page": "101",
+    "title": "Mayoritas penduduk Manjuta mengungsi ke Indrapura menghindari pemerasan Inggris",
+    "year": 1714
+   }
+  ],
+  "1715": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-330",
+    "source_document": "GM7",
+    "source_page": "175-176",
+    "title": "Sultan Jambi mengundang penghulu Marangin dan Kerinci serta membebaskan upeti tiga tahun demi lada",
+    "year": 1715
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-331",
+    "source_document": "GM7",
+    "source_page": "179",
+    "title": "Sultan Indrapura dan 10 mantri ajukan pagar VOC; Padang menonjolkan kedekatan jalur Kerinci",
+    "year": 1715
    }
   ],
   "1716": [
@@ -79204,6 +79742,14 @@
     "source_document": "8506",
     "source_page": "0046",
     "title": "April 1717: Panglima dan 12 Penghulu Padang memohon agar Radja Nan Satij yang dahulu dibawa kapten Melayu dari Padang diizinkan kembali",
+    "year": 1717
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-332",
+    "source_document": "GM7",
+    "source_page": "270-271",
+    "title": "Sultan Glomat mengungsi ke pegunungan Kerinci usai aksi Inggris atas Urai dan Manjuta; Radja Pasisser tolak tawaran EIC",
     "year": 1717
    }
   ],
@@ -79566,6 +80112,14 @@
     "source_document": "kathirithamby-1965",
     "source_page": "68",
     "title": "Walsh pulang (Agu 1754); Pybus memutuskan tidak mengunjungi pos luar karena waktu dan biaya",
+    "year": 1754
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-333",
+    "source_document": "GM12",
+    "source_page": "190",
+    "title": "Kayu manis liar terbaik Sumatra dari pegunungan Kerinci disalurkan ke Bengkulu dan Pulau Cingkuak",
     "year": 1754
    }
   ],
@@ -80352,6 +80906,21 @@
    ],
    "volumes": [
     "DR1666-1667"
+   ]
+  },
+  "H:DUA_BELAS_DEPATI_CORINCIEN_1668": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-044",
+    "LM-045",
+    "LM-046",
+    "LM-047"
+   ],
+   "source_documents": [
+    "CD2"
+   ],
+   "volumes": [
+    "CD2"
    ]
   },
   "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767": {

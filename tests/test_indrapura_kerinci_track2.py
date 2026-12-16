@@ -8,6 +8,8 @@ import csv
 import importlib.util
 import json
 import re
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -18,8 +20,19 @@ VEEVERS_CSV = DATA_DIR / "veevers_claims_cross_test.csv"
 CAUSAL_CSV = DATA_DIR / "indrapura_kerinci_causality_tests.csv"
 REPORT_MD = DATA_DIR / "indrapura_kerinci_veevers_report.md"
 ONTOLOGY_JSON = ROOT / "data" / "power_relations" / "indrapura_kerinci_i2_relational_validation_artifact_v2_1.json"
+MIGRATED_ONTOLOGY_JSON = ROOT / "data" / "power_relations" / "migrated_v2_1" / "indrapura_kerinci_i2_relational_validation_artifact_v2_1.json"
 VALIDATOR_PY = ROOT / "scripts" / "research_validators" / "validate_power_relation_ontology.py"
+PROTO_VALIDATOR_PY = ROOT / "scripts" / "research_validators" / "validate_multi_case_power_relations_prototype.py"
 VEEVERS_MD = ROOT / "docs" / "the-origins-of-the-british-empire-in-asia.md"
+LINIMASA_CSV = ROOT / "data" / "research" / "linimasa_events.csv"
+SEED_JSON = ROOT / "data" / "research" / "adat_tree" / "adat_tree_seed.json"
+VIZ_JSON = ROOT / "tools" / "adat_viz" / "data" / "viz_data.json"
+BANNED_OVERCLAIM_RE = re.compile(
+    r"\b(terbukti|dikonfirmasi|terkonfirmasi|mengonfirmasi|membuktikan|identik|pasti|mutlak|tuntas"
+    r"|sovereignty|definitely|certainly|payoff|equilibrium|winner|loser|prove|proves|proving|proven)\b"
+    r"|orang yang sama",
+    re.I,
+)
 
 LAYER_STATUS_MAP = {
     "VOC_CETAK_CD": "KORPUS_CETAK",
@@ -122,17 +135,25 @@ class Track2IndrapuraKerinciTest(unittest.TestCase):
         self.assertIn("D-6", by_test["CT-01"]["hypothesis"])
         self.assertIn("reciprocal_breach", by_test["CT-01"]["d6_bilateral_check"])
         self.assertIn("contractual_dispute", by_test["CT-01"]["d6_bilateral_check"])
+        self.assertEqual(by_test["CT-01"]["verdict"], "TERDUKUNG_D6_CONTRACTUAL_DISPUTE")
         self.assertEqual(by_test["CT-02"]["verdict"], "TERFALSIFIKASI_SEBAGAI_KEBIJAKAN_PUSAT_VOC")
+        self.assertEqual(by_test["CT-05"]["verdict"], "TERDUKUNG_PARSIAL_INTERAKTIF")
         self.assertEqual(by_test["CT-06"]["verdict"], "TIDAK_DIOTORISASI_F3_BLOCKED")
         self.assertIn("A_Hawkes_historical_fit = 0", by_test["CT-06"]["hawkes_boundary_note"])
 
     def test_i2_v2_1_ontology_passes_official_validator_and_non_identity_rules(self):
+        self.assertEqual(
+            ONTOLOGY_JSON.read_bytes(),
+            MIGRATED_ONTOLOGY_JSON.read_bytes(),
+            "Migrated I2 V2.1 JSON diverged from data/power_relations copy",
+        )
         res = self.validator_mod.validate_artifact(self.ontology, ONTOLOGY_JSON)
         counts = res.to_dict()["counts"]
         self.assertTrue(res.passed, f"Ontology validation failed: {res.to_dict()}")
         self.assertEqual(res.ontology_version, "V2.1")
         self.assertEqual(counts["CRITICAL"], 0)
         self.assertEqual(counts["ERROR"], 0)
+        self.assertEqual(counts["WARNING"], 0)
 
         self.assertGreater(len(self.ontology.get("commercial_rights", [])), 0)
         self.assertGreater(len(self.ontology.get("right_modifications", [])), 0)
@@ -149,6 +170,44 @@ class Track2IndrapuraKerinciTest(unittest.TestCase):
         for sid in sultans:
             non_ids = {x["actor_id"] for x in actors_by_id[sid]["explicit_non_identity_with"]}
             self.assertEqual(non_ids, sultans - {sid}, sid)
+
+    def test_zero_overclaim_and_promotion_to_linimasa_ranji_and_graph_prototype(self):
+        for p in (CORPUS_CSV, VEEVERS_CSV, CAUSAL_CSV, REPORT_MD, ONTOLOGY_JSON):
+            txt = p.read_text(encoding="utf-8")
+            m = BANNED_OVERCLAIM_RE.search(txt)
+            if m:
+                self.fail(f"Banned overclaim word {m.group(0)!r} in {p.name}")
+
+        with LINIMASA_CSV.open(encoding="utf-8", newline="") as f:
+            lin_rows = list(csv.DictReader(f))
+        promoted_lin = [r for r in lin_rows if "[indrapura_kerinci_track2]" in r["notes"]]
+        self.assertEqual(len(promoted_lin), 11)
+        self.assertTrue(all(r["source_document"] in {"GM4", "GM5", "GM6", "GM7", "GM12"} for r in promoted_lin))
+        for r in promoted_lin:
+            self.assertIsNone(BANNED_OVERCLAIM_RE.search(r["title"] + " " + r["notes"]), r["title"])
+        # Secondary Veevers and Tambo must never enter linimasa_events.csv via Track 2
+        self.assertEqual(len([r for r in lin_rows if "the-origins-of-the-british-empire" in r["text_asli"]]), 0)
+        self.assertEqual(len([r for r in promoted_lin if "Tambo" in r["notes"]]), 0)
+
+        sys.path.insert(0, str(ROOT / "tools"))
+        from adat_tree import schema as S  # noqa: E402
+        seed = json.loads(SEED_JSON.read_text(encoding="utf-8"))
+        self.assertEqual(S.validate(seed), [])
+        promoted_h = [h for h in seed["holders"] if "[indrapura_kerinci_track2]" in (h.get("note") or "")]
+        self.assertEqual(len(promoted_h), 8)
+        for h in promoted_h:
+            self.assertEqual(h["identity_status"], "UNRESOLVED", h["holder_id"])
+            self.assertIsNone(BANNED_OVERCLAIM_RE.search(h["note"]), h["holder_id"])
+
+        viz = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        places = {p["id"]: p for p in viz["places"]}
+        self.assertIn("PLACE:KERINCI", places)
+        self.assertGreaterEqual(places["PLACE:KERINCI"]["n_holders"], 3)
+
+        proc = subprocess.run([sys.executable, str(PROTO_VALIDATOR_PY)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("CHECKS PASSED: 29/29", proc.stdout)
+        self.assertIn("VALIDATION RESULT: PASS", proc.stdout)
 
 
 if __name__ == "__main__":

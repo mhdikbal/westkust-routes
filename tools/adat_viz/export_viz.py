@@ -90,7 +90,7 @@ GROUPS = [
 ]
 # Pemetaan tempat atestasi roster ke kelompok tata letak (pola ejaan sumber; urutan penting).
 PLACE_GROUPS = [
-    ("INDRAPURA", r"indra|indera|majut|menjut|manjut|batan?g?\s*-?capas|bantaen|ajer\s*hadj|ayer\s*haji"),
+    ("INDRAPURA", r"indra|indera|majut|menjut|manjut|batan?g?\s*-?capas|bantaen|ajer\s*hadj|ayer\s*haji|corin|crintj|kerinc|korint"),
     ("PAINAN", r"pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|sill?ida|selida|salida|bunga|bong[ae]|banda|songy|sungai\s*pagu|pagou|ba[yj]ang|tarus|troes|trous|chinco|sinco"),
     ("PADANG_UTARA", r"padang|cott?a\s*-?t[ae]ng|cotat|koto|pauw|pauh|pr[iy]?aman|pariaman|ti[ck]+o|tiku|ticou|calip|galiff|pasaman|baros|barus|sinckel|singkel|bangis"),
 ]
@@ -134,6 +134,8 @@ PLACE_DEFS = [
     ("PLACE:PAUH", "Pauw / Pauh", r"pa+e?uw|pauh|paoeh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
     ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
     ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan|ou?lacc?[ak]n?|ulaka\b", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
+    ("PLACE:KERINCI", "Kerinci (Corincien / Corintise)", r"corin\w*|crintj\w*|kerinc\w*|korint\w*",
+     "Kerinci; ejaan sumber Corincien, Corintise gebergte, Corintsche, Crintjesse, Corintijs gebergte", "SUMBER"),
     ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\bmanna\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
     ("PLACE:UMUM", "Pesisir barat (tempat tak tentu)", r"$^", "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan", "SUMBER"),
 ]
@@ -146,7 +148,7 @@ PLACE_SLOTS = {
     "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
     "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
     "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:KUBUANG_TIGO_BALEH": (47, -10), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
-    "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:SIGUNTUR": (38.5, -4), "PLACE:LUBUK_ALUNG": (19, -4), "PLACE:UMUM": (95, 0),
+    "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:SIGUNTUR": (38.5, -4), "PLACE:LUBUK_ALUNG": (19, -4), "PLACE:KERINCI": (79, -10), "PLACE:UMUM": (95, 0),
     "PLACE:ANAK_SUNGAI": (91, 0),
 }
 GOLDEN = 2.399963229728653
@@ -160,7 +162,8 @@ PLACE_VARIANTS = {
     "PLACE:SILLIDA": ["Sillida", "Selida", "Sileda", "Salida"],
     "PLACE:TIKU": ["Tiku", "Ticou", "Tico", "Bandaer Calipha", "Bandhaer Galiffa"],
     "PLACE:MENJUTA": ["Menjuta", "Manjuta", "Majutte", "Majuta"],
-    "PLACE:INDRAPURA": ["Indrapura", "Indrapoura", "Indrapoera", "Indrapouri"],
+    ("PLACE:INDRAPURA"): ["Indrapura", "Indrapoura", "Indrapoera", "Indrapouri"],
+    "PLACE:KERINCI": ["Corincien", "Corintise gebergte", "Corintsise gebergte", "Corintsche", "Crintjesse", "Corintijs gebergte"],
 }
 
 

@@ -31,15 +31,17 @@ CASE_FILES = {
     "kototangah": "koto_tangah_destruction_cycle_relational_validation_artifact_v2_1_migrated.json",
     "tiku": "tiku_1625_1740_relational_validation_artifact_v2_1_migrated.json",
     "sillida": "sillida_resource_governance_relational_validation_artifact_v2_1_migrated.json",
+    "indrapura_kerinci_i2": "indrapura_kerinci_i2_relational_validation_artifact_v2_1.json",
 }
-# Recorded by the migration-phase audit (ATLAS_POWER_RELATION_V2_1_ARTIFACT_MIGRATION_AUDIT.md SS10);
-# re-verified here as this prototype's own chain-of-custody continuity check.
+# Recorded by the migration-phase audit (ATLAS_POWER_RELATION_V2_1_ARTIFACT_MIGRATION_AUDIT.md SS10)
+# plus Track 2 Indrapura-Kerinci I2 V2.1 artifact checksum.
 EXPECTED_SHA256 = {
     "painan": "af6ba01972f038f9b9bca9515f59db78f9e1e7b84dd2ba566f32b9c2af562bdc",
     "natal": "5b32aaabd38425103869dbb1d5c04e8924a4974df2f677bebdbb720e4734e873",
     "kototangah": "a57b20bd80d49ae44f5df1b5569800a106648815ba3ad208c00e048f4d1e7a7d",
     "tiku": "04da257f4153933a5fd0990ccf9cb49a8980410239ceefbfaf84c52bf554854b",
     "sillida": "c43f986530625f8996d60076cf68973018e4dca476904a5195e63ddeae4c65f8",
+    "indrapura_kerinci_i2": "3dbc7da2b90ab67e73d69c00c91d8b4c4cbdfd39bf90f871e5de454acf49e761",
 }
 
 # Mirrors scripts/research_validators/power_relation_ontology_rules.json's own
@@ -102,8 +104,8 @@ def main():
             not checksum_mismatches, f"mismatches={checksum_mismatches}")
 
     # 2. generalized validator remains available and produces the expected pass/fail pattern
-    # (Painan/Koto Tangah/Sillida PASS; Natal/Tiku FAIL only on pre-existing, disclosed gaps)
-    expected_pass = {"painan": True, "natal": False, "kototangah": True, "tiku": False, "sillida": True}
+    # (Painan/Koto Tangah/Sillida/Indrapura-Kerinci I2 PASS; Natal/Tiku FAIL only on pre-existing, disclosed gaps)
+    expected_pass = {"painan": True, "natal": False, "kototangah": True, "tiku": False, "sillida": True, "indrapura_kerinci_i2": True}
     gv_mismatches = []
     for case_id, filename in CASE_FILES.items():
         proc = subprocess.run([sys.executable, str(GENERALIZED_VALIDATOR), str(MIGRATED_DIR / filename), "--json"],
@@ -122,11 +124,11 @@ def main():
     missing_cases = [c for c in CASE_FILES if f'id: "{c}"' not in js]
     r.check(3, "all 5 cases registered in prototype.js CASES_DEF", not missing_cases, f"missing={missing_cases}")
 
-    # 4. all 5 case fetch paths point only into data/power_relations/migrated_v2_1/ (never the originals)
+    # 4. all 6 case fetch paths point only into data/power_relations/migrated_v2_1/ (never the originals)
     fetch_paths = re.findall(r'path:\s*"([^"]+)"', js)
     bad_paths = [p for p in fetch_paths if "migrated_v2_1" not in p or ".." not in p]
-    r.check(4, "all 5 case paths are relative and point only into data/power_relations/migrated_v2_1/",
-            len(fetch_paths) == 5 and not bad_paths, f"paths={fetch_paths}")
+    r.check(4, "all 6 case paths are relative and point only into data/power_relations/migrated_v2_1/",
+            len(fetch_paths) == 6 and not bad_paths, f"paths={fetch_paths}")
 
     # 5. case switcher implemented and wired
     r.check(5, "case switcher implemented (setupCaseSwitcher/switchCase) and case-switcher container in HTML",
@@ -244,7 +246,7 @@ def main():
 
     # 28. required status-banner lines present
     banner_lines = ["RESEARCH PROTOTYPE", "NONPRODUCTION",
-                     "PAINAN / NATAL / KOTO TANGAH / TIKU / SILLIDA",
+                     "PAINAN / NATAL / KOTO TANGAH / TIKU / SILLIDA / INDRAPURA-KERINCI I2",
                      "NOT CONNECTED TO THE PUBLIC ATLAS, API, DATABASE, OR GRAPHIFY"]
     banners_present = all(b in html for b in banner_lines)
     r.check(28, "all required status-banner lines present in index.html", banners_present)

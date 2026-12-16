@@ -107,9 +107,9 @@ class ReadingMarkers(unittest.TestCase):
 
     def test_linimasa_events_csv_untouched(self):
         raw = (ROOT / "data/research/linimasa_events.csv").read_text(encoding="utf-8")
-        self.assertEqual(len(list(csv.DictReader(raw.splitlines()))), 322)   # +10 Aceh, +17 HTR
+        self.assertEqual(len(list(csv.DictReader(raw.splitlines()))), 333)   # +10 Aceh, +17 HTR, +11 Track 2 Indrapura-Kerinci GM
         self.assertNotIn("BACAAN_RANJI", raw)
-        self.assertEqual(len(self.v["timeline"] and [e for l in self.v["timeline"].values() for e in l]), 322)
+        self.assertEqual(len(self.v["timeline"] and [e for l in self.v["timeline"].values() for e in l]), 333)
 
     def test_pattern_group_is_exactly_the_five_rows(self):
         members = {x["id"] for x in self.m if x.get("pattern_group") == PATTERN_GROUP}

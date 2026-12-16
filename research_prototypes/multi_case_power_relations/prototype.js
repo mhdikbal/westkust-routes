@@ -1,13 +1,13 @@
 /*
  * Multi-case power-relation research prototype — NONPRODUCTION.
  *
- * Reads exactly 5 files, read-only, all under data/power_relations/migrated_v2_1/ (the Draft
- * V2.1 migrated copies produced during the artifact-migration phase; strict supersets of the
- * 5 frozen originals under data/power_relations/, which this page never reads).
+ * Reads 6 files, read-only, all under data/power_relations/migrated_v2_1/ (the Draft
+ * V2.1 migrated copies produced during the artifact-migration phase plus Indrapura-Kerinci I2;
+ * strict supersets of the 5 frozen originals under data/power_relations/, which this page never reads).
  *
  * No API call, no database access, no Graphify access, no production import. Never mutates a
  * fetched artifact object. Never merges actors or relations across cases — the case switcher
- * moves between 5 independently-scoped, independently-authored artifacts; an actor_id that
+ * moves between 6 independently-scoped, independently-authored artifacts; an actor_id that
  * happens to recur (e.g. ACTOR_VOC in more than one case's own file) is reported as a diagnostic
  * fact on the Case Index view, never silently treated as the same in-memory object across cases.
  *
@@ -23,6 +23,7 @@ const CASES_DEF = [
   { id: "kototangah", label: "Koto Tangah", path: "../../data/power_relations/migrated_v2_1/koto_tangah_destruction_cycle_relational_validation_artifact_v2_1_migrated.json" },
   { id: "tiku", label: "Tiku 1625-1740", path: "../../data/power_relations/migrated_v2_1/tiku_1625_1740_relational_validation_artifact_v2_1_migrated.json" },
   { id: "sillida", label: "Sillida", path: "../../data/power_relations/migrated_v2_1/sillida_resource_governance_relational_validation_artifact_v2_1_migrated.json" },
+  { id: "indrapura_kerinci_i2", label: "Indrapura-Kerinci I2", path: "../../data/power_relations/migrated_v2_1/indrapura_kerinci_i2_relational_validation_artifact_v2_1.json" },
 ];
 
 // Mirrors scripts/research_validators/power_relation_ontology_rules.json's own
@@ -206,7 +207,7 @@ function renderCaseIndex(root) {
   root.innerHTML = "";
   root.appendChild(el("h1", { id: "caseindex-heading", text: "Case Index" }));
   root.appendChild(el("div", { class: "warning-box", text:
-    "RESEARCH-ONLY WARNING: This page renders 5 reviewed, nonproduction Draft V2.1 artifacts, one " +
+    "RESEARCH-ONLY WARNING: This page renders 6 reviewed, nonproduction Draft V2.1 artifacts, one " +
     "case at a time. It is not the public Atlas and does not represent Atlas coverage generally. " +
     "Cases are never merged — switching cases fully replaces the actor/relation set in every other " +
     "view; nothing here builds one shared cross-case graph." }));
