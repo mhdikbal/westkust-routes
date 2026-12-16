@@ -115,6 +115,28 @@ class NangsattiAuditWaves(unittest.TestCase):
         self.assertIn(("GM6", "107;147;182", "1700"), keys)
         self.assertIn(("8368", "0304", "1702"), keys)
 
+    def test_wave5_bandarx_and_bayang_holders(self):
+        want_w5 = {
+            "H:SOETANG_NANGSATIJ_PALANGAI_1685": "PLACE:BANDAR_X",
+            "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686": "PLACE:BANDAR_X",
+            "H:RADJA_NANSATI_BAYANG_1690": "PLACE:BAYANG",
+            "H:SOETTA_NANGSATTIJ_BAYANG_1726": "PLACE:BAYANG",
+        }
+        for hid, pid in want_w5.items():
+            self.assertIn(hid, self.hm_seed, hid)
+            self.assertEqual(self.hm_seed[hid]["title_line_id"], "TITLE:RADJA_NANGSATTI", hid)
+            self.assertEqual(self.hm_seed[hid]["identity_status"], "UNRESOLVED", hid)
+            self.assertEqual(self.hm_viz[hid]["place_id"], pid, hid)
+            self.assertIn("HTR_UNCHECKED", self.hm_seed[hid]["note"], hid)
+
+        pairs = {(e["from"], e["to"]) for e in self.viz["edges"] if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI"}
+        self.assertIn(("H:SOETANG_NANGSATIJ_PALANGAI_1685", "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686"), pairs)
+        self.assertIn(("H:RADJA_NANSATI_BAYANG_1690", "H:SOETTA_NANGSATTIJ_BAYANG_1726"), pairs)
+
+        keys = {(r["source_document"], r["source_page"], r["year"]) for r in self.lin}
+        for k in [("8490", "0344;0347", "1685"), ("8491", "0278", "1686"), ("8494", "0160", "1690"), ("8515", "0261", "1726")]:
+            self.assertIn(k, keys)
+
 
 if __name__ == "__main__":
     unittest.main()

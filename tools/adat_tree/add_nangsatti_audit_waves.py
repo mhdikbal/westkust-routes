@@ -308,7 +308,49 @@ WAVE_4 = [
     ),
 ]
 
-HOLDERS = WAVE_2 + WAVE_3 + WAVE_4
+WAVE_5 = [
+    H_htr(
+        "H:SOETANG_NANGSATIJ_PALANGAI_1685",
+        "soetang nangsatij / soetang nansatij vande palangij",
+        "Palangai / Sungai Tunu (palangij, spoeno, Bandar X)",
+        "1685",
+        [
+            ev("8490", "0344", 16, 21),
+            ev("8490", "0347", 31, 35),
+        ],
+        "Laporan VOC 18 [Sep/Okt] 1685 (8490_0344, 0347; header lembar kedua terbaca 'Sen16752'): mencatat bentang Sepuluh Bandar dari Pangasan hingga Batang Kapas di bawah 4 raja dan 30 mantri, 'excepto spoeno' yang dimiliki 'soetang nangsatij' dan 'dato marra', serta janji kesetiaan 'soetang nansatij vande palangij' tertanggal 19 Juli 1685. " + NI,
+        "BANDAR_X",
+    ),
+    H_htr(
+        "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686",
+        "radja nangsatij onder radja dima en radja Tamporna / rontan nangsatij binnen zongij toenoe",
+        "Sungai Tunu (zongij toenoe, Bandar X)",
+        "1686",
+        [ev("8491", "0278", 30, 33)],
+        "Surat 10 Okt 1686 (8491_0278): perutusan kepada 'radja nangsatij' di bawah Radja Dima dan Radja Tamporna serta 'rontan nangsatij' dan empat suku ('4 foucas') di Sungai Tunu ('zongij toenoe') agar tetap setia pada VOC meski terancam serangan; juga menyebut perempuan dikirim ke Sungai Pagu ('singij pagoe'). " + NI,
+        "BANDAR_X",
+    ),
+    H_htr(
+        "H:RADJA_NANSATI_BAYANG_1690",
+        "Radja Nansati (een soon van den ouden soetan van bajang)",
+        "Bayang (Bajang)",
+        "1690",
+        [ev("8494", "0160", 5, 10)],
+        "Surat Bayang 26 Jul 1690 (8494_0160): tokoh-tokoh Bayang menolak penguasa yang merupakan cucu laki-laki atau cucu perempuan Panglima Radja ('tegens onse costumen en usantie strijdig') dan memilih 'Radja Nansati', anak dari sultan lama Bayang sekaligus putra daerah Bayang ('een bajangnees van geboorte'). Istilah 'soon' dicatat tanpa menambah kin_edges. " + NI,
+        "BAYANG",
+    ),
+    H_htr(
+        "H:SOETTA_NANGSATTIJ_BAYANG_1726",
+        "soetta nangsattij (baijanger)",
+        "Bayang (Baijang)",
+        "1726",
+        [ev("8515", "0261", 15, 20)],
+        "Laporan VOC 4 Jan 1726 (8515_0261): menyebut 'twee baijangers genaamd soetta nangsattij en Sampoeria Eaga' yang ditahan dalam sengketa klaim sembilan budak oleh Raja Tarusan dan bawahannya Nanganjes saat keduanya dikirim ke Bayang membeli padi. " + NI,
+        "BAYANG",
+    ),
+]
+
+HOLDERS = WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5
 
 
 def apply_seed(raw):

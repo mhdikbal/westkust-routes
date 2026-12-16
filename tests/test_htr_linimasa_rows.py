@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 16)
-        self.assertEqual(len(self.batch), 98)
+        self.assertEqual(len(BATCHES), 17)
+        self.assertEqual(len(self.batch), 102)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 6, "8368": 7, "8491": 7, "8488": 4, "8492": 7, "8493": 1, "8497": 2, "8498": 6, "7619": 1, "8495": 3, "8496": 1, "8499": 8, "8506": 1, "8507": 1, "8509": 3, "8515": 2, "8530": 1, "8533": 1, "8534": 1, "8535": 2, "8537": 1, "8500": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 1, "8543": 1, "8545": 1, "8547": 1, "8548": 2, "8552": 1, "8553": 1, "8557": 1, "8569": 1, "8501": 5, "8502": 2, "8504": 2, "8503": 3, "8505": 2, "8494": 3})
+        self.assertEqual(inv, {"8366": 6, "8368": 7, "8490": 1, "8491": 8, "8488": 4, "8492": 7, "8493": 1, "8497": 2, "8498": 6, "7619": 1, "8495": 3, "8496": 1, "8499": 8, "8506": 1, "8507": 1, "8509": 3, "8515": 3, "8530": 1, "8533": 1, "8534": 1, "8535": 2, "8537": 1, "8500": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 1, "8543": 1, "8545": 1, "8547": 1, "8548": 2, "8552": 1, "8553": 1, "8557": 1, "8569": 1, "8501": 5, "8502": 2, "8504": 2, "8503": 3, "8505": 2, "8494": 4})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 316)
+        self.assertEqual(len(self.lin), 320)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -301,7 +301,7 @@ class HtrLinimasa(unittest.TestCase):
         import json
         seed = json.loads(SEED.read_text(encoding="utf-8"))
         marked = [h["holder_id"] for h in seed["holders"] if "HTR_UNCHECKED" in json.dumps(h, ensure_ascii=False)]
-        self.assertEqual(len(marked), 48)
+        self.assertEqual(len(marked), 52)
         for h in seed["holders"]:
             if h["holder_id"] in marked:
                 self.assertTrue("[parampoan_1692_1717]" in h["note"] or "[seed_8499_nangsatti]" in h["note"] or "[nangsatti_audit_waves]" in h["note"])

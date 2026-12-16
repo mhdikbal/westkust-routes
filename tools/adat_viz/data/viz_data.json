@@ -27917,6 +27917,34 @@
   },
   {
    "ids": [
+    "H:SOETANG_NANGSATIJ_PALANGAI_1685"
+   ],
+   "n": 1,
+   "names": [
+    "soetang nangsatij / soetang na"
+   ],
+   "place_id": "PLACE:BANDAR_X",
+   "x": 52.5,
+   "y": 60,
+   "year": 1685,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686"
+   ],
+   "n": 1,
+   "names": [
+    "radja nangsatij onder radja di"
+   ],
+   "place_id": "PLACE:BANDAR_X",
+   "x": 52.5,
+   "y": 61,
+   "year": 1686,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:RADJA_AIRHADJI_BANDAR_X_1706"
    ],
    "n": 1,
@@ -28530,6 +28558,20 @@
   },
   {
    "ids": [
+    "H:RADJA_NANSATI_BAYANG_1690"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Nansati (een soon van de"
+   ],
+   "place_id": "PLACE:BAYANG",
+   "x": 35,
+   "y": 65,
+   "year": 1690,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:KOLEKTIF_REGENT_BAYANG_1704"
    ],
    "n": 1,
@@ -28540,6 +28582,20 @@
    "x": 35,
    "y": 79,
    "year": 1704,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:SOETTA_NANGSATTIJ_BAYANG_1726"
+   ],
+   "n": 1,
+   "names": [
+    "soetta nangsattij (baijanger)"
+   ],
+   "place_id": "PLACE:BAYANG",
+   "x": 35,
+   "y": 101,
+   "year": 1726,
    "z": 0
   },
   {
@@ -34688,194 +34744,6 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
-     "id": "H:KOLEKTIF_PENGHULU_BAROS_1721",
-     "label": "de Radja en de penghulus van Baros",
-     "period": [
-      1721,
-      1721
-     ],
-     "place_id": "PLACE:BAROS",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_COTTATENGA_1755",
-     "label": "voornoemde panghoulous van Cottatenga",
-     "period": [
-      1755,
-      1755
-     ],
-     "place_id": "PLACE:COTTATENGA",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755",
-     "label": "voormelde ponghoulous van Tello",
-     "period": [
-      1755,
-      1755
-     ],
-     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1704",
-     "label": "uytgeweke Padangse ponglous ofte mederegenten",
-     "period": [
-      1704,
-      1704
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1705",
-     "label": "ses Padangse ponglous ofte mederegenten (gecontinueert in de regoringh)",
-     "period": [
-      1705,
-      1705
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1712",
-     "label": "verdere poungoulous van Padang",
-     "period": [
-      1712,
-      1712
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1713",
-     "label": "de penghulus van Padang; pangUma; penghulu Berbangsa; de 10 overige penghulus",
-     "period": [
-      1713,
-      1713
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1714",
-     "label": "de 10 penghulus van Padang",
-     "period": [
-      1714,
-      1714
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1717",
-     "label": "de panglima en 12 penghu/us van Padang",
-     "period": [
-      1717,
-      1717
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1721",
-     "label": "depanglima van Padang met 12 penghulus",
-     "period": [
-      1721,
-      1721
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1724",
-     "label": "de panglima en penghulus van Padang",
-     "period": [
-      1724,
-      1724
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PADANG_1763",
-     "label": "den panglima en de twaalf panghoulous van Padang",
-     "period": [
-      1763,
-      1763
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
-     "label": "de penghulus van Priaman",
-     "period": [
-      1724,
-      1724
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_SILLIDA_1720",
-     "label": "den panglima en poungoulous van Sillida",
-     "period": [
-      1720,
-      1720
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_TIKU_1720",
-     "label": "tweepenghutus te Tiku",
-     "period": [
-      1720,
-      1720
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_TIKU_1755",
-     "label": "de twee hoofdregenten en de 6 panghulus van Tiku",
-     "period": [
-      1755,
-      1755
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_PENGHULU_ULAKAN_1755",
-     "label": "den radja en 6 panghulus van Ulaka",
-     "period": [
-      1755,
-      1755
-     ],
-     "place_id": "PLACE:ULAKAN",
-     "polity": "OTHER"
-    }
-   ],
-   "label": "Penghulu / Ponglou / Panghulu (jabatan kolektif)",
-   "n_places": 8,
-   "place_ids": [
-    "PLACE:BAROS",
-    "PLACE:COTTATENGA",
-    "PLACE:KUBUANG_TIGO_BALEH",
-    "PLACE:PADANG",
-    "PLACE:PRIAMAN",
-    "PLACE:SILLIDA",
-    "PLACE:TIKU",
-    "PLACE:ULAKAN"
-   ],
-   "title_line_id": "TITLE:PENGHULU_PONGLOU"
-  },
-  {
-   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
-   "holders": [
-    {
      "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
      "label": "datou nang sattij van tigalaros",
      "period": [
@@ -34913,6 +34781,16 @@
       1751
      ],
      "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686",
+     "label": "radja nangsatij onder radja dima en radja Tamporna / rontan nangsatij binnen zongij toenoe",
+     "period": [
+      1686,
+      1686
+     ],
+     "place_id": "PLACE:BANDAR_X",
      "polity": "BANDAR_X"
     },
     {
@@ -35146,6 +35024,16 @@
      "polity": "OTHER"
     },
     {
+     "id": "H:RADJA_NANSATI_BAYANG_1690",
+     "label": "Radja Nansati (een soon van den ouden soetan van bajang)",
+     "period": [
+      1690,
+      1690
+     ],
+     "place_id": "PLACE:BAYANG",
+     "polity": "BAYANG"
+    },
+    {
      "id": "H:RADJA_NANSATTIJ_SEGOENTOR_1690",
      "label": "Radja nangsattij tot segoenter / Radja nansattij",
      "period": [
@@ -35174,11 +35062,33 @@
      ],
      "place_id": "PLACE:PADANG",
      "polity": "PADANG"
+    },
+    {
+     "id": "H:SOETANG_NANGSATIJ_PALANGAI_1685",
+     "label": "soetang nangsatij / soetang nansatij vande palangij",
+     "period": [
+      1685,
+      1685
+     ],
+     "place_id": "PLACE:BANDAR_X",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:SOETTA_NANGSATTIJ_BAYANG_1726",
+     "label": "soetta nangsattij (baijanger)",
+     "period": [
+      1726,
+      1726
+     ],
+     "place_id": "PLACE:BAYANG",
+     "polity": "BAYANG"
     }
    ],
    "label": "Radja Nangsatti (Moro Tambang / Sillida)",
-   "n_places": 7,
+   "n_places": 9,
    "place_ids": [
+    "PLACE:BANDAR_X",
+    "PLACE:BAYANG",
     "PLACE:KUBUANG_TIGO_BALEH",
     "PLACE:LUBUK_ALUNG",
     "PLACE:PADANG",
@@ -35188,6 +35098,194 @@
     "PLACE:SUNGAI_PAGU"
    ],
    "title_line_id": "TITLE:RADJA_NANGSATTI"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:KOLEKTIF_PENGHULU_BAROS_1721",
+     "label": "de Radja en de penghulus van Baros",
+     "period": [
+      1721,
+      1721
+     ],
+     "place_id": "PLACE:BAROS",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_COTTATENGA_1755",
+     "label": "voornoemde panghoulous van Cottatenga",
+     "period": [
+      1755,
+      1755
+     ],
+     "place_id": "PLACE:COTTATENGA",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755",
+     "label": "voormelde ponghoulous van Tello",
+     "period": [
+      1755,
+      1755
+     ],
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1704",
+     "label": "uytgeweke Padangse ponglous ofte mederegenten",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1705",
+     "label": "ses Padangse ponglous ofte mederegenten (gecontinueert in de regoringh)",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1712",
+     "label": "verdere poungoulous van Padang",
+     "period": [
+      1712,
+      1712
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1713",
+     "label": "de penghulus van Padang; pangUma; penghulu Berbangsa; de 10 overige penghulus",
+     "period": [
+      1713,
+      1713
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1714",
+     "label": "de 10 penghulus van Padang",
+     "period": [
+      1714,
+      1714
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1717",
+     "label": "de panglima en 12 penghu/us van Padang",
+     "period": [
+      1717,
+      1717
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1721",
+     "label": "depanglima van Padang met 12 penghulus",
+     "period": [
+      1721,
+      1721
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1724",
+     "label": "de panglima en penghulus van Padang",
+     "period": [
+      1724,
+      1724
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PADANG_1763",
+     "label": "den panglima en de twaalf panghoulous van Padang",
+     "period": [
+      1763,
+      1763
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
+     "label": "de penghulus van Priaman",
+     "period": [
+      1724,
+      1724
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_SILLIDA_1720",
+     "label": "den panglima en poungoulous van Sillida",
+     "period": [
+      1720,
+      1720
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_TIKU_1720",
+     "label": "tweepenghutus te Tiku",
+     "period": [
+      1720,
+      1720
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_TIKU_1755",
+     "label": "de twee hoofdregenten en de 6 panghulus van Tiku",
+     "period": [
+      1755,
+      1755
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_PENGHULU_ULAKAN_1755",
+     "label": "den radja en 6 panghulus van Ulaka",
+     "period": [
+      1755,
+      1755
+     ],
+     "place_id": "PLACE:ULAKAN",
+     "polity": "OTHER"
+    }
+   ],
+   "label": "Penghulu / Ponglou / Panghulu (jabatan kolektif)",
+   "n_places": 8,
+   "place_ids": [
+    "PLACE:BAROS",
+    "PLACE:COTTATENGA",
+    "PLACE:KUBUANG_TIGO_BALEH",
+    "PLACE:PADANG",
+    "PLACE:PRIAMAN",
+    "PLACE:SILLIDA",
+    "PLACE:TIKU",
+    "PLACE:ULAKAN"
+   ],
+   "title_line_id": "TITLE:PENGHULU_PONGLOU"
   },
   {
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
@@ -38868,6 +38966,24 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:SOETANG_NANGSATIJ_PALANGAI_1685",
+   "id": "TC:H:SOETANG_NANGSATIJ_PALANGAI_1685->H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANSATI_BAYANG_1690",
+   "id": "TC:H:RADJA_NANSATI_BAYANG_1690->H:SOETTA_NANGSATTIJ_BAYANG_1726",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:BAYANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:SOETTA_NANGSATTIJ_BAYANG_1726",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
    "id": "TC:H:RADJA_NANGSATTY_LUBUK_ALUNG_1700->H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
    "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -40757,7 +40873,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "1217be4eaf8cd1ef72c876bfb70af63c878ea54589d95d6c626f8d0f49330705"
+  "seed_sha256": "ed74b5fe125be2cdc6092d5f8557b1626ad5415938c066cdf873ef2a1e780828"
  },
  "generic_forms": [
   {
@@ -52169,6 +52285,42 @@
   },
   {
    "cluster": {
+    "x": 52.5,
+    "y": 61,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8491_0278.txt",
+      "line_end": 36,
+      "line_start": 33,
+      "volume": "NA8491"
+     },
+     "quote": "aer opsonden wij aen radja nangsatij onder radja dima en radja Tamporna, rontan nangsatij, en 4 foucas binnen zongij toenoe datse niet en zonden altereren van d Comp en fetoor besaar nagt nog dag siet maer ons oprechtigh=t"
+    }
+   ],
+   "id": "H:RADJA_NANGSATIJ_SUNGAI_TUNU_1686",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja nangsatij onder radja dima en radja Tamporna / rontan nangsatij binnen zongij toenoe",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat 10 Okt 1686 (8491_0278): perutusan kepada 'radja nangsatij' di bawah Radja Dima dan Radja Tamporna serta 'rontan nangsatij' dan empat suku ('4 foucas') di Sungai Tunu ('zongij toenoe') agar tetap setia pada VOC meski terancam serangan; juga menyebut perempuan dikirim ke Sungai Pagu ('singij pagoe'). Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1686,
+    1686
+   ],
+   "place_hint": "Sungai Tunu (zongij toenoe, Bandar X)",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 61.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 56.0,
     "y": 129,
     "z": 0.0
@@ -53353,6 +53505,42 @@
    "x": 250.0,
    "y": 91.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 35.0,
+    "y": 65,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0160.txt",
+      "line_end": 13,
+      "line_start": 8,
+      "volume": "NA8494"
+     },
+     "quote": "plaats komt te succederen soo is egter beter dat Radja Nansati een soon van den ouden soetan van bajang koninck wert, vermits hij een bajangnees van geboorte is, ook souden uEd onderdanen t eenemael ongenegen syn om harepligt van onderdanigheyt aan een soonssoon off dogters soon van Panglina Radja tebetoonen, door dien sulx van den beginnen aff tot nu toe"
+    }
+   ],
+   "id": "H:RADJA_NANSATI_BAYANG_1690",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Nansati (een soon van den ouden soetan van bajang)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat Bayang 26 Jul 1690 (8494_0160): tokoh-tokoh Bayang menolak penguasa yang merupakan cucu laki-laki atau cucu perempuan Panglima Radja ('tegens onse costumen en usantie strijdig') dan memilih 'Radja Nansati', anak dari sultan lama Bayang sekaligus putra daerah Bayang ('een bajangnees van geboorte'). Istilah 'soon' dicatat tanpa menambah kin_edges. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1690,
+    1690
+   ],
+   "place_hint": "Bayang (Bajang)",
+   "place_id": "PLACE:BAYANG",
+   "polity": "BAYANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 65.0,
+   "z": 0.0
   },
   {
    "cluster": {
@@ -56382,6 +56570,88 @@
    "x": 300.4,
    "y": 142.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 52.5,
+    "y": 60,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8490_0344.txt",
+      "line_end": 24,
+      "line_start": 19,
+      "volume": "NA8490"
+     },
+     "quote": "zee uijt, wert van 4. radias, en 30. mantrijs geregeert excepto spoeno, 't geen soetang nangsatij, en dato marra toebehoort, sijn alle weerbastige, wrevelmoedige, en koppige menschen, die veelmaals om niet met den anderen overhoop leggen, des ook niet sonder moijte sijn tevereenigen sulx deselve naar dat tot batang cappies in haar"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8490_0347.txt",
+      "line_end": 38,
+      "line_start": 34,
+      "volume": "NA8490"
+     },
+     "quote": "wederkeeren vertroosten, en recommandeerde dat hun iets voorvallende, met soetang nansatij vande palangij die op den 19 Iulij thunne overstaan ons hadden belooft de Ecomp.s trouw teblijven, en bij ontbiedingh ten diiert vaardig te vesschijnen, ook des"
+    }
+   ],
+   "id": "H:SOETANG_NANGSATIJ_PALANGAI_1685",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "soetang nangsatij / soetang nansatij vande palangij",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Laporan VOC 18 [Sep/Okt] 1685 (8490_0344, 0347; header lembar kedua terbaca 'Sen16752'): mencatat bentang Sepuluh Bandar dari Pangasan hingga Batang Kapas di bawah 4 raja dan 30 mantri, 'excepto spoeno' yang dimiliki 'soetang nangsatij' dan 'dato marra', serta janji kesetiaan 'soetang nansatij vande palangij' tertanggal 19 Juli 1685. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1685,
+    1685
+   ],
+   "place_hint": "Palangai / Sungai Tunu (palangij, spoeno, Bandar X)",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 60.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 35.0,
+    "y": 101,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8515_0261.txt",
+      "line_end": 23,
+      "line_start": 18,
+      "volume": "NA8515"
+     },
+     "quote": "pretens, van negen slaven op twee baijangers genaamd soetta nangsattij en Sampoeria Eaga die zij onder het gezaghebberschap van den E de groot al hebben aangehouden gehad wanneerse door haare meesters tot baijang waaren gesonden tot het koope, van padij &amp;amp;:a dog dus lange door voorm: Soetar mamoelia"
+    }
+   ],
+   "id": "H:SOETTA_NANGSATTIJ_BAYANG_1726",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "soetta nangsattij (baijanger)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Laporan VOC 4 Jan 1726 (8515_0261): menyebut 'twee baijangers genaamd soetta nangsattij en Sampoeria Eaga' yang ditahan dalam sengketa klaim sembilan budak oleh Raja Tarusan dan bawahannya Nanganjes saat keduanya dikirim ke Bayang membeli padi. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1726,
+    1726
+   ],
+   "place_hint": "Bayang (Baijang)",
+   "place_id": "PLACE:BAYANG",
+   "polity": "BAYANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 101.0,
+   "z": 0.0
   },
   {
    "anchor": "H:GEADOPTEERDE_SOON_1679",
@@ -67978,9 +68248,9 @@
    "id": "PLACE:BAYANG",
    "label": "Bayang",
    "lane_z": 0,
-   "last_year": 1704,
+   "last_year": 1726,
    "n_attestations": 27,
-   "n_holders": 5,
+   "n_holders": 7,
    "pattern": "b[aq][yj]ang",
    "researcher_glosses": [],
    "slot_x": 35,
@@ -68106,7 +68376,7 @@
    "lane_z": 0,
    "last_year": 1713,
    "n_attestations": 12,
-   "n_holders": 7,
+   "n_holders": 9,
    "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|a[iy]?j?e?r\\s*-?had[gj]|[ck]ambang|pal[ae]ng[ei]y|pelangij|plangley|pengashan|pangasan|songeytouna|zongij\\s*toenoe|sungai\\s*tunu|stoeno|spoeno|telho|s[ck]?hi?erante|serante",
    "researcher_glosses": [
     {
@@ -77787,6 +78057,14 @@
     "source_page": "0230",
     "title": "Perjalanan ke Bayang 1685: kerabat Radja Bongsje yang wafat menunjukkan tempat bernama \"pattauangan carbouw\" (Patuanan Carbouw?) dan sebuah titik emas",
     "year": 1685
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-317",
+    "source_document": "8490",
+    "source_page": "0344;0347",
+    "title": "1685: laporan VOC mencatat kekecualian Spoeno milik Soetang Nangsatij dan Dato Marra di Sapuloh Bandar serta ikrar setia Soetang Nansatij dari Palangai",
+    "year": 1685
    }
   ],
   "1686": [
@@ -77884,6 +78162,14 @@
     "source_document": "8492",
     "source_page": "0216-0217;0288",
     "title": "Surat Melayu keizer Minangkabau: Commandeur VOC dan Panglima Radja ditetapkan sebagai satu-satunya wakil dan penerima kuasa di pantai Barat; duta Maharadja Laxamana",
+    "year": 1686
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-318",
+    "source_document": "8491",
+    "source_page": "0278",
+    "title": "Oktober 1686: utusan dikirim kepada Radja Nangsatij dan Rontan Nangsatij beserta empat suku di Sungai Tunu agar tetap setia kepada VOC",
     "year": 1686
    }
   ],
@@ -78060,6 +78346,14 @@
     "source_document": "8494",
     "source_page": "0042;0043;0044",
     "title": "Laporan 20 April 1690: Radja Nangsatti (ditulis juga Wangsattij) pertama diangkat di Moro Tambang tahun 1675 bersama Panglima Sirre Narre (pensiun 40 rd/th); sejak Feb 1686 diangkat poungoul caul (4 rd/bln) untuk pengadaan kayu tambang, disusul pengangkatan ulang Nangsatti Nov 1687 (4 rd/bln)",
+    "year": 1690
+   },
+   {
+    "event_type": "suksesi",
+    "id": "LM-319",
+    "source_document": "8494",
+    "source_page": "0160",
+    "title": "Juli 1690: tokoh-tokoh Bayang menolak cucu Panglima Radja Padang dan meminta Radja Nansati putra sultan lama Bayang dijadikan raja",
     "year": 1690
    }
   ],
@@ -78856,6 +79150,14 @@
     "source_document": "8515",
     "source_page": "0379",
     "title": "Radja Parampoean secara rahasia memperingatkan Gesaghebber bahwa Panglima dan Datoh Bandara tiap malam berkumpul diam-diam bersama beberapa penghulu, sebagian tidak bersikap baik kepada Kompeni",
+    "year": 1726
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-320",
+    "source_document": "8515",
+    "source_page": "0261",
+    "title": "Januari 1726: dua orang Bayang bernama Soetta Nangsattij dan Sampoeria Eaga ditahan dalam sengketa klaim sembilan budak oleh Raja Tarusan",
     "year": 1726
    }
   ],
@@ -81507,6 +81809,8 @@
   "GM10",
   "GM11",
   "NA8368",
+  "NA8490",
+  "NA8491",
   "NA8493",
   "NA8494",
   "NA8495",
