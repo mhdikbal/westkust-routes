@@ -26620,7 +26620,7 @@
   {
    "actor": "(tanpa nama) regenten van Songy Tarap en Batinpoe",
    "cluster": {
-    "x": 60.0,
+    "x": 40.0,
     "y": 55,
     "z": -10.0
    },
@@ -26635,7 +26635,7 @@
    },
    "notes": "\"Kaisie\" = OCR Keyser. Tolak keyser baru.",
    "place": "Songy Tarap / Batinpoe",
-   "place_id": "PLACE:SUNGAI_PAGU",
+   "place_id": "PLACE:SUNGAI_TARAP",
    "pol": {
     "basis": "die desen nieuwen Kaisie voor haren wettigen heer niet willen kennen",
     "common_enemy": "ANTI_OTHER",
@@ -32939,20 +32939,6 @@
   },
   {
    "ids": [
-    "R8-0075"
-   ],
-   "n": 1,
-   "names": [
-    "(tanpa nama) regenten van Song"
-   ],
-   "place_id": "PLACE:SUNGAI_PAGU",
-   "x": 60,
-   "y": 55,
-   "year": 1680,
-   "z": -10
-  },
-  {
-   "ids": [
     "H:DATOU_NANG_SATTIJ_TIGALAROS_1712"
    ],
    "n": 1,
@@ -32963,6 +32949,78 @@
    "x": 60,
    "y": 87,
    "year": 1712,
+   "z": -10
+  },
+  {
+   "ids": [
+    "R8-0075"
+   ],
+   "n": 1,
+   "names": [
+    "(tanpa nama) regenten van Song"
+   ],
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "x": 40,
+   "y": 55,
+   "year": 1680,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_PASISIR_SURUASO_1718"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Pasisir"
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 30,
+   "y": 93,
+   "year": 1718,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_PASISIR_SURUASO_1719",
+    "H:RADJA_SURUASO_SURUASO_1719"
+   ],
+   "n": 2,
+   "names": [
+    "Radja Pasisir",
+    "Radja Suruaso"
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 30,
+   "y": 94,
+   "year": 1719,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_SURUASSO_SURUASSO_1720"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Suruasso"
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 30,
+   "y": 95,
+   "year": 1720,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:RADJA_SURUASO_SURUASO_1721"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Suruaso"
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 30,
+   "y": 96,
+   "year": 1721,
    "z": -10
   },
   {
@@ -33952,14 +34010,12 @@
   {
    "ids": [
     "H:KOLEKTIF_REGENT_AYERBANGIS_1718",
-    "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
-    "H:RADJA_PASISIR_SURUASO_1718"
+    "H:RAC_A_PASISIR_BARAT_NOPLACE_1718"
    ],
-   "n": 3,
+   "n": 2,
    "names": [
     "De regenten in de Ayerbangis",
-    "Rac^a Pasisir Barat",
-    "Radja Pasisir"
+    "Rac^a Pasisir Barat"
    ],
    "place_id": "PLACE:UMUM",
    "x": 95,
@@ -33969,48 +34025,16 @@
   },
   {
    "ids": [
-    "H:RA4IA_GELUMAT_ANAK_SUNGAI_1719",
-    "H:RADJA_PASISIR_SURUASO_1719",
-    "H:RADJA_SURUASO_SURUASO_1719"
+    "H:RA4IA_GELUMAT_ANAK_SUNGAI_1719"
    ],
-   "n": 3,
+   "n": 1,
    "names": [
-    "Ra4ia Gelumat",
-    "Radja Pasisir",
-    "Radja Suruaso"
+    "Ra4ia Gelumat"
    ],
    "place_id": "PLACE:UMUM",
    "x": 95,
    "y": 94,
    "year": 1719,
-   "z": 0
-  },
-  {
-   "ids": [
-    "H:RADJA_SURUASSO_SURUASSO_1720"
-   ],
-   "n": 1,
-   "names": [
-    "Radja Suruasso"
-   ],
-   "place_id": "PLACE:UMUM",
-   "x": 95,
-   "y": 95,
-   "year": 1720,
-   "z": 0
-  },
-  {
-   "ids": [
-    "H:RADJA_SURUASO_SURUASO_1721"
-   ],
-   "n": 1,
-   "names": [
-    "Radja Suruaso"
-   ],
-   "place_id": "PLACE:UMUM",
-   "x": 95,
-   "y": 96,
-   "year": 1721,
    "z": 0
   },
   {
@@ -39651,6 +39675,22 @@
    "type": "PLACE_LINK"
   },
   {
+   "from": "H:RADJA_PASISIR_SURUASO_1718",
+   "id": "PL:H:RADJA_PASISIR_SURUASO_1718->H:RADJA_SURUASSO_SURUASSO_1720",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SURUASO",
+   "to": "H:RADJA_SURUASSO_SURUASSO_1720",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_SURUASSO_SURUASSO_1720",
+   "id": "PL:H:RADJA_SURUASSO_SURUASSO_1720->H:RADJA_SURUASO_SURUASO_1721",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SURUASO",
+   "to": "H:RADJA_SURUASO_SURUASO_1721",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:QAMPON_MALANGIT_TARUSAN_1707",
    "id": "PL:H:QAMPON_MALANGIT_TARUSAN_1707->H:RADJA_ITAM_TROUSSANG_1707",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
@@ -39782,20 +39822,6 @@
    "id": "SP:H:BAGINDA_MAHARADJA_LELLO_NATTER_1760->H:RADJA_DARAT_NATTER_1760",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
    "to": "H:RADJA_DARAT_NATTER_1760",
-   "type": "SAME_PASSAGE"
-  },
-  {
-   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1721",
-   "id": "SP:H:KOLEKTIF_PANGLIMA_PADANG_1721->H:RADJA_SURUASO_SURUASO_1721",
-   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
-   "to": "H:RADJA_SURUASO_SURUASO_1721",
-   "type": "SAME_PASSAGE"
-  },
-  {
-   "from": "H:KOLEKTIF_REGENT_PADANG_1720",
-   "id": "SP:H:KOLEKTIF_REGENT_PADANG_1720->H:RADJA_SURUASSO_SURUASSO_1720",
-   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
-   "to": "H:RADJA_SURUASSO_SURUASSO_1720",
    "type": "SAME_PASSAGE"
   },
   {
@@ -52474,9 +52500,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.068,
+    "x": 30.0,
     "y": 93,
-    "z": -0.775
+    "z": -10.0
    },
    "evidence": [
     {
@@ -52500,7 +52526,7 @@
     1718
    ],
    "place_hint": "Suruaso",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SURUASO",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -52511,9 +52537,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 94.594,
+    "x": 30.0,
     "y": 94,
-    "z": 0.372
+    "z": -10.0
    },
    "evidence": [
     {
@@ -52537,7 +52563,7 @@
     1719
    ],
    "place_hint": "Suruaso",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SURUASO",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -53547,9 +53573,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.068,
+    "x": 29.594,
     "y": 94,
-    "z": -0.775
+    "z": -9.628
    },
    "evidence": [
     {
@@ -53573,7 +53599,7 @@
     1719
    ],
    "place_hint": "Suruaso",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SURUASO",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -53584,9 +53610,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.0,
+    "x": 30.0,
     "y": 96,
-    "z": 0.0
+    "z": -10.0
    },
    "evidence": [
     {
@@ -53610,7 +53636,7 @@
     1721
    ],
    "place_hint": "Suruaso",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SURUASO",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -53621,9 +53647,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 95.0,
+    "x": 30.0,
     "y": 95,
-    "z": 0.0
+    "z": -10.0
    },
    "evidence": [
     {
@@ -53647,7 +53673,7 @@
     1720
    ],
    "place_hint": "Suruasso",
-   "place_id": "PLACE:UMUM",
+   "place_id": "PLACE:SURUASO",
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
@@ -63396,7 +63422,7 @@
    "line_end": "15569",
    "line_start": "15567",
    "place": "Suruaso",
-   "place_id": "UNMAPPED:SURUASO",
+   "place_id": "PLACE:SURUASO",
    "row_id": "RS183",
    "rule": "HANYA_DISEBUT_PADA_BAGIAN",
    "scope": "MENTIONED",
@@ -63501,7 +63527,7 @@
    "line_end": "17404",
    "line_start": "17403",
    "place": "Suruaso",
-   "place_id": "UNMAPPED:SURUASO",
+   "place_id": "PLACE:SURUASO",
    "row_id": "RS188",
    "rule": "TEMPAT_TUNGGAL_TANPA_PERNYATAAN_KEDUDUKAN",
    "scope": "MENTIONED",
@@ -63516,7 +63542,7 @@
    "line_end": "17404",
    "line_start": "17403",
    "place": "Suruaso",
-   "place_id": "UNMAPPED:SURUASO",
+   "place_id": "PLACE:SURUASO",
    "row_id": "RS189",
    "rule": "TEMPAT_TUNGGAL_TANPA_PERNYATAAN_KEDUDUKAN",
    "scope": "MENTIONED",
@@ -63771,7 +63797,7 @@
    "line_end": "21244",
    "line_start": "21243",
    "place": "Suruasso",
-   "place_id": "UNMAPPED:SURUASSO",
+   "place_id": "PLACE:SURUASO",
    "row_id": "RS200",
    "rule": "TEMPAT_TUNGGAL_TANPA_PERNYATAAN_KEDUDUKAN",
    "scope": "MENTIONED",
@@ -63996,7 +64022,7 @@
    "line_end": "25428",
    "line_start": "25424",
    "place": "Suruaso",
-   "place_id": "UNMAPPED:SURUASO",
+   "place_id": "PLACE:SURUASO",
    "row_id": "RS211",
    "rule": "HANYA_DISEBUT_PADA_BAGIAN",
    "scope": "MENTIONED",
@@ -66055,13 +66081,47 @@
    ]
   },
   {
+   "first_year": 1718,
+   "gloss": "Suruaso (Saruaso), pusat salah satu cabang keluarga penguasa Minangkabau (bergantian dengan Pagarujung sekitar 1680); Putri Djamilan = gelar ibu para penguasa kedua tempat (catatan editor GM VII, baris 859 dan 4516); 'Surasoan' tidak termasuk (gelar kehormatan Banten)",
+   "id": "PLACE:SURUASO",
+   "label": "Suruaso / Saruaso",
+   "lane_z": -10,
+   "last_year": 1721,
+   "n_attestations": 0,
+   "n_holders": 5,
+   "pattern": "suruas+o|saruas+o|soeroeas+o",
+   "researcher_glosses": [],
+   "slot_x": 30,
+   "source_forms": [],
+   "status": "SUMBER",
+   "variants": []
+  },
+  {
+   "first_year": 1680,
+   "gloss": "Sungai Tarap, pusat Bandaharo/Tuanku Tilah, yang pertama dari empat pembesar kerajaan Minangkabau (Basa Ampek Balai); 4 km di utara Batu Sangkar (catatan editor GM VII baris 4799-4801, GM IV baris 24840)",
+   "id": "PLACE:SUNGAI_TARAP",
+   "label": "Sungai Tarap",
+   "lane_z": -10,
+   "last_year": 1680,
+   "n_attestations": 1,
+   "n_holders": 0,
+   "pattern": "(?:sungai|sungei|songy|songey|soungy|soengai)\\s*tara[pb]|(?:songy|soungy)\\s*trap",
+   "researcher_glosses": [],
+   "slot_x": 40,
+   "source_forms": [
+    "Songy Tarap / Batinpoe"
+   ],
+   "status": "SUMBER",
+   "variants": []
+  },
+  {
    "first_year": 1661,
    "gloss": "Sungai Pagu; ejaan sumber Songy Pagou",
    "id": "PLACE:SUNGAI_PAGU",
    "label": "Sungai Pagu",
    "lane_z": -10,
    "last_year": 1712,
-   "n_attestations": 18,
+   "n_attestations": 17,
    "n_holders": 1,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
    "researcher_glosses": [],
@@ -66075,10 +66135,10 @@
     "Songy Pagou (kontrak)",
     "Songy Pagou / Peinang",
     "Songy Pagou, Padang, Bayang",
-    "Songy Tarap / Batinpoe",
     "Sungai Pagu (Songy Pagou)",
     "Sungai Pagu (Zongipago)",
-    "Sungai Pagu / 10 Bandar"
+    "Sungai Pagu / 10 Bandar",
+    "Sungai Pagu / Sillida"
    ],
    "status": "SUMBER",
    "variants": []
@@ -66537,7 +66597,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 19,
-   "n_holders": 50,
+   "n_holders": 45,
    "pattern": "$^",
    "researcher_glosses": [],
    "slot_x": 95,

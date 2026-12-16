@@ -18,8 +18,11 @@ CASES = {
     "PLACE:MINANGKABAU": ["Menangkabau", "Manangcaboe", "Maningcabou", "Minangcaboe", "Manincabou", "Minangkabau"],
     "PLACE:ULAKAN": ["Ulaka", "Oulacca", "Oulaccan", "Oulacka", "Ulakan"],
     "PLACE:PAUH": ["Paeuw", "Pauw", "Pauh", "Paoeh"],
+    # keputusan peneliti 13 Des 2026: Saruaso dan Sungai Tarap ramai disebut, masuk sebagai simpul tempat (pedalaman Minangkabau)
+    "PLACE:SURUASO": ["Suruaso", "Suruasso", "Saruaso", "Soeroeaso"],
+    "PLACE:SUNGAI_TARAP": ["Sungai Tarap", "Songy Tarap", "Sungai Tarab", "Soungy Trap"],
 }
-NEGATIVE = {"Chincol": "UNMAPPED", "Natal": "UNMAPPED", "Natter": "UNMAPPED", "Sikilang": "UNMAPPED", "Vlakan": "UNMAPPED", "Pankandang": "UNMAPPED", "Piesang": "UNMAPPED", "Suruaso": "UNMAPPED", "Ayerbangis": "UNMAPPED", "Tarusan": "PLACE:TARUSAN", "Baros": "PLACE:BAROS",
+NEGATIVE = {"Chincol": "UNMAPPED", "Natal": "UNMAPPED", "Natter": "UNMAPPED", "Sikilang": "UNMAPPED", "Vlakan": "UNMAPPED", "Pankandang": "UNMAPPED", "Piesang": "UNMAPPED", "Surasoan": "UNMAPPED", "Ayerbangis": "UNMAPPED", "Tarusan": "PLACE:TARUSAN", "Baros": "PLACE:BAROS",
             "Priaman": "PLACE:PRIAMAN", "Tiku": "PLACE:TIKU", "Atchin": "PLACE:LUAR"}
 
 

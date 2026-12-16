@@ -82,7 +82,9 @@ class PlaceContextAndPassage(unittest.TestCase):
     def test_natter_and_kottas_stay_unmapped_by_policy(self):
         self.assertEqual(HM["H:BAGINDA_MAHARADJA_LELLO_NATTER_1760"]["place_id"], "PLACE:UMUM")      # keputusan peneliti belum ada (gazetteer)
         self.assertEqual(HM["H:RADJA_ANGKE_VII_KOTTAS_1755"]["place_id"], "PLACE:UMUM")
-        self.assertEqual(HM["H:RADJA_SURUASO_SURUASO_1721"]["place_id"], "PLACE:UMUM")      # Suruaso, Ayer Bangis: menunggu keputusan peneliti
+        self.assertEqual(HM["H:RADJA_SURUASO_SURUASO_1721"]["place_id"], "PLACE:SURUASO")      # keputusan peneliti 13 Des 2026: Suruaso dan Sungai Tarap dipetakan (Ayer Bangis tetap menunggu)
+        for hid in ("H:RADJA_SURUASSO_SURUASSO_1720", "H:RADJA_PASISIR_SURUASO_1718"):
+            self.assertEqual(HM[hid]["place_id"], "PLACE:SURUASO", hid)
 
     def test_same_passage_links_for_remaining_isolates(self):
         sp = [e for e in V["edges"] if e["type"] == "SAME_PASSAGE"]
