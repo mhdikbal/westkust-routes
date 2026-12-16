@@ -132,6 +132,20 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertIn("DILENGKAPI_DR_GM_PB", verdicts)
         self.assertIn("TIDAK_TERCAKUP_HAGERDAL", verdicts)
 
+    def test_exported_enclosure_json_matches_corpus_and_1682_counts(self):
+        self.assertTrue(VIZ_JSON.exists(), f"Missing exported JSON: {VIZ_JSON}")
+        data = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        self.assertEqual(data["schema_version"], "enclosure_salido/1")
+        with open(CORPUS_CSV, newline="", encoding="utf-8") as fh:
+            corpus = list(csv.DictReader(fh))
+        with open(CLAIMS_CSV, newline="", encoding="utf-8") as fh:
+            claims = list(csv.DictReader(fh))
+        self.assertEqual(data["summary"]["total_evidence"], len(corpus))
+        self.assertEqual(data["summary"]["total_claims"], len(claims))
+        self.assertEqual(data["snapshots"]["dr_1681"]["enslaved_total"], 214)
+        self.assertEqual(data["snapshots"]["salido_1682"]["total_base_jan_1682"], 244)
+        self.assertEqual(data["snapshots"]["salido_1682"]["madagascar_feb_1682"], 64)
+
 
 if __name__ == "__main__":
     unittest.main()

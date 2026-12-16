@@ -1,0 +1,1004 @@
+{
+  "claims": [
+    {
+      "claim_id": "HC-01",
+      "corpus_test_summary": "Terdukung langsung oleh kontrak Nias 1693 (CD IV), instruksi kapal Sillida 1681 & Dewan Hindia 1678 (DR), lembaga Berg-raad 1679 (PB III), serta inventaris tambang VOC 7964 (1682).",
+      "hagerdal_claim": "Diplomasi perjanjian VOC di kawasan Samudra Hindia memadukan penguasaan tenaga kerja paksa (budak/serf) dengan ekstraksi komoditas mewah termasuk pertambangan Sumatra Barat.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L21-L24,L201-L208,L867-L870",
+      "hagerdal_theme": "Pencampuran budak dan ekstraksi sumber daya",
+      "supporting_evidence_ids": [
+        "ES-DR1678-NIAS-MYN",
+        "ES-DR1681-MINETAX",
+        "ES-CD4-NIAS-DIL-1693",
+        "ES-PB3-BERGRAAD-1679",
+        "ES-VOC7964-244"
+      ],
+      "verdict": "TERDUKUNG_CD_DR"
+    },
+    {
+      "claim_id": "HC-02",
+      "corpus_test_summary": "Tesis Hagerdal terkonfirmasi oleh 7 kontrak Nias Mar-Mei 1693 (DIL, DLI, DLII, DLIII, DLIV, DLV, DLVI; catatan kaki Hagerdal mencantumkan nomor halaman Campuran 15-52), tetapi DR/GM memperlihatkan ketergantungan pada Nias sudah berulang kali dicoba dan gagal sejak 1671-1681 sebelum kontrak 1693.",
+      "hagerdal_claim": "Perjanjian Nias Maret-Mei 1693 tidak dimaksudkan menghentikan perdagangan budak melainkan mengalihkan suplai budak dan pangan secara eksklusif ke tambang emas VOC di Sumatra Barat.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L644-L691 (fn. 63, 67)",
+      "hagerdal_theme": "Nias sebagai sumber budak untuk tambang emas Sumatra Barat",
+      "supporting_evidence_ids": [
+        "ES-CD4-NIAS-DIL-1693",
+        "ES-CD4-NIAS-DLII-1693",
+        "ES-CD4-NIAS-DLVI-1693",
+        "ES-GM3-NIAS-1671",
+        "ES-DR1678-NIAS-MYN",
+        "ES-GM4-NIAS-ULISSIS-1676",
+        "ES-HTR-8490-0270"
+      ],
+      "verdict": "DILENGKAPI_DR_GM_PB"
+    },
+    {
+      "claim_id": "HC-03",
+      "corpus_test_summary": "Terverifikasi persis di CD III hlm. 431 (kontrak 9 Juni 1687 Sapoulo Boabandaars/Pulau Cingkuak Art. 12: 4 rd hadiah/100 rd denda) vs. CD III hlm. 340 (Banten 1684: 10 rd), serta berlanjut di CD VI 1755 (naik jadi 5 rd untuk budak pribumi).",
+      "hagerdal_claim": "Klausul pengembalian budak pelarian mendominasi korpus kontrak (72/114), menetapkan upah penangkapan 4 rijksdaalder dan denda penyembunyian 100 rijksdaalder di dependensi Sumatra Barat (dibanding 10 rd di Banten).",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L783-L811 (Table 1, fn. 83-84)",
+      "hagerdal_theme": "Pelarian budak & sanksi hukum ekstrateritorial di Sumatra Barat",
+      "supporting_evidence_ids": [
+        "ES-CD3-SAPOULO-1687",
+        "ES-CD3-BANTEN-1684",
+        "ES-CD4-NIAS-DIL-1693",
+        "ES-CD6-PRIAMAN-1755"
+      ],
+      "verdict": "TERDUKUNG_CD_DR"
+    },
+    {
+      "claim_id": "HC-04",
+      "corpus_test_summary": "DR1681 L3713-3717 merinci mengapa pekerja Melayu lokal tak mau dipaksa menambang sementara budak Makassar/Timur dianggap 'te stout en feltagtigh' (berbahaya memberontak di dalam pagger), sehingga VOC bergantung pada suplai luar berjarak jauh.",
+      "hagerdal_claim": "Politi Islam di Indonesia bagian barat jarang memasok budak pribumi Muslim kepada Eropa sehingga kebutuhan kerja tambang harus ditutup dari wilayah non-Muslim atau luar pulau.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L208-L209,L418-L420,L644-L647",
+      "hagerdal_theme": "Ketakutan Eropa & pembatasan tenaga kerja oleh tradisi Islam lokal",
+      "supporting_evidence_ids": [
+        "ES-DR1681-MINETAX",
+        "ES-HTR-8490-0270",
+        "ES-VOC7964-244"
+      ],
+      "verdict": "DILENGKAPI_DR_GM_PB"
+    },
+    {
+      "claim_id": "HC-05",
+      "corpus_test_summary": "Tidak dibahas dalam artikel Hagerdal (2024) karena fokusnya hanya pada CD tercetak; DR1679 (65/114 selamat), DR1681 (proyek jaght Sillida), VOC 7964 (64 penyintas 9 Feb 1682), HTR 8488 (139/236 hidup, ~50% wafat s.d. Jul 1682), dan GM5 (245 dari Djambi 1687) membuktikan Madagaskar adalah tulang punggung pasokan tambang hingga 1738.",
+      "hagerdal_claim": "Di luar kontrak tercetak Sumatra, korpus DR, GM, VOC 7964, dan HTR menyingkap jalur antarsamudra Cape -> Madagaskar -> Salido yang sangat mahal dan mematikan.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L270-L285 (batas cakupan hanya CD tercetak)",
+      "hagerdal_theme": "Sirkuit Madagaskar ke Salido: biaya, mortalitas pelayaran, & profil demografi",
+      "supporting_evidence_ids": [
+        "ES-DR1679-MADAGASCAR",
+        "ES-DR1681-SILLIDA-SHIP",
+        "ES-VOC7964-MADA64",
+        "ES-HTR-8488-0048",
+        "ES-HTR-8488-0403",
+        "ES-GM5-SALIDO-1687",
+        "ES-HTR-8535-0096"
+      ],
+      "verdict": "TIDAK_TERCAKUP_HAGERDAL"
+    },
+    {
+      "claim_id": "HC-06",
+      "corpus_test_summary": "Selaras dengan penurunan pasokan Asia Selatan pasca-1665 yang disebut Hagerdal, DR1666 (32/70 budak Malabar mati di Banda), PB2 1661 (de bayert Batavia), dan DR1681 L3715 ('Mallahaarse' = Malabaarse 'niet konnende aarden') memberi penjelasan medis-lingkungan mengapa VOC meninggalkan Malabar untuk Salido.",
+      "hagerdal_claim": "Kajian komparatif CD/DR menunjukkan mengapa pekerja asal pantai Malabar tidak menjadi tulang punggung tambang Salido pada puncak pembukaan 1681-1682.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L398-L418 (penurunan Asia Selatan pasca-1665)",
+      "hagerdal_theme": "Kegagalan aklimatisasi budak Malabar dan peralihannya sebelum 1682",
+      "supporting_evidence_ids": [
+        "ES-PB2-BAYERT-1661",
+        "ES-DR1666-MALABAR",
+        "ES-DR1681-MINETAX"
+      ],
+      "verdict": "DILENGKAPI_DR_GM_PB"
+    },
+    {
+      "claim_id": "HC-07",
+      "corpus_test_summary": "Di luar pelarian pasca-kontrak, GM4 1676 (perebutan sekoci Ulissis saat awak tidur) dan DR1678 (tewasnya van Zyl + 7 awak di Nias) memperlihatkan perlawanan di zona tangkap, sementara rasio 96 personel Eropa/militer vs 214 budak di DR1681 menampakkan fungsi karantina-militer pagger Salido.",
+      "hagerdal_claim": "Agensi dan perlawanan budak terutama terbaca di klausul pelarian kontrak; sementara DR dan GM mencatat perlawanan bersenjata terbuka serta infrastruktur pengamanan tambang.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L767-L796",
+      "hagerdal_theme": "Perlawanan langsung di laut & pengawasan militer di dalam pagger",
+      "supporting_evidence_ids": [
+        "ES-GM4-NIAS-ULISSIS-1676",
+        "ES-DR1678-SONNEBLOM",
+        "ES-DR1681-MINETAX",
+        "ES-HTR-8494-0338"
+      ],
+      "verdict": "DILENGKAPI_DR_GM_PB"
+    },
+    {
+      "claim_id": "HC-08",
+      "corpus_test_summary": "Plakaatboek IV (10 Mei 1732) melarang praktik kapal patroli Padang mengambil budak Nias ('negotie in menschen vleys') untuk Gezaghebber, mengonfirmasi penyalahgunaan kronis yang sudah disumpahkan awak pantjalang atas Ny. Hofman di GM7 (1718), sementara GM7 (1719) mencatat Inggris membeli budak Nias.",
+      "hagerdal_claim": "Kontrak tertulis mencerminkan kehendak monopoli VOC di Nias, tetapi realitas lapangan memperlihatkan penyelewengan armada VOC sendiri dan kehadiran kapal Inggris.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L874-L877 ('whether they remained dead letters or not')",
+      "hagerdal_theme": "Bocornya monopoli lewat perdagangan privat VOC ('menschenvleys') & kapal Inggris",
+      "supporting_evidence_ids": [
+        "ES-GM4-NIAS-1675",
+        "ES-GM7-NIAS-HOFMAN-1718",
+        "ES-GM7-NIAS-EIC-1719",
+        "ES-PB4-NIAS-MENSCHENVLEYS-1732"
+      ],
+      "verdict": "DILENGKAPI_DR_GM_PB"
+    },
+    {
+      "claim_id": "HC-09",
+      "corpus_test_summary": "Plakaatboek III (1679) mendirikan Berg-raad (6 anggota) dan jabatan hoofd tambang Salido (onderkoopman); sedangkan catatan HTR 1732 (8520_0142) memperlihatkan pekerja Melayu dan Nias dibayar upah perbaikan jalan pasca-puncak tambang, walau budak Nias-Madagaskar masih dipakai hingga 1738 (8535_0096).",
+      "hagerdal_claim": "Enklave Salido beroperasi bukan hanya lewat kontrak pulau Nias/pesisir, melainkan ditopang institusi khusus VOC (1679) dan peralihan bertahap menuju campuran buruh upahan Nias-Melayu saat tambang meredup.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L866-L870",
+      "hagerdal_theme": "Kerangka kelembagaan enklave Salido (Onderkoopman, Berg-raad) & pergeseran upah 1732",
+      "supporting_evidence_ids": [
+        "ES-PB3-HOOFD-SILIDA-1679",
+        "ES-PB3-BERGRAAD-1679",
+        "ES-HTR-8520-0142",
+        "ES-HTR-8535-0096",
+        "ES-CD6-NATAL-NIAS-1760"
+      ],
+      "verdict": "TIDAK_TERCAKUP_HAGERDAL"
+    },
+    {
+      "claim_id": "HC-10",
+      "corpus_test_summary": "Berdasarkan konteks baris L19 ('wijle bij na geen bequaame niassers mer hier sijn') dan DR1681 L3716 (yang menolak Makasar karena terlalu pemberani), 'el master'/'massrs' diduga kuat salah baca HTR untuk 'Niassers', tetapi tidak dikoreksi kamus dan menunggu pemeriksaan citra scan oleh peneliti.",
+      "hagerdal_claim": "Dalam ekstrak HTR 8490_0270 L10-L25, teks mesin menyebut 'el master' dan 'massrs' berdampingan dengan 'niassers' dan 'lmadagascaaren'; persamaan kata 'massrs'/'el master' dengan 'Niassers' atau 'Macassers' perlu verifikasi citra scan asli.",
+      "hagerdal_locator": "docs/026-049+Hägerdal.md:L272-L274 (kehati-hatian istilah teks)",
+      "hagerdal_theme": "Ketepatan bacaan paleografi/HTR pada perbandingan etnis 8490_0270",
+      "supporting_evidence_ids": [
+        "ES-HTR-8490-0270",
+        "ES-DR1681-MINETAX"
+      ],
+      "verdict": "PERLU_KEPUTUSAN_PENELITI"
+    }
+  ],
+  "epistemic_guard": "Potret angka lintas tahun (DR1681: 214; VOC 7964 Jan 1682: 244 + Feb 1682: 64 Madagaskar; GM5 Des 1687: 510 + 90 + 70) dipisahkan dan TIDAK dijumlahkan menjadi satu agregat. Bahan HTR_UNCHECKED wajib diverifikasi pada citra scan asli.",
+  "evidence": [
+    {
+      "analytical_summary": "Larangan perempuan merdeka dan anak-anak tinggal di asrama budak VOC ('de bayert') demi menyediakan ruang pengurungan bagi budak lajang yang terus didatangkan dari Arakan, Koromandel, Benggala, dan Malabar.",
+      "date_label": "22 Maret 1661",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-PB2-BAYERT-1661",
+      "file_path": "docs/Plakaatboek/PB-2-1642-1677.md",
+      "headcount_note": "251 perempuan bebas diusir dari bayert",
+      "line_end": 12911,
+      "line_start": 12901,
+      "origin_group": "MALABAR",
+      "place_context": "Batavia (slaven-kwartier / de bayert)",
+      "source_citation": "Plakaatboek II hlm. 347",
+      "source_layer": "PB_CETAK",
+      "verbatim_quote": "22 Maart. Verhorf voor vrije, mei Compagnie's slaven getrouwde vrouwen en hare kinderen in Compagnie's slaven-kwartier ie wonen. ... belemmerden het verblijf voor ongetrouwde slaven, die dage-lijks (sic) van Arakan, Koromandel, Bengalen, Malabar en andere plaatsen aangevoerd werden. ... Het »gemene slaven-huys\" werd »de bayert\" genoemd",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1661
+    },
+    {
+      "analytical_summary": "Preseden empiris kegagalan aklimatisasi budak asal Malabar: dari 70 budak Malabar yang dikirim ke Banda, 32 orang meninggal; pejabat VOC membandingkannya dengan kasta Benggala yang lebih tahan beradaptasi.",
+      "date_label": "31 Mei 1666 (Neira/Banda)",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-DR1666-MALABAR",
+      "file_path": "docs/DR/DR166.md",
+      "headcount_note": "32 dari 70 budak Malabar wafat (~45,7%)",
+      "line_end": 7458,
+      "line_start": 7457,
+      "origin_group": "MALABAR",
+      "place_context": "Banda / perbandingan sirkuit Malabar",
+      "source_citation": "Dagh-Register 1666 hlm. 149",
+      "source_layer": "DR_CETAK",
+      "verbatim_quote": "Van de 70 overgesonden Malabarse slaven zynder 32 afgestorven. 't Schynt, dat de Bengaelse caste daer beter wil aerden als de Malabarse.",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1666
+    },
+    {
+      "analytical_summary": "Sejak awal pembukaan tambang emas Salido (1671), Batavia menilai prospek pembelian budak Nias untuk tambang masih kecil sementara penculikan perempuan Nias oleh nakhoda diproses lewat Padang.",
+      "date_label": "19 Desember 1671",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM3-NIAS-1671",
+      "file_path": "docs/GM/GeneraleMissiven_3.md",
+      "headcount_note": "Ekspor budak Nias belum tinggi",
+      "line_end": 34878,
+      "line_start": 34872,
+      "origin_group": "NIAS",
+      "place_context": "Nias (Malkera) / tambang emas",
+      "source_citation": "GM III p. 762 (LVI)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "Van *t eyland Nias uyt de negrij Malkera ... vyff vrouwspersonen ontvoert hadde ... (Ze zijn gevonden en naar Nias teruggezonden; slaven van daar voor de goud mijnen te kopen vgl. Westkust, p. 152; veel wordt hiervan niet verwacht;",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1671
+    },
+    {
+      "analytical_summary": "Sebelum kontrak resmi 1693, VOC Padang telah memberi lisensi kepada tiga penduduk Tionghoa Padang membawa perahu ke Nias khusus untuk perdagangan budak.",
+      "date_label": "31 Januari 1675",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM4-NIAS-1675",
+      "file_path": "docs/GM/GeneraleMissiven_4.md",
+      "headcount_note": "3 perahu Cina berlisensi",
+      "line_end": 497,
+      "line_start": 496,
+      "origin_group": "NIAS",
+      "place_context": "Padang / Nias",
+      "source_citation": "GM IV p. 6 (LXXII)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "wesende door den commandeur en den raat drie Chinese ingesetenen op Padang, elcq met syn vaartuygb, naar Nias gelicenteert tot den slavenhandel.",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1675
+    },
+    {
+      "analytical_summary": "Ekspedisi budak Nias gagal dan memicu perlawanan di laut: hanya 16 orang kurus diperoleh dalam dua bulan, 5 tewas — termasuk 2 orang yang ditembak mati saat mencoba merebut sekoci Ulissis ketika awak VOC tertidur.",
+      "date_label": "30 September 1676",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM4-NIAS-ULISSIS-1676",
+      "file_path": "docs/GM/GeneraleMissiven_4.md",
+      "headcount_note": "16 dibeli; 5 wafat / 2 melawan",
+      "line_end": 5412,
+      "line_start": 5408,
+      "origin_group": "NIAS",
+      "place_context": "Nias / sekoci Ulissis",
+      "source_citation": "GM IV p. 113 (LXXIX)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "een pogiyig tot inkoop van slaven op Nias mislukte;) als wesende in ruym twee maanden geen meer dan 16 stucx onnosele magere menschen bekomen, waarvan 'er 5 stx gestorven ende ten eersten omgekomen sijn, als twee in het toelegh, dat se hadden ondernomen de chaloup Ulissis aff te lopen, soo als ons volck sliepen.",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1676
+    },
+    {
+      "analytical_summary": "Priaman harus meminta surat jalan (zeebrieven) dari Commandeur Padang untuk berlayar ke kepulauan Maros/Maoes Nias (Hinako).",
+      "date_label": "1678 (rujukan Maros/Maoes-Nias)",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-CD3-BAROS-NIAS-1678",
+      "file_path": "docs/cd/CD3.md",
+      "headcount_note": "Pembatasan izin berlayar",
+      "line_end": 7485,
+      "line_start": 7473,
+      "origin_group": "NIAS",
+      "place_context": "Priaman / Maros-Niaco (Nias barat)",
+      "source_citation": "CD III hlm. 161",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "En soo gedagte regering te rade mogte werden selvs eenige vaartuygen naar de Marosse Niacosse eylanden4) of andre plaatsen tot dien handel uyt te voeren ... Het hiervóór genoemde Maros, alias Maoes, ligt op de eilanden van Iiinako,aandeWestkustvanNias.",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1678
+    },
+    {
+      "analytical_summary": "Keputusan Dewan Hindia mengenai pengadaan tambahan budak baik dari Batavia maupun dari Pulau Nias khusus untuk menopang pekerjaan tambang emas Salido — lima belas tahun sebelum kontrak Nias 1693.",
+      "date_label": "1678 (Rade van India)",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-DR1678-NIAS-MYN",
+      "file_path": "docs/DR/DR1678.md",
+      "headcount_note": "Suplai budak Nias 1678",
+      "line_end": 5245,
+      "line_start": 5243,
+      "origin_group": "NIAS",
+      "place_context": "Sillidase goutmyne / Batavia & Nias",
+      "source_citation": "Dagh-Register 1678",
+      "source_layer": "DR_CETAK",
+      "verbatim_quote": "Heden is in Rade van India over de zaacken op Sumatra's Westcust, soo wegens de Sillidase goutmyne en ‘tbesorgen van noch parthye slaven, soo van hier als van *teylandt Nias nae derwaerls",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1678
+    },
+    {
+      "analytical_summary": "Resistensi bersenjata sebelum era kontrak 1693: boekhouder Maurits van Zyl dan 7 awak sekoci de Sonneblom dibunuh penduduk Nias saat berlabuh dagang; 4 awak tersisa bertahan hidup.",
+      "date_label": "1678 (berita Padang 1 Des?)",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-DR1678-SONNEBLOM",
+      "file_path": "docs/DR/DR1678.md",
+      "headcount_note": "8 tewas (van Zyl + 7 awak)",
+      "line_end": 8631,
+      "line_start": 8626,
+      "origin_group": "NIAS",
+      "place_context": "Pulau Nias / kapal de Sonneblom",
+      "source_citation": "Dagh-Register 1678",
+      "source_layer": "DR_CETAK",
+      "verbatim_quote": "oocq was van de chialoup de Sonneblow, aen ’t eyland Nias in handel leggende, den hoeckhouder Maurits van Zyl met noch 7 man aen landt door de inwoonders vermoort, en de chialoup selfs door de overige 4 aen boort zynde mannen noch dapperlyck voor ’taffloopen bevryt gewerden",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1678
+    },
+    {
+      "analytical_summary": "Ekspedisi awal pengadaan budak Madagaskar langsung ke tambang emas Sumatra Barat lewat Tanjung Harapan: yacht d'Elisabet membeli 114 budak di Teluk Magalage, tetapi akibat kematian di laut hanya 65 tiba hidup di Padang.",
+      "date_label": "15 Okt 1678 - 1679",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-DR1679-MADAGASCAR",
+      "file_path": "docs/DR/DR1679.md",
+      "headcount_note": "114 dibeli; 65 tiba hidup",
+      "line_end": 16848,
+      "line_start": 16842,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Tanjung Harapan -> Teluk Magalage -> Padang",
+      "source_citation": "Dagh-Register 1679 (jaght d'Elisabet)",
+      "source_layer": "DR_CETAK",
+      "verbatim_quote": "gemelte jacht op ge Juny 1678 van dat eyland na de Caeb voortgeseylt en vandaer op 15° October 1678 navolgens d’intentie der Heeren Meesters na ’t eyland Madagascar voortgeschickt tot inkoop van goede party slaven tot de goutmyne op Sumatra’s Westcust ... nomber van 114 stux ... niet meer als 65 levendigh tot Padangh",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1679
+    },
+    {
+      "analytical_summary": "Pembentukan lembaga khusus 'berg-raad' beranggotakan 6 orang untuk mengelola tata tertib dan ekstraksi pertambangan VOC di Pantai Barat Sumatra.",
+      "date_label": "12 September 1679",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-PB3-BERGRAAD-1679",
+      "file_path": "docs/Plakaatboek/PB-3-1678-1709.md",
+      "headcount_note": "Berg-raad 6 anggota",
+      "line_end": 1288,
+      "line_start": 1286,
+      "origin_group": "WESTKUST_ENCLOSURE_REGIME",
+      "place_context": "Sumatra's Westkust (Salido)",
+      "source_citation": "Plakaatboek III hlm. 34",
+      "source_layer": "PB_CETAK",
+      "verbatim_quote": "12 September. Instelling van een berg-raad voor de mijnen op Sumatra's Westkust. Dit collegic bestond uil zes personen.",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1679
+    },
+    {
+      "analytical_summary": "Pembentukan jabatan formal onder-koopman merangkap kepala tambang emas Salido (gaji max f 50/bulan) sekaligus orang kedua di pos Pulau Cingkuak di samping staf buku dan 3-4 asisten.",
+      "date_label": "1679 (regulasi formasi Sumatra Barat)",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-PB3-HOOFD-SILIDA-1679",
+      "file_path": "docs/Plakaatboek/PB-3-1678-1709.md",
+      "headcount_note": "Formasi pejabat tetap Salido",
+      "line_end": 1198,
+      "line_start": 1187,
+      "origin_group": "WESTKUST_ENCLOSURE_REGIME",
+      "place_context": "Poeloe Tjingko & Silidasche mijnen",
+      "source_citation": "Plakaatboek III hlm. 31",
+      "source_layer": "PB_CETAK",
+      "verbatim_quote": "Op Poeloe Tjingko: ... onder-koopman als hoofd van de Silidasche mijnen en secunde van Poeloe Tjingko",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1679
+    },
+    {
+      "analytical_summary": "Pasase kunci taksonomi tenaga kerja & arsitektur pengurungan 1681: 96 pegawai/militer menjaga pagger atas 214 budak; Melayu dinilai enggan; Malabar ('Mallahaarse', salah ketik OCR untuk Malabaarse) tak tahan iklim; Makassar/Timur terlalu berani; Madagaskar bagus namun mahal & mortalitas tinggi; Nias berguna tapi sukar didapat; Dr. Grim menaksir butuh 10.000 budak.",
+      "date_label": "28 Jan / 3 Feb 1681",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-DR1681-MINETAX",
+      "file_path": "docs/DR/DR1681.md",
+      "headcount_note": "96 Belanda + 214 budak; target 10.000",
+      "line_end": 3734,
+      "line_start": 3702,
+      "origin_group": "MULTI_ORIGIN_TAXONOMY",
+      "place_context": "Sillidase goutmynen (enclosure paggers)",
+      "source_citation": "Dagh-Register 1681 hlm. 68-69 (Pit de Jonge & Dr. Grim)",
+      "source_layer": "DR_CETAK",
+      "verbatim_quote": "96 Nederlantse dienaren (daeronder de militairen tot bewaeringe van de paggers by de myn) nevens de onderhoudinge van 214 slaven en slavinnen ... doordien de inlanders of Maleyers ten dien eynde overal onbequaem ... de Mallahaarse, Macassaerse en Oosterse werden daertoe oock ondienstigh geoordeelt, de eerste daer niet konnende aarden en de andere te stout en feltagtigh synde ... Madagascarse, doch die kosten te veel gelt en quamen weynigh daervan levendigh daer over, en die van Nias, mede niet ondienstigh synde, konde meu oock niet heel wel krygen ... wel niet min als 10000 slaven",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1681
+    },
+    {
+      "analytical_summary": "Perintah langsung Heeren XVII agar yacht Sillida bertolak dari Tanjung Harapan menuju Madagaskar untuk membeli sebanyak mungkin budak lalu langsung berlayar ke tambang emas Salido (berkorelasi dengan kedatangan Feb 1682 di VOC 7964 dan HTR 8488).",
+      "date_label": "12 Jan / 18 Jul 1681",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-DR1681-SILLIDA-SHIP",
+      "file_path": "docs/DR/DR1681.md",
+      "headcount_note": "Proyek kapal Sillida 1681",
+      "line_end": 22927,
+      "line_start": 22925,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Kaap -> Madagaskar -> Pantai Barat",
+      "source_citation": "Dagh-Register 1681 hlm. 428 & 452",
+      "source_layer": "DR_CETAK",
+      "verbatim_quote": "dit voormelte jaght Sillida was door de Heeren Meesters geprojecteert en gorlonneert de reyse te nemen van de Caep naar Madagascar om aldaer sooveel slaven als het voeren konde in te ruylen en te kopen en dan daermede direct naar",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1681
+    },
+    {
+      "analytical_summary": "Laporan HTR 9 Maret 1682 menjembatani DR1681 dan VOC 7964: 't Jagtje Sillida membawa budak Madagaskar menurunkan 75 anak muda & perempuan sakit di Padang (17 meninggal) lalu Sijlvius mengantar 64 penyintas kepada Berghopman Olitz di tambang emas Salido.",
+      "date_label": "9 Maret 1682 (peristiwa 7 Feb 1682)",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-HTR-8488-0048",
+      "file_path": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8488_0048.txt",
+      "headcount_note": "75 diturunkan sakit; 17 wafat; 64 ke tambang",
+      "line_end": 39,
+      "line_start": 17,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Padang -> Poulo Chinco -> Tambang Salido",
+      "source_citation": "NL-HaNA 1.04.02 inv. 8488 scan 0048 L14-L36",
+      "source_layer": "HTR_UNCHECKED",
+      "verbatim_quote": "de nieuwe paggers kaijman en lompo nog aen te houden ... bij ons ’t Jagtje sillida met slaven van Madagascar hebbende padang aengedaen ende in passant 75 stx. siecke Jongens meijden en kinderen aen lant geseth waer van reets ... 17 stx= gestorven ende de meeste nogh sieckelijck sijn de resterende 64 stx hebben wij door den E sijlvius aen den heer Olitq naer s E Comp:e goud mijne doen bestellen",
+      "verification_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "year": 1682
+    },
+    {
+      "analytical_summary": "Pembukuan pelayaran Jagt Sillida: dari 236 budak Madagaskar yang dibeli (biaya total f 10.509:4:5), hanya 139 tiba hidup pada Feb 1682 (f 6.189:15:-), dan sekitar separuhnya sudah meninggal hingga Juli; sisanya kebanyakan gadis & anak kecil. Baris 30-35 juga mencatat krisis pangan di Nias-Baros.",
+      "date_label": "9 Juli 1682",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-HTR-8488-0403",
+      "file_path": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8488_0403.txt",
+      "headcount_note": "236 dibeli -> 139 hidup -> ~50% wafat (f 10.509)",
+      "line_end": 38,
+      "line_start": 5,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Padang / Tambang Salido / Baros-Nias",
+      "source_citation": "NL-HaNA 1.04.02 inv. 8488 scan 0403 L2-L12; L30-L35",
+      "source_layer": "HTR_UNCHECKED",
+      "verbatim_quote": "per dit Jagt sillida hebben wij van de 236 stx ingekogte madagascarse hijfeijgenen in feb: Jongstleden 139 stx: ditos levende ontfangen waer van oocq al soo hier als in de goud mijne omtrent de gelft sijn gestorven ende van de rest sijnde meest meijden ende kinderen nog weijnig dienst wert getrocken ... costende de gantse partij lijfeijgenen ƒ10509:4: 5: ... om Baros bij verlegentheijt met nias aen de montkost te helpen",
+      "verification_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "year": 1682
+    },
+    {
+      "analytical_summary": "Inventaris induk personel diperbudak di tambang Salido pada Januari 1682 (244 jiwa dasar termasuk 94 perempuan dan 3 narapidana pribumi sebelum ketambahan rombongan Madagaskar bulan Februari; tidak digabung dengan angka 214 di DR1681).",
+      "date_label": "9 Januari 1682",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-VOC7964-244",
+      "file_path": "docs/enclave/salido_hdt_model_v0_4_1/00_source_passages.csv",
+      "headcount_note": "244 coppen dasar + 94 slavinnen",
+      "line_end": 1490,
+      "line_start": 1490,
+      "origin_group": "WESTKUST_ENCLOSURE_REGIME",
+      "place_context": "Enklave Tambang Salido (Beneden-Pagger)",
+      "source_citation": "NA 1.04.02 inv. 7964 (SP-01503)",
+      "source_layer": "VOC_7964_DOCX",
+      "verbatim_quote": "SP-01503,enklave-salido.docx,,1503,Normal,\"244 coppen, soo slaven als slavinnen\",researcher_docx,not_checked",
+      "verification_status": "DOCX_TIDAK_DIPERIKSA",
+      "year": 1682
+    },
+    {
+      "analytical_summary": "Kedatangan rombongan budak Madagaskar lewat fluijt Sillida pada 9 Feb 1682: mayoritas muda/perempuan (30 volle meijden, 10 halfwasse meijden, 10 volle jongens, 8 halfwasse jongens, 6 cleene kinders).",
+      "date_label": "9 Februari 1682",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-VOC7964-MADA64",
+      "file_path": "docs/enclave/salido_hdt_model_v0_4_1/06_human_groups.csv",
+      "headcount_note": "64 budak Madagaskar (10+8+30+10+6)",
+      "line_end": 18,
+      "line_start": 13,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Salido (kiriman fluijt Sillida)",
+      "source_citation": "NA 1.04.02 inv. 7964 (SP-00321 / G-MADA-64)",
+      "source_layer": "VOC_7964_DOCX",
+      "verbatim_quote": "G-MADA-64,met de fluijt Sillida van Madagascar aangekomen slaven,64,enslaved,mixed,mixed,L-SALIDO,explicit_route,DOC-PERSONNEL-1682-01-09",
+      "verification_status": "DOCX_TIDAK_DIPERIKSA",
+      "year": 1682
+    },
+    {
+      "analytical_summary": "Tarif pembanding yang dikutip Hagerdal (hlm. 47 catatan 83): Kesultanan Banten menerima 10 rijksdaalder per budak pelarian yang diserahkan kembali kepada VOC (bandingkan 4 rd di Sumatra Barat).",
+      "date_label": "17-28 April 1684",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD3-BANTEN-1684",
+      "file_path": "docs/cd/CD3.md",
+      "headcount_note": "10 rx/budak pelarian",
+      "line_end": 15238,
+      "line_start": 15233,
+      "origin_group": "WESTKUST_ENCLOSURE_REGIME",
+      "place_context": "Banten (pembanding Sumatra Barat)",
+      "source_citation": "CD III CDLXXIII hlm. 340",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "Ende opdat de Bantamse onderdanen' des te yveriger mogten wesen om diergelyke slaven en misdadigers aan den dag te brengen, soo sullen sy voor elke slaav’ 10 rijx-daelders, en voor yder misdadiger, banqueroetier of ander weg­ en overloper 20 rxdg genieten",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1684
+    },
+    {
+      "analytical_summary": "Laporan teknis langsung dari dalam tambang Salido membandingkan kategori pekerja paksa: Niasse (terbaca OCR 'el master'/'massrs'/'niassers') dinilai paling mudah diajari pekerjaan tambang meski stok 'bequaame niassers' hampir habis; budak Madagaskar bertubuh kekar tetapi penakut di terowongan; 'Caffers' dinilai cakap menjadi pandai besi.",
+      "date_label": "14 Oktober 1684/1685 (folio tambang)",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-HTR-8490-0270",
+      "file_path": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8490_0270.txt",
+      "headcount_note": "Perbandingan etnis pekerja tambang",
+      "line_end": 27,
+      "line_start": 13,
+      "origin_group": "MULTI_ORIGIN_TAXONOMY",
+      "place_context": "Sillidas Goutmijn",
+      "source_citation": "NL-HaNA 1.04.02 inv. 8490 scan 0270 L10-L25",
+      "source_layer": "HTR_UNCHECKED",
+      "verbatim_quote": "7 el master slaven sijn onder alle ee beste, alhier in’t mijn werck. want de selve daarin seer Leersaam sijn, en in alle maniueren Cunnen gebruijckt werden lmadagascaaren slaven sijn mede wel kloeck van Lichaam, maar komen in het Ceerende massrs geensints bij ... wijle bij na geen bequaame niassers mer hier sijn, tot leeren van Ambachten vinde ick El Caffers bequaam genoegh, want eenige Alhier in smits winikel, al redelijck Arbeijden cunnen",
+      "verification_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "year": 1685
+    },
+    {
+      "analytical_summary": "Pasal pengurungan ekstrateritorial yang dikutip Hagerdal (hlm. 47 catatan 83-84): penduduk Sepuluh Bandar wajib menyerahkan budak VOC/pegawai yang kabur ke opperhoofd Pulau Cingkuak (upah 4 rd/budak; denda 100 rd bagi penyembunyi).",
+      "date_label": "9 Juni 1687",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD3-SAPOULO-1687",
+      "file_path": "docs/cd/CD3.md",
+      "headcount_note": "4 rx hadiah; 100 rx denda",
+      "line_end": 19163,
+      "line_start": 19150,
+      "origin_group": "WESTKUST_ENCLOSURE_REGIME",
+      "place_context": "Sapoulo Boabandaars / Poulo Chinco",
+      "source_citation": "CD III CDXCVIII Art. 12 hlm. 431",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "Indien eenige Comp1*® slaven off dienaren, alsmede derselver slaven, komen weg te lopen en hun in de Sapoulo Boabandaars onthouden ... aan ’t opperhooft tot Poulo Chinco ... zullende van ider slaav tot recognitie 4 rijxdaelders gegeven werden ... met een boete van 100 rijxdaelders te condemneren",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1687
+    },
+    {
+      "analytical_summary": "Statistik demografi terlengkap di GM V: 2 Sep 1687 kapal Djambi membawa 123 budak laki-laki & 122 budak perempuan dari Madagaskar ditambah 31 dari Nias; tambang Salido menampung ~40 pegawai Eropa (di luar tukang & milisi), 510 budak pekerja, 90 impoten/sakit, dan 70 anak.",
+      "date_label": "23 Desember 1687 (tiba 2 Sep 1687)",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM5-SALIDO-1687",
+      "file_path": "docs/GM/GeneraleMissiven_5.md",
+      "headcount_note": "245 Madagaskar + 31 Nias; total 510 + 90 + 70",
+      "line_end": 6542,
+      "line_start": 6537,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Salida / kapal Djambi & Nias",
+      "source_citation": "GM V p. 136 (XIII)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "er kwamen 2 sept. uit Madagascar met de Djambi 123 slaven en 122 slavinnen, 31 slaven werden op Nias gekocht; het mijnbedrijf gaf van 1671 tot 1686 f. 138310 verlies ... er vertoeven ongeveer 40 Europeanen ... en 510 slaven benevens 90 impotenten en 70 kinderen, die geen dienst doen",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1687
+    },
+    {
+      "analytical_summary": "Laporan bulanan tambang Salido (ult. Jul 1690) menampakkan reproduksi sosial dan mortalitas di dalam enklave: lahirnya bayi laki-laki dari perempuan Madagaskar ('madagaskerse meyt'), 20-30 orang sakit, dan wafatnya seorang budak laki-laki Nias yang lama dirawat di siekenhuijs.",
+      "date_label": "13 Jan 1691 (mijinrapport Jul 1690)",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-HTR-8494-0338",
+      "file_path": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8494_0338.txt",
+      "headcount_note": "Kelahiran Madagaskar; kematian Nias",
+      "line_end": 23,
+      "line_start": 7,
+      "origin_group": "NIAS",
+      "place_context": "Sillidase tambang (siekenhuijs)",
+      "source_citation": "NL-HaNA 1.04.02 inv. 8494 scan 0338 L4-L17",
+      "source_layer": "HTR_UNCHECKED",
+      "verbatim_quote": "den 24:e d:o is een jongetie van een madagaskerse meyt alhier ter werelt geboren ... den 2d„e is een niasse mans slave soolangen tyt in’t sieken huijs siek gelegen, overleden",
+      "verification_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "year": 1691
+    },
+    {
+      "analytical_summary": "Kontrak pertama misi Joannes Sas 1693: menyatakan perdagangan Nias terutama berupa budak dan pangan ('slaven en levensmiddelen'), memonopoli penjualannya bagi VOC bebas tol/bea labuh, serta mewajibkan penangkapan budak pelarian (Art. 6).",
+      "date_label": "23 Maret 1693",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD4-NIAS-DIL-1693",
+      "file_path": "docs/cd/CD4.md",
+      "headcount_note": "Monopoli bebas bea",
+      "line_end": 1707,
+      "line_start": 1654,
+      "origin_group": "NIAS",
+      "place_context": "Nias (Goenoeng Sitoli / Laraga / Radja Sillibo)",
+      "source_citation": "CD IV DIL Art. 3 & 6 hlm. 25-30",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "Ten derden: Aangesien den handel en negotie deses eylands meest bestaet in slaven en levensmiddelen, soo sal de E. Comp10 met uytsluytinge van alle anderen die alleenig moeten en komen te genieten ... Ten sesden: Byaldien ’t gebeurde, dat ’s E. Comp'*8 onderdanen, vrye off slaven, quamen weg te loopen",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1693
+    },
+    {
+      "analytical_summary": "Perluasan jaringan perjanjian ke Teluk Dalam/Mallekere: klausul monopoli budak dan pangan serta pengembalian budak kabur dengan ancaman larangan berdagang ke Singkil/Susoh/Meulaboh/Aceh.",
+      "date_label": "15 April 1693",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD4-NIAS-DLII-1693",
+      "file_path": "docs/cd/CD4.md",
+      "headcount_note": "Monopoli + larangan Aceh",
+      "line_end": 2258,
+      "line_start": 2203,
+      "origin_group": "NIAS",
+      "place_context": "Nias Selatan (Mallekere / Telok Dalam)",
+      "source_citation": "CD IV DLII Art. 3 & 6 hlm. 38-41",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "Ten derden: Dewyle den handel en negotie deses eylands meest bestaet in slaven en levensmiddelen, soo sal d’E. Cornp1', ... Ten sesden: Byaldien ’t gebeurde, dat ’s E. Comples onderdanen, ’t sy vrye of slaven, quamen weg te loopen en haer schuylplaets onder geciteerde regentens gebied namen",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1693
+    },
+    {
+      "analytical_summary": "Kontrak ketujuh rangkaian Maret-Mei 1693 (DIL, DLI, DLII, DLIII, DLIV, DLV, DLVI; catatan editor mengecualikan DL tertanggal 31 Mar sebagai daratan Westkust). Mengunci seluruh pantai Nias ke sistem pas Padang/Barus dan pengejaran pelarian.",
+      "date_label": "3 Mei 1693",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD4-NIAS-DLVI-1693",
+      "file_path": "docs/cd/CD4.md",
+      "headcount_note": "7 kontrak Nias 1693",
+      "line_end": 2854,
+      "line_start": 2796,
+      "origin_group": "NIAS",
+      "place_context": "Nias Barat Daya (Gomboe / Lahamie)",
+      "source_citation": "CD IV DLVI Art. 3 & 6 hlm. 50-54",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "Ten derden: Aengesien den handel en negotie deses eylands meest bestaet in slaven en levensmiddelen, soo sal de E. Compic met uytsluytinge van alle andere ... Ten sesden: Ingevalle ’t gebeurde, dat ’s E. Comp'88 onderdanen, ’t sy vrye off slaven, quamen weg te loopen",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1693
+    },
+    {
+      "analytical_summary": "Pasca-kontrak 1693, pasokan budak Nias tetap terbatas dan rentan penyakit: kapal de Wind (9 Agt-18 Okt) hanya memperoleh 32 budak di Nias senilai f 1497 dan kembali ke Padang dengan banyak orang sakit; 12 perempuan & anak dilelang di Batavia f 1152.",
+      "date_label": "28 Januari 1701",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM6-NIAS-1701",
+      "file_path": "docs/GM/GeneraleMissiven_6.md",
+      "headcount_note": "32 budak seharga f 1497",
+      "line_end": 6750,
+      "line_start": 6748,
+      "origin_group": "NIAS",
+      "place_context": "Nias / Padang / Batavia (kapal de Wind)",
+      "source_citation": "GM VI p. 147 (XXXI)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "de WiTid verwierf van 9 aug. tot 18 oct. maar 32 slaven op Nias voor f. 1497, het scheepje kwam met veel zieken te Padang terug; te Batavia brachten 12 vrouwen en kinderen van dat 32 tal f. 1152 op",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1701
+    },
+    {
+      "analytical_summary": "Kesaksian tersumpah awak kapal patroli pantjalang bahwa mereka dipakai berlayar langsung dari Padang ke Nias untuk menukar budak bagi istri Gezaghebber Hofman maupun rekening pribadi mereka sendiri lalu dijual kepada Hofman.",
+      "date_label": "15 Januari 1718",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM7-NIAS-HOFMAN-1718",
+      "file_path": "docs/GM/GeneraleMissiven_7.md",
+      "headcount_note": "Perdagangan budak privat awak VOC",
+      "line_end": 14922,
+      "line_start": 14917,
+      "origin_group": "NIAS",
+      "place_context": "Padang / Nias (patroli pantjalang)",
+      "source_citation": "GM VII p. 331 (XVI)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "onder eede hadde verklaard, dat sij successive met deselve tot het bekruyssen van 't vaarwater gebruykt en bij occagie ook wel direct van Padang na 't eyland Nias gesonden waren geweest tot het inruylen van slaven voor de huysvrouw van Hofman",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1718
+    },
+    {
+      "analytical_summary": "Membuktikan sirkuit budak Nias tidak terkurung monopoli CD 1693: dua kapal patroli VOC melapor kapal Inggris sudah berlayar membawa muatan budak dari Nias dan berjanji kembali dalam 3 bulan.",
+      "date_label": "30 November 1719",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-GM7-NIAS-EIC-1719",
+      "file_path": "docs/GM/GeneraleMissiven_7.md",
+      "headcount_note": "Persaingan Inggris di Nias",
+      "line_end": 19299,
+      "line_start": 19296,
+      "origin_group": "NIAS",
+      "place_context": "Trumon & Nias (kapal Inggris)",
+      "source_citation": "GM VII (IV)",
+      "source_layer": "GM_CETAK",
+      "verbatim_quote": "de 2 pantjalangs. die in het noorden kruisten, kwamen 4 febr. te Padang terug zonder bij Trumon en Nias Engelsen te hebben aangetroffen, daar die al verzeild waren na van Nias enige slaven te hebben weggevoerd",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1719
+    },
+    {
+      "analytical_summary": "Catatan harian 1732 menunjukkan pergeseran parsial pasca-1732: selain batas ruang pagger ('binnen de pagger'), pekerja Melayu dan Nias ('maleijts en niasse arbeijders') mulai dibayar upah memperbaiki jalan ke Sillida di samping pekerja kontrak/sewa.",
+      "date_label": "10-15 Agustus 1732",
+      "date_type": "REPORTED_EVENT_DATE",
+      "evidence_id": "ES-HTR-8520-0142",
+      "file_path": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8520_0142.txt",
+      "headcount_note": "Upah pekerja bebas Melayu & Nias",
+      "line_end": 35,
+      "line_start": 5,
+      "origin_group": "NIAS",
+      "place_context": "Sillida / pagger & jalan tambang",
+      "source_citation": "NL-HaNA 1.04.02 inv. 8520 scan 0142 L2-L35",
+      "source_layer": "HTR_UNCHECKED",
+      "verbatim_quote": "al soo denselve door eensterke afwatering belet wierde binnen de pagger te konnen ... beginnen de huurlingen, deweegen naar Sillida tverbeteren ... js aande maleijts en niasse arbeijders haar verdiende loon weder uijtgedeelt",
+      "verification_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "year": 1732
+    },
+    {
+      "analytical_summary": "Plakat Batavia melarang 'negotie in menschen vleys' memakai kapal dinas VOC yang berpatroli di utara Padang; sebelumnya praktik gelap ini ditoleransi pejabat Padang selama Gezaghebber boleh memilih budak perempuan terbaik ('de beste slavin') untuk Kompeni.",
+      "date_label": "10 Mei 1732",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-PB4-NIAS-MENSCHENVLEYS-1732",
+      "file_path": "docs/Plakaatboek/PB-4-1709-1743.md",
+      "headcount_note": "Larangan dagang privat di Nias",
+      "line_end": 11090,
+      "line_start": 11076,
+      "origin_group": "NIAS",
+      "place_context": "Padang / Pulau Nias",
+      "source_citation": "Plakaatboek IV hlm. 309",
+      "source_layer": "PB_CETAK",
+      "verbatim_quote": "10 Mei. Verhult tegen negotie in menschen vleys\" slaven) met Compagnie's vaartuigen. De Compagnie's vaartuigen, welke om de Noord vanPadang kruisten, badden de gewoonte, alvorens naar Padang terug te keeren, het eiland Nias aan te doen en aldaar eene lading slaven in te nemen. De Padangschc bedienden lieten dien morsbandel loe, indien •Ie Gezaghebber de beste slavin ten behoeve van deCompagnie '\"ogi uitkiezen.",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1732
+    },
+    {
+      "analytical_summary": "Bukti kesinambungan hingga 1738: kedatangan 'madagaskorse slaeven' langsung dipakai manajemen untuk menghentikan pembelian budak Nias (hanya 3 orang terbawa seharga @ 32 rd) dan memberhentikan buruh upahan pengeruk parit pagger & bendungan sungai.",
+      "date_label": "15 Januari 1738",
+      "date_type": "DOCUMENT_DATE",
+      "evidence_id": "ES-HTR-8535-0096",
+      "file_path": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8535_0096.txt",
+      "headcount_note": "Budak Madagaskar gantikan Nias (32 rd)",
+      "line_end": 39,
+      "line_start": 23,
+      "origin_group": "MADAGASCAR",
+      "place_context": "Padang / Sillida Tambang",
+      "source_citation": "NL-HaNA 1.04.02 inv. 8535 scan 0096 L20-L36",
+      "source_layer": "HTR_UNCHECKED",
+      "verbatim_quote": "toge betreffen madagaskorse slaeven hier gekree„ „gen hebben, den inkoop van Niasse laeven waer van 'er niet meer dan 3. p„s tegens rd„s 32. ijder voor d'E. Comp„s met d’ talmerijen sijn aen gebragt gestaekt ... met de aenkomst der madagastarse slaeven den nvan de gragt, en het maeken van Coor van niasse ... parthijhuur: der dam in de rivier, terstond off =lingen affge„ datrckt:",
+      "verification_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "year": 1738
+    },
+    {
+      "analytical_summary": "Keterlanjutan klausul pengembalian pelarian hingga pertengahan abad ke-18: imbalan penyerahan naik dari 4 rd (1687) menjadi 5 rijksdaalder per budak atau hamba pribumi dan 10 rd per pegawai Eropa.",
+      "date_label": "13 Oktober 1755",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD6-PRIAMAN-1755",
+      "file_path": "docs/cd/CD6.md",
+      "headcount_note": "5 rd/budak; 10 rd/Eropa",
+      "line_end": 3188,
+      "line_start": 3183,
+      "origin_group": "WESTKUST_ENCLOSURE_REGIME",
+      "place_context": "Priaman / pantai barat abad ke-18",
+      "source_citation": "CD VI CMLX / Vredenburch Art. 10",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "10. Zoo het gebeurde dat ’s Comp1\" onderdanen, vrye off slaven, quamen weg te loopen en haar schuyl onder hun gebied hielden, zullen zy, regenten, die moeten laten opvatten ... van een Europees 10 rijx-daalders, en van eenig ander inlands dienaar off slaaff 5 rds",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1755
+    },
+    {
+      "analytical_summary": "Membuktikan pos residen VOC di Nias masih beroperasional secara administratif (John Abraham van Moschel, resident van Nias) dan terlibat langsung dalam pengambilalihan benteng Natal 1760.",
+      "date_label": "6 Maret 1760",
+      "date_type": "ACT_DATE",
+      "evidence_id": "ES-CD6-NATAL-NIAS-1760",
+      "file_path": "docs/cd/CD6.md",
+      "headcount_note": "Residen VOC di Nias",
+      "line_end": 8687,
+      "line_start": 8685,
+      "origin_group": "NIAS",
+      "place_context": "Natal / pos residen Nias",
+      "source_citation": "CD VI hlm. 199",
+      "source_layer": "CD_CETAK",
+      "verbatim_quote": "In ’t jaer 1760, den sesde Maert des ogtends om agt uuren, verklaren wy, John Abraham van Moschel, resident van Nias, en Jean Reneke, capitain van ’t Hollandsche vaertuvg de Goudvink",
+      "verification_status": "KORPUS_CETAK",
+      "year": 1760
+    }
+  ],
+  "schema_version": "enclosure_salido/1",
+  "snapshots": {
+    "dr_1681": {
+      "enslaved_total": 214,
+      "europeans_and_guards": 96,
+      "projected_target_grim": 10000,
+      "year": 1681
+    },
+    "gm5_1687": {
+      "children": 70,
+      "djambi_madagascar_total": 245,
+      "europeans_non_mil": 40,
+      "impotent_or_sick": 90,
+      "nias_purchased": 31,
+      "working_slaves": 510,
+      "year": 1687
+    },
+    "salido_1682": {
+      "base_groups": [
+        {
+          "count": 121,
+          "evidence_status": "explicit",
+          "group_id": "G-MS-121",
+          "label": "volwassen mansslaven",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 6,
+          "evidence_status": "explicit",
+          "group_id": "G-HWJ-6",
+          "label": "halfwasse cleene jongens",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 4,
+          "evidence_status": "explicit",
+          "group_id": "G-KJ-4",
+          "label": "kinder-jongetjes die kostgelt genieten",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 7,
+          "evidence_status": "explicit",
+          "group_id": "G-GRAS-7",
+          "label": "grasjongens op Sillida",
+          "location_id": "L-SALIDO",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 3,
+          "evidence_status": "explicit",
+          "group_id": "G-COND-3",
+          "label": "inlandse gecondemneerden",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "convicted_coerced"
+        },
+        {
+          "count": 8,
+          "evidence_status": "explicit",
+          "group_id": "G-MANDOOR-8",
+          "label": "mandoors",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 1,
+          "evidence_status": "explicit",
+          "group_id": "G-VOORSLAGER-1",
+          "label": "voorslager",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 68,
+          "evidence_status": "explicit",
+          "group_id": "G-SLAVIN-68",
+          "label": "volwassen slavinnen",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 3,
+          "evidence_status": "explicit",
+          "group_id": "G-MANDORESS-3",
+          "label": "mandoressen",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 4,
+          "evidence_status": "explicit",
+          "group_id": "G-CHILD-KOST-4",
+          "label": "kinderen soo kostgelt genieten",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        },
+        {
+          "count": 19,
+          "evidence_status": "parallel_reading",
+          "group_id": "G-CHILD-NOKOST-19",
+          "label": "kinderen soo meijsjes als jongens sonder kostgelt",
+          "location_id": "L-BENEDEN-PAGGER",
+          "status_category": "enslaved"
+        }
+      ],
+      "locations": [
+        {
+          "label": "L-SALIDO",
+          "location_id": "L-SALIDO",
+          "location_type": "mine_enclave"
+        },
+        {
+          "label": "L-BOVEN-PAGGER",
+          "location_id": "L-BOVEN-PAGGER",
+          "location_type": "surface_zone"
+        },
+        {
+          "label": "L-BENEDEN-PAGGER",
+          "location_id": "L-BENEDEN-PAGGER",
+          "location_type": "surface_zone"
+        },
+        {
+          "label": "L-OUDE-MIJNE",
+          "location_id": "L-OUDE-MIJNE",
+          "location_type": "underground"
+        },
+        {
+          "label": "L-ZUIJDER-SCHACHT",
+          "location_id": "L-ZUIJDER-SCHACHT",
+          "location_type": "underground"
+        },
+        {
+          "label": "L-SUIJDERWERCK",
+          "location_id": "L-SUIJDERWERCK",
+          "location_type": "underground"
+        },
+        {
+          "label": "L-PRINCESTOLLE",
+          "location_id": "L-PRINCESTOLLE",
+          "location_type": "underground"
+        },
+        {
+          "label": "L-OUDE-STOLLE",
+          "location_id": "L-OUDE-STOLLE",
+          "location_type": "underground"
+        },
+        {
+          "label": "L-ZZW-DAGGANG",
+          "location_id": "L-ZZW-DAGGANG",
+          "location_type": "underground"
+        },
+        {
+          "label": "L-ORTEN",
+          "location_id": "L-ORTEN",
+          "location_type": "underground_feature"
+        },
+        {
+          "label": "L-MALEIJTS-ORT",
+          "location_id": "L-MALEIJTS-ORT",
+          "location_type": "underground_feature"
+        },
+        {
+          "label": "L-ASSAY-LAB",
+          "location_id": "L-ASSAY-LAB",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-SCHEIJDEBANCK",
+          "location_id": "L-SCHEIJDEBANCK",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-STAMPWERK",
+          "location_id": "L-STAMPWERK",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-SMITSWINCKEL",
+          "location_id": "L-SMITSWINCKEL",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-SIECKENHUIJS",
+          "location_id": "L-SIECKENHUIJS",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-PAERDESTALL",
+          "location_id": "L-PAERDESTALL",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-PACKHUIJS",
+          "location_id": "L-PACKHUIJS",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-OPPERHOOFTSWONING",
+          "location_id": "L-OPPERHOOFTSWONING",
+          "location_type": "facility"
+        },
+        {
+          "label": "L-POULO-CHINCO",
+          "location_id": "L-POULO-CHINCO",
+          "location_type": "regional_site"
+        },
+        {
+          "label": "L-PADANG",
+          "location_id": "L-PADANG",
+          "location_type": "regional_site"
+        },
+        {
+          "label": "L-BATAVIA",
+          "location_id": "L-BATAVIA",
+          "location_type": "regional_site"
+        },
+        {
+          "label": "L-MADAGASCAR",
+          "location_id": "L-MADAGASCAR",
+          "location_type": "external_origin"
+        }
+      ],
+      "madagascar_cohorts": [
+        {
+          "count": 10,
+          "group_id": "G-MADA-VJ-10",
+          "growth_category": "volle",
+          "label": "volle jongens",
+          "sex_category": "boys_category"
+        },
+        {
+          "count": 8,
+          "group_id": "G-MADA-HJ-8",
+          "growth_category": "halfwasse",
+          "label": "halfwasse jongens",
+          "sex_category": "boys_category"
+        },
+        {
+          "count": 30,
+          "group_id": "G-MADA-VM-30",
+          "growth_category": "volle",
+          "label": "volle meijden",
+          "sex_category": "girls_or_young_women_category"
+        },
+        {
+          "count": 10,
+          "group_id": "G-MADA-HM-10",
+          "growth_category": "halfwasse",
+          "label": "halfwasse meijden",
+          "sex_category": "girls_category"
+        },
+        {
+          "count": 6,
+          "group_id": "G-MADA-K-6",
+          "growth_category": "child",
+          "label": "cleene kinders",
+          "sex_category": "mixed_or_unknown"
+        }
+      ],
+      "madagascar_feb_1682": 64,
+      "total_base_jan_1682": 244,
+      "year": 1682
+    }
+  },
+  "summary": {
+    "by_layer": {
+      "CD_CETAK": 8,
+      "DR_CETAK": 6,
+      "GM_CETAK": 7,
+      "HTR_UNCHECKED": 6,
+      "PB_CETAK": 4,
+      "VOC_7964_DOCX": 2
+    },
+    "by_origin": {
+      "MADAGASCAR": 7,
+      "MALABAR": 2,
+      "MULTI_ORIGIN_TAXONOMY": 2,
+      "NIAS": 16,
+      "WESTKUST_ENCLOSURE_REGIME": 6
+    },
+    "by_verdict": {
+      "DILENGKAPI_DR_GM_PB": 5,
+      "PERLU_KEPUTUSAN_PENELITI": 1,
+      "TERDUKUNG_CD_DR": 2,
+      "TIDAK_TERCAKUP_HAGERDAL": 2
+    },
+    "total_claims": 10,
+    "total_evidence": 33
+  }
+}

@@ -1,0 +1,7 @@
+[package]
+name = "enclosure_salido"
+version = "0.1.0"
+edition = "2021"
+description = "Standalone pure-std Rust validator, exporter, and HTTP server for Enclosure Enclave Salido (Track 1)"
+
+[dependencies]

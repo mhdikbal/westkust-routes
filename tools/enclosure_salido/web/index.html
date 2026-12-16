@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Enclosure Enclave Salido — Uji Silang Hägerdal × CD · DR · GM · Plakaatboek · VOC 7964</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Navigasi aplikasi">
+      <div class="nav-l">
+        <a class="home" href="#ringkasan">Enclosure Salido</a>
+        <a class="sib" href="#sirkuit">Sirkuit &amp; Taksonomi</a>
+        <a class="sib" href="#hagerdal">Uji Silang Hägerdal</a>
+        <a class="sib" href="#anatomi">Anatomi Enclosure</a>
+        <a class="sib" href="#linimasa">Linimasa 1661–1760</a>
+        <a class="sib" href="#kutipan">Eksplorator Kutipan</a>
+      </div>
+      <div class="brand">Rust Pure-Std · Port 8092</div>
+    </nav>
+
+    <header id="ringkasan">
+      <div class="eyebrow">Track 1 · Halaman Terpisah Khusus Enclosure Enclave Salido</div>
+      <h1 class="title">Enclosure Enclave <em>Salido</em>: Sirkuit Budak &amp; Regulasi Kolonial</h1>
+      <p class="subtitle">Uji silang tesis Hans Hägerdal (<em>JIOWS</em> 2024) terhadap <em>Corpus Diplomaticum</em>, <em>Dagh-Register</em>, <em>Generale Missiven</em>, <em>Plakaatboek</em>, mikro-arsip <em>VOC 7964</em> (1682), dan lapisan pembanding <code>HTR_UNCHECKED</code>.</p>
+      <div class="prov">
+        <span>Backend: Rust <code>std</code> HTTP Server</span><span class="sep">·</span>
+        <span>Korpus Cetak: CD II–VI, DR 1666–1681, GM III–VII, PB II–IV</span><span class="sep">·</span>
+        <span>Arsip Tambang: NA 1.04.02 inv. 7964 &amp; HTR 8488–8535</span>
+      </div>
+      <div id="kpiTiles" class="tiles"></div>
+    </header>
+
+    <div class="banner warn" id="epistemicBanner">
+      <div class="msg">
+        <div class="b-title">Batas Epistemik &amp; Larangan Hitung Ganda</div>
+        <div class="b-detail" id="epistemicText">Memuat batas epistemik...</div>
+      </div>
+      <div class="actions">
+        <label class="toggle-pill">
+          <input type="checkbox" id="toggleHtr" checked>
+          <span>Tampilkan Lapisan Pembanding <code>HTR_UNCHECKED</code></span>
+        </label>
+      </div>
+    </div>
+
+    <section id="sirkuit">
+      <div class="sec-head">
+        <h2>1. Sirkuit Tenaga Kerja Paksa &amp; Taksonomi VOC (<em>DR 1681</em> L3702–3734)</h2>
+        <span class="tag">Madagaskar · Nias · Malabar · Pembanding</span>
+      </div>
+      <p class="sec-sub">Rekonstruksi lintas korpus mengapa tambang emas Salido mengandalkan budak Madagaskar dan Nias sementara Malabar gagal beraklimatisasi dan Melayu/Makassar dihindari di dalam ruang pengurungan <em>pagger</em>.</p>
+      <div class="plate circuit-wrap">
+        <svg id="circuitSvg" viewBox="0 0 960 330" role="img" aria-label="Diagram sirkuit tenaga kerja ke Salido">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2C5364"></path>
+            </marker>
+            <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#A8842A"></path>
+            </marker>
+          </defs>
+          <!-- Paths -->
+          <path d="M 275 68 C 430 68, 490 140, 625 155" fill="none" stroke="#2C5364" stroke-width="2.8" marker-end="url(#arr)"></path>
+          <path d="M 275 165 C 430 165, 490 165, 625 165" fill="none" stroke="#2C5364" stroke-width="2.5" marker-end="url(#arr)"></path>
+          <path d="M 275 262 C 430 262, 490 195, 625 180" fill="none" stroke="#A8842A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrMuted)"></path>
+
+          <!-- Labels on paths -->
+          <text x="445" y="96" class="svg-edge">Cape -> Jaght/Fluijt Sillida (1681–1682: 236->139->64) &amp; Djambi (1687: 245)</text>
+          <text x="445" y="156" class="svg-edge">Pra-kontrak 1671–1681 -> 7 Kontrak Nias 1693 -> Patroli s.d. 1732/1738</text>
+          <text x="445" y="246" class="svg-edge muted">"Mallahaarse" (DR1681 L3715) gagal aklimatisasi; Banda 1666: 32/70 wafat</text>
+
+          <!-- Source boxes -->
+          <g class="svg-node" data-origin="MADAGASCAR" style="cursor:pointer">
+            <rect x="24" y="28" width="250" height="78" rx="8" fill="#F4F8FA" stroke="#2C5364" stroke-width="1.6"></rect>
+            <text x="38" y="52" class="svg-title">MADAGASKAR (Samudra Hindia)</text>
+            <text x="38" y="72" class="svg-sub">Kuat di tambang, tetapi mahal &amp;</text>
+            <text x="38" y="88" class="svg-sub">mortalitas pelayaran sangat tinggi</text>
+          </g>
+          <g class="svg-node" data-origin="NIAS" style="cursor:pointer">
+            <rect x="24" y="126" width="250" height="78" rx="8" fill="#F3F8F6" stroke="#3A7D70" stroke-width="1.6"></rect>
+            <text x="38" y="150" class="svg-title">NIAS &amp; P. HINAKO / MAOES</text>
+            <text x="38" y="170" class="svg-sub">Dinilai terampil &amp; 'leersaam',</text>
+            <text x="38" y="186" class="svg-sub">tetapi langka, rawan perlawanan</text>
+          </g>
+          <g class="svg-node" data-origin="MALABAR" style="cursor:pointer">
+            <rect x="24" y="224" width="250" height="78" rx="8" fill="#FDF7EE" stroke="#A8842A" stroke-width="1.6"></rect>
+            <text x="38" y="248" class="svg-title">MALABAR (India Selatan)</text>
+            <text x="38" y="268" class="svg-sub">Tersisih sebelum 1682: mortalitas</text>
+            <text x="38" y="284" class="svg-sub">iklim ('niet konnende aarden')</text>
+          </g>
+
+          <!-- Enclave box -->
+          <g class="svg-node" data-origin="WESTKUST_ENCLOSURE_REGIME" style="cursor:pointer">
+            <rect x="630" y="72" width="306" height="186" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="2"></rect>
+            <text x="648" y="102" class="svg-title">ENKLAVE TAMBANG SALIDO</text>
+            <text x="648" y="122" class="svg-sub">Beneden-Pagger · Boven-Pagger · Pagger Kaijman</text>
+            <line x1="648" y1="134" x2="918" y2="134" stroke="#E4E4E4"></line>
+            <text x="648" y="156" class="svg-stat">1681 (DR): 96 Eropa/militer vs 214 budak</text>
+            <text x="648" y="176" class="svg-stat">Jan 1682 (VOC 7964): 244 jiwa dasar</text>
+            <text x="648" y="196" class="svg-stat">Feb 1682: +64 penyintas Sillida (Madagaskar)</text>
+            <text x="648" y="216" class="svg-stat">Des 1687 (GM5): 510 + 90 sakit + 70 anak</text>
+            <text x="648" y="238" class="svg-sub">Melayu enggan · Makassar dianggap berbahaya</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="hagerdal">
+      <div class="sec-head">
+        <h2>2. Matriks Uji Silang Hägerdal (<em>JIOWS</em> 2024) × Korpus Primer</h2>
+      </div>
+      <p class="sec-sub">Menguji klaim Hägerdal yang bertumpu pada <em>Corpus Diplomaticum</em> tercetak terhadap bukti empiris di <em>Dagh-Register</em>, <em>Generale Missiven</em>, <em>Plakaatboek</em>, <em>VOC 7964</em>, dan arsip <em>HTR_UNCHECKED</em>.</p>
+      <div class="toolbar" id="verdictFilters">
+        <button class="pill active" data-verdict="ALL">Semua Klaim</button>
+        <button class="pill" data-verdict="TERDUKUNG_CD_DR">Terdukung CD/DR</button>
+        <button class="pill" data-verdict="DILENGKAPI_DR_GM_PB">Dilengkapi DR/GM/PB</button>
+        <button class="pill" data-verdict="TIDAK_TERCAKUP_HAGERDAL">Tak Tercakup Hägerdal</button>
+        <button class="pill" data-verdict="PERLU_KEPUTUSAN_PENELITI">Perlu Keputusan Peneliti</button>
+      </div>
+      <div class="plate plate-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tema &amp; Klaim Hägerdal (2024)</th>
+              <th>Verdict Uji</th>
+              <th>Hasil Uji Korpus</th>
+              <th>Bukti Terkait</th>
+            </tr>
+          </thead>
+          <tbody id="claimsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="anatomi">
+      <div class="sec-head">
+        <h2>3. Anatomi Enclosure Salido: Rezim Hukum &amp; Potret Ruang Tambang</h2>
+      </div>
+      <p class="sec-sub">Memisahkan instrumen regulasi eksternal (Plakaatboek &amp; kontrak pelarian CD) dari tiga potret demografi internal (1681, 1682, 1687) yang berdiri sendiri-sendiri.</p>
+      <div class="two-col">
+        <div class="plate">
+          <h3>Potret Ruang &amp; Demografi (Terpisah per Tahun)</h3>
+          <div id="snapshotCards"></div>
+          <h4>Rincian 64 Penyintas Madagaskar (9 Feb 1682 · <code>G-MADA-64</code>)</h4>
+          <div id="madaCohorts"></div>
+        </div>
+        <div class="plate">
+          <h3>Rezim Hukum Enclosure (Plakaatboek &amp; CD)</h3>
+          <ul id="ordinanceList" class="ord-list"></ul>
+          <h4>Lokasi Enklave dalam Model <code>salido_hdt_model_v0_4_1</code></h4>
+          <div id="locationChips" class="chip-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="linimasa">
+      <div class="sec-head">
+        <h2>4. Linimasa Komparatif Lintas Korpus (1661–1760)</h2>
+      </div>
+      <p class="sec-sub">Setiap baris menandai secara eksplisit jenis tanggal (<code>DOCUMENT_DATE</code>, <code>ACT_DATE</code>, <code>REPORTED_EVENT_DATE</code>) dan status verifikasi sumber.</p>
+      <div class="toolbar">
+        <select id="layerFilter" aria-label="Filter lapisan sumber">
+          <option value="ALL">Semua Lapisan Sumber</option>
+          <option value="CD_CETAK">CD_CETAK (Corpus Diplomaticum)</option>
+          <option value="DR_CETAK">DR_CETAK (Dagh-Register)</option>
+          <option value="GM_CETAK">GM_CETAK (Generale Missiven)</option>
+          <option value="PB_CETAK">PB_CETAK (Plakaatboek)</option>
+          <option value="VOC_7964_DOCX">VOC_7964_DOCX (Model 1682)</option>
+          <option value="HTR_UNCHECKED">HTR_UNCHECKED (Teks Mesin)</option>
+        </select>
+        <select id="originFilter" aria-label="Filter asal budak">
+          <option value="ALL">Semua Jalur Asal / Tema</option>
+          <option value="NIAS">Nias</option>
+          <option value="MADAGASCAR">Madagaskar</option>
+          <option value="MALABAR">Malabar</option>
+          <option value="MULTI_ORIGIN_TAXONOMY">Taksonomi Lintas Etnis</option>
+          <option value="WESTKUST_ENCLOSURE_REGIME">Rezim Hukum &amp; Pagger Salido</option>
+        </select>
+        <input id="searchBox" type="search" placeholder="Cari kutipan Belanda, lokator, atau ringkasan...">
+      </div>
+      <div class="plate plate-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Tahun &amp; Jenis Tanggal</th>
+              <th>Lapisan &amp; Status</th>
+              <th>Asal / Fokus</th>
+              <th>Ringkasan Analitis &amp; Jumlah</th>
+              <th>Kutipan Verbatum &amp; Lokator</th>
+            </tr>
+          </thead>
+          <tbody id="evidenceBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="kutipan">
+      <div class="sec-head">
+        <h2>5. Detail Kutipan &amp; Lokator Terpilih</h2>
+      </div>
+      <div class="plate" id="detailDrawer">
+        <p class="muted">Klik salah satu tombol bukti di tabel Hägerdal atau baris linimasa untuk memeriksa kutipan verbatum lengkap dan lokator baris berkas.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Catatan: Ejaan mesin seperti <code>Mallahaarse</code> (DR 1681 L3715 untuk <em>Malabaarse</em>) dan bacaan <code>el master</code> / <code>massrs</code> pada HTR <code>8490_0270</code> dipertahankan apa adanya. Bahan berlabel <code>HTR_UNCHECKED</code> menunggu pemeriksaan citra scan asli.</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
