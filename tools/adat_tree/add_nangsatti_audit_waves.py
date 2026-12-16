@@ -272,7 +272,43 @@ WAVE_3 = [
     ),
 ]
 
-HOLDERS = WAVE_2 + WAVE_3
+WAVE_4 = [
+    H_print(
+        "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
+        "Den Loubou-Alangsen hooftponglou Radja Nangsatty",
+        "Lubuk Alung (Loubou-Alang)",
+        "1699-1700",
+        [
+            ev_doc("GM06", "docs/GM/GeneraleMissiven_6.md", 5073, 5078, "Den Loubou-Alangsen hooftponglou Radja Nangsatty sig op de veelmalo gedane bedreygingen niet willende gerusthouden"),
+            ev_doc("GM06", "docs/GM/GeneraleMissiven_6.md", 5077, 5078, "door haar en hare medestanders hol over bol naar het gebergte verjaagt,"),
+        ],
+        "GM VI (16 Feb 1700, hlm. 107): VOC memicu para regent bawahan Lubuk Alung sehingga mengusir hoofdpenghulu Radja Nangsatty ke pegunungan dan membebaskan Ulakan serta Tobo dari gangguannya. " + NI,
+        "OTHER",
+    ),
+    H_print(
+        "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+        "Radja Nangsati van Lubukalam / stouten Radja Nangsatty",
+        "Lubuk Alung (Lubukalam; bersekutu dengan Pauw & Cottatenga)",
+        "1701-1702",
+        [
+            ev_doc("GM06", "docs/GM/GeneraleMissiven_6.md", 6739, 6741, "Radja Nangsati van Lubukalam) na het gebergte gedreven"),
+            ev_doc("GM06", "docs/GM/GeneraleMissiven_6.md", 8259, 8261, "Padang is getreden tegens die van de negorije Pauw, gesterkt met die van Cotta-tenga en onder deselve den bevorens verjaagden stouten Radja Nangsatty en Dilher,"),
+        ],
+        "GM VI (28 Jan 1701 hlm. 147; 31 Jan 1702 hlm. 182): pascapengusiran dari Lubuk Alung, bersekutu dengan Pauh, Koto Tangah, dan Dilher menyerang wilayah Padang. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+        "radja nangsattij tot sintoe Louboualong",
+        "Lubuk Alung (Sintoe Louboualong)",
+        "1702",
+        [ev("8368", "0304", 12, 16)],
+        "Surat VOC 22 Jul 1702 (8368_0304): menyebut peristiwa pemberontakan 'radja nangsattij tot sintoe Louboualong' (Sintuk Lubuk Alung) dan penugasan Soutan Amas atas sepengetahuan VOC. " + NI,
+        "OTHER",
+    ),
+]
+
+HOLDERS = WAVE_2 + WAVE_3 + WAVE_4
 
 
 def apply_seed(raw):

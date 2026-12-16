@@ -7001,6 +7001,28 @@
       "evidence": [
         {
           "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0304.txt",
+            "line_end": 19,
+            "line_start": 15,
+            "volume": "NA8368"
+          },
+          "quote": "en den E. Ou cam, overden op stant van radja nangsattij tot sintoe Louboualong bij onse vergaderinge voorgedragen en door desen soutan Amaas, met voer-kennisse van d’ E. Comp:, uijtgevoert sijn, En dewijl den"
+        }
+      ],
+      "holder_id": "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat VOC 22 Jul 1702 (8368_0304): menyebut peristiwa pemberontakan 'radja nangsattij tot sintoe Louboualong' (Sintuk Lubuk Alung) dan penugasan Soutan Amas atas sepengetahuan VOC. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+      "period": "1702",
+      "place_hint": "Lubuk Alung (Sintoe Louboualong)",
+      "polity": "OTHER",
+      "source_form": "radja nangsattij tot sintoe Louboualong",
+      "title_line_id": "TITLE:RADJA_NANGSATTI"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0258.txt",
             "line_end": 27,
             "line_start": 24,
@@ -7532,6 +7554,68 @@
       "place_hint": "Sillida (Salido)",
       "polity": "BANDAR_X",
       "source_form": "het hooftregentje Radja nangsattij",
+      "title_line_id": "TITLE:RADJA_NANGSATTI"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_6.md",
+            "line_end": 5078,
+            "line_start": 5073,
+            "volume": "GM06"
+          },
+          "quote": "Den Loubou-Alangsen hooftponglou Radja Nangsatty sig op de veelmalo gedane bedreygingen niet willende gerusthouden"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_6.md",
+            "line_end": 5078,
+            "line_start": 5077,
+            "volume": "GM06"
+          },
+          "quote": "door haar en hare medestanders hol over bol naar het gebergte verjaagt,"
+        }
+      ],
+      "holder_id": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[nangsatti_audit_waves] GM VI (16 Feb 1700, hlm. 107): VOC memicu para regent bawahan Lubuk Alung sehingga mengusir hoofdpenghulu Radja Nangsatty ke pegunungan dan membebaskan Ulakan serta Tobo dari gangguannya. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+      "period": "1699-1700",
+      "place_hint": "Lubuk Alung (Loubou-Alang)",
+      "polity": "OTHER",
+      "source_form": "Den Loubou-Alangsen hooftponglou Radja Nangsatty",
+      "title_line_id": "TITLE:RADJA_NANGSATTI"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_6.md",
+            "line_end": 6741,
+            "line_start": 6739,
+            "volume": "GM06"
+          },
+          "quote": "Radja Nangsati van Lubukalam) na het gebergte gedreven"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_6.md",
+            "line_end": 8261,
+            "line_start": 8259,
+            "volume": "GM06"
+          },
+          "quote": "Padang is getreden tegens die van de negorije Pauw, gesterkt met die van Cotta-tenga en onder deselve den bevorens verjaagden stouten Radja Nangsatty en Dilher,"
+        }
+      ],
+      "holder_id": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[nangsatti_audit_waves] GM VI (28 Jan 1701 hlm. 147; 31 Jan 1702 hlm. 182): pascapengusiran dari Lubuk Alung, bersekutu dengan Pauh, Koto Tangah, dan Dilher menyerang wilayah Padang. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+      "period": "1701-1702",
+      "place_hint": "Lubuk Alung (Lubukalam; bersekutu dengan Pauw & Cottatenga)",
+      "polity": "OTHER",
+      "source_form": "Radja Nangsati van Lubukalam / stouten Radja Nangsatty",
       "title_line_id": "TITLE:RADJA_NANGSATTI"
     },
     {

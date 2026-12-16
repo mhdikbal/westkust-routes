@@ -92,6 +92,29 @@ class NangsattiAuditWaves(unittest.TestCase):
         self.assertIn(("GM5", "413;473-474;540", "1692"), keys)
         self.assertIn(("GM9", "604", "1734"), keys)
 
+    def test_wave4_lubuk_alung_holders_and_chain(self):
+        want_w4 = [
+            "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
+            "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+            "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+        ]
+        for hid in want_w4:
+            self.assertIn(hid, self.hm_seed, hid)
+            self.assertEqual(self.hm_seed[hid]["title_line_id"], "TITLE:RADJA_NANGSATTI", hid)
+            self.assertEqual(self.hm_seed[hid]["identity_status"], "UNRESOLVED", hid)
+            self.assertEqual(self.hm_viz[hid]["place_id"], "PLACE:LUBUK_ALUNG", hid)
+
+        for hid in want_w4[:2]:
+            self.assertNotIn("HTR_UNCHECKED", self.hm_seed[hid]["note"], hid)
+
+        pairs = {(e["from"], e["to"]) for e in self.viz["edges"] if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI"}
+        self.assertIn((want_w4[0], want_w4[1]), pairs)
+        self.assertIn((want_w4[1], want_w4[2]), pairs)
+
+        keys = {(r["source_document"], r["source_page"], r["year"]) for r in self.lin}
+        self.assertIn(("GM6", "107;147;182", "1700"), keys)
+        self.assertIn(("8368", "0304", "1702"), keys)
+
 
 if __name__ == "__main__":
     unittest.main()

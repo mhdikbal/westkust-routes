@@ -29852,6 +29852,48 @@
   },
   {
    "ids": [
+    "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700"
+   ],
+   "n": 1,
+   "names": [
+    "Den Loubou-Alangsen hooftpongl"
+   ],
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "x": 19,
+   "y": 74,
+   "year": 1699,
+   "z": -4
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Nangsati van Lubukalam /"
+   ],
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "x": 19,
+   "y": 76,
+   "year": 1701,
+   "z": -4
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702"
+   ],
+   "n": 1,
+   "names": [
+    "radja nangsattij tot sintoe Lo"
+   ],
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "x": 19,
+   "y": 77,
+   "year": 1702,
+   "z": -4
+  },
+  {
+   "ids": [
     "R1-0057"
    ],
    "n": 1,
@@ -34884,6 +34926,16 @@
      "polity": "BANDAR_X"
     },
     {
+     "id": "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+     "label": "radja nangsattij tot sintoe Louboualong",
+     "period": [
+      1702,
+      1702
+     ],
+     "place_id": "PLACE:LUBUK_ALUNG",
+     "polity": "OTHER"
+    },
+    {
      "id": "H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
      "label": "Ponghoulou van Kleijn Silida Radja nangsatti",
      "period": [
@@ -35024,6 +35076,26 @@
      "polity": "BANDAR_X"
     },
     {
+     "id": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
+     "label": "Den Loubou-Alangsen hooftponglou Radja Nangsatty",
+     "period": [
+      1699,
+      1700
+     ],
+     "place_id": "PLACE:LUBUK_ALUNG",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+     "label": "Radja Nangsati van Lubukalam / stouten Radja Nangsatty",
+     "period": [
+      1701,
+      1702
+     ],
+     "place_id": "PLACE:LUBUK_ALUNG",
+     "polity": "OTHER"
+    },
+    {
      "id": "H:RADJA_NANGSATTY_PADANG_1705",
      "label": "Radja Nangsatty",
      "period": [
@@ -35105,9 +35177,10 @@
     }
    ],
    "label": "Radja Nangsatti (Moro Tambang / Sillida)",
-   "n_places": 6,
+   "n_places": 7,
    "place_ids": [
     "PLACE:KUBUANG_TIGO_BALEH",
+    "PLACE:LUBUK_ALUNG",
     "PLACE:PADANG",
     "PLACE:PRIAMAN",
     "PLACE:SIGUNTUR",
@@ -38795,6 +38868,24 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
+   "id": "TC:H:RADJA_NANGSATTY_LUBUK_ALUNG_1700->H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+   "id": "TC:H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702->H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:RADJA_NANGSATT_PADANG_1702",
    "id": "TC:H:RADJA_NANGSATT_PADANG_1702->H:RADJA_NANGSATTY_PADANG_1705",
    "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -40666,7 +40757,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "75d70f5d873c093cfb17fda834270e34d14d0775b2bcd70c16a95fd768c898c4"
+  "seed_sha256": "1217be4eaf8cd1ef72c876bfb70af63c878ea54589d95d6c626f8d0f49330705"
  },
  "generic_forms": [
   {
@@ -52114,6 +52205,42 @@
   },
   {
    "cluster": {
+    "x": 19.0,
+    "y": 77,
+    "z": -4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0304.txt",
+      "line_end": 19,
+      "line_start": 15,
+      "volume": "NA8368"
+     },
+     "quote": "en den E. Ou cam, overden op stant van radja nangsattij tot sintoe Louboualong bij onse vergaderinge voorgedragen en door desen soutan Amaas, met voer-kennisse van d’ E. Comp:, uijtgevoert sijn, En dewijl den"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTIJ_SINTOE_LOUBOUALONG_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja nangsattij tot sintoe Louboualong",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat VOC 22 Jul 1702 (8368_0304): menyebut peristiwa pemberontakan 'radja nangsattij tot sintoe Louboualong' (Sintuk Lubuk Alung) dan penugasan Soutan Amas atas sepengetahuan VOC. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Lubuk Alung (Sintoe Louboualong)",
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 77.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 95.0,
     "y": 85,
     "z": 0.0
@@ -52890,6 +53017,98 @@
   },
   {
    "cluster": {
+    "x": 19.0,
+    "y": 74,
+    "z": -4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 5078,
+      "line_start": 5073,
+      "volume": "GM06"
+     },
+     "quote": "Den Loubou-Alangsen hooftponglou Radja Nangsatty sig op de veelmalo gedane bedreygingen niet willende gerusthouden"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 5078,
+      "line_start": 5077,
+      "volume": "GM06"
+     },
+     "quote": "door haar en hare medestanders hol over bol naar het gebergte verjaagt,"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1700",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Den Loubou-Alangsen hooftponglou Radja Nangsatty",
+   "note": "[nangsatti_audit_waves] GM VI (16 Feb 1700, hlm. 107): VOC memicu para regent bawahan Lubuk Alung sehingga mengusir hoofdpenghulu Radja Nangsatty ke pegunungan dan membebaskan Ulakan serta Tobo dari gangguannya. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1699,
+    1700
+   ],
+   "place_hint": "Lubuk Alung (Loubou-Alang)",
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 74.5,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 19.0,
+    "y": 76,
+    "z": -4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 6741,
+      "line_start": 6739,
+      "volume": "GM06"
+     },
+     "quote": "Radja Nangsati van Lubukalam) na het gebergte gedreven"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 8261,
+      "line_start": 8259,
+      "volume": "GM06"
+     },
+     "quote": "Padang is getreden tegens die van de negorije Pauw, gesterkt met die van Cotta-tenga en onder deselve den bevorens verjaagden stouten Radja Nangsatty en Dilher,"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTY_LUBUK_ALUNG_1701_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Nangsati van Lubukalam / stouten Radja Nangsatty",
+   "note": "[nangsatti_audit_waves] GM VI (28 Jan 1701 hlm. 147; 31 Jan 1702 hlm. 182): pascapengusiran dari Lubuk Alung, bersekutu dengan Pauh, Koto Tangah, dan Dilher menyerang wilayah Padang. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1701,
+    1702
+   ],
+   "place_hint": "Lubuk Alung (Lubukalam; bersekutu dengan Pauw & Cottatenga)",
+   "place_id": "PLACE:LUBUK_ALUNG",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 76.5,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 22.682,
     "y": 80,
     "z": 1.418
@@ -52958,7 +53177,7 @@
    "voc": null,
    "x": 70.0,
    "y": 77.0,
-   "z": 0.0
+   "z": 0.6
   },
   {
    "cluster": {
@@ -68084,14 +68303,14 @@
    "variants": []
   },
   {
-   "first_year": null,
+   "first_year": 1699,
    "gloss": "Lubuk Alung (ejaan sumber Loubou-Alang/Sintoe Louboualong), utara Padang (keputusan peneliti 16 Des 2026)",
    "id": "PLACE:LUBUK_ALUNG",
    "label": "Lubuk Alung (Loubou-Alang)",
    "lane_z": -4,
-   "last_year": null,
+   "last_year": 1702,
    "n_attestations": 0,
-   "n_holders": 0,
+   "n_holders": 3,
    "pattern": "l[ou]+[be]+[ou]+k?\\s*-?\\s*al[aou]n?g|lubuk\\s*alam|louboualong",
    "researcher_glosses": [
     {
@@ -78080,6 +78299,16 @@
     "year": 1698
    }
   ],
+  "1700": [
+   {
+    "event_type": "konflik",
+    "id": "LM-315",
+    "source_document": "GM6",
+    "source_page": "107;147;182",
+    "title": "1700-1702: Hoofdpenghulu Lubuk Alung Radja Nangsatty diusir ke pegunungan oleh regent bawahan lalu bersekutu dengan Pauh dan Koto Tangah",
+    "year": 1700
+   }
+  ],
   "1702": [
    {
     "event_type": "diplomasi",
@@ -78127,6 +78356,14 @@
     "source_document": "8368",
     "source_page": "0436",
     "title": "September 1702: laporan Padang menolak pencalonan kemenakan panglima lama, Sulthan Abdul Cacquir dan Radja Nangsatt, karena dinilai tidak cakap memerintah",
+    "year": 1702
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-316",
+    "source_document": "8368",
+    "source_page": "0304",
+    "title": "Juli 1702: laporan Padang merujuk pemberontakan Radja Nangsattij di Sintoe Louboualong (Lubuk Alung) dalam sidang bersama para penghulu",
     "year": 1702
    }
   ],
