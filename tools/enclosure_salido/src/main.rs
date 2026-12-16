@@ -38,8 +38,9 @@ fn run() -> Result<(), String> {
     match cmd {
         "validate" => {
             println!(
-                "VALID OK: {} evidence rows across 6 source layers, {} Hagerdal cross-test claims, {} Salido 1682 human groups.",
+                "VALID OK: {} evidence rows across 6 source layers, {} ship manifests, {} Hagerdal cross-test claims, {} Salido 1682 human groups.",
                 ds.evidence.len(),
+                ds.ship_manifests.len(),
                 ds.claims.len(),
                 ds.human_groups_1682.len()
             );

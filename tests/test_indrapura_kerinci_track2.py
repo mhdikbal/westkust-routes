@@ -203,6 +203,13 @@ class Track2IndrapuraKerinciTest(unittest.TestCase):
         places = {p["id"]: p for p in viz["places"]}
         self.assertIn("PLACE:KERINCI", places)
         self.assertGreaterEqual(places["PLACE:KERINCI"]["n_holders"], 3)
+        self.assertIn("Songy Pagy", places["PLACE:SUNGAI_PAGU"]["variants"])
+
+        by_hid = {h["holder_id"]: h for h in promoted_h}
+        self.assertIn("12 Depati Kerinci ?", by_hid["H:DUA_BELAS_DEPATI_CORINCIEN_1668"]["note"])
+        self.assertIn("Corintise = Kerinci", by_hid["H:CORINTISE_BERGVOLKEREN_1712"]["note"])
+        self.assertIn("Songy Pagy = ejaan lain dari Sungai Pagu", by_hid["H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713"]["note"])
+        self.assertIn("Crintjesse = ejaan lain dari Kerinci", by_hid["H:CRINTJESSE_VOLKEREN_1715"]["note"])
 
         proc = subprocess.run([sys.executable, str(PROTO_VALIDATOR_PY)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

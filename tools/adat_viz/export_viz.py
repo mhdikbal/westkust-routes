@@ -115,7 +115,7 @@ PLACE_DEFS = [
      "Suruaso (Saruaso), pusat salah satu cabang keluarga penguasa Minangkabau (bergantian dengan Pagarujung sekitar 1680); Putri Djamilan = gelar ibu para penguasa kedua tempat (catatan editor GM VII, baris 859 dan 4516); 'Surasoan' tidak termasuk (gelar kehormatan Banten)", "SUMBER"),
     ("PLACE:SUNGAI_TARAP", "Sungai Tarap", r"(?:sungai|sungei|songy|songey|soungy|soengai)\s*tara[pb]|(?:songy|soungy|songij|iongij)\s*tr?o?a[pb]",
      "Sungai Tarap, pusat Bandaharo/Tuanku Tilah, yang pertama dari empat pembesar kerajaan Minangkabau (Basa Ampek Balai); 4 km di utara Batu Sangkar (catatan editor GM VII baris 4799-4801, GM IV baris 24840)", "SUMBER"),
-    ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou", "SUMBER"),
+    ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou, Songy Pagy (glosa peneliti 16 Des 2026)", "SUMBER"),
     ("PLACE:SIGUNTUR", "Siguntur (Segoentor)", r"s[ei]go[eu]nt[eo]u?r|siguntur|pegoeintour|sagounter|regontor|higontor",
      "Siguntur (ejaan sumber Segoentor/Sigountor/Sigoentor), wilayah Pesisir Selatan di atas Tarusan (keputusan peneliti 16 Des 2026)", "SUMBER"),
     ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan|trou?sh?an", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
@@ -163,6 +163,7 @@ PLACE_VARIANTS = {
     "PLACE:TIKU": ["Tiku", "Ticou", "Tico", "Bandaer Calipha", "Bandhaer Galiffa"],
     "PLACE:MENJUTA": ["Menjuta", "Manjuta", "Majutte", "Majuta"],
     ("PLACE:INDRAPURA"): ["Indrapura", "Indrapoura", "Indrapoera", "Indrapouri"],
+    "PLACE:SUNGAI_PAGU": ["Sungai Pagu", "Songy Pagou", "Songy Pagy", "Zongipago"],
     "PLACE:KERINCI": ["Corincien", "Corintise gebergte", "Corintsise gebergte", "Corintsche", "Crintjesse", "Corintijs gebergte"],
 }
 

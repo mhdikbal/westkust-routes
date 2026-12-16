@@ -41042,7 +41042,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "0370a34a24f575ca6df102418fe06cd2adb7af6a5a311cbe18479dba0a52c36c"
+  "seed_sha256": "3558bdabeee57e6517226da6fab35e66d25d5feaaa365208f706ee9fd5fbc37f"
  },
  "generic_forms": [
   {
@@ -42818,7 +42818,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "COLLECTIVE_SPEAKER",
    "label": "de Corintise bergvolkeren / die van 't Corintsise gebergte",
-   "note": "[indrapura_kerinci_track2] Kelompok masyarakat pegunungan Kerinci yang dilaporkan GM VI (Feb & Nov 1712, hlm. 840, 861) bersedia kembali berdagang ke Indrapura/VOC. Tidak ditautkan dengan entri tahun lain.",
+   "note": "[indrapura_kerinci_track2] Kelompok masyarakat pegunungan Kerinci yang dilaporkan GM VI (Feb & Nov 1712, hlm. 840, 861) bersedia kembali berdagang ke Indrapura/VOC. [glosa peneliti 16 Des 2026: Corintise = Kerinci (varian ejaan)]. Tidak ditautkan dengan entri tahun lain.",
    "period": [
     1712,
     1712
@@ -42902,7 +42902,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "COLLECTIVE_SPEAKER",
    "label": "Crintjesse volkeren / volkeren van 't Corintische gebergte",
-   "note": "[indrapura_kerinci_track2] Atestasi ganda Kerinci pada GM VII (28 Nov 1715, hlm. 175-176 & 179): ke arah timur diundang Sultan Jambi (pembebasan upeti 3 tahun), ke arah barat menjadi pertimbangan pos VOC di Indrapura.",
+   "note": "[indrapura_kerinci_track2] Atestasi ganda Kerinci pada GM VII (28 Nov 1715, hlm. 175-176 & 179): ke arah timur diundang Sultan Jambi (pembebasan upeti 3 tahun), ke arah barat menjadi pertimbangan pos VOC di Indrapura. [glosa peneliti 16 Des 2026: Crintjesse = ejaan lain dari Kerinci].",
    "period": [
     1715,
     1715
@@ -43318,7 +43318,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "COLLECTIVE_SPEAKER",
    "label": "de 12 depaus off outsten van Corincien",
-   "note": "[indrapura_kerinci_track2] Kolektif dua belas depati/penghulu Kerinci dalam traktat emas 1668 bersama Radja Adil Majutta dan tommagon Katip Moeda (CD2 hlm. 410-411). Tanpa tautan identitas atau sisi kerabat.",
+   "note": "[indrapura_kerinci_track2] Kolektif dua belas depati/penghulu Kerinci dalam traktat emas 1668 bersama Radja Adil Majutta dan tommagon Katip Moeda (CD2 hlm. 410-411). [glosa peneliti 16 Des 2026: \"12 Depati Kerinci ?\", selaras dengan catatan editor CD2 hlm. 410 fn. 4 (\"Schrijffout voor depati's?\")]. Tanpa tautan identitas atau sisi kerabat.",
    "period": [
     1668,
     1668
@@ -43355,7 +43355,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "COLLECTIVE_SPEAKER",
    "label": "de 4 hooftregenten van Songy Pagy",
-   "note": "[indrapura_kerinci_track2] Empat kepala negeri Sungai Pagu (GM VII, 20 Nov 1713, hlm. 16) berjanji turun membantu sekutu VOC bersama masyarakat Kerinci (Corintsche) saat ancaman pasukan Radja Gagaralam/Saurouassa.",
+   "note": "[indrapura_kerinci_track2] Empat kepala negeri Sungai Pagu (GM VII, 20 Nov 1713, hlm. 16) berjanji turun membantu sekutu VOC bersama masyarakat Kerinci (Corintsche) saat ancaman pasukan Radja Gagaralam/Saurouassa. [glosa peneliti 16 Des 2026: Songy Pagy = ejaan lain dari Sungai Pagu].",
    "period": [
     1713,
     1713
@@ -68714,7 +68714,7 @@
   },
   {
    "first_year": 1661,
-   "gloss": "Sungai Pagu; ejaan sumber Songy Pagou",
+   "gloss": "Sungai Pagu; ejaan sumber Songy Pagou, Songy Pagy (glosa peneliti 16 Des 2026)",
    "id": "PLACE:SUNGAI_PAGU",
    "label": "Sungai Pagu",
    "lane_z": -10,
@@ -68739,7 +68739,12 @@
     "Sungai Pagu / Sillida"
    ],
    "status": "SUMBER",
-   "variants": []
+   "variants": [
+    "Sungai Pagu",
+    "Songy Pagou",
+    "Songy Pagy",
+    "Zongipago"
+   ]
   },
   {
    "first_year": 1688,

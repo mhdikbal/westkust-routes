@@ -46,7 +46,7 @@ NEW_HOLDERS = [
             _ev("CD2", "docs/cd/CD2.md", 18629, 18655, "met de 12 depaus 4) off outsten van Corincien"),
             _ev("CD2", "docs/cd/CD2.md", 18650, 18655, "sullen gaan, maar ’t selve op Majutta ter marckt"),
         ],
-        "note": f"{MARK} Kolektif dua belas depati/penghulu Kerinci dalam traktat emas 1668 bersama Radja Adil Majutta dan tommagon Katip Moeda (CD2 hlm. 410-411). Tanpa tautan identitas atau sisi kerabat.",
+        "note": f"{MARK} Kolektif dua belas depati/penghulu Kerinci dalam traktat emas 1668 bersama Radja Adil Majutta dan tommagon Katip Moeda (CD2 hlm. 410-411). [glosa peneliti 16 Des 2026: \"12 Depati Kerinci ?\", selaras dengan catatan editor CD2 hlm. 410 fn. 4 (\"Schrijffout voor depati's?\")]. Tanpa tautan identitas atau sisi kerabat.",
     },
     {
         "holder_id": "H:CORINTISE_BERGVOLKEREN_1712",
@@ -61,7 +61,7 @@ NEW_HOLDERS = [
             _ev("GM06", "docs/GM/GeneraleMissiven_6.md", 37721, 37722, "on de Corintise bergvolkeren meede genegen waren aldaar ton handel te koomon"),
             _ev("GM06", "docs/GM/GeneraleMissiven_6.md", 38626, 38627, "en hadden die van 't Corintsise gebergte meedo toesegginge gedaen"),
         ],
-        "note": f"{MARK} Kelompok masyarakat pegunungan Kerinci yang dilaporkan GM VI (Feb & Nov 1712, hlm. 840, 861) bersedia kembali berdagang ke Indrapura/VOC. Tidak ditautkan dengan entri tahun lain.",
+        "note": f"{MARK} Kelompok masyarakat pegunungan Kerinci yang dilaporkan GM VI (Feb & Nov 1712, hlm. 840, 861) bersedia kembali berdagang ke Indrapura/VOC. [glosa peneliti 16 Des 2026: Corintise = Kerinci (varian ejaan)]. Tidak ditautkan dengan entri tahun lain.",
     },
     {
         "holder_id": "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
@@ -75,7 +75,7 @@ NEW_HOLDERS = [
         "evidence": [
             _ev("GM07", "docs/GM/GeneraleMissiven_7.md", 878, 880, "hadden de 4 hooftregenten van Songy Pagy ^) toesegginge gedaen om haer met die van Corintsche"),
         ],
-        "note": f"{MARK} Empat kepala negeri Sungai Pagu (GM VII, 20 Nov 1713, hlm. 16) berjanji turun membantu sekutu VOC bersama masyarakat Kerinci (Corintsche) saat ancaman pasukan Radja Gagaralam/Saurouassa.",
+        "note": f"{MARK} Empat kepala negeri Sungai Pagu (GM VII, 20 Nov 1713, hlm. 16) berjanji turun membantu sekutu VOC bersama masyarakat Kerinci (Corintsche) saat ancaman pasukan Radja Gagaralam/Saurouassa. [glosa peneliti 16 Des 2026: Songy Pagy = ejaan lain dari Sungai Pagu].",
     },
     {
         "holder_id": "H:CRINTJESSE_VOLKEREN_1715",
@@ -90,7 +90,7 @@ NEW_HOLDERS = [
             _ev("GM07", "docs/GM/GeneraleMissiven_7.md", 7992, 8006, "soo tot Marangin ') als Crintjesse *), hier"),
             _ev("GM07", "docs/GM/GeneraleMissiven_7.md", 8158, 8159, "dewijl de volkeren van 't Corintische gebergte desel-"),
         ],
-        "note": f"{MARK} Atestasi ganda Kerinci pada GM VII (28 Nov 1715, hlm. 175-176 & 179): ke arah timur diundang Sultan Jambi (pembebasan upeti 3 tahun), ke arah barat menjadi pertimbangan pos VOC di Indrapura.",
+        "note": f"{MARK} Atestasi ganda Kerinci pada GM VII (28 Nov 1715, hlm. 175-176 & 179): ke arah timur diundang Sultan Jambi (pembebasan upeti 3 tahun), ke arah barat menjadi pertimbangan pos VOC di Indrapura. [glosa peneliti 16 Des 2026: Crintjesse = ejaan lain dari Kerinci].",
     },
     {
         "holder_id": "H:ZULTHAN_MAMETCHIA_WAFAT_1706",

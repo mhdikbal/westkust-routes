@@ -29,6 +29,24 @@ pub const ALLOWED_VERDICTS: &[&str] = &[
     "PERLU_KEPUTUSAN_PENELITI",
 ];
 
+pub const ALLOWED_MANIFEST_CATEGORIES: &[&str] = &[
+    "SLAVE_IN_CARGO",
+    "SLAVE_PROCUREMENT_CARGO",
+    "WESTKUST_EXTRACTION_CARGO",
+];
+
+const BANNED_OVERCLAIM_TERMS: &[&str] = &[
+    "terbukti",
+    "dikonfirmasi",
+    "terkonfirmasi",
+    "mengonfirmasi",
+    "membuktikan",
+    "identik",
+    "pasti",
+    "mutlak",
+    "tuntas",
+];
+
 #[derive(Clone, Debug)]
 pub struct EvidenceRecord {
     pub evidence_id: String,
@@ -45,6 +63,31 @@ pub struct EvidenceRecord {
     pub place_context: String,
     pub headcount_note: String,
     pub analytical_summary: String,
+    pub verbatim_quote: String,
+}
+
+#[derive(Clone, Debug)]
+pub struct ShipManifest {
+    pub manifest_id: String,
+    pub source_layer: String,
+    pub verification_status: String,
+    pub manifest_category: String,
+    pub origin_group: String,
+    pub year: i64,
+    pub date_label: String,
+    pub ship_type: String,
+    pub ship_name: String,
+    pub route_from: String,
+    pub route_to: String,
+    pub cargo_value_raw: String,
+    pub cargo_guilders_approx: i64,
+    pub cargo_items_summary: String,
+    pub enslaved_in_cargo_count: i64,
+    pub enslaved_in_cargo_note: String,
+    pub source_citation: String,
+    pub file_path: String,
+    pub line_start: usize,
+    pub line_end: usize,
     pub verbatim_quote: String,
 }
 
@@ -81,6 +124,7 @@ pub struct SalidoLocation {
 #[derive(Clone, Debug)]
 pub struct EnclosureDataset {
     pub evidence: Vec<EvidenceRecord>,
+    pub ship_manifests: Vec<ShipManifest>,
     pub claims: Vec<HagerdalClaim>,
     pub human_groups_1682: Vec<SalidoHumanGroup>,
     pub locations_1682: Vec<SalidoLocation>,
@@ -145,6 +189,10 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         root.join("data/research/enclosure_salido/salido_slave_circuits_corpus.csv"),
     )
     .map_err(|e| format!("Failed to read corpus CSV: {}", e))?;
+    let manifests_raw = fs::read_to_string(
+        root.join("data/research/enclosure_salido/salido_dr_ship_cargoes.csv"),
+    )
+    .map_err(|e| format!("Failed to read ship cargoes CSV: {}", e))?;
     let claims_raw = fs::read_to_string(
         root.join("data/research/enclosure_salido/hagerdal_claims_cross_test.csv"),
     )
@@ -184,6 +232,48 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
             place_context: req(&r, "place_context")?.to_string(),
             headcount_note: req(&r, "headcount_note")?.to_string(),
             analytical_summary: req(&r, "analytical_summary")?.to_string(),
+            verbatim_quote: req(&r, "verbatim_quote")?.to_string(),
+        });
+    }
+
+    let mut ship_manifests = Vec::new();
+    for r in parse_csv(&manifests_raw)? {
+        let year = req(&r, "year")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid manifest year: {}", e))?;
+        let cargo_guilders_approx = req(&r, "cargo_guilders_approx")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid cargo_guilders_approx: {}", e))?;
+        let enslaved_in_cargo_count = req(&r, "enslaved_in_cargo_count")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid enslaved_in_cargo_count: {}", e))?;
+        let line_start = req(&r, "line_start")?
+            .parse::<usize>()
+            .map_err(|e| format!("Invalid manifest line_start: {}", e))?;
+        let line_end = req(&r, "line_end")?
+            .parse::<usize>()
+            .map_err(|e| format!("Invalid manifest line_end: {}", e))?;
+        ship_manifests.push(ShipManifest {
+            manifest_id: req(&r, "manifest_id")?.to_string(),
+            source_layer: req(&r, "source_layer")?.to_string(),
+            verification_status: req(&r, "verification_status")?.to_string(),
+            manifest_category: req(&r, "manifest_category")?.to_string(),
+            origin_group: req(&r, "origin_group")?.to_string(),
+            year,
+            date_label: req(&r, "date_label")?.to_string(),
+            ship_type: req(&r, "ship_type")?.to_string(),
+            ship_name: req(&r, "ship_name")?.to_string(),
+            route_from: req(&r, "route_from")?.to_string(),
+            route_to: req(&r, "route_to")?.to_string(),
+            cargo_value_raw: req(&r, "cargo_value_raw")?.to_string(),
+            cargo_guilders_approx,
+            cargo_items_summary: req(&r, "cargo_items_summary")?.to_string(),
+            enslaved_in_cargo_count,
+            enslaved_in_cargo_note: req(&r, "enslaved_in_cargo_note")?.to_string(),
+            source_citation: req(&r, "source_citation")?.to_string(),
+            file_path: req(&r, "file_path")?.to_string(),
+            line_start,
+            line_end,
             verbatim_quote: req(&r, "verbatim_quote")?.to_string(),
         });
     }
@@ -242,6 +332,7 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
 
     Ok(EnclosureDataset {
         evidence,
+        ship_manifests,
         claims,
         human_groups_1682,
         locations_1682,
@@ -288,6 +379,126 @@ fn python_splitlines(s: &str) -> Vec<String> {
     lines
 }
 
+fn find_banned_overclaim(text: &str) -> Option<&'static str> {
+    let lower = text.to_lowercase();
+    if lower.contains("orang yang sama") {
+        return Some("orang yang sama");
+    }
+    let bytes = lower.as_bytes();
+    for &term in BANNED_OVERCLAIM_TERMS {
+        let tbytes = term.as_bytes();
+        let mut idx = 0;
+        while let Some(rel) = lower[idx..].find(term) {
+            let start = idx + rel;
+            let end = start + tbytes.len();
+            let left_ok = start == 0 || !bytes[start - 1].is_ascii_alphanumeric();
+            let right_ok = end == bytes.len() || !bytes[end].is_ascii_alphanumeric();
+            if left_ok && right_ok {
+                return Some(term);
+            }
+            idx = start + 1;
+        }
+    }
+    None
+}
+
+#[allow(clippy::too_many_arguments)]
+fn validate_epistemic_and_quote(
+    row_id: &str,
+    source_layer: &str,
+    verification_status: &str,
+    origin_group: &str,
+    analytical_text: &str,
+    file_path: &str,
+    line_start: usize,
+    line_end: usize,
+    verbatim_quote: &str,
+    root: &Path,
+    file_cache: &mut BTreeMap<PathBuf, Vec<String>>,
+    errs: &mut Vec<String>,
+) {
+    if !REQUIRED_LAYERS.contains(&source_layer) {
+        errs.push(format!("{}: invalid source_layer {}", row_id, source_layer));
+    }
+    if !REQUIRED_ORIGINS.contains(&origin_group) {
+        errs.push(format!("{}: invalid origin_group {}", row_id, origin_group));
+    }
+
+    match source_layer {
+        "HTR_UNCHECKED" => {
+            if verification_status != "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI" {
+                errs.push(format!(
+                    "{}: HTR row must have status HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+                    row_id
+                ));
+            }
+        }
+        "VOC_7964_DOCX" => {
+            if verification_status != "DOCX_TIDAK_DIPERIKSA" {
+                errs.push(format!(
+                    "{}: VOC 7964 row must have status DOCX_TIDAK_DIPERIKSA",
+                    row_id
+                ));
+            }
+        }
+        _ => {
+            if verification_status != "KORPUS_CETAK" {
+                errs.push(format!("{}: printed row must have status KORPUS_CETAK", row_id));
+            }
+            if analytical_text.contains("HTR_UNCHECKED") || verbatim_quote.contains("HTR_UNCHECKED")
+            {
+                errs.push(format!("{}: printed row must not contain HTR_UNCHECKED", row_id));
+            }
+        }
+    }
+
+    if let Some(term) = find_banned_overclaim(analytical_text) {
+        errs.push(format!("{}: banned overclaim term '{}'", row_id, term));
+    }
+
+    let fp = root.join(file_path);
+    if !file_cache.contains_key(&fp) {
+        match fs::read_to_string(&fp) {
+            Ok(txt) => {
+                file_cache.insert(fp.clone(), python_splitlines(&txt));
+            }
+            Err(e) => {
+                errs.push(format!("{}: cannot read {}: {}", row_id, fp.display(), e));
+                return;
+            }
+        }
+    }
+    let lines = &file_cache[&fp];
+    if line_start == 0 || line_start > line_end || line_end > lines.len() {
+        errs.push(format!(
+            "{}: invalid line span {}-{} (total lines {})",
+            row_id,
+            line_start,
+            line_end,
+            lines.len()
+        ));
+        return;
+    }
+    let mut raw_seg = String::new();
+    for ln in &lines[line_start - 1..line_end] {
+        if source_layer == "HTR_UNCHECKED" {
+            raw_seg.push_str(strip_htr_prefix(ln));
+        } else {
+            raw_seg.push_str(ln);
+        }
+    }
+    let seg_norm = normalize_for_quote_match(&raw_seg);
+    for frag in verbatim_quote.split(" ... ") {
+        let fn_norm = normalize_for_quote_match(frag);
+        if !seg_norm.contains(&fn_norm) {
+            errs.push(format!(
+                "{}: quote fragment not found at {}:{}-{} -> {}",
+                row_id, file_path, line_start, line_end, frag
+            ));
+        }
+    }
+}
+
 pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<String>> {
     let mut errs = Vec::new();
     let mut ids = BTreeSet::new();
@@ -299,97 +510,30 @@ pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<St
         if !ids.insert(ev.evidence_id.clone()) {
             errs.push(format!("Duplicate evidence_id: {}", ev.evidence_id));
         }
-        if !REQUIRED_LAYERS.contains(&ev.source_layer.as_str()) {
-            errs.push(format!("{}: invalid source_layer {}", ev.evidence_id, ev.source_layer));
-        } else {
+        if REQUIRED_LAYERS.contains(&ev.source_layer.as_str()) {
             seen_layers.insert(ev.source_layer.clone());
         }
-        if !REQUIRED_ORIGINS.contains(&ev.origin_group.as_str()) {
-            errs.push(format!("{}: invalid origin_group {}", ev.evidence_id, ev.origin_group));
-        } else {
+        if REQUIRED_ORIGINS.contains(&ev.origin_group.as_str()) {
             seen_origins.insert(ev.origin_group.clone());
         }
         if !ALLOWED_DATE_TYPES.contains(&ev.date_type.as_str()) {
             errs.push(format!("{}: invalid date_type {}", ev.evidence_id, ev.date_type));
         }
-
-        match ev.source_layer.as_str() {
-            "HTR_UNCHECKED" => {
-                if ev.verification_status != "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI" {
-                    errs.push(format!(
-                        "{}: HTR row must have status HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
-                        ev.evidence_id
-                    ));
-                }
-            }
-            "VOC_7964_DOCX" => {
-                if ev.verification_status != "DOCX_TIDAK_DIPERIKSA" {
-                    errs.push(format!(
-                        "{}: VOC 7964 row must have status DOCX_TIDAK_DIPERIKSA",
-                        ev.evidence_id
-                    ));
-                }
-            }
-            _ => {
-                if ev.verification_status != "KORPUS_CETAK" {
-                    errs.push(format!(
-                        "{}: printed row must have status KORPUS_CETAK",
-                        ev.evidence_id
-                    ));
-                }
-                if ev.analytical_summary.contains("HTR_UNCHECKED")
-                    || ev.verbatim_quote.contains("HTR_UNCHECKED")
-                {
-                    errs.push(format!(
-                        "{}: printed row must not contain HTR_UNCHECKED",
-                        ev.evidence_id
-                    ));
-                }
-            }
-        }
-
-        let fp = root.join(&ev.file_path);
-        if !file_cache.contains_key(&fp) {
-            match fs::read_to_string(&fp) {
-                Ok(txt) => {
-                    let lines = python_splitlines(&txt);
-                    file_cache.insert(fp.clone(), lines);
-                }
-                Err(e) => {
-                    errs.push(format!("{}: cannot read {}: {}", ev.evidence_id, fp.display(), e));
-                    continue;
-                }
-            }
-        }
-        let lines = &file_cache[&fp];
-        if ev.line_start == 0 || ev.line_start > ev.line_end || ev.line_end > lines.len() {
-            errs.push(format!(
-                "{}: invalid line span {}-{} (total lines {})",
-                ev.evidence_id,
-                ev.line_start,
-                ev.line_end,
-                lines.len()
-            ));
-            continue;
-        }
-        let mut raw_seg = String::new();
-        for ln in &lines[ev.line_start - 1..ev.line_end] {
-            if ev.source_layer == "HTR_UNCHECKED" {
-                raw_seg.push_str(strip_htr_prefix(ln));
-            } else {
-                raw_seg.push_str(ln);
-            }
-        }
-        let seg_norm = normalize_for_quote_match(&raw_seg);
-        for frag in ev.verbatim_quote.split(" ... ") {
-            let fn_norm = normalize_for_quote_match(frag);
-            if !seg_norm.contains(&fn_norm) {
-                errs.push(format!(
-                    "{}: quote fragment not found at {}:{}-{} -> {}",
-                    ev.evidence_id, ev.file_path, ev.line_start, ev.line_end, frag
-                ));
-            }
-        }
+        let analytical = format!("{} {}", ev.headcount_note, ev.analytical_summary);
+        validate_epistemic_and_quote(
+            &ev.evidence_id,
+            &ev.source_layer,
+            &ev.verification_status,
+            &ev.origin_group,
+            &analytical,
+            &ev.file_path,
+            ev.line_start,
+            ev.line_end,
+            &ev.verbatim_quote,
+            root,
+            &mut file_cache,
+            &mut errs,
+        );
     }
 
     for &layer in REQUIRED_LAYERS {
@@ -401,6 +545,40 @@ pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<St
         if !seen_origins.contains(orig) {
             errs.push(format!("Missing required origin_group: {}", orig));
         }
+    }
+
+    let mut manifest_ids = BTreeSet::new();
+    for sm in &ds.ship_manifests {
+        if !manifest_ids.insert(sm.manifest_id.clone()) {
+            errs.push(format!("Duplicate manifest_id: {}", sm.manifest_id));
+        }
+        if !ALLOWED_MANIFEST_CATEGORIES.contains(&sm.manifest_category.as_str()) {
+            errs.push(format!(
+                "{}: invalid manifest_category {}",
+                sm.manifest_id, sm.manifest_category
+            ));
+        }
+        if sm.ship_name.trim().is_empty() || sm.cargo_value_raw.trim().is_empty() {
+            errs.push(format!("{}: ship_name and cargo_value_raw required", sm.manifest_id));
+        }
+        let analytical = format!("{} {}", sm.cargo_items_summary, sm.enslaved_in_cargo_note);
+        validate_epistemic_and_quote(
+            &sm.manifest_id,
+            &sm.source_layer,
+            &sm.verification_status,
+            &sm.origin_group,
+            &analytical,
+            &sm.file_path,
+            sm.line_start,
+            sm.line_end,
+            &sm.verbatim_quote,
+            root,
+            &mut file_cache,
+            &mut errs,
+        );
+    }
+    if ds.ship_manifests.is_empty() {
+        errs.push("No ship_manifests rows loaded".to_string());
     }
 
     let mut claim_ids = BTreeSet::new();
@@ -418,6 +596,10 @@ pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<St
             if !ids.contains(eid) {
                 errs.push(format!("{}: unknown evidence_id {}", cl.claim_id, eid));
             }
+        }
+        let ctext = format!("{} {} {}", cl.hagerdal_theme, cl.hagerdal_claim, cl.corpus_test_summary);
+        if let Some(term) = find_banned_overclaim(&ctext) {
+            errs.push(format!("{}: banned overclaim term '{}'", cl.claim_id, term));
         }
     }
 
@@ -439,6 +621,13 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
     let mut verdict_counts: BTreeMap<String, i64> = BTreeMap::new();
     for cl in &ds.claims {
         *verdict_counts.entry(cl.verdict.clone()).or_insert(0) += 1;
+    }
+
+    let mut manifest_cat_counts: BTreeMap<String, i64> = BTreeMap::new();
+    for sm in &ds.ship_manifests {
+        *manifest_cat_counts
+            .entry(sm.manifest_category.clone())
+            .or_insert(0) += 1;
     }
 
     // Separate VOC 7964 (1682) headcounts: base (non-MADA) vs. Feb 1682 Madagascar arrival
@@ -546,6 +735,78 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
         })
         .collect();
 
+    let mut sm_sorted = ds.ship_manifests.clone();
+    sm_sorted.sort_by(|a, b| a.year.cmp(&b.year).then_with(|| a.manifest_id.cmp(&b.manifest_id)));
+
+    let manifests_json: Vec<Json> = sm_sorted
+        .iter()
+        .map(|sm| {
+            Json::obj(vec![
+                ("manifest_id", Json::s(&sm.manifest_id)),
+                ("source_layer", Json::s(&sm.source_layer)),
+                ("verification_status", Json::s(&sm.verification_status)),
+                ("manifest_category", Json::s(&sm.manifest_category)),
+                ("origin_group", Json::s(&sm.origin_group)),
+                ("year", Json::Int(sm.year)),
+                ("date_label", Json::s(&sm.date_label)),
+                ("ship_type", Json::s(&sm.ship_type)),
+                ("ship_name", Json::s(&sm.ship_name)),
+                ("route_from", Json::s(&sm.route_from)),
+                ("route_to", Json::s(&sm.route_to)),
+                ("cargo_value_raw", Json::s(&sm.cargo_value_raw)),
+                ("cargo_guilders_approx", Json::Int(sm.cargo_guilders_approx)),
+                ("cargo_items_summary", Json::s(&sm.cargo_items_summary)),
+                ("enslaved_in_cargo_count", Json::Int(sm.enslaved_in_cargo_count)),
+                ("enslaved_in_cargo_note", Json::s(&sm.enslaved_in_cargo_note)),
+                ("source_citation", Json::s(&sm.source_citation)),
+                ("file_path", Json::s(&sm.file_path)),
+                ("line_start", Json::Int(sm.line_start as i64)),
+                ("line_end", Json::Int(sm.line_end as i64)),
+                ("verbatim_quote", Json::s(&sm.verbatim_quote)),
+            ])
+        })
+        .collect();
+
+    let mc_obj = Json::Obj(
+        manifest_cat_counts
+            .into_iter()
+            .map(|(k, v)| (k, Json::Int(v)))
+            .collect(),
+    );
+
+    let voyage_attrition = vec![
+        Json::obj(vec![
+            ("id", Json::s("VA-DR1661-MALABAR")),
+            ("label", Json::s("DR 1661 (hlm. 149) · Malabar -> Banda")),
+            ("purchased", Json::Int(70)),
+            ("survived_arrival", Json::Int(38)),
+            ("died_in_transit", Json::Int(32)),
+            ("death_rate_label", Json::s("45,7% wafat (32/70)")),
+            ("verification_status", Json::s("KORPUS_CETAK")),
+            ("source_ref", Json::s("docs/DR/DR166.md:7457-7458")),
+        ]),
+        Json::obj(vec![
+            ("id", Json::s("VA-DR1679-ELISABET")),
+            ("label", Json::s("DR 1679 (hlm. 301-302) · d'Elisabet (Madagaskar -> Padang)")),
+            ("purchased", Json::Int(114)),
+            ("survived_arrival", Json::Int(65)),
+            ("died_in_transit", Json::Int(49)),
+            ("death_rate_label", Json::s("43,0% wafat di laut (49/114)")),
+            ("verification_status", Json::s("KORPUS_CETAK")),
+            ("source_ref", Json::s("docs/DR/DR1679.md:16846-16848")),
+        ]),
+        Json::obj(vec![
+            ("id", Json::s("VA-HTR8488-SILLIDA")),
+            ("label", Json::s("HTR 8488_0403 (9 Jul 1682) · Sillida (Madagaskar -> Padang -> Salido)")),
+            ("purchased", Json::Int(236)),
+            ("survived_arrival", Json::Int(139)),
+            ("died_in_transit", Json::Int(97)),
+            ("death_rate_label", Json::s("41,1% wafat di laut (97/236); ~50% wafat pascatiba; 64 ke Salido")),
+            ("verification_status", Json::s("HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI")),
+            ("source_ref", Json::s("data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8488_0403.txt:5-19")),
+        ]),
+    ];
+
     let lc_obj = Json::Obj(
         layer_counts
             .into_iter()
@@ -577,12 +838,15 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
             "summary",
             Json::obj(vec![
                 ("total_evidence", Json::Int(ds.evidence.len() as i64)),
+                ("total_ship_manifests", Json::Int(ds.ship_manifests.len() as i64)),
                 ("total_claims", Json::Int(ds.claims.len() as i64)),
                 ("by_layer", lc_obj),
                 ("by_origin", oc_obj),
                 ("by_verdict", vc_obj),
+                ("by_manifest_category", mc_obj),
             ]),
         ),
+        ("voyage_attrition", Json::Arr(voyage_attrition)),
         (
             "snapshots",
             Json::obj(vec![
@@ -621,6 +885,7 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
             ]),
         ),
         ("claims", Json::Arr(claims_json)),
+        ("ship_manifests", Json::Arr(manifests_json)),
         ("evidence", Json::Arr(evidence_json)),
     ])
 }
@@ -640,6 +905,16 @@ mod tests {
             panic!("expected root object");
         };
         assert_eq!(map["schema_version"], Json::s("enclosure_salido/1"));
+        if let Json::Arr(manifests) = &map["ship_manifests"] {
+            assert_eq!(manifests.len(), 17);
+        } else {
+            panic!("missing ship_manifests array");
+        }
+        if let Json::Arr(va) = &map["voyage_attrition"] {
+            assert_eq!(va.len(), 3);
+        } else {
+            panic!("missing voyage_attrition array");
+        }
         if let Json::Obj(snaps) = &map["snapshots"] {
             if let Json::Obj(s82) = &snaps["salido_1682"] {
                 assert_eq!(s82["madagascar_feb_1682"], Json::Int(64));
@@ -659,6 +934,19 @@ mod tests {
         let errs = validate_dataset(&ds, &root).unwrap_err();
         assert!(errs.iter().any(|e| e.contains("quote fragment not found")));
         assert!(errs.iter().any(|e| e.contains("must not contain HTR_UNCHECKED")));
+    }
+
+    #[test]
+    fn rejects_banned_overclaim_and_invalid_manifest_status() {
+        let root = resolve_repo_root(None).expect("repo root");
+        let mut ds = load_dataset(&root).expect("load dataset");
+        ds.claims[0].corpus_test_summary = "Hal ini terbukti secara mutlak".to_string();
+        ds.ship_manifests[0].cargo_items_summary = "identik dengan orang yang sama".to_string();
+        ds.ship_manifests[0].verification_status = "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI".to_string();
+        let errs = validate_dataset(&ds, &root).unwrap_err();
+        assert!(errs.iter().any(|e| e.contains("banned overclaim term 'terbukti'")));
+        assert!(errs.iter().any(|e| e.contains("banned overclaim term 'orang yang sama'")));
+        assert!(errs.iter().any(|e| e.contains("printed row must have status KORPUS_CETAK")));
     }
 
     #[test]
