@@ -1,0 +1,684 @@
+{
+  "schema_version": "0.1.0-ontology-v2.1-validation",
+  "ontology_version": "V2.1",
+  "case_id": "INDRAPURA_KERINCI_I2_ONTOLOGY_VALIDATION_V2_1",
+  "status": "RESEARCH_ONLY_NONPRODUCTION",
+  "authorization_notice": "RESEARCH-ONLY NONPRODUCTION ONTOLOGY VALIDATION ARTIFACT FOR TRACK 2 (INDRAPURA I2 x KERINCI x VOC-EIC). NOT SERVED BY PRODUCTION API. NOT AUTHORIZED FOR HAWKES FITTING (F3 CONTINUE_F3_REMEDIATION_INCOMPLETE; A_Hawkes_historical_fit=0).",
+  "frozen_source_scope": "Track 2 multi-source cross-test corpus (data/research/indrapura_kerinci_eic/indrapura_kerinci_evidence_corpus.csv): CD2/CD3/CD4, GM4-GM7, GM12, Veevers (2020) Ch. 6-7, and Bastin (1965) SFR 1763-1770. Tambo Inderapura excluded from factual political-relation assertions and held strictly in cultural-tradition comparator layer.",
+  "actors": [
+    {
+      "actor_id": "ACTOR_VOC",
+      "actor_type": "Institution",
+      "source_label": "de Nederlantse Oostindische Compagnie / d'E. Comp.",
+      "normalized_label": "VOC (institution)",
+      "mandate_status": "CANNOT_DETERMINE",
+      "mandate_scope": "CANNOT_DETERMINE",
+      "identity_continuity_status": "CANNOT_DETERMINE",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1663-ART2-4", "IK-CD4-1716-RENEWAL"],
+      "researcher_review_required": false,
+      "notes": "Institution kept distinct from individual VOC commanders and rogue Pulau Cingkuak officers."
+    },
+    {
+      "actor_id": "ACTOR_EIC",
+      "actor_type": "Institution",
+      "source_label": "the Honble English East India Company / d'Engelschen",
+      "normalized_label": "English East India Company (institution)",
+      "mandate_status": "CANNOT_DETERMINE",
+      "mandate_scope": "CANNOT_DETERMINE",
+      "identity_continuity_status": "CANNOT_DETERMINE",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-VEEV-1685-DUJARDIN", "IK-GM7-1717-GLOMAT-KERINCI"],
+      "researcher_review_required": false,
+      "notes": "Institution kept distinct from Clement du Jardin, Charles Barwell, Joseph Collet, and Theophilus Shyllinge."
+    },
+    {
+      "actor_id": "ACTOR_ACEH_CROWN",
+      "actor_type": "Institution",
+      "source_label": "de Kroon van Achin / t Atchinse hof",
+      "normalized_label": "Sultanate of Aceh",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1663-ART2-4"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_JAMBI_SULTANATE",
+      "actor_type": "Institution",
+      "source_label": "Sultan van Jambi",
+      "normalized_label": "Sultanate of Jambi",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1668-KERINCI", "IK-GM7-1715-JAMBI-CRINTJ"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_COMMANDEUR_JAN_GROENEWEGEN",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Commandr Jan Groenewegen",
+      "normalized_label": "Jan van Groenewegen (VOC Commander)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1663-ART2-4"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_COMMANDEUR_JOAN_VAN_LEENE",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Commandeur Van Leene",
+      "normalized_label": "Joan van Leene (VOC Commander)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM4-1685-RUPTURE"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_ROGUE_OFFICERS_COENRAATS_UYL_VAN_HEYST",
+      "actor_type": "NamedCollective",
+      "source_label": "Zacharias Coenraats, Anthonie van Heyst, Jan Uyl",
+      "normalized_label": "Unsanctioned VOC Pulau Cingkuak officers (Apr 1692)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM5-1692-ROGUE"],
+      "researcher_review_required": true,
+      "notes": "Acted explicitly against Padang Commander & Council orders in intervening at Majutta (Apr 1692); recalled & suspended by Batavia."
+    },
+    {
+      "actor_id": "ACTOR_SECRETARIS_BERNARD_DRAYPON",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "secretaris Bernard Draypon",
+      "normalized_label": "Bernard Draypon (VOC Westkust Secretary)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD4-1716-RENEWAL"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_CLEMENT_DU_JARDIN",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Clement du Jardin / m. du Chiardijn",
+      "normalized_label": "Clement du Jardin (EIC envoy, 1685)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM4-1685-RUPTURE", "IK-VEEV-1685-DUJARDIN"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_CHARLES_BARWELL",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Deputy-Governor Charles Barwell",
+      "normalized_label": "Charles Barwell (EIC Tryamong 1695)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-VEEV-1695-TRYAMONG"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_DEPUTY_GOV_JOSEPH_COLLET",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Deputy-Governor Joseph Collet",
+      "normalized_label": "Joseph Collet (EIC Bencoolen 1712-1715)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-VEEV-1710-1715-COERCION"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Keyser / Sulthan Mametchia / Sultan Muhammad Syah",
+      "normalized_label": "Sultan Mametchia of Indrapura (d. 1706)",
+      "mandate_status": "CANNOT_DETERMINE",
+      "mandate_scope": "CANNOT_DETERMINE",
+      "identity_continuity_status": "CANNOT_DETERMINE",
+      "public_status": "RESEARCH_ONLY",
+      "explicit_non_identity_with": [
+        {
+          "actor_id": "ACTOR_SULTHAN_MANGSOR_SJAH_INDRAPURA",
+          "rationale": "GM5 (11 Dec 1692) identifies Radja Mangsor as Mametchia's matrilineal nephew (sustera soon) receiving transferred authority while Mametchia remained alive (Kota Dihoulo 1697, died 1706)."
+        },
+        {
+          "actor_id": "ACTOR_SULTHAN_RADJA_PASSISIR_BARAT",
+          "rationale": "GM6 (30 Nov 1706) explicitly records the death of old Zulthan Mametchia and succession passing to young Radzja Passisser (previously elected at age 6 in GM5 Jan 1697), resolving Dossier I2 Q3."
+        }
+      ],
+      "source_document_ids": ["IK-GM4-1685-RUPTURE", "IK-GM5-1692-ROGUE", "IK-GM6-1706-DEATH"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_SULTHAN_MANGSOR_SJAH_INDRAPURA",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Radja Mangsor / Sultan Mangsor Sjah",
+      "normalized_label": "Sultan Mangsor Sjah of Indrapura (1692-c.1696)",
+      "mandate_status": "CANNOT_DETERMINE",
+      "mandate_scope": "CANNOT_DETERMINE",
+      "identity_continuity_status": "CANNOT_DETERMINE",
+      "public_status": "RESEARCH_ONLY",
+      "explicit_non_identity_with": [
+        {
+          "actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+          "rationale": "Sustera soon (sister's son) of Mametchia (GM5 1692); died c. 1696 (GM5 Jan 1697) while Mametchia survived until 1706."
+        },
+        {
+          "actor_id": "ACTOR_SULTHAN_RADJA_PASSISIR_BARAT",
+          "rationale": "GM5 (19 Jan 1697) states Sultan Mangsor Sjah died and 6-year-old Radja Passysier was chosen to succeed him."
+        }
+      ],
+      "source_document_ids": ["IK-GM5-1692-ROGUE", "IK-GM5-1697-SUCCESSION"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_SULTHAN_RADJA_PASSISIR_BARAT",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Radja Passysier / Radja Passisir Barat",
+      "normalized_label": "Sultan Radja Passisir Barat of Indrapura (elected 1697, renewed 1716)",
+      "mandate_status": "CANNOT_DETERMINE",
+      "mandate_scope": "CANNOT_DETERMINE",
+      "identity_continuity_status": "CANNOT_DETERMINE",
+      "public_status": "RESEARCH_ONLY",
+      "explicit_non_identity_with": [
+        {
+          "actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+          "rationale": "Successor after Mametchia's death recorded in GM6 (30 Nov 1706); age 6 in Jan 1697 (GM5)."
+        },
+        {
+          "actor_id": "ACTOR_SULTHAN_MANGSOR_SJAH_INDRAPURA",
+          "rationale": "Child successor elected after Sultan Mangsor Sjah's death (GM5 19 Jan 1697)."
+        }
+      ],
+      "source_document_ids": ["IK-GM5-1697-SUCCESSION", "IK-GM6-1706-DEATH", "IK-CD4-1716-RENEWAL"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_RADJA_PARAMPOAN_INDRAPURA",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Radja Parampoan",
+      "normalized_label": "Radja Parampoan (Regent during Radja Passysier minority, 1697)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM5-1697-SUCCESSION"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_TWENTY_MANTRIS_INDRAPURA",
+      "actor_type": "NamedCollective",
+      "source_label": "20 mantrijs / raantrys van Indrapura",
+      "normalized_label": "Council of 20 Mantris of Indrapura",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM5-1697-SUCCESSION", "IK-CD4-1716-RENEWAL"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_RADJA_ADIL_MAJUTTA",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "radja Adil op Majutten / Raja Adill",
+      "normalized_label": "Radja Adil of Manjuta (Manduta)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1668-KERINCI", "IK-GM5-1689-MAJUTTA", "IK-VEEV-1695-TRYAMONG"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_EIGHTEEN_MENTRIS_MAJUTTA",
+      "actor_type": "NamedCollective",
+      "source_label": "18 mentris van Majutta / fourteen governing menteri of Manduta",
+      "normalized_label": "Mentri council of Manjuta/Manduta",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1668-KERINCI", "IK-VEEV-1695-TRYAMONG"],
+      "researcher_review_required": true,
+      "notes": "Count differs between CD2 1668 (18) and Veevers/IOR 1695 (14); retained as collective without conflating counts."
+    },
+    {
+      "actor_id": "ACTOR_SULTAN_GULEMAT_ANAK_SUNGAI",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Sultan Gulemat / Sultan Glomat",
+      "normalized_label": "Sultan Gulemat of Anak Sungai (1695-1719)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-VEEV-1695-TRYAMONG", "IK-GM7-1717-GLOMAT-KERINCI", "IK-VEEV-1716-1719-REVOLT"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_RADJA_KECIL_BESAR_ANAK_SUNGAI",
+      "actor_type": "IndividualOfficeHolder",
+      "source_label": "Raja Kecil Busar",
+      "normalized_label": "Raja Kecil Busar (EIC nominee in Anak Sungai, 1716)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-VEEV-1716-1719-REVOLT"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_TWELVE_DEPATIS_CORINCIEN_1668",
+      "actor_type": "NamedCollective",
+      "source_label": "de 12 depaus off outsten van Corincien",
+      "normalized_label": "12 Depatis / Elders of Kerinci (1668)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD2-1668-KERINCI"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_CORINTISE_BERGVOLKEREN_1712_1717",
+      "actor_type": "NamedCollective",
+      "source_label": "Corintise bergvolkeren / Crintjesse volkeren",
+      "normalized_label": "Kerinci highland communities (1712-1717)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM6-1712-FEB-KERINCI", "IK-GM7-1715-JAMBI-CRINTJ", "IK-GM7-1717-GLOMAT-KERINCI"],
+      "researcher_review_required": true
+    },
+    {
+      "actor_id": "ACTOR_FOUR_HOOFTREGENTEN_SUNGAIPAGU",
+      "actor_type": "NamedCollective",
+      "source_label": "de 4 hooftregenten van Songy Pagy",
+      "normalized_label": "4 Head Regents of Sungai Pagu (1713)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-GM7-1713-CORINTSCHE"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_SAPOULO_BOABANDHAARS_REGENTS",
+      "actor_type": "NamedCollective",
+      "source_label": "radjas en pounglous van de Sapoele Boabandhaars",
+      "normalized_label": "Sapuluh Buah Bandar confederation (1687)",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-CD3-1687-SAPOULO"],
+      "researcher_review_required": false
+    },
+    {
+      "actor_id": "ACTOR_ANAK_SUNGAI_PEPPER_CULTIVATORS",
+      "actor_type": "NamedCollective",
+      "source_label": "households / families in Manduta and Anak Sungai",
+      "normalized_label": "Anak Sungai & Manduta pepper-cultivating households (1695-1715)",
+      "mandate_status": "NOT_APPLICABLE",
+      "mandate_scope": "NOT_APPLICABLE",
+      "identity_continuity_status": "CANNOT_DETERMINE",
+      "public_status": "RESEARCH_ONLY",
+      "source_document_ids": ["IK-VEEV-1695-TRYAMONG", "IK-VEEV-1710-1715-COERCION"],
+      "researcher_review_required": true,
+      "notes": "Coerced population subject to EIC 2,000-tree pepper quotas and $15 family fines; modeled ONLY via command_observations + operation_participations (never via directed consensual relation, preventing R-REF-03)."
+    }
+  ],
+  "locations": [
+    {
+      "location_id": "LOCATION_INDRAPURA",
+      "location_type": "sultanate_port",
+      "source_label": "Indrapoura / Inderapura",
+      "notes": "Primary coastal-riverine seat of the Indrapura Sultanate."
+    },
+    {
+      "location_id": "LOCATION_MAJUTTA_ANAK_SUNGAI",
+      "location_type": "riverine_province",
+      "source_label": "Majutta / Manduta / Anack Soongey",
+      "notes": "Contested southern territory between Indrapura and Bengkulu/Bantal."
+    },
+    {
+      "location_id": "LOCATION_CORINCIEN_HIGHLANDS",
+      "location_type": "highland_region",
+      "source_label": "Corincien / 't Corintise gebergte / Crintjesse",
+      "notes": "Highland corridor linking Minangkabau/Sungai Pagu, Indrapura, Manjuta/Mukomuko, and Jambi via Merangin."
+    },
+    {
+      "location_id": "LOCATION_TRYAMONG_BANTAL",
+      "location_type": "eic_factory_fort",
+      "source_label": "Tryamong and Bantal",
+      "notes": "EIC northern Anak Sungai factories (1695-1719)."
+    },
+    {
+      "location_id": "LOCATION_BENCOOLEN_MARLBOROUGH",
+      "location_type": "eic_headquarters",
+      "source_label": "Bencoolen / York Fort / Fort Marlborough",
+      "notes": "Principal EIC establishment; site of 500 Madagascar enslaved workers noted in GM7 Jan 1717."
+    },
+    {
+      "location_id": "LOCATION_JAMBI",
+      "location_type": "east_coast_sultanate",
+      "source_label": "Jambij / Jamby",
+      "notes": "Eastern riverine counterparty competing with West Coast polities for Kerinci gold & pepper."
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "REL_1663_INDRAPURA_REQUESTS_VOC_PROTECTION",
+      "subject_actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "object_id": "ACTOR_VOC",
+      "relation_type": "REQUESTS_PROTECTION_FROM",
+      "valid_from": "1663-07-06",
+      "valid_to": "1685-04",
+      "date_precision": "exact_start_approximate_end",
+      "open_ended": false,
+      "source_document_ids": ["IK-CD2-1663-ART2-4", "IK-GM4-1685-RUPTURE"],
+      "source_passage_locator": "CD2 CXCVIII pp.252-255; GM4 pp.813-814",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "claim_or_effective_control": "TREATY_OBLIGATION",
+      "researcher_review_required": true,
+      "notes": "D-6 bilateral baseline: Indrapura expels Acehnese panglimas and enters conditional VOC protection."
+    },
+    {
+      "relation_id": "REL_1663_VOC_PROVIDES_SEAWARD_PROTECTION",
+      "subject_actor_id": "ACTOR_VOC",
+      "object_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "relation_type": "PROVIDES_PROTECTION_TO",
+      "valid_from": "1663-07-06",
+      "valid_to": "1685-04",
+      "date_precision": "exact_start_approximate_end",
+      "open_ended": false,
+      "source_document_ids": ["IK-CD2-1663-ART2-4", "IK-GM4-1685-RUPTURE"],
+      "source_passage_locator": "CD2 CXCVIII Art. 4 p.253; GM4 pp.813-814",
+      "interpretive_status": "CONTESTED",
+      "claim_or_effective_control": "TREATY_OBLIGATION",
+      "researcher_review_required": true,
+      "notes": "D-6 contractual dispute anchor: Art. 4 commits VOC aan de zeekant ende ter zee but disclaims inland/highland war; Sultan invokes reciprocal duty in 1685 against Manjuta and protests customs curtailment (Art. 2)."
+    },
+    {
+      "relation_id": "REL_1668_KERINCI_MAJUTTA_GOLD_NEGOTIATION",
+      "subject_actor_id": "ACTOR_TWELVE_DEPATIS_CORINCIEN_1668",
+      "object_id": "ACTOR_RADJA_ADIL_MAJUTTA",
+      "relation_type": "NEGOTIATES_WITH",
+      "valid_from": "1668",
+      "valid_to": "1668",
+      "date_precision": "year",
+      "open_ended": true,
+      "source_document_ids": ["IK-CD2-1668-KERINCI"],
+      "source_passage_locator": "CD2 CCCXXV pp.410-411",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "claim_or_effective_control": "TREATY_OBLIGATION",
+      "researcher_review_required": false,
+      "notes": "Kerinci elders commit to redirect gold deliveries from Jambi to Manjuta in presence of Katip Moeda."
+    },
+    {
+      "relation_id": "REL_1685_MAMETCHIA_SWITCHES_TO_EIC",
+      "subject_actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "object_id": "ACTOR_EIC",
+      "relation_type": "SWITCHES_ALIGNMENT_TO",
+      "valid_from": "1685-02",
+      "valid_to": "1695-09",
+      "date_precision": "month",
+      "open_ended": false,
+      "source_document_ids": ["IK-GM4-1685-RUPTURE", "IK-VEEV-1685-DUJARDIN"],
+      "source_passage_locator": "GM4 p.813; Veevers pp.184-185",
+      "interpretive_status": "CONTESTED",
+      "claim_or_effective_control": "FORMAL_ACCEPTANCE",
+      "researcher_review_required": true,
+      "notes": "D-6 contractual_dispute: triggered by VOC non-assistance against Manjuta & customs dispute, alongside $2,000 EIC grant."
+    },
+    {
+      "relation_id": "REL_1687_SAPOULO_EXCLUDES_INDRAPURA",
+      "subject_actor_id": "ACTOR_SAPOULO_BOABANDHAARS_REGENTS",
+      "object_id": "ACTOR_VOC",
+      "relation_type": "REQUIRES_MONOPOLY_FROM",
+      "valid_from": "1687-06-09",
+      "valid_to": "1687-06-09",
+      "date_precision": "exact",
+      "open_ended": true,
+      "source_document_ids": ["IK-CD3-1687-SAPOULO"],
+      "source_passage_locator": "CD3 pp.407-409",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "claim_or_effective_control": "TREATY_OBLIGATION",
+      "researcher_review_required": false
+    },
+    {
+      "relation_id": "REL_1692_MAMETCHIA_RECOGNIZES_MANGSOR_SUCCESSION",
+      "subject_actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "object_id": "ACTOR_SULTHAN_MANGSOR_SJAH_INDRAPURA",
+      "relation_type": "RECOGNIZES_OFFICE_HOLDER",
+      "valid_from": "1692-04",
+      "valid_to": "1696",
+      "date_precision": "month_start_year_end",
+      "open_ended": false,
+      "source_document_ids": ["IK-GM5-1692-ROGUE", "IK-GM5-1697-SUCCESSION"],
+      "source_passage_locator": "GM5 pp.538-539, 793",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "researcher_review_required": true,
+      "notes": "Corrects Veevers p.213 claim that VOC installed Mansur: Mametchia transferred rule to his sustera soon to shed EIC debt."
+    },
+    {
+      "relation_id": "REL_1695_EIC_CONTESTS_MAMETCHIA_FOR_TRYAMONG",
+      "subject_actor_id": "ACTOR_EIC",
+      "object_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "relation_type": "CONTESTS_SUCCESSION_WITH",
+      "valid_from": "1695-09",
+      "valid_to": "1697-01",
+      "date_precision": "month",
+      "open_ended": false,
+      "source_document_ids": ["IK-VEEV-1695-TRYAMONG", "IK-GM5-1697-SUCCESSION"],
+      "source_passage_locator": "Veevers pp.214-216; GM5 p.793",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "researcher_review_required": false
+    },
+    {
+      "relation_id": "REL_1695_TRYAMONG_INSTALLS_GULEMAT_RECOGNITION",
+      "subject_actor_id": "ACTOR_EIC",
+      "object_id": "ACTOR_SULTAN_GULEMAT_ANAK_SUNGAI",
+      "relation_type": "RECOGNIZES_OFFICE_HOLDER",
+      "valid_from": "1695-09-26",
+      "valid_to": "1716-09",
+      "date_precision": "exact_start_month_end",
+      "open_ended": false,
+      "source_document_ids": ["IK-VEEV-1695-TRYAMONG", "IK-VEEV-1716-1719-REVOLT"],
+      "source_passage_locator": "Veevers pp.214-216, 234-235",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "researcher_review_required": true
+    },
+    {
+      "relation_id": "REL_1713_EIC_COERCES_GULEMAT_ANAK_SUNGAI",
+      "subject_actor_id": "ACTOR_EIC",
+      "object_id": "ACTOR_SULTAN_GULEMAT_ANAK_SUNGAI",
+      "relation_type": "USES_MILITARY_FORCE_AGAINST",
+      "valid_from": "1713-10",
+      "valid_to": "1713-11-30",
+      "date_precision": "month_start_exact_end",
+      "open_ended": false,
+      "source_document_ids": ["IK-VEEV-1710-1715-COERCION"],
+      "source_passage_locator": "Veevers pp.233-234",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "researcher_review_required": false,
+      "notes": "Collet marches 100 troops to Manduta/Moco Moco, restrains Gulemat via 30 Nov 1713 treaty."
+    },
+    {
+      "relation_id": "REL_1715_JAMBI_KERINCI_NEGOTIATION",
+      "subject_actor_id": "ACTOR_JAMBI_SULTANATE",
+      "object_id": "ACTOR_CORINTISE_BERGVOLKEREN_1712_1717",
+      "relation_type": "NEGOTIATES_WITH",
+      "valid_from": "1715",
+      "valid_to": "1715-11",
+      "date_precision": "year",
+      "open_ended": true,
+      "source_document_ids": ["IK-GM7-1715-JAMBI-CRINTJ"],
+      "source_passage_locator": "GM7 pp.175-176",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "researcher_review_required": false
+    },
+    {
+      "relation_id": "REL_1716_INDRAPURA_RECONCILES_WITH_VOC",
+      "subject_actor_id": "ACTOR_SULTHAN_RADJA_PASSISIR_BARAT",
+      "object_id": "ACTOR_VOC",
+      "relation_type": "RECONCILES_WITH",
+      "valid_from": "1715-04",
+      "valid_to": "1716-07-17",
+      "date_precision": "month_start_exact_end",
+      "open_ended": false,
+      "source_document_ids": ["IK-CD4-1716-RENEWAL", "IK-GM7-1715-INDRAPURA-KERINCI"],
+      "source_passage_locator": "CD4 pp.483-484; GM7 p.179",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "claim_or_effective_control": "TREATY_OBLIGATION",
+      "researcher_review_required": true,
+      "notes": "Triggered by Indrapura's own April 1715 invitation + Kerinci trade opportunity; Radja Passisir Barat later tears up EIC's Anak Sungai offer (GM7 1717)."
+    },
+    {
+      "relation_id": "REL_1717_GULEMAT_KERINCI_COALITION_VS_EIC",
+      "subject_actor_id": "ACTOR_SULTAN_GULEMAT_ANAK_SUNGAI",
+      "object_id": "ACTOR_EIC",
+      "relation_type": "USES_MILITARY_FORCE_AGAINST",
+      "valid_from": "1717-11",
+      "valid_to": "1718-06",
+      "date_precision": "month",
+      "open_ended": false,
+      "source_document_ids": ["IK-GM7-1717-GLOMAT-KERINCI", "IK-VEEV-1716-1719-REVOLT"],
+      "source_passage_locator": "GM7 pp.270-271; Veevers pp.235-236",
+      "interpretive_status": "POSSIBLE_RESISTANCE_CANDIDATE",
+      "claim_or_effective_control": "MILITARY_PRESENCE",
+      "resistance_candidate": "PARTIALLY_SUPPORTED (anti-EIC coalition mobilized from Kerinci after EIC abuses & deposition)",
+      "resistance_target_actor_id": "ACTOR_EIC",
+      "resistance_target_public_status": "RESEARCH_ONLY",
+      "researcher_review_required": true
+    }
+  ],
+  "commercial_rights": [
+    {
+      "right_id": "CR_INDRAPURA_1663_VOC_MONOPOLY_AND_DUES",
+      "holder_actor_id": "ACTOR_VOC",
+      "granting_actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "concerns_relation_type": "REQUIRES_MONOPOLY_FROM",
+      "commodity": "pepper and gold",
+      "source_document_ids": ["IK-CD2-1663-ART2-4"],
+      "source_passage_locator": "CD2 CXCVIII Art. 1-2, 6, pp.252-254",
+      "event_ids": ["EVT-1663-INDRAPURA-PAINAN"],
+      "parent_episode_ids": ["EP-INDERAPURA-01"],
+      "provenance_status": "CD_PRIMARY",
+      "evidence_strength": "HIGH",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "valid_from": "1663-07-06",
+      "valid_to": "1685-04",
+      "date_precision": "exact_start_approximate_end",
+      "open_ended": false,
+      "public_status": "RESEARCH_ONLY"
+    },
+    {
+      "right_id": "CR_KERINCI_1668_MAJUTTA_GOLD_CHANNEL",
+      "holder_actor_id": "ACTOR_RADJA_ADIL_MAJUTTA",
+      "granting_actor_id": "ACTOR_TWELVE_DEPATIS_CORINCIEN_1668",
+      "concerns_relation_type": "NEGOTIATES_WITH",
+      "commodity": "gold (Corincies gout)",
+      "source_document_ids": ["IK-CD2-1668-KERINCI"],
+      "source_passage_locator": "CD2 CCCXXV pp.410-411",
+      "event_ids": ["EVT-1668-KERINCI-MAJUTTA"],
+      "parent_episode_ids": ["EP-KERINCI-HIGHLAND-01"],
+      "provenance_status": "CD_PRIMARY",
+      "evidence_strength": "HIGH",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": false,
+      "valid_from": "1668",
+      "valid_to": null,
+      "date_precision": "year",
+      "open_ended": true,
+      "public_status": "RESEARCH_ONLY"
+    },
+    {
+      "right_id": "CR_INDRAPURA_1685_EIC_PEPPER_COWL",
+      "holder_actor_id": "ACTOR_EIC",
+      "granting_actor_id": "ACTOR_SULTHAN_MAMETCHIA_INDRAPURA",
+      "concerns_relation_type": "CLAIMS_COMMODITY_MONOPOLY",
+      "commodity": "pepper",
+      "source_document_ids": ["IK-VEEV-1685-DUJARDIN", "IK-GM4-1685-RUPTURE"],
+      "source_passage_locator": "Veevers pp.184-185; GM4 p.813",
+      "event_ids": ["EVT-1685-EIC-COWL"],
+      "parent_episode_ids": ["EP-INDERAPURA-01"],
+      "provenance_status": "CORROBORATED_CROSS_ARCHIVE",
+      "evidence_strength": "HIGH",
+      "interpretive_status": "CONTESTED",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "valid_from": "1685-02",
+      "valid_to": "1693",
+      "date_precision": "month_start_year_end",
+      "open_ended": false,
+      "public_status": "RESEARCH_ONLY"
+    },
+    {
+      "right_id": "CR_ANAK_SUNGAI_1710_1712_EIC_RESTRICTIONS",
+      "holder_actor_id": "ACTOR_EIC",
+      "granting_actor_id": "ACTOR_SULTAN_GULEMAT_ANAK_SUNGAI",
+      "concerns_relation_type": "CLAIMS_COMMODITY_MONOPOLY",
+      "commodity": "cotton (50 bahar cap) and salt/copper cash",
+      "source_document_ids": ["IK-VEEV-1710-1715-COERCION"],
+      "source_passage_locator": "Veevers pp.224-226",
+      "event_ids": ["EVT-1710-ANAK-SUNGAI-TREATY"],
+      "parent_episode_ids": ["EP-ANAK-SUNGAI-01"],
+      "provenance_status": "SECONDARY_EIC_ARCHIVE",
+      "evidence_strength": "MODERATE",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "valid_from": "1710-09-05",
+      "valid_to": "1716-09",
+      "date_precision": "exact_start_month_end",
+      "open_ended": false,
+      "public_status": "RESEARCH_ONLY"
+    }
+  ],
+  "right_modifications": [
+    {
+      "modification_id": "RM_INDRAPURA_1693_EIC_WITHDRAWS_JAMES_FORT",
+      "right_id": "CR_INDRAPURA_1685_EIC_PEPPER_COWL",
+      "action": "REVOKES",
+      "acting_actor_id": "ACTOR_EIC",
+      "affected_actor_id": "ACTOR_SULTHAN_MANGSOR_SJAH_INDRAPURA",
+      "modification_date": "1693",
+      "date_precision": "year",
+      "source_document_ids": ["IK-VEEV-1693-MANSUR", "IK-GM5-1692-ROGUE"],
+      "source_passage_locator": "Veevers p.213; GM5 pp.538-539",
+      "event_ids": ["EVT-1693-EVACUATE-JAMES-FORT"],
+      "parent_episode_ids": ["EP-INDERAPURA-01"],
+      "provenance_status": "CORROBORATED_CROSS_ARCHIVE",
+      "evidence_strength": "HIGH",
+      "interpretive_status": "CONTESTED",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "public_status": "RESEARCH_ONLY"
+    },
+    {
+      "modification_id": "RM_INDRAPURA_1716_RENEWS_1663_VOC_CONTRACT",
+      "right_id": "CR_INDRAPURA_1663_VOC_MONOPOLY_AND_DUES",
+      "action": "RENEWS",
+      "acting_actor_id": "ACTOR_SULTHAN_RADJA_PASSISIR_BARAT",
+      "affected_actor_id": "ACTOR_VOC",
+      "modification_date": "1716-04-17",
+      "date_precision": "month",
+      "source_document_ids": ["IK-CD4-1716-RENEWAL"],
+      "source_passage_locator": "CD4 pp.483-484 (Draypon oath; ratified 17 Jul 1716)",
+      "event_ids": ["EVT-1716-INDRAPURA-RENEWAL"],
+      "parent_episode_ids": ["EP-INDERAPURA-01"],
+      "provenance_status": "CD_PRIMARY",
+      "evidence_strength": "HIGH",
+      "interpretive_status": "SOURCE_DESCRIPTION_ONLY",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "public_status": "RESEARCH_ONLY"
+    }
+  ],
+  "command_observations": [
+    {
+      "observation_id": "CO_EIC_ANAK_SUNGAI_PEPPER_QUOTA_COERCION_1695_1715",
+      "commanding_actor_id": "ACTOR_EIC",
+      "commanded_actor_id": "ACTOR_ANAK_SUNGAI_PEPPER_CULTIVATORS",
+      "coercion_status": "COERCED",
+      "ability_to_refuse": "CANNOT_DETERMINE",
+      "dependency_status": "Household cultivation mandated under Tryamong 1695 quota (2,000 trees/household) and $15 non-compliance fine under Collet 1713 treaty, backed by paggar garrisons and salt monopoly.",
+      "voice_availability": "ABSENT",
+      "constrained_agency": "SUSPECTED",
+      "political_intent": "CANNOT_DETERMINE",
+      "source_document_ids": ["IK-VEEV-1695-TRYAMONG", "IK-VEEV-1710-1715-COERCION", "IK-GM7-1714-VEXATIE"],
+      "source_passage_locator": "Veevers pp.214, 233; GM7 p.101 (gedurige vexatie)",
+      "event_ids": ["EVT-1695-TRYAMONG", "EVT-1713-COLLET-QUOTA"],
+      "parent_episode_ids": ["EP-ANAK-SUNGAI-01"],
+      "provenance_status": "CORROBORATED_CROSS_ARCHIVE",
+      "evidence_strength": "HIGH",
+      "interpretive_status": "CANNOT_DETERMINE",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "valid_from": "1695-09-26",
+      "valid_to": "1716-09",
+      "date_precision": "exact_start_month_end",
+      "open_ended": false,
+      "public_status": "RESEARCH_ONLY"
+    }
+  ],
+  "operation_participations": [
+    {
+      "participation_id": "OP_ANAK_SUNGAI_MANDATORY_PEPPER_CULTIVATION_1713",
+      "command_observation_id": "CO_EIC_ANAK_SUNGAI_PEPPER_QUOTA_COERCION_1695_1715",
+      "participant_actor_id": "ACTOR_ANAK_SUNGAI_PEPPER_CULTIVATORS",
+      "event_id": "EVT-1713-COLLET-QUOTA",
+      "parent_episode_id": "EP-ANAK-SUNGAI-01",
+      "role_as_written": "families subject to mandatory annual pepper quota and 15-dollar penalty",
+      "source_document_ids": ["IK-VEEV-1710-1715-COERCION"],
+      "source_passage_locator": "Veevers p.233",
+      "provenance_status": "SECONDARY_EIC_ARCHIVE",
+      "evidence_strength": "MODERATE",
+      "interpretive_status": "CANNOT_DETERMINE",
+      "explicit_or_inferred": "EXPLICIT_STRATEGY",
+      "researcher_review_required": true,
+      "public_status": "RESEARCH_ONLY"
+    }
+  ]
+}
