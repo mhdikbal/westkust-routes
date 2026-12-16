@@ -33308,6 +33308,20 @@
   },
   {
    "ids": [
+    "H:DATO_NANSATIE_SUNGAI_PAGU_1779"
+   ],
+   "n": 1,
+   "names": [
+    "dato nansatie (empat regent Su"
+   ],
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "x": 60,
+   "y": 154,
+   "year": 1779,
+   "z": -10
+  },
+  {
+   "ids": [
     "R8-0075"
    ],
    "n": 1,
@@ -33318,6 +33332,20 @@
    "x": 40,
    "y": 55,
    "year": 1680,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757"
+   ],
+   "n": 1,
+   "names": [
+    "dato bandhara Pouti nang moeto"
+   ],
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "x": 40,
+   "y": 132,
+   "year": 1757,
    "z": -10
   },
   {
@@ -34464,291 +34492,31 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
-     "id": "H:KOLEKTIF_REGENT_BAROS_1724",
-     "label": "der regenten van Baros",
-     "period": [
-      1724,
-      1724
-     ],
-     "place_id": "PLACE:BAROS",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_BAYANG_1704",
-     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
-     "period": [
-      1704,
-      1704
-     ],
-     "place_id": "PLACE:BAYANG",
-     "polity": "BAYANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_COTTATENGA_1704",
-     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
-     "period": [
-      1704,
-      1704
-     ],
-     "place_id": "PLACE:COTTATENGA",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_MANGOPO_1714",
-     "label": "de verjaagde regenten van Ticou en Mangopo",
-     "period": [
-      1714,
-      1714
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1705",
-     "label": "de Padangse inlandse regenten",
-     "period": [
-      1705,
-      1705
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1709",
-     "label": "Padangse hooft- en mindere regenten",
-     "period": [
-      1709,
-      1709
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1711",
-     "label": "Padangse regenten; pangl. radja",
-     "period": [
-      1711,
-      1711
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1714",
-     "label": "de Padangse regenten",
-     "period": [
-      1714,
-      1714
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1715",
-     "label": "de Padangse regenten",
-     "period": [
-      1715,
-      1715
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1716",
-     "label": "panglima-radja en verdere Padangse regenten",
-     "period": [
-      1716,
-      1716
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1717",
-     "label": "de Padangse regenten",
-     "period": [
-      1717,
-      1717
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1719",
-     "label": "de regenten van Padang en Salida",
-     "period": [
-      1719,
-      1719
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1720",
-     "label": "der Padangse regenten",
-     "period": [
-      1720,
-      1720
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PADANG_1721",
-     "label": "eenige Padangse regenten",
-     "period": [
-      1721,
-      1721
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PAUH_1713",
-     "label": "de tien mindere regenten van Pauw; den Pauwson hoofdregent",
-     "period": [
-      1713,
-      1713
-     ],
-     "place_id": "PLACE:PAUH",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PRIAMAN_1704",
-     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
-     "period": [
-      1704,
-      1704
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PRIAMAN_1711",
-     "label": "vervanger van verjaagde Siry Amar, hooftregent van Priaman",
-     "period": [
-      1711,
-      1711
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_PRIAMAN_1714",
-     "label": "regenten van Priaman en Vlakan",
-     "period": [
-      1714,
-      1714
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_SILLIDA_1719",
-     "label": "de regenten van Padang en Salida",
-     "period": [
-      1719,
-      1719
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_TARUSAN_1704",
-     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
-     "period": [
-      1704,
-      1704
-     ],
-     "place_id": "PLACE:TARUSAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_TIKU_1712",
-     "label": "regenten te Tiku (onenigheid over het hoofdregentschap, catatan editor)",
-     "period": [
-      1712,
-      1712
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_TIKU_1714",
-     "label": "de verjaagde regenten van Ticou en Mangopo",
-     "period": [
-      1714,
-      1714
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_TIKU_1724",
-     "label": "de regenten van Ticou",
-     "period": [
-      1724,
-      1724
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_TIKU_1755",
-     "label": "de twee hoofdregenten en de 6 panghulus van Tiku",
-     "period": [
-      1755,
-      1755
-     ],
-     "place_id": "PLACE:TIKU",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_ULAKAN_1704",
-     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
-     "period": [
-      1704,
-      1704
-     ],
-     "place_id": "PLACE:ULAKAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:KOLEKTIF_REGENT_VLAKAN_1714",
-     "label": "regenten van Priaman en Vlakan",
-     "period": [
-      1714,
-      1714
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    }
-   ],
-   "label": "Regent / Hoofdregent / Mederegent (istilah VOC)",
-   "n_places": 10,
-   "place_ids": [
-    "PLACE:BAROS",
-    "PLACE:BAYANG",
-    "PLACE:COTTATENGA",
-    "PLACE:PADANG",
-    "PLACE:PAUH",
-    "PLACE:PRIAMAN",
-    "PLACE:SILLIDA",
-    "PLACE:TARUSAN",
-    "PLACE:TIKU",
-    "PLACE:ULAKAN"
-   ],
-   "title_line_id": "TITLE:REGENT"
-  },
-  {
-   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
-   "holders": [
-    {
      "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
      "label": "datou nang sattij van tigalaros",
      "period": [
       1712,
       1712
+     ],
+     "place_id": "PLACE:SUNGAI_PAGU",
+     "polity": "SUNGAI_PAGU"
+    },
+    {
+     "id": "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757",
+     "label": "dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap / songy trap",
+     "period": [
+      1757,
+      1757
+     ],
+     "place_id": "PLACE:SUNGAI_TARAP",
+     "polity": "MINANGKABAU"
+    },
+    {
+     "id": "H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+     "label": "dato nansatie (empat regent Sungai Pagu)",
+     "period": [
+      1779,
+      1779
      ],
      "place_id": "PLACE:SUNGAI_PAGU",
      "polity": "SUNGAI_PAGU"
@@ -35085,7 +34853,7 @@
     }
    ],
    "label": "Radja Nangsatti (Moro Tambang / Sillida)",
-   "n_places": 9,
+   "n_places": 10,
    "place_ids": [
     "PLACE:BANDAR_X",
     "PLACE:BAYANG",
@@ -35095,9 +34863,290 @@
     "PLACE:PRIAMAN",
     "PLACE:SIGUNTUR",
     "PLACE:SILLIDA",
-    "PLACE:SUNGAI_PAGU"
+    "PLACE:SUNGAI_PAGU",
+    "PLACE:SUNGAI_TARAP"
    ],
    "title_line_id": "TITLE:RADJA_NANGSATTI"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
+     "id": "H:KOLEKTIF_REGENT_BAROS_1724",
+     "label": "der regenten van Baros",
+     "period": [
+      1724,
+      1724
+     ],
+     "place_id": "PLACE:BAROS",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_BAYANG_1704",
+     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:BAYANG",
+     "polity": "BAYANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_COTTATENGA_1704",
+     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:COTTATENGA",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_MANGOPO_1714",
+     "label": "de verjaagde regenten van Ticou en Mangopo",
+     "period": [
+      1714,
+      1714
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1705",
+     "label": "de Padangse inlandse regenten",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1709",
+     "label": "Padangse hooft- en mindere regenten",
+     "period": [
+      1709,
+      1709
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1711",
+     "label": "Padangse regenten; pangl. radja",
+     "period": [
+      1711,
+      1711
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1714",
+     "label": "de Padangse regenten",
+     "period": [
+      1714,
+      1714
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1715",
+     "label": "de Padangse regenten",
+     "period": [
+      1715,
+      1715
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1716",
+     "label": "panglima-radja en verdere Padangse regenten",
+     "period": [
+      1716,
+      1716
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1717",
+     "label": "de Padangse regenten",
+     "period": [
+      1717,
+      1717
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1719",
+     "label": "de regenten van Padang en Salida",
+     "period": [
+      1719,
+      1719
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1720",
+     "label": "der Padangse regenten",
+     "period": [
+      1720,
+      1720
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PADANG_1721",
+     "label": "eenige Padangse regenten",
+     "period": [
+      1721,
+      1721
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PAUH_1713",
+     "label": "de tien mindere regenten van Pauw; den Pauwson hoofdregent",
+     "period": [
+      1713,
+      1713
+     ],
+     "place_id": "PLACE:PAUH",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PRIAMAN_1704",
+     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PRIAMAN_1711",
+     "label": "vervanger van verjaagde Siry Amar, hooftregent van Priaman",
+     "period": [
+      1711,
+      1711
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_PRIAMAN_1714",
+     "label": "regenten van Priaman en Vlakan",
+     "period": [
+      1714,
+      1714
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_SILLIDA_1719",
+     "label": "de regenten van Padang en Salida",
+     "period": [
+      1719,
+      1719
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_TARUSAN_1704",
+     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:TARUSAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_TIKU_1712",
+     "label": "regenten te Tiku (onenigheid over het hoofdregentschap, catatan editor)",
+     "period": [
+      1712,
+      1712
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_TIKU_1714",
+     "label": "de verjaagde regenten van Ticou en Mangopo",
+     "period": [
+      1714,
+      1714
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_TIKU_1724",
+     "label": "de regenten van Ticou",
+     "period": [
+      1724,
+      1724
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_TIKU_1755",
+     "label": "de twee hoofdregenten en de 6 panghulus van Tiku",
+     "period": [
+      1755,
+      1755
+     ],
+     "place_id": "PLACE:TIKU",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_ULAKAN_1704",
+     "label": "regenten van Cottatenga, Priaman, Bayang en Troussang; twee expresse afgesondene vanTicou; die van Oulaccan",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:ULAKAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:KOLEKTIF_REGENT_VLAKAN_1714",
+     "label": "regenten van Priaman en Vlakan",
+     "period": [
+      1714,
+      1714
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    }
+   ],
+   "label": "Regent / Hoofdregent / Mederegent (istilah VOC)",
+   "n_places": 10,
+   "place_ids": [
+    "PLACE:BAROS",
+    "PLACE:BAYANG",
+    "PLACE:COTTATENGA",
+    "PLACE:PADANG",
+    "PLACE:PAUH",
+    "PLACE:PRIAMAN",
+    "PLACE:SILLIDA",
+    "PLACE:TARUSAN",
+    "PLACE:TIKU",
+    "PLACE:ULAKAN"
+   ],
+   "title_line_id": "TITLE:REGENT"
   },
   {
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
@@ -39191,6 +39240,15 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+   "id": "TC:H:DATOU_NANG_SATTIJ_TIGALAROS_1712->H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:RADJA_VAN_PANDJANG_1661",
    "id": "TC:H:RADJA_VAN_PANDJANG_1661->H:RADJA_PANJANG_1663",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -40873,7 +40931,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "ed74b5fe125be2cdc6092d5f8557b1626ad5415938c066cdf873ef2a1e780828"
+  "seed_sha256": "d962adf0145b8f5111c011abd28ee6856bcf24f78d3efbce70fc57c8fff2c897"
  },
  "generic_forms": [
   {
@@ -42875,6 +42933,78 @@
    "x": 136.0,
    "y": 85.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 40.0,
+    "y": 132,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8580_0010.txt",
+      "line_end": 28,
+      "line_start": 21,
+      "volume": "NA8580"
+     },
+     "quote": "Translaet malndte missive, getz: door den heer Commandeur Thijmon Pieter van Herzeele. en rald van Padang, ap dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij „toap. Nae gewoonte Compteinenten, Vregt de enhoud dezes. Deze brief van groete, en vriendschap, moet =werden aen dato bandharas Pouti songy trap"
+    }
+   ],
+   "id": "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap / songy trap",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Resolusi Politie Padang 11 Apr 1757 (8580_0009-0010): surat balasan Commandeur Thijmon Pieter van Herzeele dan Dewan Padang kepada 'dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap' (baris 25: 'dato bandharas Pouti songy trap', Sungai Tarab). Menunjukkan gelar 'nang sattij' muncul sebagai alias/julukan Bandaro Putih di Sungai Tarab. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1757,
+    1757
+   ],
+   "place_hint": "Sungai Tarab (songy trap / Iongij toap)",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "polity": "MINANGKABAU",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 132.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 60.0,
+    "y": 154,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8577_0063.txt",
+      "line_end": 19,
+      "line_start": 15,
+      "volume": "NA8577"
+     },
+     "quote": "15„e Iulij 1779. in handen van mij /:onderstond:/ (was getekend F: van Kempen H: /:in margine stond :/ getekend Vier merten waar bij geschreeven stond / dit is het meck van, wang Ca„ ip mahadja Lillo, Bagindo Radjo Boekit, dato Bandhase I dato nansatie. al"
+    }
+   ],
+   "id": "H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "dato nansatie (empat regent Sungai Pagu)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Kesaksian bersumpah 15 Jul / sidang 3 Agt 1779 (8577_0063): memuat tanda/cap empat regent Sungai Pagu ('wang Caip mahadja Lillo, Bagindo Radjo Boekit, dato Bandhase, dato nansatie') bersama Jang de Pertuang di Sungai Pagu ('Iongijpago'); komposisi empat gelar ini berlanjut sejak 1712 (8503_0266). Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1779,
+    1779
+   ],
+   "place_hint": "Sungai Pagu (Iongijpago)",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "polity": "SUNGAI_PAGU",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 154.0,
+   "z": 0.0
   },
   {
    "anchor": "H:RADJA_CARBOU_PIENEN_1666",
@@ -68133,9 +68263,9 @@
    "id": "PLACE:SUNGAI_TARAP",
    "label": "Sungai Tarap",
    "lane_z": -10,
-   "last_year": 1680,
+   "last_year": 1757,
    "n_attestations": 1,
-   "n_holders": 0,
+   "n_holders": 1,
    "pattern": "(?:sungai|sungei|songy|songey|soungy|soengai)\\s*tara[pb]|(?:songy|soungy|songij|iongij)\\s*tr?o?a[pb]",
    "researcher_glosses": [],
    "slot_x": 40,
@@ -68151,9 +68281,9 @@
    "id": "PLACE:SUNGAI_PAGU",
    "label": "Sungai Pagu",
    "lane_z": -10,
-   "last_year": 1712,
+   "last_year": 1779,
    "n_attestations": 17,
-   "n_holders": 1,
+   "n_holders": 2,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
    "researcher_glosses": [],
    "slot_x": 60,
@@ -79489,6 +79619,16 @@
     "year": 1755
    }
   ],
+  "1757": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-321",
+    "source_document": "8580",
+    "source_page": "0010",
+    "title": "April 1757: Commandeur Padang mengirim surat dan bingkisan kepada Dato Bandhara Pouti Nang Moeto alias Nang Sattij di Sungai Tarab",
+    "year": 1757
+   }
+  ],
   "1759": [
    {
     "event_type": "administratif",
@@ -79806,6 +79946,14 @@
     "source_document": "kathirithamby-1965",
     "source_page": "159",
     "title": "Rumor palsu di Mana (Jan 1779) memicu kericuhan pasar; pasukan Bugis Diang Marupah memulihkan perdamaian",
+    "year": 1779
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-322",
+    "source_document": "8577",
+    "source_page": "0063",
+    "title": "Juli-Agustus 1779: keempat regent Sungai Pagu termasuk Dato Nansatie menandatangani kesaksian bersumpah di Sungai Pagu di hadapan F. van Kempen",
     "year": 1779
    }
   ],
@@ -81839,7 +81987,9 @@
   "NA8552",
   "NA8553",
   "NA8557",
-  "NA8569"
+  "NA8569",
+  "NA8577",
+  "NA8580"
  ],
  "title_lines": [
   {
@@ -82474,7 +82624,7 @@
   }
  ],
  "years": {
-  "attested_max": 1767,
+  "attested_max": 1779,
   "attested_min": 1640,
   "max": 1790,
   "min": 1625

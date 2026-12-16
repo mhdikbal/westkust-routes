@@ -137,6 +137,29 @@ class NangsattiAuditWaves(unittest.TestCase):
         for k in [("8490", "0344;0347", "1685"), ("8491", "0278", "1686"), ("8494", "0160", "1690"), ("8515", "0261", "1726")]:
             self.assertIn(k, keys)
 
+    def test_wave6_sungai_pagu_and_sungai_tarab(self):
+        pagu = "H:DATO_NANSATIE_SUNGAI_PAGU_1779"
+        tarab = "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757"
+        self.assertIn(pagu, self.hm_seed)
+        self.assertIn(tarab, self.hm_seed)
+        self.assertEqual(self.hm_seed[pagu]["title_line_id"], "TITLE:RADJA_NANGSATTI")
+        self.assertEqual(self.hm_seed[tarab]["title_line_id"], "TITLE:RADJA_NANGSATTI")
+        self.assertEqual(self.hm_viz[pagu]["place_id"], "PLACE:SUNGAI_PAGU")
+        self.assertEqual(self.hm_viz[tarab]["place_id"], "PLACE:SUNGAI_TARAP")
+
+        pairs = {(e["from"], e["to"]) for e in self.viz["edges"] if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI"}
+        self.assertIn(("H:DATOU_NANG_SATTIJ_TIGALAROS_1712", pagu), pairs)
+
+        self.assertEqual(len(self.seed["kin_edges"]), 54)
+        for e in self.viz["edges"]:
+            if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI":
+                self.assertEqual(self.hm_viz[e["from"]]["place_id"], self.hm_viz[e["to"]]["place_id"])
+                self.assertNotEqual(self.hm_viz[e["from"]]["place_id"], "PLACE:UMUM")
+
+        keys = {(r["source_document"], r["source_page"], r["year"]) for r in self.lin}
+        self.assertIn(("8580", "0010", "1757"), keys)
+        self.assertIn(("8577", "0063", "1779"), keys)
+
 
 if __name__ == "__main__":
     unittest.main()

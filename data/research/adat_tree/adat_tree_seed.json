@@ -1159,6 +1159,50 @@
       "evidence": [
         {
           "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8580_0010.txt",
+            "line_end": 28,
+            "line_start": 21,
+            "volume": "NA8580"
+          },
+          "quote": "Translaet malndte missive, getz: door den heer Commandeur Thijmon Pieter van Herzeele. en rald van Padang, ap dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij „toap. Nae gewoonte Compteinenten, Vregt de enhoud dezes. Deze brief van groete, en vriendschap, moet =werden aen dato bandharas Pouti songy trap"
+        }
+      ],
+      "holder_id": "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Resolusi Politie Padang 11 Apr 1757 (8580_0009-0010): surat balasan Commandeur Thijmon Pieter van Herzeele dan Dewan Padang kepada 'dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap' (baris 25: 'dato bandharas Pouti songy trap', Sungai Tarab). Menunjukkan gelar 'nang sattij' muncul sebagai alias/julukan Bandaro Putih di Sungai Tarab. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+      "period": "1757",
+      "place_hint": "Sungai Tarab (songy trap / Iongij toap)",
+      "polity": "MINANGKABAU",
+      "source_form": "dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap / songy trap",
+      "title_line_id": "TITLE:RADJA_NANGSATTI"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8577_0063.txt",
+            "line_end": 19,
+            "line_start": 15,
+            "volume": "NA8577"
+          },
+          "quote": "15„e Iulij 1779. in handen van mij /:onderstond:/ (was getekend F: van Kempen H: /:in margine stond :/ getekend Vier merten waar bij geschreeven stond / dit is het meck van, wang Ca„ ip mahadja Lillo, Bagindo Radjo Boekit, dato Bandhase I dato nansatie. al"
+        }
+      ],
+      "holder_id": "H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Kesaksian bersumpah 15 Jul / sidang 3 Agt 1779 (8577_0063): memuat tanda/cap empat regent Sungai Pagu ('wang Caip mahadja Lillo, Bagindo Radjo Boekit, dato Bandhase, dato nansatie') bersama Jang de Pertuang di Sungai Pagu ('Iongijpago'); komposisi empat gelar ini berlanjut sejak 1712 (8503_0266). Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+      "period": "1779",
+      "place_hint": "Sungai Pagu (Iongijpago)",
+      "polity": "SUNGAI_PAGU",
+      "source_form": "dato nansatie (empat regent Sungai Pagu)",
+      "title_line_id": "TITLE:RADJA_NANGSATTI"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/DR/DR1666-1667.md",
             "line_end": 6411,
             "line_start": 6410,

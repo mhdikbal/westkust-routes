@@ -350,7 +350,32 @@ WAVE_5 = [
     ),
 ]
 
-HOLDERS = WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5
+WAVE_6 = [
+    H_htr(
+        "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757",
+        "dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap / songy trap",
+        "Sungai Tarab (songy trap / Iongij toap)",
+        "1757",
+        [
+            ev("8580", "0010", 18, 25),
+        ],
+        "Resolusi Politie Padang 11 Apr 1757 (8580_0009-0010): surat balasan Commandeur Thijmon Pieter van Herzeele dan Dewan Padang kepada 'dato bandhara Pouti nang moeto, /:alias:/ nang sattij, tot Iongij toap' (baris 25: 'dato bandharas Pouti songy trap', Sungai Tarab). Menunjukkan gelar 'nang sattij' muncul sebagai alias/julukan Bandaro Putih di Sungai Tarab. " + NI,
+        "MINANGKABAU",
+    ),
+    H_htr(
+        "H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+        "dato nansatie (empat regent Sungai Pagu)",
+        "Sungai Pagu (Iongijpago)",
+        "1779",
+        [
+            ev("8577", "0063", 12, 16),
+        ],
+        "Kesaksian bersumpah 15 Jul / sidang 3 Agt 1779 (8577_0063): memuat tanda/cap empat regent Sungai Pagu ('wang Caip mahadja Lillo, Bagindo Radjo Boekit, dato Bandhase, dato nansatie') bersama Jang de Pertuang di Sungai Pagu ('Iongijpago'); komposisi empat gelar ini berlanjut sejak 1712 (8503_0266). " + NI,
+        "SUNGAI_PAGU",
+    ),
+]
+
+HOLDERS = WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6
 
 
 def apply_seed(raw):
