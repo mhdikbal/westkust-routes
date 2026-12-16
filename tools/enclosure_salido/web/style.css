@@ -311,10 +311,16 @@ mark {
   min-width: 220px;
 }
 
-/* Tab 1: Peta Pelayaran Kartografis */
+/* Tab 1: Peta Pelayaran Leaflet + CARTO Atlas */
+.map-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
 .map-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.85fr);
   gap: 12px;
   align-items: start;
 }
@@ -323,41 +329,54 @@ mark {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 8px;
+  padding: 6px;
 }
-.map-svg-host svg {
+.leaflet-map {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 540px;
   border: 1px solid var(--line);
-  background: #eff4f6;
+  background: #e6ecef;
+  z-index: 1;
 }
-:root[data-theme="dark"] .map-svg-host svg {
+:root[data-theme="dark"] .leaflet-map {
   background: #141b21;
+}
+.leaflet-container {
+  font-family: var(--font-ui);
+}
+.route-direction-marker {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+.route-direction-chevron {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 18px;
+  color: var(--route-color, var(--accent));
+  text-shadow: 0 0 3px var(--surface);
+}
+.enc-port-label {
+  background: rgba(255, 255, 255, 0.9);
+  color: #181d1b;
+  border: 1px solid #b4beb8;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .enc-port-label {
+  background: rgba(26, 31, 36, 0.92);
+  color: #e7ece9;
+  border-color: #45505c;
 }
 .map-caption {
   margin: 6px 2px 2px;
   font-size: 12px;
   color: var(--muted);
 }
-.map-hover {
-  position: absolute;
-  pointer-events: none;
-  background: rgba(24, 29, 27, 0.94);
-  color: #fff;
-  padding: 6px 9px;
-  border-radius: 3px;
-  font-size: 12px;
-  max-width: 280px;
-  z-index: 10;
-}
-
-.map-port { cursor: pointer; }
-.map-port circle { transition: r 0.12s ease; }
-.map-port:hover circle { stroke-width: 2.4; }
-.map-arc { cursor: pointer; transition: stroke-opacity 0.15s ease, stroke-width 0.15s ease; }
-.map-arc:hover { stroke-opacity: 1 !important; stroke-width: 2.8 !important; }
-.map-arc.selected { stroke-opacity: 1 !important; stroke-width: 3 !important; }
 
 .map-side-list {
   background: var(--surface);

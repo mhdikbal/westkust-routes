@@ -1,3 +1,5 @@
+use crate::csv_json::Json;
+use std::env;
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
@@ -30,8 +32,9 @@ pub fn content_type_for(path: &Path) -> &'static str {
     match path.extension().and_then(|e| e.to_str()).unwrap_or("") {
         "html" => "text/html; charset=utf-8",
         "css" => "text/css; charset=utf-8",
-        "js" => "application/javascript; charset=utf-8",
+        "js" | "mjs" => "application/javascript; charset=utf-8",
         "json" => "application/json; charset=utf-8",
+        "geojson" => "application/geo+json; charset=utf-8",
         "svg" => "image/svg+xml",
         _ => "application/octet-stream",
     }
@@ -64,6 +67,13 @@ pub fn route_request(method: &str, raw_path: &str, web_dir: &Path, json_payload:
             "application/json; charset=utf-8",
             br#"{"status":"ok","service":"enclosure_salido"}"#.to_vec(),
         );
+    }
+    if clean == "/api/config" {
+        let key = env::var("CARTO_BASEMAP_KEY")
+            .or_else(|_| env::var("PUBLIC_CARTO_BASEMAP_KEY"))
+            .unwrap_or_default();
+        let cfg = Json::obj(vec![("carto_basemap_key", Json::s(&key))]).to_compact_string();
+        return HttpResponse::ok("application/json; charset=utf-8", cfg.into_bytes());
     }
     if clean == "/api/enclosure" || clean == "/data/enclosure_data.json" {
         return HttpResponse::ok(
@@ -171,5 +181,8 @@ mod tests {
 
         let missing = route_request("GET", "/nonexistent.js", &web, payload);
         assert_eq!(missing.status, 404);
+
+        assert_eq!(content_type_for(Path::new("atlas-route-geometry.mjs")), "application/javascript; charset=utf-8");
+        assert_eq!(content_type_for(Path::new("banda_sapuluah_v1.geojson")), "application/geo+json; charset=utf-8");
     }
 }

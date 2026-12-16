@@ -1,15 +1,26 @@
 (() => {
   let DATA = null;
+  let CARTO_KEY = "";
   let lastCitation = "";
+  let map = null;
+  let tileLayer = null;
+  let routesLayer = null;
+  let portsLayer = null;
+  let bandaSapuluahLayer = null;
+  let bandaSapuluahGeo = null;
+  let routeGeomMod = null;
 
   const state = {
     activeTab: "peta",
     mapCategory: "ALL",
+    mapView: "ocean",
+    showBandaSapuluah: true,
     manifestCategory: "ALL",
     manifestSort: "YEAR_ASC",
     manifestSearch: "",
+    crossScope: "ALL",
     verdict: "ALL",
-    selectedClaimId: null,
+    selectedCrossId: null,
     selectedId: null,
     layer: "ALL",
     origin: "ALL",
@@ -43,114 +54,307 @@
     return true;
   }
 
-  function formatGuilders(n) {
-    return "f " + Number(n || 0).toLocaleString("id-ID");
-  }
-
-  // Real equirectangular projection: Lon 38°E..132°E, Lat -28°S..+24°N
-  const MAP_W = 920;
-  const MAP_H = 500;
-  function proj(lon, lat) {
-    const x = ((lon - 38) / (132 - 38)) * 844 + 40;
-    const y = ((24 - lat) / 52) * 432 + 30;
-    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
-  }
-  function polyPath(coords) {
-    return coords
-      .map((pt, i) => {
-        const [x, y] = proj(pt[0], pt[1]);
-        return `${i === 0 ? "M" : "L"}${x} ${y}`;
-      })
-      .join(" ") + " Z";
-  }
-
-  // Real simplified geographical landmasses across Indian Ocean & Nusantara
-  const LANDMASSES = [
-    // East / Southern Africa coast corner
-    [[38, 12], [41, 2], [40.5, -6], [40.5, -14], [38, -22], [38, 12]],
-    // Madagascar
-    [[49.3, -12.0], [50.4, -15.4], [47.5, -24.5], [44.2, -25.2], [43.3, -21.0], [45.0, -16.0], [47.6, -13.2]],
-    // Indian subcontinent + Malabar + Bengal
-    [[68, 23], [73, 19], [76.2, 9.9], [77.5, 8.1], [80.2, 13.1], [85, 19], [89, 22], [91.5, 22], [91.5, 24], [68, 24]],
-    // Ceylon
-    [[79.8, 9.6], [81.8, 7.6], [80.6, 5.9], [79.8, 7.2]],
-    // Arakan / Burma / Malay Peninsula
-    [[91.5, 22.5], [94.5, 18.0], [97.5, 16.0], [98.5, 10.0], [100.3, 6.2], [103.8, 1.3], [104.2, 3.0], [102.0, 12.0], [100.0, 14.0], [98.5, 24.0], [91.5, 24.0]],
-    // Sumatra
-    [[95.3, 5.5], [98.2, 3.8], [103.5, -0.5], [105.9, -5.8], [104.5, -5.9], [102.1, -3.8], [100.4, -1.0], [97.2, 1.8], [95.2, 4.9]],
-    // Pulau Nias
-    [[97.1, 1.5], [97.8, 1.4], [97.9, 0.5], [97.3, 0.6]],
-    // Java
-    [[105.3, -6.1], [108.5, -6.5], [114.4, -7.8], [114.2, -8.7], [108.0, -7.7], [105.6, -7.0]],
-    // Kalimantan / Borneo
-    [[109.0, 1.5], [115.2, 6.0], [118.9, 4.9], [117.5, -1.0], [115.8, -3.9], [111.5, -3.2], [109.2, -1.3]],
-    // Sulawesi
-    [[119.0, 1.0], [125.0, 1.6], [122.9, -1.5], [122.4, -4.8], [120.2, -5.5], [119.2, -3.4]],
-    // Maluku / Banda schematic
-    [[127.3, 1.4], [128.6, 0.5], [127.8, -0.6], [126.9, 0.4]],
-    [[128.0, -3.0], [130.6, -3.6], [129.8, -4.0], [127.9, -3.4]]
-  ];
-
+  // Exact coordinates aligned with production Atlas (/var/www/salido/dist/js/atlas.js FORT_COORDS)
+  // plus wider Indian Ocean slave/cargo transit ports.
   const PORTS = {
-    KAAP: { lon: 39.8, lat: -25.8, label: "← Kaap (Afrika Selatan)", sub: "Titik keberangkatan ekspedisi Madagaskar" },
-    MAURITIUS: { lon: 57.5, lat: -20.3, label: "Mauritius", sub: "Transit Pasokan & Budak" },
-    MADAGASKAR: { lon: 46.3, lat: -15.7, label: "Teluk Magalage (Madagaskar)", sub: "d'Elisabet 1679 · Sillida 1682 · Djambi 1687" },
-    MALABAR_CEYLON: { lon: 78.2, lat: 8.6, label: "Malabar & Ceylon", sub: "Budak Madura/Malabar (Yselsteyn, Ceylon 1678)" },
-    ARAKAN: { lon: 93.2, lat: 20.4, label: "Arakan", sub: "Pemasok Beras & Budak ke Batavia (1661, 1663)" },
-    NIAS: { lon: 97.5, lat: 1.0, label: "Pulau Nias", sub: "7 Kontrak 1693 · de Wind 1701 · Residen 1760" },
-    SALIDO: { lon: 100.5, lat: -1.35, label: "Padang · Salido · Cingkuak", sub: "Enklave Tambang Emas VOC (1681–1687)", enclave: true },
-    JAMBI: { lon: 103.6, lat: -1.6, label: "Jambi", sub: "Medenblick 1666" },
-    BATAVIA: { lon: 106.8, lat: -6.15, label: "Batavia (Kasteel & de Bayert)", sub: "Pusat pembukuan Dagh-Register & lelang budak", hub: true },
-    BANDA: { lon: 129.8, lat: -4.6, label: "Banda", sub: "Tujuan budak (Wapen v. Delft 1636 · Malabar 1661)" }
+    KAAP: { latLng: [-25.9, 39.2], label: "Kaap (Afrika Selatan)", sub: "Keberangkatan ekspedisi Madagaskar" },
+    MAURITIUS: { latLng: [-20.16, 57.50], label: "Mauritius", sub: "Transit pasokan & budak (Hazenbergh 1677)" },
+    MADAGASKAR: { latLng: [-15.72, 46.32], label: "Teluk Magalage (Madagaskar)", sub: "d'Elisabet 1679 · Sillida 1682 · Djambi 1687" },
+    MALABAR_CEYLON: { latLng: [7.50, 79.20], label: "Malabar & Ceylon", sub: "Budak Madura/Malabar (Yselsteyn, Ceylon 1678)" },
+    ARAKAN: { latLng: [20.59, 93.19], label: "Arakan (Mrauk-U)", sub: "Pemasok beras & budak ke Batavia (1661, 1663)" },
+    BARUS: { latLng: [2.0144566, 98.3993198], label: "Barus", sub: "Jalur kamper & kemenyan Westkust" },
+    NIAS: { latLng: [1.10, 97.60], label: "Pulau Nias", sub: "7 kontrak CD 1693 · de Wind 1701 · Residen 1760" },
+    AIR_BANGIS: { latLng: [0.1974875, 99.3755554], label: "Air Bangis", sub: "Kontrak CD IV DXLV (1693, fn. 63 Hägerdal)" },
+    PADANG: { latLng: [-0.9655545, 100.3538894], label: "Padang", sub: "Hooftcomptoir VOC Westkust" },
+    SALIDO: { latLng: [-1.3528370, 100.5599951], label: "Salido & Pulau Cingkuak", sub: "Enklave Tambang Emas VOC & pos Cingkuak", enclave: true },
+    INDRAPURA: { latLng: [-2.07, 100.90], label: "Indrapura", sub: "Koridor lada selatan Westkust" },
+    JAMBI: { latLng: [-1.0984482, 104.1757178], label: "Jambi", sub: "Casteel van Medenblick (1666)" },
+    BATAVIA: { latLng: [-6.1165019, 106.8165121], label: "Batavia (Kasteel & de Bayert)", sub: "Pusat Dagh-Register & faktur cargasoen", hub: true },
+    BANDA: { latLng: [-4.52, 129.89], label: "Banda (Neira)", sub: "Wapen van Delft 1636 · Malabar 1661" }
   };
 
-  function resolveRouteEndpoints(m) {
-    const f = `${m.route_from} ${m.route_to}`.toLowerCase();
-    const rf = m.route_from.toLowerCase();
-    const rt = m.route_to.toLowerCase();
-
-    const pick = (txt, fallback) => {
-      if (txt.includes("madagaskar") || txt.includes("mayotte")) return PORTS.MADAGASKAR;
-      if (txt.includes("mauritius")) return PORTS.MAURITIUS;
-      if (txt.includes("kaap")) return PORTS.KAAP;
-      if (txt.includes("arakan")) return PORTS.ARAKAN;
-      if (txt.includes("ceylon") || txt.includes("colombo")) return PORTS.MALABAR_CEYLON;
-      if (txt.includes("nias")) return PORTS.NIAS;
-      if (txt.includes("salido") || txt.includes("padang") || txt.includes("poulo") || txt.includes("westkust")) return PORTS.SALIDO;
-      if (txt.includes("jambi")) return PORTS.JAMBI;
-      if (txt.includes("banda")) return PORTS.BANDA;
-      if (txt.includes("batavia")) return PORTS.BATAVIA;
-      return fallback;
-    };
-
-    // Multi-leg itineraries: show primary slave/cargo leg clearly
-    if (m.manifest_id === "SM-DR1679-ELISABET") return [PORTS.MADAGASKAR, PORTS.SALIDO];
-    if (m.manifest_id === "SM-HTR8488-SILLIDA-1682") return [PORTS.MADAGASKAR, PORTS.SALIDO];
-    if (m.manifest_id === "SM-DR1671-SANTLOPER") return [PORTS.MADAGASKAR, PORTS.SALIDO];
-    if (m.manifest_id === "SM-DR1677-HASENBERGH-OUT") return [PORTS.BATAVIA, PORTS.MAURITIUS];
-    if (m.manifest_id === "SM-DR1677-HASENBERGH-RET") return [PORTS.MADAGASKAR, PORTS.BATAVIA];
-    if (m.manifest_id === "SM-GM6-DEWIND-1701") return [PORTS.NIAS, PORTS.SALIDO];
-
-    return [pick(rf, PORTS.BATAVIA), pick(rt, PORTS.BATAVIA)];
+  function resolveWaypoints(m) {
+    if (m.manifest_id === "SM-DR1679-ELISABET") return [PORTS.MADAGASKAR.latLng, PORTS.SALIDO.latLng, PORTS.BATAVIA.latLng];
+    if (m.manifest_id === "SM-HTR8488-SILLIDA-1682") return [PORTS.KAAP.latLng, PORTS.MADAGASKAR.latLng, PORTS.PADANG.latLng, PORTS.SALIDO.latLng];
+    if (m.manifest_id === "SM-DR1671-SANTLOPER") return [PORTS.KAAP.latLng, PORTS.MADAGASKAR.latLng, PORTS.SALIDO.latLng, PORTS.BATAVIA.latLng];
+    if (m.manifest_id === "SM-DR1677-HASENBERGH-OUT") return [PORTS.BATAVIA.latLng, PORTS.MAURITIUS.latLng, PORTS.MADAGASKAR.latLng];
+    if (m.manifest_id === "SM-DR1677-HASENBERGH-RET") return [PORTS.MADAGASKAR.latLng, PORTS.MAURITIUS.latLng, PORTS.BATAVIA.latLng];
+    if (m.manifest_id === "SM-GM6-DEWIND-1701") return [PORTS.NIAS.latLng, PORTS.PADANG.latLng, PORTS.BATAVIA.latLng];
+    if (m.manifest_id === "SM-DR1677-DAMACQ" || m.manifest_id === "SM-DR1678-SPARENDAM" || m.manifest_id === "SM-DR1679-WAPENVANDERGOES" || m.manifest_id === "SM-DR1681-GEELEBEER") {
+      return [PORTS.PADANG.latLng, PORTS.SALIDO.latLng, PORTS.BATAVIA.latLng];
+    }
+    if (m.manifest_id === "SM-DR1663-WAATERHOEN") return [PORTS.KAAP.latLng, PORTS.MADAGASKAR.latLng];
+    if (m.manifest_id === "SM-DR1636-WAPENDELFT") return [PORTS.BATAVIA.latLng, PORTS.BANDA.latLng];
+    if (m.manifest_id === "SM-DR1661-REMEDIE" || m.manifest_id === "SM-DR1663-ARNEMUYDEN") return [PORTS.ARAKAN.latLng, PORTS.BATAVIA.latLng];
+    if (m.manifest_id === "SM-DR1666-MEDENBLICK") return [PORTS.JAMBI.latLng, PORTS.BATAVIA.latLng];
+    if (m.manifest_id === "SM-DR1678-YSELSTEYN" || m.manifest_id === "SM-DR1678-CEYLON") return [PORTS.MALABAR_CEYLON.latLng, PORTS.BATAVIA.latLng];
+    return [PORTS.SALIDO.latLng, PORTS.BATAVIA.latLng];
   }
 
-  async function init() {
-    let res = await fetch("/api/enclosure");
-    if (!res.ok) res = await fetch("/data/enclosure_data.json");
-    DATA = await res.json();
-    if (!state.selectedClaimId && DATA.claims.length) {
-      state.selectedClaimId = DATA.claims[0].claim_id;
+  // Explicit cross-test pairs linking HTR NA 1.04.02 extractions with printed/VOC7964 corpus baselines
+  const HTR_CROSS_PAIRS = [
+    {
+      cross_id: "HTR-XT-01",
+      title: "Jagtje Sillida 1682: Kedatangan 64 penyintas Madagaskar di Padang & Salido",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "ES-HTR-8488-0048",
+      htr_summary: "Melaporkan 75 anak muda & perempuan Madagaskar diturunkan sakit di Padang (17 wafat), lalu 64 sisanya diantar Sijlvius ke Berghopman Olitz di tambang emas Salido; menyebut pagger Kaijman dan Lompo.",
+      baseline_ids: ["ES-DR1681-SILLIDA-SHIP", "ES-VOC7964-MADA64"],
+      baseline_summary: "DR 1681 hlm. 425-426 merekam instruksi Heeren XVII agar yacht Sillida mengambil budak di Madagaskar menuju Sumatra Barat; VOC 7964 (9 Feb 1682) merinci tepat 64 orang (30 volle meijden, 10 halfwasse meijden, 10 volle jongens, 8 halfwasse jongens, 6 cleene kinders)."
+    },
+    {
+      cross_id: "HTR-XT-02",
+      title: "Pembukuan nilai kargo & mortalitas pelayaran Sillida 1682 (f 10.509 → f 6.189)",
+      verdict: "TIDAK_TERCAKUP_HAGERDAL",
+      htr_id: "ES-HTR-8488-0403",
+      htr_summary: "Mencatat 236 budak Madagaskar dibeli seharga f 10.509:4:5, hanya 139 tiba hidup Feb 1682 senilai f 6.189:15:- (41,1% wafat di laut), dan sekitar separuhnya meninggal lagi hingga Juli; mencatat juga krisis pangan Baros-Nias.",
+      baseline_ids: ["ES-DR1679-MADAGASCAR", "ES-VOC7964-MADA64"],
+      baseline_summary: "Menunjukkan pola mortalitas pelayaran yang sejajar dengan ekspedisi korpus cetak sebelumnya (d'Elisabet DR 1679: 114 dibeli, 65 tiba hidup di Padang = 43,0% wafat di laut). Wajib cek scan sebelum memakai angka f 10.509 dalam model kuantitatif."
+    },
+    {
+      cross_id: "HTR-XT-03",
+      title: "Taksonomi etnis bawah tanah Salido 1685 ('el master'/'massrs' vs Niassers & Caffers)",
+      verdict: "PERLU_KEPUTUSAN_PENELITI",
+      htr_id: "ES-HTR-8490-0270",
+      htr_summary: "Laporan dari dalam tambang Salido membandingkan 'el master'/'massrs' (sangat mudah dilatih bekerja tambang), kekurangan 'bequaame niassers', 'Madagascaaren' bertubuh kekar namun takut terowongan, dan 'Caffers' yang cakap menjadi pandai besi.",
+      baseline_ids: ["ES-DR1681-MINETAX"],
+      baseline_summary: "DR 1681 hlm. 68-69 (Pit de Jonge & Dr. Grim) menolak Melayu, Malabar ('Mallahaarse'), Makassar/Timur serta menilai Madagaskar mahal/mortalitas tinggi dan Nias berguna namun sukar didapat. Pembacaan kata HTR 'el master'/'massrs' sengaja ditahan sampai verifikasi scan."
+    },
+    {
+      cross_id: "HTR-XT-04",
+      title: "Kelahiran di dalam enklave & mortalitas di siekenhuijs Salido (1690/1691)",
+      verdict: "TIDAK_TERCAKUP_HAGERDAL",
+      htr_id: "ES-HTR-8494-0338",
+      htr_summary: "Catatan bulanan tambang Salido (ult. Jul 1690) merekam kelahiran bayi laki-laki dari perempuan Madagaskar ('madagaskerse meyt'), 20-30 orang sakit, dan wafatnya budak Nias di siekenhuijs.",
+      baseline_ids: ["ES-GM5-SALIDO-1687"],
+      baseline_summary: "Korpus cetak GM V (1687 hlm. 136) mencatat kategori 90 impoten/sakit dan 70 anak di Salido; HTR 8494 memperlihatkan bagaimana kategori anak dan sakit berlangsung di tingkat harian enclave (belum diperiksa scan)."
+    },
+    {
+      cross_id: "HTR-XT-05",
+      title: "Kerja upahan Melayu & Nias memperbaiki jalan pagger Salido (Agustus 1732)",
+      verdict: "TIDAK_TERCAKUP_HAGERDAL",
+      htr_id: "ES-HTR-8520-0142",
+      htr_summary: "Mencatat pembagian upah bagi 'maleijts en niasse arbeijders' bersama pekerja kontrak/sewa untuk memperbaiki jalan dari Sillida hingga ke dalam pagger.",
+      baseline_ids: ["ES-PB4-NIAS-MENSCHENVLEYS-1732", "ES-PB3-HOOFD-SILIDA-1679"],
+      baseline_summary: "Sezaman dengan larangan Plakaatboek IV (10 Mei 1732) atas penyelundupan budak Nias ('menschenvleys') memakai kapal patroli Padang, menunjukkan koeksistensi kerja paksa dan buruh upahan Nias pada dekade 1730-an."
+    },
+    {
+      cross_id: "HTR-XT-06",
+      title: "Kedatangan budak Madagaskar 1738 menghentikan pembelian budak Nias (32 rd)",
+      verdict: "TIDAK_TERCAKUP_HAGERDAL",
+      htr_id: "ES-HTR-8535-0096",
+      htr_summary: "Kedatangan 'madagaskorse slaeven' pada Jan 1738 langsung dipakai menghentikan pembelian budak Nias (hanya 3 orang terbawa @ 32 rd) dan memberhentikan buruh upahan bendungan serta parit pagger.",
+      baseline_ids: ["ES-GM7-NIAS-EIC-1719", "ES-CD6-NATAL-NIAS-1760"],
+      baseline_summary: "Memperlihatkan keterlanjutan sirkuit Madagaskar-Nias melampaui batas korpus cetak HTR/GM hingga abad ke-18 sebelum pos residen Nias di CD VI (1760)."
     }
+  ];
+
+  async function init() {
+    const [encRes, cfgRes, geoRes, geomMod] = await Promise.all([
+      fetch("/api/enclosure").then((r) => (r.ok ? r : fetch("/data/enclosure_data.json"))).then((r) => r.json()),
+      fetch("/api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("/data/banda_sapuluah_v1.geojson").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      import("/js/atlas-route-geometry.mjs").catch(() => null)
+    ]);
+    DATA = encRes;
+    CARTO_KEY = (cfgRes && cfgRes.carto_basemap_key) || "";
+    bandaSapuluahGeo = geoRes;
+    routeGeomMod = geomMod;
+
+    initLeafletMap();
     renderAll();
     bindEvents();
     document.body.dataset.ready = "1";
   }
 
+  function applyCartoBasemap() {
+    if (!map || !window.L) return;
+    if (tileLayer) map.removeLayer(tileLayer);
+    const styleName = state.theme === "dark" ? "dark_all" : "light_all";
+    const keySuffix = CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : "";
+    const url = `https://{s}.basemaps.cartocdn.com/${styleName}/{z}/{x}/{y}{r}.png${keySuffix}`;
+    tileLayer = window.L.tileLayer(url, {
+      attribution: "&copy; <a href='https://carto.com/'>CARTO</a> &copy; OpenStreetMap contributors",
+      subdomains: "abcd",
+      maxZoom: 19
+    }).addTo(map);
+  }
+
+  function initLeafletMap() {
+    const el = $("leafletMap");
+    if (!el || !window.L) {
+      if (el) {
+        el.innerHTML = `<div style="padding:18px;color:var(--muted)">Peta Leaflet membutuhkan akses CDN Leaflet/CARTO; gunakan daftar pelayaran di sebelah kanan untuk melihat rute &amp; faktur.</div>`;
+      }
+      return;
+    }
+    map = window.L.map("leafletMap", {
+      center: [-4.0, 86.0],
+      zoom: 4,
+      zoomControl: true
+    });
+    applyCartoBasemap();
+    routesLayer = window.L.layerGroup().addTo(map);
+    portsLayer = window.L.layerGroup().addTo(map);
+    bandaSapuluahLayer = window.L.layerGroup().addTo(map);
+
+    if (bandaSapuluahGeo) {
+      window.L.geoJSON(bandaSapuluahGeo, {
+        style: () => ({
+          color: "#9e2a35",
+          weight: 2.2,
+          opacity: 0.78,
+          dashArray: "5 4"
+        }),
+        pointToLayer: (feature, latlng) =>
+          window.L.circleMarker(latlng, {
+            radius: 4.5,
+            color: "#9e2a35",
+            weight: 1.5,
+            fillColor: "#fff",
+            fillOpacity: 0.95
+          }),
+        onEachFeature: (feature, layer) => {
+          const p = feature.properties || {};
+          const title = p.label_supplied || p.label || "Banda Sapuluah";
+          const note = p.geometry_semantics === "NONBOUNDARY_CONTEXT_LINE"
+            ? `${title} (koridor konteks peneliti — bukan batas kedaulatan)`
+            : `${title} (${p.place_id || "Banda X"} · ${p.port_status || "konteks"})`;
+          layer.bindTooltip(note, { direction: "top" });
+        }
+      }).addTo(bandaSapuluahLayer);
+    }
+
+    map.on("zoomend", () => drawLeafletRoutesAndPorts());
+    setTimeout(() => map.invalidateSize(), 120);
+  }
+
+  function setMapView(view) {
+    state.mapView = view;
+    document.querySelectorAll("#mapViewPresets .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    if (!map) return;
+    if (view === "salido") {
+      map.setView([-1.38, 100.60], 9);
+    } else {
+      map.setView([-4.0, 86.0], 4);
+    }
+  }
+
+  function drawLeafletRoutesAndPorts() {
+    const manifests = filteredManifests(state.mapCategory, "");
+    $("mapVoyageCount").textContent = `${manifests.length} pelayaran tampil`;
+
+    $("mapVoyageList").innerHTML = manifests
+      .map((m) => {
+        const active = state.selectedId === m.manifest_id ? "active" : "";
+        const slavesTag = m.enslaved_in_cargo_count > 0 ? ` · ${m.enslaved_in_cargo_count} budak` : "";
+        return `<button type="button" class="voyage-item ${active}" data-mid="${esc(m.manifest_id)}">
+          <div class="v-top">
+            <strong>${esc(m.year)} · <i>${esc(m.ship_name)}</i></strong>
+            <span class="loc">${esc(m.cargo_value_raw.split(" (")[0])}</span>
+          </div>
+          <div class="v-sub">${esc(m.route_from)} → ${esc(m.route_to)}${esc(slavesTag)}</div>
+        </button>`;
+      })
+      .join("");
+
+    if (!map || !window.L || !routesLayer || !portsLayer) return;
+    routesLayer.clearLayers();
+    portsLayer.clearLayers();
+
+    if (bandaSapuluahLayer) {
+      if (state.showBandaSapuluah && !map.hasLayer(bandaSapuluahLayer)) map.addLayer(bandaSapuluahLayer);
+      if (!state.showBandaSapuluah && map.hasLayer(bandaSapuluahLayer)) map.removeLayer(bandaSapuluahLayer);
+    }
+
+    // Group parallel corridors cleanly using Atlas route-geometry algorithm
+    const corridorGroups = new Map();
+    manifests.forEach((m) => {
+      const wps = resolveWaypoints(m);
+      const key = routeGeomMod
+        ? routeGeomMod.corridorKey(wps[0].join(","), wps[wps.length - 1].join(","))
+        : `${wps[0]}|${wps[wps.length - 1]}`;
+      if (!corridorGroups.has(key)) corridorGroups.set(key, []);
+      corridorGroups.get(key).push({ m, wps });
+    });
+
+    corridorGroups.forEach((items) => {
+      items.forEach(({ m, wps }, idx) => {
+        const color =
+          m.manifest_category === "WESTKUST_EXTRACTION_CARGO"
+            ? "#7c4120"
+            : m.manifest_category === "SLAVE_PROCUREMENT_CARGO"
+              ? "#3f507a"
+              : m.source_layer === "HTR_UNCHECKED"
+                ? "#8f4f00"
+                : "#1b4d3e";
+        const selected = state.selectedId === m.manifest_id;
+        const dim = state.selectedId && state.selectedId.startsWith("SM-") && !selected;
+        const geom = routeGeomMod && typeof routeGeomMod.buildDisplayPath === "function"
+          ? routeGeomMod.buildDisplayPath(map, wps, m.manifest_id, idx, items.length, {
+              curvature: 0.04,
+              maxCurvePx: 18,
+              maxParallelSpreadPx: 16
+            })
+          : { latLngs: wps, arrow: null };
+
+        const line = window.L.polyline(geom.latLngs, {
+          color,
+          weight: selected ? 3.4 : 2.1,
+          opacity: dim ? 0.2 : selected ? 0.98 : 0.78,
+          dashArray: m.source_layer === "HTR_UNCHECKED" ? "6 4" : null
+        }).addTo(routesLayer);
+
+        line.bindTooltip(
+          `<strong>${m.year} · ${esc(m.ship_name)}</strong><br>${esc(m.route_from)} → ${esc(m.route_to)}<br>${esc(m.cargo_value_raw.split(" (")[0])}`,
+          { sticky: true }
+        );
+        line.on("click", () => showManifestSource(m.manifest_id));
+
+        if (geom.arrow && !dim) {
+          const icon = window.L.divIcon({
+            className: "route-direction-marker",
+            html: `<span class="route-direction-chevron" style="--route-color:${color};transform:rotate(${geom.arrow.angle.toFixed(1)}deg)">›</span>`,
+            iconSize: [18, 18],
+            iconAnchor: [9, 9]
+          });
+          window.L.marker(geom.arrow.latLng, { icon, interactive: false, keyboard: false }).addTo(routesLayer);
+        }
+      });
+    });
+
+    Object.entries(PORTS).forEach(([key, pt]) => {
+      const color = pt.enclave ? "#9e2a35" : pt.hub ? "#1b4d3e" : "#274c5e";
+      const marker = window.L.circleMarker(pt.latLng, {
+        radius: pt.enclave ? 7.5 : pt.hub ? 6.5 : 5,
+        color: "#ffffff",
+        weight: 1.6,
+        fillColor: color,
+        fillOpacity: 0.95
+      }).addTo(portsLayer);
+
+      if (pt.enclave || pt.hub || key === "NIAS" || key === "MADAGASKAR" || key === "MALABAR_CEYLON" || key === "ARAKAN") {
+        marker.bindTooltip(pt.label, {
+          permanent: map.getZoom() >= 4,
+          direction: pt.enclave ? "left" : "top",
+          className: "enc-port-label"
+        });
+      } else {
+        marker.bindTooltip(`<strong>${esc(pt.label)}</strong><br>${esc(pt.sub)}`, { direction: "top" });
+      }
+
+      marker.on("click", () => {
+        const match = manifests.find((m) => resolveWaypoints(m).some((w) => w[0] === pt.latLng[0] && w[1] === pt.latLng[1]));
+        if (match) showManifestSource(match.manifest_id);
+      });
+    });
+  }
+
   function renderAll() {
     renderHeaderStats();
-    renderMap();
+    drawLeafletRoutesAndPorts();
     renderManifestTable();
-    renderClaims();
+    renderCrossTest();
     renderDemographySvg();
     renderAttritionSvg();
     renderPotretLists();
@@ -160,8 +364,9 @@
   function renderHeaderStats() {
     const s = DATA.summary;
     const totalSlaves = (DATA.ship_manifests || []).reduce((a, m) => a + (m.enslaved_in_cargo_count || 0), 0);
-    $("stats").textContent = `${s.total_evidence} korpus · ${s.total_ship_manifests || 0} faktur kapal (${totalSlaves} budak tercatat) · ${s.total_claims} klaim Hägerdal`;
-    $("epistemicNote").textContent = "Potret populasi 1681 (214), 1682 (244+64), dan 1687 (510+90+70) terpisah — tidak dijumlahkan.";
+    const totalCross = s.total_claims + HTR_CROSS_PAIRS.length;
+    $("stats").textContent = `${s.total_evidence} korpus · ${s.total_ship_manifests || 0} faktur kapal (${totalSlaves} budak) · ${totalCross} uji silang (Literatur & HTR)`;
+    $("epistemicNote").textContent = "Potret 1681 (214), 1682 (244+64), dan 1687 (510+90+70) terpisah; HTR NA 1.04.02 dipisahkan dari korpus cetak.";
   }
 
   function filteredManifests(catFilter, searchTerm) {
@@ -181,109 +386,6 @@
       return a.year - b.year || a.manifest_id.localeCompare(b.manifest_id);
     });
     return list;
-  }
-
-  function renderMap() {
-    const manifests = filteredManifests(state.mapCategory, "");
-    $("mapVoyageCount").textContent = `${manifests.length} pelayaran tampil`;
-
-    // Graticule lines every 15 deg lon, 10 deg lat
-    const grat = [];
-    for (let lon = 45; lon <= 125; lon += 15) {
-      const [x1, y1] = proj(lon, 24);
-      const [x2, y2] = proj(lon, -28);
-      grat.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="0.7" />`);
-      grat.push(`<text x="${x1 + 3}" y="22" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">${lon}°BT</text>`);
-    }
-    for (let lat = -20; lat <= 20; lat += 10) {
-      const [x1, y1] = proj(38, lat);
-      const [x2, y2] = proj(132, lat);
-      grat.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="${lat === 0 ? "none" : "3 3"}" />`);
-      grat.push(`<text x="6" y="${y1 + 3}" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">${lat === 0 ? "0°" : lat > 0 ? lat + "°LU" : Math.abs(lat) + "°LS"}</text>`);
-    }
-
-    const landSvg = LANDMASSES.map(
-      (poly) => `<path d="${polyPath(poly)}" fill="var(--land)" stroke="var(--land-stroke)" stroke-width="1" />`
-    ).join("");
-
-    // Group overlapping routes slightly by giving deterministic curve offsets
-    const arcsSvg = manifests
-      .map((m, idx) => {
-        const [p1, p2] = resolveRouteEndpoints(m);
-        const [x1, y1] = proj(p1.lon, p1.lat);
-        const [x2, y2] = proj(p2.lon, p2.lat);
-        const mx = (x1 + x2) / 2;
-        const my = (y1 + y2) / 2;
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const len = Math.max(1, Math.hypot(dx, dy));
-        const offset = ((idx % 5) - 2) * 14 + (m.manifest_category === "WESTKUST_EXTRACTION_CARGO" ? 26 : -22);
-        const cx = mx - (dy / len) * offset;
-        const cy = my + (dx / len) * offset;
-
-        const stroke =
-          m.manifest_category === "WESTKUST_EXTRACTION_CARGO"
-            ? "var(--gold)"
-            : m.manifest_category === "SLAVE_PROCUREMENT_CARGO"
-              ? "var(--voc)"
-              : m.source_layer === "HTR_UNCHECKED"
-                ? "var(--htr)"
-                : "var(--cetak)";
-        const dash = m.source_layer === "HTR_UNCHECKED" ? `stroke-dasharray="5 3"` : "";
-        const sel = state.selectedId === m.manifest_id ? "selected" : "";
-
-        return `<path d="M ${x1} ${y1} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}"
-          fill="none" stroke="${stroke}" stroke-width="${sel ? 3 : 1.7}" stroke-opacity="${sel ? 1 : 0.72}" ${dash}
-          marker-end="url(#arrowArc)" class="map-arc ${sel}" data-mid="${esc(m.manifest_id)}" />`;
-      })
-      .join("");
-
-    const portsSvg = Object.entries(PORTS)
-      .map(([key, pt]) => {
-        const [x, y] = proj(pt.lon, pt.lat);
-        const r = pt.enclave ? 6.5 : pt.hub ? 5.5 : 4;
-        const fill = pt.enclave ? "var(--gold)" : pt.hub ? "var(--cetak)" : "var(--sea)";
-        const labelDy = key === "SALIDO" ? 16 : key === "NIAS" ? -10 : key === "BATAVIA" ? 16 : key === "JAMBI" ? -7 : -8;
-        const labelDx = key === "SALIDO" ? -12 : 7;
-        const anchor = key === "SALIDO" ? `text-anchor="end"` : `text-anchor="start"`;
-        return `<g class="map-port" data-port="${esc(key)}">
-          ${pt.enclave ? `<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2" />` : ""}
-          <circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="1.3" />
-          <text x="${x + labelDx}" y="${y + labelDy}" ${anchor} font-size="10.5" font-weight="${pt.enclave || pt.hub ? "700" : "600"}" fill="var(--ink)">${esc(pt.label)}</text>
-        </g>`;
-      })
-      .join("");
-
-    $("mapSvgHost").innerHTML = `<svg viewBox="0 0 ${MAP_W} ${MAP_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta pelayaran Samudra Hindia dan Westkust">
-      <defs>
-        <marker id="arrowArc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--ink)" />
-        </marker>
-      </defs>
-      ${grat.join("")}
-      ${landSvg}
-      ${arcsSvg}
-      ${portsSvg}
-      <g transform="translate(860, 44)">
-        <circle cx="0" cy="0" r="16" fill="var(--surface)" stroke="var(--line-strong)" />
-        <text x="0" y="-4" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)">U</text>
-        <path d="M 0 -13 L 3 -2 L 0 -5 L -3 -2 Z" fill="var(--accent)" />
-      </g>
-    </svg>`;
-
-    $("mapVoyageList").innerHTML = manifests
-      .map((m) => {
-        const active = state.selectedId === m.manifest_id ? "active" : "";
-        const slavesTag = m.enslaved_in_cargo_count > 0 ? ` · ${m.enslaved_in_cargo_count} budak` : "";
-        return `<button type="button" class="voyage-item ${active}" data-mid="${esc(m.manifest_id)}">
-          <div class="v-top">
-            <strong>${esc(m.year)} · <i>${esc(m.ship_name)}</i></strong>
-            <span class="loc">${esc(m.cargo_value_raw.split(" (")[0])}</span>
-          </div>
-          <div class="v-sub">${esc(m.route_from)} → ${esc(m.route_to)}${esc(slavesTag)}</div>
-        </button>`;
-      })
-      .join("");
   }
 
   function renderManifestTable() {
@@ -312,51 +414,95 @@
       .join("");
   }
 
-  function renderClaims() {
-    const all = DATA.claims || [];
-    const rows = all.filter((c) => state.verdict === "ALL" || c.verdict === state.verdict);
-    $("claimsMeta").textContent = `${rows.length} dari ${all.length} klaim`;
-    if (!rows.some((c) => c.claim_id === state.selectedClaimId) && rows.length) {
-      state.selectedClaimId = rows[0].claim_id;
+  function buildUnifiedCrossItems() {
+    const lit = (DATA.claims || []).map((c) => ({
+      id: c.claim_id,
+      scope: "LITERATUR_CETAK",
+      scopeLabel: "Hägerdal (2024) × VOC",
+      title: c.hagerdal_theme,
+      verdict: c.verdict,
+      leftHeading: "Tesis Jurnal Hägerdal (2024)",
+      leftBody: c.hagerdal_claim,
+      leftLoc: c.hagerdal_locator,
+      rightHeading: "Uji Silang Korpus Primer VOC / HTR",
+      rightBody: c.corpus_test_summary,
+      evidenceIds: c.supporting_evidence_ids
+    }));
+
+    const htrItems = state.showHtr
+      ? HTR_CROSS_PAIRS.map((h) => ({
+          id: h.cross_id,
+          scope: "KORPUS_HTR",
+          scopeLabel: "HTR NA 1.04.02 × Korpus Cetak",
+          title: h.title,
+          verdict: h.verdict,
+          leftHeading: "Transkrip HTR NA 1.04.02 (HTR_UNCHECKED)",
+          leftBody: h.htr_summary,
+          leftLoc: `ID HTR: ${h.htr_id} · Status wajib periksa citra scan`,
+          rightHeading: "Padanan Korpus Cetak / Model VOC 7964",
+          rightBody: h.baseline_summary,
+          evidenceIds: [h.htr_id, ...h.baseline_ids]
+        }))
+      : [];
+
+    return [...lit, ...htrItems];
+  }
+
+  function renderCrossTest() {
+    const all = buildUnifiedCrossItems();
+    const rows = all.filter((x) => {
+      if (state.crossScope !== "ALL" && x.scope !== state.crossScope) return false;
+      if (state.verdict !== "ALL" && x.verdict !== state.verdict) return false;
+      return true;
+    });
+    $("crossMeta").textContent = `${rows.length} dari ${all.length} entri uji silang`;
+    if (!rows.some((r) => r.id === state.selectedCrossId) && rows.length) {
+      state.selectedCrossId = rows[0].id;
     }
 
-    $("claimsListPane").innerHTML = rows
-      .map((c) => {
-        const active = state.selectedClaimId === c.claim_id ? "active" : "";
-        return `<button type="button" class="claim-nav-btn ${active}" data-cid="${esc(c.claim_id)}">
-          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-            <code>${esc(c.claim_id)}</code>
-            <span class="badge verdict-${esc(c.verdict)}">${esc(c.verdict)}</span>
-          </div>
-          <div style="margin-top:4px;font-weight:600;font-size:12.5px">${esc(c.hagerdal_theme)}</div>
-        </button>`;
+    $("crossListPane").innerHTML = rows.length
+      ? rows
+          .map((c) => {
+            const active = state.selectedCrossId === c.id ? "active" : "";
+            return `<button type="button" class="claim-nav-btn ${active}" data-xid="${esc(c.id)}">
+              <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+                <code>${esc(c.id)}</code>
+                <span class="badge verdict-${esc(c.verdict)}">${esc(c.verdict)}</span>
+              </div>
+              <div style="margin-top:4px;font-weight:600;font-size:12.5px">${esc(c.title)}</div>
+              <div class="loc" style="margin-top:2px">${esc(c.scopeLabel)}</div>
+            </button>`;
+          })
+          .join("")
+      : `<div style="padding:12px" class="muted">Tidak ada entri uji silang yang cocok.</div>`;
+
+    const sel = rows.find((c) => c.id === state.selectedCrossId) || rows[0];
+    if (!sel) {
+      $("crossDetailPane").innerHTML = `<p class="muted">Pilih entri di sebelah kiri untuk membaca perbandingan uji silang.</p>`;
+      return;
+    }
+    const chips = sel.evidenceIds
+      .map((id) => {
+        const cls = id.startsWith("ES-HTR-") ? "ev-link-btn htr-chip" : "ev-link-btn";
+        return `<button type="button" class="${cls}" data-eid="${esc(id)}">${esc(id)}</button>`;
       })
       .join("");
 
-    const sel = rows.find((c) => c.claim_id === state.selectedClaimId) || rows[0];
-    if (!sel) {
-      $("claimDetailPane").innerHTML = `<p class="muted">Tidak ada klaim yang cocok.</p>`;
-      return;
-    }
-    const chips = sel.supporting_evidence_ids
-      .map((id) => `<button type="button" class="ev-link-btn" data-eid="${esc(id)}">${esc(id)}</button>`)
-      .join("");
-
-    $("claimDetailPane").innerHTML = `
+    $("crossDetailPane").innerHTML = `
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
-        <div><code>${esc(sel.claim_id)}</code> · <strong>${esc(sel.hagerdal_theme)}</strong></div>
+        <div><code>${esc(sel.id)}</code> · <span class="loc">${esc(sel.scopeLabel)}</span> · <strong>${esc(sel.title)}</strong></div>
         <span class="badge verdict-${esc(sel.verdict)}">${esc(sel.verdict)}</span>
       </div>
       <div class="claim-compare-grid">
         <div class="compare-col">
-          <h4>Teks Jurnal Hägerdal (2024)</h4>
-          <p style="margin:0 0 8px">${esc(sel.hagerdal_claim)}</p>
-          <div class="loc">${esc(sel.hagerdal_locator)}</div>
+          <h4>${esc(sel.leftHeading)}</h4>
+          <p style="margin:0 0 8px">${esc(sel.leftBody)}</p>
+          <div class="loc">${esc(sel.leftLoc)}</div>
         </div>
         <div class="compare-col">
-          <h4>Uji Silang Korpus Primer</h4>
-          <p style="margin:0 0 8px">${esc(sel.corpus_test_summary)}</p>
-          <div class="loc">Bukti penopang (klik untuk baca sumber di kanan):</div>
+          <h4>${esc(sel.rightHeading)}</h4>
+          <p style="margin:0 0 8px">${esc(sel.rightBody)}</p>
+          <div class="loc">Sumber penopang (klik untuk buka kutipan di Panel Sumber):</div>
           <div>${chips}</div>
         </div>
       </div>`;
@@ -509,9 +655,10 @@
     $("sourcePanel").hidden = false;
     $("workspaceLayout").classList.add("has-source");
     $("btn-toggle-source").setAttribute("aria-pressed", "true");
-    renderMap();
+    drawLeafletRoutesAndPorts();
     renderManifestTable();
     renderCorpusTable();
+    if (map) setTimeout(() => map.invalidateSize(), 60);
   }
 
   function closeSourcePanel() {
@@ -519,6 +666,7 @@
     $("sourcePanel").hidden = true;
     $("workspaceLayout").classList.remove("has-source");
     $("btn-toggle-source").setAttribute("aria-pressed", "false");
+    if (map) setTimeout(() => map.invalidateSize(), 60);
   }
 
   function showEvidenceSource(eid) {
@@ -526,7 +674,7 @@
     if (!ev) return;
     const warn =
       ev.source_layer === "HTR_UNCHECKED"
-        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Teks mesin ini belum diperiksa terhadap citra scan asli.</div>`
+        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Teks mesin NA 1.04.02 ini belum diperiksa terhadap citra scan asli.</div>`
         : ev.source_layer === "VOC_7964_DOCX"
           ? `<div class="source-warn"><b>DOCX_TIDAK_DIPERIKSA:</b> Model mikro-arsip <code>VOC 7964</code>; terpisah dari korpus cetak Batavia.</div>`
           : "";
@@ -580,6 +728,12 @@
     document.querySelectorAll(".tab-panel").forEach((p) => {
       p.hidden = p.id !== `panel-${tabName}`;
     });
+    if (tabName === "peta" && map) {
+      setTimeout(() => {
+        map.invalidateSize();
+        drawLeafletRoutesAndPorts();
+      }, 60);
+    }
   }
 
   function bindEvents() {
@@ -595,6 +749,7 @@
         state.sourceOpen = true;
         $("workspaceLayout").classList.add("has-source");
         $("btn-toggle-source").setAttribute("aria-pressed", "true");
+        if (map) setTimeout(() => map.invalidateSize(), 60);
       }
     });
 
@@ -617,6 +772,7 @@
       state.theme = state.theme === "light" ? "dark" : "light";
       document.documentElement.dataset.theme = state.theme === "dark" ? "dark" : "";
       $("btn-theme").textContent = state.theme === "dark" ? "Terang" : "Gelap";
+      applyCartoBasemap();
     });
 
     $("toggleHtr").addEventListener("change", (ev) => {
@@ -633,53 +789,22 @@
       if (!btn) return;
       state.mapCategory = btn.dataset.mcat;
       document.querySelectorAll("#mapCatFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      renderMap();
+      drawLeafletRoutesAndPorts();
+    });
+
+    $("mapViewPresets").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-view]");
+      if (btn) setMapView(btn.dataset.view);
+    });
+
+    $("toggleBandaSapuluah").addEventListener("change", (ev) => {
+      state.showBandaSapuluah = ev.target.checked;
+      drawLeafletRoutesAndPorts();
     });
 
     $("mapVoyageList").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-mid]");
       if (btn) showManifestSource(btn.dataset.mid);
-    });
-
-    const host = $("mapSvgHost");
-    const tip = $("mapHover");
-    host.addEventListener("click", (ev) => {
-      const arc = ev.target.closest("[data-mid]");
-      if (arc) {
-        showManifestSource(arc.dataset.mid);
-        return;
-      }
-      const port = ev.target.closest("[data-port]");
-      if (port) {
-        const key = port.dataset.port;
-        const match = (DATA.ship_manifests || []).find((m) =>
-          resolveRouteEndpoints(m).some((p) => p === PORTS[key])
-        );
-        if (match) showManifestSource(match.manifest_id);
-      }
-    });
-    host.addEventListener("mousemove", (ev) => {
-      const arc = ev.target.closest("[data-mid]");
-      const port = ev.target.closest("[data-port]");
-      if (arc) {
-        const m = (DATA.ship_manifests || []).find((x) => x.manifest_id === arc.dataset.mid);
-        if (m) {
-          tip.innerHTML = `<strong>${esc(m.year)} · ${esc(m.ship_name)}</strong><br>${esc(m.route_from)} → ${esc(m.route_to)}<br><code>${esc(m.cargo_value_raw.split(" (")[0])}</code>`;
-        }
-      } else if (port) {
-        const p = PORTS[port.dataset.port];
-        tip.innerHTML = `<strong>${esc(p.label)}</strong><br>${esc(p.sub)}`;
-      } else {
-        tip.hidden = true;
-        return;
-      }
-      const rect = host.parentElement.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 250, Math.max(8, ev.clientX - rect.left + 12)) + "px";
-      tip.style.top = Math.max(8, ev.clientY - rect.top - 10) + "px";
-      tip.hidden = false;
-    });
-    host.addEventListener("mouseleave", () => {
-      tip.hidden = true;
     });
 
     $("manifestSearch").addEventListener("input", (ev) => {
@@ -699,20 +824,24 @@
       if (tr) showManifestSource(tr.dataset.mid);
     });
 
-    $("verdictFilters").addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button[data-verdict]");
+    $("crossScopeFilters").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-scope]");
       if (!btn) return;
-      state.verdict = btn.dataset.verdict;
-      document.querySelectorAll("#verdictFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      renderClaims();
+      state.crossScope = btn.dataset.scope;
+      document.querySelectorAll("#crossScopeFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderCrossTest();
     });
-    $("claimsListPane").addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button[data-cid]");
+    $("verdictSelect").addEventListener("change", (ev) => {
+      state.verdict = ev.target.value;
+      renderCrossTest();
+    });
+    $("crossListPane").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-xid]");
       if (!btn) return;
-      state.selectedClaimId = btn.dataset.cid;
-      renderClaims();
+      state.selectedCrossId = btn.dataset.xid;
+      renderCrossTest();
     });
-    $("claimDetailPane").addEventListener("click", (ev) => {
+    $("crossDetailPane").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-eid]");
       if (btn) showEvidenceSource(btn.dataset.eid);
     });

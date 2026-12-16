@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Enclosure Enclave Salido — Peta Pelayaran, Faktur Kargo, &amp; Uji Silang</title>
+  <title>Enclosure Enclave Salido — Peta Pelayaran Atlas, Faktur Kargo, &amp; Uji Silang Sumber</title>
   <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="top">
     <div class="top-row">
       <div class="brand">
-        <h1>Enclosure Enclave Salido <span class="tag">korpus × arsip</span></h1>
+        <h1>Enclosure Enclave Salido <span class="tag">korpus × HTR × atlas</span></h1>
         <span id="stats" class="stats" aria-live="polite">Memuat korpus...</span>
       </div>
       <div class="top-utils">
@@ -24,7 +26,7 @@
     <nav class="top-tabs" role="tablist" aria-label="Ruang kerja Enclosure Salido">
       <button type="button" role="tab" class="tab-btn active" data-tab="peta" aria-selected="true">Peta Pelayaran</button>
       <button type="button" role="tab" class="tab-btn" data-tab="faktur" aria-selected="false">Faktur Kapal (DR)</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="klaim" aria-selected="false">Uji Klaim Hägerdal</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="uji" aria-selected="false">Uji Silang Sumber</button>
       <button type="button" role="tab" class="tab-btn" data-tab="potret" aria-selected="false">Potret &amp; Mortalitas</button>
       <button type="button" role="tab" class="tab-btn" data-tab="korpus" aria-selected="false">Korpus Verbatum</button>
     </nav>
@@ -34,7 +36,7 @@
     <span class="ev-legend-title">Lapisan bukti</span>
     <span class="ev-key ev-key-cetak"><i class="ev-mark ev-mark-cetak" aria-hidden="true"></i>Korpus Cetak (CD · DR · GM · PB)</span>
     <span class="ev-key ev-key-voc"><i class="ev-mark ev-mark-voc" aria-hidden="true"></i>VOC 7964 (DOCX)</span>
-    <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (belum cek scan)</span>
+    <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (NA 1.04.02, belum cek scan)</span>
     <label class="ev-check"><input type="checkbox" id="toggleHtr" checked /> Tampilkan HTR</label>
     <label class="ev-check"><input type="checkbox" id="toggleVoc7964" checked /> Tampilkan VOC 7964</label>
     <span class="ev-legend-note" id="epistemicNote">Angka populasi 1681, 1682, dan 1687 dipisahkan; tidak dijumlahkan.</span>
@@ -43,24 +45,30 @@
   <main id="workspaceLayout" class="workspace">
     <section class="stage" aria-label="Area kerja utama">
 
-      <!-- TAB 1: PETA PELAYARAN KARTOGRAFIS -->
+      <!-- TAB 1: PETA PELAYARAN LEAFLET + CARTO + ATLAS GEOMETRY -->
       <div id="panel-peta" class="tab-panel" role="tabpanel">
         <div class="map-toolbar">
-          <div class="filter-group" id="mapCatFilters" role="group" aria-label="Filter jalur pelayaran">
-            <button type="button" class="seg-btn active" data-mcat="ALL">Semua Jalur</button>
-            <button type="button" class="seg-btn" data-mcat="SLAVE_IN_CARGO">Budak dalam Kargo</button>
-            <button type="button" class="seg-btn" data-mcat="SLAVE_PROCUREMENT_CARGO">Kargo Barter Budak</button>
-            <button type="button" class="seg-btn" data-mcat="WESTKUST_EXTRACTION_CARGO">Ekstraksi Emas &amp; Bijih Salido</button>
+          <div class="map-toolbar-left">
+            <div class="filter-group" id="mapCatFilters" role="group" aria-label="Filter jalur pelayaran">
+              <button type="button" class="seg-btn active" data-mcat="ALL">Semua Jalur</button>
+              <button type="button" class="seg-btn" data-mcat="SLAVE_IN_CARGO">Budak dlm Kargo</button>
+              <button type="button" class="seg-btn" data-mcat="SLAVE_PROCUREMENT_CARGO">Kargo Barter</button>
+              <button type="button" class="seg-btn" data-mcat="WESTKUST_EXTRACTION_CARGO">Ekstraksi Salido</button>
+            </div>
+            <div class="filter-group" id="mapViewPresets" role="group" aria-label="Fokus area peta">
+              <button type="button" class="seg-btn active" data-view="ocean">Samudra Hindia</button>
+              <button type="button" class="seg-btn" data-view="salido">Fokus Salido–Bandar X</button>
+            </div>
+            <label class="ev-check"><input type="checkbox" id="toggleBandaSapuluah" checked /> Koridor Banda Sapuluah</label>
           </div>
           <span class="mono-meta" id="mapVoyageCount">17 pelayaran</span>
         </div>
 
         <div class="map-split">
           <div class="map-canvas-wrap">
-            <div id="mapSvgHost" class="map-svg-host"></div>
-            <div id="mapHover" class="map-hover" hidden></div>
+            <div id="leafletMap" class="leaflet-map" role="region" aria-label="Peta interaktif Leaflet dan CARTO Samudra Hindia"></div>
             <p class="map-caption">
-              Proyeksi ekuirektangular Samudra Hindia (38°BT–132°BT, 28°LS–24°LU). Arahkan kursor ke pelabuhan atau busur pelayaran; klik untuk membaca kutipan faktur di Panel Sumber.
+              Basemap CARTO (<code>light_all</code> / <code>dark_all</code>) + geometri busur geodesik Atlas <code>silida.org/atlas</code> + koridor konteks <code>banda_sapuluah_v1.geojson</code> (bukan batas kedaulatan). Klik rute, pelabuhan, atau daftar pelayaran untuk membuka kutipan faktur asli.
             </p>
           </div>
           <aside class="map-side-list" aria-label="Daftar pelayaran pada peta">
@@ -107,21 +115,26 @@
         </div>
       </div>
 
-      <!-- TAB 3: UJI KLAIM HÄGERDAL (2-PANE READER) -->
-      <div id="panel-klaim" class="tab-panel" role="tabpanel" hidden>
+      <!-- TAB 3: UJI SILANG SUMBER (LITERATUR + KORPUS CETAK + HTR NA 1.04.02) -->
+      <div id="panel-uji" class="tab-panel" role="tabpanel" hidden>
         <div class="panel-controls">
-          <div class="filter-group" id="verdictFilters" role="group" aria-label="Filter verdict klaim">
-            <button type="button" class="seg-btn active" data-verdict="ALL">Semua (11)</button>
-            <button type="button" class="seg-btn" data-verdict="TERDUKUNG_CD_DR">Terdukung CD/DR</button>
-            <button type="button" class="seg-btn" data-verdict="DILENGKAPI_DR_GM_PB">Dilengkapi DR/GM/PB</button>
-            <button type="button" class="seg-btn" data-verdict="TIDAK_TERCAKUP_HAGERDAL">Di Luar Cakupan Artikel</button>
-            <button type="button" class="seg-btn" data-verdict="PERLU_KEPUTUSAN_PENELITI">Perlu Keputusan Peneliti</button>
+          <div class="filter-group" id="crossScopeFilters" role="group" aria-label="Cakupan uji silang">
+            <button type="button" class="seg-btn active" data-scope="ALL">Semua Uji Silang (17)</button>
+            <button type="button" class="seg-btn" data-scope="LITERATUR_CETAK">Literatur × Korpus Cetak (11)</button>
+            <button type="button" class="seg-btn" data-scope="KORPUS_HTR">Korpus Cetak × HTR NA 1.04.02 (6)</button>
           </div>
-          <span class="mono-meta" id="claimsMeta">11 klaim</span>
+          <select id="verdictSelect" aria-label="Filter hasil uji silang">
+            <option value="ALL">Semua Status Uji</option>
+            <option value="TERDUKUNG_CD_DR">TERDUKUNG_CD_DR</option>
+            <option value="DILENGKAPI_DR_GM_PB">DILENGKAPI_DR_GM_PB</option>
+            <option value="TIDAK_TERCAKUP_HAGERDAL">TIDAK_TERCAKUP_HAGERDAL</option>
+            <option value="PERLU_KEPUTUSAN_PENELITI">PERLU_KEPUTUSAN_PENELITI</option>
+          </select>
+          <span class="mono-meta" id="crossMeta">17 entri uji silang</span>
         </div>
         <div class="claims-split">
-          <div id="claimsListPane" class="claims-list-pane" aria-label="Daftar klaim"></div>
-          <article id="claimDetailPane" class="claim-detail-pane" aria-live="polite"></article>
+          <div id="crossListPane" class="claims-list-pane" aria-label="Daftar uji silang sumber"></div>
+          <article id="crossDetailPane" class="claim-detail-pane" aria-live="polite"></article>
         </div>
       </div>
 
@@ -198,7 +211,7 @@
         <button id="btnCloseSource" class="close-btn" type="button" aria-label="Tutup panel sumber">Tutup ✕</button>
       </div>
       <div id="sourceBody" class="source-body">
-        <p class="muted">Klik pelabuhan atau pelayaran pada peta, baris faktur kapal, chip klaim Hägerdal, atau baris korpus untuk membaca kutipan Belanda asli serta lokasi berkas/barisnya di sini.</p>
+        <p class="muted">Klik rute pelayaran, pelabuhan, baris faktur kapal, entri uji silang sumber/HTR, atau baris korpus untuk membaca kutipan Belanda asli serta lokasi berkas/barisnya di sini.</p>
       </div>
       <div class="source-foot">
         <button id="btnCopyCitation" class="util-btn" type="button" disabled>Salin sitasi</button>

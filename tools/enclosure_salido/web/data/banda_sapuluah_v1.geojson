@@ -1,0 +1,233 @@
+{
+  "type": "FeatureCollection",
+  "name": "BANDA_SAPULUAH_RESEARCHER_SUPPLIED_CONTEXT_CORRIDOR",
+  "ordering_rule": "north-to-south by latitude",
+  "geometry_semantics": "One LineString plus ten point features; no polygon or boundary area.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.55791491653153,
+            -1.3236190426588375
+          ],
+          [
+            100.57932316581737,
+            -1.4634311986156172
+          ],
+          [
+            100.6359180383379,
+            -1.580044983728031
+          ],
+          [
+            100.67147418108303,
+            -1.6459357852996697
+          ],
+          [
+            100.70318030629082,
+            -1.6930029920578376
+          ],
+          [
+            100.74275057193047,
+            -1.7447735822160546
+          ],
+          [
+            100.77232753457956,
+            -1.797472027864706
+          ],
+          [
+            100.77266634907097,
+            -1.798111639557921
+          ],
+          [
+            100.84838603262206,
+            -1.8951948212973209
+          ],
+          [
+            100.86901602277943,
+            -1.945259562464709
+          ]
+        ]
+      },
+      "properties": {
+        "id": "BANDA-SAPULUAH-CONTEXT-CORRIDOR",
+        "label": "Koridor hubungan/pengaruh historis — bukan batas kedaulatan",
+        "ordering_rule": "north-to-south by latitude",
+        "geometry_semantics": "NONBOUNDARY_CONTEXT_LINE",
+        "source_note": "Researcher-supplied coordinates; unresolved pointwise identities remain qualified."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.55791491653153,
+          -1.3236190426588375
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-10",
+        "label_supplied": "Bungo Pasang",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "TERMINAL_DEFER"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.57932316581737,
+          -1.4634311986156172
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-09",
+        "label_supplied": "Batang Kapeh",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.6359180383379,
+          -1.580044983728031
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-08",
+        "label_supplied": "Surnatiah",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "TERMINAL_DEFER"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.67147418108303,
+          -1.6459357852996697
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-07",
+        "label_supplied": "Ampiang Parak",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "TERMINAL_DEFER"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.70318030629082,
+          -1.6930029920578376
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-06",
+        "label_supplied": "Kambang",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.74275057193047,
+          -1.7447735822160546
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-05",
+        "label_supplied": "Lakitan",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.77232753457956,
+          -1.797472027864706
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-03",
+        "label_supplied": "Palangai",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.77266634907097,
+          -1.798111639557921
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-02",
+        "label_supplied": "Sungai Tunu",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.84838603262206,
+          -1.8951948212973209
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-04",
+        "label_supplied": "Pungasan",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.86901602277943,
+          -1.945259562464709
+        ]
+      },
+      "properties": {
+        "place_id": "BSP-01",
+        "label_supplied": "Air Haji",
+        "coordinate_source": "RESEARCHER_SUPPLIED",
+        "port_status": "UNRESOLVED_NOT_COUNTED",
+        "evidence_status": "QUALIFIED"
+      }
+    }
+  ]
+}
