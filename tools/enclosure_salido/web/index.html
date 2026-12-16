@@ -1,375 +1,211 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enclosure Enclave Salido — Sirkuit Budak, Manifest Kargo Dagh-Register, &amp; Uji Silang Hägerdal</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enclosure Enclave Salido — Peta Pelayaran, Faktur Kargo, &amp; Uji Silang</title>
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <nav class="topnav" aria-label="Navigasi aplikasi">
-      <div class="nav-l">
-        <a class="home" href="/">Enclosure Enclave Salido</a>
-        <a class="sib" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Ranji Adat 3D &amp; Linimasa ↗</a>
-        <a class="sib" href="#manifest">Manifest Kapal &amp; Kargo</a>
-        <a class="sib" href="#klaim">Uji Klaim Hägerdal</a>
-        <a class="sib" href="#linimasa">Korpus Verbatum</a>
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <h1>Enclosure Enclave Salido <span class="tag">korpus × arsip</span></h1>
+        <span id="stats" class="stats" aria-live="polite">Memuat korpus...</span>
       </div>
-      <div class="brand">RUST PURE-STD · 127.0.0.1:8092 · ZERO-OVERCLAIM GUARD</div>
-    </nav>
-
-    <header class="hero">
-      <div class="eyebrow">Track 1 · Uji Silang Enklave Tambang Emas Salido &amp; Pantai Barat Sumatra (1636–1760)</div>
-      <h1 class="title"><em>Enclosure</em> Enclave Salido &amp; Manifest Kargo Samudra Hindia</h1>
-      <p class="subtitle">
-        Uji silang tesis Hans Hägerdal (2024) terhadap korpus primer tercetak VOC
-        (<em>Corpus Diplomaticum</em> II–VI, <em>Dagh-Register</em> Batavia 1636–1681 beserta faktur kargo kapal,
-        <em>Generale Missiven</em> III–VII, <em>Plakaatboek</em> II–IV), model mikro-arsip
-        <code>VOC 7964</code> (1682), dan lapisan pembanding transkrip mesin <code>HTR_UNCHECKED</code>.
-      </p>
-      <div class="prov" id="provLine">
-        <span>CD II–VI · DR 1636–1681 · GM III–VII · PB II–IV</span>
-        <span class="sep">·</span>
-        <span>VOC 7964 (DOCX_TIDAK_DIPERIKSA)</span>
-        <span class="sep">·</span>
-        <span>NA 1.04.02 inv. 8488/8490/8494/8520/8535 (HTR_UNCHECKED)</span>
+      <div class="top-utils">
+        <a class="util-link" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Pohon Adat 3D ↗</a>
+        <button id="btn-toggle-source" class="util-btn" type="button" aria-pressed="false" title="Buka atau tutup panel kutipan sumber asli">Panel Sumber</button>
+        <button id="btn-theme" class="util-btn" type="button" title="Ganti tema terang atau gelap">Gelap</button>
       </div>
-
-      <div class="tiles" id="kpiTiles" aria-live="polite"></div>
-    </header>
-
-    <section class="banner" id="epistemicBanner" role="region" aria-label="Penjaga batas epistemik">
-      <div>
-        <div class="b-title">Batas Epistemik &amp; Aturan Anti-Hitung-Ganda</div>
-        <div class="b-detail" id="epistemicText">Memuat penjaga epistemik...</div>
-      </div>
-      <div class="banner-controls">
-        <label class="toggle-pill" for="toggleHtr">
-          <input type="checkbox" id="toggleHtr" checked />
-          <span>Tampilkan <code>HTR_UNCHECKED</code></span>
-        </label>
-        <label class="toggle-pill" for="toggleVoc7964">
-          <input type="checkbox" id="toggleVoc7964" checked />
-          <span>Tampilkan <code>VOC_7964_DOCX</code></span>
-        </label>
-      </div>
-    </section>
-
-    <div class="sticky-controls" id="stickyNav">
-      <div class="jump-pills">
-        <a class="j-pill active" href="#sirkuit">1. Peta Sirkuit</a>
-        <a class="j-pill" href="#manifest">2. Manifest Kapal &amp; Kargo</a>
-        <a class="j-pill" href="#potret">3. Potret &amp; Mortalitas</a>
-        <a class="j-pill" href="#klaim">4. Uji Klaim Hägerdal</a>
-        <a class="j-pill" href="#linimasa">5. Korpus Verbatum</a>
-      </div>
-      <div class="global-filter-bar">
-        <input type="search" id="searchBox" placeholder="Cari kapal, nilai gulden (f ...), komoditas, kutipan Belanda, lokasi..." />
-        <select id="originFilter" aria-label="Filter jalur sirkuit">
-          <option value="ALL">Semua Sirkuit Asal (5)</option>
-          <option value="NIAS">Nias</option>
-          <option value="MADAGASCAR">Madagaskar</option>
-          <option value="MALABAR">Malabar / Arakan / Ceylon</option>
-          <option value="MULTI_ORIGIN_TAXONOMY">Taksonomi Multi-Etnis Salido</option>
-          <option value="WESTKUST_ENCLOSURE_REGIME">Regim Pengurungan &amp; Ekstraksi Westkust</option>
-        </select>
-        <select id="layerFilter" aria-label="Filter lapisan sumber">
-          <option value="ALL">Semua Lapisan Sumber (6)</option>
-          <option value="DR_CETAK">DR_CETAK (Dagh-Register)</option>
-          <option value="CD_CETAK">CD_CETAK (Corpus Diplomaticum)</option>
-          <option value="GM_CETAK">GM_CETAK (Generale Missiven)</option>
-          <option value="PB_CETAK">PB_CETAK (Plakaatboek)</option>
-          <option value="VOC_7964_DOCX">VOC_7964_DOCX (Dok. Transkripsi)</option>
-          <option value="HTR_UNCHECKED">HTR_UNCHECKED (Belum Diperiksa Scan)</option>
-        </select>
-        <button type="button" class="btn-reset" id="resetFiltersBtn" hidden>Reset Filter</button>
-      </div>
-      <div class="active-filter-strip" id="activeFilterStrip" aria-live="polite"></div>
     </div>
 
-    <!-- 1. INTERACTIVE SVG CIRCUIT MAP -->
-    <section id="sirkuit">
-      <div class="sec-head">
-        <h2>1. Peta Aliran Interaktif: Enklave Salido &amp; Koridor Samudra Hindia</h2>
-        <span class="tag">Klik simpul untuk menyaring Manifest &amp; Korpus</span>
-      </div>
-      <p class="sec-sub">
-        Arahkan kursor ke simpul atau jalur pelayaran untuk melihat ringkasan bukti, jumlah kapal, dan nilai muatan; klik simpul untuk menyaring tabel <b>Manifest Kapal</b> serta <b>Korpus Verbatum</b> secara serentak.
-      </p>
-      <div class="plate plate-scroll circuit-wrap" style="position:relative">
-        <svg id="circuitSvg" viewBox="0 0 1080 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta interaktif sirkuit tenaga kerja paksa dan kargo emas Salido">
-          <defs>
-            <marker id="arrowSea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2C5364" />
-            </marker>
-            <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A6B16" />
-            </marker>
-            <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B0562A" />
-            </marker>
-            <radialGradient id="enclaveGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#D4842A" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#D4842A" stop-opacity="0" />
-            </radialGradient>
-          </defs>
+    <nav class="top-tabs" role="tablist" aria-label="Ruang kerja Enclosure Salido">
+      <button type="button" role="tab" class="tab-btn active" data-tab="peta" aria-selected="true">Peta Pelayaran</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="faktur" aria-selected="false">Faktur Kapal (DR)</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="klaim" aria-selected="false">Uji Klaim Hägerdal</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="potret" aria-selected="false">Potret &amp; Mortalitas</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="korpus" aria-selected="false">Korpus Verbatum</button>
+    </nav>
+  </header>
 
-          <!-- Subtle maritime grid -->
-          <g class="map-grid" stroke="#EAEAE3" stroke-width="1">
-            <line x1="0" y1="100" x2="1080" y2="100" />
-            <line x1="0" y1="205" x2="1080" y2="205" />
-            <line x1="0" y1="310" x2="1080" y2="310" />
-            <line x1="270" y1="0" x2="270" y2="410" />
-            <line x1="540" y1="0" x2="540" y2="410" />
-            <line x1="810" y1="0" x2="810" y2="410" />
-          </g>
-          <text x="18" y="24" class="map-water-label">SAMUDRA HINDIA BARAT — TRANSIT KAAP / MAURITIUS → PANTAI BARAT SUMATRA &amp; BATAVIA</text>
+  <div id="epistemicBar" class="ev-legend" role="region" aria-label="Batas epistemik dan lapisan bukti">
+    <span class="ev-legend-title">Lapisan bukti</span>
+    <span class="ev-key ev-key-cetak"><i class="ev-mark ev-mark-cetak" aria-hidden="true"></i>Korpus Cetak (CD · DR · GM · PB)</span>
+    <span class="ev-key ev-key-voc"><i class="ev-mark ev-mark-voc" aria-hidden="true"></i>VOC 7964 (DOCX)</span>
+    <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (belum cek scan)</span>
+    <label class="ev-check"><input type="checkbox" id="toggleHtr" checked /> Tampilkan HTR</label>
+    <label class="ev-check"><input type="checkbox" id="toggleVoc7964" checked /> Tampilkan VOC 7964</label>
+    <span class="ev-legend-note" id="epistemicNote">Angka populasi 1681, 1682, dan 1687 dipisahkan; tidak dijumlahkan.</span>
+  </div>
 
-          <!-- Animated shipping routes -->
-          <!-- Madagascar -> Salido -->
-          <path d="M 272 86 Q 400 72 475 186" class="route-line route-sea flow-anim" data-route="MADAGASCAR" marker-end="url(#arrowSea)" />
-          <text x="382" y="100" class="svg-edge">d'Elisabet 1679 (65/114) · Sillida 1682 (236→139→64)</text>
+  <main id="workspaceLayout" class="workspace">
+    <section class="stage" aria-label="Area kerja utama">
 
-          <!-- Malabar/Ceylon -> Batavia / rejected Salido -->
-          <path d="M 272 204 Q 368 205 462 205" class="route-line route-warn flow-anim-slow" data-route="MALABAR" marker-end="url(#arrowWarn)" />
-          <text x="366" y="194" class="svg-edge warn">1661: 32/70 wafat · DR 1681: tak tahan iklim</text>
-
-          <!-- Ceylon/Arakan -> Batavia direct bayert -->
-          <path d="M 272 232 Q 520 345 776 310" class="route-line route-sea flow-anim-slow" data-route="MALABAR" marker-end="url(#arrowSea)" />
-          <text x="515" y="318" class="svg-edge">Arakan/Ceylon → Batavia (de Bayert · Yselsteyn · Ceylon)</text>
-
-          <!-- Nias -> Salido / Padang -->
-          <path d="M 272 328 Q 395 316 485 244" class="route-line route-sea flow-anim" data-route="NIAS" marker-end="url(#arrowSea)" />
-          <text x="372" y="346" class="svg-edge">Sonneblom 1678 · 7 kontrak CD 1693 · de Wind 1701</text>
-
-          <!-- Salido <-> Batavia extraction return ships -->
-          <path d="M 656 226 Q 748 258 784 298" class="route-line route-gold flow-anim" data-route="WESTKUST_ENCLOSURE_REGIME" marker-end="url(#arrowGold)" />
-          <text x="722" y="246" class="svg-edge gold">Emas, Lada, Bijih Salido (f 58k–136k)</text>
-
-          <!-- Enclosure <-> Salido legal ring -->
-          <path d="M 656 176 Q 730 120 778 102" class="route-line route-sea flow-anim-slow" data-route="WESTKUST_ENCLOSURE_REGIME" marker-end="url(#arrowSea)" />
-          <text x="720" y="114" class="svg-edge">4 rd hadiah · 100 rd denda (CD III 1687)</text>
-
-          <!-- Pulse ring around Salido Enclave -->
-          <circle cx="564" cy="204" r="88" fill="url(#enclaveGlow)" class="enclave-pulse" />
-
-          <!-- NODE: MADAGASCAR -->
-          <g class="svg-node" data-origin="MADAGASCAR" tabindex="0">
-            <rect x="26" y="42" width="246" height="86" rx="12" fill="#F2F7F6" stroke="#2D6A4F" stroke-width="2" />
-            <circle cx="44" cy="60" r="6" fill="#2D6A4F" />
-            <text x="58" y="65" class="svg-title">Sirkuit Madagaskar (Magalage)</text>
-            <text x="40" y="85" class="svg-sub">Kaap → Teluk Magalage → Padang / Salido</text>
-            <text x="40" y="103" class="svg-stat">d'Elisabet · Hazenbergh · Sillida · Djambi</text>
-            <text x="40" y="119" class="svg-mini" id="nodeStat-MADAGASCAR">Memuat...</text>
-          </g>
-
-          <!-- NODE: MALABAR / ARAKAN / CEYLON -->
-          <g class="svg-node" data-origin="MALABAR" tabindex="0">
-            <rect x="26" y="160" width="246" height="86" rx="12" fill="#F9F2F7" stroke="#6B4E71" stroke-width="2" />
-            <circle cx="44" cy="178" r="6" fill="#6B4E71" />
-            <text x="58" y="183" class="svg-title">Malabar · Ceylon · Arakan</text>
-            <text x="40" y="203" class="svg-sub">Sirkuit Asia Selatan &amp; asrama de Bayert</text>
-            <text x="40" y="221" class="svg-stat">PB II 1661 · DR 1661 (32/70) · DR 1678</text>
-            <text x="40" y="237" class="svg-mini" id="nodeStat-MALABAR">Memuat...</text>
-          </g>
-
-          <!-- NODE: NIAS -->
-          <g class="svg-node" data-origin="NIAS" tabindex="0">
-            <rect x="26" y="278" width="246" height="86" rx="12" fill="#EFF5F7" stroke="#2C5364" stroke-width="2" />
-            <circle cx="44" cy="296" r="6" fill="#2C5364" />
-            <text x="58" y="301" class="svg-title">Sirkuit Pulau Nias (1671–1760)</text>
-            <text x="40" y="321" class="svg-sub">Gunung Sitoli · Teluk Dalam · Hinako</text>
-            <text x="40" y="339" class="svg-stat">CD IV 1693 · EIC 1719 · PB IV 1732</text>
-            <text x="40" y="355" class="svg-mini" id="nodeStat-NIAS">Memuat...</text>
-          </g>
-
-          <!-- CENTER NODE: SALIDO ENCLAVE TAXONOMY -->
-          <g class="svg-node" data-origin="MULTI_ORIGIN_TAXONOMY" tabindex="0">
-            <rect x="462" y="142" width="204" height="124" rx="14" fill="#FFFDF8" stroke="#1B3B48" stroke-width="2.6" />
-            <circle cx="482" cy="164" r="7" fill="#9A6B16" />
-            <text x="496" y="168" class="svg-title">Enklave Tambang Salido</text>
-            <text x="478" y="187" class="svg-sub">Pagger Kaijman · Lompo · Cingkuak</text>
-            <text x="478" y="206" class="svg-stat">DR 1681: 214 budak | 96 Belanda</text>
-            <text x="478" y="223" class="svg-stat">VOC 7964 (1682): 244 + 64 Sillida</text>
-            <text x="478" y="240" class="svg-stat">GM V (1687): 510 + 90 + 70</text>
-            <text x="478" y="256" class="svg-mini" id="nodeStat-MULTI_ORIGIN_TAXONOMY">Memuat...</text>
-          </g>
-
-          <!-- NODE: ENCLOSURE LEGAL REGIME -->
-          <g class="svg-node" data-origin="WESTKUST_ENCLOSURE_REGIME" tabindex="0">
-            <rect x="780" y="42" width="274" height="114" rx="12" fill="#FFF8EE" stroke="#9A6B16" stroke-width="2" />
-            <circle cx="798" cy="62" r="6" fill="#9A6B16" />
-            <text x="812" y="66" class="svg-title">Regim Pengurungan &amp; Ekstraksi</text>
-            <text x="794" y="86" class="svg-sub">Sepuluh Bandar · Air Bangis · Batahan · Priaman</text>
-            <text x="794" y="104" class="svg-stat">Berg-raad 1679 · Hoofd Poeloe Tjingko</text>
-            <text x="794" y="121" class="svg-stat">Sparendam · Wapen v.d. Goes · Geele Beer</text>
-            <text x="794" y="139" class="svg-mini" id="nodeStat-WESTKUST_ENCLOSURE_REGIME">Memuat...</text>
-          </g>
-
-          <!-- NODE: BATAVIA HUB -->
-          <g class="svg-node" data-origin="WESTKUST_ENCLOSURE_REGIME" tabindex="0">
-            <rect x="780" y="248" width="274" height="114" rx="12" fill="#F4F7FA" stroke="#3A7D70" stroke-width="2" />
-            <circle cx="798" cy="268" r="6" fill="#3A7D70" />
-            <text x="812" y="272" class="svg-title">Batavia (Kasteel &amp; de Bayert)</text>
-            <text x="794" y="292" class="svg-sub">Rade van India · Lelang budak · Esai bijih</text>
-            <text x="794" y="310" class="svg-stat">Faktur cargasoen (f 1.497 – f 181.638)</text>
-            <text x="794" y="327" class="svg-stat">Pasar lelang Nias 1701 &amp; plakat 1732</text>
-            <text x="794" y="345" class="svg-mini">Klik untuk menyaring aliran balik Westkust</text>
-          </g>
-        </svg>
-        <div id="mapTooltip" class="map-tooltip" hidden></div>
-      </div>
-    </section>
-
-    <!-- 2. DAGH-REGISTER SHIP CARGO MANIFEST EXPLORER -->
-    <section id="manifest">
-      <div class="sec-head">
-        <h2>2. Manifest Kapal &amp; Kargo Budak (Dagh-Register × GM × HTR)</h2>
-        <span class="tag" id="manifestCountTag">0 kapal</span>
-      </div>
-      <p class="sec-sub">
-        Di dalam <em>Dagh-Register</em> Batavia (1636–1681), manusia terperbudak tidak hanya dibahas dalam pasal perjanjian, tetapi dibukukan langsung sebagai pos faktur <em>cargasoen</em> bernilai gulden (<code>f ...</code>) berdampingan dengan beras, kain, kayu manis, dan senjata, berhadapan dengan kapal-kapal ekstraksi Westkust pembawa emas &amp; tong bijih tambang Salido.
-      </p>
-
-      <div class="manifest-toolbar">
-        <div class="toolbar" id="manifestCatFilters">
-          <button type="button" class="pill active" data-mcat="ALL">Semua Manifest</button>
-          <button type="button" class="pill" data-mcat="SLAVE_IN_CARGO">Budak dalam Kargo</button>
-          <button type="button" class="pill" data-mcat="SLAVE_PROCUREMENT_CARGO">Kargo Barter Budak</button>
-          <button type="button" class="pill" data-mcat="WESTKUST_EXTRACTION_CARGO">Ekstraksi Emas/Bijih Salido</button>
+      <!-- TAB 1: PETA PELAYARAN KARTOGRAFIS -->
+      <div id="panel-peta" class="tab-panel" role="tabpanel">
+        <div class="map-toolbar">
+          <div class="filter-group" id="mapCatFilters" role="group" aria-label="Filter jalur pelayaran">
+            <button type="button" class="seg-btn active" data-mcat="ALL">Semua Jalur</button>
+            <button type="button" class="seg-btn" data-mcat="SLAVE_IN_CARGO">Budak dalam Kargo</button>
+            <button type="button" class="seg-btn" data-mcat="SLAVE_PROCUREMENT_CARGO">Kargo Barter Budak</button>
+            <button type="button" class="seg-btn" data-mcat="WESTKUST_EXTRACTION_CARGO">Ekstraksi Emas &amp; Bijih Salido</button>
+          </div>
+          <span class="mono-meta" id="mapVoyageCount">17 pelayaran</span>
         </div>
-        <div class="manifest-right-tools">
-          <select id="manifestSort" aria-label="Urutkan manifest kapal">
-            <option value="YEAR_ASC">Urutkan: Tahun (Awal → Akhir)</option>
-            <option value="GUILDERS_DESC">Urutkan: Nilai Gulden Tertinggi</option>
-            <option value="SLAVES_DESC">Urutkan: Jumlah Budak di Kargo</option>
+
+        <div class="map-split">
+          <div class="map-canvas-wrap">
+            <div id="mapSvgHost" class="map-svg-host"></div>
+            <div id="mapHover" class="map-hover" hidden></div>
+            <p class="map-caption">
+              Proyeksi ekuirektangular Samudra Hindia (38°BT–132°BT, 28°LS–24°LU). Arahkan kursor ke pelabuhan atau busur pelayaran; klik untuk membaca kutipan faktur di Panel Sumber.
+            </p>
+          </div>
+          <aside class="map-side-list" aria-label="Daftar pelayaran pada peta">
+            <div class="side-list-head">
+              <strong>Daftar Pelayaran &amp; Pelabuhan</strong>
+              <span class="muted" id="mapSideFilterLabel">Semua rute</span>
+            </div>
+            <div id="mapVoyageList" class="voyage-list"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 2: FAKTUR KAPAL & KARGO BUDAK (NEGOTIEBOEK) -->
+      <div id="panel-faktur" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-controls">
+          <input type="search" id="manifestSearch" placeholder="Cari nama kapal, komoditas, nilai f ..., pelabuhan..." />
+          <select id="manifestCatSelect" aria-label="Kategori faktur kapal">
+            <option value="ALL">Semua Kategori Faktur</option>
+            <option value="SLAVE_IN_CARGO">Budak dalam Kargo</option>
+            <option value="SLAVE_PROCUREMENT_CARGO">Kargo Barter Budak</option>
+            <option value="WESTKUST_EXTRACTION_CARGO">Ekstraksi Emas &amp; Bijih Salido</option>
           </select>
-          <div class="view-switch" role="group" aria-label="Mode tampilan manifest">
-            <button type="button" class="v-btn active" data-mview="cards">Kartu</button>
-            <button type="button" class="v-btn" data-mview="table">Tabel Faktur</button>
+          <select id="manifestSort" aria-label="Urutan faktur">
+            <option value="YEAR_ASC">Tahun (Awal → Akhir)</option>
+            <option value="GUILDERS_DESC">Nilai Faktur Tertinggi (f)</option>
+            <option value="SLAVES_DESC">Jumlah Budak Terbanyak</option>
+          </select>
+          <span class="mono-meta" id="manifestMeta">17 faktur</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Tahun &amp; Tanggal</th>
+                <th>Kapal</th>
+                <th>Rute Pelayaran</th>
+                <th class="num">Nilai Faktur</th>
+                <th class="num">Budak</th>
+                <th>Isi Muatan &amp; Lapisan</th>
+              </tr>
+            </thead>
+            <tbody id="manifestTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: UJI KLAIM HÄGERDAL (2-PANE READER) -->
+      <div id="panel-klaim" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-controls">
+          <div class="filter-group" id="verdictFilters" role="group" aria-label="Filter verdict klaim">
+            <button type="button" class="seg-btn active" data-verdict="ALL">Semua (11)</button>
+            <button type="button" class="seg-btn" data-verdict="TERDUKUNG_CD_DR">Terdukung CD/DR</button>
+            <button type="button" class="seg-btn" data-verdict="DILENGKAPI_DR_GM_PB">Dilengkapi DR/GM/PB</button>
+            <button type="button" class="seg-btn" data-verdict="TIDAK_TERCAKUP_HAGERDAL">Di Luar Cakupan Artikel</button>
+            <button type="button" class="seg-btn" data-verdict="PERLU_KEPUTUSAN_PENELITI">Perlu Keputusan Peneliti</button>
+          </div>
+          <span class="mono-meta" id="claimsMeta">11 klaim</span>
+        </div>
+        <div class="claims-split">
+          <div id="claimsListPane" class="claims-list-pane" aria-label="Daftar klaim"></div>
+          <article id="claimDetailPane" class="claim-detail-pane" aria-live="polite"></article>
+        </div>
+      </div>
+
+      <!-- TAB 4: POTRET DEMOGRAFI & MORTALITAS PELAYARAN -->
+      <div id="panel-potret" class="tab-panel" role="tabpanel" hidden>
+        <div class="potret-grid">
+          <div class="arch-box">
+            <h3>Potret Populasi Tambang Salido (Lintas Tahun Terpisah)</h3>
+            <p class="box-sub">Tiga potret dari tahun dan lapisan sumber berbeda. Garis putus menandai batas anti-penjumlahan.</p>
+            <div id="demographySvgWrap" class="svg-chart"></div>
+            <h4>Rincian 64 Penyintas Madagaskar — <i>Fluijt Sillida</i> (9 Feb 1682, VOC 7964)</h4>
+            <div id="madaCohorts" class="cohort-table"></div>
+          </div>
+
+          <div class="arch-box">
+            <h3>Mortalitas Pelayaran &amp; Kehadiran Regulasi</h3>
+            <p class="box-sub">Perbandingan rasio korban jiwa pelayaran budak: korpus cetak <i>Dagh-Register</i> vs. pembanding HTR <code>8488_0403</code>.</p>
+            <div id="attritionSvgWrap" class="svg-chart"></div>
+            <h4>Pasal Pengurungan &amp; Tata Kelola Tambang (<i>CD</i> &amp; <i>Plakaatboek</i>)</h4>
+            <ul id="ordinanceList" class="plain-list"></ul>
+            <h4>Simpul Lokasi Mikro-Arsip Salido (<code>VOC 7964</code>)</h4>
+            <div id="locationChips" class="loc-list"></div>
           </div>
         </div>
       </div>
 
-      <div class="manifest-summary-bar" id="manifestSummaryBar"></div>
-
-      <div id="manifestCards" class="manifest-grid"></div>
-      <div id="manifestTableWrap" class="plate plate-scroll" hidden>
-        <table>
-          <thead>
-            <tr>
-              <th>Tahun / Kapal</th>
-              <th>Rute Pelayaran</th>
-              <th>Nilai Kargo</th>
-              <th>Budak di Kargo</th>
-              <th>Isi Faktur &amp; Lapisan</th>
-            </tr>
-          </thead>
-          <tbody id="manifestTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE NON-POOLED DEMOGRAPHIC & ATTRITION CHARTS -->
-    <section id="potret">
-      <div class="sec-head">
-        <h2>3. Potret Demografi Terpisah &amp; Mortalitas Pelayaran</h2>
-        <span class="tag">Anti-Double-Count · 1681 vs 1682 vs 1687</span>
-      </div>
-      <p class="sec-sub">
-        Tiga potret populasi tambang Salido dari lapisan berbeda ditampilkan bersebelahan dengan pemisah tegas agar angka lintas tahun tidak dijumlahkan sembarangan. Grafik kedua membandingkan tingkat kematian pelayaran budak dari korpus cetak vs. lapisan HTR.
-      </p>
-
-      <div class="two-col">
-        <div class="plate">
-          <h3 class="chart-title">Potret Populasi Tambang Salido (Tidak Dijumlahkan)</h3>
-          <div id="demographySvgWrap" class="chart-svg-wrap"></div>
-          <div id="snapshotCards" class="snapshot-cards-compact"></div>
-          <h4 class="mini-head">Rincian 64 Penyintas Madagaskar — <i>Fluijt Sillida</i> (9 Feb 1682, VOC 7964)</h4>
-          <div id="madaCohorts"></div>
+      <!-- TAB 5: KORPUS VERBATUM LINTAS LAPISAN -->
+      <div id="panel-korpus" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-controls">
+          <input type="search" id="corpusSearch" placeholder="Cari kutipan Belanda, nomor halaman, tempat, ringkasan..." />
+          <select id="layerFilter" aria-label="Filter lapisan sumber">
+            <option value="ALL">Semua Lapisan (6)</option>
+            <option value="CD_CETAK">CD_CETAK</option>
+            <option value="DR_CETAK">DR_CETAK</option>
+            <option value="GM_CETAK">GM_CETAK</option>
+            <option value="PB_CETAK">PB_CETAK</option>
+            <option value="VOC_7964_DOCX">VOC_7964_DOCX</option>
+            <option value="HTR_UNCHECKED">HTR_UNCHECKED</option>
+          </select>
+          <select id="originFilter" aria-label="Filter sirkuit asal">
+            <option value="ALL">Semua Sirkuit Asal (5)</option>
+            <option value="NIAS">Nias</option>
+            <option value="MADAGASCAR">Madagaskar</option>
+            <option value="MALABAR">Malabar / Arakan / Ceylon</option>
+            <option value="MULTI_ORIGIN_TAXONOMY">Taksonomi Multi-Etnis Salido</option>
+            <option value="WESTKUST_ENCLOSURE_REGIME">Regim Pengurungan Westkust</option>
+          </select>
+          <span class="mono-meta" id="corpusMeta">35 baris</span>
         </div>
-
-        <div class="plate">
-          <h3 class="chart-title">Mortalitas Pelayaran &amp; Pergeseran Pasar Kerja</h3>
-          <div id="attritionSvgWrap" class="chart-svg-wrap"></div>
-          <h4 class="mini-head">Regulasi Ekstradisi &amp; Penangkaran (<i>Plakaatboek</i> &amp; <i>Corpus Diplomaticum</i>)</h4>
-          <ul id="ordinanceList" class="ord-list"></ul>
-          <h4 class="mini-head">Simpul Lokasi Mikro-Arsip Salido (<code>VOC 7964</code>)</h4>
-          <div id="locationChips" class="chip-grid"></div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Tahun / Tanggal</th>
+                <th>Lapisan</th>
+                <th>Sirkuit &amp; Tempat</th>
+                <th>Ringkasan Analitis</th>
+                <th>Kutipan Verbatum &amp; Locator</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- 4. SIDE-BY-SIDE HAGERDAL CLAIMS CROSS-TEST -->
-    <section id="klaim">
-      <div class="sec-head">
-        <h2>4. Uji Klaim Artikel Hägerdal (2024) × Korpus Primer VOC</h2>
-        <span class="tag" id="claimsCountTag">11 Klaim Diuji Silang</span>
+    <!-- DOCKED COLLAPSIBLE RIGHT SOURCE PANEL (CLOSED BY DEFAULT) -->
+    <aside id="sourcePanel" class="source-panel" aria-label="Panel Kutipan Sumber Asli" hidden>
+      <div class="source-head">
+        <div>
+          <span class="source-kicker">Kutipan Sumber Asli</span>
+          <h2 id="sourceTitle">Pilih entri sumber</h2>
+        </div>
+        <button id="btnCloseSource" class="close-btn" type="button" aria-label="Tutup panel sumber">Tutup ✕</button>
       </div>
-      <p class="sec-sub">
-        Bandingkan klaim teks artikel <em>Slaving, Colonial Diplomacy, and Resource Extraction</em> (hlm. 26–49) dengan hasil verifikasi halaman buku <em>Corpus Diplomaticum</em>, <em>Dagh-Register</em>, <em>Generale Missiven</em>, <em>Plakaatboek</em>, serta batas HTR/DOCX.
-      </p>
-
-      <div id="verdictProgressBar" class="verdict-progress"></div>
-
-      <div class="toolbar" id="verdictFilters">
-        <button type="button" class="pill active" data-verdict="ALL">Semua Klaim</button>
-        <button type="button" class="pill" data-verdict="TERDUKUNG_CD_DR">TERDUKUNG_CD_DR</button>
-        <button type="button" class="pill" data-verdict="DILENGKAPI_DR_GM_PB">DILENGKAPI_DR_GM_PB</button>
-        <button type="button" class="pill" data-verdict="TIDAK_TERCAKUP_HAGERDAL">TIDAK_TERCAKUP_HAGERDAL</button>
-        <button type="button" class="pill" data-verdict="PERLU_KEPUTUSAN_PENELITI">PERLU_KEPUTUSAN_PENELITI</button>
+      <div id="sourceBody" class="source-body">
+        <p class="muted">Klik pelabuhan atau pelayaran pada peta, baris faktur kapal, chip klaim Hägerdal, atau baris korpus untuk membaca kutipan Belanda asli serta lokasi berkas/barisnya di sini.</p>
       </div>
-
-      <div id="claimsCards" class="claims-stack"></div>
-    </section>
-
-    <!-- 5. MASTER VERBATIM CORPUS EXPLORER -->
-    <section id="linimasa">
-      <div class="sec-head">
-        <h2>5. Korpus Verbatum Lintas Lapisan (1661–1760)</h2>
-        <span class="tag" id="evidenceCountTag">0 baris</span>
+      <div class="source-foot">
+        <button id="btnCopyCitation" class="util-btn" type="button" disabled>Salin sitasi</button>
+        <span id="copyStatus" class="mono-meta"></span>
       </div>
-      <p class="sec-sub">
-        Klik baris mana saja untuk membuka laci inspektor sumber lengkap beserta penanda halaman/baris terverifikasi mesin.
-      </p>
-      <div class="plate plate-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Tahun / Jenis Tanggal</th>
-              <th>Lapisan &amp; Status</th>
-              <th>Sirkuit Asal / Lokasi</th>
-              <th>Ringkasan Analitis</th>
-              <th>Kutipan Verbatum &amp; Locator</th>
-            </tr>
-          </thead>
-          <tbody id="evidenceBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <footer class="foot">
-      Layanan mandiri <code>enclosure_salido</code> (Rust stdlib murni + HTML/CSS/SVG luring) · Semua kutipan verbatum diuji otomatis terhadap berkas korpus pada <code>docs/</code> dan <code>data/research/enclosure_salido/</code>.
-    </footer>
-  </div>
-
-  <!-- SLIDE-OVER VERBATIM SOURCE INSPECTOR DRAWER -->
-  <div id="inspectorBackdrop" class="drawer-backdrop" hidden></div>
-  <aside id="inspectorDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-    <div class="drawer-head">
-      <div>
-        <div class="eyebrow">Inspektor Sumber Verbatum</div>
-        <h3 id="drawerTitle" class="drawer-title">Detail Catatan</h3>
-      </div>
-      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Tutup panel">✕</button>
-    </div>
-    <div id="drawerBody" class="drawer-body"></div>
-    <div class="drawer-foot">
-      <button type="button" class="btn-secondary" id="drawerCopyBtn">Salin Sitasi + Locator</button>
-      <span id="drawerCopyStatus" class="loc"></span>
-    </div>
-  </aside>
+    </aside>
+  </main>
 
   <script src="/app.js"></script>
 </body>

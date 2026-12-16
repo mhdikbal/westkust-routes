@@ -1,17 +1,23 @@
 (() => {
   let DATA = null;
-  let lastCitationText = "";
+  let lastCitation = "";
 
   const state = {
+    activeTab: "peta",
+    mapCategory: "ALL",
+    manifestCategory: "ALL",
+    manifestSort: "YEAR_ASC",
+    manifestSearch: "",
     verdict: "ALL",
+    selectedClaimId: null,
+    selectedId: null,
     layer: "ALL",
     origin: "ALL",
-    manifestCat: "ALL",
-    manifestSort: "YEAR_ASC",
-    manifestView: "cards",
+    corpusSearch: "",
     showHtr: true,
     showVoc7964: true,
-    search: ""
+    sourceOpen: false,
+    theme: "light"
   };
 
   const $ = (id) => document.getElementById(id);
@@ -23,18 +29,17 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-  function highlight(text) {
+  function highlight(text, q) {
     const safe = esc(text);
-    const q = state.search.trim();
-    if (!q || q.length < 2) return safe;
-    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const term = (q || "").trim();
+    if (term.length < 2) return safe;
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return safe.replace(new RegExp(`(${escaped})`, "ig"), "<mark>$1</mark>");
   }
 
   function layerAllowed(layer) {
     if (!state.showHtr && layer === "HTR_UNCHECKED") return false;
     if (!state.showVoc7964 && layer === "VOC_7964_DOCX") return false;
-    if (state.layer !== "ALL" && layer !== state.layer) return false;
     return true;
   }
 
@@ -42,95 +47,128 @@
     return "f " + Number(n || 0).toLocaleString("id-ID");
   }
 
+  // Real equirectangular projection: Lon 38°E..132°E, Lat -28°S..+24°N
+  const MAP_W = 920;
+  const MAP_H = 500;
+  function proj(lon, lat) {
+    const x = ((lon - 38) / (132 - 38)) * 844 + 40;
+    const y = ((24 - lat) / 52) * 432 + 30;
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  }
+  function polyPath(coords) {
+    return coords
+      .map((pt, i) => {
+        const [x, y] = proj(pt[0], pt[1]);
+        return `${i === 0 ? "M" : "L"}${x} ${y}`;
+      })
+      .join(" ") + " Z";
+  }
+
+  // Real simplified geographical landmasses across Indian Ocean & Nusantara
+  const LANDMASSES = [
+    // East / Southern Africa coast corner
+    [[38, 12], [41, 2], [40.5, -6], [40.5, -14], [38, -22], [38, 12]],
+    // Madagascar
+    [[49.3, -12.0], [50.4, -15.4], [47.5, -24.5], [44.2, -25.2], [43.3, -21.0], [45.0, -16.0], [47.6, -13.2]],
+    // Indian subcontinent + Malabar + Bengal
+    [[68, 23], [73, 19], [76.2, 9.9], [77.5, 8.1], [80.2, 13.1], [85, 19], [89, 22], [91.5, 22], [91.5, 24], [68, 24]],
+    // Ceylon
+    [[79.8, 9.6], [81.8, 7.6], [80.6, 5.9], [79.8, 7.2]],
+    // Arakan / Burma / Malay Peninsula
+    [[91.5, 22.5], [94.5, 18.0], [97.5, 16.0], [98.5, 10.0], [100.3, 6.2], [103.8, 1.3], [104.2, 3.0], [102.0, 12.0], [100.0, 14.0], [98.5, 24.0], [91.5, 24.0]],
+    // Sumatra
+    [[95.3, 5.5], [98.2, 3.8], [103.5, -0.5], [105.9, -5.8], [104.5, -5.9], [102.1, -3.8], [100.4, -1.0], [97.2, 1.8], [95.2, 4.9]],
+    // Pulau Nias
+    [[97.1, 1.5], [97.8, 1.4], [97.9, 0.5], [97.3, 0.6]],
+    // Java
+    [[105.3, -6.1], [108.5, -6.5], [114.4, -7.8], [114.2, -8.7], [108.0, -7.7], [105.6, -7.0]],
+    // Kalimantan / Borneo
+    [[109.0, 1.5], [115.2, 6.0], [118.9, 4.9], [117.5, -1.0], [115.8, -3.9], [111.5, -3.2], [109.2, -1.3]],
+    // Sulawesi
+    [[119.0, 1.0], [125.0, 1.6], [122.9, -1.5], [122.4, -4.8], [120.2, -5.5], [119.2, -3.4]],
+    // Maluku / Banda schematic
+    [[127.3, 1.4], [128.6, 0.5], [127.8, -0.6], [126.9, 0.4]],
+    [[128.0, -3.0], [130.6, -3.6], [129.8, -4.0], [127.9, -3.4]]
+  ];
+
+  const PORTS = {
+    KAAP: { lon: 39.8, lat: -25.8, label: "← Kaap (Afrika Selatan)", sub: "Titik keberangkatan ekspedisi Madagaskar" },
+    MAURITIUS: { lon: 57.5, lat: -20.3, label: "Mauritius", sub: "Transit Pasokan & Budak" },
+    MADAGASKAR: { lon: 46.3, lat: -15.7, label: "Teluk Magalage (Madagaskar)", sub: "d'Elisabet 1679 · Sillida 1682 · Djambi 1687" },
+    MALABAR_CEYLON: { lon: 78.2, lat: 8.6, label: "Malabar & Ceylon", sub: "Budak Madura/Malabar (Yselsteyn, Ceylon 1678)" },
+    ARAKAN: { lon: 93.2, lat: 20.4, label: "Arakan", sub: "Pemasok Beras & Budak ke Batavia (1661, 1663)" },
+    NIAS: { lon: 97.5, lat: 1.0, label: "Pulau Nias", sub: "7 Kontrak 1693 · de Wind 1701 · Residen 1760" },
+    SALIDO: { lon: 100.5, lat: -1.35, label: "Padang · Salido · Cingkuak", sub: "Enklave Tambang Emas VOC (1681–1687)", enclave: true },
+    JAMBI: { lon: 103.6, lat: -1.6, label: "Jambi", sub: "Medenblick 1666" },
+    BATAVIA: { lon: 106.8, lat: -6.15, label: "Batavia (Kasteel & de Bayert)", sub: "Pusat pembukuan Dagh-Register & lelang budak", hub: true },
+    BANDA: { lon: 129.8, lat: -4.6, label: "Banda", sub: "Tujuan budak (Wapen v. Delft 1636 · Malabar 1661)" }
+  };
+
+  function resolveRouteEndpoints(m) {
+    const f = `${m.route_from} ${m.route_to}`.toLowerCase();
+    const rf = m.route_from.toLowerCase();
+    const rt = m.route_to.toLowerCase();
+
+    const pick = (txt, fallback) => {
+      if (txt.includes("madagaskar") || txt.includes("mayotte")) return PORTS.MADAGASKAR;
+      if (txt.includes("mauritius")) return PORTS.MAURITIUS;
+      if (txt.includes("kaap")) return PORTS.KAAP;
+      if (txt.includes("arakan")) return PORTS.ARAKAN;
+      if (txt.includes("ceylon") || txt.includes("colombo")) return PORTS.MALABAR_CEYLON;
+      if (txt.includes("nias")) return PORTS.NIAS;
+      if (txt.includes("salido") || txt.includes("padang") || txt.includes("poulo") || txt.includes("westkust")) return PORTS.SALIDO;
+      if (txt.includes("jambi")) return PORTS.JAMBI;
+      if (txt.includes("banda")) return PORTS.BANDA;
+      if (txt.includes("batavia")) return PORTS.BATAVIA;
+      return fallback;
+    };
+
+    // Multi-leg itineraries: show primary slave/cargo leg clearly
+    if (m.manifest_id === "SM-DR1679-ELISABET") return [PORTS.MADAGASKAR, PORTS.SALIDO];
+    if (m.manifest_id === "SM-HTR8488-SILLIDA-1682") return [PORTS.MADAGASKAR, PORTS.SALIDO];
+    if (m.manifest_id === "SM-DR1671-SANTLOPER") return [PORTS.MADAGASKAR, PORTS.SALIDO];
+    if (m.manifest_id === "SM-DR1677-HASENBERGH-OUT") return [PORTS.BATAVIA, PORTS.MAURITIUS];
+    if (m.manifest_id === "SM-DR1677-HASENBERGH-RET") return [PORTS.MADAGASKAR, PORTS.BATAVIA];
+    if (m.manifest_id === "SM-GM6-DEWIND-1701") return [PORTS.NIAS, PORTS.SALIDO];
+
+    return [pick(rf, PORTS.BATAVIA), pick(rt, PORTS.BATAVIA)];
+  }
+
   async function init() {
     let res = await fetch("/api/enclosure");
     if (!res.ok) res = await fetch("/data/enclosure_data.json");
     DATA = await res.json();
-    $("epistemicText").textContent = DATA.epistemic_guard;
+    if (!state.selectedClaimId && DATA.claims.length) {
+      state.selectedClaimId = DATA.claims[0].claim_id;
+    }
     renderAll();
     bindEvents();
+    document.body.dataset.ready = "1";
   }
 
   function renderAll() {
-    renderKpis();
-    renderMapStats();
-    renderActiveFilterStrip();
-    renderManifests();
+    renderHeaderStats();
+    renderMap();
+    renderManifestTable();
+    renderClaims();
     renderDemographySvg();
     renderAttritionSvg();
-    renderSnapshots();
-    renderClaims();
-    renderEvidence();
+    renderPotretLists();
+    renderCorpusTable();
   }
 
-  function renderKpis() {
+  function renderHeaderStats() {
     const s = DATA.summary;
-    const sn = DATA.snapshots;
-    const totalSlavesInManifests = (DATA.ship_manifests || []).reduce(
-      (acc, m) => acc + (m.enslaved_in_cargo_count || 0),
-      0
-    );
-    const maxWestkust = Math.max(
-      0,
-      ...(DATA.ship_manifests || [])
-        .filter((m) => m.manifest_category === "WESTKUST_EXTRACTION_CARGO")
-        .map((m) => m.cargo_guilders_approx || 0)
-    );
-    const cards = [
-      { k: s.total_evidence, l: "Total Catatan Korpus (6 Lapisan)", cls: "" },
-      { k: s.total_ship_manifests || 0, l: "Manifest Kapal DR · GM · HTR", cls: "gold" },
-      { k: totalSlavesInManifests, l: "Budak Dibukukan dalam Kargo", cls: "gold" },
-      { k: formatGuilders(maxWestkust), l: "Puncak Kargo Balik Westkust (1681)", cls: "" },
-      { k: s.total_claims, l: "Klaim Hägerdal Diuji Silang", cls: "" },
-      { k: `${sn.dr_1681.enslaved_total} | ${sn.salido_1682.total_base_jan_1682}+${sn.salido_1682.madagascar_feb_1682} | ${sn.gm5_1687.working_slaves}`, l: "Potret Terpisah 1681 | 1682 | 1687", cls: "" },
-      { k: s.by_layer.HTR_UNCHECKED || 0, l: "Pembanding HTR_UNCHECKED", cls: "htr" }
-    ];
-    $("kpiTiles").innerHTML = cards
-      .map((c) => `<div class="tile"><div class="k ${c.cls}">${esc(c.k)}</div><div class="l">${esc(c.l)}</div></div>`)
-      .join("");
+    const totalSlaves = (DATA.ship_manifests || []).reduce((a, m) => a + (m.enslaved_in_cargo_count || 0), 0);
+    $("stats").textContent = `${s.total_evidence} korpus · ${s.total_ship_manifests || 0} faktur kapal (${totalSlaves} budak tercatat) · ${s.total_claims} klaim Hägerdal`;
+    $("epistemicNote").textContent = "Potret populasi 1681 (214), 1682 (244+64), dan 1687 (510+90+70) terpisah — tidak dijumlahkan.";
   }
 
-  function renderMapStats() {
-    const origins = ["MADAGASCAR", "MALABAR", "NIAS", "MULTI_ORIGIN_TAXONOMY", "WESTKUST_ENCLOSURE_REGIME"];
-    origins.forEach((orig) => {
-      const evCount = DATA.evidence.filter((e) => e.origin_group === orig).length;
-      const manCount = (DATA.ship_manifests || []).filter((m) => m.origin_group === orig).length;
-      const el = $(`nodeStat-${orig}`);
-      if (el) el.textContent = `${evCount} catatan · ${manCount} manifest`;
-    });
-
-    document.querySelectorAll("#circuitSvg .svg-node").forEach((g) => {
-      const active = state.origin !== "ALL" && g.dataset.origin === state.origin;
-      const dimmed = state.origin !== "ALL" && g.dataset.origin !== state.origin;
-      g.classList.toggle("is-active", active);
-      g.classList.toggle("is-dimmed", dimmed);
-    });
-    document.querySelectorAll("#circuitSvg .route-line").forEach((p) => {
-      const dimmed = state.origin !== "ALL" && p.dataset.route !== state.origin;
-      p.style.opacity = dimmed ? "0.18" : "0.88";
-    });
-  }
-
-  function renderActiveFilterStrip() {
-    const chips = [];
-    if (state.origin !== "ALL") chips.push(`<span>Sirkuit: <code>${esc(state.origin)}</code></span>`);
-    if (state.layer !== "ALL") chips.push(`<span>Lapisan: <code>${esc(state.layer)}</code></span>`);
-    if (state.manifestCat !== "ALL") chips.push(`<span>Manifest: <code>${esc(state.manifestCat)}</code></span>`);
-    if (state.verdict !== "ALL") chips.push(`<span>Verdict: <code>${esc(state.verdict)}</code></span>`);
-    if (!state.showHtr) chips.push(`<span><code>HTR_UNCHECKED</code> disembunyikan</span>`);
-    if (!state.showVoc7964) chips.push(`<span><code>VOC_7964_DOCX</code> disembunyikan</span>`);
-    if (state.search.trim()) chips.push(`<span>Cari: "${esc(state.search.trim())}"</span>`);
-
-    $("activeFilterStrip").innerHTML = chips.join(" · ");
-    $("resetFiltersBtn").hidden = chips.length === 0;
-  }
-
-  function filteredManifests() {
-    const q = state.search.trim().toLowerCase();
+  function filteredManifests(catFilter, searchTerm) {
+    const q = (searchTerm || "").trim().toLowerCase();
     const list = (DATA.ship_manifests || []).filter((m) => {
       if (!layerAllowed(m.source_layer)) return false;
-      if (state.origin !== "ALL" && m.origin_group !== state.origin) return false;
-      if (state.manifestCat !== "ALL" && m.manifest_category !== state.manifestCat) return false;
+      if (catFilter !== "ALL" && m.manifest_category !== catFilter) return false;
       if (q) {
         const hay = `${m.manifest_id} ${m.ship_name} ${m.route_from} ${m.route_to} ${m.cargo_value_raw} ${m.cargo_items_summary} ${m.enslaved_in_cargo_note} ${m.verbatim_quote}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -145,178 +183,276 @@
     return list;
   }
 
-  function renderManifests() {
-    const rows = filteredManifests();
-    $("manifestCountTag").textContent = `${rows.length} dari ${(DATA.ship_manifests || []).length} kapal`;
+  function renderMap() {
+    const manifests = filteredManifests(state.mapCategory, "");
+    $("mapVoyageCount").textContent = `${manifests.length} pelayaran tampil`;
 
-    const slavesSum = rows.reduce((a, m) => a + (m.enslaved_in_cargo_count || 0), 0);
-    const extractSum = rows
-      .filter((m) => m.manifest_category === "WESTKUST_EXTRACTION_CARGO")
-      .reduce((a, m) => a + (m.cargo_guilders_approx || 0), 0);
-    const slaveCargoSum = rows
-      .filter((m) => m.manifest_category !== "WESTKUST_EXTRACTION_CARGO")
-      .reduce((a, m) => a + (m.cargo_guilders_approx || 0), 0);
-
-    $("manifestSummaryBar").innerHTML = `
-      <span><b>${rows.length}</b> pelayaran tampil</span>
-      <span>·</span>
-      <span>Budak tercatat dalam muatan: <b>${slavesSum}</b> orang</span>
-      <span>·</span>
-      <span>Nilai kargo budak/barter (termasuk non-HTR): <b>${formatGuilders(slaveCargoSum)}</b></span>
-      <span>·</span>
-      <span>Nilai kargo balik ekstraksi Westkust: <b>${formatGuilders(extractSum)}</b></span>`;
-
-    if (rows.length === 0) {
-      $("manifestCards").innerHTML = `<div class="plate">Tidak ada manifest kapal yang cocok dengan filter saat ini.</div>`;
-      $("manifestTableBody").innerHTML = `<tr><td colspan="5">Tidak ada data manifest cocok.</td></tr>`;
-      return;
+    // Graticule lines every 15 deg lon, 10 deg lat
+    const grat = [];
+    for (let lon = 45; lon <= 125; lon += 15) {
+      const [x1, y1] = proj(lon, 24);
+      const [x2, y2] = proj(lon, -28);
+      grat.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="0.7" />`);
+      grat.push(`<text x="${x1 + 3}" y="22" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">${lon}°BT</text>`);
+    }
+    for (let lat = -20; lat <= 20; lat += 10) {
+      const [x1, y1] = proj(38, lat);
+      const [x2, y2] = proj(132, lat);
+      grat.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="${lat === 0 ? "none" : "3 3"}" />`);
+      grat.push(`<text x="6" y="${y1 + 3}" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">${lat === 0 ? "0°" : lat > 0 ? lat + "°LU" : Math.abs(lat) + "°LS"}</text>`);
     }
 
-    $("manifestCards").hidden = state.manifestView !== "cards";
-    $("manifestTableWrap").hidden = state.manifestView !== "table";
+    const landSvg = LANDMASSES.map(
+      (poly) => `<path d="${polyPath(poly)}" fill="var(--land)" stroke="var(--land-stroke)" stroke-width="1" />`
+    ).join("");
 
-    $("manifestCards").innerHTML = rows
-      .map((m) => {
-        const slaveBadge =
-          m.enslaved_in_cargo_count > 0
-            ? `<span class="slave-pill">Budak dlm Kargo: ${m.enslaved_in_cargo_count}</span>`
-            : `<span class="extract-pill">${m.manifest_category === "SLAVE_PROCUREMENT_CARGO" ? "Kargo Barter Budak" : "Ekstraksi Salido/Westkust"}</span>`;
-        return `<article class="m-card" data-mid="${esc(m.manifest_id)}" tabindex="0">
-          <div class="m-card-head">
-            <div>
-              <div class="m-ship-title">${highlight(m.ship_type)} <i>${highlight(m.ship_name)}</i></div>
-              <div class="loc">${esc(m.date_label)} · ${esc(m.source_citation)}</div>
-            </div>
-            <span class="badge layer-${esc(m.source_layer)}">${esc(m.source_layer)}</span>
-          </div>
-          <div class="m-route">${highlight(m.route_from)} → ${highlight(m.route_to)}</div>
-          <div class="m-badges">
-            <span class="guilder-pill">${highlight(m.cargo_value_raw)}</span>
-            ${slaveBadge}
-          </div>
-          <p class="m-items">${highlight(m.cargo_items_summary)}</p>
-          <div class="m-note">${highlight(m.enslaved_in_cargo_note)}</div>
-        </article>`;
+    // Group overlapping routes slightly by giving deterministic curve offsets
+    const arcsSvg = manifests
+      .map((m, idx) => {
+        const [p1, p2] = resolveRouteEndpoints(m);
+        const [x1, y1] = proj(p1.lon, p1.lat);
+        const [x2, y2] = proj(p2.lon, p2.lat);
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        const offset = ((idx % 5) - 2) * 14 + (m.manifest_category === "WESTKUST_EXTRACTION_CARGO" ? 26 : -22);
+        const cx = mx - (dy / len) * offset;
+        const cy = my + (dx / len) * offset;
+
+        const stroke =
+          m.manifest_category === "WESTKUST_EXTRACTION_CARGO"
+            ? "var(--gold)"
+            : m.manifest_category === "SLAVE_PROCUREMENT_CARGO"
+              ? "var(--voc)"
+              : m.source_layer === "HTR_UNCHECKED"
+                ? "var(--htr)"
+                : "var(--cetak)";
+        const dash = m.source_layer === "HTR_UNCHECKED" ? `stroke-dasharray="5 3"` : "";
+        const sel = state.selectedId === m.manifest_id ? "selected" : "";
+
+        return `<path d="M ${x1} ${y1} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}"
+          fill="none" stroke="${stroke}" stroke-width="${sel ? 3 : 1.7}" stroke-opacity="${sel ? 1 : 0.72}" ${dash}
+          marker-end="url(#arrowArc)" class="map-arc ${sel}" data-mid="${esc(m.manifest_id)}" />`;
       })
       .join("");
 
-    $("manifestTableBody").innerHTML = rows
-      .map(
-        (m) => `<tr class="clickable-row" data-mid="${esc(m.manifest_id)}">
-          <td><strong>${esc(m.year)}</strong> · <i>${highlight(m.ship_name)}</i><div class="loc">${esc(m.ship_type)} · ${esc(m.date_label)}</div></td>
-          <td><code>${highlight(m.route_from)}</code> → <code>${highlight(m.route_to)}</code></td>
-          <td><span class="guilder-pill">${highlight(m.cargo_value_raw)}</span></td>
-          <td>${m.enslaved_in_cargo_count > 0 ? `<span class="slave-pill">${m.enslaved_in_cargo_count} orang</span>` : "0 (komoditas/barter)"}<div class="loc">${highlight(m.enslaved_in_cargo_note)}</div></td>
-          <td><span class="badge layer-${esc(m.source_layer)}">${esc(m.source_layer)}</span> ${highlight(m.cargo_items_summary)}<div class="loc">${esc(m.file_path)}:${m.line_start}-${m.line_end}</div></td>
-        </tr>`
-      )
+    const portsSvg = Object.entries(PORTS)
+      .map(([key, pt]) => {
+        const [x, y] = proj(pt.lon, pt.lat);
+        const r = pt.enclave ? 6.5 : pt.hub ? 5.5 : 4;
+        const fill = pt.enclave ? "var(--gold)" : pt.hub ? "var(--cetak)" : "var(--sea)";
+        const labelDy = key === "SALIDO" ? 16 : key === "NIAS" ? -10 : key === "BATAVIA" ? 16 : key === "JAMBI" ? -7 : -8;
+        const labelDx = key === "SALIDO" ? -12 : 7;
+        const anchor = key === "SALIDO" ? `text-anchor="end"` : `text-anchor="start"`;
+        return `<g class="map-port" data-port="${esc(key)}">
+          ${pt.enclave ? `<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2" />` : ""}
+          <circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="1.3" />
+          <text x="${x + labelDx}" y="${y + labelDy}" ${anchor} font-size="10.5" font-weight="${pt.enclave || pt.hub ? "700" : "600"}" fill="var(--ink)">${esc(pt.label)}</text>
+        </g>`;
+      })
       .join("");
+
+    $("mapSvgHost").innerHTML = `<svg viewBox="0 0 ${MAP_W} ${MAP_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta pelayaran Samudra Hindia dan Westkust">
+      <defs>
+        <marker id="arrowArc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--ink)" />
+        </marker>
+      </defs>
+      ${grat.join("")}
+      ${landSvg}
+      ${arcsSvg}
+      ${portsSvg}
+      <g transform="translate(860, 44)">
+        <circle cx="0" cy="0" r="16" fill="var(--surface)" stroke="var(--line-strong)" />
+        <text x="0" y="-4" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)">U</text>
+        <path d="M 0 -13 L 3 -2 L 0 -5 L -3 -2 Z" fill="var(--accent)" />
+      </g>
+    </svg>`;
+
+    $("mapVoyageList").innerHTML = manifests
+      .map((m) => {
+        const active = state.selectedId === m.manifest_id ? "active" : "";
+        const slavesTag = m.enslaved_in_cargo_count > 0 ? ` · ${m.enslaved_in_cargo_count} budak` : "";
+        return `<button type="button" class="voyage-item ${active}" data-mid="${esc(m.manifest_id)}">
+          <div class="v-top">
+            <strong>${esc(m.year)} · <i>${esc(m.ship_name)}</i></strong>
+            <span class="loc">${esc(m.cargo_value_raw.split(" (")[0])}</span>
+          </div>
+          <div class="v-sub">${esc(m.route_from)} → ${esc(m.route_to)}${esc(slavesTag)}</div>
+        </button>`;
+      })
+      .join("");
+  }
+
+  function renderManifestTable() {
+    const rows = filteredManifests(state.manifestCategory, state.manifestSearch);
+    $("manifestMeta").textContent = `${rows.length} dari ${(DATA.ship_manifests || []).length} faktur`;
+    if (!rows.length) {
+      $("manifestTableBody").innerHTML = `<tr><td colspan="6" class="muted">Tidak ada faktur kapal yang cocok.</td></tr>`;
+      return;
+    }
+    $("manifestTableBody").innerHTML = rows
+      .map((m) => {
+        const active = state.selectedId === m.manifest_id ? "active" : "";
+        return `<tr class="clickable ${active}" data-mid="${esc(m.manifest_id)}">
+          <td><strong>${esc(m.year)}</strong><div class="loc">${esc(m.date_label)}</div></td>
+          <td>${highlight(m.ship_type, state.manifestSearch)} <i><strong>${highlight(m.ship_name, state.manifestSearch)}</strong></i><div class="loc">${esc(m.manifest_category)}</div></td>
+          <td>${highlight(m.route_from, state.manifestSearch)} → ${highlight(m.route_to, state.manifestSearch)}</td>
+          <td class="num">${highlight(m.cargo_value_raw.split(" (")[0], state.manifestSearch)}</td>
+          <td class="num">${m.enslaved_in_cargo_count > 0 ? `<strong>${m.enslaved_in_cargo_count}</strong>` : "0"}</td>
+          <td>
+            <span class="badge layer-${esc(m.source_layer)}">${esc(m.source_layer)}</span>
+            ${highlight(m.cargo_items_summary, state.manifestSearch)}
+            <div class="loc">${esc(m.source_citation)} · ${esc(m.file_path)}:${m.line_start}-${m.line_end}</div>
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderClaims() {
+    const all = DATA.claims || [];
+    const rows = all.filter((c) => state.verdict === "ALL" || c.verdict === state.verdict);
+    $("claimsMeta").textContent = `${rows.length} dari ${all.length} klaim`;
+    if (!rows.some((c) => c.claim_id === state.selectedClaimId) && rows.length) {
+      state.selectedClaimId = rows[0].claim_id;
+    }
+
+    $("claimsListPane").innerHTML = rows
+      .map((c) => {
+        const active = state.selectedClaimId === c.claim_id ? "active" : "";
+        return `<button type="button" class="claim-nav-btn ${active}" data-cid="${esc(c.claim_id)}">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+            <code>${esc(c.claim_id)}</code>
+            <span class="badge verdict-${esc(c.verdict)}">${esc(c.verdict)}</span>
+          </div>
+          <div style="margin-top:4px;font-weight:600;font-size:12.5px">${esc(c.hagerdal_theme)}</div>
+        </button>`;
+      })
+      .join("");
+
+    const sel = rows.find((c) => c.claim_id === state.selectedClaimId) || rows[0];
+    if (!sel) {
+      $("claimDetailPane").innerHTML = `<p class="muted">Tidak ada klaim yang cocok.</p>`;
+      return;
+    }
+    const chips = sel.supporting_evidence_ids
+      .map((id) => `<button type="button" class="ev-link-btn" data-eid="${esc(id)}">${esc(id)}</button>`)
+      .join("");
+
+    $("claimDetailPane").innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+        <div><code>${esc(sel.claim_id)}</code> · <strong>${esc(sel.hagerdal_theme)}</strong></div>
+        <span class="badge verdict-${esc(sel.verdict)}">${esc(sel.verdict)}</span>
+      </div>
+      <div class="claim-compare-grid">
+        <div class="compare-col">
+          <h4>Teks Jurnal Hägerdal (2024)</h4>
+          <p style="margin:0 0 8px">${esc(sel.hagerdal_claim)}</p>
+          <div class="loc">${esc(sel.hagerdal_locator)}</div>
+        </div>
+        <div class="compare-col">
+          <h4>Uji Silang Korpus Primer</h4>
+          <p style="margin:0 0 8px">${esc(sel.corpus_test_summary)}</p>
+          <div class="loc">Bukti penopang (klik untuk baca sumber di kanan):</div>
+          <div>${chips}</div>
+        </div>
+      </div>`;
   }
 
   function renderDemographySvg() {
     const sn = DATA.snapshots;
-    const w = 620;
-    const h = 190;
-    const maxVal = 700;
-    const scaleX = (v) => Math.round((v / maxVal) * 350);
-
-    const bars = [
+    const rows = [
       {
-        y: 26,
+        y: 28,
         title: "Feb 1681 (DR 1681)",
+        eid: "ES-DR1681-MINETAX",
         segs: [
-          { v: sn.dr_1681.enslaved_total, c: "#2C5364", l: `${sn.dr_1681.enslaved_total} budak` },
-          { v: sn.dr_1681.europeans_and_guards, c: "#9A6B16", l: `${sn.dr_1681.europeans_and_guards} Eropa/militer` }
+          { v: sn.dr_1681.enslaved_total, c: "var(--cetak)", l: `${sn.dr_1681.enslaved_total} budak` },
+          { v: sn.dr_1681.europeans_and_guards, c: "var(--gold)", l: `${sn.dr_1681.europeans_and_guards} Eropa/militer` }
         ]
       },
       {
         y: 82,
         title: "Jan+Feb 1682 (VOC 7964)",
+        eid: "ES-VOC7964-244",
         segs: [
-          { v: sn.salido_1682.total_base_jan_1682, c: "#4A6B53", l: `${sn.salido_1682.total_base_jan_1682} dasar` },
-          { v: sn.salido_1682.madagascar_feb_1682, c: "#2D6A4F", l: `+${sn.salido_1682.madagascar_feb_1682} Sillida` }
+          { v: sn.salido_1682.total_base_jan_1682, c: "var(--voc)", l: `${sn.salido_1682.total_base_jan_1682} dasar Jan` },
+          { v: sn.salido_1682.madagascar_feb_1682, c: "var(--cetak)", l: `+${sn.salido_1682.madagascar_feb_1682} Sillida Feb` }
         ]
       },
       {
-        y: 138,
+        y: 136,
         title: "Des 1687 (GM V)",
+        eid: "ES-GM5-SALIDO-1687",
         segs: [
-          { v: sn.gm5_1687.working_slaves, c: "#3B5B6D", l: `${sn.gm5_1687.working_slaves} pekerja` },
-          { v: sn.gm5_1687.impotent_or_sick, c: "#B0562A", l: `${sn.gm5_1687.impotent_or_sick} sakit` },
-          { v: sn.gm5_1687.children, c: "#7E6B8F", l: `${sn.gm5_1687.children} anak` }
+          { v: sn.gm5_1687.working_slaves, c: "var(--sea)", l: `${sn.gm5_1687.working_slaves} pekerja` },
+          { v: sn.gm5_1687.impotent_or_sick, c: "var(--warn)", l: `${sn.gm5_1687.impotent_or_sick} sakit` },
+          { v: sn.gm5_1687.children, c: "var(--muted)", l: `${sn.gm5_1687.children} anak` }
         ]
       }
     ];
 
-    const svgBars = bars
-      .map((row) => {
-        let curX = 165;
-        const rects = row.segs
+    const scale = (v) => Math.round((v / 700) * 290);
+    const body = rows
+      .map((r) => {
+        let cx = 160;
+        const rects = r.segs
           .map((s) => {
-            const bw = Math.max(8, scaleX(s.v));
-            const out = `<rect x="${curX}" y="${row.y}" width="${bw}" height="24" rx="3" fill="${s.c}"><title>${esc(row.title)}: ${esc(s.l)}</title></rect>`;
-            curX += bw + 2;
+            const bw = Math.max(8, scale(s.v));
+            const out = `<rect x="${cx}" y="${r.y}" width="${bw}" height="20" rx="2" fill="${s.c}" />`;
+            cx += bw + 2;
             return out;
           })
           .join("");
-        const summary = row.segs.map((s) => s.l).join(" · ");
-        return `<text x="6" y="${row.y + 16}" font-size="11.5" font-weight="600" fill="#161614">${esc(row.title)}</text>
+        return `<g style="cursor:pointer" data-eid="${r.eid}">
+          <text x="4" y="${r.y + 14}" font-size="11.5" font-weight="600" fill="var(--ink)">${esc(r.title)}</text>
           ${rects}
-          <text x="${curX + 6}" y="${row.y + 16}" font-size="10.5" font-family="ui-monospace, monospace" fill="#444">${esc(summary)}</text>`;
+          <text x="${cx + 6}" y="${r.y + 14}" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--muted)">${esc(r.segs.map((s) => s.l).join(" · "))}</text>
+        </g>`;
       })
       .join("");
 
-    $("demographySvgWrap").innerHTML = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
-      ${svgBars}
-      <line x1="8" y1="66" x2="612" y2="66" stroke="#C98B5E" stroke-dasharray="5 4" />
-      <line x1="8" y1="122" x2="612" y2="122" stroke="#C98B5E" stroke-dasharray="5 4" />
-      <text x="165" y="12" font-size="10" font-family="ui-monospace, monospace" fill="#B0562A">TIAP BARIS POTRET TERPISAH — DILARANG DIJUMLAHKAN SEBAGAI AGREGAT</text>
+    $("demographySvgWrap").innerHTML = `<svg viewBox="0 0 600 176" xmlns="http://www.w3.org/2000/svg">
+      <text x="160" y="13" font-size="10" font-family="ui-monospace, monospace" fill="var(--warn)">TIAP POTRET TERPISAH — KLIK BARIS UNTUK BUKA KUTIPAN</text>
+      ${body}
+      <line x1="4" y1="64" x2="596" y2="64" stroke="var(--line-strong)" stroke-dasharray="4 4" />
+      <line x1="4" y1="118" x2="596" y2="118" stroke="var(--line-strong)" stroke-dasharray="4 4" />
     </svg>`;
   }
 
   function renderAttritionSvg() {
     const va = DATA.voyage_attrition || [];
-    const h = 188;
-    const rows = va
+    const body = va
       .map((item, i) => {
-        const y = 26 + i * 54;
-        const maxPurchased = 240;
-        const totalW = Math.round((item.purchased / maxPurchased) * 320);
-        const survW = Math.round((item.survived_arrival / maxPurchased) * 320);
+        const y = 26 + i * 52;
+        const tot = Math.round((item.purchased / 245) * 280);
+        const surv = Math.round((item.survived_arrival / 245) * 280);
         const isHtr = item.verification_status !== "KORPUS_CETAK";
-        const diedColor = isHtr ? "#D97706" : "#B0562A";
         return `<g>
-          <text x="4" y="${y}" font-size="11" font-weight="600" fill="${isHtr ? "#9A3412" : "#161614"}">${esc(item.label)}</text>
-          <rect x="4" y="${y + 7}" width="${totalW}" height="18" rx="3" fill="${diedColor}" opacity="0.88"><title>Dibeli/dikirim: ${item.purchased}</title></rect>
-          <rect x="4" y="${y + 7}" width="${survW}" height="18" rx="3" fill="#2D6A4F"><title>Tiba hidup: ${item.survived_arrival}</title></rect>
-          <text x="${totalW + 12}" y="${y + 20}" font-size="10.5" font-family="ui-monospace, monospace" fill="#333">${esc(item.death_rate_label)}</text>
+          <text x="4" y="${y}" font-size="11" font-weight="600" fill="${isHtr ? "var(--htr)" : "var(--ink)"}">${esc(item.label)}</text>
+          <rect x="4" y="${y + 6}" width="${tot}" height="15" rx="2" fill="${isHtr ? "var(--htr)" : "var(--warn)"}" opacity="0.85" />
+          <rect x="4" y="${y + 6}" width="${surv}" height="15" rx="2" fill="var(--cetak)" />
+          <text x="${tot + 8}" y="${y + 17}" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--muted)">${esc(item.death_rate_label)}</text>
         </g>`;
       })
       .join("");
 
-    $("attritionSvgWrap").innerHTML = `<svg viewBox="0 0 620 ${h}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="10" height="10" fill="#2D6A4F" rx="2" /><text x="18" y="13" font-size="10" fill="#333">Tiba Hidup</text>
-      <rect x="92" y="4" width="10" height="10" fill="#B0562A" rx="2" /><text x="106" y="13" font-size="10" fill="#333">Wafat di Laut (Korpus Cetak)</text>
-      <rect x="266" y="4" width="10" height="10" fill="#D97706" rx="2" /><text x="280" y="13" font-size="10" fill="#9A3412">HTR_UNCHECKED (Belum Diperiksa Scan)</text>
-      ${rows}
+    $("attritionSvgWrap").innerHTML = `<svg viewBox="0 0 600 182" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="9" height="9" fill="var(--cetak)" /><text x="17" y="12" font-size="10" fill="var(--muted)">Tiba hidup</text>
+      <rect x="86" y="4" width="9" height="9" fill="var(--warn)" /><text x="99" y="12" font-size="10" fill="var(--muted)">Wafat di laut (cetak)</text>
+      <rect x="218" y="4" width="9" height="9" fill="var(--htr)" /><text x="231" y="12" font-size="10" fill="var(--htr)">HTR_UNCHECKED (belum cek scan)</text>
+      ${body}
     </svg>`;
   }
 
-  function renderSnapshots() {
+  function renderPotretLists() {
     const sn = DATA.snapshots;
-    $("snapshotCards").innerHTML = `
-      <div class="snap-card">
-        <h4>Jan–Feb 1682 — Model VOC 7964 (<code>DOCX_TIDAK_DIPERIKSA</code>)</h4>
-        <div><b>${sn.salido_1682.total_base_jan_1682}</b> jiwa dasar Januari + <b>${sn.salido_1682.madagascar_feb_1682}</b> penyintas Madagaskar dari <i>Sillida</i> (mayoritas gadis &amp; anak-anak).</div>
-      </div>
-      <div class="snap-card">
-        <h4>Des 1687 — Ikhtisar GM V (<code>KORPUS_CETAK</code>)</h4>
-        <div><b>${sn.gm5_1687.europeans_non_mil}</b> Eropa tambang · <b>${sn.gm5_1687.working_slaves}</b> budak pekerja · <b>${sn.gm5_1687.impotent_or_sick}</b> sakit · <b>${sn.gm5_1687.children}</b> anak (kiriman <i>Djambi</i> <b>${sn.gm5_1687.djambi_madagascar_total}</b> + Nias <b>${sn.gm5_1687.nias_purchased}</b>).</div>
-      </div>`;
-
-    $("madaCohorts").innerHTML = `<div class="cohort-grid">${sn.salido_1682.madagascar_cohorts
-      .map((g) => `<div class="mini-chip">${esc(g.label)}: <b>${g.count}</b> (${esc(g.sex_category)})</div>`)
-      .join("")}</div>`;
+    $("madaCohorts").innerHTML = sn.salido_1682.madagascar_cohorts
+      .map((g) => `<span class="cohort-item">${esc(g.label)}: <b>${g.count}</b> (${esc(g.sex_category)})</span>`)
+      .join("");
 
     const ordRows = DATA.evidence.filter(
       (e) => e.source_layer === "PB_CETAK" || (e.source_layer === "CD_CETAK" && e.origin_group === "WESTKUST_ENCLOSURE_REGIME")
@@ -330,60 +466,15 @@
     $("locationChips").innerHTML = sn.salido_1682.locations
       .filter((l) => l.location_id)
       .slice(0, 14)
-      .map((l) => `<span class="mini-chip" title="${esc(l.location_type)}">${esc(l.label)}</span>`)
+      .map((l) => `<span class="cohort-item" title="${esc(l.location_type)}">${esc(l.label)}</span>`)
       .join("");
   }
 
-  function renderClaims() {
-    const all = DATA.claims || [];
-    const counts = DATA.summary.by_verdict || {};
-    const total = Math.max(1, all.length);
-    const segments = [
-      { k: "TERDUKUNG_CD_DR", c: "#2D6A4F" },
-      { k: "DILENGKAPI_DR_GM_PB", c: "#2C5364" },
-      { k: "TIDAK_TERCAKUP_HAGERDAL", c: "#6B4E71" },
-      { k: "PERLU_KEPUTUSAN_PENELITI", c: "#D97706" }
-    ];
-    $("verdictProgressBar").innerHTML = segments
-      .map((s) => {
-        const pct = ((counts[s.k] || 0) / total) * 100;
-        return `<div style="width:${pct}%;background:${s.c}" title="${s.k}: ${counts[s.k] || 0}"></div>`;
-      })
-      .join("");
-
-    const rows = all.filter((c) => state.verdict === "ALL" || c.verdict === state.verdict);
-    $("claimsCountTag").textContent = `${rows.length} dari ${all.length} klaim`;
-    $("claimsCards").innerHTML = rows
-      .map((c) => {
-        const chips = c.supporting_evidence_ids
-          .map((id) => `<button type="button" class="ev-chip" data-eid="${esc(id)}">${esc(id)}</button>`)
-          .join("");
-        return `<article class="claim-card">
-          <div class="claim-head">
-            <div><code>${esc(c.claim_id)}</code> · <strong>${esc(c.hagerdal_theme)}</strong></div>
-            <span class="badge verdict-${esc(c.verdict)}">${esc(c.verdict)}</span>
-          </div>
-          <div class="claim-cols">
-            <div class="claim-col">
-              <div class="col-kicker">Klaim Jurnal Hägerdal (2024)</div>
-              <div>${highlight(c.hagerdal_claim)}</div>
-              <div class="loc" style="margin-top:6px">${esc(c.hagerdal_locator)}</div>
-            </div>
-            <div class="claim-col">
-              <div class="col-kicker">Hasil Uji Silang Korpus Primer</div>
-              <div>${highlight(c.corpus_test_summary)}</div>
-              <div style="margin-top:6px">${chips}</div>
-            </div>
-          </div>
-        </article>`;
-      })
-      .join("");
-  }
-
-  function renderEvidence() {
-    const q = state.search.trim().toLowerCase();
+  function renderCorpusTable() {
+    const q = state.corpusSearch.trim().toLowerCase();
     const rows = DATA.evidence.filter((e) => {
       if (!layerAllowed(e.source_layer)) return false;
+      if (state.layer !== "ALL" && e.source_layer !== state.layer) return false;
       if (state.origin !== "ALL" && e.origin_group !== state.origin) return false;
       if (q) {
         const hay = `${e.evidence_id} ${e.verbatim_quote} ${e.analytical_summary} ${e.source_citation} ${e.place_context}`.toLowerCase();
@@ -392,249 +483,264 @@
       return true;
     });
 
-    $("evidenceCountTag").textContent = `${rows.length} dari ${DATA.evidence.length} baris`;
+    $("corpusMeta").textContent = `${rows.length} dari ${DATA.evidence.length} baris`;
     $("evidenceBody").innerHTML = rows
       .map((e) => {
-        const isHtr = e.source_layer === "HTR_UNCHECKED";
-        const warn = isHtr ? ` <span class="badge layer-HTR_UNCHECKED">BELUM DIPERIKSA SCAN</span>` : "";
-        return `<tr class="clickable-row" data-eid="${esc(e.evidence_id)}">
-          <td><strong>${esc(e.year)}</strong><div class="loc">${esc(e.date_label)}</div><div class="loc"><code>${esc(e.date_type)}</code></div></td>
-          <td><span class="badge layer-${esc(e.source_layer)}">${esc(e.source_layer)}</span>${warn}<div class="loc">${esc(e.verification_status)}</div></td>
-          <td><code>${esc(e.origin_group)}</code><div class="loc">${highlight(e.place_context)}</div></td>
-          <td>${highlight(e.analytical_summary)}<div class="loc"><b>${esc(e.headcount_note)}</b></div></td>
-          <td><p class="quote">"${highlight(e.verbatim_quote)}"</p><div class="loc">${esc(e.source_citation)} · ${esc(e.file_path)}:${e.line_start}-${e.line_end}</div></td>
+        const active = state.selectedId === e.evidence_id ? "active" : "";
+        return `<tr class="clickable ${active}" data-eid="${esc(e.evidence_id)}">
+          <td><strong>${esc(e.year)}</strong><div class="loc">${esc(e.date_label)}</div><div class="loc">${esc(e.date_type)}</div></td>
+          <td><span class="badge layer-${esc(e.source_layer)}">${esc(e.source_layer)}</span><div class="loc">${esc(e.verification_status)}</div></td>
+          <td><code>${esc(e.origin_group)}</code><div class="loc">${highlight(e.place_context, state.corpusSearch)}</div></td>
+          <td>${highlight(e.analytical_summary, state.corpusSearch)}<div class="loc"><b>${esc(e.headcount_note)}</b></div></td>
+          <td><p class="quote">"${highlight(e.verbatim_quote, state.corpusSearch)}"</p><div class="loc">${esc(e.source_citation)} · ${esc(e.file_path)}:${e.line_start}-${e.line_end}</div></td>
         </tr>`;
       })
       .join("");
   }
 
-  function openDrawerWithHtml(title, bodyHtml, citationText) {
-    lastCitationText = citationText;
-    $("drawerTitle").textContent = title;
-    $("drawerBody").innerHTML = bodyHtml;
-    $("drawerCopyStatus").textContent = "";
-    $("inspectorBackdrop").hidden = false;
-    $("inspectorDrawer").hidden = false;
-    $("drawerCloseBtn").focus();
+  function openSourcePanel(id, title, html, citation) {
+    state.selectedId = id;
+    state.sourceOpen = true;
+    lastCitation = citation;
+    $("sourceTitle").textContent = title;
+    $("sourceBody").innerHTML = html;
+    $("copyStatus").textContent = "";
+    $("btnCopyCitation").disabled = false;
+    $("sourcePanel").hidden = false;
+    $("workspaceLayout").classList.add("has-source");
+    $("btn-toggle-source").setAttribute("aria-pressed", "true");
+    renderMap();
+    renderManifestTable();
+    renderCorpusTable();
   }
 
-  function closeDrawer() {
-    $("inspectorBackdrop").hidden = true;
-    $("inspectorDrawer").hidden = true;
+  function closeSourcePanel() {
+    state.sourceOpen = false;
+    $("sourcePanel").hidden = true;
+    $("workspaceLayout").classList.remove("has-source");
+    $("btn-toggle-source").setAttribute("aria-pressed", "false");
   }
 
-  function showEvidenceDetail(eid) {
+  function showEvidenceSource(eid) {
     const ev = DATA.evidence.find((x) => x.evidence_id === eid);
     if (!ev) return;
-    const warnBox =
+    const warn =
       ev.source_layer === "HTR_UNCHECKED"
-        ? `<div class="drawer-warn"><b>PERINGATAN HTR_UNCHECKED:</b> Teks transkripsi mesin HTR ini belum diperiksa terhadap citra scan asli. Jangan satukan angkanya ke potret korpus cetak.</div>`
+        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Teks mesin ini belum diperiksa terhadap citra scan asli.</div>`
         : ev.source_layer === "VOC_7964_DOCX"
-          ? `<div class="drawer-warn"><b>CATATAN DOCX_TIDAK_DIPERIKSA:</b> Berasal dari model mikro-arsip <code>salido_hdt_model_v0_4_1</code>, dipisahkan dari korpus cetak Batavia.</div>`
+          ? `<div class="source-warn"><b>DOCX_TIDAK_DIPERIKSA:</b> Model mikro-arsip <code>VOC 7964</code>; terpisah dari korpus cetak Batavia.</div>`
           : "";
-
-    const bodyHtml = `
-      <div class="m-badges">
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
         <code>${esc(ev.evidence_id)}</code>
         <span class="badge layer-${esc(ev.source_layer)}">${esc(ev.source_layer)}</span>
-        <span class="badge">${esc(ev.verification_status)}</span>
       </div>
-      ${warnBox}
-      <div><strong>Tanggal:</strong> ${esc(ev.date_label)} (<code>${esc(ev.date_type)}</code>) · <strong>Tempat:</strong> ${esc(ev.place_context)}</div>
-      <div><strong>Catatan Demografi/Norma:</strong> <b>${esc(ev.headcount_note)}</b></div>
-      <div><strong>Ringkasan Analitis:</strong> ${highlight(ev.analytical_summary)}</div>
-      <div class="drawer-quote-box">"${highlight(ev.verbatim_quote)}"</div>
-      <div class="loc">Sumber: ${esc(ev.source_citation)}<br>Locator Verbatum: <code>${esc(ev.file_path)}:${ev.line_start}-${ev.line_end}</code></div>`;
-
-    openDrawerWithHtml(
-      `${ev.evidence_id} (${ev.year})`,
-      bodyHtml,
-      `${ev.source_citation} [${ev.file_path}:${ev.line_start}-${ev.line_end}]`
-    );
+      ${warn}
+      <div class="source-kv"><strong>Tanggal:</strong> ${esc(ev.date_label)} (${esc(ev.date_type)})<br><strong>Tempat:</strong> ${esc(ev.place_context)}</div>
+      <div class="source-kv"><strong>Ringkasan:</strong> ${esc(ev.analytical_summary)}<br><strong>Catatan angka/norma:</strong> ${esc(ev.headcount_note)}</div>
+      <div class="source-quote">"${esc(ev.verbatim_quote)}"</div>
+      <div class="loc">Sumber: ${esc(ev.source_citation)}<br>Berkas: <code>${esc(ev.file_path)}:${ev.line_start}-${ev.line_end}</code></div>`;
+    openSourcePanel(ev.evidence_id, `${ev.evidence_id} (${ev.year})`, html, `${ev.source_citation} [${ev.file_path}:${ev.line_start}-${ev.line_end}]`);
   }
 
-  function showManifestDetail(mid) {
+  function showManifestSource(mid) {
     const m = (DATA.ship_manifests || []).find((x) => x.manifest_id === mid);
     if (!m) return;
-    const warnBox =
+    const warn =
       m.source_layer === "HTR_UNCHECKED"
-        ? `<div class="drawer-warn"><b>PERINGATAN HTR_UNCHECKED:</b> Pembukuan kapal <i>Sillida</i> 1682 ini berasal dari ekstrak HTR <code>8488_0403</code> yang belum diperiksa pada citra scan.</div>`
+        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Pembukuan kapal <i>${esc(m.ship_name)}</i> ini berasal dari ekstrak HTR belum terverifikasi scan.</div>`
         : "";
-    const bodyHtml = `
-      <div class="m-badges">
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
         <code>${esc(m.manifest_id)}</code>
         <span class="badge layer-${esc(m.source_layer)}">${esc(m.source_layer)}</span>
         <span class="badge">${esc(m.manifest_category)}</span>
       </div>
-      ${warnBox}
-      <div class="m-route"><b>${esc(m.ship_type)} ${esc(m.ship_name)}</b> · ${esc(m.route_from)} → ${esc(m.route_to)}</div>
-      <div class="m-badges">
-        <span class="guilder-pill">Nilai Faktur: ${esc(m.cargo_value_raw)}</span>
-        <span class="slave-pill">Budak dalam Kargo: ${esc(m.enslaved_in_cargo_count)}</span>
-      </div>
-      <div><strong>Isi Muatan:</strong> ${highlight(m.cargo_items_summary)}</div>
-      <div><strong>Catatan Kargo &amp; Manusia Terperbudak:</strong> ${highlight(m.enslaved_in_cargo_note)}</div>
-      <div class="drawer-quote-box">"${highlight(m.verbatim_quote)}"</div>
-      <div class="loc">Tanggal: ${esc(m.date_label)} · Sumber: ${esc(m.source_citation)}<br>Locator Verbatum: <code>${esc(m.file_path)}:${m.line_start}-${m.line_end}</code></div>`;
-
-    openDrawerWithHtml(
+      ${warn}
+      <div class="source-kv"><strong>Kapal:</strong> ${esc(m.ship_type)} <i>${esc(m.ship_name)}</i><br><strong>Rute:</strong> ${esc(m.route_from)} → ${esc(m.route_to)}<br><strong>Tanggal:</strong> ${esc(m.date_label)}</div>
+      <div class="source-kv"><strong>Nilai Faktur:</strong> <code>${esc(m.cargo_value_raw)}</code><br><strong>Budak di Kargo:</strong> ${esc(m.enslaved_in_cargo_count)} (${esc(m.enslaved_in_cargo_note)})</div>
+      <div class="source-kv"><strong>Isi Muatan:</strong> ${esc(m.cargo_items_summary)}</div>
+      <div class="source-quote">"${esc(m.verbatim_quote)}"</div>
+      <div class="loc">Sumber: ${esc(m.source_citation)}<br>Berkas: <code>${esc(m.file_path)}:${m.line_start}-${m.line_end}</code></div>`;
+    openSourcePanel(
+      m.manifest_id,
       `${m.ship_type} ${m.ship_name} (${m.year})`,
-      bodyHtml,
+      html,
       `${m.ship_type} ${m.ship_name} (${m.date_label}) — ${m.source_citation} [${m.file_path}:${m.line_start}-${m.line_end}]`
     );
   }
 
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".top-tabs .tab-btn").forEach((b) => {
+      const on = b.dataset.tab === tabName;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach((p) => {
+      p.hidden = p.id !== `panel-${tabName}`;
+    });
+  }
+
   function bindEvents() {
+    document.querySelector(".top-tabs").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-tab]");
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    $("btn-toggle-source").addEventListener("click", () => {
+      if (state.sourceOpen) closeSourcePanel();
+      else {
+        $("sourcePanel").hidden = false;
+        state.sourceOpen = true;
+        $("workspaceLayout").classList.add("has-source");
+        $("btn-toggle-source").setAttribute("aria-pressed", "true");
+      }
+    });
+
+    $("btnCloseSource").addEventListener("click", closeSourcePanel);
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && state.sourceOpen) closeSourcePanel();
+    });
+
+    $("btnCopyCitation").addEventListener("click", async () => {
+      if (!lastCitation) return;
+      try {
+        await navigator.clipboard.writeText(lastCitation);
+        $("copyStatus").textContent = "Sitasi disalin";
+      } catch {
+        $("copyStatus").textContent = lastCitation;
+      }
+    });
+
+    $("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = state.theme === "dark" ? "dark" : "";
+      $("btn-theme").textContent = state.theme === "dark" ? "Terang" : "Gelap";
+    });
+
+    $("toggleHtr").addEventListener("change", (ev) => {
+      state.showHtr = ev.target.checked;
+      renderAll();
+    });
+    $("toggleVoc7964").addEventListener("change", (ev) => {
+      state.showVoc7964 = ev.target.checked;
+      renderAll();
+    });
+
+    $("mapCatFilters").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-mcat]");
+      if (!btn) return;
+      state.mapCategory = btn.dataset.mcat;
+      document.querySelectorAll("#mapCatFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderMap();
+    });
+
+    $("mapVoyageList").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-mid]");
+      if (btn) showManifestSource(btn.dataset.mid);
+    });
+
+    const host = $("mapSvgHost");
+    const tip = $("mapHover");
+    host.addEventListener("click", (ev) => {
+      const arc = ev.target.closest("[data-mid]");
+      if (arc) {
+        showManifestSource(arc.dataset.mid);
+        return;
+      }
+      const port = ev.target.closest("[data-port]");
+      if (port) {
+        const key = port.dataset.port;
+        const match = (DATA.ship_manifests || []).find((m) =>
+          resolveRouteEndpoints(m).some((p) => p === PORTS[key])
+        );
+        if (match) showManifestSource(match.manifest_id);
+      }
+    });
+    host.addEventListener("mousemove", (ev) => {
+      const arc = ev.target.closest("[data-mid]");
+      const port = ev.target.closest("[data-port]");
+      if (arc) {
+        const m = (DATA.ship_manifests || []).find((x) => x.manifest_id === arc.dataset.mid);
+        if (m) {
+          tip.innerHTML = `<strong>${esc(m.year)} · ${esc(m.ship_name)}</strong><br>${esc(m.route_from)} → ${esc(m.route_to)}<br><code>${esc(m.cargo_value_raw.split(" (")[0])}</code>`;
+        }
+      } else if (port) {
+        const p = PORTS[port.dataset.port];
+        tip.innerHTML = `<strong>${esc(p.label)}</strong><br>${esc(p.sub)}`;
+      } else {
+        tip.hidden = true;
+        return;
+      }
+      const rect = host.parentElement.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 250, Math.max(8, ev.clientX - rect.left + 12)) + "px";
+      tip.style.top = Math.max(8, ev.clientY - rect.top - 10) + "px";
+      tip.hidden = false;
+    });
+    host.addEventListener("mouseleave", () => {
+      tip.hidden = true;
+    });
+
+    $("manifestSearch").addEventListener("input", (ev) => {
+      state.manifestSearch = ev.target.value;
+      renderManifestTable();
+    });
+    $("manifestCatSelect").addEventListener("change", (ev) => {
+      state.manifestCategory = ev.target.value;
+      renderManifestTable();
+    });
+    $("manifestSort").addEventListener("change", (ev) => {
+      state.manifestSort = ev.target.value;
+      renderManifestTable();
+    });
+    $("manifestTableBody").addEventListener("click", (ev) => {
+      const tr = ev.target.closest("tr[data-mid]");
+      if (tr) showManifestSource(tr.dataset.mid);
+    });
+
     $("verdictFilters").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-verdict]");
       if (!btn) return;
       state.verdict = btn.dataset.verdict;
-      document.querySelectorAll("#verdictFilters .pill").forEach((b) => b.classList.toggle("active", b === btn));
-      renderActiveFilterStrip();
+      document.querySelectorAll("#verdictFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
       renderClaims();
     });
-
-    $("manifestCatFilters").addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button[data-mcat]");
+    $("claimsListPane").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-cid]");
       if (!btn) return;
-      state.manifestCat = btn.dataset.mcat;
-      document.querySelectorAll("#manifestCatFilters .pill").forEach((b) => b.classList.toggle("active", b === btn));
-      renderActiveFilterStrip();
-      renderManifests();
+      state.selectedClaimId = btn.dataset.cid;
+      renderClaims();
     });
-
-    $("manifestSort").addEventListener("change", (ev) => {
-      state.manifestSort = ev.target.value;
-      renderManifests();
-    });
-
-    document.querySelectorAll(".view-switch .v-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.manifestView = btn.dataset.mview;
-        document.querySelectorAll(".view-switch .v-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        renderManifests();
-      });
-    });
-
-    $("manifestCards").addEventListener("click", (ev) => {
-      const card = ev.target.closest("[data-mid]");
-      if (card) showManifestDetail(card.dataset.mid);
-    });
-    $("manifestTableBody").addEventListener("click", (ev) => {
-      const tr = ev.target.closest("tr[data-mid]");
-      if (tr) showManifestDetail(tr.dataset.mid);
-    });
-    $("claimsCards").addEventListener("click", (ev) => {
+    $("claimDetailPane").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-eid]");
-      if (btn) showEvidenceDetail(btn.dataset.eid);
-    });
-    $("evidenceBody").addEventListener("click", (ev) => {
-      const tr = ev.target.closest("tr[data-eid]");
-      if (tr) showEvidenceDetail(tr.dataset.eid);
+      if (btn) showEvidenceSource(btn.dataset.eid);
     });
 
-    const svg = $("circuitSvg");
-    const tip = $("mapTooltip");
-    svg.addEventListener("click", (ev) => {
-      const g = ev.target.closest(".svg-node[data-origin]");
-      if (!g) return;
-      const orig = g.dataset.origin;
-      state.origin = state.origin === orig ? "ALL" : orig;
-      $("originFilter").value = state.origin;
-      renderMapStats();
-      renderActiveFilterStrip();
-      renderManifests();
-      renderEvidence();
+    $("demographySvgWrap").addEventListener("click", (ev) => {
+      const g = ev.target.closest("[data-eid]");
+      if (g) showEvidenceSource(g.dataset.eid);
     });
 
-    svg.addEventListener("mousemove", (ev) => {
-      const g = ev.target.closest(".svg-node[data-origin]");
-      if (!g) {
-        tip.hidden = true;
-        return;
-      }
-      const orig = g.dataset.origin;
-      const evCount = DATA.evidence.filter((e) => e.origin_group === orig).length;
-      const manCount = (DATA.ship_manifests || []).filter((m) => m.origin_group === orig).length;
-      const title = g.querySelector(".svg-title")?.textContent || orig;
-      tip.innerHTML = `<strong>${esc(title)}</strong><br>${evCount} catatan korpus · ${manCount} manifest kapal<br><em>Klik untuk filter aktif / reset</em>`;
-      const rect = svg.parentElement.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 260, Math.max(12, ev.clientX - rect.left + 14)) + "px";
-      tip.style.top = Math.max(10, ev.clientY - rect.top - 12) + "px";
-      tip.hidden = false;
+    $("corpusSearch").addEventListener("input", (ev) => {
+      state.corpusSearch = ev.target.value;
+      renderCorpusTable();
     });
-    svg.addEventListener("mouseleave", () => {
-      tip.hidden = true;
-    });
-
     $("layerFilter").addEventListener("change", (ev) => {
       state.layer = ev.target.value;
-      renderActiveFilterStrip();
-      renderManifests();
-      renderEvidence();
+      renderCorpusTable();
     });
     $("originFilter").addEventListener("change", (ev) => {
       state.origin = ev.target.value;
-      renderMapStats();
-      renderActiveFilterStrip();
-      renderManifests();
-      renderEvidence();
+      renderCorpusTable();
     });
-    $("toggleHtr").addEventListener("change", (ev) => {
-      state.showHtr = ev.target.checked;
-      renderActiveFilterStrip();
-      renderManifests();
-      renderEvidence();
-    });
-    $("toggleVoc7964").addEventListener("change", (ev) => {
-      state.showVoc7964 = ev.target.checked;
-      renderActiveFilterStrip();
-      renderManifests();
-      renderEvidence();
-    });
-    $("searchBox").addEventListener("input", (ev) => {
-      state.search = ev.target.value;
-      renderActiveFilterStrip();
-      renderManifests();
-      renderClaims();
-      renderEvidence();
-    });
-
-    $("resetFiltersBtn").addEventListener("click", () => {
-      state.verdict = "ALL";
-      state.layer = "ALL";
-      state.origin = "ALL";
-      state.manifestCat = "ALL";
-      state.showHtr = true;
-      state.showVoc7964 = true;
-      state.search = "";
-      $("layerFilter").value = "ALL";
-      $("originFilter").value = "ALL";
-      $("toggleHtr").checked = true;
-      $("toggleVoc7964").checked = true;
-      $("searchBox").value = "";
-      document.querySelectorAll("#verdictFilters .pill, #manifestCatFilters .pill").forEach((b) => {
-        b.classList.toggle("active", b.dataset.verdict === "ALL" || b.dataset.mcat === "ALL");
-      });
-      renderAll();
-    });
-
-    $("drawerCloseBtn").addEventListener("click", closeDrawer);
-    $("inspectorBackdrop").addEventListener("click", closeDrawer);
-    document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && !$("inspectorDrawer").hidden) closeDrawer();
-    });
-    $("drawerCopyBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(lastCitationText);
-        $("drawerCopyStatus").textContent = "Sitasi disalin!";
-      } catch {
-        $("drawerCopyStatus").textContent = lastCitationText;
-      }
+    $("evidenceBody").addEventListener("click", (ev) => {
+      const tr = ev.target.closest("tr[data-eid]");
+      if (tr) showEvidenceSource(tr.dataset.eid);
     });
   }
 
   init().catch((err) => {
-    $("epistemicText").textContent = "Gagal memuat data Enclosure Salido: " + err;
+    $("stats").textContent = "Gagal memuat data: " + err;
   });
 })();
