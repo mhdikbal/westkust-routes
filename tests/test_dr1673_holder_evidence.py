@@ -32,7 +32,7 @@ class HolderEvidence(unittest.TestCase):
             self.assertGreaterEqual(len(quotes), 2, hid)
 
     def test_holder_count_and_no_new_kin_edges(self):
-        self.assertEqual(len(self.seed["holders"]), 409)          # +12 lapisan jabatan Aceh (add_aceh_office_1633_1707; 9 pemegang titled + 3 EUROPEAN_BESTOWED) | 78 + 4 pengirim/pembawa surat Indrapura (test_indrapura_royals_1673) + 36 pemegang Padang 1700-1715 + 15 pemegang pesisir 1700-1712 + 102 pemegang 1700-1790 dari tugas 37 + 6 pemegang wilayah dari tugas 38 + 8 pemegang borgtocht Cambang dan Indrapura 1682 + 71 pemegang jabatan kolektif 1700-1790 (2026-12-10)
+        self.assertEqual(len(self.seed["holders"]), 419)          # +12 lapisan jabatan Aceh (add_aceh_office_1633_1707; 9 pemegang titled + 3 EUROPEAN_BESTOWED) | 78 + 4 pengirim/pembawa surat Indrapura (test_indrapura_royals_1673) + 36 pemegang Padang 1700-1715 + 15 pemegang pesisir 1700-1712 + 102 pemegang 1700-1790 dari tugas 37 + 6 pemegang wilayah dari tugas 38 + 8 pemegang borgtocht Cambang dan Indrapura 1682 + 71 pemegang jabatan kolektif 1700-1790 (2026-12-10)
         self.assertEqual(len(self.seed["kin_edges"]), 54)  # 36 lama + 7 dari add_kin_1700_1790 (modul pemegang ini tidak menambah sisi)
         for h in self.h.values():
             self.assertEqual(h["identity_status"], "UNRESOLVED")

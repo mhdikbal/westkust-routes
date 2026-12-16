@@ -60,6 +60,38 @@ class NangsattiAuditWaves(unittest.TestCase):
         self.assertIn(("GM5", "326", "1689"), keys)
         self.assertIn(("8494", "0042;0043;0044", "1690"), keys)
 
+    def test_wave3_siguntur_holders_and_chain(self):
+        want_w3 = [
+            "H:RADJA_NANGSATTI_SEGOENTOR_1688",
+            "H:RADJA_NANSATTIJ_SEGOENTOR_1690",
+            "H:RADJA_NANGSATTI_SEGOENTER_1692",
+            "H:RADJA_NANSATTIJ_SIGOENTAR_1710",
+            "H:RADJA_NANGSATTI_SEGOENTHOR_1734",
+            "H:RADJA_NANGSATTI_SIGOENTOR_1737",
+            "H:RADJA_NANGSATTI_SIGOENTOR_1742_1743",
+            "H:RADJA_NANGSATTI_SIGUNTUR_1746",
+            "H:RADJA_NANGSATIE_SIGUNTUR_1751",
+            "H:RADJA_NANG_SATTIE_SIGUNTUR_1767",
+        ]
+        for hid in want_w3:
+            self.assertIn(hid, self.hm_seed, hid)
+            self.assertEqual(self.hm_seed[hid]["title_line_id"], "TITLE:RADJA_NANGSATTI", hid)
+            self.assertEqual(self.hm_seed[hid]["identity_status"], "UNRESOLVED", hid)
+            self.assertEqual(self.hm_viz[hid]["place_id"], "PLACE:SIGUNTUR", hid)
+
+        for hid in ("H:RADJA_NANGSATTI_SEGOENTER_1692", "H:RADJA_NANGSATTI_SEGOENTHOR_1734"):
+            self.assertNotIn("HTR_UNCHECKED", self.hm_seed[hid]["note"], hid)
+
+        # Seluruh pemegang PLACE:SIGUNTUR pada TITLE:RADJA_NANGSATTI (12 pemegang: 1688..1767) membentuk rantai ketat per tempat
+        sig_ids = want_w3[:3] + ["H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANSATTIJ_SIGOENTAR_1710", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"] + want_w3[4:]
+        pairs = {(e["from"], e["to"]) for e in self.viz["edges"] if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI"}
+        for a, b in zip(sig_ids, sig_ids[1:]):
+            self.assertIn((a, b), pairs)
+
+        keys = {(r["source_document"], r["source_page"], r["year"]) for r in self.lin}
+        self.assertIn(("GM5", "413;473-474;540", "1692"), keys)
+        self.assertIn(("GM9", "604", "1734"), keys)
+
 
 if __name__ == "__main__":
     unittest.main()

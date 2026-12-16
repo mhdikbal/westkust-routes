@@ -145,7 +145,134 @@ WAVE_2 = [
     ),
 ]
 
-HOLDERS = WAVE_2
+WAVE_3 = [
+    H_htr(
+        "H:RADJA_NANGSATTI_SEGOENTOR_1688",
+        "radja nangsatij van Regontor",
+        "Segoentor / Siguntur (Regontor, di atas Tarusan)",
+        "1688",
+        [ev("8493", "0214", 67, 70)],
+        "Laporan VOC 2 Sep 1688: menyebut 'radja nangsatij van Regontor' telah beberapa tahun memberontak terhadap Raja Tarusan dengan dukungan Panglima Radja Padang. Ejaan 'Regontor' adalah bacaan HTR untuk Segoentor. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANSATTIJ_SEGOENTOR_1690",
+        "Radja nangsattij tot segoenter / Radja nansattij",
+        "Segoentor / Siguntur (1690-1691; terkait Tigablas Cottas)",
+        "1690-1691",
+        [
+            ev("8494", "0292", 7, 11),
+            ev("8494", "0292", 24, 26),
+            ev("8494", "0293", 22, 26),
+            ev("8495", "0275", 22, 27),
+            ev("8495", "0276", 7, 16),
+        ],
+        "Surat Radja Nangsattij 13 Jan 1691 (8494_0292-0293, header halaman kedua salah cetak '1791'): menolak klaim tunduk pada Tarusan dan memaparkan silsilah matrilineal negeri ('mattanga Chaja' -> kakek 'radja badara' -> saudaranya 'Radja nansattij' ['desselfs broeder'] -> paman 'maharadja bassaar' -> paman 'Catib bandara' -> dirinya). Pada 21 Agt 1691 (8495_0275-0276) ia dan penghulu Tigablas Kota menjemput kaum kerabat mereka ('vrunden en bloet verwanten') yang dirusak Radja Hitam. " + NI,
+        "OTHER",
+    ),
+    H_print(
+        "H:RADJA_NANGSATTI_SEGOENTER_1692",
+        "Radja Nangsatti van Segoenter / Radja Nangsaty",
+        "Segoentor / Siguntur (boven Troussan)",
+        "1691-1692",
+        [
+            ev_doc("GM05", "docs/GM/GeneraleMissiven_5.md", 19170, 19173, "Dog de differenten, ontstaan tuschen den Radja Itam van Trouasang en Radja Nangsaty"),
+            ev_doc("GM05", "docs/GM/GeneraleMissiven_5.md", 21751, 21753, "(Panglima radja ondersteunt Radja Nangsaty in zijn geschil met Radja Hitam van Tarusan"),
+            ev_doc("GM05", "docs/GM/GeneraleMissiven_5.md", 24758, 24760, "Radja Nangsatti van Segoenter boven Troussan door het instorten van een gedeelte van een berg met eenige van de sijne daaronder gesmoort ende niet meer in desc werelt soude sijn,"),
+        ],
+        "GM V (26 Mar 1691 hlm. 413; 31 Jan 1692 hlm. 473-474; 11 Des 1692 hlm. 540): konflik bersenjata melawan Radja Hitam Tarusan dan pembakaran Barong-Barong Balantai; pada Des 1692 dilaporkan tewas tertimbun longsor gunung bersama sejumlah pengikutnya. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANSATTIJ_SIGOENTAR_1710",
+        "radja nansattij van sigoentar",
+        "Segoentor / Siguntur (sigoentar)",
+        "1710",
+        [ev("8501", "0199", 21, 26)],
+        "Surat 3 Nov 1710 dari Panglima Raja Laut dkk.: menyebut 'radja nansattij van sigoentar' sebagai sekutu Radja d'Ilheer di Bayang dan Gampon Malangit yang menekan Bayang dan Tarusan. " + NI,
+        "OTHER",
+    ),
+    H_print(
+        "H:RADJA_NANGSATTI_SEGOENTHOR_1734",
+        "hoofdregent Segoenthor Radja Nangsatti",
+        "Segoentor / Siguntur (Segoenthor)",
+        "1734",
+        [
+            ev_doc("GM09", "docs/GM/GLOBALISE/GM_9.txt", 28883, 28883, "den ouden Troussangsen vorst, die met sijne komst op Padang, mits ’t afsterven van den"),
+            ev_doc("GM09", "docs/GM/GLOBALISE/GM_9.txt", 28884, 28884, "hoofdregent Sot Segoenthor Radja Nangsatti sijne oude frivole pretensie, om dat regentschap"),
+            ev_doc("GM09", "docs/GM/GLOBALISE/GM_9.txt", 28888, 28888, "bestier van Segoenthor voormelt niet meer te willen bemoeyen, waarop uyt twee pretendenten,"),
+            ev_doc("GM09", "docs/GM/GLOBALISE/GM_9.txt", 28889, 28889, "beyde neven van den overledene, eenen Radja Bongsoe tot hoofd over die plaats"),
+            ev_doc("GM09", "docs/GM/GLOBALISE/GM_9.txt", 28890, 28890, "genomineerd was."),
+        ],
+        "GM IX (30 Nov 1734, 9 604:3-10): sepeninggal hoofdregent Segoenthor Radja Nangsatti, klaim raja Tarusan ditolak berdasarkan putusan Landraad 23 Nov 1692; dari dua kemenakan almarhum ('beyde neven'), Radja Bongsoe dicalonkan sebagai pengganti. Istilah 'neven' dicatat di catatan saja, tanpa menambah kin_edges. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANGSATTI_SIGOENTOR_1737",
+        "hooft ponglou van deese kleijne negorije Sigoentor radja Nangsatti",
+        "Segoentor / Siguntur (Sigoentor)",
+        "1736-1737",
+        [
+            ev("8533", "0080", 9, 14),
+            ev("8533", "0080", 27, 30),
+        ],
+        "Laporan 6 Jan 1737: hoofd penghulu Siguntur 'radja Nangsatti' didenda 20 rd karena memecat dan mengangkat penghulu bawahan secara sepihak, lalu diberhentikan 30 Jul 1736; pada 6 Agt 1736 pamannya ('zijn oom') Goenong Amar diangkat sementara sebagai pengganti yang paling berhak. Hubungan 'oom' dicatat apa adanya tanpa kin_edges. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANGSATTI_SIGOENTOR_1742_1743",
+        "hooft regent Radja Nangsatti (Sigoentor)",
+        "Segoentor / Siguntur (Sigoentoe / sigoentoer)",
+        "1742-1743",
+        [
+            ev("8543", "0028", 18, 24),
+            ev("8545", "0096", 3, 6),
+            ev("8545", "0096", 20, 24),
+            ev("8545", "0096", 32, 34),
+            ev("8545", "0097", 3, 10),
+        ],
+        "Laporan 12 Apr 1742 & 27 Feb 1742/1743: penghulu Siguntur menyatakan dipaksa hoofd regent Radja Nangsatti dan Radja Pagger Olijang melawan VOC; ia diusir dan digantikan oleh saudaranya ('broeder') Radja Kietjel/Kitjif atas kesaksian Radja Tarusan. Hubungan saudara dicatat tanpa kin_edges. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANGSATTI_SIGUNTUR_1746",
+        "Radsa Nangsattij hoofd regent van higontor",
+        "Segoentor / Siguntur (higontor)",
+        "1746",
+        [
+            ev("8548", "0184", 10, 14),
+            ev("8548", "0184", 31, 34),
+        ],
+        "Rapat 11 Jul 1746: hoofd regent Siguntur 'Radsa Nangsattij' menolak membayar denda dari sidang 23 Mei dan menolak datang ke Padang bersama para penghulu sehingga mereka memohon hoofd regent baru. Ejaan HTR 'higontor' = Siguntur. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANGSATIE_SIGUNTUR_1751",
+        "hoofd Regent dier Negorije Radja Nangsatie",
+        "Segoentor / Siguntur (Pegoeintour)",
+        "1751",
+        [
+            ev("8553", "0195", 7, 11),
+            ev("8553", "0195", 22, 26),
+        ],
+        "Laporan 27 Des 1751: hoofd Regent Siguntur 'Radja Nangsatie' hadir di Padang mengajukan dua calon penghulu Siguntur (Dewa Pansour dan Radja Moedo); rapat memilih Dewa Pansour karena Radja Moedo masih terlalu muda. Ejaan HTR 'Pegoeintour' = Segoentour. " + NI,
+        "OTHER",
+    ),
+    H_htr(
+        "H:RADJA_NANG_SATTIE_SIGUNTUR_1767",
+        "Radja Nang Sattie, Hoofd van eene andere negorie Siguntur genaamt",
+        "Segoentor / Siguntur",
+        "1767",
+        [
+            ev("8569", "0077", 2, 5),
+            ev("8569", "0079", 14, 17),
+        ],
+        "Laporan 15 Des 1767 (8569_0077, 0079): 'Radja Nang Sattie', kepala sebuah negeri lain bernama Siguntur, memanggil penduduk yang melarikan diri dan melaporkan Panglima (di hadapan Raja Tarusan, Vaandrig Bugis, dan Penghulu Padang) atas tuduhan menyokong Barong Balantai. " + NI,
+        "OTHER",
+    ),
+]
+
+HOLDERS = WAVE_2 + WAVE_3
 
 
 def apply_seed(raw):

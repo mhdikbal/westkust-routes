@@ -112,7 +112,8 @@ class PlaceContextAndPassage(unittest.TestCase):
         tc_ns = [e for e in V["edges"] if e["type"] == "TITLE_CHAIN" and e.get("title_line_id") == "TITLE:RADJA_NANGSATTI"]
         self.assertTrue(tc_ns)
         pairs = {(e["from"], e["to"]) for e in tc_ns}
-        self.assertIn(("H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"), pairs)
+        self.assertIn(("H:RADJA_NANGSATTI_SEGOENTOR_1707", "H:RADJA_NANSATTIJ_SIGOENTAR_1710"), pairs)
+        self.assertIn(("H:RADJA_NANSATTIJ_SIGOENTAR_1710", "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725"), pairs)
         for e in tc_ns:
             self.assertEqual(HM[e["from"]]["place_id"], HM[e["to"]]["place_id"])
             self.assertNotEqual(HM[e["from"]]["place_id"], "PLACE:UMUM")
