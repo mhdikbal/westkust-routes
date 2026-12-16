@@ -378,10 +378,10 @@ class VizExport(unittest.TestCase):
         self.assertIn("Raja Muda", mo["note"])
 
     def test_size_budget(self):
-        # Batas 2.000.000 -> 2.500.000 (2026-12-10): ukuran ini dihitung pada keluaran dumps() ber-indent (agar diff mudah dibaca); muatan kompak yang diurai peramban
-        # hanya ~1,65 MB. Lapisan baru (reading_markers, office_statements, place_attributions) dan 285 pemegang melewati 2 MB; ranji 1700-1790 masih akan bertambah.
-        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 2_500_000)
-        self.assertLess(len(json.dumps(self.v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 2_000_000)  # muatan kompak tetap di bawah batas lama
+        # Batas 2.000.000 -> 2.500.000 (2026-12-10), lalu 2.500.000 -> 3.000.000 pretty / 2.500.000 kompak (2026-12-16):
+        # gelombang audit Nangsatti menambah pemegang 400 -> 428 dan linimasa 293 -> 322 baris.
+        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 3_000_000)
+        self.assertLess(len(json.dumps(self.v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 2_500_000)
 
     def test_offices_layer_exported_with_three_evidence_classes_and_no_descent_fields(self):
         self.assertIn("offices", self.v)
@@ -581,7 +581,7 @@ class VizExport(unittest.TestCase):
         csv_path = ROOT / "data/research/linimasa_events.csv"
         with open(csv_path, newline="", encoding="utf-8") as fh:
             expected_total = sum(1 for _ in csv.DictReader(fh))
-        self.assertEqual(expected_total, 293)  # 198 + 2 borgtocht Nationaal Archief 8488 (1682) + 10 lapisan jabatan Aceh (add_aceh_office_1633_1707) + 17 baris HTR (add_htr_linimasa_1686_1702)
+        self.assertEqual(expected_total, 302)  # 198 + 2 borgtocht Nationaal Archief 8488 (1682) + 10 lapisan jabatan Aceh (add_aceh_office_1633_1707) + 17 baris HTR (add_htr_linimasa_1686_1702)
 
         tl = self.v["timeline"]
         self.assertIsInstance(tl, dict)

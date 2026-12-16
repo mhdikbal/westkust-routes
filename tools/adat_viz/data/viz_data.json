@@ -29650,13 +29650,15 @@
    "ids": [
     "R3-061",
     "R3-067",
-    "R3-068"
+    "R3-068",
+    "H:NANSATY_SIRUKAM_KUBUANG_1667"
    ],
-   "n": 3,
+   "n": 4,
    "names": [
     "Radja Timolbreny",
     "d'Hato Sanporna Boeny; d'Hato ",
-    "Banthara Besaer; Radja Indramo"
+    "Banthara Besaer; Radja Indramo",
+    "Nansaty van de stadt Sieronkam"
    ],
    "place_id": "PLACE:KUBUANG_TIGO_BALEH",
    "x": 47,
@@ -31014,12 +31016,14 @@
   {
    "ids": [
     "H:MAHARADJA_INDRA_PADANG_1702",
-    "H:RADJA_EBRAHIM_PADANG_1702"
+    "H:RADJA_EBRAHIM_PADANG_1702",
+    "H:RADJA_NANGSATT_PADANG_1702"
    ],
-   "n": 2,
+   "n": 3,
    "names": [
     "Maharadja Indra",
-    "Radja Ebrahim ofte panglima Ti"
+    "Radja Ebrahim ofte panglima Ti",
+    "radja Nangsatt (cammanackan va"
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
@@ -31301,17 +31305,18 @@
     "H:KOLEKTIF_PENGHULU_PADANG_1717",
     "H:KOLEKTIF_REGENT_PADANG_1717",
     "H:ORANGKAJA_KITCHIL_PADANG_1717",
+    "H:RADJA_NAN_SATIJ_PADANG_1717",
     "H:RADJA_PARAMPOETAN_PADANG_1717",
     "H:SOUIAN_ABDUI_JAHL_PADANG_1717"
    ],
-   "n": 6,
+   "n": 7,
    "names": [
     "de panglima en 12 penghu/us va",
     "de panglima en 12 penghu/us va",
     "de Padangse regenten",
     "Orangkaja Kitchil",
-    "Radja parampoetan van Padang",
-    "Souian AbduI Jahl"
+    "radja nan satij (Padang)",
+    "Radja parampoetan van Padang"
    ],
    "place_id": "PLACE:PADANG",
    "x": 21,
@@ -32698,6 +32703,20 @@
   },
   {
    "ids": [
+    "H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690"
+   ],
+   "n": 1,
+   "names": [
+    "Radja wangsattij / Radja Nangs"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 50,
+   "year": 1675,
+   "z": 0
+  },
+  {
+   "ids": [
     "R8-0006"
    ],
    "n": 1,
@@ -32780,6 +32799,20 @@
   },
   {
    "ids": [
+    "H:RADJA_NANG_SACKTY_TAMBANG_1689"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Nang Sackty, opsiender v"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 64,
+   "year": 1689,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:SRI_NARA_NOPLACE_1718"
    ],
    "n": 1,
@@ -32850,6 +32883,20 @@
   },
   {
    "ids": [
+    "H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738"
+   ],
+   "n": 1,
+   "names": [
+    "Ponghoulou van Kleijn Silida R"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 113,
+   "year": 1738,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:RADJA_NANGSATTI_SILLIDA_1740"
    ],
    "n": 1,
@@ -32860,6 +32907,48 @@
    "x": 56,
    "y": 115,
    "year": 1740,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATTI_SILLIDA_1746"
+   ],
+   "n": 1,
+   "names": [
+    "het hooftregentje Radja nangsa"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 121,
+   "year": 1746,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATIE_SILLIDA_1751"
+   ],
+   "n": 1,
+   "names": [
+    "den vorigen pagter radja Nangs"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 126,
+   "year": 1751,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_NANGSATTIJ_SILLIDA_1755"
+   ],
+   "n": 1,
+   "names": [
+    "radja nangsattij (tot poughul "
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 56,
+   "y": 129,
+   "year": 1754,
    "z": 0
   },
   {
@@ -34605,6 +34694,192 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
+     "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
+     "label": "datou nang sattij van tigalaros",
+     "period": [
+      1712,
+      1712
+     ],
+     "place_id": "PLACE:SUNGAI_PAGU",
+     "polity": "SUNGAI_PAGU"
+    },
+    {
+     "id": "H:NANSATY_SIRUKAM_KUBUANG_1667",
+     "label": "Nansaty van de stadt Sieronkam Songey Kapayangh",
+     "period": [
+      1667,
+      1667
+     ],
+     "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+     "polity": "MINANGKABAU"
+    },
+    {
+     "id": "H:RADJA_NANGSATIE_SILLIDA_1751",
+     "label": "den vorigen pagter radja Nangsatie",
+     "period": [
+      1751,
+      1751
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTIJ_SILLIDA_1755",
+     "label": "radja nangsattij (tot poughul van zillida genomineert)",
+     "period": [
+      1754,
+      1755
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
+     "label": "Ponghoulou van Kleijn Silida Radja nangsatti",
+     "period": [
+      1738,
+      1738
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
+     "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
+     "period": [
+      1671,
+      1671
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690",
+     "label": "Radja wangsattij / Radja Nangsatti (toesigter en hooft over de negorij Moara tambang)",
+     "period": [
+      1675,
+      1675
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_PRIAMAN_1733",
+     "label": "Radja nangsatti (makker van den dief radja Mage)",
+     "period": [
+      1733,
+      1733
+     ],
+     "place_id": "PLACE:PRIAMAN",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
+     "label": "radia nangsattij van segoentor",
+     "period": [
+      1707,
+      1707
+     ],
+     "place_id": "PLACE:SIGUNTUR",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1728",
+     "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
+     "period": [
+      1728,
+      1728
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1740",
+     "label": "Malim Soetan en Radja Nangsatti (huurders der Sillidale mijnen)",
+     "period": [
+      1740,
+      1740
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTI_SILLIDA_1746",
+     "label": "het hooftregentje Radja nangsattij",
+     "period": [
+      1746,
+      1746
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANGSATTY_PADANG_1705",
+     "label": "Radja Nangsatty",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_NANGSATT_PADANG_1702",
+     "label": "radja Nangsatt (cammanackan vanden ouden panglima sulthan abdul Cacquir)",
+     "period": [
+      1702,
+      1702
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_NANG_SACKTY_TAMBANG_1689",
+     "label": "Radja Nang Sackty, opsiender van de negorije ofte markt aldaar",
+     "period": [
+      1689,
+      1689
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
+     "label": "den outste van sigountor gen: radja nang satij",
+     "period": [
+      1725,
+      1725
+     ],
+     "place_id": "PLACE:SIGUNTUR",
+     "polity": "OTHER"
+    },
+    {
+     "id": "H:RADJA_NAN_SATIJ_PADANG_1717",
+     "label": "radja nan satij (Padang)",
+     "period": [
+      1717,
+      1717
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    }
+   ],
+   "label": "Radja Nangsatti (Moro Tambang / Sillida)",
+   "n_places": 6,
+   "place_ids": [
+    "PLACE:KUBUANG_TIGO_BALEH",
+    "PLACE:PADANG",
+    "PLACE:PRIAMAN",
+    "PLACE:SIGUNTUR",
+    "PLACE:SILLIDA",
+    "PLACE:SUNGAI_PAGU"
+   ],
+   "title_line_id": "TITLE:RADJA_NANGSATTI"
+  },
+  {
+   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
+   "holders": [
+    {
      "id": "H:BENDAHARA_ACEH_PERAK_1655",
      "label": "Dato bandara (jabatan di Perak, dikuasakan Ratu Aceh); Bendahara Darusalam penanda tangan utama",
      "period": [
@@ -34744,101 +35019,6 @@
     "PLACE:PADANG"
    ],
    "title_line_id": "TITLE:BENDAHARA"
-  },
-  {
-   "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
-   "holders": [
-    {
-     "id": "H:DATOU_NANG_SATTIJ_TIGALAROS_1712",
-     "label": "datou nang sattij van tigalaros",
-     "period": [
-      1712,
-      1712
-     ],
-     "place_id": "PLACE:SUNGAI_PAGU",
-     "polity": "SUNGAI_PAGU"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-     "label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
-     "period": [
-      1671,
-      1671
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_PRIAMAN_1733",
-     "label": "Radja nangsatti (makker van den dief radja Mage)",
-     "period": [
-      1733,
-      1733
-     ],
-     "place_id": "PLACE:PRIAMAN",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
-     "label": "radia nangsattij van segoentor",
-     "period": [
-      1707,
-      1707
-     ],
-     "place_id": "PLACE:SIGUNTUR",
-     "polity": "OTHER"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SILLIDA_1728",
-     "label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
-     "period": [
-      1728,
-      1728
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTI_SILLIDA_1740",
-     "label": "Malim Soetan en Radja Nangsatti (huurders der Sillidale mijnen)",
-     "period": [
-      1740,
-      1740
-     ],
-     "place_id": "PLACE:SILLIDA",
-     "polity": "BANDAR_X"
-    },
-    {
-     "id": "H:RADJA_NANGSATTY_PADANG_1705",
-     "label": "Radja Nangsatty",
-     "period": [
-      1705,
-      1705
-     ],
-     "place_id": "PLACE:PADANG",
-     "polity": "PADANG"
-    },
-    {
-     "id": "H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
-     "label": "den outste van sigountor gen: radja nang satij",
-     "period": [
-      1725,
-      1725
-     ],
-     "place_id": "PLACE:SIGUNTUR",
-     "polity": "OTHER"
-    }
-   ],
-   "label": "Radja Nangsatti (Moro Tambang / Sillida)",
-   "n_places": 5,
-   "place_ids": [
-    "PLACE:PADANG",
-    "PLACE:PRIAMAN",
-    "PLACE:SIGUNTUR",
-    "PLACE:SILLIDA",
-    "PLACE:SUNGAI_PAGU"
-   ],
-   "title_line_id": "TITLE:RADJA_NANGSATTI"
   },
   {
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
@@ -38375,6 +38555,24 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:RADJA_NANGSATT_PADANG_1702",
+   "id": "TC:H:RADJA_NANGSATT_PADANG_1702->H:RADJA_NANGSATTY_PADANG_1705",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:PADANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTY_PADANG_1705",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTY_PADANG_1705",
+   "id": "TC:H:RADJA_NANGSATTY_PADANG_1705->H:RADJA_NAN_SATIJ_PADANG_1717",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:PADANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NAN_SATIJ_PADANG_1717",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:RADJA_NANGSATTI_SEGOENTOR_1707",
    "id": "TC:H:RADJA_NANGSATTI_SEGOENTOR_1707->H:RADJA_NANG_SATIJ_SIGOUNTOR_1725",
    "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -38385,7 +38583,25 @@
   },
   {
    "from": "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
-   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1671->H:RADJA_NANGSATTI_SILLIDA_1728",
+   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1671->H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690",
+   "id": "TC:H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690->H:RADJA_NANG_SACKTY_TAMBANG_1689",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANG_SACKTY_TAMBANG_1689",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANG_SACKTY_TAMBANG_1689",
+   "id": "TC:H:RADJA_NANG_SACKTY_TAMBANG_1689->H:RADJA_NANGSATTI_SILLIDA_1728",
    "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "place_id": "PLACE:SILLIDA",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
@@ -38394,11 +38610,47 @@
   },
   {
    "from": "H:RADJA_NANGSATTI_SILLIDA_1728",
-   "id": "TC:H:RADJA_NANGSATTI_SILLIDA_1728->H:RADJA_NANGSATTI_SILLIDA_1740",
+   "id": "TC:H:RADJA_NANGSATTI_SILLIDA_1728->H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
+   "id": "TC:H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738->H:RADJA_NANGSATTI_SILLIDA_1740",
    "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "place_id": "PLACE:SILLIDA",
    "title_line_id": "TITLE:RADJA_NANGSATTI",
    "to": "H:RADJA_NANGSATTI_SILLIDA_1740",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTI_SILLIDA_1740",
+   "id": "TC:H:RADJA_NANGSATTI_SILLIDA_1740->H:RADJA_NANGSATTI_SILLIDA_1746",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTI_SILLIDA_1746",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATTI_SILLIDA_1746",
+   "id": "TC:H:RADJA_NANGSATTI_SILLIDA_1746->H:RADJA_NANGSATIE_SILLIDA_1751",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATIE_SILLIDA_1751",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_NANGSATIE_SILLIDA_1751",
+   "id": "TC:H:RADJA_NANGSATIE_SILLIDA_1751->H:RADJA_NANGSATTIJ_SILLIDA_1755",
+   "note": "Urutan tahun pada garis gelar yang sama di lokasi yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "place_id": "PLACE:SILLIDA",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "to": "H:RADJA_NANGSATTIJ_SILLIDA_1755",
    "type": "TITLE_CHAIN"
   },
   {
@@ -39832,13 +40084,6 @@
    "type": "SAME_PASSAGE"
   },
   {
-   "from": "H:NACHODA_LELA_PADANG_1705",
-   "id": "SP:H:NACHODA_LELA_PADANG_1705->H:RADJA_NANGSATTY_PADANG_1705",
-   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
-   "to": "H:RADJA_NANGSATTY_PADANG_1705",
-   "type": "SAME_PASSAGE"
-  },
-  {
    "from": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
    "id": "SP:H:KOLEKTIF_PENGHULU_PRIAMAN_1724->H:RA_JA_MINANGKELANG_AIRHA_I_1724",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
@@ -40091,7 +40336,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "908742e117a2d2ff463ee564dec0dab39775d77c57fc521dc1a49fbef6847875"
+  "seed_sha256": "fa7aa63641d8804d5f5cd3d0c905cbaba1e77543ed4e6c7be3a7ab0f0cb70c72"
  },
  "generic_forms": [
   {
@@ -47017,6 +47262,52 @@
    "z": 1.5
   },
   {
+   "cluster": {
+    "x": 47.58,
+    "y": 42,
+    "z": -9.244
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1666-1667.md",
+      "line_end": 14724,
+      "line_start": 14724,
+      "volume": "DR1666-1667"
+     },
+     "quote": "met de nedrigheyt Nansaty"
+    },
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1666-1667.md",
+      "line_end": 14728,
+      "line_start": 14727,
+      "volume": "DR1666-1667"
+     },
+     "quote": "de stadt Sieronkam Songey Kapayangh ende ses raetsheeren in Sierokam Songey Kapayangh;"
+    }
+   ],
+   "id": "H:NANSATY_SIRUKAM_KUBUANG_1667",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Nansaty van de stadt Sieronkam Songey Kapayangh",
+   "note": "[nangsatti_audit_waves] Atestasi cetak paling awal di korpus VOC (Dagh-Register 18 Juni 1667): surat bersama penguasa Sirukam Sungai Kapayang dan enam raetsheeren kepada Batavia. Wilayah Solok / Kubuang Tigo Baleh. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1667,
+    1667
+   ],
+   "place_hint": "Sieronkam Songey Kapayangh (Sirukam, Solok / Kubuang Tigo Baleh)",
+   "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+   "polity": "MINANGKABAU",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 42.0,
+   "z": 0.0
+  },
+  {
    "anchor": "H:COUSIJN_KEYSER_1676",
    "cluster": {
     "x": 94.594,
@@ -51375,6 +51666,78 @@
   },
   {
    "cluster": {
+    "x": 56.0,
+    "y": 126,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8552_0837.txt",
+      "line_end": 17,
+      "line_start": 11,
+      "volume": "NA8552"
+     },
+     "quote": "Den Pagt der Zilidase Mijnen g’Expirieert zijnde hebben wij deselve op den 8:e Jann: Jongstz: weder voor 3 Jaeren publicq op geveijld, als wanneer den vorigen pagter radja Nangsatie tegens den ouden prijs van Rd:s 30/ jaers dezelve weder heeft ingemeijnd. —"
+    }
+   ],
+   "id": "H:RADJA_NANGSATIE_SILLIDA_1751",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "den vorigen pagter radja Nangsatie",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat Padang 15 April 1751: pada lelang umum 8 Jan 1751 sewa tambang Sillida kembali diambil oleh penyewa sebelumnya, 'radja Nangsatie', untuk 3 tahun dengan harga 30 rd/tahun. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1751,
+    1751
+   ],
+   "place_hint": "Sillida (Salido)",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 126.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 56.0,
+    "y": 129,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8557_0293.txt",
+      "line_end": 25,
+      "line_start": 19,
+      "volume": "NA8557"
+     },
+     "quote": "tot radja nangsattij is Sillida instteede van de door ou„ tot poughul van zillula genomineert „derdom ontslaagene Paducco radja nanglattij daer toe genomineert is en Eijndelijk dat"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTIJ_SILLIDA_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja nangsattij (tot poughul van zillida genomineert)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Laporan Padang 23 April [1755] (header mesin '176', di antara seri 23 Feb 1755): 'radja nangsattij' dicalonkan sebagai penghulu Sillida menggantikan 'Paducco radja nanglattij' yang diberhentikan karena lanjut usia. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1754,
+    1755
+   ],
+   "place_hint": "Sillida (Salido)",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 129.5,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 95.0,
     "y": 85,
     "z": 0.0
@@ -51407,6 +51770,72 @@
    "voc": null,
    "x": 70.0,
    "y": 85.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 56.0,
+    "y": 113,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8535_0091.txt",
+      "line_end": 42,
+      "line_start": 36,
+      "volume": "NA8535"
+     },
+     "quote": "aen eenen radja Nangsatte voor den 10„e xber: vehuurd, voor de tijd van 5. Jaeren over„ Vijff agter een volgende Iaeren, aen gelaten den Ponghoulou van Kleijn Silida Radja."
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8535_0092.txt",
+      "line_end": 9,
+      "line_start": 6,
+      "volume": "NA8535"
+     },
+     "quote": "Radja nangsatti, te saemen en onder borgtogt van den Inlands Coopman al„ =hier Malim Soetan voor een somma voor de Sommavan rd„s 160: 's Jaars, met Conditie van"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_10.txt",
+      "line_end": 4610,
+      "line_start": 4610,
+      "volume": "GM10"
+     },
+     "quote": "aan den ponghoulo van Klijn Sillida, Radja Nangsatti, te samen met en onder borgtogt"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_10.txt",
+      "line_end": 4611,
+      "line_start": 4611,
+      "volume": "GM10"
+     },
+     "quote": "van den inlands koopman tot Padang Malim Soetan,"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Ponghoulou van Kleijn Silida Radja nangsatti",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Kontrak sewa tambang Sillida 10 Des 1737 / mulai 1 Jan 1738 untuk 5 tahun seharga 160 rd/tahun bersama dan di bawah jaminan pedagang Padang Malim Soetan (juga tercatat di GM X 31 Mar 1738, 10 96:33). Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1738,
+    1738
+   ],
+   "place_hint": "Klijn Sillida (Salido)",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 113.0,
    "z": 0.0
   },
   {
@@ -51456,6 +51885,72 @@
    },
    "x": 70.0,
    "y": 46.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 56.0,
+    "y": 50,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0042.txt",
+      "line_end": 28,
+      "line_start": 26,
+      "volume": "NA8494"
+     },
+     "quote": "eerst met goedvinding van d’ E. Comp: en den ooverleden panglima sirre narre van Sillida a:o 1675: aangestelt den maleijer Radja wangsattij als toesigter en hooft:"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0042.txt",
+      "line_end": 38,
+      "line_start": 37,
+      "volume": "NA8494"
+     },
+     "quote": "keijser van Jndrapoura, den Coning van Majutte, en die van Baijang toegestaan, dat desen radja nangsattij"
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0043.txt",
+      "line_end": 16,
+      "line_start": 12,
+      "volume": "NA8494"
+     },
+     "quote": "1687: -. novemb:r dat hij Nangsattij weder door d’E. H=r Commissaris lobs op de stercke voorspraak vand’ h:r Berghopman Muller met kennisse van de Sillidase Regenten is aangestelt met een salaris van 4: R. d=rs permaand, dat nu tot ult:o Junij 1689: heeft geconti=."
+    },
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0044.txt",
+      "line_end": 24,
+      "line_start": 22,
+      "volume": "NA8494"
+     },
+     "quote": "â vier R. d=rs s'maands sijn blijven voortloopen, met eenen Radja Nangsatti, en poungloun Canwal, mede bij de Tambang somwijlen twee poungloun Cauwels,"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTI_MORO_TAMBANG_1675_1690",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja wangsattij / Radja Nangsatti (toesigter en hooft over de negorij Moara tambang)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Laporan VOC 20 April 1690 (lebih awal 34 tahun daripada laporan 1724 di 8514_0100-0107): menyatakan 'Radja wangsattij' / 'radja nangsattij' pertama kali diangkat pada a:o 1675 (bukan 1670/71) dengan persetujuan VOC dan almarhum Panglima Sirre Narre van Sillida, sepengetahuan Indrapura, Majutte, dan Bayang (pensiun 40 rd/th 1676-1682); diangkat ulang Nov 1687 oleh Commissaris Lobs bergaji 4 rd/bulan, berdampingan dengan 'poungoul caul' / 'Cawal' (Penghulu Kawal) yang diangkat sejak Feb 1686 juga bergaji 4 rd/bulan. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1675,
+    1675
+   ],
+   "place_hint": "Moro Tambang (Moara Tambang, Salido/Sillida)",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 50.0,
    "z": 0.0
   },
   {
@@ -51627,6 +52122,62 @@
   },
   {
    "cluster": {
+    "x": 56.0,
+    "y": 121,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8547_0037.txt",
+      "line_end": 21,
+      "line_start": 18,
+      "volume": "NA8547"
+     },
+     "quote": "een lieffhebber gevonden, dat ons het hooftregentje Radja nangsattij heeft doen roepen, om hem daar toe te animeeren, die ook dezelve onder P=mo 8ber„ voor Rrd=s. 30:—. heeft aangenomen, maar aangesien"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_11.txt",
+      "line_end": 25892,
+      "line_start": 25892,
+      "volume": "GM11"
+     },
+     "quote": "ministers hebben Radja Nangsattij moeten persuadeeren deselve voor 3 jaren tegen 30"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_11.txt",
+      "line_end": 25893,
+      "line_start": 25893,
+      "volume": "GM11"
+     },
+     "quote": "rds. ’s jaars over te nemen,"
+    }
+   ],
+   "id": "H:RADJA_NANGSATTI_SILLIDA_1746",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "het hooftregentje Radja nangsattij",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Laporan Padang 17 Mar 1746 (8547_0037) & GM XI 31 Des 1747 (11 539:47): karena lelang tambang Sillida tak ada peminat, VOC membujuk 'hooftregentje Radja nangsattij' menyewanya seharga 30 rd/tahun (1745-1746 lalu diperpanjang 3 tahun). Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1746,
+    1746
+   ],
+   "place_hint": "Sillida (Salido)",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 121.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 22.682,
     "y": 80,
     "z": 1.418
@@ -51659,6 +52210,78 @@
    "voc": null,
    "x": 70.0,
    "y": 80.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 21.068,
+    "y": 77,
+    "z": -0.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0436.txt",
+      "line_end": 25,
+      "line_start": 23,
+      "volume": "NA8368"
+     },
+     "quote": "hebben te verwagten, sijnde de cammanackans vanden ouden panglima sulthan abdul Cacquir en radja Nangsatt personen dewelcke in geenendeele uE hoog Ed.s tot die waardigheijt"
+    }
+   ],
+   "id": "H:RADJA_NANGSATT_PADANG_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja Nangsatt (cammanackan vanden ouden panglima sulthan abdul Cacquir)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat Padang 25 September 1702: disebut bersama Sulthan Abdul Cacquir sebagai kemenakan ('cammanackans') panglima lama; dinilai tidak cakap memegang pemerintahan. Istilah 'cammanackans' dicatat apa adanya tanpa menambah sisi kerabat sebelum hubungan ke pemegang panglima lama dipastikan. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 77.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
+    "x": 56.0,
+    "y": 64,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_5.md",
+      "line_end": 15229,
+      "line_start": 15224,
+      "volume": "GM05"
+     },
+     "quote": "Radja Nang Sackty, opsiender van de negorije ofte markt aldaar"
+    }
+   ],
+   "id": "H:RADJA_NANG_SACKTY_TAMBANG_1689",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Nang Sackty, opsiender van de negorije ofte markt aldaar",
+   "note": "[nangsatti_audit_waves] GM V (30 Des 1689, hlm. 326): pengawas negeri/pasar di tambang Sillida ditahan di Padang terkait perkara pemerasan dan arak Berghopman Muller serta sempat mencoba 'hamok'. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1689,
+    1689
+   ],
+   "place_hint": "Sillida (Salido / Tambang)",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 64.0,
    "z": 0.0
   },
   {
@@ -51753,6 +52376,42 @@
    "x": 250.0,
    "y": 91.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 19.917,
+    "y": 92,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "?",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8506_0046.txt",
+      "line_end": 31,
+      "line_start": 26,
+      "volume": "NA8506"
+     },
+     "quote": "den panalima ende 12.' Ponghoelos van padangh versoeken seer Eerbiedigh: aen den heere gouverneur generael en de raden van Jndia, dat aen haer gunstelijk magwerden geaccordeert dat radja nan satij voor desen door den Capitain"
+    }
+   ],
+   "id": "H:RADJA_NAN_SATIJ_PADANG_1717",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "radja nan satij (Padang)",
+   "note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Surat Panglima dan 12 Penghulu Padang pertengahan April 1717 kepada Batavia: memohon agar 'radja nan satij' yang dahulu dibawa kapten Melayu dari Padang (pengasingan) diizinkan pulang. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
+   "period": [
+    1717,
+    1717
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_NANGSATTI",
+   "voc": null,
+   "x": 70.0,
+   "y": 92.0,
+   "z": 0.0
   },
   {
    "anchor": null,
@@ -52174,9 +52833,9 @@
   },
   {
    "cluster": {
-    "x": 19.917,
+    "x": 22.038,
     "y": 92,
-    "z": -0.192
+    "z": -0.66
    },
    "evidence": [
     {
@@ -54675,9 +55334,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 22.038,
+    "x": 20.65,
     "y": 92,
-    "z": -0.66
+    "z": 1.301
    },
    "evidence": [
     {
@@ -65866,9 +66525,9 @@
    "id": "PLACE:SILLIDA",
    "label": "Sillida / Salida",
    "lane_z": 0,
-   "last_year": 1740,
+   "last_year": 1755,
    "n_attestations": 70,
-   "n_holders": 19,
+   "n_holders": 25,
    "pattern": "[sz]ill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [
     {
@@ -66008,7 +66667,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 95,
-   "n_holders": 122,
+   "n_holders": 124,
    "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -66451,7 +67110,7 @@
    "lane_z": -10,
    "last_year": 1755,
    "n_attestations": 3,
-   "n_holders": 1,
+   "n_holders": 2,
    "pattern": "tigablas|tiga\\s*blas|13\\s*kota|\\btello\\b|\\bsolock\\b|\\bgougo\\b|siero[mn]?kam|kapayang|tchoupac|moorha\\s*panas|\\banou\\b|\\btalang\\b|kubuang|cubuang",
    "researcher_glosses": [
     {
@@ -75661,6 +76320,14 @@
     "source_page": "385",
     "title": "Sillida & Pulau Cingkuak diserahkan ke VOC",
     "year": 1667
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-294",
+    "source_document": "1666-1667",
+    "source_page": "299-300",
+    "title": "DR 18 Juni 1667: surat bersama penguasa pedalaman Solok/Kubuang Tigo Baleh kepada Batavia, termasuk \"Nansaty van de stadt Sieronkam Songey Kapayangh\" bersama enam raetsheeren",
+    "year": 1667
    }
   ],
   "1668": [
@@ -76257,6 +76924,14 @@
     "source_page": "51",
     "title": "Bendera Inggris dikibarkan di Silebar (1689); orang Melayu enggan berdagang karena intimidasi Belanda (atribusi EIC)",
     "year": 1689
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-295",
+    "source_document": "GM5",
+    "source_page": "326",
+    "title": "GM 30 Desember 1689: Radja Nang Sackty, pengawas negeri/pasar di tambang Sillida, ditahan di Padang terkait skandal Muller dan sempat mencoba mengamuk",
+    "year": 1689
    }
   ],
   "1690": [
@@ -76274,6 +76949,14 @@
     "source_document": "8494",
     "source_page": "0058;0059",
     "title": "Surat Melayu penghulu dan orangkaya Priaman: tanpa kepala sejak lama, mereka mohon Commandeur dan Panglima Chaija Radja menetapkan \"panglima Radja kachil\" sebagai kepala dan panglima Priaman",
+    "year": 1690
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-296",
+    "source_document": "8494",
+    "source_page": "0042;0043;0044",
+    "title": "Laporan 20 April 1690: Radja Nangsatti (ditulis juga Wangsattij) pertama diangkat di Moro Tambang tahun 1675 bersama Panglima Sirre Narre (pensiun 40 rd/th); sejak Feb 1686 diangkat poungoul caul (4 rd/bln) untuk pengadaan kayu tambang, disusul pengangkatan ulang Nangsatti Nov 1687 (4 rd/bln)",
     "year": 1690
    }
   ],
@@ -76528,6 +77211,14 @@
     "source_document": "8368",
     "source_page": "0170;0171",
     "title": "Daftar surat 1702: surat Melayu regent Priaman kepada Panglima Radja dan Maradja; rapport Capt Joannes Erstine tentang penguasa Pauh dan Cottatenga",
+    "year": 1702
+   },
+   {
+    "event_type": "suksesi",
+    "id": "LM-297",
+    "source_document": "8368",
+    "source_page": "0436",
+    "title": "September 1702: laporan Padang menolak pencalonan kemenakan panglima lama, Sulthan Abdul Cacquir dan Radja Nangsatt, karena dinilai tidak cakap memerintah",
     "year": 1702
    }
   ],
@@ -76929,6 +77620,14 @@
     "source_page": "0179",
     "title": "Surat Melayu-Prancis? Radja Parampoetan dari Padang kepada Gubernur Jenderal van Swoll, putri panglima radja yang wafat",
     "year": 1717
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-298",
+    "source_document": "8506",
+    "source_page": "0046",
+    "title": "April 1717: Panglima dan 12 Penghulu Padang memohon agar Radja Nan Satij yang dahulu dibawa kapten Melayu dari Padang diizinkan kembali",
+    "year": 1717
    }
   ],
   "1718": [
@@ -77117,6 +77816,14 @@
     "source_page": "0347",
     "title": "Warisan almarhumah Radja Parampolan diserahkan Komandan di hadapan Panglima dan 12 penghulu kepada semua yang berhak",
     "year": 1738
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-299",
+    "source_document": "8535",
+    "source_page": "0091;0092",
+    "title": "Januari 1738: tambang emas Sillida disewakan 5 tahun (160 rd/th) kepada Ponghoulou Klijn Silida Radja Nangsatti dengan jaminan pedagang Padang Malim Soetan",
+    "year": 1738
    }
   ],
   "1740": [
@@ -77145,6 +77852,16 @@
     "source_page": "330",
     "title": "Tigablas & Doeapoeloeh-Kotta setia di tengah pemberontakan besar 1740",
     "year": 1741
+   }
+  ],
+  "1746": [
+   {
+    "event_type": "administratif",
+    "id": "LM-300",
+    "source_document": "8547",
+    "source_page": "0037",
+    "title": "1746: karena tak ada peminat lelang tambang Sillida, VOC membujuk hooftregentje Radja Nangsattij menyewanya seharga 30 rd setahun",
+    "year": 1746
    }
   ],
   "1747": [
@@ -77182,6 +77899,14 @@
     "source_document": "kathirithamby-1965",
     "source_page": "236",
     "title": "EIC menduduki Natal dan Tapanuli (1751) dengan alasan permintaan penduduk; Belanda memprotes dan menuntut penarikan",
+    "year": 1751
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-301",
+    "source_document": "8552",
+    "source_page": "0837",
+    "title": "April 1751: Radja Nangsatie kembali mengambil sewa tambang Sillida untuk 3 tahun seharga 30 rd setahun pada lelang 8 Januari",
     "year": 1751
    }
   ],
@@ -77244,6 +77969,14 @@
     "source_document": "kathirithamby-1965",
     "source_page": "238",
     "title": "Pos EIC di Natal merugikan dagang VOC; VOC menarik pos Pariaman dan Barus dan memperbarui perjanjian (1755)",
+    "year": 1755
+   },
+   {
+    "event_type": "suksesi",
+    "id": "LM-302",
+    "source_document": "8557",
+    "source_page": "0293",
+    "title": "April 1755: Radja Nangsattij dicalonkan sebagai penghulu Sillida menggantikan Paducco Radja Nanglattij yang diberhentikan karena lanjut usia",
     "year": 1755
    }
   ],
@@ -77769,7 +78502,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -77849,7 +78583,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -77944,7 +78679,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78329,7 +79065,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78436,6 +79173,27 @@
     "CD4"
    ]
   },
+  "H:NANSATY_SIRUKAM_KUBUANG_1667": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-184",
+    "LM-185",
+    "LM-186",
+    "LM-187",
+    "LM-188",
+    "LM-189",
+    "LM-190",
+    "LM-191",
+    "LM-192",
+    "LM-294"
+   ],
+   "source_documents": [
+    "1666-1667"
+   ],
+   "volumes": [
+    "DR1666-1667"
+   ]
+  },
   "H:PANGLIMA_RADJA_PADANG_1683": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -78498,7 +79256,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78584,7 +79343,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78658,7 +79418,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78719,7 +79480,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78874,7 +79636,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -78942,6 +79705,18 @@
    ],
    "volumes": [
     "CD4"
+   ]
+  },
+  "H:RADJA_NANG_SACKTY_TAMBANG_1689": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-123"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM05"
    ]
   },
   "H:RADJA_PAMINGER_LAUT_MINANGKABAU_1767": {
@@ -79047,7 +79822,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -79090,7 +79866,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -79110,7 +79887,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -79456,7 +80234,8 @@
     "LM-189",
     "LM-190",
     "LM-191",
-    "LM-192"
+    "LM-192",
+    "LM-294"
    ],
    "source_documents": [
     "1666-1667"
@@ -79509,6 +80288,10 @@
   "GM03",
   "GM06",
   "GM07",
+  "GM10",
+  "GM11",
+  "NA8368",
+  "NA8494",
   "NA8496",
   "NA8498",
   "NA8499",
@@ -79518,12 +80301,17 @@
   "NA8503",
   "NA8504",
   "NA8505",
+  "NA8506",
   "NA8509",
   "NA8514",
   "NA8515",
   "NA8520",
   "NA8527",
-  "NA8539"
+  "NA8535",
+  "NA8539",
+  "NA8547",
+  "NA8552",
+  "NA8557"
  ],
  "title_lines": [
   {
