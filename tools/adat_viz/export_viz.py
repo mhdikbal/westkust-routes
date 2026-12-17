@@ -114,6 +114,8 @@ PLACE_DEFS = [
     ("PLACE:TIKU", "Tiku", r"ty?[ck]+ou?|ti[ck]+ou?|tiku|tico|chalif|calip|galiff|bandaer\s*cal|bandhaer\s*gal", "Tiku; 'Bandar Chaliepha/Galiffa' = Tiku menurut catatan kaki penerjemah", "SUMBER"),
     ("PLACE:SURUASO", "Suruaso / Saruaso", r"suruas+o|saruas+o|soeroeas+o",
      "Suruaso (Saruaso), pusat salah satu cabang keluarga penguasa Minangkabau (bergantian dengan Pagarujung sekitar 1680); Putri Djamilan = gelar ibu para penguasa kedua tempat (catatan editor GM VII, baris 859 dan 4516); 'Surasoan' tidak termasuk (gelar kehormatan Banten)", "SUMBER"),
+    ("PLACE:LIMO_KAUM", "Limo Kaum (limo kouwen / Limacaon)", r"lim[oa]\s*k[ao]uw?e?n|limacaon|limakaum|limo\s*kaum",
+     "Limo Kaum (pedalaman Tanah Datar), disebut 'limo kouwen' yang menjaga perimbangan ('het tegen wigt') terhadap Minangkabau-Suruaso (NA 8492 f.0068, 1687) dan berseteru dengan Suruaso pada 1721 (GM VII)", "SUMBER"),
     ("PLACE:SUNGAI_TARAP", "Sungai Tarap", r"(?:sungai|sungei|songy|songey|soungy|soengai)\s*tara[pb]|(?:songy|soungy|songij|iongij)\s*tr?o?a[pb]",
      "Sungai Tarap, pusat Bandaharo/Tuanku Tilah, yang pertama dari empat pembesar kerajaan Minangkabau (Basa Ampek Balai); 4 km di utara Batu Sangkar (catatan editor GM VII baris 4799-4801, GM IV baris 24840)", "SUMBER"),
     ("PLACE:SUNGAI_PAGU", "Sungai Pagu", r"songy|songey|sungai\s*pagu|pagou|zongipago", "Sungai Pagu; ejaan sumber Songy Pagou, Songy Pagy (glosa peneliti 16 Des 2026)", "SUMBER"),
@@ -149,7 +151,7 @@ PLACE_SLOTS = {
     "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
     "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
     "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:KUBUANG_TIGO_BALEH": (47, -10), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
-    "PLACE:MINANGKABAU": (35, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:SIGUNTUR": (38.5, -4), "PLACE:LUBUK_ALUNG": (19, -4), "PLACE:KERINCI": (79, -10), "PLACE:UMUM": (95, 0),
+    "PLACE:MINANGKABAU": (35, -10), "PLACE:LIMO_KAUM": (32.5, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:SIGUNTUR": (38.5, -4), "PLACE:LUBUK_ALUNG": (19, -4), "PLACE:KERINCI": (79, -10), "PLACE:UMUM": (95, 0),
     "PLACE:ANAK_SUNGAI": (91, 0),
 }
 GOLDEN = 2.399963229728653
@@ -166,6 +168,7 @@ PLACE_VARIANTS = {
     ("PLACE:INDRAPURA"): ["Indrapura", "Indrapoura", "Indrapoera", "Indrapouri"],
     "PLACE:BATANGCAPAS": ["Batang Capas", "Batancapas", "Batangcapas", "Battang Cappas", "Batang kappar"],
     "PLACE:SUNGAI_PAGU": ["Sungai Pagu", "Songy Pagou", "Songy Pagy", "Zongipago", "Songipagou", "Songe pagoe", "songij pago"],
+    "PLACE:LIMO_KAUM": ["Limo Kaum", "limo kouwen", "Limacaon", "Limakaum"],
     "PLACE:KERINCI": ["Corincien", "Corintise gebergte", "Corintsise gebergte", "Corintsche", "Crintjesse", "Corintijs gebergte"],
 }
 

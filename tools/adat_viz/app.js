@@ -1007,6 +1007,8 @@ function renderPlacePanel(pl) {
     ${pl.id === 'PLACE:BATANGCAPAS' ? renderStructure('STRUCT:BATANG_KAPAS') : ''}
     ${pl.id === 'PLACE:SUNGAI_PAGU' ? renderStructure('STRUCT:SUNGAI_PAGU') : ''}
     ${pl.id === 'PLACE:SILLIDA' ? renderStructure('STRUCT:SALIDO_HOOGE_RAAD') : ''}
+    ${pl.id === 'PLACE:LIMO_KAUM' ? renderStructure('STRUCT:LIMO_KAUM') : ''}
+    ${pl.id === 'PLACE:SURUASO' ? renderStructure('STRUCT:PAGARUYUNG_SURUASO') : ''}
     ${pl.id === 'PLACE:MINANGKABAU' ? renderStructure('STRUCT:BASA_AMPEK_BALAI') : ''}
     ${pl.researcher_glosses?.length ? `<h3>Glosa peneliti <span class="muted">(hipotesis, bukan temuan sumber)</span></h3><ul>${pl.researcher_glosses.map((g) => `<li><span lang="nl">${esc(g.form)}</span> = <b>${esc(g.modern)}</b>${g.kind === 'DESIGNASI_TOPONIMIK' ? ' <span class="badge">penyebutan menurut tempat</span>' : ''}${g.note ? ` <small>${esc(g.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}
     <p class="muted">Penguasa lokal yang disebut di tempat ini menurut sumber, per tahun. Sebutan bukan identitas; kedudukan menurut frasa sumber ada di bawah tiap nama.</p>
