@@ -1000,6 +1000,7 @@ function renderPlacePanel(pl) {
     <dt>Rentang</dt><dd>${pl.first_year ?? '—'}–${pl.last_year ?? '—'}</dd><dt>Atestasi nama</dt><dd>${pl.n_attestations}</dd><dt>Pemegang garis gelar</dt><dd>${pl.n_holders}</dd>
     ${pl.variants?.length ? `<dt>Ejaan sumber</dt><dd lang="nl">${pl.variants.map(esc).join(', ')}</dd>` : ''}</dl>
     ${pl.id === 'PLACE:BANDAR_X' ? renderStructure('STRUCT:BANDAR_X') : ''}
+    ${pl.id === 'PLACE:SILLIDA' ? renderStructure('STRUCT:SALIDO_HOOGE_RAAD') : ''}
     ${pl.id === 'PLACE:MINANGKABAU' ? renderStructure('STRUCT:BASA_AMPEK_BALAI') : ''}
     ${pl.researcher_glosses?.length ? `<h3>Glosa peneliti <span class="muted">(hipotesis, bukan temuan sumber)</span></h3><ul>${pl.researcher_glosses.map((g) => `<li><span lang="nl">${esc(g.form)}</span> = <b>${esc(g.modern)}</b>${g.kind === 'DESIGNASI_TOPONIMIK' ? ' <span class="badge">penyebutan menurut tempat</span>' : ''}${g.note ? ` <small>${esc(g.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}
     <p class="muted">Penguasa lokal yang disebut di tempat ini menurut sumber, per tahun. Sebutan bukan identitas; kedudukan menurut frasa sumber ada di bawah tiap nama.</p>

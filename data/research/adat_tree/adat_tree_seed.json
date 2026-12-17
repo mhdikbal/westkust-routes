@@ -1089,6 +1089,37 @@
       "evidence": [
         {
           "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0275.txt",
+            "line_end": 33,
+            "line_start": 33,
+            "volume": "NA8492"
+          },
+          "quote": "den panglima tot Zillida daton sirij narra"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0281.txt",
+            "line_end": 34,
+            "line_start": 34,
+            "volume": "NA8492"
+          },
+          "quote": "5 d:os voor den panglima"
+        }
+      ],
+      "holder_id": "H:DATON_SIRI_NARA_SILLIDA_1687",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Panglima Salido (Daton Sirij Narra) tahun 1687 (NA 8492 f.0275, f.0281): dicatat terpisah dari radja carbouw inde pijnang pada tabel tunggakan f3074.5.1 dan jatah garam 5 coijangs. Bukan tokoh yang sama dengan Radja Carbouw.",
+      "period": "1687",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "den panglima tot Zillida daton sirij narra",
+      "title_line_id": "TITLE:SIRY_NARA"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/GM/GeneraleMissiven_6.md",
             "line_end": 33047,
             "line_start": 33043,
@@ -2754,6 +2785,37 @@
       "polity": "OTHER",
       "source_form": "der regenten van Baros",
       "title_line_id": "TITLE:REGENT"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0260.txt",
+            "line_end": 21,
+            "line_start": 21,
+            "volume": "NA8492"
+          },
+          "quote": "van Batang kappar tello,"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8491_0178.txt",
+            "line_end": 34,
+            "line_start": 34,
+            "volume": "NA8491"
+          },
+          "quote": "menigvuldige trouwcoos heden van die van batang cappas"
+        }
+      ],
+      "holder_id": "H:KOLEKTIF_REGENT_BATANG_KAPAS_1687",
+      "holder_kind": "COLLECTIVE_SPEAKER",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Kolektif regent Batang Kapas ('Batang kappar' / 'batang cappas') dalam krisis 1686-1687: bernegosiasi melalui dua radja tandingan dengan EIC sebelum menyerah dalam Acte van Submissie Banda Sapuluah 24 Jun 1687.",
+      "period": "1687",
+      "place_hint": "Batang Capas",
+      "polity": "BANDAR_X",
+      "source_form": "Radjas en Regenten der Sapoelaboabandaars (Batang kappar)",
+      "title_line_id": null
     },
     {
       "evidence": [
@@ -5703,6 +5765,37 @@
       "polity": "OTHER",
       "source_form": "Radja Carbou",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0275.txt",
+            "line_end": 35,
+            "line_start": 35,
+            "volume": "NA8492"
+          },
+          "quote": "radja carbouw inde pijnang"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0281.txt",
+            "line_end": 32,
+            "line_start": 32,
+            "volume": "NA8492"
+          },
+          "quote": "5. coijangs aen radja carbouw hooft vande pijnangh."
+        }
+      ],
+      "holder_id": "H:RADJA_CARBOU_PAINAN_1687",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Kepala Painan (radja carbouw inde pijnang / hooft vande pijnangh) tahun 1687 (NA 8492 f.0275, f.0281), tercatat dengan tunggakan f708.15.- dan jatah garam 5 coijangs di daftar berbeda dari Daton Sirij Narra (panglima Salido).",
+      "period": "1687",
+      "place_hint": "Pijnang (Painan)",
+      "polity": "OTHER",
+      "source_form": "radja carbouw inde pijnang",
+      "title_line_id": "TITLE:RADJA_CARBOU"
     },
     {
       "evidence": [
@@ -9316,6 +9409,28 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/CD/CD2.md",
+            "line_end": 16846,
+            "line_start": 16846,
+            "volume": "CD2"
+          },
+          "quote": "Mam et Chia van Indrapoura, radja van Trousang ende gesamentlyke"
+        }
+      ],
+      "holder_id": "H:RADJA_TROUSANG_1667",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Penguasa Tarusan dalam akta penyerahan Sillida & Cingkuk Juli 1667 (CD II hlm. 369-370), sebelum penandatanganan pembaruan 1681.",
+      "period": "1667",
+      "place_hint": "Trousang",
+      "polity": "OTHER",
+      "source_form": "radja van Trousang",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/GM/GeneraleMissiven_7.md",
             "line_end": 14990,
             "line_start": 14989,
@@ -10380,6 +10495,59 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/CD/CD2.md",
+            "line_end": 16845,
+            "line_start": 16845,
+            "volume": "CD2"
+          },
+          "quote": "heeft den sulthan tot Bajang, Achmet Chia, sulthan"
+        }
+      ],
+      "holder_id": "H:SULTHAN_ACHMET_CHIA_BAYANG_1667",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Penyerah bersama wilayah Sillida dan Pulau Cingkuk kepada Commandeur Jacob Jorisz Pits (Juli 1667, CD II hlm. 369-370). Dicatat terpisah per tahun/berkas dan tidak ditautkan otomatis ke penguasa tahun lain.",
+      "period": "1667",
+      "place_hint": "Bayang",
+      "polity": "BAYANG",
+      "source_form": "den sulthan tot Bajang, Achmet Chia",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 11684,
+            "line_start": 11684,
+            "volume": "CD3"
+          },
+          "quote": "keyser van Indrapoura, en Jang de Pertuan Sulthan Besaar,"
+        },
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 11685,
+            "line_start": 11685,
+            "volume": "CD3"
+          },
+          "quote": "coning van Troesang, in het jaar naar Mahomets geboorte"
+        }
+      ],
+      "holder_id": "H:SULTHAN_BESAAR_TROESANG_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Raja Tarusan pada pembaruan akta penyerahan Sillida & Cingkuk 27 Feb 1681 (CD III hlm. 256-259); dicatat bersama Achmet-chia (Bayang) dan Mamet-chia (Indrapura).",
+      "period": "1681",
+      "place_hint": "Troesang",
+      "polity": "OTHER",
+      "source_form": "Jang de Pertuan Sulthan Besaar, coning van Troesang",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/GM/GeneraleMissiven_5.md",
             "line_end": 24688,
             "line_start": 24685,
@@ -10496,6 +10664,59 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/CD/CD2.md",
+            "line_end": 16846,
+            "line_start": 16846,
+            "volume": "CD2"
+          },
+          "quote": "Mam et Chia van Indrapoura, radja van Trousang ende gesamentlyke"
+        }
+      ],
+      "holder_id": "H:SULTHAN_MAMET_CHIA_INDRAPURA_1667",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Salah satu dari tiga penguasa tetangga dalam akta penyerahan Sillida & Cingkuk Juli 1667 (CD II hlm. 369-370). Dicatat terpisah dari atestasi Indrapura tahun lain.",
+      "period": "1667",
+      "place_hint": "Indrapoura",
+      "polity": "INDRAPURA",
+      "source_form": "sulthan Mamet Chia van Indrapoura",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 11683,
+            "line_start": 11683,
+            "volume": "CD3"
+          },
+          "quote": "Achmet-chia tot Ba jang, Jang de Pertuan Sultan Mamet-chia,"
+        },
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 11684,
+            "line_start": 11684,
+            "volume": "CD3"
+          },
+          "quote": "keyser van Indrapoura, en Jang de Pertuan Sulthan Besaar,"
+        }
+      ],
+      "holder_id": "H:SULTHAN_MAMET_CHIA_INDRAPURA_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Pemegang gelar Jang de Pertuan di Indrapura pada pembaruan akta penyerahan Sillida & Cingkuk 27 Feb 1681 (CD III hlm. 256-259).",
+      "period": "1681",
+      "place_hint": "Indrapoura",
+      "polity": "INDRAPURA",
+      "source_form": "Jang de Pertuan Sultan Mamet-chia, keyser van Indrapoura",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/cd/CD6.md",
             "line_end": 2562,
             "line_start": 2560,
@@ -10543,6 +10764,37 @@
       "place_hint": "Indrapura",
       "source_form": "Sulthan Monghametsa",
       "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 11809,
+            "line_start": 11809,
+            "volume": "CD3"
+          },
+          "quote": "desen door sultan Sampourna, alias radja Carbouw,"
+        },
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 11810,
+            "line_start": 11810,
+            "volume": "CD3"
+          },
+          "quote": "vryheer en wettig ervbesitter derselver, mitsgaders"
+        }
+      ],
+      "holder_id": "H:SULTHAN_SAMPOURNA_RADJA_CARBOU_1681",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[DualGov1667-1687] Penyerah wilayah Painan (Pynang) pada 10 Mar 1681 (CD III hlm. 259-261): berstatus vryheer di Painan sekaligus pounglou/raadsheer di Sillida. Sumber ini membedakan posisi Radja Carbouw (Painan) dari gouverneur/panglima Sirre Narra di Salido.",
+      "period": "1681",
+      "place_hint": "Pynang",
+      "polity": "OTHER",
+      "source_form": "sultan Sampourna, alias radja Carbouw",
+      "title_line_id": "TITLE:RADJA_CARBOU"
     },
     {
       "evidence": [
@@ -11965,6 +12217,208 @@
         "Plangley"
       ],
       "structure_id": "STRUCT:BANDAR_X"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19052,
+            "line_start": 19052,
+            "volume": "CD3"
+          },
+          "quote": "Panny en Campey, tot Sillida residerende voor gecommitteerde,"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 28,
+            "line_start": 28,
+            "volume": "NA8492"
+          },
+          "quote": "Taris, Pannij en Campeij tot Zilleda residerende voor"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Pengulu Suku Campey / Kampai di Sillida (Anggota 4 Geslagten Hooge Raad)",
+      "note": "[DualGov1667-1687] Kursi suku Kampai dalam representasi 4 suku Bandar Sapuluah di Hooge Raad Salido (1687).",
+      "seat_id": "SEAT:SALIDO:CAMPEY",
+      "source_forms": [
+        "Campey",
+        "Campeij"
+      ],
+      "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19051,
+            "line_start": 19051,
+            "volume": "CD3"
+          },
+          "quote": "pounglous uyt de soucos of 4 geslagten, als Maleyo, Tigalares."
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 27,
+            "line_start": 27,
+            "volume": "NA8492"
+          },
+          "quote": "de 4 panigious uijt de soucas en 4 geslagten als maleijo, tiga„"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0281.txt",
+            "line_end": 35,
+            "line_start": 35,
+            "volume": "NA8492"
+          },
+          "quote": "1 d.o aende 4 pongleus der ampatsoucas."
+        },
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 2018,
+            "line_start": 2018,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "of panghoeloe soekoe (aclat),"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Pengulu Suku Maleyo / Melayu di Sillida (Anggota 4 Geslagten Hooge Raad)",
+      "note": "[DualGov1667-1687] Kursi salah satu dari empat pengulu suku asal Bandar Sapuluah (4 pounglous uyt de soucos of 4 geslagten) yang diwajibkan bermukim dan bersidang tetap di Salido sejak 1687 serta memperoleh alokasi 1 coijang garam dan geregtigheijt bersama 4 pengulu Salido.",
+      "seat_id": "SEAT:SALIDO:MALEYO",
+      "source_forms": [
+        "Maleyo",
+        "maleijo"
+      ],
+      "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19055,
+            "line_start": 19055,
+            "volume": "CD3"
+          },
+          "quote": "gen souverain de presidie heeft, die een panglima tot desen raad"
+        },
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19056,
+            "line_start": 19056,
+            "volume": "CD3"
+          },
+          "quote": "als vicepreses gelieft te qualificeren, om alle saaken van gewigte,"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 32,
+            "line_start": 32,
+            "volume": "NA8492"
+          },
+          "quote": "Panglima tot desen raad als vice press gelieft te qualificeren"
+        },
+        {
+          "locator": {
+            "file": "docs/westenenk_nagari.md",
+            "line_end": 2039,
+            "line_start": 2039,
+            "volume": "LIT-WESTENENK"
+          },
+          "quote": "kan zijn een der vier  sóekoehoofden;  hjj  kan  ook  buiten hén"
+        }
+      ],
+      "gloss_status": "HYPOTHESIS_RESEARCHER",
+      "individual_identity_claimed": false,
+      "label": "Panglima tot Sillida (Vicepreses Hooge Raad; bukan poetjoek adat)",
+      "note": "[DualGov1667-1687] Jabatan panglima di Salido yang ditetapkan VOC sebagai wakil ketua (vicepreses) di bawah VOC (presidie) dalam Pasal 4 Acte van Submissie 24 Jun 1687. Perbandingan Westenenk: nagari ba ampek soekoe lazimnya memiliki panghoeloe kaampe soekoe dengan atau tanpa poetjoek adat; dalam Hooge Raad bentukan VOC, posisi puncak diisi pejabat VOC dan Panglima, bukan poetjoek adat.",
+      "seat_id": "SEAT:SALIDO:PANGLIMA",
+      "source_forms": [
+        "panglima",
+        "vicepreses",
+        "vice press"
+      ],
+      "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19052,
+            "line_start": 19052,
+            "volume": "CD3"
+          },
+          "quote": "Panny en Campey, tot Sillida residerende voor gecommitteerde,"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 28,
+            "line_start": 28,
+            "volume": "NA8492"
+          },
+          "quote": "Taris, Pannij en Campeij tot Zilleda residerende voor"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Pengulu Suku Panny / Panai di Sillida (Anggota 4 Geslagten Hooge Raad)",
+      "note": "[DualGov1667-1687] Kursi suku Panai dalam representasi 4 suku Bandar Sapuluah di Hooge Raad Salido (1687).",
+      "seat_id": "SEAT:SALIDO:PANNY",
+      "source_forms": [
+        "Panny",
+        "Pannij"
+      ],
+      "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19051,
+            "line_start": 19051,
+            "volume": "CD3"
+          },
+          "quote": "pounglous uyt de soucos of 4 geslagten, als Maleyo, Tigalares."
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 28,
+            "line_start": 28,
+            "volume": "NA8492"
+          },
+          "quote": "Taris, Pannij en Campeij tot Zilleda residerende voor"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Pengulu Suku Tigalares / Tiga Lareh di Sillida (Anggota 4 Geslagten Hooge Raad)",
+      "note": "[DualGov1667-1687] Kursi suku Tiga Lareh dalam representasi 4 suku Bandar Sapuluah di Hooge Raad Salido (1687); ejaan HTR terpotong baris 'tiga„ / Taris'.",
+      "seat_id": "SEAT:SALIDO:TIGALARES",
+      "source_forms": [
+        "Tigalares",
+        "tiga„ Taris"
+      ],
+      "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
     }
   ],
   "structure_edges": [
@@ -12041,6 +12495,21 @@
       "note": "Kalimat \"ende heeft onder sich pongelou Kende Maradje\" terpecah oleh tabel OCR (L4514-4516).",
       "quote": "De eerste is genaemt Radja Plangey",
       "to_id": "SEAT:BANDAR_X:PALANGAI"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:SALIDO_HOOGE_RAAD_WAKIL_BANDAR_X",
+      "from_id": "STRUCT:SALIDO_HOOGE_RAAD",
+      "kind": "ASAL_USUL_WILAYAH",
+      "locator": {
+        "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+        "line_end": 27,
+        "line_start": 27,
+        "volume": "NA8492"
+      },
+      "note": "[DualGov1667-1687] Keempat pangulu suku (Maleyo, Tigalares, Panny, Campey) merupakan gecommitteerdens perwakilan federasi Sapoelo Boabandaars (Bandar X) yang ditempatkan di Salido dalam Hooge Raad bentukan VOC 24 Jun 1687 (CD3 & NA 8492 f.0262). Perbandingan Westenenk: alih-alih poetjoek adat nagari, struktur ini menempatkan VOC (presidie) dan Panglima (vicepreses) di puncak majelis.",
+      "quote": "de 4 panigious uijt de soucas en 4 geslagten als maleijo, tiga„",
+      "to_id": "STRUCT:BANDAR_X"
     },
     {
       "confidence": "HIGH",
@@ -12167,6 +12636,50 @@
       "label": "Padang dan Pariaman (rantau Indomo)",
       "note": "Ungkapan rantau Indomo: 'singgan Padang Priaman kamari' (L1610); OCR 'I^iaman' dibaca Priaman.",
       "structure_id": "STRUCT:PADANG_PRIAMAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19051,
+            "line_start": 19051,
+            "volume": "CD3"
+          },
+          "quote": "pounglous uyt de soucos of 4 geslagten, als Maleyo, Tigalares."
+        },
+        {
+          "locator": {
+            "file": "docs/CD/CD3.md",
+            "line_end": 19055,
+            "line_start": 19055,
+            "volume": "CD3"
+          },
+          "quote": "gen souverain de presidie heeft, die een panglima tot desen raad"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 27,
+            "line_start": 27,
+            "volume": "NA8492"
+          },
+          "quote": "de 4 panigious uijt de soucas en 4 geslagten als maleijo, tiga„"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0262.txt",
+            "line_end": 32,
+            "line_start": 32,
+            "volume": "NA8492"
+          },
+          "quote": "Panglima tot desen raad als vice press gelieft te qualificeren"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "label": "Hooge Raad der Sapoelo Boabandaars di Salido (VOC + Panglima + 4 Pengulu Suku)",
+      "researcher_gloss": "Dewan pemerintahan ganda Salido–Banda Sapuluah (VOC sebagai presidie, Panglima sebagai vicepreses, dan 4 pangulu suku asal Bandar X di Salido)",
+      "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
     },
     {
       "evidence": [

@@ -481,10 +481,16 @@ class SeedStructures(unittest.TestCase):
         self.assertTrue({"STRUCT:BANDAR_X", "STRUCT:SUNGAI_PAGU"} <= {x["structure_id"] for x in self.d["structures"]})
 
     def test_origin_edge_sungai_pagu_is_territorial_not_kin(self):
-        e = [x for x in self.d["structure_edges"] if x["kind"] == "ASAL_USUL_WILAYAH"]
+        e_all = [x for x in self.d["structure_edges"] if x["kind"] == "ASAL_USUL_WILAYAH"]
+        self.assertGreaterEqual(len(e_all), 2)
+        e = [x for x in e_all if x["from_id"] == "STRUCT:BANDAR_X"]
         self.assertEqual(len(e), 1)
         self.assertEqual((e[0]["from_id"], e[0]["to_id"]), ("STRUCT:BANDAR_X", "STRUCT:SUNGAI_PAGU"))
         self.assertEqual(e[0]["locator"]["volume"], "DR1663")
+        sal = [x for x in e_all if x["from_id"] == "STRUCT:SALIDO_HOOGE_RAAD"]
+        self.assertEqual(len(sal), 1)
+        self.assertEqual(sal[0]["to_id"], "STRUCT:BANDAR_X")
+        self.assertEqual(sal[0]["locator"]["volume"], "NA8492")
         self.assertFalse(any(k["relation_type"] == "PARENT_CHILD" and ("STRUCT" in k["from_id"] or "SEAT" in k["from_id"]) for k in self.d["kin_edges"]))
 
     def test_membawahi_chain_samporna_under_pongelou_under_palangai(self):
@@ -649,7 +655,7 @@ class SeedBasaAmpekBalai(unittest.TestCase):
         self.assertIn("Wangsa", t["note"])                                   # 'Siry Nara Wangsa' (utusan Aceh 1659) dicatat sebagai bentuk lain yang tidak disatukan
         mine = {k: v for k, v in self.h.items() if v.get("title_line_id") == "TITLE:SIRY_NARA"}
         self.assertEqual({v["polity"] for v in mine.values()}, {"BANDAR_X"})
-        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672", "H:SIRRE_NARRA_SILLIDA_1680", "H:SIRRENARRA_SILLIDA_1682", "H:SIRI_NARRA_PANGLIMA_ZILLIDA_1671"})  # 1682: gouverneur Siri Narra tot Sillida (borgtocht 26 Juni 1682, NA 1.04.02 inv. 8488), tidak ditautkan dengan yang lain
+        self.assertEqual({k for k in mine}, {"H:SIRE_NARE_BONGE_PASSANG_1663", "H:SIERE_NARA_SILLIDA_1667", "H:SIERI_NARA_SILLIDA_1669", "H:SIRY_NARA_SILLIDA_1672", "H:SIRRE_NARRA_SILLIDA_1680", "H:SIRRENARRA_SILLIDA_1682", "H:SIRI_NARRA_PANGLIMA_ZILLIDA_1671", "H:DATON_SIRI_NARA_SILLIDA_1687"})  # 1682: NA 8488; 1687: Daton Sirij Narra (NA 8492 f.0275, terpisah dari Radja Carbouw)
         self.assertEqual(mine["H:SIRE_NARE_BONGE_PASSANG_1663"]["place_hint"], "Bonge Passang (dekat Sillida)")
         pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
         self.assertFalse(any(k in p for k in mine for p in pairs))           # tidak ada tautan otomatis antar-tahun; hanya garis gelar yang sama
