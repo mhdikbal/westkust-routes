@@ -7,7 +7,7 @@
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="top">
@@ -17,7 +17,9 @@
         <span id="stats" class="stats" aria-live="polite">Memuat korpus...</span>
       </div>
       <div class="top-utils">
-        <a class="util-link" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Pohon Adat 3D ↗</a>
+        <a id="link-dashboard" class="util-link" href="../" hidden>← Dashboard Riset</a>
+        <a id="link-ranji-3d" class="util-link" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Ranji 3D ↗</a>
+        <a id="link-signout" class="util-link" href="/atlas/accounts/signout/" hidden>Keluar</a>
         <button id="btn-toggle-hero" class="util-btn" type="button" aria-pressed="true" title="Tampilkan atau sembunyikan ringkasan Hero">Ringkasan</button>
         <button id="btn-toggle-source" class="util-btn" type="button" aria-pressed="false" title="Buka atau tutup panel kutipan sumber asli">Panel Sumber</button>
         <button id="btn-theme" class="util-btn" type="button" title="Ganti tema terang atau gelap">Gelap</button>
@@ -567,6 +569,6 @@
     </aside>
   </main>
 
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

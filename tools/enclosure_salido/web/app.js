@@ -191,13 +191,29 @@
     }
   ];
 
+  function configureProdNav() {
+    if (!window.location.pathname.startsWith("/atlas/riset/")) return;
+    const dashLink = $("link-dashboard");
+    const ranjiLink = $("link-ranji-3d");
+    const signoutLink = $("link-signout");
+    if (dashLink) dashLink.hidden = false;
+    if (signoutLink) signoutLink.hidden = false;
+    if (ranjiLink) {
+      ranjiLink.href = "../ranji-3d/";
+      ranjiLink.removeAttribute("target");
+      ranjiLink.removeAttribute("rel");
+      ranjiLink.textContent = "Ranji 3D";
+    }
+  }
+
   async function init() {
+    configureProdNav();
     const [encRes, glossRes, cfgRes, geoRes, geomMod] = await Promise.all([
-      fetch("/api/enclosure").then((r) => (r.ok ? r : fetch("/data/enclosure_data.json"))).then((r) => r.json()),
-      fetch("/api/glossary").then((r) => (r.ok ? r : fetch("/data/wnt_salido_glossary.json"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("/api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("/data/banda_sapuluah_v1.geojson").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      import("/js/atlas-route-geometry.mjs").catch(() => null)
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json"))).then((r) => r.json()),
+      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("./data/banda_sapuluah_v1.geojson").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      import("./js/atlas-route-geometry.mjs").catch(() => null)
     ]);
     DATA = encRes;
     GLOSSARY = {
