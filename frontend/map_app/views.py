@@ -480,3 +480,17 @@ def signout_confirm(request):
     response["X-Content-Type-Options"] = "nosniff"
     response["Cache-Control"] = "private, no-store"
     return response
+
+
+@require_safe
+@never_cache
+def enclosure_config(request):
+    """Authenticated JSON config for static /riset/enclosure/ (never expose CARTO key to anon)."""
+    if not request.user.is_authenticated:
+        response = JsonResponse({"detail": "Authentication required"}, status=401)
+    else:
+        response = JsonResponse({"carto_basemap_key": os.getenv("CARTO_BASEMAP_KEY", "")})
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response

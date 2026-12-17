@@ -21,6 +21,8 @@ urlpatterns = [
     re_path(r"^riset/bukti/(?P<evidence_id>[A-Za-z0-9_.-]{1,80})/$", views.research_evidence_detail, name="research_evidence_detail"),
     path("riset/pemodelan/panduan/", views.riset_pemodelan_panduan, name="riset_pemodelan_panduan"),
     path("riset/enclave-1682/", views.riset_enclave_1682, name="riset_enclave_1682"),
+    path("riset/enclosure/api/config", views.enclosure_config, name="enclosure_config"),
+    path("riset/enclosure/api/config/", views.enclosure_config, name="enclosure_config_slash"),
     path("linimasa/", views.linimasa, name="linimasa"),
     path("ports/<slug:slug>/", views.port_detail, name="port_detail"),
     path("accounts/login/", auth_views.LoginView.as_view(template_name="map_app/login.html"), name="login"),

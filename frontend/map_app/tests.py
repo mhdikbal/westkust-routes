@@ -3597,3 +3597,25 @@ class SignoutConfirmRouteTests(LoggedInTestCase):
         self.assertIn("peneliti-test", body)
         self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
         self.assertEqual(response["Cache-Control"], "private, no-store")
+
+
+class EnclosureConfigRouteTests(LoggedInTestCase):
+    """Authenticated GET /riset/enclosure/api/config returns CARTO key; anon gets 401."""
+
+    def test_enclosure_config_requires_authentication_without_leaking_key(self):
+        anon = Client()
+        with patch.dict(os.environ, {"CARTO_BASEMAP_KEY": "secret-test-key"}):
+            response = anon.get(reverse("enclosure_config"))
+        self.assertEqual(response.status_code, 401)
+        payload = json.loads(response.content.decode("utf-8"))
+        self.assertNotIn("carto_basemap_key", payload)
+        self.assertEqual(response["Cache-Control"], "private, no-store")
+
+    def test_enclosure_config_returns_key_when_authenticated(self):
+        with patch.dict(os.environ, {"CARTO_BASEMAP_KEY": "secret-test-key"}):
+            response = self.client.get(reverse("enclosure_config"))
+        self.assertEqual(response.status_code, 200)
+        payload = json.loads(response.content.decode("utf-8"))
+        self.assertEqual(payload, {"carto_basemap_key": "secret-test-key"})
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        self.assertEqual(response["Cache-Control"], "private, no-store")
