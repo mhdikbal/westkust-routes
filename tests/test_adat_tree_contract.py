@@ -796,5 +796,45 @@ class SeedBatangKapasSungaiPagu(unittest.TestCase):
         self.assertEqual(self.h["H:KOLEKTIF_REGENT_BATANG_KAPAS_1756"]["evidence"][0]["locator"]["volume"], "GM13")
 
 
+class SeedLimoKaumDuachelasIndermasyah(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+        cls.st = {x["structure_id"]: x for x in cls.d.get("structures", [])}
+        cls.seats = {x["seat_id"]: x for x in cls.d.get("seats", [])}
+        cls.se = {x["edge_id"]: x for x in cls.d.get("structure_edges", [])}
+
+    def test_limo_kaum_and_suruaso_structures_and_holders(self):
+        self.assertIn("STRUCT:LIMO_KAUM", self.st)
+        self.assertIn("STRUCT:PAGARUYUNG_SURUASO", self.st)
+        self.assertIn("SEAT:LIMO_KAUM:NEGERI_BAWAHAN", self.seats)
+        self.assertIn("SEAT:PAGARUYUNG_SURUASO:JANG_DEPERTUAN", self.seats)
+        self.assertTrue(all(v["individual_identity_claimed"] is False for v in self.seats.values()))
+
+        new_ids = (
+            "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687",
+            "H:JDP_INDERMASYAH_SURUASO_1687",
+            "H:RADJA_PIAMAN_PARA_BANDAR_X_1686",
+            "H:RADJA_CHELEMAN_MAJUTTA_1687",
+            "H:KOLEKTIF_LIMO_KAUM_1721",
+        )
+        for hid in new_ids:
+            self.assertEqual(self.h[hid]["identity_status"], "UNRESOLVED", hid)
+
+        pairs = {(e["kind"], e["from_id"], e["to_id"]) for e in self.se.values()}
+        for edge in (
+            ("MEMBAWAHI", "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687", "SEAT:LIMO_KAUM:NEGERI_BAWAHAN"),
+            ("MEMBAWAHI", "H:KOLEKTIF_LIMO_KAUM_1721", "SEAT:LIMO_KAUM:NEGERI_BAWAHAN"),
+            ("MEMBAWAHI", "H:JDP_INDERMASYAH_SURUASO_1687", "SEAT:PAGARUYUNG_SURUASO:JANG_DEPERTUAN"),
+            ("MEMBAWAHI", "H:RADJA_SOEROEASSA_MINANGKABAU_1721", "SEAT:PAGARUYUNG_SURUASO:JANG_DEPERTUAN"),
+        ):
+            self.assertIn(edge, pairs)
+
+        link_pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertNotIn(frozenset(("H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687", "H:JDP_PRETENDER_1686")), link_pairs)
+        self.assertNotIn(frozenset(("H:JDP_INDERMASYAH_SURUASO_1687", "H:RADJA_SOEROEASSA_MINANGKABAU_1721")), link_pairs)
+
+
 if __name__ == "__main__":
     unittest.main()
