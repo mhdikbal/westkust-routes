@@ -18,6 +18,7 @@
       </div>
       <div class="top-utils">
         <a class="util-link" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Pohon Adat 3D ↗</a>
+        <button id="btn-toggle-hero" class="util-btn" type="button" aria-pressed="true" title="Tampilkan atau sembunyikan ringkasan Hero">Ringkasan</button>
         <button id="btn-toggle-source" class="util-btn" type="button" aria-pressed="false" title="Buka atau tutup panel kutipan sumber asli">Panel Sumber</button>
         <button id="btn-theme" class="util-btn" type="button" title="Ganti tema terang atau gelap">Gelap</button>
       </div>
@@ -27,20 +28,54 @@
       <button type="button" role="tab" class="tab-btn active" data-tab="peta" aria-selected="true">Peta Pelayaran</button>
       <button type="button" role="tab" class="tab-btn" data-tab="faktur" aria-selected="false">Faktur Kapal (DR)</button>
       <button type="button" role="tab" class="tab-btn" data-tab="uji" aria-selected="false">Uji Silang Sumber</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="potret" aria-selected="false">Potret &amp; Mortalitas</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="potret" aria-selected="false">Potret, Likuidasi &amp; Anomali</button>
       <button type="button" role="tab" class="tab-btn" data-tab="korpus" aria-selected="false">Korpus Verbatum</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="lapis4" aria-selected="false">4 Lapis Penetapan &amp; Kawin-Mawin</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="rvj" aria-selected="false">Raad van Justitie</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="misconduct" aria-selected="false">Korupsi &amp; Eksploitasi VOC</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (230)</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="matriks" aria-selected="false">Matriks NA &amp; Glosarium</button>
     </nav>
   </header>
 
   <div id="epistemicBar" class="ev-legend" role="region" aria-label="Batas epistemik dan lapisan bukti">
     <span class="ev-legend-title">Lapisan bukti</span>
-    <span class="ev-key ev-key-cetak"><i class="ev-mark ev-mark-cetak" aria-hidden="true"></i>Korpus Cetak (CD · DR · GM · PB)</span>
+    <span class="ev-key ev-key-cetak"><i class="ev-mark ev-mark-cetak" aria-hidden="true"></i>Korpus Cetak &amp; HTR_VERIFIED</span>
     <span class="ev-key ev-key-voc"><i class="ev-mark ev-mark-voc" aria-hidden="true"></i>VOC 7964 (DOCX)</span>
-    <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (NA 1.04.02, belum cek scan)</span>
+    <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (belum cek scan)</span>
     <label class="ev-check"><input type="checkbox" id="toggleHtr" checked /> Tampilkan HTR</label>
     <label class="ev-check"><input type="checkbox" id="toggleVoc7964" checked /> Tampilkan VOC 7964</label>
     <span class="ev-legend-note" id="epistemicNote">Angka populasi 1681, 1682, dan 1687 dipisahkan; tidak dijumlahkan.</span>
   </div>
+
+  <!-- HERO ARSIP INTERAKTIF (RINGKAS, DAPAT DIRINGKAS VIA TOMBOL) -->
+  <section id="editorialHero" class="hero-band" aria-label="Ringkasan interaktif korpus dan navigasi fase">
+    <div class="hero-main">
+      <div class="hero-kicker">VOC 1.04.02 · SUMATRA'S WESTKUST · 1670–1788 · CRITICAL ACCOUNTING &amp; FAIR+CARE</div>
+      <h2 class="hero-title"><i>Calculative Enclosure</i>: Tambang Emas Salido, Sirkuit Budak Samudra Hindia, &amp; Likuidasi 1738</h2>
+      <p class="hero-sub">Eksplorasi terintegrasi atas korpus cetak Batavia, sensus mikro <code>VOC 7964</code>, <b>230 paket bukti HTR &amp; Ground Truth NA</b>, peta inventaris <b>240 bundel arsip</b>, glosarium tambang WNT, dan rekam jejak individu di balik pembukuan kolonial tanpa koreksi sepihak.</p>
+      <div class="hero-controls-row">
+        <div class="hero-phases" id="heroPhasePills" role="group" aria-label="Lompat cepat ke fase penelitian">
+          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 0 (1670-1681)">Fase 0 · 1670–1681</button>
+          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 1 (1682-1687)">Fase 1 · 1682–1687</button>
+          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 2 (1688-1735)">Fase 2 · 1688–1735</button>
+          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 3 (1736-1738)">Fase 3 · Likuidasi 1736–1738</button>
+          <button type="button" class="hero-phase-pill" data-jump-tab="rvj" data-phase="">Pasca-1738 · Peradilan &amp; Testamen</button>
+        </div>
+        <div class="hero-opsi-row" id="heroOpsiPills" role="group" aria-label="Pintasan dataset Opsi A, Opsi B, Opsi C, dan Audit Pegawai VOC">
+          <button type="button" class="hero-opsi-pill" data-opsi="A">Opsi A · 28 OBP + 17 GT</button>
+          <button type="button" class="hero-opsi-pill" data-opsi="B">Opsi B · 11 Neraca + Kolasi + Uji Silang</button>
+          <button type="button" class="hero-opsi-pill" data-opsi="C">Opsi C · 14 Testamen + 39 Jilid</button>
+          <button type="button" class="hero-opsi-pill" data-opsi="MISCONDUCT">Audit Pegawai VOC · 23 Kasus (PB &times; GM &times; HTR)</button>
+        </div>
+        <div class="hero-search-wrap">
+          <input type="search" id="heroQuickSearch" placeholder="Cari lintas korpus: Simalaradja, Lijnspossen, Sillida, 3%, afschrijving..." aria-label="Pencarian cepat lintas seluruh lapisan" />
+          <div id="heroQuickResults" class="hero-search-results" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div id="heroMetrics" class="hero-metrics" aria-label="Indikator metrik korpus yang dapat diklik"></div>
+  </section>
 
   <main id="workspaceLayout" class="workspace">
     <section class="stage" aria-label="Area kerja utama">
@@ -115,13 +150,13 @@
         </div>
       </div>
 
-      <!-- TAB 3: UJI SILANG SUMBER (LITERATUR + KORPUS CETAK + HTR NA 1.04.02) -->
+      <!-- TAB 3: UJI SILANG SUMBER (LITERATUR + KORPUS CETAK + HTR NA 1.04.02 + EKONOMI TAMBANG) -->
       <div id="panel-uji" class="tab-panel" role="tabpanel" hidden>
         <div class="panel-controls">
           <div class="filter-group" id="crossScopeFilters" role="group" aria-label="Cakupan uji silang">
-            <button type="button" class="seg-btn active" data-scope="ALL">Semua Uji Silang (17)</button>
+            <button type="button" class="seg-btn active" data-scope="ALL">Semua Uji Silang (19)</button>
             <button type="button" class="seg-btn" data-scope="LITERATUR_CETAK">Literatur × Korpus Cetak (11)</button>
-            <button type="button" class="seg-btn" data-scope="KORPUS_HTR">Korpus Cetak × HTR NA 1.04.02 (6)</button>
+            <button type="button" class="seg-btn" data-scope="KORPUS_HTR">Korpus Cetak × HTR &amp; Transkribus (8)</button>
           </div>
           <select id="verdictSelect" aria-label="Filter hasil uji silang">
             <option value="ALL">Semua Status Uji</option>
@@ -130,11 +165,42 @@
             <option value="TIDAK_TERCAKUP_HAGERDAL">TIDAK_TERCAKUP_HAGERDAL</option>
             <option value="PERLU_KEPUTUSAN_PENELITI">PERLU_KEPUTUSAN_PENELITI</option>
           </select>
-          <span class="mono-meta" id="crossMeta">17 entri uji silang</span>
+          <span class="mono-meta" id="crossMeta">19 entri uji silang</span>
         </div>
         <div class="claims-split">
           <div id="crossListPane" class="claims-list-pane" aria-label="Daftar uji silang sumber"></div>
           <article id="crossDetailPane" class="claim-detail-pane" aria-live="polite"></article>
+        </div>
+
+        <div id="mineEconomicsBox" class="arch-box" style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+            <div>
+              <h3 style="margin:0">Opsi B · Uji Silang Ekonomi &amp; Neraca Tambang Salido (<code>salido_mine_economics_extraction.csv</code>)</h3>
+              <p class="box-sub" style="margin:2px 0 0">Rekam hasil leleh, kargo ekspor, dan defisit komparatif dari <i>Generale Missiven</i> 4–5 × memoar Vogel (1690) disilangkan dengan HTR <code>7964</code>, <code>8488</code> (<code>HTR-BGT-01/02</code>), <code>8492</code>, &amp; <code>8536</code>.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="econScopeFilter" aria-label="Filter cakupan ekonomi tambang">
+                <option value="ALL">Semua Cakupan (11)</option>
+                <option value="SALIDO">Khusus Salido (8)</option>
+                <option value="WESTKUST">Westkust / Barus / Pariaman (3)</option>
+              </select>
+              <span class="mono-meta" id="econMeta">11 entri</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Tahun &amp; Periode</th>
+                  <th>Cakupan &amp; Jenis Metrik</th>
+                  <th class="num">Pendapatan / Beban / Neto</th>
+                  <th class="num">Kuantitas Bijih / Emas</th>
+                  <th>Sumber &amp; Catatan Kepercayaan + Tautan HTR</th>
+                </tr>
+              </thead>
+              <tbody id="mineEconomicsBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -158,6 +224,26 @@
             <h4>Simpul Lokasi Mikro-Arsip Salido (<code>VOC 7964</code>)</h4>
             <div id="locationChips" class="loc-list"></div>
           </div>
+        </div>
+
+        <div class="potret-grid" style="margin-top:12px">
+          <div id="liquidation1738Box" class="arch-box">
+            <h3>Likuidasi &amp; <i>De-enclosure</i> Salido (1737–1738)</h3>
+            <p class="box-sub">Penghentian operasi (<i>staken en abandoneeren</i> 27 Sep 1737), perataan <i>bepaggering</i> 16 Jan 1738, penghapusan 36 budak, dan pemisahan dua kohort realokasi tanpa melebur nama individu.</p>
+            <div id="liquidationBody"></div>
+          </div>
+
+          <div id="anomaliesBox" class="arch-box">
+            <h3>Anomali Numerik Juru Tulis — Prinsip Nol Koreksi Sepihak</h3>
+            <p class="box-sub">Selisih penjumlahan bawaan arsip disajikan berdampingan antara angka naskah asli dan hitung ulang aritmetika (Kuter dkk., 2026). Klik baris untuk memeriksa paket sumber.</p>
+            <div id="anomaliesBody"></div>
+          </div>
+        </div>
+
+        <div id="careIndividualsBox" class="arch-box" style="margin-top:12px">
+          <h3>Individu Bernama &amp; Agensi Kolektif — Prinsip <i>FAIR + CARE</i> (Anti-<i>Death Dealing</i>)</h3>
+          <p class="box-sub">Mengangkat nama individu dan kelompok korban di luar tabel agregat statistik beserta istilah objektifikasi VOC yang dikritik (Johnson, 2018; Carroll dkk., 2020). Klik kartu untuk membuka kutipan dan provenans lengkap.</p>
+          <div id="careBody" class="care-grid"></div>
         </div>
       </div>
 
@@ -196,6 +282,267 @@
               </tr>
             </thead>
             <tbody id="evidenceBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 6: 4 LAPIS PENETAPAN & KAWIN-MAWIN EKS-BUDAK -->
+      <div id="panel-lapis4" class="tab-panel" role="tabpanel" hidden>
+        <div id="lapis4Cards" class="lapis4-grid" aria-label="Ringkasan 4 lapis epistemik"></div>
+        <div id="lapis4Pathways" class="pathway-strip" aria-label="Lima jalur penetapan eks-budak 1680-1765"></div>
+
+        <div class="panel-controls">
+          <input type="search" id="lapis4Search" placeholder="Cari aktor, Kampung Nias, Rote, Mettenius, Intje Amat, lokasi..." />
+          <div class="filter-group" id="lapis4LayerFilters" role="group" aria-label="Filter lapis epistemik">
+            <button type="button" class="seg-btn active" data-lnum="ALL">Semua Lapis</button>
+            <button type="button" class="seg-btn" data-lnum="1">Lapis 1</button>
+            <button type="button" class="seg-btn" data-lnum="2">Lapis 2</button>
+            <button type="button" class="seg-btn" data-lnum="3">Lapis 3</button>
+            <button type="button" class="seg-btn" data-lnum="4">Lapis 4</button>
+          </div>
+          <select id="lapis4PathwaySelect" aria-label="Filter jalur penetapan">
+            <option value="ALL">Semua Jalur &amp; Konteks</option>
+            <option value="PENEBUSAN_DIRI_TUNAI">1. Penebusan Diri Tunai</option>
+            <option value="KAMPUNG_NIAS_VRIJE_NIASSERS">2. Kampung Nias &amp; Vrije Niassers</option>
+            <option value="RELOKASI_PASCA_TUTUP">3. Relokasi Telok Biton &amp; Padang</option>
+            <option value="EMANSIPASI_TESTAMENTARIA">4. Emansipasi Testamentaria Padang</option>
+            <option value="MAROONAGE_SALIDO">5. Permukiman Maroon 7 Rumah (1684)</option>
+            <option value="INTERNAL_ENKLAVE">Konteks Internal Enklave</option>
+            <option value="BATAS_STRUKTURAL_NAGARI">Batas Struktural Nagari (Lapis 4)</option>
+          </select>
+          <span class="mono-meta" id="lapis4Meta">45 berkas</span>
+        </div>
+
+        <div id="lapis4BoundaryNote" class="boundary-box" aria-label="Batas bukti dan kendala struktural Lapis 4"></div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Tahun &amp; Lokasi</th>
+                <th>Lapis &amp; Status</th>
+                <th>Jalur &amp; Aktor</th>
+                <th>Ringkasan Analitis</th>
+                <th>Kutipan Verbatum &amp; Locator</th>
+              </tr>
+            </thead>
+            <tbody id="lapis4Body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 7: PUTUSAN RAAD VAN JUSTITIE PADANG & RAAD SALIDO -->
+      <div id="panel-rvj" class="tab-panel" role="tabpanel" hidden>
+        <div id="rvjCards" class="lapis4-grid" aria-label="Ringkasan kategori putusan Raad van Justitie Padang dan Salido"></div>
+
+        <div id="rvjGuardNote" class="boundary-box" aria-label="Pembedaan terhukum dan batas sumber peradilan">
+          <strong>Pembedaan Ketat Terhukum &amp; Hasil Verifikasi <code>inv.nr. 8582</code> (Arsya &amp; Ikbal, 2024):</strong>
+          Pembakaran hidup-hidup di Tambang Salido (<code>9372_0278</code>) dijatuhkan kepada <b>2 pekerja upahan Melayu</b> dengan <b>budak laki-laki VOC sebagai algojo</b> (diperiksa silang ke <code>GM IX</code> hlm. 639–640). Adapun vonis atas <b>budak asal Nias</b> meliputi <b>tang membara + roda</b> (<i>Silen</i>, <i>Tintinde</i>, <i>Silaride</i>, <i>Stannako</i> 1733–1734), <b>salib + dihancurkan dari bawah + gantung di Pulau Pisang</b> (<i>Silameh</i>, <code>8582_0034/0039</code>, <b><code>DIVERIFIKASI_PENELITI</code></b>), <b>cambuk + cap besi panas + 25 tahun rantai</b> (<i>Simieij &amp; Aron</i>, <code>8582_0209/0210</code>, <b><code>DIVERIFIKASI_PENELITI</code></b>; serta <i>Kaijba</i> 1740), dan <b>5 tahun rantai Tambang Salido</b> (<i>Tioedjoe</i> 1729). Pada kasus pembunuhan 3 budak Nias (<i>Siontong</i>, <i>Sifolalah</i>, <i>Tilida</i>), <code>8582_0143</code> mencatat <i>Simadang</i> digantung dengan tali (<i>koorde</i>) sebelum dipindah ke Pulau Pisang, sedangkan <i>Simaloua</i> (dicap panas) &amp; <i>Gisouw</i> dirantai 15 tahun. (Kasus <i>Lemanire/Sienna</i> 18 Des 1717 dirujuk dari buku hlm. 175–176; berkas 1717 berada di luar batch HTR lokal.)
+        </div>
+
+        <div class="panel-controls">
+          <input type="search" id="rvjSearch" placeholder="Cari Silameh, Simieij, Aron, Simadang, Silen, Kaijba, brandijsers..." />
+          <select id="rvjCatSelect" aria-label="Filter kategori hukuman">
+            <option value="ALL">Semua Kategori Hukuman</option>
+            <option value="BAKAR_HIDUP_HIDUP">Dibakar Hidup-Hidup &amp; Gantung (Salido)</option>
+            <option value="TANG_MEMBARA_RODA">Tang Membara + Roda / Salib (Nias)</option>
+            <option value="CAMBUK_CAP_PANAS_RANTAI">Cambuk + Cap Besi Panas + Rantai</option>
+            <option value="RANTAI_TAMBANG_SALIDO">Kerja Rantai Tambang Salido</option>
+            <option value="GANTUNG_DAN_PEMBANDING">Gantung (Pulau Pisang) &amp; Pembanding</option>
+          </select>
+          <select id="rvjGroupSelect" aria-label="Filter kelompok terhukum">
+            <option value="ALL">Semua Kelompok Terhukum</option>
+            <option value="BUDAK_NIAS">Budak Nias</option>
+            <option value="VRIJE_NIASSER">Vrije Niasser (Merdeka)</option>
+            <option value="NIASSER_TERHUKUM">Terhukum Nias (Rantai Salido)</option>
+            <option value="MELAYU_UPAHAN">Pekerja Upahan Melayu (Salido)</option>
+            <option value="MELAYU_SUNGAI_BAKAR">Pelaku Melayu Sungai Bakar (Simadang)</option>
+            <option value="PELAKU_TELUK_PADANG_DAN_LUBUAK_LINTAH">Simaloua &amp; Gisouw (Padang/Lubuak Lintah)</option>
+            <option value="MELAYU_INDRAPURA">Melayu Indrapura</option>
+            <option value="TIONGHOA_DAN_MELAYU">Tionghoa &amp; Melayu</option>
+            <option value="BUDAK_MILIK_ELIT_LOKAL">Budak Milik Elit Lokal</option>
+            <option value="BUDAK_AFRIKA_EIC_BENGKULU">Pembanding: EIC Bengkulu</option>
+            <option value="REKRUT_MOOR_PADANG">Pembanding: Rekrut Moor (PB-4)</option>
+            <option value="APARATUR_HUKUM">Inventaris Alat Hukum (Brandijsers)</option>
+          </select>
+          <span class="mono-meta" id="rvjMeta">24 berkas</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Tahun &amp; Forum</th>
+                <th>Kategori &amp; Lapisan</th>
+                <th>Kelompok &amp; Aktor</th>
+                <th>Dakwaan, Putusan &amp; Uji Kausal</th>
+                <th>Kutipan Verbatum &amp; Locator</th>
+              </tr>
+            </thead>
+            <tbody id="rvjBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 8: EKSPLORER 230 PAKET ARSIP HTR & GROUND TRUTH NA 1.04.02 -->
+      <div id="panel-htr" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-controls">
+          <div class="filter-group" id="htrOpsiFilters" role="group" aria-label="Filter kelompok ekstraksi Opsi A, B, dan C">
+            <button type="button" class="seg-btn active" data-hop="ALL">Semua Batch</button>
+            <button type="button" class="seg-btn" data-hop="OPSI_A">Opsi A · OBP &amp; GT (45)</button>
+            <button type="button" class="seg-btn" data-hop="OPSI_B">Opsi B · Kolasi &amp; Uji Silang</button>
+            <button type="button" class="seg-btn" data-hop="OPSI_C">Opsi C · Testamen SWK (14)</button>
+          </div>
+          <div class="filter-group" id="htrStatusFilters" role="group" aria-label="Filter status verifikasi pindai HTR dan GT">
+            <button type="button" class="seg-btn active" data-rstatus="ALL">Semua (230)</button>
+            <button type="button" class="seg-btn" data-rstatus="GT_PAGEXML_NA">GT_PAGEXML_NA (17)</button>
+            <button type="button" class="seg-btn" data-rstatus="HTR_DIVERIFIKASI_PENELITI">DIVERIFIKASI (86)</button>
+            <button type="button" class="seg-btn" data-rstatus="HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI">HTR_UNCHECKED (127)</button>
+          </div>
+          <select id="htrPhaseSelect" aria-label="Filter fase Bab IV">
+            <option value="ALL">Semua Fase &amp; Tema</option>
+          </select>
+          <input type="search" id="htrSearch" placeholder="Cari packet_id, inv.nr., scan, kutipan Belanda, atau catatan akuntansi..." />
+          <span id="htrInvChip" class="active-chip" hidden></span>
+          <span class="mono-meta" id="htrMeta">230 paket</span>
+        </div>
+
+        <div id="htrOpsiBanner" class="opsi-banner" hidden></div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Paket &amp; Tanggal</th>
+                <th>Inventaris &amp; Status Bacaan</th>
+                <th>Fase &amp; Dimensi</th>
+                <th>Terjemahan &amp; Catatan Akuntansi Kritis</th>
+                <th>Kutipan Verbatum &amp; Locator</th>
+              </tr>
+            </thead>
+            <tbody id="htrTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 9: MATRIKS 240 INVENTARIS NA & GLOSARIUM WNT/TAMBANG -->
+      <div id="panel-matriks" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-controls">
+          <div class="filter-group" id="matriksSubSwitch" role="group" aria-label="Pilih sub-tampilan Matriks NA atau Glosarium">
+            <button type="button" class="seg-btn active" data-msub="na">Matriks Inventaris NA (240)</button>
+            <button type="button" class="seg-btn" data-msub="glossary">Glosarium WNT &amp; Tambang (36)</button>
+          </div>
+        </div>
+
+        <div id="subMatriksNa">
+          <div id="outsideBatchBox" class="boundary-box" aria-label="Celah 6 inventaris NA di luar batch lokal"></div>
+          <div class="panel-controls">
+            <select id="matriksLocalFilter" aria-label="Filter ketersediaan lokal">
+              <option value="ALL">Semua Status Lokal (240)</option>
+              <option value="TERSEDIA_LOKAL">Tersedia Lokal (234)</option>
+              <option value="TIDAK_TERSEDIA_LOKAL">Di Luar Batch Lokal (6)</option>
+            </select>
+            <select id="matriksPriorityFilter" aria-label="Filter prioritas Bab IV">
+              <option value="ALL">Semua Prioritas</option>
+              <option value="Prioritas A">Prioritas A</option>
+              <option value="Prioritas B">Prioritas B</option>
+              <option value="SWK Utama">SWK Utama</option>
+              <option value="OBP Paralel">OBP Paralel</option>
+              <option value="Testamenten">Testamenten</option>
+            </select>
+            <select id="matriksActivityFilter" aria-label="Filter status aktivitas Salido">
+              <option value="ALL">Semua Aktivitas</option>
+              <option value="ADA_AKTIVITAS">ADA_AKTIVITAS</option>
+              <option value="SEBUTAN_RINGKAS">SEBUTAN_RINGKAS</option>
+              <option value="TIDAK_TERSEDIA_LOKAL">TIDAK_TERSEDIA_LOKAL</option>
+              <option value="NIHIL_SALIDO">NIHIL_SALIDO</option>
+            </select>
+            <input type="search" id="matriksSearch" placeholder="Cari nomor inv., tahun, atau catatan jembatan lokal..." />
+            <span class="mono-meta" id="matriksMeta">240 inventaris</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Inventaris &amp; Seri</th>
+                  <th>Prioritas &amp; Status Lokal</th>
+                  <th class="num">Total Scan / GT</th>
+                  <th class="num">Salido / Tambang / Budak</th>
+                  <th>Aktivitas, Contoh Scan, &amp; Jembatan Lokal</th>
+                </tr>
+              </thead>
+              <tbody id="matriksBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="subGlosarium" hidden>
+          <div class="panel-controls">
+            <div class="filter-group" id="glossaryKindFilters" role="group" aria-label="Filter jenis glosarium">
+              <button type="button" class="seg-btn active" data-gkind="ALL">Semua Istilah (36)</button>
+              <button type="button" class="seg-btn" data-gkind="WNT">WNT Belanda (28)</button>
+              <button type="button" class="seg-btn" data-gkind="TECH">Tambang Jerman &amp; Teknis (8)</button>
+            </div>
+            <input type="search" id="glossarySearch" placeholder="Cari lemma WNT, bentuk ejaan arsip, atau arti Bab IV..." />
+            <span class="mono-meta" id="glossaryMeta">36 lema</span>
+          </div>
+          <div id="glossaryList" class="glossary-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 10: AUDIT PENYIMPANGAN, KORUPSI & EKSPLOITASI PEGAWAI VOC WESTKUST -->
+      <div id="panel-misconduct" class="tab-panel" role="tabpanel" hidden>
+        <div id="misconductCards" class="lapis4-grid" aria-label="Ringkasan kategori penyimpangan pegawai VOC di Pesisir Barat"></div>
+
+        <div id="misconductGuardNote" class="boundary-box" aria-label="Temuan kunci teguran 10 Mei 1732 dan batas epistemik audit">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start">
+            <div>
+              <strong>Temuan Kunci · Teguran 10 Mei 1732 (<i>Nederlandsch-Indisch Plakaatboek IV</i>, hlm. 309–310):</strong>
+              Kapal patroli VOC yang berlayar di sebelah utara Padang terbiasa singgah ke Pulau Nias untuk memuat budak sebagai perdagangan gelap (<i>morshandel</i> / <i>negotie in menschenvleys</i>). Pejabat Padang membiarkannya sepanjang <i>Gezaghebber</i> boleh memilih budak terbaik bagi Kompeni (<i>de beste slavin ... uitkiezen</i>). <i>Hooge Regering</i> Batavia menegur keras (<i>volstrekt niet behaagde</i>) dan memerintahkan aturan tegas guna menghentikan pengangkutan budak dengan kapal Kompeni.
+              <div style="margin-top:4px">
+                <strong>Pagar Epistemik Audit:</strong> Kasus dengan sanksi/teguran resmi (pencopotan Johan de Graeff 1681, skorsing Ds. Nathaniel de Pape 1683, denda <code>1.000 rd</code> atas Boudens/Hofman 1689, penarikan <i>Berghopman</i> M&uuml;ller 1689, pemanggilan petinggi Padang 1706 &amp; 1717–1718 termasuk belanja partikulir <code>31.849 rd</code> di Cingkuk, tekor <code>16.965 rd</code> di Padang, &amp; total lubang kas <code>f. 123.983</code>) dipisahkan dari kasus berstatus <i>dugaan administratif</i> (seperti <i>verdacht van knoeierij</i> atas Melchior Hurdt 1680, De Heyde 1708, dan dugaan penggelapan dana perbaikan Baros oleh Martinus van Veldhuysen 1717).
+              </div>
+              <div style="margin-top:4px">
+                <strong>Dampak Kausal &amp; Pagar Non-Korupsi:</strong> Penyimpangan aparat memperlebar defisit tambang/pos (<code>f. 15.572</code>, <code>f. 22.299</code>, <code>f. 100.503</code>, <code>f. 123.983</code>), menghilangkan bijih (<code>146.000 pond</code> <i>slam</i>), memperlambat bongkar-muat kapal, dan memicu ancaman mogok/pelarian tenaga kerja (M&uuml;ller 1689, Mettenius 1728, seleksi Cingkuk 1738), namun berlangsung berdampingan dengan kendala fisik/teknis tambang (ketidaktahuan <i>assajeurs</i> 1677, keruntuhan terowongan laporan Christiaan Kieling 1721), persaingan EIC, dan mandat penutupan <i>Heeren XVII</i> 10 Nov 1735.
+              </div>
+            </div>
+            <button type="button" class="ev-link-btn" data-mcid="VOC-MC-01">Lihat Sumber Verbatum 10 Mei 1732 ↗</button>
+          </div>
+        </div>
+
+        <div class="panel-controls">
+          <input type="search" id="misconductSearch" placeholder="Cari Nias, Padang, Mettenius, Hofman, Boudens, Muller, Schepmoes, Jongtijs, 123983, 15572, knoeierij..." />
+          <select id="misconductCatSelect" aria-label="Filter kategori penyimpangan pegawai VOC">
+            <option value="ALL">Semua Kategori (5)</option>
+            <option value="KOLUSI_DAN_SELEKSI_BUDAK">Kolusi, Seleksi Budak &amp; 'Kerajaan Pribadi'</option>
+            <option value="PEMERASAN_DAN_EKSPLOITASI">Pemerasan Lintah Darat &amp; Eksploitasi Rumah Tangga</option>
+            <option value="MORSHANDEL_DAN_KORUPSI_KAS">Morshandel, Pencurian &amp; Korupsi Kas</option>
+            <option value="MANIPULASI_TAKARAN_DAN_KADAR">Manipulasi Kadar Emas &amp; Takaran Rakyat</option>
+            <option value="PELAMPAUAN_WEWENANG_HUKUM_POLITIK">Pelampauan Wewenang Politik &amp; Rekayasa Pidana</option>
+          </select>
+          <select id="misconductLayerSelect" aria-label="Filter lapisan sumber audit pegawai VOC">
+            <option value="ALL">Semua Lapisan Sumber</option>
+            <option value="PB_CETAK">PB_CETAK (Plakaatboek)</option>
+            <option value="DR_CETAK">DR_CETAK (Dagh-Register)</option>
+            <option value="GM_CETAK">GM_CETAK (Generale Missiven)</option>
+            <option value="HTR_VERIFIED">HTR_VERIFIED (DIVERIFIKASI_PENELITI)</option>
+            <option value="GT_PAGEXML_NA">GT_PAGEXML_NA (Ground Truth 1.04.02)</option>
+          </select>
+          <span class="mono-meta" id="misconductMeta">23 berkas</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Tahun &amp; Lokasi</th>
+                <th>Kategori &amp; Lapisan</th>
+                <th>Pejabat &amp; Aktor</th>
+                <th>Modus Operandi &amp; Respons Batavia</th>
+                <th>Kutipan Verbatum &amp; Locator</th>
+              </tr>
+            </thead>
+            <tbody id="misconductBody"></tbody>
           </table>
         </div>
       </div>

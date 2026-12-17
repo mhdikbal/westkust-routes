@@ -57,7 +57,13 @@ pub fn sanitize_rel_path(req_path: &str) -> Result<String, &'static str> {
     Ok(trimmed.to_string())
 }
 
-pub fn route_request(method: &str, raw_path: &str, web_dir: &Path, json_payload: &str) -> HttpResponse {
+pub fn route_request(
+    method: &str,
+    raw_path: &str,
+    web_dir: &Path,
+    json_payload: &str,
+    glossary_payload: &str,
+) -> HttpResponse {
     if method != "GET" && method != "HEAD" {
         return HttpResponse::text(405, "Method Not Allowed");
     }
@@ -81,6 +87,12 @@ pub fn route_request(method: &str, raw_path: &str, web_dir: &Path, json_payload:
             json_payload.as_bytes().to_vec(),
         );
     }
+    if clean == "/api/glossary" || clean == "/data/wnt_salido_glossary.json" {
+        return HttpResponse::ok(
+            "application/json; charset=utf-8",
+            glossary_payload.as_bytes().to_vec(),
+        );
+    }
     let rel = match sanitize_rel_path(clean) {
         Ok(r) => r,
         Err(msg) => return HttpResponse::text(400, msg),
@@ -95,7 +107,12 @@ pub fn route_request(method: &str, raw_path: &str, web_dir: &Path, json_payload:
     }
 }
 
-fn handle_client(mut stream: TcpStream, web_dir: Arc<PathBuf>, json_payload: Arc<String>) {
+fn handle_client(
+    mut stream: TcpStream,
+    web_dir: Arc<PathBuf>,
+    json_payload: Arc<String>,
+    glossary_payload: Arc<String>,
+) {
     let Ok(cloned) = stream.try_clone() else {
         return;
     };
@@ -116,7 +133,7 @@ fn handle_client(mut stream: TcpStream, web_dir: Arc<PathBuf>, json_payload: Arc
     let mut parts = request_line.split_whitespace();
     let method = parts.next().unwrap_or("");
     let path = parts.next().unwrap_or("/");
-    let resp = route_request(method, path, &web_dir, &json_payload);
+    let resp = route_request(method, path, &web_dir, &json_payload, &glossary_payload);
 
     let reason = match resp.status {
         200 => "OK",
@@ -139,19 +156,26 @@ fn handle_client(mut stream: TcpStream, web_dir: Arc<PathBuf>, json_payload: Arc
     let _ = stream.flush();
 }
 
-pub fn serve(bind_addr: &str, web_dir: PathBuf, json_payload: String) -> Result<(), String> {
+pub fn serve(
+    bind_addr: &str,
+    web_dir: PathBuf,
+    json_payload: String,
+    glossary_payload: String,
+) -> Result<(), String> {
     let listener = TcpListener::bind(bind_addr)
         .map_err(|e| format!("Failed to bind {}: {}", bind_addr, e))?;
     println!("enclosure_salido listening on http://{}/", bind_addr);
     let web_arc = Arc::new(web_dir);
     let json_arc = Arc::new(json_payload);
+    let glossary_arc = Arc::new(glossary_payload);
 
     for stream in listener.incoming() {
         match stream {
             Ok(s) => {
                 let w = Arc::clone(&web_arc);
                 let j = Arc::clone(&json_arc);
-                thread::spawn(move || handle_client(s, w, j));
+                let g = Arc::clone(&glossary_arc);
+                thread::spawn(move || handle_client(s, w, j, g));
             }
             Err(e) => eprintln!("accept error: {}", e),
         }
@@ -167,19 +191,24 @@ mod tests {
     fn blocks_path_traversal_and_serves_api_routes() {
         let web = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("web");
         let payload = r#"{"schema_version":"enclosure_salido/1"}"#;
+        let glossary = r#"{"dutch_wnt_entries":[],"non_wnt_german_and_technical_terms":[]}"#;
 
-        let health = route_request("GET", "/api/health", &web, payload);
+        let health = route_request("GET", "/api/health", &web, payload, glossary);
         assert_eq!(health.status, 200);
         assert!(String::from_utf8_lossy(&health.body).contains("enclosure_salido"));
 
-        let api = route_request("GET", "/api/enclosure", &web, payload);
+        let api = route_request("GET", "/api/enclosure", &web, payload, glossary);
         assert_eq!(api.status, 200);
         assert_eq!(api.content_type, "application/json; charset=utf-8");
 
-        let trav = route_request("GET", "/../Cargo.toml", &web, payload);
+        let gl = route_request("GET", "/api/glossary", &web, payload, glossary);
+        assert_eq!(gl.status, 200);
+        assert_eq!(gl.content_type, "application/json; charset=utf-8");
+
+        let trav = route_request("GET", "/../Cargo.toml", &web, payload, glossary);
         assert_eq!(trav.status, 400);
 
-        let missing = route_request("GET", "/nonexistent.js", &web, payload);
+        let missing = route_request("GET", "/nonexistent.js", &web, payload, glossary);
         assert_eq!(missing.status, 404);
 
         assert_eq!(content_type_for(Path::new("atlas-route-geometry.mjs")), "application/javascript; charset=utf-8");

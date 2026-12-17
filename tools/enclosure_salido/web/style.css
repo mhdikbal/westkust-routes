@@ -475,9 +475,42 @@ mark {
   border: 1px solid currentColor;
   white-space: nowrap;
 }
-.layer-CD_CETAK, .layer-DR_CETAK, .layer-GM_CETAK, .layer-PB_CETAK { color: var(--cetak); }
+.layer-CD_CETAK, .layer-DR_CETAK, .layer-GM_CETAK, .layer-PB_CETAK, .layer-VOGEL_CETAK, .layer-WESTENENK_CETAK, .layer-HTR_VERIFIED, .layer-GT_PAGEXML_NA { color: var(--cetak); }
+.layer-HTR_VERIFIED, .layer-GT_PAGEXML_NA { background: rgba(27, 77, 62, 0.08); }
 .layer-VOC_7964_DOCX { color: var(--voc); }
 .layer-HTR_UNCHECKED { color: var(--htr); background: rgba(143, 79, 0, 0.08); }
+.source-verified {
+  border-left: 3px solid var(--cetak);
+  background: rgba(27, 77, 62, 0.08);
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.epi-TERDOKUMENTASI_LANGSUNG { color: var(--cetak); }
+.epi-INDIKASI_TIDAK_LANGSUNG { color: var(--htr); }
+.epi-BELUM_ADA_BUKTI_LANGSUNG { color: var(--warn); }
+
+.punish-BAKAR_HIDUP_HIDUP { color: var(--warn); }
+.punish-TANG_MEMBARA_RODA { color: var(--warn); }
+.punish-CAMBUK_CAP_PANAS_RANTAI { color: var(--htr); }
+.punish-RANTAI_TAMBANG_SALIDO { color: var(--voc); }
+.punish-GANTUNG_DAN_PEMBANDING { color: var(--cetak); }
+.lapis-card.punish-BAKAR_HIDUP_HIDUP, .lapis-card.punish-TANG_MEMBARA_RODA { border-top-color: var(--warn); }
+.lapis-card.punish-CAMBUK_CAP_PANAS_RANTAI { border-top-color: var(--htr); }
+.lapis-card.punish-RANTAI_TAMBANG_SALIDO { border-top-color: var(--voc); }
+.lapis-card.punish-GANTUNG_DAN_PEMBANDING { border-top-color: var(--cetak); }
+
+.misconduct-KOLUSI_DAN_SELEKSI_BUDAK,
+.misconduct-PEMERASAN_DAN_EKSPLOITASI { color: var(--warn); }
+.misconduct-MORSHANDEL_DAN_KORUPSI_KAS { color: var(--htr); }
+.misconduct-MANIPULASI_TAKARAN_DAN_KADAR { color: var(--voc); }
+.misconduct-PELAMPAUAN_WEWENANG_HUKUM_POLITIK { color: var(--cetak); }
+.lapis-card.misconduct-KOLUSI_DAN_SELEKSI_BUDAK,
+.lapis-card.misconduct-PEMERASAN_DAN_EKSPLOITASI { border-top-color: var(--warn); }
+.lapis-card.misconduct-MORSHANDEL_DAN_KORUPSI_KAS { border-top-color: var(--htr); }
+.lapis-card.misconduct-MANIPULASI_TAKARAN_DAN_KADAR { border-top-color: var(--voc); }
+.lapis-card.misconduct-PELAMPAUAN_WEWENANG_HUKUM_POLITIK { border-top-color: var(--cetak); }
 
 .verdict-TERDUKUNG_CD_DR { color: var(--cetak); }
 .verdict-DILENGKAPI_DR_GM_PB { color: var(--voc); }
@@ -712,7 +745,449 @@ mark {
 }
 .muted { color: var(--muted); }
 
+/* Tab 6: 4 Lapis Penetapan & Kawin-Mawin */
+.lapis4-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lapis-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lapis-card.epi-TERDOKUMENTASI_LANGSUNG { border-top-color: var(--cetak); }
+.lapis-card.epi-INDIKASI_TIDAK_LANGSUNG { border-top-color: var(--htr); }
+.lapis-card.epi-BELUM_ADA_BUKTI_LANGSUNG { border-top-color: var(--warn); }
+.lapis-card:hover { background: var(--surface-2); }
+.lapis-card.active {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+.lapis-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.lapis-card-title {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.lapis-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.pathway-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.pathway-chip {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.pathway-chip span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.pathway-chip:hover { border-color: var(--accent); }
+.pathway-chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.pathway-chip.active span { color: var(--accent-ink); }
+.boundary-box {
+  background: var(--surface);
+  border: 1px solid var(--warn);
+  border-left: 3px solid var(--warn);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+
+/* Interactive Archival Hero (restrained editorial grid, no neon/slop) */
+.hero-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 12px 18px;
+  align-items: center;
+  flex: none;
+}
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  line-height: 1.28;
+}
+.hero-sub {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 78ch;
+}
+.hero-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hero-phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.hero-phase-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.hero-phase-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.hero-opsi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+}
+.hero-opsi-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+.hero-opsi-pill:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.opsi-banner {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.hero-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+.hero-search-wrap input[type="search"] {
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.hero-search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 600;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  max-height: 290px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.hero-search-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 10px;
+  cursor: pointer;
+  display: block;
+}
+.hero-search-item:hover {
+  background: var(--surface-2);
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.hero-tile {
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.hero-tile:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+.hero-metrics .hero-tile:last-child {
+  grid-column: 1 / -1;
+}
+.hero-tile-num {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  line-height: 1.15;
+}
+.hero-tile-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.hero-tile-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* Status badges for HTR & GT packets + Matrix */
+.rstatus-GT_PAGEXML_NA {
+  color: var(--voc);
+  background: rgba(63, 80, 122, 0.09);
+}
+.rstatus-HTR_DIVERIFIKASI_PENELITI {
+  color: var(--cetak);
+  background: rgba(27, 77, 62, 0.08);
+}
+.rstatus-HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI {
+  color: var(--htr);
+  background: rgba(143, 79, 0, 0.08);
+}
+.lstatus-TIDAK_TERSEDIA_LOKAL {
+  color: var(--warn);
+  background: rgba(158, 42, 53, 0.08);
+}
+.lstatus-TERSEDIA_LOKAL {
+  color: var(--cetak);
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+}
+.active-chip button {
+  border: none;
+  background: transparent;
+  color: var(--warn);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+/* Likuidasi 1738, Anomali & CARE Named Individuals */
+.liq-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.liq-stat {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: var(--bg);
+}
+.liq-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--ink);
+}
+.liq-stat span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.liq-bar-wrap {
+  display: flex;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.liq-seg-padang { background: var(--cetak); }
+.liq-seg-boot { background: var(--voc); }
+.liq-seg-afschr { background: var(--warn); }
+
+.anomaly-item {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 12.5px;
+}
+.anomaly-item:first-child { border-top: none; padding-top: 0; }
+.anomaly-vals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 5px 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.anomaly-vals > div {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 4px 7px;
+  border-radius: 3px;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.care-card {
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 9px 11px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.care-card:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+.care-card-title {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* Glossary Grid */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 10px;
+}
+.glossary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.glossary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.glossary-lemma {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+.glossary-excerpt {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border-left: 2px solid var(--line-strong);
+  padding: 5px 8px;
+  margin: 2px 0;
+}
+.gap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
 @media (max-width: 1020px) {
+  .hero-band {
+    grid-template-columns: 1fr;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .anomaly-vals {
+    grid-template-columns: 1fr;
+  }
   .workspace.has-source {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;

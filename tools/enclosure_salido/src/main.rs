@@ -38,11 +38,16 @@ fn run() -> Result<(), String> {
     match cmd {
         "validate" => {
             println!(
-                "VALID OK: {} evidence rows across 6 source layers, {} ship manifests, {} Hagerdal cross-test claims, {} Salido 1682 human groups.",
+                "VALID OK: {} evidence rows across 6 layers, {} ship manifests, {} Hagerdal claims, {} 4-layer settlement cases, {} Raad verdicts, {} VOC misconduct cases, {} HTR/GT packets, {} NA inventories, {} mine economics rows.",
                 ds.evidence.len(),
                 ds.ship_manifests.len(),
                 ds.claims.len(),
-                ds.human_groups_1682.len()
+                ds.settlement_cases.len(),
+                ds.raad_verdicts.len(),
+                ds.voc_misconduct.len(),
+                ds.htr_packets.len(),
+                ds.inventory_matrix.len(),
+                ds.mine_economics.len()
             );
             Ok(())
         }
@@ -55,14 +60,24 @@ fn run() -> Result<(), String> {
             }
             let payload = build_export_json(&ds).to_pretty_string();
             fs::write(&out_path, payload).map_err(|e| format!("Failed writing {}: {}", out_path.display(), e))?;
-            println!("Wrote {}", out_path.display());
+            let glossary_src = root.join("data/research/enclosure_salido/wnt_salido_glossary.json");
+            let glossary_dst = root.join("tools/enclosure_salido/web/data/wnt_salido_glossary.json");
+            if glossary_src.exists() {
+                fs::copy(&glossary_src, &glossary_dst)
+                    .map_err(|e| format!("Failed copying glossary: {}", e))?;
+            }
+            println!("Wrote {} (+ wnt_salido_glossary.json)", out_path.display());
             Ok(())
         }
         "serve" => {
             let bind_addr = parse_flag(&args[2..], "--bind").unwrap_or("127.0.0.1:8092");
             let web_dir = root.join("tools/enclosure_salido/web");
             let payload = build_export_json(&ds).to_pretty_string();
-            server::serve(bind_addr, web_dir, payload)
+            let glossary_payload = fs::read_to_string(
+                root.join("data/research/enclosure_salido/wnt_salido_glossary.json"),
+            )
+            .unwrap_or_else(|_| r#"{"dutch_wnt_entries":[],"non_wnt_german_and_technical_terms":[]}"#.to_string());
+            server::serve(bind_addr, web_dir, payload, glossary_payload)
         }
         _ => {
             print_usage();

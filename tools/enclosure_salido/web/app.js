@@ -1,5 +1,6 @@
 (() => {
   let DATA = null;
+  let GLOSSARY = { dutch_wnt_entries: [], non_wnt_german_and_technical_terms: [] };
   let CARTO_KEY = "";
   let lastCitation = "";
   let map = null;
@@ -12,6 +13,7 @@
 
   const state = {
     activeTab: "peta",
+    heroCollapsed: false,
     mapCategory: "ALL",
     mapView: "ocean",
     showBandaSapuluah: true,
@@ -25,6 +27,28 @@
     layer: "ALL",
     origin: "ALL",
     corpusSearch: "",
+    lapis4Layer: "ALL",
+    lapis4Pathway: "ALL",
+    lapis4Search: "",
+    rvjCategory: "ALL",
+    rvjGroup: "ALL",
+    rvjSearch: "",
+    misconductCategory: "ALL",
+    misconductLayer: "ALL",
+    misconductSearch: "",
+    htrStatus: "ALL",
+    htrOpsi: "ALL",
+    htrPhase: "ALL",
+    htrSearch: "",
+    htrInventoryFilter: "",
+    econScope: "ALL",
+    matriksSubView: "na",
+    matriksLocalStatus: "ALL",
+    matriksPriority: "ALL",
+    matriksActivity: "ALL",
+    matriksSearch: "",
+    glossaryKind: "ALL",
+    glossarySearch: "",
     showHtr: true,
     showVoc7964: true,
     sourceOpen: false,
@@ -146,21 +170,45 @@
       htr_summary: "Kedatangan 'madagaskorse slaeven' pada Jan 1738 langsung dipakai menghentikan pembelian budak Nias (hanya 3 orang terbawa @ 32 rd) dan memberhentikan buruh upahan bendungan serta parit pagger.",
       baseline_ids: ["ES-GM7-NIAS-EIC-1719", "ES-CD6-NATAL-NIAS-1760"],
       baseline_summary: "Memperlihatkan keterlanjutan sirkuit Madagaskar-Nias melampaui batas korpus cetak HTR/GM hingga abad ke-18 sebelum pos residen Nias di CD VI (1760)."
+    },
+    {
+      cross_id: "HTR-XT-07",
+      title: "Opsi B · Faktur Kapal Sillida 1682 (HTR 8488_0403 vs Kaap 8584_0085 × GM IV)",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "SM-HTR8488-SILLIDA-1682",
+      htr_summary: "Faktur pelayaran tunggal di salido_dr_ship_cargoes.csv berstatus HTR_UNCHECKED: 236 dibeli seharga f 10.509:4:5, 139 diserahkan hidup di Padang (f 6.189:15:-).",
+      baseline_ids: ["HTR-P1-05", "HTR-P1-06", "ES-VOC7964-MADA64"],
+      baseline_summary: "Diperiksa silang dengan GM IV (hlm. 24721-24723: 139 budak tiba 7 Feb 1682), Kaap 8584_0085 (varian 244->144 dipertahankan terpisah), dan pembagian 64 penyintas ke Salido di VOC 7964."
+    },
+    {
+      cross_id: "HTR-XT-08",
+      title: "Opsi B · Kolasi Transkribus 8488_p396-397 (Akta Borgtogt Salido & Sultan Indrapura 1682)",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "HTR-BGT-01",
+      htr_summary: "Kolasi penuh transkrip Transkribus docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md terhadap HTR 8488_0412-0413: borgtogt 26 Jun 1682 oleh Radja van Cambang & empat penghulu Salido serta jaminan Sultan Indrapura 7 Jul 1682.",
+      baseline_ids: ["HTR-BGT-02", "ES-CD3-PAUH-1680"],
+      baseline_summary: "Merekam pengakuan yurisdiksi politik-dagang di benteng Salido oleh penguasa Indrapura ('sultgan mametchia') dan penghulu setempat berstatus HTR_DIVERIFIKASI_PENELITI."
     }
   ];
 
   async function init() {
-    const [encRes, cfgRes, geoRes, geomMod] = await Promise.all([
+    const [encRes, glossRes, cfgRes, geoRes, geomMod] = await Promise.all([
       fetch("/api/enclosure").then((r) => (r.ok ? r : fetch("/data/enclosure_data.json"))).then((r) => r.json()),
+      fetch("/api/glossary").then((r) => (r.ok ? r : fetch("/data/wnt_salido_glossary.json"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("/api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("/data/banda_sapuluah_v1.geojson").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       import("/js/atlas-route-geometry.mjs").catch(() => null)
     ]);
     DATA = encRes;
+    GLOSSARY = {
+      dutch_wnt_entries: Array.isArray(glossRes && glossRes.dutch_wnt_entries) ? glossRes.dutch_wnt_entries : [],
+      non_wnt_german_and_technical_terms: Array.isArray(glossRes && glossRes.non_wnt_german_and_technical_terms) ? glossRes.non_wnt_german_and_technical_terms : []
+    };
     CARTO_KEY = (cfgRes && cfgRes.carto_basemap_key) || "";
     bandaSapuluahGeo = geoRes;
     routeGeomMod = geomMod;
 
+    populateHtrPhases();
     initLeafletMap();
     renderAll();
     bindEvents();
@@ -352,21 +400,256 @@
 
   function renderAll() {
     renderHeaderStats();
+    renderHero();
     drawLeafletRoutesAndPorts();
     renderManifestTable();
     renderCrossTest();
+    renderMineEconomics();
     renderDemographySvg();
     renderAttritionSvg();
     renderPotretLists();
+    renderLiquidationAnomaliesCare();
     renderCorpusTable();
+    renderLapis4();
+    renderRvj();
+    renderMisconduct();
+    renderHtrPackets();
+    renderMatriksNa();
+    renderGlossary();
   }
 
   function renderHeaderStats() {
     const s = DATA.summary;
     const totalSlaves = (DATA.ship_manifests || []).reduce((a, m) => a + (m.enslaved_in_cargo_count || 0), 0);
-    const totalCross = s.total_claims + HTR_CROSS_PAIRS.length;
-    $("stats").textContent = `${s.total_evidence} korpus · ${s.total_ship_manifests || 0} faktur kapal (${totalSlaves} budak) · ${totalCross} uji silang (Literatur & HTR)`;
-    $("epistemicNote").textContent = "Potret 1681 (214), 1682 (244+64), dan 1687 (510+90+70) terpisah; HTR NA 1.04.02 dipisahkan dari korpus cetak.";
+    const totalPkt = s.total_htr_packets || (DATA.htr_packets || []).length;
+    const totalInv = s.total_inventories || (DATA.inventory_matrix || []).length;
+    const totalL4 = s.total_settlement_cases || ((DATA.settlement_4layers && DATA.settlement_4layers.cases) || []).length;
+    const totalRvj = s.total_raad_verdicts || ((DATA.raad_justitie && DATA.raad_justitie.verdicts) || []).length;
+    const totalMc = s.total_voc_misconduct || ((DATA.voc_misconduct && DATA.voc_misconduct.cases) || []).length;
+    $("stats").textContent = `${totalPkt} HTR/GT · ${totalInv} inv. NA · ${s.total_ship_manifests || 0} faktur (${totalSlaves} budak) · 4 lapis (${totalL4}) · Raad (${totalRvj}) · Audit VOC (${totalMc})`;
+    $("epistemicNote").textContent = "Potret 1681 (214), 1682 (244+64), 1687 (510+90+70), & 1738 (67+172) dipisahkan; HTR NA 1.04.02 dilabeli per status bacaan.";
+  }
+
+  function renderHero() {
+    const heroEl = $("editorialHero");
+    const metricsEl = $("heroMetrics");
+    if (!heroEl || !metricsEl) return;
+    heroEl.hidden = !!state.heroCollapsed;
+    if ($("btn-toggle-hero")) {
+      $("btn-toggle-hero").setAttribute("aria-pressed", state.heroCollapsed ? "false" : "true");
+    }
+
+    const s = DATA.summary || {};
+    const hs = s.htr_by_reading_status || {};
+    const totalGloss = GLOSSARY.dutch_wnt_entries.length + GLOSSARY.non_wnt_german_and_technical_terms.length;
+    const totalPkt = s.total_htr_packets || (DATA.htr_packets || []).length;
+    const totalInv = s.total_inventories || (DATA.inventory_matrix || []).length;
+    const outInv = s.inventories_outside_batch ?? 6;
+    const totalL4 = s.total_settlement_cases || 0;
+    const totalRvj = s.total_raad_verdicts || 0;
+
+    const tiles = [
+      {
+        num: totalPkt,
+        lbl: "Paket HTR & GT",
+        sub: `${hs.GT_PAGEXML_NA || 17} GT · ${hs.HTR_DIVERIFIKASI_PENELITI || 69} Verif · ${hs.HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI || 130} HTR`,
+        tab: "htr",
+        msub: ""
+      },
+      {
+        num: totalInv,
+        lbl: "Inventaris NA",
+        sub: `${s.inventories_local ?? 234} lokal · ${outInv} di luar batch`,
+        tab: "matriks",
+        msub: "na"
+      },
+      {
+        num: s.total_ship_manifests || 17,
+        lbl: "Pelayaran & Faktur",
+        sub: "Peta geodesik Atlas + CARTO",
+        tab: "peta",
+        msub: ""
+      },
+      {
+        num: totalL4,
+        lbl: "4 Lapis Kawin-Mawin",
+        sub: "Lapis 1–4 + Testamen SWK",
+        tab: "lapis4",
+        msub: ""
+      },
+      {
+        num: totalRvj,
+        lbl: "Putusan Raad",
+        sub: "Termasuk audit inv. 8582",
+        tab: "rvj",
+        msub: ""
+      },
+      {
+        num: s.total_voc_misconduct || 23,
+        lbl: "Audit Pegawai VOC",
+        sub: "Kolusi Nias 1732 · Müller 1689 · Kas f.123.983",
+        tab: "misconduct",
+        msub: ""
+      },
+      {
+        num: totalGloss || 36,
+        lbl: "Glosarium WNT",
+        sub: `${GLOSSARY.dutch_wnt_entries.length} WNT · ${GLOSSARY.non_wnt_german_and_technical_terms.length} Tambang Jerman`,
+        tab: "matriks",
+        msub: "glossary"
+      }
+    ];
+
+    metricsEl.innerHTML = tiles
+      .map(
+        (t) => `<button type="button" class="hero-tile" data-jump-tab="${esc(t.tab)}" data-msub="${esc(t.msub)}">
+          <div class="hero-tile-num">${esc(t.num)}</div>
+          <div class="hero-tile-lbl">${esc(t.lbl)}</div>
+          <div class="hero-tile-sub">${esc(t.sub)}</div>
+        </button>`
+      )
+      .join("");
+  }
+
+  function renderHeroQuickResults(rawQuery) {
+    const box = $("heroQuickResults");
+    if (!box) return;
+    const q = (rawQuery || "").trim().toLowerCase();
+    if (q.length < 2) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+
+    const hits = [];
+    for (const p of DATA.htr_packets || []) {
+      const hay = `${p.packet_id} ${p.inventory} ${p.scan} ${p.date_label} ${p.translation_id} ${p.verbatim_quote} ${p.critical_accounting_note}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "HTR",
+          id: p.packet_id,
+          badge: `${p.packet_id} · inv. ${p.inventory}_${p.scan}`,
+          title: p.translation_id.slice(0, 110),
+          sub: p.reading_status
+        });
+      }
+      if (hits.length >= 6) break;
+    }
+
+    for (const m of DATA.ship_manifests || []) {
+      const hay = `${m.manifest_id} ${m.ship_name} ${m.route_from} ${m.route_to} ${m.cargo_items_summary} ${m.verbatim_quote}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "MANIFEST",
+          id: m.manifest_id,
+          badge: `${m.manifest_id} · ${m.year}`,
+          title: `${m.ship_type} ${m.ship_name} (${m.route_from} -> ${m.route_to})`,
+          sub: m.cargo_value_raw
+        });
+      }
+      if (hits.length >= 9) break;
+    }
+
+    for (const c of (DATA.settlement_4layers && DATA.settlement_4layers.cases) || []) {
+      const hay = `${c.case_id} ${c.actors_summary} ${c.analytical_summary} ${c.verbatim_quote}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "LAPIS4",
+          id: c.case_id,
+          badge: `${c.case_id} · Lapis ${c.layer_num}`,
+          title: `${c.year} · ${c.actors_summary}`,
+          sub: c.settlement_pathway
+        });
+      }
+      if (hits.length >= 11) break;
+    }
+
+    for (const v of (DATA.raad_justitie && DATA.raad_justitie.verdicts) || []) {
+      const hay = `${v.verdict_id} ${v.accused_and_actors} ${v.offense_summary} ${v.sentence_summary} ${v.verbatim_quote}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "RVJ",
+          id: v.verdict_id,
+          badge: `${v.verdict_id} · ${v.year}`,
+          title: `${v.accused_and_actors} — ${v.sentence_summary.slice(0, 80)}`,
+          sub: v.punishment_category
+        });
+      }
+      if (hits.length >= 13) break;
+    }
+
+    for (const mc of (DATA.voc_misconduct && DATA.voc_misconduct.cases) || []) {
+      const hay = `${mc.misconduct_id} ${mc.category} ${mc.place_context} ${mc.officials_and_actors} ${mc.modus_operandi} ${mc.batavia_or_audit_response} ${mc.verbatim_quote}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "MISCONDUCT",
+          id: mc.misconduct_id,
+          badge: `${mc.misconduct_id} · ${mc.year}`,
+          title: `${mc.officials_and_actors} — ${mc.modus_operandi.slice(0, 80)}`,
+          sub: mc.category
+        });
+      }
+      if (hits.length >= 15) break;
+    }
+
+    for (const w of GLOSSARY.dutch_wnt_entries) {
+      const hay = `${w.modern_lemma} ${w.archival_forms} ${w.bab4_note}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "GLOSS",
+          id: w.modern_lemma,
+          badge: `WNT · ${w.modern_lemma}`,
+          title: `${w.archival_forms} — ${w.bab4_note}`,
+          sub: w.status
+        });
+      }
+      if (hits.length >= 15) break;
+    }
+
+    for (const t of GLOSSARY.non_wnt_german_and_technical_terms) {
+      const hay = `${t.term} ${t.archival_variants} ${t.meaning_id}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "GLOSS",
+          id: t.term,
+          badge: `Istilah Tambang · ${t.term}`,
+          title: `${t.archival_variants} — ${t.meaning_id}`,
+          sub: t.source
+        });
+      }
+      if (hits.length >= 16) break;
+    }
+
+    for (const me of DATA.mine_economics || []) {
+      const hay = `${me.year_fiscal} ${me.scope} ${me.revenue_raw} ${me.cost_raw} ${me.net_raw} ${me.ore_qty_raw} ${me.source_document} ${me.confidence_note}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "ECON",
+          id: me.year_fiscal,
+          badge: `Ekonomi Opsi B · ${me.year_fiscal}`,
+          title: `${me.scope}: ${me.net_raw || me.revenue_raw || me.ore_qty_raw}`,
+          sub: me.source_document
+        });
+      }
+      if (hits.length >= 18) break;
+    }
+
+    box.hidden = false;
+    if (!hits.length) {
+      box.innerHTML = `<div class="hero-search-item muted">Tidak ditemukan kecocokan untuk "${esc(rawQuery)}".</div>`;
+      return;
+    }
+    box.innerHTML = hits
+      .map(
+        (h) => `<button type="button" class="hero-search-item" data-qkind="${esc(h.kind)}" data-qid="${esc(h.id)}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+            <code>${esc(h.badge)}</code>
+            <span class="loc">${esc(h.sub)}</span>
+          </div>
+          <div style="font-size:12px;margin-top:2px">${highlight(h.title, rawQuery)}</div>
+        </button>`
+      )
+      .join("");
   }
 
   function filteredManifests(catFilter, searchTerm) {
@@ -483,10 +766,14 @@
     }
     const chips = sel.evidenceIds
       .map((id) => {
-        const cls = id.startsWith("ES-HTR-") ? "ev-link-btn htr-chip" : "ev-link-btn";
+        const cls = id.startsWith("ES-HTR-") || id.startsWith("HTR-BGT-") ? "ev-link-btn htr-chip" : "ev-link-btn";
         return `<button type="button" class="${cls}" data-eid="${esc(id)}">${esc(id)}</button>`;
       })
       .join("");
+
+    const leftHead = sel.id === "HTR-XT-08"
+      ? "Kolasi Transkribus × HTR (HTR_DIVERIFIKASI_PENELITI)"
+      : sel.leftHeading;
 
     $("crossDetailPane").innerHTML = `
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
@@ -495,7 +782,7 @@
       </div>
       <div class="claim-compare-grid">
         <div class="compare-col">
-          <h4>${esc(sel.leftHeading)}</h4>
+          <h4>${esc(leftHead)}</h4>
           <p style="margin:0 0 8px">${esc(sel.leftBody)}</p>
           <div class="loc">${esc(sel.leftLoc)}</div>
         </div>
@@ -506,6 +793,52 @@
           <div>${chips}</div>
         </div>
       </div>`;
+  }
+
+  function renderMineEconomics() {
+    const bodyEl = $("mineEconomicsBody");
+    if (!bodyEl) return;
+    const all = DATA.mine_economics || [];
+    const rows = all.filter((me) => {
+      if (state.econScope === "SALIDO") return me.scope.startsWith("salida");
+      if (state.econScope === "WESTKUST") return !me.scope.startsWith("salida");
+      return true;
+    });
+    if ($("econMeta")) $("econMeta").textContent = `${rows.length} dari ${all.length} entri`;
+    if (!rows.length) {
+      bodyEl.innerHTML = `<tr><td colspan="5" class="muted">Tidak ada entri ekonomi tambang yang cocok.</td></tr>`;
+      return;
+    }
+
+    const suggestPacket = (me) => {
+      if (me.year_fiscal === "1679") return "HTR-P0-01";
+      if (me.year_fiscal === "1683") return "HTR-P1-06";
+      if (me.year_fiscal === "1685/86" || me.year_fiscal === "1687") return "HTR-P1-23";
+      if (me.year_fiscal.includes("1682-1687") || me.year_fiscal === "1686/87") return "HTR-P1-21";
+      return "HTR-BGT-01";
+    };
+
+    bodyEl.innerHTML = rows
+      .map((me) => {
+        const pid = suggestPacket(me);
+        const moneyParts = [
+          me.revenue_raw ? `Masuk: <b>${esc(me.revenue_raw)}</b>` : "",
+          me.cost_raw ? `Biaya: <b>${esc(me.cost_raw)}</b>` : "",
+          me.net_raw ? `Neto/Defisit: <b>${esc(me.net_raw)}</b>` : ""
+        ].filter(Boolean).join("<br>");
+        return `<tr>
+          <td><strong>${esc(me.year_fiscal)}</strong><div class="loc">${esc(me.period)}</div></td>
+          <td><code>${esc(me.scope)}</code><div class="loc">${esc(me.metric_type)}</div></td>
+          <td class="num">${moneyParts || "<span class='muted'>—</span>"}</td>
+          <td class="num">${me.ore_qty_raw ? esc(me.ore_qty_raw) : "<span class='muted'>—</span>"}</td>
+          <td>
+            <div class="loc"><b>${esc(me.source_document)}</b> (${esc(me.source_ref)})</div>
+            <div style="margin:3px 0">${esc(me.confidence_note)}</div>
+            <button type="button" class="ev-link-btn" data-pid="${esc(pid)}">Buka HTR Terkait (${esc(pid)})</button>
+          </td>
+        </tr>`;
+      })
+      .join("");
   }
 
   function renderDemographySvg() {
@@ -616,6 +949,388 @@
       .join("");
   }
 
+  function renderLiquidationAnomaliesCare() {
+    const liq = DATA.snapshots && DATA.snapshots.liquidation_1738;
+    if (liq && $("liquidationBody")) {
+      const totalBar = liq.padang_reallocated + liq.de_boot_batavia + liq.afschrijving_count;
+      const wPad = Math.round((liq.padang_reallocated / totalBar) * 100);
+      const wBoot = Math.round((liq.de_boot_batavia / totalBar) * 100);
+      const wAfs = Math.max(8, 100 - wPad - wBoot);
+      $("liquidationBody").innerHTML = `
+        <div class="liq-metrics">
+          <div class="liq-stat"><strong>${esc(liq.padang_reallocated)} jiwa</strong><span>Ke Padang (${esc(liq.padang_breakdown)})</span></div>
+          <div class="liq-stat"><strong>${esc(liq.de_boot_batavia)} jiwa</strong><span>Ke Batavia via <i>De Boot</i> (${esc(liq.de_boot_breakdown)})</span></div>
+          <div class="liq-stat"><strong>${esc(liq.afschrijving_count)} budak</strong><span><i>Afschrijving</i> kematian &amp; pelarian (verklaring 1736–1737)</span></div>
+          <div class="liq-stat"><strong>${esc(liq.lastpost_net)}</strong><span><i>Lastpost</i> neto (bruto ${esc(liq.lastpost_gross)}) · sewa ${esc(liq.lease_annual_rd)} rd/thn</span></div>
+        </div>
+        <div class="liq-bar-wrap" title="Proporsi tiga kohort akuntansi akhir 1737–1738">
+          <div class="liq-seg-padang" style="width:${wPad}%"></div>
+          <div class="liq-seg-boot" style="width:${wBoot}%"></div>
+          <div class="liq-seg-afschr" style="width:${wAfs}%"></div>
+        </div>
+        <div class="loc" style="margin-bottom:8px">
+          Hijau: ${liq.padang_reallocated} Padang · Biru: ${liq.de_boot_batavia} <i>De Boot</i> · Merah: ${liq.afschrijving_count} <i>afschrijving</i> · Henti kerja: <b>${esc(liq.stop_date)}</b> · Rata pagar: <b>${esc(liq.raze_pagger_date)}</b>
+        </div>
+        <div class="loc" style="margin-bottom:8px">
+          <b>Kesinambungan batas susut &le; 3%:</b> <code>${esc(liq.shrinkage_rule)}</code> (<code>8530_0260</code> 1735 &rarr; <code>8585_0080</code> 1736 &rarr; <code>8536_0015/0093</code> 1738).<br>
+          <b>Penyewa 1738–1742:</b> ${esc(liq.lease_lessees)} — tiga tahap nama (<i>Malua Soetan</i> &ne; <i>Racia Mangsati</i> &ne; <i>Radja Nangsatti + Malim Soetan</i>) dipisahkan.
+        </div>
+        <div>
+          <button type="button" class="ev-link-btn" data-pid="HTR-P3-08">HTR-P3-08 (67 Padang)</button>
+          <button type="button" class="ev-link-btn" data-pid="HTR-P3-11">HTR-P3-11 (172 De Boot GT)</button>
+          <button type="button" class="ev-link-btn" data-pid="HTR-P3-12">HTR-P3-12 (Batas 3%)</button>
+          <button type="button" class="ev-link-btn" data-pid="HTR-P3-13">HTR-P3-13 (36 Afschrijving)</button>
+          <button type="button" class="ev-link-btn" data-pid="HTR-P3-28">HTR-P3-28 (Sewa Nangsatti)</button>
+          <button type="button" class="ev-link-btn" data-pid="HTR-P3-30">HTR-P3-30 (Rata Pagger)</button>
+        </div>`;
+    }
+
+    const anoms = DATA.numeric_anomalies || [];
+    if ($("anomaliesBody")) {
+      $("anomaliesBody").innerHTML = anoms
+        .map(
+          (a) => `<div class="anomaly-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+              <strong><code>${esc(a.anomaly_id)}</code> · ${esc(a.title)}</strong>
+              <button type="button" class="ev-link-btn" data-pid="${esc(a.packet_id)}">${esc(a.packet_id)} (${esc(a.source_ref)})</button>
+            </div>
+            <div class="anomaly-vals">
+              <div><span class="loc">Angka Tertulis Naskah:</span><br><b>${esc(a.archival_value)}</b></div>
+              <div><span class="loc">Hitung Ulang / Varian:</span><br><b>${esc(a.recalculated_value)}</b></div>
+            </div>
+            <div class="loc"><span class="badge rstatus-${esc(a.reading_status)}">${esc(a.reading_status)}</span> · ${esc(a.delta_note)} — ${esc(a.audit_rule)}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    const care = DATA.care_named_individuals || [];
+    if ($("careBody")) {
+      $("careBody").innerHTML = care
+        .map(
+          (c) => `<button type="button" class="care-card" data-pid="${esc(c.packet_id)}">
+            <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">
+              <code>${esc(c.year_label)} · ${esc(c.packet_id)}</code>
+              <span class="badge rstatus-${esc(c.reading_status)}">${esc(c.reading_status === "HTR_DIVERIFIKASI_PENELITI" ? "DIVERIFIKASI" : "HTR_UNCHECKED")}</span>
+            </div>
+            <div class="care-card-title">${esc(c.name)} <span class="loc">(${esc(c.origin_or_group)})</span></div>
+            <div class="loc">Istilah VOC (dikritik): <code>${esc(c.colonial_term)}</code></div>
+            <div style="font-size:12px">${esc(c.agency_or_event_note)}</div>
+          </button>`
+        )
+        .join("");
+    }
+  }
+
+  function populateHtrPhases() {
+    const sel = $("htrPhaseSelect");
+    if (!sel || !DATA) return;
+    const prev = state.htrPhase;
+    const phases = Array.from(new Set((DATA.htr_packets || []).map((p) => p.phase).filter(Boolean)));
+    sel.innerHTML = `<option value="ALL">Semua Fase &amp; Tema (${phases.length})</option>` +
+      phases.map((ph) => `<option value="${esc(ph)}">${esc(ph)}</option>`).join("");
+    if (prev !== "ALL" && phases.includes(prev)) {
+      sel.value = prev;
+    } else {
+      state.htrPhase = "ALL";
+      sel.value = "ALL";
+    }
+  }
+
+  function setHtrOpsiFilter(opsiKey) {
+    state.htrOpsi = opsiKey;
+    document.querySelectorAll("#htrOpsiFilters .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.hop === opsiKey);
+    });
+    renderHtrPackets();
+  }
+
+  function renderHtrPackets() {
+    const bodyEl = $("htrTableBody");
+    if (!bodyEl) return;
+    const all = DATA.htr_packets || [];
+    const q = state.htrSearch.trim().toLowerCase();
+    const chip = $("htrInvChip");
+    if (chip) {
+      if (state.htrInventoryFilter) {
+        chip.hidden = false;
+        chip.innerHTML = `Filter inv.nr. <b>${esc(state.htrInventoryFilter)}</b> <button type="button" id="btnClearHtrInv" title="Hapus filter inventaris">✕</button>`;
+      } else {
+        chip.hidden = true;
+        chip.innerHTML = "";
+      }
+    }
+
+    const bannerEl = $("htrOpsiBanner");
+    if (bannerEl) {
+      if (state.htrOpsi === "ALL") {
+        bannerEl.hidden = true;
+        bannerEl.innerHTML = "";
+      } else if (state.htrOpsi === "OPSI_A") {
+        bannerEl.hidden = false;
+        bannerEl.innerHTML = `<div><strong>Opsi A Aktif · Ekstraksi OBP Padat &amp; Sapu Bersih GT PAGE XML:</strong> Menampilkan <b>28 paket <code>HTR-OBP-*</code></b> (termasuk jilid target <code>8518</code>, <code>8511</code>, <code>8364</code>, <code>7619</code>, <code>8537</code>, <code>8529</code>, <code>8538</code>, <code>8541</code>) + <b>17 paket <code>GT_PAGEXML_NA</code></b> (<code>7964</code>, <code>8536</code>, dll.).</div>
+        <div><button type="button" class="ev-link-btn" data-hop-reset="ALL">Tampilkan Semua 230</button></div>`;
+      } else if (state.htrOpsi === "OPSI_B") {
+        bannerEl.hidden = false;
+        bannerEl.innerHTML = `<div><strong>Opsi B Aktif · Kolasi Transkribus &amp; Uji Silang Korpus Cetak:</strong> Mencakup <code>HTR-BGT-01/02</code> (<code>8488_p396-397_transkribus.md</code>) serta paket <code>HTR_UNCHECKED</code> dengan rujukan silang GM/DR/PB/Vogel &amp; <code>salido_mine_economics_extraction.csv</code>.</div>
+        <div><button type="button" class="ev-link-btn" id="btnJumpOpsiBEcon">Buka Tabel Uji Silang &amp; Ekonomi ↗</button></div>`;
+      } else if (state.htrOpsi === "OPSI_C") {
+        bannerEl.hidden = false;
+        bannerEl.innerHTML = `<div><strong>Opsi C Aktif · Ekstraksi 35 Jilid <i>Oost-Indische Testamenten</i> (14 Paket + Koreksi Arsip):</strong> Memisahkan Kategori C1 (Lokal SWK: Pulau Cingkuk/Padang termasuk revisi <i>Ida Bela Griese &times; Thomas van Kempen Jansz.</i>) dan Kategori C2 (Diaspora SWK di Batavia), sambil mengeluarkan berkas luar wilayah <code>6849_0421</code>.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="ev-link-btn" id="btnJumpOpsiCMatrix">39 Jilid di Matriks NA ↗</button>
+          <button type="button" class="ev-link-btn" id="btnJumpOpsiCLapis4">12 Kasus di 4 Lapis ↗</button>
+        </div>`;
+      }
+    }
+
+    const rows = all.filter((p) => {
+      if (!state.showHtr && p.reading_status === "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI") return false;
+      if (state.htrOpsi === "OPSI_A") {
+        if (p.reading_status !== "GT_PAGEXML_NA" && !p.packet_id.startsWith("HTR-OBP-")) return false;
+      } else if (state.htrOpsi === "OPSI_B") {
+        const isBgt = p.packet_id.startsWith("HTR-BGT-");
+        const isUncheckedWithRefs =
+          p.reading_status === "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI" &&
+          (p.printed_cross_refs || "").trim().length > 0;
+        if (!isBgt && !isUncheckedWithRefs) return false;
+      } else if (state.htrOpsi === "OPSI_C") {
+        if (!p.packet_id.startsWith("HTR-TST-")) return false;
+      }
+      if (state.htrInventoryFilter && p.inventory !== state.htrInventoryFilter) return false;
+      if (state.htrStatus !== "ALL" && p.reading_status !== state.htrStatus) return false;
+      if (state.htrPhase !== "ALL" && p.phase !== state.htrPhase) return false;
+      if (q) {
+        const hay = `${p.packet_id} ${p.inventory} ${p.scan} ${p.date_label} ${p.phase} ${p.bab4_subchapter} ${p.ce_dimension} ${p.verbatim_quote} ${p.translation_id} ${p.critical_accounting_note} ${p.numeric_or_reading_flag}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("htrMeta").textContent = `${rows.length} dari ${all.length} paket`;
+    if (!rows.length) {
+      bodyEl.innerHTML = `<tr><td colspan="5" class="muted">Tidak ada paket HTR/GT yang cocok pada tapis saat ini.</td></tr>`;
+      return;
+    }
+
+    bodyEl.innerHTML = rows
+      .map((p) => {
+        const active = state.selectedId === p.packet_id ? "active" : "";
+        const flagHtml = p.numeric_or_reading_flag
+          ? `<div class="loc" style="margin-top:4px"><code>${highlight(p.numeric_or_reading_flag, state.htrSearch)}</code></div>`
+          : "";
+        return `<tr class="clickable ${active}" data-pid="${esc(p.packet_id)}">
+          <td><code>${highlight(p.packet_id, state.htrSearch)}</code><div style="margin-top:3px"><strong>${highlight(p.date_label, state.htrSearch)}</strong></div><div class="loc">${esc(p.bab4_subchapter)}</div></td>
+          <td>
+            <strong>inv. ${highlight(p.inventory, state.htrSearch)}_${highlight(p.scan, state.htrSearch)}</strong>
+            <div style="margin-top:4px"><span class="badge rstatus-${esc(p.reading_status)}">${esc(p.reading_status)}</span></div>
+            <div class="loc">${esc(p.source_layer)}</div>
+          </td>
+          <td><div>${esc(p.phase)}</div><div class="loc"><code>${esc(p.ce_dimension)}</code></div></td>
+          <td>
+            <div>${highlight(p.translation_id, state.htrSearch)}</div>
+            <div class="loc" style="margin-top:4px">${highlight(p.critical_accounting_note, state.htrSearch)}</div>
+            ${flagHtml}
+          </td>
+          <td><p class="quote">"${highlight(p.verbatim_quote, state.htrSearch)}"</p><div class="loc">${esc(p.extract_file)}:${p.line_start}-${p.line_end}</div></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function showHtrPacketSource(pid) {
+    const p = (DATA.htr_packets || []).find((x) => x.packet_id === pid);
+    if (!p) return;
+    const warn =
+      p.reading_status === "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI"
+        ? `<div class="source-warn"><b>HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI:</b> Teks mesin mentah NA 1.04.02; wajib cek citra pindai asli sebelum diperlakukan sebagai pembacaan final.</div>`
+        : p.reading_status === "GT_PAGEXML_NA"
+          ? `<div class="source-verified"><b>GT_PAGEXML_NA:</b> Transkripsi acuan pelatihan <i>Ground Truth PAGE XML</i> NA / GLOBALISE.</div>`
+          : `<div class="source-verified"><b>HTR_DIVERIFIKASI_PENELITI:</b> Telah diperiksa bernomor baris dan disilangkan peneliti lintas inventaris.</div>`;
+
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <code>${esc(p.packet_id)}</code>
+        <span class="badge rstatus-${esc(p.reading_status)}">${esc(p.reading_status)}</span>
+      </div>
+      ${warn}
+      <div class="source-kv"><strong>Inventaris &amp; Scan:</strong> <code>NL-HaNA 1.04.02 ${esc(p.inventory)}_${esc(p.scan)}</code><br><strong>Tanggal:</strong> ${esc(p.date_label)}<br><strong>Fase / Sub-bab:</strong> ${esc(p.phase)} · ${esc(p.bab4_subchapter)} · <code>${esc(p.ce_dimension)}</code></div>
+      <div class="source-kv"><strong>Terjemahan Setia:</strong> ${esc(p.translation_id)}<br><strong>Analisis Akuntansi Kritis:</strong> ${esc(p.critical_accounting_note)}</div>
+      ${p.numeric_or_reading_flag ? `<div class="source-kv"><strong>Penanda Numerik/Filologi:</strong> <code>${esc(p.numeric_or_reading_flag)}</code></div>` : ""}
+      ${p.printed_cross_refs ? `<div class="source-kv"><strong>Rujukan Silang:</strong> <span class="loc">${esc(p.printed_cross_refs)}</span></div>` : ""}
+      <div class="source-quote">"${esc(p.verbatim_quote)}"</div>
+      <div class="loc">Berkas: <code>${esc(p.extract_file)}:${p.line_start}-${p.line_end}</code></div>`;
+    openSourcePanel(
+      p.packet_id,
+      `${p.packet_id} · inv. ${p.inventory}_${p.scan}`,
+      html,
+      `NL-HaNA 1.04.02 inv.nr. ${p.inventory} scan ${p.scan} (${p.date_label}) [${p.extract_file}:${p.line_start}-${p.line_end}]`
+    );
+  }
+
+  function renderMatriksNa() {
+    const subNa = $("subMatriksNa");
+    const subGl = $("subGlosarium");
+    if (subNa && subGl) {
+      subNa.hidden = state.matriksSubView !== "na";
+      subGl.hidden = state.matriksSubView !== "glossary";
+    }
+    if (!$("matriksBody")) return;
+
+    const all = DATA.inventory_matrix || [];
+    const outsideRows = all.filter((m) => m.local_status === "TIDAK_TERSEDIA_LOKAL");
+    if ($("outsideBatchBox")) {
+      $("outsideBatchBox").innerHTML =
+        `<strong>Celah Arsip di Luar Batch HTR Lokal <code>7527–9540</code> (${outsideRows.length} Inventaris NA):</strong> ` +
+        `Tidak dikutip secara <i>verbatim</i> langsung sebagai teks HTR; diakses lewat jembatan sumber lokal teraudit. Klik chip untuk rincian jembatan:` +
+        `<div class="gap-chips">${outsideRows
+          .map((m) => `<button type="button" class="ev-link-btn" data-inv="${esc(m.inventory)}">inv. ${esc(m.inventory)} (${esc(m.year_range)})</button>`)
+          .join("")}</div>`;
+    }
+
+    const q = state.matriksSearch.trim().toLowerCase();
+    const rows = all.filter((m) => {
+      if (state.matriksLocalStatus !== "ALL" && m.local_status !== state.matriksLocalStatus) return false;
+      if (state.matriksPriority !== "ALL" && m.priority_bab4 !== state.matriksPriority) return false;
+      if (state.matriksActivity !== "ALL" && m.activity_status !== state.matriksActivity) return false;
+      if (q) {
+        const hay = `${m.inventory} ${m.archive_series} ${m.priority_bab4} ${m.year_range} ${m.phase} ${m.sample_key_scans} ${m.local_bridge_or_notes}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("matriksMeta").textContent = `${rows.length} dari ${all.length} inventaris`;
+    if (!rows.length) {
+      $("matriksBody").innerHTML = `<tr><td colspan="5" class="muted">Tidak ada inventaris NA yang cocok.</td></tr>`;
+      return;
+    }
+
+    const packetInvSet = new Set((DATA.htr_packets || []).map((p) => p.inventory));
+    $("matriksBody").innerHTML = rows
+      .map((m) => {
+        const active = state.selectedId === `INV-${m.inventory}` ? "active" : "";
+        const pktBtn = packetInvSet.has(m.inventory)
+          ? `<button type="button" class="ev-link-btn" data-jump-inv="${esc(m.inventory)}">Lihat paket inv. ${esc(m.inventory)}</button>`
+          : "";
+        return `<tr class="clickable ${active}" data-inv="${esc(m.inventory)}">
+          <td><strong><code>inv. ${highlight(m.inventory, state.matriksSearch)}</code></strong><div class="loc">${esc(m.archive_series)}</div><div class="loc">${highlight(m.year_range, state.matriksSearch)} · ${esc(m.phase)}</div></td>
+          <td>
+            <span class="badge lstatus-${esc(m.local_status)}">${esc(m.local_status)}</span>
+            <div class="loc" style="margin-top:4px"><b>${esc(m.priority_bab4)}</b></div>
+          </td>
+          <td class="num"><b>${m.total_scans}</b> scan<div class="loc">${m.gt_pagexml_scans} GT XML</div></td>
+          <td class="num">${m.salido_scans} Salido<div class="loc">${m.mine_enclave_scans} tambang · ${m.salido_slave_scans} budak</div></td>
+          <td>
+            <code>${esc(m.activity_status)}</code>
+            ${m.sample_key_scans ? `<div class="loc">Scan kunci: <code>${esc(m.sample_key_scans)}</code></div>` : ""}
+            ${m.local_bridge_or_notes ? `<div style="margin-top:3px">${highlight(m.local_bridge_or_notes, state.matriksSearch)}</div>` : ""}
+            ${pktBtn}
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function showInventorySource(invNo) {
+    const m = (DATA.inventory_matrix || []).find((x) => x.inventory === invNo);
+    if (!m) return;
+    const isGap = m.local_status === "TIDAK_TERSEDIA_LOKAL";
+    const warn = isGap
+      ? `<div class="source-warn"><b>DI LUAR BATCH LOKAL (7527–9540):</b> Citra dan HTR bundel <code>inv.nr. ${esc(m.inventory)}</code> belum tersedia lokal; gunakan jembatan sumber tertera dan hindari kutipan langsung atas nama bundel ini.</div>`
+      : `<div class="source-verified"><b>TERSEDIA LOKAL:</b> <code>${m.total_scans}</code> scan total (${m.gt_pagexml_scans} GT PAGE XML) telah dipetakan dalam batch lokal.</div>`;
+    const relatedPkts = (DATA.htr_packets || []).filter((p) => p.inventory === m.inventory);
+    const pktHtml = relatedPkts.length
+      ? `<div class="source-kv"><strong>Paket Ekstrak Lokal (${relatedPkts.length}):</strong><br>${relatedPkts
+          .slice(0, 8)
+          .map((p) => `<button type="button" class="ev-link-btn" data-pid="${esc(p.packet_id)}">${esc(p.packet_id)} (${esc(p.scan)})</button>`)
+          .join("")}</div>`
+      : "";
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <code>NL-HaNA 1.04.02 inv.nr. ${esc(m.inventory)}</code>
+        <span class="badge lstatus-${esc(m.local_status)}">${esc(m.local_status)}</span>
+      </div>
+      ${warn}
+      <div class="source-kv"><strong>Seri &amp; Tahun:</strong> ${esc(m.archive_series)} · ${esc(m.year_range)}<br><strong>Prioritas / Fase:</strong> ${esc(m.priority_bab4)} · ${esc(m.phase)}<br><strong>Aktivitas:</strong> <code>${esc(m.activity_status)}</code></div>
+      <div class="source-kv"><strong>Statistik Pindai:</strong> Total <b>${m.total_scans}</b> · GT XML <b>${m.gt_pagexml_scans}</b> · Salido <b>${m.salido_scans}</b> · Tambang <b>${m.mine_enclave_scans}</b> · Ko-okurensi Budak <b>${m.salido_slave_scans}</b></div>
+      ${m.sample_key_scans ? `<div class="source-kv"><strong>Contoh Scan Kunci:</strong> <code>${esc(m.sample_key_scans)}</code></div>` : ""}
+      ${m.local_bridge_or_notes ? `<div class="source-quote">${esc(m.local_bridge_or_notes)}</div>` : ""}
+      ${pktHtml}`;
+    openSourcePanel(
+      `INV-${m.inventory}`,
+      `inv.nr. ${m.inventory} (${m.year_range})`,
+      html,
+      `NL-HaNA 1.04.02 inv.nr. ${m.inventory} [${m.local_status}]`
+    );
+  }
+
+  function renderGlossary() {
+    const listEl = $("glossaryList");
+    if (!listEl) return;
+    const wntItems = (GLOSSARY.dutch_wnt_entries || []).map((w) => {
+      const firstEntry = (w.entries && w.entries[0]) || {};
+      return {
+        kind: "WNT",
+        lemma: w.modern_lemma || "",
+        forms: w.archival_forms || "",
+        status: w.status || "FOUND_WNT",
+        note: w.bab4_note || "",
+        excerpt: firstEntry.definition_excerpt || "",
+        meta: firstEntry.woordsoort ? `${firstEntry.lemma || ""} (${firstEntry.woordsoort})` : "",
+        url: firstEntry.url || ""
+      };
+    });
+    const techItems = (GLOSSARY.non_wnt_german_and_technical_terms || []).map((t) => ({
+      kind: "TECH",
+      lemma: t.term || "",
+      forms: t.archival_variants || "",
+      status: t.status || "NON_WNT_TECHNICAL",
+      note: t.meaning_id || "",
+      excerpt: "",
+      meta: t.source || "",
+      url: ""
+    }));
+    const all = [...wntItems, ...techItems];
+    const q = state.glossarySearch.trim().toLowerCase();
+    const rows = all.filter((item) => {
+      if (state.glossaryKind !== "ALL" && item.kind !== state.glossaryKind) return false;
+      if (q) {
+        const hay = `${item.lemma} ${item.forms} ${item.note} ${item.excerpt} ${item.meta}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("glossaryMeta").textContent = `${rows.length} dari ${all.length} lema`;
+    if (!rows.length) {
+      listEl.innerHTML = `<div class="muted">Tidak ada istilah glosarium yang cocok.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = rows
+      .map((item) => {
+        const urlLink = item.url ? `<a class="loc" href="${esc(item.url)}" target="_blank" rel="noopener">WNT IVdNT ↗</a>` : "";
+        return `<article class="glossary-card">
+          <div class="glossary-head">
+            <span class="glossary-lemma">${highlight(item.lemma, state.glossarySearch)}</span>
+            <span class="badge layer-${item.kind === "WNT" ? "CD_CETAK" : "VOC_7964_DOCX"}">${esc(item.status)}</span>
+          </div>
+          <div class="loc">Bentuk arsip: <code>${highlight(item.forms, state.glossarySearch)}</code></div>
+          <div>${highlight(item.note, state.glossarySearch)}</div>
+          ${item.excerpt ? `<div class="glossary-excerpt">${highlight(item.excerpt, state.glossarySearch)}</div>` : ""}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px">
+            <span class="loc">${esc(item.meta)}</span>
+            <div style="display:flex;gap:8px;align-items:center">
+              ${urlLink}
+              <button type="button" class="ev-link-btn" data-jump-term="${esc(item.lemma)}">Cari di HTR</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
   function renderCorpusTable() {
     const q = state.corpusSearch.trim().toLowerCase();
     const rows = DATA.evidence.filter((e) => {
@@ -644,6 +1359,281 @@
       .join("");
   }
 
+  function renderLapis4() {
+    const s4 = DATA.settlement_4layers;
+    if (!s4 || !$("lapis4Cards")) return;
+
+    const layers = s4.layers || [];
+    const pathways = s4.pathways || [];
+    const gaps = s4.structural_gaps || [];
+    const allCases = s4.cases || [];
+
+    $("lapis4Cards").innerHTML = layers
+      .map((l) => {
+        const active = String(state.lapis4Layer) === String(l.layer_num) ? "active" : "";
+        return `<button type="button" class="lapis-card epi-${esc(l.epistemic_status)} ${active}" data-lnum="${esc(l.layer_num)}">
+          <div class="lapis-card-top">
+            <span class="badge epi-${esc(l.epistemic_status)}">${esc(l.epistemic_status)}</span>
+            <span class="mono-meta">${l.case_count} berkas</span>
+          </div>
+          <div class="lapis-card-title">${esc(l.title)}</div>
+          <div class="lapis-card-sub">${esc(l.summary)}</div>
+        </button>`;
+      })
+      .join("");
+
+    $("lapis4Pathways").innerHTML =
+      `<span class="ev-legend-title">5 Jalur Penetapan</span>` +
+      pathways
+        .map((p) => {
+          const active = state.lapis4Pathway === p.pathway_code ? "active" : "";
+          return `<button type="button" class="pathway-chip ${active}" data-pway="${esc(p.pathway_code)}" title="${esc(p.summary)}">
+            <strong>${esc(p.title)}</strong> <span>(${esc(p.period)} · ${p.case_count})</span>
+          </button>`;
+        })
+        .join("");
+
+    const showGap = state.lapis4Layer === "ALL" || String(state.lapis4Layer) === "4";
+    $("lapis4BoundaryNote").hidden = !showGap;
+    if (showGap) {
+      $("lapis4BoundaryNote").innerHTML =
+        `<strong>Batas Bukti Lapis 4 (Transparansi Anti-Overklaim):</strong> ` +
+        `Belum ditemukan akta pernikahan formal antara eks-budak Tambang Salido dengan anggota suku adat Minangkabau di Nagari Salido pada korpus 1670–1738:` +
+        `<ul class="plain-list">${gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>`;
+    }
+
+    const q = state.lapis4Search.trim().toLowerCase();
+    const rows = allCases.filter((c) => {
+      if (!layerAllowed(c.source_layer)) return false;
+      if (state.lapis4Layer !== "ALL" && String(c.layer_num) !== String(state.lapis4Layer)) return false;
+      if (state.lapis4Pathway !== "ALL" && c.settlement_pathway !== state.lapis4Pathway) return false;
+      if (q) {
+        const hay = `${c.case_id} ${c.layer_code} ${c.place_context} ${c.actors_summary} ${c.analytical_summary} ${c.verbatim_quote} ${c.source_citation}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("lapis4Meta").textContent = `${rows.length} dari ${allCases.length} berkas`;
+    if (!rows.length) {
+      $("lapis4Body").innerHTML = `<tr><td colspan="5" class="muted">Tidak ada berkas yang cocok pada tapis saat ini.</td></tr>`;
+      return;
+    }
+
+    $("lapis4Body").innerHTML = rows
+      .map((c) => {
+        const active = state.selectedId === c.case_id ? "active" : "";
+        return `<tr class="clickable ${active}" data-cid="${esc(c.case_id)}">
+          <td><strong>${esc(c.year)}</strong><div class="loc">${esc(c.date_label)}</div><div class="loc">${highlight(c.place_context, state.lapis4Search)}</div></td>
+          <td>
+            <span class="badge epi-${esc(c.epistemic_status)}">Lapis ${c.layer_num} · ${esc(c.epistemic_status)}</span>
+            <div style="margin-top:4px"><span class="badge layer-${esc(c.source_layer)}">${esc(c.source_layer)}</span></div>
+            <div class="loc">${esc(c.verification_status)}</div>
+          </td>
+          <td><code>${esc(c.settlement_pathway)}</code><div class="loc">${highlight(c.actors_summary, state.lapis4Search)}</div></td>
+          <td>${highlight(c.analytical_summary, state.lapis4Search)}</td>
+          <td><p class="quote">"${highlight(c.verbatim_quote, state.lapis4Search)}"</p><div class="loc">${esc(c.source_citation)} · ${esc(c.file_path)}:${c.line_start}-${c.line_end}</div></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function showSettlementSource(cid) {
+    const s4 = DATA.settlement_4layers;
+    if (!s4) return;
+    const c = (s4.cases || []).find((x) => x.case_id === cid);
+    if (!c) return;
+    const warn =
+      c.source_layer === "HTR_UNCHECKED"
+        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Transkrip mesin NA 1.04.02 ini belum diperiksa terhadap citra scan asli.</div>`
+        : c.source_layer === "HTR_VERIFIED"
+          ? `<div class="source-verified"><b>HTR_VERIFIED (DIVERIFIKASI_PENELITI):</b> Berkas <code>NA 1.04.02</code> ini telah diperiksa dan diuji silang oleh peneliti.</div>`
+          : "";
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <code>${esc(c.case_id)}</code>
+        <span class="badge epi-${esc(c.epistemic_status)}">Lapis ${c.layer_num} · ${esc(c.epistemic_status)}</span>
+        <span class="badge layer-${esc(c.source_layer)}">${esc(c.source_layer)}</span>
+      </div>
+      ${warn}
+      <div class="source-kv"><strong>Jalur Penetapan:</strong> <code>${esc(c.settlement_pathway)}</code><br><strong>Tanggal:</strong> ${esc(c.date_label)}<br><strong>Lokasi:</strong> ${esc(c.place_context)}</div>
+      <div class="source-kv"><strong>Aktor:</strong> ${esc(c.actors_summary)}<br><strong>Ringkasan:</strong> ${esc(c.analytical_summary)}</div>
+      <div class="source-quote">"${esc(c.verbatim_quote)}"</div>
+      <div class="loc">Sumber: ${esc(c.source_citation)}<br>Berkas: <code>${esc(c.file_path)}:${c.line_start}-${c.line_end}</code></div>`;
+    openSourcePanel(c.case_id, `${c.case_id} (${c.year})`, html, `${c.source_citation} [${c.file_path}:${c.line_start}-${c.line_end}]`);
+  }
+
+  function renderRvj() {
+    const rvj = DATA.raad_justitie;
+    if (!rvj || !$("rvjCards")) return;
+
+    const cats = rvj.categories || [];
+    const allVerdicts = rvj.verdicts || [];
+
+    $("rvjCards").innerHTML = cats
+      .map((cat) => {
+        const active = state.rvjCategory === cat.category_code ? "active" : "";
+        return `<button type="button" class="lapis-card punish-${esc(cat.category_code)} ${active}" data-rcat="${esc(cat.category_code)}">
+          <div class="lapis-card-top">
+            <span class="badge punish-${esc(cat.category_code)}">${esc(cat.category_code)}</span>
+            <span class="mono-meta">${cat.verdict_count} berkas</span>
+          </div>
+          <div class="lapis-card-title">${esc(cat.title)}</div>
+          <div class="lapis-card-sub">${esc(cat.epistemic_note)}</div>
+        </button>`;
+      })
+      .join("");
+
+    const q = state.rvjSearch.trim().toLowerCase();
+    const rows = allVerdicts.filter((v) => {
+      if (!layerAllowed(v.source_layer)) return false;
+      if (state.rvjCategory !== "ALL" && v.punishment_category !== state.rvjCategory) return false;
+      if (state.rvjGroup !== "ALL" && v.defendant_group !== state.rvjGroup) return false;
+      if (q) {
+        const hay = `${v.verdict_id} ${v.punishment_category} ${v.court_forum} ${v.defendant_group} ${v.place_context} ${v.accused_and_actors} ${v.offense_summary} ${v.sentence_summary} ${v.causal_cross_test_note} ${v.verbatim_quote} ${v.source_citation}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("rvjMeta").textContent = `${rows.length} dari ${allVerdicts.length} berkas`;
+    if (!rows.length) {
+      $("rvjBody").innerHTML = `<tr><td colspan="5" class="muted">Tidak ada putusan Raad yang cocok pada tapis saat ini.</td></tr>`;
+      return;
+    }
+
+    $("rvjBody").innerHTML = rows
+      .map((v) => {
+        const active = state.selectedId === v.verdict_id ? "active" : "";
+        return `<tr class="clickable ${active}" data-vid="${esc(v.verdict_id)}">
+          <td><strong>${esc(v.year)}</strong><div class="loc">${esc(v.date_label)}</div><div class="loc"><code>${esc(v.court_forum)}</code></div><div class="loc">${highlight(v.place_context, state.rvjSearch)}</div></td>
+          <td>
+            <span class="badge punish-${esc(v.punishment_category)}">${esc(v.punishment_category)}</span>
+            <div style="margin-top:4px"><span class="badge layer-${esc(v.source_layer)}">${esc(v.source_layer)}</span></div>
+            <div class="loc">${esc(v.verification_status)}</div>
+          </td>
+          <td><code>${esc(v.defendant_group)}</code><div class="loc">${highlight(v.accused_and_actors, state.rvjSearch)}</div></td>
+          <td>
+            <div><strong>Dakwaan:</strong> ${highlight(v.offense_summary, state.rvjSearch)}</div>
+            <div style="margin-top:4px"><strong>Vonis:</strong> ${highlight(v.sentence_summary, state.rvjSearch)}</div>
+            <div class="loc" style="margin-top:4px"><strong>Uji Kausal:</strong> ${highlight(v.causal_cross_test_note, state.rvjSearch)}</div>
+          </td>
+          <td><p class="quote">"${highlight(v.verbatim_quote, state.rvjSearch)}"</p><div class="loc">${esc(v.source_citation)} · ${esc(v.file_path)}:${v.line_start}-${v.line_end}</div></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function showRvjSource(vid) {
+    const rvj = DATA.raad_justitie;
+    if (!rvj) return;
+    const v = (rvj.verdicts || []).find((x) => x.verdict_id === vid);
+    if (!v) return;
+    const warn =
+      v.source_layer === "HTR_UNCHECKED"
+        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Berkas pengadilan NA 1.04.02 ini berasal dari transkrip mesin dan belum diperiksa citra scan aslinya.</div>`
+        : v.source_layer === "HTR_VERIFIED"
+          ? `<div class="source-verified"><b>HTR_VERIFIED (DIVERIFIKASI_PENELITI):</b> Berkas <code>NA 1.04.02 inv.nr. 8582</code> ini telah diperiksa peneliti dan diuji silang dengan <i>Padang Abad XVII–XVIII</i> (Arsya &amp; Ikbal, 2024).</div>`
+          : "";
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <code>${esc(v.verdict_id)}</code>
+        <span class="badge punish-${esc(v.punishment_category)}">${esc(v.punishment_category)}</span>
+        <span class="badge layer-${esc(v.source_layer)}">${esc(v.source_layer)}</span>
+      </div>
+      ${warn}
+      <div class="source-kv"><strong>Forum:</strong> <code>${esc(v.court_forum)}</code><br><strong>Terhukum:</strong> <code>${esc(v.defendant_group)}</code><br><strong>Tanggal &amp; Lokasi:</strong> ${esc(v.date_label)} · ${esc(v.place_context)}</div>
+      <div class="source-kv"><strong>Aktor:</strong> ${esc(v.accused_and_actors)}<br><strong>Dakwaan:</strong> ${esc(v.offense_summary)}<br><strong>Putusan:</strong> ${esc(v.sentence_summary)}<br><strong>Uji Kausal:</strong> ${esc(v.causal_cross_test_note)}</div>
+      <div class="source-quote">"${esc(v.verbatim_quote)}"</div>
+      <div class="loc">Sumber: ${esc(v.source_citation)}<br>Berkas: <code>${esc(v.file_path)}:${v.line_start}-${v.line_end}</code></div>`;
+    openSourcePanel(v.verdict_id, `${v.verdict_id} (${v.year})`, html, `${v.source_citation} [${v.file_path}:${v.line_start}-${v.line_end}]`);
+  }
+
+  function renderMisconduct() {
+    const vmc = DATA.voc_misconduct;
+    if (!vmc || !$("misconductCards")) return;
+
+    const cats = vmc.categories || [];
+    const allCases = vmc.cases || [];
+
+    $("misconductCards").innerHTML = cats
+      .map((cat) => {
+        const active = state.misconductCategory === cat.category_code ? "active" : "";
+        return `<button type="button" class="lapis-card misconduct-${esc(cat.category_code)} ${active}" data-mcat="${esc(cat.category_code)}">
+          <div class="lapis-card-top">
+            <span class="badge misconduct-${esc(cat.category_code)}">${esc(cat.category_code)}</span>
+            <span class="mono-meta">${cat.case_count} kasus</span>
+          </div>
+          <div class="lapis-card-title">${esc(cat.title)}</div>
+          <div class="lapis-card-sub">${esc(cat.epistemic_note)}</div>
+        </button>`;
+      })
+      .join("");
+
+    const q = state.misconductSearch.trim().toLowerCase();
+    const rows = allCases.filter((mc) => {
+      if (!layerAllowed(mc.source_layer)) return false;
+      if (state.misconductCategory !== "ALL" && mc.category !== state.misconductCategory) return false;
+      if (state.misconductLayer !== "ALL" && mc.source_layer !== state.misconductLayer) return false;
+      if (q) {
+        const hay = `${mc.misconduct_id} ${mc.category} ${mc.date_label} ${mc.place_context} ${mc.officials_and_actors} ${mc.modus_operandi} ${mc.batavia_or_audit_response} ${mc.verbatim_quote} ${mc.source_citation}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("misconductMeta").textContent = `${rows.length} dari ${allCases.length} berkas`;
+    if (!rows.length) {
+      $("misconductBody").innerHTML = `<tr><td colspan="5" class="muted">Tidak ada kasus audit pegawai VOC yang cocok pada tapis saat ini.</td></tr>`;
+      return;
+    }
+
+    $("misconductBody").innerHTML = rows
+      .map((mc) => {
+        const active = state.selectedId === mc.misconduct_id ? "active" : "";
+        return `<tr class="clickable ${active}" data-mcid="${esc(mc.misconduct_id)}">
+          <td><strong>${esc(mc.year)}</strong><div class="loc">${esc(mc.date_label)}</div><div class="loc">${highlight(mc.place_context, state.misconductSearch)}</div></td>
+          <td>
+            <span class="badge misconduct-${esc(mc.category)}">${esc(mc.category)}</span>
+            <div style="margin-top:4px"><span class="badge layer-${esc(mc.source_layer)}">${esc(mc.source_layer)}</span></div>
+            <div class="loc">${esc(mc.verification_status)}</div>
+          </td>
+          <td><code>${esc(mc.misconduct_id)}</code><div class="loc">${highlight(mc.officials_and_actors, state.misconductSearch)}</div></td>
+          <td>
+            <div><strong>Modus:</strong> ${highlight(mc.modus_operandi, state.misconductSearch)}</div>
+            <div class="loc" style="margin-top:4px"><strong>Respons / Status:</strong> ${highlight(mc.batavia_or_audit_response, state.misconductSearch)}</div>
+          </td>
+          <td><p class="quote">"${highlight(mc.verbatim_quote, state.misconductSearch)}"</p><div class="loc">${esc(mc.source_citation)} · ${esc(mc.file_path)}:${mc.line_start}-${mc.line_end}</div></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function showMisconductSource(mcid) {
+    const vmc = DATA.voc_misconduct;
+    if (!vmc) return;
+    const mc = (vmc.cases || []).find((x) => x.misconduct_id === mcid);
+    if (!mc) return;
+    const warn =
+      mc.source_layer === "HTR_UNCHECKED"
+        ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Berkas audit NA 1.04.02 ini berasal dari transkrip mesin dan belum diperiksa citra scan aslinya.</div>`
+        : mc.source_layer === "HTR_VERIFIED" || mc.source_layer === "GT_PAGEXML_NA"
+          ? `<div class="source-verified"><b>${esc(mc.verification_status)}:</b> Berkas arsip <code>NA 1.04.02</code> terverifikasi langsung pada transkripsi ground-truth/scan terkait.</div>`
+          : "";
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <code>${esc(mc.misconduct_id)}</code>
+        <span class="badge misconduct-${esc(mc.category)}">${esc(mc.category)}</span>
+        <span class="badge layer-${esc(mc.source_layer)}">${esc(mc.source_layer)}</span>
+      </div>
+      ${warn}
+      <div class="source-kv"><strong>Tanggal &amp; Lokasi:</strong> ${esc(mc.date_label)} · ${esc(mc.place_context)}<br><strong>Status Verifikasi:</strong> <code>${esc(mc.verification_status)}</code></div>
+      <div class="source-kv"><strong>Pejabat &amp; Aktor:</strong> ${esc(mc.officials_and_actors)}<br><strong>Modus Operandi:</strong> ${esc(mc.modus_operandi)}<br><strong>Respons Batavia / Hasil Audit:</strong> ${esc(mc.batavia_or_audit_response)}</div>
+      <div class="source-quote">"${esc(mc.verbatim_quote)}"</div>
+      <div class="loc">Sumber: ${esc(mc.source_citation)}<br>Berkas: <code>${esc(mc.file_path)}:${mc.line_start}-${mc.line_end}</code></div>`;
+    openSourcePanel(mc.misconduct_id, `${mc.misconduct_id} (${mc.year})`, html, `${mc.source_citation} [${mc.file_path}:${mc.line_start}-${mc.line_end}]`);
+  }
+
   function openSourcePanel(id, title, html, citation) {
     state.selectedId = id;
     state.sourceOpen = true;
@@ -658,6 +1648,11 @@
     drawLeafletRoutesAndPorts();
     renderManifestTable();
     renderCorpusTable();
+    renderLapis4();
+    renderRvj();
+    renderMisconduct();
+    renderHtrPackets();
+    renderMatriksNa();
     if (map) setTimeout(() => map.invalidateSize(), 60);
   }
 
@@ -742,6 +1737,145 @@
       if (btn) switchTab(btn.dataset.tab);
     });
 
+    if ($("btn-toggle-hero")) {
+      $("btn-toggle-hero").addEventListener("click", () => {
+        state.heroCollapsed = !state.heroCollapsed;
+        renderHero();
+      });
+    }
+
+    if ($("heroOpsiPills")) {
+      $("heroOpsiPills").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-opsi]");
+        if (!btn) return;
+        const o = btn.dataset.opsi;
+        if (o === "A") {
+          state.htrInventoryFilter = "";
+          state.htrStatus = "ALL";
+          state.htrPhase = "ALL";
+          if ($("htrPhaseSelect")) $("htrPhaseSelect").value = "ALL";
+          document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.rstatus === "ALL"));
+          setHtrOpsiFilter("OPSI_A");
+          switchTab("htr");
+        } else if (o === "B") {
+          state.crossScope = "KORPUS_HTR";
+          document.querySelectorAll("#crossScopeFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.scope === "KORPUS_HTR"));
+          renderCrossTest();
+          renderMineEconomics();
+          switchTab("uji");
+        } else if (o === "C") {
+          state.htrInventoryFilter = "";
+          state.htrStatus = "ALL";
+          state.htrPhase = "ALL";
+          if ($("htrPhaseSelect")) $("htrPhaseSelect").value = "ALL";
+          document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.rstatus === "ALL"));
+          setHtrOpsiFilter("OPSI_C");
+          switchTab("htr");
+        } else if (o === "MISCONDUCT") {
+          state.misconductCategory = "ALL";
+          state.misconductLayer = "ALL";
+          state.misconductSearch = "";
+          if ($("misconductCatSelect")) $("misconductCatSelect").value = "ALL";
+          if ($("misconductLayerSelect")) $("misconductLayerSelect").value = "ALL";
+          if ($("misconductSearch")) $("misconductSearch").value = "";
+          renderMisconduct();
+          switchTab("misconduct");
+        }
+      });
+    }
+
+    if ($("heroPhasePills")) {
+      $("heroPhasePills").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-jump-tab]");
+        if (!btn) return;
+        const tab = btn.dataset.jumpTab;
+        const phase = btn.dataset.phase || "";
+        if (tab === "htr" && phase) {
+          state.htrPhase = phase;
+          state.htrInventoryFilter = "";
+          if ($("htrPhaseSelect")) $("htrPhaseSelect").value = phase;
+          renderHtrPackets();
+        }
+        switchTab(tab);
+      });
+    }
+
+    if ($("heroMetrics")) {
+      $("heroMetrics").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-jump-tab]");
+        if (!btn) return;
+        const tab = btn.dataset.jumpTab;
+        const msub = btn.dataset.msub || "";
+        if (tab === "matriks" && msub) {
+          state.matriksSubView = msub;
+          document.querySelectorAll("#matriksSubSwitch .seg-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.msub === msub);
+          });
+          renderMatriksNa();
+        }
+        switchTab(tab);
+      });
+    }
+
+    if ($("heroQuickSearch")) {
+      $("heroQuickSearch").addEventListener("input", (ev) => {
+        renderHeroQuickResults(ev.target.value);
+      });
+      $("heroQuickSearch").addEventListener("focus", (ev) => {
+        if ((ev.target.value || "").trim().length >= 2) renderHeroQuickResults(ev.target.value);
+      });
+    }
+
+    if ($("heroQuickResults")) {
+      $("heroQuickResults").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-qkind]");
+        if (!btn) return;
+        const kind = btn.dataset.qkind;
+        const id = btn.dataset.qid;
+        $("heroQuickResults").hidden = true;
+        if (kind === "HTR") {
+          switchTab("htr");
+          showHtrPacketSource(id);
+        } else if (kind === "MANIFEST") {
+          switchTab("faktur");
+          showManifestSource(id);
+        } else if (kind === "LAPIS4") {
+          switchTab("lapis4");
+          showSettlementSource(id);
+        } else if (kind === "RVJ") {
+          switchTab("rvj");
+          showRvjSource(id);
+        } else if (kind === "MISCONDUCT") {
+          switchTab("misconduct");
+          showMisconductSource(id);
+        } else if (kind === "GLOSS") {
+          state.matriksSubView = "glossary";
+          state.glossaryKind = "ALL";
+          state.glossarySearch = id;
+          if ($("glossarySearch")) $("glossarySearch").value = id;
+          document.querySelectorAll("#matriksSubSwitch .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.msub === "glossary"));
+          renderMatriksNa();
+          renderGlossary();
+          switchTab("matriks");
+        } else if (kind === "ECON") {
+          state.econScope = "ALL";
+          if ($("econScopeFilter")) $("econScopeFilter").value = "ALL";
+          renderMineEconomics();
+          switchTab("uji");
+        }
+      });
+    }
+
+    document.addEventListener("click", (ev) => {
+      if ($("heroQuickResults") && !ev.target.closest(".hero-search-wrap")) {
+        $("heroQuickResults").hidden = true;
+      }
+      const pidBtn = ev.target.closest("[data-pid]");
+      if (pidBtn && !pidBtn.closest("#htrTableBody")) {
+        showHtrPacketSource(pidBtn.dataset.pid);
+      }
+    });
+
     $("btn-toggle-source").addEventListener("click", () => {
       if (state.sourceOpen) closeSourcePanel();
       else {
@@ -755,7 +1889,13 @@
 
     $("btnCloseSource").addEventListener("click", closeSourcePanel);
     document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && state.sourceOpen) closeSourcePanel();
+      if (ev.key === "Escape") {
+        if ($("heroQuickResults") && !$("heroQuickResults").hidden) {
+          $("heroQuickResults").hidden = true;
+        } else if (state.sourceOpen) {
+          closeSourcePanel();
+        }
+      }
     });
 
     $("btnCopyCitation").addEventListener("click", async () => {
@@ -843,8 +1983,18 @@
     });
     $("crossDetailPane").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-eid]");
-      if (btn) showEvidenceSource(btn.dataset.eid);
+      if (!btn) return;
+      const id = btn.dataset.eid;
+      if (id.startsWith("SM-")) showManifestSource(id);
+      else if (id.startsWith("HTR-") || id.startsWith("GT-")) showHtrPacketSource(id);
+      else showEvidenceSource(id);
     });
+    if ($("econScopeFilter")) {
+      $("econScopeFilter").addEventListener("change", (ev) => {
+        state.econScope = ev.target.value;
+        renderMineEconomics();
+      });
+    }
 
     $("demographySvgWrap").addEventListener("click", (ev) => {
       const g = ev.target.closest("[data-eid]");
@@ -867,6 +2017,274 @@
       const tr = ev.target.closest("tr[data-eid]");
       if (tr) showEvidenceSource(tr.dataset.eid);
     });
+
+    const syncLapis4LayerBtns = () => {
+      document.querySelectorAll("#lapis4LayerFilters .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lnum === String(state.lapis4Layer));
+      });
+    };
+
+    $("lapis4Cards").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-lnum]");
+      if (!btn) return;
+      state.lapis4Layer = String(state.lapis4Layer) === btn.dataset.lnum ? "ALL" : btn.dataset.lnum;
+      syncLapis4LayerBtns();
+      renderLapis4();
+    });
+    $("lapis4LayerFilters").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-lnum]");
+      if (!btn) return;
+      state.lapis4Layer = btn.dataset.lnum;
+      syncLapis4LayerBtns();
+      renderLapis4();
+    });
+    $("lapis4Pathways").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-pway]");
+      if (!btn) return;
+      state.lapis4Pathway = state.lapis4Pathway === btn.dataset.pway ? "ALL" : btn.dataset.pway;
+      $("lapis4PathwaySelect").value = state.lapis4Pathway;
+      renderLapis4();
+    });
+    $("lapis4PathwaySelect").addEventListener("change", (ev) => {
+      state.lapis4Pathway = ev.target.value;
+      renderLapis4();
+    });
+    $("lapis4Search").addEventListener("input", (ev) => {
+      state.lapis4Search = ev.target.value;
+      renderLapis4();
+    });
+    $("lapis4Body").addEventListener("click", (ev) => {
+      const tr = ev.target.closest("tr[data-cid]");
+      if (tr) showSettlementSource(tr.dataset.cid);
+    });
+
+    $("rvjCards").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rcat]");
+      if (!btn) return;
+      state.rvjCategory = state.rvjCategory === btn.dataset.rcat ? "ALL" : btn.dataset.rcat;
+      $("rvjCatSelect").value = state.rvjCategory;
+      renderRvj();
+    });
+    $("rvjCatSelect").addEventListener("change", (ev) => {
+      state.rvjCategory = ev.target.value;
+      renderRvj();
+    });
+    $("rvjGroupSelect").addEventListener("change", (ev) => {
+      state.rvjGroup = ev.target.value;
+      renderRvj();
+    });
+    $("rvjSearch").addEventListener("input", (ev) => {
+      state.rvjSearch = ev.target.value;
+      renderRvj();
+    });
+    $("rvjBody").addEventListener("click", (ev) => {
+      const tr = ev.target.closest("tr[data-vid]");
+      if (tr) showRvjSource(tr.dataset.vid);
+    });
+
+    if ($("misconductCards")) {
+      $("misconductCards").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-mcat]");
+        if (!btn) return;
+        state.misconductCategory = state.misconductCategory === btn.dataset.mcat ? "ALL" : btn.dataset.mcat;
+        if ($("misconductCatSelect")) $("misconductCatSelect").value = state.misconductCategory;
+        renderMisconduct();
+      });
+    }
+    if ($("misconductGuardNote")) {
+      $("misconductGuardNote").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-mcid]");
+        if (btn) showMisconductSource(btn.dataset.mcid);
+      });
+    }
+    if ($("misconductCatSelect")) {
+      $("misconductCatSelect").addEventListener("change", (ev) => {
+        state.misconductCategory = ev.target.value;
+        renderMisconduct();
+      });
+    }
+    if ($("misconductLayerSelect")) {
+      $("misconductLayerSelect").addEventListener("change", (ev) => {
+        state.misconductLayer = ev.target.value;
+        renderMisconduct();
+      });
+    }
+    if ($("misconductSearch")) {
+      $("misconductSearch").addEventListener("input", (ev) => {
+        state.misconductSearch = ev.target.value;
+        renderMisconduct();
+      });
+    }
+    if ($("misconductBody")) {
+      $("misconductBody").addEventListener("click", (ev) => {
+        const tr = ev.target.closest("tr[data-mcid]");
+        if (tr) showMisconductSource(tr.dataset.mcid);
+      });
+    }
+
+    if ($("htrOpsiFilters")) {
+      $("htrOpsiFilters").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-hop]");
+        if (btn) setHtrOpsiFilter(btn.dataset.hop);
+      });
+    }
+    if ($("htrOpsiBanner")) {
+      $("htrOpsiBanner").addEventListener("click", (ev) => {
+        if (ev.target.dataset.hopReset) {
+          setHtrOpsiFilter("ALL");
+        } else if (ev.target.id === "btnJumpOpsiBEcon") {
+          state.crossScope = "KORPUS_HTR";
+          document.querySelectorAll("#crossScopeFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.scope === "KORPUS_HTR"));
+          renderCrossTest();
+          renderMineEconomics();
+          switchTab("uji");
+        } else if (ev.target.id === "btnJumpOpsiCMatrix") {
+          state.matriksSubView = "na";
+          state.matriksPriority = "Testamenten";
+          state.matriksLocalStatus = "ALL";
+          state.matriksActivity = "ALL";
+          if ($("matriksPriorityFilter")) $("matriksPriorityFilter").value = "Testamenten";
+          if ($("matriksLocalFilter")) $("matriksLocalFilter").value = "ALL";
+          if ($("matriksActivityFilter")) $("matriksActivityFilter").value = "ALL";
+          document.querySelectorAll("#matriksSubSwitch .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.msub === "na"));
+          renderMatriksNa();
+          switchTab("matriks");
+        } else if (ev.target.id === "btnJumpOpsiCLapis4") {
+          state.lapis4Layer = "ALL";
+          state.lapis4Pathway = "EMANSIPASI_TESTAMENTARIA";
+          if ($("lapis4PathwaySelect")) $("lapis4PathwaySelect").value = "EMANSIPASI_TESTAMENTARIA";
+          document.querySelectorAll("#lapis4LayerFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.lnum === "ALL"));
+          renderLapis4();
+          switchTab("lapis4");
+        }
+      });
+    }
+
+    if ($("htrStatusFilters")) {
+      $("htrStatusFilters").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-rstatus]");
+        if (!btn) return;
+        state.htrStatus = btn.dataset.rstatus;
+        document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderHtrPackets();
+      });
+    }
+    if ($("htrPhaseSelect")) {
+      $("htrPhaseSelect").addEventListener("change", (ev) => {
+        state.htrPhase = ev.target.value;
+        renderHtrPackets();
+      });
+    }
+    if ($("htrSearch")) {
+      $("htrSearch").addEventListener("input", (ev) => {
+        state.htrSearch = ev.target.value;
+        renderHtrPackets();
+      });
+    }
+    if ($("htrInvChip")) {
+      $("htrInvChip").addEventListener("click", (ev) => {
+        if (ev.target.id === "btnClearHtrInv") {
+          state.htrInventoryFilter = "";
+          renderHtrPackets();
+        }
+      });
+    }
+    if ($("htrTableBody")) {
+      $("htrTableBody").addEventListener("click", (ev) => {
+        const tr = ev.target.closest("tr[data-pid]");
+        if (tr) showHtrPacketSource(tr.dataset.pid);
+      });
+    }
+
+    if ($("matriksSubSwitch")) {
+      $("matriksSubSwitch").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-msub]");
+        if (!btn) return;
+        state.matriksSubView = btn.dataset.msub;
+        document.querySelectorAll("#matriksSubSwitch .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderMatriksNa();
+      });
+    }
+    if ($("matriksLocalFilter")) {
+      $("matriksLocalFilter").addEventListener("change", (ev) => {
+        state.matriksLocalStatus = ev.target.value;
+        renderMatriksNa();
+      });
+    }
+    if ($("matriksPriorityFilter")) {
+      $("matriksPriorityFilter").addEventListener("change", (ev) => {
+        state.matriksPriority = ev.target.value;
+        renderMatriksNa();
+      });
+    }
+    if ($("matriksActivityFilter")) {
+      $("matriksActivityFilter").addEventListener("change", (ev) => {
+        state.matriksActivity = ev.target.value;
+        renderMatriksNa();
+      });
+    }
+    if ($("matriksSearch")) {
+      $("matriksSearch").addEventListener("input", (ev) => {
+        state.matriksSearch = ev.target.value;
+        renderMatriksNa();
+      });
+    }
+    if ($("outsideBatchBox")) {
+      $("outsideBatchBox").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-inv]");
+        if (btn) showInventorySource(btn.dataset.inv);
+      });
+    }
+    if ($("matriksBody")) {
+      $("matriksBody").addEventListener("click", (ev) => {
+        const jumpBtn = ev.target.closest("button[data-jump-inv]");
+        if (jumpBtn) {
+          ev.stopPropagation();
+          state.htrInventoryFilter = jumpBtn.dataset.jumpInv;
+          state.htrStatus = "ALL";
+          state.htrPhase = "ALL";
+          if ($("htrPhaseSelect")) $("htrPhaseSelect").value = "ALL";
+          document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.rstatus === "ALL"));
+          renderHtrPackets();
+          switchTab("htr");
+          return;
+        }
+        const tr = ev.target.closest("tr[data-inv]");
+        if (tr) showInventorySource(tr.dataset.inv);
+      });
+    }
+
+    if ($("glossaryKindFilters")) {
+      $("glossaryKindFilters").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-gkind]");
+        if (!btn) return;
+        state.glossaryKind = btn.dataset.gkind;
+        document.querySelectorAll("#glossaryKindFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderGlossary();
+      });
+    }
+    if ($("glossarySearch")) {
+      $("glossarySearch").addEventListener("input", (ev) => {
+        state.glossarySearch = ev.target.value;
+        renderGlossary();
+      });
+    }
+    if ($("glossaryList")) {
+      $("glossaryList").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-jump-term]");
+        if (!btn) return;
+        const term = btn.dataset.jumpTerm;
+        state.htrSearch = term;
+        state.htrInventoryFilter = "";
+        state.htrStatus = "ALL";
+        state.htrPhase = "ALL";
+        if ($("htrSearch")) $("htrSearch").value = term;
+        if ($("htrPhaseSelect")) $("htrPhaseSelect").value = "ALL";
+        document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.rstatus === "ALL"));
+        renderHtrPackets();
+        switchTab("htr");
+      });
+    }
   }
 
   init().catch((err) => {

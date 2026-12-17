@@ -19,6 +19,10 @@ DIR = ROOT / "data/research/enclosure_salido"
 CORPUS_CSV = DIR / "salido_slave_circuits_corpus.csv"
 MANIFESTS_CSV = DIR / "salido_dr_ship_cargoes.csv"
 CLAIMS_CSV = DIR / "hagerdal_claims_cross_test.csv"
+SETTLEMENT_4_CSV = DIR / "salido_settlement_intermarriage_4layers.csv"
+RVJ_CSV = DIR / "salido_raad_justitie_verdicts.csv"
+MISCONDUCT_CSV = DIR / "salido_voc_misconduct_corpus.csv"
+MISCONDUCT_MD = ROOT / "docs/kasus-koruptif-manipulatif-eksploitatif-pegawai-voc-westkust.md"
 NOTES_MD = DIR / "enclosure_salido_notes.md"
 VIZ_JSON = ROOT / "tools/enclosure_salido/web/data/enclosure_data.json"
 
@@ -165,10 +169,61 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertIn("TIDAK_TERCAKUP_HAGERDAL", verdicts)
 
     def test_zero_overclaim_across_all_enclosure_salido_files(self):
-        for p in (CORPUS_CSV, MANIFESTS_CSV, CLAIMS_CSV, NOTES_MD):
+        for p in (CORPUS_CSV, MANIFESTS_CSV, CLAIMS_CSV, SETTLEMENT_4_CSV, RVJ_CSV, MISCONDUCT_CSV, MISCONDUCT_MD, NOTES_MD):
             txt = p.read_text(encoding="utf-8")
             m = BANNED_OVERCLAIM_RE.search(txt)
             self.assertIsNone(m, f"Banned overclaim word found in {p.name}: {m.group(0) if m else ''}")
+
+    def test_settlement_4layers_verbatim_and_json_parity(self):
+        self.assertTrue(SETTLEMENT_4_CSV.exists(), f"Missing {SETTLEMENT_4_CSV}")
+        with open(SETTLEMENT_4_CSV, newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(rows), 39)
+        seen_layers = set()
+        verified_cases = 0
+        file_cache = {}
+        expected_epi = {
+            "1": ("LAPIS_1_ANTAR_BUDAK", "TERDOKUMENTASI_LANGSUNG"),
+            "2": ("LAPIS_2_RUMAH_TANGGA_CAMPURAN", "TERDOKUMENTASI_LANGSUNG"),
+            "3": ("LAPIS_3_AKULTURASI_DOMESTIK", "INDIKASI_TIDAK_LANGSUNG"),
+            "4": ("LAPIS_4_BATAS_BUKTI_ADAT", "BELUM_ADA_BUKTI_LANGSUNG"),
+        }
+        for r in rows:
+            cid = r["case_id"]
+            lnum = r["layer_num"]
+            self.assertIn(lnum, expected_epi, cid)
+            seen_layers.add(lnum)
+            self.assertEqual((r["layer_code"], r["epistemic_status"]), expected_epi[lnum], cid)
+            for excl in ("8584_0062", "8584_0149", "6849_0421"):
+                self.assertNotIn(excl, r["file_path"], cid)
+            slayer = r["source_layer"]
+            if slayer == "HTR_UNCHECKED":
+                self.assertEqual(r["verification_status"], "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI", cid)
+            elif slayer == "HTR_VERIFIED":
+                self.assertEqual(r["verification_status"], "DIVERIFIKASI_PENELITI", cid)
+                verified_cases += 1
+            else:
+                self.assertEqual(r["verification_status"], "KORPUS_CETAK", cid)
+            fp = ROOT / r["file_path"]
+            self.assertTrue(fp.exists(), f"{cid}: missing {fp}")
+            lines = file_cache.setdefault(fp, fp.read_text(encoding="utf-8").splitlines())
+            ls, le = int(r["line_start"]), int(r["line_end"])
+            seg_raw = lines[ls - 1 : le]
+            if slayer in ("HTR_UNCHECKED", "HTR_VERIFIED"):
+                seg_raw = [re.sub(r"^L\d+\t", "", ln) for ln in seg_raw]
+            seg = _norm("".join(seg_raw))
+            for frag in r["verbatim_quote"].split(" ... "):
+                self.assertIn(_norm(frag), seg, f"{cid}: quote mismatch at {r['file_path']}:{ls}-{le}")
+        self.assertEqual(seen_layers, {"1", "2", "3", "4"})
+        self.assertGreaterEqual(verified_cases, 31)
+
+        data = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        self.assertIn("settlement_4layers", data)
+        s4 = data["settlement_4layers"]
+        self.assertEqual(len(s4["layers"]), 4)
+        self.assertEqual(len(s4["pathways"]), 5)
+        self.assertEqual(len(s4["cases"]), len(rows))
+        self.assertEqual(data["summary"]["total_settlement_cases"], len(rows))
 
     def test_exported_enclosure_json_matches_corpus_and_1682_counts(self):
         self.assertTrue(VIZ_JSON.exists(), f"Missing exported JSON: {VIZ_JSON}")
@@ -188,6 +243,102 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertEqual(data["snapshots"]["dr_1681"]["enslaved_total"], 214)
         self.assertEqual(data["snapshots"]["salido_1682"]["total_base_jan_1682"], 244)
         self.assertEqual(data["snapshots"]["salido_1682"]["madagascar_feb_1682"], 64)
+
+    def test_raad_justitie_verdicts_verbatim_and_json_parity(self):
+        self.assertTrue(RVJ_CSV.exists(), f"Missing {RVJ_CSV}")
+        with open(RVJ_CSV, newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(rows), 24)
+        allowed_cats = {
+            "BAKAR_HIDUP_HIDUP",
+            "TANG_MEMBARA_RODA",
+            "CAMBUK_CAP_PANAS_RANTAI",
+            "RANTAI_TAMBANG_SALIDO",
+            "GANTUNG_DAN_PEMBANDING",
+        }
+        seen_cats = set()
+        verified_ids = set()
+        file_cache = {}
+        for r in rows:
+            vid = r["verdict_id"]
+            self.assertIn(r["punishment_category"], allowed_cats, vid)
+            seen_cats.add(r["punishment_category"])
+            for excluded in ("8584_0062", "8584_0149", "Calicoilan", "Tolintok"):
+                self.assertNotIn(excluded, r["file_path"] + r["place_context"], vid)
+            slayer = r["source_layer"]
+            if slayer == "HTR_UNCHECKED":
+                self.assertEqual(r["verification_status"], "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI", vid)
+            elif slayer == "HTR_VERIFIED":
+                self.assertEqual(r["verification_status"], "DIVERIFIKASI_PENELITI", vid)
+                verified_ids.add(vid)
+            else:
+                self.assertEqual(r["verification_status"], "KORPUS_CETAK", vid)
+            fp = ROOT / r["file_path"]
+            self.assertTrue(fp.exists(), f"{vid}: missing {fp}")
+            lines = file_cache.setdefault(fp, fp.read_text(encoding="utf-8").splitlines())
+            ls, le = int(r["line_start"]), int(r["line_end"])
+            seg_raw = lines[ls - 1 : le]
+            if slayer in ("HTR_UNCHECKED", "HTR_VERIFIED"):
+                seg_raw = [re.sub(r"^L\d+\t", "", ln) for ln in seg_raw]
+            seg = _norm("".join(seg_raw))
+            for frag in r["verbatim_quote"].split(" ... "):
+                self.assertIn(_norm(frag), seg, f"{vid}: quote mismatch at {r['file_path']}:{ls}-{le}")
+        self.assertEqual(seen_cats, allowed_cats)
+        self.assertGreaterEqual(len(verified_ids), 22)
+        self.assertTrue({"RVJ-01", "RVJ-19", "RVJ-20", "RVJ-21", "RVJ-22", "RVJ-23", "RVJ-24"}.issubset(verified_ids))
+
+        data = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        self.assertIn("raad_justitie", data)
+        rvj = data["raad_justitie"]
+        self.assertEqual(len(rvj["categories"]), 5)
+        self.assertEqual(len(rvj["verdicts"]), len(rows))
+        self.assertEqual(data["summary"]["total_raad_verdicts"], len(rows))
+
+    def test_voc_misconduct_verbatim_and_json_parity(self):
+        self.assertTrue(MISCONDUCT_CSV.exists(), f"Missing {MISCONDUCT_CSV}")
+        with open(MISCONDUCT_CSV, newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(rows), 23)
+        allowed_cats = {
+            "KOLUSI_DAN_SELEKSI_BUDAK",
+            "PEMERASAN_DAN_EKSPLOITASI",
+            "MORSHANDEL_DAN_KORUPSI_KAS",
+            "MANIPULASI_TAKARAN_DAN_KADAR",
+            "PELAMPAUAN_WEWENANG_HUKUM_POLITIK",
+        }
+        seen_cats = set()
+        file_cache = {}
+        for r in rows:
+            mcid = r["misconduct_id"]
+            self.assertIn(r["category"], allowed_cats, mcid)
+            seen_cats.add(r["category"])
+            slayer = r["source_layer"]
+            if slayer == "HTR_UNCHECKED":
+                self.assertEqual(r["verification_status"], "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI", mcid)
+            elif slayer == "HTR_VERIFIED":
+                self.assertEqual(r["verification_status"], "DIVERIFIKASI_PENELITI", mcid)
+            elif slayer == "GT_PAGEXML_NA":
+                self.assertEqual(r["verification_status"], "GT_PAGEXML_NA", mcid)
+            else:
+                self.assertEqual(r["verification_status"], "KORPUS_CETAK", mcid)
+            fp = ROOT / r["file_path"]
+            self.assertTrue(fp.exists(), f"{mcid}: missing {fp}")
+            lines = file_cache.setdefault(fp, fp.read_text(encoding="utf-8").splitlines())
+            ls, le = int(r["line_start"]), int(r["line_end"])
+            seg_raw = lines[ls - 1 : le]
+            if slayer in ("HTR_UNCHECKED", "HTR_VERIFIED", "GT_PAGEXML_NA"):
+                seg_raw = [re.sub(r"^L\d+\t", "", ln) for ln in seg_raw]
+            seg = _norm("".join(seg_raw))
+            for frag in r["verbatim_quote"].split(" ... "):
+                self.assertIn(_norm(frag), seg, f"{mcid}: quote mismatch at {r['file_path']}:{ls}-{le}")
+        self.assertEqual(seen_cats, allowed_cats)
+
+        data = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        self.assertIn("voc_misconduct", data)
+        vmc = data["voc_misconduct"]
+        self.assertEqual(len(vmc["categories"]), 5)
+        self.assertEqual(len(vmc["cases"]), len(rows))
+        self.assertEqual(data["summary"]["total_voc_misconduct"], len(rows))
 
 
 if __name__ == "__main__":
