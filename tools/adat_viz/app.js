@@ -37,7 +37,16 @@ const AL_COLOR = { DESCENT_CLAIM: '--suc', FOLLOWER: '--suc', ALLIANCE: '--local
 const POL_COLOR = { HOSTILE: '--mar', SUBORDINATE: '--l1', ALLY: '--local', NEUTRAL: '--muted', NA: '--muted' };
 const LAYER_LABEL = { L1_VOC_TERM: 'istilah VOC (L1)', LOCAL_FORMULA: 'rumus lokal', UNCLEAR: 'tidak jelas' };
 
+function configureProdNav() {
+  if (!window.location.pathname.startsWith('/atlas/riset/')) return;
+  for (const id of ['link-dashboard', 'link-enclosure', 'link-signout']) {
+    const el = $(id);
+    if (el) el.hidden = false;
+  }
+}
+
 async function main() {
+  configureProdNav();
   const data = await (await fetch('data/viz_data.json')).json();
   state.data = data;
   data.hById = new Map(data.holders.map((h) => [h.id, h]));
@@ -660,8 +669,14 @@ function linkList(rel, selfId) {
 function graphPlaceLinkHtml(graphPlace, graphPlaceLabel) {
   const tpId = typeof graphPlace === 'string' ? graphPlace.replace(/^TOPONYM:/, '') : '';
   if (/^TP-C\d{3}$/.test(tpId)) {
-    const url = `${GRAPH_BASE}?place=${encodeURIComponent(tpId)}&networkMode=orang&orangLayer=candidates&view=network`;
-    return `<a class="graf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Buka di graf (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗</a>`;
+    const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    const url = isLocal
+      ? `${GRAPH_BASE}?place=${encodeURIComponent(tpId)}&networkMode=orang&orangLayer=candidates&view=network`
+      : '../jaringan/';
+    const label = isLocal
+      ? `Buka di graf (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗`
+      : `Buka Jaringan Pelabuhan (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗`;
+    return `<a class="graf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   }
   return `<span class="muted">${esc(graphPlaceLabel ? `${graphPlaceLabel} (tanpa tautan graf)` : 'tanpa tempat ber-ID TP-C (tanpa tautan graf)')}</span>`;
 }

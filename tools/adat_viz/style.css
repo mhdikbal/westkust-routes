@@ -252,6 +252,16 @@ a:hover { color: var(--ink); }
   background: var(--surface-2);
   border-color: var(--line);
 }
+a.util-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border-color: var(--line);
+  color: var(--ink);
+}
+a.util-btn[hidden] {
+  display: none;
+}
 .help-trigger {
   color: var(--ink);
   font-weight: 500;
