@@ -3577,3 +3577,23 @@ class BandaCollisionJsUnitTests(SimpleTestCase):
             self.skipTest("jsdom tidak terpasang")
         p = subprocess.run(["node", "--test", "map_app/tests_js/"], cwd=root, capture_output=True, text=True, timeout=120)
         self.assertEqual(p.returncode, 0, p.stdout[-1500:] + p.stderr[-500:])
+
+
+class SignoutConfirmRouteTests(LoggedInTestCase):
+    """Authenticated GET /accounts/signout/ offers a CSRF-protected POST logout form."""
+
+    def test_signout_requires_login(self):
+        anon = Client()
+        response = anon.get(reverse("signout_confirm"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response["Location"])
+
+    def test_signout_renders_csrf_post_form_and_cache_headers(self):
+        response = self.client.get(reverse("signout_confirm"))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8")
+        self.assertIn('action="../logout/"', body)
+        self.assertIn('csrfmiddlewaretoken', body)
+        self.assertIn("peneliti-test", body)
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        self.assertEqual(response["Cache-Control"], "private, no-store")

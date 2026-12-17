@@ -468,3 +468,15 @@ def riset_enclave_1682(request):
         "petri_net_simulation": "Simulation not yet enabled",
     }
     return render(request, "map_app/riset_enclave_1682.html", context)
+
+
+@require_safe
+@login_required
+@never_cache
+def signout_confirm(request):
+    """Authenticated GET confirmation page submitting a CSRF-protected POST logout."""
+    response = render(request, "map_app/signout.html")
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response

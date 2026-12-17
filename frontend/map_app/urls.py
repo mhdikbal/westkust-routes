@@ -24,5 +24,6 @@ urlpatterns = [
     path("linimasa/", views.linimasa, name="linimasa"),
     path("ports/<slug:slug>/", views.port_detail, name="port_detail"),
     path("accounts/login/", auth_views.LoginView.as_view(template_name="map_app/login.html"), name="login"),
+    path("accounts/signout/", views.signout_confirm, name="signout_confirm"),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
 ]
