@@ -1,12 +1,36 @@
 # Audit Kebocoran `/atlas/riset`, Persiapan Deploy Enclosure & Ranji 3D, dan Runbook Server + Database Non-Root
 
-**Tanggal audit:** 17 Desember 2026  
-**Target produksi:** `https://silida.org` (VPS `westkust-prod`, host Nginx `/etc/nginx/conf.d/silida.conf` + Docker Compose `127.0.0.1:8084`)  
-**Kebijakan:** Tidak ada password, hash, atau secret yang ditulis di dokumen ini atau dimasukkan ke Git.
+**Tanggal audit & remediasi:** 17 Desember 2026  
+**Target produksi:** `https://silida.org` (VPS `origrata` / `westkust-prod`, host Nginx `/etc/nginx/conf.d/silida.conf` + Docker Compose `127.0.0.1:8084` / `voc_nginx`)  
+**Kebijakan:** Tidak ada password, API key, hash, atau secret yang ditulis di dokumen ini atau dimasukkan ke Git.
 
 ---
 
-## 1. Hasil Audit Kebocoran `https://silida.org/atlas/riset` (Live vs Lokal)
+## 0. Ringkasan Eksekusi Penutupan Kebocoran, Audit API, DB Non-Root & Update Server (17 Des 2026)
+
+1. **Penutupan Kebocoran `/atlas/riset/*` di `voc_nginx` VPS (Selesai & Terverifikasi Live):**
+   - **Akar masalah sesungguhnya:** `voc_nginx` (`nginx/nginx.conf` di `/home/ubuntu/westkust-routes/`) menyajikan seluruh direktori statis `/srv/astro/atlas/riset/` melalui `location ^~ /atlas/` **tanpa `auth_request`**, dan direktori itu menyimpan salinan statis Astro (`index.html`, `letter/`, `pelayaran-eic/`, `kargo-budak/`, serta `pemodelan/index.html`, `pemodelan/local-review-client`, dan `pemodelan/derived/`).
+   - **Remediasi:** Backup dibuat di `nginx.conf.bak.20261217` pada VPS; blok `location = /_internal/research-auth-check`, `location @atlas_riset_login`, `location = /atlas/riset` (`308 https://$host/atlas/riset/`), dan `location ^~ /atlas/riset/` berproteksi `auth_request /_internal/research-auth-check;` + `error_page 401 = @atlas_riset_login;` + header `Cache-Control: private, no-store` & `X-Robots-Tag: noindex, nofollow` dipasang sebelum `location = /atlas`, lalu diuji `nginx -t` dan di-reload (`nginx -s reload`) tanpa downtime.
+   - **Verifikasi live pasca-patch & pasca-update:**
+     - Halaman publik tetap `200`: `https://silida.org/`, `https://silida.org/atlas/`, `https://silida.org/api/forts/`.
+     - Tanpa trailing slash: `https://silida.org/atlas/riset` → `308 https://silida.org/atlas/riset/` (downgrade `301 http://` tertutup).
+     - Seluruh rute riset terkunci (`302` ke `https://silida.org/atlas/accounts/login/?next=...`): `/atlas/riset/`, `/atlas/riset/letter/`, `/atlas/riset/pelayaran-eic/`, `/atlas/riset/kargo-budak/`, `/atlas/riset/pemodelan/`, `/atlas/riset/pemodelan/index.html`, `/atlas/riset/pemodelan/local-review-client`, `/atlas/riset/tema/`, dan `/atlas/linimasa/`.
+2. **Audit Kebocoran API Produksi `https://silida.org` (Terverifikasi Live):**
+   - Seluruh endpoint riset dan ekspor massal terblokir **`403`**: `/api/research/linimasa`, `/api/research/sankey-tema`, `/api/research/sankey-tema/rows`, `/api/research/sankey-tema/triples`, `/api/research/network-pelabuhan`, `/api/research/atjeh-trade`, `/api/research/pemodelan-dashboard`, `/api/forts/power-status?year=1663`, dan `/api/voyages/export`.
+   - Dokumentasi skema API (`/docs`, `/redoc`, `/openapi.json`) mengembalikan **`404`**.
+   - Endpoint publik yang memang dimaksudkan untuk peta (`200`): `/api/health`, `/api/forts/`, `/api/voyages/`, `/api/forts/1/enrichment`, `/api/glossary/`.
+   - **Audit paparan secret/key di HTML & JS live:** Nol kebocoran `DJANGO_SECRET_KEY`, password DB, maupun private key pada `/`, `/atlas/`, `/westkust/`, maupun `/js/atlas.js`. Pada `/atlas/` dan `/js/atlas.js` (`silida.org`), `CARTO_BASEMAP_KEY` tidak terekspos (`False`); namun pada prefix warisan `/westkust/` (`https://silida.org/westkust/`), variabel `window.CARTO_BASEMAP_KEY` (kunci basemap sisi klien) masih tersemat di HTML Django sehingga disarankan memensiunkan prefix `/westkust/` serta merotasi kunci CARTO sesuai catatan audit sebelumnya.
+3. **Verifikasi Database PostgreSQL VPS (Non-`root` Terkonfirmasi):**
+   - Hasil kueri `pg_roles` pada `voc_db` di VPS hanya menunjukkan 2 login role: `vocapp` (`rolsuper=f`, `rolcreaterole=f`, `rolcreatedb=f`, `rolcanlogin=t`) dan `vocuser` (`rolsuper=f`, `rolcreaterole=f`, `rolcreatedb=f`, `rolcanlogin=t`).
+   - User runtime container `voc_backend` terkonfirmasi `backend_user=vocapp` (bukan `root`, bukan superuser). Tidak ada container/layanan database lain yang berjalan.
+4. **Hasil Update Paket OS Server VPS (`origrata`):**
+   - `apt-get update && apt-get upgrade -y` memperbarui 29 paket (termasuk `docker-ce 5:29.10.2`, `docker-ce-cli 5:29.10.2`, `containerd.io 2.4.3`, `docker-compose-plugin 5.8.1`, `nginx 1.31.11`, serta pembaruan keamanan `perl`, `glib2.0`, `rsync`, `wget`, `snapd`).
+   - Kelima container (`voc_db`, `voc_redis`, `voc_backend`, `voc_frontend`, `voc_nginx`) tetap berjalan sehat dan `nginx.service` host aktif (`nginx -t` sukses).
+   - Catatan kernel: `5.15.0-208-generic` telah terpasang sementara kernel aktif masih `5.15.0-202-generic` (tidak dilakukan reboot otomatis agar layanan tidak terputus; reboot dapat dijadwalkan manual pada jendela pemeliharaan).
+
+---
+
+## 1. Detail Audit Awal Kebocoran `https://silida.org/atlas/riset` (Live vs Lokal)
 
 ### 1.1. Akar Masalah Kebocoran di Produksi (`200 OK` Tanpa Login)
 Pengujian HTTP langsung terhadap `https://silida.org` pada 17 Desember 2026 menunjukkan bahwa **4 halaman statis Astro** di direktori web publik host Nginx (`/var/www/salido/dist/atlas/riset/...`) disajikan langsung sebelum permintaan mencapai gerbang autentikasi Django di `127.0.0.1:8084`:
