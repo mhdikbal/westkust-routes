@@ -850,13 +850,17 @@ function polHtml(p) {
 }
 function renderStructure(structureId) {
   const st = state.data.structure; const lbl = (id) => state.data.hById.get(id)?.label || st.seats.find((x) => x.id === id)?.label || st.structures.find((x) => x.id === id)?.label || id;
+  const lblLink = (id) => state.data.hById.has(id) ? `<a href="#" data-focus="${esc(id)}"><b>${esc(lbl(id))}</b></a>` : `<b>${esc(lbl(id))}</b>`;
   const seats = st.seats.filter((x) => x.structure_id === structureId); const ids = new Set([structureId, ...seats.map((x) => x.id)]);
-  const edges = st.edges.filter((e) => ids.has(e.from) || ids.has(e.to) || (e.kind === 'MEMBAWAHI' && seats.length && e.to === seats[0].id));
+  const directHolders = new Set(st.edges.filter((e) => e.kind === 'MEMBAWAHI' && ids.has(e.to)).map((e) => e.from));
+  const edges = st.edges.filter((e) => ids.has(e.from) || ids.has(e.to) || (e.kind === 'MEMBAWAHI' && directHolders.has(e.to)));
   const sdef = st.structures.find((x) => x.id === structureId);
   const KIND = { MEMBAWAHI: 'berada di bawah', ASAL_USUL_WILAYAH: 'asal-usul wilayah', RANTAU_PENGARUH: 'rantau (ruang pengaruh)' };
-  return `<h3>Struktur: ${esc(sdef?.label || structureId)}</h3>${sdef?.note ? `<p class="muted">${esc(sdef.note)}</p>` : '<p class="muted">Kursi disebut menurut nama tempatnya, bukan gelar atau nama orang.</p>'}
+  return `<h3>Struktur: ${esc(sdef?.label || structureId)}</h3>
+    ${sdef?.gloss ? `<p class="gloss"><b>Glosa/ringkasan struktur:</b> ${esc(sdef.gloss)}</p>` : ''}
+    ${sdef?.note ? `<p class="muted">${esc(sdef.note)}</p>` : '<p class="muted">Kursi disebut menurut nama tempatnya, bukan gelar atau nama orang.</p>'}
     <ul>${seats.map((x) => `<li><span lang="nl">${esc(x.label)}</span>${x.gloss ? ` = <b>${esc(x.gloss)}</b> <small>(hipotesis peneliti)</small>` : ''} <small>${esc(locText(x.locator))}</small></li>`).join('')}</ul>
-    <h4>Hubungan antar-bagian</h4><ul>${edges.map((e) => `<li>${KIND[e.kind] || e.kind}: <b>${esc(lbl(e.from))}</b> → <b>${esc(lbl(e.to))}</b> <small>${esc(locText(e.locator))}</small>${e.note ? ` <small class="muted">${esc(e.note)}</small>` : ''}</li>`).join('')}</ul>`;
+    <h4>Hubungan antar-bagian</h4><ul>${edges.map((e) => `<li>${KIND[e.kind] || e.kind}: ${lblLink(e.from)} → ${lblLink(e.to)} <small>${esc(locText(e.locator))}</small>${e.note ? ` <small class="muted">${esc(e.note)}</small>` : ''}</li>`).join('')}</ul>`;
 }
 function renderAlliance(e) {
   const ln = state.data.polity_anchors.find((x) => x.polity === e.from)?.label, tn = state.data.polity_anchors.find((x) => x.polity === e.to)?.label;
@@ -1000,6 +1004,8 @@ function renderPlacePanel(pl) {
     <dt>Rentang</dt><dd>${pl.first_year ?? '—'}–${pl.last_year ?? '—'}</dd><dt>Atestasi nama</dt><dd>${pl.n_attestations}</dd><dt>Pemegang garis gelar</dt><dd>${pl.n_holders}</dd>
     ${pl.variants?.length ? `<dt>Ejaan sumber</dt><dd lang="nl">${pl.variants.map(esc).join(', ')}</dd>` : ''}</dl>
     ${pl.id === 'PLACE:BANDAR_X' ? renderStructure('STRUCT:BANDAR_X') : ''}
+    ${pl.id === 'PLACE:BATANGCAPAS' ? renderStructure('STRUCT:BATANG_KAPAS') : ''}
+    ${pl.id === 'PLACE:SUNGAI_PAGU' ? renderStructure('STRUCT:SUNGAI_PAGU') : ''}
     ${pl.id === 'PLACE:SILLIDA' ? renderStructure('STRUCT:SALIDO_HOOGE_RAAD') : ''}
     ${pl.id === 'PLACE:MINANGKABAU' ? renderStructure('STRUCT:BASA_AMPEK_BALAI') : ''}
     ${pl.researcher_glosses?.length ? `<h3>Glosa peneliti <span class="muted">(hipotesis, bukan temuan sumber)</span></h3><ul>${pl.researcher_glosses.map((g) => `<li><span lang="nl">${esc(g.form)}</span> = <b>${esc(g.modern)}</b>${g.kind === 'DESIGNASI_TOPONIMIK' ? ' <span class="badge">penyebutan menurut tempat</span>' : ''}${g.note ? ` <small>${esc(g.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}

@@ -744,5 +744,57 @@ class SeedContract1680(unittest.TestCase):
         self.assertEqual(s["evidence"][0]["locator"]["volume"], "CD3")
 
 
+class SeedBatangKapasSungaiPagu(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+        cls.st = {x["structure_id"]: x for x in cls.d.get("structures", [])}
+        cls.seats = {x["seat_id"]: x for x in cls.d.get("seats", [])}
+        cls.se = {x["edge_id"]: x for x in cls.d.get("structure_edges", [])}
+
+    def test_batang_kapas_and_sungai_pagu_structures_and_seats(self):
+        self.assertIn("STRUCT:BATANG_KAPAS", self.st)
+        self.assertIn("de spijskamer van de Zuijd", self.st["STRUCT:BATANG_KAPAS"]["researcher_gloss"])
+        bk_seats = {k for k, v in self.seats.items() if v["structure_id"] == "STRUCT:BATANG_KAPAS"}
+        self.assertEqual(bk_seats, {
+            "SEAT:BATANG_KAPAS:KENDE_MARADJA",
+            "SEAT:BATANG_KAPAS:RADJA_CONTO",
+            "SEAT:BATANG_KAPAS:EMPAT_HOOFDPONGHOULOUS",
+        })
+        self.assertIn("Pangulu Kando Marajo", self.seats["SEAT:BATANG_KAPAS:KENDE_MARADJA"]["researcher_gloss"])
+        self.assertIn("Rajo Koto", self.seats["SEAT:BATANG_KAPAS:RADJA_CONTO"]["researcher_gloss"])
+        self.assertIn("SEAT:SUNGAI_PAGU:PONGLOUS", self.seats)
+        self.assertTrue(all(v["individual_identity_claimed"] is False for v in self.seats.values()))
+
+    def test_four_bandar_x_1663_branches_complete_and_no_kende_kanda_merge(self):
+        pairs = {(e["kind"], e["from_id"], e["to_id"]) for e in self.se.values()}
+        expected_membawahi = {
+            ("MEMBAWAHI", "H:PONGELOU_KENDE_MARADJE_1663", "SEAT:BANDAR_X:PALANGAI"),
+            ("MEMBAWAHI", "H:SIRE_INDRA_PALAWANG_1663", "H:PONGELOU_KENDE_MARADJE_1663"),
+            ("MEMBAWAHI", "H:SULTAN_SAMPORNA_1663", "H:PONGELOU_KENDE_MARADJE_1663"),
+            ("MEMBAWAHI", "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663", "SEAT:BANDAR_X:KAMBANG"),
+            ("MEMBAWAHI", "H:RADJA_MAMET_SILLIDA_1663", "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663"),
+            ("MEMBAWAHI", "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663", "SEAT:BANDAR_X:BUNGO_PASANG"),
+            ("MEMBAWAHI", "H:SIRE_NARE_BONGE_PASSANG_1663", "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663"),
+            ("MEMBAWAHI", "H:PONGELOU_RADJA_INDRA_MOEDA_1663", "SEAT:BANDAR_X:AIR_HAJI"),
+            ("MEMBAWAHI", "H:RADJA_LILLA_SITTIA_SILLIDA_1663", "H:PONGELOU_RADJA_INDRA_MOEDA_1663"),
+            ("MEMBAWAHI", "H:TOMBESIE_SILLIDA_1663", "H:PONGELOU_RADJA_INDRA_MOEDA_1663"),
+        }
+        self.assertTrue(expected_membawahi <= pairs)
+        self.assertIn(("ASAL_USUL_WILAYAH", "STRUCT:BATANG_KAPAS", "STRUCT:BANDAR_X"), pairs)
+        self.assertIn(("ASAL_USUL_WILAYAH", "STRUCT:BATANG_KAPAS", "STRUCT:SUNGAI_PAGU"), pairs)
+        self.assertIn(("RANTAU_PENGARUH", "SEAT:SUNGAI_PAGU:PONGLOUS", "STRUCT:BANDAR_X"), pairs)
+
+        k63 = self.h["H:PONGELOU_KENDE_MARADJE_1663"]
+        k86 = self.h["H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686"]
+        self.assertEqual((k63["period"], k63["identity_status"]), ("1663", "UNRESOLVED"))
+        self.assertEqual((k86["period"], k86["identity_status"]), ("1686", "UNRESOLVED"))
+        link_pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertNotIn(frozenset(("H:PONGELOU_KENDE_MARADJE_1663", "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686")), link_pairs)
+        self.assertEqual(self.h["H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755"]["evidence"][0]["locator"]["volume"], "CD6")
+        self.assertEqual(self.h["H:KOLEKTIF_REGENT_BATANG_KAPAS_1756"]["evidence"][0]["locator"]["volume"], "GM13")
+
+
 if __name__ == "__main__":
     unittest.main()

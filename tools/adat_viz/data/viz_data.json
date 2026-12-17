@@ -27807,15 +27807,18 @@
     "R1-0076",
     "R1-0077",
     "R1-0152",
+    "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663",
+    "H:PONGELOU_RADJA_INDRA_MOEDA_1663",
     "H:RADJA_CAMBANG_BANDAR_X_1663"
    ],
-   "n": 5,
+   "n": 7,
    "names": [
     "Datto Satty (pongelou)",
     "Radja Ajerhadgy",
     "Radja Indra Moeda",
     "panglima van de thien Bandaers",
-    "Radja Cambang"
+    "pongelou Datto Satty / dato se",
+    "pongelou Radja Indra Moeda / r"
    ],
    "place_id": "PLACE:BANDAR_X",
    "x": 52.5,
@@ -28335,9 +28338,10 @@
     "R1-0071",
     "R1-0168",
     "R1-0177",
-    "H:PONGELOU_KENDE_MARADJE_1663"
+    "H:PONGELOU_KENDE_MARADJE_1663",
+    "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663"
    ],
-   "n": 7,
+   "n": 8,
    "names": [
     "Radja Plangey",
     "Kende Maradje (pongelou)",
@@ -28392,6 +28396,20 @@
   },
   {
    "ids": [
+    "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686"
+   ],
+   "n": 1,
+   "names": [
+    "de pongleus kanda maradja / ka"
+   ],
+   "place_id": "PLACE:BATANGCAPAS",
+   "x": 70,
+   "y": 61,
+   "year": 1686,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:KOLEKTIF_REGENT_BATANG_KAPAS_1687"
    ],
    "n": 1,
@@ -28402,6 +28420,34 @@
    "x": 70,
    "y": 62,
    "year": 1687,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755"
+   ],
+   "n": 1,
+   "names": [
+    "de vier hoofdponghoulous van d"
+   ],
+   "place_id": "PLACE:BATANGCAPAS",
+   "x": 70,
+   "y": 130,
+   "year": 1755,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:KOLEKTIF_REGENT_BATANG_KAPAS_1756"
+   ],
+   "n": 1,
+   "names": [
+    "de regenten van Bajang en Bata"
+   ],
+   "place_id": "PLACE:BATANGCAPAS",
+   "x": 70,
+   "y": 131,
+   "year": 1756,
    "z": 0
   },
   {
@@ -32808,11 +32854,14 @@
     "R1-0161",
     "R1-0162",
     "R1-0163",
+    "H:RADJA_LILLA_SITTIA_SILLIDA_1663",
+    "H:RADJA_MAMET_SILLIDA_1663",
     "H:RADJA_MAMOULIA_SILLIDA_1663",
     "H:SIRE_INDRA_PALAWANG_1663",
-    "H:SULTAN_SAMPORNA_1663"
+    "H:SULTAN_SAMPORNA_1663",
+    "H:TOMBESIE_SILLIDA_1663"
    ],
-   "n": 18,
+   "n": 21,
    "names": [
     "panglima ende grooten in Silli",
     "den voorsz. panglima (Sillida)",
@@ -33375,6 +33424,20 @@
    "x": 60,
    "y": 48,
    "year": 1673,
+   "z": -10
+  },
+  {
+   "ids": [
+    "H:KOLEKTIF_PONGLOUS_SUNGAI_PAGU_1686"
+   ],
+   "n": 1,
+   "names": [
+    "de Ponglous van songij pago"
+   ],
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "x": 60,
+   "y": 61,
+   "year": 1686,
    "z": -10
   },
   {
@@ -37096,7 +37159,7 @@
    "id": "K:ACHMETCHIA_1707_ANAK_SULTAN_MUHAMETCHIA",
    "kin_term": "soons",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0283.txt",
     "line_end": 7,
     "line_start": 6,
@@ -37618,7 +37681,7 @@
    "id": "K:NANGSATTI_1671_SAUDARA_SIRI_NARRA",
    "kin_term": "broeder",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8514_0100.txt",
     "line_end": 23,
     "line_start": 22,
@@ -37636,7 +37699,7 @@
    "id": "K:NANG_VOETIJ_1716_ISTRI",
    "kin_term": "getrouwt",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0020.txt",
     "line_end": 7,
     "line_start": 6,
@@ -37780,7 +37843,7 @@
    "id": "K:PARAMPOAN_1692_SAUDARA_MANGSORSA",
    "kin_term": "broeder",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
     "line_end": 29,
     "line_start": 25,
@@ -37798,7 +37861,7 @@
    "id": "K:PARAMPOAN_1692_SUAMI_PANGLIMA_RADJA",
    "kin_term": "syn vrouw",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
     "line_end": 26,
     "line_start": 25,
@@ -37816,7 +37879,7 @@
    "id": "K:PARAMPOAN_1710_AYAH",
    "kin_term": "vader",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0265.txt",
     "line_end": 31,
     "line_start": 30,
@@ -37834,7 +37897,7 @@
    "id": "K:PARAMPOAN_1710_JANDA_RADJA_ALAM",
    "kin_term": "wed:",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
     "line_end": 17,
     "line_start": 16,
@@ -37852,7 +37915,7 @@
    "id": "K:PARAMPOAN_1711_ANAK_SAUDARA",
    "kin_term": "broeders kind",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
     "line_end": 9,
     "line_start": 9,
@@ -37870,7 +37933,7 @@
    "id": "K:PARAMPOAN_1711_SAUDARA_TICOU",
    "kin_term": "broeder",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
     "line_end": 15,
     "line_start": 14,
@@ -37906,7 +37969,7 @@
    "id": "K:PASSISIR_1707_BIBI_PARAMPOAN",
    "kin_term": "moeder suster",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0282.txt",
     "line_end": 38,
     "line_start": 37,
@@ -37924,7 +37987,7 @@
    "id": "K:PASSISIR_1707_IBU_PARAMPOAN",
    "kin_term": "moeder",
    "locator": {
-    "corpus": "?",
+    "corpus": "NA",
     "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0279.txt",
     "line_end": 7,
     "line_start": 7,
@@ -39898,6 +39961,22 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663",
+   "id": "PL:H:PONGELOU_DATTO_SATTY_LAKITHAN_1663->H:PONGELOU_RADJA_INDRA_MOEDA_1663",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BANDAR_X",
+   "to": "H:PONGELOU_RADJA_INDRA_MOEDA_1663",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:PONGELOU_RADJA_INDRA_MOEDA_1663",
+   "id": "PL:H:PONGELOU_RADJA_INDRA_MOEDA_1663->H:RADJA_CAMBANG_BANDAR_X_1663",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BANDAR_X",
+   "to": "H:RADJA_CAMBANG_BANDAR_X_1663",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:RADJA_CAMBANG_BANDAR_X_1663",
    "id": "PL:H:RADJA_CAMBANG_BANDAR_X_1663->H:RADJA_CAMBANG_BANDAR_X_1667",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
@@ -40083,10 +40162,42 @@
   },
   {
    "from": "H:PONGELOU_KENDE_MARADJE_1663",
-   "id": "PL:H:PONGELOU_KENDE_MARADJE_1663->H:KOLEKTIF_REGENT_BATANG_KAPAS_1687",
+   "id": "PL:H:PONGELOU_KENDE_MARADJE_1663->H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BATANGCAPAS",
+   "to": "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663",
+   "id": "PL:H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663->H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BATANGCAPAS",
+   "to": "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686",
+   "id": "PL:H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686->H:KOLEKTIF_REGENT_BATANG_KAPAS_1687",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:BATANGCAPAS",
    "to": "H:KOLEKTIF_REGENT_BATANG_KAPAS_1687",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:KOLEKTIF_REGENT_BATANG_KAPAS_1687",
+   "id": "PL:H:KOLEKTIF_REGENT_BATANG_KAPAS_1687->H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BATANGCAPAS",
+   "to": "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755",
+   "id": "PL:H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755->H:KOLEKTIF_REGENT_BATANG_KAPAS_1756",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BATANGCAPAS",
+   "to": "H:KOLEKTIF_REGENT_BATANG_KAPAS_1756",
    "type": "PLACE_LINK"
   },
   {
@@ -40731,7 +40842,23 @@
   },
   {
    "from": "H:MAHARADJA_LELO_SALIDA_BANDAR_X_1657",
-   "id": "PL:H:MAHARADJA_LELO_SALIDA_BANDAR_X_1657->H:SIRE_INDRA_PALAWANG_1663",
+   "id": "PL:H:MAHARADJA_LELO_SALIDA_BANDAR_X_1657->H:RADJA_LILLA_SITTIA_SILLIDA_1663",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SILLIDA",
+   "to": "H:RADJA_LILLA_SITTIA_SILLIDA_1663",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_LILLA_SITTIA_SILLIDA_1663",
+   "id": "PL:H:RADJA_LILLA_SITTIA_SILLIDA_1663->H:RADJA_MAMET_SILLIDA_1663",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SILLIDA",
+   "to": "H:RADJA_MAMET_SILLIDA_1663",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_MAMET_SILLIDA_1663",
+   "id": "PL:H:RADJA_MAMET_SILLIDA_1663->H:SIRE_INDRA_PALAWANG_1663",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SILLIDA",
    "to": "H:SIRE_INDRA_PALAWANG_1663",
@@ -40739,7 +40866,15 @@
   },
   {
    "from": "H:SIRE_INDRA_PALAWANG_1663",
-   "id": "PL:H:SIRE_INDRA_PALAWANG_1663->H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682",
+   "id": "PL:H:SIRE_INDRA_PALAWANG_1663->H:TOMBESIE_SILLIDA_1663",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SILLIDA",
+   "to": "H:TOMBESIE_SILLIDA_1663",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:TOMBESIE_SILLIDA_1663",
+   "id": "PL:H:TOMBESIE_SILLIDA_1663->H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SILLIDA",
    "to": "H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682",
@@ -40759,6 +40894,14 @@
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SILLIDA",
    "to": "H:SRI_NARA_SALIDA_1721",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:KOLEKTIF_PONGLOUS_SUNGAI_PAGU_1686",
+   "id": "PL:H:KOLEKTIF_PONGLOUS_SUNGAI_PAGU_1686->H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "to": "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
    "type": "PLACE_LINK"
   },
   {
@@ -41186,7 +41329,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "2e812ad86ba4002c4cd4231cca66c1c8bace7242c9093a5b47dc460b2a96da12"
+  "seed_sha256": "d430d6ed132bb37eae1a3de892122bcc7f89cf068f48e3c0b68667ff1ad91de5"
  },
  "generic_forms": [
   {
@@ -41846,7 +41989,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 335.2,
+   "x_end": 347.2,
    "x_start": 124.0
   }
  ],
@@ -42233,7 +42376,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
       "line_end": 25,
       "line_start": 22,
@@ -42243,7 +42386,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0265.txt",
       "line_end": 31,
       "line_start": 30,
@@ -42317,7 +42460,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 13,
       "line_start": 13,
@@ -42327,7 +42470,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 15,
       "line_start": 15,
@@ -43069,7 +43212,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0275.txt",
       "line_end": 33,
       "line_start": 33,
@@ -43079,7 +43222,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0281.txt",
       "line_end": 34,
       "line_start": 34,
@@ -43152,7 +43295,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0087.txt",
       "line_end": 28,
       "line_start": 24,
@@ -43265,7 +43408,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8503_0266.txt",
       "line_end": 31,
       "line_start": 24,
@@ -43302,7 +43445,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
       "line_end": 27,
       "line_start": 24,
@@ -43338,7 +43481,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8580_0010.txt",
       "line_end": 28,
       "line_start": 21,
@@ -43374,7 +43517,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8577_0063.txt",
       "line_end": 19,
       "line_start": 15,
@@ -43525,6 +43668,73 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 70.0,
+    "y": 130,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/CD/CD6.md",
+      "line_end": 2028,
+      "line_start": 2028,
+      "volume": "CD6"
+     },
+     "quote": "boom, met de vier hoofdponghoulous van de negorie"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/CD/CD6.md",
+      "line_end": 2029,
+      "line_start": 2029,
+      "volume": "CD6"
+     },
+     "quote": "Battang Cappas, namens 75) Dato Cando, Maer-di-radja,"
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/CD/CD6.md",
+      "line_end": 2030,
+      "line_start": 2030,
+      "volume": "CD6"
+     },
+     "quote": "Radja Alam en Radja Mangsor."
+    },
+    {
+     "locator": {
+      "corpus": "CD",
+      "file": "docs/CD/CD6.md",
+      "line_end": 2044,
+      "line_start": 2044,
+      "volume": "CD6"
+     },
+     "quote": "Aldus vernieuwt, g’amplieert en be-eedigt in de negorie Bat-"
+    }
+   ],
+   "id": "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de vier hoofdponghoulous van de negorie Battang Cappas (Dato Cando, Maer-di-radja, Radja Alam, Radja Mangsor)",
+   "note": "[BatangKapasSungaiPagu1663-1756] Keempat hoofdponghoulous Batang Kapas — Dato Cando, Maer-di-radja, Radja Alam, Radja Mangsor — yang memperbarui dan menyumpah ulang Acte van Opdracht 1687 pada 9 Feb 1755 di 'de groote bale' Batang Kapas (CD6 L2018-2045).",
+   "period": [
+    1755,
+    1755
+   ],
+   "place_hint": "Batang Capas",
+   "place_id": "PLACE:BATANGCAPAS",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 140.8,
+   "y": 130.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 60.0,
     "y": 88,
     "z": -10.0
@@ -43555,7 +43765,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 140.8,
+   "x": 142.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -43592,7 +43802,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 142.0,
+   "x": 143.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -43666,7 +43876,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 143.2,
+   "x": 144.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -43753,7 +43963,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0020.txt",
       "line_end": 7,
       "line_start": 6,
@@ -43776,7 +43986,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 144.4,
+   "x": 145.6,
    "y": 91.0,
    "z": 1.5
   },
@@ -43813,7 +44023,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 145.6,
+   "x": 146.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -43850,7 +44060,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 146.8,
+   "x": 148.0,
    "y": 142.0,
    "z": 1.5
   },
@@ -44104,7 +44314,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 148.0,
+   "x": 149.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -45649,6 +45859,53 @@
    "z": 1.8
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 60.0,
+    "y": 61,
+    "z": -10.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+      "line_end": 26,
+      "line_start": 26,
+      "volume": "NA8492"
+     },
+     "quote": "Ponglous van songij pago deradjas duachelas en de sapolaboa"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+      "line_end": 27,
+      "line_start": 27,
+      "volume": "NA8492"
+     },
+     "quote": "bandaers in een boete gecondemneerd, en verdweenen"
+    }
+   ],
+   "id": "H:KOLEKTIF_PONGLOUS_SUNGAI_PAGU_1686",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de Ponglous van songij pago",
+   "note": "[BatangKapasSungaiPagu1663-1756] Majelis pangulu Sungai Pagu pada laporan Batang Kapas 2 Des 1686 (NA 8492 f.0077) yang menjatuhkan hukuman denda terhadap Radjas Duachelas dan Sapoeloeh Boeah Bandar.",
+   "period": [
+    1686,
+    1686
+   ],
+   "place_hint": "Sungai Pagu",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "polity": "SUNGAI_PAGU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 150.4,
+   "y": 61.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 95.0,
     "y": 91,
@@ -45766,7 +46023,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0260.txt",
       "line_end": 21,
       "line_start": 21,
@@ -45776,7 +46033,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8491_0178.txt",
       "line_end": 34,
       "line_start": 34,
@@ -45799,8 +46056,55 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 149.2,
+   "x": 151.6,
    "y": 62.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 70.0,
+    "y": 131,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_13.txt",
+      "line_end": 2419,
+      "line_start": 2419,
+      "volume": "GM13"
+     },
+     "quote": "dat de regenten van Bajang en Batang Capas, die valschelijk beschuldigd"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_13.txt",
+      "line_end": 2422,
+      "line_start": 2422,
+      "volume": "GM13"
+     },
+     "quote": "van de Sapoelouboa Bandhaers"
+    }
+   ],
+   "id": "H:KOLEKTIF_REGENT_BATANG_KAPAS_1756",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de regenten van Bajang en Batang Capas",
+   "note": "[BatangKapasSungaiPagu1663-1756] Para regent Bayang dan Batang Kapas pada 1756 (GM13 L2419-2425): dibebaskan dari tuduhan palsu berunding dengan Inggris melalui peradilan para penuduh di hadapan sidang 'de Sapoelouboa Bandhaers' menurut hukum adat mereka dan diberi bendera Kompeni.",
+   "period": [
+    1756,
+    1756
+   ],
+   "place_hint": "Batang Capas",
+   "place_id": "PLACE:BATANGCAPAS",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 152.8,
+   "y": 131.0,
    "z": 1.5
   },
   {
@@ -47159,7 +47463,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 150.4,
+   "x": 154.0,
    "y": 75.0,
    "z": 1.5
   },
@@ -47196,7 +47500,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 151.6,
+   "x": 155.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -47233,7 +47537,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 152.8,
+   "x": 156.4,
    "y": 94.0,
    "z": 1.5
   },
@@ -47270,7 +47574,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 154.0,
+   "x": 157.6,
    "y": 81.0,
    "z": 1.5
   },
@@ -47307,7 +47611,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 155.2,
+   "x": 158.8,
    "y": 77.0,
    "z": 1.5
   },
@@ -47344,7 +47648,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 156.4,
+   "x": 160.0,
    "y": 78.0,
    "z": 1.5
   },
@@ -47418,7 +47722,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 157.6,
+   "x": 161.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -47491,7 +47795,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 158.8,
+   "x": 162.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -47528,7 +47832,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 160.0,
+   "x": 163.6,
    "y": 32.0,
    "z": 1.5
   },
@@ -47565,7 +47869,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 161.2,
+   "x": 164.8,
    "y": 80.0,
    "z": 1.5
   },
@@ -47684,7 +47988,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 162.4,
+   "x": 166.0,
    "y": 80.0,
    "z": 1.5
   },
@@ -47911,7 +48215,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 163.6,
+   "x": 167.2,
    "y": 84.0,
    "z": 1.5
   },
@@ -47948,7 +48252,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 164.8,
+   "x": 168.4,
    "y": 88.0,
    "z": 1.5
   },
@@ -48257,7 +48561,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 166.0,
+   "x": 169.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -48294,7 +48598,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 167.2,
+   "x": 170.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -48413,7 +48717,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 168.4,
+   "x": 172.0,
    "y": 79.0,
    "z": 1.5
   },
@@ -48450,7 +48754,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 169.6,
+   "x": 173.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -48570,7 +48874,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 170.8,
+   "x": 174.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -48620,7 +48924,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
       "line_end": 18,
       "line_start": 15,
@@ -48883,7 +49187,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
       "line_end": 26,
       "line_start": 25,
@@ -48956,7 +49260,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
       "line_end": 15,
       "line_start": 13,
@@ -49150,6 +49454,100 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 51.417,
+    "y": 38,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4522,
+      "line_start": 4522,
+      "volume": "DR1663"
+     },
+     "quote": "heeft onder sich den pongelou Datto Satty, in Lakithan woonachtig, waeronder oock"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 32,
+      "line_start": 32,
+      "volume": "NA7612"
+     },
+     "quote": "radia conto, dato settij, ende radia Jndra moeda, als volle macht"
+    }
+   ],
+   "id": "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "pongelou Datto Satty / dato settij",
+   "note": "[BatangKapasSungaiPagu1663-1756] Salah satu dari empat hoofdpongelou 10 Bandar (1663): mandataris Radja Bonge Passang en Lakithan, bermukim di Lakithan, serta membawahi Dato Sierenare di Sillida (DR1663 L4521-4524).",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Lakithan (Bandar X)",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 175.6,
+   "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 70.0,
+    "y": 61,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0071.txt",
+      "line_end": 23,
+      "line_start": 23,
+      "volume": "NA8492"
+     },
+     "quote": "was dat de pongleus kanda maradja orancaija bassaar"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0072.txt",
+      "line_end": 23,
+      "line_start": 23,
+      "volume": "NA8492"
+     },
+     "quote": "24 „ quam kanda maradja uijt de Naem van de radjas duackelas"
+    }
+   ],
+   "id": "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "de pongleus kanda maradja / kanda maradja",
+   "note": "[BatangKapasSungaiPagu1663-1756] Glosa peneliti: Pangulu Kando Marajo. Atestasi gelar 'de pongleus kanda maradja' (NA 8492 f.0071, 20 Agu 1686) dan 'kanda maradja' sebagai juru bicara atas nama Radjas Duachelas di Batang Kapas (f.0072, 24 Agu 1686). Dicatat terpisah dari H:PONGELOU_KENDE_MARADJE_1663 (jarak 23 tahun) sebagai kesinambungan jabatan/gelar tanpa penyatuan individu.",
+   "period": [
+    1686,
+    1686
+   ],
+   "place_hint": "Batang Capas",
+   "place_id": "PLACE:BATANGCAPAS",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 176.8,
+   "y": 61.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 69.65,
     "y": 38,
     "z": 1.301
@@ -49164,13 +49562,33 @@
       "volume": "DR1663"
      },
      "quote": "Kende Maradja"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 19,
+      "line_start": 19,
+      "volume": "NA7612"
+     },
+     "quote": "plangeij, ende heeft onder sich pongelou kendemaradja, resideerende Jn"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 31,
+      "line_start": 31,
+      "volume": "NA7612"
+     },
+     "quote": "plaetsen gecomen sijnde, vond aldaer de 4: pongelous kendiemaradja,"
     }
    ],
    "id": "H:PONGELOU_KENDE_MARADJE_1663",
    "identity_status": "UNRESOLVED",
    "kind": "NAMED_UNBOUND",
    "label": "pongelou Kende Maradje",
-   "note": "Pongelou di bawah Radja Plangey, bertempat di Batancapas (DR1663 L4513-4516, kalimat terpecah tabel OCR). Ejaan sumber: Maradje (L4516) dan Maradja (L4556).",
+   "note": "[BatangKapasSungaiPagu1663-1756] Glosa peneliti: Pangulu Kando Marajo. Pongelou di bawah Radja Plangey, bermukim di Batancapas (DR1663 L4513-4516; NA 7612 f.0263) dan pembicara utama ('als wel de beste ter tale', DR1663 L4556) pada perundingan Songibongin Mei 1663 serta delegasi Agustus 1663. Membawahi Sire Indra Palawang dan Sultan Samporna alias Radja Carbou di Sillida. Sebutan gelar serupa pada krisis 1686 (H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686) dicatat terpisah dan bukan klaim satu individu.",
    "period": [
     1663,
     1663
@@ -49180,7 +49598,121 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 172.0,
+   "x": 178.0,
+   "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 69.329,
+    "y": 38,
+    "z": -1.291
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4519,
+      "line_start": 4519,
+      "volume": "DR1663"
+     },
+     "quote": "heeft onder sich den pongelou Radja Couto in Batancapas en Radja Mamet,"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 23,
+      "line_start": 23,
+      "volume": "NA7612"
+     },
+     "quote": "radia conto in batancapas, en radia mamet in sillida woonachtich."
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 32,
+      "line_start": 32,
+      "volume": "NA7612"
+     },
+     "quote": "radia conto, dato settij, ende radia Jndra moeda, als volle macht"
+    }
+   ],
+   "id": "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "pongelou Radja Couto / radia conto",
+   "note": "[BatangKapasSungaiPagu1663-1756] Glosa peneliti: Rajo Koto. Salah satu dari empat hoofdpongelou mandataris 4 raja konfederasi 10 Bandar (1663), bermukim di Batang Kapas di bawah Radja Cambang serta membawahi Radja Mamet di Sillida.",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Batancapas",
+   "place_id": "PLACE:BATANGCAPAS",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 179.2,
+   "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 53.538,
+    "y": 38,
+    "z": -0.66
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4525,
+      "line_start": 4525,
+      "volume": "DR1663"
+     },
+     "quote": "Ajerhadgy ende nae hem volgt Radja Indra Moeda ende nae desen Radja Lilla Sittia"
+    },
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4541,
+      "line_start": 4541,
+      "volume": "DR1663"
+     },
+     "quote": "de saacke alleen met een woord aengeroert hadde, is de pongelou Radja IndraMoeda,"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 28,
+      "line_start": 28,
+      "volume": "NA7612"
+     },
+     "quote": "ende nae hem volgt radia Jndramoeda, ende nae desen radia lilla"
+    }
+   ],
+   "id": "H:PONGELOU_RADJA_INDRA_MOEDA_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "pongelou Radja Indra Moeda / radia Jndra moeda",
+   "note": "[BatangKapasSungaiPagu1663-1756] Salah satu dari empat hoofdpongelou 10 Bandar (1663): mengikuti Radja Ajerhadgy dan membawahi Radja Lilla Sittia serta Tombesie di Sillida; bermusyawarah bersama Radja Panjang dan para pongelou Sillida di 'sout wachthuysie' sebelum perundingan di bawah pohon.",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Ajerhadgy (Bandar X)",
+   "place_id": "PLACE:BANDAR_X",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 180.4,
    "y": 38.0,
    "z": 1.5
   },
@@ -49217,7 +49749,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 173.2,
+   "x": 181.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -49254,7 +49786,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 174.4,
+   "x": 182.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -49291,7 +49823,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 175.6,
+   "x": 184.0,
    "y": 94.0,
    "z": 1.5
   },
@@ -49328,7 +49860,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 176.8,
+   "x": 185.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -49365,7 +49897,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 178.0,
+   "x": 186.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -49402,7 +49934,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 179.2,
+   "x": 187.6,
    "y": 88.0,
    "z": 1.5
   },
@@ -49439,7 +49971,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 180.4,
+   "x": 188.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -49453,7 +49985,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0283.txt",
       "line_end": 7,
       "line_start": 6,
@@ -49463,7 +49995,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0254.txt",
       "line_end": 18,
       "line_start": 17,
@@ -49486,7 +50018,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 181.6,
+   "x": 190.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -49500,7 +50032,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 19,
       "line_start": 19,
@@ -49510,7 +50042,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 19,
       "line_start": 19,
@@ -49533,7 +50065,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 182.8,
+   "x": 191.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -49570,7 +50102,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 184.0,
+   "x": 192.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -49607,7 +50139,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 185.2,
+   "x": 193.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -49644,7 +50176,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 186.4,
+   "x": 194.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -49685,7 +50217,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 187.6,
+   "x": 196.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -49886,7 +50418,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 188.8,
+   "x": 197.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -49923,7 +50455,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 190.0,
+   "x": 198.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -49960,7 +50492,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 191.2,
+   "x": 199.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -49997,7 +50529,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 192.4,
+   "x": 200.8,
    "y": 41.5,
    "z": 1.5
   },
@@ -50070,7 +50602,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 193.6,
+   "x": 202.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -50107,7 +50639,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 194.8,
+   "x": 203.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -50144,7 +50676,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 196.0,
+   "x": 204.4,
    "y": 94.0,
    "z": 1.5
   },
@@ -50181,7 +50713,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 197.2,
+   "x": 205.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -50218,7 +50750,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 198.4,
+   "x": 206.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -50311,7 +50843,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 199.6,
+   "x": 208.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -50348,7 +50880,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 200.8,
+   "x": 209.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -50385,16 +50917,16 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 202.0,
+   "x": 210.4,
    "y": 80.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 51.417,
+    "x": 52.15,
     "y": 38,
-    "z": -0.192
+    "z": 1.301
    },
    "evidence": [
     {
@@ -50422,7 +50954,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 203.2,
+   "x": 211.6,
    "y": 38.0,
    "z": 1.5
   },
@@ -50459,7 +50991,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 204.4,
+   "x": 212.8,
    "y": 42.0,
    "z": 1.5
   },
@@ -50473,7 +51005,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 13,
       "line_start": 13,
@@ -50483,7 +51015,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 15,
       "line_start": 15,
@@ -50506,7 +51038,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 205.6,
+   "x": 214.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -50556,7 +51088,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 15,
       "line_start": 15,
@@ -50579,7 +51111,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 206.8,
+   "x": 215.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -50592,7 +51124,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0275.txt",
       "line_end": 35,
       "line_start": 35,
@@ -50602,7 +51134,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0281.txt",
       "line_end": 32,
       "line_start": 32,
@@ -50770,7 +51302,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 208.0,
+   "x": 216.4,
    "y": 135.0,
    "z": 1.5
   },
@@ -50817,7 +51349,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 209.2,
+   "x": 217.6,
    "y": 80.0,
    "z": 1.5
   },
@@ -50854,7 +51386,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 210.4,
+   "x": 218.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -50928,7 +51460,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 211.6,
+   "x": 220.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -50965,7 +51497,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 212.8,
+   "x": 221.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -51002,7 +51534,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 214.0,
+   "x": 222.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -51039,7 +51571,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 215.2,
+   "x": 223.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -51076,7 +51608,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 216.4,
+   "x": 224.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -51113,7 +51645,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 217.6,
+   "x": 226.0,
    "y": 77.0,
    "z": 1.5
   },
@@ -51224,7 +51756,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 218.8,
+   "x": 227.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -51261,7 +51793,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 220.0,
+   "x": 228.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -51298,7 +51830,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 221.2,
+   "x": 229.6,
    "y": 89.0,
    "z": 1.5
   },
@@ -51335,7 +51867,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 222.4,
+   "x": 230.8,
    "y": 90.0,
    "z": 1.5
   },
@@ -51372,7 +51904,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 223.6,
+   "x": 232.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -51409,7 +51941,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 224.8,
+   "x": 233.2,
    "y": 76.0,
    "z": 1.5
   },
@@ -51446,7 +51978,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 226.0,
+   "x": 234.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -51483,7 +52015,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 227.2,
+   "x": 235.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -51520,7 +52052,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 228.4,
+   "x": 236.8,
    "y": 89.0,
    "z": 1.5
   },
@@ -51557,7 +52089,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 229.6,
+   "x": 238.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -51594,7 +52126,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 230.8,
+   "x": 239.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -51608,7 +52140,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0286.txt",
       "line_end": 22,
       "line_start": 21,
@@ -51618,7 +52150,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0272.txt",
       "line_end": 27,
       "line_start": 25,
@@ -51641,7 +52173,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 232.0,
+   "x": 240.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -51678,7 +52210,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 233.2,
+   "x": 241.6,
    "y": 91.0,
    "z": 1.5
   },
@@ -51715,7 +52247,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 234.4,
+   "x": 242.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -51789,7 +52321,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 235.6,
+   "x": 244.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -51870,6 +52402,53 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 55.726,
+    "y": 38,
+    "z": -2.112
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4525,
+      "line_start": 4525,
+      "volume": "DR1663"
+     },
+     "quote": "Ajerhadgy ende nae hem volgt Radja Indra Moeda ende nae desen Radja Lilla Sittia"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 29,
+      "line_start": 29,
+      "volume": "NA7612"
+     },
+     "quote": "sittia en tombesia, woonende in sillida. Groenewegen dan met de"
+    }
+   ],
+   "id": "H:RADJA_LILLA_SITTIA_SILLIDA_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Lilla Sittia / radia lilla sittia",
+   "note": "[BatangKapasSungaiPagu1663-1756] Tokoh di Sillida yang mengikuti Radja Indra Moeda (cabang Air Haji) dan mendampingi Groenewegen menuju perundingan Mei 1663.",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 245.2,
+   "y": 38.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 20.594,
     "y": 130,
     "z": 0.372
@@ -51900,7 +52479,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 236.8,
+   "x": 246.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -51977,7 +52556,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 238.0,
+   "x": 247.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -52024,7 +52603,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 239.2,
+   "x": 248.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -52061,7 +52640,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 240.4,
+   "x": 250.0,
    "y": 48.0,
    "z": 1.5
   },
@@ -52098,7 +52677,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 241.6,
+   "x": 251.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -52227,7 +52806,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 242.8,
+   "x": 252.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -52269,6 +52848,53 @@
    "z": 1.5
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 57.682,
+    "y": 38,
+    "z": 1.418
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4519,
+      "line_start": 4519,
+      "volume": "DR1663"
+     },
+     "quote": "heeft onder sich den pongelou Radja Couto in Batancapas en Radja Mamet,"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 23,
+      "line_start": 23,
+      "volume": "NA7612"
+     },
+     "quote": "radia conto in batancapas, en radia mamet in sillida woonachtich."
+    }
+   ],
+   "id": "H:RADJA_MAMET_SILLIDA_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mamet / radia mamet",
+   "note": "[BatangKapasSungaiPagu1663-1756] Tokoh di Sillida yang dalam daftar 1663 (DR1663 L4519-4520; NA 7612 f.0263) berada pada cabang Radja Cambang melalui pongelou Radja Couto.",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 253.6,
+   "y": 38.0,
+   "z": 1.5
+  },
+  {
    "anchor": "H:RADJA_MAMOULIA_SILLIDA_1663",
    "cluster": {
     "x": 71.038,
@@ -52307,9 +52933,9 @@
   },
   {
    "cluster": {
-    "x": 55.726,
+    "x": 53.734,
     "y": 38,
-    "z": -2.112
+    "z": 0.094
    },
    "evidence": [
     {
@@ -52421,7 +53047,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 244.0,
+   "x": 254.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -52458,7 +53084,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 245.2,
+   "x": 256.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -52495,7 +53121,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 246.4,
+   "x": 257.2,
    "y": 80.0,
    "z": 1.5
   },
@@ -52605,7 +53231,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 247.6,
+   "x": 258.4,
    "y": 80.0,
    "z": 1.5
   },
@@ -52642,7 +53268,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 248.8,
+   "x": 259.6,
    "y": 90.0,
    "z": 1.5
   },
@@ -52679,7 +53305,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 250.0,
+   "x": 260.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -52716,7 +53342,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 251.2,
+   "x": 262.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -52753,7 +53379,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 252.4,
+   "x": 263.2,
    "y": 95.0,
    "z": 1.5
   },
@@ -52790,7 +53416,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 253.6,
+   "x": 264.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -52827,7 +53453,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 254.8,
+   "x": 265.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -52864,7 +53490,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 256.0,
+   "x": 266.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -52901,7 +53527,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 257.2,
+   "x": 268.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -52986,7 +53612,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8553_0195.txt",
       "line_end": 14,
       "line_start": 10,
@@ -52996,7 +53622,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8553_0195.txt",
       "line_end": 29,
       "line_start": 25,
@@ -53032,7 +53658,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8552_0837.txt",
       "line_end": 17,
       "line_start": 11,
@@ -53068,7 +53694,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8491_0278.txt",
       "line_end": 36,
       "line_start": 33,
@@ -53104,7 +53730,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8557_0293.txt",
       "line_end": 25,
       "line_start": 19,
@@ -53140,7 +53766,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0304.txt",
       "line_end": 19,
       "line_start": 15,
@@ -53176,7 +53802,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0258.txt",
       "line_end": 27,
       "line_start": 24,
@@ -53212,7 +53838,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8535_0091.txt",
       "line_end": 42,
       "line_start": 36,
@@ -53222,7 +53848,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8535_0092.txt",
       "line_end": 9,
       "line_start": 6,
@@ -53278,7 +53904,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8514_0100.txt",
       "line_end": 26,
       "line_start": 17,
@@ -53288,7 +53914,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8514_0101.txt",
       "line_end": 14,
       "line_start": 10,
@@ -53327,7 +53953,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0042.txt",
       "line_end": 28,
       "line_start": 26,
@@ -53337,7 +53963,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0042.txt",
       "line_end": 38,
       "line_start": 37,
@@ -53347,7 +53973,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0043.txt",
       "line_end": 16,
       "line_start": 12,
@@ -53357,7 +53983,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0044.txt",
       "line_end": 24,
       "line_start": 22,
@@ -53393,7 +54019,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8527_0027.txt",
       "line_end": 13,
       "line_start": 9,
@@ -53403,7 +54029,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8527_0027.txt",
       "line_end": 25,
       "line_start": 22,
@@ -53571,7 +54197,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8493_0214.txt",
       "line_end": 73,
       "line_start": 70,
@@ -53607,7 +54233,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8500_0624.txt",
       "line_end": 33,
       "line_start": 31,
@@ -53643,7 +54269,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8533_0080.txt",
       "line_end": 17,
       "line_start": 12,
@@ -53653,7 +54279,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8533_0080.txt",
       "line_end": 33,
       "line_start": 30,
@@ -53689,7 +54315,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8543_0028.txt",
       "line_end": 27,
       "line_start": 21,
@@ -53699,7 +54325,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8545_0096.txt",
       "line_end": 9,
       "line_start": 6,
@@ -53709,7 +54335,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8545_0096.txt",
       "line_end": 27,
       "line_start": 23,
@@ -53719,7 +54345,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8545_0096.txt",
       "line_end": 37,
       "line_start": 35,
@@ -53729,7 +54355,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8545_0097.txt",
       "line_end": 13,
       "line_start": 6,
@@ -53765,7 +54391,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8548_0184.txt",
       "line_end": 17,
       "line_start": 13,
@@ -53775,7 +54401,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8548_0184.txt",
       "line_end": 37,
       "line_start": 34,
@@ -53811,7 +54437,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8520_0119.txt",
       "line_end": 15,
       "line_start": 13,
@@ -53821,7 +54447,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8520_0158.txt",
       "line_end": 15,
       "line_start": 13,
@@ -53857,7 +54483,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8539_0268.txt",
       "line_end": 38,
       "line_start": 36,
@@ -53896,7 +54522,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8547_0037.txt",
       "line_end": 21,
       "line_start": 18,
@@ -54080,7 +54706,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0436.txt",
       "line_end": 25,
       "line_start": 23,
@@ -54152,7 +54778,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8515_0214.txt",
       "line_end": 29,
       "line_start": 27,
@@ -54188,7 +54814,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8569_0077.txt",
       "line_end": 8,
       "line_start": 5,
@@ -54198,7 +54824,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8569_0079.txt",
       "line_end": 20,
       "line_start": 17,
@@ -54235,7 +54861,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0020.txt",
       "line_end": 8,
       "line_start": 5,
@@ -54245,7 +54871,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8509_0045.txt",
       "line_end": 25,
       "line_start": 22,
@@ -54255,7 +54881,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8509_0051.txt",
       "line_end": 38,
       "line_start": 35,
@@ -54278,7 +54904,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 258.4,
+   "x": 269.2,
    "y": 91.0,
    "z": 1.5
   },
@@ -54291,7 +54917,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0160.txt",
       "line_end": 13,
       "line_start": 8,
@@ -54327,7 +54953,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0292.txt",
       "line_end": 14,
       "line_start": 10,
@@ -54337,7 +54963,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0292.txt",
       "line_end": 29,
       "line_start": 27,
@@ -54347,7 +54973,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0293.txt",
       "line_end": 29,
       "line_start": 25,
@@ -54357,7 +54983,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8495_0275.txt",
       "line_end": 30,
       "line_start": 25,
@@ -54367,7 +54993,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8495_0276.txt",
       "line_end": 19,
       "line_start": 10,
@@ -54403,7 +55029,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0199.txt",
       "line_end": 29,
       "line_start": 24,
@@ -54439,7 +55065,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8506_0046.txt",
       "line_end": 31,
       "line_start": 26,
@@ -54499,7 +55125,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 259.6,
+   "x": 270.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -54536,7 +55162,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 260.8,
+   "x": 271.6,
    "y": 142.0,
    "z": 1.5
   },
@@ -54621,7 +55247,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
       "line_end": 26,
       "line_start": 25,
@@ -54657,7 +55283,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0256.txt",
       "line_end": 28,
       "line_start": 25,
@@ -54693,7 +55319,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0256.txt",
       "line_end": 28,
       "line_start": 25,
@@ -54729,7 +55355,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8498_0118.txt",
       "line_end": 17,
       "line_start": 11,
@@ -54765,7 +55391,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0328.txt",
       "line_end": 26,
       "line_start": 24,
@@ -54801,7 +55427,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8498_0118.txt",
       "line_end": 17,
       "line_start": 11,
@@ -54837,7 +55463,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
       "line_end": 19,
       "line_start": 15,
@@ -54847,7 +55473,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0263.txt",
       "line_end": 30,
       "line_start": 29,
@@ -54857,7 +55483,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0229.txt",
       "line_end": 37,
       "line_start": 32,
@@ -54893,7 +55519,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0179.txt",
       "line_end": 23,
       "line_start": 22,
@@ -54903,7 +55529,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0179.txt",
       "line_end": 35,
       "line_start": 34,
@@ -55107,7 +55733,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 262.0,
+   "x": 272.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -55144,7 +55770,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 263.2,
+   "x": 274.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -55181,7 +55807,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 264.4,
+   "x": 275.2,
    "y": 79.0,
    "z": 1.5
   },
@@ -55218,7 +55844,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 265.6,
+   "x": 276.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -55255,7 +55881,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 266.8,
+   "x": 277.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -55292,7 +55918,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 268.0,
+   "x": 278.8,
    "y": 94.0,
    "z": 1.5
   },
@@ -55329,7 +55955,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 269.2,
+   "x": 280.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -55366,7 +55992,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 270.4,
+   "x": 281.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -55380,7 +56006,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8502_0191.txt",
       "line_end": 10,
       "line_start": 7,
@@ -55440,7 +56066,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 271.6,
+   "x": 282.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -55454,7 +56080,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0086.txt",
       "line_end": 29,
       "line_start": 27,
@@ -55464,7 +56090,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0296.txt",
       "line_end": 31,
       "line_start": 28,
@@ -55474,7 +56100,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0272.txt",
       "line_end": 27,
       "line_start": 25,
@@ -55537,7 +56163,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 272.8,
+   "x": 283.6,
    "y": 79.0,
    "z": 1.5
   },
@@ -55574,7 +56200,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 274.0,
+   "x": 284.8,
    "y": 88.0,
    "z": 1.5
   },
@@ -55611,7 +56237,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 275.2,
+   "x": 286.0,
    "y": 89.0,
    "z": 1.5
   },
@@ -55685,7 +56311,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 276.4,
+   "x": 287.2,
    "y": 88.0,
    "z": 1.5
   },
@@ -55726,7 +56352,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 277.6,
+   "x": 288.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -55763,7 +56389,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 278.8,
+   "x": 289.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -55800,7 +56426,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 280.0,
+   "x": 290.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -55837,7 +56463,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 281.2,
+   "x": 292.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -55911,7 +56537,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 282.4,
+   "x": 293.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -55962,7 +56588,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
       "line_end": 29,
       "line_start": 27,
@@ -55985,7 +56611,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 283.6,
+   "x": 294.4,
    "y": 85.0,
    "z": 1.5
   },
@@ -56022,7 +56648,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 284.8,
+   "x": 295.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -56059,7 +56685,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 286.0,
+   "x": 296.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -56096,7 +56722,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 287.2,
+   "x": 298.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -56143,7 +56769,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 288.4,
+   "x": 299.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -56180,7 +56806,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 289.6,
+   "x": 300.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -56217,7 +56843,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 290.8,
+   "x": 301.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -56254,7 +56880,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 292.0,
+   "x": 302.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -56291,7 +56917,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 293.2,
+   "x": 304.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -56365,7 +56991,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 294.4,
+   "x": 305.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -56402,7 +57028,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 295.6,
+   "x": 306.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -56439,7 +57065,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 296.8,
+   "x": 307.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -56476,7 +57102,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 298.0,
+   "x": 308.8,
    "y": 42.0,
    "z": 1.5
   },
@@ -56513,7 +57139,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 299.2,
+   "x": 310.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -56586,7 +57212,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 300.4,
+   "x": 311.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -56623,7 +57249,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 301.6,
+   "x": 312.4,
    "y": 81.0,
    "z": 1.5
   },
@@ -56660,7 +57286,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 302.8,
+   "x": 313.6,
    "y": 99.0,
    "z": 1.5
   },
@@ -56697,7 +57323,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 304.0,
+   "x": 314.8,
    "y": 99.0,
    "z": 1.5
   },
@@ -56734,7 +57360,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 305.2,
+   "x": 316.0,
    "y": 68.0,
    "z": 1.5
   },
@@ -56843,7 +57469,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 306.4,
+   "x": 317.2,
    "y": 41.5,
    "z": 1.5
   },
@@ -56880,16 +57506,16 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 307.6,
+   "x": 318.4,
    "y": 89.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 57.682,
+    "x": 57.654,
     "y": 38,
-    "z": 1.418
+    "z": -1.646
    },
    "evidence": [
     {
@@ -56917,7 +57543,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 308.8,
+   "x": 319.6,
    "y": 38.0,
    "z": 1.5
   },
@@ -57084,7 +57710,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8514_0100.txt",
       "line_end": 24,
       "line_start": 21,
@@ -57120,7 +57746,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 13,
       "line_start": 13,
@@ -57130,7 +57756,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 15,
       "line_start": 15,
@@ -57262,7 +57888,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 310.0,
+   "x": 320.8,
    "y": 84.0,
    "z": 1.5
   },
@@ -57417,7 +58043,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 311.2,
+   "x": 322.0,
    "y": 142.0,
    "z": 1.5
   },
@@ -57430,7 +58056,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8490_0344.txt",
       "line_end": 24,
       "line_start": 19,
@@ -57440,7 +58066,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8490_0347.txt",
       "line_end": 38,
       "line_start": 34,
@@ -57476,7 +58102,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8515_0261.txt",
       "line_end": 23,
       "line_start": 18,
@@ -57573,7 +58199,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 312.4,
+   "x": 323.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -57650,7 +58276,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 313.6,
+   "x": 324.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -57687,7 +58313,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 314.8,
+   "x": 325.6,
    "y": 96.0,
    "z": 1.5
   },
@@ -57724,7 +58350,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 316.0,
+   "x": 326.8,
    "y": 92.0,
    "z": 1.5
   },
@@ -57761,7 +58387,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 317.2,
+   "x": 328.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -57775,7 +58401,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 15,
       "line_start": 15,
@@ -57798,7 +58424,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 318.4,
+   "x": 329.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -57941,7 +58567,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
       "line_end": 29,
       "line_start": 25,
@@ -58001,7 +58627,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 319.6,
+   "x": 330.4,
    "y": 70.0,
    "z": 1.5
   },
@@ -58038,7 +58664,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 320.8,
+   "x": 331.6,
    "y": 70.0,
    "z": 1.5
   },
@@ -58052,7 +58678,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0086.txt",
       "line_end": 27,
       "line_start": 26,
@@ -58062,7 +58688,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0283.txt",
       "line_end": 7,
       "line_start": 6,
@@ -58085,7 +58711,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 322.0,
+   "x": 332.8,
    "y": 81.0,
    "z": 1.5
   },
@@ -58099,7 +58725,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 15,
       "line_start": 15,
@@ -58122,15 +58748,15 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 323.2,
+   "x": 334.0,
    "y": 57.0,
    "z": 1.5
   },
   {
    "cluster": {
-    "x": 53.734,
+    "x": 55.889,
     "y": 38,
-    "z": 0.094
+    "z": 2.395
    },
    "evidence": [
     {
@@ -58231,7 +58857,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 324.4,
+   "x": 335.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -58268,7 +58894,7 @@
    "polity": "BAYANG",
    "title_line_id": null,
    "voc": null,
-   "x": 325.6,
+   "x": 336.4,
    "y": 42.0,
    "z": 1.5
   },
@@ -58364,7 +58990,7 @@
    "evidence": [
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 19,
       "line_start": 19,
@@ -58374,7 +59000,7 @@
     },
     {
      "locator": {
-      "corpus": "?",
+      "corpus": "NA",
       "file": "docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md",
       "line_end": 19,
       "line_start": 19,
@@ -58397,7 +59023,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 326.8,
+   "x": 337.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -58471,7 +59097,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 328.0,
+   "x": 338.8,
    "y": 142.0,
    "z": 1.5
   },
@@ -58545,7 +59171,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 329.2,
+   "x": 340.0,
    "y": 42.0,
    "z": 1.5
   },
@@ -58638,7 +59264,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 330.4,
+   "x": 341.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -58795,7 +59421,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 331.6,
+   "x": 342.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -58832,7 +59458,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 332.8,
+   "x": 343.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -58871,6 +59497,53 @@
    "x": 92.0,
    "y": 23.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 54.424,
+    "y": 38,
+    "z": -1.888
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1663.md",
+      "line_end": 4526,
+      "line_start": 4526,
+      "volume": "DR1663"
+     },
+     "quote": "en Tombesie, woonende in Sillida. Groenewegen dan, met de gemelte Radja Lille"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+      "line_end": 29,
+      "line_start": 29,
+      "volume": "NA7612"
+     },
+     "quote": "sittia en tombesia, woonende in sillida. Groenewegen dan met de"
+    }
+   ],
+   "id": "H:TOMBESIE_SILLIDA_1663",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Tombesie / tombesia",
+   "note": "[BatangKapasSungaiPagu1663-1756] Tokoh di Sillida yang disebut bersama Radja Lilla Sittia di bawah Radja Indra Moeda (cabang Air Haji, 1663).",
+   "period": [
+    1663,
+    1663
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 344.8,
+   "y": 38.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -58977,7 +59650,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 334.0,
+   "x": 346.0,
    "y": 48.0,
    "z": 1.5
   },
@@ -59050,7 +59723,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 335.2,
+   "x": 347.2,
    "y": 81.0,
    "z": 1.5
   }
@@ -68985,7 +69658,7 @@
    "lane_z": 0,
    "last_year": 1755,
    "n_attestations": 70,
-   "n_holders": 26,
+   "n_holders": 29,
    "pattern": "[sz]ill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [
     {
@@ -69057,15 +69730,43 @@
   },
   {
    "first_year": 1663,
-   "gloss": "Batangcapas (Indrapura selatan); ejaan sumber",
+   "gloss": "Batang Kapas (Pesisir Selatan, negari terkemuka 10 Bandar / Sapuluah Buah Banda & de spijskamer van de Zuijd); ejaan sumber Batancapas/Batang Capas/Battang Cappas",
    "id": "PLACE:BATANGCAPAS",
    "label": "Batangcapas",
    "lane_z": 0,
-   "last_year": 1687,
+   "last_year": 1756,
    "n_attestations": 10,
-   "n_holders": 5,
+   "n_holders": 9,
    "pattern": "bat+an?g?\\s*-?[ck]app?as|bantaen\\s*capas|bantancapas",
-   "researcher_glosses": [],
+   "researcher_glosses": [
+    {
+     "form": "Batancapas / Batang Capas / Battang Cappas",
+     "kind": "NAMA_TEMPAT",
+     "modern": "Batang Kapas (negari terkemuka 10 Bandar / 'de voornaemste' & 'de spijskamer van de Zuijd')",
+     "note": "NA 7612 f.0263, DR1663 L4505 ('5' vs '8 vlecken'), NA 8492 f.0067 ('de spijskamer van de Zuijd'), NA 7619 f.0536 (jalur emas Sungai Pagu via Kambang-Batang Kapas), CD6 L2028-2030",
+     "place_id": "PLACE:BATANGCAPAS",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "pongelou Kende Maradja / kanda maradja",
+     "kind": "JABATAN_ADAT",
+     "modern": "Pangulu Kando Marajo",
+     "note": "glosa peneliti atas 'pongelou Kende Maradje/Maradja' (1663, mandataris Palangai bermukim di Batang Kapas) dan 'de pongleus kanda maradja' (Agu 1686, Batang Kapas, NA 8492 f.0071-0072); pemegang kedua tahun dipisah (bukan klaim satu individu)",
+     "place_id": "PLACE:BATANGCAPAS",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    },
+    {
+     "form": "pongelou Radja Conto / Couto",
+     "kind": "JABATAN_ADAT",
+     "modern": "Rajo Koto",
+     "note": "glosa peneliti atas 'pongelou radia conto / Radja Couto' di Batang Kapas di bawah Radja Cambang (1663, NA 7612 f.0263, DR1663 L4519, L4528)",
+     "place_id": "PLACE:BATANGCAPAS",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
    "slot_x": 70,
    "source_forms": [
     "10 Bandar / Batang Capas",
@@ -69078,7 +69779,13 @@
     "Batangcapas; Indrapoera"
    ],
    "status": "SUMBER",
-   "variants": []
+   "variants": [
+    "Batang Capas",
+    "Batancapas",
+    "Batangcapas",
+    "Battang Cappas",
+    "Batang kappar"
+   ]
   },
   {
    "first_year": 1661,
@@ -69252,9 +69959,19 @@
    "lane_z": -10,
    "last_year": 1779,
    "n_attestations": 17,
-   "n_holders": 3,
+   "n_holders": 4,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
-   "researcher_glosses": [],
+   "researcher_glosses": [
+    {
+     "form": "het geheele gebied van Songipagou",
+     "kind": "NAMA_WILAYAH",
+     "modern": "Kesatuan adat Sungai Pagu - Banda Sapuluah - Batang Kapas",
+     "note": "De Leeuw 1926 (docs/HetPainanschContract.md L888-890) menyebut kawasan Salido hingga Air Haji sebagai 'het geheele gebied van Songipagou'; selaras dengan 4 lapis pertalian adat Batang Kapas - Banda Sapuluah - Sungai Pagu",
+     "place_id": "PLACE:SUNGAI_PAGU",
+     "source": "peneliti, komunikasi sesi 2026-12-03",
+     "status": "HYPOTHESIS_RESEARCHER"
+    }
+   ],
    "slot_x": 60,
    "source_forms": [
     "Peinang / Songy Pagou",
@@ -69275,7 +69992,10 @@
     "Sungai Pagu",
     "Songy Pagou",
     "Songy Pagy",
-    "Zongipago"
+    "Zongipago",
+    "Songipagou",
+    "Songe pagoe",
+    "songij pago"
    ]
   },
   {
@@ -69480,7 +70200,7 @@
    "lane_z": 0,
    "last_year": 1713,
    "n_attestations": 12,
-   "n_holders": 9,
+   "n_holders": 11,
    "pattern": "thien\\s+bandaer|10\\s+bandaer|sapoula\\s+boa|sapuluh|10\\s+bant?hars|thien\\s+handel|10\\s+handel|10\\s+negotie|4\\s+steden\\s+en\\s+10|4\\s+negoryen|4\\s+negereyen|4\\s+coningen\\s+van\\s+de\\s+thi|lakith?[ae]n(?!\\s*/\\s*bong)|lakitay|a[iy]?j?e?r\\s*-?had[gj]|[ck]ambang|pal[ae]ng[ei]y|pelangij|plangley|pengashan|pangasan|songeytouna|zongij\\s*toenoe|sungai\\s*tunu|stoeno|spoeno|telho|s[ck]?hi?erante|serante",
    "researcher_glosses": [
     {
@@ -77347,6 +78067,36 @@
     "to": "STRUCT:SUNGAI_PAGU"
    },
    {
+    "confidence": "HIGH",
+    "from": "STRUCT:BATANG_KAPAS",
+    "id": "SE:BATANG_KAPAS_ADAT_SUNGAI_PAGU",
+    "kind": "ASAL_USUL_WILAYAH",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7619_0536.txt",
+     "line_end": 25,
+     "line_start": 25,
+     "volume": "NA7619"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] 4 lapis pertalian struktural-adat Batang Kapas - Banda Sapuluah - Sungai Pagu: (1) keempat koning 10 bandar dinyatakan 'afkomstig van de oude songijpagoners' dan mengakui Sungai Pagu sebagai 'vaders' (NA 7612 f.0263; DR1663 L4510-4513); (2) kawasan Salido hingga Air Haji disebut sebagai 'het geheele gebied van Songipagou' dalam perjanjian 1663 (docs/HetPainanschContract.md L888-890); (3) jalur adat Tarusan-Salido-Batang Kapas-Bandar nan Sepuluh menuju ranah alam Sungai Pagu serta pola empat unsur (docs/UndangAdatLembagaMinang.md L3607-3627); (4) wewenang denda yudisial 'Ponglous van songij pago' atas Radjas Duachelas dan Sapoeloeh Boeah Bandar pada 1686 (NA 8492 f.0077), berlanjut ke pembaruan 1755 (CD6 L2028-2030) dan sidang Sapoelouboa Bandhaers 1756 (GM13 L2419-2425).",
+    "quote": "pagoe, door de wegen van cambangen batancapas",
+    "to": "STRUCT:SUNGAI_PAGU"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "STRUCT:BATANG_KAPAS",
+    "id": "SE:BATANG_KAPAS_BAGIAN_BANDAR_X",
+    "kind": "ASAL_USUL_WILAYAH",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+     "line_end": 14,
+     "line_start": 14,
+     "volume": "NA7612"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Batang Kapas dinyatakan sebagai negari paling terkemuka ('de voornaemste') di antara sepuluh bandar (NA 7612 f.0263; DR1663 L4505 menulis '8 vlecken').",
+    "quote": "batancapas, de voornaemste heeft s vlecken onder sich, en d’andere",
+    "to": "STRUCT:BANDAR_X"
+   },
+   {
     "confidence": "MEDIUM",
     "from": "H:CALIFATOELA_1679",
     "id": "SE:CALIFATOELA_VASSAL_KEYSER_LAMA_1679",
@@ -77360,6 +78110,36 @@
     "note": "Vassal ('vassael geweest zynde van den ouden overleden Keyser van Manincabo') menurut Hurdt 1679; yang dinyatakan bawahan bukan Keyser itu sendiri.",
     "quote": "vassael geweest zynde van den ouden overleden",
     "to": "H:KEYSER_LAMA_1679"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663",
+    "id": "SE:DATTO_SATTY_DI_BAWAH_BUNGO_PASANG",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4522,
+     "line_start": 4522,
+     "volume": "DR1663"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Cabang ketiga 10 Bandar (1663): Radja Bonge Passang en Lakithan membawahi pongelou Datto Satty di Lakithan.",
+    "quote": "heeft onder sich den pongelou Datto Satty, in Lakithan woonachtig, waeronder oock",
+    "to": "SEAT:BANDAR_X:BUNGO_PASANG"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755",
+    "id": "SE:EMPAT_HOOFDPONGHOULOUS_1755_BATANG_KAPAS",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/CD/CD6.md",
+     "line_end": 2028,
+     "line_start": 2028,
+     "volume": "CD6"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Menautkan kolektif 4 hoofdponghoulous Batang Kapas (1755) ke kursi kelembagaan Batang Kapas.",
+    "quote": "boom, met de vier hoofdponghoulous van de negorie",
+    "to": "SEAT:BATANG_KAPAS:EMPAT_HOOFDPONGHOULOUS"
    },
    {
     "confidence": "MEDIUM",
@@ -77392,6 +78172,36 @@
     "to": "H:PONGELOU_KENDE_MARADJE_1663"
    },
    {
+    "confidence": "HIGH",
+    "from": "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686",
+    "id": "SE:KANDA_MARADJA_1686_KURSI_BATANG_KAPAS",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0071.txt",
+     "line_end": 23,
+     "line_start": 23,
+     "volume": "NA8492"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Atestasi gelar 1686 pada kursi yang sama di Batang Kapas; dipisahkan sebagai pemegang berbeda (jarak 23 tahun dari 1663).",
+    "quote": "was dat de pongleus kanda maradja orancaija bassaar",
+    "to": "SEAT:BATANG_KAPAS:KENDE_MARADJA"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:PONGELOU_KENDE_MARADJE_1663",
+    "id": "SE:KENDE_MARADJE_1663_KURSI_BATANG_KAPAS",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+     "line_end": 19,
+     "line_start": 19,
+     "volume": "NA7612"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Menautkan atestasi 1663 ke kursi kedudukan Pongelou Kende Maradja / Pangulu Kando Marajo di Batang Kapas.",
+    "quote": "plangeij, ende heeft onder sich pongelou kendemaradja, resideerende Jn",
+    "to": "SEAT:BATANG_KAPAS:KENDE_MARADJA"
+   },
+   {
     "confidence": "MEDIUM",
     "from": "H:PONGELOU_KENDE_MARADJE_1663",
     "id": "SE:KENDE_MARADJE_DI_BAWAH_PALANGAI",
@@ -77405,6 +78215,96 @@
     "note": "Kalimat \"ende heeft onder sich pongelou Kende Maradje\" terpecah oleh tabel OCR (L4514-4516).",
     "quote": "De eerste is genaemt Radja Plangey",
     "to": "SEAT:BANDAR_X:PALANGAI"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:RADJA_LILLA_SITTIA_SILLIDA_1663",
+    "id": "SE:LILLA_SITTIA_DI_BAWAH_INDRA_MOEDA",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4525,
+     "line_start": 4525,
+     "volume": "DR1663"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Radja Lilla Sittia (tinggal di Sillida) mengikuti pongelou Radja Indra Moeda di bawah cabang Air Haji (1663).",
+    "quote": "Ajerhadgy ende nae hem volgt Radja Indra Moeda ende nae desen Radja Lilla Sittia",
+    "to": "H:PONGELOU_RADJA_INDRA_MOEDA_1663"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:KOLEKTIF_PONGLOUS_SUNGAI_PAGU_1686",
+    "id": "SE:PONGLOUS_SUNGAI_PAGU_1686_KURSI",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+     "line_end": 26,
+     "line_start": 26,
+     "volume": "NA8492"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Menautkan atestasi Des 1686 ke kursi Ponglous van songij pago di Sungai Pagu.",
+    "quote": "Ponglous van songij pago deradjas duachelas en de sapolaboa",
+    "to": "SEAT:SUNGAI_PAGU:PONGLOUS"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663",
+    "id": "SE:RADJA_COUTO_1663_KURSI_BATANG_KAPAS",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+     "line_end": 23,
+     "line_start": 23,
+     "volume": "NA7612"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Menautkan atestasi 1663 ke kursi Pongelou Radja Conto / Rajo Koto di Batang Kapas.",
+    "quote": "radia conto in batancapas, en radia mamet in sillida woonachtich.",
+    "to": "SEAT:BATANG_KAPAS:RADJA_CONTO"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663",
+    "id": "SE:RADJA_COUTO_DI_BAWAH_KAMBANG",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4519,
+     "line_start": 4519,
+     "volume": "DR1663"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Cabang kedua 10 Bandar (1663): Radja Cambang membawahi pongelou Radja Couto / radia conto (glosa peneliti: Rajo Koto) di Batang Kapas.",
+    "quote": "heeft onder sich den pongelou Radja Couto in Batancapas en Radja Mamet,",
+    "to": "SEAT:BANDAR_X:KAMBANG"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:PONGELOU_RADJA_INDRA_MOEDA_1663",
+    "id": "SE:RADJA_INDRA_MOEDA_DI_BAWAH_AIR_HAJI",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4525,
+     "line_start": 4525,
+     "volume": "DR1663"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Cabang keempat 10 Bandar (1663): di bawah Radja Ajerhadgy mengikuti pongelou Radja Indra Moeda.",
+    "quote": "Ajerhadgy ende nae hem volgt Radja Indra Moeda ende nae desen Radja Lilla Sittia",
+    "to": "SEAT:BANDAR_X:AIR_HAJI"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:RADJA_MAMET_SILLIDA_1663",
+    "id": "SE:RADJA_MAMET_DI_BAWAH_COUTO",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+     "line_end": 23,
+     "line_start": 23,
+     "volume": "NA7612"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Radja Mamet (tinggal di Sillida) ditempatkan bersama pongelou Radja Couto di bawah Radja Cambang (1663).",
+    "quote": "radia conto in batancapas, en radia mamet in sillida woonachtich.",
+    "to": "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663"
    },
    {
     "confidence": "HIGH",
@@ -77435,6 +78335,36 @@
     "note": "",
     "quote": "welcken pongelou noch staen Sire Indra Palawang en Sultan Samporna, alias Radja",
     "to": "H:PONGELOU_KENDE_MARADJE_1663"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:SIRE_NARE_BONGE_PASSANG_1663",
+    "id": "SE:SIRE_NARE_DI_BAWAH_DATTO_SATTY",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4523,
+     "line_start": 4523,
+     "volume": "DR1663"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Dato Sierenare di Sillida dinyatakan berada di bawah pongelou Datto Satty (DR1663 L4522-4524), sembari menjaga daftar pemegang TITLE:SIRY_NARA tetap utuh.",
+    "quote": "noch staet Dato Sierenare in Sillida, die aldaer wel de vermogenste endoordringenste",
+    "to": "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "SEAT:SUNGAI_PAGU:PONGLOUS",
+    "id": "SE:SUNGAI_PAGU_DENDA_BANDAR_X",
+    "kind": "RANTAU_PENGARUH",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+     "line_end": 27,
+     "line_start": 27,
+     "volume": "NA8492"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Otoritas yudisial denda adat 'Ponglous van songij pago' atas 'radjas duachelas en de sapolaboa bandaers' yang dilaporkan dari pos Batang Kapas (Des 1686).",
+    "quote": "bandaers in een boete gecondemneerd, en verdweenen",
+    "to": "STRUCT:BANDAR_X"
    },
    {
     "confidence": "MEDIUM",
@@ -77480,6 +78410,21 @@
     "note": "'lapeh ka Bajang nan Toedjoeah': rantau Tuanku Titah sampai Bayang nan Tujuh. Tradisi, bukan atestasi sezaman.",
     "quote": "Toedjoeah;",
     "to": "STRUCT:BAYANG"
+   },
+   {
+    "confidence": "HIGH",
+    "from": "H:TOMBESIE_SILLIDA_1663",
+    "id": "SE:TOMBESIE_DI_BAWAH_INDRA_MOEDA",
+    "kind": "MEMBAWAHI",
+    "locator": {
+     "file": "docs/DR/DR1663.md",
+     "line_end": 4526,
+     "line_start": 4526,
+     "volume": "DR1663"
+    },
+    "note": "[BatangKapasSungaiPagu1663-1756] Tombesie (tinggal di Sillida) mengikuti pongelou Radja Indra Moeda bersama Radja Lilla Sittia di bawah cabang Air Haji (1663).",
+    "quote": "en Tombesie, woonende in Sillida. Groenewegen dan, met de gemelte Radja Lille",
+    "to": "H:PONGELOU_RADJA_INDRA_MOEDA_1663"
    }
   ],
   "seats": [
@@ -77638,6 +78583,60 @@
    },
    {
     "forms": [
+     "de vier hoofdponghoulous van de negorie Battang Cappas"
+    ],
+    "gloss": "Empat Hoofdponghoulous Batang Kapas (Dato Cando, Maer-di-radja, Radja Alam, Radja Mangsor)",
+    "id": "SEAT:BATANG_KAPAS:EMPAT_HOOFDPONGHOULOUS",
+    "label": "De vier hoofdponghoulous van de negorie Battang Cappas (1755)",
+    "locator": {
+     "file": "docs/CD/CD6.md",
+     "line_end": 2028,
+     "line_start": 2028,
+     "volume": "CD6"
+    },
+    "quote": "boom, met de vier hoofdponghoulous van de negorie",
+    "structure_id": "STRUCT:BATANG_KAPAS"
+   },
+   {
+    "forms": [
+     "pongelou kendemaradja",
+     "Kende Maradje",
+     "Kendie Maradja",
+     "de pongleus kanda maradja",
+     "kanda maradja"
+    ],
+    "gloss": "Pangulu Kando Marajo (kedudukan penghulu utama di Batang Kapas)",
+    "id": "SEAT:BATANG_KAPAS:KENDE_MARADJA",
+    "label": "Pongelou Kende Maradja / Kanda Maradja di Batang Kapas (mandataris Palangai)",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+     "line_end": 19,
+     "line_start": 19,
+     "volume": "NA7612"
+    },
+    "quote": "plangeij, ende heeft onder sich pongelou kendemaradja, resideerende Jn",
+    "structure_id": "STRUCT:BATANG_KAPAS"
+   },
+   {
+    "forms": [
+     "pongelou radia conto",
+     "pongelou Radja Couto",
+     "Radja Conto"
+    ],
+    "gloss": "Rajo Koto (kedudukan penghulu di Batang Kapas)",
+    "id": "SEAT:BATANG_KAPAS:RADJA_CONTO",
+    "label": "Pongelou Radja Conto / Couto di Batang Kapas (mandataris Kambang)",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_7612_0263.txt",
+     "line_end": 23,
+     "line_start": 23,
+     "volume": "NA7612"
+    },
+    "quote": "radia conto in batancapas, en radia mamet in sillida woonachtich.",
+    "structure_id": "STRUCT:BATANG_KAPAS"
+   },
+   {
+    "forms": [
      "Campey",
      "Campeij"
     ],
@@ -77721,6 +78720,24 @@
     },
     "quote": "pounglous uyt de soucos of 4 geslagten, als Maleyo, Tigalares.",
     "structure_id": "STRUCT:SALIDO_HOOGE_RAAD"
+   },
+   {
+    "forms": [
+     "Ponglous van songij pago",
+     "songen Pagoese regenten",
+     "4 hooftregenten van Songy Pagy"
+    ],
+    "gloss": "Para Pangulu Sungai Pagu (otoritas denda adat atas Bandar X & Radjas Duachelas)",
+    "id": "SEAT:SUNGAI_PAGU:PONGLOUS",
+    "label": "Ponglous van songij pago (majelis pangulu Sungai Pagu)",
+    "locator": {
+     "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+     "line_end": 26,
+     "line_start": 26,
+     "volume": "NA8492"
+    },
+    "quote": "Ponglous van songij pago deradjas duachelas en de sapolaboa",
+    "structure_id": "STRUCT:SUNGAI_PAGU"
    }
   ],
   "structures": [
@@ -77735,6 +78752,12 @@
     "id": "STRUCT:BASA_AMPEK_BALAI",
     "label": "Basa Ampek Balai (empat rijksgrooten menurut Westenenk)",
     "note": "Tradisi (overlevering) yang dikutip Westenenk dari Tjindoer Mato (Van der Toorn, hlm. 8): bukan atestasi sezaman; Westenenk menaksir bahan semacam ini jauh lebih muda dari 1550-1600 (L1540-1544). Daftar: Bandaharo (of Titah) van Soengai Taro(b); Kali van Padang Ganting; Machoedoem van Soemanik; Indomo van Soeroeaso; ditambah Toean Gadang van Batipoeh yang menganggap diri bebas."
+   },
+   {
+    "gloss": "Negari paling terkemuka dari 10 Bandar (Sapuluah Buah Banda), lumbung pangan selatan ('de spijskamer van de Zuijd'), pintu jalur emas Sungai Pagu via Kambang-Batang Kapas, dan kedudukan dua mandataris 1663 (Pangulu Kando Marajo & Rajo Koto)",
+    "id": "STRUCT:BATANG_KAPAS",
+    "label": "Batang Kapas (de voornaemste 10 Bandar & de spijskamer van de Zuijd)",
+    "note": "[BatangKapasSungaiPagu1663-1756] Varian korpus 1663: HTR NA 7612 f.0263 mencatat 'batancapas, de voornaemste heeft s vlecken' (bacaan mesin 's' vs '8 vlecken' di DR1663 L4505). Laporan 11 Mar 1687 (NA 8492 f.0067) menyebut benteng palisade 4 roeden di muara sungai sedalam 7 voet sebagai pintu Sapoeloboabandaers yang dijuluki 'de spijskamer van de Zuijd' (HTR: 'spijstramer'). Laporan 13 Agu 1687 (NA 7619 f.0536) mencatat emas tambang pedalaman 'Songe pagoe' keluar melalui 'de wegen van cambangen batancapas'. 4 lapis pertalian struktural-adat Batang Kapas - Banda Sapuluah - Sungai Pagu: (1) keempat koning 10 bandar dinyatakan 'afkomstig van de oude songijpagoners' dan mengakui Sungai Pagu sebagai 'vaders' (NA 7612 f.0263; DR1663 L4510-4513); (2) kawasan Salido hingga Air Haji disebut sebagai 'het geheele gebied van Songipagou' dalam perjanjian 1663 (docs/HetPainanschContract.md L888-890); (3) jalur adat Tarusan-Salido-Batang Kapas-Bandar nan Sepuluh menuju ranah alam Sungai Pagu serta pola empat unsur (docs/UndangAdatLembagaMinang.md L3607-3627); (4) wewenang denda yudisial 'Ponglous van songij pago' atas Radjas Duachelas dan Sapoeloeh Boeah Bandar pada 1686 (NA 8492 f.0077), berlanjut ke pembaruan 1755 (CD6 L2028-2030) dan sidang Sapoelouboa Bandhaers 1756 (GM13 L2419-2425)."
    },
    {
     "gloss": "",
@@ -77755,10 +78778,10 @@
     "note": ""
    },
    {
-    "gloss": "",
+    "gloss": "Ranah alam Sungai Pagu — rujukan asal-usul ('oude Songypagouers'/'vaders'), koridor emas, dan otoritas denda adat atas Banda Sapuluah & Batang Kapas",
     "id": "STRUCT:SUNGAI_PAGU",
     "label": "Sungai Pagu (Songypagou)",
-    "note": ""
+    "note": "[BatangKapasSungaiPagu1663-1756] 4 lapis pertalian struktural-adat Batang Kapas - Banda Sapuluah - Sungai Pagu: (1) keempat koning 10 bandar dinyatakan 'afkomstig van de oude songijpagoners' dan mengakui Sungai Pagu sebagai 'vaders' (NA 7612 f.0263; DR1663 L4510-4513); (2) kawasan Salido hingga Air Haji disebut sebagai 'het geheele gebied van Songipagou' dalam perjanjian 1663 (docs/HetPainanschContract.md L888-890); (3) jalur adat Tarusan-Salido-Batang Kapas-Bandar nan Sepuluh menuju ranah alam Sungai Pagu serta pola empat unsur (docs/UndangAdatLembagaMinang.md L3607-3627); (4) wewenang denda yudisial 'Ponglous van songij pago' atas Radjas Duachelas dan Sapoeloeh Boeah Bandar pada 1686 (NA 8492 f.0077), berlanjut ke pembaruan 1755 (CD6 L2028-2030) dan sidang Sapoelouboa Bandhaers 1756 (GM13 L2419-2425)."
    }
   ]
  },
@@ -81567,6 +82590,20 @@
     "CD2"
    ]
   },
+  "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-104",
+    "LM-105",
+    "LM-106"
+   ],
+   "source_documents": [
+    "CD6"
+   ],
+   "volumes": [
+    "CD6"
+   ]
+  },
   "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -82156,7 +83193,52 @@
     "CD3"
    ]
   },
+  "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
+   ]
+  },
   "H:PONGELOU_KENDE_MARADJE_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
+   ]
+  },
+  "H:PONGELOU_RADJA_COUTO_BATANG_KAPAS_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
+   ]
+  },
+  "H:PONGELOU_RADJA_INDRA_MOEDA_1663": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
     "LM-032",
@@ -82434,6 +83516,21 @@
     "GM05"
    ]
   },
+  "H:RADJA_LILLA_SITTIA_SILLIDA_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
+   ]
+  },
   "H:RADJA_LINGANGH_PADANG_1755": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -82522,6 +83619,21 @@
    ],
    "volumes": [
     "DR1666-1667"
+   ]
+  },
+  "H:RADJA_MAMET_SILLIDA_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
    ]
   },
   "H:RADJA_MAMOULIA_SILLIDA_1663": {
@@ -83241,6 +84353,21 @@
     "CD6"
    ]
   },
+  "H:TOMBESIE_SILLIDA_1663": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-032",
+    "LM-033",
+    "LM-034",
+    "LM-035"
+   ],
+   "source_documents": [
+    "1663"
+   ],
+   "volumes": [
+    "DR1663"
+   ]
+  },
   "H:TOMMONGON_BAROS_1679": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -83274,6 +84401,8 @@
   "GM09",
   "GM10",
   "GM11",
+  "GM13",
+  "NA7612",
   "NA8368",
   "NA8490",
   "NA8491",

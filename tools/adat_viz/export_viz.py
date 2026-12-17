@@ -105,7 +105,8 @@ PLACE_DEFS = [
      "Koto Tangah (kini kecamatan di Kota Padang), menurut peneliti", "HYPOTHESIS_RESEARCHER"),
     ("PLACE:SILLIDA", "Sillida / Salida", r"[sz]ill?[ie]da|selida|sileda|salida|salido|cillida", "Salido (Banda X); ejaan sumber Sillida/Selida/Salida", "SUMBER"),
     ("PLACE:MENJUTA", "Menjuta / Majuta", r"menj?utt?a|mandj?utt?a|manjutt?a|ma?j[ul]+[tl][tl]?[ae]|muko-?muko", "Menjuta (ejaan sumber); Majutte dicatat 'Muko-Muko?' oleh pembaca, belum pasti", "SUMBER"),
-    ("PLACE:BATANGCAPAS", "Batangcapas", r"bat+an?g?\s*-?[ck]app?as|bantaen\s*capas|bantancapas", "Batangcapas (Indrapura selatan); ejaan sumber", "SUMBER"),
+    ("PLACE:BATANGCAPAS", "Batangcapas", r"bat+an?g?\s*-?[ck]app?as|bantaen\s*capas|bantancapas",
+     "Batang Kapas (Pesisir Selatan, negari terkemuka 10 Bandar / Sapuluah Buah Banda & de spijskamer van de Zuijd); ejaan sumber Batancapas/Batang Capas/Battang Cappas", "SUMBER"),
     ("PLACE:PAINAN", "Painan", r"pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\s*kwartier",
      "Painan; varian sumber Paijnang, Pienen, Pynen, Pajenan", "SUMBER"),
     ("PLACE:PADANG", "Padang", r"padang|padaug|padatig", "Padang", "SUMBER"),
@@ -163,7 +164,8 @@ PLACE_VARIANTS = {
     "PLACE:TIKU": ["Tiku", "Ticou", "Tico", "Bandaer Calipha", "Bandhaer Galiffa"],
     "PLACE:MENJUTA": ["Menjuta", "Manjuta", "Majutte", "Majuta"],
     ("PLACE:INDRAPURA"): ["Indrapura", "Indrapoura", "Indrapoera", "Indrapouri"],
-    "PLACE:SUNGAI_PAGU": ["Sungai Pagu", "Songy Pagou", "Songy Pagy", "Zongipago"],
+    "PLACE:BATANGCAPAS": ["Batang Capas", "Batancapas", "Batangcapas", "Battang Cappas", "Batang kappar"],
+    "PLACE:SUNGAI_PAGU": ["Sungai Pagu", "Songy Pagou", "Songy Pagy", "Zongipago", "Songipagou", "Songe pagoe", "songij pago"],
     "PLACE:KERINCI": ["Corincien", "Corintise gebergte", "Corintsise gebergte", "Corintsche", "Crintjesse", "Corintijs gebergte"],
 }
 
@@ -189,7 +191,14 @@ def _period(p):
 
 def _corpus(loc):
     v = loc.get("volume", "")
-    return "DR" if v.startswith("DR") else "CD" if v.startswith("CD") else "GM" if v.startswith("GM") else "?"
+    return (
+        "DR" if v.startswith("DR")
+        else "CD" if v.startswith("CD")
+        else "GM" if v.startswith("GM")
+        else "NA" if v.startswith("NA")
+        else "LIT" if v.startswith("LIT")
+        else "?"
+    )
 
 
 def _ev(e):
