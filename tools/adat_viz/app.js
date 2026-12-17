@@ -815,6 +815,7 @@ function renderHolder(h) {
     ${h.note ? `<p class="muted">${esc(h.note)}</p>` : ''}
     <h3>Kutipan sumber primer</h3>${evidenceHtml(h.evidence) || '<p class="muted">Tidak ada kutipan pada pemegang ini; lihat sisinya.</p>'}
     ${holderPlaceAttrHtml(h)}
+    ${holderMulticlaimHtml(h.id)}
     ${grafKandidatHtml('holder', h)}
     ${holderTimelineHtml(h)}
     ${crossreadSectionHtml(h.id)}
@@ -833,6 +834,7 @@ function renderTitle(t) {
     ${t.researcher_gloss ? `<p class="gloss"><b>Glosa peneliti:</b> ${esc(t.researcher_gloss.gloss)}${t.researcher_gloss.secondary_support ? `<br><span class="muted">${esc(t.researcher_gloss.secondary_support)}</span>` : ''}</p>` : ''}
     ${t.note ? `<p class="muted">${esc(t.note)}</p>` : ''}
     <h3>Pemegang (${hs.length})</h3><ul>${hs.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${periodText(h.period)} · ${esc(h.label)}</a></li>`).join('')}</ul>
+    ${MULTICLAIM_TITLES.has(t.id) ? `<p class="warn">Pemegang 1674–1679 pada garis eksonim VOC dipisahkan dari pemegang 1680–1692 lintas 6 arena multi-klaim agar tidak menyatukan individu biologis tanpa bukti tertulis.</p>${multiclaimKeyserHtml({ showAuditTable: false })}` : ''}
     ${grafKandidatHtml('title', t)}
     ${crossreadSectionHtml(t.id)}
     ${secondaryHtml(t.id)}`;
@@ -884,6 +886,45 @@ function renderAlliance(e) {
     <p class="${e.layer === 'SEKUNDER' ? 'warn' : 'muted'}">${e.layer === 'PRIMER' ? 'Lapisan primer (sumber abad ke-17).' : 'Lapisan sekunder (literatur); bukan atestasi primer.'} Arah panah hanya menunjukkan pihak yang tertulis lebih dulu, bukan kepatuhan.</p>
     ${e.evidence.map((x) => `<blockquote lang="${x.layer && x.layer.startsWith('SEKUNDER_WELLS') ? 'en' : 'nl'}" class="${e.layer === 'SEKUNDER' ? 'sec' : ''}">“${esc(x.quote)}”<span class="loc">${esc(locText(x.locator))}</span></blockquote><p class="muted">${esc(x.claim)}</p>`).join('')}`;
 }
+const MULTICLAIM_TITLES = new Set(['TITLE:KEYSER_MINANCABO', 'TITLE:KEYSER_INDRAPOERA', 'TITLE:JANG_DE_PERTUAN', 'TITLE:CONINCK_MINANCABO']);
+function multiclaimKeyserHtml({ showAuditTable = false } = {}) {
+  const mc = state.data.multiclaim_keyser; if (!mc) return '';
+  const hl = (id) => state.data.hById.get(id)?.label || id;
+  const corob = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'TERKOROBORASI_KORPUS_CETAK').length;
+  const part = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'KOROBORASI_PARSIAL_POLARITAS_GM7').length;
+  const htrOnly = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'HTR_ONLY_BELUM_CEK_CITRA_NA').length;
+  const tableHtml = showAuditTable ? `<h3>Audit silang NA 8492 (${mc.na8492_audit.length} butir)</h3>
+    <p class="muted">${corob} selaras korpus cetak (GM V / CD III), ${part} koroborasi parsial polaritas (GM VII), ${htrOnly} butir HTR_ONLY menunggu cek citra scan folio NA.</p>
+    <table class="an"><thead><tr><th>ID &amp; Folio</th><th>Kelompok frasa</th><th>Status uji silang</th><th>Kutipan HTR &amp; korpus pembanding</th></tr></thead><tbody>
+    ${mc.na8492_audit.map((a) => `<tr>
+      <td><b>${esc(a.id)}</b><br><small>${esc(a.scan_id)}</small></td>
+      <td>${esc(a.key_phrase_group)}<br><span class="badge">${esc(a.epistemic_status)}</span></td>
+      <td><small>${esc(a.cross_corpus_status)}</small></td>
+      <td><blockquote lang="nl">“${esc(a.htr_quote_verbatim)}”</blockquote><small><b>Pembanding:</b> ${esc(a.corroborating_source)}${a.corroborating_quote ? ` — “${esc(a.corroborating_quote)}”` : ''}</small><br><small class="muted">${esc(a.paleographic_caveat)}</small></td>
+    </tr>`).join('')}</tbody></table>` : `<p class="muted"><b>Audit silang NA 8492 (${mc.na8492_audit.length} butir):</b> ${corob} selaras korpus cetak (GM V / CD III), ${part} koroborasi parsial polaritas (GM VII), ${htrOnly} butir HTR_ONLY menunggu cek citra scan folio NA. <button type="button" class="util-btn" data-open-multiclaim="1">Buka tabel audit NA 8492</button></p>`;
+  return `<h3>Multi-klaim Keyser / Jang de Pertuan (1680–1692): ${mc.arenas.length} arena</h3>
+    <p class="muted">${esc(mc.note)}</p>
+    <div class="gloss"><b>Tiga titik temu klaim utama (Painan · Rajo Duo Selo · Indrapura):</b><ol>
+      <li><b>Painan (Akta CDXCVII, 23 Jan 1687 · MC03):</b> <i>Jang de pertuang nang satie</i> &amp; <i>Jang de pertuang nang moeda</i> bersama <i>Radja Carbou</i>.</li>
+      <li><b>Rajo Duo Selo — Limo Kaum &amp; Suruaso (1686–1721 · MC01–MC02):</b> <i>Radjas Duachelas</i> (Limo Kaum → Batang Kapas/Painan/Salido) vs <i>Jang depertuan Indermasyah</i> (Suruaso, Padang Ganting, Sungai Tarab, Batipuah).</li>
+      <li><b>Indrapura–Menjuta (1680–1692 · MC04 &amp; MC06):</b> <i>Keyser van Indrapoura / Sultan Mametchia</i> (suaka Majutte) &amp; lintasan <i>Jang de Pertuan / Ahmad Shah</i>.</li>
+    </ol></div>
+    <ul>${mc.arenas.map((a) => `<li><b>${esc(a.id)} · ${esc(a.label)}</b> (${esc(a.period)}) — <span class="badge">${esc(a.epistemic_layer)}</span><br>${esc(a.relation_to_pagaruyung_claim)}<br><small>Pemegang: ${a.holder_ids.map((id) => `<a href="#" data-focus="${esc(id)}">${esc(hl(id))}</a>`).join(' · ')}</small><br><small class="warn">${esc(a.caution)}</small></li>`).join('')}</ul>
+    ${tableHtml}`;
+}
+function holderMulticlaimHtml(holderId) {
+  const mc = state.data.multiclaim_keyser; if (!mc) return '';
+  const hits = mc.arenas.filter((a) => a.holder_ids.includes(holderId));
+  if (!hits.length) return '';
+  return `<div class="gloss"><b>Konteks Multi-klaim Keyser / Jang de Pertuan:</b><ul>${hits.map((a) => `<li><b>${esc(a.id)} · ${esc(a.label)}</b> (${esc(a.period)}) — <span class="badge">${esc(a.epistemic_layer)}</span><br>${esc(a.relation_to_pagaruyung_claim)}<br><small class="warn">${esc(a.caution)}</small></li>`).join('')}</ul><button type="button" class="util-btn" data-open-multiclaim="1">Lihat seluruh 6 arena Multi-klaim Keyser</button></div>`;
+}
+function renderMulticlaimPanel() {
+  const mc = state.data.multiclaim_keyser;
+  if (!mc) return '<h2>Multi-klaim Keyser</h2><p class="muted">Data multi-klaim belum tersedia pada paket viz_data.json ini.</p>';
+  return `<h2>Peta Multi-klaim Keyser / Jang de Pertuan (1680–1692)</h2>
+    <p class="warn">Pemetaan ini memisahkan arena klaim gelar (Painan 1687, Rajo Duo Selo Limo Kaum–Suruaso, dan Indrapura–Menjuta) dari eksonim VOC 1674–1679 tanpa menyatukan individu biologis tanpa bukti tertulis.</p>
+    ${multiclaimKeyserHtml({ showAuditTable: true })}`;
+}
 function renderAnalysis() {
   const ps = state.data.political_summary; const pct = (x) => Math.round(x * 100) + '%';
   return `<h2>Analisis politik: musuh bersama dan pragmatisme</h2><p class="muted">${esc(ps.note)}</p>
@@ -893,17 +934,7 @@ function renderAnalysis() {
     <h3>Gelar yang tercatat di lebih dari satu tempat</h3><p class="muted">Sebaran tempat belum membuktikan satu garis atau satu orang; hubungan harus tertulis.</p><ul>${state.data.cross_place_titles.map((c) => `<li><b>${esc(c.label)}</b> · ${c.n_places} tempat/polity: ${c.holders.map((h) => `<a href="#" data-focus="${esc(h.id)}">${esc(h.period[0] === h.period[1] ? h.period[0] : h.period[0] + '–' + h.period[1])} ${esc(nameOf(h.place_id))}${h.polity ? ' [' + esc(h.polity) + ']' : ''}</a>`).join('; ')}</li>`).join('')}</ul>
     <h3>Bentuk jabatan/gelar umum di banyak tempat</h3><p class="muted">Jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis.</p><ul>${state.data.generic_forms.map((g) => `<li><b>${esc(g.label)}</b> · ${g.n} sebutan di ${g.n_places} tempat (${g.years[0]}–${g.years[1]})${g.status === 'JABATAN_TANPA_NAMA_KECIL' ? ' <span class="badge">jabatan tanpa nama kecil</span>' : ''}${g.note ? ` <small>${esc(g.note)}</small>` : ''}</li>`).join('')}</ul>
     <h3>Nama Ahmad Syah / Agmetchia: ${state.data.ahmad_syah.groups.length} konteks tempat</h3><p class="muted">${esc(state.data.ahmad_syah.note)}</p><ul>${state.data.ahmad_syah.groups.map((g) => `<li><b>${esc(g.place)}</b> · ${g.years.join(', ')} · ${g.n} sebutan: <span lang="nl">${esc(state.data.ahmad_syah.contexts.filter((c) => c.context === g.id).map((c) => c.form).filter((v, i, a) => a.indexOf(v) === i).join(' / '))}</span></li>`).join('')}</ul>
-    ${(() => {
-      const mc = state.data.multiclaim_keyser; if (!mc) return '';
-      const hl = (id) => state.data.hById.get(id)?.label || id;
-      const corob = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'TERKOROBORASI_KORPUS_CETAK').length;
-      const part = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'KOROBORASI_PARSIAL_POLARITAS_GM7').length;
-      const htrOnly = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'HTR_ONLY_BELUM_CEK_CITRA_NA').length;
-      return `<h3>Multi-klaim Keyser / Jang de Pertuan (1680–1692): ${mc.arenas.length} arena</h3>
-        <p class="muted">${esc(mc.note)}</p>
-        <ul>${mc.arenas.map((a) => `<li><b>${esc(a.id)} · ${esc(a.label)}</b> (${esc(a.period)}) — <span class="badge">${esc(a.epistemic_layer)}</span><br>${esc(a.relation_to_pagaruyung_claim)}<br><small>Pemegang: ${a.holder_ids.map((id) => `<a href="#" data-focus="${esc(id)}">${esc(hl(id))}</a>`).join(' · ')}</small><br><small class="warn">${esc(a.caution)}</small></li>`).join('')}</ul>
-        <p class="muted"><b>Audit silang NA 8492 (${mc.na8492_audit.length} butir):</b> ${corob} selaras penuh korpus cetak (GM V / CD III), ${part} koroborasi parsial polaritas (GM VII), ${htrOnly} butir HTR_ONLY menunggu cek citra scan folio NA.</p>`;
-    })()}
+    ${multiclaimKeyserHtml({ showAuditTable: false })}
     <h3>Belum ada bukti</h3><ul>${state.data.evidence_gaps.map((g) => `<li><b>${esc(g.label)}</b>: ${esc(g.note)}</li>`).join('')}</ul>
     <h3>Cara membaca</h3><ul>${ps.caveats.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
     <p class="muted">Pola yang tampak: sebelum 1660 relasi politik hampir seluruhnya ke Aceh sebagai atasan; pada 1660–1663 pangsa Aceh turun dan permusuhan serta sinyal anti-Aceh muncul, bersama kontrak VOC pertama; sesudahnya VOC menjadi pihak utama. Ini sejalan dengan hipotesis, tetapi sinyal anti-Aceh yang tertulis hanya ${ps.periods.reduce((s0, p) => s0 + p.anti_aceh, 0)} baris dan satu di antaranya (1659) menyebut pesisir terbelah, bukan satu suara.</p>`;
@@ -1165,7 +1196,10 @@ function focus(id, push = true) {
   if (push) syncUrl();
 }
 
-function wirePanelLinks() { $('panel-body').querySelectorAll('[data-focus]').forEach((x) => x.addEventListener('click', (ev) => { ev.preventDefault(); focus(x.dataset.focus); })); }
+function wirePanelLinks() {
+  $('panel-body').querySelectorAll('[data-focus]').forEach((x) => x.addEventListener('click', (ev) => { ev.preventDefault(); focus(x.dataset.focus); }));
+  $('panel-body').querySelectorAll('[data-open-multiclaim]').forEach((x) => x.addEventListener('click', () => openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true)));
+}
 // ---------------- waktu, penyaring, tampilan ----------------
 function setYear(y, push = true, reframe = false) {
   const d = state.data; const prevY = state.year;
@@ -1291,7 +1325,7 @@ function showHelp(on) {
   $('help').hidden = !on;
   if (on) $('btn-help-close').focus(); else { try { localStorage.setItem('adatviz-help-seen', '1'); } catch { /* abaikan */ } }
 }
-const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-analysis'];
+const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-multiclaim', 'btn-analysis'];
 function setActivePanelTab(activeId) {
   for (const tid of PANEL_TAB_IDS) {
     const el = $(tid); if (!el) continue;
@@ -1328,6 +1362,7 @@ function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value, true, true));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1, true, true));
   $('btn-analysis').addEventListener('click', () => openRightPanel('btn-analysis', renderAnalysis(), true));
+  $('btn-multiclaim')?.addEventListener('click', () => openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true));
   $('btn-findings')?.addEventListener('click', () => openRightPanel('btn-findings', renderFindings(), true));
   $('btn-patterns')?.addEventListener('click', () => openRightPanel('btn-patterns', renderPatterns(), true));
   $('btn-jabatan')?.addEventListener('click', () => openOfficePanel());
