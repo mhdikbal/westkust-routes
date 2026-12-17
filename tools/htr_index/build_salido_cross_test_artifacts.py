@@ -68,7 +68,7 @@ PACKET_SPECS = [
         "HTR-P0-03", "Fase 0 (1670-1681)", "1682-01-20 (merekam Nov-Des 1681)", "4.1.1 & 4.1.2", "D3_PERMEABILITAS_KONFLIK",
         "8488", "0014", "NL-HaNA_1.04.02_8488_0014.txt", 7, 22, "HTR_UNCHECKED",
         "Raja Tarusan menjadi lumpuh akal sejak kabar kedatangan pasukan; Sultan Indrapura & Panglima Raja Padang hadir, sementara Gubernur Sillida menghimpun pasukan bantu dari Sapuloh Buah Bandar menghadapi kabar 2.000 pejuang Bayang.",
-        "docs/DR/DR1681.md (L23030 ekspedisi Thomas de Lima ke Sungai Pagu); docs/cd/CD3.md",
+        "docs/DR/DR1681.md (L22597-L22602 pada berkas saat ini = 'L23030' pada ekstrak docs/ekstrak_gm_pb_dr_bab4.md; entri 19 Juli 1681, hlm. 426: Mardykervaandrigh Thomas de Lima diutus ke Songhy Pagou); docs/cd/CD3.md",
         "Memperlihatkan lingkungan politik-militer yang rapuh (conflict-ridden frontier) tepat di sekitar enklave tambang Salido menjelang konsolidasi 1682.",
         "CELAH_PRIMER_1369: Daghregister Thomas de Lima (inv. 1369) berada di luar batch HTR lokal"
     ),
