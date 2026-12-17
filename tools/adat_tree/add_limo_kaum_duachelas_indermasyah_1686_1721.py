@@ -53,7 +53,7 @@ def build_structures():
                 "perimbangan kuasa terhadap Minangkabau–Suruaso ('het tegen wigt ... van minancabou') dan pada 1721 dilaporkan berperang dengan Suruaso (GM VII)"
             ),
             "note": (
-                f"{MARK} Laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_UNCHECKED) memposisikan 'limo kouwen' bersama negeri bawahannya "
+                f"{MARK} Laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek) memposisikan 'limo kouwen' bersama negeri bawahannya "
                 "sebagai penyeimbang kekuasaan Minangkabau–Suruaso, serta menjadi induk pelindung 'radjas duachelas' (Segangam & Selika). "
                 "Lebih dari tiga dekade kemudian, GM VII 31 Mar & 30 Nov 1721 (hlm. 540, 564) melaporkan perang terbuka antara rakyat Radja Soeroeassa dan 'die van Limacaon'. "
                 "Pembanding naskah adat lokal: Undang-Undang Adat Lembaga Minangkabau (L3554-3556) menempatkan 'Limo Kaum dua belas Koto' sebagai poros Laras Caniago."
@@ -72,7 +72,7 @@ def build_structures():
                 "(Padang Ganting, Sungai Tarab, Batipuah) menurut laporan VOC 11 Mar 1687"
             ),
             "note": (
-                f"{MARK} Dalam laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_UNCHECKED), Minangkabau ('minancabou') dan Suruaso ('sourouassa') "
+                f"{MARK} Dalam laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek), Minangkabau ('minancabou') dan Suruaso ('sourouassa') "
                 "dinyatakan sebagai dua negeri milik turun-temurun 'Jang depertuan inder matchahij', sedangkan Padang Ganting, Sungai Tarab ('songj trap'), "
                 "dan Batipuah ('batipo') merupakan sekutu ('bondgenooten en toegenegene vrinden'). Balasan Padang 6 Apr 1687 (NA 8492 f.0218) memakai cap bundar hitam bertulis putih "
                 "'geslagte van iskander zoulcarnaim' untuk 'Jang de pertuan Indermatsiha'. Poros Suruaso kembali berhadapan dengan Limo Kaum pada GM VII 1721."
@@ -191,7 +191,7 @@ def build_holders():
             "note": (
                 f"{MARK} Hipotesis leksikal peneliti: Rajo Duo Selo. Dua tokoh bernama 'cegam gam en celikan' (Segangam & Selika) dengan dua varian asal di korpus VOC: "
                 "(a) GM V 13 Des 1686 hlm. 52 (KORPUS_CETAK): disebut dua kemenakan yang berizin mengunjungi kerabat di atas Jambi; "
-                "(b) NA 8492 f.0068 L2-35 (11 Mar 1687, HTR_UNCHECKED): disebut penguasa negeri kecil di bawah induk 'limo kouwen' (Limo Kaum) yang dijemput ke pesisir oleh radja piaman para "
+                "(b) NA 8492 f.0068 L2-35 (11 Mar 1687, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek): disebut penguasa negeri kecil di bawah induk 'limo kouwen' (Limo Kaum) yang dijemput ke pesisir oleh radja piaman para "
                 "dan dijanjikan EIC kontrak dagang/hadiah 1.000 rd di Batang Kapas–Sapoeloeh Boeah Bandar (mengaku 'Keysers van Manicabo', ditolak surat dari Sungai Pagu f.0069 & didenda Ponglous van songij pago f.0077). "
                 "Radja Cheleman dari Majutta sempat menjadi perantara cincin ke Batang Kapas (f.0077 L36-39), sebelum keduanya dibekuk VOC di rumah Panglima Sirij Narra Salido pada 27 Jan 1687 (f.0078) dan dideportasi ke Batavia. "
                 "Sezaman (1686-1687) dengan H:JDP_PRETENDER_1686 (Ahmad Shah / Raja Sakti di Belitung–Lampung–Bengkulu–Menjuta), namun dicatat terpisah."

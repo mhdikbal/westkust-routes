@@ -836,5 +836,111 @@ class SeedLimoKaumDuachelasIndermasyah(unittest.TestCase):
         self.assertNotIn(frozenset(("H:JDP_INDERMASYAH_SURUASO_1687", "H:RADJA_SOEROEASSA_MINANGKABAU_1721")), link_pairs)
 
 
+class SeedMultiClaimKeyserPainanIndrapura(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(SEED.read_text(encoding="utf-8"))
+        cls.h = {x["holder_id"]: x for x in cls.d["holders"]}
+        cls.st = {x["structure_id"]: x for x in cls.d.get("structures", [])}
+        cls.seats = {x["seat_id"]: x for x in cls.d.get("seats", [])}
+        cls.se = {x["edge_id"]: x for x in cls.d.get("structure_edges", [])}
+        cls.links = {x["link_id"]: x for x in cls.d.get("holder_links", [])}
+
+    def test_indrapura_menjuta_and_painan_structures_and_links(self):
+        self.assertIn("STRUCT:INDRAPURA_MENJUTA_1680_1692", self.st)
+        self.assertIn("STRUCT:PAINAN_AKTA_1687", self.st)
+        for sid in (
+            "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA",
+            "SEAT:INDRAPURA_MENJUTA:MENJUTA_PERANTARA",
+            "SEAT:PAINAN_AKTA_1687:KONTRAK_JDP",
+        ):
+            self.assertIn(sid, self.seats)
+            self.assertIs(self.seats[sid]["individual_identity_claimed"], False)
+
+        for hid in (
+            "H:KEYSER_MAMETCHIA_MAJUTTE_1689",
+            "H:RADJA_ADIL_INDRAPURA_1689",
+            "H:JDP_MAJUTTE_1689",
+            "H:SIRY_PADO_PIAMANPARE_1687",
+        ):
+            self.assertEqual(self.h[hid]["identity_status"], "UNRESOLVED", hid)
+
+        pairs = {(e["kind"], e["from_id"], e["to_id"]) for e in self.se.values()}
+        for edge in (
+            ("MEMBAWAHI", "H:KEYSER_INDRAPOERA_1680", "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"),
+            ("MEMBAWAHI", "H:SULTHAN_MAMET_CHIA_INDRAPURA_1681", "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"),
+            ("MEMBAWAHI", "H:KEYSER_MAMETCHIA_MAJUTTE_1689", "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"),
+            ("MEMBAWAHI", "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692", "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"),
+            ("MEMBAWAHI", "H:RADJA_CHELEMAN_MAJUTTA_1687", "SEAT:INDRAPURA_MENJUTA:MENJUTA_PERANTARA"),
+            ("MEMBAWAHI", "H:JDP_MAJUTTE_1689", "SEAT:INDRAPURA_MENJUTA:MENJUTA_PERANTARA"),
+            ("MEMBAWAHI", "H:JDP_NANG_SATIE_1687", "SEAT:PAINAN_AKTA_1687:KONTRAK_JDP"),
+            ("MEMBAWAHI", "H:JDP_NANG_MOEDA_1687", "SEAT:PAINAN_AKTA_1687:KONTRAK_JDP"),
+        ):
+            self.assertIn(edge, pairs)
+
+        for lid in (
+            "LK:DUACHELAS_1687_JDP_NANG_SATIE_PAINAN",
+            "LK:DUACHELAS_1687_JDP_NANG_MOEDA_PAINAN",
+            "LK:PIAMAN_PARA_1686_SIRY_PADO_1687",
+            "LK:SULTHAN_MAMET_CHIA_1681_KEYSER_MAMETCHIA_1689",
+        ):
+            self.assertEqual(self.links[lid]["status"], "CANDIDATE", lid)
+
+        link_pairs = {frozenset((l["a"], l["b"])) for l in self.d["holder_links"]}
+        self.assertFalse(any("H:JDP_PRETENDER_1686" in p for p in link_pairs))
+        self.assertNotIn(frozenset(("H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687", "H:JDP_INDERMASYAH_SURUASO_1687")), link_pairs)
+        self.assertNotIn(frozenset(("H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687", "H:JDP_MAJUTTE_1689")), link_pairs)
+
+    def test_na8492_verification_and_multiclaim_viz_export(self):
+        import csv
+        import zipfile
+
+        scans = ("0068", "0069", "0070", "0077", "0078", "0079", "0080", "0218")
+        zip_path = ROOT / "docs/HTR results VOC TXT/8492.zip"
+        zf = zipfile.ZipFile(zip_path) if zip_path.exists() else None
+        try:
+            for sc in scans:
+                p = ROOT / f"data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_{sc}.txt"
+                lines = p.read_text(encoding="utf-8").splitlines()
+                self.assertEqual(lines[1], "# source_kind=HTR_MESIN status=HTR_DIVERIFIKASI_PENELITI", sc)
+                if zf is not None:
+                    raw = zf.read(f"NL-HaNA_1.04.02_8492_{sc}.txt").decode("utf-8").splitlines()
+                    self.assertEqual(lines[3:], [f"L{i}\t{ln}" for i, ln in enumerate(raw, 1)], sc)
+        finally:
+            if zf is not None:
+                zf.close()
+
+        def norm_txt(s):
+            return re.sub(r"\s+", "", s.replace("\u00ad", "").replace("- ", "").replace("’", "'")).lower()
+
+        with open(ROOT / "data/research/adat_tree/na8492_htr_verification_audit.csv", encoding="utf-8") as fh:
+            audit_rows = list(csv.DictReader(fh))
+        self.assertEqual(len(audit_rows), 10)
+        for r in audit_rows:
+            cpath = ROOT / r["corroborating_file"]
+            if cpath.exists():
+                clines = cpath.read_text(encoding="utf-8", errors="ignore").split("\n")
+                seg = " ".join(clines[int(r["corroborating_line_start"]) - 1:int(r["corroborating_line_end"])])
+                self.assertIn(norm_txt(r["corroborating_quote"]), norm_txt(seg), r["audit_id"])
+
+        with open(ROOT / "data/research/adat_tree/multiclaim_keyser_jdp_1680_1692.csv", encoding="utf-8") as fh:
+            mc_rows = list(csv.DictReader(fh))
+        self.assertEqual(len(mc_rows), 6)
+        for r in mc_rows:
+            lpath = ROOT / r["locator_file"]
+            if lpath.exists():
+                llines = lpath.read_text(encoding="utf-8", errors="ignore").split("\n")
+                if "htr_extracts/" in r["locator_file"]:
+                    llines = [re.sub(r"^L\d+\t", "", x) for x in llines]
+                seg = " ".join(llines[int(r["locator_line_start"]) - 1:int(r["locator_line_end"])])
+                self.assertIn(norm_txt(r["quote"]), norm_txt(seg), r["arena_id"])
+
+        viz = json.loads((ROOT / "tools/adat_viz/data/viz_data.json").read_text(encoding="utf-8"))
+        mc = viz["multiclaim_keyser"]
+        self.assertEqual(len(mc["arenas"]), 6)
+        self.assertEqual(len(mc["na8492_audit"]), 10)
+        self.assertNotRegex(json.dumps(mc, ensure_ascii=False), r"(terbukti|dikonfirmasi|membuktikan|CONFIRMED|\bdominan\b)")
+
+
 if __name__ == "__main__":
     unittest.main()

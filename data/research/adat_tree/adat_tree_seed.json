@@ -293,6 +293,22 @@
       "status": "CANDIDATE"
     },
     {
+      "a": "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687",
+      "b": "H:JDP_NANG_MOEDA_1687",
+      "basis": "Paralel klausa-demi-klausa instruksi kontrak tipuan VOC di Painan (NA 8492 f.0079 L6-34) dengan Akta CDXCVII 23 Jan 1687 di Painan; pemetaan individu cegam gam/celikan ke nang moeda tidak dinyatakan (bukan identitas).",
+      "link_id": "LK:DUACHELAS_1687_JDP_NANG_MOEDA_PAINAN",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687",
+      "b": "H:JDP_NANG_SATIE_1687",
+      "basis": "Paralel klausa-demi-klausa instruksi kontrak tipuan VOC di Painan (NA 8492 f.0079 L6-34; f.0078: tiba di Painan 20 Jan 1687 di rumah Radja Caroou) dengan Akta CDXCVII 23 Jan 1687 di Painan (saksi Radja Carbauw); pemetaan individu cegam gam/celikan ke nang satie tidak dinyatakan (bukan identitas).",
+      "link_id": "LK:DUACHELAS_1687_JDP_NANG_SATIE_PAINAN",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
       "a": "H:KEYSER_OVERLEDEN_1676",
       "b": "H:KEYSER_MANICABO_1674",
       "basis": "Kandidat saja: keduanya Keyser Manicabo yang disebut wafat dalam surat 1674 dan 1676; sumber tidak menyatakan satu orang.",
@@ -325,6 +341,14 @@
       "status": "CANDIDATE"
     },
     {
+      "a": "H:RADJA_PIAMAN_PARA_BANDAR_X_1686",
+      "b": "H:SIRY_PADO_PIAMANPARE_1687",
+      "basis": "NA 8492 f.0068 (radja piaman para membawa radjas duachelas ke pesisir) sejajar dengan GM V hlm. 135 (Siry Pado, Koningsken van Piamanpare, menggerakkan Radjas Doa Chelas); status CANDIDATE karena nama diri Siry Pado hanya muncul di GM V.",
+      "link_id": "LK:PIAMAN_PARA_1686_SIRY_PADO_1687",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
       "a": "H:SOON_KEYSER_1676",
       "b": "H:GEADOPTEERDE_SOON_1679",
       "basis": "Kandidat saja, bukan bukti: 1676 anak almarhum memerintah dataran tinggi berbatasan Padang; 1679 anak angkat memegang buytenkant. 'soon' bisa anak angkat; keduanya kabar dari pejabat berbeda.",
@@ -337,6 +361,14 @@
       "b": "H:RADJA_SELEMAN_1673",
       "basis": "Kandidat saja (aturan sempit: glosa peneliti 'Raja Sulaiman' dan kelompok raja Indrapura); jarak 6 tahun dan komposisi kelompok berubah; sumber tidak menyatakan satu orang. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan.",
       "link_id": "LK:SULEMAN_1667_SELEMAN_1673",
+      "link_type": "POSSIBLE_SAME_HOLDER",
+      "status": "CANDIDATE"
+    },
+    {
+      "a": "H:SULTHAN_MAMET_CHIA_INDRAPURA_1681",
+      "b": "H:KEYSER_MAMETCHIA_MAJUTTE_1689",
+      "basis": "Sama-sama menyandang gelar Keyser Indrapura dan unsur nama Mamet-chia/Mametchia (1681 di Indrapura, 1689 di Majutte); tetap berstatus CANDIDATE tanpa penyatuan individu biologis.",
+      "link_id": "LK:SULTHAN_MAMET_CHIA_1681_KEYSER_MAMETCHIA_1689",
       "link_type": "POSSIBLE_SAME_HOLDER",
       "status": "CANDIDATE"
     }
@@ -1758,6 +1790,46 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15129,
+            "line_start": 15129,
+            "volume": "GM05"
+          },
+          "quote": "( ook al is de rijksbestuurder bereid hen aan te voeren; Jang di Pertuan"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15138,
+            "line_start": 15138,
+            "volume": "GM05"
+          },
+          "quote": "Majutte met eenige Bouginesen en Macassaren etc. aangekomen en bij den Keyser"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15139,
+            "line_start": 15139,
+            "volume": "GM05"
+          },
+          "quote": "Mametchia ende de mantrys van Majutte genegentlyk ontfangen was."
+        }
+      ],
+      "holder_id": "H:JDP_MAJUTTE_1689",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[MultiClaimKeyser1680-1692] Tokoh bergelar Jang di Pertuan yang pada 1689 menyingkir dari Silebar/Bengkulu menuju Majutte bersama pengikut Bugis dan Makassar lalu diterima baik oleh Keyser Mametchia dan mantri Majutte (GM V hlm. 324). Konteks literatur sekunder Wells (1970 hlm. 58–61) mengaitkannya dengan Ahmad Shah / Raja Sakti, namun tetap dipisah sebagai simpul tahun 1689 dan tidak ditautkan di holder_links ke H:JDP_PRETENDER_1686.",
+      "period": "1689",
+      "place_hint": "Majutte (Menjuta)",
+      "polity": "MINANGKABAU",
+      "source_form": "Jang di Pertuan (van Zillebar na Majutte)",
+      "title_line_id": "TITLE:JANG_DE_PERTUAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/cd/CD3.md",
             "line_end": 18831,
             "line_start": 18831,
@@ -1884,6 +1956,46 @@
       "place_hint": "Minangkabau",
       "source_form": "den ouden overleden Keyser van Manincabo",
       "title_line_id": "TITLE:KEYSER_MINANCABO"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15138,
+            "line_start": 15138,
+            "volume": "GM05"
+          },
+          "quote": "Majutte met eenige Bouginesen en Macassaren etc. aangekomen en bij den Keyser"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15139,
+            "line_start": 15139,
+            "volume": "GM05"
+          },
+          "quote": "Mametchia ende de mantrys van Majutte genegentlyk ontfangen was."
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15146,
+            "line_start": 15146,
+            "volume": "GM05"
+          },
+          "quote": "Den Keyser Mametchia blijft nog op Majutte en Radja Adil neemt de regeringe"
+        }
+      ],
+      "holder_id": "H:KEYSER_MAMETCHIA_MAJUTTE_1689",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[MultiClaimKeyser1680-1692] Pemegang gelar Keyser Indrapura yang pada 1689 bermukim di Majutte dan menyambut rombongan Jang di Pertuan dari Silebar sementara Radja Adil menjalankan pemerintahan di Indrapura (GM V hlm. 324–325). Hanya berstatus CANDIDATE terhadap H:SULTHAN_MAMET_CHIA_INDRAPURA_1681.",
+      "period": "1689",
+      "place_hint": "Majutte (Menjuta)",
+      "polity": "INDRAPURA",
+      "source_form": "Keyser Mametchia op Majutte",
+      "title_line_id": "TITLE:KEYSER_INDRAPOERA"
     },
     {
       "evidence": [
@@ -5432,7 +5544,7 @@
       "holder_id": "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687",
       "holder_kind": "COLLECTIVE_SPEAKER",
       "identity_status": "UNRESOLVED",
-      "note": "[LimoKaumDuachelas1686-1721] Hipotesis leksikal peneliti: Rajo Duo Selo. Dua tokoh bernama 'cegam gam en celikan' (Segangam & Selika) dengan dua varian asal di korpus VOC: (a) GM V 13 Des 1686 hlm. 52 (KORPUS_CETAK): disebut dua kemenakan yang berizin mengunjungi kerabat di atas Jambi; (b) NA 8492 f.0068 L2-35 (11 Mar 1687, HTR_UNCHECKED): disebut penguasa negeri kecil di bawah induk 'limo kouwen' (Limo Kaum) yang dijemput ke pesisir oleh radja piaman para dan dijanjikan EIC kontrak dagang/hadiah 1.000 rd di Batang Kapas–Sapoeloeh Boeah Bandar (mengaku 'Keysers van Manicabo', ditolak surat dari Sungai Pagu f.0069 & didenda Ponglous van songij pago f.0077). Radja Cheleman dari Majutta sempat menjadi perantara cincin ke Batang Kapas (f.0077 L36-39), sebelum keduanya dibekuk VOC di rumah Panglima Sirij Narra Salido pada 27 Jan 1687 (f.0078) dan dideportasi ke Batavia. Sezaman (1686-1687) dengan H:JDP_PRETENDER_1686 (Ahmad Shah / Raja Sakti di Belitung–Lampung–Bengkulu–Menjuta), namun dicatat terpisah.",
+      "note": "[LimoKaumDuachelas1686-1721] Hipotesis leksikal peneliti: Rajo Duo Selo. Dua tokoh bernama 'cegam gam en celikan' (Segangam & Selika) dengan dua varian asal di korpus VOC: (a) GM V 13 Des 1686 hlm. 52 (KORPUS_CETAK): disebut dua kemenakan yang berizin mengunjungi kerabat di atas Jambi; (b) NA 8492 f.0068 L2-35 (11 Mar 1687, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek): disebut penguasa negeri kecil di bawah induk 'limo kouwen' (Limo Kaum) yang dijemput ke pesisir oleh radja piaman para dan dijanjikan EIC kontrak dagang/hadiah 1.000 rd di Batang Kapas–Sapoeloeh Boeah Bandar (mengaku 'Keysers van Manicabo', ditolak surat dari Sungai Pagu f.0069 & didenda Ponglous van songij pago f.0077). Radja Cheleman dari Majutta sempat menjadi perantara cincin ke Batang Kapas (f.0077 L36-39), sebelum keduanya dibekuk VOC di rumah Panglima Sirij Narra Salido pada 27 Jan 1687 (f.0078) dan dideportasi ke Batavia. Sezaman (1686-1687) dengan H:JDP_PRETENDER_1686 (Ahmad Shah / Raja Sakti di Belitung–Lampung–Bengkulu–Menjuta), namun dicatat terpisah.",
       "period": "1686-1687",
       "place_hint": "Limo Kaum (limo kouwen)",
       "polity": "MINANGKABAU",
@@ -5521,6 +5633,37 @@
       "place_hint": null,
       "polity": "OTHER",
       "source_form": "Radja Adil",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15146,
+            "line_start": 15146,
+            "volume": "GM05"
+          },
+          "quote": "Den Keyser Mametchia blijft nog op Majutte en Radja Adil neemt de regeringe"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15147,
+            "line_start": 15147,
+            "volume": "GM05"
+          },
+          "quote": "waar op Indrapoura."
+        }
+      ],
+      "holder_id": "H:RADJA_ADIL_INDRAPURA_1689",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[MultiClaimKeyser1680-1692] Pemegang kendali pemerintahan di Indrapura pada 1689 ketika Keyser Mametchia berada di Majutte (GM V hlm. 325). Dipisahkan dari atestasi Radja Adil tahun 1682 (H:RADJA_ADIL_1682).",
+      "period": "1689",
+      "place_hint": "Indrapoura",
+      "polity": "INDRAPURA",
+      "source_form": "Radja Adil (regeringe op Indrapoura)",
       "title_line_id": null
     },
     {
@@ -10498,6 +10641,37 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 6466,
+            "line_start": 6466,
+            "volume": "GM05"
+          },
+          "quote": "Door instigatie van eenen Siry Pado, Koningsken van Piamanpare, onder [de]"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 6468,
+            "line_start": 6468,
+            "volume": "GM05"
+          },
+          "quote": "de Radjas Doa Chelas [was] verweckt, daar hij 't mede zoo verre bragt, dat deselve,"
+        }
+      ],
+      "holder_id": "H:SIRY_PADO_PIAMANPARE_1687",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[MultiClaimKeyser1680-1692] Penguasa Piamanpare (salah satu tempat niaga timah/Sapuluh Buah Banda) pada GM V 23 Des 1687 hlm. 135 yang disebut menghasut/menggerakkan kekisruhan bersama Radjas Doa Chelas. Dipadankan sebagai CANDIDATE dengan H:RADJA_PIAMAN_PARA_BANDAR_X_1686 di NA 8492 f.0068.",
+      "period": "1687",
+      "place_hint": "Piamanpare (Sapuluh Buah Banda)",
+      "polity": "BANDAR_X",
+      "source_form": "Siry Pado, Koningsken van Piamanpare",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "docs/cd/CD6.md",
             "line_end": 12511,
             "line_start": 12504,
@@ -12888,6 +13062,77 @@
       "structure_id": "STRUCT:BATANG_KAPAS"
     },
     {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 11684,
+            "line_start": 11684,
+            "volume": "CD3"
+          },
+          "quote": "keyser van Indrapoura, en Jang de Pertuan Sulthan Besaar,"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15146,
+            "line_start": 15146,
+            "volume": "GM05"
+          },
+          "quote": "Den Keyser Mametchia blijft nog op Majutte en Radja Adil neemt de regeringe"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Kedudukan Keyser / Sultan Indrapura (1680–1692)",
+      "note": "[MultiClaimKeyser1680-1692] Kedudukan struktural penguasa Indrapura di korpus DR/CD/GM tanpa menggabungkan pemegang tahun 1680, 1681, 1689, dan 1692 menjadi satu individu.",
+      "researcher_gloss": "Kedudukan penguasa tertinggi Indrapura yang disebut Keyser/Jang de Pertuan dalam korpus VOC 1680–1692",
+      "seat_id": "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA",
+      "source_forms": [
+        "des Indrapourisen Keysers",
+        "keyser van Indrapoura",
+        "Keyser Mametchia",
+        "afgeweken Sulthan van Indrapoura"
+      ],
+      "structure_id": "STRUCT:INDRAPURA_MENJUTA_1680_1692"
+    },
+    {
+      "designation_kind": "DESIGNASI_TOPONIMIK",
+      "evidence": [
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+            "line_end": 40,
+            "line_start": 40,
+            "volume": "NA8492"
+          },
+          "quote": "dat de radjas cheleman van majutta bij hem Was gekomen"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15138,
+            "line_start": 15138,
+            "volume": "GM05"
+          },
+          "quote": "Majutte met eenige Bouginesen en Macassaren etc. aangekomen en bij den Keyser"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Simpul Menjuta / Majutte (perantara diplomatik 1687 & ruang temu 1689)",
+      "note": "[MultiClaimKeyser1680-1692] Penunjukan menurut tempat Menjuta/Majutte: menjadi jalur cincin perundingan Radjas Duachelas pada Jan 1687 (NA 8492 f.0077) dan arena Majutte pada 1689 (GM V).",
+      "researcher_gloss": "Simpul wilayah Menjuta/Majutte sebagai perantara ke Batang Kapas (1687) dan ruang temu pengungsi/penuntut (1689)",
+      "seat_id": "SEAT:INDRAPURA_MENJUTA:MENJUTA_PERANTARA",
+      "source_forms": [
+        "van majutta",
+        "op Majutte",
+        "mantrys van Majutte"
+      ],
+      "structure_id": "STRUCT:INDRAPURA_MENJUTA_1680_1692"
+    },
+    {
       "designation_kind": "DESIGNASI_TOPONIMIK",
       "evidence": [
         {
@@ -12946,6 +13191,40 @@
         "Radja Soeroeassa"
       ],
       "structure_id": "STRUCT:PAGARUYUNG_SURUASO"
+    },
+    {
+      "designation_kind": "JABATAN_ADAT_BERTEMPAT",
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 18819,
+            "line_start": 18819,
+            "volume": "CD3"
+          },
+          "quote": "sloten tusschen Jang de pertuang nang satie, Jang"
+        },
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 18831,
+            "line_start": 18831,
+            "volume": "CD3"
+          },
+          "quote": "du pertuang nang moeda,*) ende de vier jongst aan­"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "individual_identity_claimed": false,
+      "label": "Para penanda tangan bergelar Jang de pertuang pada Akta Painan 23 Jan 1687",
+      "note": "[MultiClaimKeyser1680-1692] Memetakan simpul kontrak Painan 23 Jan 1687 tanpa menyamakan secara mutlak siapa tokoh di balik masing-masing tanda tangan.",
+      "researcher_gloss": "Dua kedudukan berpasangan pada akta CDXCVII Painan 23 Jan 1687 yang berkorespondensi dengan kontrak tipuan VOC di NA 8492 f.0079",
+      "seat_id": "SEAT:PAINAN_AKTA_1687:KONTRAK_JDP",
+      "source_forms": [
+        "Jang de pertuang nang satie",
+        "Jang du pertuang nang moeda"
+      ],
+      "structure_id": "STRUCT:PAINAN_AKTA_1687"
     },
     {
       "designation_kind": "JABATAN_ADAT_BERTEMPAT",
@@ -13337,6 +13616,51 @@
     },
     {
       "confidence": "HIGH",
+      "edge_id": "SE:JDP_MAJUTTE_1689_KURSI",
+      "from_id": "H:JDP_MAJUTTE_1689",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 15138,
+        "line_start": 15138,
+        "volume": "GM05"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Kedatangan Jang di Pertuan dari Silebar ke Majutte pada 1689.",
+      "quote": "Majutte met eenige Bouginesen en Macassaren etc. aangekomen en bij den Keyser",
+      "to_id": "SEAT:INDRAPURA_MENJUTA:MENJUTA_PERANTARA"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:JDP_NANG_MOEDA_1687_PAINAN",
+      "from_id": "H:JDP_NANG_MOEDA_1687",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/cd/CD3.md",
+        "line_end": 18831,
+        "line_start": 18831,
+        "volume": "CD3"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Penanda tangan kedua pada Akta Painan 23 Jan 1687.",
+      "quote": "du pertuang nang moeda,*) ende de vier jongst aan­",
+      "to_id": "SEAT:PAINAN_AKTA_1687:KONTRAK_JDP"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:JDP_NANG_SATIE_1687_PAINAN",
+      "from_id": "H:JDP_NANG_SATIE_1687",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/cd/CD3.md",
+        "line_end": 18819,
+        "line_start": 18819,
+        "volume": "CD3"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Penanda tangan pertama pada Akta Painan 23 Jan 1687.",
+      "quote": "sloten tusschen Jang de pertuang nang satie, Jang",
+      "to_id": "SEAT:PAINAN_AKTA_1687:KONTRAK_JDP"
+    },
+    {
+      "confidence": "HIGH",
       "edge_id": "SE:KANDA_MARADJA_1686_KURSI_BATANG_KAPAS",
       "from_id": "H:PONGELOU_KANDA_MARADJA_BATANG_KAPAS_1686",
       "kind": "MEMBAWAHI",
@@ -13382,6 +13706,36 @@
     },
     {
       "confidence": "HIGH",
+      "edge_id": "SE:KEYSER_INDRAPURA_1680_KURSI",
+      "from_id": "H:KEYSER_INDRAPOERA_1680",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/DR/DR1680.md",
+        "line_end": 17903,
+        "line_start": 17903,
+        "volume": "DR1680"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Atestasi gelar Keyser Indrapura pada DR 1680.",
+      "quote": "mede seecker origineel Maleyts Lriellie van den Radja Jamby, soon des Ludrapourisen",
+      "to_id": "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:KEYSER_MAMETCHIA_1689_KURSI",
+      "from_id": "H:KEYSER_MAMETCHIA_MAJUTTE_1689",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 15146,
+        "line_start": 15146,
+        "volume": "GM05"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Atestasi Keyser Mametchia saat berada di Majutte (1689).",
+      "quote": "Den Keyser Mametchia blijft nog op Majutte en Radja Adil neemt de regeringe",
+      "to_id": "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"
+    },
+    {
+      "confidence": "HIGH",
       "edge_id": "SE:KOLEKTIF_LIMO_KAUM_1721_KURSI",
       "from_id": "H:KOLEKTIF_LIMO_KAUM_1721",
       "kind": "MEMBAWAHI",
@@ -13424,6 +13778,21 @@
       "note": "[BatangKapasSungaiPagu1663-1756] Menautkan atestasi Des 1686 ke kursi Ponglous van songij pago di Sungai Pagu.",
       "quote": "Ponglous van songij pago deradjas duachelas en de sapolaboa",
       "to_id": "SEAT:SUNGAI_PAGU:PONGLOUS"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:RADJA_CHELEMAN_MAJUTTA_1687_KURSI",
+      "from_id": "H:RADJA_CHELEMAN_MAJUTTA_1687",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+        "line_end": 40,
+        "line_start": 40,
+        "volume": "NA8492"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Perantara asal Menjuta pada Jan 1687.",
+      "quote": "dat de radjas cheleman van majutta bij hem Was gekomen",
+      "to_id": "SEAT:INDRAPURA_MENJUTA:MENJUTA_PERANTARA"
     },
     {
       "confidence": "HIGH",
@@ -13543,6 +13912,36 @@
       "note": "[BatangKapasSungaiPagu1663-1756] Dato Sierenare di Sillida dinyatakan berada di bawah pongelou Datto Satty (DR1663 L4522-4524), sembari menjaga daftar pemegang TITLE:SIRY_NARA tetap utuh.",
       "quote": "noch staet Dato Sierenare in Sillida, die aldaer wel de vermogenste endoordringenste",
       "to_id": "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663"
+    },
+    {
+      "confidence": "MEDIUM",
+      "edge_id": "SE:SULTHAN_AFGEWEKEN_1692_KURSI",
+      "from_id": "H:SULTHAN_INDRAPOERA_AFGEWEKEN_1692",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/GM/GeneraleMissiven_5.md",
+        "line_end": 24687,
+        "line_start": 24687,
+        "volume": "GM05"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Sultan Indrapura yang menyingkir pada GM V 1692 (tidak disebut nama diri).",
+      "quote": "geweken Sulthan van Indrapoura tegen Majutta ende de Engelse vrunden aldaar",
+      "to_id": "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"
+    },
+    {
+      "confidence": "HIGH",
+      "edge_id": "SE:SULTHAN_MAMET_CHIA_1681_KURSI",
+      "from_id": "H:SULTHAN_MAMET_CHIA_INDRAPURA_1681",
+      "kind": "MEMBAWAHI",
+      "locator": {
+        "file": "docs/cd/CD3.md",
+        "line_end": 11684,
+        "line_start": 11684,
+        "volume": "CD3"
+      },
+      "note": "[MultiClaimKeyser1680-1692] Atestasi Jang de Pertuan Sultan Mamet-chia, keyser van Indrapoura pada akta 27 Feb 1681.",
+      "quote": "keyser van Indrapoura, en Jang de Pertuan Sulthan Besaar,",
+      "to_id": "SEAT:INDRAPURA_MENJUTA:KEYSER_INDRAPURA"
     },
     {
       "confidence": "HIGH",
@@ -13710,6 +14109,42 @@
       "evidence": [
         {
           "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 11684,
+            "line_start": 11684,
+            "volume": "CD3"
+          },
+          "quote": "keyser van Indrapoura, en Jang de Pertuan Sulthan Besaar,"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0077.txt",
+            "line_end": 40,
+            "line_start": 40,
+            "volume": "NA8492"
+          },
+          "quote": "dat de radjas cheleman van majutta bij hem Was gekomen"
+        },
+        {
+          "locator": {
+            "file": "docs/GM/GeneraleMissiven_5.md",
+            "line_end": 15146,
+            "line_start": 15146,
+            "volume": "GM05"
+          },
+          "quote": "Den Keyser Mametchia blijft nog op Majutte en Radja Adil neemt de regeringe"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "label": "Poros Indrapura–Menjuta (1680–1692): Keyser van Indrapoura, suaka Majutte, dan simpul perantara",
+      "note": "[MultiClaimKeyser1680-1692] Sumber VOC secara konsisten menyebut penguasa Indrapura dengan gelar 'Keyser van Indrapoura' dan 'Jang de Pertuan' (DR 1680, CD III 1681). Pada 1687 (NA 8492 f.0077, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek) tokoh Majutta menjadi perantara cincin Radjas Duachelas ke Batang Kapas, dan pada 1689–1692 (GM V hlm. 324–325, 513) Majutte menjadi tempat suaka Keyser Mametchia serta persinggahan Jang di Pertuan dari Silebar sementara Radja Adil memegang pemerintahan di Indrapura.",
+      "researcher_gloss": "Jaringan kuasa pesisir selatan antara takhta Indrapura ('keyser van Indrapoura') dan distrik Menjuta/Majutte sebagai simpul perantara diplomatik (1687) sekaligus tempat suaka Keyser Mametchia dan Jang di Pertuan (1689–1692)",
+      "structure_id": "STRUCT:INDRAPURA_MENJUTA_1680_1692"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0068.txt",
             "line_end": 6,
             "line_start": 6,
@@ -13729,7 +14164,7 @@
       ],
       "gloss_status": "HYPOTHESIS_RESEARCHER",
       "label": "Limo Kaum (limo kouwen / Limacaon — penyeimbang struktural Minangkabau–Suruaso)",
-      "note": "[LimoKaumDuachelas1686-1721] Laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_UNCHECKED) memposisikan 'limo kouwen' bersama negeri bawahannya sebagai penyeimbang kekuasaan Minangkabau–Suruaso, serta menjadi induk pelindung 'radjas duachelas' (Segangam & Selika). Lebih dari tiga dekade kemudian, GM VII 31 Mar & 30 Nov 1721 (hlm. 540, 564) melaporkan perang terbuka antara rakyat Radja Soeroeassa dan 'die van Limacaon'. Pembanding naskah adat lokal: Undang-Undang Adat Lembaga Minangkabau (L3554-3556) menempatkan 'Limo Kaum dua belas Koto' sebagai poros Laras Caniago.",
+      "note": "[LimoKaumDuachelas1686-1721] Laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek) memposisikan 'limo kouwen' bersama negeri bawahannya sebagai penyeimbang kekuasaan Minangkabau–Suruaso, serta menjadi induk pelindung 'radjas duachelas' (Segangam & Selika). Lebih dari tiga dekade kemudian, GM VII 31 Mar & 30 Nov 1721 (hlm. 540, 564) melaporkan perang terbuka antara rakyat Radja Soeroeassa dan 'die van Limacaon'. Pembanding naskah adat lokal: Undang-Undang Adat Lembaga Minangkabau (L3554-3556) menempatkan 'Limo Kaum dua belas Koto' sebagai poros Laras Caniago.",
       "researcher_gloss": "Negeri induk pedalaman (Limo Kaum / limo kouwen) yang dalam laporan VOC 1687 disebut menjaga perimbangan kuasa terhadap Minangkabau–Suruaso ('het tegen wigt ... van minancabou') dan pada 1721 dilaporkan berperang dengan Suruaso (GM VII)",
       "structure_id": "STRUCT:LIMO_KAUM"
     },
@@ -13781,9 +14216,45 @@
       ],
       "gloss_status": "SOURCE_STATED",
       "label": "Poros Minangkabau–Suruaso & Sekutu (Padang Ganting, Sungai Tarab, Batipuah)",
-      "note": "[LimoKaumDuachelas1686-1721] Dalam laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_UNCHECKED), Minangkabau ('minancabou') dan Suruaso ('sourouassa') dinyatakan sebagai dua negeri milik turun-temurun 'Jang depertuan inder matchahij', sedangkan Padang Ganting, Sungai Tarab ('songj trap'), dan Batipuah ('batipo') merupakan sekutu ('bondgenooten en toegenegene vrinden'). Balasan Padang 6 Apr 1687 (NA 8492 f.0218) memakai cap bundar hitam bertulis putih 'geslagte van iskander zoulcarnaim' untuk 'Jang de pertuan Indermatsiha'. Poros Suruaso kembali berhadapan dengan Limo Kaum pada GM VII 1721.",
+      "note": "[LimoKaumDuachelas1686-1721] Dalam laporan VOC 11 Mar 1687 (NA 8492 f.0068, HTR_DIVERIFIKASI_PENELITI — audit silang GM V/CD3; citra scan NA belum dicek), Minangkabau ('minancabou') dan Suruaso ('sourouassa') dinyatakan sebagai dua negeri milik turun-temurun 'Jang depertuan inder matchahij', sedangkan Padang Ganting, Sungai Tarab ('songj trap'), dan Batipuah ('batipo') merupakan sekutu ('bondgenooten en toegenegene vrinden'). Balasan Padang 6 Apr 1687 (NA 8492 f.0218) memakai cap bundar hitam bertulis putih 'geslagte van iskander zoulcarnaim' untuk 'Jang de pertuan Indermatsiha'. Poros Suruaso kembali berhadapan dengan Limo Kaum pada GM VII 1721.",
       "researcher_gloss": "Dua negeri warisan Jang depertuan Indermasyah (Minangkabau & Suruaso) beserta tiga sekutu utamanya (Padang Ganting, Sungai Tarab, Batipuah) menurut laporan VOC 11 Mar 1687",
       "structure_id": "STRUCT:PAGARUYUNG_SURUASO"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 18819,
+            "line_start": 18819,
+            "volume": "CD3"
+          },
+          "quote": "sloten tusschen Jang de pertuang nang satie, Jang"
+        },
+        {
+          "locator": {
+            "file": "docs/cd/CD3.md",
+            "line_end": 18908,
+            "line_start": 18908,
+            "volume": "CD3"
+          },
+          "quote": "Lager stond: Als getuygen dit van Radja Carbauw, dit van"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0079.txt",
+            "line_end": 9,
+            "line_start": 9,
+            "volume": "NA8492"
+          },
+          "quote": "p.lo chinco off sillida te doen verschijnen, en geveijns delijck"
+        }
+      ],
+      "gloss_status": "SOURCE_STATED",
+      "label": "Akta Painan 23 Januari 1687 (CDXCVII) & korelasi kontrak tipuan VOC atas Radjas Duachelas (NA 8492 f.0079)",
+      "note": "[MultiClaimKeyser1680-1692] Akta CDXCVII (23 Jan 1687, CD III hlm. 423–426) memuat pencabutan seluruh kontrak dengan Inggris oleh dua tokoh bernama 'Jang de pertuang nang satie' dan 'Jang du pertuang nang moeda' di Painan disaksikan Radja Carbauw. Laporan 11 Mar 1687 (NA 8492 f.0078–0079, HTR_DIVERIFIKASI_PENELITI — audit silang CD3; citra scan NA belum dicek) merekam bahwa Radjas Duachelas tinggal di rumah Radja Caroou di Painan sejak 20 Jan 1687 dan Dewan VOC Padang memerintahkan kontrak tipuan ('geveijnsdelijck met haer een contract maecken') dengan klausa pencabutan kontrak Inggris yang identik sebelum menangkap mereka di Salido 27 Jan 1687.",
+      "researcher_gloss": "Perbandingan akta resmi Painan 23 Jan 1687 ('Jang de pertuang nang satie' & 'nang moeda', saksi Radja Carbauw) dengan instruksi rahasia Padang (NA 8492 f.0079) untuk membuat kontrak tipuan pencabut perjanjian EIC bagi Radjas Duachelas",
+      "structure_id": "STRUCT:PAINAN_AKTA_1687"
     },
     {
       "evidence": [

@@ -878,6 +878,17 @@ function renderAnalysis() {
     <h3>Gelar yang tercatat di lebih dari satu tempat</h3><p class="muted">Sebaran tempat belum membuktikan satu garis atau satu orang; hubungan harus tertulis.</p><ul>${state.data.cross_place_titles.map((c) => `<li><b>${esc(c.label)}</b> · ${c.n_places} tempat/polity: ${c.holders.map((h) => `<a href="#" data-focus="${esc(h.id)}">${esc(h.period[0] === h.period[1] ? h.period[0] : h.period[0] + '–' + h.period[1])} ${esc(nameOf(h.place_id))}${h.polity ? ' [' + esc(h.polity) + ']' : ''}</a>`).join('; ')}</li>`).join('')}</ul>
     <h3>Bentuk jabatan/gelar umum di banyak tempat</h3><p class="muted">Jangan ditautkan sebagai satu garis atau satu orang tanpa pernyataan tertulis.</p><ul>${state.data.generic_forms.map((g) => `<li><b>${esc(g.label)}</b> · ${g.n} sebutan di ${g.n_places} tempat (${g.years[0]}–${g.years[1]})${g.status === 'JABATAN_TANPA_NAMA_KECIL' ? ' <span class="badge">jabatan tanpa nama kecil</span>' : ''}${g.note ? ` <small>${esc(g.note)}</small>` : ''}</li>`).join('')}</ul>
     <h3>Nama Ahmad Syah / Agmetchia: ${state.data.ahmad_syah.groups.length} konteks tempat</h3><p class="muted">${esc(state.data.ahmad_syah.note)}</p><ul>${state.data.ahmad_syah.groups.map((g) => `<li><b>${esc(g.place)}</b> · ${g.years.join(', ')} · ${g.n} sebutan: <span lang="nl">${esc(state.data.ahmad_syah.contexts.filter((c) => c.context === g.id).map((c) => c.form).filter((v, i, a) => a.indexOf(v) === i).join(' / '))}</span></li>`).join('')}</ul>
+    ${(() => {
+      const mc = state.data.multiclaim_keyser; if (!mc) return '';
+      const hl = (id) => state.data.hById.get(id)?.label || id;
+      const corob = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'TERKOROBORASI_KORPUS_CETAK').length;
+      const part = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'KOROBORASI_PARSIAL_POLARITAS_GM7').length;
+      const htrOnly = mc.na8492_audit.filter((a) => a.cross_corpus_status === 'HTR_ONLY_BELUM_CEK_CITRA_NA').length;
+      return `<h3>Multi-klaim Keyser / Jang de Pertuan (1680–1692): ${mc.arenas.length} arena</h3>
+        <p class="muted">${esc(mc.note)}</p>
+        <ul>${mc.arenas.map((a) => `<li><b>${esc(a.id)} · ${esc(a.label)}</b> (${esc(a.period)}) — <span class="badge">${esc(a.epistemic_layer)}</span><br>${esc(a.relation_to_pagaruyung_claim)}<br><small>Pemegang: ${a.holder_ids.map((id) => `<a href="#" data-focus="${esc(id)}">${esc(hl(id))}</a>`).join(' · ')}</small><br><small class="warn">${esc(a.caution)}</small></li>`).join('')}</ul>
+        <p class="muted"><b>Audit silang NA 8492 (${mc.na8492_audit.length} butir):</b> ${corob} selaras penuh korpus cetak (GM V / CD III), ${part} koroborasi parsial polaritas (GM VII), ${htrOnly} butir HTR_ONLY menunggu cek citra scan folio NA.</p>`;
+    })()}
     <h3>Belum ada bukti</h3><ul>${state.data.evidence_gaps.map((g) => `<li><b>${esc(g.label)}</b>: ${esc(g.note)}</li>`).join('')}</ul>
     <h3>Cara membaca</h3><ul>${ps.caveats.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
     <p class="muted">Pola yang tampak: sebelum 1660 relasi politik hampir seluruhnya ke Aceh sebagai atasan; pada 1660–1663 pangsa Aceh turun dan permusuhan serta sinyal anti-Aceh muncul, bersama kontrak VOC pertama; sesudahnya VOC menjadi pihak utama. Ini sejalan dengan hipotesis, tetapi sinyal anti-Aceh yang tertulis hanya ${ps.periods.reduce((s0, p) => s0 + p.anti_aceh, 0)} baris dan satu di antaranya (1659) menyebut pesisir terbelah, bukan satu suara.</p>`;
@@ -1003,6 +1014,8 @@ function renderPlacePanel(pl) {
     <dl class="kv"><dt>Glosa</dt><dd>${esc(pl.gloss)}${pl.status === 'HYPOTHESIS_RESEARCHER' ? ' <span class="muted">(hipotesis peneliti)</span>' : ''}</dd>
     <dt>Rentang</dt><dd>${pl.first_year ?? '—'}–${pl.last_year ?? '—'}</dd><dt>Atestasi nama</dt><dd>${pl.n_attestations}</dd><dt>Pemegang garis gelar</dt><dd>${pl.n_holders}</dd>
     ${pl.variants?.length ? `<dt>Ejaan sumber</dt><dd lang="nl">${pl.variants.map(esc).join(', ')}</dd>` : ''}</dl>
+    ${pl.id === 'PLACE:PAINAN' ? renderStructure('STRUCT:PAINAN_AKTA_1687') : ''}
+    ${pl.id === 'PLACE:INDRAPURA' || pl.id === 'PLACE:MENJUTA' ? renderStructure('STRUCT:INDRAPURA_MENJUTA_1680_1692') : ''}
     ${pl.id === 'PLACE:BANDAR_X' ? renderStructure('STRUCT:BANDAR_X') : ''}
     ${pl.id === 'PLACE:BATANGCAPAS' ? renderStructure('STRUCT:BATANG_KAPAS') : ''}
     ${pl.id === 'PLACE:SUNGAI_PAGU' ? renderStructure('STRUCT:SUNGAI_PAGU') : ''}

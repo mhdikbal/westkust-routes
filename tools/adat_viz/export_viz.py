@@ -766,6 +766,8 @@ for _g in PLACE_GLOSS_LIST:
 
 
 UI_FINDINGS = ROOT / "data/research/adat_tree/ui_findings.csv"
+NA8492_AUDIT = ROOT / "data/research/adat_tree/na8492_htr_verification_audit.csv"
+MULTICLAIM_KEYSER = ROOT / "data/research/adat_tree/multiclaim_keyser_jdp_1680_1692.csv"
 PADANG_SUCC = ROOT / "data/research/adat_tree/padang_office_successions.csv"
 PADANG_SUCC_SUMMARY = ROOT / "data/research/adat_tree/padang_office_successions_summary.csv"
 ROYAL_RESULT = ROOT / "data/research/adat_tree/royal_succession_result.json"
@@ -792,6 +794,65 @@ def build_findings(holder_ids):
         out.append({"id": r["id"], "title": r["title"], "summary": r["summary"], "badge": r["badge"], "holder_ids": hs,
                     "caution": r["caution"], "evidence": json.loads(r["evidence"])})
     return out
+
+
+def build_multiclaim_keyser(holder_ids):
+    """Lapisan komparatif multi-klaim Keyser / Jang de Pertuan (1680-1692) beserta audit silang NA 8492."""
+    arenas = []
+    for r in _read_csv(MULTICLAIM_KEYSER):
+        hs = [x for x in r["holder_ids"].split(";") if x]
+        missing = [x for x in hs if x not in holder_ids]
+        if missing:
+            raise ValueError("multiclaim_keyser: pemegang tidak ada: %s" % missing)
+        arenas.append({
+            "id": r["arena_id"],
+            "label": r["arena_label"],
+            "period": r["period"],
+            "places": [x.strip() for x in r["places"].split(";") if x.strip()],
+            "polity_scope": [x.strip() for x in r["polity_scope"].split(";") if x.strip()],
+            "title_forms_source": r["title_forms_source"],
+            "holder_ids": hs,
+            "epistemic_layer": r["epistemic_layer"],
+            "relation_to_pagaruyung_claim": r["relation_to_pagaruyung_claim"],
+            "quote": r["quote"],
+            "locator": {
+                "file": r["locator_file"],
+                "line_start": int(r["locator_line_start"]),
+                "line_end": int(r["locator_line_end"]),
+            },
+            "caution": r["caution"],
+        })
+    na_audit = []
+    for r in _read_csv(NA8492_AUDIT):
+        na_audit.append({
+            "id": r["audit_id"],
+            "scan_id": r["scan_id"],
+            "key_phrase_group": r["key_phrase_group"],
+            "htr_file": r["htr_file"],
+            "htr_line_start": int(r["htr_line_start"]),
+            "htr_line_end": int(r["htr_line_end"]),
+            "htr_quote_verbatim": r["htr_quote_verbatim"],
+            "zip_parity_ok": r["zip_parity_ok"] == "TRUE",
+            "cross_corpus_status": r["cross_corpus_status"],
+            "corroborating_source": r["corroborating_source"],
+            "corroborating_file": r["corroborating_file"],
+            "corroborating_line_start": int(r["corroborating_line_start"]),
+            "corroborating_line_end": int(r["corroborating_line_end"]),
+            "corroborating_quote": r["corroborating_quote"],
+            "epistemic_status": r["epistemic_status"],
+            "paleographic_caveat": r["paleographic_caveat"],
+        })
+    return {
+        "note": (
+            "Gelar 'Keyser' dan 'Jang de Pertuan' (1680-1692) hadir lintas enam arena yang terpisah: "
+            "poros Minangkabau-Suruaso, poros Limo Kaum ke Batang Kapas-Painan-Salido, akta Painan 23 Jan 1687, "
+            "poros Indrapura-Menjuta, gelar pesisir Bayang-Troesang, dan lintasan Ahmad Shah / Raja Sakti. "
+            "Pemetaan ini memisahkan kursi struktur dari individu biologis dan mencatat tegas bagian NA 8492 yang "
+            "telah disilangkan terhadap korpus cetak vs yang masih menunggu cek citra scan folio NA."
+        ),
+        "arenas": arenas,
+        "na8492_audit": na_audit,
+    }
 
 
 def _succ_table(rows_path, summary_path, label, lead, reading=None):
@@ -1152,6 +1213,7 @@ def build(seed_path=SEED):
         "attestations": attestations, "places": places, "cluster_cards": cards,
         "political_summary": political_summary, "polity_anchors": anchors,
         "findings": build_findings({h["id"] for h in holders}),
+        "multiclaim_keyser": build_multiclaim_keyser({h["id"] for h in holders}),
         "succession_patterns": build_succession_patterns(),
         "crosstest": build_crosstest(),
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
