@@ -7,7 +7,7 @@
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css?v=20261223b" />
+  <link rel="stylesheet" href="style.css?v=20261223d" />
 </head>
 <body>
   <header class="top">
@@ -35,7 +35,7 @@
       <button type="button" role="tab" class="tab-btn" data-tab="lapis4" aria-selected="false">4 Lapis Penetapan &amp; Kawin-Mawin</button>
       <button type="button" role="tab" class="tab-btn" data-tab="rvj" aria-selected="false">Raad van Justitie</button>
       <button type="button" role="tab" class="tab-btn" data-tab="misconduct" aria-selected="false">Korupsi &amp; Eksploitasi VOC</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (230)</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (237)</button>
       <button type="button" role="tab" class="tab-btn" data-tab="matriks" aria-selected="false">Matriks NA &amp; Glosarium</button>
     </nav>
   </header>
@@ -55,7 +55,7 @@
     <div class="hero-main">
       <div class="hero-kicker">VOC 1.04.02 · SUMATRA'S WESTKUST · 1670–1788 · CRITICAL ACCOUNTING &amp; FAIR+CARE</div>
       <h2 class="hero-title"><i>Calculative Enclosure</i>: Tambang Emas Salido, Sirkuit Budak Samudra Hindia, &amp; Likuidasi 1738</h2>
-      <p class="hero-sub">Eksplorasi terintegrasi atas korpus cetak Batavia, sensus mikro <code>VOC 7964</code>, <b>230 paket bukti HTR &amp; Ground Truth NA</b>, peta inventaris <b>240 bundel arsip</b>, glosarium tambang WNT, dan rekam jejak individu di balik pembukuan kolonial tanpa koreksi sepihak.</p>
+      <p class="hero-sub">Eksplorasi terintegrasi atas korpus cetak Batavia, sensus mikro <code>VOC 7964</code>, <b>237 paket bukti HTR &amp; Ground Truth NA</b>, peta inventaris <b>240 bundel arsip</b>, glosarium tambang WNT, dan rekam jejak individu di balik pembukuan kolonial tanpa koreksi sepihak.</p>
       <div class="hero-controls-row">
         <div class="hero-phases" id="heroPhasePills" role="group" aria-label="Lompat cepat ke fase penelitian">
           <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 0 (1670-1681)">Fase 0 · 1670–1681</button>
@@ -95,8 +95,10 @@
             <div class="filter-group" id="mapViewPresets" role="group" aria-label="Fokus area peta">
               <button type="button" class="seg-btn active" data-view="ocean">Samudra Hindia</button>
               <button type="button" class="seg-btn" data-view="salido">Fokus Salido–Bandar X</button>
+              <button type="button" class="seg-btn" data-view="paksi">Pesisir Selatan (7 Paksi)</button>
             </div>
             <label class="ev-check"><input type="checkbox" id="toggleBandaSapuluah" checked /> Koridor Banda Sapuluah</label>
+            <label class="ev-check"><input type="checkbox" id="togglePaksiSelatan" checked /> 7 Paksi &amp; Batas Enklave (1681–1687)</label>
           </div>
           <span class="mono-meta" id="mapVoyageCount">17 pelayaran</span>
         </div>
@@ -105,7 +107,7 @@
           <div class="map-canvas-wrap">
             <div id="leafletMap" class="leaflet-map" role="region" aria-label="Peta interaktif Leaflet dan CARTO Samudra Hindia"></div>
             <p class="map-caption">
-              Basemap CARTO (<code>light_all</code> / <code>dark_all</code>) + geometri busur geodesik Atlas <code>silida.org/atlas</code> + koridor konteks <code>banda_sapuluah_v1.geojson</code> (bukan batas kedaulatan). Klik rute, pelabuhan, atau daftar pelayaran untuk membuka kutipan faktur asli.
+              Basemap CARTO (<code>light_all</code> / <code>dark_all</code>) + geometri busur geodesik Atlas <code>silida.org/atlas</code> + koridor <code>banda_sapuluah_v1.geojson</code> + 7 zona pengaruh paksi &amp; 2 garis traktat <code>paksi_pesisir_selatan_v1.geojson</code> (poligon paksi = konteks pengaruh, bukan batas kedaulatan modern; garis tegas = batas galian Salido 1681 &amp; sabuk pantai 100 roeden 1687). Klik objek pada peta atau daftar pelayaran untuk membuka rincian &amp; sumber.
             </p>
           </div>
           <aside class="map-side-list" aria-label="Daftar pelayaran pada peta">
@@ -156,9 +158,9 @@
       <div id="panel-uji" class="tab-panel" role="tabpanel" hidden>
         <div class="panel-controls">
           <div class="filter-group" id="crossScopeFilters" role="group" aria-label="Cakupan uji silang">
-            <button type="button" class="seg-btn active" data-scope="ALL">Semua Uji Silang (21)</button>
+            <button type="button" class="seg-btn active" data-scope="ALL">Semua Uji Silang (23)</button>
             <button type="button" class="seg-btn" data-scope="LITERATUR_CETAK">Literatur × Korpus Cetak (11)</button>
-            <button type="button" class="seg-btn" data-scope="KORPUS_HTR">Korpus Cetak × HTR &amp; Transkribus (10)</button>
+            <button type="button" class="seg-btn" data-scope="KORPUS_HTR">Korpus Cetak × HTR &amp; Transkribus (12)</button>
           </div>
           <select id="verdictSelect" aria-label="Filter hasil uji silang">
             <option value="ALL">Semua Status Uji</option>
@@ -167,7 +169,7 @@
             <option value="TIDAK_TERCAKUP_HAGERDAL">TIDAK_TERCAKUP_HAGERDAL</option>
             <option value="PERLU_KEPUTUSAN_PENELITI">PERLU_KEPUTUSAN_PENELITI</option>
           </select>
-          <span class="mono-meta" id="crossMeta">21 entri uji silang</span>
+          <span class="mono-meta" id="crossMeta">23 entri uji silang</span>
         </div>
         <div class="claims-split">
           <div id="crossListPane" class="claims-list-pane" aria-label="Daftar uji silang sumber"></div>
@@ -386,7 +388,7 @@
         </div>
       </div>
 
-      <!-- TAB 8: EKSPLORER 230 PAKET ARSIP HTR & GROUND TRUTH NA 1.04.02 -->
+      <!-- TAB 8: EKSPLORER 237 PAKET ARSIP HTR & GROUND TRUTH NA 1.04.02 -->
       <div id="panel-htr" class="tab-panel" role="tabpanel" hidden>
         <div class="panel-controls">
           <div class="filter-group" id="htrOpsiFilters" role="group" aria-label="Filter kelompok ekstraksi Opsi A, B, dan C">
@@ -396,17 +398,17 @@
             <button type="button" class="seg-btn" data-hop="OPSI_C">Opsi C · Testamen SWK (14)</button>
           </div>
           <div class="filter-group" id="htrStatusFilters" role="group" aria-label="Filter status verifikasi pindai HTR dan GT">
-            <button type="button" class="seg-btn active" data-rstatus="ALL">Semua (230)</button>
+            <button type="button" class="seg-btn active" data-rstatus="ALL">Semua (237)</button>
             <button type="button" class="seg-btn" data-rstatus="GT_PAGEXML_NA">GT_PAGEXML_NA (17)</button>
             <button type="button" class="seg-btn" data-rstatus="HTR_DIVERIFIKASI_PENELITI">DIVERIFIKASI (86)</button>
-            <button type="button" class="seg-btn" data-rstatus="HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI">HTR_UNCHECKED (127)</button>
+            <button type="button" class="seg-btn" data-rstatus="HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI">HTR_UNCHECKED (134)</button>
           </div>
           <select id="htrPhaseSelect" aria-label="Filter fase Bab IV">
             <option value="ALL">Semua Fase &amp; Tema</option>
           </select>
           <input type="search" id="htrSearch" placeholder="Cari packet_id, inv.nr., scan, kutipan Belanda, atau catatan akuntansi..." />
           <span id="htrInvChip" class="active-chip" hidden></span>
-          <span class="mono-meta" id="htrMeta">230 paket</span>
+          <span class="mono-meta" id="htrMeta">237 paket</span>
         </div>
 
         <div id="htrOpsiBanner" class="opsi-banner" hidden></div>
@@ -569,6 +571,6 @@
     </aside>
   </main>
 
-  <script src="app.js?v=20261223b"></script>
+  <script src="app.js?v=20261223d"></script>
 </body>
 </html>

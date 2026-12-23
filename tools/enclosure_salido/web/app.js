@@ -9,6 +9,8 @@
   let portsLayer = null;
   let bandaSapuluahLayer = null;
   let bandaSapuluahGeo = null;
+  let paksiSelatanLayer = null;
+  let paksiSelatanGeo = null;
   let routeGeomMod = null;
 
   const state = {
@@ -17,6 +19,7 @@
     mapCategory: "ALL",
     mapView: "ocean",
     showBandaSapuluah: true,
+    showPaksiSelatan: true,
     manifestCategory: "ALL",
     manifestSort: "YEAR_ASC",
     manifestSearch: "",
@@ -206,6 +209,24 @@
       htr_summary: "Lampiran No. 12–14 Missive 11 Mar 1687 memuat utusan 'minancabou de keijser van Sumatra' & sketsa benteng Potts (8492_0160), surat Potts ke Tomas Stubs (8492_0166–0167, HTR_DIVERIFIKASI_PENELITI_IKBAL menunggu cek citra NA) ttg 'ampatnan doachelas' (Mentri Ampat nan Duo Selo) dan 11 negeri Sapoelaboad (Singeton→Sungai Tunu, Sahitan→Lakitan, Piaman Pare→Amping Parak, Sinedan terbuka), Sultan Ameh Rajo Lelo Bayang & Orang Kaya Raja Hitam Tarusan (8492_0170), serta kontras retorika Potts 22 Agt OS ke Joan van Mechelen (8492_0171–0172) vs 29 Agt OS ke Bengkulu (BL IOR/G/35/2).",
       baseline_ids: ["HTR-EL-11", "HTR-EL-10", "HTR-EL-01", "ES-CD3-SAPOULO-1687"],
       baseline_summary: "Disilangkan lintas-inventaris dengan NA 8491_0196 (warga Batang Kapas turut merobohkan paggertje EIC), NA 8492_0080–0081 (penyergapan malam 26–27 Jan 1687 terhadap Radjas Duachelas di rumah Panglima Sirij Narra Salido), surat Sultan Indrapura merujuk 'de radja van minancabou Jnde negorij pagger roedjong' & Vaandrig De Lima di Bantayan (8492_0176), NA 8493_0138, serta NA 8494_0133 (jaringan Radja Hitam Tarusan–Zoutan Bessar–Radja dZjaliel–Radja Dosela–Radja Piaman pare di Salido)."
+    },
+    {
+      cross_id: "HTR-XT-11",
+      title: "Fixed-Cost Multiplier Perbudakan · Ekstradisi 8 rx (8491_0098) & Penarikan 120 Budak Tambang (8496_0114)",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "HTR-SLV-01",
+      htr_summary: "Pasal 8 naskah 12 Apr 1686 (HTR-SLV-01) mematok imbalan tangkap buronan 8 rd per budak tambang/Salido/Cingkuk di 10 Bandar sebelum diturunkan menjadi 4 rx pada Jun 1687 (CDXCVIII Pasal 12), sementara pada 5 Mei 1692 (HTR-SLV-02) 120 budak laki-laki terkuat ditarik dari tambang emas untuk ekspedisi militer pesisir.",
+      baseline_ids: ["HTR-SLV-01", "HTR-SLV-02", "HTR-P2-03"],
+      baseline_summary: "Disilangkan dengan GM V hlm. 137 & 414 (rugi f 138.310 periode 1671–1686, 90 impotenten + 70 anak ≈ 24% beban non-produktif, serta 150 sakit & 70 lemah pada 1690) dan catatan Vogel (shift 04.00/20.00 bersenjata, premi 3 Thaler 18 Groschen, ransum anak budak HTR-P2-03): perbudakan tambang bekerja sebagai pengganda biaya tetap (fixed-cost multiplier) dengan subsidi silang militer."
+    },
+    {
+      cross_id: "HTR-XT-12",
+      title: "Calculative Enclosure Kematian & Kemerdekaan · Yudisial Salido 1733, Boedel Cingkuk 1762, & Emansipasi Padang",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "HTR-SLV-03",
+      htr_summary: "Di dalam enklave Tambang Salido (HTR-SLV-03 & HTR-SLV-04, 12–14 Mar 1733), sekretaris tambang E. A. Ziegenhertt dan 8 pejabat Vergaderinge van Justitie mengesahkan wasiat penambang Christoph Willem Phielip Bergen; pada 18 Apr 1762 (HTR-SLV-05 & HTR-SLV-06) boedel pejabat Pulau Cingkuk mencatat 28 coppen claven pribadi beserta piutang lokal 5.116 rx 16.8 atas Koning van Zillida & Radja Carbouw; sedangkan akta Dina van Padang di Ambon 1782 (HTR-SLV-07) & Diana van Padang di Batavia (HTR-TST-09) memagari emansipasi lewat biaya surat dari boedel.",
+      baseline_ids: ["HTR-SLV-03", "HTR-SLV-04", "HTR-SLV-05", "HTR-SLV-06", "HTR-SLV-07", "HTR-TST-09", "HTR-P2-16"],
+      baseline_summary: "Memperlihatkan sisi otentik-prosedural, asimetris, dan asketis-biurokratis pembukuan VOC: wasiat pekerja tambang Eropa diaudit untuk pencairan gaji di Belanda (tetap dipisahkan dari wasiat Jacob Broeg di kapal Meijenberg 6880_0701), pejabat Pulau Cingkuk memelihara jejaring kredit pribadi lintas paksi hingga 1762, dan pembebasan budak perempuan Padang tetap berada di bawah pagar hitung biaya legal."
     }
   ];
 
@@ -226,11 +247,12 @@
 
   async function init() {
     configureProdNav();
-    const [encRes, glossRes, cfgRes, geoRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261223b"))).then((r) => r.json()),
-      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223b"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    const [encRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261223d"))).then((r) => r.json()),
+      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223d"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("./data/banda_sapuluah_v1.geojson?v=20261223b").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./data/banda_sapuluah_v1.geojson?v=20261223d").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./data/paksi_pesisir_selatan_v1.geojson?v=20261223d").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       import("./js/atlas-route-geometry.mjs").catch(() => null)
     ]);
     DATA = encRes;
@@ -240,6 +262,7 @@
     };
     CARTO_KEY = (cfgRes && cfgRes.carto_basemap_key) || "";
     bandaSapuluahGeo = geoRes;
+    paksiSelatanGeo = paksiRes;
     routeGeomMod = geomMod;
 
     populateHtrPhases();
@@ -278,7 +301,61 @@
     applyCartoBasemap();
     routesLayer = window.L.layerGroup().addTo(map);
     portsLayer = window.L.layerGroup().addTo(map);
+    paksiSelatanLayer = window.L.layerGroup().addTo(map);
     bandaSapuluahLayer = window.L.layerGroup().addTo(map);
+
+    if (paksiSelatanGeo) {
+      window.L.geoJSON(paksiSelatanGeo, {
+        style: (feature) => {
+          const p = feature.properties || {};
+          if (p.geometry_semantics === "TREATY_ENCLOSURE_BOUNDARY") {
+            return {
+              color: p.color || "#b91c1c",
+              weight: 3.4,
+              opacity: 0.92,
+              dashArray: null
+            };
+          }
+          return {
+            color: p.color || "#4f6d7a",
+            fillColor: p.color || "#4f6d7a",
+            fillOpacity: 0.14,
+            weight: 1.4,
+            opacity: 0.72,
+            dashArray: "4 4"
+          };
+        },
+        onEachFeature: (feature, layer) => {
+          const p = feature.properties || {};
+          if (p.geometry_semantics === "TREATY_ENCLOSURE_BOUNDARY") {
+            layer.bindTooltip(`<strong>${esc(p.name)}</strong><br>${esc(p.treaty_ref || "")}`, { sticky: true });
+            layer.bindPopup(
+              `<div style="max-width:300px;font-size:12px;line-height:1.45">` +
+              `<strong>${esc(p.name)}</strong><br>` +
+              `<span style="color:#b91c1c;font-weight:600">Garis Traktat Enclosure</span><br>` +
+              `<div><strong>Rujukan:</strong> ${esc(p.treaty_ref)}</div>` +
+              `<div style="margin-top:4px">${esc(p.clause_summary)}</div>` +
+              `</div>`
+            );
+          } else {
+            layer.bindTooltip(
+              `<strong>${esc(p.name)}</strong><br>Zona pengaruh kontekstual — bukan batas wilayah modern`,
+              { sticky: true }
+            );
+            layer.bindPopup(
+              `<div style="max-width:310px;font-size:12px;line-height:1.45">` +
+              `<strong>${esc(p.name)}</strong><br>` +
+              `<em style="color:#666">Zona pengaruh kontekstual (NONBOUNDARY_ZONE) — bukan batas kedaulatan modern</em>` +
+              `<div style="margin-top:5px"><strong>Otoritas:</strong> ${esc(p.authority)}</div>` +
+              `<div><strong>Garam / Fiskal:</strong> ${esc(p.salt_quota)}</div>` +
+              `<div><strong>Fungsi Enclosure:</strong> ${esc(p.enclosure_role)}</div>` +
+              `<div style="margin-top:4px;font-size:11px;color:#555"><strong>Sumber:</strong> ${esc(p.sources)}</div>` +
+              `</div>`
+            );
+          }
+        }
+      }).addTo(paksiSelatanLayer);
+    }
 
     if (bandaSapuluahGeo) {
       window.L.geoJSON(bandaSapuluahGeo, {
@@ -317,6 +394,8 @@
     if (!map) return;
     if (view === "salido") {
       map.setView([-1.38, 100.60], 9);
+    } else if (view === "paksi") {
+      map.setView([-1.65, 100.70], 9);
     } else {
       map.setView([-4.0, 86.0], 4);
     }
@@ -343,6 +422,11 @@
     if (!map || !window.L || !routesLayer || !portsLayer) return;
     routesLayer.clearLayers();
     portsLayer.clearLayers();
+
+    if (paksiSelatanLayer) {
+      if (state.showPaksiSelatan && !map.hasLayer(paksiSelatanLayer)) map.addLayer(paksiSelatanLayer);
+      if (!state.showPaksiSelatan && map.hasLayer(paksiSelatanLayer)) map.removeLayer(paksiSelatanLayer);
+    }
 
     if (bandaSapuluahLayer) {
       if (state.showBandaSapuluah && !map.hasLayer(bandaSapuluahLayer)) map.addLayer(bandaSapuluahLayer);
@@ -1103,7 +1187,7 @@
       } else if (state.htrOpsi === "OPSI_A") {
         bannerEl.hidden = false;
         bannerEl.innerHTML = `<div><strong>Opsi A Aktif · Ekstraksi OBP Padat &amp; Sapu Bersih GT PAGE XML:</strong> Menampilkan <b>28 paket <code>HTR-OBP-*</code></b> (termasuk jilid target <code>8518</code>, <code>8511</code>, <code>8364</code>, <code>7619</code>, <code>8537</code>, <code>8529</code>, <code>8538</code>, <code>8541</code>) + <b>17 paket <code>GT_PAGEXML_NA</code></b> (<code>7964</code>, <code>8536</code>, dll.).</div>
-        <div><button type="button" class="ev-link-btn" data-hop-reset="ALL">Tampilkan Semua 230</button></div>`;
+        <div><button type="button" class="ev-link-btn" data-hop-reset="ALL">Tampilkan Semua 237</button></div>`;
       } else if (state.htrOpsi === "OPSI_B") {
         bannerEl.hidden = false;
         bannerEl.innerHTML = `<div><strong>Opsi B Aktif · Kolasi Transkribus &amp; Uji Silang Korpus Cetak:</strong> Mencakup <code>HTR-BGT-01/02</code> (<code>8488_p396-397_transkribus.md</code>) serta paket <code>HTR_UNCHECKED</code> dengan rujukan silang GM/DR/PB/Vogel &amp; <code>salido_mine_economics_extraction.csv</code>.</div>
@@ -1975,6 +2059,13 @@
       state.showBandaSapuluah = ev.target.checked;
       drawLeafletRoutesAndPorts();
     });
+
+    if ($("togglePaksiSelatan")) {
+      $("togglePaksiSelatan").addEventListener("change", (ev) => {
+        state.showPaksiSelatan = ev.target.checked;
+        drawLeafletRoutesAndPorts();
+      });
+    }
 
     $("mapVoyageList").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-mid]");

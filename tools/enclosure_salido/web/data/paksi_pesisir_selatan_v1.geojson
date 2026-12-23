@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "name": "PAKSI_PESISIR_SELATAN_CONTEXT_AND_ENCLOSURE_1681_1687",
+  "geometry_semantics": "7 contextual non-boundary influence polygons (NONBOUNDARY_ZONE) plus 2 solid treaty-enclosure boundary segments (TREATY_ENCLOSURE_BOUNDARY: CDXLVI 1681 & CDXCVIII 1687).",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.38, -1.14],
+          [100.56, -1.14],
+          [100.62, -1.24],
+          [100.46, -1.26],
+          [100.38, -1.20],
+          [100.38, -1.14]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-01",
+        "name": "Paksi 1 · Tarusan (Troessang / Troussan)",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#4f6d7a",
+        "authority": "Sultan Besar (1667/1681), Radja Hitam (1686–1691), 8–18 mentri/raetsheeren",
+        "salt_quota": "12 coijangs garam VOC (NA 8492_0241)",
+        "enclosure_role": "Pemasok kayu gelondongan & palisade (houthackerije, NA 8490_0312); kontrak tersendiri CD3 D/DI (22 Des 1687); garis trah CDXLVI bersama Bayang & Indrapura.",
+        "sources": "CD3 CDXLVI & D/DI; DR1666–1667 L19976; Vogel L23573–23590; NA 8490_0312; NA 8492_0170/0241; NA 8494_0133"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.46, -1.25],
+          [100.70, -1.24],
+          [100.72, -1.34],
+          [100.53, -1.34],
+          [100.46, -1.31],
+          [100.46, -1.25]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-02",
+        "name": "Paksi 2 · Bayang & Lumpo (Bayang nan Tujuh)",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#5b7c65",
+        "authority": "Sultan Achmet-chia tot Bajang (1667/1681), 12–16 pongoulous (Pulut-pulut sesekali terpisah)",
+        "salt_quota": "8 coijangs garam VOC (NA 8492_0281)",
+        "enclosure_role": "Mengapit sisi utara tambang hingga Sungai Lumpo; pewaris awal penyerahan tanah Salido & Cingkuk (1667/1681) sekaligus rival serangan lewat Lumpo & penawar sewa tambang 1706 (8499_0118–0119).",
+        "sources": "CD2 CCCXVI; CD3 CDXLVI; DR1666–1667 L19970; Vogel L10186–10193, L23575–23578; NA 8499_0118–0119; Darwis Thaib 1965 hlm. 116"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.535, -1.330],
+          [100.690, -1.320],
+          [100.695, -1.380],
+          [100.545, -1.375],
+          [100.535, -1.330]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-03",
+        "name": "Paksi 3 · Enklave Salido, Pulau Cingkuk, & Koridor Tambang",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#9e2a35",
+        "authority": "8 pongoulous (4 Sungai Pagu + 4 XIII Kota); Gouverneur/Panglima Sri Nara (DR1673 L8420: Mamma = Mamak) & substituut Radja Pintu Langit; Hooge Raad 1687 (4 suku Bandar X + 4 pengulu Salido)",
+        "salt_quota": "15 coijangs garam untuk pemerintahan Salido (5 Panglima + 4 Ampat Suku + 4 pengulu Salido, NA 8492_0281)",
+        "enclosure_role": "Pusat ekstraksi bijih & assay, barak budak & afschrijving kematian, Vergaderinge van Justitie tambang (1733, NA 6891), serta boedel & kredit pribadi pejabat Pulau Cingkuk (1762, NA 6855).",
+        "sources": "CD2 CCCXVI; CD3 CDXLVI & CDXCVIII; DR1673 L8420–8438; Vogel L23660–23665; NA 8492_0239/0275/0281; NA 6891_0683–0685; NA 6855_0612–0613"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.545, -1.375],
+          [100.675, -1.375],
+          [100.680, -1.435],
+          [100.555, -1.435],
+          [100.545, -1.375]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-04",
+        "name": "Paksi 4 · Painan & Bungo Pasang (Pynen / Bongepassang)",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#b45309",
+        "authority": "Sultan Sampurna alias Radja Carbouw (vryheer en wettig ervbesitter, CDXLVII 1681; non-trah Bayang–Indrapura–Tarusan) bersama 2–3 regenten",
+        "salt_quota": "5 coijangs garam VOC (NA 8492_0281)",
+        "enclosure_role": "Dataran rata di selatan celah bukit & rawa dari Salido (±1,5 jam jalan kaki); lokasi jalur gerobak tambang (dibatalkan 1690), tambang Painan (GM IV), & persinggahan Radjas Duachelas Jan 1687.",
+        "sources": "CD3 CDXLVII & CDXCVII; DR1663 L34901; GM IV L9182; Vogel L5471–5472, L15243–15273; NA 8492_0078/0241/0281; NA 8494_0041; NA 6855_0613"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.560, -1.440],
+          [100.700, -1.440],
+          [100.960, -1.860],
+          [100.895, -1.915],
+          [100.790, -1.840],
+          [100.620, -1.600],
+          [100.560, -1.440]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-05",
+        "name": "Paksi 5 · Banda Sapuluah (Sapoelo Boabandaars · 10/11 Bandar)",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#7c3aed",
+        "authority": "4 suku (Maleyo, Tigalares, Panny, Campey) melalui 5 Radjas & 46 Pongoulous (Batang Kapas hingga Punggasan / Muara Lagan)",
+        "salt_quota": "Hak muara diganti 54 rx/bandar eens & kuota lewat Hooge Raad Salido (CDXCVIII)",
+        "enclosure_role": "Pintu keluar utama emas Sungai Pagu (Kambang & Batang Kapas), arena bazaar EIC 1686 (Samuel Potts & Radjas Duachelas), serta zona ekstradisi budak tambang (8 rx 1686 -> 4 rx 1687).",
+        "sources": "CD3 CDXCVIII; NA 8491_0098/0178/0196; NA 8492_0070/0166–0172/0239/0260; Vogel L23700–23718"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.830, -1.905],
+          [100.990, -1.900],
+          [100.995, -2.005],
+          [100.845, -2.000],
+          [100.830, -1.905]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-06",
+        "name": "Paksi 6 · Air Haji (Aijerhadje)",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#0284c7",
+        "authority": "8 regenten (Vogel); 3 negorij kecil di rimba; diklaim VOC 'van outs eijgen aende Ecomp=e' (8492_0260)",
+        "salt_quota": "Batas selatan penyegelan garam & sabuk pantai 100 roeden (CDXCVIII Pasal 3)",
+        "enclosure_role": "Pos residen selatan VOC (Joannes Boxel 1692) untuk menyekat pergerakan lada, pengikut Indrapura, & lalu lintas pelabuhan antara Banda Sapuluah dan Indrapura.",
+        "sources": "CD3 CDXCVIII; Vogel L23714; NA 8492_0239/0260; NA 8496_0078–0079"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.855, -2.015],
+          [101.080, -2.015],
+          [101.180, -2.350],
+          [100.960, -2.380],
+          [100.865, -2.140],
+          [100.855, -2.015]
+        ]]
+      },
+      "properties": {
+        "paksi_id": "PAKSI-07",
+        "name": "Paksi 7 · Indrapura, Bantayan, & Manjuto",
+        "geometry_semantics": "NONBOUNDARY_ZONE",
+        "color": "#374151",
+        "authority": "Keyser van Indrapoura Sultan Muhammad Syah + 20 mantri vs 16–18 proatin Manjuto, Radja Adil, & Radja Parampoan (1688–1697)",
+        "salt_quota": "Pembayaran tahunan tetap di Pulau Cingkuk (Vogel 1 Jan 1682) -> sita gerechtigheid f 3.112.2.8",
+        "enclosure_role": "Pemasok lada utama yang terhimpit akumulasi utang VOC (f 3.427.10.-), lelang aset di Salido, blokade VOC–Bugis, dan koalisi taktis dengan EIC serta Radjas Duachelas.",
+        "sources": "CD3 CDXLVI; DR1666–1667 L19965–19966; Vogel L9875–9932, L23768–23788; GM V L10960–10961; NA 8490_0324–0325; NA 8496_0077–0079; NA 8681_0326"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [100.55921198502948, -1.3531125710383205],
+          [100.550, -1.320],
+          [100.625, -1.318],
+          [100.680, -1.345],
+          [100.640, -1.385],
+          [100.558, -1.382],
+          [100.55921198502948, -1.3531125710383205]
+        ]
+      },
+      "properties": {
+        "paksi_id": "ENCL-LINE-SALIDO-1681",
+        "name": "Batas Galian & Enklave Tambang Salido (CDXLVI · 27 Feb 1681)",
+        "geometry_semantics": "TREATY_ENCLOSURE_BOUNDARY",
+        "color": "#b91c1c",
+        "treaty_ref": "CD3 nr. CDXLVI (27 Feb 1681, L11723–11735) & CD2 nr. CCCXVI (Jul 1667)",
+        "clause_summary": "Garis batas legal enklave dari Sungai Lumpo melintasi Sungai Salido ke pegunungan Painan, serta ke timur melewati Klein-Sillida, Songy Salla, Songy Capajang, Moara Tambang, Songy Petty, hingga kaki gunung Songy Aboe dan Pulau Cingkuk (sketsa batas kontekstual berdasar korpus traktat)."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [100.566, -1.390],
+          [100.57932316581737, -1.4634311986156172],
+          [100.6359180383379, -1.580044983728031],
+          [100.67147418108303, -1.6459357852996697],
+          [100.70318030629082, -1.6930029920578376],
+          [100.74275057193047, -1.7447735822160546],
+          [100.77232753457956, -1.797472027864706],
+          [100.84838603262206, -1.8951948212973209],
+          [100.86901602277943, -1.945259562464709]
+        ]
+      },
+      "properties": {
+        "paksi_id": "ENCL-LINE-100ROEDEN-1687",
+        "name": "Sabuk Pantai 100 Roeden Painan–Air Haji (CDXCVIII Pasal 3 · 24 Jun 1687)",
+        "geometry_semantics": "TREATY_ENCLOSURE_BOUNDARY",
+        "color": "#0f766e",
+        "treaty_ref": "CD3 nr. CDXCVIII Pasal 3 (24 Jun 1687) & NA 8492_0260–0262",
+        "clause_summary": "Garis penyegelan sabuk pantai sejauh 100 roeden (sepanjang koridor Painan hingga Air Haji) yang menutup akses perdagangan bebas di sepuluh muara Banda Sapuluah dan mewajibkan penyetoran komoditas ke Pulau Cingkuk/Padang."
+      }
+    }
+  ]
+}
