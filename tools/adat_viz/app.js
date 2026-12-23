@@ -47,7 +47,7 @@ function configureProdNav() {
 
 async function main() {
   configureProdNav();
-  const data = await (await fetch('data/viz_data.json?v=20261217b')).json();
+  const data = await (await fetch('data/viz_data.json?v=20261223a')).json();
   state.data = data;
   data.hById = new Map(data.holders.map((h) => [h.id, h]));
   data.tById = new Map(data.title_lines.map((t) => [t.id, t]));
