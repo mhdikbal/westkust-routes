@@ -12,6 +12,16 @@ pub const REQUIRED_LAYERS: &[&str] = &[
     "HTR_UNCHECKED",
 ];
 
+pub const ALLOWED_EVIDENCE_SOURCE_LAYERS: &[&str] = &[
+    "CD_CETAK",
+    "DR_CETAK",
+    "GM_CETAK",
+    "PB_CETAK",
+    "VOC_7964_DOCX",
+    "HTR_UNCHECKED",
+    "HTR_VERIFIED",
+];
+
 pub const REQUIRED_ORIGINS: &[&str] = &[
     "NIAS",
     "MADAGASCAR",
@@ -921,7 +931,7 @@ fn validate_epistemic_and_quote(
     validate_source_and_quote(
         row_id,
         source_layer,
-        REQUIRED_LAYERS,
+        ALLOWED_EVIDENCE_SOURCE_LAYERS,
         verification_status,
         analytical_text,
         file_path,
