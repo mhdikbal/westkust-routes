@@ -1130,8 +1130,9 @@ def build_network_metrics(holders, edges, attestations, multiclaim):
             },
         },
         "cross_model_note": (
-            "Metrik jaringan ini melengkapi Model 2 (Rantai Markov status kuasa di /linimasa/) dan "
-            "Model 3 (Hawkes Self-Exciting proses perlawanan vs koersi di /riset/pemodelan/)."
+            "Metrik jaringan deskriptif ini mendampingi halaman /riset/pemodelan/ "
+            "(Model 2 Rantai Markov dalam audit denominator dan Model 3 jalur temporal "
+            "deskriptif bebas-jitter; jalur Hawkes waktu-titik terdahulu berstatus arsip eksploratif)."
         ),
         "caution": (
             "Metrik E-I dan Shannon H(t) adalah ukuran deskriptif atas korpus VOC yang dibaca, bergantung pada kepadatan "

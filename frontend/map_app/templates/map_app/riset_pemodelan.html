@@ -118,6 +118,29 @@ footer h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-tra
 footer p{margin:0 0 10px}
 footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);
   border-radius:5px;padding:2px 7px;margin:2px 4px 2px 0;color:var(--muted)}
+.dtp-host{margin:16px 0}
+.dtp-box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.dtp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dtp-controls{display:flex;flex-wrap:wrap;gap:6px}
+.dtp-btn{font-family:var(--sans);font-size:.78rem;font-weight:600;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink);cursor:pointer}
+.dtp-btn.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dtp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:10px 0 14px}
+.dtp-kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.dtp-kpi span{font-size:.76rem;color:var(--muted-dark)}
+.dtp-kpi strong{font-family:var(--mono);font-size:1.05rem}
+.dtp-kpi small{font-size:.74rem;color:var(--muted)}
+.dtp-legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:.78rem;margin:6px 0}
+.dtp-leg-item{display:inline-flex;align-items:center;gap:5px}
+.dtp-leg-item i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.dtp-leg-item i.dtp-leg-line{width:14px;height:2px;background:#000}
+.dtp-svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);margin:6px 0 10px}
+.dtp-table-wrap{overflow-x:auto;margin:8px 0 12px}
+.dtp-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.dtp-table th,.dtp-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.dtp-table th{background:var(--panel-2);font-weight:600}
+.dtp-table tr.is-selected{background:var(--panel-2)}
+.dtp-sub{font-family:var(--serif);font-size:1.02rem;margin:10px 0 6px}
+.dtp-note,.dtp-muted{font-size:.82rem;color:var(--muted-dark);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -150,7 +173,7 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
     <div class="model-status-grid" aria-label="Ringkasan status model">
       <div><strong>MODEL2_MARKOV</strong><span>MARKOV_STATUS_UNVERIFIED</span><small>Status validasi dan denominator sumber belum ditautkan ke paket terminal yang terverifikasi.</small></div>
       <div><strong>MODEL3_HAWKES</strong><span>ARCHIVED_EXPLORATORY_DEPRECATED</span><small>Jalur Hawkes waktu-titik didepresiasi untuk dasar bukti saat ini.</small></div>
-      <div><strong>MODEL3_DESCRIPTIVE_TRANSITION</strong><span>ACTIVE_RECOMMENDED_PATH</span><small>Jalur yang direkomendasikan; visualisasi temporal deskriptif belum dinyatakan selesai.</small></div>
+      <div><strong>MODEL3_DESCRIPTIVE_TRANSITION</strong><span>ACTIVE_RECOMMENDED_PATH</span><small>Jalur temporal deskriptif bebas-jitter yang mempertahankan presisi tanggal &amp; proksi kepadatan arsip kini terpasang di bawah.</small></div>
       <div><strong>MODEL5</strong><span>REVIEW_STATUS_UNVERIFIED</span><small>Status validasi terkini belum diverifikasi dari paket terminal.</small></div>
       <div><strong>MODEL6</strong><span>REVIEW_STATUS_UNVERIFIED</span><small>Status validasi terkini belum diverifikasi dari paket terminal.</small></div>
     </div>
@@ -241,6 +264,9 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
       <p>Probabilitas transisi menggambarkan perpindahan antarstatus dalam representasi data yang digunakan. Nilai tersebut tidak dengan sendirinya membuktikan mekanisme kausal, pilihan politik kolektif, atau perubahan keadaan historis yang benar-benar diamati pada tingkat masyarakat.</p>
     </div>
     <p class="caption">Sel kosong (bukan 0%) berarti keluaran tidak mencatat observasi transisi untuk sel itu; bukan bukti bahwa perpindahan tidak pernah terjadi. Arahkan kursor ke sel untuk melihat angka keluaran tersimpan. Nilai matriks tidak diubah dalam pembaruan status ini.</p>
+    <div class="dtp-host" data-model2-audit data-m2-url="{% static 'map_app/data/model2_markov_audit_v1.json' %}">
+      <div class="dtp-box"><p class="dtp-muted">Memuat paket audit denominator Model 2 Rantai Markov…</p></div>
+    </div>
     {% if dashboard.markov %}
       <div class="plate">{{ dashboard.markov.div|safe }}</div>
     {% else %}
@@ -255,6 +281,9 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
       <p>Registri historis tetap memuat 141 peristiwa. Kualifikasi tanggal untuk model waktu-titik menunjukkan 62 peristiwa memiliki waktu kejadian tepat yang didukung sumber, 21 memerlukan perlakuan interval, dan 58 tidak memenuhi kontrak waktu-titik. Tiga belas konflik episode tetap menjadi batasan eksplisit.</p>
       <p>Jalur Hawkes historis waktu-titik ditangguhkan untuk dasar bukti saat ini. Analisis temporal deskriptif yang mempertahankan tanggal dan interval adalah jalur penerus yang disarankan, tetapi belum dilaksanakan. Belum ada model pengganti yang dipilih.</p>
       <p>Hubungan ketergantungan statistik tidak membuktikan sebab-akibat historis. Audit sumber menetapkan <span class="mono">SOURCE_GROUNDED_CAUSAL_EDGES=0</span> dan <span class="mono">HAWKES_AUTHORIZED_ROWS=0</span>.</p>
+    </div>
+    <div class="dtp-host" data-model3-descriptive data-m3-url="{% static 'map_app/data/model3_descriptive_temporal_v1.json' %}">
+      <div class="dtp-box"><p class="dtp-muted">Memuat visualisasi temporal deskriptif MODEL3_DESCRIPTIVE_TRANSITION…</p></div>
     </div>
     <details class="archive-details">
       <summary>Hawkes waktu-titik terdahulu — arsip eksploratif; artefak asli dipertahankan</summary>
@@ -363,4 +392,5 @@ footer .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:
 {{ dashboard.game_theory.script|safe }}
 </body>
 <script src="{% static 'map_app/js/six_locus_network.js' %}" defer></script>
+<script src="{% static 'map_app/js/descriptive_temporal_panel.js' %}" defer></script>
 </html>
