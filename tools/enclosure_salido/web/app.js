@@ -188,6 +188,15 @@
       htr_summary: "Kolasi penuh transkrip Transkribus docs/NL-HaNA_1.04.02_8488_p396-397_transkribus.md terhadap HTR 8488_0412-0413: borgtogt 26 Jun 1682 oleh Radja van Cambang & empat penghulu Salido serta jaminan Sultan Indrapura 7 Jul 1682.",
       baseline_ids: ["HTR-BGT-02", "ES-CD3-PAUH-1680"],
       baseline_summary: "Merekam pengakuan yurisdiksi politik-dagang di benteng Salido oleh penguasa Indrapura ('sultgan mametchia') dan penghulu setempat berstatus HTR_DIVERIFIKASI_PENELITI."
+    },
+    {
+      cross_id: "HTR-XT-09",
+      title: "Jembatan EIC × VOC · BL IOR G/35/198 ff. 87–90 (18 Sep 1686) × NA 8492 f.0070 (Batang Kapas & Silebar)",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "HTR-EL-11",
+      htr_summary: "Surat Benjamin Bloome dari York Fort ke Samuel Potts & Thomas Stubbs (18 Sep 1686, via Oramkey Lillo) mencatat tulisan Melayu bertanda tangan Potts atas nama 'Raja Mannacabo' (klaim Barrose-Sillibar, pos di Bantam Capas), kritik bahwa konsesi kertas tak berdaya tanpa first possession & pasukan, serta efek domino ke Silebar ('Some great men from ye King of Bantam', stigma 'Bravado').",
+      baseline_ids: ["HTR-EL-11", "HTR-EL-01", "ES-CD3-SAPOULO-1687"],
+      baseline_summary: "Sejajar kronologis-geografis dengan HTR 8492_0070 & GM V hlm. 52 (hadiah 1.000 rd EIC kepada Radjas Duachelas untuk bazaar op Batang Capas, Jul 1686) sebelum Akta Submissie 24 Jun 1687 (HTR-EL-01), serta mengoreksi Veevers (2020: 197) bahwa Batang Kapas di utara Indrapura."
     }
   ];
 
@@ -209,10 +218,10 @@
   async function init() {
     configureProdNav();
     const [encRes, glossRes, cfgRes, geoRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json"))).then((r) => r.json()),
-      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261223a"))).then((r) => r.json()),
+      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223a"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("./data/banda_sapuluah_v1.geojson").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./data/banda_sapuluah_v1.geojson?v=20261223a").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       import("./js/atlas-route-geometry.mjs").catch(() => null)
     ]);
     DATA = encRes;
