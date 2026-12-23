@@ -63,9 +63,103 @@ Dalam korpus lintas-arsip VOC × EIC × *Corpus Diplomaticum III*, klaim setingk
 
 ---
 
-## 5. Status Celah Arsip (Zenodo `11209325` vs NA Den Haag & British Library)
+## 5. Verifikasi Peneliti (Ikbal) & Uji Silang Filologis–Toponim `NA 8492_0166–0167` & `0170`
 
+**Status sumber bagian ini:** `HTR_DIVERIFIKASI_PENELITI_IKBAL` *(anotasi leksikal & toponim oleh peneliti Ikbal pada transkrip `8492_0166–0167` dan `8492_0170`; verifikasi grafis huruf pada manuskrip asli tetap menunggu citra digital Nationaal Archief `1.04.02 inv. 8492`)*.
+
+### A. Pembacaan Gelar & Kelembagaan (`8492_0166` L28–29 & `8492_0170` L14–16)
+1. **`gezeijde keyjsers 2. Zoonen ampatnan doachelas` (`8492_0166` L28–29):**
+   - **Anotasi Peneliti (Ikbal):** Merujuk kepada **`Mentri Ampat nan Duo Selo`** (unsur *ampatnan* mengacu pada lembaga *Mantri nan Ampat* / ***Basa Ampek Balai*** sebagaimana dicatat Westenenk di [westenenk_nagari.md](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/docs/westenenk_nagari.md#L1545-L1585): *Bandaharo* Sungai Tarab, *Kali* Padang Ganting, *Machoedoem* Sumanik, *Indomo* Suruaso; sekaligus sejalan dengan pembagian empat kepala suku utama di *Sapoeloeh Boeah Bandar*—*Paney, Campey, Tigalarech, Malayou*—pada kontrak `15 Maret 1686`, `CD III` `CDLXXXV` L406).
+   - **Pembanding paleografis-HTR untuk cek citra NA:** Dalam korpus `8492_0166–0170`, mesin HTR mencetak empat ejaan berdekatan (`ampatnan doachelas`, `ampatian doarhelas`, `ompatnan daachelas`, `ampatnan doathelas`). Saat citra NA tersedia, perlu diperiksa pula apakah huruf pembawa aslinya memang tertulis `ampat nan` atau merupakan peluluhan ejaan `amptuan` / `omptuan` (*Yang Dipertuan*). Kedua kemungkinan tetap dipegang berdampingan sampai citra NA diperiksa.
+2. **`zultan maas radjalilla, ampanglima gouvernr. van bajang` (`8492_0170` L14–16):**
+   - **Verifikasi Peneliti (Ikbal):** Tokoh ini adalah **Sultan Ameh Rajo Lelo / Lilla**, panglima/gubernur Bayang yang pada `27 Juli 1686` OS mengirim tanda persahabatan kepada Samuel Potts di Batang Kapas (sejajar dengan sebutan *`soutan maradjalilla`* pada `8492_0075, 0077` serta gelar tradisi Minangkabau *Tuanku Sultan Ameh Caniago* pada [UndangAdatLembagaMinang.md](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/docs/UndangAdatLembagaMinang.md#L4827)).
+   - Berpasangan dengan tokoh Tarusan pada baris yang sama: `brancaij baja kiddam gouverneur van trousson` → **Orang Kaya Raja Hitam**, gubernur Tarusan.
+
+### B. Tabel Uji Silang 11 Negeri *Sapoelaboad* (`8492_0166` L30–40) vs Tiga Saksi Primer VOC
+
+Daftar 11 negeri di `8492_0166` L30–40 disusun oleh juru salin VOC (atau mesin HTR) berurutan dari **selatan ke utara**, tetapi mengalami banyak pergeseran huruf awal (`C→P`, `P→S`, `L→S`, `S→T`, `T→A`). Uji silang terhadap tiga saksi primer — kontrak *Corpus Diplomaticum III* `CDXCVIII` ([CD3.md](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/docs/cd/CD3.md#L17980-L18020), `9/24 Juni 1687`), salinan arsipnya `NA 8492_0260` (`24 Juni 1687`), dan laporan komisi VOC `NA 8491_0124` (`20 April 1686`) serta uraian *Bandar Sepuluh* dalam historiografi Kathirithamby-Wells — menghasilkan pemetaan berikut:
+
+| Urutan (S→U) | Bacaan HTR `8492_0166` | Padanan `CD III` (`CDXCVIII`) & `NA 8492_0260` | Padanan `NA 8491_0124` | Identifikasi Toponim & Catatan Koreksi |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `Pongassan` | `Pongassam` / `pongatsam` | `poungassam` *(di daftar lain)* | **Punggasan** (Linggo Sari Baganti). Sesuai. |
+| 2 | `Singeton` | `Songy-Toeno` / `songij toenoen` | `songij toeno` | **Sungai Tunu** (Ranah Pesisir). *Catatan koreksi atas hipotesis awal Siguntua:* Siguntur berada di Teluk Mandeh/Tarusan (jauh di utara Painan–Salido, di luar batas *Banda Sapuluah*); posisi tepat di utara Punggasan adalah Sungai Tunu (`Songy-Toeno` → korup `Singeton`). |
+| 3 | `Sinedan` | *(tidak tercantum persis; `CDXCVIII` memuat `Batoe-Pintoe` di utara)* | — | **Kandidat terbuka (`PERLU_CEK_CITRA_NA`)** di koridor Ranah Pesisir antara Sungai Tunu dan Palangai (kemungkinan variasi salin lokal atau korup huruf). |
+| 4 | `Pelangie` | `Pelangy` / `Pelangi` | `pelange` | **Palangai** (Ranah Pesisir). Sesuai (`8492_0166` L28 & `0169` L23 menyebut Potts menuju/singgah di sini). |
+| 5 | `Sahitan` | `Lakitang` / `lakitang` | `lacitang` | **Lakitan** (Lengayang). *Catatan koreksi atas hipotesis awal Pulau Setan (Teluk Mandeh):* Pulau Setan terletak di kawasan Mandeh/Tarusan di utara Painan, sedangkan ruang geografis di antara Palangai dan Kambang secara konsisten ditempati **Lakitan** (perubahan grafis kursif `L→S`, `k→h`). |
+| 6 | `Pombang` | `Cambang` / `cambang` | `cambang` | **Kambang** (Lengayang; dalam buku harian `8492_0169` L22 dieja `Combang`). Sesuai (*`C→P`*). |
+| 7 | `Siaman pare` | `Piaman-Pare` / `Piaman pare` | `priaman Parra` | **Piaman Parak / Priaman Para** — kini **Amping Parak** (Sutera, Pesisir Selatan). Didukung `NA 8491_0124` yang mencatat *Sontang Bussaar van priaman Parra* di antara pejabat *Sapoelaboabandaars*, serta sejalan dengan daftar bandar Kathirithamby-Wells untuk *Bandar Sepuluh* (*`P→S`*). Bukan Pariaman di utara Padang. |
+| 8 | `Terantie` | `Seranty` / `Serantij` | `ferantij` *(HTR)* | **Surantih** (Sutera). Sesuai (*`S→T`*). |
+| 9 | `Arata` | `Tarato` / `tarata` | `tarata` | **Taratak** (Sutera). Sesuai (huruf awal `T` tereduksi menjadi `A`). |
+| 10 | `Aello` | `Tello` / `tello` | `tello` | **Tello / Taluk (Taluk Kasai)** (`8492_0169` L30 mengeja `tello`; `8492_0202` mengeja `teclo cassij`). Sesuai (*`T→A`*). |
+| 11 | `batang capas` | `Batang-Kapas` / `Batang kappar` | `batang capas` | **Batang Kapas** (bandar paling utara dari *Banda Sapuluah* sebelum masuk wilayah Painan–Salido). |
+
+---
+
+## 6. Ringkasan Kronologis Lengkap (`NA 8492_0153–0176`) & Saksi Lintas-Inventaris (`8491–8494`)
+
+Arsip Inggris yang dirampas VOC di Batang Kapas pada Agustus 1686 tersimpan terjemahan Belandanya pada `NA 1.04.02 inv. 8492, ff. 0153–0176` sebagai **Lampiran No. 12–14** *Missive Sumatra's Westkust 11 Maret 1687* (`8492_0015`). Seluruh transkrip HTR verbatim ke-11 unit dokumen utamanya beserta saksi lintas-inventaris (`8491`, `8492_0080–0081`, `8493`, `8494`) telah dihimpun pada [transkrip-htr-berkas-rampasan-samuel-potts-na8492-0166-0176.md](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/docs/transkrip-htr-berkas-rampasan-samuel-potts-na8492-0166-0176.md) dengan status **`HTR_BELUM_DIVERIFIKASI_CITRA`** *(kecuali bagian `0166–0167` dan entri `0170` L13–17 yang sudah memuat anotasi verifikasi peneliti Ikbal)*.
+
+*(Catatan konversi kalender pada 1686: EIC memakai kalender **Julian / Old Style [OS]**, sedangkan VOC memakai **Gregorian / New Style [NS]** yang lebih maju 10 hari.)*
+
+| Tarikh OS (EIC) | Tarikh NS (VOC) | Sumber (`NA` / `BL`) | Peristiwa Kunci |
+| :--- | :--- | :--- | :--- |
+| Jul–Agt `1685` | Jul–Agt `1685` | `8492_0153–0157` | Rapat dewan & kesepakatan awal Bengkulu/Priaman (*Ralph Ord, Benjamin Bloome, Joshua Charlton, Thomas Stubbs*); pengangkatan sumpah Al-Qur'an, bujukan pengalihan bendera *Kej Patte Quomoloura*, serta rencana penguatan Indrapura (`22 Jul`). |
+| Okt `1685` – Feb `1686` | Okt `1685` – Feb `1686` | `8492_0157–0163` | Laporan **Samuel Potts & Thomas Stubbs** pasca-wafatnya Ralph Ord; `8492_0160` mencatat **sketsa loji/benteng buatan Samuel Potts** (*"geteijkend door Sanuel pots"*) dan **utusan dari Minangkabau** (*"een ambassad=r is tot ons gezonden van de minancabou de keijser van Sumatra"*) yang menawarkan pos utara. |
+| `26 & 28 Mar 1686` | `5 & 7 Apr 1686` | `8492_0165–0166` | Nota **Benjamin Bloome** (York Fort, `26 Mar`) kepada Samuel Potts menagih hasil dagangan; surat **`Eduard stellen`** dari **Punggasan** (*Dongassan*, `28 Mar`) mengenai pembelian kuda Pelangai & ketegangan penjaga Melayu. |
+| `31 Mar / 10 Apr` & `2 Apr 1686` | `10 & 12 Apr 1686` | `8491_0024, 0107–0108` | Laporan VOC atas *Mr. Pots* yang melewati Koto Tengah (*Cottatenga*), serta salinan surat krisis Bloome & Charlton dari Bengkulu (`10–12 Apr`). |
+| Pra-`17 Jul 1686` | Pra-`27 Jul 1686` | `8492_0166–0167` | Samuel Potts menulis kepada `Mr. Tomas Stubs` menyiapkan ekspedisi `33` orang ke Batang Kapas berdasarkan kontrak cap besar Melayu atas 11 negeri *Sapoelaboad* dari `keijser van maniucabou` & `ampatnan doachelas`. |
+| `17–23 Jul 1686` | `27 Jul – 2 Agt 1686` | `8492_0169` | Perjalanan darat Potts dari Indrapura ke muara (*quallo*), Majutta, Punggasan, Pelangai, Kambang, & Tello bersama *Orang Kaya Lela Raja*, Raja Majutta, & *Ampatnan Doachelas*; tiba di Batang Kapas (`23 Jul` OS) dan langsung menerima surat protes VOC. |
+| `24–27 Jul 1686` | `3–6 Agt 1686` | `8492_0169–0170` | Pendirian pagar (*pagger*), pendaratan meriam EIC, penangkapan perahu air VOC; `27 Jul` OS menerima utusan persahabatan *Orang Kaya Raja Hitam* (Tarusan) & **Sultan Ameh Rajo Lelo** (`zultan maas radjalilla`, Bayang). |
+| `28 Jul – 18 Agt 1686` | `7–28 Agt 1686` | `8492_0170–0171` & `8491_0178–0196` | Sekoci VOC dari Salido memblokade sungai (`8 Agt` OS); orang Melayu Salido sempat menolak bertempur melawan *"haer keijser"* (`2–5 Agt` OS); versi VOC (`8491_0178–0196`) merekam negosiasi *Radja de Moedij* dan pembongkaran *paggertje* EIC oleh penduduk Batang Kapas. |
+| `22 Agt 1686` | `1 Sep 1686` | `8492_0171–0172` | Potts menyurati VOC meminta pengembalian 2 orang Inggris, 1 orang Moor, serta *`mijn boecken en papieren`*. Pukul `20.00` (`1 Sep` NS), **Joan van Mechelen** membalas mengirim kertas yang selamat (*sebagian diduga terbakar*) beserta bahan makanan; Potts membalas sangat santun. |
+| `26 Agt 1686` | `5 Sep 1686` | `8492_0172–0173` | **Jan Beethon** di sekoci *Charles* berterima kasih atas suplai VOC dan melaporkan gagalnya penebusan meriam EIC yang dirampas orang Melayu. |
+| `29 Agt 1686` | `8 Sep 1686` | `BL IOR/G/35/2` *(via Veevers 2020)* | Potts melapor resmi dari Indrapura ke York Fort dengan nada keras: VOC dituduh menyerbu secara bermusuhan serta merampok seluruh milik EIC. |
+| `18 Sep 1686` | `28 Sep 1686` | `BL IOR/G/35/198 ff. 87–90` | **Benjamin Bloome** menegur keras Potts & Stubbs, menyatakan surat `29 Agt` tidak sampai lewat *Oramkey Lillo*, dan menyebut tulisan Melayu atas nama `Raja Mannacabo`. |
+| `16 Nov 1686` & `17 Jan 1686/7` | `26 Nov 1686` & `27 Jan 1687` | `8492_0173–0176` | Dua Protes Resmi EIC Indrapura (`Hamon Gibbon, John Field, Thomas Stubbs`) dan surat Melayu Sultan Muhammad Syah kepada VOC serta Vaandrig **De Lima** di Bantayan. |
+| `16–17 Jan 1686/7` *(26–27 Jan NS)* | `26–27 Jan 1687` | `8492_0080–0081` | Penyergapan malam *Radjas Duachelas* di rumah **`Panglima Sirij Narra`** di Salido oleh Sersan **`Jan van Velsen`** dengan `154` personel dari *Blaauwen Hulck* (`2` tewas, `28–34` tawanan dibawa ke Cingkuk & Padang). |
+| `1688–1690` | `10 Agt 1688` & `26 Jul 1690` | `8493_0138` & `8494_0133` | Protes lanjutan EIC menyinggung `Samuel Pats hooft van batang capas` (`8493_0138`), serta laporan VOC (`8494_0133`) mengenai keterlibatan **Radja Hitam** Tarusan bersama *Zoutan Bessar* & *Radja dZjaliel* dengan *Radja Dosela* & *Radja Piaman pare* hingga penangkapan di Salido. |
+
+### Saksi Lintas-Inventaris VOC (`8491`, `8492_0080–0081`, `8493_0138`, `8494_0133`)
+
+1. **Triangulasi `Orang Kaya Raja Hitam` Tarusan (`8492_0170` × `8494_0133`):**  
+   Buku harian Potts pada `27 Juli 1686` OS (`8492_0170` L14–16) mencatat kiriman tanda persahabatan dari Gubernur Tarusan (*`brancaij baja kiddam gouverneur van trousson`* — **Orang Kaya Raja Hitam**). Empat tahun kemudian, laporan `26 Juli 1690` (`8494_0133` L11–25) menyingkap kelanjutan jaringannya: secara lahiriah *Radja Hitam* Tarusan berpihak kepada VOC, namun di balik layar mengutus saudaranya **Zoutan Bessar** dan iparnya **Radja dZjaliel** menemui *Radja Dosela* di Batang Kapas, bersepakat dengan Inggris, lalu membawa *Radja Dosela* bersama **Radja Piaman pare** masuk ke Salido hingga seluruhnya ditangkap dan dibawa ke Padang.
+2. **Pembongkaran *paggertje* EIC & Penyergapan di Rumah *Panglima Sirij Narra* (`8491_0196` × `8492_0080–0081`):**  
+   Laporan `10 Oktober 1686` (`8491_0196` L4–7) menambah perspektif lokal yang absen di surat protes EIC: menurut Kapten Letnan VOC, sebagian penduduk Batang Kapas sendiri turut mengusir pihak Inggris dan merobohkan *paggertje* mereka. Puncak krisis terjadi pada malam `26–27 Januari 1687` (`8492_0080–0081`): alih-alih menginap di rumah Sultan Indrapura seperti pengakuannya, *Radjas Duachelas* menginap di rumah **`Panglima Sirij Narra`** di Salido sebelum disergap pasukan Sersan *Jan van Velsen*. Catatan celah: *naam rolletje* (daftar nama `28–34` tawanan) yang tercantum pada Daftar Isi No. 8 (`8492_0014`) belum ditemukan tersalin pada jilid teks HTR `8492` yang tersedia.
+
+---
+
+## 7. Uji Silang Retorika Samuel Potts (`22 Agt 1686` OS vs `29 Agt 1686` OS)
+
+Penemuan korespondensi `8492_0171–0172` membuka celah kritik sumber yang sangat tajam terhadap laporan resmi EIC di `BL IOR/G/35/2`:
+
+1. **Register Kooperatif–Personal kepada VOC (`22 Agustus 1686` OS / `1 September 1686` NS, `8492_0171–0172`):**  
+   Di Batang Kapas, sesudah bentrokan mereda, Potts menulis dua kali kepada Joan van Mechelen. Ketika Van Mechelen mengembalikan kertas-kertas yang selamat bersama 1 ekor sapi, ½ *aam* arak, 2 botol brendi, kubis, dan 12 apel manis sebagai bantuan cuma-cuma (*"uijt een gunst van E"*), Potts membalas: *"daericq Ut niet genoegsaem voor bedancken kan, icq versoecke dat gij mijn tout, onbeleeft versoeck gelieft ten besten tehouden... verblijve uE: toegenegen vrund"*. Tidak ada nada protes hukum ataupun tuduhan perampasan paksa di surat tersebut; bahkan Jan Beethon empat hari kemudian (`26 Agt 1686` OS, `8492_0172–0173`) juga mengirim surat terima kasih kepada VOC atas suplai minuman dan menyebutkan bahwa meriam EIC dirampas oleh *orang Melayu* yang menuntut uang tebusan tinggi.
+2. **Register Dramatis–Legalistik kepada Atasannya di Bengkulu (`29 Agustus 1686` OS / `8 September 1686` NS, `BL IOR/G/35/2`):**  
+   Hanya **tujuh hari** berselang, setibanya di Indrapura untuk melapor ke York Fort — ekspedisi yang sejak awal dilakukan tanpa otorisasi resmi Bloome (`BL IOR/G/35/198 ff. 88–89`) — Potts merangkai peristiwa yang sama sebagai agresi sepihak Belanda: VOC *"came into our factory in a hostile manner and Robb'd and Plunder'd us of all yt belonged to ye Honble Compa"*. Narasi hukum ini kelak dipakai ulang oleh Hamon Gibbon, John Field, dan Thomas Stubbs dalam **Protes `16 November 1686`** (`8492_0174–0175`).
+3. **Nilai Metodologis bagi Bab 4:**  
+   Persandingan dua arsip ini memperlihatkan bahwa perbedaan nada antara surat lapangan (`8492_0172`) dan laporan birokratik-hukum (`IOR/G/35/2`) dibentuk oleh posisi audiens dan kebutuhan pertanggungjawaban politik masing-masing agen: ke hadapan Komandan VOC di lapangan, Potts memohon pemulihan kertas dan logistik; ke hadapan dewan atasannya di Bengkulu dan Madras, kekalahan di Batang Kapas harus dirumuskan sebagai *casus belli* pelanggaran perdamaian Eropa oleh VOC.
+
+---
+
+## 8. Status Celah Arsip & Panduan Pemesanan Scan Penuh `BL IOR/G/35/2` (29 Agustus 1686)
+
+### A. Status Celah Arsip (Zenodo `11209325` vs NA Den Haag & British Library)
 - **Zenodo `11209325`:** Seluruh berkas teks VOC utama (`HTR results VOC TXT.zip` = `2.013` berkas, termasuk 13 pecahan non-numerik `7872A/B`, `8770.7z`, `9013–9015`, `9524`; dan `Oost-Indische Testamenten TXT.zip` = `51` berkas `6847–6897`) sudah lengkap di lokal, disertai `ijsberg train-val.xlsx` dan 2 XML *ground truth* relevan (`8495_0137`, `8536_0014`). Tidak ada berkas wajib Zenodo yang belum diunduh.
 - **Celah di luar Zenodo yang masih terbuka:**
-  1. **British Library (`BL IOR/G/35/2`):** Surat **Samuel Potts dari Indrapura tanggal 29 Agustus 1686** kepada Benjamin Bloome (laporan langsung serangan Batang Kapas yang menjadi pemicu balasan `ff. 87–90`).
-  2. **Nationaal Archief Den Haag (`1.04.02` di luar batch `7527–9540`):** `inv. 1369` (Thomas de Lima 1681), `inv. 2287` (1734), `inv. 4858` (1723–1725), `inv. 4862` (t.t.), `inv. 11255` (1684–1685), dan `inv. 11257` (*Binnewijzend* 1732).
+  1. **British Library (`BL IOR/G/35/2`):** Surat **Samuel Potts dari Indrapura tanggal 29 Agustus 1686** kepada Bencoolen / Benjamin Bloome (naskah penuh belum tersedia *open access*; baru tersedia kutipan lewat Veevers 2020 hlm. 197 fn. 84).
+  2. **Nationaal Archief Den Haag (`1.04.02` di luar batch `7527–9540`):** `inv. 1369` (Thomas de Lima 1681), `inv. 2287` (1734), `inv. 4858` (1723–1725), `inv. 4862` (t.t.), `inv. 11255` (1684–1685), dan `inv. 11257` (*Binnewijzend* 1732), plus citra digital asli `inv. 8492 ff. 0166–0176` untuk verifikasi grafis HTR.
+
+### B. Tautan Resmi & Draf Pemesanan Scan Penuh via British Library Digitisation Services
+- **Portal Pemesanan Resmi:** `https://www.bl.uk/digitisation` (*British Library Digitisation Services — Online Digitisation Order Form*).
+- **Katalog Verifikasi Shelfmark:** `https://searcharchives.bl.uk/` (cari `IOR/G/35/2` dalam seri `GB 59 IOR/G/35`).
+
+**Draf teks isian formulir siap salin (*copy-paste*):**
+
+```text
+Collection / Series : India Office Records — Sumatra Factory Records (GB 59 IOR/G/35)
+Volume / Shelfmark  : IOR/G/35/2 (Copies of Letters and Consultations, York Fort, Inderapura, 1 Nov. 1685 – 31 Dec. 1692)
+Requested Item      : Letter from Inderapura (Samuel Potts) to Bencoolen / York Fort, dated 29 August 1686
+                      [Optional follow-up letters in the same volume: Inderapura to Bencoolen, 19 October 1686 & 11 December 1686]
+Format Requested    : High-resolution colour digital scans (JPEG/TIFF or PDF)
+Purpose             : Academic historical research (cross-referencing captured EIC correspondence in VOC Nationaal Archief 1.04.02 inv. 8492 and BL IOR/G/35/1 ff. 87–90)
+```
