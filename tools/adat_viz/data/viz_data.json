@@ -28162,6 +28162,20 @@
   },
   {
    "ids": [
+    "H:SIRI_NARA_ORANCAIJA_BALEIJ_1687"
+   ],
+   "n": 1,
+   "names": [
+    "sirij narra (in plaats van sij"
+   ],
+   "place_id": "PLACE:BAROS",
+   "x": 0,
+   "y": 62,
+   "year": 1687,
+   "z": 0
+  },
+  {
+   "ids": [
     "H:SIRE_NARRA_BAROS_1694"
    ],
    "n": 1,
@@ -31507,14 +31521,16 @@
     "H:KOLEKTIF_PENGHULU_PADANG_1713",
     "H:MARADJA_BESAER_PADANG_1713",
     "H:MARAH_LAUT_PADANG_1713",
+    "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
     "H:RADJA_PARAMPOAN_MINANGCABOU_1713"
    ],
-   "n": 5,
+   "n": 6,
    "names": [
     "de penghulus van Padang; pangU",
     "de penghulus van Padang; pangU",
     "Maradja Besaer",
     "Marah Laut",
+    "onse ponglou radja parampouan ",
     "radja parampouan van minangcab"
    ],
    "place_id": "PLACE:PADANG",
@@ -31893,6 +31909,20 @@
    "x": 49,
    "y": 62,
    "year": 1687,
+   "z": 0
+  },
+  {
+   "ids": [
+    "H:RADJA_CARBOU_CINGKUK_KREDIT_1762"
+   ],
+   "n": 1,
+   "names": [
+    "Radja Carbouw"
+   ],
+   "place_id": "PLACE:PAINAN",
+   "x": 49,
+   "y": 137,
+   "year": 1762,
    "z": 0
   },
   {
@@ -33233,11 +33263,13 @@
   },
   {
    "ids": [
-    "H:DATON_SIRI_NARA_SILLIDA_1687"
+    "H:DATON_SIRI_NARA_SILLIDA_1687",
+    "H:RADJA_PINTU_LANGIT_SILLIDA_1687"
    ],
-   "n": 1,
+   "n": 2,
    "names": [
-    "den panglima tot Zillida daton"
+    "den panglima tot Zillida daton",
+    "radja pinto langit (substituut"
    ],
    "place_id": "PLACE:SILLIDA",
    "x": 56,
@@ -35954,6 +35986,16 @@
    "caution": "Gelar yang sama di tempat berbeda belum membuktikan satu garis atau satu orang; hubungan harus tertulis di sumber.",
    "holders": [
     {
+     "id": "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+     "label": "onse ponglou radja parampouan (als borge voor ons)",
+     "period": [
+      1713,
+      1713
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
      "id": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
      "label": "radja parampoan",
      "period": [
@@ -36503,7 +36545,7 @@
      "polity": "BANDAR_X"
     }
    ],
-   "label": "Siry Nara / Sire Nare / Sierinara",
+   "label": "Sri Nara (Siry Nara / Sire Nare / Sierinara)",
    "n_places": 2,
    "place_ids": [
     "PLACE:BONGA_PASSAN",
@@ -39449,6 +39491,14 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:RADJA_CARBOU_PAINAN_1687",
+   "id": "TC:H:RADJA_CARBOU_PAINAN_1687->H:RADJA_CARBOU_CINGKUK_KREDIT_1762",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_CARBOU",
+   "to": "H:RADJA_CARBOU_CINGKUK_KREDIT_1762",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:RADJA_MALAPHAR_1663",
    "id": "TC:H:RADJA_MALAPHAR_1663->H:RADJA_MALAFARCHA_1673",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -39780,7 +39830,15 @@
   },
   {
    "from": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
-   "id": "TC:H:RADJA_PARAMPOAN_PAUH_1710_1711->H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+   "id": "TC:H:RADJA_PARAMPOAN_PAUH_1710_1711->H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+   "id": "TC:H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713->H:RADJA_PARAMPOAN_MINANGCABOU_1713",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "title_line_id": "TITLE:RADJA_PARAMPOWAN",
    "to": "H:RADJA_PARAMPOAN_MINANGCABOU_1713",
@@ -40232,6 +40290,14 @@
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:BANDAR_X",
    "to": "H:GAMPON_MELANGIT_DERTHIEN_HANDELPLAETSEN_1713",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:SIRI_NARA_ORANCAIJA_BALEIJ_1687",
+   "id": "PL:H:SIRI_NARA_ORANCAIJA_BALEIJ_1687->H:MAGA_INKAN_BAROS_1700",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:BAROS",
+   "to": "H:MAGA_INKAN_BAROS_1700",
    "type": "PLACE_LINK"
   },
   {
@@ -41108,7 +41174,15 @@
   },
   {
    "from": "H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682",
-   "id": "PL:H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682->H:SRI_NARA_NOPLACE_1718",
+   "id": "PL:H:BAGINDA_SATTIJ_SILLIDA_BANDAR_X_1682->H:RADJA_PINTU_LANGIT_SILLIDA_1687",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SILLIDA",
+   "to": "H:RADJA_PINTU_LANGIT_SILLIDA_1687",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_PINTU_LANGIT_SILLIDA_1687",
+   "id": "PL:H:RADJA_PINTU_LANGIT_SILLIDA_1687->H:SRI_NARA_NOPLACE_1718",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SILLIDA",
    "to": "H:SRI_NARA_NOPLACE_1718",
@@ -41558,11 +41632,156 @@
    "id": "F06",
    "summary": "GM 1695 menulis \"Sulthan Mangsorsjah\" dan \"Sultan Mansoersjah van Padang\" pada surat yang sama; pernyataan peneliti (2026-12-09) bahwa Mangsor sama dengan Mansur adalah hipotesis, dan pemegang 1692, 1695 tidak ditautkan.",
    "title": "Mangsor dan Mansur: dua ejaan pada satu surat"
+  },
+  {
+   "badge": "SUMBER_VOC",
+   "caution": "Jabatan Gouverneur/Panglima di Salido adalah konstruksi hukum-fiskal VOC (seperti pengamatan Westenenk) di atas penghulu horizontal, bukan puncak adat otonom; korpus lokal 7600-8690 tidak mencatat hadiah meriam untuk Sri Nara Salido.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8422,
+      "line_start": 8420
+     },
+     "quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck"
+    },
+    {
+     "locator": {
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0224.txt",
+      "line_end": 19,
+      "line_start": 19
+     },
+     "quote": "in plaats van siri narra by onderstelling, en niet absoluijt"
+    },
+    {
+     "locator": {
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_7619_0355.txt",
+      "line_end": 65,
+      "line_start": 65
+     },
+     "quote": "dtaenstelling van sirij narra"
+    }
+   ],
+   "holder_ids": [
+    "H:RADJA_CARBOU_PAINAN_1687",
+    "H:DATON_SIRI_NARA_SILLIDA_1687",
+    "H:RADJA_PINTU_LANGIT_SILLIDA_1687",
+    "H:SIRI_NARA_ORANCAIJA_BALEIJ_1687",
+    "H:RADJA_CARBOU_CINGKUK_KREDIT_1762"
+   ],
+   "id": "F07",
+   "summary": "Sumber VOC membedakan vryheer Painan Sultan Sampurna alias Radja Carbou (CD3 CDXLVII 1681; non-trah Bayang-Indrapura-Tarusan; daftar kredit 1762 NA 6855_0613) dari Gouverneur/Panglima Salido Sri Nara yang menurut DR1673 L8420-8438 berasal dari Sungai Pagu. Penulisan literal 'Mamma Siry Narra' pada DR1673 L8420 merujuk gelar Mamak dalam adat Minangkabau (bukan nama diri; pada L8429 & L8437 ditulis Ziri Narra / Siry Narra), dan ia digantikan sementara oleh kemenakannya Radja Pintu Langit 'by onderstelling, en niet absoluijt' (NA 8492_0239; 8496_0224). Homonim pesisir utara Sirij Narra putra Orancaija Baleij (24 Jun 1687, NA 7619_0355) dipisah tegas.",
+   "title": "Painan (Radja Carbou) vs Salido (Sri Nara & Radja Pintu Langit)"
+  },
+  {
+   "badge": "SUMBER_VOC",
+   "caution": "Vogel (1704) merupakan sumber Jerman sezaman yang memadukan pengamatan sendiri dengan catatan Elias Hesse; arsip HTR NA 8496 & 8504 menunggu cek citra scan.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/bsb10468472.txt",
+      "line_end": 9880,
+      "line_start": 9876
+     },
+     "quote": "Kam der Käyser von Indrapoura mit seiner bey sich habenden Suite"
+    },
+    {
+     "locator": {
+      "file": "docs/bsb10468472.txt",
+      "line_end": 9929,
+      "line_start": 9925
+     },
+     "quote": "Er genießet jährlich/ von der Niederländischen Ost Indischen Compagnie eine gewisse Summa Seld"
+    },
+    {
+     "locator": {
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0078.txt",
+      "line_end": 21,
+      "line_start": 21
+     },
+     "quote": "parampoan op de beschuldinge van den resident boxel, haar"
+    },
+    {
+     "locator": {
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0139.txt",
+      "line_end": 21,
+      "line_start": 21
+     },
+     "quote": "onse ponglou radja parampouan, als"
+    }
+   ],
+   "holder_ids": [
+    "H:SULTHAN_MAMET_CHIA_INDRAPURA_1681",
+    "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+    "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713"
+   ],
+   "id": "F08",
+   "summary": "Catatan harian Vogel/Hesse (1 Jan 1682) merekam kedatangan Sultan Mametchia ke Pulau Cingkuk menerima sejumlah uang tahunan VOC untuk kebebasan dagang lada—yang belakangan membeku menjadi penyitaan gerechtigheid (NA 8681_0326) dan krisis suksesi Radja Parampoan: mulai pengaduan penggeledahan rumah di Air Haji (5 Mei 1692, NA 8496_0078) hingga peran penjamin ('als borge voor ons') bersama Panglima Radja di poros Air Bangis (22 Mar 1713, NA 8504_0139).",
+   "title": "Upeti Tahunan Keyser Indrapura (Vogel 1 Jan 1682) & Radja Parampoan (1692–1713)"
+  },
+  {
+   "badge": "CATATAN_EDITOR",
+   "caution": "Rekonstruksi abad ke-19 (Marsden/Bickmore) & cap Maharaja Alif (Sultan Rum) tidak otomatis disamakan dengan penguasa historis Sultan Achmet Chia di korpus VOC.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/travelsineastind00bick.md",
+      "line_end": 15791,
+      "line_start": 15786
+     },
+     "quote": "In 1680 the Sultan Alif died, leaving no heir."
+    },
+    {
+     "locator": {
+      "file": "docs/TheHistoryofSumatra.md",
+      "line_end": 14826,
+      "line_start": 14820
+     },
+     "quote": "disturbancesthatensued uponthedeathofasultanAlif"
+    }
+   ],
+   "holder_ids": [
+    "H:ACHMETCHIA_SEAL_1667",
+    "H:AGMETCHIA_OVERLEDEN_1680",
+    "H:KEYSER_LAMA_1679"
+   ],
+   "id": "F09",
+   "summary": "Bickmore (1868: 470) yang mengutip Marsden (1811: 335) menulis tahun 1680 (bukan 1660-an) sebagai wafatnya 'Sultan Alif' tanpa ahli waris langsung, yang diikuti terbaginya takhta di Suruaso, Pagaruyung, dan Sungai Tarap. Namun arsip sezaman VOC 1660-1691 memakai kata 'Alif' sebagai nama tahun kalender windu dan justru mencatat Paducca Siry Sulthan Achmet Chia (cap 1667, wafat c. 1679-1680) serta Jang de pertuan Indermasyah (1687).",
+   "title": "Sultan Achmet Chia (1667) vs Retrospektif Sultan Alif (1680, Marsden/Bickmore)"
+  },
+  {
+   "badge": "GEJALA_NASKAH_LOKAL",
+   "caution": "Tambo & uraian adat abad ke-20 dibaca sebagai gejala struktural/ideologi lokal (tambo sebagai gejala), bukan kronologi primer pengganti arsip abad ke-17.",
+   "evidence": [
+    {
+     "locator": {
+      "file": "docs/darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md",
+      "line_end": 293,
+      "line_start": 287
+     },
+     "quote": "indo Saripadd, mengendalikan suku Melaju"
+    },
+    {
+     "locator": {
+      "file": "docs/westenenk_nagari.md",
+      "line_end": 3063,
+      "line_start": 3060
+     },
+     "quote": "De „wilde Westkust\" werd niet speciaal tot de rantau gerekend"
+    }
+   ],
+   "holder_ids": [
+    "H:DATON_SIRI_NARA_SILLIDA_1687",
+    "H:RADJA_CARBOU_PAINAN_1687"
+   ],
+   "id": "F10",
+   "summary": "Naskah Darwis Thaib Datuk Sidi Bandaro (1965, hlm. 112-121) menampilkan struktur 4 Basa Sungai Pagu (Melaju, Panai, Kampai, 3 Lareh) yang sejajar dengan 4 Soucos di Hooge Raad Salido (CDXCVIII 1687), menyebut pelabuhan Salido di bawah Sjahbandar Dt. St. Sinaro Adun-adun (korelasi kandidat Sri Nara), dan mencatat kato 'Berdiri Radjo, sekato Alam' tidak masuk ke Tjupak-Usali—selaras dengan Westenenk bahwa Pesisir Barat tidak khusus digolongkan sebagai rantau Pagaruyung.",
+   "title": "Tambo sebagai Gejala: Darwis Thaib (1965) × Westenenk × Paksi Pesisir Selatan"
   }
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "8e503259f9b399561184c6fb9a867b879c9bc10500556c9aab54b876569a2f73"
+  "seed_sha256": "bc4921bde7d7160cd8e22aa1617d54e2e8a28ff1ca5064f10d4cdbe736cca17b"
  },
  "generic_forms": [
   {
@@ -42222,7 +42441,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 353.2,
+   "x_end": 355.6,
    "x_start": 124.0
   }
  ],
@@ -42332,7 +42551,7 @@
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "Paducca Siry Sulthan Achmet Chia",
-   "note": "Cap raja pada akta Painan 1667 (CD2) dan penyerahan strandlanden sebagai aangenomen erfheer (CD3).",
+   "note": "Cap raja pada akta Painan 1667 (CD2) dan penyerahan strandlanden sebagai aangenomen erfheer (CD3). [PaksiSelatan2026] Pembanding literatur abad ke-19: Marsden (1811:335) & Bickmore (1868:470) mencatat wafatnya 'Sultan Alif' pada tahun 1680 tanpa pewaris langsung (bukan tahun 1660-an). Di korpus primer VOC 1660-1691 tidak ditemukan raja bernama Sultan Alif; cap 1667 mencatat Paducca Siry Sulthan Achmet Chia.",
    "period": [
     1667,
     1667
@@ -43462,13 +43681,23 @@
       "volume": "NA8492"
      },
      "quote": "5 d:os voor den panglima"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0078.txt",
+      "line_end": 16,
+      "line_start": 16,
+      "volume": "NA8492"
+     },
+     "quote": "vertrocken de radjas duackelas nasillida"
     }
    ],
    "id": "H:DATON_SIRI_NARA_SILLIDA_1687",
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "den panglima tot Zillida daton sirij narra",
-   "note": "[DualGov1667-1687] Panglima Salido (Daton Sirij Narra) tahun 1687 (NA 8492 f.0275, f.0281): dicatat terpisah dari radja carbouw inde pijnang pada tabel tunggakan f3074.5.1 dan jatah garam 5 coijangs. Bukan tokoh yang sama dengan Radja Carbouw.",
+   "note": "[DualGov1667-1687] Panglima Salido (Daton Sirij Narra) tahun 1687 (NA 8492 f.0275, f.0281): dicatat terpisah dari radja carbouw inde pijnang pada tabel tunggakan f3074.5.1 dan jatah garam 5 coijangs. Bukan tokoh yang sama dengan Radja Carbouw. [PaksiSelatan2026] Penulisan kanonis: Sri Nara ('Mamma' di DR1673 L8420 = Mamak); rumahnya di Salido menjadi tempat persinggahan terakhir Radjas Duachelas pada 26 Jan 1687 sebelum penyergapan VOC (NA 8492_0078).",
    "period": [
     1687,
     1687
@@ -51679,6 +51908,42 @@
   },
   {
    "cluster": {
+    "x": 49.0,
+    "y": 137,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6855_0613.txt",
+      "line_end": 41,
+      "line_start": 41,
+      "volume": "NA6855"
+     },
+     "quote": "Radja Carbouw"
+    }
+   ],
+   "id": "H:RADJA_CARBOU_CINGKUK_KREDIT_1762",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Carbouw",
+   "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Daftar piutang/kredit komisi Pulau Cingkuk tertanggal 18 Apr 1762 mencatat nama gelar 'Radja Carbouw' dengan pos 21.13.14 bersama D' konining van Zillida dan D' Koning van Troujang; tidak disamakan dengan pemegang abad ke-17.",
+   "period": [
+    1762,
+    1762
+   ],
+   "place_hint": "Painan / Pulau Cingkuk",
+   "place_id": "PLACE:PAINAN",
+   "polity": "OTHER",
+   "title_line_id": "TITLE:RADJA_CARBOU",
+   "voc": null,
+   "x": 58.0,
+   "y": 137.0,
+   "z": -8.0
+  },
+  {
+   "cluster": {
     "x": 49.068,
     "y": 62,
     "z": -0.775
@@ -51703,13 +51968,23 @@
       "volume": "NA8492"
      },
      "quote": "5. coijangs aen radja carbouw hooft vande pijnangh."
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0078.txt",
+      "line_end": 15,
+      "line_start": 13,
+      "volume": "NA8492"
+     },
+     "quote": "inde pijnang logerende in 't huijs van radja caroou;"
     }
    ],
    "id": "H:RADJA_CARBOU_PAINAN_1687",
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "radja carbouw inde pijnang",
-   "note": "[DualGov1667-1687] Kepala Painan (radja carbouw inde pijnang / hooft vande pijnangh) tahun 1687 (NA 8492 f.0275, f.0281), tercatat dengan tunggakan f708.15.- dan jatah garam 5 coijangs di daftar berbeda dari Daton Sirij Narra (panglima Salido).",
+   "note": "[DualGov1667-1687] Kepala Painan (radja carbouw inde pijnang / hooft vande pijnangh) tahun 1687 (NA 8492 f.0275, f.0281), tercatat dengan tunggakan f708.15.- dan jatah garam 5 coijangs di daftar berbeda dari Daton Sirij Narra (panglima Salido). [PaksiSelatan2026] Menjadi tuan rumah rombongan bersenjata Radjas Duachelas (500-600 orang) di Painan pada 20 Jan 1687 (NA 8492_0078).",
    "period": [
     1687,
     1687
@@ -55849,6 +56124,42 @@
   },
   {
    "cluster": {
+    "x": 19.917,
+    "y": 88,
+    "z": -0.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0139.txt",
+      "line_end": 27,
+      "line_start": 21,
+      "volume": "NA8504"
+     },
+     "quote": "onse ponglou radja parampouan, als borge voor ons"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "onse ponglou radja parampouan (als borge voor ons)",
+   "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Surat tertanggal 22 Mar 1713 di poros Air Bangis/utara yang menempatkan Panglima Radja Padang beserta 'onse ponglou radja parampouan' sebagai penjamin hukum ('als borge voor ons'); dicatat terpisah dari pemegang tahun lain.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Padang / Air Bangis",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "voc": null,
+   "x": 48.0,
+   "y": 88.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 77.0,
     "y": 67,
     "z": 0.0
@@ -55863,13 +56174,23 @@
       "volume": "NA8496"
      },
      "quote": "missive van panglima Radja syn vrouw radja parampoan uijt tland van jndrapoera gesz: aan den sulthan mangsorsa"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0078.txt",
+      "line_end": 23,
+      "line_start": 20,
+      "volume": "NA8496"
+     },
+     "quote": "tot pijt van panglima radja, om gem: radja parampoan op de beschuldinge van den resident boxel, haar huijs soo schandelijk tevisiteeren"
     }
    ],
    "id": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
    "identity_status": "UNRESOLVED",
    "kind": "TITLED_AT_TIME",
    "label": "radja parampoan",
-   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Istri Panglima Radja (Padang) dan saudari Sultan Mangsorsa; menulis dari tanah Indrapura. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+   "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Istri Panglima Radja (Padang) dan saudari Sultan Mangsorsa; menulis dari tanah Indrapura. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain.  [PaksiSelatan2026] Menulis pengaduan atas penggeledahan rumahnya oleh Residen Air Haji Joannes Boxel ('vjong beloit' 5 Mei 1692, NA 8496_0078).",
    "period": [
     1692,
     1692
@@ -55993,9 +56314,9 @@
   },
   {
    "cluster": {
-    "x": 19.917,
+    "x": 22.038,
     "y": 88,
-    "z": -0.192
+    "z": -0.66
    },
    "evidence": [
     {
@@ -56025,7 +56346,7 @@
    "voc": null,
    "x": 48.0,
    "y": 88.0,
-   "z": 0.0
+   "z": 0.6
   },
   {
    "cluster": {
@@ -57015,6 +57336,53 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 55.594,
+    "y": 62,
+    "z": 0.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8492_0239.txt",
+      "line_end": 20,
+      "line_start": 16,
+      "volume": "NA8492"
+     },
+     "quote": "substit panglima desselfs neest radja pinto langit"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0224.txt",
+      "line_end": 19,
+      "line_start": 18,
+      "volume": "NA8496"
+     },
+     "quote": "aan eenen pintoelangit, in plaats van siri narra by onderstelling, en niet absoluijt"
+    }
+   ],
+   "id": "H:RADJA_PINTU_LANGIT_SILLIDA_1687",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja pinto langit (substituut panglima)",
+   "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Kemenakan ('neeff') Panglima Sri Nara yang diangkat VOC pada 24 Jun 1687 sebagai pengganti sementara ('als substit panglima') selama pamannya hidup karena Sri Nara sudah renta ('oudman, en alkinds'). NA 8496_0224 (5 Mei 1692) menegaskan mandat itu bersifat bersyarat ('by onderstelling, en niet absoluijt').",
+   "period": [
+    1687,
+    1687
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 294.4,
+   "y": 62.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 24.5,
     "y": 82,
     "z": 0.0
@@ -57045,7 +57413,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 294.4,
+   "x": 295.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -57082,7 +57450,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 295.6,
+   "x": 296.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -57119,7 +57487,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 296.8,
+   "x": 298.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -57193,7 +57561,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 298.0,
+   "x": 299.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -57267,7 +57635,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 299.2,
+   "x": 300.4,
    "y": 85.0,
    "z": 1.5
   },
@@ -57304,7 +57672,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 300.4,
+   "x": 301.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -57341,7 +57709,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 301.6,
+   "x": 302.8,
    "y": 96.0,
    "z": 1.5
   },
@@ -57378,7 +57746,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 302.8,
+   "x": 304.0,
    "y": 88.0,
    "z": 1.5
   },
@@ -57425,7 +57793,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 304.0,
+   "x": 305.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -57462,7 +57830,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 305.2,
+   "x": 306.4,
    "y": 91.0,
    "z": 1.5
   },
@@ -57499,7 +57867,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 306.4,
+   "x": 307.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -57536,7 +57904,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 307.6,
+   "x": 308.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -57573,7 +57941,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 308.8,
+   "x": 310.0,
    "y": 92.0,
    "z": 1.5
   },
@@ -57647,7 +58015,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 310.0,
+   "x": 311.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -57684,7 +58052,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 311.2,
+   "x": 312.4,
    "y": 96.0,
    "z": 1.5
   },
@@ -57721,7 +58089,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 312.4,
+   "x": 313.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -57758,7 +58126,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 313.6,
+   "x": 314.8,
    "y": 42.0,
    "z": 1.5
   },
@@ -57795,7 +58163,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 314.8,
+   "x": 316.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -57868,7 +58236,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 316.0,
+   "x": 317.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -57905,7 +58273,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 317.2,
+   "x": 318.4,
    "y": 81.0,
    "z": 1.5
   },
@@ -57942,7 +58310,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 318.4,
+   "x": 319.6,
    "y": 99.0,
    "z": 1.5
   },
@@ -57979,7 +58347,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 319.6,
+   "x": 320.8,
    "y": 99.0,
    "z": 1.5
   },
@@ -58016,7 +58384,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 320.8,
+   "x": 322.0,
    "y": 68.0,
    "z": 1.5
   },
@@ -58125,7 +58493,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 322.0,
+   "x": 323.2,
    "y": 41.5,
    "z": 1.5
   },
@@ -58162,7 +58530,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 323.2,
+   "x": 324.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -58199,7 +58567,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 324.4,
+   "x": 325.6,
    "y": 38.0,
    "z": 1.5
   },
@@ -58356,6 +58724,43 @@
    "x": 80.0,
    "y": 23.0,
    "z": -7.4
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 0.0,
+    "y": 62,
+    "z": 0.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_7619_0355.txt",
+      "line_end": 68,
+      "line_start": 65,
+      "volume": "NA7619"
+     },
+     "quote": "dtaenstelling van sirij narra inplaets van sijn vader"
+    }
+   ],
+   "id": "H:SIRI_NARA_ORANCAIJA_BALEIJ_1687",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "sirij narra (in plaats van sijn vader)",
+   "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Homonim pesisir utara (surat 24 Jun 1687 di jalur Baros/Koto Lama) yang diusulkan menggantikan ayahnya; dipisah tegas dan tidak ditautkan ke TITLE:SIRY_NARA maupun Panglima Sri Nara Salido (NA 8492_0239).",
+   "period": [
+    1687,
+    1687
+   ],
+   "place_hint": "Baros",
+   "place_id": "PLACE:BAROS",
+   "polity": "OTHER",
+   "title_line_id": null,
+   "voc": null,
+   "x": 326.8,
+   "y": 62.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -58544,7 +58949,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 325.6,
+   "x": 328.0,
    "y": 84.0,
    "z": 1.5
   },
@@ -58709,7 +59114,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 326.8,
+   "x": 329.2,
    "y": 62.0,
    "z": 1.5
   },
@@ -58746,7 +59151,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 328.0,
+   "x": 330.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -58902,7 +59307,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 329.2,
+   "x": 331.6,
    "y": 92.0,
    "z": 1.5
   },
@@ -58979,7 +59384,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 330.4,
+   "x": 332.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -59016,7 +59421,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 331.6,
+   "x": 334.0,
    "y": 96.0,
    "z": 1.5
   },
@@ -59053,7 +59458,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 332.8,
+   "x": 335.2,
    "y": 92.0,
    "z": 1.5
   },
@@ -59090,7 +59495,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 334.0,
+   "x": 336.4,
    "y": 92.0,
    "z": 1.5
   },
@@ -59127,7 +59532,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 335.2,
+   "x": 337.6,
    "y": 57.0,
    "z": 1.5
   },
@@ -59330,7 +59735,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 336.4,
+   "x": 338.8,
    "y": 70.0,
    "z": 1.5
   },
@@ -59367,7 +59772,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 337.6,
+   "x": 340.0,
    "y": 70.0,
    "z": 1.5
   },
@@ -59414,7 +59819,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 338.8,
+   "x": 341.2,
    "y": 81.0,
    "z": 1.5
   },
@@ -59451,7 +59856,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 340.0,
+   "x": 342.4,
    "y": 57.0,
    "z": 1.5
   },
@@ -59560,7 +59965,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 341.2,
+   "x": 343.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -59597,7 +60002,7 @@
    "polity": "BAYANG",
    "title_line_id": null,
    "voc": null,
-   "x": 342.4,
+   "x": 344.8,
    "y": 42.0,
    "z": 1.5
   },
@@ -59726,7 +60131,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 343.6,
+   "x": 346.0,
    "y": 57.0,
    "z": 1.5
   },
@@ -59800,7 +60205,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 344.8,
+   "x": 347.2,
    "y": 142.0,
    "z": 1.5
   },
@@ -59874,7 +60279,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 346.0,
+   "x": 348.4,
    "y": 42.0,
    "z": 1.5
   },
@@ -59967,7 +60372,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 347.2,
+   "x": 349.6,
    "y": 130.0,
    "z": 1.5
   },
@@ -60124,7 +60529,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 348.4,
+   "x": 350.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -60161,7 +60566,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 349.6,
+   "x": 352.0,
    "y": 130.0,
    "z": 1.5
   },
@@ -60244,7 +60649,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 350.8,
+   "x": 353.2,
    "y": 38.0,
    "z": 1.5
   },
@@ -60353,7 +60758,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 352.0,
+   "x": 354.4,
    "y": 48.0,
    "z": 1.5
   },
@@ -60426,7 +60831,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 353.2,
+   "x": 355.6,
    "y": 81.0,
    "z": 1.5
   }
@@ -60464,7 +60869,7 @@
      "MINANGKABAU"
     ],
     "quote": "geslagte van iskander zoulcarnaim",
-    "relation_to_pagaruyung_claim": "Poros pewaris langsung Minangkabau–Suruaso yang menolak keabsahan Radjas Duachelas lewat surat dari Sungai Pagu dan duta Masaradja Laxamana.",
+    "relation_to_pagaruyung_claim": "Poros pewaris langsung Minangkabau–Suruaso yang menolak keabsahan Radjas Duachelas lewat surat dari Sungai Pagu dan duta Masaradja Laxamana. Pembanding abad ke-19 (Marsden 1811: 335; Bickmore 1868: 470) menyebut wafatnya 'Sultan Alif' tahun 1680 memecah istana di Suruaso, Pagaruyung, dan Sungai Tarap; namun korpus sezaman VOC 1660–1691 mencatat Sultan Achmet Chia (cap 1667) dan Indermasyah (1687), tanpa raja bernama Sultan Alif.",
     "title_forms_source": "Jang depertuan inder matchahij (dat is den keijser van minaucabou); Jang de pertuan Indermatsiha"
    },
    {
@@ -60523,7 +60928,7 @@
      "BANDAR_X"
     ],
     "quote": "sloten tusschen Jang de pertuang nang satie, Jang",
-    "relation_to_pagaruyung_claim": "Akta CDXCVII menyebut dua pemegang 'Jang de pertuang' bersama saksi Radja Carbauw di Painan; instruksi NA 8492 f.0079 menyingkap bahwa VOC merancang kontrak tipuan pencabut perjanjian EIC bagi Radjas Duachelas pada hari-hari yang sama.",
+    "relation_to_pagaruyung_claim": "Akta CDXCVII menyebut dua pemegang 'Jang de pertuang' bersama saksi Radja Carbauw di Painan; instruksi NA 8492 f.0079 menyingkap bahwa VOC merancang kontrak tipuan pencabut perjanjian EIC bagi Radjas Duachelas pada hari-hari yang sama. Berkas NA 8492_0078 (HTR_DIVERIFIKASI_PENELITI) memerinci bahwa Radjas Duachelas bersama 500–600 pengikut bersenjata lebih dulu menginap di rumah Radja Carbou (Painan, 20 Jan 1687) sebelum berpindah ke rumah Panglima Sri Nara di Salido (26 Jan) dan disergap subuh 27 Jan; gelar Radja Carbouw di Painan-Cingkuk berlanjut hingga daftar piutang 1762 (NA 6855_0613).",
     "title_forms_source": "Jang de pertuang nang satie; Jang du pertuang nang moeda"
    },
    {
@@ -60554,7 +60959,7 @@
      "OTHER"
     ],
     "quote": "Den Keyser Mametchia blijft nog op Majutte en Radja Adil neemt de regeringe waar op Indrapoura.",
-    "relation_to_pagaruyung_claim": "Sultanat pesisir selatan yang memakai gelar 'Keyser van Indrapoura' dan 'Jang de Pertuan' sendiri; tahun 1686 menopang EIC & Radja Piaman Para di Bandar X, 1687 simpul Menjuta mengirim perantara ke Batang Kapas, lalu 1689–1692 terbelah antara Keyser Mametchia (di Majutte) dan Radja Adil. Pada berkas rampasan VOC NA 8492_0176 (HTR_BELUM_DIVERIFIKASI_CITRA), terjemahan surat Melayu Sultan Muhammad Syah & 20 Mantri Indrapura menyatakan penyerahan Indrapura kepada Inggris \"volgens gebot van onse geslagt de radja van minancabou Jnde negorij pagger roedjong\", disertai surat protes kepada Vaandrig De Lima di Bantayan serta Protes EIC 17 Jan 1686/7 (8492_0174: \"door de keijser van jndrapoura met permissie van de minaucabou\").",
+    "relation_to_pagaruyung_claim": "Sultanat pesisir selatan yang memakai gelar 'Keyser van Indrapoura' dan 'Jang de Pertuan' sendiri; Vogel (1 Jan 1682, bsb10468472 L9875–9932) mencatat kunjungan tahunan Keyser van Indrapoura ke Pulau Cingkuk menerima upeti/tunjangan tahunan demi kebebasan dagang lada—yang belakangan membeku menjadi sengketa gerechtigheid (f 3.112.2.8) & utang ganda sebelum penopangan EIC 1686 dan krisis Radja Parampoan vs Radja Adil 1688–1692 (NA 8496_0077–0079, vjong beloit 5 Mei 1692). Pada berkas rampasan VOC NA 8492_0176 (HTR_BELUM_DIVERIFIKASI_CITRA), terjemahan surat Melayu Sultan Muhammad Syah & 20 Mantri Indrapura menyatakan penyerahan Indrapura kepada Inggris \"volgens gebot van onse geslagt de radja van minancabou Jnde negorij pagger roedjong\", disertai surat protes kepada Vaandrig De Lima di Bantayan serta Protes EIC 17 Jan 1686/7 (8492_0174: \"door de keijser van jndrapoura met permissie van de minaucabou\").",
     "title_forms_source": "des Indrapourisen Keysers; Jang de Pertuan Sultan Mamet-chia, keyser van Indrapoura; Keyser Mametchia; de radjas cheleman van majutta; afgeweken Sulthan van Indrapoura"
    },
    {
@@ -70722,7 +71127,7 @@
    "lane_z": 0,
    "last_year": 1755,
    "n_attestations": 70,
-   "n_holders": 29,
+   "n_holders": 30,
    "pattern": "[sz]ill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [
     {
@@ -70857,9 +71262,9 @@
    "id": "PLACE:PAINAN",
    "label": "Painan",
    "lane_z": 0,
-   "last_year": 1687,
+   "last_year": 1762,
    "n_attestations": 30,
-   "n_holders": 9,
+   "n_holders": 10,
    "pattern": "pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\\s*kwartier",
    "researcher_glosses": [],
    "slot_x": 49,
@@ -70896,7 +71301,7 @@
    "lane_z": 0,
    "last_year": 1767,
    "n_attestations": 95,
-   "n_holders": 124,
+   "n_holders": 125,
    "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 21,
@@ -71239,7 +71644,7 @@
    "lane_z": 0,
    "last_year": 1724,
    "n_attestations": 22,
-   "n_holders": 23,
+   "n_holders": 24,
    "pattern": "baros|barus|sinckel|singkel|sillebar|celebar",
    "researcher_glosses": [],
    "slot_x": 0,
@@ -78633,11 +79038,15 @@
  "secondary": {
   "by_id": {
    "H:ACHMETCHIA_SEAL_1667": [
+    "BK68-SULTAN-ALIF-1680",
     "W-1076H-MINANGKABAU-KERINCI-CONTRACT"
    ],
    "H:AGHA_METCHA_LETTER_1667": [
     "W70-RAJA-ALAM-THREE-SONS",
     "W70-THREE-SONS-OF-ISKANDAR"
+   ],
+   "H:AGMETCHIA_OVERLEDEN_1680": [
+    "BK68-SULTAN-ALIF-1680"
    ],
    "H:AGMETTHA_LETTER_1669": [
     "W-1076H-MINANGKABAU-KERINCI-CONTRACT"
@@ -78647,6 +79056,9 @@
    ],
    "H:BONGSOE_1677": [
     "W70-BONGSU-LETTER"
+   ],
+   "H:DATON_SIRI_NARA_SILLIDA_1687": [
+    "DT65-SINARO-ADUN-SALIDO"
    ],
    "H:DEWI_GROOTMOEDER_1673": [
     "W-DEWI-GRANDSON-MUZZAFFAR-1633"
@@ -78713,6 +79125,7 @@
     "W70-KOTA-TENGAH-COLLUSION"
    ],
    "TITLE:ACHMET_CHIA_MINANGKABAU": [
+    "BK68-SULTAN-ALIF-1680",
     "W-1676-RAJA-ALAM-CONTEST",
     "W-AHMAD-SYAH-IBN-ISKANDAR",
     "W70-RAJA-SAKTI-ISKANDAR-DESCENT"
@@ -78743,6 +79156,7 @@
     "W70-KOTA-TENGAH-COLLUSION"
    ],
    "TITLE:SIRY_NARA": [
+    "DT65-SINARO-ADUN-SALIDO",
     "W-SRI-NARA-BUNGA-PASANG"
    ]
   },
@@ -79123,9 +79537,60 @@
     "relation_to_primary": "BERBEDA",
     "source": "WELLS1976",
     "summary_id": "Raja Muzzaffar Syah, cucu Raja Dewi, diangkat Aceh mengatur pemerintahan Inderapura setelah ekspedisi 1633."
+   },
+   {
+    "claim_id": "DT65-SINARO-ADUN-SALIDO",
+    "identity_confirmed": false,
+    "links": [
+     "TITLE:SIRY_NARA",
+     "H:DATON_SIRI_NARA_SILLIDA_1687"
+    ],
+    "note": "Status CANDIDATE_CORRELATION sebagai gejala struktural antara tradisi adat (Darwis Thaib 1965) dan arsip VOC DR1673 L8420-8438 ('Sri Nara', tertulis 'Mamma Siry Narra' di mana Mamma = Mamak). Kesamaan ini bukan identitas biologis.",
+    "page": 116,
+    "quote": "Koto-pelabuhan Salido dibawah pengawasan Sjahbandar Dt. St. Sinaro Adun-adun dahulu berhubungan dengan Sungai Pagu",
+    "relation_to_primary": "SEJALAN",
+    "source": "DARWIS1965",
+    "summary_id": "Darwis Thaib (1965: 116) mencatat Koto-pelabuhan Salido di bawah Sjahbandar Dt. St. Sinaro Adun-adun yang berhubungan dengan Sungai Pagu serta 4 Basa Sungai Pagu (Melaju, Panai, Kampai, 3 Lareh) sejajar dengan 4 Soucos CDXCVIII."
+   },
+   {
+    "claim_id": "BK68-SULTAN-ALIF-1680",
+    "identity_confirmed": false,
+    "links": [
+     "TITLE:ACHMET_CHIA_MINANGKABAU",
+     "H:ACHMETCHIA_SEAL_1667",
+     "H:AGMETCHIA_OVERLEDEN_1680"
+    ],
+    "note": "Kontras kronologi & nama: korpus VOC sezaman 1660-1691 tidak menyebut raja bernama Sultan Alif (Alif dipakai sebagai tahun kalender windu), melainkan Sultan Achmet Chia (cap 1667) yang wafat c. 1679-1680.",
+    "page": 470,
+    "quote": "In 1680 the Sultan Alif died, leaving no heir.",
+    "relation_to_primary": "BERBEDA",
+    "source": "BICKMORE1868",
+    "summary_id": "Bickmore (1868: 470) mengikuti Marsden menyebut tahun 1680 (bukan 1660-an) sebagai tahun wafatnya Sultan Alif tanpa pewaris dan terbelahnya pemerintahan di Suruaso, Pagaruyung, serta Sungai Tarap."
    }
   ],
   "sources": {
+   "BICKMORE1868": {
+    "author": "Albert S. Bickmore",
+    "file": "docs/travelsineastind00bick.md",
+    "issue": "hlm. 470",
+    "journal": "John Murray / Appleton",
+    "note": "Kesaksian abad ke-19 yang mengutip Marsden (1811: 322/335) mengenai wafatnya Sultan Alif tahun 1680.",
+    "pages": "470",
+    "source_type": "SEKUNDER",
+    "title": "Travels in the East Indian Archipelago",
+    "year": 1868
+   },
+   "DARWIS1965": {
+    "author": "Darwis Thaib Datuk Sidi Bandaro",
+    "file": "docs/darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md",
+    "issue": "hlm. 112-121",
+    "journal": "N.V. Nusantara Bukittinggi",
+    "note": "Diolah via OCR lokal dari foto naskah peneliti; dipakai dalam kerangka tambo/naskah lokal sebagai gejala historis, bukan kronologi primer.",
+    "pages": "112-121",
+    "source_type": "SEKUNDER",
+    "title": "Seluk Beluk Adat Minangkabau Bagian I",
+    "year": 1965
+   },
    "WELLS1970": {
     "author": "J. Kathirithamby-Wells",
     "file": "docs/ahmad-shah-ibn-iskandar-and-the-late-17th-century-holy-war-in-indonesia.pdf",
@@ -85861,7 +86326,9 @@
   "GM10",
   "GM11",
   "GM13",
+  "NA6855",
   "NA7612",
+  "NA7619",
   "NA8368",
   "NA8490",
   "NA8491",
@@ -86222,9 +86689,9 @@
    "group": "PAINAN",
    "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
    "id": "TITLE:SIRY_NARA",
-   "label": "Siry Nara / Sire Nare / Sierinara",
+   "label": "Sri Nara (Siry Nara / Sire Nare / Sierinara)",
    "layer": "LOCAL_GELAR",
-   "note": "Gubernur/orangkaya Sillida (Salida) 1663-1672. Bentuk 'Siry Nara Wangsa' (utusan Aceh, DR1659) adalah bentuk lain dan tidak dimasukkan atau disatukan di sini. Kesamaan dengan Datuak Sutan Sinaro adalah hipotesis peneliti.",
+   "note": "Gubernur/orangkaya Sillida (Salida) 1663-1672. Bentuk 'Siry Nara Wangsa' (utusan Aceh, DR1659) adalah bentuk lain dan tidak dimasukkan atau disatukan di sini. Kesamaan dengan Datuak Sutan Sinaro adalah hipotesis peneliti. [PaksiSelatan2026] Penulisan kanonis dibakukan menjadi 'Sri Nara'. Kata 'Mamma' pada DR1673 L8420 ('het geslaghte van Mamma Siry Narra') adalah transkripsi VOC untuk gelar 'Mamak' Minangkabau, bukan nama diri (lihat 'Ziri Narra' L8429 dan 'Siry Narra' L8437 pada surat sama). Kandidat gejala tradisi lokal: Sjahbandar Dt. St. Sinaro Adun-adun (Darwis Thaib 1965 hlm. 116). Dipisah dari homonim Sirij Narra putra Orancaija Baleij (NA 7619_0355).",
    "researcher_gloss": {
     "date": "2026-12-09",
     "gloss": "Datuak Sutan Sinaro, Suku Melayu, raja di Salido (pernyataan peneliti)",

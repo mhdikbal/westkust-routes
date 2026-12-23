@@ -442,7 +442,7 @@
       "holder_id": "H:ACHMETCHIA_SEAL_1667",
       "holder_kind": "TITLED_AT_TIME",
       "identity_status": "UNRESOLVED",
-      "note": "Cap raja pada akta Painan 1667 (CD2) dan penyerahan strandlanden sebagai aangenomen erfheer (CD3).",
+      "note": "Cap raja pada akta Painan 1667 (CD2) dan penyerahan strandlanden sebagai aangenomen erfheer (CD3). [PaksiSelatan2026] Pembanding literatur abad ke-19: Marsden (1811:335) & Bickmore (1868:470) mencatat wafatnya 'Sultan Alif' pada tahun 1680 tanpa pewaris langsung (bukan tahun 1660-an). Di korpus primer VOC 1660-1691 tidak ditemukan raja bernama Sultan Alif; cap 1667 mencatat Paducca Siry Sulthan Achmet Chia.",
       "period": "1667",
       "place_hint": "Minangkabau (pesisir)",
       "source_form": "Paducca Siry Sulthan Achmet Chia",
@@ -1136,12 +1136,21 @@
             "volume": "NA8492"
           },
           "quote": "5 d:os voor den panglima"
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0078.txt",
+            "line_end": 16,
+            "line_start": 16,
+            "volume": "NA8492"
+          },
+          "quote": "vertrocken de radjas duackelas nasillida"
         }
       ],
       "holder_id": "H:DATON_SIRI_NARA_SILLIDA_1687",
       "holder_kind": "TITLED_AT_TIME",
       "identity_status": "UNRESOLVED",
-      "note": "[DualGov1667-1687] Panglima Salido (Daton Sirij Narra) tahun 1687 (NA 8492 f.0275, f.0281): dicatat terpisah dari radja carbouw inde pijnang pada tabel tunggakan f3074.5.1 dan jatah garam 5 coijangs. Bukan tokoh yang sama dengan Radja Carbouw.",
+      "note": "[DualGov1667-1687] Panglima Salido (Daton Sirij Narra) tahun 1687 (NA 8492 f.0275, f.0281): dicatat terpisah dari radja carbouw inde pijnang pada tabel tunggakan f3074.5.1 dan jatah garam 5 coijangs. Bukan tokoh yang sama dengan Radja Carbouw. [PaksiSelatan2026] Penulisan kanonis: Sri Nara ('Mamma' di DR1673 L8420 = Mamak); rumahnya di Salido menjadi tempat persinggahan terakhir Radjas Duachelas pada 26 Jan 1687 sebelum penyergapan VOC (NA 8492_0078).",
       "period": "1687",
       "place_hint": "Sillida",
       "polity": "BANDAR_X",
@@ -6304,6 +6313,28 @@
       "evidence": [
         {
           "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6855_0613.txt",
+            "line_end": 41,
+            "line_start": 41,
+            "volume": "NA6855"
+          },
+          "quote": "Radja Carbouw"
+        }
+      ],
+      "holder_id": "H:RADJA_CARBOU_CINGKUK_KREDIT_1762",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Daftar piutang/kredit komisi Pulau Cingkuk tertanggal 18 Apr 1762 mencatat nama gelar 'Radja Carbouw' dengan pos 21.13.14 bersama D' konining van Zillida dan D' Koning van Troujang; tidak disamakan dengan pemegang abad ke-17.",
+      "period": "1762",
+      "place_hint": "Painan / Pulau Cingkuk",
+      "polity": "OTHER",
+      "source_form": "Radja Carbouw",
+      "title_line_id": "TITLE:RADJA_CARBOU"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0275.txt",
             "line_end": 35,
             "line_start": 35,
@@ -6319,12 +6350,21 @@
             "volume": "NA8492"
           },
           "quote": "5. coijangs aen radja carbouw hooft vande pijnangh."
+        },
+        {
+          "locator": {
+            "file": "data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8492_0078.txt",
+            "line_end": 15,
+            "line_start": 13,
+            "volume": "NA8492"
+          },
+          "quote": "inde pijnang logerende in 't huijs van radja caroou;"
         }
       ],
       "holder_id": "H:RADJA_CARBOU_PAINAN_1687",
       "holder_kind": "TITLED_AT_TIME",
       "identity_status": "UNRESOLVED",
-      "note": "[DualGov1667-1687] Kepala Painan (radja carbouw inde pijnang / hooft vande pijnangh) tahun 1687 (NA 8492 f.0275, f.0281), tercatat dengan tunggakan f708.15.- dan jatah garam 5 coijangs di daftar berbeda dari Daton Sirij Narra (panglima Salido).",
+      "note": "[DualGov1667-1687] Kepala Painan (radja carbouw inde pijnang / hooft vande pijnangh) tahun 1687 (NA 8492 f.0275, f.0281), tercatat dengan tunggakan f708.15.- dan jatah garam 5 coijangs di daftar berbeda dari Daton Sirij Narra (panglima Salido). [PaksiSelatan2026] Menjadi tuan rumah rombongan bersenjata Radjas Duachelas (500-600 orang) di Painan pada 20 Jan 1687 (NA 8492_0078).",
       "period": "1687",
       "place_hint": "Pijnang (Painan)",
       "polity": "OTHER",
@@ -8934,18 +8974,49 @@
       "evidence": [
         {
           "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0139.txt",
+            "line_end": 27,
+            "line_start": 21,
+            "volume": "NA8504"
+          },
+          "quote": "onse ponglou radja parampouan, als borge voor ons"
+        }
+      ],
+      "holder_id": "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+      "holder_kind": "TITLED_AT_TIME",
+      "identity_status": "UNRESOLVED",
+      "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Surat tertanggal 22 Mar 1713 di poros Air Bangis/utara yang menempatkan Panglima Radja Padang beserta 'onse ponglou radja parampouan' sebagai penjamin hukum ('als borge voor ons'); dicatat terpisah dari pemegang tahun lain.",
+      "period": "1713",
+      "place_hint": "Padang / Air Bangis",
+      "polity": "PADANG",
+      "source_form": "onse ponglou radja parampouan (als borge voor ons)",
+      "title_line_id": "TITLE:RADJA_PARAMPOWAN"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
             "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0077.txt",
             "line_end": 26,
             "line_start": 25,
             "volume": "NA8496"
           },
           "quote": "missive van panglima Radja syn vrouw radja parampoan uijt tland van jndrapoera gesz: aan den sulthan mangsorsa"
+        },
+        {
+          "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0078.txt",
+            "line_end": 23,
+            "line_start": 20,
+            "volume": "NA8496"
+          },
+          "quote": "tot pijt van panglima radja, om gem: radja parampoan op de beschuldinge van den resident boxel, haar huijs soo schandelijk tevisiteeren"
         }
       ],
       "holder_id": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
       "holder_kind": "TITLED_AT_TIME",
       "identity_status": "UNRESOLVED",
-      "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Istri Panglima Radja (Padang) dan saudari Sultan Mangsorsa; menulis dari tanah Indrapura. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain. ",
+      "note": "[parampoan_1692_1717] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Istri Panglima Radja (Padang) dan saudari Sultan Mangsorsa; menulis dari tanah Indrapura. Tidak ditautkan dengan pemegang Parampowan lain, ejaan lain, atau tahun lain.  [PaksiSelatan2026] Menulis pengaduan atas penggeledahan rumahnya oleh Residen Air Haji Joannes Boxel ('vjong beloit' 5 Mei 1692, NA 8496_0078).",
       "period": "1692",
       "place_hint": "Ayer Haji / tanah Indrapura",
       "polity": "INDRAPURA",
@@ -9637,6 +9708,37 @@
       "place_hint": "Sapuluh Buah Banda (Priamanpare / Piaman Para)",
       "polity": "BANDAR_X",
       "source_form": "radja piaman para",
+      "title_line_id": null
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8492_0239.txt",
+            "line_end": 20,
+            "line_start": 16,
+            "volume": "NA8492"
+          },
+          "quote": "substit panglima desselfs neest radja pinto langit"
+        },
+        {
+          "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8496_0224.txt",
+            "line_end": 19,
+            "line_start": 18,
+            "volume": "NA8496"
+          },
+          "quote": "aan eenen pintoelangit, in plaats van siri narra by onderstelling, en niet absoluijt"
+        }
+      ],
+      "holder_id": "H:RADJA_PINTU_LANGIT_SILLIDA_1687",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Kemenakan ('neeff') Panglima Sri Nara yang diangkat VOC pada 24 Jun 1687 sebagai pengganti sementara ('als substit panglima') selama pamannya hidup karena Sri Nara sudah renta ('oudman, en alkinds'). NA 8496_0224 (5 Mei 1692) menegaskan mandat itu bersifat bersyarat ('by onderstelling, en niet absoluijt').",
+      "period": "1687",
+      "place_hint": "Sillida",
+      "polity": "BANDAR_X",
+      "source_form": "radja pinto langit (substituut panglima)",
       "title_line_id": null
     },
     {
@@ -10442,6 +10544,28 @@
       "polity": "OTHER",
       "source_form": "Sirij Paducka Maradja, panglima van de bandhaer Galiffa",
       "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR"
+    },
+    {
+      "evidence": [
+        {
+          "locator": {
+            "file": "data/research/htr_extracts/NL-HaNA_1.04.02_7619_0355.txt",
+            "line_end": 68,
+            "line_start": 65,
+            "volume": "NA7619"
+          },
+          "quote": "dtaenstelling van sirij narra inplaets van sijn vader"
+        }
+      ],
+      "holder_id": "H:SIRI_NARA_ORANCAIJA_BALEIJ_1687",
+      "holder_kind": "NAMED_UNBOUND",
+      "identity_status": "UNRESOLVED",
+      "note": "[PaksiSelatan2026] HTR_UNCHECKED (BELUM_DIPERIKSA_CITRA_NA). Homonim pesisir utara (surat 24 Jun 1687 di jalur Baros/Koto Lama) yang diusulkan menggantikan ayahnya; dipisah tegas dan tidak ditautkan ke TITLE:SIRY_NARA maupun Panglima Sri Nara Salido (NA 8492_0239).",
+      "period": "1687",
+      "place_hint": "Baros",
+      "polity": "OTHER",
+      "source_form": "sirij narra (in plaats van sijn vader)",
+      "title_line_id": null
     },
     {
       "evidence": [
@@ -12715,7 +12839,7 @@
       ],
       "gloss": "Sungai Pagu (hipotesis peneliti; teks DR1673 L8421 menulis 'revier Pago', L8438 menulis 'Zongipago')",
       "gloss_status": "HYPOTHESIS_RESEARCHER",
-      "note": "Hipotesis peneliti, bukan temuan sumber; tidak pernah CONFIRMED. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan. Konteks DR1673: keturunan ('geslacht') Mamma Siry Narra disebut dari orang gunung di sungai 'Pago' yang pindah ke Sillida, dan pada surat sama Siry Narra disebut pelayan 'Radja Zongipago'. Sejalan dengan praktik terjemahan 'revier Pagoe' (DR1663 L7019-7020), 'Songy' = sungai, dan saksi independen Vogel (Songy Pagoe).",
+      "note": "Hipotesis peneliti, bukan temuan sumber; tidak pernah CONFIRMED. Ditetapkan atas delegasi peneliti (2026-12-09) mengikuti rekomendasi memo docs/memo-keputusan-pago-dan-ejaan.md; peneliti dapat membatalkan. Konteks DR1673: keturunan ('geslacht') Sri Nara (tertulis 'Mamma Siry Narra' di L8420 di mana 'Mamma' = Mamak, bukan nama diri) disebut dari orang gunung di sungai 'Pago' yang pindah ke Sillida, dan pada surat sama Sri Nara disebut pelayan 'Radja Zongipago'. Sejalan dengan praktik terjemahan 'revier Pagoe' (DR1663 L7019-7020), 'Songy' = sungai, dan saksi independen Vogel (Songy Pagoe).",
       "place_note_id": "PLACE:REVIER_PAGO",
       "source_form": "revier Pago"
     }
@@ -14745,10 +14869,10 @@
     {
       "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
       "individual_identity_claimed": false,
-      "label": "Siry Nara / Sire Nare / Sierinara",
+      "label": "Sri Nara (Siry Nara / Sire Nare / Sierinara)",
       "layer": "LOCAL_GELAR",
       "multi_polity": true,
-      "note": "Gubernur/orangkaya Sillida (Salida) 1663-1672. Bentuk 'Siry Nara Wangsa' (utusan Aceh, DR1659) adalah bentuk lain dan tidak dimasukkan atau disatukan di sini. Kesamaan dengan Datuak Sutan Sinaro adalah hipotesis peneliti.",
+      "note": "Gubernur/orangkaya Sillida (Salida) 1663-1672. Bentuk 'Siry Nara Wangsa' (utusan Aceh, DR1659) adalah bentuk lain dan tidak dimasukkan atau disatukan di sini. Kesamaan dengan Datuak Sutan Sinaro adalah hipotesis peneliti. [PaksiSelatan2026] Penulisan kanonis dibakukan menjadi 'Sri Nara'. Kata 'Mamma' pada DR1673 L8420 ('het geslaghte van Mamma Siry Narra') adalah transkripsi VOC untuk gelar 'Mamak' Minangkabau, bukan nama diri (lihat 'Ziri Narra' L8429 dan 'Siry Narra' L8437 pada surat sama). Kandidat gejala tradisi lokal: Sjahbandar Dt. St. Sinaro Adun-adun (Darwis Thaib 1965 hlm. 116). Dipisah dari homonim Sirij Narra putra Orancaija Baleij (NA 7619_0355).",
       "researcher_gloss": {
         "date": "2026-12-09",
         "gloss": "Datuak Sutan Sinaro, Suku Melayu, raja di Salido (pernyataan peneliti)",

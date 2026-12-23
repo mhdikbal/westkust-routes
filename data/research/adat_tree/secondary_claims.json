@@ -26,6 +26,28 @@
       "file": "docs/ahmad-shah-ibn-iskandar-and-the-late-17th-century-holy-war-in-indonesia.pdf",
       "pdf_page_offset": 46,
       "note": "Teks PDF terpotong di tepi kanan sehingga beberapa kata terpotong; kutipan memuat fragmen apa adanya (OCR: 'Tang' = Yang)."
+    },
+    "DARWIS1965": {
+      "source_type": "SEKUNDER",
+      "author": "Darwis Thaib Datuk Sidi Bandaro",
+      "title": "Seluk Beluk Adat Minangkabau Bagian I",
+      "journal": "N.V. Nusantara Bukittinggi",
+      "issue": "hlm. 112-121",
+      "year": 1965,
+      "pages": "112-121",
+      "file": "docs/darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md",
+      "note": "Diolah via OCR lokal dari foto naskah peneliti; dipakai dalam kerangka tambo/naskah lokal sebagai gejala historis, bukan kronologi primer."
+    },
+    "BICKMORE1868": {
+      "source_type": "SEKUNDER",
+      "author": "Albert S. Bickmore",
+      "title": "Travels in the East Indian Archipelago",
+      "journal": "John Murray / Appleton",
+      "issue": "hlm. 470",
+      "year": 1868,
+      "pages": "470",
+      "file": "docs/travelsineastind00bick.md",
+      "note": "Kesaksian abad ke-19 yang mengutip Marsden (1811: 322/335) mengenai wafatnya Sultan Alif tahun 1680."
     }
   },
   "claims": [
@@ -405,6 +427,35 @@
       "relation_to_primary": "BERBEDA",
       "identity_confirmed": false,
       "note": "Selisih generasi: Wells menyebut Muzzaffar Syah (ayah Sultan Muhammad Syah, hlm. 74) sebagai cucu Raja Dewi, jadi Sultan Muhammad Syah cicit; DR1673 L8359-8360 menyebut Dewi 'grootmoeder van Sulthan Mahometsia'. Bisa karena penyingkatan generasi di surat 1673; tidak diputuskan."
+    },
+    {
+      "claim_id": "DT65-SINARO-ADUN-SALIDO",
+      "source": "DARWIS1965",
+      "page": 116,
+      "quote": "Koto-pelabuhan Salido dibawah pengawasan Sjahbandar Dt. St. Sinaro Adun-adun dahulu berhubungan dengan Sungai Pagu",
+      "summary_id": "Darwis Thaib (1965: 116) mencatat Koto-pelabuhan Salido di bawah Sjahbandar Dt. St. Sinaro Adun-adun yang berhubungan dengan Sungai Pagu serta 4 Basa Sungai Pagu (Melaju, Panai, Kampai, 3 Lareh) sejajar dengan 4 Soucos CDXCVIII.",
+      "links": [
+        "TITLE:SIRY_NARA",
+        "H:DATON_SIRI_NARA_SILLIDA_1687"
+      ],
+      "relation_to_primary": "SEJALAN",
+      "identity_confirmed": false,
+      "note": "Status CANDIDATE_CORRELATION sebagai gejala struktural antara tradisi adat (Darwis Thaib 1965) dan arsip VOC DR1673 L8420-8438 ('Sri Nara', tertulis 'Mamma Siry Narra' di mana Mamma = Mamak). Kesamaan ini bukan identitas biologis."
+    },
+    {
+      "claim_id": "BK68-SULTAN-ALIF-1680",
+      "source": "BICKMORE1868",
+      "page": 470,
+      "quote": "In 1680 the Sultan Alif died, leaving no heir.",
+      "summary_id": "Bickmore (1868: 470) mengikuti Marsden menyebut tahun 1680 (bukan 1660-an) sebagai tahun wafatnya Sultan Alif tanpa pewaris dan terbelahnya pemerintahan di Suruaso, Pagaruyung, serta Sungai Tarap.",
+      "links": [
+        "TITLE:ACHMET_CHIA_MINANGKABAU",
+        "H:ACHMETCHIA_SEAL_1667",
+        "H:AGMETCHIA_OVERLEDEN_1680"
+      ],
+      "relation_to_primary": "BERBEDA",
+      "identity_confirmed": false,
+      "note": "Kontras kronologi & nama: korpus VOC sezaman 1660-1691 tidak menyebut raja bernama Sultan Alif (Alif dipakai sebagai tahun kalender windu), melainkan Sultan Achmet Chia (cap 1667) yang wafat c. 1679-1680."
     }
   ]
 }

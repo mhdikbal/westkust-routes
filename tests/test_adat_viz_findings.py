@@ -21,7 +21,7 @@ class Findings(unittest.TestCase):
 
     def test_findings_cards(self):
         F = self.d["findings"]
-        self.assertEqual([f["id"] for f in F], ["F01", "F02", "F03", "F04", "F05", "F06"])
+        self.assertEqual([f["id"] for f in F], ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10"])
         hid = {h["id"] for h in self.d["holders"]}
         for f in F:
             self.assertIn(f["badge"], BADGES, f["id"])
@@ -39,6 +39,11 @@ class Findings(unittest.TestCase):
         self.assertEqual(by["F06"]["badge"], "HIPOTESIS_PENELITI")
         self.assertIn("tidak ditautkan", by["F06"]["summary"])
         self.assertIn("Radja Parampowan", by["F01"]["summary"])
+        self.assertIn("Sri Nara", by["F07"]["summary"])
+        self.assertIn("Mamak", by["F07"]["summary"])
+        self.assertIn("1682", by["F08"]["title"])
+        self.assertIn("1680", by["F09"]["title"])
+        self.assertIn("Darwis Thaib", by["F10"]["title"])
 
     def test_succession_patterns(self):
         sp = self.d["succession_patterns"]
