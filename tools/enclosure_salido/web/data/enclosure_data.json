@@ -1399,13 +1399,13 @@
       "inventory": "8492",
       "line_end": 15,
       "line_start": 4,
-      "numeric_or_reading_flag": "BANDING_POPULASI: 8492_0274 (Jul 1687: 164L + 182P = 346) vs GM5 Des 1687 (510+90+70 = 670); potret terpisah!",
+      "numeric_or_reading_flag": "DIVERIFIKASI_CITRA_PENELITI (2026-12-23): Cek citra NA 8492_0274 oleh Ikbal (nationaalarchief.nl): 141 volwassen + 23 kinderen, 182 vrouwsslaven (153 volwassene + 29 kinderen = 346), lasten f 486.998:13:12, voordeelen f 348.688:8:12, defisit f 138.310:5:-, dan wesentlijke Effecten f 529.078:4:4 cocok dengan citra asli; BANDING_POPULASI: 8492_0274 (Jul 1687: 164L + 182P = 346) vs GM5 Des 1687 (510+90+70 = 670); potret terpisah!",
       "packet_id": "HTR-P1-21",
       "phase": "Fase 1 (1682-1687)",
       "printed_cross_refs": "docs/rancangan-bab-iv-dan-kebutuhan-htr.md (Prioritas B no. 3); docs/GM/GeneraleMissiven_5.md (L6542); docs/thesis/GM/salido_mine_economics_extraction.csv; docs/GM/GeneraleMissiven_4.md (L12967, L27602)",
-      "reading_status": "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
+      "reading_status": "HTR_DIVERIFIKASI_PENELITI",
       "scan": "0274",
-      "source_layer": "HTR_UNCHECKED",
+      "source_layer": "HTR_VERIFIED",
       "translation_id": "Ikhtisar beban dan hasil tambang emas per 25 Jul 1687: jumlah budak tercatat 141 laki-laki dewasa + 23 anak dan 153 perempuan dewasa + 29 anak [jumlah 346 jiwa dari rincian]; total biaya (lasten) f486.998:13:12 berbanding nilai bijih f348.688:8:12 sehingga defisit bersih f138.310:5:- (di luar nilai aset tetap budak, bahan, dan peralatan sebesar f529.078:4:4).",
       "verbatim_quote": "Van Sumatras westCust den 25„e Julij 1687. slaven bestaende in 141. volwassene en 23. kinderen en 182: vrouwsslaven, als 153. volwassene en 29. kinderen, des om uEd=le Hoog achtb. verder te voldoen, wegens de lasten der goutmijnen, en wat voordeelen dezelve aen Ertsz,. heeft gegeven zedert d’ Compagnie die heeft aengenomen, om te laten bearbeijden, zoo seggen de Lasten van dien te zijn ƒ 486998: 13.12. de voordeelen die de Ertsz: gegeven hebben ƒ348688.8.12. sulx wanneer de kosten werden afgetrocken comt de mijn ten achteren te staen ƒ138310.5.—. wanneer de wesentljke Effecten die bij de mijne berusten zoo uijt slaven als andere materialen en gereed schappe 529078. 4. 4. daer onder niet gereeckend werden, want men, vere"
     },
@@ -11864,8 +11864,8 @@
     },
     "htr_by_reading_status": {
       "GT_PAGEXML_NA": 17,
-      "HTR_DIVERIFIKASI_PENELITI": 86,
-      "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI": 134
+      "HTR_DIVERIFIKASI_PENELITI": 87,
+      "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI": 133
     },
     "inventories_local": 234,
     "inventories_outside_batch": 6,
