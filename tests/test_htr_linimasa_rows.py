@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 18)
-        self.assertEqual(len(self.batch), 104)
+        self.assertEqual(len(BATCHES), 19)
+        self.assertEqual(len(self.batch), 115)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"8366": 6, "8368": 7, "8490": 1, "8491": 8, "8488": 4, "8492": 7, "8493": 1, "8497": 2, "8498": 6, "7619": 1, "8495": 3, "8496": 1, "8499": 8, "8506": 1, "8507": 1, "8509": 3, "8515": 3, "8530": 1, "8533": 1, "8534": 1, "8535": 2, "8537": 1, "8500": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 1, "8543": 1, "8545": 1, "8547": 1, "8548": 2, "8552": 1, "8553": 1, "8557": 1, "8569": 1, "8577": 1, "8580": 1, "8501": 5, "8502": 2, "8504": 2, "8503": 3, "8505": 2, "8494": 4})
+        self.assertEqual(inv, {"7612": 1, "8064": 1, "8366": 6, "8368": 8, "8463": 1, "8490": 1, "8491": 10, "8488": 4, "8492": 8, "8493": 1, "8497": 3, "8498": 6, "7619": 1, "8495": 4, "8496": 1, "8499": 8, "8506": 1, "8507": 1, "8509": 3, "8515": 3, "8530": 1, "8533": 1, "8534": 1, "8535": 2, "8537": 1, "8500": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 1, "8543": 1, "8545": 1, "8547": 1, "8548": 2, "8552": 1, "8553": 1, "8557": 1, "8569": 1, "8577": 1, "8580": 1, "8589": 1, "8501": 5, "8502": 2, "8504": 3, "8503": 3, "8505": 2, "8494": 4})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 333)
+        self.assertEqual(len(self.lin), 345)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -297,16 +297,35 @@ class HtrLinimasa(unittest.TestCase):
         self.assertIn("radja aijerhadje", r["text_asli"].lower())
 
     def test_seed_only_parampoan_holders_carry_htr_unchecked(self):
-        # keputusan peneliti 12 Des 2026: hanya bahan Parampoan (add_parampoan_1692_1717) boleh masuk seed dengan penanda HTR_UNCHECKED
+        # keputusan peneliti 12 Des 2026: bahan berpenanda HTR_UNCHECKED di seed mengikuti daftar skrip resmi (Parampoan, Nangsatti, PaksiSelatan2026)
         import json
         seed = json.loads(SEED.read_text(encoding="utf-8"))
         marked = [h["holder_id"] for h in seed["holders"] if "HTR_UNCHECKED" in json.dumps(h, ensure_ascii=False)]
-        self.assertEqual(len(marked), 54)
+        self.assertEqual(len(marked), 58)
         for h in seed["holders"]:
             if h["holder_id"] in marked:
-                self.assertTrue("[parampoan_1692_1717]" in h["note"] or "[seed_8499_nangsatti]" in h["note"] or "[nangsatti_audit_waves]" in h["note"])
+                self.assertTrue("[parampoan_1692_1717]" in h["note"] or "[seed_8499_nangsatti]" in h["note"] or "[nangsatti_audit_waves]" in h["note"] or "[PaksiSelatan2026]" in h["note"])
         rest = {k: v for k, v in seed.items() if k not in ("holders",)}
         self.assertNotIn("HTR_UNCHECKED", json.dumps(rest, ensure_ascii=False))
+
+    def test_pagaruyung_tapan_batch_1663_1736(self):
+        by = {(r["source_document"], r["source_page"]): r for r in self.batch}
+        self.assertIn(("7612", "0404-0405"), by)
+        self.assertIn(("8589", "0103"), by)
+        self.assertIn(("8064", "0178"), by)
+        self.assertIn(("8491", "0295;0298-0299"), by)
+        self.assertIn(("8491", "0323-0324"), by)
+        self.assertIn(("8492", "0194-0195"), by)
+        self.assertIn(("8495", "0262"), by)
+        self.assertIn(("8368", "0445-0446;0448-0449"), by)
+        self.assertIn(("8497", "0148;0150"), by)
+        self.assertIn(("8504", "0165-0167;0285;0331-0332"), by)
+        self.assertIn(("8463", "0019;0022;0031"), by)
+        self.assertIn("quantam", by[("8064", "0178")]["text_asli"].lower())
+        self.assertIn("een gelijck gesag", by[("8368", "0445-0446;0448-0449")]["text_asli"].lower())
+        vogel_1682 = [r for r in self.lin if r["source_document"] == "buku-vogel-1690" and r["year"] == "1682"]
+        self.assertEqual(len(vogel_1682), 1)
+        self.assertEqual(vogel_1682[0]["fort_name"], "Pulau Cingkuak")
 
     def test_nangsatti_1724_1729_1740_corrections(self):
         for fn in ("NL-HaNA_1.04.02_8514_0107.txt", "NL-HaNA_1.04.02_8521_0081.txt", "NL-HaNA_1.04.02_8521_0154.txt"):
