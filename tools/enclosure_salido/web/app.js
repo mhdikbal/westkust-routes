@@ -197,6 +197,15 @@
       htr_summary: "Surat Benjamin Bloome dari York Fort ke Samuel Potts & Thomas Stubbs (18 Sep 1686, via Oramkey Lillo) mencatat tulisan Melayu bertanda tangan Potts atas nama 'Raja Mannacabo' (klaim Barrose-Sillibar, pos di Bantam Capas), kritik bahwa konsesi kertas tak berdaya tanpa first possession & pasukan, serta efek domino ke Silebar ('Some great men from ye King of Bantam', stigma 'Bravado').",
       baseline_ids: ["HTR-EL-11", "HTR-EL-01", "ES-CD3-SAPOULO-1687"],
       baseline_summary: "Sejajar kronologis-geografis dengan HTR 8492_0070 & GM V hlm. 52 (hadiah 1.000 rd EIC kepada Radjas Duachelas untuk bazaar op Batang Capas, Jul 1686) sebelum Akta Submissie 24 Jun 1687 (HTR-EL-01), serta mengoreksi Veevers (2020: 197) bahwa Batang Kapas di utara Indrapura."
+    },
+    {
+      cross_id: "HTR-XT-10",
+      title: "Berkas Rampasan Samuel Potts · NA 8492 ff. 0153–0176 (Jul 1686–Jan 1687) × BL IOR/G/35/2 & Saksi 8491–8494",
+      verdict: "DILENGKAPI_DR_GM_PB",
+      htr_id: "HTR-EL-11",
+      htr_summary: "Lampiran No. 12–14 Missive 11 Mar 1687 memuat utusan 'minancabou de keijser van Sumatra' & sketsa benteng Potts (8492_0160), surat Potts ke Tomas Stubs (8492_0166–0167, HTR_DIVERIFIKASI_PENELITI_IKBAL menunggu cek citra NA) ttg 'ampatnan doachelas' (Mentri Ampat nan Duo Selo) dan 11 negeri Sapoelaboad (Singeton→Sungai Tunu, Sahitan→Lakitan, Piaman Pare→Amping Parak, Sinedan terbuka), Sultan Ameh Rajo Lelo Bayang & Orang Kaya Raja Hitam Tarusan (8492_0170), serta kontras retorika Potts 22 Agt OS ke Joan van Mechelen (8492_0171–0172) vs 29 Agt OS ke Bengkulu (BL IOR/G/35/2).",
+      baseline_ids: ["HTR-EL-11", "HTR-EL-10", "HTR-EL-01", "ES-CD3-SAPOULO-1687"],
+      baseline_summary: "Disilangkan lintas-inventaris dengan NA 8491_0196 (warga Batang Kapas turut merobohkan paggertje EIC), NA 8492_0080–0081 (penyergapan malam 26–27 Jan 1687 terhadap Radjas Duachelas di rumah Panglima Sirij Narra Salido), surat Sultan Indrapura merujuk 'de radja van minancabou Jnde negorij pagger roedjong' & Vaandrig De Lima di Bantayan (8492_0176), NA 8493_0138, serta NA 8494_0133 (jaringan Radja Hitam Tarusan–Zoutan Bessar–Radja dZjaliel–Radja Dosela–Radja Piaman pare di Salido)."
     }
   ];
 
@@ -218,10 +227,10 @@
   async function init() {
     configureProdNav();
     const [encRes, glossRes, cfgRes, geoRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261223a"))).then((r) => r.json()),
-      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223a"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261223b"))).then((r) => r.json()),
+      fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223b"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch("./data/banda_sapuluah_v1.geojson?v=20261223a").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./data/banda_sapuluah_v1.geojson?v=20261223b").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       import("./js/atlas-route-geometry.mjs").catch(() => null)
     ]);
     DATA = encRes;
