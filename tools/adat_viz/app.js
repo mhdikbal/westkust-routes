@@ -21,7 +21,7 @@ const TIMELINE_BASIS_TEXT = 'Kecocokan periode (dokumen sama, tahun berdekatan),
 const READING_BASIS_TEXT = 'Pembacaan, bukan peristiwa yang sama dengan linimasa';
 const NO_LOCAL_SOURCE_TEXT = 'Tidak ada sumber lokal pada tahun ini di korpus yang dibaca; bukan bukti ketiadaan peristiwa.';
 
-const state = { data: null, year: null, focus: null, place: null, mode: 'title', view: '3d', preset: 'depan', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
+const state = { data: null, year: null, focus: null, place: null, mode: 'title', audience: 'peneliti', view: '3d', preset: 'depan', webgl: false, allNames: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'TITLE_CHAIN', 'PLACE_LINK', 'SAME_PASSAGE', 'EXONYM', 'POLITICAL']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
 const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; const cardObjs = []; const allianceObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = []; let leaderSvg = null;
@@ -47,7 +47,7 @@ function configureProdNav() {
 
 async function main() {
   configureProdNav();
-  const data = await (await fetch('data/viz_data.json?v=20261223c')).json();
+  const data = await (await fetch('data/viz_data.json?v=20261224a')).json();
   state.data = data;
   data.hById = new Map(data.holders.map((h) => [h.id, h]));
   data.tById = new Map(data.title_lines.map((t) => [t.id, t]));
@@ -86,9 +86,11 @@ async function main() {
   if (params.get('tampilan') === 'tabel') setView('table');
   else if (params.get('tampilan') === 'jabatan') setView('offices');
   if (params.get('mode') === 'klaster' && state.webgl) setMode('cluster', false);
+  if (params.get('audiens') === 'awam') setAudience('awam', false);
+  else document.body.dataset.audience = 'peneliti';
   let seen = false; try { seen = localStorage.getItem('adatviz-help-seen') === '1'; } catch { /* penyimpanan tidak tersedia */ }
   if (!seen && !params.has('fokus') && !params.has('tanpabantuan')) showHelp(true);
-  window.adatViz = { state, focus, setYear, setView, preset, setMode, layoutStats, relayout: () => { lastClusterLayoutKey = ''; layoutClusterLabels(); }, ready: true, targetX: () => controls.target.x, rulerNames: () => [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none').map((e) => e.textContent) };
+  window.adatViz = { state, focus, setYear, setView, preset, setMode, setAudience, layoutStats, relayout: () => { lastClusterLayoutKey = ''; layoutClusterLabels(); }, ready: true, targetX: () => controls.target.x, rulerNames: () => [...document.querySelectorAll('.ruler-item')].filter((e) => e.style.display !== 'none').map((e) => e.textContent) };
   document.body.dataset.ready = '1';
 }
 
@@ -925,6 +927,128 @@ function renderMulticlaimPanel() {
     <p class="warn">Pemetaan ini memisahkan arena klaim gelar (Painan 1687, Rajo Duo Selo Limo Kaum–Suruaso, dan Indrapura–Menjuta) dari eksonim VOC 1674–1679 tanpa menyatukan individu biologis tanpa bukti tertulis.</p>
     ${multiclaimKeyserHtml({ showAuditTable: true })}`;
 }
+const AWAM_STORIES = [
+  { label: '1663 · Kontrak Painan', year: 1663, focus: 'PLACE:PAINAN', note: 'Belasan penguasa lokal pantai barat menjajaki perjanjian VOC melawan dominasi Aceh.' },
+  { label: '1679 · Surat Baros–Silebar', year: 1679, focus: 'PLACE:INDRAPURA', note: 'Klaim surat Zulthan Califatoela di Jakarta & batas yurisdiksi pesisir selatan.' },
+  { label: '1686 · 3 Klaim Keyser', year: 1686, panel: 'btn-multiclaim', note: 'Tiga klaim gelar raja bertemu: Painan, Rajo Duo Selo (Limo Kaum/Suruaso), dan Indrapura.' },
+  { label: '1703 · Enklave Salido', year: 1703, focus: 'PLACE:SILLIDA', note: 'Tambang emas Salido & Pulau Cingkuk dalam jaringan Sri Nara beserta sengketa dagang.' },
+];
+const AWAM_TECHNICAL_EDGES = ['TITLE_CHAIN', 'PLACE_LINK', 'SAME_PASSAGE', 'EXONYM'];
+function renderAwamBar() {
+  const bar = $('awam-bar'); if (!bar) return;
+  const paksi = state.data?.paksi_corridor || [];
+  bar.innerHTML = `<div class="awam-row">
+    <span class="awam-kicker">Alur cerita:</span>
+    <div class="awam-chips">${AWAM_STORIES.map((s) => `<button type="button" class="awam-chip" data-story-year="${s.year}"${s.focus ? ` data-story-focus="${esc(s.focus)}"` : ''}${s.panel ? ` data-story-panel="${esc(s.panel)}"` : ''} title="${esc(s.note)}">${esc(s.label)}</button>`).join('')}
+      <button type="button" class="awam-chip awam-chip-metrics" data-story-panel="btn-metrics" title="Lihat ringkasan Indeks E-I, Entropi Shannon, dan 7 Paksi">Metrik jaringan</button>
+    </div>
+  </div>
+  <div class="awam-row">
+    <span class="awam-kicker">7 Paksi (Utara → Selatan):</span>
+    <div class="awam-chips">${paksi.map((p) => `<button type="button" class="awam-pill" data-paksi-id="${esc(p.id)}" data-paksi-focus="${esc(p.focus_id)}" data-paksi-year="${Math.max(1663, Math.min(p.last_year, Math.round((p.first_year + p.last_year) / 2)))}" title="${esc(p.summary)}"><b>${p.order}.</b> ${esc(p.label.split('(')[0].trim())} <small>(${p.n_holders}p)</small></button>`).join('')}</div>
+  </div>`;
+  bar.querySelectorAll('[data-story-year]').forEach((b) => b.addEventListener('click', () => {
+    setYear(+b.dataset.storyYear, true, true);
+    if (b.dataset.storyFocus) focus(b.dataset.storyFocus, true);
+    if (b.dataset.storyPanel === 'btn-multiclaim') openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true);
+  }));
+  bar.querySelectorAll('[data-story-panel="btn-metrics"]').forEach((b) => b.addEventListener('click', () => openRightPanel('btn-metrics', renderMetricsPanel(), true)));
+  bar.querySelectorAll('[data-paksi-focus]').forEach((b) => b.addEventListener('click', () => {
+    const y = +b.dataset.paksiYear;
+    if (!Number.isNaN(y)) setYear(y, false, true);
+    focus(b.dataset.paksiFocus, true);
+  }));
+}
+function setAudience(aud, push = true) {
+  const next = aud === 'awam' ? 'awam' : 'peneliti';
+  state.audience = next;
+  document.body.dataset.audience = next;
+  document.querySelectorAll('[data-audience]').forEach((b) => {
+    const on = b.dataset.audience === next;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  for (const edgeKey of AWAM_TECHNICAL_EDGES) {
+    const cb = document.querySelector(`[data-edge="${edgeKey}"]`);
+    if (next === 'awam') { state.edgeTypes.delete(edgeKey); if (cb) cb.checked = false; }
+    else { state.edgeTypes.add(edgeKey); if (cb) cb.checked = true; }
+  }
+  const bar = $('awam-bar');
+  if (next === 'awam') {
+    if (state.webgl && state.mode !== 'cluster') setMode('cluster', false);
+    if (bar) { renderAwamBar(); bar.hidden = false; }
+  } else if (bar) {
+    bar.hidden = true;
+  }
+  highlight();
+  if (push) syncUrl();
+}
+function renderShannonSvg(rows) {
+  if (!rows?.length) return '<p class="muted">Belum ada data dekade.</p>';
+  const W = 420; const H = 164; const padL = 30; const padR = 10; const padT = 14; const padB = 34;
+  const maxH = Math.max(4.0, ...rows.map((r) => r.shannon_entropy_bits || 0));
+  const bw = (W - padL - padR) / rows.length;
+  const yOf = (val) => padT + (1 - val / maxH) * (H - padT - padB);
+  const grid = [1, 2, 3, 4].map((v) => `<line x1="${padL}" y1="${yOf(v).toFixed(1)}" x2="${W - padR}" y2="${yOf(v).toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="2 2"/><text x="${padL - 4}" y="${(yOf(v) + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="currentColor" opacity="0.65">${v}</text>`).join('');
+  const bars = rows.map((r, i) => {
+    const val = Math.max(0, r.shannon_entropy_bits || 0);
+    const x = padL + i * bw + 2;
+    const w = Math.max(6, bw - 4);
+    const y = yOf(val);
+    const bh = Math.max(1, H - padB - y);
+    const jumpYear = r.start_year + 5;
+    const lbl = String(r.start_year).slice(2);
+    return `<g class="svg-bar-grp" data-jump-year="${jumpYear}" style="cursor:pointer"><title>${esc(r.decade)}: H(t) = ${val.toFixed(3)} bit · J = ${r.evenness_j.toFixed(3)} (${r.active_places} tempat, ${r.n_records} catatan). Klik untuk lompat ke tahun ${jumpYear}.</title><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--accent)" fill-opacity="${val >= 3 ? '0.88' : '0.52'}"/><text x="${(x + w / 2).toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">'${lbl}</text><text x="${(x + w / 2).toFixed(1)}" y="${Math.max(10, y - 3).toFixed(1)}" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.7">${val > 0 ? val.toFixed(1) : ''}</text></g>`;
+  }).join('');
+  return `<svg class="metrics-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik Entropi Shannon H(t) per dekade (bit)">${grid}<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="currentColor" stroke-opacity="0.35"/>${bars}<text x="${padL}" y="${H - 3}" font-size="9" fill="currentColor" opacity="0.65">Klik batang dekade untuk memindahkan sumbu waktu 3D (bit)</text></svg>`;
+}
+function renderEiSvg(rows) {
+  if (!rows?.length) return '<p class="muted">Belum ada data E-I per periode.</p>';
+  const W = 420; const H = 132; const padL = 86; const padR = 46; const rowH = 26; const topY = 12;
+  const midX = padL + (W - padL - padR) / 2;
+  const halfW = (W - padL - padR) / 2;
+  const bars = rows.map((r, i) => {
+    const y = topY + i * rowH;
+    const ei = r.ei_index || 0;
+    const barW = Math.abs(ei) * halfW;
+    const x = ei >= 0 ? midX : midX - barW;
+    const col = ei >= 0.5 ? 'var(--accent)' : 'var(--l1)';
+    return `<g><title>${esc(r.period)}: EI = ${ei.toFixed(3)} (E=${r.external_ties} lintas blok, I=${r.internal_ties} dalam blok)</title><text x="${padL - 6}" y="${y + 14}" text-anchor="end" font-size="10.5" fill="currentColor">${esc(r.period)}</text><rect x="${x.toFixed(1)}" y="${y + 3}" width="${Math.max(2, barW).toFixed(1)}" height="14" rx="2" fill="${col}" fill-opacity="0.82"/><text x="${W - 4}" y="${y + 14}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.85">${ei >= 0 ? '+' : ''}${ei.toFixed(2)}</text></g>`;
+  }).join('');
+  return `<svg class="metrics-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik Indeks E-I Krackhardt per periode"><line x1="${midX}" y1="6" x2="${midX}" y2="${topY + rows.length * rowH}" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="3 2"/><text x="${padL}" y="${H - 4}" font-size="8.5" fill="currentColor" opacity="0.65">−1 (dalam blok)</text><text x="${midX}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.65">0</text><text x="${W - padR}" y="${H - 4}" text-anchor="end" font-size="8.5" fill="currentColor" opacity="0.65">+1 (lintas blok)</text>${bars}</svg>`;
+}
+function renderMetricsPanel() {
+  const nm = state.data.network_metrics;
+  const pc = state.data.paksi_corridor || [];
+  if (!nm) return '<h2>Metrik jaringan</h2><p class="muted">Data network_metrics belum tersedia pada viz_data.json ini.</p>';
+  const eiPol = nm.ei_index.political_overall;
+  const eiKin = nm.ei_index.kin_by_place;
+  const decs = nm.shannon_entropy.geo_by_decade || [];
+  const peakDec = decs.reduce((a, b) => (b.shannon_entropy_bits > a.shannon_entropy_bits ? b : a), decs[0] || { decade: '—', shannon_entropy_bits: 0, evenness_j: 0, active_places: 0 });
+  const mc = nm.shannon_entropy.multiclaim_keyser_1680_1692;
+  const hawkesLink = location.pathname.startsWith('/atlas/riset/') ? '<a class="util-btn" href="../pemodelan/">Buka Model 3 Hawkes (/riset/pemodelan/)</a>' : '<span class="muted small">Tersambung di server riset: <code>/riset/pemodelan/</code> &amp; <code>/linimasa/</code></span>';
+  return `<h2>Metrik Jaringan &amp; Koridor 7 Paksi</h2>
+    <p class="warn">${esc(nm.caution)}</p>
+    <div class="metrics-kpis">
+      <div class="mkpi"><div class="mkpi-lbl">Indeks E–I Politik (Total)</div><div class="mkpi-val">+${eiPol.ei_index.toFixed(3)}</div><div class="mkpi-sub">E=${eiPol.external_ties} lintas blok · I=${eiPol.internal_ties} dalam blok</div></div>
+      <div class="mkpi"><div class="mkpi-lbl">Puncak Entropi H(t) (${esc(peakDec.decade)})</div><div class="mkpi-val">${peakDec.shannon_entropy_bits.toFixed(3)} bit</div><div class="mkpi-sub">Kemerataan J=${peakDec.evenness_j.toFixed(3)} · ${peakDec.active_places} tempat</div></div>
+      <div class="mkpi"><div class="mkpi-lbl">Dispersi Multi-Klaim Keyser</div><div class="mkpi-val">${mc.shannon_entropy_bits.toFixed(3)} bit</div><div class="mkpi-sub">J=${mc.evenness_j.toFixed(3)} · ${mc.n_arenas} arena · ${mc.unique_holders} pemegang</div></div>
+    </div>
+    <div class="gloss"><b>Cara membaca rumus (mode awam &amp; peneliti):</b><ul>
+      <li><b>Indeks E–I Krackhardt:</b> <code>${esc(nm.formulas.ei_index)}</code> Relasi kerabat antar tempat seimbang sempurna (<b>EI = ${eiKin.ei_index.toFixed(3)}</b>; ${eiKin.external_ties} lintas tempat vs ${eiKin.internal_ties} lokal), sedangkan relasi politik cenderung terbuka lintas blok (+${eiPol.ei_index.toFixed(3)}).</li>
+      <li><b>Entropi Shannon H(t) &amp; Kemerataan J(t):</b> <code>${esc(nm.formulas.shannon_entropy)}</code> Lonjakan H(t) pada 1660-an (3,738 bit) &amp; 1680-an (3,890 bit) menggambarkan kuasa pesisir yang terfragmentasi lintas puluhan paksi, bukan terpusat pada satu takhta tunggal.</li>
+    </ul></div>
+    <h3>Entropi Geografis Shannon H(t) per Dekade</h3>
+    ${renderShannonSvg(decs)}
+    <h3>Indeks E–I Relasi Politik per Periode (VOC / Aceh / Pesisir)</h3>
+    ${renderEiSvg(nm.ei_index.political_by_period)}
+    <h3>Sinergi Lintas Model (Markov × Hawkes × Ranji 3D)</h3>
+    <p class="muted">${esc(nm.cross_model_note)}</p>
+    <p>${hawkesLink}</p>
+    <h3>Koridor 7 Paksi Pesisir Selatan (${pc.length} paksi, Utara → Selatan)</h3>
+    <p class="muted">Klik salah satu paksi untuk memfokuskan sumbu tempat pada pohon 3D dan memeriksa pemegang gelarnya:</p>
+    <div class="paksi-list">${pc.map((p) => `<article class="paksi-card"><div class="paksi-head"><a href="#" data-focus="${esc(p.focus_id)}"><b>${p.order}. ${esc(p.label)}</b></a> <span class="badge">${p.first_year || '—'}–${p.last_year || '—'}</span></div><div class="paksi-meta">${p.n_holders} pemegang · ${p.n_attestations} atestasi nama</div><p class="small">${esc(p.summary)}</p></article>`).join('')}</div>`;
+}
 function renderAnalysis() {
   const ps = state.data.political_summary; const pct = (x) => Math.round(x * 100) + '%';
   return `<h2>Analisis politik: musuh bersama dan pragmatisme</h2><p class="muted">${esc(ps.note)}</p>
@@ -1199,6 +1323,7 @@ function focus(id, push = true) {
 function wirePanelLinks() {
   $('panel-body').querySelectorAll('[data-focus]').forEach((x) => x.addEventListener('click', (ev) => { ev.preventDefault(); focus(x.dataset.focus); }));
   $('panel-body').querySelectorAll('[data-open-multiclaim]').forEach((x) => x.addEventListener('click', () => openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true)));
+  $('panel-body').querySelectorAll('[data-jump-year]').forEach((x) => x.addEventListener('click', () => setYear(+x.dataset.jumpYear, true, true)));
 }
 // ---------------- waktu, penyaring, tampilan ----------------
 function setYear(y, push = true, reframe = false) {
@@ -1305,7 +1430,7 @@ function updateCluster() {
   }
 }
 function syncUrl() {
-  const p = new URLSearchParams(); p.set('tahun', state.year); if (state.mode === 'cluster') p.set('mode', 'klaster'); if (state.focus) p.set('fokus', state.focus);
+  const p = new URLSearchParams(); p.set('tahun', state.year); if (state.mode === 'cluster') p.set('mode', 'klaster'); if (state.audience === 'awam') p.set('audiens', 'awam'); if (state.focus) p.set('fokus', state.focus);
   if (state.view === 'table') p.set('tampilan', 'tabel'); else if (state.view === 'offices') p.set('tampilan', 'jabatan');
   history.replaceState(null, '', '?' + p.toString());
 }
@@ -1325,7 +1450,7 @@ function showHelp(on) {
   $('help').hidden = !on;
   if (on) $('btn-help-close').focus(); else { try { localStorage.setItem('adatviz-help-seen', '1'); } catch { /* abaikan */ } }
 }
-const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-multiclaim', 'btn-analysis'];
+const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-multiclaim', 'btn-metrics', 'btn-analysis'];
 function setActivePanelTab(activeId) {
   for (const tid of PANEL_TAB_IDS) {
     const el = $(tid); if (!el) continue;
@@ -1362,6 +1487,7 @@ function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value, true, true));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1, true, true));
   $('btn-analysis').addEventListener('click', () => openRightPanel('btn-analysis', renderAnalysis(), true));
+  $('btn-metrics')?.addEventListener('click', () => openRightPanel('btn-metrics', renderMetricsPanel(), true));
   $('btn-multiclaim')?.addEventListener('click', () => openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true));
   $('btn-findings')?.addEventListener('click', () => openRightPanel('btn-findings', renderFindings(), true));
   $('btn-patterns')?.addEventListener('click', () => openRightPanel('btn-patterns', renderPatterns(), true));
@@ -1401,6 +1527,7 @@ function wireUi() {
   $('btn-zoom-in').addEventListener('click', () => zoom(0.8)); $('btn-zoom-out').addEventListener('click', () => zoom(1.25));
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => preset(b.dataset.preset)));
   document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.querySelectorAll('[data-audience]').forEach((b) => b.addEventListener('click', () => setAudience(b.dataset.audience)));
   $('btn-help').addEventListener('click', () => showHelp(true)); $('btn-help-close').addEventListener('click', () => showHelp(false));
   $('help').addEventListener('click', (ev) => { if (ev.target.id === 'help') showHelp(false); });
   document.querySelectorAll('[data-layer]').forEach((c) => c.addEventListener('change', () => { c.checked ? state.layers.add(c.dataset.layer) : state.layers.delete(c.dataset.layer); highlight(); }));

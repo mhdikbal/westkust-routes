@@ -1585,3 +1585,110 @@ kbd {
 .ofc-noplace { margin: var(--sp-1) 0; font-size: 13px; }
 .ofc-card details summary { cursor: pointer; font-size: 12.5px; }
 @media (max-width: 900px) { .ofc-filters select { max-width: 150px; } }
+
+/* ---- Mode Awam, Bilah Cerita & 7 Paksi, serta Panel Metrik Jaringan ---- */
+body[data-audience="awam"] #btn-crosstest,
+body[data-audience="awam"] #btn-patterns,
+body[data-audience="awam"] #btn-jabatan,
+body[data-audience="awam"] #btn-crossread,
+body[data-audience="awam"] .sidebar .filters { display: none; }
+
+.awam-bar {
+  position: absolute;
+  top: 34px;
+  left: 10px;
+  right: 10px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 10%, transparent);
+  pointer-events: auto;
+}
+.awam-bar[hidden] { display: none; }
+.awam-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.awam-kicker {
+  font: 600 11px/1.2 var(--font-ui);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.awam-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.awam-chip,
+.awam-pill {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 500 11.5px/1.25 var(--font-ui);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.awam-chip:hover,
+.awam-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.awam-chip-metrics {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.awam-pill small { color: var(--muted); font-weight: 400; }
+
+.metrics-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+.mkpi {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.mkpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+.mkpi-val { font: 700 18px/1.25 var(--font-serif, var(--font-ui)); color: var(--accent); margin: 2px 0; }
+.mkpi-sub { font-size: 11px; color: var(--muted); }
+.metrics-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--sp-1) 0 var(--sp-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.svg-bar-grp:hover rect { fill-opacity: 1; }
+.paksi-list { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-2); }
+.paksi-card {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.paksi-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.paksi-meta { font-size: 11.5px; color: var(--muted); margin: 2px 0 4px; }
+.paksi-card p { margin: 0; }
+@media (max-width: 900px) {
+  .awam-bar { top: 44px; left: 6px; right: 6px; max-height: 150px; overflow-y: auto; }
+}

@@ -915,6 +915,231 @@ def build_crosstest():
             "caveat": "Kesejalanan bukan identitas dan bukan konfirmasi; naskah adalah gejala; hasil negatif bukan bukti ketiadaan; hasil tidak diberi angka penilaian atau urutan."}
 
 
+def build_paksi_corridor(places, holders, attestations):
+    """Peta koridor 7 paksi Pesisir Selatan (Utara -> Selatan) sesuai pemetaan paksi Tarusan-Indrapura (2026)."""
+    specs = [
+        ("PAKSI_1_TARUSAN", 1, "Tarusan & Siguntur", ["PLACE:TARUSAN", "PLACE:SIGUNTUR"], "PLACE:TARUSAN",
+         "Poros hulu XIII Koto · Sultan Besar & Radja Hitam · kontrak terpisah 22 Des 1687 (CD3 D/DI); kayu palisade & kuota 12 coijangs garam."),
+        ("PAKSI_2_BAYANG", 2, "Bayang & Lumpo", ["PLACE:BAYANG"], "PLACE:BAYANG",
+         "Poros XIII Koto · Sultan Achmet-chia & 12-16 penghulu · pewaris tua tanah Salido (CDXLVI); kuota 8 coijangs garam & penawaran sewa tambang 1706."),
+        ("PAKSI_3_SALIDO", 3, "Enklave Salido & Pulau Cingkuk", ["PLACE:SILLIDA"], "PLACE:SILLIDA",
+         "Struktur hibrida 4 penghulu Sungai Pagu + 4 XIII Koto di bawah Gubernur Sri Nara ('Mamma' = Mamak, DR1673); pusat assay tambang, budak, & Hooge Raad 1687."),
+        ("PAKSI_4_PAINAN", 4, "Painan & Bungo Pasang", ["PLACE:PAINAN", "PLACE:BONGA_PASSAN"], "PLACE:PAINAN",
+         "Dipegang Radja Carbouw / Sultan Sampurna (non-trah Bayang-Indrapura-Tarusan, CDXLVII 1681); celah jalan tambang, kuota 5 coijangs garam, tuan rumah Radjas Duachelas 1687."),
+        ("PAKSI_5_BANDA_SAPULUAH", 5, "Banda Sapuluah (Batang Kapas → Punggasan)", ["PLACE:BANDAR_X", "PLACE:BATANGCAPAS"], "PLACE:BATANGCAPAS",
+         "4 suku (Maleyo, Tigalares, Panny, Campey) & 10-11 bandar muara · pintu keluar emas Sungai Pagu & arena EIC-Limo Kaum 1686 sebelum sabuk 100 roeden (CDXCVIII)."),
+        ("PAKSI_6_AIR_HAJI", 6, "Air Haji (Zona Penyangga VOC)", ["PLACE:BANDAR_X"], "PLACE:BANDAR_X",
+         "Diklaim 'van outs eijgen aende Ecomp=e' (NA 8492_0260); 8 regenten & pos residen selatan VOC; Radia Aijeradja ikut menangani perkara Tapan Kitsjil (1704)."),
+        ("PAKSI_7_INDRAPURA", 7, "Indrapura, Tiga Lurah (Tapan–Lunang–Silaut), & Manjuto", ["PLACE:INDRAPURA", "PLACE:MENJUTA", "PLACE:KERINCI"], "PLACE:INDRAPURA",
+         "Sultan Mametchia + 20 mantri + peroatin Tiga Lurah (adat sepusako / gelar gadang berlega) vs 16-18 peroatin Manjuto; lada selatan, emas Tapan, dan tarik-ulur VOC-EIC 1685-1716."),
+    ]
+    pl_by = {p["id"]: p for p in places}
+    out = []
+    for pid, order, label, place_ids, focus_id, summary in specs:
+        pset = set(place_ids)
+        hs = [h for h in holders if h["place_id"] in pset]
+        ats = [a for a in attestations if a["place_id"] in pset]
+        yrs = [a["year"] for a in ats] + [y for h in hs for y in h["period"]]
+        # Air Haji dihitung terpisah bila dicari teksnya pada atestasi/pemegang
+        if pid == "PAKSI_6_AIR_HAJI":
+            air_rx = re.compile(r"a[iy]?j?e?r\s*-?had[gj]|ayer\s*haji", re.I)
+            hs = [h for h in holders if air_rx.search((h.get("place_hint") or "") + " " + h.get("label", ""))]
+            ats = [a for a in attestations if air_rx.search((a.get("place") or "") + " " + a.get("actor", ""))]
+            yrs = [a["year"] for a in ats] + [y for h in hs for y in h["period"]]
+        out.append({
+            "id": pid,
+            "order": order,
+            "label": label,
+            "place_ids": place_ids,
+            "focus_id": focus_id,
+            "slot_x": pl_by[focus_id]["slot_x"] if focus_id in pl_by else 50.0,
+            "n_holders": len(hs),
+            "n_attestations": len(ats),
+            "first_year": min(yrs) if yrs else None,
+            "last_year": max(yrs) if yrs else None,
+            "summary": summary,
+        })
+    return out
+
+
+def _shannon_stats(counts):
+    import math
+    vals = [c for c in counts.values() if c > 0]
+    total = sum(vals)
+    k = len(vals)
+    if total == 0 or k == 0:
+        return 0.0, 0.0
+    h = -sum((c / total) * math.log2(c / total) for c in vals)
+    j = h / math.log2(k) if k > 1 else 0.0
+    return round(h, 3), round(j, 3)
+
+
+def build_network_metrics(holders, edges, attestations, multiclaim):
+    """Hitung Indeks E-I Krackhardt dan Entropi Shannon H(t) deskriptif atas korpus ranji (bukan ukuran kebenaran identitas)."""
+    block_of_place = {
+        "PLACE:BAROS": "PESISIR_UTARA",
+        "PLACE:PASAMAN": "PESISIR_UTARA",
+        "PLACE:TIKU": "PESISIR_UTARA",
+        "PLACE:PRIAMAN": "PESISIR_UTARA",
+        "PLACE:ULAKAN": "PESISIR_UTARA",
+        "PLACE:LUBUK_ALUNG": "PESISIR_UTARA",
+        "PLACE:COTTATENGA": "PESISIR_UTARA",
+        "PLACE:PAUH": "PESISIR_UTARA",
+        "PLACE:PADANG": "PESISIR_UTARA",
+        "PLACE:TARUSAN": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:SIGUNTUR": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:BAYANG": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:PAINAN": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:SILLIDA": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:BONGA_PASSAN": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:BANDAR_X": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:BATANGCAPAS": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:INDRAPURA": "INDRAPURA_MENJUTA",
+        "PLACE:MENJUTA": "INDRAPURA_MENJUTA",
+        "PLACE:KERINCI": "INDRAPURA_MENJUTA",
+        "PLACE:MINANGKABAU": "DAREK",
+        "PLACE:LIMO_KAUM": "DAREK",
+        "PLACE:SURUASO": "DAREK",
+        "PLACE:SUNGAI_TARAP": "DAREK",
+        "PLACE:SUNGAI_PAGU": "DAREK",
+        "PLACE:KUBUANG_TIGO_BALEH": "DAREK",
+    }
+    block_of_polity = {
+        "PADANG_LOCAL": "PESISIR_UTARA",
+        "PRIAMAN_LOCAL": "PESISIR_UTARA",
+        "TIKU_LOCAL": "PESISIR_UTARA",
+        "BAYANG_LOCAL": "PAINAN_SILLIDA_BANDAR_X",
+        "PAINAN_LOCAL": "PAINAN_SILLIDA_BANDAR_X",
+        "BANDA_X": "PAINAN_SILLIDA_BANDAR_X",
+        "INDRAPURA": "INDRAPURA_MENJUTA",
+        "MINANGKABAU_KING": "DAREK",
+        "SUNGAI_PAGU": "DAREK",
+        "KUBUANG_TIGO_BALEH": "DAREK",
+        "ACEH": "LUAR_ACEH",
+        "VOC": "LUAR_VOC",
+        "JAMBI": "LUAR_LAIN",
+        "BANTEN": "LUAR_LAIN",
+        "OTHER": "LUAR_LAIN",
+    }
+
+    def ei_calc(items):
+        internal = external = 0
+        for is_int in items:
+            if is_int:
+                internal += 1
+            else:
+                external += 1
+        tot = internal + external
+        ei = round((external - internal) / tot, 3) if tot > 0 else 0.0
+        return {"internal_ties": internal, "external_ties": external, "total_ties": tot, "ei_index": ei}
+
+    pol_all = []
+    pol_by_period = []
+    period_defs = [("<1660", 0, 1659), ("1660-1663", 1660, 1663), ("1664-1669", 1664, 1669), ("1670-1681", 1670, 1700)]
+    polity_entropy_by_period = []
+
+    for pname, lo, hi in period_defs:
+        flags = []
+        pcounts = {}
+        for a in attestations:
+            pol = a.get("pol")
+            if not (pol and pol.get("political") and lo <= a["year"] <= hi):
+                continue
+            tgt_pol = pol.get("polity")
+            if not tgt_pol or tgt_pol == "NONE":
+                continue
+            pcounts[tgt_pol] = pcounts.get(tgt_pol, 0) + 1
+            src_blk = block_of_place.get(a["place_id"])
+            tgt_blk = block_of_polity.get(tgt_pol)
+            if src_blk and tgt_blk:
+                flags.append(src_blk == tgt_blk)
+                pol_all.append(src_blk == tgt_blk)
+        st = ei_calc(flags)
+        st["period"] = pname
+        pol_by_period.append(st)
+        h_val, j_val = _shannon_stats(pcounts)
+        polity_entropy_by_period.append({
+            "period": pname,
+            "n_political": sum(pcounts.values()),
+            "active_polities": len(pcounts),
+            "shannon_entropy_bits": h_val,
+            "evenness_j": j_val,
+        })
+
+    hmap = {h["id"]: h for h in holders}
+    kin_flags = []
+    for e in edges:
+        if e["type"] != "KIN":
+            continue
+        ha, hb = hmap.get(e["from"]), hmap.get(e["to"])
+        if not ha or not hb:
+            continue
+        pa, pb = ha.get("place_id"), hb.get("place_id")
+        if pa and pb and pa != "PLACE:UMUM" and pb != "PLACE:UMUM":
+            kin_flags.append(pa == pb)
+
+    # Entropi geografis per dekade (holders + attestations non-PLACE:UMUM)
+    dec_bins = {}
+    for a in attestations:
+        if a["place_id"] == "PLACE:UMUM":
+            continue
+        d0 = (a["year"] // 10) * 10
+        dec_bins.setdefault(d0, {})[a["place_id"]] = dec_bins.get(d0, {}).get(a["place_id"], 0) + 1
+    for h in holders:
+        if h["place_id"] == "PLACE:UMUM":
+            continue
+        d0 = (h["period"][0] // 10) * 10
+        dec_bins.setdefault(d0, {})[h["place_id"]] = dec_bins.get(d0, {}).get(h["place_id"], 0) + 1
+
+    geo_by_decade = []
+    for d0 in sorted(dec_bins):
+        counts = dec_bins[d0]
+        h_val, j_val = _shannon_stats(counts)
+        geo_by_decade.append({
+            "decade": f"{d0}-an",
+            "start_year": d0,
+            "n_records": sum(counts.values()),
+            "active_places": len(counts),
+            "shannon_entropy_bits": h_val,
+            "evenness_j": j_val,
+        })
+
+    mc_counts = {a["id"]: len(a.get("holder_ids", [])) for a in multiclaim.get("arenas", []) if a.get("holder_ids")}
+    mc_h, mc_j = _shannon_stats(mc_counts)
+    mc_unique = len({hid for a in multiclaim.get("arenas", []) for hid in a.get("holder_ids", [])})
+
+    return {
+        "formulas": {
+            "ei_index": "EI = (E - I) / (E + I), rentang [-1, +1]; -1 = seluruh ikatan di dalam blok sendiri, +1 = seluruh ikatan lintas blok.",
+            "shannon_entropy": "H(t) = -sum(p_i * log2(p_i)) dalam bit; J(t) = H(t) / log2(K) kemerataan [0, 1] (0 = terpusat pada 1 simpul, 1 = terbagi merata lintas K simpul).",
+        },
+        "ei_index": {
+            "political_overall": ei_calc(pol_all),
+            "political_by_period": pol_by_period,
+            "kin_by_place": ei_calc(kin_flags),
+        },
+        "shannon_entropy": {
+            "geo_by_decade": geo_by_decade,
+            "political_by_period": polity_entropy_by_period,
+            "multiclaim_keyser_1680_1692": {
+                "n_arenas": len(mc_counts),
+                "n_assignments": sum(mc_counts.values()),
+                "unique_holders": mc_unique,
+                "shannon_entropy_bits": mc_h,
+                "evenness_j": mc_j,
+            },
+        },
+        "cross_model_note": (
+            "Metrik jaringan ini melengkapi Model 2 (Rantai Markov status kuasa di /linimasa/) dan "
+            "Model 3 (Hawkes Self-Exciting proses perlawanan vs koersi di /riset/pemodelan/)."
+        ),
+        "caution": (
+            "Metrik E-I dan Shannon H(t) adalah ukuran deskriptif atas korpus VOC yang dibaca, bergantung pada kepadatan "
+            "inventaris yang diekstrak, dan bukan bukti hubungan kausal ataupun penyatuan identitas biologis."
+        ),
+    }
+
+
 def build(seed_path=SEED):
     raw = Path(seed_path).read_bytes()
     seed = json.loads(raw.decode("utf-8"))
@@ -1203,6 +1428,7 @@ def build(seed_path=SEED):
                       "names": [t[3][:30] for t in ms[:6]], "x": sx, "y": year - YEAR_MIN, "z": sz})
     years = [p for h in holders for p in h["period"]]
     tl_by_year, tl_links, tl_unmapped = build_timeline(holders)
+    mc_keyser = build_multiclaim_keyser({h["id"] for h in holders})
     return {
         "schema": "adat_viz/1",
         "generated_from": {"seed": str(SEED.relative_to(ROOT)), "seed_sha256": hashlib.sha256(raw).hexdigest()},
@@ -1211,9 +1437,11 @@ def build(seed_path=SEED):
         "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM, "z_attest": Z_ATTEST},
         "groups": groups, "title_lines": title_lines, "holders": holders, "voc_excluded": voc_excluded, "edges": edges, "secondary": secondary,
         "attestations": attestations, "places": places, "cluster_cards": cards,
+        "paksi_corridor": build_paksi_corridor(places, holders, attestations),
         "political_summary": political_summary, "polity_anchors": anchors,
         "findings": build_findings({h["id"] for h in holders}),
-        "multiclaim_keyser": build_multiclaim_keyser({h["id"] for h in holders}),
+        "multiclaim_keyser": mc_keyser,
+        "network_metrics": build_network_metrics(holders, edges, attestations, mc_keyser),
         "succession_patterns": build_succession_patterns(),
         "crosstest": build_crosstest(),
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),

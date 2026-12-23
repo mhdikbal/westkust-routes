@@ -61203,6 +61203,227 @@
   ],
   "note": "Gelar 'Keyser' dan 'Jang de Pertuan' (1680-1692) hadir lintas enam arena yang terpisah: poros Minangkabau-Suruaso, poros Limo Kaum ke Batang Kapas-Painan-Salido, akta Painan 23 Jan 1687, poros Indrapura-Menjuta, gelar pesisir Bayang-Troesang, dan lintasan Ahmad Shah / Raja Sakti. Pemetaan ini memisahkan kursi struktur dari individu biologis dan mencatat tegas bagian NA 8492 yang telah disilangkan terhadap korpus cetak vs yang masih menunggu cek citra scan folio NA."
  },
+ "network_metrics": {
+  "caution": "Metrik E-I dan Shannon H(t) adalah ukuran deskriptif atas korpus VOC yang dibaca, bergantung pada kepadatan inventaris yang diekstrak, dan bukan bukti hubungan kausal ataupun penyatuan identitas biologis.",
+  "cross_model_note": "Metrik jaringan ini melengkapi Model 2 (Rantai Markov status kuasa di /linimasa/) dan Model 3 (Hawkes Self-Exciting proses perlawanan vs koersi di /riset/pemodelan/).",
+  "ei_index": {
+   "kin_by_place": {
+    "ei_index": 0.0,
+    "external_ties": 23,
+    "internal_ties": 23,
+    "total_ties": 46
+   },
+   "political_by_period": [
+    {
+     "ei_index": 1.0,
+     "external_ties": 50,
+     "internal_ties": 0,
+     "period": "<1660",
+     "total_ties": 50
+    },
+    {
+     "ei_index": 0.29,
+     "external_ties": 20,
+     "internal_ties": 11,
+     "period": "1660-1663",
+     "total_ties": 31
+    },
+    {
+     "ei_index": 0.738,
+     "external_ties": 53,
+     "internal_ties": 8,
+     "period": "1664-1669",
+     "total_ties": 61
+    },
+    {
+     "ei_index": 0.347,
+     "external_ties": 33,
+     "internal_ties": 16,
+     "period": "1670-1681",
+     "total_ties": 49
+    }
+   ],
+   "political_overall": {
+    "ei_index": 0.634,
+    "external_ties": 156,
+    "internal_ties": 35,
+    "total_ties": 191
+   }
+  },
+  "formulas": {
+   "ei_index": "EI = (E - I) / (E + I), rentang [-1, +1]; -1 = seluruh ikatan di dalam blok sendiri, +1 = seluruh ikatan lintas blok.",
+   "shannon_entropy": "H(t) = -sum(p_i * log2(p_i)) dalam bit; J(t) = H(t) / log2(K) kemerataan [0, 1] (0 = terpusat pada 1 simpul, 1 = terbagi merata lintas K simpul)."
+  },
+  "shannon_entropy": {
+   "geo_by_decade": [
+    {
+     "active_places": 1,
+     "decade": "1620-an",
+     "evenness_j": 0.0,
+     "n_records": 1,
+     "shannon_entropy_bits": -0.0,
+     "start_year": 1620
+    },
+    {
+     "active_places": 6,
+     "decade": "1630-an",
+     "evenness_j": 0.659,
+     "n_records": 43,
+     "shannon_entropy_bits": 1.705,
+     "start_year": 1630
+    },
+    {
+     "active_places": 7,
+     "decade": "1640-an",
+     "evenness_j": 0.817,
+     "n_records": 74,
+     "shannon_entropy_bits": 2.294,
+     "start_year": 1640
+    },
+    {
+     "active_places": 4,
+     "decade": "1650-an",
+     "evenness_j": 0.843,
+     "n_records": 11,
+     "shannon_entropy_bits": 1.686,
+     "start_year": 1650
+    },
+    {
+     "active_places": 21,
+     "decade": "1660-an",
+     "evenness_j": 0.851,
+     "n_records": 420,
+     "shannon_entropy_bits": 3.738,
+     "start_year": 1660
+    },
+    {
+     "active_places": 17,
+     "decade": "1670-an",
+     "evenness_j": 0.804,
+     "n_records": 184,
+     "shannon_entropy_bits": 3.285,
+     "start_year": 1670
+    },
+    {
+     "active_places": 21,
+     "decade": "1680-an",
+     "evenness_j": 0.886,
+     "n_records": 113,
+     "shannon_entropy_bits": 3.89,
+     "start_year": 1680
+    },
+    {
+     "active_places": 9,
+     "decade": "1690-an",
+     "evenness_j": 0.873,
+     "n_records": 20,
+     "shannon_entropy_bits": 2.766,
+     "start_year": 1690
+    },
+    {
+     "active_places": 12,
+     "decade": "1700-an",
+     "evenness_j": 0.669,
+     "n_records": 73,
+     "shannon_entropy_bits": 2.4,
+     "start_year": 1700
+    },
+    {
+     "active_places": 16,
+     "decade": "1710-an",
+     "evenness_j": 0.749,
+     "n_records": 121,
+     "shannon_entropy_bits": 2.996,
+     "start_year": 1710
+    },
+    {
+     "active_places": 11,
+     "decade": "1720-an",
+     "evenness_j": 0.869,
+     "n_records": 26,
+     "shannon_entropy_bits": 3.007,
+     "start_year": 1720
+    },
+    {
+     "active_places": 3,
+     "decade": "1730-an",
+     "evenness_j": 0.946,
+     "n_records": 4,
+     "shannon_entropy_bits": 1.5,
+     "start_year": 1730
+    },
+    {
+     "active_places": 2,
+     "decade": "1740-an",
+     "evenness_j": 1.0,
+     "n_records": 4,
+     "shannon_entropy_bits": 1.0,
+     "start_year": 1740
+    },
+    {
+     "active_places": 12,
+     "decade": "1750-an",
+     "evenness_j": 0.95,
+     "n_records": 19,
+     "shannon_entropy_bits": 3.406,
+     "start_year": 1750
+    },
+    {
+     "active_places": 6,
+     "decade": "1760-an",
+     "evenness_j": 0.931,
+     "n_records": 8,
+     "shannon_entropy_bits": 2.406,
+     "start_year": 1760
+    },
+    {
+     "active_places": 1,
+     "decade": "1770-an",
+     "evenness_j": 0.0,
+     "n_records": 1,
+     "shannon_entropy_bits": -0.0,
+     "start_year": 1770
+    }
+   ],
+   "multiclaim_keyser_1680_1692": {
+    "evenness_j": 0.921,
+    "n_arenas": 6,
+    "n_assignments": 17,
+    "shannon_entropy_bits": 2.38,
+    "unique_holders": 17
+   },
+   "political_by_period": [
+    {
+     "active_polities": 5,
+     "evenness_j": 0.423,
+     "n_political": 51,
+     "period": "<1660",
+     "shannon_entropy_bits": 0.982
+    },
+    {
+     "active_polities": 11,
+     "evenness_j": 0.856,
+     "n_political": 41,
+     "period": "1660-1663",
+     "shannon_entropy_bits": 2.962
+    },
+    {
+     "active_polities": 9,
+     "evenness_j": 0.786,
+     "n_political": 72,
+     "period": "1664-1669",
+     "shannon_entropy_bits": 2.49
+    },
+    {
+     "active_polities": 10,
+     "evenness_j": 0.869,
+     "n_political": 61,
+     "period": "1670-1681",
+     "shannon_entropy_bits": 2.886
+    }
+   ]
+  }
+ },
  "notice": "Pohon adat kandidat dari sumber VOC. Garis gelar bukan orang; pemegang adalah atestasi pada satu waktu. Tautan 'mungkin sama' dan alias bukan identitas; tidak ada identitas yang dikonfirmasi. Istilah kerabat Belanda adalah lapisan sumber, bukan silsilah adat terkonfirmasi.",
  "office_statements": [
   {
@@ -65130,6 +65351,118 @@
    }
   ]
  },
+ "paksi_corridor": [
+  {
+   "first_year": 1667,
+   "focus_id": "PLACE:TARUSAN",
+   "id": "PAKSI_1_TARUSAN",
+   "label": "Tarusan & Siguntur",
+   "last_year": 1767,
+   "n_attestations": 8,
+   "n_holders": 23,
+   "order": 1,
+   "place_ids": [
+    "PLACE:TARUSAN",
+    "PLACE:SIGUNTUR"
+   ],
+   "slot_x": 42,
+   "summary": "Poros hulu XIII Koto · Sultan Besar & Radja Hitam · kontrak terpisah 22 Des 1687 (CD3 D/DI); kayu palisade & kuota 12 coijangs garam."
+  },
+  {
+   "first_year": 1661,
+   "focus_id": "PLACE:BAYANG",
+   "id": "PAKSI_2_BAYANG",
+   "label": "Bayang & Lumpo",
+   "last_year": 1726,
+   "n_attestations": 27,
+   "n_holders": 8,
+   "order": 2,
+   "place_ids": [
+    "PLACE:BAYANG"
+   ],
+   "slot_x": 35,
+   "summary": "Poros XIII Koto · Sultan Achmet-chia & 12-16 penghulu · pewaris tua tanah Salido (CDXLVI); kuota 8 coijangs garam & penawaran sewa tambang 1706."
+  },
+  {
+   "first_year": 1648,
+   "focus_id": "PLACE:SILLIDA",
+   "id": "PAKSI_3_SALIDO",
+   "label": "Enklave Salido & Pulau Cingkuk",
+   "last_year": 1755,
+   "n_attestations": 70,
+   "n_holders": 30,
+   "order": 3,
+   "place_ids": [
+    "PLACE:SILLIDA"
+   ],
+   "slot_x": 56,
+   "summary": "Struktur hibrida 4 penghulu Sungai Pagu + 4 XIII Koto di bawah Gubernur Sri Nara ('Mamma' = Mamak, DR1673); pusat assay tambang, budak, & Hooge Raad 1687."
+  },
+  {
+   "first_year": 1661,
+   "focus_id": "PLACE:PAINAN",
+   "id": "PAKSI_4_PAINAN",
+   "label": "Painan & Bungo Pasang",
+   "last_year": 1762,
+   "n_attestations": 32,
+   "n_holders": 11,
+   "order": 4,
+   "place_ids": [
+    "PLACE:PAINAN",
+    "PLACE:BONGA_PASSAN"
+   ],
+   "slot_x": 49,
+   "summary": "Dipegang Radja Carbouw / Sultan Sampurna (non-trah Bayang-Indrapura-Tarusan, CDXLVII 1681); celah jalan tambang, kuota 5 coijangs garam, tuan rumah Radjas Duachelas 1687."
+  },
+  {
+   "first_year": 1663,
+   "focus_id": "PLACE:BATANGCAPAS",
+   "id": "PAKSI_5_BANDA_SAPULUAH",
+   "label": "Banda Sapuluah (Batang Kapas → Punggasan)",
+   "last_year": 1756,
+   "n_attestations": 22,
+   "n_holders": 22,
+   "order": 5,
+   "place_ids": [
+    "PLACE:BANDAR_X",
+    "PLACE:BATANGCAPAS"
+   ],
+   "slot_x": 70,
+   "summary": "4 suku (Maleyo, Tigalares, Panny, Campey) & 10-11 bandar muara · pintu keluar emas Sungai Pagu & arena EIC-Limo Kaum 1686 sebelum sabuk 100 roeden (CDXCVIII)."
+  },
+  {
+   "first_year": 1663,
+   "focus_id": "PLACE:BANDAR_X",
+   "id": "PAKSI_6_AIR_HAJI",
+   "label": "Air Haji (Zona Penyangga VOC)",
+   "last_year": 1712,
+   "n_attestations": 4,
+   "n_holders": 5,
+   "order": 6,
+   "place_ids": [
+    "PLACE:BANDAR_X"
+   ],
+   "slot_x": 52.5,
+   "summary": "Diklaim 'van outs eijgen aende Ecomp=e' (NA 8492_0260); 8 regenten & pos residen selatan VOC; Radia Aijeradja ikut menangani perkara Tapan Kitsjil (1704)."
+  },
+  {
+   "first_year": 1632,
+   "focus_id": "PLACE:INDRAPURA",
+   "id": "PAKSI_7_INDRAPURA",
+   "label": "Indrapura, Tiga Lurah (Tapan–Lunang–Silaut), & Manjuto",
+   "last_year": 1767,
+   "n_attestations": 142,
+   "n_holders": 68,
+   "order": 7,
+   "place_ids": [
+    "PLACE:INDRAPURA",
+    "PLACE:MENJUTA",
+    "PLACE:KERINCI"
+   ],
+   "slot_x": 77,
+   "summary": "Sultan Mametchia + 20 mantri + peroatin Tiga Lurah (adat sepusako / gelar gadang berlega) vs 16-18 peroatin Manjuto; lada selatan, emas Tapan, dan tarik-ulur VOC-EIC 1685-1716."
+  }
+ ],
  "place_attributions": [
   {
    "confidence": "LOW",
@@ -81664,6 +81997,14 @@
     "source_page": "268",
     "title": "Songypagouers (Indrapura, Painan, Padang, Tiku) resmi lepas dari Aceh",
     "year": 1663
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-334",
+    "source_document": "7612",
+    "source_page": "0404-0405",
+    "title": "Laporan Evert Michiels (Jambi): pemberontak Tanjung dan Kumang meminta bantuan penguasa bawahan di bawah radia pagger oedjong",
+    "year": 1663
    }
   ],
   "1664": [
@@ -82102,6 +82443,14 @@
     "source_page": "0505-0507",
     "title": "Surat Melayu Panglima Radia Priaman ke Padang: perang melawan Radja Makotta di Ampalatoua, utusan Sultan Maas, dan utusan datou Bandara Putiah dari Sungai Tarab",
     "year": 1682
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-345",
+    "source_document": "buku-vogel-1690",
+    "source_page": "308",
+    "title": "Kunjungan Tahun Baru Sultan Mametchia Indrapura ke Pulau Cingkuak menerima uang tahunan VOC untuk perdagangan bebas lada",
+    "year": 1682
    }
   ],
   "1683": [
@@ -82119,6 +82468,14 @@
     "source_document": "7619",
     "source_page": "0562",
     "title": "Laporan Padang 1683: dengan dihentikannya pembakaran garam, hak yang dijanjikan kepada regenten Troussang, Radja Carbouw, dan lainnya gugur",
+    "year": 1683
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-335",
+    "source_document": "8589",
+    "source_page": "0103",
+    "title": "Surat jalan aman Malaka (Cornelis van Quaalberg) bagi Orang Kaya Sungai Tualang atas rekomendasi Sulthan Siri Pada Moeda, Coning van Paggar Oejong",
     "year": 1683
    }
   ],
@@ -82195,6 +82552,14 @@
     "source_document": "GM4",
     "source_page": "813-814",
     "title": "Indrapura membuka akses Inggris usai gagal memperoleh bantuan vs Manjuta dan sengketa cukai dari Van Leene",
+    "year": 1685
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-336",
+    "source_document": "8064",
+    "source_page": "0178",
+    "title": "Duta Pagger Oedjong dan Panglima Radja di Malaka: surat Sultan Bongsoe menuntut Siak sekaligus bantahan bahwa Thomas Dias hanya sampai Kuantan, bukan istana Pagaruyung",
     "year": 1685
    }
   ],
@@ -82302,6 +82667,22 @@
     "source_page": "0278",
     "title": "Oktober 1686: utusan dikirim kepada Radja Nangsatij dan Rontan Nangsatij beserta empat suku di Sungai Tunu agar tetap setia kepada VOC",
     "year": 1686
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-337",
+    "source_document": "8491",
+    "source_page": "0295;0298-0299",
+    "title": "Maharadja Laxamana menuduh kedua pengklaim gelar radja pagar roeijong dan sultan iscander Zulcournijn (Sigingam & Sieika di Batang Kapas) sebagai pencuri nama raja Minangkabau",
+    "year": 1686
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-338",
+    "source_document": "8491",
+    "source_page": "0323-0324",
+    "title": "Surat Melayu Zultans Mahamatchia en Ascander Sulcarum kepada Majutta: mengalihkan gelar Panglijma tsjaia Radja dari Silebar sampai Barus kepada komandan Inggris di Batang Capas",
+    "year": 1686
    }
   ],
   "1687": [
@@ -82407,6 +82788,14 @@
     "source_document": "buku-vogel-1690",
     "source_page": "451",
     "title": "Radja Carbou dari Painan diutus VOC membujuk regenten Sapuluh Bandar; mereka bersumpah setia lagi di Pulau Cingkuak",
+    "year": 1687
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-339",
+    "source_document": "8492",
+    "source_page": "0194-0195",
+    "title": "Kontras polisentrisme 4 Maret 1687: Sultan Mametchia Indrapura berpaling ke Inggris memakai nama pagger roejong, sementara Panglima Siri Nara dan penghulu Salido melobi Batavia demi kesetaraan dagang",
     "year": 1687
    }
   ],
@@ -82519,6 +82908,14 @@
     "source_document": "8495",
     "source_page": "0275;0276",
     "title": "Agustus-Desember 1691: Radja Nangsattij bersama para penghulu Tigablas Kota menjelaskan mereka menjemput kerabat yang dirusak Radja Hitam Tarusan dan meminta bantuan Padang",
+    "year": 1691
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-340",
+    "source_document": "8495",
+    "source_page": "0262",
+    "title": "Surat Sulthan Mametchia Indrapura kepada Radja Mangsoor menyebut 14 mantri Majutta, 20 mantri Indrapura, dan seluruh peroatin Lunang, Tapan, Silaut hingga Seblat dan Ketahun",
     "year": 1691
    }
   ],
@@ -82798,6 +83195,14 @@
     "source_page": "0304",
     "title": "Juli 1702: laporan Padang merujuk pemberontakan Radja Nangsattij di Sintoe Louboualong (Lubuk Alung) dalam sidang bersama para penghulu",
     "year": 1702
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-341",
+    "source_document": "8368",
+    "source_page": "0445-0446;0448-0449",
+    "title": "Sanggahan Darek atas pemalsuan surat Pauh: Sulthan Indramacha perintahkan merantai utusan liar; Touan Kali Padang Ganting rumuskan kesetaraan kuasa (een gelijck gesag) dengan Panglima Padang",
+    "year": 1702
    }
   ],
   "1704": [
@@ -82815,6 +83220,14 @@
     "source_document": "8497",
     "source_page": "0056",
     "title": "Surat Melayu Radja Barus (Baroes), Radja Manwansah, dan penghulu Barus kepada gezaghebber Steur dan \"Commandeur panglima tsjahaija radja\"",
+    "year": 1704
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-342",
+    "source_document": "8497",
+    "source_page": "0148;0150",
+    "title": "Situasi selatan akhir 1704: Sultan Indrapura sakit bersama 7 menteri baru di Tapan Bazaer, Radia Passissir di Silaut, dan pelarian Datou Panda ke Tapan Kitsjil ditangani bersama Radia Aijeradja",
     "year": 1704
    }
   ],
@@ -83192,6 +83605,14 @@
     "source_page": "16",
     "title": "Sultan Indrapura mediasi krisis Padang 1713; empat kepala Sungai Pagu dan Kerinci berjanji membantu sekutu VOC",
     "year": 1713
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-343",
+    "source_document": "8504",
+    "source_page": "0165-0167;0285;0331-0332",
+    "title": "Peralihan Pagaruyung 1713: Achmetchia klaim raja Pagaruyung tak pernah turun ke pantai dan menagih 2 batu nisan Aceh, lalu VOC deteksi Radja Sourouassa mencatut nama Radja Gagar Alam melawan surat damai Putri Jamilan",
+    "year": 1713
    }
   ],
   "1714": [
@@ -83442,6 +83863,16 @@
     "source_page": "0595",
     "title": "Surat 4 Februari 1735: kepulangan segera seorang utusan diperlukan karena wafatnya Radja Parampouang",
     "year": 1735
+   }
+  ],
+  "1736": [
+   {
+    "event_type": "administratif",
+    "id": "LM-344",
+    "source_document": "8463",
+    "source_page": "0019;0022;0031",
+    "title": "Ekspedisi Johan Andries Bollmann ke tambang emas Tapan ('s Sultaens mijnen di Kleen Tappang / Songij Tambang) dalam wilayah Keijserrijk Indrapoura",
+    "year": 1736
    }
   ],
   "1737": [

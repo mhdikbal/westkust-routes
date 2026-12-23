@@ -581,7 +581,7 @@ class VizExport(unittest.TestCase):
         csv_path = ROOT / "data/research/linimasa_events.csv"
         with open(csv_path, newline="", encoding="utf-8") as fh:
             expected_total = sum(1 for _ in csv.DictReader(fh))
-        self.assertEqual(expected_total, 333)  # +11 Track 2 Indrapura-Kerinci GM rows
+        self.assertEqual(expected_total, 345)  # +11 HTR Pagaruyung/Tapan +1 Vogel 1682
 
         tl = self.v["timeline"]
         self.assertIsInstance(tl, dict)
@@ -712,6 +712,38 @@ class VizExport(unittest.TestCase):
             elif r["other_kind"] == "SEKUNDER_KLAIM_TERCATAT":
                 self.assertIn(r["claim_id"], claims, r["id"])
                 self.assertEqual(r["other_quote"], claims[r["claim_id"]]["quote"], r["id"])
+
+    def test_network_metrics_and_paksi_corridor_exported(self):
+        nm = self.v["network_metrics"]
+        pc = self.v["paksi_corridor"]
+        self.assertEqual(len(pc), 7)
+        self.assertEqual([p["order"] for p in pc], [1, 2, 3, 4, 5, 6, 7])
+        self.assertIn("Sri Nara", pc[2]["summary"])
+
+        forbidden = {"same_person", "identity", "score", "confirmed", "skor", "bobot", "weight", "peringkat"}
+
+        def check_no_forbidden(obj):
+            if isinstance(obj, dict):
+                self.assertFalse(forbidden & {k.lower() for k in obj}, f"kunci terlarang: {forbidden & {k.lower() for k in obj}}")
+                for val in obj.values():
+                    check_no_forbidden(val)
+            elif isinstance(obj, list):
+                for val in obj:
+                    check_no_forbidden(val)
+
+        check_no_forbidden({"nm": nm, "pc": pc})
+        ei_pol = nm["ei_index"]["political_overall"]
+        ei_kin = nm["ei_index"]["kin_by_place"]
+        self.assertTrue(-1.0 <= ei_pol["ei_index"] <= 1.0)
+        self.assertTrue(-1.0 <= ei_kin["ei_index"] <= 1.0)
+        self.assertGreater(ei_pol["total_ties"], 0)
+        self.assertGreater(ei_kin["total_ties"], 0)
+        for row in nm["shannon_entropy"]["geo_by_decade"]:
+            self.assertGreaterEqual(row["shannon_entropy_bits"], 0.0)
+            self.assertTrue(0.0 <= row["evenness_j"] <= 1.0)
+        mc = nm["shannon_entropy"]["multiclaim_keyser_1680_1692"]
+        self.assertEqual(mc["n_arenas"], 6)
+        self.assertGreater(mc["shannon_entropy_bits"], 0.0)
 
 
 if __name__ == "__main__":
