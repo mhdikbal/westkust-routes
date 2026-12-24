@@ -29,7 +29,16 @@ def internal_auth_check(request):
 CD_JILID = {"CD1": "I", "CD2": "II", "CD3": "III", "CD4": "IV", "CD5": "V", "CD6": "VI"}
 
 
+CUSTOM_SOURCE_LABELS = {
+    "3962": "NA 1.04.02 inv.nr. 3962 (OBP Sumatra's Westkust)",
+    "3985": "NA 1.04.02 inv.nr. 3985 (OBP Sumatra's Westkust)",
+    "netscher-1881": "Netscher, Padang in het laatst der XVIIIe eeuw (1881)",
+}
+
+
 def cd_source_label(source_document):
+    if source_document in CUSTOM_SOURCE_LABELS:
+        return CUSTOM_SOURCE_LABELS[source_document]
     jilid = CD_JILID.get(source_document)
     if jilid is None:
         return source_document
@@ -94,7 +103,7 @@ LINIMASA_ERAS = [
     {
         "slug": "pengusiran-penataan",
         "label": "Pengusiran & Penataan Ulang",
-        "range": "1664–1775",
+        "range": "1664–1793",
         "headline": "Satu demi satu, pelabuhan pantai barat membuang kuk kekuasaan Atjeh — sampai ancaman berganti wajah dari Atjeh menjadi Inggris, dan VOC sendiri mulai mundur.",
         "summary": (
             "Kampanye militer & diplomasi menuntaskan apa yang dimulai Traktat Painan: Sillida & Pulau "
@@ -118,7 +127,9 @@ LINIMASA_ERAS = [
             "ikut merembet — benteng Natal berpindah tangan dari Inggris ke Prancis lalu ke VOC. Tapi keunggulan "
             "itu tak bertahan: menjelang 1775 VOC sendiri terpaksa menutup logenya yang berusia satu abad di "
             "Barus, kalah bersaing dagang dengan Inggris dari Bengkulu — tanda awal kemunduran VOC di pantai "
-            "barat menjelang akhir abad ke-18."
+            "barat menjelang akhir abad ke-18. Pada 1781–1784 Padang sempat dikuasai Inggris (EIC) sebelum "
+            "diserahterimakan kembali kepada VOC (1785), lalu terjerembab dalam krisis fiskal dan moral aparat "
+            "akhir VOC (1791–1793) yang berujung pada pendudukan singkat korsair Prancis François Le Même (6–22 Des 1793)."
         ),
     },
 ]

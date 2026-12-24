@@ -512,6 +512,20 @@ mark {
 .lapis-card.misconduct-MANIPULASI_TAKARAN_DAN_KADAR { border-top-color: var(--voc); }
 .lapis-card.misconduct-PELAMPAUAN_WEWENANG_HUKUM_POLITIK { border-top-color: var(--cetak); }
 
+.payroll-SALIDO_FASE_1_1680_1687 { color: var(--cetak); }
+.payroll-SALIDO_FASE_2_1688_1735 { color: var(--warn); }
+.payroll-SALIDO_LIKUIDASI_1736_1738 { color: var(--htr); }
+.payroll-PADANG_BENCHMARK_1791_1792 { color: var(--voc); }
+.lapis-card.payroll-SALIDO_FASE_1_1680_1687 { border-top-color: var(--cetak); }
+.lapis-card.payroll-SALIDO_FASE_2_1688_1735 { border-top-color: var(--warn); }
+.lapis-card.payroll-SALIDO_LIKUIDASI_1736_1738 { border-top-color: var(--htr); }
+.lapis-card.payroll-PADANG_BENCHMARK_1791_1792 { border-top-color: var(--voc); }
+.paylayer-MAANDGELD_SOLDIJ { color: var(--cetak); }
+.paylayer-KOSTPENNINGEN_RANDSOEN { color: var(--warn); }
+.paylayer-PROVISIE_NATURA { color: var(--htr); }
+.paylayer-MIJNS_CONSUMPTIE_AUDIT { color: var(--voc); }
+.paylayer-ONKOSTEN_HUIJSHUUR_ESSAI { color: var(--accent); }
+
 .verdict-TERDUKUNG_CD_DR { color: var(--cetak); }
 .verdict-DILENGKAPI_DR_GM_PB { color: var(--voc); }
 .verdict-TIDAK_TERCAKUP_HAGERDAL { color: var(--muted); }

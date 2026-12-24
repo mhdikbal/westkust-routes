@@ -442,14 +442,15 @@ class TestCsvIntegrity:
         assert y1775
         assert all(r["source_document"] == "CD6" for r in y1775)
 
-    def test_1784_is_new_latest_year(self, rows):
-        """VOC kuasai kembali Padang psca traktat damai Inggris-Belanda
-        (kathirithamby-1965) -- peristiwa TERBARU baru di seluruh korpus,
-        menggantikan 1775."""
+    def test_1793_is_new_latest_year_superseding_1784(self, rows):
+        """Klaster akhir VOC 1791-1793 (3985, 3962, netscher-1881) memperbarui
+        titik TERBARU dari 1784 menjadi 1793, sementara restorasi 1784 tetap ada."""
         years = [r["year"] for r in rows if r["year"] is not None]
-        assert max(years) == 1784
+        assert max(years) == 1793
         y1784 = [r for r in rows if r["year"] == 1784]
-        assert all(r["source_document"] == "kathirithamby-1965" for r in y1784)
+        assert y1784 and all(r["source_document"] == "kathirithamby-1965" for r in y1784)
+        y1793 = [r for r in rows if r["year"] == 1793]
+        assert {r["source_document"] for r in y1793} == {"3985", "netscher-1881"}
 
     def test_pengusiran_penataan_era_extended_to_1775(self, rows):
         """Era 'pengusiran-penataan' diperluas lagi dari 1664-1741 ke 1664-1775
@@ -1340,3 +1341,35 @@ class TestCD6Indrapura1755Contract:
         assert "bukan salah OCR" in n and "bacaan juru tulis" in n and "naamen" in n and "belum tentu jabatan" in n
         assert "mangkubumi" in n and "tidak diberi glosa" in n
         assert "Manca-boemie" in row["ruler_actor"]  # ejaan sumber apa adanya
+
+
+class TestLateVocPayrollAnd1793Cluster:
+    """Klaster akhir VOC 1791-1793 (VOC 3985, VOC 3962, Netscher 1881) pada era pengusiran-penataan."""
+
+    @pytest.fixture(scope="class")
+    def late_rows(self):
+        with CSV_FILE.open(newline="", encoding="utf-8") as f:
+            return [
+                r for r in csv.DictReader(f)
+                if r["source_document"] in {"3962", "3985", "netscher-1881"}
+            ]
+
+    def test_five_rows_present_and_pass_seeder(self, late_rows):
+        assert len(late_rows) == 5
+        for r in late_rows:
+            parse_row(r)
+            assert r["era_slug"] == "pengusiran-penataan"
+            assert 1791 <= int(r["year"]) <= 1793
+            for bad in ("terbukti", "dikonfirmasi", "mengonfirmasi", "membuktikan", "mutlak", "tuntas"):
+                assert bad not in (r["title"] + " " + r["notes"]).lower()
+
+    def test_htr_and_printed_markers_separated(self, late_rows):
+        htr = [r for r in late_rows if r["source_document"] in {"3962", "3985"}]
+        net = [r for r in late_rows if r["source_document"] == "netscher-1881"]
+        assert len(htr) == 4 and len(net) == 1
+        for r in htr:
+            assert r["notes"].startswith("[HTR_UNCHECKED]")
+            assert "BELUM_DIPERIKSA_PENELITI" in r["notes"]
+            assert "htr" in r["tags"].split("|")
+        assert net[0]["notes"].startswith("[KORPUS_CETAK]")
+        assert net[0]["dominion_status"] == "foreign_orbit"

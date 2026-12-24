@@ -22,6 +22,7 @@ CLAIMS_CSV = DIR / "hagerdal_claims_cross_test.csv"
 SETTLEMENT_4_CSV = DIR / "salido_settlement_intermarriage_4layers.csv"
 RVJ_CSV = DIR / "salido_raad_justitie_verdicts.csv"
 MISCONDUCT_CSV = DIR / "salido_voc_misconduct_corpus.csv"
+PAYROLL_CSV = DIR / "salido_payroll_expense_ledgers.csv"
 MISCONDUCT_MD = ROOT / "docs/kasus-koruptif-manipulatif-eksploitatif-pegawai-voc-westkust.md"
 NOTES_MD = DIR / "enclosure_salido_notes.md"
 VIZ_JSON = ROOT / "tools/enclosure_salido/web/data/enclosure_data.json"
@@ -43,6 +44,8 @@ ALLOWED_LAYERS = {
     "PB_CETAK",
     "VOC_7964_DOCX",
     "HTR_UNCHECKED",
+    "HTR_VERIFIED",
+    "TRANSKRIPSI_PENELITI_DOCX",
 }
 ALLOWED_ORIGINS = {
     "NIAS",
@@ -72,6 +75,13 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         if layer == "HTR_UNCHECKED":
             self.assertEqual(row["verification_status"], "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI", row_id)
             self.assertTrue(row["file_path"].startswith("data/research/enclosure_salido/htr_extracts/"), row_id)
+        elif layer == "HTR_VERIFIED":
+            self.assertEqual(row["verification_status"], "DIVERIFIKASI_PENELITI", row_id)
+            self.assertTrue(row["file_path"].startswith("data/research/enclosure_salido/htr_extracts/"), row_id)
+        elif layer == "GT_PAGEXML_NA":
+            self.assertEqual(row["verification_status"], "GT_PAGEXML_NA", row_id)
+        elif layer == "TRANSKRIPSI_PENELITI_DOCX":
+            self.assertEqual(row["verification_status"], "TRANSKRIPSI_MANUAL_PENELITI", row_id)
         elif layer == "VOC_7964_DOCX":
             self.assertEqual(row["verification_status"], "DOCX_TIDAK_DIPERIKSA", row_id)
         else:
@@ -87,7 +97,7 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertLessEqual(ls, le, row_id)
         self.assertLessEqual(le, len(lines), f"{row_id}: line_end {le} > {len(lines)}")
         seg_raw = lines[ls - 1 : le]
-        if layer == "HTR_UNCHECKED":
+        if layer in ("HTR_UNCHECKED", "HTR_VERIFIED", "GT_PAGEXML_NA"):
             seg_raw = [re.sub(r"^L\d+\t", "", ln) for ln in seg_raw]
         seg = _norm("".join(seg_raw))
         for frag in row["verbatim_quote"].split(" ... "):
@@ -202,6 +212,10 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
             elif slayer == "HTR_VERIFIED":
                 self.assertEqual(r["verification_status"], "DIVERIFIKASI_PENELITI", cid)
                 verified_cases += 1
+            elif slayer == "TRANSKRIPSI_PENELITI_DOCX":
+                self.assertEqual(r["verification_status"], "TRANSKRIPSI_MANUAL_PENELITI", cid)
+            elif slayer == "GT_PAGEXML_NA":
+                self.assertEqual(r["verification_status"], "GT_PAGEXML_NA", cid)
             else:
                 self.assertEqual(r["verification_status"], "KORPUS_CETAK", cid)
             fp = ROOT / r["file_path"]
@@ -271,6 +285,10 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
             elif slayer == "HTR_VERIFIED":
                 self.assertEqual(r["verification_status"], "DIVERIFIKASI_PENELITI", vid)
                 verified_ids.add(vid)
+            elif slayer == "TRANSKRIPSI_PENELITI_DOCX":
+                self.assertEqual(r["verification_status"], "TRANSKRIPSI_MANUAL_PENELITI", vid)
+            elif slayer == "GT_PAGEXML_NA":
+                self.assertEqual(r["verification_status"], "GT_PAGEXML_NA", vid)
             else:
                 self.assertEqual(r["verification_status"], "KORPUS_CETAK", vid)
             fp = ROOT / r["file_path"]
@@ -339,6 +357,63 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertEqual(len(vmc["categories"]), 5)
         self.assertEqual(len(vmc["cases"]), len(rows))
         self.assertEqual(data["summary"]["total_voc_misconduct"], len(rows))
+
+    def test_payroll_ledgers_verbatim_epistemic_and_json_parity(self):
+        self.assertTrue(PAYROLL_CSV.exists(), f"Missing {PAYROLL_CSV}")
+        with open(PAYROLL_CSV, newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(rows), 23)
+        allowed_periods = {
+            "SALIDO_FASE_1_1680_1687",
+            "SALIDO_FASE_2_1688_1735",
+            "SALIDO_LIKUIDASI_1736_1738",
+            "PADANG_BENCHMARK_1791_1792",
+        }
+        allowed_layers = {
+            "MAANDGELD_SOLDIJ",
+            "KOSTPENNINGEN_RANDSOEN",
+            "PROVISIE_NATURA",
+            "MIJNS_CONSUMPTIE_AUDIT",
+            "ONKOSTEN_HUIJSHUUR_ESSAI",
+        }
+        seen_periods = set()
+        seen_layers = set()
+        file_cache = {}
+        for r in rows:
+            pid = r["ledger_id"]
+            self.assertIn(r["period_group"], allowed_periods, pid)
+            self.assertIn(r["account_layer"], allowed_layers, pid)
+            seen_periods.add(r["period_group"])
+            seen_layers.add(r["account_layer"])
+            self.assertEqual(r["source_layer"], "HTR_UNCHECKED", pid)
+            self.assertEqual(r["verification_status"], "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI", pid)
+            analytical = " ".join([
+                r["date_label"],
+                r["site_scope"],
+                r["ranks_or_actors"],
+                r["recorded_amount_raw"],
+                r["accounting_mechanism"],
+                r["critical_accounting_note"],
+            ])
+            self.assertIsNone(BANNED_OVERCLAIM_RE.search(analytical), f"{pid}: overclaim in {analytical}")
+            fp = ROOT / r["file_path"]
+            self.assertTrue(fp.exists(), f"{pid}: missing {fp}")
+            lines = file_cache.setdefault(fp, fp.read_text(encoding="utf-8").splitlines())
+            ls, le = int(r["line_start"]), int(r["line_end"])
+            seg_raw = [re.sub(r"^L\d+\t", "", ln) for ln in lines[ls - 1 : le]]
+            seg = _norm("".join(seg_raw))
+            for frag in r["verbatim_quote"].split(" ... "):
+                self.assertIn(_norm(frag), seg, f"{pid}: quote mismatch at {r['file_path']}:{ls}-{le}")
+        self.assertEqual(seen_periods, allowed_periods)
+        self.assertEqual(seen_layers, allowed_layers)
+
+        data = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        self.assertIn("payroll_ledgers", data)
+        pay = data["payroll_ledgers"]
+        self.assertEqual(len(pay["period_groups"]), 4)
+        self.assertEqual(len(pay["account_layers"]), 5)
+        self.assertEqual(len(pay["rows"]), len(rows))
+        self.assertEqual(data["summary"]["total_payroll_ledgers"], len(rows))
 
 
 if __name__ == "__main__":

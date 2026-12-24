@@ -454,6 +454,8 @@ select, input[type="search"], input[type="number"] {
 }
 
 .matrix-table th:first-child, .matrix-table td:first-child { text-align: left; }
+.matrix-row-pick { cursor: pointer; }
+.matrix-row-pick:hover td { outline: 1px solid var(--accent); background-color: rgba(29,111,95,0.06); }
 
 .timeline-item {
   border-left: 3px solid var(--accent);

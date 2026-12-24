@@ -95,6 +95,31 @@ pub const ALLOWED_MISCONDUCT_SOURCE_LAYERS: &[&str] = &[
     "TRANSKRIPSI_PENELITI_DOCX",
 ];
 
+pub const ALLOWED_PAYROLL_PERIOD_GROUPS: &[&str] = &[
+    "SALIDO_FASE_1_1680_1687",
+    "SALIDO_FASE_2_1688_1735",
+    "SALIDO_LIKUIDASI_1736_1738",
+    "PADANG_BENCHMARK_1791_1792",
+];
+
+pub const ALLOWED_PAYROLL_ACCOUNT_LAYERS: &[&str] = &[
+    "MAANDGELD_SOLDIJ",
+    "KOSTPENNINGEN_RANDSOEN",
+    "PROVISIE_NATURA",
+    "MIJNS_CONSUMPTIE_AUDIT",
+    "ONKOSTEN_HUIJSHUUR_ESSAI",
+];
+
+pub const ALLOWED_PAYROLL_SOURCE_LAYERS: &[&str] = &[
+    "HTR_UNCHECKED",
+    "HTR_VERIFIED",
+    "GT_PAGEXML_NA",
+    "TRANSKRIPSI_PENELITI_DOCX",
+    "DR_CETAK",
+    "GM_CETAK",
+    "PB_CETAK",
+];
+
 pub const ALLOWED_HTR_READING_STATUSES: &[&str] = &[
     "GT_PAGEXML_NA",
     "HTR_DIVERIFIKASI_PENELITI",
@@ -307,6 +332,28 @@ pub struct VocMisconductCase {
 }
 
 #[derive(Clone, Debug)]
+pub struct PayrollLedgerRow {
+    pub ledger_id: String,
+    pub period_group: String,
+    pub year: i64,
+    pub date_label: String,
+    pub site_scope: String,
+    pub account_layer: String,
+    pub source_layer: String,
+    pub verification_status: String,
+    pub source_citation: String,
+    pub file_path: String,
+    pub line_start: usize,
+    pub line_end: usize,
+    pub ranks_or_actors: String,
+    pub currency_unit: String,
+    pub recorded_amount_raw: String,
+    pub accounting_mechanism: String,
+    pub critical_accounting_note: String,
+    pub verbatim_quote: String,
+}
+
+#[derive(Clone, Debug)]
 pub struct EnclosureDataset {
     pub evidence: Vec<EvidenceRecord>,
     pub ship_manifests: Vec<ShipManifest>,
@@ -319,6 +366,7 @@ pub struct EnclosureDataset {
     pub inventory_matrix: Vec<InventoryMatrixRecord>,
     pub mine_economics: Vec<MineEconomicsRecord>,
     pub voc_misconduct: Vec<VocMisconductCase>,
+    pub payroll_ledgers: Vec<PayrollLedgerRow>,
 }
 
 pub fn normalize_for_quote_match(s: &str) -> String {
@@ -420,6 +468,10 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         root.join("data/research/enclosure_salido/salido_voc_misconduct_corpus.csv"),
     )
     .map_err(|e| format!("Failed to read salido_voc_misconduct_corpus.csv: {}", e))?;
+    let payroll_raw = fs::read_to_string(
+        root.join("data/research/enclosure_salido/salido_payroll_expense_ledgers.csv"),
+    )
+    .map_err(|e| format!("Failed to read salido_payroll_expense_ledgers.csv: {}", e))?;
 
     let mut evidence = Vec::new();
     for r in parse_csv(&corpus_raw)? {
@@ -722,6 +774,39 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         });
     }
 
+    let mut payroll_ledgers = Vec::new();
+    for r in parse_csv(&payroll_raw)? {
+        let year = req(&r, "year")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid payroll year: {}", e))?;
+        let line_start = req(&r, "line_start")?
+            .parse::<usize>()
+            .map_err(|e| format!("Invalid payroll line_start: {}", e))?;
+        let line_end = req(&r, "line_end")?
+            .parse::<usize>()
+            .map_err(|e| format!("Invalid payroll line_end: {}", e))?;
+        payroll_ledgers.push(PayrollLedgerRow {
+            ledger_id: req(&r, "ledger_id")?.to_string(),
+            period_group: req(&r, "period_group")?.to_string(),
+            year,
+            date_label: req(&r, "date_label")?.to_string(),
+            site_scope: req(&r, "site_scope")?.to_string(),
+            account_layer: req(&r, "account_layer")?.to_string(),
+            source_layer: req(&r, "source_layer")?.to_string(),
+            verification_status: req(&r, "verification_status")?.to_string(),
+            source_citation: req(&r, "source_citation")?.to_string(),
+            file_path: req(&r, "file_path")?.to_string(),
+            line_start,
+            line_end,
+            ranks_or_actors: req(&r, "ranks_or_actors")?.to_string(),
+            currency_unit: req(&r, "currency_unit")?.to_string(),
+            recorded_amount_raw: req(&r, "recorded_amount_raw")?.to_string(),
+            accounting_mechanism: req(&r, "accounting_mechanism")?.to_string(),
+            critical_accounting_note: req(&r, "critical_accounting_note")?.to_string(),
+            verbatim_quote: req(&r, "verbatim_quote")?.to_string(),
+        });
+    }
+
     Ok(EnclosureDataset {
         evidence,
         ship_manifests,
@@ -734,6 +819,7 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         inventory_matrix,
         mine_economics,
         voc_misconduct,
+        payroll_ledgers,
     })
 }
 
@@ -1316,6 +1402,70 @@ pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<St
         }
     }
 
+    if ds.payroll_ledgers.len() < 23 {
+        errs.push(format!(
+            "Expected at least 23 payroll_ledgers rows, found {}",
+            ds.payroll_ledgers.len()
+        ));
+    }
+    let mut pay_ids = BTreeSet::new();
+    let mut seen_pay_periods = BTreeSet::new();
+    let mut seen_pay_layers = BTreeSet::new();
+    for pl in &ds.payroll_ledgers {
+        if !pay_ids.insert(pl.ledger_id.clone()) {
+            errs.push(format!("Duplicate ledger_id: {}", pl.ledger_id));
+        }
+        if !ALLOWED_PAYROLL_PERIOD_GROUPS.contains(&pl.period_group.as_str()) {
+            errs.push(format!(
+                "{}: invalid payroll period_group {}",
+                pl.ledger_id, pl.period_group
+            ));
+        } else {
+            seen_pay_periods.insert(pl.period_group.clone());
+        }
+        if !ALLOWED_PAYROLL_ACCOUNT_LAYERS.contains(&pl.account_layer.as_str()) {
+            errs.push(format!(
+                "{}: invalid payroll account_layer {}",
+                pl.ledger_id, pl.account_layer
+            ));
+        } else {
+            seen_pay_layers.insert(pl.account_layer.clone());
+        }
+        let analytical = format!(
+            "{} {} {} {} {} {}",
+            pl.date_label,
+            pl.site_scope,
+            pl.ranks_or_actors,
+            pl.recorded_amount_raw,
+            pl.accounting_mechanism,
+            pl.critical_accounting_note
+        );
+        validate_source_and_quote(
+            &pl.ledger_id,
+            &pl.source_layer,
+            ALLOWED_PAYROLL_SOURCE_LAYERS,
+            &pl.verification_status,
+            &analytical,
+            &pl.file_path,
+            pl.line_start,
+            pl.line_end,
+            &pl.verbatim_quote,
+            root,
+            &mut file_cache,
+            &mut errs,
+        );
+    }
+    for &pg in ALLOWED_PAYROLL_PERIOD_GROUPS {
+        if !seen_pay_periods.contains(pg) {
+            errs.push(format!("Missing required payroll period_group {}", pg));
+        }
+    }
+    for &al in ALLOWED_PAYROLL_ACCOUNT_LAYERS {
+        if !seen_pay_layers.contains(al) {
+            errs.push(format!("Missing required payroll account_layer {}", al));
+        }
+    }
+
     if errs.is_empty() {
         Ok(())
     } else {
@@ -1793,6 +1943,98 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
         })
         .collect();
 
+    let mut pay_period_counts: BTreeMap<String, i64> = BTreeMap::new();
+    let mut pay_layer_counts: BTreeMap<String, i64> = BTreeMap::new();
+    for pl in &ds.payroll_ledgers {
+        *pay_period_counts.entry(pl.period_group.clone()).or_insert(0) += 1;
+        *pay_layer_counts.entry(pl.account_layer.clone()).or_insert(0) += 1;
+    }
+    let mut pay_sorted = ds.payroll_ledgers.clone();
+    pay_sorted.sort_by(|a, b| a.year.cmp(&b.year).then_with(|| a.ledger_id.cmp(&b.ledger_id)));
+    let pay_periods_meta = vec![
+        Json::obj(vec![
+            ("code", Json::s("SALIDO_FASE_1_1680_1687")),
+            ("title", Json::s("Fase 1 Pembentukan & Pemisahan Pusat Biaya (1680–1687)")),
+            ("epistemic_note", Json::s("Aturan audit soldij -> negotieboek (1681), potongan costgelt Padang vs Pulau Cingkuk (6½ rx vs 3½ rx), Consumptie boeckje 1682 (f 2.867:16:13), dan pemisahan mijn boecken vs poulo chincqse boecken (1687).")),
+            ("row_count", Json::Int(*pay_period_counts.get("SALIDO_FASE_1_1680_1687").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("SALIDO_FASE_2_1688_1735")),
+            ("title", Json::s("Fase 2 Disiplin Kalori, Paijement & Konflik Buku Tambang (1688–1735)")),
+            ("epistemic_note", Json::s("Plafon 40 lb beras -> makan tanah liat gunung (1691), selisih 36 tong buspoeder (1689/1691), gaji f 16–18/bln, skandal kostgeld rolle 4 budak Nias Mettenius (1728), dan krisis paijement 8.000 rd (1735).")),
+            ("row_count", Json::Int(*pay_period_counts.get("SALIDO_FASE_2_1688_1735").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("SALIDO_LIKUIDASI_1736_1738")),
+            ("title", Json::s("Fase 3 Likuidasi Rekening Gaji & Kalkulus Biopolitik (1736–1738)")),
+            ("epistemic_note", Json::s("Pemisahan Europeesz soldijboek vs Inlands soldij boek (Air Haji 1737), tambahan +5 lb rijst eksklusif untuk manslaven galian (1738), dan penutupan mijns quitantie boekje (400 rd Contant).")),
+            ("row_count", Json::Int(*pay_period_counts.get("SALIDO_LIKUIDASI_1736_1738").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("PADANG_BENCHMARK_1791_1792")),
+            ("title", Json::s("Pembanding Struktural Akhir VOC: Padang (1791–1792, VOC 3985)")),
+            ("epistemic_note", Json::s("Daftar penuh kas kostpenningen (74 koppen Eropa = 175 9/16 rd:s), huijshuur & lab Essaijeur Pieter Oland (55 rd:s perak + arang), konsolidasi natura 47 koppen (f 345:18:8), & maandgelden per individu.")),
+            ("row_count", Json::Int(*pay_period_counts.get("PADANG_BENCHMARK_1791_1792").unwrap_or(&0))),
+        ]),
+    ];
+    let pay_layers_meta = vec![
+        Json::obj(vec![
+            ("code", Json::s("MAANDGELD_SOLDIJ")),
+            ("title", Json::s("Maandgeld & Soldijboek (Upah Pokok & Rekening Gaji)")),
+            ("epistemic_note", Json::s("Rekening upah individu bernama (Eropa & Inlands), mutasi ke negotieboek, truck wage kain, serta afsluiting saat pensiun/wafat/penutupan tambang.")),
+            ("row_count", Json::Int(*pay_layer_counts.get("MAANDGELD_SOLDIJ").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("KOSTPENNINGEN_RANDSOEN")),
+            ("title", Json::s("Kostpenningen & Kostgeld Rolle (Uang Makan & Beban Harian)")),
+            ("epistemic_note", Json::s("Tunjangan uang makan bulanan bertingkat (Gezaghebber s/d matroos), pinjaman badai ke soldij reekening, dan tarif harian budak pada kostgeld rolle.")),
+            ("row_count", Json::Int(*pay_layer_counts.get("KOSTPENNINGEN_RANDSOEN").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("PROVISIE_NATURA")),
+            ("title", Json::s("Provisie Maguazijn & Randsoen Natura (Beras, Lada, Cuka)")),
+            ("epistemic_note", Json::s("Catuan fisik beras budak tambang (40 lb; krisis +5 lb khusus manslaven) berbanding konversi natura bulanan lada & cuka pegawai Eropa.")),
+            ("row_count", Json::Int(*pay_layer_counts.get("PROVISIE_NATURA").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("MIJNS_CONSUMPTIE_AUDIT")),
+            ("title", Json::s("Mijns Consumptie Boeckjes (Audit Bahan Peledak & Provisi)")),
+            ("epistemic_note", Json::s("Buku konsumsi caturwulanan tambang & gudang provisi dispensier untuk mengaudit pemakaian mesiu (buspoeder) dan selisih persediaan.")),
+            ("row_count", Json::Int(*pay_layer_counts.get("MIJNS_CONSUMPTIE_AUDIT").unwrap_or(&0))),
+        ]),
+        Json::obj(vec![
+            ("code", Json::s("ONKOSTEN_HUIJSHUUR_ESSAI")),
+            ("title", Json::s("Onkosten Ordinair, Huijshuur & Essai (Kas Rutin & Uji Kadar)")),
+            ("epistemic_note", Json::s("Sewa rumah pejabat, pensiun militer, biaya rumah sakit, perak murni + arang untuk Essaijeur, & restitusi penyalahgunaan tenaga tukang VOC.")),
+            ("row_count", Json::Int(*pay_layer_counts.get("ONKOSTEN_HUIJSHUUR_ESSAI").unwrap_or(&0))),
+        ]),
+    ];
+    let pay_rows_json: Vec<Json> = pay_sorted
+        .iter()
+        .map(|pl| {
+            Json::obj(vec![
+                ("ledger_id", Json::s(&pl.ledger_id)),
+                ("period_group", Json::s(&pl.period_group)),
+                ("year", Json::Int(pl.year)),
+                ("date_label", Json::s(&pl.date_label)),
+                ("site_scope", Json::s(&pl.site_scope)),
+                ("account_layer", Json::s(&pl.account_layer)),
+                ("source_layer", Json::s(&pl.source_layer)),
+                ("verification_status", Json::s(&pl.verification_status)),
+                ("source_citation", Json::s(&pl.source_citation)),
+                ("file_path", Json::s(&pl.file_path)),
+                ("line_start", Json::Int(pl.line_start as i64)),
+                ("line_end", Json::Int(pl.line_end as i64)),
+                ("ranks_or_actors", Json::s(&pl.ranks_or_actors)),
+                ("currency_unit", Json::s(&pl.currency_unit)),
+                ("recorded_amount_raw", Json::s(&pl.recorded_amount_raw)),
+                ("accounting_mechanism", Json::s(&pl.accounting_mechanism)),
+                ("critical_accounting_note", Json::s(&pl.critical_accounting_note)),
+                ("verbatim_quote", Json::s(&pl.verbatim_quote)),
+            ])
+        })
+        .collect();
+
     Json::obj(vec![
         ("schema_version", Json::s("enclosure_salido/1")),
         (
@@ -1808,6 +2050,11 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
         ("voc_misconduct", Json::obj(vec![
             ("categories", Json::Arr(mc_categories_meta)),
             ("cases", Json::Arr(mc_cases_json)),
+        ])),
+        ("payroll_ledgers", Json::obj(vec![
+            ("period_groups", Json::Arr(pay_periods_meta)),
+            ("account_layers", Json::Arr(pay_layers_meta)),
+            ("rows", Json::Arr(pay_rows_json)),
         ])),
         ("summary", {
             let mut htr_status_counts: BTreeMap<String, i64> = BTreeMap::new();
@@ -1879,6 +2126,7 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
                 ("inventories_outside_batch", Json::Int(inv_outside)),
                 ("total_mine_economics", Json::Int(ds.mine_economics.len() as i64)),
                 ("total_voc_misconduct", Json::Int(ds.voc_misconduct.len() as i64)),
+                ("total_payroll_ledgers", Json::Int(ds.payroll_ledgers.len() as i64)),
                 ("opsi_coverage", Json::obj(vec![
                     ("opsi_a_gt_packets", Json::Int(opsi_a_gt)),
                     ("opsi_a_obp_packets", Json::Int(opsi_a_obp)),
@@ -2293,10 +2541,30 @@ mod tests {
         } else {
             panic!("missing voc_misconduct");
         }
+        if let Json::Obj(pay) = &map["payroll_ledgers"] {
+            if let Json::Arr(pgs) = &pay["period_groups"] {
+                assert_eq!(pgs.len(), 4);
+            } else {
+                panic!("missing payroll_ledgers.period_groups");
+            }
+            if let Json::Arr(als) = &pay["account_layers"] {
+                assert_eq!(als.len(), 5);
+            } else {
+                panic!("missing payroll_ledgers.account_layers");
+            }
+            if let Json::Arr(rows) = &pay["rows"] {
+                assert!(rows.len() >= 23);
+            } else {
+                panic!("missing payroll_ledgers.rows");
+            }
+        } else {
+            panic!("missing payroll_ledgers");
+        }
         if let Json::Obj(sum) = &map["summary"] {
             assert_eq!(sum["inventories_outside_batch"], Json::Int(6));
             assert_eq!(sum["total_mine_economics"], Json::Int(11));
             assert_eq!(sum["total_voc_misconduct"], Json::Int(23));
+            assert_eq!(sum["total_payroll_ledgers"], Json::Int(23));
             if let Json::Obj(opsi) = &sum["opsi_coverage"] {
                 assert_eq!(opsi["opsi_a_gt_packets"], Json::Int(17));
                 assert_eq!(opsi["opsi_a_obp_packets"], Json::Int(28));
@@ -2372,6 +2640,19 @@ mod tests {
         let errs = validate_dataset(&ds, &root).unwrap_err();
         assert!(errs.iter().any(|e| e.contains("quote fragment not found")));
         assert!(errs.iter().any(|e| e.contains("GT PageXML row must have status GT_PAGEXML_NA")));
+        assert!(errs.iter().any(|e| e.contains("banned overclaim term")));
+    }
+
+    #[test]
+    fn rejects_payroll_tampered_quote_and_overclaim() {
+        let root = resolve_repo_root(None).expect("repo root");
+        let mut ds = load_dataset(&root).expect("load dataset");
+        ds.payroll_ledgers[0].verbatim_quote = "FAKE_PAYROLL_QUOTE_XYZ".to_string();
+        ds.payroll_ledgers[1].verification_status = "KORPUS_CETAK".to_string();
+        ds.payroll_ledgers[2].accounting_mechanism = "Hal ini terbukti mutlak".to_string();
+        let errs = validate_dataset(&ds, &root).unwrap_err();
+        assert!(errs.iter().any(|e| e.contains("quote fragment not found")));
+        assert!(errs.iter().any(|e| e.contains("HTR row must have status HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI")));
         assert!(errs.iter().any(|e| e.contains("banned overclaim term")));
     }
 

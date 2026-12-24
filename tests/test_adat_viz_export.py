@@ -581,7 +581,7 @@ class VizExport(unittest.TestCase):
         csv_path = ROOT / "data/research/linimasa_events.csv"
         with open(csv_path, newline="", encoding="utf-8") as fh:
             expected_total = sum(1 for _ in csv.DictReader(fh))
-        self.assertEqual(expected_total, 356)  # +5 transkripsi-1682-1738 DOCX
+        self.assertEqual(expected_total, 361)  # +5 klaster akhir VOC 1791-1793 (3962, 3985, netscher-1881)
 
         tl = self.v["timeline"]
         self.assertIsInstance(tl, dict)

@@ -7,7 +7,7 @@
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css?v=20261224b" />
+  <link rel="stylesheet" href="style.css?v=20261224c" />
 </head>
 <body>
   <header class="top">
@@ -37,6 +37,7 @@
       <button type="button" role="tab" class="tab-btn" data-tab="rvj" aria-selected="false">Raad van Justitie</button>
       <button type="button" role="tab" class="tab-btn" data-tab="bifurkasi" aria-selected="false">Bifurkasi dari Bawah (6)</button>
       <button type="button" role="tab" class="tab-btn" data-tab="misconduct" aria-selected="false">Korupsi &amp; Eksploitasi VOC</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="payroll" aria-selected="false">Buku Gaji &amp; Soldij</button>
       <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (237)</button>
       <button type="button" role="tab" class="tab-btn" data-tab="matriks" aria-selected="false">Matriks NA &amp; Glosarium</button>
     </nav>
@@ -577,6 +578,50 @@
           </table>
         </div>
       </div>
+      <!-- TAB 10B: PEMBUKUAN GAJI, KOSTPENNINGEN, RANDSOENEN, & ONKOSTEN VOC (1681-1792) -->
+      <div id="panel-payroll" class="tab-panel" role="tabpanel" hidden>
+        <div id="payrollCards" class="lapis4-grid" aria-label="Ringkasan periode pembukuan gaji dan tunjangan VOC"></div>
+
+        <div id="payrollGuardNote" class="boundary-box" aria-label="Batas epistemik dan asimetri pembukuan tenaga kerja">
+          <strong>Mesin Pembukuan Tenaga Kerja VOC (Salido 1681–1738 &amp; Pembanding Padang 1791–1792):</strong>
+          Korpus ini memisahkan <b>lima lapisan rekening operasional</b>: (1) <code>MAANDGELD_SOLDIJ</code> (buku gaji individual Eropa &amp; <i>Inlands</i>, integrasi ke <i>negotieboek</i>, serta <i>afsluiting</i> penutupan 1738), (2) <code>KOSTPENNINGEN_RANDSOEN</code> (tunjangan uang makan bulanan bertingkat &amp; tarif harian budak pada <i>kostgeld rolle</i>), (3) <code>PROVISIE_NATURA</code> (plafon <code>40 lb</code> beras budak tambang vs. konversi natura lada &amp; cuka pejabat Eropa), (4) <code>MIJNS_CONSUMPTIE_AUDIT</code> (audit caturwulanan mesiu &amp; provisi tambang), serta (5) <code>ONKOSTEN_HUIJSHUUR_ESSAI</code> (sewa rumah pejabat, pensiun, perak murni + arang <i>Essaijeur</i>, dan restitusi penyalahgunaan tukang). Seluruh entri berasal dari ekstraksi <code>HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI</code> pada citra <code>NA 1.04.02</code> dan menunggu pemeriksaan citra asli oleh peneliti.
+        </div>
+
+        <div class="panel-controls">
+          <input type="search" id="payrollSearch" placeholder="Cari soldijboek, kostgeld, 40 lb, kley, Mettenius, paijement, Essaijeur, Bergman..." />
+          <select id="payrollPeriodSelect" aria-label="Filter periode pembukuan gaji">
+            <option value="ALL">Semua Periode (4)</option>
+            <option value="SALIDO_FASE_1_1680_1687">Fase 1 · Pembentukan &amp; Cost-Center (1680–1687)</option>
+            <option value="SALIDO_FASE_2_1688_1735">Fase 2 · Kalori, Paijement &amp; Konflik Buku (1688–1735)</option>
+            <option value="SALIDO_LIKUIDASI_1736_1738">Fase 3 · Likuidasi &amp; Biopolitik (1736–1738)</option>
+            <option value="PADANG_BENCHMARK_1791_1792">Pembanding Akhir VOC · Padang (1791–1792, VOC 3985)</option>
+          </select>
+          <select id="payrollLayerSelect" aria-label="Filter lapisan rekening tenaga kerja">
+            <option value="ALL">Semua Lapisan Akun (5)</option>
+            <option value="MAANDGELD_SOLDIJ">Maandgeld &amp; Soldijboek</option>
+            <option value="KOSTPENNINGEN_RANDSOEN">Kostpenningen &amp; Kostgeld Rolle</option>
+            <option value="PROVISIE_NATURA">Provisie &amp; Randsoen Natura</option>
+            <option value="MIJNS_CONSUMPTIE_AUDIT">Mijns Consumptie Boeckjes</option>
+            <option value="ONKOSTEN_HUIJSHUUR_ESSAI">Onkosten, Huijshuur &amp; Essai</option>
+          </select>
+          <span class="mono-meta" id="payrollMeta">23 berkas</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger-table" id="payrollTable">
+            <thead>
+              <tr>
+                <th>Tahun &amp; Situs</th>
+                <th>Periode &amp; Lapis Akun</th>
+                <th>ID &amp; Aktor / Pangkat</th>
+                <th>Nominal, Mekanisme &amp; Catatan Akuntansi</th>
+                <th>Kutipan Verbatim &amp; Sumber</th>
+              </tr>
+            </thead>
+            <tbody id="payrollBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- DOCKED COLLAPSIBLE RIGHT SOURCE PANEL (CLOSED BY DEFAULT) -->
@@ -598,6 +643,6 @@
     </aside>
   </main>
 
-  <script src="app.js?v=20261224b"></script>
+  <script src="app.js?v=20261224c"></script>
 </body>
 </html>

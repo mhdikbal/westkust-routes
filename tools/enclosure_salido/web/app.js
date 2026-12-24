@@ -40,6 +40,9 @@
     misconductCategory: "ALL",
     misconductLayer: "ALL",
     misconductSearch: "",
+    payrollPeriod: "ALL",
+    payrollLayer: "ALL",
+    payrollSearch: "",
     htrStatus: "ALL",
     htrOpsi: "ALL",
     htrPhase: "ALL",
@@ -535,6 +538,7 @@
     renderRvj();
     renderSubalternBifurcations();
     renderMisconduct();
+    renderPayrollLedgers();
     renderHtrPackets();
     renderMatriksNa();
     renderGlossary();
@@ -548,7 +552,8 @@
     const totalL4 = s.total_settlement_cases || ((DATA.settlement_4layers && DATA.settlement_4layers.cases) || []).length;
     const totalRvj = s.total_raad_verdicts || ((DATA.raad_justitie && DATA.raad_justitie.verdicts) || []).length;
     const totalMc = s.total_voc_misconduct || ((DATA.voc_misconduct && DATA.voc_misconduct.cases) || []).length;
-    $("stats").textContent = `${totalPkt} HTR/GT · ${totalInv} inv. NA · ${s.total_ship_manifests || 0} faktur (${totalSlaves} budak) · 4 lapis (${totalL4}) · Raad (${totalRvj}) · Audit VOC (${totalMc})`;
+    const totalPay = s.total_payroll_ledgers || ((DATA.payroll_ledgers && DATA.payroll_ledgers.rows) || []).length;
+    $("stats").textContent = `${totalPkt} HTR/GT · ${totalInv} inv. NA · ${s.total_ship_manifests || 0} faktur (${totalSlaves} budak) · 4 lapis (${totalL4}) · Raad (${totalRvj}) · Audit VOC (${totalMc}) · Buku Gaji (${totalPay})`;
     $("epistemicNote").textContent = "Potret 1681 (214), 1682 (244+64), 1687 (510+90+70), & 1738 (67+172) dipisahkan; HTR NA 1.04.02 dilabeli per status bacaan.";
   }
 
@@ -611,6 +616,13 @@
         lbl: "Audit Pegawai VOC",
         sub: "Kolusi Nias 1732 · Müller 1689 · Kas f.123.983",
         tab: "misconduct",
+        msub: ""
+      },
+      {
+        num: s.total_payroll_ledgers || 23,
+        lbl: "Buku Gaji & Soldij",
+        sub: "5 lapis akun · Salido 1681–1738 & Padang 1791–1792",
+        tab: "payroll",
         msub: ""
       },
       {
@@ -714,6 +726,20 @@
       if (hits.length >= 15) break;
     }
 
+    for (const pl of (DATA.payroll_ledgers && DATA.payroll_ledgers.rows) || []) {
+      const hay = `${pl.ledger_id} ${pl.period_group} ${pl.account_layer} ${pl.site_scope} ${pl.ranks_or_actors} ${pl.recorded_amount_raw} ${pl.accounting_mechanism} ${pl.critical_accounting_note} ${pl.verbatim_quote}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "PAY",
+          id: pl.ledger_id,
+          badge: `${pl.ledger_id} · ${pl.year}`,
+          title: `${pl.ranks_or_actors} — ${pl.recorded_amount_raw.slice(0, 80)}`,
+          sub: pl.account_layer
+        });
+      }
+      if (hits.length >= 18) break;
+    }
+
     for (const w of GLOSSARY.dutch_wnt_entries) {
       const hay = `${w.modern_lemma} ${w.archival_forms} ${w.bab4_note}`.toLowerCase();
       if (hay.includes(q)) {
@@ -726,6 +752,20 @@
         });
       }
       if (hits.length >= 15) break;
+    }
+
+    for (const pl of (DATA.payroll_ledgers && DATA.payroll_ledgers.rows) || []) {
+      const hay = `${pl.ledger_id} ${pl.period_group} ${pl.account_layer} ${pl.site_scope} ${pl.ranks_or_actors} ${pl.recorded_amount_raw} ${pl.accounting_mechanism} ${pl.critical_accounting_note} ${pl.verbatim_quote}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          kind: "PAY",
+          id: pl.ledger_id,
+          badge: `${pl.ledger_id} · ${pl.year}`,
+          title: `${pl.ranks_or_actors} — ${pl.recorded_amount_raw.slice(0, 80)}`,
+          sub: pl.account_layer
+        });
+      }
+      if (hits.length >= 18) break;
     }
 
     for (const t of GLOSSARY.non_wnt_german_and_technical_terms) {
@@ -1880,6 +1920,96 @@
     openSourcePanel(mc.misconduct_id, `${mc.misconduct_id} (${mc.year})`, html, `${mc.source_citation} [${mc.file_path}:${mc.line_start}-${mc.line_end}]`);
   }
 
+  function renderPayrollLedgers() {
+    const pay = DATA.payroll_ledgers;
+    if (!pay || !$("payrollCards")) return;
+
+    const periods = pay.period_groups || [];
+    const allRows = pay.rows || [];
+
+    $("payrollCards").innerHTML = periods
+      .map((pg) => {
+        const active = state.payrollPeriod === pg.code ? "active" : "";
+        return `<button type="button" class="lapis-card payroll-${esc(pg.code)} ${active}" data-ppg="${esc(pg.code)}">
+          <div class="lapis-card-top">
+            <span class="badge payroll-${esc(pg.code)}">${esc(pg.code)}</span>
+            <span class="mono-meta">${pg.row_count} entri</span>
+          </div>
+          <div class="lapis-card-title">${esc(pg.title)}</div>
+          <div class="lapis-card-sub">${esc(pg.epistemic_note)}</div>
+        </button>`;
+      })
+      .join("");
+
+    const q = state.payrollSearch.trim().toLowerCase();
+    const rows = allRows.filter((pl) => {
+      if (!layerAllowed(pl.source_layer)) return false;
+      if (state.payrollPeriod !== "ALL" && pl.period_group !== state.payrollPeriod) return false;
+      if (state.payrollLayer !== "ALL" && pl.account_layer !== state.payrollLayer) return false;
+      if (q) {
+        const hay = `${pl.ledger_id} ${pl.period_group} ${pl.account_layer} ${pl.date_label} ${pl.site_scope} ${pl.ranks_or_actors} ${pl.currency_unit} ${pl.recorded_amount_raw} ${pl.accounting_mechanism} ${pl.critical_accounting_note} ${pl.verbatim_quote} ${pl.source_citation}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $("payrollMeta").textContent = `${rows.length} dari ${allRows.length} berkas`;
+    if (!rows.length) {
+      $("payrollBody").innerHTML = `<tr><td colspan="5" class="muted">Tidak ada entri pembukuan gaji atau tunjangan yang cocok pada tapis saat ini.</td></tr>`;
+      return;
+    }
+
+    $("payrollBody").innerHTML = rows
+      .map((pl) => {
+        const active = state.selectedId === pl.ledger_id ? "active" : "";
+        return `<tr class="clickable ${active}" data-payid="${esc(pl.ledger_id)}">
+          <td><strong>${esc(pl.year)}</strong><div class="loc">${esc(pl.date_label)}</div><div class="loc">${highlight(pl.site_scope, state.payrollSearch)}</div></td>
+          <td>
+            <span class="badge payroll-${esc(pl.period_group)}">${esc(pl.period_group)}</span>
+            <div style="margin-top:4px"><span class="badge paylayer-${esc(pl.account_layer)}">${esc(pl.account_layer)}</span></div>
+            <div style="margin-top:4px"><span class="badge layer-${esc(pl.source_layer)}">${esc(pl.source_layer)}</span></div>
+          </td>
+          <td><code>${esc(pl.ledger_id)}</code><div class="loc">${highlight(pl.ranks_or_actors, state.payrollSearch)}</div><div class="loc">Unit: ${esc(pl.currency_unit)}</div></td>
+          <td>
+            <div><strong>Nominal/Tarif:</strong> ${highlight(pl.recorded_amount_raw, state.payrollSearch)}</div>
+            <div style="margin-top:4px"><strong>Mekanisme:</strong> ${highlight(pl.accounting_mechanism, state.payrollSearch)}</div>
+            <div class="loc" style="margin-top:4px"><strong>Catatan Kritis:</strong> ${highlight(pl.critical_accounting_note, state.payrollSearch)}</div>
+          </td>
+          <td><p class="quote">"${highlight(pl.verbatim_quote, state.payrollSearch)}"</p><div class="loc">${esc(pl.source_citation)} · ${esc(pl.file_path)}:${pl.line_start}-${pl.line_end}</div></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function showPayrollSource(pid) {
+    const pay = DATA.payroll_ledgers;
+    if (!pay) return;
+    const pl = (pay.rows || []).find((x) => x.ledger_id === pid);
+    if (!pl) return;
+    const warn =
+      pl.source_layer === "HTR_UNCHECKED"
+        ? `<div class="source-warn"><b>${esc(pl.verification_status)}:</b> Berkas arsip <code>NA 1.04.02</code> ini berasal dari korpus HTR dan belum diperiksa langsung pada citra scan aslinya.</div>`
+        : `<div class="source-verified"><b>${esc(pl.verification_status)}:</b> Berkas arsip <code>NA 1.04.02</code>.</div>`;
+    const m = pl.file_path.match(/NL-HaNA_1\.04\.02_(\d+)_(\d+)/);
+    const naLink = m
+      ? `<div class="loc" style="margin-top:6px"><a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@${esc(m[1])}/file/NL-HaNA_1.04.02_${esc(m[1])}_${esc(m[2])}" target="_blank" rel="noopener">Buka Scan NA 1.04.02 inv. ${esc(m[1])}_${esc(m[2])} ↗</a></div>`
+      : "";
+    const html = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <code>${esc(pl.ledger_id)}</code>
+        <span class="badge payroll-${esc(pl.period_group)}">${esc(pl.period_group)}</span>
+        <span class="badge paylayer-${esc(pl.account_layer)}">${esc(pl.account_layer)}</span>
+        <span class="badge layer-${esc(pl.source_layer)}">${esc(pl.source_layer)}</span>
+      </div>
+      ${warn}
+      <div class="source-kv"><strong>Tanggal &amp; Situs:</strong> ${esc(pl.date_label)} · ${esc(pl.site_scope)}<br><strong>Aktor / Pangkat:</strong> ${esc(pl.ranks_or_actors)}<br><strong>Satuan / Mata Uang:</strong> ${esc(pl.currency_unit)}</div>
+      <div class="source-kv"><strong>Nominal / Tarif Arsip:</strong> ${esc(pl.recorded_amount_raw)}<br><strong>Mekanisme Pembukuan:</strong> ${esc(pl.accounting_mechanism)}<br><strong>Catatan Kritis Bab IV:</strong> ${esc(pl.critical_accounting_note)}</div>
+      <div class="source-quote">"${esc(pl.verbatim_quote)}"</div>
+      <div class="loc">Sumber: ${esc(pl.source_citation)}<br>Berkas: <code>${esc(pl.file_path)}:${pl.line_start}-${pl.line_end}</code></div>
+      ${naLink}`;
+    openSourcePanel(pl.ledger_id, `${pl.ledger_id} (${pl.year})`, html, `${pl.source_citation} [${pl.file_path}:${pl.line_start}-${pl.line_end}]`);
+  }
+
   function openSourcePanel(id, title, html, citation) {
     state.selectedId = id;
     state.sourceOpen = true;
@@ -1898,6 +2028,7 @@
     renderRvj();
     renderSubalternBifurcations();
     renderMisconduct();
+    renderPayrollLedgers();
     renderHtrPackets();
     renderMatriksNa();
     if (map) setTimeout(() => map.invalidateSize(), 60);
@@ -2099,6 +2230,9 @@
         } else if (kind === "MISCONDUCT") {
           switchTab("misconduct");
           showMisconductSource(id);
+        } else if (kind === "PAY") {
+          switchTab("payroll");
+          showPayrollSource(id);
         } else if (kind === "GLOSS") {
           state.matriksSubView = "glossary";
           state.glossaryKind = "ALL";
@@ -2377,6 +2511,40 @@
       $("misconductBody").addEventListener("click", (ev) => {
         const tr = ev.target.closest("tr[data-mcid]");
         if (tr) showMisconductSource(tr.dataset.mcid);
+      });
+    }
+
+    if ($("payrollCards")) {
+      $("payrollCards").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-ppg]");
+        if (!btn) return;
+        state.payrollPeriod = state.payrollPeriod === btn.dataset.ppg ? "ALL" : btn.dataset.ppg;
+        if ($("payrollPeriodSelect")) $("payrollPeriodSelect").value = state.payrollPeriod;
+        renderPayrollLedgers();
+      });
+    }
+    if ($("payrollPeriodSelect")) {
+      $("payrollPeriodSelect").addEventListener("change", (ev) => {
+        state.payrollPeriod = ev.target.value;
+        renderPayrollLedgers();
+      });
+    }
+    if ($("payrollLayerSelect")) {
+      $("payrollLayerSelect").addEventListener("change", (ev) => {
+        state.payrollLayer = ev.target.value;
+        renderPayrollLedgers();
+      });
+    }
+    if ($("payrollSearch")) {
+      $("payrollSearch").addEventListener("input", (ev) => {
+        state.payrollSearch = ev.target.value;
+        renderPayrollLedgers();
+      });
+    }
+    if ($("payrollBody")) {
+      $("payrollBody").addEventListener("click", (ev) => {
+        const tr = ev.target.closest("tr[data-payid]");
+        if (tr) showPayrollSource(tr.dataset.payid);
       });
     }
 

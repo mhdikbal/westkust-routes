@@ -27,6 +27,7 @@
     selectedMapPair: null,
     showAll: false,
     zoomBehavior: null,
+    simulation: null,
     svgEl: null,
     timeStackMode: 'domain',
     timeLineMode: 'n1',
@@ -440,6 +441,10 @@
   };
 
   const renderNetworkView = (stage, sub) => {
+    if (state.simulation) {
+      state.simulation.stop();
+      state.simulation = null;
+    }
     const edges = [...sub.activeEdges, ...sub.auditEdges];
     const hasFocus = Boolean(state.place || state.comparePlace || state.actorQuery.trim() || state.showAll);
     if (!hasFocus && edges.length > CLUTTER_LIMIT) {
@@ -457,6 +462,8 @@
         if (!ev.target.value) return;
         state.place = ev.target.value;
         state.selectedKey = state.place;
+        state.selectedEdgeId = '';
+        state.selectedMapPair = null;
         syncUrl();
         renderAll();
       });
@@ -480,6 +487,7 @@
         <span class="legend-chip"><span class="legend-swatch" style="background:#d9480f"></span> Tokoh/Sisi Jembatan Banding</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#6d4c8a"></span> Jabatan Dewan / Split</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#b3261e"></span> Audit Ditolak</span>
+        <span class="legend-chip" style="margin-left:auto;color:#5a6470">Klik simpul/sisi untuk rincian · Klik ganda simpul wilayah untuk fokus</span>
       </div>
       <svg id="graph-svg" width="100%" height="560" viewBox="0 0 900 560"></svg>
     </div>`;
@@ -521,7 +529,67 @@
       return '3 4';
     };
 
-    const link = container.append('g').selectAll('line').data(simEdges).join('line')
+    let link;
+    let node;
+
+    const applyHighlight = () => {
+      if (node) {
+        node.select('circle')
+          .attr('stroke', (n) => n.key === state.selectedKey ? '#17232c' : (isBridgeNode(n) ? '#ffd43b' : (n.kind === 'PLACE' ? '#134e43' : '#fff')))
+          .attr('stroke-width', (n) => (n.key === state.selectedKey ? 3.5 : (isBridgeNode(n) ? 3 : 1.5)));
+      }
+      if (!state.selectedKey) {
+        if (node) node.style('opacity', 1);
+        if (link) {
+          link
+            .attr('stroke-width', (e) => (e.edge_id === state.selectedEdgeId || isBridgeEdge(e)) ? 2.8 : 1.5)
+            .style('opacity', (e) => isBridgeEdge(e) ? 0.95 : 0.78);
+        }
+        return;
+      }
+      const nbr = new Set([state.selectedKey]);
+      simEdges.forEach((e) => {
+        const s = typeof e.source === 'object' ? e.source.key : e.source;
+        const t = typeof e.target === 'object' ? e.target.key : e.target;
+        if (s === state.selectedKey || t === state.selectedKey) { nbr.add(s); nbr.add(t); }
+      });
+      if (node) node.style('opacity', (n) => nbr.has(n.key) ? 1 : 0.2);
+      if (link) {
+        link
+          .attr('stroke-width', (e) => (e.edge_id === state.selectedEdgeId || isBridgeEdge(e)) ? 2.8 : 1.5)
+          .style('opacity', (e) => {
+            const s = typeof e.source === 'object' ? e.source.key : e.source;
+            const t = typeof e.target === 'object' ? e.target.key : e.target;
+            return (s === state.selectedKey || t === state.selectedKey) ? 1 : 0.1;
+          });
+      }
+    };
+
+    const selectNode = (n) => {
+      if (!n) return;
+      state.selectedMapPair = null;
+      state.selectedKey = n.key;
+      state.selectedEdgeId = '';
+      renderDetail(sub);
+      applyHighlight();
+      if (window.innerWidth <= 1180) {
+        document.getElementById('detail-pane')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    const selectEdge = (e) => {
+      if (!e) return;
+      state.selectedMapPair = null;
+      state.selectedEdgeId = e.edge_id;
+      state.selectedKey = '';
+      renderDetail(sub);
+      applyHighlight();
+      if (window.innerWidth <= 1180) {
+        document.getElementById('detail-pane')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    link = container.append('g').selectAll('line').data(simEdges).join('line')
       .attr('stroke', (e) => e.edge_active === false ? '#b3261e' : (isBridgeEdge(e) ? '#d9480f' : (e.relation_status === 'RELATION_SUPPORTED' ? '#1d6f5f' : '#7b8591')))
       .attr('stroke-width', (e) => (e.edge_id === state.selectedEdgeId || isBridgeEdge(e)) ? 2.8 : 1.5)
       .attr('stroke-dasharray', edgeDash)
@@ -529,32 +597,73 @@
       .style('cursor', 'pointer')
       .on('click', (event, e) => {
         event.stopPropagation();
-        state.selectedEdgeId = e.edge_id;
-        state.selectedKey = '';
-        renderDetail(sub);
+        selectEdge(e);
       });
 
     link.append('title').text((e) => `${e.edge_id}: ${e.label} (${e.year_start}–${e.year_end}) [${e.epistemic_tier}]`);
 
-    const node = container.append('g').selectAll('g').data(simNodes).join('g')
+    const sim = d3.forceSimulation(simNodes)
+      .force('link', d3.forceLink(simEdges).id((d) => d.key).distance(88))
+      .force('charge', d3.forceManyBody().strength(-195))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('x', d3.forceX(width / 2).strength(0.06))
+      .force('y', d3.forceY(height / 2).strength(0.06))
+      .force('collision', d3.forceCollide().radius(22));
+    state.simulation = sim;
+
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    node = container.append('g').selectAll('g').data(simNodes).join('g')
       .style('cursor', 'pointer')
       .call(d3.drag()
-        .on('start', (event, d) => { if (!event.active) sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
-        .on('drag', (event, d) => { d.fx = event.x; d.fy = event.y; })
-        .on('end', (event, d) => { if (!event.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }))
+        .clickDistance(6)
+        .on('start', (event, d) => {
+          dragMoved = false;
+          dragStartX = event.x;
+          dragStartY = event.y;
+        })
+        .on('drag', (event, d) => {
+          if (!dragMoved && Math.hypot(event.x - dragStartX, event.y - dragStartY) > 4) {
+            dragMoved = true;
+            if (!event.active) sim.alphaTarget(0.25).restart();
+          }
+          if (dragMoved) {
+            d.fx = event.x;
+            d.fy = event.y;
+          }
+        })
+        .on('end', (event, d) => {
+          if (dragMoved) {
+            if (!event.active) sim.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+          } else {
+            selectNode(d);
+          }
+        }))
       .on('click', (event, n) => {
         event.stopPropagation();
-        state.selectedKey = n.key;
-        state.selectedEdgeId = '';
-        renderDetail(sub);
-        applyHighlight();
+        selectNode(n);
+      })
+      .on('dblclick', (event, n) => {
+        event.stopPropagation();
+        if (n.kind === 'PLACE') {
+          state.selectedMapPair = null;
+          state.place = n.key;
+          state.selectedKey = n.key;
+          state.selectedEdgeId = '';
+          syncUrl();
+          renderAll();
+        }
       });
 
     node.append('circle')
       .attr('r', (n) => n.kind === 'PLACE' ? 12 : (isBridgeNode(n) ? 10 : (n.kind === 'COUNCIL_OFFICE' ? 9 : 7)))
       .attr('fill', nodeFill)
       .attr('stroke', (n) => n.key === state.selectedKey ? '#17232c' : (isBridgeNode(n) ? '#ffd43b' : (n.kind === 'PLACE' ? '#134e43' : '#fff')))
-      .attr('stroke-width', (n) => (n.key === state.selectedKey || isBridgeNode(n)) ? 3 : 1.5);
+      .attr('stroke-width', (n) => (n.key === state.selectedKey ? 3.5 : (isBridgeNode(n) ? 3 : 1.5)));
 
     node.append('text')
       .attr('dx', 12)
@@ -566,44 +675,21 @@
 
     node.append('title').text((n) => `${n.label} [${n.epistemic_tier} · ${n.identity_status || n.kind}]`);
 
-    const applyHighlight = () => {
-      if (!state.selectedKey) {
-        node.style('opacity', 1);
-        link.style('opacity', (e) => isBridgeEdge(e) ? 0.95 : 0.78);
-        return;
-      }
-      const nbr = new Set([state.selectedKey]);
-      simEdges.forEach((e) => {
-        const s = typeof e.source === 'object' ? e.source.key : e.source;
-        const t = typeof e.target === 'object' ? e.target.key : e.target;
-        if (s === state.selectedKey || t === state.selectedKey) { nbr.add(s); nbr.add(t); }
-      });
-      node.style('opacity', (n) => nbr.has(n.key) ? 1 : 0.2);
-      link.style('opacity', (e) => {
-        const s = typeof e.source === 'object' ? e.source.key : e.source;
-        const t = typeof e.target === 'object' ? e.target.key : e.target;
-        return (s === state.selectedKey || t === state.selectedKey) ? 1 : 0.1;
-      });
-    };
-
-    svg.on('click', () => {
+    svg.on('click', (event) => {
+      if (event.target !== svgEl) return;
+      state.selectedMapPair = null;
       state.selectedKey = state.place || '';
       state.selectedEdgeId = '';
       renderDetail(sub);
       applyHighlight();
     });
 
-    const sim = d3.forceSimulation(simNodes)
-      .force('link', d3.forceLink(simEdges).id((d) => d.key).distance(88))
-      .force('charge', d3.forceManyBody().strength(-195))
-      .force('center', d3.forceCenter(width / 2, height / 2))
-      .force('collision', d3.forceCollide().radius(22))
-      .on('tick', () => {
-        link
-          .attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
-          .attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
-        node.attr('transform', (d) => `translate(${d.x},${d.y})`);
-      });
+    sim.on('tick', () => {
+      link
+        .attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
+        .attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
+      node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+    });
 
     applyHighlight();
   };
@@ -619,7 +705,7 @@
       const sample = list.slice(0, 14).map((e) => {
         const sn = sub.nodeByKey.get(e.source)?.label || e.source;
         const tn = sub.nodeByKey.get(e.target)?.label || e.target;
-        return `<li><strong>${esc(sn)}</strong> → <em>${esc(e.label)}</em> → <strong>${esc(tn)}</strong><br><span class="muted-note">${esc(e.source_locator || '—')} (${e.year_start}–${e.year_end}) · Relasi: ${esc(e.relation_status)}</span></li>`;
+        return `<li data-edge-click="${esc(e.edge_id)}"><strong>${esc(sn)}</strong> → <em>${esc(e.label)}</em> → <strong>${esc(tn)}</strong><br><span class="muted-note">${esc(e.source_locator || '—')} (${e.year_start}–${e.year_end}) · Relasi: ${esc(e.relation_status)}</span></li>`;
       }).join('');
       return `<div class="data-card">
         <h3><span class="badge badge-tier" style="background:${esc(tierColor(tier))}">${esc(tier)}</span> ${esc(corpus)} (${list.length} sisi)</h3>
@@ -627,6 +713,14 @@
       </div>`;
     }).join('');
     stage.innerHTML = `<div class="card-grid">${html || '<p class="muted-note">Tidak ada alur bukti pada filter saat ini.</p>'}</div>`;
+    stage.querySelectorAll('[data-edge-click]').forEach((li) => {
+      li.addEventListener('click', () => {
+        state.selectedMapPair = null;
+        state.selectedEdgeId = li.dataset.edgeClick;
+        state.selectedKey = '';
+        renderDetail(sub);
+      });
+    });
   };
 
   const computeDynamicTemporal = (sub) => {
@@ -1221,9 +1315,19 @@
         const clr = c > 5 ? '#fff' : '#1e242b';
         return `<td style="background:${bg};color:${clr}">${c || '·'}</td>`;
       }).join('');
-      return `<tr><td><strong>${esc(p.canonical_label)}</strong></td>${tds}</tr>`;
+      return `<tr class="matrix-row-pick" data-place-pick="${esc(p.place_id)}"><td><strong>${esc(p.canonical_label)}</strong></td>${tds}</tr>`;
     }).join('');
     stage.innerHTML = `<table class="matrix-table"><thead><tr><th>Wilayah</th>${decades.map((d) => `<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+    stage.querySelectorAll('[data-place-pick]').forEach((tr) => {
+      tr.addEventListener('click', () => {
+        state.selectedMapPair = null;
+        state.place = tr.dataset.placePick;
+        state.selectedKey = state.place;
+        state.selectedEdgeId = '';
+        syncUrl();
+        renderAll();
+      });
+    });
   };
 
   const destroyLeafletMap = () => {
@@ -1839,6 +1943,10 @@
     renderHeaderAndCompareBanner(sub);
 
     const stage = document.getElementById('view-stage');
+    if (state.view !== 'network' && state.simulation) {
+      state.simulation.stop();
+      state.simulation = null;
+    }
     if (state.view !== 'map') destroyLeafletMap();
     if (state.view === 'network') renderNetworkView(stage, sub);
     else if (state.view === 'flow') renderFlowView(stage, sub);
@@ -1936,6 +2044,7 @@
     document.querySelectorAll('#view-tabs [data-view]').forEach((tab) => {
       tab.addEventListener('click', () => {
         state.view = tab.dataset.view;
+        state.selectedMapPair = null;
         syncUrl();
         renderAll();
       });

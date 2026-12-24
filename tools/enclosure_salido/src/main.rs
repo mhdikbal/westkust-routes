@@ -38,13 +38,14 @@ fn run() -> Result<(), String> {
     match cmd {
         "validate" => {
             println!(
-                "VALID OK: {} evidence rows across 6 layers, {} ship manifests, {} Hagerdal claims, {} 4-layer settlement cases, {} Raad verdicts, {} VOC misconduct cases, {} HTR/GT packets, {} NA inventories, {} mine economics rows.",
+                "VALID OK: {} evidence rows across 6 layers, {} ship manifests, {} Hagerdal claims, {} 4-layer settlement cases, {} Raad verdicts, {} VOC misconduct cases, {} payroll ledger rows, {} HTR/GT packets, {} NA inventories, {} mine economics rows.",
                 ds.evidence.len(),
                 ds.ship_manifests.len(),
                 ds.claims.len(),
                 ds.settlement_cases.len(),
                 ds.raad_verdicts.len(),
                 ds.voc_misconduct.len(),
+                ds.payroll_ledgers.len(),
                 ds.htr_packets.len(),
                 ds.inventory_matrix.len(),
                 ds.mine_economics.len()
