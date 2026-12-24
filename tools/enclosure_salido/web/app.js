@@ -36,6 +36,7 @@
     rvjCategory: "ALL",
     rvjGroup: "ALL",
     rvjSearch: "",
+    subalternFilter: "ALL",
     misconductCategory: "ALL",
     misconductLayer: "ALL",
     misconductSearch: "",
@@ -532,6 +533,7 @@
     renderCorpusTable();
     renderLapis4();
     renderRvj();
+    renderSubalternBifurcations();
     renderMisconduct();
     renderHtrPackets();
     renderMatriksNa();
@@ -1140,12 +1142,12 @@
         )
         .join("");
     }
-    renderSubalternBifurcations();
   }
 
   const SUBALTERN_BIFURCATIONS = [
     {
       id: "SUB-1682",
+      filterGroup: "PELARIAN",
       period: "1682–1684",
       category: "Pelarian & Perlawanan Kolektif",
       title: "Pelarian 19 Budak Rote (Luto & Toeleboe) → Rezim Bounty Adat & Permukiman Maroon 7 Rumah",
@@ -1159,6 +1161,7 @@
     },
     {
       id: "SUB-1690",
+      filterGroup: "PELARIAN",
       period: "1690–1695",
       category: "Agensi Penebusan vs Pengapalan",
       title: "Penebusan Tunai 17 Budak Rote (1690) vs Pengapalan Paksa 92 Budak Eenhoorn (1695)",
@@ -1174,6 +1177,7 @@
     },
     {
       id: "SUB-1733-BAROS",
+      filterGroup: "STRUKTUR",
       period: "1733–1734",
       category: "Perubahan Sistem Kerja VOC",
       title: "Pelarian Lintas-Laut 7 Budak Nias (Silen & Tintinde) → Henti Budak Baros & Sewa 10 Vrije Niassers",
@@ -1188,6 +1192,7 @@
     },
     {
       id: "SUB-1733-SALIDO",
+      filterGroup: "STRUKTUR",
       period: "1733–1734",
       category: "Sabotase & Konflik Yurisdiksi",
       title: "Sabotase Pembakaran Pekerja Melayu & Pemberat 50 Pon → Benturan Dewan Padang vs Salido",
@@ -1201,6 +1206,7 @@
     },
     {
       id: "SUB-1732-1738",
+      filterGroup: "MORTALITAS",
       period: "1732–1738",
       category: "Mortalitas → Relokasi & Likuidasi",
       title: "Kematian Massal Budak Madagaskar → Pindah RS ke Tambang (1733), 20 Akta Visum, & Tutup 1738",
@@ -1216,6 +1222,7 @@
     },
     {
       id: "SUB-1736-1757",
+      filterGroup: "PELARIAN",
       period: "1736–1757",
       category: "Ruang Marronage & Lintas-Etnis",
       title: "Pelarian Lintas-Etnis (Oeijlo–Kielie) & Tragedi Penolakan Kabur 3 Budak Nias (1757)",
@@ -1232,7 +1239,13 @@
   function renderSubalternBifurcations() {
     const host = $("subalternBifurcationBody");
     if (!host) return;
-    host.innerHTML = SUBALTERN_BIFURCATIONS.map((item) => {
+    const rows = SUBALTERN_BIFURCATIONS.filter(
+      (item) => state.subalternFilter === "ALL" || item.filterGroup === state.subalternFilter
+    );
+    if ($("subalternMeta")) {
+      $("subalternMeta").textContent = `${rows.length} dari ${SUBALTERN_BIFURCATIONS.length} rantai bifurkasi`;
+    }
+    host.innerHTML = rows.map((item) => {
       const btns = item.links
         .map((lnk) => `<button type="button" class="ev-link-btn" data-${esc(lnk.kind)}="${esc(lnk.id)}">${esc(lnk.label)}</button>`)
         .join("");
@@ -1883,6 +1896,7 @@
     renderCorpusTable();
     renderLapis4();
     renderRvj();
+    renderSubalternBifurcations();
     renderMisconduct();
     renderHtrPackets();
     renderMatriksNa();
@@ -2527,6 +2541,15 @@
         document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.rstatus === "ALL"));
         renderHtrPackets();
         switchTab("htr");
+      });
+    }
+    if ($("subalternFilters")) {
+      $("subalternFilters").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-sbf]");
+        if (!btn) return;
+        state.subalternFilter = btn.dataset.sbf;
+        document.querySelectorAll("#subalternFilters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderSubalternBifurcations();
       });
     }
     if ($("subalternBifurcationBody")) {

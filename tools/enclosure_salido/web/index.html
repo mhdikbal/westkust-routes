@@ -7,7 +7,7 @@
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css?v=20261224a" />
+  <link rel="stylesheet" href="style.css?v=20261224b" />
 </head>
 <body>
   <header class="top">
@@ -35,6 +35,7 @@
       <button type="button" role="tab" class="tab-btn" data-tab="korpus" aria-selected="false">Korpus Verbatum</button>
       <button type="button" role="tab" class="tab-btn" data-tab="lapis4" aria-selected="false">4 Lapis Penetapan &amp; Kawin-Mawin</button>
       <button type="button" role="tab" class="tab-btn" data-tab="rvj" aria-selected="false">Raad van Justitie</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="bifurkasi" aria-selected="false">Bifurkasi dari Bawah (6)</button>
       <button type="button" role="tab" class="tab-btn" data-tab="misconduct" aria-selected="false">Korupsi &amp; Eksploitasi VOC</button>
       <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (237)</button>
       <button type="button" role="tab" class="tab-btn" data-tab="matriks" aria-selected="false">Matriks NA &amp; Glosarium</button>
@@ -250,12 +251,6 @@
           <p class="box-sub">Mengangkat nama individu dan kelompok korban di luar tabel agregat statistik beserta istilah objektifikasi VOC yang dikritik (Johnson, 2018; Carroll dkk., 2020). Klik kartu untuk membuka kutipan dan provenans lengkap.</p>
           <div id="careBody" class="care-grid"></div>
         </div>
-
-        <div id="subalternBifurcationBox" class="arch-box" style="margin-top:12px">
-          <h3>Lajur Bifurkasi dari Bawah — Kematian, Pelarian, &amp; Perlawanan Budak/Pekerja (1682–1757)</h3>
-          <p class="box-sub">Menguji <i>butterfly effect</i> dari bawah di luar narasi tokoh elite: bagaimana pelarian, sabotase, dan mortalitas pekerja memaksa perubahan kebijakan tenaga kerja VOC, merelokasi infrastruktur, memecah yurisdiksi, dan mempercepat likuidasi Salido. Klik tautan bukti pada kartu untuk membuka kutipan asli di <b>Panel Sumber</b>.</p>
-          <div id="subalternBifurcationBody" class="subaltern-bif-grid"></div>
-        </div>
       </div>
 
       <!-- TAB 5: KORPUS VERBATUM LINTAS LAPISAN -->
@@ -395,6 +390,28 @@
             </thead>
             <tbody id="rvjBody"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- TAB 7B: LAJUR BIFURKASI DARI BAWAH (KEMATIAN, PELARIAN, & PERLAWANAN BUDAK/PEKERJA) -->
+      <div id="panel-bifurkasi" class="tab-panel" role="tabpanel" hidden>
+        <div class="boundary-box" role="note">
+          <strong>Lajur Bifurkasi dari Bawah (Menolak Keniscayaan &amp; Bias Elite):</strong>
+          Memetakan enam titik percabangan historis (<i>butterfly effect</i>) yang berawal dari kematian, pelarian (<i>wegloopen</i>), penebusan diri, maupun sabotase budak dan buruh upahan di Salido, Baros, dan Padang. Rantai berikut memaksa perubahan sistem tenaga kerja VOC, relokasi rumah sakit, konflik yurisdiksi internal, hingga penyusutan basis kerja sebelum likuidasi 1738.
+        </div>
+        <div class="panel-controls">
+          <div class="filter-group" id="subalternFilters" role="group" aria-label="Filter jalur bifurkasi dari bawah">
+            <button type="button" class="seg-btn active" data-sbf="ALL">Semua Rantai (6)</button>
+            <button type="button" class="seg-btn" data-sbf="PELARIAN">Pelarian &amp; Maroon (3)</button>
+            <button type="button" class="seg-btn" data-sbf="STRUKTUR">Perubahan Kerja &amp; Yurisdiksi (2)</button>
+            <button type="button" class="seg-btn" data-sbf="MORTALITAS">Mortalitas &amp; Likuidasi (1)</button>
+          </div>
+          <span class="mono-meta" id="subalternMeta">6 rantai bifurkasi</span>
+        </div>
+        <div id="subalternBifurcationBox" class="arch-box">
+          <h3>Lajur Bifurkasi dari Bawah — Kematian, Pelarian, &amp; Perlawanan Budak/Pekerja (1682–1757)</h3>
+          <p class="box-sub">Klik tombol bukti pada tiap kartu untuk membuka kutipan Belanda asli, ringkasan pembukuan kritis, dan lokator arsip NA VOC / korpus cetak langsung di <b>Panel Sumber</b>.</p>
+          <div id="subalternBifurcationBody" class="subaltern-bif-grid"></div>
         </div>
       </div>
 
@@ -581,6 +598,6 @@
     </aside>
   </main>
 
-  <script src="app.js?v=20261224a"></script>
+  <script src="app.js?v=20261224b"></script>
 </body>
 </html>
