@@ -274,6 +274,14 @@ FORTS_META = [
         "port_type": "departure",
         "description": "Fort Marlborough, pos utama EIC di Bengkulu (Bencoolen) menggantikan York Fort (1714, lokasi lama tak sehat), naik status Presidency 1761-1785. Bukan bagian jaringan pos VOC. Dari sinilah ekspedisi Henry Botham berangkat Agustus 1781 merebut Padang & Pulau Cingkuak dari VOC. Koordinat presis (bukan indikatif)."
     },
+    {
+        "name": "Tarusan",
+        "latitude": -1.209,
+        "longitude": 100.464,
+        "color": "#16a085",
+        "port_type": "departure",
+        "description": "Tarusan (Troessan / Troussang) adalah pelabuhan dan paksi pesisir selatan antara Padang dan Bayang, pintu jalur Siguntur."
+    },
     # ── Arrival ports ────────────────────────────────────────────────────
     {
         "name": "Batavia",

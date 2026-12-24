@@ -55,12 +55,12 @@ class HtrLinimasa(unittest.TestCase):
         cls.lin = _read(LINIMASA)
 
     def test_batch_rows_per_inventory(self):
-        self.assertEqual(len(BATCHES), 19)
-        self.assertEqual(len(self.batch), 115)
+        self.assertEqual(len(BATCHES), 20)
+        self.assertEqual(len(self.batch), 120)
         inv = {}
         for r in self.batch:
             inv[r["source_document"]] = inv.get(r["source_document"], 0) + 1
-        self.assertEqual(inv, {"7612": 1, "8064": 1, "8366": 6, "8368": 8, "8463": 1, "8490": 1, "8491": 10, "8488": 4, "8492": 8, "8493": 1, "8497": 3, "8498": 6, "7619": 1, "8495": 4, "8496": 1, "8499": 8, "8506": 1, "8507": 1, "8509": 3, "8515": 3, "8530": 1, "8533": 1, "8534": 1, "8535": 2, "8537": 1, "8500": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 1, "8543": 1, "8545": 1, "8547": 1, "8548": 2, "8552": 1, "8553": 1, "8557": 1, "8569": 1, "8577": 1, "8580": 1, "8589": 1, "8501": 5, "8502": 2, "8504": 3, "8503": 3, "8505": 2, "8494": 4})
+        self.assertEqual(inv, {"7612": 1, "8064": 1, "8366": 6, "8368": 8, "8463": 2, "8490": 1, "8491": 10, "8488": 4, "8492": 8, "8493": 1, "8497": 3, "8498": 6, "7619": 1, "8495": 4, "8496": 1, "8499": 8, "8506": 1, "8507": 1, "8509": 3, "8511": 1, "8515": 3, "8530": 1, "8533": 1, "8534": 1, "8535": 2, "8536": 1, "8537": 1, "8500": 1, "8514": 1, "8520": 1, "8521": 1, "8527": 1, "8539": 2, "8542": 1, "8543": 1, "8545": 1, "8547": 1, "8548": 2, "8552": 1, "8553": 1, "8557": 1, "8569": 1, "8577": 1, "8580": 1, "8589": 1, "8501": 5, "8502": 2, "8504": 3, "8503": 3, "8505": 2, "8494": 4})
 
     def test_batch_columns_equal_linimasa_columns(self):
         with open(LINIMASA, encoding="utf-8", newline="") as f:
@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 345)
+        self.assertEqual(len(self.lin), 351)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:
@@ -357,6 +357,21 @@ class HtrLinimasa(unittest.TestCase):
         r8539 = by[("8539", "0268")]
         self.assertIn("den Eerstgem", r8539["notes"])
         self.assertIn("Malim Soetan", r8539["notes"])
+
+    def test_kroonenburg_salido_1721_1742_batch(self):
+        by = {(r["source_document"], r["source_page"]): r for r in self.batch}
+        for key in (
+            ("8511", "0114"),
+            ("8463", "0009;0012"),
+            ("8536", "0039;0040;0041;0042"),
+            ("8539", "0116;0123"),
+            ("8542", "0568;0758"),
+        ):
+            self.assertIn(key, by)
+        gm10 = [r for r in self.lin if r["source_document"] == "GM10" and r["year"] == "1741"]
+        self.assertEqual(len(gm10), 1)
+        self.assertIn("Cronenburg", gm10[0]["text_asli"])
+        self.assertEqual(gm10[0]["fort_name"], "Padang")
 
 
 if __name__ == "__main__":
