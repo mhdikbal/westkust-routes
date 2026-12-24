@@ -255,8 +255,8 @@
   async function init() {
     configureProdNav();
     const [encRes, iishRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261224h"))).then((r) => r.json()),
-      fetch("./data/salido_iish_dataverse_comparative.json?v=20261224h").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261224i"))).then((r) => r.json()),
+      fetch("./data/salido_iish_dataverse_comparative.json?v=20261224i").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223d"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./data/banda_sapuluah_v1.geojson?v=20261223d").then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -1370,7 +1370,7 @@
       period: "1733–1735",
       category: "Kebakaran Tambang & Pembobolan Pagger",
       title: "Kebakaran Tambang 7 Maret 1733, Mantan Pongal Cawal Jamporna Manad, & Pengakuan Pagger (NA 9372)",
-      trigger: "Kebakaran di Tambang Salido (7 Mar 1733) memicu kesaksian 2 budak Malabar (Nagappa, Carpa), Ranca van Macassar (9372_0237), pengakuan masuknya aktor Melayu (Joetam Radja Bano, Radja Marc, Radja Gumojang, Sipinge) ke pagger, serta penahanan mantan Pongal Cawal Jamporna Manad (9372_0195).",
+      trigger: "Kebakaran di Tambang Salido (7 Mar 1733) memicu kesaksian 2 budak Malabar (Nagappa, Carpa), Ranca van Macassar (9372_0237), pengakuan masuknya aktor Melayu—Sutan Rajo Bano (HTR: Joetam/saetam Radja bano), Radja Mare / Rajo Marah (HTR: Radja Marc/Mare), Radja Gumayang (HTR: Radja Gumajang), Sipinge [?], serta penyebutan Soetan Barat, Mananti Pier, Jndje Plouwan (0258)—ke pagger, serta penahanan mantan Pongal Cawal Jamporna Manad (9372_0195).",
       accounting_impact: "Mengganggu kontinuitas produksi pasca-pembelian 190 budak Madagaskar (1732) dan memaksa Dewan Tambang (Willem Maurits Bruynink) menggelar Vergadering van Justitie langsung di tambang (19 Des 1734, 9372_0079).",
       effect: "Menunjukkan bahwa batas pagar tambang (pagger) dan struktur pengamanan lokal (Pongal Cawal) bersifat berpori terhadap persekutuan maupun perselisihan internal di sekitar kompleks tambang (HTR_UNCHECKED, menunggu cek citra).",
       links: [
