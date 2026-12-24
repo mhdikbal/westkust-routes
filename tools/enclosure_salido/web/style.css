@@ -1178,6 +1178,55 @@ mark {
   margin-top: 6px;
 }
 
+/* Lajur Bifurkasi dari Bawah (Budak & Pekerja) */
+.subaltern-bif-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 10px;
+}
+.subaltern-bif-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warn);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.subaltern-bif-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.subaltern-bif-title {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.subaltern-bif-chain {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.subaltern-bif-chain strong {
+  color: var(--accent);
+}
+.subaltern-bif-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
 @media (max-width: 1020px) {
   .hero-band {
     grid-template-columns: 1fr;

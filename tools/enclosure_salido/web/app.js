@@ -1140,6 +1140,115 @@
         )
         .join("");
     }
+    renderSubalternBifurcations();
+  }
+
+  const SUBALTERN_BIFURCATIONS = [
+    {
+      id: "SUB-1682",
+      period: "1682–1684",
+      category: "Pelarian & Perlawanan Kolektif",
+      title: "Pelarian 19 Budak Rote (Luto & Toeleboe) → Rezim Bounty Adat & Permukiman Maroon 7 Rumah",
+      trigger: "Sepulang dari pasar Minggu Muaro Tambang (20 Sep 1682), 19 budak Rote baru (13 laki-laki, 6 perempuan) melarikan diri atas hasutan Luto (terungkap di manuskrip NA 7964_0130, tidak disebut di buku cetak Vogel); Toeleboe bertarung dengan tombak Assagay di Salido Kecil.",
+      effect: "VOC menetapkan hadiah buru 3 Thaler 18 Groschen per jiwa kepada Radja Nang Satty dan Pongolou Cauwa (mengubah relasi adat menjadi rezim pemburu bayaran), mengusulkan pemancangan kepala Toeleboe di barak untuk memutus kabar rahasia (täglich Kundschafft), dan pada 1684 tercatat permukiman maroon 7 rumah di hutan sekitar Salido.",
+      links: [
+        { kind: "pid", id: "HTR-VG-01", label: "HTR-VG-01 (7964_0130 Luto)" },
+        { kind: "pid", id: "HTR-P1-16C", label: "HTR-P1-16C (Maroon 1684)" },
+        { kind: "cid", id: "SL-L1-07", label: "SL-L1-07 (7 Rumah Maroon)" }
+      ]
+    },
+    {
+      id: "SUB-1690",
+      period: "1690–1695",
+      category: "Agensi Penebusan vs Pengapalan",
+      title: "Penebusan Tunai 17 Budak Rote (1690) vs Pengapalan Paksa 92 Budak Eenhoorn (1695)",
+      trigger: "Pemangkasan kuota budak Padang ke 50 jiwa serta pemindahan ke tambang Salido memicu inisiatif kelompok Rote pada 4 Agustus 1690.",
+      effect: "Sebanyak 17 budak Rote menebus kemerdekaan secara tunai (50 & 40 rx) agar tetap menetap di Pantai Barat, bertolak belakang dengan penghentian fase I tanggal 7 Januari 1695 ketika 92 budak tersehat (f 6.520:10:10) justru dikapalkan paksa ke Batavia per Eenhoorn tanpa emansipasi.",
+      links: [
+        { kind: "pid", id: "HTR-ST-05", label: "HTR-ST-05 (8494_0183)" },
+        { kind: "pid", id: "HTR-ST-06", label: "HTR-ST-06 (8494_0184)" },
+        { kind: "pid", id: "HTR-ST-07", label: "HTR-ST-07 (11 Rote)" },
+        { kind: "cid", id: "SL-L1-03", label: "SL-L1-03 (Penebusan 1690)" },
+        { kind: "pid", id: "HTR-P2-08", label: "HTR-P2-08 (Eenhoorn 1695)" }
+      ]
+    },
+    {
+      id: "SUB-1733-BAROS",
+      period: "1733–1734",
+      category: "Perubahan Sistem Kerja VOC",
+      title: "Pelarian Lintas-Laut 7 Budak Nias (Silen & Tintinde) → Henti Budak Baros & Sewa 10 Vrije Niassers",
+      trigger: "Kelompok 7 budak pembakaran kapur asal Nias (Silen alias Badjiloe dan Tintinde) membunuh mandor Belanda serta pelaut di Eijland de Keijser (1733) lalu membajak perahu kembali ke Nias.",
+      effect: "Dari 30 budak di Baros (12 kabur, 14 mati), tersisa hanya 4 orang. Melalui Resolusi 23 Okt / 15 Des 1733, Dewan Padang menghentikan pengiriman budak ke Baros dan memberi izin menyewa 10 orang Nias merdeka (vrije Niassers) di bawah mandor merdeka.",
+      links: [
+        { kind: "vid", id: "RVJ-04", label: "RVJ-04 (Silen 8528_0028)" },
+        { kind: "vid", id: "RVJ-05", label: "RVJ-05 (Vrije Niassers)" },
+        { kind: "vid", id: "RVJ-06", label: "RVJ-06 (Tintinde)" },
+        { kind: "cid", id: "SL-L3-12", label: "SL-L3-12 (Baros 1733)" }
+      ]
+    },
+    {
+      id: "SUB-1733-SALIDO",
+      period: "1733–1734",
+      category: "Sabotase & Konflik Yurisdiksi",
+      title: "Sabotase Pembakaran Pekerja Melayu & Pemberat 50 Pon → Benturan Dewan Padang vs Salido",
+      trigger: "Dakwaan pembakaran rumah Opperhooft Tambang Salido oleh buruh upahan Melayu (Soetan Radja Odaro/Canoen, Radja Gumojang, Soetan Bano); di bawah siksaan pemberat kaki 50 pon, pengakuan dicabut, sementara Mansslaven VOC dipaksa menjadi algojo.",
+      effect: "Dewan Padang (4 Des 1733) mencurigai keabsahan pemeriksaan dan meminta penyerahan tahanan serta berkas, tetapi perwira Tambang Salido menolaknya secara resmi (GM IX) — membelah yurisdiksi peradilan internal VOC.",
+      links: [
+        { kind: "vid", id: "RVJ-01", label: "RVJ-01 (Bakar Salido)" },
+        { kind: "vid", id: "RVJ-02", label: "RVJ-02 (Pemberat 50 pon)" },
+        { kind: "vid", id: "RVJ-03", label: "RVJ-03 (Konflik GM IX)" }
+      ]
+    },
+    {
+      id: "SUB-1732-1738",
+      period: "1732–1738",
+      category: "Mortalitas → Relokasi & Likuidasi",
+      title: "Kematian Massal Budak Madagaskar → Pindah RS ke Tambang (1733), 20 Akta Visum, & Tutup 1738",
+      trigger: "Mortalitas beruntun kapal Binnewijsend (190 → 151), 't Huijs ten Donk (208 → 201), dan 36 kematian dalam 20 akta visum forensik dokter bedah menjelang akhir operasi (8 Okt 1736 – 10 Des 1737).",
+      effect: "Memaksa relokasi Rumah Sakit utama dari Pulau Cingkuk ke kompleks tambang (1 Nov 1733), melahirkan protokol afschrijving forensik notarial, dan menyusutkan tenaga kerja hingga evakuasi 172 budak (De Boot) + 67 (Padang) pada 26 Jan 1738 serta sewa huurlingen Kroonenburg (1739).",
+      links: [
+        { kind: "pid", id: "HTR-P2-14", label: "HTR-P2-14 (Binnewijsend)" },
+        { kind: "mid", id: "MC-DOCX1733-HUIJS-TEN-DONK", label: "MC-DOCX1733 (201/208)" },
+        { kind: "pid", id: "HTR-P3-13", label: "HTR-P3-13 (36 Visum)" },
+        { kind: "pid", id: "HTR-P3-11", label: "HTR-P3-11 (172 De Boot)" },
+        { kind: "pid", id: "HTR-P3-08", label: "HTR-P3-08 (67 Padang)" }
+      ]
+    },
+    {
+      id: "SUB-1736-1757",
+      period: "1736–1757",
+      category: "Ruang Marronage & Lintas-Etnis",
+      title: "Pelarian Lintas-Etnis (Oeijlo–Kielie) & Tragedi Penolakan Kabur 3 Budak Nias (1757)",
+      trigger: "Persekongkolan pelarian lintas-etnis Tionghoa–Melayu (Oeijlo & Kielie Mantarie, 1736) serta pembunuhan 3 budak Nias (Siontong, Sifolalah, Tilida, 1757) yang menolak dibujuk lari oleh Simadang dkk.",
+      effect: "Membentuk yurisprudensi gradasi hukuman antara penggagas dan penunjuk jalan di Raad van Justitie Padang sekaligus memperlihatkan bahwa pelarian bukanlah pilihan seragam, melainkan arena ketegangan antarkelompok.",
+      links: [
+        { kind: "vid", id: "RVJ-13", label: "RVJ-13 (Oeijlo & Kielie)" },
+        { kind: "vid", id: "RVJ-21", label: "RVJ-21 (3 Budak Nias)" },
+        { kind: "vid", id: "RVJ-22", label: "RVJ-22 (Simaloua & Gisouw)" }
+      ]
+    }
+  ];
+
+  function renderSubalternBifurcations() {
+    const host = $("subalternBifurcationBody");
+    if (!host) return;
+    host.innerHTML = SUBALTERN_BIFURCATIONS.map((item) => {
+      const btns = item.links
+        .map((lnk) => `<button type="button" class="ev-link-btn" data-${esc(lnk.kind)}="${esc(lnk.id)}">${esc(lnk.label)}</button>`)
+        .join("");
+      return `<article class="subaltern-bif-card">
+        <div class="subaltern-bif-head">
+          <code>${esc(item.period)} · ${esc(item.id)}</code>
+          <span class="badge">${esc(item.category)}</span>
+        </div>
+        <div class="subaltern-bif-title">${esc(item.title)}</div>
+        <div class="subaltern-bif-chain">
+          <div><strong>Pemicu dari bawah:</strong> ${esc(item.trigger)}</div>
+          <div><strong>Efek berantai / struktural:</strong> ${esc(item.effect)}</div>
+        </div>
+        <div class="subaltern-bif-links">${btns}</div>
+      </article>`;
+    }).join("");
   }
 
   function populateHtrPhases() {
@@ -2418,6 +2527,16 @@
         document.querySelectorAll("#htrStatusFilters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.rstatus === "ALL"));
         renderHtrPackets();
         switchTab("htr");
+      });
+    }
+    if ($("subalternBifurcationBody")) {
+      $("subalternBifurcationBody").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.pid) showHtrPacketSource(btn.dataset.pid);
+        else if (btn.dataset.vid) showRvjSource(btn.dataset.vid);
+        else if (btn.dataset.cid) showSettlementSource(btn.dataset.cid);
+        else if (btn.dataset.mid) showManifestSource(btn.dataset.mid);
       });
     }
   }
