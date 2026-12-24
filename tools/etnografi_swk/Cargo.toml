@@ -1,0 +1,7 @@
+[package]
+name = "etnografi_swk"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-std Rust validator and deterministic JSON exporter for West Sumatra ethnography, soekoe, and population corpus"
+
+[dependencies]
