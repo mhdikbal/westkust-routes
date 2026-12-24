@@ -503,6 +503,8 @@ _GRAPH_V2_MIME = {
     "app.js": "application/javascript; charset=utf-8",
     "d3.min.js": "application/javascript; charset=utf-8",
     "data/graph_v2_data.json": "application/json; charset=utf-8",
+    "data/paksi_pesisir_selatan_v1.geojson": "application/geo+json; charset=utf-8",
+    "data/banda_sapuluah_v1.geojson": "application/geo+json; charset=utf-8",
 }
 
 

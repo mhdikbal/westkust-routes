@@ -28,6 +28,40 @@
     showAll: false,
     zoomBehavior: null,
     svgEl: null,
+    timeStackMode: 'domain',
+    timeLineMode: 'n1',
+    mapTheme: 'light',
+    mapPreset: 'westkust',
+    mapShowBridges: true,
+    mapShowPaksi: true,
+    mapShowBanda: true,
+    cartoKey: '',
+    paksiGeo: null,
+    bandaGeo: null,
+    leafletMap: null,
+    leafletTileLayer: null,
+    leafletLayers: {},
+  };
+
+  const DOMAIN_COLORS = {
+    PAINAN_PASISIA: '#1d6f5f',
+    ENCLOSURE_SALIDO: '#b07d1c',
+    PAGARUYUNG_RANTAU: '#6d4c8a',
+    G6_BASELINE: '#1c7ed6',
+  };
+
+  const DOMAIN_SHORT = {
+    PAINAN_PASISIA: 'Painan & Pasisia',
+    ENCLOSURE_SALIDO: 'Enclosure Salido',
+    PAGARUYUNG_RANTAU: 'Pagaruyung & Rantau',
+    G6_BASELINE: 'Baseline G6',
+  };
+
+  const MAP_PRESETS = {
+    westkust: { center: [-1.1, 100.3], zoom: 7, label: 'Pantai Barat' },
+    paksi: { center: [-1.62, 100.72], zoom: 9, label: 'Salido–Painan–Paksi' },
+    sumatra: { center: [-0.2, 101.3], zoom: 6, label: 'Sumatra–Darek–Rantau' },
+    diaspora: { center: [-6.5, 88.0], zoom: 4, label: 'Diaspora Samudra Hindia' },
   };
 
   const esc = (v) => String(v ?? '')
@@ -548,21 +582,358 @@
     stage.innerHTML = `<div class="card-grid">${html || '<p class="muted-note">Tidak ada alur bukti pada filter saat ini.</p>'}</div>`;
   };
 
-  const renderTimeView = (stage) => {
-    const metrics = state.data.network_metrics || {};
-    const decs = metrics.geo_by_decade || [];
-    const maxH = Math.max(1, ...decs.map((d) => d.shannon_entropy_bits || 0));
-    const bars = decs.map((d, idx) => {
-      const x = 40 + idx * 54;
-      const h = ((d.shannon_entropy_bits || 0) / maxH) * 120;
-      const y = 140 - h;
-      const fill = d.decade === '1680s' ? '#b07d1c' : '#1d6f5f';
+  const computeDynamicTemporal = (sub) => {
+    const placeById = new Map(state.data.places.map((p) => [p.place_id, p]));
+    const datedEdges = sub.activeEdges.filter(
+      (e) => typeof e.year_start === 'number' && e.year_start >= 1600 && e.year_start <= 1789,
+    );
+
+    const decMap = new Map();
+    datedEdges.forEach((e) => {
+      const dec = Math.floor(e.year_start / 10) * 10;
+      if (!decMap.has(dec)) {
+        decMap.set(dec, {
+          decade: `${dec}-an`,
+          startYear: dec,
+          nEdges: 0,
+          placeCounts: new Map(),
+          locators: new Set(),
+          byDomain: {},
+          byTier: {},
+        });
+      }
+      const b = decMap.get(dec);
+      b.nEdges += 1;
+      const dom = e.domain || 'PAINAN_PASISIA';
+      b.byDomain[dom] = (b.byDomain[dom] || 0) + 1;
+      const tier = e.epistemic_tier || 'KORPUS_CETAK';
+      b.byTier[tier] = (b.byTier[tier] || 0) + 1;
+      const loc = (e.source_locator || '').trim();
+      if (loc) b.locators.add(loc);
+      let pids = Array.isArray(e.place_ids) ? e.place_ids : [];
+      if (!pids.length) {
+        const eps = [];
+        if (placeById.has(e.source)) eps.push(e.source);
+        if (placeById.has(e.target)) eps.push(e.target);
+        pids = eps;
+      }
+      pids.forEach((pid) => b.placeCounts.set(pid, (b.placeCounts.get(pid) || 0) + 1));
+    });
+
+    const jsdOf = (c1, c2) => {
+      let t1 = 0;
+      let t2 = 0;
+      c1.forEach((v) => { t1 += v; });
+      c2.forEach((v) => { t2 += v; });
+      if (!t1 || !t2) return null;
+      const keys = new Set([...c1.keys(), ...c2.keys()]);
+      let div = 0;
+      keys.forEach((k) => {
+        const p = (c1.get(k) || 0) / t1;
+        const q = (c2.get(k) || 0) / t2;
+        const m = 0.5 * (p + q);
+        if (p > 0) div += 0.5 * p * Math.log2(p / m);
+        if (q > 0) div += 0.5 * q * Math.log2(q / m);
+      });
+      return Math.min(1, Math.max(0, div));
+    };
+
+    const sortedDecs = [...decMap.keys()].sort((a, b) => a - b);
+    const rows = [];
+    let prevCounts = null;
+    sortedDecs.forEach((dec) => {
+      const b = decMap.get(dec);
+      let tot = 0;
+      let k = 0;
+      b.placeCounts.forEach((v) => { if (v > 0) { tot += v; k += 1; } });
+      let hRaw = 0;
+      if (tot > 0) {
+        b.placeCounts.forEach((v) => {
+          if (v > 0) {
+            const p = v / tot;
+            hRaw -= p * Math.log2(p);
+          }
+        });
+      }
+      if (Math.abs(hRaw) < 1e-12) hRaw = 0;
+      const n1 = tot > 0 ? Math.pow(2, hRaw) : 0;
+      const j = k > 1 ? hRaw / Math.log2(k) : 0;
+      const jsdPrev = prevCounts ? jsdOf(prevCounts, b.placeCounts) : null;
+      rows.push({
+        decade: b.decade,
+        startYear: b.startYear,
+        nEdges: b.nEdges,
+        activePlaces: k,
+        uniqueLocators: b.locators.size,
+        H: hRaw,
+        N1: n1,
+        J: j,
+        jsdPrev,
+        byDomain: b.byDomain,
+        byTier: b.byTier,
+      });
+      if (tot > 0) prevCounts = b.placeCounts;
+    });
+
+    const wStart = Math.max(1600, Math.floor(state.yearMin / 5) * 5);
+    const wEnd = Math.max(wStart + 5, Math.min(1785, Math.ceil((state.yearMax + 1) / 5) * 5));
+    const nBins = Math.max(1, Math.floor((wEnd - wStart) / 5));
+    const bins = new Array(nBins).fill(0);
+    datedEdges.forEach((e) => {
+      if (e.year_start >= wStart && e.year_start < wEnd) {
+        const idx = Math.min(nBins - 1, Math.floor((e.year_start - wStart) / 5));
+        bins[idx] += 1;
+      }
+    });
+    const meanBin = bins.reduce((a, b) => a + b, 0) / nBins;
+    const varBin = bins.reduce((a, b) => a + (b - meanBin) ** 2, 0) / nBins;
+    const fano5y = meanBin > 0 ? varBin / meanBin : 0;
+
+    const corr = (xs, ys) => {
+      if (xs.length < 2) return null;
+      const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+      let num = 0; let dx = 0; let dy = 0;
+      for (let i = 0; i < xs.length; i += 1) {
+        num += (xs[i] - mx) * (ys[i] - my);
+        dx += (xs[i] - mx) ** 2;
+        dy += (ys[i] - my) ** 2;
+      }
+      return (dx > 0 && dy > 0) ? (num / Math.sqrt(dx * dy)) : null;
+    };
+    const ranksOf = (vals) => {
+      const idx = vals.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+      const out = new Array(vals.length).fill(0);
+      for (let i = 0; i < idx.length;) {
+        let j = i;
+        while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j += 1;
+        const avg = (i + j) / 2 + 1;
+        for (let k = i; k <= j; k += 1) out[idx[k][1]] = avg;
+        i = j + 1;
+      }
+      return out;
+    };
+    const xs = rows.map((r) => r.nEdges);
+    const ys = rows.map((r) => r.uniqueLocators);
+    const spearmanRho = rows.length >= 2 ? corr(ranksOf(xs), ranksOf(ys)) : null;
+
+    const actorPlaces = new Map();
+    const pairKeys = new Set();
+    sub.activeEdges.forEach((e) => {
+      const pids = (e.place_ids || []).filter((p) => placeById.has(p));
+      for (let i = 0; i < pids.length; i += 1) {
+        for (let j = i + 1; j < pids.length; j += 1) {
+          const [a, b] = pids[i] < pids[j] ? [pids[i], pids[j]] : [pids[j], pids[i]];
+          if (a !== b) pairKeys.add(`${a}__${b}`);
+        }
+      }
+      const sn = sub.nodeByKey.get(e.source);
+      const tn = sub.nodeByKey.get(e.target);
+      if (sn && tn) {
+        if (sn.kind !== 'PLACE' && tn.kind === 'PLACE') {
+          if (!actorPlaces.has(sn.key)) actorPlaces.set(sn.key, new Set());
+          actorPlaces.get(sn.key).add(tn.key);
+        } else if (tn.kind !== 'PLACE' && sn.kind === 'PLACE') {
+          if (!actorPlaces.has(tn.key)) actorPlaces.set(tn.key, new Set());
+          actorPlaces.get(tn.key).add(sn.key);
+        }
+      }
+    });
+    actorPlaces.forEach((pset) => {
+      const arr = [...pset].sort();
+      for (let i = 0; i < arr.length; i += 1) {
+        for (let j = i + 1; j < arr.length; j += 1) pairKeys.add(`${arr[i]}__${arr[j]}`);
+      }
+    });
+    let ext = 0;
+    let intl = 0;
+    pairKeys.forEach((pk) => {
+      const [a, b] = pk.split('__');
+      if (placeById.get(a)?.zone === placeById.get(b)?.zone) intl += 1;
+      else ext += 1;
+    });
+    const totEi = ext + intl;
+    const eiActive = totEi ? (ext - intl) / totEi : 0;
+
+    const peak = rows.length
+      ? rows.reduce((best, r) => ((r.H > best.H || (r.H === best.H && r.nEdges > best.nEdges)) ? r : best), rows[0])
+      : null;
+    const multiPlaceRows = rows.filter((r) => r.activePlaces > 1);
+    const avgEvenness = multiPlaceRows.length
+      ? multiPlaceRows.reduce((s, r) => s + r.J, 0) / multiPlaceRows.length
+      : (rows[0]?.J || 0);
+
+    return {
+      rows,
+      datedCount: datedEdges.length,
+      peak,
+      avgEvenness,
+      fano5y,
+      nBins,
+      spearmanRho,
+      eiActive: { ext, intl, total: totEi, ei: eiActive },
+    };
+  };
+
+  const renderEiDivergingSvg = (eiRows) => {
+    if (!eiRows.length) return '<p class="muted-note">Belum ada data indeks E–I pada saringan ini.</p>';
+    const W = 420;
+    const rowH = 26;
+    const padL = 132;
+    const padR = 46;
+    const topY = 8;
+    const H = topY + eiRows.length * rowH + 22;
+    const midX = padL + (W - padL - padR) / 2;
+    const halfW = (W - padL - padR) / 2;
+    const bars = eiRows.map((r, i) => {
+      const y = topY + i * rowH;
+      const val = r.ei || 0;
+      const barW = Math.abs(val) * halfW;
+      const x = val >= 0 ? midX : midX - barW;
+      const col = r.highlight ? '#b07d1c' : (val >= 0.4 ? '#1d6f5f' : '#4a5568');
       return `<g>
-        <rect x="${x}" y="${y}" width="34" height="${h}" fill="${fill}" rx="3"></rect>
-        <text x="${x + 17}" y="${y - 4}" text-anchor="middle" font-size="9">${esc(d.shannon_entropy_bits)}</text>
-        <text x="${x + 17}" y="156" text-anchor="middle" font-size="9">${esc(d.decade)}</text>
+        <title>${esc(r.label)}: E–I = ${val >= 0 ? '+' : ''}${val.toFixed(3)} (${esc(r.detail || '')})</title>
+        <text x="${padL - 6}" y="${y + 14}" text-anchor="end" font-size="10" fill="#1e242b">${esc(r.label)}</text>
+        <rect x="${x.toFixed(1)}" y="${y + 3}" width="${Math.max(2, barW).toFixed(1)}" height="14" rx="2" fill="${col}" fill-opacity="0.86"/>
+        <text x="${W - 4}" y="${y + 14}" text-anchor="end" font-size="10" font-weight="${r.highlight ? '700' : '400'}" fill="#1e242b">${val >= 0 ? '+' : ''}${val.toFixed(2)}</text>
       </g>`;
     }).join('');
+    return `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik Indeks E-I Krackhardt">
+      <line x1="${midX}" y1="4" x2="${midX}" y2="${topY + eiRows.length * rowH}" stroke="#6c757d" stroke-dasharray="3 2"/>
+      ${bars}
+      <text x="${padL}" y="${H - 4}" font-size="8.5" fill="#5e6873">−1 (dalam blok)</text>
+      <text x="${midX}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="#5e6873">0</text>
+      <text x="${W - padR}" y="${H - 4}" text-anchor="end" font-size="8.5" fill="#5e6873">+1 (lintas blok)</text>
+    </svg>`;
+  };
+
+  const renderJsdLineSvg = (rows) => {
+    const jsdRows = rows.filter((r) => r.jsdPrev !== null);
+    if (!jsdRows.length) return '<p class="muted-note">Dibutuhkan minimal 2 dekade aktif untuk menghitung pergeseran spasial JSD.</p>';
+    const W = 420;
+    const H = 136;
+    const padL = 34;
+    const padR = 14;
+    const padT = 14;
+    const padB = 28;
+    const uw = W - padL - padR;
+    const uh = H - padT - padB;
+    const xAt = (i) => padL + (jsdRows.length === 1 ? uw / 2 : (i / (jsdRows.length - 1)) * uw);
+    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, v))) * uh;
+    const yThresh = yAt(0.4).toFixed(1);
+    const pts = jsdRows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.jsdPrev).toFixed(1)}`).join(' ');
+    const dots = jsdRows.map((r, i) => {
+      const cx = xAt(i).toFixed(1);
+      const cy = yAt(r.jsdPrev).toFixed(1);
+      const shift = r.jsdPrev >= 0.4;
+      const lbl = `'${String(r.startYear).slice(2)}`;
+      return `<g>
+        <title>Pergeseran menuju ${esc(r.decade)}: JSD = ${r.jsdPrev.toFixed(3)} bit (${shift ? 'pergeseran pusat geografi besar' : 'kontinuitas spasial tinggi'})</title>
+        <circle cx="${cx}" cy="${cy}" r="${shift ? 4.2 : 3}" fill="${shift ? '#b3261e' : '#1d6f5f'}" stroke="#fff" stroke-width="1"/>
+        ${jsdRows.length <= 16 || i % 2 === 0 ? `<text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="8.5" fill="#5e6873">${lbl}</text>` : ''}
+      </g>`;
+    }).join('');
+    return `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik Pergeseran Spasial Jensen-Shannon Antar-Dekade">
+      <line x1="${padL}" y1="${yThresh}" x2="${W - padR}" y2="${yThresh}" stroke="#b3261e" stroke-opacity="0.45" stroke-dasharray="3 2"/>
+      <text x="${padL + 4}" y="${Number(yThresh) - 3}" font-size="8.5" fill="#b3261e">Ambang pergeseran 0,40 bit</text>
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#8c96a0"/>
+      <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="8.5" fill="#5e6873">1,0</text>
+      <text x="${padL - 4}" y="${H - padB}" text-anchor="end" font-size="8.5" fill="#5e6873">0</text>
+      <polyline fill="none" stroke="#1d6f5f" stroke-width="1.8" points="${pts}"/>
+      ${dots}
+    </svg>`;
+  };
+
+  const renderTimeView = (stage, sub) => {
+    const dyn = computeDynamicTemporal(sub);
+    const metrics = state.data.network_metrics || {};
+    const eiIndex = metrics.ei_index || {};
+    const shannonMeta = metrics.shannon_entropy || {};
+    const keyser = shannonMeta.multiclaim_keyser_1680_1692 || {};
+    const eiPolOverall = eiIndex.political_overall?.ei_index ?? 0.634;
+    const eiKinOverall = eiIndex.kin_by_place?.ei_index ?? 0.0;
+
+    const rows = dyn.rows;
+    const W = 880;
+    const H = 235;
+    const padL = 44;
+    const padR = 54;
+    const padT = 22;
+    const padB = 42;
+    const uw = W - padL - padR;
+    const uh = H - padT - padB;
+    const bw = rows.length ? uw / rows.length : uw;
+    const maxEdges = Math.max(5, ...rows.map((r) => r.nEdges));
+    const maxOverlay = Math.max(
+      state.timeLineMode === 'entropy' ? 1 : 2,
+      ...rows.map((r) => (state.timeLineMode === 'n1' ? r.N1 : state.timeLineMode === 'entropy' ? r.H : r.uniqueLocators)),
+    );
+    const yLeft = (v) => padT + (1 - v / maxEdges) * uh;
+    const yRight = (v) => padT + (1 - v / maxOverlay) * uh;
+
+    const tierList = (state.data.metadata?.epistemic_tiers || []).map((t) => [t.id, t.label, t.color]);
+    const domainList = Object.keys(DOMAIN_COLORS).map((k) => [k, DOMAIN_SHORT[k] || k, DOMAIN_COLORS[k]]);
+    const stackSpecs = state.timeStackMode === 'tier' ? tierList : domainList;
+    const stackField = state.timeStackMode === 'tier' ? 'byTier' : 'byDomain';
+
+    const gridHtml = [0.25, 0.5, 0.75, 1].map((f) => {
+      const val = Math.round(maxEdges * f);
+      const y = yLeft(val).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4ddd0" stroke-dasharray="3 2"/>
+        <text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" font-size="9.5" fill="#5e6873">${val}</text>`;
+    }).join('');
+
+    const barsHtml = rows.map((r, i) => {
+      const x = padL + i * bw + Math.max(2, bw * 0.16);
+      const w = Math.max(8, bw * 0.68);
+      let acc = 0;
+      const segs = stackSpecs.map(([k, , col]) => {
+        const cnt = r[stackField][k] || 0;
+        if (!cnt) return '';
+        const y0 = yLeft(acc + cnt);
+        const y1 = yLeft(acc);
+        acc += cnt;
+        return `<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, y1 - y0).toFixed(1)}" fill="${col}" fill-opacity="0.86" rx="1"/>`;
+      }).join('');
+      const cx = (x + w / 2).toFixed(1);
+      const jsdStr = r.jsdPrev !== null ? ` · JSD = ${r.jsdPrev.toFixed(3)}` : '';
+      const turnMark = r.jsdPrev !== null && r.jsdPrev >= 0.4
+        ? `<polygon points="${cx},${padT - 11} ${Number(cx) + 4},${padT - 6} ${cx},${padT - 1} ${Number(cx) - 4},${padT - 6}" fill="#b3261e"><title>Titik balik geografi (JSD = ${r.jsdPrev.toFixed(3)} bit)</title></polygon>`
+        : '';
+      return `<g class="time-bar-grp" data-decade-year="${r.startYear}" style="cursor:pointer">
+        <title>${esc(r.decade)}: ${r.nEdges} sisi · ${r.activePlaces} wilayah aktif · N₁ = ${r.N1.toFixed(1)} wilayah setara · H = ${r.H.toFixed(3)} bit · J = ${(r.J * 100).toFixed(0)}% · ${r.uniqueLocators} lokator unik${jsdStr}. Klik untuk saring dekade ini.</title>
+        ${turnMark}${segs}
+        <text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="9.5" fill="#495057">'${String(r.startYear).slice(2)}</text>
+      </g>`;
+    }).join('');
+
+    const lineVal = (r) => (state.timeLineMode === 'n1' ? r.N1 : state.timeLineMode === 'entropy' ? r.H : r.uniqueLocators);
+    const linePts = rows.map((r, i) => {
+      const cx = padL + (i + 0.5) * bw;
+      const cy = yRight(lineVal(r));
+      return `${cx.toFixed(1)},${cy.toFixed(1)}`;
+    }).join(' ');
+    const lineDots = rows.map((r, i) => {
+      const cx = (padL + (i + 0.5) * bw).toFixed(1);
+      const val = lineVal(r);
+      const cy = yRight(val).toFixed(1);
+      const vTxt = state.timeLineMode === 'n1' ? `${val.toFixed(1)} wilayah` : state.timeLineMode === 'entropy' ? `${val.toFixed(2)} bit` : `${val} lokator`;
+      return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#b3261e" stroke="#fff" stroke-width="1.2">
+        <title>${esc(r.decade)}: ${esc(vTxt)}</title>
+      </circle>`;
+    }).join('');
+
+    const rightUnit = state.timeLineMode === 'n1' ? `${maxOverlay.toFixed(0)} wil.` : state.timeLineMode === 'entropy' ? `${maxOverlay.toFixed(1)} bit` : `${maxOverlay.toFixed(0)} lok.`;
+    const comboLegend = stackSpecs.filter(([k]) => rows.some((r) => (r[stackField][k] || 0) > 0))
+      .map(([, lbl, col]) => `<span class="legend-chip"><span class="legend-swatch" style="background:${col}"></span> ${esc(lbl)}</span>`)
+      .join('') + `<span class="legend-chip"><span class="legend-swatch" style="background:#b3261e;border-radius:50%"></span> ${state.timeLineMode === 'n1' ? 'Garis N₁(t) Wilayah Setara' : state.timeLineMode === 'entropy' ? 'Garis Shannon H(t) bit' : 'Garis Lokator Unik'}</span>`;
+
+    const eiChartRows = [
+      { label: 'Subgraf Aktif (Zona)', ei: dyn.eiActive.ei, detail: `E=${dyn.eiActive.ext} lintas zona, I=${dyn.eiActive.intl} dalam zona`, highlight: true },
+      { label: 'Ranji 3D Politik', ei: eiPolOverall, detail: `E=${eiIndex.political_overall?.external_ties ?? 156}, I=${eiIndex.political_overall?.internal_ties ?? 35}` },
+      ...(eiIndex.political_by_period || []).map((p) => ({ label: `Ranji ${p.period}`, ei: p.ei_index, detail: `E=${p.external_ties}, I=${p.internal_ties}` })),
+      { label: 'Ranji Kekerabatan', ei: eiKinOverall, detail: `E=${eiIndex.kin_by_place?.external_ties ?? 23}, I=${eiIndex.kin_by_place?.internal_ties ?? 23}` },
+    ];
 
     const evs = state.data.timeline.filter((t) => {
       if (state.domain !== 'ALL' && t.domain !== state.domain) return false;
@@ -571,15 +942,95 @@
       return true;
     });
 
-    const eiPol = metrics.political_overall?.ei_index ?? '+0.634';
-    const eiKin = metrics.kin_by_place?.ei_index ?? '0.000';
+    const peakTxt = dyn.peak ? `${dyn.peak.N1.toFixed(1)} wil. setara (${dyn.peak.decade})` : '—';
+    const peakSub = dyn.peak ? `H = ${dyn.peak.H.toFixed(3)} bit dari ${dyn.peak.activePlaces} wilayah aktif (${dyn.peak.nEdges} sisi)` : 'Tidak ada data bertahun';
+    const evenPct = Math.round((dyn.avgEvenness || 0) * 100);
+    const rhoStr = dyn.spearmanRho !== null ? dyn.spearmanRho.toFixed(2) : '—';
+    const rhoWarn = dyn.spearmanRho !== null && dyn.spearmanRho >= 0.7 ? 'sejalan kuat ketebalan arsip' : 'variasi relatif sebaran bukti';
+    const isNarrowed = state.yearMin > 1600 || state.yearMax < 1784;
 
     stage.innerHTML = `
-      <div class="data-card" style="margin-bottom:12px">
-        <h3>Metrik Deskriptif Ranji 3D: Entropi Spasial Shannon H(t) &amp; Indeks Krackhardt E–I</h3>
-        <p class="muted-note">Krackhardt E–I Politik: <strong>+${esc(eiPol)}</strong> vs Kekerabatan: <strong>${esc(eiKin)}</strong> · Puncak Entropi 1680-an: <strong>3,890 bit</strong> · Multi-Klaim Keyser: <strong>2,380 bit</strong> (6 arena).</p>
-        <svg width="100%" height="170" viewBox="0 0 880 170">${bars}</svg>
+      <div class="time-kpi-grid">
+        <div class="time-kpi-card">
+          <span class="k-label">Sebaran Efektif Puncak (N₁ = 2ᴴ)</span>
+          <strong class="k-val">${esc(peakTxt)}</strong>
+          <span class="k-sub">${esc(peakSub)}</span>
+        </div>
+        <div class="time-kpi-card">
+          <span class="k-label">Kemerataan Spasial Pielou (J)</span>
+          <strong class="k-val">${evenPct}% ${evenPct >= 75 ? 'Tersebar' : evenPct >= 50 ? 'Berimbang' : 'Terpusat'}</strong>
+          <div class="mini-meter"><div class="mini-meter-fill" style="width:${evenPct}%"></div></div>
+          <span class="k-sub">0% = terpusat 1 simpul · 100% = merata lintas wilayah</span>
+        </div>
+        <div class="time-kpi-card">
+          <span class="k-label">Keterbukaan Lintas-Zona (Krackhardt E–I)</span>
+          <strong class="k-val">${dyn.eiActive.ei >= 0 ? '+' : ''}${dyn.eiActive.ei.toFixed(2)}</strong>
+          <span class="k-sub">Subgraf: ${dyn.eiActive.ext} lintas zona vs ${dyn.eiActive.intl} internal · Ranji Politik: +${eiPolOverall.toFixed(3)}</span>
+        </div>
+        <div class="time-kpi-card">
+          <span class="k-label">Pengelompokan (Fano 5 Thn) &amp; Bias Arsip</span>
+          <strong class="k-val">F = ${dyn.fano5y.toFixed(1)} · ρ = ${esc(rhoStr)}</strong>
+          <span class="k-sub">Spearman ρ (sisi vs lokator unik): ${esc(rhoWarn)}</span>
+        </div>
       </div>
+
+      <div class="data-card" style="margin-bottom:12px">
+        <div class="chart-toolbar">
+          <div>
+            <h3 style="margin:0">Distribusi Sisi per Dekade &amp; Sebaran Wilayah Efektif N₁(t)</h3>
+            <span class="muted-note">Klik batang dekade untuk menyaring linimasa &amp; tahun aktif (${dyn.datedCount} sisi bertahun).</span>
+          </div>
+          <div class="seg-group">
+            ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1784</button>' : ''}
+            <span class="seg-label">Batang:</span>
+            <button type="button" class="seg-btn ${state.timeStackMode === 'domain' ? 'active' : ''}" data-time-stack="domain">Domain</button>
+            <button type="button" class="seg-btn ${state.timeStackMode === 'tier' ? 'active' : ''}" data-time-stack="tier">Lapisan</button>
+            <span class="seg-label" style="margin-left:6px">Garis:</span>
+            <button type="button" class="seg-btn ${state.timeLineMode === 'n1' ? 'active' : ''}" data-time-line="n1">Wilayah N₁</button>
+            <button type="button" class="seg-btn ${state.timeLineMode === 'entropy' ? 'active' : ''}" data-time-line="entropy">Shannon H</button>
+            <button type="button" class="seg-btn ${state.timeLineMode === 'sources' ? 'active' : ''}" data-time-line="sources">Lokator Unik</button>
+          </div>
+        </div>
+        <div class="network-legend" style="margin-bottom:6px">${comboLegend}</div>
+        ${rows.length ? `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik kombinasi sisi per dekade dan sebaran wilayah efektif">
+          ${gridHtml}
+          <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#6c757d"/>
+          <text x="${W - padR + 5}" y="${padT + 4}" font-size="9.5" fill="#b3261e">${esc(rightUnit)}</text>
+          <text x="${W - padR + 5}" y="${H - padB}" font-size="9.5" fill="#b3261e">0</text>
+          ${barsHtml}
+          <polyline fill="none" stroke="#b3261e" stroke-width="2" points="${linePts}"/>
+          ${lineDots}
+          <text x="${padL}" y="${H - 5}" font-size="9" fill="#5e6873">◆ Penanda berlian = titik balik pergeseran geografi antar-dekade (JSD ≥ 0,40 bit) · Tanpa jitter sub-tahun</text>
+        </svg>` : '<p class="muted-note">Tidak ada sisi bertahun dalam kombinasi filter saat ini.</p>'}
+      </div>
+
+      <div class="time-two-col">
+        <div class="data-card">
+          <h3>Indeks Krackhardt E–I (Lintas Blok vs Internal)</h3>
+          <p class="muted-note">Membandingkan keterbukaan subgraf aktif dengan baseline Ranji 3D Politik (+${eiPolOverall.toFixed(3)}) dan Kekerabatan (${eiKinOverall.toFixed(3)}).</p>
+          ${renderEiDivergingSvg(eiChartRows)}
+        </div>
+        <div class="data-card">
+          <h3>Pergeseran Spasial Antar-Dekade (JSD) &amp; Multi-Klaim Keyser</h3>
+          <p class="muted-note">JSD ≈ 0 berarti konflik bertahan di tempat serupa; JSD ≥ 0,40 menandai pergeseran pusat arena.</p>
+          ${renderJsdLineSvg(rows)}
+          <div style="margin-top:6px;padding-top:6px;border-top:1px solid #ece6d8;font-size:0.77rem">
+            <strong>Klaim Keyser van Minangkabau (1680–1692):</strong>
+            H = <strong>${esc(keyser.shannon_entropy_bits ?? '2.380')} bit</strong> ⇒ <strong>${(2 ** (keyser.shannon_entropy_bits ?? 2.38)).toFixed(2)} arena setara</strong> dari ${esc(keyser.n_arenas ?? 6)} arena (kemerataan ${Math.round((keyser.evenness_j ?? 0.921) * 100)}%, tanpa penyatuan figur).
+          </div>
+        </div>
+      </div>
+
+      <details class="method-accordion">
+        <summary>Cara Membaca Model Matematis &amp; Pagar Metodologis (Bebas-Hawkes)</summary>
+        <ul>
+          <li><strong>Bilangan Efektif Hill N₁(t) = 2ᴴ⁽ᵗ⁾:</strong> mengubah entropi Shannon <em>H(t)</em> dari satuan bit menjadi <em>jumlah wilayah aktif setara</em>. Misalnya H = 4,295 bit pada 1680-an setara dengan ~19,6 wilayah berbobot seimbang.</li>
+          <li><strong>Kemerataan Pielou J(t) ∈ [0, 1]:</strong> memisahkan kondisi ketika arsip menumpuk di 1–2 pelabuhan (J mendekati 0%) versus tersebar merata di seluruh pantai barat (mendekati 100%).</li>
+          <li><strong>Divergensi Jensen–Shannon JSD(t−1, t):</strong> mengukur pergantian lokasi antar-dekade berurutan tanpa bias pembagian nol.</li>
+          <li><strong>Fano Factor &amp; Spearman ρ (Pagar Anti-Bias Arsip):</strong> nilai Fano &gt; 1 menandakan pengelompokan temporal (mis. 1680–1687 dan likuidasi 1733–1738), sedangkan ρ tinggi menunjukkan kepadatan bundel VOC ikut memengaruhi jumlah catatan. Jalur Hawkes waktu-titik lama berstatus arsip eksploratif; lihat rincian Model 2 &amp; Model 3 di <a href="../pemodelan/">Dasbor Pemodelan ↗</a>.</li>
+        </ul>
+      </details>
+
       <div>
         ${evs.map((t) => `<div class="timeline-item">
           <span class="badge">${esc(t.date_label)}</span>
@@ -589,6 +1040,41 @@
           <div class="muted-note">Sumber: ${esc(t.locator)}</div>
         </div>`).join('') || '<p class="muted-note">Tidak ada peristiwa linimasa dalam saringan ini.</p>'}
       </div>`;
+
+    stage.querySelectorAll('[data-time-stack]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.timeStackMode = btn.dataset.timeStack;
+        renderTimeView(stage, sub);
+      });
+    });
+    stage.querySelectorAll('[data-time-line]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.timeLineMode = btn.dataset.timeLine;
+        renderTimeView(stage, sub);
+      });
+    });
+    const resetYearBtn = document.getElementById('btn-time-reset-years');
+    if (resetYearBtn) {
+      resetYearBtn.addEventListener('click', () => {
+        state.yearMin = 1600;
+        state.yearMax = 1784;
+        document.getElementById('year-min').value = '1600';
+        document.getElementById('year-max').value = '1784';
+        syncUrl();
+        renderAll();
+      });
+    }
+    stage.querySelectorAll('[data-decade-year]').forEach((g) => {
+      g.addEventListener('click', () => {
+        const y0 = Number(g.dataset.decadeYear);
+        state.yearMin = Math.max(1600, y0);
+        state.yearMax = Math.min(1784, y0 + 9);
+        document.getElementById('year-min').value = String(state.yearMin);
+        document.getElementById('year-max').value = String(state.yearMax);
+        syncUrl();
+        renderAll();
+      });
+    });
   };
 
   const renderMatrixView = (stage, sub) => {
@@ -625,22 +1111,76 @@
     stage.innerHTML = `<table class="matrix-table"><thead><tr><th>Wilayah</th>${decades.map((d) => `<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
   };
 
-  const renderMapView = (stage, sub) => {
-    const W = 880, H = 520;
-    const project = (lat, lon) => {
-      if (lon < 80) return { x: 75, y: 445, inset: true };
-      if (lon > 112) return { x: 805, y: 445, inset: true };
-      const x = 90 + ((lon - 94.5) / (108.0 - 94.5)) * 720;
-      const y = 40 + ((6.0 - lat) / (6.0 - (-6.8))) * 430;
-      return { x, y, inset: false };
-    };
-    const pos = {};
-    state.data.places.forEach((p) => { pos[p.place_id] = project(p.lat, p.lon); });
+  const destroyLeafletMap = () => {
+    if (state.leafletMap) {
+      state.leafletMap.remove();
+      state.leafletMap = null;
+      state.leafletTileLayer = null;
+      state.leafletLayers = {};
+    }
+  };
 
-    // Compute inter-place bridges via BOTH direct multi-place edges AND shared actors (Place A <- Actor X -> Place B)
+  const applyCartoBasemap = () => {
+    if (!state.leafletMap || !window.L) return;
+    if (state.leafletTileLayer) state.leafletMap.removeLayer(state.leafletTileLayer);
+    const styleName = state.mapTheme === 'dark' ? 'dark_all' : 'light_all';
+    const keySuffix = state.cartoKey ? `?key=${encodeURIComponent(state.cartoKey)}` : '';
+    const tileUrl = `https://{s}.basemaps.cartocdn.com/${styleName}/{z}/{x}/{y}{r}.png${keySuffix}`;
+    state.leafletTileLayer = window.L.tileLayer(tileUrl, {
+      attribution: "&copy; <a href='https://carto.com/'>CARTO</a> &copy; OpenStreetMap contributors",
+      subdomains: 'abcd',
+      maxZoom: 19,
+    }).addTo(state.leafletMap);
+  };
+
+  const applyMapPreset = (presetKey) => {
+    state.mapPreset = presetKey;
+    const spec = MAP_PRESETS[presetKey] || MAP_PRESETS.westkust;
+    if (state.leafletMap) state.leafletMap.setView(spec.center, spec.zoom);
+  };
+
+  const buildCurvedLatLngs = (lat1, lon1, lat2, lon2, steps = 20) => {
+    const DEG = Math.PI / 180;
+    const toVec = (lat, lon) => [Math.cos(lat * DEG) * Math.cos(lon * DEG), Math.cos(lat * DEG) * Math.sin(lon * DEG), Math.sin(lat * DEG)];
+    const u = toVec(lat1, lon1);
+    const v = toVec(lat2, lon2);
+    const dot = Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]));
+    const omega = Math.acos(dot);
+    const sinOm = Math.sin(omega);
+    const dLat = lat2 - lat1;
+    const dLon = lon2 - lon1;
+    const distDeg = Math.hypot(dLat, dLon) || 1;
+    const bend = Math.min(1.8, distDeg * 0.14);
+    const nx = -dLat / distDeg;
+    const ny = dLon / distDeg;
+    const pts = [];
+    for (let i = 0; i <= steps; i += 1) {
+      const t = i / steps;
+      let lat;
+      let lon;
+      if (omega < 1e-6 || Math.abs(sinOm) < 1e-6) {
+        lat = lat1 + dLat * t;
+        lon = lon1 + dLon * t;
+      } else {
+        const a = Math.sin((1 - t) * omega) / sinOm;
+        const b = Math.sin(t * omega) / sinOm;
+        const x = a * u[0] + b * v[0];
+        const y = a * u[1] + b * v[1];
+        const z = a * u[2] + b * v[2];
+        lat = Math.atan2(z, Math.hypot(x, y)) / DEG;
+        lon = Math.atan2(y, x) / DEG;
+      }
+      const arc = Math.sin(Math.PI * t) * bend;
+      pts.push([lat + ny * arc, lon + nx * arc]);
+    }
+    return pts;
+  };
+
+  const computeMapPairs = (sub) => {
+    const placeSet = new Set(state.data.places.map((p) => p.place_id));
     const pairMap = new Map();
     const recordPair = (p1, p2, actorNode, edgeObj, strong) => {
-      if (!p1 || !p2 || p1 === p2 || !pos[p1] || !pos[p2]) return;
+      if (!p1 || !p2 || p1 === p2 || !placeSet.has(p1) || !placeSet.has(p2)) return;
       const [a, b] = p1 < p2 ? [p1, p2] : [p2, p1];
       const key = `${a}__${b}`;
       if (!pairMap.has(key)) pairMap.set(key, { a, b, actors: new Map(), edges: [], hasStrong: false });
@@ -656,8 +1196,8 @@
     sub.activeEdges.forEach((e) => {
       const strong = STRONG_TIERS.has(e.epistemic_tier);
       const pids = e.place_ids || [];
-      for (let i = 0; i < pids.length; i++) {
-        for (let j = i + 1; j < pids.length; j++) {
+      for (let i = 0; i < pids.length; i += 1) {
+        for (let j = i + 1; j < pids.length; j += 1) {
           recordPair(pids[i], pids[j], null, e, strong);
         }
       }
@@ -676,16 +1216,31 @@
 
     actorPlaces.forEach((links, actorKey) => {
       const actor = sub.nodeByKey.get(actorKey);
-      for (let i = 0; i < links.length; i++) {
-        for (let j = i + 1; j < links.length; j++) {
+      for (let i = 0; i < links.length; i += 1) {
+        for (let j = i + 1; j < links.length; j += 1) {
           recordPair(links[i].pid, links[j].pid, actor, links[i].edge, links[i].strong && links[j].strong);
         }
       }
     });
+    return pairMap;
+  };
 
+  const renderMapSvgFallback = (stage, sub, pairMap) => {
+    const W = 880;
+    const H = 520;
+    const project = (lat, lon) => {
+      if (lon < 80) return { x: 75, y: 445 };
+      if (lon > 112) return { x: 805, y: 445 };
+      const x = 90 + ((lon - 94.5) / (108.0 - 94.5)) * 720;
+      const y = 40 + ((6.0 - lat) / (6.0 - (-6.8))) * 430;
+      return { x, y };
+    };
+    const pos = {};
+    state.data.places.forEach((p) => { pos[p.place_id] = project(p.lat, p.lon); });
     const pairs = [...pairMap.entries()];
     const arcsHtml = pairs.map(([pairKey, rec]) => {
-      const a = pos[rec.a], b = pos[rec.b];
+      const a = pos[rec.a];
+      const b = pos[rec.b];
       const mx = (a.x + b.x) / 2;
       const my = (a.y + b.y) / 2 - Math.min(45, Math.hypot(b.x - a.x, b.y - a.y) * 0.16);
       const count = rec.actors.size + rec.edges.length;
@@ -699,7 +1254,6 @@
         <title>${esc(pNameA)} ↔ ${esc(pNameB)}: ${rec.actors.size} tokoh bersama, ${rec.edges.length} tautan (klik untuk detail)</title>
       </path>`;
     }).join('');
-
     const dots = state.data.places.map((p) => {
       const { x, y } = pos[p.place_id];
       const active = p.place_id === state.place || p.place_id === state.comparePlace;
@@ -714,19 +1268,15 @@
 
     stage.innerHTML = `<div class="network-wrap">
       <div class="network-legend">
-        <span class="legend-chip"><span class="legend-swatch" style="background:#1d6f5f"></span> Pesisir Barat</span>
-        <span class="legend-chip"><span class="legend-swatch" style="background:#6d4c8a"></span> Darek</span>
-        <span class="legend-chip"><span class="legend-swatch" style="background:#b07d1c"></span> Rantau Timur</span>
-        <span class="muted-note">Garis solid = Jembatan terverifikasi/arsip primer · Putus-putus = Kandidat · Klik garis lengkung untuk lihat tokoh penghubung (${pairs.length} pasangan wilayah).</span>
+        <span class="muted-note">Mode cadangan SVG (CDN Leaflet/CARTO offline). ${pairs.length} pasangan wilayah penghubung.</span>
       </div>
       <svg width="100%" height="520" viewBox="0 0 ${W} ${H}">
         <rect width="${W}" height="${H}" fill="#f7f5ef"></rect>
-        ${arcsHtml}
-        ${dots}
+        ${arcsHtml}${dots}
       </svg>
     </div>`;
 
-    document.querySelectorAll('[data-map-place]').forEach((g) => {
+    stage.querySelectorAll('[data-map-place]').forEach((g) => {
       g.addEventListener('click', () => {
         state.place = g.dataset.mapPlace;
         state.selectedKey = state.place;
@@ -735,7 +1285,7 @@
         renderAll();
       });
     });
-    document.querySelectorAll('[data-map-pair]').forEach((el) => {
+    stage.querySelectorAll('[data-map-pair]').forEach((el) => {
       el.addEventListener('click', () => {
         const rec = pairMap.get(el.dataset.mapPair);
         if (!rec) return;
@@ -743,6 +1293,202 @@
         state.selectedKey = '';
         state.selectedEdgeId = '';
         renderDetail(sub);
+      });
+    });
+  };
+
+  const renderMapView = (stage, sub) => {
+    const pairMap = computeMapPairs(sub);
+    if (!window.L) {
+      renderMapSvgFallback(stage, sub, pairMap);
+      return;
+    }
+
+    const pairs = [...pairMap.entries()];
+    const existingHost = document.getElementById('graf-leaflet-map');
+    if (!existingHost || !state.leafletMap) {
+      destroyLeafletMap();
+      const presetBtns = Object.entries(MAP_PRESETS).map(([k, sp]) =>
+        `<button type="button" class="seg-btn ${state.mapPreset === k ? 'active' : ''}" data-map-preset="${k}">${esc(sp.label)}</button>`
+      ).join('');
+      stage.innerHTML = `<div class="map-toolbar">
+          <div class="seg-group" id="graf-map-presets">
+            <span class="seg-label">Kamera:</span>
+            ${presetBtns}
+            <button type="button" id="btn-map-theme" class="seg-btn">${state.mapTheme === 'dark' ? 'Peta Terang' : 'Peta Gelap'}</button>
+          </div>
+          <div class="map-toggle-row">
+            <label><input type="checkbox" id="chk-map-bridges" ${state.mapShowBridges ? 'checked' : ''}> Jembatan Tokoh (<span id="map-pair-count">${pairs.length}</span>)</label>
+            <label><input type="checkbox" id="chk-map-paksi" ${state.mapShowPaksi ? 'checked' : ''}> 7 Paksi &amp; Traktat</label>
+            <label><input type="checkbox" id="chk-map-banda" ${state.mapShowBanda ? 'checked' : ''}> Koridor Banda Sapuluah</label>
+          </div>
+        </div>
+        <div class="network-legend" style="margin-bottom:6px">
+          <span class="legend-chip"><span class="legend-swatch" style="background:#1d6f5f"></span> Pesisir Barat</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#6d4c8a"></span> Darek</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#b07d1c"></span> Rantau Timur</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#4a5568"></span> Eksternal &amp; Diaspora</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#d9480f"></span> Terpilih / Mode Bandingkan</span>
+          <span class="muted-note">Basemap CARTO (API sama Atlas &amp; Enclosure) · Klik garis busur untuk daftar tokoh penghubung.</span>
+        </div>
+        <div id="graf-leaflet-map" class="leaflet-graf-map" role="region" aria-label="Peta spasial Leaflet dan CARTO Graf v2"></div>`;
+
+      const initPreset = MAP_PRESETS[state.mapPreset] || MAP_PRESETS.westkust;
+      state.leafletMap = window.L.map('graf-leaflet-map', {
+        center: initPreset.center,
+        zoom: initPreset.zoom,
+        zoomControl: true,
+      });
+      applyCartoBasemap();
+      state.leafletLayers = {
+        paksi: window.L.layerGroup().addTo(state.leafletMap),
+        banda: window.L.layerGroup().addTo(state.leafletMap),
+        arcs: window.L.layerGroup().addTo(state.leafletMap),
+        places: window.L.layerGroup().addTo(state.leafletMap),
+      };
+      setTimeout(() => state.leafletMap?.invalidateSize(), 60);
+
+      stage.querySelectorAll('[data-map-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyMapPreset(btn.dataset.mapPreset);
+          stage.querySelectorAll('[data-map-preset]').forEach((b) => b.classList.toggle('active', b.dataset.mapPreset === state.mapPreset));
+        });
+      });
+      document.getElementById('btn-map-theme').addEventListener('click', (ev) => {
+        state.mapTheme = state.mapTheme === 'dark' ? 'light' : 'dark';
+        ev.currentTarget.textContent = state.mapTheme === 'dark' ? 'Peta Terang' : 'Peta Gelap';
+        applyCartoBasemap();
+      });
+      document.getElementById('chk-map-bridges').addEventListener('change', (ev) => {
+        state.mapShowBridges = ev.target.checked;
+        renderMapView(stage, getFilteredSubgraph());
+      });
+      document.getElementById('chk-map-paksi').addEventListener('change', (ev) => {
+        state.mapShowPaksi = ev.target.checked;
+        renderMapView(stage, getFilteredSubgraph());
+      });
+      document.getElementById('chk-map-banda').addEventListener('change', (ev) => {
+        state.mapShowBanda = ev.target.checked;
+        renderMapView(stage, getFilteredSubgraph());
+      });
+    } else {
+      const cntEl = document.getElementById('map-pair-count');
+      if (cntEl) cntEl.textContent = String(pairs.length);
+    }
+
+    const { paksi, banda, arcs, places } = state.leafletLayers;
+    paksi.clearLayers();
+    banda.clearLayers();
+    arcs.clearLayers();
+    places.clearLayers();
+
+    if (state.mapShowPaksi && state.paksiGeo) {
+      window.L.geoJSON(state.paksiGeo, {
+        style: (feature) => {
+          const p = feature.properties || {};
+          if (p.geometry_semantics === 'TREATY_ENCLOSURE_BOUNDARY') {
+            return { color: p.color || '#b91c1c', weight: 3.2, opacity: 0.9 };
+          }
+          return {
+            color: p.color || '#4f6d7a',
+            fillColor: p.color || '#4f6d7a',
+            fillOpacity: 0.13,
+            weight: 1.4,
+            opacity: 0.72,
+            dashArray: '4 4',
+          };
+        },
+        onEachFeature: (feature, layer) => {
+          const p = feature.properties || {};
+          if (p.geometry_semantics === 'TREATY_ENCLOSURE_BOUNDARY') {
+            layer.bindTooltip(`<strong>${esc(p.name)}</strong><br>${esc(p.treaty_ref || '')}`, { sticky: true, className: 'graf-map-tip' });
+          } else {
+            layer.bindTooltip(`<strong>${esc(p.name)}</strong><br>Zona pengaruh kontekstual — bukan batas wilayah modern`, { sticky: true, className: 'graf-map-tip' });
+            layer.bindPopup(
+              `<div style="max-width:290px;font-size:12px;line-height:1.4">
+                <strong>${esc(p.name)}</strong><br>
+                <em>Zona pengaruh kontekstual (NONBOUNDARY_ZONE)</em><br>
+                <strong>Otoritas:</strong> ${esc(p.authority || '—')}<br>
+                <strong>Sumber:</strong> ${esc(p.sources || '—')}
+              </div>`
+            );
+          }
+        },
+      }).addTo(paksi);
+    }
+
+    if (state.mapShowBanda && state.bandaGeo) {
+      window.L.geoJSON(state.bandaGeo, {
+        style: () => ({ color: '#9e2a35', weight: 2.1, opacity: 0.76, dashArray: '5 4' }),
+        pointToLayer: (feature, latlng) => window.L.circleMarker(latlng, {
+          radius: 4.5, color: '#9e2a35', weight: 1.5, fillColor: '#fff', fillOpacity: 0.95,
+        }),
+        onEachFeature: (feature, layer) => {
+          const p = feature.properties || {};
+          const title = p.label_supplied || p.label || 'Banda Sapuluah';
+          const note = p.geometry_semantics === 'NONBOUNDARY_CONTEXT_LINE'
+            ? `${title} (koridor konteks peneliti — bukan batas kedaulatan)`
+            : `${title} (${p.place_id || 'Banda X'})`;
+          layer.bindTooltip(esc(note), { direction: 'top', className: 'graf-map-tip' });
+        },
+      }).addTo(banda);
+    }
+
+    const placeById = new Map(state.data.places.map((p) => [p.place_id, p]));
+    if (state.mapShowBridges) {
+      const compareKey = (state.place && state.comparePlace && state.place !== state.comparePlace)
+        ? (state.place < state.comparePlace ? `${state.place}__${state.comparePlace}` : `${state.comparePlace}__${state.place}`)
+        : '';
+      pairs.forEach(([pairKey, rec]) => {
+        const pa = placeById.get(rec.a);
+        const pb = placeById.get(rec.b);
+        if (!pa || !pb || pa.lat == null || pb.lat == null) return;
+        const selected = (state.selectedMapPair && state.selectedMapPair.key === pairKey) || (compareKey && pairKey === compareKey);
+        const color = selected ? '#d9480f' : (rec.hasStrong ? '#1d6f5f' : '#b07d1c');
+        const count = rec.actors.size + rec.edges.length;
+        const weight = selected ? 3.5 : Math.min(3.0, 1.3 + count * 0.18);
+        const latlngs = buildCurvedLatLngs(pa.lat, pa.lon, pb.lat, pb.lon);
+        const poly = window.L.polyline(latlngs, {
+          color,
+          weight,
+          opacity: selected ? 0.95 : 0.72,
+          dashArray: rec.hasStrong ? null : '5 4',
+        }).addTo(arcs);
+        poly.bindTooltip(
+          `<strong>${esc(pa.canonical_label.split(' (')[0])} ↔ ${esc(pb.canonical_label.split(' (')[0])}</strong><br>${rec.actors.size} tokoh bersama · ${rec.edges.length} tautan (klik untuk detail)`,
+          { sticky: true, className: 'graf-map-tip' },
+        );
+        poly.on('click', () => {
+          state.selectedMapPair = { key: pairKey, a: rec.a, b: rec.b, actors: [...rec.actors.values()], edges: rec.edges };
+          state.selectedKey = '';
+          state.selectedEdgeId = '';
+          renderMapView(stage, sub);
+          renderDetail(sub);
+        });
+      });
+    }
+
+    state.data.places.forEach((p) => {
+      if (p.lat == null || p.lon == null) return;
+      const active = p.place_id === state.place || p.place_id === state.comparePlace;
+      const fillColor = active
+        ? '#b3261e'
+        : (p.zone === 'DAREK' ? '#6d4c8a' : (p.zone === 'RANTAU_TIMUR' ? '#b07d1c' : (p.zone === 'KOLONIAL_LUAR' ? '#4a5568' : '#1d6f5f')));
+      const radius = active ? 8.5 : Math.min(8, 4.0 + (p.connected_node_count || 0) * 0.08);
+      const marker = window.L.circleMarker([p.lat, p.lon], {
+        radius,
+        color: '#ffffff',
+        weight: 1.5,
+        fillColor,
+        fillOpacity: 0.94,
+      }).addTo(places);
+      marker.bindTooltip(`<strong>${esc(p.canonical_label)}</strong><br>${p.connected_node_count || 0} simpul`, { direction: 'top', className: 'graf-map-tip' });
+      marker.on('click', () => {
+        state.place = p.place_id;
+        state.selectedKey = p.place_id;
+        state.selectedMapPair = null;
+        syncUrl();
+        renderAll();
       });
     });
   };
@@ -935,9 +1681,10 @@
     renderHeaderAndCompareBanner(sub);
 
     const stage = document.getElementById('view-stage');
+    if (state.view !== 'map') destroyLeafletMap();
     if (state.view === 'network') renderNetworkView(stage, sub);
     else if (state.view === 'flow') renderFlowView(stage, sub);
-    else if (state.view === 'time') renderTimeView(stage);
+    else if (state.view === 'time') renderTimeView(stage, sub);
     else if (state.view === 'matrix') renderMatrixView(stage, sub);
     else if (state.view === 'map') renderMapView(stage, sub);
     else if (state.view === 'adjudication') renderAdjudicationView(stage);
@@ -1007,7 +1754,9 @@
       renderAll();
     });
     document.getElementById('btn-reset-zoom').addEventListener('click', () => {
-      if (state.svgEl && state.zoomBehavior) {
+      if (state.view === 'map' && state.leafletMap) {
+        applyMapPreset(state.mapPreset);
+      } else if (state.svgEl && state.zoomBehavior) {
         d3.select(state.svgEl).transition().duration(250).call(state.zoomBehavior.transform, d3.zoomIdentity);
       }
     });
@@ -1032,13 +1781,22 @@
     });
   };
 
-  fetch(DATA_URL, { credentials: 'same-origin' })
-    .then((r) => {
+  Promise.all([
+    fetch(DATA_URL, { credentials: 'same-origin' }).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
-    })
-    .then((data) => {
+    }),
+    fetch('./api/config', { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json() : fetch('../enclosure/api/config', { credentials: 'same-origin' }).then((x) => (x.ok ? x.json() : {}))))
+      .catch(() => ({})),
+    fetch('./data/paksi_pesisir_selatan_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/banda_sapuluah_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ])
+    .then(([data, cfg, paksiGeo, bandaGeo]) => {
       state.data = data;
+      state.cartoKey = (cfg && cfg.carto_basemap_key) || '';
+      state.paksiGeo = paksiGeo;
+      state.bandaGeo = bandaGeo;
       data.metadata.epistemic_tiers.forEach((t) => state.activeTiers.add(t.id));
       configureNav();
       readUrlParams();

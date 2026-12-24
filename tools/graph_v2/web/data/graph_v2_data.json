@@ -54985,6 +54985,383 @@
      "shannon_entropy_bits": 2.886
     }
    ]
+  },
+  "graph_v2_temporal": {
+   "by_decade": [
+    {
+     "decade": "1620-an",
+     "start_year": 1620,
+     "n_edges": 96,
+     "active_places": 14,
+     "unique_locators": 33,
+     "shannon_entropy_bits": 3.372,
+     "effective_places_n1": 10.35,
+     "evenness_j": 0.886,
+     "jsd_from_prev_bits": null,
+     "by_domain": {
+      "G6_BASELINE": 96
+     },
+     "by_tier": {
+      "KANDIDAT_G6": 64,
+      "REVIEWED_G6": 32
+     }
+    },
+    {
+     "decade": "1630-an",
+     "start_year": 1630,
+     "n_edges": 3,
+     "active_places": 4,
+     "unique_locators": 3,
+     "shannon_entropy_bits": 2.0,
+     "effective_places_n1": 4.0,
+     "evenness_j": 1.0,
+     "jsd_from_prev_bits": 0.729,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 2,
+      "PAINAN_PASISIA": 1
+     },
+     "by_tier": {
+      "KORPUS_CETAK": 3
+     }
+    },
+    {
+     "decade": "1640-an",
+     "start_year": 1640,
+     "n_edges": 16,
+     "active_places": 8,
+     "unique_locators": 9,
+     "shannon_entropy_bits": 2.72,
+     "effective_places_n1": 6.59,
+     "evenness_j": 0.907,
+     "jsd_from_prev_bits": 0.828,
+     "by_domain": {
+      "PAGARUYUNG_RANTAU": 4,
+      "PAINAN_PASISIA": 12
+     },
+     "by_tier": {
+      "KANDIDAT_G6": 1,
+      "KORPUS_CETAK": 15
+     }
+    },
+    {
+     "decade": "1650-an",
+     "start_year": 1650,
+     "n_edges": 5,
+     "active_places": 3,
+     "unique_locators": 3,
+     "shannon_entropy_bits": 1.585,
+     "effective_places_n1": 3.0,
+     "evenness_j": 1.0,
+     "jsd_from_prev_bits": 0.518,
+     "by_domain": {
+      "PAGARUYUNG_RANTAU": 3,
+      "PAINAN_PASISIA": 2
+     },
+     "by_tier": {
+      "KANDIDAT_G6": 1,
+      "KORPUS_CETAK": 4
+     }
+    },
+    {
+     "decade": "1660-an",
+     "start_year": 1660,
+     "n_edges": 145,
+     "active_places": 25,
+     "unique_locators": 70,
+     "shannon_entropy_bits": 3.897,
+     "effective_places_n1": 14.9,
+     "evenness_j": 0.839,
+     "jsd_from_prev_bits": 0.584,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 5,
+      "PAGARUYUNG_RANTAU": 21,
+      "PAINAN_PASISIA": 119
+     },
+     "by_tier": {
+      "KANDIDAT_G6": 23,
+      "KORPUS_CETAK": 122
+     }
+    },
+    {
+     "decade": "1670-an",
+     "start_year": 1670,
+     "n_edges": 132,
+     "active_places": 21,
+     "unique_locators": 56,
+     "shannon_entropy_bits": 3.925,
+     "effective_places_n1": 15.19,
+     "evenness_j": 0.894,
+     "jsd_from_prev_bits": 0.292,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 37,
+      "PAGARUYUNG_RANTAU": 37,
+      "PAINAN_PASISIA": 58
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 3,
+      "KANDIDAT_G6": 13,
+      "KORPUS_CETAK": 116
+     }
+    },
+    {
+     "decade": "1680-an",
+     "start_year": 1680,
+     "n_edges": 193,
+     "active_places": 31,
+     "unique_locators": 80,
+     "shannon_entropy_bits": 4.295,
+     "effective_places_n1": 19.63,
+     "evenness_j": 0.867,
+     "jsd_from_prev_bits": 0.249,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 64,
+      "PAGARUYUNG_RANTAU": 30,
+      "PAINAN_PASISIA": 99
+     },
+     "by_tier": {
+      "GT_PAGEXML_NA": 6,
+      "HTR_DIVERIFIKASI_PENELITI": 31,
+      "HTR_UNCHECKED": 9,
+      "KANDIDAT_G6": 8,
+      "KORPUS_CETAK": 136,
+      "TRANSKRIPSI_PENELITI_DOCX": 3
+     }
+    },
+    {
+     "decade": "1690-an",
+     "start_year": 1690,
+     "n_edges": 76,
+     "active_places": 19,
+     "unique_locators": 36,
+     "shannon_entropy_bits": 3.461,
+     "effective_places_n1": 11.01,
+     "evenness_j": 0.815,
+     "jsd_from_prev_bits": 0.228,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 26,
+      "PAINAN_PASISIA": 50
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 12,
+      "KANDIDAT_G6": 5,
+      "KORPUS_CETAK": 59
+     }
+    },
+    {
+     "decade": "1700-an",
+     "start_year": 1700,
+     "n_edges": 159,
+     "active_places": 18,
+     "unique_locators": 70,
+     "shannon_entropy_bits": 2.764,
+     "effective_places_n1": 6.79,
+     "evenness_j": 0.663,
+     "jsd_from_prev_bits": 0.172,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 10,
+      "PAGARUYUNG_RANTAU": 3,
+      "PAINAN_PASISIA": 146
+     },
+     "by_tier": {
+      "HTR_UNCHECKED": 3,
+      "KANDIDAT_G6": 3,
+      "KORPUS_CETAK": 153
+     }
+    },
+    {
+     "decade": "1710-an",
+     "start_year": 1710,
+     "n_edges": 279,
+     "active_places": 23,
+     "unique_locators": 126,
+     "shannon_entropy_bits": 3.347,
+     "effective_places_n1": 10.18,
+     "evenness_j": 0.74,
+     "jsd_from_prev_bits": 0.185,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 15,
+      "PAGARUYUNG_RANTAU": 28,
+      "PAINAN_PASISIA": 236
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 2,
+      "KANDIDAT_G6": 4,
+      "KORPUS_CETAK": 273
+     }
+    },
+    {
+     "decade": "1720-an",
+     "start_year": 1720,
+     "n_edges": 75,
+     "active_places": 20,
+     "unique_locators": 29,
+     "shannon_entropy_bits": 3.702,
+     "effective_places_n1": 13.01,
+     "evenness_j": 0.857,
+     "jsd_from_prev_bits": 0.208,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 23,
+      "PAGARUYUNG_RANTAU": 9,
+      "PAINAN_PASISIA": 43
+     },
+     "by_tier": {
+      "GT_PAGEXML_NA": 3,
+      "HTR_DIVERIFIKASI_PENELITI": 14,
+      "HTR_UNCHECKED": 3,
+      "KORPUS_CETAK": 55
+     }
+    },
+    {
+     "decade": "1730-an",
+     "start_year": 1730,
+     "n_edges": 122,
+     "active_places": 18,
+     "unique_locators": 51,
+     "shannon_entropy_bits": 3.301,
+     "effective_places_n1": 9.86,
+     "evenness_j": 0.792,
+     "jsd_from_prev_bits": 0.292,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 115,
+      "PAINAN_PASISIA": 7
+     },
+     "by_tier": {
+      "GT_PAGEXML_NA": 37,
+      "HTR_DIVERIFIKASI_PENELITI": 35,
+      "HTR_UNCHECKED": 5,
+      "KORPUS_CETAK": 17,
+      "TRANSKRIPSI_PENELITI_DOCX": 28
+     }
+    },
+    {
+     "decade": "1740-an",
+     "start_year": 1740,
+     "n_edges": 16,
+     "active_places": 6,
+     "unique_locators": 7,
+     "shannon_entropy_bits": 2.44,
+     "effective_places_n1": 5.43,
+     "evenness_j": 0.944,
+     "jsd_from_prev_bits": 0.326,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 7,
+      "PAINAN_PASISIA": 9
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 7,
+      "KANDIDAT_G6": 1,
+      "KORPUS_CETAK": 8
+     }
+    },
+    {
+     "decade": "1750-an",
+     "start_year": 1750,
+     "n_edges": 53,
+     "active_places": 14,
+     "unique_locators": 23,
+     "shannon_entropy_bits": 3.358,
+     "effective_places_n1": 10.25,
+     "evenness_j": 0.882,
+     "jsd_from_prev_bits": 0.496,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 16,
+      "PAGARUYUNG_RANTAU": 2,
+      "PAINAN_PASISIA": 35
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 16,
+      "KORPUS_CETAK": 37
+     }
+    },
+    {
+     "decade": "1760-an",
+     "start_year": 1760,
+     "n_edges": 28,
+     "active_places": 10,
+     "unique_locators": 10,
+     "shannon_entropy_bits": 2.902,
+     "effective_places_n1": 7.47,
+     "evenness_j": 0.874,
+     "jsd_from_prev_bits": 0.462,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 11,
+      "PAGARUYUNG_RANTAU": 1,
+      "PAINAN_PASISIA": 16
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 9,
+      "KANDIDAT_G6": 1,
+      "KORPUS_CETAK": 18
+     }
+    },
+    {
+     "decade": "1770-an",
+     "start_year": 1770,
+     "n_edges": 1,
+     "active_places": 1,
+     "unique_locators": 1,
+     "shannon_entropy_bits": 0.0,
+     "effective_places_n1": 1.0,
+     "evenness_j": 0.0,
+     "jsd_from_prev_bits": 1.0,
+     "by_domain": {
+      "PAINAN_PASISIA": 1
+     },
+     "by_tier": {
+      "KORPUS_CETAK": 1
+     }
+    },
+    {
+     "decade": "1780-an",
+     "start_year": 1780,
+     "n_edges": 5,
+     "active_places": 3,
+     "unique_locators": 2,
+     "shannon_entropy_bits": 1.522,
+     "effective_places_n1": 2.87,
+     "evenness_j": 0.96,
+     "jsd_from_prev_bits": 1.0,
+     "by_domain": {
+      "ENCLOSURE_SALIDO": 5
+     },
+     "by_tier": {
+      "HTR_DIVERIFIKASI_PENELITI": 5
+     }
+    }
+   ],
+   "fano_5y": {
+    "bin_width_years": 5,
+    "n_bins": 37,
+    "n_events_in_window": 1404,
+    "mean_per_bin": 37.9459,
+    "variance": 1792.3755,
+    "fano_factor": 47.235
+   },
+   "archival_density_proxy": {
+    "n_active_decades": 17,
+    "pearson_r_edges_vs_unique_locators": 0.995,
+    "spearman_rho_edges_vs_unique_locators": 0.9908
+   },
+   "ei_by_zone": {
+    "external_ties": 142,
+    "internal_ties": 67,
+    "total_ties": 209,
+    "ei_index": 0.359
+   },
+   "peak_entropy_decade": {
+    "decade": "1680-an",
+    "shannon_entropy_bits": 4.295,
+    "effective_places_n1": 19.63,
+    "active_places": 31,
+    "n_edges": 193
+   },
+   "formulas": {
+    "hill_n1": "N1(t) = 2^H(t) menyatakan jumlah wilayah efektif setara pada dekade t.",
+    "shannon_h": "H(t) = -sum(p_i * log2(p_i)) bit; kemerataan Pielou J(t) = H(t) / log2(K) dalam [0, 1].",
+    "jsd": "JSD(P_{t-1} || P_t) dalam [0, 1] bit mengukur pergeseran sebaran wilayah antar-dekade berurutan.",
+    "fano": "Fano = varians / rata-rata jumlah sisi per bin 5 tahun; F > 1 menandai pengelompokan temporal deskriptif."
+   },
+   "caution": "Seluruh metrik temporal bersifat deskriptif-eksploratif atas sisi bertahun yang terinventarisasi, dipengaruhi kepadatan bundel arsip VOC, tanpa jitter buatan dan tanpa pemodelan proses titik maupun klaim kausalitas."
   }
  },
  "adjudication_summary": {

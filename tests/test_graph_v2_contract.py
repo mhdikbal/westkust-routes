@@ -132,6 +132,45 @@ class GraphV2ContractTests(unittest.TestCase):
             self.assertIn("PL-PAINAN", incident_targets)
             self.assertIn("PL-INDRAPURA", incident_targets)
 
+    def test_graph_v2_temporal_metrics_and_no_overclaim(self):
+        nm = self.data["network_metrics"]
+        self.assertIn("shannon_entropy", nm)
+        self.assertIn("ei_index", nm)
+        gt = nm.get("graph_v2_temporal")
+        self.assertIsInstance(gt, dict)
+        by_dec = gt.get("by_decade") or []
+        self.assertGreaterEqual(len(by_dec), 10)
+        self.assertEqual(gt["peak_entropy_decade"]["decade"], "1680-an")
+
+        for i, row in enumerate(by_dec):
+            h = row["shannon_entropy_bits"]
+            self.assertGreaterEqual(h, 0.0)
+            self.assertFalse(str(h).startswith("-"))
+            if row["active_places"] >= 1:
+                self.assertGreaterEqual(row["effective_places_n1"], 1.0)
+            self.assertGreaterEqual(row["evenness_j"], 0.0)
+            self.assertLessEqual(row["evenness_j"], 1.0)
+            jsd = row["jsd_from_prev_bits"]
+            if i == 0:
+                self.assertIsNone(jsd)
+            elif jsd is not None:
+                self.assertGreaterEqual(jsd, 0.0)
+                self.assertLessEqual(jsd, 1.0)
+
+        self.assertGreater(gt["fano_5y"]["fano_factor"], 1.0)
+        rho = gt["archival_density_proxy"]["spearman_rho_edges_vs_unique_locators"]
+        self.assertIsNotNone(rho)
+        self.assertGreaterEqual(rho, -1.0)
+        self.assertLessEqual(rho, 1.0)
+        self.assertGreater(gt["ei_by_zone"]["total_ties"], 0)
+
+        prose = json.dumps({"caution": gt["caution"], "formulas": gt["formulas"]}, ensure_ascii=False)
+        self.assertIsNone(BANNED_RE.search(prose))
+        self.assertNotIn("hawkes", prose.lower())
+
+        for geo_name in ("paksi_pesisir_selatan_v1.geojson", "banda_sapuluah_v1.geojson"):
+            self.assertTrue((ROOT / "tools/graph_v2/web/data" / geo_name).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

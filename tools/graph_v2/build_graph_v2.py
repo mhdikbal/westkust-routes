@@ -16,9 +16,11 @@ Kontrak keras:
 import csv
 import hashlib
 import json
+import math
 import re
+import shutil
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +35,8 @@ VIZ_DATA_PATH = ROOT / "tools/adat_viz/data/viz_data.json"
 RANJI_CAND_PATH = ROOT / "data/research/adat_tree/ranji_graph_candidates.csv"
 TITLE_CAND_PATH = ROOT / "data/research/adat_tree/title_form_candidates.csv"
 ENCLOSURE_DATA_PATH = ROOT / "tools/enclosure_salido/web/data/enclosure_data.json"
+ENCLOSURE_WEB_DATA_DIR = ROOT / "tools/enclosure_salido/web/data"
+ENCLOSURE_GEOJSON_FILES = ("paksi_pesisir_selatan_v1.geojson", "banda_sapuluah_v1.geojson")
 DEFAULT_OUT = ROOT / "tools/graph_v2/web/data/graph_v2_data.json"
 
 TIER1_PACKETS_20 = {
@@ -173,6 +177,197 @@ def _domains_list(primary: str, place_ids: list, include_g6: bool = False) -> li
     if any(p in place_ids for p in ("PL-PAGARUYUNG", "PL-LIMO_KAUM", "PL-SURUASO", "PL-SUNGAI_TARAB", "PL-PADANG_GANTING", "PL-BATIPUAH", "PL-INDERAGIRI", "PL-JAMBI", "PL-SIAK_KUANTAN")) and "PAGARUYUNG_RANTAU" not in ds:
         ds.append("PAGARUYUNG_RANTAU")
     return ds
+
+
+def _pearson_corr(xs: list[float], ys: list[float]) -> float | None:
+    if len(xs) < 2:
+        return None
+    mx = sum(xs) / len(xs)
+    my = sum(ys) / len(ys)
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    dx = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    dy = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if dx == 0.0 or dy == 0.0:
+        return None
+    return round(num / (dx * dy), 4)
+
+
+def _avg_ranks(vals: list[float]) -> list[float]:
+    indexed = sorted(enumerate(vals), key=lambda kv: kv[1])
+    out = [0.0] * len(vals)
+    i = 0
+    while i < len(indexed):
+        j = i
+        while j + 1 < len(indexed) and indexed[j + 1][1] == indexed[i][1]:
+            j += 1
+        avg_rank = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            out[indexed[k][0]] = avg_rank
+        i = j + 1
+    return out
+
+
+def _spearman_corr(xs: list[float], ys: list[float]) -> float | None:
+    if len(xs) < 2:
+        return None
+    return _pearson_corr(_avg_ranks(xs), _avg_ranks(ys))
+
+
+def _jsd_bits(c1: Counter, c2: Counter) -> float | None:
+    t1 = sum(c1.values())
+    t2 = sum(c2.values())
+    if t1 == 0 or t2 == 0:
+        return None
+    keys = set(c1) | set(c2)
+    div = 0.0
+    for k in keys:
+        p = c1.get(k, 0) / t1
+        q = c2.get(k, 0) / t2
+        m = 0.5 * (p + q)
+        if p > 0:
+            div += 0.5 * p * math.log2(p / m)
+        if q > 0:
+            div += 0.5 * q * math.log2(q / m)
+    return round(min(1.0, max(0.0, div)), 3)
+
+
+def _compute_graph_v2_temporal(edges: list[dict], nodes: dict[str, dict], places: list[dict]) -> dict:
+    """Hitung ringkasan temporal deskriptif bebas-jitter dan antarkawasan (tanpa Hawkes)."""
+    by_dec_places: dict[int, Counter] = defaultdict(Counter)
+    by_dec_domains: dict[int, Counter] = defaultdict(Counter)
+    by_dec_tiers: dict[int, Counter] = defaultdict(Counter)
+    by_dec_locs: dict[int, set[str]] = defaultdict(set)
+    by_dec_edges: Counter = Counter()
+    years: list[int] = []
+
+    for e in edges:
+        y = e.get("year_start")
+        if not isinstance(y, int) or not (1600 <= y <= 1789):
+            continue
+        years.append(y)
+        dec = (y // 10) * 10
+        by_dec_edges[dec] += 1
+        by_dec_domains[dec][e.get("domain") or "LAINNYA"] += 1
+        by_dec_tiers[dec][e.get("epistemic_tier") or "LAINNYA"] += 1
+        loc = (e.get("source_locator") or "").strip()
+        if loc:
+            by_dec_locs[dec].add(loc)
+        pids = list(e.get("place_ids") or [])
+        if not pids:
+            for ep in (e.get("source"), e.get("target")):
+                if ep in nodes and nodes[ep]["kind"] == "PLACE":
+                    pids.append(ep)
+        for pid in pids:
+            by_dec_places[dec][pid] += 1
+
+    by_decade = []
+    prev_counts: Counter | None = None
+    for dec in sorted(by_dec_edges):
+        pc = by_dec_places[dec]
+        vals = [v for v in pc.values() if v > 0]
+        tot = sum(vals)
+        k = len(vals)
+        h_raw = -sum((v / tot) * math.log2(v / tot) for v in vals) if tot > 0 else 0.0
+        if abs(h_raw) < 1e-12:
+            h_raw = 0.0
+        h_bits = round(h_raw, 3)
+        n1 = round(2.0 ** h_raw, 2) if tot > 0 else 0.0
+        j_even = round(h_raw / math.log2(k), 3) if k > 1 else 0.0
+        jsd = _jsd_bits(prev_counts, pc) if prev_counts is not None else None
+        by_decade.append({
+            "decade": f"{dec}-an",
+            "start_year": dec,
+            "n_edges": by_dec_edges[dec],
+            "active_places": k,
+            "unique_locators": len(by_dec_locs[dec]),
+            "shannon_entropy_bits": h_bits,
+            "effective_places_n1": n1,
+            "evenness_j": j_even,
+            "jsd_from_prev_bits": jsd,
+            "by_domain": dict(sorted(by_dec_domains[dec].items())),
+            "by_tier": dict(sorted(by_dec_tiers[dec].items())),
+        })
+        if tot > 0:
+            prev_counts = pc
+
+    bins = [0] * ((1785 - 1600) // 5)
+    for y in years:
+        if 1600 <= y < 1785:
+            bins[(y - 1600) // 5] += 1
+    k_bins = len(bins)
+    mean_bin = (sum(bins) / k_bins) if k_bins else 0.0
+    var_bin = (sum((b - mean_bin) ** 2 for b in bins) / k_bins) if k_bins else 0.0
+    fano = round((var_bin / mean_bin), 4) if mean_bin > 0 else 0.0
+
+    xs = [float(d["n_edges"]) for d in by_decade]
+    ys = [float(d["unique_locators"]) for d in by_decade]
+
+    zone_of = {p["place_id"]: p.get("zone", "LAINNYA") for p in places}
+    actor_places: dict[str, set[str]] = defaultdict(set)
+    pairs: set[tuple[str, str]] = set()
+    for e in edges:
+        pids = [p for p in (e.get("place_ids") or []) if p in zone_of]
+        for i in range(len(pids)):
+            for j in range(i + 1, len(pids)):
+                a, b = (pids[i], pids[j]) if pids[i] < pids[j] else (pids[j], pids[i])
+                if a != b:
+                    pairs.add((a, b))
+        sn = nodes.get(e["source"])
+        tn = nodes.get(e["target"])
+        if sn and tn:
+            if sn["kind"] != "PLACE" and tn["kind"] == "PLACE":
+                actor_places[sn["key"]].add(tn["key"])
+            elif tn["kind"] != "PLACE" and sn["kind"] == "PLACE":
+                actor_places[tn["key"]].add(sn["key"])
+    for pset in actor_places.values():
+        plist = sorted(pset)
+        for i in range(len(plist)):
+            for j in range(i + 1, len(plist)):
+                pairs.add((plist[i], plist[j]))
+
+    ext_ties = sum(1 for a, b in pairs if zone_of.get(a) != zone_of.get(b))
+    int_ties = sum(1 for a, b in pairs if zone_of.get(a) == zone_of.get(b))
+    tot_ties = ext_ties + int_ties
+    ei_zone = round((ext_ties - int_ties) / tot_ties, 3) if tot_ties else 0.0
+
+    peak = max(by_decade, key=lambda d: (d["shannon_entropy_bits"], d["n_edges"])) if by_decade else None
+
+    return {
+        "by_decade": by_decade,
+        "fano_5y": {
+            "bin_width_years": 5,
+            "n_bins": k_bins,
+            "n_events_in_window": sum(bins),
+            "mean_per_bin": round(mean_bin, 4),
+            "variance": round(var_bin, 4),
+            "fano_factor": fano,
+        },
+        "archival_density_proxy": {
+            "n_active_decades": len(by_decade),
+            "pearson_r_edges_vs_unique_locators": _pearson_corr(xs, ys),
+            "spearman_rho_edges_vs_unique_locators": _spearman_corr(xs, ys),
+        },
+        "ei_by_zone": {
+            "external_ties": ext_ties,
+            "internal_ties": int_ties,
+            "total_ties": tot_ties,
+            "ei_index": ei_zone,
+        },
+        "peak_entropy_decade": {
+            "decade": peak["decade"],
+            "shannon_entropy_bits": peak["shannon_entropy_bits"],
+            "effective_places_n1": peak["effective_places_n1"],
+            "active_places": peak["active_places"],
+            "n_edges": peak["n_edges"],
+        } if peak else None,
+        "formulas": {
+            "hill_n1": "N1(t) = 2^H(t) menyatakan jumlah wilayah efektif setara pada dekade t.",
+            "shannon_h": "H(t) = -sum(p_i * log2(p_i)) bit; kemerataan Pielou J(t) = H(t) / log2(K) dalam [0, 1].",
+            "jsd": "JSD(P_{t-1} || P_t) dalam [0, 1] bit mengukur pergeseran sebaran wilayah antar-dekade berurutan.",
+            "fano": "Fano = varians / rata-rata jumlah sisi per bin 5 tahun; F > 1 menandai pengelompokan temporal deskriptif.",
+        },
+        "caution": "Seluruh metrik temporal bersifat deskriptif-eksploratif atas sisi bertahun yang terinventarisasi, dipengaruhi kepadatan bundel arsip VOC, tanpa jitter buatan dan tanpa pemodelan proses titik maupun klaim kausalitas.",
+    }
 
 
 def _attach_gloss(label: str, kind: str, glosses: list):
@@ -1062,6 +1257,9 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         {"id": "TL-1782", "year": 1782, "date_label": "27 Nov 1782 (reg. 1784)", "title": "Emansipasi Dina van Padang di Ambon dengan bekal 25 rx (terpisah dari Diana van Padang Batavia 6847_0829)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-PADANG", "PL-AMBON"], "locator": "NA 6854_0765 (HTR-SLV-07)"},
     ]
 
+    network_metrics = dict(viz.get("network_metrics", {}) or {})
+    network_metrics["graph_v2_temporal"] = _compute_graph_v2_temporal(edges, nodes, places)
+
     rel_counter = Counter(e["relation_status"] for e in edges if e["source_corpus"] == "G6")
     out = {
         "schema": "westkust_graph_v2/1.1",
@@ -1111,7 +1309,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         "title_lines": title_lines_v2["title_lines"],
         "researcher_glosses": glosses_v2,
         "timeline": timeline,
-        "network_metrics": viz.get("network_metrics", {}),
+        "network_metrics": network_metrics,
         "adjudication_summary": {
             "g6_total_decisions_in_csv": 125,
             "g6_identity_split_applied": g6["researcher_decisions_applied"],
@@ -1156,6 +1354,10 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
     if output_path is not None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for geo_name in ENCLOSURE_GEOJSON_FILES:
+            src_geo = ENCLOSURE_WEB_DATA_DIR / geo_name
+            if src_geo.is_file():
+                shutil.copy2(src_geo, output_path.parent / geo_name)
     return out
 
 

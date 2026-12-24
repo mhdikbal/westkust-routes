@@ -3643,10 +3643,33 @@ class GrafV2RouteTests(LoggedInTestCase):
             self.assertEqual(response.status_code, 302)
             self.assertIn("/accounts/login/", response["Location"])
 
+    def test_graf_config_requires_authentication_without_leaking_key(self):
+        anon = Client()
+        with patch.dict(os.environ, {"CARTO_BASEMAP_KEY": "secret-graf-key"}):
+            response = anon.get(reverse("graf_config"))
+        self.assertEqual(response.status_code, 401)
+        payload = json.loads(response.content.decode("utf-8"))
+        self.assertNotIn("carto_basemap_key", payload)
+        self.assertIn("private", response["Cache-Control"])
+        self.assertIn("no-store", response["Cache-Control"])
+
+    def test_graf_config_returns_key_when_authenticated(self):
+        with patch.dict(os.environ, {"CARTO_BASEMAP_KEY": "secret-graf-key"}):
+            response = self.client.get(reverse("graf_config"))
+        self.assertEqual(response.status_code, 200)
+        payload = json.loads(response.content.decode("utf-8"))
+        self.assertEqual(payload, {"carto_basemap_key": "secret-graf-key"})
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+        self.assertIn("private", response["Cache-Control"])
+        self.assertIn("no-store", response["Cache-Control"])
+
     def test_graf_routes_serve_when_authenticated(self):
         for name, kwargs, mime in (
             ("riset_graf", {}, "text/html"),
             ("riset_graf_asset", {"asset_path": "data/graph_v2_data.json"}, "application/json"),
+            ("riset_graf_asset", {"asset_path": "data/paksi_pesisir_selatan_v1.geojson"}, "application/geo+json"),
+            ("riset_graf_asset", {"asset_path": "data/banda_sapuluah_v1.geojson"}, "application/geo+json"),
             ("riset_graf_asset", {"asset_path": "app.js"}, "application/javascript"),
         ):
             response = self.client.get(reverse(name, kwargs=kwargs))
