@@ -264,6 +264,69 @@
       ? (state.data.audit_edges || []).filter((e) => hasDomain(e))
       : [];
 
+    const focusTargets = [state.place, state.comparePlace].filter(Boolean);
+    const activeEdgeIds = new Set(activeEdges.map((e) => e.edge_id));
+    if (focusTargets.length && !state.actorQuery.trim()) {
+      const targetSet = new Set(focusTargets);
+      const isEdgeAllowed = (e) => {
+        if (!state.activeTiers.has(e.epistemic_tier)) return false;
+        if (e.year_end < state.yearMin || e.year_start > state.yearMax) return false;
+        const sn = nodeByKey.get(e.source);
+        const tn = nodeByKey.get(e.target);
+        if (!state.showEvidenceNodes && (isEvidenceNode(sn) || isEvidenceNode(tn))) return false;
+        return true;
+      };
+      const computeReachable = () => {
+        const adj = new Map();
+        activeEdges.forEach((e) => {
+          if (!adj.has(e.source)) adj.set(e.source, []);
+          if (!adj.has(e.target)) adj.set(e.target, []);
+          adj.get(e.source).push(e.target);
+          adj.get(e.target).push(e.source);
+        });
+        const seen = new Set(focusTargets);
+        const q = [...focusTargets];
+        while (q.length) {
+          const cur = q.shift();
+          for (const nxt of (adj.get(cur) || [])) {
+            if (!seen.has(nxt)) { seen.add(nxt); q.push(nxt); }
+          }
+        }
+        return seen;
+      };
+      let seenBfs = computeReachable();
+      const candKeys = new Set();
+      activeEdges.forEach((e) => { candKeys.add(e.source); candKeys.add(e.target); });
+      let added = false;
+      state.data.edges.forEach((e) => {
+        if (activeEdgeIds.has(e.edge_id) || !isEdgeAllowed(e)) return;
+        const other = targetSet.has(e.source) ? e.target : (targetSet.has(e.target) ? e.source : null);
+        if (other && candKeys.has(other) && !seenBfs.has(other)) {
+          activeEdges.push(e);
+          activeEdgeIds.add(e.edge_id);
+          added = true;
+        }
+      });
+      if (added) seenBfs = computeReachable();
+      // Pull direct spoke if any place-matched actor node is visible yet disconnected
+      state.data.nodes.forEach((n) => {
+        if (n.kind === 'PLACE' || seenBfs.has(n.key)) return;
+        if (!state.showEvidenceNodes && isEvidenceNode(n)) return;
+        if (!((n.place_ids || []).some((p) => targetSet.has(p)))) return;
+        if (!state.activeTiers.has(n.epistemic_tier) || !hasDomain(n)) return;
+        if (n.year_end < state.yearMin || n.year_start > state.yearMax) return;
+        const spoke = state.data.edges.find((e) =>
+          !activeEdgeIds.has(e.edge_id) && isEdgeAllowed(e) &&
+          ((e.source === n.key && targetSet.has(e.target)) || (e.target === n.key && targetSet.has(e.source)))
+        );
+        if (spoke) {
+          activeEdges.push(spoke);
+          activeEdgeIds.add(spoke.edge_id);
+          seenBfs.add(n.key);
+        }
+      });
+    }
+
     const connectedKeys = new Set();
     activeEdges.forEach((e) => { connectedKeys.add(e.source); connectedKeys.add(e.target); });
     auditEdges.forEach((e) => { connectedKeys.add(e.source); connectedKeys.add(e.target); });
@@ -535,9 +598,9 @@
 
     const visNonPlaceCount = sub.visibleNodes.filter((n) => n.kind !== 'PLACE').length;
     const focusPlaceObj = state.data.places.find((p) => p.place_id === state.place);
-    const domainHintHtml = (state.place && state.domain !== 'ALL' && visNonPlaceCount < 3 && sub.domainAlternativeCount > visNonPlaceCount)
+    const domainHintHtml = (state.place && state.domain !== 'ALL' && (visNonPlaceCount < 3 || sub.domainAlternativeCount > visNonPlaceCount * 2) && sub.domainAlternativeCount > visNonPlaceCount)
       ? `<div class="domain-hint-banner">
-          <span>Lensa domain aktif (<code>${esc(state.domain)}</code>) hanya memuat <strong>${visNonPlaceCount}</strong> aktor/simpul untuk <strong>${esc(focusPlaceObj?.canonical_label || state.place)}</strong> — tersedia <strong>${sub.domainAlternativeCount} aktor</strong> di lintas korpus.</span>
+          <span>Lensa domain aktif (<code>${esc(state.domain)}</code>) hanya menampilkan <strong>${visNonPlaceCount}</strong> aktor/simpul untuk <strong>${esc(focusPlaceObj?.canonical_label || state.place)}</strong> — tersedia <strong>${sub.domainAlternativeCount} aktor</strong> di lintas korpus.</span>
           <button type="button" id="btn-switch-all-domain" class="btn-primary">Tampilkan Semua Korpus untuk ${esc(focusPlaceObj?.canonical_label || state.place)}</button>
         </div>`
       : '';
@@ -1248,7 +1311,7 @@
           <span class="k-label">Kemerataan Spasial Pielou (J)</span>
           <strong class="k-val">${evenPct}% ${evenPct >= 75 ? 'Tersebar' : evenPct >= 50 ? 'Berimbang' : 'Terpusat'}</strong>
           <div class="mini-meter"><div class="mini-meter-fill" style="width:${evenPct}%"></div></div>
-          <span class="k-sub">Skala aktif: ${state.timeScaleMode === 'zone' ? '6 Zona Makro' : '47 Simpul Toponimi'}</span>
+          <span class="k-sub">Skala aktif: ${state.timeScaleMode === 'zone' ? '6 Zona Makro' : `${state.data.summary.total_places} Simpul Toponimi`}</span>
         </div>
         <div class="time-kpi-card">
           <span class="k-label">Keterbukaan Lintas-Zona (Krackhardt E–I)</span>
@@ -1271,7 +1334,7 @@
           <div class="seg-group">
             ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1784</button>' : ''}
             <span class="seg-label">Skala:</span>
-            <button type="button" class="seg-btn ${state.timeScaleMode === 'place' ? 'active' : ''}" data-time-scale="place">47 Wilayah</button>
+            <button type="button" class="seg-btn ${state.timeScaleMode === 'place' ? 'active' : ''}" data-time-scale="place">${state.data.summary.total_places} Wilayah</button>
             <button type="button" class="seg-btn ${state.timeScaleMode === 'zone' ? 'active' : ''}" data-time-scale="zone">6 Zona Makro</button>
             <span class="seg-label" style="margin-left:6px">Batang:</span>
             <button type="button" class="seg-btn ${state.timeStackMode === 'domain' ? 'active' : ''}" data-time-stack="domain">Domain</button>
@@ -1321,7 +1384,7 @@
       <details class="method-accordion">
         <summary>Cara Membaca Paradoks Matematis &amp; Pagar Epistemik (Bebas-Hawkes)</summary>
         <ul>
-          <li><strong>Paradoks Splitting vs Zona (47 Wilayah ↔ 6 Zona Makro):</strong> memecah enklave menjadi beberapa simpul menaikkan <em>H(t)</em> secara mekanis; gunakan tombol <strong>Skala</strong> di atas untuk menguji ketahanan pola makro.</li>
+          <li><strong>Paradoks Splitting vs Zona (${state.data.summary.total_places} Wilayah ↔ 6 Zona Makro):</strong> memecah enklave menjadi beberapa simpul menaikkan <em>H(t)</em> secara mekanis; gunakan tombol <strong>Skala</strong> di atas untuk menguji ketahanan pola makro.</li>
           <li><strong>Bilangan Efektif Hill N₁(t) = 2ᴴ⁽ᵗ⁾ &amp; Koreksi Miller–Madow:</strong> mengubah satuan bit menjadi jumlah unit aktif setara, sambil menampilkan koreksi bias sampel kecil di tooltip tanpa membuang dekade n&lt;15 seperti 1740-an.</li>
           <li><strong>Divergensi Jensen–Shannon JSD(t−1, t):</strong> mengukur perpindahan lokasi pencatatan antar-dekade berurutan tanpa pembagian nol.</li>
           <li><strong>Fano Factor &amp; Spearman ρ:</strong> Fano &gt; 1 menandakan pengelompokan temporal (1680–1687, 1733–1738), sedangkan ρ mengukur keterikatan terhadap ketebalan bundel VOC. Jalur Hawkes lama berstatus arsip eksploratif; lihat Model 2 &amp; Model 3 di <a href="../pemodelan/">Dasbor Pemodelan ↗</a>.</li>

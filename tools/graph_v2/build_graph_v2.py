@@ -20,7 +20,7 @@ import math
 import re
 import shutil
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -128,6 +128,8 @@ def _match_place_ids(text: str, legacy_map: dict, places: list) -> list:
         ("PL-TIGA_LURAH_TAPAN", ("tiga lurah", "tiga loeras", "tapan", "tappang", "lunang", "silaut")),
         ("PL-PAUH", ("pauh", "pauw")),
         ("PL-PASAMAN", ("pasaman", "passaman")),
+        ("PL-AIR_BANGIS", ("air bangis", "ayer bangies", "ajer bangis", "ayer bangis")),
+        ("PL-NATAL", ("natal", "nattal", "natall")),
         ("PL-ULAKAN", ("ulakan", "olakan", "oulacan")),
         ("PL-LUBUK_ALUNG", ("lubuk alung", "loubou-alang")),
         ("PL-SIGUNTUR", ("siguntur", "segoentor", "singeton")),
@@ -1213,6 +1215,67 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 "is_identity_merge": False,
             })
 
+    # 4b. Wilayah Pasisia Tengah–Utara (Pauh, Koto Tangah, Pariaman, Tiku, Ulakan, Pasaman, Air Bangis, Natal, Baros, Singkil)
+    pasisia_north_actors = [
+        ("POL:RADJA_POETI_1680", "Radja Poeti (Koto Tangah & Pauh, 1680)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-KOTO_TANGAH", "PL-PAUH", "PL-PADANG"], 1680, 1680, "CD3 p.230 (1680)", "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680."),
+        ("POL:KOTO_TANGAH_10_1682", "10 Utusan Penghulu Koto Tangah (1682)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-KOTO_TANGAH", "PL-PADANG"], 1682, 1682, "CD3 p.309 (1682)", "Sepuluh utusan resmi penguasa Koto Tangah yang menghadap otoritas VOC di Padang pada 1682."),
+        ("POL:RADJA_PERA_PAUH_1716", "Radja Pera & 14 Penghulu Pauh (1716)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PAUH", "PL-PADANG", "PL-KOTO_TANGAH"], 1716, 1716, "CD4 p.487 (1716)", "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716."),
+        ("POL:ULAKAN_KOTO_TANGAH_BERG_1738", "Bergvolkeren Ulakan & Koto Tangah (1738)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ULAKAN", "PL-KOTO_TANGAH", "PL-PARIAMAN"], 1738, 1738, "buku-padang-1718 p.92", "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738."),
+        ("POL:ABDUL_JALIL_1740", "Abdul Jalil (Pemimpin Pemberontakan 1740)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAUH", "PL-KOTO_TANGAH", "PL-PARIAMAN", "PL-SUNGAI_TARAB"], 1740, 1741, "linimasa_events.csv (1740)", "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741."),
+        ("POL:PANGLIMA_JELEL_1782", "Panglima Jelel (Padang–Pauh–Koto Tangah, 1782)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG", "PL-PAUH", "PL-KOTO_TANGAH"], 1782, 1782, "kathirithamby-1965 p.318", "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18."),
+        ("POL:SIRIJ_PADUCCA_TIKU_1660", "Sirij Paducca Maradja (Panglima Bandhaer Tiku, 1660)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-TIKU", "PL-PARIAMAN", "PL-ACEH"], 1660, 1662, "CD2 (1660); linimasa_events.csv", "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663."),
+        ("POL:ORANGKAYA_BESAER_TIKU_1676", "Orangkaya Besaer Tiku Sultan Becopia (1676)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-TIKU", "PL-PARIAMAN", "PL-BATIPUAH", "PL-SUNGAI_TARAB"], 1676, 1676, "GM IV (1676); linimasa_events.csv", "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676."),
+        ("POL:UTUSAN_TOBO_ULAKAN_1705", "Utusan Tobo, Bintongan Tinggi, Ulakan, & Tiku (1705)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-ULAKAN", "PL-TIKU", "PL-PARIAMAN"], 1705, 1705, "NA 8498_0295/0301 (HTR_UNCHECKED)", "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara."),
+        ("POL:PARIAMAN_PENGHULU_1712", "Penghulu & Orangkaya Pariaman: Mag Radja Nanda & Radja Lilla Wangsa (1712)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PARIAMAN", "PL-PADANG"], 1712, 1712, "linimasa_events.csv (1712)", "Dewan penghulu dan orangkaya Pariaman dalam korespondensi perdagangan dan kontrak dengan Padang 1712."),
+        ("POL:SULTAN_MOEDA_TIKU_1712", "Sultan Moeda, Radja Jouhan Phalouan, & Radja Bongson (Tiku–Ulakan, 1712)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-TIKU", "PL-ULAKAN", "PL-PARIAMAN"], 1712, 1712, "NA 8503_0259 (HTR_UNCHECKED)", "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra)."),
+        ("POL:RAJA_IBRAHIM_KINALI_PASAMAN", "Raja Ibrahim & Raja Kinali (Tiku–Pasaman)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-TIKU", "PL-PASAMAN"], 1666, 1767, "linimasa_events.csv (Pasaman–Tiku)", "Penguasa lokal di koridor Tiku–Kinali–Pasaman yang menandai fragmentasi kekuasaan pesisir utara."),
+        ("POL:REGENTEN_AIR_BANGIS_1693", "Regenten Air Bangis & Indermaradja (1693)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-AIR_BANGIS", "PL-NIAS", "PL-ACEH", "PL-PADANG"], 1693, 1693, "CD4 p.24 (1693)", "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang."),
+        ("POL:SULTHAN_LAWI_APY_1767", "Iman Maharadja Sulthan Lawi Apy (Pasaman–Air Bangis, 1767)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PASAMAN", "PL-AIR_BANGIS"], 1767, 1767, "CD6 p.301 (1767)", "Pemegang gelar di perairan Pasaman–Air Bangis dalam akta perjanjian pesisir utara 1767."),
+        ("POL:BAGINDA_MAHARADJA_NATAL_1760", "Baginda Maharadja Lello & Dato's-bazaer Radja-putti-katy (Natal, 1760)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-NATAL", "PL-NIAS", "PL-PADANG"], 1760, 1760, "CD6 p.210, 223 (1760)", "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara."),
+        ("POL:DESTAING_NATAL_1760", "D'Estaing & Panglima Laut Aceh (Natal, 1760)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-NATAL", "PL-ACEH", "PL-SILEBAR"], 1760, 1760, "CD6 (1760); linimasa_events.csv", "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan."),
+        ("POL:REGENTEN_SINGKIL_1672_1707", "Regenten & Penghulu Singkil (1672–1707)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-SINGKIL", "PL-BAROS", "PL-ACEH"], 1672, 1707, "CD2 p.476; CD3 p.263; CD4 p.276", "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh."),
+        ("POL:MAGAT_ACHMETCHIA_BAROS", "Magat Achmetchia / Radja Sittia Moeda & Radja Baroes (Baros)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-BAROS", "PL-SINGKIL", "PL-PADANG"], 1668, 1700, "CD2–CD4; linimasa_events.csv (Baros)", "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang)."),
+    ]
+    for k, lbl, dom, tier, pids, y1, y2, loc_s, note in pasisia_north_actors:
+        doms = _domains_list(dom, pids)
+        add_node({
+            "key": k,
+            "kind": "ACTOR",
+            "label": lbl,
+            "domain": dom,
+            "domains": doms,
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y1,
+            "year_end": y2,
+            "source_corpus": "PASISIA_UTARA_CURATED",
+            "source_locator": loc_s,
+            "anti_conflation_note": note,
+            "researcher_gloss": _attach_gloss(lbl, "ACTOR", glosses_v2),
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"PNORTH-{k}-{pl}",
+                "source": k,
+                "target": pl,
+                "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+                "label": f"Atestasi Pasisia Tengah–Utara ({y1}" + (f"–{y2}" if y2 != y1 else "") + ")",
+                "domain": dom,
+                "domains": doms,
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y1,
+                "year_end": y2,
+                "source_corpus": "PASISIA_UTARA_CURATED",
+                "source_locator": loc_s,
+                "quote": note,
+                "anti_conflation_note": note,
+                "is_identity_merge": False,
+            })
+
     # Structural separation & coalition edges
     structural_edges = [
         ("STRUCT-PADANG1698-1", "COUNCIL:PADANG_1698_PANGLIMA_RADJA", "COUNCIL:PADANG_1698_RADJA_DILIER", "SYNCHRONIC_SEPARATION", "Terpisah dalam tanda tangan CD4 DXCVII (19 Jun 1698)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG"], 1698, 1698, "CD4.md L6305-6314"),
@@ -1221,6 +1284,10 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("STRUCT-EIC-1686", "EIC:POTTS_BLOOME_1686", "PGY:PIAMAN_PARA_1686", "BOTTOM_UP_COALITION", "Aliansi Batang Kapas–Limo Kaum–EIC 1686 (BL IOR G/35/198 × NA 8492_0068)", "PAGARUYUNG_RANTAU", "HTR_DIVERIFIKASI_PENELITI", ["PL-BATANG_KAPAS", "PL-LIMO_KAUM"], 1686, 1687, "NA 8492_0068 & BL IOR G/35/198"),
         ("STRUCT-SALIDO-1682", "ENC:ACTOR:VOGEL", "ENC:ACTOR:HOFFMAN_ASSAIJEUR", "DUAL_ASSAYER_CONTROL", "Pencatatan ganda (dual-assayer verification) 1682–1683", "ENCLOSURE_SALIDO", "HTR_DIVERIFIKASI_PENELITI", ["PL-TAMBANG_SALIDO"], 1682, 1683, "NA 7964_0039/0041/0056"),
         ("STRUCT-SALIDO-1738", "ENC:ACTOR:BOLLMANN", "ENC:ACTOR:STIGEHUIJS", "AFSCHRIJVING_PROTOCOL", "Pemeriksaan medis & akta visum notarial (20 akta 1736–1737 -> tutup 1738)", "ENCLOSURE_SALIDO", "TRANSKRIPSI_PENELITI_DOCX", ["PL-TAMBANG_SALIDO"], 1736, 1738, "salida-1738.md L615-2119"),
+        ("STRUCT-NORTH-PAUH-KT-1740", "POL:RADJA_POETI_1680", "POL:ABDUL_JALIL_1740", "PASISIA_RESISTANCE_CORRIDOR", "Kesinambungan resistensi koridor Pauh–Koto Tangah (1680 → 1740)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PAUH", "PL-KOTO_TANGAH", "PL-PADANG"], 1680, 1741, "CD3 p.230; linimasa_events.csv 1740"),
+        ("STRUCT-NORTH-PARIAMAN-TIKU-1676", "PGY:BATIPUAH_1676", "POL:ORANGKAYA_BESAER_TIKU_1676", "RANTAU_NORTH_COAST_LINK", "Pertemuan poros darat Batipuah–Sungai Tarab dengan Tiku–Pariaman (1676)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-TIKU", "PL-PARIAMAN", "PL-BATIPUAH", "PL-SUNGAI_TARAB"], 1676, 1676, "GM IV L3224-3255"),
+        ("STRUCT-NORTH-PASAMAN-AIRBANGIS-1767", "POL:RAJA_IBRAHIM_KINALI_PASAMAN", "POL:SULTHAN_LAWI_APY_1767", "PASISIA_UTARA_CORRIDOR", "Koridor otoritas Tiku–Kinali–Pasaman–Air Bangis (1666–1767)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PASAMAN", "PL-AIR_BANGIS", "PL-TIKU"], 1666, 1767, "CD6 p.301; linimasa_events.csv"),
+        ("STRUCT-NORTH-NATAL-SINGKIL-BAROS", "POL:BAGINDA_MAHARADJA_NATAL_1760", "POL:REGENTEN_SINGKIL_1672_1707", "PASISIA_UTARA_CORRIDOR", "Jalur pantai utara Natal–Baros–Singkil (1672–1760)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-NATAL", "PL-BAROS", "PL-SINGKIL"], 1672, 1760, "CD2-CD6"),
     ]
     for eid, s, t, ek, lbl, dom, tier, pids, y1, y2, loc_s in structural_edges:
         add_edge({
@@ -1274,6 +1341,110 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 })
                 direct_pair_set.add((nkey, pid))
                 direct_pair_set.add((pid, nkey))
+
+    # Propagate edge domains to direct spoke edges and actor node.domains
+    # + close any domain-filtered BFS islands across all places & domains.
+    spoke_by_pair: dict[tuple[str, str], dict] = {}
+    for e in edges:
+        s, t = e["source"], e["target"]
+        sn, tn = nodes.get(s), nodes.get(t)
+        if not sn or not tn:
+            continue
+        if sn["kind"] == "PLACE" and tn["kind"] in ("ACTOR", "COUNCIL_OFFICE"):
+            spoke_by_pair.setdefault((t, s), e)
+        elif tn["kind"] == "PLACE" and sn["kind"] in ("ACTOR", "COUNCIL_OFFICE"):
+            spoke_by_pair.setdefault((s, t), e)
+
+    def _ensure_spoke(ak: str, pid: str, dom_list: list[str], src_edge: dict | None = None) -> None:
+        nd = nodes.get(ak)
+        if not nd or nd.get("kind") not in ("ACTOR", "COUNCIL_OFFICE") or pid not in place_by_id:
+            return
+        nd_doms = list(nd.get("domains") or ([nd["domain"]] if nd.get("domain") else []))
+        for d in dom_list:
+            if d not in nd_doms:
+                nd_doms.append(d)
+        nd["domains"] = nd_doms
+        sp = spoke_by_pair.get((ak, pid))
+        if sp is not None:
+            sp_doms = list(sp.get("domains") or ([sp["domain"]] if sp.get("domain") else []))
+            for d in dom_list:
+                if d not in sp_doms:
+                    sp_doms.append(d)
+            sp["domains"] = sp_doms
+        else:
+            ref = src_edge or nd
+            sp_new = {
+                "edge_id": f"LINK-PL-{ak}-{pid}",
+                "source": ak,
+                "target": pid,
+                "edge_kind": "PLACE_CONTEXT_ATTESTATION",
+                "label": f"Keterkaitan wilayah ({ref.get('year_start', nd['year_start'])}–{ref.get('year_end', nd['year_end'])})",
+                "domain": dom_list[0],
+                "domains": list(dict.fromkeys(dom_list)),
+                "epistemic_tier": ref.get("epistemic_tier", nd["epistemic_tier"]),
+                "relation_status": "CO_OCCURRENCE_ONLY",
+                "place_ids": [pid],
+                "year_start": ref.get("year_start", nd["year_start"]),
+                "year_end": ref.get("year_end", nd["year_end"]),
+                "source_corpus": ref.get("source_corpus", nd["source_corpus"]),
+                "source_locator": ref.get("source_locator", nd.get("source_locator", "")),
+                "quote": ref.get("quote") or nd.get("label", ""),
+                "anti_conflation_note": "Sisi keterkaitan wilayah untuk menjaga keterhubungan subgraf lintas domain.",
+                "is_identity_merge": False,
+            }
+            add_edge(sp_new)
+            spoke_by_pair[(ak, pid)] = sp_new
+
+    for e in list(edges):
+        sn = nodes.get(e["source"])
+        tn = nodes.get(e["target"])
+        if not sn or not tn:
+            continue
+        if sn.get("is_evidence_node") or tn.get("is_evidence_node"):
+            continue
+        edoms = list(e.get("domains") or ([e["domain"]] if e.get("domain") else []))
+        epids = list(e.get("place_ids") or [])
+        for ak, nd in ((e["source"], sn), (e["target"], tn)):
+            if nd["kind"] not in ("ACTOR", "COUNCIL_OFFICE"):
+                continue
+            for pid in epids:
+                if pid in (nd.get("place_ids") or []):
+                    _ensure_spoke(ak, pid, edoms, e)
+
+    # Guarantee 0 BFS-disconnected non-evidence actors for every (place, domain)
+    for dom in ("ALL", "PAINAN_PASISIA", "ENCLOSURE_SALIDO", "PAGARUYUNG_RANTAU", "G6_BASELINE"):
+        for pl in places:
+            pid = pl["place_id"]
+            adj_map: dict[str, set[str]] = defaultdict(set)
+            vis_actors: dict[str, dict] = {}
+            for e in edges:
+                sn, tn = nodes.get(e["source"]), nodes.get(e["target"])
+                if not sn or not tn or sn.get("is_evidence_node") or tn.get("is_evidence_node"):
+                    continue
+                edoms = e.get("domains") or ([e["domain"]] if e.get("domain") else [])
+                if dom != "ALL" and dom not in edoms:
+                    continue
+                ep = e.get("place_ids") or []
+                if pid not in ep and e["source"] != pid and e["target"] != pid:
+                    continue
+                adj_map[e["source"]].add(e["target"])
+                adj_map[e["target"]].add(e["source"])
+                for epk, nd in ((e["source"], sn), (e["target"], tn)):
+                    if nd["kind"] in ("ACTOR", "COUNCIL_OFFICE"):
+                        vis_actors[epk] = e
+            if not vis_actors:
+                continue
+            seen_bfs = {pid}
+            q_bfs = deque([pid])
+            while q_bfs:
+                cur = q_bfs.popleft()
+                for nxt in adj_map.get(cur, ()):
+                    if nxt not in seen_bfs:
+                        seen_bfs.add(nxt)
+                        q_bfs.append(nxt)
+            for ak, ref_edge in list(vis_actors.items()):
+                if ak not in seen_bfs:
+                    _ensure_spoke(ak, pid, [dom if dom != "ALL" else nodes[ak]["domain"]], ref_edge)
 
     # Recompute place counts & integrity checks
     node_list = list(nodes.values())

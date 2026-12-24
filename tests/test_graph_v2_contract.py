@@ -101,7 +101,7 @@ class GraphV2ContractTests(unittest.TestCase):
 
     def test_graph_integrity_and_expanded_corpora(self):
         adj = self.data["adjudication_summary"]
-        self.assertEqual(self.data["summary"]["total_places"], 47)
+        self.assertEqual(self.data["summary"]["total_places"], 49)
         self.assertEqual(adj["orphaned_nodes_count"], 0)
         self.assertEqual(adj["dangling_active_edges_count"], 0)
         self.assertEqual(adj["dangling_audit_edges_count"], 0)
@@ -214,7 +214,7 @@ class GraphV2ContractTests(unittest.TestCase):
                 for bad_pref in ("[HTR", "[GT", "[RVJ", "[VOC-MC", "[CARE", "[SM-"):
                     self.assertNotIn(bad_pref, dl, n["key"])
 
-        # Every one of the 47 places must have at least 1 connected human/council actor when evidence nodes are hidden
+        # Every one of the 49 places must have at least 1 connected human/council actor when evidence nodes are hidden
         for pl in self.data["places"]:
             pid = pl["place_id"]
             has_actor = any(
@@ -225,6 +225,45 @@ class GraphV2ContractTests(unittest.TestCase):
                 for e in self.data["edges"]
             )
             self.assertTrue(has_actor, f"{pid} has 0 non-evidence actors")
+
+    def test_five_domain_bfs_connectivity_and_northern_pasisia_actors(self):
+        from collections import defaultdict, deque
+        for pid in ("PL-AIR_BANGIS", "PL-NATAL", "PL-PAUH", "PL-KOTO_TANGAH", "PL-PARIAMAN", "PL-TIKU", "PL-ULAKAN", "PL-PASAMAN", "PL-SINGKIL", "PL-BAROS"):
+            self.assertIn(pid, self.nodes, f"Missing place {pid}")
+        for ak in ("POL:RADJA_POETI_1680", "POL:ABDUL_JALIL_1740", "POL:SIRIJ_PADUCCA_TIKU_1660", "POL:REGENTEN_AIR_BANGIS_1693", "POL:BAGINDA_MAHARADJA_NATAL_1760", "POL:REGENTEN_SINGKIL_1672_1707"):
+            self.assertIn(ak, self.nodes, f"Missing Northern/Central Pasisia actor {ak}")
+        for dom in ("ALL", "PAINAN_PASISIA", "ENCLOSURE_SALIDO", "PAGARUYUNG_RANTAU", "G6_BASELINE"):
+            for pl in self.data["places"]:
+                pid = pl["place_id"]
+                adj = defaultdict(set)
+                actors = set()
+                for e in self.data["edges"]:
+                    sn, tn = self.nodes[e["source"]], self.nodes[e["target"]]
+                    if sn["is_evidence_node"] or tn["is_evidence_node"]:
+                        continue
+                    ed = e.get("domains") or [e["domain"]]
+                    if dom != "ALL" and dom not in ed:
+                        continue
+                    if pid not in (e.get("place_ids") or []) and e["source"] != pid and e["target"] != pid:
+                        continue
+                    adj[e["source"]].add(e["target"])
+                    adj[e["target"]].add(e["source"])
+                    if sn["kind"] != "PLACE":
+                        actors.add(sn["key"])
+                    if tn["kind"] != "PLACE":
+                        actors.add(tn["key"])
+                if not actors:
+                    continue
+                seen = {pid}
+                q = deque([pid])
+                while q:
+                    cur = q.popleft()
+                    for nxt in adj[cur]:
+                        if nxt not in seen:
+                            seen.add(nxt)
+                            q.append(nxt)
+                disconnected = [a for a in actors if a not in seen]
+                self.assertEqual(disconnected, [], f"{pid} in {dom} has disconnected actors: {disconnected[:5]}")
 
 
 if __name__ == "__main__":

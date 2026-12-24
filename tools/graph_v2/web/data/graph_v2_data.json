@@ -3,7 +3,7 @@
  "source_hashes": {
   "person_place_graph_source": "0917d8edad72f5d5",
   "researcher_decisions_g6": "e72e2d373c2678fd",
-  "westkust_places_v2": "f4078381e95f22b3",
+  "westkust_places_v2": "ab57b62cf379b566",
   "viz_data": "813ff7310b793ccf",
   "enclosure_data": "96e85c32ad03a282"
  },
@@ -167,6 +167,10 @@
    "MADAGASKAR": "PL-MADAGASKAR",
    "PL-AMBON": "PL-AMBON",
    "AMBON": "PL-AMBON",
+   "PL-AIR_BANGIS": "PL-AIR_BANGIS",
+   "AIR_BANGIS": "PL-AIR_BANGIS",
+   "PL-NATAL": "PL-NATAL",
+   "NATAL": "PL-NATAL",
    "PL-UMUM": "PL-UMUM",
    "UMUM": "PL-UMUM",
    "PLACE:UMUM": "PL-UMUM"
@@ -355,8 +359,8 @@
    "lon": 99.927,
    "registry_status": "CANONICAL_PLACE",
    "note": "Bandar pesisir utara (Tico/Ticou) pada koridor Aceh–Pariaman–Padang dalam Dagh-Register & Ranji 3D.",
-   "connected_node_count": 25,
-   "connected_edge_count": 52
+   "connected_node_count": 30,
+   "connected_edge_count": 59
   },
   {
    "place_id": "PL-ACEH",
@@ -379,8 +383,8 @@
    "lon": 95.324,
    "registry_status": "CANONICAL_PLACE",
    "note": "Kesultanan Aceh Darussalam; pemegang otoritas awal atas panglima/Tol Pantai Barat sebelum kontrak VOC 1663–1667.",
-   "connected_node_count": 9,
-   "connected_edge_count": 20
+   "connected_node_count": 13,
+   "connected_edge_count": 24
   },
   {
    "place_id": "PL-PARIAMAN",
@@ -402,8 +406,8 @@
    "lon": 100.12,
    "registry_status": "CANONICAL_PLACE",
    "note": "Pelabuhan pesisir tengah-utara yang terhubung ke konflik Ulakan–Pasaman–Batipuah dan jaringan Padang.",
-   "connected_node_count": 46,
-   "connected_edge_count": 91
+   "connected_node_count": 53,
+   "connected_edge_count": 99
   },
   {
    "place_id": "PL-INDRAPURA",
@@ -495,8 +499,8 @@
    "lon": 100.354,
    "registry_status": "CANONICAL_PLACE",
    "note": "Kantor utama VOC Westkust; akta CD4 DXCVII (19 Jun 1698) membedakan Panglima-radja, Dato Bandhara Padang, Radja d'Ilier, Radja de Padang, dan Radja Darat.",
-   "connected_node_count": 217,
-   "connected_edge_count": 378
+   "connected_node_count": 225,
+   "connected_edge_count": 387
   },
   {
    "place_id": "PL-BAROS",
@@ -517,8 +521,8 @@
    "lon": 98.404,
    "registry_status": "CANONICAL_PLACE",
    "note": "Pelabuhan kapur barus & kemenyan di utara dengan pasangan dualistik Radia d'Ilhier (Mage Radia) dan Radia d'Houlou (CD3 DXXXII / CD4 DXCIX).",
-   "connected_node_count": 37,
-   "connected_edge_count": 65
+   "connected_node_count": 39,
+   "connected_edge_count": 68
   },
   {
    "place_id": "PL-SINGKIL",
@@ -537,8 +541,8 @@
    "lat": 2.283,
    "lon": 97.8,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 2,
-   "connected_edge_count": 4
+   "connected_node_count": 4,
+   "connected_edge_count": 7
   },
   {
    "place_id": "PL-KOTO_TANGAH",
@@ -560,8 +564,8 @@
    "lon": 100.34,
    "registry_status": "CANONICAL_PLACE",
    "note": "Federasi utara Padang (glosa peneliti: kini Kecamatan Koto Tangah, Padang).",
-   "connected_node_count": 13,
-   "connected_edge_count": 29
+   "connected_node_count": 19,
+   "connected_edge_count": 36
   },
   {
    "place_id": "PL-BATAVIA",
@@ -805,8 +809,8 @@
    "lat": -0.925,
    "lon": 100.435,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 9,
-   "connected_edge_count": 22
+   "connected_node_count": 13,
+   "connected_edge_count": 27
   },
   {
    "place_id": "PL-PASAMAN",
@@ -822,8 +826,8 @@
    "lat": 0.14,
    "lon": 99.83,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 2,
-   "connected_edge_count": 2
+   "connected_node_count": 4,
+   "connected_edge_count": 5
   },
   {
    "place_id": "PL-ULAKAN",
@@ -840,8 +844,8 @@
    "lat": -0.718,
    "lon": 100.195,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 5,
-   "connected_edge_count": 10
+   "connected_node_count": 8,
+   "connected_edge_count": 13
   },
   {
    "place_id": "PL-LUBUK_ALUNG",
@@ -955,8 +959,8 @@
    "lat": -0.435,
    "lon": 100.56,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 2,
-   "connected_edge_count": 2
+   "connected_node_count": 4,
+   "connected_edge_count": 5
   },
   {
    "place_id": "PL-LIMO_KAUM",
@@ -1028,8 +1032,8 @@
    "lat": -0.485,
    "lon": 100.465,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 1,
-   "connected_edge_count": 1
+   "connected_node_count": 2,
+   "connected_edge_count": 3
   },
   {
    "place_id": "PL-KERINCI",
@@ -1136,8 +1140,8 @@
    "lat": -3.84,
    "lon": 102.29,
    "registry_status": "CANONICAL_PLACE",
-   "connected_node_count": 2,
-   "connected_edge_count": 2
+   "connected_node_count": 3,
+   "connected_edge_count": 3
   },
   {
    "place_id": "PL-NIAS",
@@ -1153,8 +1157,8 @@
    "lon": 97.62,
    "registry_status": "CANONICAL_PLACE",
    "note": "Sumber utama budak Tambang Salido serta kampung 'vrije Niassers' di Padang (1726–1765).",
-   "connected_node_count": 21,
-   "connected_edge_count": 21
+   "connected_node_count": 23,
+   "connected_edge_count": 23
   },
   {
    "place_id": "PL-MADAGASKAR",
@@ -1189,6 +1193,41 @@
    "note": "Lokasi akta emansipasi testamentaria Dina van Padang (NA 6854_0765, 1782/1784).",
    "connected_node_count": 3,
    "connected_edge_count": 3
+  },
+  {
+   "place_id": "PL-AIR_BANGIS",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Air Bangis",
+   "source_variants": [
+    "Air Bangis",
+    "Ayer Bangies",
+    "Ajer Bangis",
+    "Ayer Bangis"
+   ],
+   "zone": "PASISIA_UTARA",
+   "lat": 0.198,
+   "lon": 99.383,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Simpul Pasisia Utara antara Pasaman dan Natal (CD IV p.24 1693 & CD VI p.301 1767).",
+   "connected_node_count": 5,
+   "connected_edge_count": 8
+  },
+  {
+   "place_id": "PL-NATAL",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Natal",
+   "source_variants": [
+    "Natal",
+    "Nattal",
+    "Natall"
+   ],
+   "zone": "PASISIA_UTARA",
+   "lat": 0.556,
+   "lon": 99.114,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Bandar Pasisia Utara & arena kontestasi VOC–Inggris–Prancis (CD VI p.210/223, 1760).",
+   "connected_node_count": 5,
+   "connected_edge_count": 11
   },
   {
    "place_id": "PL-UMUM",
@@ -1335,8 +1374,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Tiku",
-   "connected_node_count": 25,
-   "connected_edge_count": 52
+   "connected_node_count": 30,
+   "connected_edge_count": 59
   },
   {
    "key": "PL-ACEH",
@@ -1377,8 +1416,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Aceh",
-   "connected_node_count": 9,
-   "connected_edge_count": 20
+   "connected_node_count": 13,
+   "connected_edge_count": 24
   },
   {
    "key": "PL-PARIAMAN",
@@ -1418,8 +1457,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Pariaman",
-   "connected_node_count": 46,
-   "connected_edge_count": 91
+   "connected_node_count": 53,
+   "connected_edge_count": 99
   },
   {
    "key": "PL-INDRAPURA",
@@ -1584,8 +1623,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Padang",
-   "connected_node_count": 217,
-   "connected_edge_count": 378
+   "connected_node_count": 225,
+   "connected_edge_count": 387
   },
   {
    "key": "PL-BAROS",
@@ -1624,8 +1663,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Baros",
-   "connected_node_count": 37,
-   "connected_edge_count": 65
+   "connected_node_count": 39,
+   "connected_edge_count": 68
   },
   {
    "key": "PL-SINGKIL",
@@ -1663,8 +1702,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Singkil",
-   "connected_node_count": 2,
-   "connected_edge_count": 4
+   "connected_node_count": 4,
+   "connected_edge_count": 7
   },
   {
    "key": "PL-KOTO_TANGAH",
@@ -1722,8 +1761,8 @@
    },
    "is_evidence_node": false,
    "display_label": "Koto Tangah",
-   "connected_node_count": 13,
-   "connected_edge_count": 29
+   "connected_node_count": 19,
+   "connected_edge_count": 36
   },
   {
    "key": "PL-BATAVIA",
@@ -2204,8 +2243,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Pauh",
-   "connected_node_count": 9,
-   "connected_edge_count": 22
+   "connected_node_count": 13,
+   "connected_edge_count": 27
   },
   {
    "key": "PL-PASAMAN",
@@ -2240,8 +2279,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Pasaman",
-   "connected_node_count": 2,
-   "connected_edge_count": 2
+   "connected_node_count": 4,
+   "connected_edge_count": 5
   },
   {
    "key": "PL-ULAKAN",
@@ -2277,8 +2316,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Ulakan",
-   "connected_node_count": 5,
-   "connected_edge_count": 10
+   "connected_node_count": 8,
+   "connected_edge_count": 13
   },
   {
    "key": "PL-LUBUK_ALUNG",
@@ -2504,8 +2543,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Sungai Tarab",
-   "connected_node_count": 2,
-   "connected_edge_count": 2
+   "connected_node_count": 4,
+   "connected_edge_count": 5
   },
   {
    "key": "PL-LIMO_KAUM",
@@ -2650,8 +2689,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Batipuah",
-   "connected_node_count": 1,
-   "connected_edge_count": 1
+   "connected_node_count": 2,
+   "connected_edge_count": 3
   },
   {
    "key": "PL-KERINCI",
@@ -2869,8 +2908,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Silebar & Bengkulu (York Fort EIC)",
-   "connected_node_count": 2,
-   "connected_edge_count": 2
+   "connected_node_count": 3,
+   "connected_edge_count": 3
   },
   {
    "key": "PL-NIAS",
@@ -2904,8 +2943,8 @@
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Pulau Nias",
-   "connected_node_count": 21,
-   "connected_edge_count": 21
+   "connected_node_count": 23,
+   "connected_edge_count": 23
   },
   {
    "key": "PL-MADAGASKAR",
@@ -2976,6 +3015,77 @@
    "display_label": "Ambon (Kastil Nieuw Victoria)",
    "connected_node_count": 3,
    "connected_edge_count": 3
+  },
+  {
+   "key": "PL-AIR_BANGIS",
+   "kind": "PLACE",
+   "label": "Air Bangis",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_UTARA",
+   "lat": 0.198,
+   "lon": 99.383,
+   "place_id": "PL-AIR_BANGIS",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Air Bangis",
+    "Ayer Bangies",
+    "Ajer Bangis",
+    "Ayer Bangis"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Simpul Pasisia Utara antara Pasaman dan Natal (CD IV p.24 1693 & CD VI p.301 1767).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Air Bangis",
+   "connected_node_count": 5,
+   "connected_edge_count": 8
+  },
+  {
+   "key": "PL-NATAL",
+   "kind": "PLACE",
+   "label": "Natal",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_UTARA",
+   "lat": 0.556,
+   "lon": 99.114,
+   "place_id": "PL-NATAL",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Natal",
+    "Nattal",
+    "Natall"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Bandar Pasisia Utara & arena kontestasi VOC–Inggris–Prancis (CD VI p.210/223, 1760).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Natal",
+   "connected_node_count": 5,
+   "connected_edge_count": 11
   },
   {
    "key": "PL-UMUM",
@@ -4244,7 +4354,8 @@
    "domains": [
     "G6_BASELINE",
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PAGARUYUNG_RANTAU"
    ],
    "epistemic_tier": "KANDIDAT_G6",
    "identity_status": "DEFERRED_UNRESOLVED",
@@ -4772,7 +4883,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "KANDIDAT_G6",
    "identity_status": "DEFERRED_UNRESOLVED",
@@ -4840,7 +4952,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "identity_status": "STRONG_CANDIDATE",
@@ -4913,7 +5026,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "identity_status": "STRONG_CANDIDATE",
@@ -5365,7 +5479,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "identity_status": "WEAK_CANDIDATE",
@@ -5577,7 +5692,8 @@
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "ranji_holder_id": "H:ACHMETCHIA_BAYANG_1681",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Jang de Pertuan Sultan Achmet-chia tot Bajangh (1681)"
@@ -5733,7 +5849,9 @@
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "ranji_holder_id": "H:AGMETTHA_LETTER_1669",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos (1669)"
@@ -5786,7 +5904,8 @@
    "title_line_id": "TITLE:ACHMET_CHIA_MINANGKABAU",
    "ranji_holder_id": "H:ARDIMANTCHIE_1680",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Padueca Siry Sulthan Ardimantchie (1680)"
@@ -5996,7 +6115,8 @@
    "title_line_id": "TITLE:BENDAHARA",
    "ranji_holder_id": "H:BENDAHARA_INDRAPURA_SACOMBACK_1673",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Bandara, genaemt Sacomback (1673)"
@@ -6126,7 +6246,8 @@
    "title_line_id": "TITLE:BENDAHARA",
    "ranji_holder_id": "H:BENDHARA_SEGOL_KSELAM_PANGLIMA_PADANG_1641",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Bendhara Segol Kselam Panglima Padangh (1641)"
@@ -6641,7 +6762,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:DEWI_GROOTMOEDER_1673",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Dewi (grootmoeder van Sulthan Mahometsia) (1673)"
@@ -6771,7 +6893,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:GEADOPTEERDE_SOON_1679",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "des Keysers geadopteerden soon (1679)"
@@ -7083,7 +7206,8 @@
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "ranji_holder_id": "H:JDP_NANG_MOEDA_1687",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Jang de pertuang nang moeda (1687)"
@@ -7109,7 +7233,8 @@
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "ranji_holder_id": "H:JDP_NANG_SATIE_1687",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Jang de pertuang nang satie (1687)"
@@ -7187,7 +7312,8 @@
    "title_line_id": "TITLE:KEYSER_INDRAPOERA",
    "ranji_holder_id": "H:KEYSER_INDRAPOERA_1680",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "des Indrapourisen Keysers (1680)"
@@ -7317,7 +7443,8 @@
    "title_line_id": "TITLE:BENDAHARA",
    "ranji_holder_id": "H:KOLEKTIF_BENDAHARA_PADANG_1714",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Padangsen datou bandhara (1714)"
@@ -7852,7 +7979,8 @@
    "identity_status": "UNRESOLVED",
    "place_id": "PL-UMUM",
    "place_ids": [
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1760,
    "year_end": 1760,
@@ -7942,7 +8070,8 @@
    "title_line_id": "TITLE:PENGHULU_PONGLOU",
    "ranji_holder_id": "H:KOLEKTIF_PENGHULU_PADANG_1705",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "ses Padangse ponglous ofte mederegenten (gecontinueert in de regoringh) (1705)"
@@ -7968,7 +8097,8 @@
    "title_line_id": "TITLE:PENGHULU_PONGLOU",
    "ranji_holder_id": "H:KOLEKTIF_PENGHULU_PADANG_1712",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "verdere poungoulous van Padang (1712)"
@@ -8046,7 +8176,8 @@
    "title_line_id": "TITLE:PENGHULU_PONGLOU",
    "ranji_holder_id": "H:KOLEKTIF_PENGHULU_PADANG_1717",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "de panglima en 12 penghu/us van Padang (1717)"
@@ -8203,7 +8334,8 @@
    "title_line_id": "TITLE:PENGHULU_PONGLOU",
    "ranji_holder_id": "H:KOLEKTIF_PENGHULU_TIKU_1720",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "tweepenghutus te Tiku (1720)"
@@ -8582,7 +8714,8 @@
    "identity_status": "UNRESOLVED",
    "place_id": "PL-UMUM",
    "place_ids": [
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1724,
    "year_end": 1724,
@@ -8608,7 +8741,8 @@
    "identity_status": "UNRESOLVED",
    "place_id": "PL-UMUM",
    "place_ids": [
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1760,
    "year_end": 1760,
@@ -8828,7 +8962,8 @@
    "title_line_id": "TITLE:REGENT",
    "ranji_holder_id": "H:KOLEKTIF_REGENT_PADANG_1719",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "de regenten van Padang en Salida (1719)"
@@ -8854,7 +8989,8 @@
    "title_line_id": "TITLE:REGENT",
    "ranji_holder_id": "H:KOLEKTIF_REGENT_PADANG_1720",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "der Padangse regenten (1720)"
@@ -8958,7 +9094,8 @@
    "title_line_id": "TITLE:REGENT",
    "ranji_holder_id": "H:KOLEKTIF_REGENT_PRIAMAN_1711",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "vervanger van verjaagde Siry Amar, hooftregent van Priaman (1711)"
@@ -9116,7 +9253,8 @@
    "title_line_id": "TITLE:REGENT",
    "ranji_holder_id": "H:KOLEKTIF_REGENT_TIKU_1712",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "regenten te Tiku (onenigheid over het hoofdregentschap, catatan editor) (1712)"
@@ -9272,7 +9410,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:KONING_BAYANG_1664",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Coningen van Bayang (1664)"
@@ -9298,7 +9437,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:KONING_INDRAPURA_1664",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Coningen van Indrapoura (1664)"
@@ -10288,7 +10428,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:NEVE_1679",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "desselffs neve (1679)"
@@ -10968,7 +11109,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Rac^a Pasisir Barat (1718)"
@@ -11803,7 +11945,8 @@
    "title_line_id": "TITLE:RADJA_CARBOU",
    "ranji_holder_id": "H:RADJA_CARBAO_1663",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Carbao (1663)"
@@ -11916,7 +12059,8 @@
    "title_line_id": "TITLE:RADJA_CARBOU",
    "ranji_holder_id": "H:RADJA_CARBOU_PAINAN_1687",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "radja carbouw inde pijnang (1687)"
@@ -13004,7 +13148,9 @@
    "title_line_id": "TITLE:RADJA_MALAFARCHA",
    "ranji_holder_id": "H:RADJA_MALAFARCHA_1673",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Malafarcha (1673)"
@@ -13084,7 +13230,9 @@
    "title_line_id": null,
    "ranji_holder_id": "H:RADJA_MALASHARSA_1667",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Malasharsa (1667)"
@@ -13137,7 +13285,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:RADJA_MAMOELIA_1673",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Mamoelia (1673)"
@@ -13753,7 +13902,8 @@
    "identity_status": "UNRESOLVED",
    "place_id": "PL-UMUM",
    "place_ids": [
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-AIR_BANGIS"
    ],
    "year_start": 1710,
    "year_end": 1710,
@@ -14531,7 +14681,9 @@
    "title_line_id": "TITLE:RADJA_PANJANG",
    "ranji_holder_id": "H:RADJA_PANJANG_1663",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Panjang (1663)"
@@ -14572,7 +14724,8 @@
    "identity_status": "UNRESOLVED",
    "place_id": "PL-PADANG",
    "place_ids": [
-    "PL-PADANG"
+    "PL-PADANG",
+    "PL-AIR_BANGIS"
    ],
    "year_start": 1713,
    "year_end": 1713,
@@ -15106,7 +15259,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:RADJA_PASISSIR_PADANG_1718",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Pasissir (1718)"
@@ -15552,7 +15706,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:RADJA_SILLEMAN_1663",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Silleman (1663)"
@@ -15812,7 +15967,9 @@
    "title_line_id": null,
    "ranji_holder_id": "H:RADJA_SULEMAN_1667",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Radja Suleman (1667)"
@@ -16356,7 +16513,8 @@
    "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
    "ranji_holder_id": "H:SIRIJ_PADUCCA_MARADJA_PANGLIMA_TIKU_1648",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Sirij Paducka Maradja, panglima van de bandhaer Galiffa (1648)"
@@ -16767,7 +16925,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:SOUIAN_ABDUI_JAHL_PADANG_1717",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Souian AbduI Jahl (1717)"
@@ -17015,7 +17174,9 @@
    "title_line_id": "TITLE:MAMOULIA",
    "ranji_holder_id": "H:SULTAN_MAMOULIA_BAYANG_1663",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Sultan Mamoulia (1663)"
@@ -17041,7 +17202,8 @@
    "title_line_id": "TITLE:MAMOULIA",
    "ranji_holder_id": "H:SULTAN_MAMOULIA_BAYANG_1681",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Sultan Mamoelja, eerste ponglou en regent van Bajang (1681)"
@@ -17227,7 +17389,8 @@
    "title_line_id": "TITLE:SAMPORNA",
    "ranji_holder_id": "H:SULTAN_SAMPORNA_1681",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Sultan Sampurna (1681)"
@@ -17253,7 +17416,8 @@
    "title_line_id": null,
    "ranji_holder_id": "H:SULTHAN_ABDUL_JALIEL_PADANG_1718",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Sulthan Abdul Jaliel (1718)"
@@ -17489,7 +17653,8 @@
    "title_line_id": "TITLE:JANG_DE_PERTUAN",
    "ranji_holder_id": "H:SULTHAN_MAMET_CHIA_INDRAPURA_1681",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Jang de Pertuan Sultan Mamet-chia, keyser van Indrapoura (1681)"
@@ -17541,7 +17706,9 @@
    "title_line_id": null,
    "ranji_holder_id": "H:SULTHAN_MONGHAMETSA_1667",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Sulthan Monghametsa (1667)"
@@ -17803,7 +17970,8 @@
    "title_line_id": "TITLE:PANGLIMA_ACEH_PESISIR",
    "ranji_holder_id": "H:ZIRY_INDRA_PHALAWAN_PANGLIMA_TUTURAN_1673",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "is_evidence_node": false,
    "display_label": "Ziry Indra Phalawan (1673)"
@@ -19622,7 +19790,8 @@
    "place_id": "PL-TIKU",
    "place_ids": [
     "PL-TIKU",
-    "PL-PADANG"
+    "PL-PADANG",
+    "PL-AIR_BANGIS"
    ],
    "year_start": 1693,
    "year_end": 1693,
@@ -21496,7 +21665,8 @@
    "anti_conflation_note": "Surat 18 Sep 1686 (Bloome) menelanjangi klaim penyerahan Baros–Silebar dan menyebut posisi Batang Kapas sekadar 'Bravado' tanpa kemampuan militer melawan 'first Possession' VOC.",
    "researcher_gloss": null,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ],
    "is_evidence_node": false,
    "display_label": "Samuel Potts & Benjamin Bloome (EIC Batang Kapas–Silebar, 1686)"
@@ -21777,6 +21947,456 @@
    ],
    "is_evidence_node": true,
    "display_label": "Darwis Thaib Datuk Sidi Bandaro (1965): Adat Minangkabau & Paksi Pesisir"
+  },
+  {
+   "key": "POL:RADJA_POETI_1680",
+   "kind": "ACTOR",
+   "label": "Radja Poeti (Koto Tangah & Pauh, 1680)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-KOTO_TANGAH",
+   "place_ids": [
+    "PL-KOTO_TANGAH",
+    "PL-PAUH",
+    "PL-PADANG"
+   ],
+   "year_start": 1680,
+   "year_end": 1680,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.230 (1680)",
+   "anti_conflation_note": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Poeti (Koto Tangah & Pauh, 1680)"
+  },
+  {
+   "key": "POL:KOTO_TANGAH_10_1682",
+   "kind": "ACTOR",
+   "label": "10 Utusan Penghulu Koto Tangah (1682)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-KOTO_TANGAH",
+   "place_ids": [
+    "PL-KOTO_TANGAH",
+    "PL-PADANG"
+   ],
+   "year_start": 1682,
+   "year_end": 1682,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.309 (1682)",
+   "anti_conflation_note": "Sepuluh utusan resmi penguasa Koto Tangah yang menghadap otoritas VOC di Padang pada 1682.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "10 Utusan Penghulu Koto Tangah (1682)"
+  },
+  {
+   "key": "POL:RADJA_PERA_PAUH_1716",
+   "kind": "ACTOR",
+   "label": "Radja Pera & 14 Penghulu Pauh (1716)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAUH",
+   "place_ids": [
+    "PL-PAUH",
+    "PL-PADANG",
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1716,
+   "year_end": 1716,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.487 (1716)",
+   "anti_conflation_note": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Pera & 14 Penghulu Pauh (1716)"
+  },
+  {
+   "key": "POL:ULAKAN_KOTO_TANGAH_BERG_1738",
+   "kind": "ACTOR",
+   "label": "Bergvolkeren Ulakan & Koto Tangah (1738)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-ULAKAN",
+   "place_ids": [
+    "PL-ULAKAN",
+    "PL-KOTO_TANGAH",
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1738,
+   "year_end": 1738,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "buku-padang-1718 p.92",
+   "anti_conflation_note": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Bergvolkeren Ulakan & Koto Tangah (1738)"
+  },
+  {
+   "key": "POL:ABDUL_JALIL_1740",
+   "kind": "ACTOR",
+   "label": "Abdul Jalil (Pemimpin Pemberontakan 1740)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU",
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAUH",
+   "place_ids": [
+    "PL-PAUH",
+    "PL-KOTO_TANGAH",
+    "PL-PARIAMAN",
+    "PL-SUNGAI_TARAB"
+   ],
+   "year_start": 1740,
+   "year_end": 1741,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1740)",
+   "anti_conflation_note": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Abdul Jalil (Pemimpin Pemberontakan 1740)"
+  },
+  {
+   "key": "POL:PANGLIMA_JELEL_1782",
+   "kind": "ACTOR",
+   "label": "Panglima Jelel (Padang–Pauh–Koto Tangah, 1782)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-PAUH",
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1782,
+   "year_end": 1782,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "kathirithamby-1965 p.318",
+   "anti_conflation_note": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Panglima Jelel (Padang–Pauh–Koto Tangah, 1782)"
+  },
+  {
+   "key": "POL:SIRIJ_PADUCCA_TIKU_1660",
+   "kind": "ACTOR",
+   "label": "Sirij Paducca Maradja (Panglima Bandhaer Tiku, 1660)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-TIKU",
+   "place_ids": [
+    "PL-TIKU",
+    "PL-PARIAMAN",
+    "PL-ACEH"
+   ],
+   "year_start": 1660,
+   "year_end": 1662,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 (1660); linimasa_events.csv",
+   "anti_conflation_note": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Sirij Paducca Maradja (Panglima Bandhaer Tiku, 1660)"
+  },
+  {
+   "key": "POL:ORANGKAYA_BESAER_TIKU_1676",
+   "kind": "ACTOR",
+   "label": "Orangkaya Besaer Tiku Sultan Becopia (1676)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-TIKU",
+   "place_ids": [
+    "PL-TIKU",
+    "PL-PARIAMAN",
+    "PL-BATIPUAH",
+    "PL-SUNGAI_TARAB"
+   ],
+   "year_start": 1676,
+   "year_end": 1676,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM IV (1676); linimasa_events.csv",
+   "anti_conflation_note": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Orangkaya Besaer Tiku Sultan Becopia (1676)"
+  },
+  {
+   "key": "POL:UTUSAN_TOBO_ULAKAN_1705",
+   "kind": "ACTOR",
+   "label": "Utusan Tobo, Bintongan Tinggi, Ulakan, & Tiku (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-ULAKAN",
+   "place_ids": [
+    "PL-ULAKAN",
+    "PL-TIKU",
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8498_0295/0301 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Utusan Tobo, Bintongan Tinggi, Ulakan, & Tiku (1705)"
+  },
+  {
+   "key": "POL:PARIAMAN_PENGHULU_1712",
+   "kind": "ACTOR",
+   "label": "Penghulu & Orangkaya Pariaman: Mag Radja Nanda & Radja Lilla Wangsa (1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PARIAMAN",
+   "place_ids": [
+    "PL-PARIAMAN",
+    "PL-PADANG"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1712)",
+   "anti_conflation_note": "Dewan penghulu dan orangkaya Pariaman dalam korespondensi perdagangan dan kontrak dengan Padang 1712.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Penghulu & Orangkaya Pariaman: Mag Radja Nanda & Radja Lilla Wangsa (1712)"
+  },
+  {
+   "key": "POL:SULTAN_MOEDA_TIKU_1712",
+   "kind": "ACTOR",
+   "label": "Sultan Moeda, Radja Jouhan Phalouan, & Radja Bongson (Tiku–Ulakan, 1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-TIKU",
+   "place_ids": [
+    "PL-TIKU",
+    "PL-ULAKAN",
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8503_0259 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Sultan Moeda, Radja Jouhan Phalouan, & Radja Bongson (Tiku–Ulakan, 1712)"
+  },
+  {
+   "key": "POL:RAJA_IBRAHIM_KINALI_PASAMAN",
+   "kind": "ACTOR",
+   "label": "Raja Ibrahim & Raja Kinali (Tiku–Pasaman)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-TIKU",
+   "place_ids": [
+    "PL-TIKU",
+    "PL-PASAMAN"
+   ],
+   "year_start": 1666,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (Pasaman–Tiku)",
+   "anti_conflation_note": "Penguasa lokal di koridor Tiku–Kinali–Pasaman yang menandai fragmentasi kekuasaan pesisir utara.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Raja Ibrahim & Raja Kinali (Tiku–Pasaman)"
+  },
+  {
+   "key": "POL:REGENTEN_AIR_BANGIS_1693",
+   "kind": "ACTOR",
+   "label": "Regenten Air Bangis & Indermaradja (1693)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-AIR_BANGIS",
+   "place_ids": [
+    "PL-AIR_BANGIS",
+    "PL-NIAS",
+    "PL-ACEH",
+    "PL-PADANG"
+   ],
+   "year_start": 1693,
+   "year_end": 1693,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.24 (1693)",
+   "anti_conflation_note": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Regenten Air Bangis & Indermaradja (1693)"
+  },
+  {
+   "key": "POL:SULTHAN_LAWI_APY_1767",
+   "kind": "ACTOR",
+   "label": "Iman Maharadja Sulthan Lawi Apy (Pasaman–Air Bangis, 1767)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PASAMAN",
+   "place_ids": [
+    "PL-PASAMAN",
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1767,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.301 (1767)",
+   "anti_conflation_note": "Pemegang gelar di perairan Pasaman–Air Bangis dalam akta perjanjian pesisir utara 1767.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Iman Maharadja Sulthan Lawi Apy (Pasaman–Air Bangis, 1767)"
+  },
+  {
+   "key": "POL:BAGINDA_MAHARADJA_NATAL_1760",
+   "kind": "ACTOR",
+   "label": "Baginda Maharadja Lello & Dato's-bazaer Radja-putti-katy (Natal, 1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-NATAL",
+   "place_ids": [
+    "PL-NATAL",
+    "PL-NIAS",
+    "PL-PADANG"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.210, 223 (1760)",
+   "anti_conflation_note": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Baginda Maharadja Lello & Dato's-bazaer Radja-putti-katy (Natal, 1760)"
+  },
+  {
+   "key": "POL:DESTAING_NATAL_1760",
+   "kind": "ACTOR",
+   "label": "D'Estaing & Panglima Laut Aceh (Natal, 1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-NATAL",
+   "place_ids": [
+    "PL-NATAL",
+    "PL-ACEH",
+    "PL-SILEBAR"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 (1760); linimasa_events.csv",
+   "anti_conflation_note": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "D'Estaing & Panglima Laut Aceh (Natal, 1760)"
+  },
+  {
+   "key": "POL:REGENTEN_SINGKIL_1672_1707",
+   "kind": "ACTOR",
+   "label": "Regenten & Penghulu Singkil (1672–1707)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SINGKIL",
+   "place_ids": [
+    "PL-SINGKIL",
+    "PL-BAROS",
+    "PL-ACEH"
+   ],
+   "year_start": 1672,
+   "year_end": 1707,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 p.476; CD3 p.263; CD4 p.276",
+   "anti_conflation_note": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Regenten & Penghulu Singkil (1672–1707)"
+  },
+  {
+   "key": "POL:MAGAT_ACHMETCHIA_BAROS",
+   "kind": "ACTOR",
+   "label": "Magat Achmetchia / Radja Sittia Moeda & Radja Baroes (Baros)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-BAROS",
+   "place_ids": [
+    "PL-BAROS",
+    "PL-SINGKIL",
+    "PL-PADANG"
+   ],
+   "year_start": 1668,
+   "year_end": 1700,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2–CD4; linimasa_events.csv (Baros)",
+   "anti_conflation_note": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Magat Achmetchia / Radja Sittia Moeda & Radja Baroes (Baros)"
   }
  ],
  "edges": [
@@ -22266,7 +22886,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "relation_status": "RELATION_NOT_TESTABLE",
@@ -22335,7 +22956,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "relation_status": "RELATION_PARTIALLY_SUPPORTED",
@@ -22370,7 +22992,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "relation_status": "RELATION_NOT_TESTABLE",
@@ -22541,7 +23164,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "KANDIDAT_G6",
    "relation_status": "RELATION_NOT_REVIEWED",
@@ -22849,7 +23473,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "KANDIDAT_G6",
    "relation_status": "RELATION_NOT_REVIEWED",
@@ -23504,7 +24129,8 @@
    "domains": [
     "G6_BASELINE",
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PAGARUYUNG_RANTAU"
    ],
    "epistemic_tier": "KANDIDAT_G6",
    "relation_status": "RELATION_NOT_REVIEWED",
@@ -25186,7 +25812,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -25324,7 +25951,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -25393,7 +26022,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -25601,7 +26231,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -25716,7 +26347,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26200,7 +26832,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26223,7 +26856,8 @@
    "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26338,7 +26972,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26614,7 +27249,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26637,7 +27273,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26706,7 +27343,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -26821,7 +27459,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -27331,6 +27970,29 @@
    ]
   },
   {
+   "edge_id": "RJ-PL-H:KOLEKTIF_PENGHULU_NATAL_1760-PL-NATAL",
+   "source": "RANJI:H:KOLEKTIF_PENGHULU_NATAL_1760",
+   "target": "PL-NATAL",
+   "edge_kind": "CO_MENTIONED_PLACE",
+   "label": "Ko-sebutan wilayah (1760)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KANDIDAT_G6",
+   "relation_status": "CO_OCCURRENCE_ONLY",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "CD6:9179-9181",
+   "quote": "Den 20s*en September 1760 arriveerden te Padang twee panghulus van Natal, voorzien van een schriftelijke procuratie van alle regenten uit dit landschap, om de vroegere contracten met de Compagnie te vernieuwen.",
+   "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
    "edge_id": "RJ-PL-H:KOLEKTIF_PENGHULU_NATTER_1760-PL-UMUM",
    "source": "RANJI:H:KOLEKTIF_PENGHULU_NATTER_1760",
    "target": "PL-UMUM",
@@ -27396,7 +28058,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -27419,7 +28082,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -27488,7 +28152,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -27627,7 +28292,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -27999,6 +28665,29 @@
    ]
   },
   {
+   "edge_id": "RJ-PL-H:KOLEKTIF_REGENT_NATAL_1724-PL-NATAL",
+   "source": "RANJI:H:KOLEKTIF_REGENT_NATAL_1724",
+   "target": "PL-NATAL",
+   "edge_kind": "CO_MENTIONED_PLACE",
+   "label": "Ko-sebutan wilayah (1724)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KANDIDAT_G6",
+   "relation_status": "CO_OCCURRENCE_ONLY",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1724,
+   "year_end": 1724,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM07:31346-31347",
+   "quote": "(De regent te Natal voldeed niet aan het verzoek van den resident Venturin te Baros voor een bespreking aldaar te komen:",
+   "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
    "edge_id": "RJ-PL-H:KOLEKTIF_REGENT_NATAL_1760-PL-UMUM",
    "source": "RANJI:H:KOLEKTIF_REGENT_NATAL_1760",
    "target": "PL-UMUM",
@@ -28016,6 +28705,29 @@
    "source_locator": "CD6:9179-9181",
    "quote": "Den 20s*en September 1760 arriveerden te Padang twee panghulus van Natal, voorzien van een schriftelijke procuratie van alle regenten uit dit landschap, om de vroegere contracten met de Compagnie te vernieuwen.",
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
+   "edge_id": "RJ-PL-H:KOLEKTIF_REGENT_NATAL_1760-PL-NATAL",
+   "source": "RANJI:H:KOLEKTIF_REGENT_NATAL_1760",
+   "target": "PL-NATAL",
+   "edge_kind": "CO_MENTIONED_PLACE",
+   "label": "Ko-sebutan wilayah (1760)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KANDIDAT_G6",
+   "relation_status": "CO_OCCURRENCE_ONLY",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "CD6:9179-9181",
+   "quote": "Den 20s*en September 1760 arriveerden te Padang twee panghulus van Natal, voorzien van een schriftelijke procuratie van alle regenten uit dit landschap, om de vroegere contracten met de Compagnie te vernieuwen.",
+   "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
    "is_identity_merge": false,
    "domains": [
     "PAINAN_PASISIA"
@@ -28202,7 +28914,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -28225,7 +28938,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -28317,7 +29031,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -28479,7 +29194,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -28617,7 +29333,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -28640,7 +29357,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -29538,7 +30256,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -30228,7 +30947,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -31033,7 +31753,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -31125,7 +31846,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -32161,7 +32883,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -32184,7 +32908,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -32254,7 +32979,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -32301,7 +33028,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -32883,6 +33611,29 @@
    ]
   },
   {
+   "edge_id": "RJ-PL-H:RADJA_NANGSATTI_AYER_BANGIS_1710-PL-AIR_BANGIS",
+   "source": "RANJI:H:RADJA_NANGSATTI_AYER_BANGIS_1710",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "CO_MENTIONED_PLACE",
+   "label": "Ko-sebutan wilayah (1710)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KANDIDAT_G6",
+   "relation_status": "CO_OCCURRENCE_ONLY",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1710,
+   "year_end": 1710,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8501:24-27",
+   "quote": "missive aan datou marajo jndo radja nang satti datou, radja phalouwang, en radja barahiem, regenten tot aijerbangij, den 21„e 7ber: 1710: —",
+   "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
    "edge_id": "RJ-PL-H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738-PL-SALIDO",
    "source": "RANJI:H:RADJA_NANGSATTI_KLIJN_SILLIDA_1738",
    "target": "PL-SALIDO",
@@ -33296,7 +34047,8 @@
    "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -33734,7 +34486,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -33801,6 +34555,29 @@
    "source_locator": "NA8504:21-27",
    "quote": "onse ponglou radja parampouan, als borge voor ons",
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
+   "edge_id": "RJ-PL-H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713-PL-AIR_BANGIS",
+   "source": "RANJI:H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "CO_MENTIONED_PLACE",
+   "label": "Ko-sebutan wilayah (1713)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KANDIDAT_G6",
+   "relation_status": "CO_OCCURRENCE_ONLY",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1713,
+   "year_end": 1713,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8504:21-27",
+   "quote": "onse ponglou radja parampouan, als borge voor ons",
+   "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
    "is_identity_merge": false,
    "domains": [
     "PAINAN_PASISIA"
@@ -34309,7 +35086,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -34747,7 +35525,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -34770,7 +35549,8 @@
    "anti_conflation_note": "Wilayah pendamping dari place_hint; dipisahkan sebagai ko-sebutan.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -35000,7 +35780,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -35138,7 +35920,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -35418,7 +36201,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -35511,7 +36295,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -35860,7 +36645,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -35883,7 +36669,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -36047,7 +36834,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -36094,7 +36882,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -36117,7 +36907,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -36348,7 +37139,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -36371,7 +37163,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -36624,7 +37417,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -36670,7 +37464,9 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -36902,7 +37698,8 @@
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ]
   },
   {
@@ -41061,7 +41858,8 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-ULAKAN",
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1755,
    "year_end": 1760,
@@ -41084,7 +41882,8 @@
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1760,
    "year_end": 1760,
@@ -42157,7 +42956,8 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-PAUH",
-    "PL-PADANG"
+    "PL-PADANG",
+    "PL-AIR_BANGIS"
    ],
    "year_start": 1710,
    "year_end": 1713,
@@ -42180,7 +42980,8 @@
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
-    "PL-PADANG"
+    "PL-PADANG",
+    "PL-AIR_BANGIS"
    ],
    "year_start": 1713,
    "year_end": 1713,
@@ -42947,7 +43748,8 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-BAROS",
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1724,
    "year_end": 1724,
@@ -42971,6 +43773,7 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-UMUM",
+    "PL-NATAL",
     "PL-TIKU"
    ],
    "year_start": 1724,
@@ -43018,7 +43821,8 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-TIKU",
-    "PL-UMUM"
+    "PL-UMUM",
+    "PL-NATAL"
    ],
    "year_start": 1755,
    "year_end": 1760,
@@ -51554,6 +52358,29 @@
    ]
   },
   {
+   "edge_id": "ENC-MC-VOC-MC-14-PL-AIR_BANGIS",
+   "source": "ENC:MC:VOC-MC-14",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "VOC_MISCONDUCT_CASE",
+   "label": "Perkara aparat MANIPULASI_TAKARAN_DAN_KADAR (1693)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1693,
+   "year_end": 1693,
+   "source_corpus": "ENCLOSURE_VOC_MISCONDUCT",
+   "source_locator": "GM V, 9 Feb 1693, hlm. 592",
+   "quote": "Commandeur Lesage melaporkan bahwa Joannes Hofman memperbesar ukuran takaran (oliematen) ketika membeli minyak kelapa dari orang Tiku dan memperbesar takaran beli lada dari orang Air Bangis, di samping adanya kecurangan ",
+   "anti_conflation_note": "Laporan kecurangan takaran beli dan manipulasi garam dicatat resmi dalam korespondensi Sumatra's Westkust kepada Hooge Regering di Batavia.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ]
+  },
+  {
    "edge_id": "ENC-MC-VOC-MC-10-PL-PULAU_CINGKUK",
    "source": "ENC:MC:VOC-MC-10",
    "target": "PL-PULAU_CINGKUK",
@@ -55599,7 +56426,8 @@
    "anti_conflation_note": "Surat 18 Sep 1686 (Bloome) menelanjangi klaim penyerahan Baros–Silebar dan menyebut posisi Batang Kapas sekadar 'Bravado' tanpa kemampuan militer melawan 'first Possession' VOC.",
    "is_identity_merge": false,
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
    ]
   },
   {
@@ -56432,6 +57260,1227 @@
    ]
   },
   {
+   "edge_id": "PNORTH-POL:RADJA_POETI_1680-PL-KOTO_TANGAH",
+   "source": "POL:RADJA_POETI_1680",
+   "target": "PL-KOTO_TANGAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1680)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1680,
+   "year_end": 1680,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.230 (1680)",
+   "quote": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "anti_conflation_note": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RADJA_POETI_1680-PL-PAUH",
+   "source": "POL:RADJA_POETI_1680",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1680)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1680,
+   "year_end": 1680,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.230 (1680)",
+   "quote": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "anti_conflation_note": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RADJA_POETI_1680-PL-PADANG",
+   "source": "POL:RADJA_POETI_1680",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1680)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1680,
+   "year_end": 1680,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.230 (1680)",
+   "quote": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "anti_conflation_note": "Penghulu terkemuka koalisi Koto Tangah dan Pauh yang menghimpun pasukan menghadapi tekanan VOC di Padang pada 1680.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:KOTO_TANGAH_10_1682-PL-KOTO_TANGAH",
+   "source": "POL:KOTO_TANGAH_10_1682",
+   "target": "PL-KOTO_TANGAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1682)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1682,
+   "year_end": 1682,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.309 (1682)",
+   "quote": "Sepuluh utusan resmi penguasa Koto Tangah yang menghadap otoritas VOC di Padang pada 1682.",
+   "anti_conflation_note": "Sepuluh utusan resmi penguasa Koto Tangah yang menghadap otoritas VOC di Padang pada 1682.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:KOTO_TANGAH_10_1682-PL-PADANG",
+   "source": "POL:KOTO_TANGAH_10_1682",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1682)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1682,
+   "year_end": 1682,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD3 p.309 (1682)",
+   "quote": "Sepuluh utusan resmi penguasa Koto Tangah yang menghadap otoritas VOC di Padang pada 1682.",
+   "anti_conflation_note": "Sepuluh utusan resmi penguasa Koto Tangah yang menghadap otoritas VOC di Padang pada 1682.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RADJA_PERA_PAUH_1716-PL-PAUH",
+   "source": "POL:RADJA_PERA_PAUH_1716",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1716)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1716,
+   "year_end": 1716,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.487 (1716)",
+   "quote": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "anti_conflation_note": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RADJA_PERA_PAUH_1716-PL-PADANG",
+   "source": "POL:RADJA_PERA_PAUH_1716",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1716)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1716,
+   "year_end": 1716,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.487 (1716)",
+   "quote": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "anti_conflation_note": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RADJA_PERA_PAUH_1716-PL-KOTO_TANGAH",
+   "source": "POL:RADJA_PERA_PAUH_1716",
+   "target": "PL-KOTO_TANGAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1716)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1716,
+   "year_end": 1716,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.487 (1716)",
+   "quote": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "anti_conflation_note": "Kolektivitas 14 penghulu Pauh di bawah Radja Pera dalam akta negosiasi kontrak damai Pauh–Padang 1716.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ULAKAN_KOTO_TANGAH_BERG_1738-PL-ULAKAN",
+   "source": "POL:ULAKAN_KOTO_TANGAH_BERG_1738",
+   "target": "PL-ULAKAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1738)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ULAKAN"
+   ],
+   "year_start": 1738,
+   "year_end": 1738,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "buku-padang-1718 p.92",
+   "quote": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "anti_conflation_note": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ULAKAN_KOTO_TANGAH_BERG_1738-PL-KOTO_TANGAH",
+   "source": "POL:ULAKAN_KOTO_TANGAH_BERG_1738",
+   "target": "PL-KOTO_TANGAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1738)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1738,
+   "year_end": 1738,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "buku-padang-1718 p.92",
+   "quote": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "anti_conflation_note": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ULAKAN_KOTO_TANGAH_BERG_1738-PL-PARIAMAN",
+   "source": "POL:ULAKAN_KOTO_TANGAH_BERG_1738",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1738)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1738,
+   "year_end": 1738,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "buku-padang-1718 p.92",
+   "quote": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "anti_conflation_note": "Komunitas pegunungan pedalaman di belakang Ulakan dan Koto Tangah yang berinteraksi dalam jaringan keamanan dan niaga pesisir 1738.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ABDUL_JALIL_1740-PL-PAUH",
+   "source": "POL:ABDUL_JALIL_1740",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1740–1741)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU",
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1740,
+   "year_end": 1741,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1740)",
+   "quote": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "anti_conflation_note": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ABDUL_JALIL_1740-PL-KOTO_TANGAH",
+   "source": "POL:ABDUL_JALIL_1740",
+   "target": "PL-KOTO_TANGAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1740–1741)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU",
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1740,
+   "year_end": 1741,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1740)",
+   "quote": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "anti_conflation_note": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ABDUL_JALIL_1740-PL-PARIAMAN",
+   "source": "POL:ABDUL_JALIL_1740",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1740–1741)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1740,
+   "year_end": 1741,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1740)",
+   "quote": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "anti_conflation_note": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ABDUL_JALIL_1740-PL-SUNGAI_TARAB",
+   "source": "POL:ABDUL_JALIL_1740",
+   "target": "PL-SUNGAI_TARAB",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1740–1741)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SUNGAI_TARAB"
+   ],
+   "year_start": 1740,
+   "year_end": 1741,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1740)",
+   "quote": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "anti_conflation_note": "Pemimpin gerilya anti-VOC lintas Pauh, Koto Tangah, hingga Pariaman dengan legitimasi rujukan ke Sungai Tarab pada perang 1740–1741.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:PANGLIMA_JELEL_1782-PL-PADANG",
+   "source": "POL:PANGLIMA_JELEL_1782",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1782)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1782,
+   "year_end": 1782,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "kathirithamby-1965 p.318",
+   "quote": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "anti_conflation_note": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:PANGLIMA_JELEL_1782-PL-PAUH",
+   "source": "POL:PANGLIMA_JELEL_1782",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1782)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1782,
+   "year_end": 1782,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "kathirithamby-1965 p.318",
+   "quote": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "anti_conflation_note": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:PANGLIMA_JELEL_1782-PL-KOTO_TANGAH",
+   "source": "POL:PANGLIMA_JELEL_1782",
+   "target": "PL-KOTO_TANGAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1782)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_TANGAH"
+   ],
+   "year_start": 1782,
+   "year_end": 1782,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "kathirithamby-1965 p.318",
+   "quote": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "anti_conflation_note": "Panglima lokal yang memimpin mobilisasi bersenjata antara Pauh, Koto Tangah, dan Padang pada akhir abad ke-18.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SIRIJ_PADUCCA_TIKU_1660-PL-TIKU",
+   "source": "POL:SIRIJ_PADUCCA_TIKU_1660",
+   "target": "PL-TIKU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1660–1662)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU"
+   ],
+   "year_start": 1660,
+   "year_end": 1662,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 (1660); linimasa_events.csv",
+   "quote": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "anti_conflation_note": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SIRIJ_PADUCCA_TIKU_1660-PL-PARIAMAN",
+   "source": "POL:SIRIJ_PADUCCA_TIKU_1660",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1660–1662)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1660,
+   "year_end": 1662,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 (1660); linimasa_events.csv",
+   "quote": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "anti_conflation_note": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SIRIJ_PADUCCA_TIKU_1660-PL-ACEH",
+   "source": "POL:SIRIJ_PADUCCA_TIKU_1660",
+   "target": "PL-ACEH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1660–1662)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1660,
+   "year_end": 1662,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 (1660); linimasa_events.csv",
+   "quote": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "anti_conflation_note": "Panglima bandar Aceh di Tiku yang mengatur akses lada di Tiku dan Pariaman sebelum Traktat Painan 1663.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ORANGKAYA_BESAER_TIKU_1676-PL-TIKU",
+   "source": "POL:ORANGKAYA_BESAER_TIKU_1676",
+   "target": "PL-TIKU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1676)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU"
+   ],
+   "year_start": 1676,
+   "year_end": 1676,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM IV (1676); linimasa_events.csv",
+   "quote": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "anti_conflation_note": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ORANGKAYA_BESAER_TIKU_1676-PL-PARIAMAN",
+   "source": "POL:ORANGKAYA_BESAER_TIKU_1676",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1676)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1676,
+   "year_end": 1676,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM IV (1676); linimasa_events.csv",
+   "quote": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "anti_conflation_note": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ORANGKAYA_BESAER_TIKU_1676-PL-BATIPUAH",
+   "source": "POL:ORANGKAYA_BESAER_TIKU_1676",
+   "target": "PL-BATIPUAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1676)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATIPUAH"
+   ],
+   "year_start": 1676,
+   "year_end": 1676,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM IV (1676); linimasa_events.csv",
+   "quote": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "anti_conflation_note": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:ORANGKAYA_BESAER_TIKU_1676-PL-SUNGAI_TARAB",
+   "source": "POL:ORANGKAYA_BESAER_TIKU_1676",
+   "target": "PL-SUNGAI_TARAB",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1676)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SUNGAI_TARAB"
+   ],
+   "year_start": 1676,
+   "year_end": 1676,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM IV (1676); linimasa_events.csv",
+   "quote": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "anti_conflation_note": "Elit Tiku yang terlibat dalam pergolakan poros Tiku–Pariaman terhadap faksi Batipuah dan Sungai Tarab pasca krisis 1674–1676.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:UTUSAN_TOBO_ULAKAN_1705-PL-ULAKAN",
+   "source": "POL:UTUSAN_TOBO_ULAKAN_1705",
+   "target": "PL-ULAKAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ULAKAN"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8498_0295/0301 (HTR_UNCHECKED)",
+   "quote": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "anti_conflation_note": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:UTUSAN_TOBO_ULAKAN_1705-PL-TIKU",
+   "source": "POL:UTUSAN_TOBO_ULAKAN_1705",
+   "target": "PL-TIKU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8498_0295/0301 (HTR_UNCHECKED)",
+   "quote": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "anti_conflation_note": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:UTUSAN_TOBO_ULAKAN_1705-PL-PARIAMAN",
+   "source": "POL:UTUSAN_TOBO_ULAKAN_1705",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8498_0295/0301 (HTR_UNCHECKED)",
+   "quote": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "anti_conflation_note": "Delegasi gabungan Ulakan dan Tiku dalam laporan HTR VOC tahun 1705 terkait otoritas pesisir tengah-utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:PARIAMAN_PENGHULU_1712-PL-PARIAMAN",
+   "source": "POL:PARIAMAN_PENGHULU_1712",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1712)",
+   "quote": "Dewan penghulu dan orangkaya Pariaman dalam korespondensi perdagangan dan kontrak dengan Padang 1712.",
+   "anti_conflation_note": "Dewan penghulu dan orangkaya Pariaman dalam korespondensi perdagangan dan kontrak dengan Padang 1712.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:PARIAMAN_PENGHULU_1712-PL-PADANG",
+   "source": "POL:PARIAMAN_PENGHULU_1712",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (1712)",
+   "quote": "Dewan penghulu dan orangkaya Pariaman dalam korespondensi perdagangan dan kontrak dengan Padang 1712.",
+   "anti_conflation_note": "Dewan penghulu dan orangkaya Pariaman dalam korespondensi perdagangan dan kontrak dengan Padang 1712.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SULTAN_MOEDA_TIKU_1712-PL-TIKU",
+   "source": "POL:SULTAN_MOEDA_TIKU_1712",
+   "target": "PL-TIKU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8503_0259 (HTR_UNCHECKED)",
+   "quote": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "anti_conflation_note": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SULTAN_MOEDA_TIKU_1712-PL-ULAKAN",
+   "source": "POL:SULTAN_MOEDA_TIKU_1712",
+   "target": "PL-ULAKAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ULAKAN"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8503_0259 (HTR_UNCHECKED)",
+   "quote": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "anti_conflation_note": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SULTAN_MOEDA_TIKU_1712-PL-PARIAMAN",
+   "source": "POL:SULTAN_MOEDA_TIKU_1712",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1712)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "NA 8503_0259 (HTR_UNCHECKED)",
+   "quote": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "anti_conflation_note": "Tiga figur penguasa di poros Tiku–Ulakan–Pariaman yang namanya tercatat pada berkas VOC 1712 (HTR belum dicek citra).",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RAJA_IBRAHIM_KINALI_PASAMAN-PL-TIKU",
+   "source": "POL:RAJA_IBRAHIM_KINALI_PASAMAN",
+   "target": "PL-TIKU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1666–1767)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU"
+   ],
+   "year_start": 1666,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (Pasaman–Tiku)",
+   "quote": "Penguasa lokal di koridor Tiku–Kinali–Pasaman yang menandai fragmentasi kekuasaan pesisir utara.",
+   "anti_conflation_note": "Penguasa lokal di koridor Tiku–Kinali–Pasaman yang menandai fragmentasi kekuasaan pesisir utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:RAJA_IBRAHIM_KINALI_PASAMAN-PL-PASAMAN",
+   "source": "POL:RAJA_IBRAHIM_KINALI_PASAMAN",
+   "target": "PL-PASAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1666–1767)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PASAMAN"
+   ],
+   "year_start": 1666,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "linimasa_events.csv (Pasaman–Tiku)",
+   "quote": "Penguasa lokal di koridor Tiku–Kinali–Pasaman yang menandai fragmentasi kekuasaan pesisir utara.",
+   "anti_conflation_note": "Penguasa lokal di koridor Tiku–Kinali–Pasaman yang menandai fragmentasi kekuasaan pesisir utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_AIR_BANGIS_1693-PL-AIR_BANGIS",
+   "source": "POL:REGENTEN_AIR_BANGIS_1693",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1693)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1693,
+   "year_end": 1693,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.24 (1693)",
+   "quote": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "anti_conflation_note": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_AIR_BANGIS_1693-PL-NIAS",
+   "source": "POL:REGENTEN_AIR_BANGIS_1693",
+   "target": "PL-NIAS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1693)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NIAS"
+   ],
+   "year_start": 1693,
+   "year_end": 1693,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.24 (1693)",
+   "quote": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "anti_conflation_note": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_AIR_BANGIS_1693-PL-ACEH",
+   "source": "POL:REGENTEN_AIR_BANGIS_1693",
+   "target": "PL-ACEH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1693)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1693,
+   "year_end": 1693,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.24 (1693)",
+   "quote": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "anti_conflation_note": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_AIR_BANGIS_1693-PL-PADANG",
+   "source": "POL:REGENTEN_AIR_BANGIS_1693",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1693)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1693,
+   "year_end": 1693,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD4 p.24 (1693)",
+   "quote": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "anti_conflation_note": "Para pemimpin adat (regenten) Air Bangis bersama Indermaradja dalam jalur politik maritim antara Aceh, Nias, Air Bangis, dan Padang.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SULTHAN_LAWI_APY_1767-PL-PASAMAN",
+   "source": "POL:SULTHAN_LAWI_APY_1767",
+   "target": "PL-PASAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1767)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PASAMAN"
+   ],
+   "year_start": 1767,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.301 (1767)",
+   "quote": "Pemegang gelar di perairan Pasaman–Air Bangis dalam akta perjanjian pesisir utara 1767.",
+   "anti_conflation_note": "Pemegang gelar di perairan Pasaman–Air Bangis dalam akta perjanjian pesisir utara 1767.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:SULTHAN_LAWI_APY_1767-PL-AIR_BANGIS",
+   "source": "POL:SULTHAN_LAWI_APY_1767",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1767)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1767,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.301 (1767)",
+   "quote": "Pemegang gelar di perairan Pasaman–Air Bangis dalam akta perjanjian pesisir utara 1767.",
+   "anti_conflation_note": "Pemegang gelar di perairan Pasaman–Air Bangis dalam akta perjanjian pesisir utara 1767.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:BAGINDA_MAHARADJA_NATAL_1760-PL-NATAL",
+   "source": "POL:BAGINDA_MAHARADJA_NATAL_1760",
+   "target": "PL-NATAL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.210, 223 (1760)",
+   "quote": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "anti_conflation_note": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:BAGINDA_MAHARADJA_NATAL_1760-PL-NIAS",
+   "source": "POL:BAGINDA_MAHARADJA_NATAL_1760",
+   "target": "PL-NIAS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NIAS"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.210, 223 (1760)",
+   "quote": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "anti_conflation_note": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:BAGINDA_MAHARADJA_NATAL_1760-PL-PADANG",
+   "source": "POL:BAGINDA_MAHARADJA_NATAL_1760",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 p.210, 223 (1760)",
+   "quote": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "anti_conflation_note": "Penguasa dan dato besar di Natal yang menegosiasikan perjanjian 1760 di tengah rivalitas dagang pantai barat utara.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:DESTAING_NATAL_1760-PL-NATAL",
+   "source": "POL:DESTAING_NATAL_1760",
+   "target": "PL-NATAL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 (1760); linimasa_events.csv",
+   "quote": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "anti_conflation_note": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:DESTAING_NATAL_1760-PL-ACEH",
+   "source": "POL:DESTAING_NATAL_1760",
+   "target": "PL-ACEH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 (1760); linimasa_events.csv",
+   "quote": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "anti_conflation_note": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:DESTAING_NATAL_1760-PL-SILEBAR",
+   "source": "POL:DESTAING_NATAL_1760",
+   "target": "PL-SILEBAR",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1760)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SILEBAR"
+   ],
+   "year_start": 1760,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD6 (1760); linimasa_events.csv",
+   "quote": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "anti_conflation_note": "Ekspedisi Prancis di bawah D'Estaing bersama Panglima Laut Aceh yang mengguncang pos Natal dan pesisir selatan.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_SINGKIL_1672_1707-PL-SINGKIL",
+   "source": "POL:REGENTEN_SINGKIL_1672_1707",
+   "target": "PL-SINGKIL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1672–1707)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SINGKIL"
+   ],
+   "year_start": 1672,
+   "year_end": 1707,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 p.476; CD3 p.263; CD4 p.276",
+   "quote": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "anti_conflation_note": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_SINGKIL_1672_1707-PL-BAROS",
+   "source": "POL:REGENTEN_SINGKIL_1672_1707",
+   "target": "PL-BAROS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1672–1707)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BAROS"
+   ],
+   "year_start": 1672,
+   "year_end": 1707,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 p.476; CD3 p.263; CD4 p.276",
+   "quote": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "anti_conflation_note": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:REGENTEN_SINGKIL_1672_1707-PL-ACEH",
+   "source": "POL:REGENTEN_SINGKIL_1672_1707",
+   "target": "PL-ACEH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1672–1707)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1672,
+   "year_end": 1707,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2 p.476; CD3 p.263; CD4 p.276",
+   "quote": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "anti_conflation_note": "Kolektivitas penguasa dan penghulu Singkil dalam tiga kontrak pantai utara (1672, 1681, 1707) di antara Baros dan Aceh.",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:MAGAT_ACHMETCHIA_BAROS-PL-BAROS",
+   "source": "POL:MAGAT_ACHMETCHIA_BAROS",
+   "target": "PL-BAROS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1668–1700)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BAROS"
+   ],
+   "year_start": 1668,
+   "year_end": 1700,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2–CD4; linimasa_events.csv (Baros)",
+   "quote": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "anti_conflation_note": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:MAGAT_ACHMETCHIA_BAROS-PL-SINGKIL",
+   "source": "POL:MAGAT_ACHMETCHIA_BAROS",
+   "target": "PL-SINGKIL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1668–1700)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SINGKIL"
+   ],
+   "year_start": 1668,
+   "year_end": 1700,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2–CD4; linimasa_events.csv (Baros)",
+   "quote": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "anti_conflation_note": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "is_identity_merge": false
+  },
+  {
+   "edge_id": "PNORTH-POL:MAGAT_ACHMETCHIA_BAROS-PL-PADANG",
+   "source": "POL:MAGAT_ACHMETCHIA_BAROS",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1668–1700)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1668,
+   "year_end": 1700,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "CD2–CD4; linimasa_events.csv (Baros)",
+   "quote": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "anti_conflation_note": "Pemegang otoritas pesisir Baros dalam relasi kontrak dengan Aceh, Singkil, dan pusat dagang Padang (terpisah dari figur Indrapura/Padang).",
+   "is_identity_merge": false
+  },
+  {
    "edge_id": "STRUCT-PADANG1698-1",
    "source": "COUNCIL:PADANG_1698_PANGLIMA_RADJA",
    "target": "COUNCIL:PADANG_1698_RADJA_DILIER",
@@ -56569,6 +58618,107 @@
    "is_identity_merge": false,
    "domains": [
     "ENCLOSURE_SALIDO"
+   ]
+  },
+  {
+   "edge_id": "STRUCT-NORTH-PAUH-KT-1740",
+   "source": "POL:RADJA_POETI_1680",
+   "target": "POL:ABDUL_JALIL_1740",
+   "edge_kind": "PASISIA_RESISTANCE_CORRIDOR",
+   "label": "Kesinambungan resistensi koridor Pauh–Koto Tangah (1680 → 1740)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH",
+    "PL-KOTO_TANGAH",
+    "PL-PADANG"
+   ],
+   "year_start": 1680,
+   "year_end": 1741,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "CD3 p.230; linimasa_events.csv 1740",
+   "quote": "Kesinambungan resistensi koridor Pauh–Koto Tangah (1680 → 1740)",
+   "anti_conflation_note": "Kesinambungan resistensi koridor Pauh–Koto Tangah (1680 → 1740)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
+   "edge_id": "STRUCT-NORTH-PARIAMAN-TIKU-1676",
+   "source": "PGY:BATIPUAH_1676",
+   "target": "POL:ORANGKAYA_BESAER_TIKU_1676",
+   "edge_kind": "RANTAU_NORTH_COAST_LINK",
+   "label": "Pertemuan poros darat Batipuah–Sungai Tarab dengan Tiku–Pariaman (1676)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU",
+    "PL-PARIAMAN",
+    "PL-BATIPUAH",
+    "PL-SUNGAI_TARAB"
+   ],
+   "year_start": 1676,
+   "year_end": 1676,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "GM IV L3224-3255",
+   "quote": "Pertemuan poros darat Batipuah–Sungai Tarab dengan Tiku–Pariaman (1676)",
+   "anti_conflation_note": "Pertemuan poros darat Batipuah–Sungai Tarab dengan Tiku–Pariaman (1676)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ]
+  },
+  {
+   "edge_id": "STRUCT-NORTH-PASAMAN-AIRBANGIS-1767",
+   "source": "POL:RAJA_IBRAHIM_KINALI_PASAMAN",
+   "target": "POL:SULTHAN_LAWI_APY_1767",
+   "edge_kind": "PASISIA_UTARA_CORRIDOR",
+   "label": "Koridor otoritas Tiku–Kinali–Pasaman–Air Bangis (1666–1767)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PASAMAN",
+    "PL-AIR_BANGIS",
+    "PL-TIKU"
+   ],
+   "year_start": 1666,
+   "year_end": 1767,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "CD6 p.301; linimasa_events.csv",
+   "quote": "Koridor otoritas Tiku–Kinali–Pasaman–Air Bangis (1666–1767)",
+   "anti_conflation_note": "Koridor otoritas Tiku–Kinali–Pasaman–Air Bangis (1666–1767)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ]
+  },
+  {
+   "edge_id": "STRUCT-NORTH-NATAL-SINGKIL-BAROS",
+   "source": "POL:BAGINDA_MAHARADJA_NATAL_1760",
+   "target": "POL:REGENTEN_SINGKIL_1672_1707",
+   "edge_kind": "PASISIA_UTARA_CORRIDOR",
+   "label": "Jalur pantai utara Natal–Baros–Singkil (1672–1760)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NATAL",
+    "PL-BAROS",
+    "PL-SINGKIL"
+   ],
+   "year_start": 1672,
+   "year_end": 1760,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "CD2-CD6",
+   "quote": "Jalur pantai utara Natal–Baros–Singkil (1672–1760)",
+   "anti_conflation_note": "Jalur pantai utara Natal–Baros–Singkil (1672–1760)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
    ]
   },
   {
@@ -56845,7 +58995,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "KANDIDAT_G6",
    "relation_status": "CO_OCCURRENCE_ONLY",
@@ -56919,7 +59070,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "relation_status": "CO_OCCURRENCE_ONLY",
@@ -56967,7 +59119,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "relation_status": "CO_OCCURRENCE_ONLY",
@@ -57307,7 +59460,8 @@
    "domain": "G6_BASELINE",
    "domains": [
     "G6_BASELINE",
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
    ],
    "epistemic_tier": "REVIEWED_G6",
    "relation_status": "CO_OCCURRENCE_ONLY",
@@ -58498,106 +60652,106 @@
     {
      "decade": "1660-an",
      "start_year": 1660,
-     "n_edges": 148,
-     "active_places": 25,
-     "unique_locators": 71,
-     "shannon_entropy_bits": 3.923,
-     "effective_places_n1": 15.17,
-     "evenness_j": 0.845,
-     "jsd_from_prev_bits": 0.587,
+     "n_edges": 157,
+     "active_places": 28,
+     "unique_locators": 75,
+     "shannon_entropy_bits": 4.046,
+     "effective_places_n1": 16.52,
+     "evenness_j": 0.842,
+     "jsd_from_prev_bits": 0.59,
      "by_domain": {
       "ENCLOSURE_SALIDO": 5,
       "PAGARUYUNG_RANTAU": 21,
-      "PAINAN_PASISIA": 122
+      "PAINAN_PASISIA": 131
      },
      "by_tier": {
       "KANDIDAT_G6": 23,
-      "KORPUS_CETAK": 125
+      "KORPUS_CETAK": 134
      }
     },
     {
      "decade": "1670-an",
      "start_year": 1670,
-     "n_edges": 132,
-     "active_places": 21,
-     "unique_locators": 56,
-     "shannon_entropy_bits": 3.925,
-     "effective_places_n1": 15.19,
-     "evenness_j": 0.894,
-     "jsd_from_prev_bits": 0.293,
+     "n_edges": 141,
+     "active_places": 24,
+     "unique_locators": 60,
+     "shannon_entropy_bits": 4.109,
+     "effective_places_n1": 17.25,
+     "evenness_j": 0.896,
+     "jsd_from_prev_bits": 0.284,
      "by_domain": {
       "ENCLOSURE_SALIDO": 37,
-      "PAGARUYUNG_RANTAU": 37,
-      "PAINAN_PASISIA": 58
+      "PAGARUYUNG_RANTAU": 42,
+      "PAINAN_PASISIA": 62
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 3,
       "KANDIDAT_G6": 13,
-      "KORPUS_CETAK": 116
+      "KORPUS_CETAK": 125
      }
     },
     {
      "decade": "1680-an",
      "start_year": 1680,
-     "n_edges": 204,
-     "active_places": 31,
-     "unique_locators": 85,
-     "shannon_entropy_bits": 4.254,
-     "effective_places_n1": 19.09,
-     "evenness_j": 0.859,
-     "jsd_from_prev_bits": 0.25,
+     "n_edges": 210,
+     "active_places": 33,
+     "unique_locators": 88,
+     "shannon_entropy_bits": 4.313,
+     "effective_places_n1": 19.88,
+     "evenness_j": 0.855,
+     "jsd_from_prev_bits": 0.256,
      "by_domain": {
       "ENCLOSURE_SALIDO": 73,
       "PAGARUYUNG_RANTAU": 32,
-      "PAINAN_PASISIA": 99
+      "PAINAN_PASISIA": 105
      },
      "by_tier": {
       "GT_PAGEXML_NA": 6,
       "HTR_DIVERIFIKASI_PENELITI": 31,
       "HTR_UNCHECKED": 11,
       "KANDIDAT_G6": 8,
-      "KORPUS_CETAK": 145,
+      "KORPUS_CETAK": 151,
       "TRANSKRIPSI_PENELITI_DOCX": 3
      }
     },
     {
      "decade": "1690-an",
      "start_year": 1690,
-     "n_edges": 82,
-     "active_places": 19,
-     "unique_locators": 39,
-     "shannon_entropy_bits": 3.472,
-     "effective_places_n1": 11.1,
-     "evenness_j": 0.817,
-     "jsd_from_prev_bits": 0.222,
+     "n_edges": 87,
+     "active_places": 22,
+     "unique_locators": 40,
+     "shannon_entropy_bits": 3.619,
+     "effective_places_n1": 12.29,
+     "evenness_j": 0.812,
+     "jsd_from_prev_bits": 0.215,
      "by_domain": {
-      "ENCLOSURE_SALIDO": 32,
-      "PAINAN_PASISIA": 50
+      "ENCLOSURE_SALIDO": 33,
+      "PAINAN_PASISIA": 54
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 12,
       "HTR_UNCHECKED": 6,
       "KANDIDAT_G6": 5,
-      "KORPUS_CETAK": 59
+      "KORPUS_CETAK": 64
      }
     },
     {
      "decade": "1700-an",
      "start_year": 1700,
-     "n_edges": 159,
+     "n_edges": 162,
      "active_places": 18,
-     "unique_locators": 70,
-     "shannon_entropy_bits": 2.764,
-     "effective_places_n1": 6.79,
-     "evenness_j": 0.663,
-     "jsd_from_prev_bits": 0.175,
+     "unique_locators": 71,
+     "shannon_entropy_bits": 2.814,
+     "effective_places_n1": 7.03,
+     "evenness_j": 0.675,
+     "jsd_from_prev_bits": 0.181,
      "by_domain": {
       "ENCLOSURE_SALIDO": 10,
       "PAGARUYUNG_RANTAU": 3,
-      "PAINAN_PASISIA": 146
+      "PAINAN_PASISIA": 149
      },
      "by_tier": {
-      "HTR_UNCHECKED": 3,
+      "HTR_UNCHECKED": 6,
       "KANDIDAT_G6": 3,
       "KORPUS_CETAK": 153
      }
@@ -58605,98 +60759,101 @@
     {
      "decade": "1710-an",
      "start_year": 1710,
-     "n_edges": 279,
-     "active_places": 23,
-     "unique_locators": 126,
-     "shannon_entropy_bits": 3.347,
-     "effective_places_n1": 10.18,
-     "evenness_j": 0.74,
-     "jsd_from_prev_bits": 0.185,
+     "n_edges": 289,
+     "active_places": 25,
+     "unique_locators": 129,
+     "shannon_entropy_bits": 3.432,
+     "effective_places_n1": 10.79,
+     "evenness_j": 0.739,
+     "jsd_from_prev_bits": 0.177,
      "by_domain": {
       "ENCLOSURE_SALIDO": 15,
       "PAGARUYUNG_RANTAU": 28,
-      "PAINAN_PASISIA": 236
+      "PAINAN_PASISIA": 246
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 2,
-      "KANDIDAT_G6": 4,
-      "KORPUS_CETAK": 273
+      "HTR_UNCHECKED": 3,
+      "KANDIDAT_G6": 6,
+      "KORPUS_CETAK": 278
      }
     },
     {
      "decade": "1720-an",
      "start_year": 1720,
-     "n_edges": 78,
-     "active_places": 20,
+     "n_edges": 79,
+     "active_places": 21,
      "unique_locators": 30,
-     "shannon_entropy_bits": 3.712,
-     "effective_places_n1": 13.11,
-     "evenness_j": 0.859,
-     "jsd_from_prev_bits": 0.221,
+     "shannon_entropy_bits": 3.799,
+     "effective_places_n1": 13.92,
+     "evenness_j": 0.865,
+     "jsd_from_prev_bits": 0.235,
      "by_domain": {
       "ENCLOSURE_SALIDO": 26,
       "PAGARUYUNG_RANTAU": 9,
-      "PAINAN_PASISIA": 43
+      "PAINAN_PASISIA": 44
      },
      "by_tier": {
       "GT_PAGEXML_NA": 3,
       "HTR_DIVERIFIKASI_PENELITI": 14,
       "HTR_UNCHECKED": 3,
+      "KANDIDAT_G6": 1,
       "KORPUS_CETAK": 58
      }
     },
     {
      "decade": "1730-an",
      "start_year": 1730,
-     "n_edges": 132,
-     "active_places": 19,
-     "unique_locators": 56,
-     "shannon_entropy_bits": 3.346,
-     "effective_places_n1": 10.17,
-     "evenness_j": 0.788,
-     "jsd_from_prev_bits": 0.267,
+     "n_edges": 135,
+     "active_places": 21,
+     "unique_locators": 57,
+     "shannon_entropy_bits": 3.445,
+     "effective_places_n1": 10.89,
+     "evenness_j": 0.784,
+     "jsd_from_prev_bits": 0.27,
      "by_domain": {
       "ENCLOSURE_SALIDO": 125,
-      "PAINAN_PASISIA": 7
+      "PAINAN_PASISIA": 10
      },
      "by_tier": {
       "GT_PAGEXML_NA": 37,
       "HTR_DIVERIFIKASI_PENELITI": 35,
       "HTR_UNCHECKED": 11,
-      "KORPUS_CETAK": 19,
+      "KORPUS_CETAK": 22,
       "TRANSKRIPSI_PENELITI_DOCX": 30
      }
     },
     {
      "decade": "1740-an",
      "start_year": 1740,
-     "n_edges": 16,
-     "active_places": 6,
-     "unique_locators": 7,
-     "shannon_entropy_bits": 2.44,
-     "effective_places_n1": 5.43,
-     "evenness_j": 0.944,
-     "jsd_from_prev_bits": 0.337,
+     "n_edges": 20,
+     "active_places": 10,
+     "unique_locators": 8,
+     "shannon_entropy_bits": 3.059,
+     "effective_places_n1": 8.33,
+     "evenness_j": 0.921,
+     "jsd_from_prev_bits": 0.364,
      "by_domain": {
       "ENCLOSURE_SALIDO": 7,
+      "PAGARUYUNG_RANTAU": 4,
       "PAINAN_PASISIA": 9
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 7,
       "KANDIDAT_G6": 1,
-      "KORPUS_CETAK": 8
+      "KORPUS_CETAK": 12
      }
     },
     {
      "decade": "1750-an",
      "start_year": 1750,
      "n_edges": 54,
-     "active_places": 14,
+     "active_places": 15,
      "unique_locators": 24,
-     "shannon_entropy_bits": 3.334,
-     "effective_places_n1": 10.08,
-     "evenness_j": 0.876,
-     "jsd_from_prev_bits": 0.493,
+     "shannon_entropy_bits": 3.431,
+     "effective_places_n1": 10.78,
+     "evenness_j": 0.878,
+     "jsd_from_prev_bits": 0.485,
      "by_domain": {
       "ENCLOSURE_SALIDO": 17,
       "PAGARUYUNG_RANTAU": 2,
@@ -58710,22 +60867,22 @@
     {
      "decade": "1760-an",
      "start_year": 1760,
-     "n_edges": 28,
-     "active_places": 10,
-     "unique_locators": 10,
-     "shannon_entropy_bits": 2.902,
-     "effective_places_n1": 7.47,
-     "evenness_j": 0.874,
-     "jsd_from_prev_bits": 0.461,
+     "n_edges": 38,
+     "active_places": 16,
+     "unique_locators": 13,
+     "shannon_entropy_bits": 3.523,
+     "effective_places_n1": 11.5,
+     "evenness_j": 0.881,
+     "jsd_from_prev_bits": 0.42,
      "by_domain": {
       "ENCLOSURE_SALIDO": 11,
       "PAGARUYUNG_RANTAU": 1,
-      "PAINAN_PASISIA": 16
+      "PAINAN_PASISIA": 26
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 9,
-      "KANDIDAT_G6": 1,
-      "KORPUS_CETAK": 18
+      "KANDIDAT_G6": 3,
+      "KORPUS_CETAK": 26
      }
     },
     {
@@ -58748,46 +60905,48 @@
     {
      "decade": "1780-an",
      "start_year": 1780,
-     "n_edges": 5,
-     "active_places": 3,
-     "unique_locators": 2,
-     "shannon_entropy_bits": 1.522,
-     "effective_places_n1": 2.87,
-     "evenness_j": 0.96,
+     "n_edges": 8,
+     "active_places": 5,
+     "unique_locators": 3,
+     "shannon_entropy_bits": 2.156,
+     "effective_places_n1": 4.46,
+     "evenness_j": 0.928,
      "jsd_from_prev_bits": 1.0,
      "by_domain": {
-      "ENCLOSURE_SALIDO": 5
+      "ENCLOSURE_SALIDO": 5,
+      "PAINAN_PASISIA": 3
      },
      "by_tier": {
-      "HTR_DIVERIFIKASI_PENELITI": 5
+      "HTR_DIVERIFIKASI_PENELITI": 5,
+      "KORPUS_CETAK": 3
      }
     }
    ],
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 37,
-    "n_events_in_window": 1473,
-    "mean_per_bin": 39.8108,
-    "variance": 1990.8561,
-    "fano_factor": 50.0079
+    "n_events_in_window": 1536,
+    "mean_per_bin": 41.5135,
+    "variance": 2104.5201,
+    "fano_factor": 50.6948
    },
    "archival_density_proxy": {
     "n_active_decades": 17,
-    "pearson_r_edges_vs_unique_locators": 0.9845,
-    "spearman_rho_edges_vs_unique_locators": 0.9889
+    "pearson_r_edges_vs_unique_locators": 0.9857,
+    "spearman_rho_edges_vs_unique_locators": 0.9902
    },
    "ei_by_zone": {
-    "external_ties": 148,
-    "internal_ties": 68,
-    "total_ties": 216,
-    "ei_index": 0.37
+    "external_ties": 165,
+    "internal_ties": 79,
+    "total_ties": 244,
+    "ei_index": 0.352
    },
    "peak_entropy_decade": {
     "decade": "1680-an",
-    "shannon_entropy_bits": 4.254,
-    "effective_places_n1": 19.09,
-    "active_places": 31,
-    "n_edges": 204
+    "shannon_entropy_bits": 4.313,
+    "effective_places_n1": 19.88,
+    "active_places": 33,
+    "n_edges": 210
    },
    "formulas": {
     "hill_n1": "N1(t) = 2^H(t) menyatakan jumlah wilayah efektif setara pada dekade t.",
@@ -58832,7 +60991,7 @@
    "HTR-P1-05": "8488_0403",
    "HTR-P1-16C": "8490_0270"
   },
-  "place_registry_v2_count": 47,
+  "place_registry_v2_count": 49,
   "gt_pagexml_count": 17,
   "voc_misconduct_count": 23,
   "raad_justitie_count": 25,
@@ -58874,24 +61033,24 @@
   ]
  },
  "summary": {
-  "total_places": 47,
-  "total_nodes": 730,
-  "actor_and_event_nodes": 683,
-  "total_active_edges": 1483,
+  "total_places": 49,
+  "total_nodes": 750,
+  "actor_and_event_nodes": 701,
+  "total_active_edges": 1546,
   "total_audit_edges": 5,
   "domains_breakdown": {
-   "PAINAN_PASISIA": 455,
+   "PAINAN_PASISIA": 473,
    "ENCLOSURE_SALIDO": 152,
-   "PAGARUYUNG_RANTAU": 67,
+   "PAGARUYUNG_RANTAU": 69,
    "G6_BASELINE": 56
   },
   "epistemic_breakdown": {
-   "KANDIDAT_G6": 151,
+   "KANDIDAT_G6": 156,
    "REVIEWED_G6": 40,
-   "KORPUS_CETAK": 1034,
+   "KORPUS_CETAK": 1086,
    "TRANSKRIPSI_PENELITI_DOCX": 33,
    "HTR_DIVERIFIKASI_PENELITI": 135,
-   "HTR_UNCHECKED": 34,
+   "HTR_UNCHECKED": 40,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 10
   },
