@@ -2,8 +2,8 @@
   "caution": "Visualisasi deskriptif ini mempertahankan presisi tanggal arsip tanpa jitter sub-tahun dan memisahkan baris HTR_UNCHECKED ke lapisan sensitivitas tersendiri. Fano factor dan korelasi kepadatan sumber bersifat deskriptif serta tidak menyiratkan pemicuan atau hubungan sebab-akibat.",
   "counts_overview": {
     "htr_unchecked_rows": 123,
-    "total_rows": 351,
-    "verified_or_printed_rows": 228
+    "total_rows": 356,
+    "verified_or_printed_rows": 233
   },
   "governance": {
     "hawkes_authorized_rows": 0,
@@ -13,7 +13,7 @@
     "source_grounded_causal_edges": 0,
     "status": "ACTIVE_RECOMMENDED_PATH"
   },
-  "input_sha256": "6225e8b69a26d851e7878ac6467dd2fbba5b17efd66d03a4d81025a8beb427c1",
+  "input_sha256": "fb302c180b627b82afd465e8cd6181221d1f590ba2ac3a52bd1789061241b92e",
   "layers": {
     "all_including_htr_unchecked": {
       "by_decade": [
@@ -197,14 +197,14 @@
         {
           "decade": "1680-an",
           "event_types": {
-            "administratif": 9,
+            "administratif": 11,
             "diplomasi": 19,
             "konflik": 18,
             "perjanjian": 17,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 37,
+            "EXACT_DAY": 39,
             "INTERVAL_OR_APPROX": 19,
             "MONTH_ONLY": 2,
             "YEAR_ONLY": 6
@@ -216,9 +216,9 @@
             "8064",
             "8488"
           ],
-          "total": 64,
+          "total": 66,
           "unique_forts": 15,
-          "unique_source_documents": 17
+          "unique_source_documents": 18
         },
         {
           "decade": "1690-an",
@@ -276,13 +276,13 @@
           "decade": "1710-an",
           "event_types": {
             "administratif": 7,
-            "diplomasi": 14,
+            "diplomasi": 15,
             "konflik": 8,
             "perjanjian": 3,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 23,
+            "EXACT_DAY": 24,
             "INTERVAL_OR_APPROX": 4,
             "MONTH_ONLY": 2,
             "YEAR_ONLY": 4
@@ -294,9 +294,9 @@
             "8503",
             "8504"
           ],
-          "total": 33,
+          "total": 34,
           "unique_forts": 9,
-          "unique_source_documents": 12
+          "unique_source_documents": 13
         },
         {
           "decade": "1720-an",
@@ -327,15 +327,15 @@
         {
           "decade": "1730-an",
           "event_types": {
-            "administratif": 10,
+            "administratif": 12,
             "diplomasi": 0,
             "konflik": 2,
             "perjanjian": 1,
             "suksesi": 2
           },
           "precision": {
-            "EXACT_DAY": 13,
-            "INTERVAL_OR_APPROX": 2,
+            "EXACT_DAY": 14,
+            "INTERVAL_OR_APPROX": 3,
             "MONTH_ONLY": 0,
             "YEAR_ONLY": 0
           },
@@ -346,9 +346,9 @@
             "8530",
             "8533"
           ],
-          "total": 15,
+          "total": 17,
           "unique_forts": 6,
-          "unique_source_documents": 12
+          "unique_source_documents": 13
         },
         {
           "decade": "1740-an",
@@ -482,42 +482,42 @@
       "dispersion_and_archival_density": {
         "archival_density_proxy_active_decades": {
           "n_active_decades": 18,
-          "pearson_r_events_vs_unique_sources": 0.7868,
-          "spearman_rho_events_vs_unique_sources": 0.7082
+          "pearson_r_events_vs_unique_sources": 0.7952,
+          "spearman_rho_events_vs_unique_sources": 0.7456
         },
         "fano_10y_1600_1789": {
           "bin_width_years": 10,
-          "fano_factor": 12.9594,
-          "mean_per_bin": 18.4737,
+          "fano_factor": 13.353,
+          "mean_per_bin": 18.7368,
           "n_bins": 19,
-          "n_events_in_window": 351,
-          "variance": 239.4072
+          "n_events_in_window": 356,
+          "variance": 250.1939
         },
         "fano_5y_1600_1784": {
           "bin_width_years": 5,
-          "fano_factor": 8.4024,
-          "mean_per_bin": 9.4865,
+          "fano_factor": 8.5301,
+          "mean_per_bin": 9.6216,
           "n_bins": 37,
-          "n_events_in_window": 351,
-          "variance": 79.7093
+          "n_events_in_window": 356,
+          "variance": 82.073
         }
       },
       "event_type_counts": {
-        "administratif": 97,
-        "diplomasi": 79,
+        "administratif": 101,
+        "diplomasi": 80,
         "konflik": 87,
         "perjanjian": 65,
         "suksesi": 23
       },
       "layer_id": "all_including_htr_unchecked",
       "precision_counts": {
-        "EXACT_DAY": 206,
-        "INTERVAL_OR_APPROX": 71,
+        "EXACT_DAY": 210,
+        "INTERVAL_OR_APPROX": 72,
         "MONTH_ONLY": 30,
         "YEAR_ONLY": 44
       },
-      "total_events": 351,
-      "unique_source_documents": 90,
+      "total_events": 356,
+      "unique_source_documents": 91,
       "year_max": 1784,
       "year_min": 1600
     },
@@ -703,14 +703,14 @@
         {
           "decade": "1680-an",
           "event_types": {
-            "administratif": 5,
+            "administratif": 7,
             "diplomasi": 3,
             "konflik": 14,
             "perjanjian": 14,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 21,
+            "EXACT_DAY": 23,
             "INTERVAL_OR_APPROX": 10,
             "MONTH_ONLY": 2,
             "YEAR_ONLY": 3
@@ -722,9 +722,9 @@
             "GM4",
             "buku-vogel-1690"
           ],
-          "total": 36,
+          "total": 38,
           "unique_forts": 13,
-          "unique_source_documents": 8
+          "unique_source_documents": 9
         },
         {
           "decade": "1690-an",
@@ -782,13 +782,13 @@
           "decade": "1710-an",
           "event_types": {
             "administratif": 4,
-            "diplomasi": 3,
+            "diplomasi": 4,
             "konflik": 5,
             "perjanjian": 3,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 10,
+            "EXACT_DAY": 11,
             "INTERVAL_OR_APPROX": 0,
             "MONTH_ONLY": 2,
             "YEAR_ONLY": 3
@@ -800,9 +800,9 @@
             "GM7",
             "buku-padang-1718"
           ],
-          "total": 15,
+          "total": 16,
           "unique_forts": 6,
-          "unique_source_documents": 5
+          "unique_source_documents": 6
         },
         {
           "decade": "1720-an",
@@ -832,15 +832,15 @@
         {
           "decade": "1730-an",
           "event_types": {
-            "administratif": 1,
+            "administratif": 3,
             "diplomasi": 0,
             "konflik": 1,
             "perjanjian": 1,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 3,
-            "INTERVAL_OR_APPROX": 1,
+            "EXACT_DAY": 4,
+            "INTERVAL_OR_APPROX": 2,
             "MONTH_ONLY": 0,
             "YEAR_ONLY": 0
           },
@@ -848,11 +848,12 @@
           "top_sources": [
             "CD5",
             "GM9",
-            "buku-padang-1718"
+            "buku-padang-1718",
+            "transkripsi-1682-1738"
           ],
-          "total": 4,
+          "total": 6,
           "unique_forts": 4,
-          "unique_source_documents": 3
+          "unique_source_documents": 4
         },
         {
           "decade": "1740-an",
@@ -983,42 +984,42 @@
       "dispersion_and_archival_density": {
         "archival_density_proxy_active_decades": {
           "n_active_decades": 18,
-          "pearson_r_events_vs_unique_sources": 0.7858,
-          "spearman_rho_events_vs_unique_sources": 0.6533
+          "pearson_r_events_vs_unique_sources": 0.792,
+          "spearman_rho_events_vs_unique_sources": 0.6427
         },
         "fano_10y_1600_1789": {
           "bin_width_years": 10,
-          "fano_factor": 7.9123,
-          "mean_per_bin": 12.0,
+          "fano_factor": 8.0759,
+          "mean_per_bin": 12.2632,
           "n_bins": 19,
-          "n_events_in_window": 228,
-          "variance": 94.9474
+          "n_events_in_window": 233,
+          "variance": 99.036
         },
         "fano_5y_1600_1784": {
           "bin_width_years": 5,
-          "fano_factor": 5.3905,
-          "mean_per_bin": 6.1622,
+          "fano_factor": 5.4237,
+          "mean_per_bin": 6.2973,
           "n_bins": 37,
-          "n_events_in_window": 228,
-          "variance": 33.2169
+          "n_events_in_window": 233,
+          "variance": 34.1549
         }
       },
       "event_type_counts": {
-        "administratif": 67,
-        "diplomasi": 21,
+        "administratif": 71,
+        "diplomasi": 22,
         "konflik": 68,
         "perjanjian": 62,
         "suksesi": 10
       },
       "layer_id": "verified_only",
       "precision_counts": {
-        "EXACT_DAY": 125,
-        "INTERVAL_OR_APPROX": 43,
+        "EXACT_DAY": 129,
+        "INTERVAL_OR_APPROX": 44,
         "MONTH_ONLY": 30,
         "YEAR_ONLY": 30
       },
-      "total_events": 228,
-      "unique_source_documents": 40,
+      "total_events": 233,
+      "unique_source_documents": 41,
       "year_max": 1784,
       "year_min": 1600
     }

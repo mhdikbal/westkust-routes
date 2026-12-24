@@ -18,6 +18,7 @@ pub const ALLOWED_EVIDENCE_SOURCE_LAYERS: &[&str] = &[
     "GM_CETAK",
     "PB_CETAK",
     "VOC_7964_DOCX",
+    "TRANSKRIPSI_PENELITI_DOCX",
     "HTR_UNCHECKED",
     "HTR_VERIFIED",
 ];
@@ -51,6 +52,7 @@ pub const ALLOWED_SETTLEMENT_SOURCE_LAYERS: &[&str] = &[
     "GM_CETAK",
     "PB_CETAK",
     "VOC_7964_DOCX",
+    "TRANSKRIPSI_PENELITI_DOCX",
     "HTR_UNCHECKED",
     "HTR_VERIFIED",
     "VOGEL_CETAK",
@@ -90,6 +92,7 @@ pub const ALLOWED_MISCONDUCT_SOURCE_LAYERS: &[&str] = &[
     "HTR_VERIFIED",
     "HTR_UNCHECKED",
     "GT_PAGEXML_NA",
+    "TRANSKRIPSI_PENELITI_DOCX",
 ];
 
 pub const ALLOWED_HTR_READING_STATUSES: &[&str] = &[
@@ -845,6 +848,14 @@ fn validate_source_and_quote(
             if verification_status != "DOCX_TIDAK_DIPERIKSA" {
                 errs.push(format!(
                     "{}: VOC 7964 row must have status DOCX_TIDAK_DIPERIKSA",
+                    row_id
+                ));
+            }
+        }
+        "TRANSKRIPSI_PENELITI_DOCX" => {
+            if verification_status != "TRANSKRIPSI_MANUAL_PENELITI" {
+                errs.push(format!(
+                    "{}: manual DOCX transcript row must have status TRANSKRIPSI_MANUAL_PENELITI",
                     row_id
                 ));
             }
@@ -2193,7 +2204,7 @@ mod tests {
         };
         assert_eq!(map["schema_version"], Json::s("enclosure_salido/1"));
         if let Json::Arr(manifests) = &map["ship_manifests"] {
-            assert_eq!(manifests.len(), 17);
+            assert_eq!(manifests.len(), 18);
         } else {
             panic!("missing ship_manifests array");
         }

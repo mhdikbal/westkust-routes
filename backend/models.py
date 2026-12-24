@@ -388,7 +388,7 @@ class LinimasaEvent(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    source_document = Column(String(20), nullable=False, index=True)  # "1624-1629" | "1631-1634" | "1636" | "1637" | "1643-1644" | "1647-1648" | "1656-1657" | "1659" | "1661" | "1663" | "1664" | "1665" | "1681" | "CD1" | "CD2" | "CD3" | "CD4" | "CD5" | "CD6"
+    source_document = Column(String(64), nullable=False, index=True)  # "1624-1629" | "1631-1634" | "1636" | "1637" | "1643-1644" | "1647-1648" | "1656-1657" | "1659" | "1661" | "1663" | "1664" | "1665" | "1681" | "CD1" | "CD2" | "CD3" | "CD4" | "CD5" | "CD6" | "transkripsi-1682-1738"
     source_page = Column(Integer, nullable=False, index=True)
     book_page = Column(String(64), nullable=True)
     event_date_raw = Column(String(200), nullable=True)   # mis. "10 Des 1632", "27 Maret 1663"; NULL = tak bertanggal jelas

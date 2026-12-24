@@ -73,7 +73,7 @@ class HtrLinimasa(unittest.TestCase):
         have = {self.key(r) for r in self.lin}
         for r in self.batch:
             self.assertIn(self.key(r), have, r["title"][:60])
-        self.assertEqual(len(self.lin), 351)
+        self.assertEqual(len(self.lin), 356)
 
     def test_rows_flag_unchecked_htr(self):
         for r in self.batch:

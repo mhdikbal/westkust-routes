@@ -475,8 +475,8 @@ mark {
   border: 1px solid currentColor;
   white-space: nowrap;
 }
-.layer-CD_CETAK, .layer-DR_CETAK, .layer-GM_CETAK, .layer-PB_CETAK, .layer-VOGEL_CETAK, .layer-WESTENENK_CETAK, .layer-HTR_VERIFIED, .layer-GT_PAGEXML_NA { color: var(--cetak); }
-.layer-HTR_VERIFIED, .layer-GT_PAGEXML_NA { background: rgba(27, 77, 62, 0.08); }
+.layer-CD_CETAK, .layer-DR_CETAK, .layer-GM_CETAK, .layer-PB_CETAK, .layer-VOGEL_CETAK, .layer-WESTENENK_CETAK, .layer-HTR_VERIFIED, .layer-GT_PAGEXML_NA, .layer-TRANSKRIPSI_PENELITI_DOCX { color: var(--cetak); }
+.layer-HTR_VERIFIED, .layer-GT_PAGEXML_NA, .layer-TRANSKRIPSI_PENELITI_DOCX { background: rgba(27, 77, 62, 0.08); }
 .layer-VOC_7964_DOCX { color: var(--voc); }
 .layer-HTR_UNCHECKED { color: var(--htr); background: rgba(143, 79, 0, 0.08); }
 .source-verified {

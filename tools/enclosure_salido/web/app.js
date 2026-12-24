@@ -1566,7 +1566,9 @@
         ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Transkrip mesin NA 1.04.02 ini belum diperiksa terhadap citra scan asli.</div>`
         : c.source_layer === "HTR_VERIFIED"
           ? `<div class="source-verified"><b>HTR_VERIFIED (DIVERIFIKASI_PENELITI):</b> Berkas <code>NA 1.04.02</code> ini telah diperiksa dan diuji silang oleh peneliti.</div>`
-          : "";
+          : c.source_layer === "TRANSKRIPSI_PENELITI_DOCX"
+            ? `<div class="source-verified"><b>TRANSKRIPSI_PENELITI_DOCX (TRANSKRIPSI_MANUAL_PENELITI):</b> Transkripsi manual &amp; terjemahan peneliti dari bundel <code>NA 1.04.02</code>.</div>`
+            : "";
     const html = `
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
         <code>${esc(c.case_id)}</code>
@@ -1652,7 +1654,9 @@
         ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Berkas pengadilan NA 1.04.02 ini berasal dari transkrip mesin dan belum diperiksa citra scan aslinya.</div>`
         : v.source_layer === "HTR_VERIFIED"
           ? `<div class="source-verified"><b>HTR_VERIFIED (DIVERIFIKASI_PENELITI):</b> Berkas <code>NA 1.04.02 inv.nr. 8582</code> ini telah diperiksa peneliti dan diuji silang dengan <i>Padang Abad XVII–XVIII</i> (Arsya &amp; Ikbal, 2024).</div>`
-          : "";
+          : v.source_layer === "TRANSKRIPSI_PENELITI_DOCX"
+            ? `<div class="source-verified"><b>TRANSKRIPSI_PENELITI_DOCX (TRANSKRIPSI_MANUAL_PENELITI):</b> Transkripsi manual &amp; terjemahan peneliti dari bundel <code>NA 1.04.02</code>.</div>`
+            : "";
     const html = `
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
         <code>${esc(v.verdict_id)}</code>
@@ -1790,7 +1794,9 @@
         ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Teks mesin NA 1.04.02 ini belum diperiksa terhadap citra scan asli.</div>`
         : ev.source_layer === "VOC_7964_DOCX"
           ? `<div class="source-warn"><b>DOCX_TIDAK_DIPERIKSA:</b> Model mikro-arsip <code>VOC 7964</code>; terpisah dari korpus cetak Batavia.</div>`
-          : "";
+          : ev.source_layer === "TRANSKRIPSI_PENELITI_DOCX"
+            ? `<div class="source-verified"><b>TRANSKRIPSI_PENELITI_DOCX (TRANSKRIPSI_MANUAL_PENELITI):</b> Transkripsi manual &amp; terjemahan peneliti dari bundel <code>NA 1.04.02</code>.</div>`
+            : "";
     const html = `
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
         <code>${esc(ev.evidence_id)}</code>
@@ -1810,7 +1816,9 @@
     const warn =
       m.source_layer === "HTR_UNCHECKED"
         ? `<div class="source-warn"><b>HTR_UNCHECKED:</b> Pembukuan kapal <i>${esc(m.ship_name)}</i> ini berasal dari ekstrak HTR belum terverifikasi scan.</div>`
-        : "";
+        : m.source_layer === "TRANSKRIPSI_PENELITI_DOCX"
+          ? `<div class="source-verified"><b>TRANSKRIPSI_PENELITI_DOCX (TRANSKRIPSI_MANUAL_PENELITI):</b> Transkripsi manual &amp; terjemahan peneliti atas pengiriman kapal <i>${esc(m.ship_name)}</i>.</div>`
+          : "";
     const html = `
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
         <code>${esc(m.manifest_id)}</code>
