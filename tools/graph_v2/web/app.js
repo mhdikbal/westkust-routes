@@ -29,6 +29,9 @@
     zoomBehavior: null,
     simulation: null,
     svgEl: null,
+    showEvidenceNodes: false,
+    applyHighlight: null,
+    fitGraphToViewport: null,
     timeStackMode: 'domain',
     timeLineMode: 'n1',
     timeScaleMode: 'place',
@@ -127,9 +130,21 @@
     return map[raw] || map[raw.toUpperCase()] || '';
   };
 
-  const hasDomain = (item) => {
-    if (state.domain === 'ALL') return true;
-    return (item.domains || [item.domain]).includes(state.domain);
+  const hasDomain = (item, domainOverride = null) => {
+    const dom = domainOverride || state.domain;
+    if (dom === 'ALL') return true;
+    return (item.domains || [item.domain]).includes(dom);
+  };
+
+  const isEvidenceNode = (n) => Boolean(n && (n.kind === 'EVENT_EVIDENCE' || n.is_evidence_node));
+
+  const cleanDisplayLabel = (n) => {
+    if (!n) return '';
+    if (n.display_label) return n.display_label;
+    let s = String(n.label || '');
+    if (n.kind === 'ACTOR' && s.includes(' [')) s = s.split(' [', 1)[0].trim();
+    s = s.replace(/^\[(?:CARE|RVJ|VOC-MC|SM|HTR|GT)[^\]]*\]\s*/i, '').trim();
+    return s || String(n.label || '');
   };
 
   const nodeMatchesActorQuery = (n) => {
@@ -177,11 +192,11 @@
     history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
   };
 
-  const edgeMatchesFilter = (e, nodeByKey) => {
-    if (!hasDomain(e)) return false;
+  const edgeMatchesFilter = (e, nodeByKey, { domainOverride = null, applyPlace = true } = {}) => {
+    if (!hasDomain(e, domainOverride)) return false;
     if (!state.activeTiers.has(e.epistemic_tier)) return false;
     if (e.year_end < state.yearMin || e.year_start > state.yearMax) return false;
-    if (state.place || state.comparePlace) {
+    if (applyPlace && (state.place || state.comparePlace)) {
       const targets = new Set([state.place, state.comparePlace].filter(Boolean));
       const ep = e.place_ids || [];
       if (!ep.some((id) => targets.has(id)) && !targets.has(e.source) && !targets.has(e.target)) return false;
@@ -241,7 +256,10 @@
 
   const getFilteredSubgraph = () => {
     const nodeByKey = new Map(state.data.nodes.map((n) => [n.key, n]));
-    const activeEdges = state.data.edges.filter((e) => edgeMatchesFilter(e, nodeByKey));
+    const allActiveEdges = state.data.edges.filter((e) => edgeMatchesFilter(e, nodeByKey));
+    const activeEdges = state.showEvidenceNodes
+      ? allActiveEdges
+      : allActiveEdges.filter((e) => !isEvidenceNode(nodeByKey.get(e.source)) && !isEvidenceNode(nodeByKey.get(e.target)));
     const auditEdges = state.activeTiers.has('AUDIT_DITOLAK')
       ? (state.data.audit_edges || []).filter((e) => hasDomain(e))
       : [];
@@ -253,6 +271,7 @@
     if (state.comparePlace) connectedKeys.add(state.comparePlace);
 
     const visibleNodes = state.data.nodes.filter((n) => {
+      if (!state.showEvidenceNodes && isEvidenceNode(n)) return false;
       if (connectedKeys.has(n.key)) return true;
       if (n.kind !== 'PLACE' && state.place) {
         return (n.place_ids || []).includes(state.place) && state.activeTiers.has(n.epistemic_tier)
@@ -262,7 +281,20 @@
       return false;
     });
 
-    const sub = { nodeByKey, activeEdges, auditEdges, visibleNodes };
+    let domainAlternativeCount = 0;
+    if (state.place && state.domain !== 'ALL') {
+      const altActors = new Set();
+      state.data.edges.forEach((e) => {
+        if (!edgeMatchesFilter(e, nodeByKey, { domainOverride: 'ALL', applyPlace: true })) return;
+        const sn = nodeByKey.get(e.source);
+        const tn = nodeByKey.get(e.target);
+        if (sn && sn.kind !== 'PLACE' && (state.showEvidenceNodes || !isEvidenceNode(sn))) altActors.add(sn.key);
+        if (tn && tn.kind !== 'PLACE' && (state.showEvidenceNodes || !isEvidenceNode(tn))) altActors.add(tn.key);
+      });
+      domainAlternativeCount = altActors.size;
+    }
+
+    const sub = { nodeByKey, allActiveEdges, activeEdges, auditEdges, visibleNodes, domainAlternativeCount };
     sub.bridges = computeBridges(sub);
     return sub;
   };
@@ -327,7 +359,22 @@
     ).join('');
   };
 
-  const renderPlaceList = () => {
+  const renderPlaceList = (sub) => {
+    const nodeByKey = sub?.nodeByKey || new Map(state.data.nodes.map((n) => [n.key, n]));
+    const actorSetsByPlace = new Map();
+    state.data.edges.forEach((e) => {
+      if (!edgeMatchesFilter(e, nodeByKey, { applyPlace: false })) return;
+      const sn = nodeByKey.get(e.source);
+      const tn = nodeByKey.get(e.target);
+      if (!state.showEvidenceNodes && (isEvidenceNode(sn) || isEvidenceNode(tn))) return;
+      (e.place_ids || []).forEach((pid) => {
+        if (!actorSetsByPlace.has(pid)) actorSetsByPlace.set(pid, new Set());
+        const s = actorSetsByPlace.get(pid);
+        if (sn && sn.kind !== 'PLACE') s.add(sn.key);
+        if (tn && tn.kind !== 'PLACE') s.add(tn.key);
+      });
+    });
+
     const q = state.search.trim().toLowerCase();
     const filtered = state.data.places.filter((p) => {
       if (!q) return true;
@@ -343,10 +390,14 @@
 
     const html = Object.entries(grouped).map(([zone, items]) => {
       const rows = items.map((p) => {
-        const cls = p.place_id === state.place ? 'is-selected' : (p.place_id === state.comparePlace ? 'is-compare' : '');
+        const cnt = actorSetsByPlace.get(p.place_id)?.size || 0;
+        const cls = [
+          p.place_id === state.place ? 'is-selected' : (p.place_id === state.comparePlace ? 'is-compare' : ''),
+          cnt === 0 ? 'is-empty-in-domain' : '',
+        ].filter(Boolean).join(' ');
         return `<button type="button" class="place-item ${cls}" data-place-id="${esc(p.place_id)}">
           <span>${esc(p.canonical_label)}</span>
-          <span class="place-meta">${esc(p.connected_node_count)} simpul</span>
+          <span class="place-meta">${esc(cnt)} aktor</span>
         </button>`;
       }).join('');
       return `<div class="zone-heading">${esc(ZONE_LABELS[zone] || zone)}</div>${rows}`;
@@ -445,6 +496,9 @@
       state.simulation.stop();
       state.simulation = null;
     }
+    state.applyHighlight = null;
+    state.fitGraphToViewport = null;
+
     const edges = [...sub.activeEdges, ...sub.auditEdges];
     const hasFocus = Boolean(state.place || state.comparePlace || state.actorQuery.trim() || state.showAll);
     if (!hasFocus && edges.length > CLUTTER_LIMIT) {
@@ -479,7 +533,16 @@
       return;
     }
 
-    stage.innerHTML = `<div class="network-wrap">
+    const visNonPlaceCount = sub.visibleNodes.filter((n) => n.kind !== 'PLACE').length;
+    const focusPlaceObj = state.data.places.find((p) => p.place_id === state.place);
+    const domainHintHtml = (state.place && state.domain !== 'ALL' && visNonPlaceCount < 3 && sub.domainAlternativeCount > visNonPlaceCount)
+      ? `<div class="domain-hint-banner">
+          <span>Lensa domain aktif (<code>${esc(state.domain)}</code>) hanya memuat <strong>${visNonPlaceCount}</strong> aktor/simpul untuk <strong>${esc(focusPlaceObj?.canonical_label || state.place)}</strong> — tersedia <strong>${sub.domainAlternativeCount} aktor</strong> di lintas korpus.</span>
+          <button type="button" id="btn-switch-all-domain" class="btn-primary">Tampilkan Semua Korpus untuk ${esc(focusPlaceObj?.canonical_label || state.place)}</button>
+        </div>`
+      : '';
+
+    stage.innerHTML = `${domainHintHtml}<div class="network-wrap">
       <div class="network-legend">
         <span class="legend-chip"><span class="legend-swatch" style="background:#1d6f5f"></span> Tempat Kanonik</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#2b6cb0"></span> Terverifikasi / Tier 1 / GT</span>
@@ -492,6 +555,16 @@
       <svg id="graph-svg" width="100%" height="560" viewBox="0 0 900 560"></svg>
     </div>`;
 
+    if (document.getElementById('btn-switch-all-domain')) {
+      document.getElementById('btn-switch-all-domain').addEventListener('click', () => {
+        state.domain = 'ALL';
+        const sel = document.getElementById('select-domain');
+        if (sel) sel.value = 'ALL';
+        syncUrl();
+        renderAll();
+      });
+    }
+
     const svgEl = document.getElementById('graph-svg');
     state.svgEl = svgEl;
     const svg = d3.select(svgEl);
@@ -499,7 +572,9 @@
     const height = 560;
     const container = svg.append('g');
 
+    let userInteracted = false;
     state.zoomBehavior = d3.zoom().scaleExtent([0.2, 4]).on('zoom', (event) => {
+      if (event.sourceEvent) userInteracted = true;
       container.attr('transform', event.transform);
     });
     svg.call(state.zoomBehavior);
@@ -538,7 +613,8 @@
           .attr('stroke', (n) => n.key === state.selectedKey ? '#17232c' : (isBridgeNode(n) ? '#ffd43b' : (n.kind === 'PLACE' ? '#134e43' : '#fff')))
           .attr('stroke-width', (n) => (n.key === state.selectedKey ? 3.5 : (isBridgeNode(n) ? 3 : 1.5)));
       }
-      if (!state.selectedKey) {
+      const focusSelf = !state.selectedKey || (state.place && state.selectedKey === state.place && !state.selectedEdgeId);
+      if (focusSelf) {
         if (node) node.style('opacity', 1);
         if (link) {
           link
@@ -547,23 +623,29 @@
         }
         return;
       }
-      const nbr = new Set([state.selectedKey]);
+      const nbr = new Set(state.selectedKey ? [state.selectedKey] : []);
       simEdges.forEach((e) => {
         const s = typeof e.source === 'object' ? e.source.key : e.source;
         const t = typeof e.target === 'object' ? e.target.key : e.target;
-        if (s === state.selectedKey || t === state.selectedKey) { nbr.add(s); nbr.add(t); }
+        if (state.selectedEdgeId && e.edge_id === state.selectedEdgeId) {
+          nbr.add(s); nbr.add(t);
+        } else if (state.selectedKey && (s === state.selectedKey || t === state.selectedKey)) {
+          nbr.add(s); nbr.add(t);
+        }
       });
-      if (node) node.style('opacity', (n) => nbr.has(n.key) ? 1 : 0.2);
+      if (node) node.style('opacity', (n) => nbr.has(n.key) ? 1 : 0.22);
       if (link) {
         link
-          .attr('stroke-width', (e) => (e.edge_id === state.selectedEdgeId || isBridgeEdge(e)) ? 2.8 : 1.5)
+          .attr('stroke-width', (e) => (e.edge_id === state.selectedEdgeId || isBridgeEdge(e)) ? 3 : 1.5)
           .style('opacity', (e) => {
             const s = typeof e.source === 'object' ? e.source.key : e.source;
             const t = typeof e.target === 'object' ? e.target.key : e.target;
-            return (s === state.selectedKey || t === state.selectedKey) ? 1 : 0.1;
+            if (state.selectedEdgeId) return e.edge_id === state.selectedEdgeId ? 1 : 0.14;
+            return (s === state.selectedKey || t === state.selectedKey) ? 1 : 0.14;
           });
       }
     };
+    state.applyHighlight = applyHighlight;
 
     const selectNode = (n) => {
       if (!n) return;
@@ -611,6 +693,28 @@
       .force('collision', d3.forceCollide().radius(22));
     state.simulation = sim;
 
+    // Pre-settle initial layout synchronously so viewport fits cleanly on first paint
+    sim.tick(160);
+
+    const fitGraphToViewport = (animate = false) => {
+      if (!simNodes.length || !state.zoomBehavior) return;
+      const xs = simNodes.map((n) => Number.isFinite(n.x) ? n.x : width / 2);
+      const ys = simNodes.map((n) => Number.isFinite(n.y) ? n.y : height / 2);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const spanX = Math.max(120, maxX - minX + 180);
+      const spanY = Math.max(100, maxY - minY + 90);
+      const scale = Math.min(1.25, Math.max(0.26, Math.min((width - 40) / spanX, (height - 30) / spanY)));
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const t = d3.zoomIdentity.translate(width / 2 - scale * cx, height / 2 - scale * cy).scale(scale);
+      if (animate) svg.transition().duration(250).call(state.zoomBehavior.transform, t);
+      else svg.call(state.zoomBehavior.transform, t);
+    };
+    state.fitGraphToViewport = fitGraphToViewport;
+
     let dragMoved = false;
     let dragStartX = 0;
     let dragStartY = 0;
@@ -623,6 +727,7 @@
           dragMoved = false;
           dragStartX = event.x;
           dragStartY = event.y;
+          userInteracted = true;
         })
         .on('drag', (event, d) => {
           if (!dragMoved && Math.hypot(event.x - dragStartX, event.y - dragStartY) > 4) {
@@ -671,7 +776,10 @@
       .attr('font-size', (n) => (n.kind === 'PLACE' || isBridgeNode(n)) ? '11px' : '9.5px')
       .attr('font-weight', (n) => (n.kind === 'PLACE' || isBridgeNode(n)) ? '700' : '400')
       .attr('fill', '#1e242b')
-      .text((n) => n.label.length > 36 ? `${n.label.slice(0, 35)}…` : n.label);
+      .text((n) => {
+        const lbl = cleanDisplayLabel(n);
+        return lbl.length > 38 ? `${lbl.slice(0, 37)}…` : lbl;
+      });
 
     node.append('title').text((n) => `${n.label} [${n.epistemic_tier} · ${n.identity_status || n.kind}]`);
 
@@ -684,19 +792,26 @@
       applyHighlight();
     });
 
-    sim.on('tick', () => {
+    const updatePositions = () => {
       link
         .attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
         .attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
       node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+    };
+
+    sim.on('tick', updatePositions);
+    sim.on('end', () => {
+      if (!userInteracted) fitGraphToViewport(false);
     });
 
+    updatePositions();
+    fitGraphToViewport(false);
     applyHighlight();
   };
 
   const renderFlowView = (stage, sub) => {
     const groups = {};
-    sub.activeEdges.forEach((e) => {
+    (sub.allActiveEdges || sub.activeEdges).forEach((e) => {
       const k = `${e.epistemic_tier}::${e.source_corpus}`;
       (groups[k] = groups[k] || []).push(e);
     });
@@ -1837,7 +1952,7 @@
     }
 
     if (state.selectedEdgeId) {
-      const e = [...sub.activeEdges, ...sub.auditEdges].find((x) => x.edge_id === state.selectedEdgeId);
+      const e = [...(sub.allActiveEdges || sub.activeEdges), ...sub.auditEdges].find((x) => x.edge_id === state.selectedEdgeId);
       if (!e) return;
       pane.innerHTML = `
         <div class="detail-section">
@@ -1874,12 +1989,26 @@
       return;
     }
 
-    const relEdges = [...sub.activeEdges, ...sub.auditEdges].filter((e) => e.source === n.key || e.target === n.key);
-    const listHtml = relEdges.slice(0, 50).map((e) => {
+    const relEdgesAll = [...(sub.allActiveEdges || sub.activeEdges), ...sub.auditEdges].filter((e) => e.source === n.key || e.target === n.key);
+    const actorEdges = relEdgesAll.filter((e) => {
+      const other = sub.nodeByKey.get(e.source === n.key ? e.target : e.source);
+      return !isEvidenceNode(other);
+    });
+    const evidenceEdges = relEdgesAll.filter((e) => {
+      const other = sub.nodeByKey.get(e.source === n.key ? e.target : e.source);
+      return isEvidenceNode(other);
+    });
+    const formatEdgeLi = (e) => {
       const otherKey = e.source === n.key ? e.target : e.source;
-      const otherLbl = sub.nodeByKey.get(otherKey)?.label || otherKey;
-      return `<li data-edge-click="${esc(e.edge_id)}"><strong>${esc(e.label)}</strong> ↔ ${esc(otherLbl)} <span class="muted-note">(${e.year_start})</span></li>`;
-    }).join('');
+      const otherNode = sub.nodeByKey.get(otherKey);
+      const otherLbl = otherNode ? (isEvidenceNode(otherNode) ? otherNode.label : cleanDisplayLabel(otherNode)) : otherKey;
+      const clickAttr = (otherNode && !isEvidenceNode(otherNode) && otherNode.kind !== 'PLACE')
+        ? `data-node-pick="${esc(otherKey)}"`
+        : `data-edge-click="${esc(e.edge_id)}"`;
+      return `<li ${clickAttr}><strong>${esc(otherLbl)}</strong> · <em>${esc(e.label)}</em> <span class="muted-note">(${e.year_start})</span></li>`;
+    };
+    const listHtml = actorEdges.slice(0, 60).map(formatEdgeLi).join('');
+    const evListHtml = evidenceEdges.slice(0, 40).map(formatEdgeLi).join('');
 
     pane.innerHTML = `
       <div class="detail-section">
@@ -1887,6 +2016,7 @@
         <span class="badge">${esc(n.kind)}</span>
         <span class="badge badge-tier" style="background:${esc(tierColor(n.epistemic_tier))}">${esc(n.epistemic_tier)}</span>
         <span class="badge">${esc(n.domain)}</span>
+        ${(n.kind === 'PLACE' && n.key !== state.place) ? `<div style="margin-top:8px"><button type="button" id="btn-focus-this-place" class="btn-mini">Fokus Wilayah Ini</button></div>` : ''}
       </div>
       <div class="detail-section">
         <h3>Status Identitas (Terpisah dari Relasi)</h3>
@@ -1906,19 +2036,43 @@
         <p class="muted-note">Lokator: ${esc(n.source_locator || '—')}</p>
       </div>` : ''}
       <div class="detail-section">
-        <h3>Relasi Terhubung (${relEdges.length})</h3>
-        <ul class="detail-list">${listHtml || '<li class="muted-note">Tidak ada sisi aktif pada saringan ini.</li>'}</ul>
+        <h3>Tokoh, Dewan &amp; Relasi Aktor (${actorEdges.length})</h3>
+        <ul class="detail-list">${listHtml || '<li class="muted-note">Belum ada aktor di saringan ini.</li>'}</ul>
       </div>
+      ${evidenceEdges.length ? `<div class="detail-section">
+        <h3>Dokumen &amp; Bukti Arsip Terkait (${evidenceEdges.length})</h3>
+        <ul class="detail-list">${evListHtml}</ul>
+      </div>` : ''}
       <div class="detail-section">
         <h3>Tautan Lintas Aplikasi</h3>
         <a class="btn-link" href="../ranji-3d/">Buka di Ranji 3D ↗</a>
         <a class="btn-link" href="../enclosure/">Buka Enclosure Salido ↗</a>
       </div>`;
 
+    if (document.getElementById('btn-focus-this-place')) {
+      document.getElementById('btn-focus-this-place').addEventListener('click', () => {
+        state.selectedMapPair = null;
+        state.place = n.key;
+        state.selectedKey = n.key;
+        state.selectedEdgeId = '';
+        syncUrl();
+        renderAll();
+      });
+    }
+    pane.querySelectorAll('[data-node-pick]').forEach((li) => {
+      li.addEventListener('click', () => {
+        state.selectedKey = li.dataset.nodePick;
+        state.selectedEdgeId = '';
+        renderDetail(sub);
+        if (state.applyHighlight) state.applyHighlight();
+      });
+    });
     pane.querySelectorAll('[data-edge-click]').forEach((li) => {
       li.addEventListener('click', () => {
         state.selectedEdgeId = li.dataset.edgeClick;
+        state.selectedKey = '';
         renderDetail(sub);
+        if (state.applyHighlight) state.applyHighlight();
       });
     });
   };
@@ -1939,7 +2093,7 @@
     const sub = getFilteredSubgraph();
     renderKpis(sub);
     renderControls();
-    renderPlaceList();
+    renderPlaceList(sub);
     renderHeaderAndCompareBanner(sub);
 
     const stage = document.getElementById('view-stage');
@@ -1959,6 +2113,12 @@
   };
 
   const bindStaticEvents = () => {
+    if (document.getElementById('toggle-evidence-nodes')) {
+      document.getElementById('toggle-evidence-nodes').addEventListener('change', (ev) => {
+        state.showEvidenceNodes = Boolean(ev.target.checked);
+        renderAll();
+      });
+    }
     document.getElementById('select-domain').addEventListener('change', (ev) => {
       state.domain = ev.target.value;
       state.showAll = false;
@@ -2013,18 +2173,23 @@
       state.selectedEdgeId = '';
       state.selectedMapPair = null;
       state.showAll = false;
+      state.showEvidenceNodes = false;
       state.activeBifurcationId = '';
       state.data.metadata.epistemic_tiers.forEach((t) => state.activeTiers.add(t.id));
       document.getElementById('place-search').value = '';
       document.getElementById('actor-search').value = '';
       document.getElementById('year-min').value = '1600';
       document.getElementById('year-max').value = '1784';
+      const evCb = document.getElementById('toggle-evidence-nodes');
+      if (evCb) evCb.checked = false;
       syncUrl();
       renderAll();
     });
     document.getElementById('btn-reset-zoom').addEventListener('click', () => {
       if (state.view === 'map' && state.leafletMap) {
         applyMapPreset(state.mapPreset);
+      } else if (state.fitGraphToViewport) {
+        state.fitGraphToViewport(true);
       } else if (state.svgEl && state.zoomBehavior) {
         d3.select(state.svgEl).transition().duration(250).call(state.zoomBehavior.transform, d3.zoomIdentity);
       }

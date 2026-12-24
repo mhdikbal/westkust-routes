@@ -419,6 +419,14 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         if k not in nodes:
             if "domains" not in node_dict:
                 node_dict["domains"] = _domains_list(node_dict["domain"], node_dict.get("place_ids") or [], include_g6=(node_dict["domain"] == "G6_BASELINE"))
+            node_dict.setdefault("is_evidence_node", node_dict.get("kind") == "EVENT_EVIDENCE")
+            if "display_label" not in node_dict:
+                raw_lbl = str(node_dict.get("label", ""))
+                if node_dict.get("kind") == "ACTOR" and " [" in raw_lbl:
+                    raw_lbl = raw_lbl.split(" [", 1)[0].strip()
+                node_dict["display_label"] = re.sub(
+                    r"^\[(?:CARE|RVJ|VOC-MC|SM|HTR|GT)[^\]]*\]\s*", "", raw_lbl
+                ).strip() or str(node_dict.get("label", ""))
             nodes[k] = node_dict
 
     def add_edge(edge_dict: dict):
@@ -774,13 +782,32 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("ENC:ACTOR:ROTE_17", "17 Orang Budak Rote (Penebus Kemerdekaan Kolektif)", ["PL-SALIDO", "PL-PULAU_CINGKUK", "PL-PADANG"], 1690, 1690, "HTR_DIVERIFIKASI_PENELITI", "ARCHIVE_ACTOR_VERIFIED", "11 dewasa + 6 anak menghimpun uang tunai (50 & 40 rx) demi menebus diri tetap di Pantai Barat (4 Agt 1690, NA 8494_0183–0184)."),
         ("ENC:ACTOR:DINA_PADANG", "Dina van Padang (terpisah dari Diana van Padang)", ["PL-PADANG", "PL-AMBON"], 1782, 1784, "HTR_DIVERIFIKASI_PENELITI", "ARCHIVE_ACTOR_VERIFIED", "Akta emansipasi di Ambon 27 Nov 1782 / reg. 1784 dengan bekal 25 rx (NA 6854_0765, HTR-SLV-07). Dijaga terpisah dari Diana van Padang (Batavia, NA 6847_0829)."),
         ("ENC:ACTOR:SRI_NARA_SALIDO_1720", "Panglima Sri Nara (Penyewa Tambang Salido 1720)", ["PL-SALIDO", "PL-TAMBANG_SALIDO", "PL-SUNGAI_PAGU"], 1673, 1720, "HTR_DIVERIFIKASI_PENELITI", "ARCHIVE_ACTOR_VERIFIED", "Sewa tambang 80 rd/tahun pada 18 Jan 1720 (NA 8510_0030, HTR-P2-09; koreksi HTR 1739->1720 via GM VII). Tidak disatukan otomatis dengan pemegang 1667–1687."),
+        ("ENC:ACTOR:JURA_MEDA_1731", "Jura Meda van Indrapoura (1731)", ["PL-INDRAPURA", "PL-PADANG"], 1731, 1731, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Terdakwa perkara pengadilan Padang 1731 asal Indrapura (RVJ-08)."),
+        ("ENC:ACTOR:TIOEDJOE_1729", "Tioedjoe (Terhukum Nias, 1729)", ["PL-SALIDO", "PL-TAMBANG_SALIDO", "PL-NIAS"], 1729, 1729, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Terhukum rantai Tambang Salido asal Nias 1729 bersama dua pelarian Pauh (RVJ-14)."),
+        ("ENC:ACTOR:SIMADANG_1757", "Simadang van Saning Bakar (1757)", ["PL-PADANG"], 1757, 1757, "HTR_DIVERIFIKASI_PENELITI", "ARCHIVE_ACTOR_VERIFIED", "Kasus peradilan Padang 1757 terkait tiga budak Nias (NA 1.04.02 inv. 8582 scan 0143; RVJ-21)."),
+        ("ENC:ACTOR:HURDT_1680", "Melchior Hurdt (Commandeur, 1680)", ["PL-PADANG", "PL-SALIDO"], 1680, 1680, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Pejabat VOC Westkust yang diperiksa Komisaris L. Pit pada 1680 (VOC-MC-07)."),
+        ("ENC:ACTOR:DE_GRAEFF_1681", "Johan de Graeff (Luitenant-Bergmeester, 1681)", ["PL-TAMBANG_SALIDO", "PL-SALIDO", "PL-PADANG"], 1681, 1681, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Pimpinan tambang Salido yang dicopot Komisaris L. Pit pada 1681 (VOC-MC-08)."),
+        ("ENC:ACTOR:DE_PAPE_1683", "Ds. Nathaniel de Pape (Pendeta VOC, 1683)", ["PL-PADANG", "PL-SALIDO"], 1683, 1683, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Pendeta VOC Padang yang diskors 1683 (VOC-MC-09)."),
+        ("ENC:ACTOR:HOFMAN_1686", "Joannes Hofman (Administrateur, 1686–1692)", ["PL-PADANG", "PL-SALIDO"], 1686, 1692, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Administrateur VOC Padang–Salido dalam berkas audit 1686–1692 (VOC-MC-19)."),
+        ("ENC:ACTOR:CROOST_1690", "Salomon Vermeeren & Isaacq Croost (Soldijboekhouders, 1690)", ["PL-PULAU_CINGKUK", "PL-PADANG"], 1690, 1690, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Pemegang buku gaji Pulau Cingkuk & sekretariat Padang (NA 8494_0053, PAY-1690-07)."),
+        ("ENC:ACTOR:WEIJNS_1691", "Abraham Weijns (Mijns Administrateur, 1691)", ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK"], 1691, 1691, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Audit buku konsumsi tambang emas 4-bulanan & selisih 36 tong mesiu (NA 1498_1088, PAY-1691-10)."),
+        ("ENC:ACTOR:WITMONT_1696", "Willem Witmont (Independent Fiscaal, 1696)", ["PL-PADANG", "PL-PULAU_CINGKUK"], 1696, 1696, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Pemeriksaan penyalahgunaan tukang/pekerja VOC dan tarif kostpenningen (NA 1578_0655 & 0827)."),
+        ("ENC:ACTOR:SCHOESTER_1737", "W. J. Schoester (Residen Air Haji, 1737)", ["PL-AIR_HAJI", "PL-PADANG"], 1737, 1737, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Neraca sub-pos Air Haji ult. Feb 1737 memisahkan Europeesz vs Inlands soldijboek (NA 2411_0357)."),
+        ("ENC:ACTOR:ZIGENHIRTT_1738", "Ernst August Zigenhirtt (Secunde Tambang, 1738)", ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK"], 1738, 1738, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Likuidasi rekening gaji penambang Eropa & permintaan kas 400 rd (NA 8536_0155)."),
+        ("ENC:ACTOR:MALIM_SOETAN_1738", "Radja Nangsatti & Malim Soetan (Penyewa Tambang 1738)", ["PL-TAMBANG_SALIDO", "PL-SALIDO"], 1738, 1742, "TRANSKRIPSI_PENELITI_DOCX", "ARCHIVE_ACTOR_VERIFIED", "Kontrak sewa tahunan Tambang Salido sebesar 160 rd/tahun pasca-likuidasi Jan 1738 (salida-1738.md, NA 8536_0230)."),
+        ("ENC:ACTOR:KROONENBURG_GARRISON_1739", "Garnisun & Huurlingen Pos Kroonenburg (1739–1742)", ["PL-KROONENBURG", "PL-SALIDO"], 1739, 1742, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Prajurit bayaran & permohonan 4 serdadu Bugis di Pos Kroonenburg pasca-penutupan Tambang Salido (NA 8539_0116/0123; 8542_0568/0758)."),
+        ("PGY:ACTOR:TIGA_LOERAS_1685", "Penghulu Tiga Loeras / Tappang (1685–1760)", ["PL-TIGA_LURAH_TAPAN", "PL-INDRAPURA"], 1685, 1760, "HTR_UNCHECKED", "ARCHIVE_ACTOR_VERIFIED", "Sebutan kontemporer Tiga Loeras / Tappang dalam korpus HTR VOC 1685–1760 (0 kemunculan 'Basa Ampek Balai'; NA 8495_0262, 8551_0544)."),
+        ("POL:ACTOR:PASAMAN_TRADERS_1664", "Orang Kaya & Bandar Lada Pasaman (1664–1672)", ["PL-PASAMAN", "PL-TIKU", "PL-PARIAMAN"], 1664, 1672, "KORPUS_CETAK", "ARCHIVE_ACTOR_VERIFIED", "Para pemegang otoritas dagang lada Pasaman dalam kontestasi poros Tiku–Pariaman (DR1664–1672)."),
     ]
     for k, lbl, pids, y1, y2, tier, idst, note in salido_core_actors:
+        prim_dom = "PAGARUYUNG_RANTAU" if k.startswith("PGY:") else ("PAINAN_PASISIA" if k.startswith("POL:") else "ENCLOSURE_SALIDO")
+        doms = _domains_list(prim_dom, pids, include_g6=(k in ("ENC:ACTOR:JURA_MEDA_1731", "PGY:ACTOR:TIGA_LOERAS_1685", "POL:ACTOR:PASAMAN_TRADERS_1664")))
         add_node({
             "key": k,
             "kind": "ACTOR",
             "label": lbl,
-            "domain": "ENCLOSURE_SALIDO",
+            "domain": prim_dom,
+            "domains": doms,
             "epistemic_tier": tier,
             "identity_status": idst,
             "place_id": pids[0],
@@ -788,7 +815,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "year_start": y1,
             "year_end": y2,
             "source_corpus": "ENCLOSURE_SALIDO",
-            "source_locator": "docs/draf-bab-iv-subbab-4-1-v2.md / 4-2-v5.md",
+            "source_locator": note,
             "anti_conflation_note": note,
         })
         for pid in pids:
@@ -797,8 +824,9 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 "source": k,
                 "target": pid,
                 "edge_kind": "ENCLAVE_ACTOR_AT_PLACE",
-                "label": f"Aktivitas enklave ({y1}–{y2})",
-                "domain": "ENCLOSURE_SALIDO",
+                "label": f"Aktivitas tokoh ({y1}–{y2})",
+                "domain": prim_dom,
+                "domains": doms,
                 "epistemic_tier": tier,
                 "relation_status": "ARCHIVAL_ATTESTATION",
                 "place_ids": [pid],
@@ -1049,7 +1077,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         add_node({
             "key": nkey,
             "kind": "ACTOR",
-            "label": f"[{pid_c}] {cp['name']} ({cp.get('origin_or_group', '')}, {cp.get('year_label', '')})",
+            "label": f"{cp['name']} ({cp.get('origin_or_group', '')}, {cp.get('year_label', '')})",
             "domain": "ENCLOSURE_SALIDO",
             "epistemic_tier": tier,
             "identity_status": "ARCHIVE_ACTOR_VERIFIED" if tier == "HTR_DIVERIFIKASI_PENELITI" else "CANDIDATE_ACTOR",
@@ -1058,7 +1086,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "year_start": y1,
             "year_end": y2,
             "source_corpus": "ENCLOSURE_CARE_INDIVIDUALS",
-            "source_locator": f"Packet {cp.get('packet_id','')} ({cp.get('year_label','')})",
+            "source_locator": f"{pid_c} · Packet {cp.get('packet_id','')} ({cp.get('year_label','')})",
             "quote": cp.get("colonial_term", ""),
             "anti_conflation_note": f"Pemulihan CARE anti-death work: {cp.get('agency_or_event_note','')}",
         })
@@ -1213,6 +1241,39 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "anti_conflation_note": lbl,
             "is_identity_merge": False,
         })
+
+    # Ensure every ACTOR / COUNCIL_OFFICE node has a direct link to every place in its place_ids
+    # (fixes e.g. ACT-CAND-000057/61/65 on PL-INDRAPURA that were linked only to other actors)
+    direct_pair_set = set()
+    for e in edges:
+        direct_pair_set.add((e["source"], e["target"]))
+        direct_pair_set.add((e["target"], e["source"]))
+    for nkey, nd in list(nodes.items()):
+        if nd.get("kind") not in ("ACTOR", "COUNCIL_OFFICE"):
+            continue
+        for pid in nd.get("place_ids") or []:
+            if pid in place_by_id and (nkey, pid) not in direct_pair_set:
+                add_edge({
+                    "edge_id": f"LINK-PL-{nkey}-{pid}",
+                    "source": nkey,
+                    "target": pid,
+                    "edge_kind": "PLACE_CONTEXT_ATTESTATION",
+                    "label": f"Keterkaitan wilayah ({nd['year_start']}–{nd['year_end']})",
+                    "domain": nd["domain"],
+                    "domains": nd.get("domains") or [nd["domain"]],
+                    "epistemic_tier": nd["epistemic_tier"],
+                    "relation_status": "CO_OCCURRENCE_ONLY",
+                    "place_ids": [pid],
+                    "year_start": nd["year_start"],
+                    "year_end": nd["year_end"],
+                    "source_corpus": "G6_PLACE_LINK" if nd["source_corpus"] == "G6" else nd["source_corpus"],
+                    "source_locator": nd.get("source_locator", ""),
+                    "quote": nd.get("quote") or nd.get("label", ""),
+                    "anti_conflation_note": "Sisi keterkaitan wilayah langsung dari daftar tempat simpul (bukan penyatuan identitas).",
+                    "is_identity_merge": False,
+                })
+                direct_pair_set.add((nkey, pid))
+                direct_pair_set.add((pid, nkey))
 
     # Recompute place counts & integrity checks
     node_list = list(nodes.values())

@@ -758,3 +758,30 @@ select, input[type="search"], input[type="number"] {
   font-size: 0.69rem;
   color: var(--muted);
 }
+
+.evidence-toggle-box {
+  background: #f8f5ec;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.domain-hint-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff4dd;
+  border: 1px solid #e6c67c;
+  border-left: 4px solid var(--amber);
+  border-radius: 6px;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: #4f3b0c;
+}
+
+.place-item.is-empty-in-domain {
+  opacity: 0.56;
+}

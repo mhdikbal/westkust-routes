@@ -192,6 +192,40 @@ class GraphV2ContractTests(unittest.TestCase):
         self.assertIsNotNone(m_paradox)
         self.assertIsNone(BANNED_RE.search(m_paradox.group(1)))
 
+    def test_indrapura_actor_connectivity_and_clean_display_labels(self):
+        # 3 G6 actors on Indrapura must now connect directly to PL-INDRAPURA
+        direct_indra = set()
+        for e in self.data["edges"]:
+            if e["source"] == "PL-INDRAPURA":
+                direct_indra.add(e["target"])
+            elif e["target"] == "PL-INDRAPURA":
+                direct_indra.add(e["source"])
+        for ak in ("ACT-CAND-000057", "ACT-CAND-000061", "ACT-CAND-000065", "ENC:ACTOR:JURA_MEDA_1731"):
+            self.assertIn(ak, direct_indra)
+
+        # No non-evidence node may carry HTR/GT/RVJ/MC/CARE code prefixes in display_label
+        for n in self.data["nodes"]:
+            if n["kind"] == "EVENT_EVIDENCE":
+                self.assertTrue(n["is_evidence_node"], n["key"])
+            else:
+                self.assertFalse(n["is_evidence_node"], n["key"])
+                dl = n.get("display_label", "")
+                self.assertTrue(dl, n["key"])
+                for bad_pref in ("[HTR", "[GT", "[RVJ", "[VOC-MC", "[CARE", "[SM-"):
+                    self.assertNotIn(bad_pref, dl, n["key"])
+
+        # Every one of the 47 places must have at least 1 connected human/council actor when evidence nodes are hidden
+        for pl in self.data["places"]:
+            pid = pl["place_id"]
+            has_actor = any(
+                (not self.nodes[e["source"]]["is_evidence_node"])
+                and (not self.nodes[e["target"]]["is_evidence_node"])
+                and (pid in (e.get("place_ids") or []) or e["source"] == pid or e["target"] == pid)
+                and (self.nodes[e["source"]]["kind"] in ("ACTOR", "COUNCIL_OFFICE") or self.nodes[e["target"]]["kind"] in ("ACTOR", "COUNCIL_OFFICE"))
+                for e in self.data["edges"]
+            )
+            self.assertTrue(has_actor, f"{pid} has 0 non-evidence actors")
+
 
 if __name__ == "__main__":
     unittest.main()
