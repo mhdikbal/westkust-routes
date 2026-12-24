@@ -231,11 +231,13 @@
   ];
 
   function configureProdNav() {
-    if (!window.location.pathname.startsWith("/atlas/riset/")) return;
+    if (!window.location.pathname.includes("/riset/")) return;
     const dashLink = $("link-dashboard");
+    const grafLink = $("link-graf");
     const ranjiLink = $("link-ranji-3d");
     const signoutLink = $("link-signout");
     if (dashLink) dashLink.hidden = false;
+    if (grafLink) grafLink.hidden = false;
     if (signoutLink) signoutLink.hidden = false;
     if (ranjiLink) {
       ranjiLink.href = "../ranji-3d/";

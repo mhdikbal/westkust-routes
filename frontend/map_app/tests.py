@@ -3619,3 +3619,40 @@ class EnclosureConfigRouteTests(LoggedInTestCase):
         self.assertEqual(payload, {"carto_basemap_key": "secret-test-key"})
         self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
         self.assertEqual(response["Cache-Control"], "private, no-store")
+
+
+class GrafV2RouteTests(LoggedInTestCase):
+    """Authenticated GET /riset/graf/ & allowlisted data JSON; anon redirects to login."""
+
+    def test_graf_noslash_redirects_preserving_query(self):
+        response = self.client.get("/riset/graf?place=TP-C002")
+        self.assertEqual(response.status_code, 308)
+        self.assertEqual(response["Location"], "graf/?place=TP-C002")
+
+        response_plain = self.client.get("/riset/graf")
+        self.assertEqual(response_plain.status_code, 308)
+        self.assertEqual(response_plain["Location"], "graf/")
+
+    def test_graf_routes_require_authentication(self):
+        anon = Client()
+        for url in (
+            reverse("riset_graf"),
+            reverse("riset_graf_asset", kwargs={"asset_path": "data/graph_v2_data.json"}),
+        ):
+            response = anon.get(url)
+            self.assertEqual(response.status_code, 302)
+            self.assertIn("/accounts/login/", response["Location"])
+
+    def test_graf_routes_serve_when_authenticated(self):
+        for name, kwargs, mime in (
+            ("riset_graf", {}, "text/html"),
+            ("riset_graf_asset", {"asset_path": "data/graph_v2_data.json"}, "application/json"),
+            ("riset_graf_asset", {"asset_path": "app.js"}, "application/javascript"),
+        ):
+            response = self.client.get(reverse(name, kwargs=kwargs))
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(mime, response["Content-Type"])
+            self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+            self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+            self.assertIn("private", response["Cache-Control"])
+            self.assertIn("no-store", response["Cache-Control"])

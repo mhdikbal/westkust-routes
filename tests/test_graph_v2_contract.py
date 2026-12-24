@@ -1,0 +1,137 @@
+"""Kontrak Graf Jejaring Wilayah–Aktor–Bukti v2 (`tools/graph_v2/build_graph_v2.py`).
+Jalankan: python3 -m unittest tests.test_graph_v2_contract -v
+"""
+import hashlib
+import json
+import re
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from graph_v2 import build_graph_v2 as G2  # noqa: E402
+
+BANNED_RE = re.compile(
+    r"\b(terbukti|dikonfirmasi|terkonfirmasi|mengonfirmasi|membuktikan|identik|pasti|mutlak|tuntas|confirmed|dominan)\b|orang yang sama",
+    re.IGNORECASE,
+)
+
+
+class GraphV2ContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = G2.build_graph_v2(output_path=None)
+        cls.nodes = {n["key"]: n for n in cls.data["nodes"]}
+        cls.places = {p["place_id"]: p for p in cls.data["places"]}
+        cls.edges = {e["edge_id"]: e for e in cls.data["edges"]}
+        cls.audit = {e["edge_id"]: e for e in cls.data["audit_edges"]}
+
+    def test_deterministic_and_baseline_source_untouched(self):
+        a = json.dumps(G2.build_graph_v2(output_path=None), sort_keys=True)
+        b = json.dumps(G2.build_graph_v2(output_path=None), sort_keys=True)
+        self.assertEqual(a, b)
+        src_hash = hashlib.sha256((ROOT / "data/research/graph/person_place_graph_source.json").read_bytes()).hexdigest()
+        self.assertTrue(src_hash.startswith("0917d8ed"))
+
+    def test_place_registry_v2_and_tp_c002_resolution(self):
+        self.assertGreaterEqual(len(self.data["places"]), 28)
+        lmap = self.data["metadata"]["legacy_key_to_place_id"]
+        self.assertEqual(lmap["TP-C002"], "PL-TIKU")
+        self.assertEqual(lmap["TOPONYM:TP-C002"], "PL-TIKU")
+        self.assertEqual(lmap["TP-C005"], "PL-SALIDO")
+        self.assertIn("Tico", self.places["PL-TIKU"]["source_variants"])
+        self.assertEqual(self.places["PL-PIENEN-PENDING"]["registry_status"], "REQUIRES_SEPARATE_ADJUDICATION")
+
+    def test_g6_37_relation_decisions_applied_with_status_separation(self):
+        adj = self.data["adjudication_summary"]
+        self.assertEqual(adj["g6_relation_decisions_applied"], 37)
+        g6_active = [e for e in self.data["edges"] if e["source_corpus"] == "G6"]
+        c = Counter(e["relation_status"] for e in g6_active)
+        self.assertEqual(c["RELATION_SUPPORTED"], 22)
+        self.assertEqual(c["RELATION_PARTIALLY_SUPPORTED"], 2)
+        self.assertEqual(c["RELATION_NOT_TESTABLE"], 8)
+        # 4 RELATION_UNSUPPORTED + PP-000062 in audit_edges
+        self.assertEqual(len(self.data["audit_edges"]), 5)
+        for bad in ("PP-000043", "PP-000044", "PP-000062", "PP-000071", "PP-000087"):
+            self.assertIn(bad, self.audit)
+            self.assertNotIn(bad, self.edges)
+        # Identity status stays independent of relation_status
+        for n in self.data["nodes"]:
+            self.assertNotEqual(n.get("identity_status"), "CONFIRMED_IDENTITY")
+
+    def test_all_20_tier1_salido_packets_verified(self):
+        adj = self.data["adjudication_summary"]
+        self.assertEqual(adj["tier1_na_verified_count"], 20)
+        for pid in G2.TIER1_PACKETS_20:
+            n = self.nodes[f"ENC:TIER1:{pid}"]
+            self.assertEqual(n["epistemic_tier"], "HTR_DIVERIFIKASI_PENELITI")
+            self.assertEqual(n["domain"], "ENCLOSURE_SALIDO")
+
+    def test_anti_conflation_padang_1698_baros_keyser_and_cross_corpus(self):
+        for k in (
+            "COUNCIL:PADANG_1698_PANGLIMA_RADJA",
+            "COUNCIL:PADANG_1698_RADJA_DILIER",
+            "COUNCIL:PADANG_1698_RADJA_DE_PADANG",
+            "COUNCIL:PADANG_1698_RADJA_DARAT",
+            "COUNCIL:BAROS_1690_RADIA_DILHIER",
+        ):
+            self.assertIn(k, self.nodes)
+        # Cross-corpus candidate links never perform identity merge
+        xc = [e for e in self.data["edges"] if e["edge_kind"] == "CROSS_CORPUS_CANDIDATE"]
+        self.assertGreaterEqual(len(xc), 10)
+        for e in xc:
+            self.assertFalse(e["is_identity_merge"])
+            self.assertTrue(e["source"].startswith("RANJI:"))
+            self.assertTrue(e["target"].startswith("ACT-CAND-"))
+
+    def test_zero_banned_overclaim_words_in_v2_authorship(self):
+        for section in ("timeline", "title_lines", "researcher_glosses"):
+            for item in self.data[section]:
+                s = json.dumps(item, ensure_ascii=False)
+                self.assertIsNone(BANNED_RE.search(s), f"Overclaim hit in {section}: {s}")
+        for g in self.data["adjudication_summary"]["anti_conflation_guards"]:
+            s = json.dumps(g, ensure_ascii=False)
+            self.assertIsNone(BANNED_RE.search(s), f"Overclaim hit in guard: {s}")
+
+    def test_graph_integrity_and_expanded_corpora(self):
+        adj = self.data["adjudication_summary"]
+        self.assertEqual(self.data["summary"]["total_places"], 47)
+        self.assertEqual(adj["orphaned_nodes_count"], 0)
+        self.assertEqual(adj["dangling_active_edges_count"], 0)
+        self.assertEqual(adj["dangling_audit_edges_count"], 0)
+        self.assertEqual(adj["empty_places_count"], 0)
+        self.assertEqual(adj["gt_pagexml_count"], 17)
+        self.assertEqual(adj["voc_misconduct_count"], 23)
+        self.assertEqual(adj["raad_justitie_count"], 25)
+        self.assertEqual(adj["ship_manifests_count"], 18)
+        self.assertEqual(adj["care_individuals_count"], 8)
+        self.assertEqual(adj["alliance_edges_count"], 12)
+        self.assertEqual(adj["title_form_crosswalk_count"], 4)
+        self.assertEqual(adj["tambo_nodes_count"], 3)
+        self.assertGreaterEqual(len(self.data["audit_rejected_actors"]), 3)
+
+        for e in self.data["edges"]:
+            self.assertIn(e["source"], self.nodes)
+            self.assertIn(e["target"], self.nodes)
+        for e in self.data["audit_edges"]:
+            self.assertIn(e["source"], self.nodes)
+            self.assertIn(e["target"], self.nodes)
+
+    def test_painan_indrapura_shared_actor_bridges_visible_in_painan_pasisia(self):
+        for actor_key in ("ACT-CAND-000049", "ACT-CAND-000015"):
+            actor = self.nodes[actor_key]
+            self.assertIn("PAINAN_PASISIA", actor.get("domains", []))
+            incident_targets = set()
+            for e in self.data["edges"]:
+                if e["source"] == actor_key:
+                    incident_targets.add(e["target"])
+                elif e["target"] == actor_key:
+                    incident_targets.add(e["source"])
+            self.assertIn("PL-PAINAN", incident_targets)
+            self.assertIn("PL-INDRAPURA", incident_targets)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 import httpx
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
@@ -494,3 +495,63 @@ def enclosure_config(request):
     response["X-Content-Type-Options"] = "nosniff"
     response["Cache-Control"] = "private, no-store"
     return response
+
+
+_GRAPH_V2_MIME = {
+    "index.html": "text/html; charset=utf-8",
+    "styles.css": "text/css; charset=utf-8",
+    "app.js": "application/javascript; charset=utf-8",
+    "d3.min.js": "application/javascript; charset=utf-8",
+    "data/graph_v2_data.json": "application/json; charset=utf-8",
+}
+
+
+def _graph_v2_web_root() -> Path:
+    container_dir = Path("/app/data/graph_v2_web")
+    if container_dir.is_dir():
+        return container_dir.resolve()
+    return (Path(__file__).resolve().parents[2] / "tools/graph_v2/web").resolve()
+
+
+def _serve_graph_v2_file(request, rel_path: str):
+    if not request.user.is_authenticated:
+        next_url = request.get_full_path()
+        if request.META.get("HTTP_X_FORWARDED_PREFIX") == "/atlas":
+            next_url = f"/atlas{next_url}"
+        return redirect_to_login(next_url, login_url=reverse("login"))
+    if rel_path not in _GRAPH_V2_MIME:
+        raise Http404("Aset graf tidak tersedia.")
+    root = _graph_v2_web_root()
+    target = (root / rel_path).resolve()
+    if root not in target.parents or not target.is_file():
+        raise Http404("Berkas graf tidak ditemukan.")
+    response = HttpResponse(target.read_bytes(), content_type=_GRAPH_V2_MIME[rel_path])
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@require_safe
+@never_cache
+def riset_graf_slash_redirect(request):
+    """Redirect /riset/graf (no trailing slash) cleanly to graf/ with query preserved."""
+    from django.http import HttpResponseRedirect
+
+    query_string = request.META.get("QUERY_STRING", "")
+    target = f"graf/?{query_string}" if query_string else "graf/"
+    return HttpResponseRedirect(target, status=308)
+
+
+@require_safe
+@never_cache
+def riset_graf_index(request):
+    """Authenticated Graf Wilayah–Aktor–Bukti v2 HTML shell."""
+    return _serve_graph_v2_file(request, "index.html")
+
+
+@require_safe
+@never_cache
+def riset_graf_asset(request, asset_path: str):
+    """Authenticated static/data asset allowlist for /riset/graf/."""
+    return _serve_graph_v2_file(request, asset_path)

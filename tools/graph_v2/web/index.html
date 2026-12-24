@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Graf Jejaring Wilayah–Aktor–Bukti v2 · Westkust 1600–1784</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./d3.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2</span></a>
+      <span class="brand-sub">Evolusi Het Painan Contract (1600–1784) · Berpagar Epistemik &amp; Anti-Konflasi</span>
+    </div>
+    <nav class="top-nav" aria-label="Tautan riset terhubung">
+      <a href="../" class="nav-pill">Dasbor Riset</a>
+      <a href="../ranji-3d/" class="nav-pill">Ranji 3D</a>
+      <a href="../enclosure/" class="nav-pill">Enclosure Salido</a>
+      <a href="../pemodelan/" class="nav-pill">Pemodelan</a>
+      <a href="../../linimasa/" class="nav-pill">Linimasa</a>
+      <a id="link-signout" href="../../accounts/signout/" class="nav-pill nav-signout" hidden>Keluar</a>
+    </nav>
+  </header>
+
+  <div class="guardrail-banner" id="domain-guardrail" role="note">
+    <strong>Pratinjau Penelitian Terautentikasi (1600–1784):</strong> Identitas kandidat, relasi yang ditinjau peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta jalur Pagaruyung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.
+  </div>
+
+  <section class="kpi-strip" id="kpi-strip" aria-label="Ringkasan graf aktif"></section>
+
+  <main class="layout-shell">
+    <aside class="panel panel-left" aria-label="Navigasi wilayah dan saringan">
+      <div class="panel-header">
+        <h2>Lensa Domain &amp; Wilayah</h2>
+        <button type="button" id="btn-reset-all" class="btn-subtle">Reset</button>
+      </div>
+
+      <div class="field-group">
+        <label for="select-domain">Lensa Domain (Pemisahan Riset)</label>
+        <select id="select-domain"></select>
+        <p id="domain-desc" class="muted-note"></p>
+      </div>
+
+      <div class="field-group">
+        <label for="place-search">Cari Wilayah / Ejaan Sumber</label>
+        <input id="place-search" type="search" placeholder="Tiku, TP-C002, Sillida, Paijnang…">
+      </div>
+
+      <div class="field-group">
+        <label for="actor-search">Cari Aktor / Kata Kunci Lokator</label>
+        <input id="actor-search" type="search" placeholder="Sri Nara, Olitsch, 8492, Potts…">
+      </div>
+
+      <div class="era-presets" id="era-presets" aria-label="Preset periode"></div>
+
+      <div class="year-row">
+        <div>
+          <label for="year-min">Dari Tahun</label>
+          <input id="year-min" type="number" min="1600" max="1784" value="1600">
+        </div>
+        <div>
+          <label for="year-max">Sampai Tahun</label>
+          <input id="year-max" type="number" min="1600" max="1784" value="1784">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="row-between">
+          <label>Wilayah Kanonik (<span id="place-count-badge">0</span>)</label>
+          <button type="button" id="btn-all-places" class="btn-mini">Semua Wilayah</button>
+        </div>
+        <div id="place-list" class="place-list" role="listbox" aria-label="Daftar wilayah"></div>
+      </div>
+
+      <div class="field-group compare-box">
+        <label for="compare-place">Bandingkan dengan Wilayah Ke-2</label>
+        <select id="compare-place"><option value="">— Tanpa pembanding —</option></select>
+      </div>
+
+      <details class="accordion" open>
+        <summary>Lapisan Epistemik (Pemisahan Bukti)</summary>
+        <div id="tier-filters" class="tier-list"></div>
+      </details>
+    </aside>
+
+    <section class="workspace" aria-label="Kanvas visualisasi graf">
+      <div class="workspace-head">
+        <div class="focus-summary">
+          <span class="eyebrow">FOKUS AKTIF</span>
+          <strong id="focus-title">Memuat data…</strong>
+          <small id="focus-subtitle"></small>
+        </div>
+        <div class="workspace-actions">
+          <button type="button" id="btn-reset-zoom" class="btn-subtle" title="Kembalikan posisi dan pembesaran kanvas">Reset Zoom</button>
+          <button type="button" id="btn-export-json" class="btn-subtle" title="Unduh subgraf aktif dalam JSON">Ekspor JSON</button>
+          <button type="button" id="btn-export-csv" class="btn-subtle" title="Unduh daftar sisi aktif dalam CSV">Ekspor CSV</button>
+        </div>
+      </div>
+
+      <div class="tab-bar" id="view-tabs" role="tablist" style="margin-bottom:10px">
+        <button type="button" role="tab" data-view="network" aria-selected="true">Jaringan</button>
+        <button type="button" role="tab" data-view="flow" aria-selected="false">Alur Bukti</button>
+        <button type="button" role="tab" data-view="time" aria-selected="false">Waktu &amp; Entropi</button>
+        <button type="button" role="tab" data-view="matrix" aria-selected="false">Matriks</button>
+        <button type="button" role="tab" data-view="map" aria-selected="false">Peta Spasial</button>
+        <button type="button" role="tab" data-view="adjudication" aria-selected="false">Audit &amp; Adjudikasi</button>
+      </div>
+
+      <div id="compare-banner" class="compare-banner" hidden></div>
+
+      <div id="view-stage" class="view-stage"></div>
+    </section>
+
+    <aside class="panel panel-right" aria-label="Panel detail dan anti-konflasi">
+      <div class="panel-header">
+        <h2>Detail &amp; Garis Bukti</h2>
+      </div>
+      <div id="detail-pane" class="detail-pane">
+        <p class="muted-note">Pilih simpul, sisi, garis penghubung peta, atau wilayah pada kanvas untuk melihat pemisahan status identitas, status relasi, glosa peneliti, dan pagar anti-konflasi.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

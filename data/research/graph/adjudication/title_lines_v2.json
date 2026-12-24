@@ -1,0 +1,92 @@
+{
+  "schema": "title_lines_v2/1",
+  "note": "Garis gelar & pagar anti-konflasi v2 (aditif; tidak mengubah title_lines.json v1). Gelar pusako/kantor tidak pernah digabungkan sebagai satu individu biologis tanpa bukti langsung.",
+  "title_lines": [
+    {
+      "title_line_id": "TITLE:POETY",
+      "label": "Poety",
+      "kind": "TITLE_LINE",
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "member_candidates": ["ACT-CAND-000014", "ACT-CAND-000030", "ACT-CAND-000046"],
+      "location_status": "OPEN_TRACING",
+      "attestation_count": 63,
+      "first_year": 1663,
+      "last_year": 1681,
+      "source_forms": ["Poeti", "Poety"],
+      "anti_conflation_note": "Kemunculan berjarak di Bayang (1663), Cottatenga/Padang (1666-1681), Sillida (1670-1671), dan Indrapura (1673) menuntut pemisahan pemegang antarperiode; terpisah juga dari Assenina Poety (Kedah)."
+    },
+    {
+      "title_line_id": "TITLE:RADJA_CARBOU",
+      "label": "Radja Carbou (Painan–Bungo Pasang)",
+      "kind": "TITLE_LINE",
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "layer": "L1_VOC_EXONYM",
+      "decision_ref": "G6-DEC-085",
+      "member_candidates": ["ACT-CAND-000047", "ACT-CAND-000056"],
+      "location_status": "PINNED_PAINAN_BUNGO_PASANG",
+      "attestation_count": 22,
+      "first_year": 1660,
+      "last_year": 1762,
+      "source_forms": ["Radja Carbao", "Radja Carbauw", "Radja Carbo", "Radja Carbou", "Raedja Carbau", "Radja Carbouw"],
+      "anti_conflation_note": "Terkait Sultan Sampurna selaku vryheer en wettig ervbesitter Painan (CD III CDXLVII, 10 Mar 1681) dan garis lintas generasi Painan–Bungo Pasang hingga pengungsian ke Sungai Pagu 1740–1741 (GM X: 655–656) dan daftar boedel Cingkuk 1762 (NA 6855_0613). Di luar trah Bayang–Indrapura–Tarusan (CDXLVI)."
+    },
+    {
+      "title_line_id": "TITLE:SRI_NARA",
+      "label": "Panglima Sri Nara (Salido–Sungai Pagu)",
+      "kind": "TITLE_LINE",
+      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
+      "individual_identity_claimed": false,
+      "member_candidates": ["ACT-CAND-000042", "ACT-CAND-000044", "ACT-CAND-000065"],
+      "location_status": "PINNED_SALIDO_SUNGAI_PAGU",
+      "attestation_count": 18,
+      "first_year": 1667,
+      "last_year": 1720,
+      "source_forms": ["Siry Narra", "Siery Nara", "Sierinara", "Mamma Siry Narra", "daton sirij narra", "panglima Sirinara"],
+      "anti_conflation_note": "Pembakuan penamaan: 'Mamma' pada DR1673 L8420 adalah transkripsi VOC untuk gelar Mamak, bukan bagian nama diri. Berasal dari trah Radja Zongipago (Sungai Pagu), menjabat gubernur/panglima Salido, dan pemegang nama serupa masih menyewa tambang Salido seharga 80 rd/tahun pada 18 Jan 1720 (NA 8510_0030, HTR_DIVERIFIKASI_PENELITI) — tidak dapat disatukan otomatis sebagai satu individu biologis 1667–1720."
+    },
+    {
+      "title_line_id": "TITLE:PADANG_COUNCIL_1698",
+      "label": "Dewan Kota Pelabuhan Padang (Pemisahan CD4 DXCVII 1698)",
+      "kind": "INSTITUTIONAL_COUNCIL",
+      "holder_model": "SYNCHRONIC_SEPARATE_OFFICES",
+      "individual_identity_claimed": false,
+      "member_candidates": [],
+      "location_status": "PADANG_PORT_COUNCIL_VS_BAROS",
+      "attestation_count": 5,
+      "first_year": 1690,
+      "last_year": 1698,
+      "source_forms": ["Panglima-radja", "Dato Bandhara Padang", "Radja d'Ilier", "Radja de Padang", "Radja Darat", "Radia d'Ilhier (Baros)"],
+      "anti_conflation_note": "Dalam akta sinkronik CD4 DXCVII (19 Jun 1698, L6305–6314), Panglima-radja, Dato Bandhara Padang, Radja d'Ilier (Tuanku Panglima Raja di Hilir), Radja de Padang, dan Radja Darat meneken secara terpisah dan simultan sebagai pemegang jabatan berbeda. Selain itu, Radia d'Ilhier (Mage Radia) & Radia d'Houlou di Baros (CD3 DXXXII 1690; CD4 DXCIX 1698 L6597) adalah lokus terpisah di pantai utara."
+    },
+    {
+      "title_line_id": "TITLE:KEYSER_MINANGKABAU_MULTICLAIM",
+      "label": "Klaim Multilokal 'Keyser van Minangkabau' (1674–1692)",
+      "kind": "TITLE_LINE",
+      "holder_model": "MULTI_CLAIM_CONTESTED",
+      "individual_identity_claimed": false,
+      "member_candidates": [],
+      "location_status": "SIX_CONTESTED_ARENAS",
+      "attestation_count": 17,
+      "first_year": 1674,
+      "last_year": 1692,
+      "source_forms": ["Manicabosen Keyser", "Zulthan Califatoela", "Koning van Serrowassa", "Keysers van Manicabo", "pagger roedjong"],
+      "anti_conflation_note": "Dilarang menyatukan ke satu figur: terpecah antara wafatnya Agmetchia (1674), kubu buytenkant vs binnenkant, utusan Zulthan Califatoela via Jambi/Batang Hari (1679), surat Suruaso yg ditolak di Padang (20 Agt 1680), utusan kecil Limo Kaum/Radjas Duachelas yg direkrut ke Batang Kapas–EIC (1686, NA 8492_0068), dan klaim lokal Painan/Indrapura (Shannon H = 2,380 bit)."
+    },
+    {
+      "title_line_id": "TITLE:INDRAPURA_SULTANATE",
+      "label": "Kesultanan Indrapura (Mametchia – Raja Perempuan – Muhammad Syah)",
+      "kind": "TITLE_LINE",
+      "holder_model": "DYNASTIC_SUCCESSION_CONTESTED",
+      "individual_identity_claimed": false,
+      "member_candidates": ["ACT-CAND-000017", "ACT-CAND-000065"],
+      "location_status": "INDRAPURA",
+      "attestation_count": 30,
+      "first_year": 1662,
+      "last_year": 1762,
+      "source_forms": ["Keyser Mametchia", "Sulthan Mahomelcha", "Raja Perempuan", "Sulthan Muhametcha", "D' konining van Zillida"],
+      "anti_conflation_note": "Mencakup polarisasi internal (Radja Adil vs 20 mantrijs 1662–1665), tekanan utang ganda VOC 1685–1687 (f 3.427:10 + sita f 3.112:2:8), krisis EIC 1686–1687 (NA 8492_0176, 0194), dan transisi ke Raja Perempuan / aliansi Panglima Radja Padang."
+    }
+  ]
+}

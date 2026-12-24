@@ -14,7 +14,7 @@ const REL_LABEL = { PARENT_CHILD: 'orang tua–anak', SIBLING: 'saudara', MARRIA
 const KIND_LABEL = { TITLED_AT_TIME: 'pemegang gelar pada satu waktu', NAMED_UNBOUND: 'nama tanpa garis gelar', UNNAMED_RELATIVE: 'kerabat tak bernama', COLLECTIVE_SPEAKER: 'pembicara kolektif', UNNAMED_SPEAKER: 'penulis tak bernama' };
 const EDGE_LABEL = { KIN: 'Sisi kerabat', ALIAS: 'Alias (satu pemegang pada satu waktu)', CANDIDATE_SAME_HOLDER: 'Mungkin pemegang yang sama (kandidat)', TITLE_CHAIN: 'Urutan tahun pada garis gelar yang sama', PLACE_LINK: 'Tempat yang sama (bukan kerabat)', SAME_PASSAGE: 'Kutipan sumber yang sama (bukan kerabat)', EXONYM_OF: 'Eksonim dari', EXONYM_CANDIDATE: 'Kandidat padanan eksonim' };
 const REL2P = { SEJALAN: 'sejalan dengan sumber primer', MEMPERLUAS: 'memperluas sumber primer', BERBEDA: 'berbeda dari sumber primer', KONTEKS: 'konteks' };
-const GRAPH_BASE = 'http://127.0.0.1:8089/__prototype/hetpainancontract/graph/';
+const GRAPH_BASE = '../graf/';
 const GRAPH_STATUS_LABEL = { UNRESOLVED: 'Belum terselesaikan', WEAK_CANDIDATE: 'Kandidat lemah' };
 const GRAF_STATUS_TEXT = 'Belum disetujui peneliti. Pemetaan ini kandidat, bukan identitas.';
 const TIMELINE_BASIS_TEXT = 'Kecocokan periode (dokumen sama, tahun berdekatan), bukan peristiwa yang sama';
@@ -38,8 +38,8 @@ const POL_COLOR = { HOSTILE: '--mar', SUBORDINATE: '--l1', ALLY: '--local', NEUT
 const LAYER_LABEL = { L1_VOC_TERM: 'istilah VOC (L1)', LOCAL_FORMULA: 'rumus lokal', UNCLEAR: 'tidak jelas' };
 
 function configureProdNav() {
-  if (!window.location.pathname.startsWith('/atlas/riset/')) return;
-  for (const id of ['link-dashboard', 'link-enclosure', 'link-signout']) {
+  if (!window.location.pathname.includes('/riset/')) return;
+  for (const id of ['link-dashboard', 'link-graf', 'link-enclosure', 'link-signout']) {
     const el = $(id);
     if (el) el.hidden = false;
   }
@@ -671,13 +671,9 @@ function linkList(rel, selfId) {
 function graphPlaceLinkHtml(graphPlace, graphPlaceLabel) {
   const tpId = typeof graphPlace === 'string' ? graphPlace.replace(/^TOPONYM:/, '') : '';
   if (/^TP-C\d{3}$/.test(tpId)) {
-    const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-    const url = isLocal
-      ? `${GRAPH_BASE}?place=${encodeURIComponent(tpId)}&networkMode=orang&orangLayer=candidates&view=network`
-      : '../jaringan/';
-    const label = isLocal
-      ? `Buka di graf (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗`
-      : `Buka Jaringan Pelabuhan (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗`;
+    const base = location.pathname.includes('/riset/') ? GRAPH_BASE : '../graph_v2/web/';
+    const url = `${base}?place=${encodeURIComponent(tpId)}&view=network`;
+    const label = `Buka di Graf v2 (${esc(graphPlaceLabel || tpId)} · ${esc(tpId)}) ↗`;
     return `<a class="graf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   }
   return `<span class="muted">${esc(graphPlaceLabel ? `${graphPlaceLabel} (tanpa tautan graf)` : 'tanpa tempat ber-ID TP-C (tanpa tautan graf)')}</span>`;

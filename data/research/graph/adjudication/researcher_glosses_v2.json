@@ -1,0 +1,107 @@
+{
+  "schema": "researcher_glosses_v2/1",
+  "note": "Glosa peneliti v2 (aditif di atas researcher_glosses.json v1). Hanya keterangan: tidak menyatukan identitas individu dan tidak menghapus ejaan asli sumber.",
+  "glosses": [
+    {
+      "gloss_id": "GLOSS-001",
+      "source_forms": ["Songy Pangouwers", "Songy Pagouwers", "Songy Pagou", "Songy Pagours"],
+      "researcher_stated_variants": ["Songy Paguwers"],
+      "gloss": "Orang Sungai Pagu",
+      "applies_to_label_contains": "Songy Pangouwers",
+      "authority": "pernyataan peneliti (Muhammad Ikbal), 2026-12-02",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "ETHNONYM"
+    },
+    {
+      "gloss_id": "GLOSS-002",
+      "source_forms": ["Maharadja Leyla"],
+      "researcher_stated_variants": ["Maharadja Lela"],
+      "gloss": "Maharajo Lelo (bentuk Minangkabau)",
+      "applies_to_label_contains": "Maharadja Leyla",
+      "authority": "pernyataan peneliti (Muhammad Ikbal), 2026-12-02",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "TITLE_FORM"
+    },
+    {
+      "gloss_id": "GLOSS-003",
+      "source_forms": ["Poety", "Poeti"],
+      "researcher_stated_variants": [],
+      "gloss": "Gelar (garis gelar), bukan satu orang: gelar pusako diwariskan, pemegang ke berapa belum ditetapkan.",
+      "applies_to_label_contains": "Poety",
+      "applies_to_label_prefixes": ["Poety /", "Governor Poety"],
+      "authority": "pernyataan peneliti (Muhammad Ikbal), 2026-12-02",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "TITLE_LINE"
+    },
+    {
+      "gloss_id": "GLOSS-004",
+      "source_forms": ["Radja Carbou", "Radja Carbao", "Radja Carbauw", "Radja Carbouw"],
+      "researcher_stated_variants": ["Raja Karbo"],
+      "gloss": "Gelar pusako/eksonim Belanda ('Koning van de buffels') untuk vryheer Painan–Bungo Pasang (CD III CDXLVII 1681; terpisah dari trah Bayang–Indrapura–Tarusan).",
+      "applies_to_label_contains": "Radja Carbou",
+      "authority": "pemutakhiran riset (Muhammad Ikbal), 2026-12-23",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "TITLE_LINE"
+    },
+    {
+      "gloss_id": "GLOSS-005",
+      "source_forms": ["Raden van India", "Raaden van India"],
+      "researcher_stated_variants": ["Raad van Indie"],
+      "gloss": "Jabatan/lembaga (Raad van Indië), bukan individu.",
+      "applies_to_label_contains": "Raden van India",
+      "authority": "pernyataan peneliti (Muhammad Ikbal), 2026-12-02",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "OFFICE"
+    },
+    {
+      "gloss_id": "GLOSS-006",
+      "source_forms": ["Radja Magsorssa", "radja Mangsorssa", "Radja Mangsor", "Radja Mansor Chia"],
+      "researcher_stated_variants": ["Raja Mansur Syah"],
+      "gloss": "Hipotesis peneliti: bentuk ejaan Belanda dari Raja Mansur Syah; nama ini dapat dipegang lebih dari satu orang (1640–1672).",
+      "applies_to_label_contains": "Radja Magsorssa",
+      "authority": "pernyataan peneliti (Muhammad Ikbal), 2026-12-02",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "NAME_FORM_HYPOTHESIS"
+    },
+    {
+      "gloss_id": "GLOSS-007",
+      "source_forms": ["Cottatenga", "Cotatenga", "Cotta Tenga", "Cottatengers"],
+      "researcher_stated_variants": ["Koto Tangah"],
+      "gloss": "Koto Tangah (kini kecamatan di Kota Padang); 'Cottatengers' = penduduk Koto Tangah.",
+      "applies_to_label_contains": "Cottatenga",
+      "applies_to_kind": "PLACE",
+      "authority": "pernyataan peneliti (Muhammad Ikbal), 2026-12-02",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "PLACE_IDENTIFICATION"
+    },
+    {
+      "gloss_id": "GLOSS-008",
+      "source_forms": ["Siery Nara", "Siry Narra", "Mamma Siry Narra", "panglima Sirinara"],
+      "researcher_stated_variants": ["Panglima Sri Nara"],
+      "gloss": "Pembakuan gelar/tokoh Salido asal Sungai Pagu ('Mamma' di DR1673 L8420 = gelar Mamak). Jabatan Gubernur/Panglima Salido adalah penamaan legalistik VOC.",
+      "applies_to_label_contains": "Nara",
+      "authority": "pembakuan Bab IV v2 (Muhammad Ikbal), 2026-12-23",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "TITLE_LINE"
+    },
+    {
+      "gloss_id": "GLOSS-009",
+      "source_forms": ["Radja d'Ilier", "Radja de Padang", "Panglima-radja", "Radja Darat", "Radia d'Ilhier"],
+      "researcher_stated_variants": ["Tuanku Panglima Raja di Hilir", "Raja di Padang"],
+      "gloss": "Pagar anti-konflasi: dalam CD4 DXCVII (19 Jun 1698), Panglima-radja, Radja d'Ilier, Radja de Padang, dan Radja Darat meneken terpisah secara simultan; Radia d'Ilhier Baros (1690/1698) terpisah di pantai utara.",
+      "applies_to_label_contains": "d'Ilier",
+      "authority": "audit anti-konflasi 2.8 (Muhammad Ikbal), 2026-12-24",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "ANTI_CONFLATION"
+    }
+  ]
+}
