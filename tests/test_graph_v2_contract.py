@@ -3,15 +3,19 @@ Jalankan: python3 -m unittest tests.test_graph_v2_contract -v
 """
 import hashlib
 import json
+import os
 import re
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from graph_v2 import build_graph_v2 as G2  # noqa: E402
+from graph_v2 import serve_local as SL2  # noqa: E402
 
 BANNED_RE = re.compile(
     r"\b(terbukti|dikonfirmasi|terkonfirmasi|mengonfirmasi|membuktikan|identik|pasti|mutlak|tuntas|confirmed|dominan)\b|orang yang sama",
@@ -170,6 +174,23 @@ class GraphV2ContractTests(unittest.TestCase):
 
         for geo_name in ("paksi_pesisir_selatan_v1.geojson", "banda_sapuluah_v1.geojson"):
             self.assertTrue((ROOT / "tools/graph_v2/web/data" / geo_name).is_file())
+
+    def test_serve_local_load_carto_key_and_app_js_no_overclaim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env_file = Path(tmp) / ".env"
+            env_file.write_text('# comment\nCARTO_BASEMAP_KEY="dummy-local-key"\n', encoding="utf-8")
+            with patch.dict(os.environ, {"CARTO_BASEMAP_KEY": "", "PUBLIC_CARTO_BASEMAP_KEY": ""}):
+                self.assertEqual(SL2.load_carto_key(env_file), "dummy-local-key")
+            with patch.dict(os.environ, {"CARTO_BASEMAP_KEY": "env-override-key"}):
+                self.assertEqual(SL2.load_carto_key(env_file), "env-override-key")
+
+        app_src = (ROOT / "tools/graph_v2/web/app.js").read_text(encoding="utf-8")
+        m_bif = re.search(r"const BIFURCATION_CHAINS = \[(.*?)\];", app_src, re.DOTALL)
+        self.assertIsNotNone(m_bif)
+        self.assertIsNone(BANNED_RE.search(m_bif.group(1)))
+        m_paradox = re.search(r'<div class="paradox-banner"[^>]*>(.*?)</div>', app_src, re.DOTALL)
+        self.assertIsNotNone(m_paradox)
+        self.assertIsNone(BANNED_RE.search(m_paradox.group(1)))
 
 
 if __name__ == "__main__":

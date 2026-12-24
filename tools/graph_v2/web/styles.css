@@ -650,3 +650,109 @@ select, input[type="search"], input[type="number"] {
   padding: 4px 8px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
 }
+
+.basemap-status-chip {
+  display: inline-block;
+  font-size: 0.73rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe9db;
+  color: #3a434d;
+  border: 1px solid var(--border);
+}
+
+.basemap-status-chip.is-osm {
+  background: #e7f3ef;
+  color: #155649;
+  border-color: #b7ddd2;
+}
+
+.leaflet-tile-pane.osm-dark-filter {
+  filter: invert(92%) hue-rotate(180deg) brightness(0.95) contrast(0.92);
+}
+
+.paradox-banner {
+  background: linear-gradient(135deg, #fcf8ee 0%, #f5efe0 100%);
+  border: 1px solid #dfd2b5;
+  border-left: 4px solid #b07d1c;
+  border-radius: 8px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #2c2822;
+}
+
+.paradox-banner strong { color: #7a5208; }
+
+.bifurcation-strip {
+  background: #fcfbf8;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.bifurcation-strip h3 {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-family: Georgia, serif;
+}
+
+.bifurcation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bif-card {
+  text-align: left;
+  background: #f9f6ee;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.bif-card:hover {
+  border-color: var(--accent);
+  background: #f3efe4;
+}
+
+.bif-card.active {
+  border-color: #b3261e;
+  background: #fdf2f0;
+  box-shadow: inset 0 0 0 1px #b3261e;
+}
+
+.bif-card .bif-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+}
+
+.bif-card .bif-title {
+  display: block;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #1e242b;
+  margin-bottom: 4px;
+}
+
+.bif-card p {
+  margin: 0 0 5px;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #3f4750;
+}
+
+.bif-card .bif-loc {
+  display: block;
+  font-size: 0.69rem;
+  color: var(--muted);
+}

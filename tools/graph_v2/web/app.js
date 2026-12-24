@@ -30,18 +30,65 @@
     svgEl: null,
     timeStackMode: 'domain',
     timeLineMode: 'n1',
+    timeScaleMode: 'place',
+    activeBifurcationId: '',
     mapTheme: 'light',
     mapPreset: 'westkust',
     mapShowBridges: true,
     mapShowPaksi: true,
     mapShowBanda: true,
     cartoKey: '',
+    basemapSource: 'carto',
+    basemapNote: '',
     paksiGeo: null,
     bandaGeo: null,
     leafletMap: null,
     leafletTileLayer: null,
     leafletLayers: {},
   };
+
+  const BIFURCATION_CHAINS = [
+    {
+      id: 'BIF-1663',
+      decade: '1660-an',
+      yearStart: 1600,
+      yearEnd: 1669,
+      spanLabel: '1600–1663',
+      title: 'Celah Legitimasi Awal & Penguncian Jabatan Adat VOC',
+      summary: 'Belum ditemukan bukti legitimasi Pagaruyung di Pantai Barat awal 1600-an (sebutan perdana Soltan Pagaroyongh 10 Mei 1641 muncul dari Rantau Timur). Sejak Traktat Painan 1663, VOC mengangkat jabatan adat (Panglima, Gouverneur, Stadhouder) menjadi jabatan struktural guna mengunci komunikasi & komando.',
+      locators: 'DR1640–1641 L15100; CD II CCCXVI; DR1663 L9977; NA 7612_0404',
+    },
+    {
+      id: 'BIF-1674',
+      decade: '1680-an',
+      yearStart: 1674,
+      yearEnd: 1687,
+      spanLabel: '1674–1686',
+      title: 'Wafat Agmetchia (17 Nov 1674) → Efek Berantai 1679–1686',
+      summary: 'Kematian satu tokoh pada 17 Nov 1674 memecah pedalaman (de buytenkant vs de binnenkant) → penolakan duta Zulthan Califatoela (1679) → audit materai Nader Verbond (1680) → Radja Piaman Para menjemput Limo Kaum & Samuel Potts (EIC) di Batang Kapas (1686).',
+      locators: 'GM III: 943–944; DR1679 L14732; DR1680 L41434; BL IOR G/35/198; NA 8492_0068',
+    },
+    {
+      id: 'BIF-1690',
+      decade: '1690-an',
+      yearStart: 1690,
+      yearEnd: 1699,
+      spanLabel: '1690–1695',
+      title: 'Penebusan 17 Budak Rote (1690) → Pengapalan Paksa Eenhoorn (1695)',
+      summary: 'Sebanyak 17 budak asal Rote menebus kemerdekaan tunai (50 & 40 rx) agar menetap di Pantai Barat, tetapi 5 tahun kemudian (7 Jan 1695) 92 budak tersehat dari tambang Salido justru dikapalkan ke Batavia tanpa emansipasi.',
+      locators: 'NA 8494_0183–0184; NA 8366_0014 (HTR-P2-08)',
+    },
+    {
+      id: 'BIF-1738',
+      decade: '1740-an',
+      yearStart: 1738,
+      yearEnd: 1742,
+      spanLabel: '1738–1742',
+      title: 'Likuidasi Salido (1738) → Ambruk Kroonenburg (1739) → Perang 1740–1741',
+      summary: 'Penutupan tambang (lastpost f 40.635, evakuasi 172+67 budak) diikuti desersi serdadu & ambruknya sudut selatan Pos Kroonenburg (18 Apr 1739, sewa huurlingen) → pecah perang lokal 1740–1741 (Abdul Jallil & Bandhara Sungai Tarab), meriam ditarik masuk, Radja Carbou mengungsi ke Sungai Pagu, lalu regent Salido memohon 4 serdadu Bugis (1742).',
+      locators: 'salida-1738.md L25–105, L5867; NA 8539_0116/0123; GM X: 655–656; NA 8542_0568/0758',
+    },
+  ];
 
   const DOMAIN_COLORS = {
     PAINAN_PASISIA: '#1d6f5f',
@@ -617,7 +664,14 @@
         if (placeById.has(e.target)) eps.push(e.target);
         pids = eps;
       }
-      pids.forEach((pid) => b.placeCounts.set(pid, (b.placeCounts.get(pid) || 0) + 1));
+      if (state.timeScaleMode === 'zone') {
+        pids.forEach((pid) => {
+          const z = placeById.get(pid)?.zone || 'LAINNYA';
+          b.placeCounts.set(z, (b.placeCounts.get(z) || 0) + 1);
+        });
+      } else {
+        pids.forEach((pid) => b.placeCounts.set(pid, (b.placeCounts.get(pid) || 0) + 1));
+      }
     });
 
     const jsdOf = (c1, c2) => {
@@ -656,6 +710,7 @@
         });
       }
       if (Math.abs(hRaw) < 1e-12) hRaw = 0;
+      const hMM = tot > 0 ? hRaw + ((k - 1) / (2 * tot * Math.LN2)) : 0;
       const n1 = tot > 0 ? Math.pow(2, hRaw) : 0;
       const j = k > 1 ? hRaw / Math.log2(k) : 0;
       const jsdPrev = prevCounts ? jsdOf(prevCounts, b.placeCounts) : null;
@@ -666,6 +721,7 @@
         activePlaces: k,
         uniqueLocators: b.locators.size,
         H: hRaw,
+        hMM,
         N1: n1,
         J: j,
         jsdPrev,
@@ -898,11 +954,17 @@
       const cx = (x + w / 2).toFixed(1);
       const jsdStr = r.jsdPrev !== null ? ` · JSD = ${r.jsdPrev.toFixed(3)}` : '';
       const turnMark = r.jsdPrev !== null && r.jsdPrev >= 0.4
-        ? `<polygon points="${cx},${padT - 11} ${Number(cx) + 4},${padT - 6} ${cx},${padT - 1} ${Number(cx) - 4},${padT - 6}" fill="#b3261e"><title>Titik balik geografi (JSD = ${r.jsdPrev.toFixed(3)} bit)</title></polygon>`
+        ? `<polygon points="${cx},${padT - 11} ${Number(cx) + 4},${padT - 6} ${cx},${padT - 1} ${Number(cx) - 4},${padT - 6}" fill="#b3261e"><title>Pergeseran spasial antar-dekade (JSD = ${r.jsdPrev.toFixed(3)} bit)</title></polygon>`
         : '';
+      const hasBif = BIFURCATION_CHAINS.find((c) => c.decade === r.decade);
+      const bifMark = hasBif
+        ? `<circle cx="${cx}" cy="${H - 33}" r="3.2" fill="#b07d1c" stroke="#fff" stroke-width="0.9"><title>Titik bifurkasi (${esc(hasBif.spanLabel)}): ${esc(hasBif.title)}</title></circle>`
+        : '';
+      const unitLbl = state.timeScaleMode === 'zone' ? 'zona' : 'wilayah';
+      const smallSampleNote = r.nEdges < 15 ? ' [Sampel kecil n<15 — jangan direduksi sebagai noise karena dapat menyimpan titik bifurkasi]' : '';
       return `<g class="time-bar-grp" data-decade-year="${r.startYear}" style="cursor:pointer">
-        <title>${esc(r.decade)}: ${r.nEdges} sisi · ${r.activePlaces} wilayah aktif · N₁ = ${r.N1.toFixed(1)} wilayah setara · H = ${r.H.toFixed(3)} bit · J = ${(r.J * 100).toFixed(0)}% · ${r.uniqueLocators} lokator unik${jsdStr}. Klik untuk saring dekade ini.</title>
-        ${turnMark}${segs}
+        <title>${esc(r.decade)}: ${r.nEdges} sisi · ${r.activePlaces} ${unitLbl} aktif · N₁ = ${r.N1.toFixed(1)} ${unitLbl} setara · H = ${r.H.toFixed(3)} bit (Miller–Madow ≈ ${r.hMM.toFixed(3)}) · J = ${(r.J * 100).toFixed(0)}% · ${r.uniqueLocators} lokator unik${jsdStr}${smallSampleNote}. Klik untuk saring dekade ini.</title>
+        ${turnMark}${segs}${bifMark}
         <text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="9.5" fill="#495057">'${String(r.startYear).slice(2)}</text>
       </g>`;
     }).join('');
@@ -923,10 +985,12 @@
       </circle>`;
     }).join('');
 
-    const rightUnit = state.timeLineMode === 'n1' ? `${maxOverlay.toFixed(0)} wil.` : state.timeLineMode === 'entropy' ? `${maxOverlay.toFixed(1)} bit` : `${maxOverlay.toFixed(0)} lok.`;
+    const rightUnit = state.timeLineMode === 'n1'
+      ? `${maxOverlay.toFixed(0)} ${state.timeScaleMode === 'zone' ? 'zona' : 'wil.'}`
+      : state.timeLineMode === 'entropy' ? `${maxOverlay.toFixed(1)} bit` : `${maxOverlay.toFixed(0)} lok.`;
     const comboLegend = stackSpecs.filter(([k]) => rows.some((r) => (r[stackField][k] || 0) > 0))
       .map(([, lbl, col]) => `<span class="legend-chip"><span class="legend-swatch" style="background:${col}"></span> ${esc(lbl)}</span>`)
-      .join('') + `<span class="legend-chip"><span class="legend-swatch" style="background:#b3261e;border-radius:50%"></span> ${state.timeLineMode === 'n1' ? 'Garis N₁(t) Wilayah Setara' : state.timeLineMode === 'entropy' ? 'Garis Shannon H(t) bit' : 'Garis Lokator Unik'}</span>`;
+      .join('') + `<span class="legend-chip"><span class="legend-swatch" style="background:#b3261e;border-radius:50%"></span> ${state.timeLineMode === 'n1' ? `Garis N₁(t) ${state.timeScaleMode === 'zone' ? 'Zona' : 'Wilayah'} Setara` : state.timeLineMode === 'entropy' ? 'Garis Shannon H(t) bit' : 'Garis Lokator Unik'}</span><span class="legend-chip"><span class="legend-swatch" style="background:#b07d1c;border-radius:50%"></span> Rantai Bifurkasi</span>`;
 
     const eiChartRows = [
       { label: 'Subgraf Aktif (Zona)', ei: dyn.eiActive.ei, detail: `E=${dyn.eiActive.ext} lintas zona, I=${dyn.eiActive.intl} dalam zona`, highlight: true },
@@ -942,14 +1006,29 @@
       return true;
     });
 
-    const peakTxt = dyn.peak ? `${dyn.peak.N1.toFixed(1)} wil. setara (${dyn.peak.decade})` : '—';
-    const peakSub = dyn.peak ? `H = ${dyn.peak.H.toFixed(3)} bit dari ${dyn.peak.activePlaces} wilayah aktif (${dyn.peak.nEdges} sisi)` : 'Tidak ada data bertahun';
+    const scaleWord = state.timeScaleMode === 'zone' ? 'zona' : 'wil.';
+    const peakTxt = dyn.peak ? `${dyn.peak.N1.toFixed(1)} ${scaleWord} setara (${dyn.peak.decade})` : '—';
+    const peakSub = dyn.peak ? `H = ${dyn.peak.H.toFixed(3)} bit (MM ≈ ${dyn.peak.hMM.toFixed(3)}) · ${dyn.peak.activePlaces} ${state.timeScaleMode === 'zone' ? 'zona' : 'wilayah'} (${dyn.peak.nEdges} sisi)` : 'Tidak ada data bertahun';
     const evenPct = Math.round((dyn.avgEvenness || 0) * 100);
     const rhoStr = dyn.spearmanRho !== null ? dyn.spearmanRho.toFixed(2) : '—';
     const rhoWarn = dyn.spearmanRho !== null && dyn.spearmanRho >= 0.7 ? 'sejalan kuat ketebalan arsip' : 'variasi relatif sebaran bukti';
     const isNarrowed = state.yearMin > 1600 || state.yearMax < 1784;
+    const bifCardsHtml = BIFURCATION_CHAINS.map((c) => {
+      const isOn = state.activeBifurcationId === c.id;
+      return `<button type="button" class="bif-card ${isOn ? 'active' : ''}" data-bif-id="${esc(c.id)}">
+        <div class="bif-head"><span class="badge">${esc(c.spanLabel)}</span><span class="badge">${esc(c.decade)}</span></div>
+        <strong class="bif-title">${esc(c.title)}</strong>
+        <p>${esc(c.summary)}</p>
+        <span class="bif-loc">Lokator: ${esc(c.locators)}</span>
+      </button>`;
+    }).join('');
 
     stage.innerHTML = `
+      <div class="paradox-banner" role="note">
+        <strong>Ketegangan Paradoks Makro × Efek Kupu-Kupu (Menolak Keniscayaan &amp; Nihilisme):</strong>
+        Ketika VOC mengunci jabatan adat menjadi jabatan struktural sejak 1663 demi sentralisasi komando, jejak pengawasan arsip justru menyebar ke puncak pada <strong>1680-an</strong> (<em>paradoks pengamat</em>). Namun entropi arsip makro tidak meramal takdir: justru pada fase sunyi berentropi-arsip rendah seperti <strong>1740-an</strong> (16 sisi) atau kematian tunggal <strong>Agmetchia 17 Nov 1674</strong>, gangguan mikro memercabangkan lintasan sejarah (<em>butterfly effect</em>). Dekade bersampel kecil tetap ditampilkan utuh agar tidak menyembunyikan titik bifurkasi.
+      </div>
+
       <div class="time-kpi-grid">
         <div class="time-kpi-card">
           <span class="k-label">Sebaran Efektif Puncak (N₁ = 2ᴴ)</span>
@@ -960,7 +1039,7 @@
           <span class="k-label">Kemerataan Spasial Pielou (J)</span>
           <strong class="k-val">${evenPct}% ${evenPct >= 75 ? 'Tersebar' : evenPct >= 50 ? 'Berimbang' : 'Terpusat'}</strong>
           <div class="mini-meter"><div class="mini-meter-fill" style="width:${evenPct}%"></div></div>
-          <span class="k-sub">0% = terpusat 1 simpul · 100% = merata lintas wilayah</span>
+          <span class="k-sub">Skala aktif: ${state.timeScaleMode === 'zone' ? '6 Zona Makro' : '47 Simpul Toponimi'}</span>
         </div>
         <div class="time-kpi-card">
           <span class="k-label">Keterbukaan Lintas-Zona (Krackhardt E–I)</span>
@@ -977,12 +1056,15 @@
       <div class="data-card" style="margin-bottom:12px">
         <div class="chart-toolbar">
           <div>
-            <h3 style="margin:0">Distribusi Sisi per Dekade &amp; Sebaran Wilayah Efektif N₁(t)</h3>
+            <h3 style="margin:0">Entropi Jejak Arsip &amp; Sebaran Wilayah Efektif N₁(t)</h3>
             <span class="muted-note">Klik batang dekade untuk menyaring linimasa &amp; tahun aktif (${dyn.datedCount} sisi bertahun).</span>
           </div>
           <div class="seg-group">
             ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1784</button>' : ''}
-            <span class="seg-label">Batang:</span>
+            <span class="seg-label">Skala:</span>
+            <button type="button" class="seg-btn ${state.timeScaleMode === 'place' ? 'active' : ''}" data-time-scale="place">47 Wilayah</button>
+            <button type="button" class="seg-btn ${state.timeScaleMode === 'zone' ? 'active' : ''}" data-time-scale="zone">6 Zona Makro</button>
+            <span class="seg-label" style="margin-left:6px">Batang:</span>
             <button type="button" class="seg-btn ${state.timeStackMode === 'domain' ? 'active' : ''}" data-time-stack="domain">Domain</button>
             <button type="button" class="seg-btn ${state.timeStackMode === 'tier' ? 'active' : ''}" data-time-stack="tier">Lapisan</button>
             <span class="seg-label" style="margin-left:6px">Garis:</span>
@@ -1000,9 +1082,15 @@
           ${barsHtml}
           <polyline fill="none" stroke="#b3261e" stroke-width="2" points="${linePts}"/>
           ${lineDots}
-          <text x="${padL}" y="${H - 5}" font-size="9" fill="#5e6873">◆ Penanda berlian = titik balik pergeseran geografi antar-dekade (JSD ≥ 0,40 bit) · Tanpa jitter sub-tahun</text>
+          <text x="${padL}" y="${H - 5}" font-size="9" fill="#5e6873">◆ Pergeseran JSD ≥ 0,40 bit · ● Rantai bifurkasi empiris · Tanpa jitter sub-tahun</text>
         </svg>` : '<p class="muted-note">Tidak ada sisi bertahun dalam kombinasi filter saat ini.</p>'}
       </div>
+
+      <section class="bifurcation-strip" aria-label="Rantai bifurkasi historis">
+        <h3>Titik Bifurkasi &amp; Rantai Efek Kupu-Kupu (Klik untuk Fokus Rentang Tahun)</h3>
+        <span class="muted-note">Menguji bagaimana pemicu mikro mengubah arah politik ketika entropi makro tidak menentukan hasil akhir.</span>
+        <div class="bifurcation-grid">${bifCardsHtml}</div>
+      </section>
 
       <div class="time-two-col">
         <div class="data-card">
@@ -1012,7 +1100,7 @@
         </div>
         <div class="data-card">
           <h3>Pergeseran Spasial Antar-Dekade (JSD) &amp; Multi-Klaim Keyser</h3>
-          <p class="muted-note">JSD ≈ 0 berarti konflik bertahan di tempat serupa; JSD ≥ 0,40 menandai pergeseran pusat arena.</p>
+          <p class="muted-note">JSD ≈ 0 berarti arsip bertahan di pusat wilayah serupa; JSD ≥ 0,40 menandai pergeseran pusat arena.</p>
           ${renderJsdLineSvg(rows)}
           <div style="margin-top:6px;padding-top:6px;border-top:1px solid #ece6d8;font-size:0.77rem">
             <strong>Klaim Keyser van Minangkabau (1680–1692):</strong>
@@ -1022,12 +1110,12 @@
       </div>
 
       <details class="method-accordion">
-        <summary>Cara Membaca Model Matematis &amp; Pagar Metodologis (Bebas-Hawkes)</summary>
+        <summary>Cara Membaca Paradoks Matematis &amp; Pagar Epistemik (Bebas-Hawkes)</summary>
         <ul>
-          <li><strong>Bilangan Efektif Hill N₁(t) = 2ᴴ⁽ᵗ⁾:</strong> mengubah entropi Shannon <em>H(t)</em> dari satuan bit menjadi <em>jumlah wilayah aktif setara</em>. Misalnya H = 4,295 bit pada 1680-an setara dengan ~19,6 wilayah berbobot seimbang.</li>
-          <li><strong>Kemerataan Pielou J(t) ∈ [0, 1]:</strong> memisahkan kondisi ketika arsip menumpuk di 1–2 pelabuhan (J mendekati 0%) versus tersebar merata di seluruh pantai barat (mendekati 100%).</li>
-          <li><strong>Divergensi Jensen–Shannon JSD(t−1, t):</strong> mengukur pergantian lokasi antar-dekade berurutan tanpa bias pembagian nol.</li>
-          <li><strong>Fano Factor &amp; Spearman ρ (Pagar Anti-Bias Arsip):</strong> nilai Fano &gt; 1 menandakan pengelompokan temporal (mis. 1680–1687 dan likuidasi 1733–1738), sedangkan ρ tinggi menunjukkan kepadatan bundel VOC ikut memengaruhi jumlah catatan. Jalur Hawkes waktu-titik lama berstatus arsip eksploratif; lihat rincian Model 2 &amp; Model 3 di <a href="../pemodelan/">Dasbor Pemodelan ↗</a>.</li>
+          <li><strong>Paradoks Splitting vs Zona (47 Wilayah ↔ 6 Zona Makro):</strong> memecah enklave menjadi beberapa simpul menaikkan <em>H(t)</em> secara mekanis; gunakan tombol <strong>Skala</strong> di atas untuk menguji ketahanan pola makro.</li>
+          <li><strong>Bilangan Efektif Hill N₁(t) = 2ᴴ⁽ᵗ⁾ &amp; Koreksi Miller–Madow:</strong> mengubah satuan bit menjadi jumlah unit aktif setara, sambil menampilkan koreksi bias sampel kecil di tooltip tanpa membuang dekade n&lt;15 seperti 1740-an.</li>
+          <li><strong>Divergensi Jensen–Shannon JSD(t−1, t):</strong> mengukur perpindahan lokasi pencatatan antar-dekade berurutan tanpa pembagian nol.</li>
+          <li><strong>Fano Factor &amp; Spearman ρ:</strong> Fano &gt; 1 menandakan pengelompokan temporal (1680–1687, 1733–1738), sedangkan ρ mengukur keterikatan terhadap ketebalan bundel VOC. Jalur Hawkes lama berstatus arsip eksploratif; lihat Model 2 &amp; Model 3 di <a href="../pemodelan/">Dasbor Pemodelan ↗</a>.</li>
         </ul>
       </details>
 
@@ -1041,6 +1129,12 @@
         </div>`).join('') || '<p class="muted-note">Tidak ada peristiwa linimasa dalam saringan ini.</p>'}
       </div>`;
 
+    stage.querySelectorAll('[data-time-scale]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.timeScaleMode = btn.dataset.timeScale;
+        renderTimeView(stage, sub);
+      });
+    });
     stage.querySelectorAll('[data-time-stack]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.timeStackMode = btn.dataset.timeStack;
@@ -1053,9 +1147,29 @@
         renderTimeView(stage, sub);
       });
     });
+    stage.querySelectorAll('[data-bif-id]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const c = BIFURCATION_CHAINS.find((x) => x.id === card.dataset.bifId);
+        if (!c) return;
+        if (state.activeBifurcationId === c.id) {
+          state.activeBifurcationId = '';
+          state.yearMin = 1600;
+          state.yearMax = 1784;
+        } else {
+          state.activeBifurcationId = c.id;
+          state.yearMin = c.yearStart;
+          state.yearMax = c.yearEnd;
+        }
+        document.getElementById('year-min').value = String(state.yearMin);
+        document.getElementById('year-max').value = String(state.yearMax);
+        syncUrl();
+        renderAll();
+      });
+    });
     const resetYearBtn = document.getElementById('btn-time-reset-years');
     if (resetYearBtn) {
       resetYearBtn.addEventListener('click', () => {
+        state.activeBifurcationId = '';
         state.yearMin = 1600;
         state.yearMax = 1784;
         document.getElementById('year-min').value = '1600';
@@ -1067,6 +1181,7 @@
     stage.querySelectorAll('[data-decade-year]').forEach((g) => {
       g.addEventListener('click', () => {
         const y0 = Number(g.dataset.decadeYear);
+        state.activeBifurcationId = '';
         state.yearMin = Math.max(1600, y0);
         state.yearMax = Math.min(1784, y0 + 9);
         document.getElementById('year-min').value = String(state.yearMin);
@@ -1120,17 +1235,59 @@
     }
   };
 
-  const applyCartoBasemap = () => {
+  const updateBasemapStatusChip = () => {
+    const chip = document.getElementById('basemap-status-chip');
+    if (!chip) return;
+    chip.textContent = state.basemapNote || 'Basemap: CARTO';
+    chip.classList.toggle('is-osm', state.basemapSource === 'osm_fallback');
+    const tilePane = state.leafletMap?.getPane('tilePane');
+    if (tilePane) {
+      tilePane.classList.toggle('osm-dark-filter', state.basemapSource === 'osm_fallback' && state.mapTheme === 'dark');
+    }
+  };
+
+  const applyCartoBasemap = (forceOsmFallback = false) => {
     if (!state.leafletMap || !window.L) return;
     if (state.leafletTileLayer) state.leafletMap.removeLayer(state.leafletTileLayer);
+    const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+    const useOsmLocal = forceOsmFallback || (isLocalHost && !state.cartoKey);
+
+    if (useOsmLocal) {
+      state.basemapSource = 'osm_fallback';
+      state.basemapNote = forceOsmFallback
+        ? 'Basemap: OpenStreetMap fallback (tile CARTO gagal/ditolak di lokal)'
+        : 'Basemap: OpenStreetMap lokal (CARTO_BASEMAP_KEY kosong di .env lokal; produksi aktif via /riset/graf/api/config)';
+      state.leafletTileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors",
+        maxZoom: 19,
+      }).addTo(state.leafletMap);
+      updateBasemapStatusChip();
+      return;
+    }
+
     const styleName = state.mapTheme === 'dark' ? 'dark_all' : 'light_all';
     const keySuffix = state.cartoKey ? `?key=${encodeURIComponent(state.cartoKey)}` : '';
     const tileUrl = `https://{s}.basemaps.cartocdn.com/${styleName}/{z}/{x}/{y}{r}.png${keySuffix}`;
-    state.leafletTileLayer = window.L.tileLayer(tileUrl, {
+    state.basemapSource = 'carto';
+    state.basemapNote = state.cartoKey
+      ? 'Basemap: CARTO (API key aktif)'
+      : 'Basemap: CARTO (CARTO_BASEMAP_KEY belum terpasang pada server)';
+    let errCount = 0;
+    const layer = window.L.tileLayer(tileUrl, {
       attribution: "&copy; <a href='https://carto.com/'>CARTO</a> &copy; OpenStreetMap contributors",
       subdomains: 'abcd',
       maxZoom: 19,
-    }).addTo(state.leafletMap);
+    });
+    if (isLocalHost) {
+      layer.on('tileerror', () => {
+        errCount += 1;
+        if (errCount >= 3 && state.basemapSource === 'carto') {
+          applyCartoBasemap(true);
+        }
+      });
+    }
+    state.leafletTileLayer = layer.addTo(state.leafletMap);
+    updateBasemapStatusChip();
   };
 
   const applyMapPreset = (presetKey) => {
@@ -1329,7 +1486,8 @@
           <span class="legend-chip"><span class="legend-swatch" style="background:#b07d1c"></span> Rantau Timur</span>
           <span class="legend-chip"><span class="legend-swatch" style="background:#4a5568"></span> Eksternal &amp; Diaspora</span>
           <span class="legend-chip"><span class="legend-swatch" style="background:#d9480f"></span> Terpilih / Mode Bandingkan</span>
-          <span class="muted-note">Basemap CARTO (API sama Atlas &amp; Enclosure) · Klik garis busur untuk daftar tokoh penghubung.</span>
+          <span id="basemap-status-chip" class="basemap-status-chip">Basemap: CARTO</span>
+          <span class="muted-note">Klik garis busur untuk daftar tokoh penghubung.</span>
         </div>
         <div id="graf-leaflet-map" class="leaflet-graf-map" role="region" aria-label="Peta spasial Leaflet dan CARTO Graf v2"></div>`;
 
@@ -1709,11 +1867,13 @@
       renderAll();
     });
     document.getElementById('year-min').addEventListener('change', (ev) => {
+      state.activeBifurcationId = '';
       state.yearMin = Math.max(1600, Number(ev.target.value) || 1600);
       syncUrl();
       renderAll();
     });
     document.getElementById('year-max').addEventListener('change', (ev) => {
+      state.activeBifurcationId = '';
       state.yearMax = Math.min(1784, Number(ev.target.value) || 1784);
       syncUrl();
       renderAll();
@@ -1745,6 +1905,7 @@
       state.selectedEdgeId = '';
       state.selectedMapPair = null;
       state.showAll = false;
+      state.activeBifurcationId = '';
       state.data.metadata.epistemic_tiers.forEach((t) => state.activeTiers.add(t.id));
       document.getElementById('place-search').value = '';
       document.getElementById('actor-search').value = '';
