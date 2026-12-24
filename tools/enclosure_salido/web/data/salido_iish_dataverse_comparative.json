@@ -51,20 +51,35 @@
       "mean_fl": 81.17,
       "max_fl": 117.6
     },
-    "padang_sumatra_dutch_fl_per_person": {
-      "count": 21,
+    "padang_voc_mine_era_1675_1700": {
+      "count": 4,
+      "min_fl": 76.8,
+      "median_fl": 76.8,
+      "mean_fl": 81.6,
+      "max_fl": 96.0
+    },
+    "padang_post_mine_private_1750_1780": {
+      "count": 17,
       "min_fl": 75.0,
-      "median_fl": 176.4,
-      "mean_fl": 189.06,
+      "median_fl": 210.0,
+      "mean_fl": 214.34,
       "max_fl": 375.0
     },
-    "madagascar_dutch_fl_per_person": {
+    "madagascar_voc_wholesale_1677_1686": {
+      "count": 8,
+      "min_fl": 24.78,
+      "median_fl": 44.0,
+      "mean_fl": 45.84,
+      "max_fl": 86.4
+    },
+    "madagascar_all_dutch_fl_per_person": {
       "count": 13,
       "min_fl": 4.32,
       "median_fl": 34.2,
       "mean_fl": 38.23,
       "max_fl": 86.4
-    }
+    },
+    "critical_methodological_note": "Agregasi naif Padang 1675–1780 mencampur transaksi borongan VOC era tambang (1675–1700: fl 76.80–96.00) dengan pasar notarial swasta pasca-tambang (1750–1780: ritel Tionghoa fl 150–375 vs penjual Melayu fl 75–90). Pembandingan yang adil harus memisahkan era tambang (1675–1700) terhadap Madagaskar borongan VOC (fl 24.78–45.85)."
   },
   "salido_consumption_comparison": {
     "nias_kostgeld_per_day_rx": 0.125,

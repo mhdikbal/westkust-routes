@@ -255,8 +255,8 @@
   async function init() {
     configureProdNav();
     const [encRes, iishRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261224g"))).then((r) => r.json()),
-      fetch("./data/salido_iish_dataverse_comparative.json?v=20261224g").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261224h"))).then((r) => r.json()),
+      fetch("./data/salido_iish_dataverse_comparative.json?v=20261224h").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223d"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./data/banda_sapuluah_v1.geojson?v=20261223d").then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -1363,6 +1363,21 @@
       links: [
         { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@6854/file/NL-HaNA_1.04.02_6854_0765", label: "Scan NA 6854_0765" }
       ]
+    },
+    {
+      id: "SUB-1733-PAGGER9372",
+      filterGroup: "PERLAWANAN",
+      period: "1733–1735",
+      category: "Kebakaran Tambang & Pembobolan Pagger",
+      title: "Kebakaran Tambang 7 Maret 1733, Mantan Pongal Cawal Jamporna Manad, & Pengakuan Pagger (NA 9372)",
+      trigger: "Kebakaran di Tambang Salido (7 Mar 1733) memicu kesaksian 2 budak Malabar (Nagappa, Carpa), Ranca van Macassar (9372_0237), pengakuan masuknya aktor Melayu (Joetam Radja Bano, Radja Marc, Radja Gumojang, Sipinge) ke pagger, serta penahanan mantan Pongal Cawal Jamporna Manad (9372_0195).",
+      accounting_impact: "Mengganggu kontinuitas produksi pasca-pembelian 190 budak Madagaskar (1732) dan memaksa Dewan Tambang (Willem Maurits Bruynink) menggelar Vergadering van Justitie langsung di tambang (19 Des 1734, 9372_0079).",
+      effect: "Menunjukkan bahwa batas pagar tambang (pagger) dan struktur pengamanan lokal (Pongal Cawal) bersifat berpori terhadap persekutuan maupun perselisihan internal di sekitar kompleks tambang (HTR_UNCHECKED, menunggu cek citra).",
+      links: [
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@9372/file/NL-HaNA_1.04.02_9372_0195", label: "Scan NA 9372_0195" },
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@9372/file/NL-HaNA_1.04.02_9372_0237", label: "Scan NA 9372_0237" },
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@9372/file/NL-HaNA_1.04.02_9372_0243", label: "Scan NA 9372_0243" }
+      ]
     }
   ];
 
@@ -2357,7 +2372,8 @@
       <section id="e6-iish-dataverse" style="margin-top:22px">
         <h3>E6 · Komparasi Sumber Luar DataverseNL / ESTA–IISH (<code>doi:10.34894/JPJJ0M</code> &amp; <code>ZXZNLL</code>)</h3>
         <div class="boundary-box" style="margin-bottom:10px">
-          <p style="margin:0 0 6px"><b>Perbandingan Harga Beli Budak BGB/VOC vs Biaya Konsumsi &amp; Penebusan Salido:</b> Data terbuka IISH (Van Rossum, <code>doi:10.34894/JPJJ0M</code>) mencatat harga beli/jual per jiwa (gulden Belanda): <b>Nias</b> (${esc(fmtStats(st.nias_dutch_fl_per_person))}), <b>Padang/Sumatra</b> (${esc(fmtStats(st.padang_sumatra_dutch_fl_per_person))}), dan <b>Madagaskar</b> (${esc(fmtStats(st.madagascar_dutch_fl_per_person))}).</p>
+          <p style="margin:0 0 6px"><b>Stratifikasi Harga Beli Budak BGB/VOC (Gulden Belanda/jiwa, <code>doi:10.34894/JPJJ0M</code>):</b> <b>Madagaskar Borongan VOC (1677–1686)</b> (${esc(fmtStats(st.madagascar_voc_wholesale_1677_1686))}) · <b>Nias (1679–1700)</b> (${esc(fmtStats(st.nias_dutch_fl_per_person))}) · <b>Padang Era Tambang VOC (1675–1700)</b> (${esc(fmtStats(st.padang_voc_mine_era_1675_1700))}) · <b>Padang Pasca-Tambang Swasta (1750–1780)</b> (${esc(fmtStats(st.padang_post_mine_private_1750_1780))}).</p>
+          <p style="margin:0 0 6px"><b>Peringatan Metodologis (Anti-Bias Agregasi):</b> ${esc(st.critical_methodological_note || "")}</p>
           <p style="margin:0 0 6px"><b>Kontras Biaya Pemeliharaan Tahunan:</b> ${esc(cmp.note || "")}</p>
           <p style="margin:0"><b>Dataset Terbatas (Agenda Konsultasi IISH Amsterdam):</b> Tiga dataset Madagaskar/VOC di DataverseNL masih berstatus <code>restricted=True</code> (<i>Jane Hooper</i> <code>doi:10.34894/CWOEDA</code>, <i>Rafaël Thiébaut</i> <code>doi:10.34894/BTZ0NE</code>, dan <i>VOC References</i> <code>doi:10.34894/16PABV</code>) dan dicatat sebagai prioritas akses saat kunjungan riset.</p>
         </div>

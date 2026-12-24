@@ -130,6 +130,24 @@ Pada saat yang sama, **inventaris aset tetap dan *consumptie* bahan (E4, `10` en
 
 Bersamaan dengan itu, **23 perkara *moral hazard* aparat VOC (`VOC-MC-01..23`)**—dari pembajakan `100+` budak oleh *Commandeur* Abraham Boudens ke Teluk Buton (`1697`, defisit `f 100.503`), pencucian ilegal `146.000 pond` *slam* oleh Gabriel Müller (`1689`), kartel *morshandel* pejabat hukum Padang (`1706–1718`, tekor `f 123.983`), manipulasi takaran minyak/lada/garam (`1693`, `1738`), hingga seleksi sepihak `40` budak terkuat (`8536_0320_GT`, `1738`)—berperan sebagai akselerator kerugian di bawah **kausalitas ganda (*double squeeze*)** menuju perintah penutupan dari *Heeren XVII* tanggal `10 November 1735` (*GM X* L979–985).
 
+### 4.2.5. Uji Kritis Komparasi Harga Budak IISH/DataverseNL (`doi:10.34894/JPJJ0M`) & Porositas Hukum-Wasiat (`NA 9372`, `6880`, `6847`, `6854`)
+
+Penelusuran silang terhadap dataset *Open Access* IISH/DataverseNL (`doi:10.34894/JPJJ0M`, Van Rossum, [salido_iish_dataverse_comparative.json](../data/research/enclosure_salido/salido_iish_dataverse_comparative.csv)) menuntut **disiplin stratifikasi periode dan jenis pasar** agar tidak jatuh ke bias agregasi lintas abad:
+
+| Lapisan Pasar & Periode (IISH `JPJJ0M`) | Jumlah Entri | Rentang Harga (`Dutch fl/jiwa`) | Median (`Dutch fl/jiwa`) | Catatan Kritis Akuntansi |
+| :--- | :---: | :---: | :---: | :--- |
+| **Madagaskar Borongan VOC (`1677–1686`)** | `8` | `fl 24,78 – 86,40` | **`fl 44,00`** | Terlihat 2–3× lebih murah di awal, tetapi tergerus mortalitas pelayaran (*Binnewijsend* `190 → 151`) |
+| **Nias (`1679–1700`)** | `5` | `fl 37,43 – 117,60` | **`fl 86,40`** | Tarif `GM` `36–49 rx/jiwa`; setara beban *kostgeld* tahunan Salido (`45,625 rx/th`) |
+| **Padang Era Tambang VOC (`1675–1700`)** | `4` | `fl 76,80 – 96,00` | **`fl 76,80`** | Pembanding sebanding (*apple-to-apple*) untuk era operasi aktif Tambang Salido |
+| **Padang Pasca-Tambang Swasta (`1750–1780`)** | `17` | `fl 75,00 – 375,00` | **`fl 210,00`** | Pasar notarial swasta (*NA 6904, 6991, 5708*); tidak boleh dicampur dengan era tambang `1675–1700` |
+
+Secara akuntansi, tabel di atas menjelaskan **paradoks arbitrase tenaga kerja Salido**: pembelian borongan dari Madagaskar tampak paling murah (`median fl 44,00`), tetapi biaya pelayaran, penyusutan di laut, dan biaya pemeliharaan tahunan di Salido (*kostgeld* Nias `1/8 rd:s/hari` = **`45,625 rx/tahun`**, `NA 8519_0041`) dalam satu tahun operasi sudah menyamai atau melampaui harga beli rata-rata budak Nias (`36–49 rx`) maupun tarif penebusan diri budak Rote `1690` (`40–50 rx`, `NA 8494_0184`). Sementara itu, tiga dataset Madagaskar/VOC lainnya di DataverseNL (`doi:10.34894/CWOEDA`, `BTZ0NE`, `16PABV`) masih berstatus `restricted=True` dan dicatat sebagai prioritas konsultasi arsip di IISH Amsterdam.
+
+Pada ranah hukum-wasiat dan yurisdiksi tambang (`HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI`, menunggu verifikasi citra NA di [lembar-verifikasi-citra-tier2-buku-gaji-enclosure.md](lembar-verifikasi-citra-tier2-buku-gaji-enclosure.md)), kontras antara buruh tambang Eropa, diaspora budak, dan aparat lokal terlihat pada tiga temuan baru:
+1. **Wasiat *Bergwercker* Eropa (`NA 6880_0701–0709`, `24 Feb 1733`):** Pekerja tambang *Jacob Broeg van Siefshooven* yang sakit di atas kapal *Meijenberg* (Batavia → Tanjung Harapan) berhak menyusun wasiat resmi di hadapan *boekhouder* Christoffel Hentzl agar hak *soldij* dan harta peninggalannya diteruskan secara hukum—berlawanan dengan budak tambang yang diperlakukan sebagai *roerende goederen*.
+2. **Emansipasi Diaspora Padang (`NA 6847_0829–0830` & `6854_0765–0766`):** Wasiat *Godefridus Weyerman* di Batavia melegasikan `100 rx` serta `Emancipatie brieven` bagi *Diana* dan pasangannya (`6847_0830`), sedangkan wasiat *Herman Gustaaff Coenraad Volkman* di Amboina (`27 Nov 1782`, dibuka `Jun 1784`) membebaskan **`Dina van Padang`** dengan biaya akta ditanggung *nalatenschap* plus legasi tunai **`25 rijxdaalder`**.
+3. **Kebakaran & Pembobolan *Pagger* Tambang (`NA 9372_0079, 0195, 0237, 0243–0257`, `1733–1735`):** Sidang *Vergadering van Justitie* bahkan digelar langsung di *Tambang Sillidase Goud mijn* (`19 Des 1734`), sedangkan mantan *Pongal Cawal* tambang (**`Jamporna Manad`**) dirantai ke Batavia (`27 Jan 1735`) atas tuduhan menyulut kebakaran `7 Maret 1733` yang disertai kesaksian 2 budak Malabar (**`Nagappa`**, **`Carpa`**), budak perempuan Makassar (**`Ranca`**), dan pengakuan 4 buruh/aktor Melayu (**`Joetam Radja Bano`**, **`Radja Marc`**, **`Radja Gumojang`**, **`Sipinge`**) yang menerobos *pagger* tambang.
+
 ---
 
 ## 4.3. Sintesis *Calculative Enclosure*, *Porous Enclave*, 9 Lajur Bifurkasi dari Bawah, dan Kontribusi Teoretis
