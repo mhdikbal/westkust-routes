@@ -1,5 +1,6 @@
 (() => {
   let DATA = null;
+  let IISH_COMP = null;
   let GLOSSARY = { dutch_wnt_entries: [], non_wnt_german_and_technical_terms: [] };
   let CARTO_KEY = "";
   let lastCitation = "";
@@ -253,8 +254,9 @@
 
   async function init() {
     configureProdNav();
-    const [encRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261223d"))).then((r) => r.json()),
+    const [encRes, iishRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261224g"))).then((r) => r.json()),
+      fetch("./data/salido_iish_dataverse_comparative.json?v=20261224g").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223d"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./data/banda_sapuluah_v1.geojson?v=20261223d").then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -262,6 +264,7 @@
       import("./js/atlas-route-geometry.mjs").catch(() => null)
     ]);
     DATA = encRes;
+    IISH_COMP = iishRes;
     GLOSSARY = {
       dutch_wnt_entries: Array.isArray(glossRes && glossRes.dutch_wnt_entries) ? glossRes.dutch_wnt_entries : [],
       non_wnt_german_and_technical_terms: Array.isArray(glossRes && glossRes.non_wnt_german_and_technical_terms) ? glossRes.non_wnt_german_and_technical_terms : []
@@ -1320,6 +1323,46 @@
         { kind: "vid", id: "RVJ-21", label: "RVJ-21 (3 Budak Nias)" },
         { kind: "vid", id: "RVJ-22", label: "RVJ-22 (Simaloua & Gisouw)" }
       ]
+    },
+    {
+      id: "SUB-1733-BROEG",
+      filterGroup: "MORTALITAS",
+      period: "24 Feb 1733",
+      category: "Wasiat Pekerja Tambang (Testamenten)",
+      title: "Wasiat Bergwercker Jacob Broeg van Siefshooven di Kapal Meijenberg (NA 6880_0701–0709)",
+      trigger: "Jacob Broeg van Siefshooven, pekerja tambang (bergwercker) dalam dinas VOC, jatuh sakit dalam pelayaran pulang di kapal Meijenberg dari Batavia menuju Tanjung Harapan (24 Feb 1733).",
+      accounting_impact: "Memperlihatkan jalur akuntansi personel Eropa tambang di luar pos Pantai Barat: wasiat kapal dicatat oleh boekhouder Christoffel Hentzl agar penyelesaian upah (soldij) dan warisan tidak tertahan di rekening terbuka VOC.",
+      effect: "Menyediakan pembanding langsung antara perlakuan hukum-akuntansi bagi pekerja tambang Eropa yang berhak mewariskan harta (6880_0701–0709) dengan pencatatan budak tambang sebagai roerende goederen (HTR_UNCHECKED, menunggu cek citra).",
+      links: [
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@6880/file/NL-HaNA_1.04.02_6880_0701", label: "Scan NA 6880_0701" }
+      ]
+    },
+    {
+      id: "SUB-1778-DIANA",
+      filterGroup: "PENEBUSAN",
+      period: "1778 (Testamenten)",
+      category: "Emansipasi Wasiat (Diana / Padang)",
+      title: "Pembebasan & Legasi 100 Rijksdaalder dalam Wasiat Godefridus Weyerman (NA 6847_0829–0830)",
+      trigger: "Mantan Gouverneur titulair & Commandeur Malabar Godefridus Weyerman menyusun wasiat di Batavia yang melegasikan 50 rijksdaalder masing-masing (total 100 rx) serta akta emansipasi bagi Diana dan pasangannya (6847_0830).",
+      accounting_impact: "Mengikat pelaksana wasiat (boedel) untuk menerbitkan emancipatiebrieven dalam 6 minggu pasca-wafat dan menyalurkan dana tunai bertahan hidup sesuai resolusi manumisi Batavia 1766 & 1773.",
+      effect: "Membuka jejak mobilitas diaspora perempuan asal Padang di jaringan rumah tangga elite VOC Batavia; status bacaan HTR masih memerlukan pemeriksaan visual langsung atas penyebutan asal Padang pada 6847_0829–0830.",
+      links: [
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@6847/file/NL-HaNA_1.04.02_6847_0829", label: "Scan NA 6847_0829" },
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@6847/file/NL-HaNA_1.04.02_6847_0830", label: "Scan NA 6847_0830" }
+      ]
+    },
+    {
+      id: "SUB-1782-DINA",
+      filterGroup: "PENEBUSAN",
+      period: "27 Nov 1782 / Jun 1784",
+      category: "Emansipasi Wasiat (Dina van Padang)",
+      title: "Pembebasan Dina van Padang & Legasi 25 Rijksdaalder di Amboina (NA 6854_0765)",
+      trigger: "Herman Gustaaff Coenraad Volkman (Baas der Huijstimmerlieden di Kastil Nieuw Victoria, Amboina) mewasiatkan pembebasan bagi 'de slavinne genaamt Dina van Padang' (27 Nov 1782, dibuka Jun 1784).",
+      accounting_impact: "Biaya penerbitan emancipatiebrieff dibebankan langsung ke harta warisan (nalatenschap), ditambah legasi tunai 25 rijksdaalder untuk Dina van Padang.",
+      effect: "Menunjukkan sebaran diaspora perempuan asal Padang hingga ke Maluku pada akhir abad ke-18 serta mekanisme hukum perdata VOC dalam membiayai biaya administrasi emansipasi dari boedel (HTR_UNCHECKED, menunggu cek citra).",
+      links: [
+        { url: "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@6854/file/NL-HaNA_1.04.02_6854_0765", label: "Scan NA 6854_0765" }
+      ]
     }
   ];
 
@@ -1334,7 +1377,11 @@
     }
     host.innerHTML = rows.map((item) => {
       const btns = item.links
-        .map((lnk) => `<button type="button" class="ev-link-btn" data-${esc(lnk.kind)}="${esc(lnk.id)}">${esc(lnk.label)}</button>`)
+        .map((lnk) =>
+          lnk.url
+            ? `<a class="ev-link-btn" href="${esc(lnk.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">${esc(lnk.label)} ↗</a>`
+            : `<button type="button" class="ev-link-btn" data-${esc(lnk.kind)}="${esc(lnk.id)}">${esc(lnk.label)}</button>`
+        )
         .join("");
       return `<article class="subaltern-bif-card">
         <div class="subaltern-bif-head">
@@ -2270,6 +2317,62 @@
         <p style="margin:4px 0 8px">Audit angka pembukuan Salido memerlukan pemetaan konversi antara satuan rekening Eropa (<i>gulden:stuivers:penningen</i>), koin sirkulasi Hindia (<i>rijksdaalder</i> + agio <i>opgelt</i> 4 <i>stuivers</i>, <i>paijement</i>, <i>ducaton</i>), serta bobot pengujian logam mulia (<i>Centner–Pond–Mark–Loth–Grein</i>) yang menjelaskan disparitas kurs leleh Batavia vs Amsterdam 1679 dan anomali aritmetika juru tulis <code>AN-001..AN-005</code>.</p>
         <div class="table-wrap" style="margin-bottom:12px"><table class="ledger-table"><thead><tr><th>Satuan Moneter</th><th>Subdivisi / Kurs</th><th>Konteks Pembukuan VOC</th><th>Rujukan</th></tr></thead><tbody>${e5CurRows}</tbody></table></div>
         <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Standar Bobot / Tarif Assay</th><th>Definisi Rasio</th><th>Penerapan di Salido</th><th>Tautan Anomali</th></tr></thead><tbody>${e5AsyRows}</tbody></table></div>
+      </section>
+      ${renderIishComparativeSection()}
+    `;
+  }
+
+  function renderIishComparativeSection() {
+    if (!IISH_COMP || !IISH_COMP.summary_stats) return "";
+    const st = IISH_COMP.summary_stats;
+    const cmp = IISH_COMP.salido_consumption_comparison || {};
+    const fmtStats = (o) => (o && o.count ? `${o.count} entri · min fl ${o.min_fl} · median fl ${o.median_fl} · rerata fl ${o.mean_fl} · maks fl ${o.max_fl}` : "—");
+    const sampleRows = (IISH_COMP.slave_price_rows || [])
+      .filter((r) => r.dutch_guilders_per_person != null && /Nias|Padang|Madagas/i.test(r.place_std || ""))
+      .slice(0, 10)
+      .map(
+        (r) => `<tr>
+          <td><code>${esc(r.year || r.date || "—")}</code></td>
+          <td>${esc(r.place_std)}</td>
+          <td>${r.n != null ? esc(String(r.n)) : "—"}</td>
+          <td>${r.price_raw != null ? `${esc(String(r.price_raw))} ${esc(r.currency || "")}` : "—"}</td>
+          <td><code>fl ${esc(Number(r.dutch_guilders_per_person).toFixed(2))}</code></td>
+          <td>${esc(r.source || "—")}</td>
+        </tr>`
+      )
+      .join("");
+    const bgbRows = (IISH_COMP.bgb_westkust_rows || [])
+      .slice(0, 8)
+      .map(
+        (r) => `<tr>
+          <td><code>${esc(r.year || r.book_year || "—")}</code></td>
+          <td>${esc(r.ship || "—")}</td>
+          <td>${esc(r.departure)} → ${esc(r.arrival)}</td>
+          <td>${r.n != null ? esc(String(r.n)) : "—"}</td>
+          <td>${r.dutch_guilders_per_slave != null ? `<code>fl ${esc(String(r.dutch_guilders_per_slave))}</code>` : "nvt"}</td>
+        </tr>`
+      )
+      .join("");
+    return `
+      <section id="e6-iish-dataverse" style="margin-top:22px">
+        <h3>E6 · Komparasi Sumber Luar DataverseNL / ESTA–IISH (<code>doi:10.34894/JPJJ0M</code> &amp; <code>ZXZNLL</code>)</h3>
+        <div class="boundary-box" style="margin-bottom:10px">
+          <p style="margin:0 0 6px"><b>Perbandingan Harga Beli Budak BGB/VOC vs Biaya Konsumsi &amp; Penebusan Salido:</b> Data terbuka IISH (Van Rossum, <code>doi:10.34894/JPJJ0M</code>) mencatat harga beli/jual per jiwa (gulden Belanda): <b>Nias</b> (${esc(fmtStats(st.nias_dutch_fl_per_person))}), <b>Padang/Sumatra</b> (${esc(fmtStats(st.padang_sumatra_dutch_fl_per_person))}), dan <b>Madagaskar</b> (${esc(fmtStats(st.madagascar_dutch_fl_per_person))}).</p>
+          <p style="margin:0 0 6px"><b>Kontras Biaya Pemeliharaan Tahunan:</b> ${esc(cmp.note || "")}</p>
+          <p style="margin:0"><b>Dataset Terbatas (Agenda Konsultasi IISH Amsterdam):</b> Tiga dataset Madagaskar/VOC di DataverseNL masih berstatus <code>restricted=True</code> (<i>Jane Hooper</i> <code>doi:10.34894/CWOEDA</code>, <i>Rafaël Thiébaut</i> <code>doi:10.34894/BTZ0NE</code>, dan <i>VOC References</i> <code>doi:10.34894/16PABV</code>) dan dicatat sebagai prioritas akses saat kunjungan riset.</p>
+        </div>
+        <div class="table-wrap" style="margin-bottom:12px">
+          <table class="ledger-table">
+            <thead><tr><th>Tahun</th><th>Wilayah (IISH)</th><th>Jumlah</th><th>Harga Asli</th><th>Dutch fl/jiwa</th><th>Sumber Arsip (JPJJ0M)</th></tr></thead>
+            <tbody>${sampleRows}</tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead><tr><th>Boekjaar</th><th>Kapal (BGB)</th><th>Rute</th><th>Jumlah</th><th>Dutch fl/jiwa</th></tr></thead>
+            <tbody>${bgbRows}</tbody>
+          </table>
+        </div>
       </section>
     `;
   }
