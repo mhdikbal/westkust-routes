@@ -29,6 +29,7 @@ Jalankan: docker compose exec backend python seed_linimasa_events.py
 """
 import csv
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -326,14 +327,30 @@ def _int(v):
         return None
 
 
+def _parse_source_page(raw_sp, raw_bp):
+    sp = (raw_sp or "").strip()
+    if sp:
+        m = re.search(r"\d+", sp)
+        if m:
+            return int(m.group(0))
+    bp = (raw_bp or "").strip()
+    if bp:
+        m = re.search(r"\d+", bp)
+        if m:
+            return int(m.group(0))
+    return 0
+
+
 def parse_row(row):
     source_document = _clean(row.get("source_document"))
     if source_document not in ALLOWED_SOURCE_DOCUMENTS:
         raise ValueError(f"source_document '{source_document}' tidak valid, harus salah satu dari {ALLOWED_SOURCE_DOCUMENTS}")
 
-    source_page = _clean(row.get("source_page"))
-    if not source_page:
-        raise ValueError("source_page wajib ada")
+    source_page_raw = _clean(row.get("source_page"))
+    book_page = _clean(row.get("book_page"))
+    source_page_int = _parse_source_page(source_page_raw, book_page)
+    if source_page_raw and _int(source_page_raw) is None and not book_page:
+        book_page = source_page_raw[:64]
 
     event_type = _clean(row.get("event_type"))
     if event_type not in ALLOWED_EVENT_TYPES:
@@ -360,8 +377,8 @@ def parse_row(row):
 
     return {
         "source_document": source_document,
-        "source_page": int(source_page),
-        "book_page": _clean(row.get("book_page")),
+        "source_page": source_page_int,
+        "book_page": book_page,
         "event_date_raw": _clean(row.get("event_date_raw")),
         "year": _int(row.get("year")),
         "event_type": event_type,

@@ -390,13 +390,13 @@ class LinimasaEvent(Base):
 
     source_document = Column(String(20), nullable=False, index=True)  # "1624-1629" | "1631-1634" | "1636" | "1637" | "1643-1644" | "1647-1648" | "1656-1657" | "1659" | "1661" | "1663" | "1664" | "1665" | "1681" | "CD1" | "CD2" | "CD3" | "CD4" | "CD5" | "CD6"
     source_page = Column(Integer, nullable=False, index=True)
-    book_page = Column(String(20), nullable=True)
-    event_date_raw = Column(String(50), nullable=True)   # mis. "10 Des 1632", "27 Maret 1663"; NULL = tak bertanggal jelas
+    book_page = Column(String(64), nullable=True)
+    event_date_raw = Column(String(200), nullable=True)   # mis. "10 Des 1632", "27 Maret 1663"; NULL = tak bertanggal jelas
     year = Column(Integer, nullable=True, index=True)     # utk sort/filter linimasa
 
     event_type = Column(String(20), nullable=False, index=True)  # "suksesi" | "perjanjian" | "konflik" | "diplomasi" | "administratif"
-    ruler_actor = Column(String(200), nullable=True)      # mis. "Sultan Iskandar Muda", "coninginne van Atchin", "Songypagouers"
-    title = Column(String(300), nullable=False)           # judul ringkas utk marker linimasa
+    ruler_actor = Column(String(300), nullable=True)      # mis. "Sultan Iskandar Muda", "coninginne van Atchin", "Songypagouers"
+    title = Column(String(500), nullable=False)           # judul ringkas utk marker linimasa
 
     era_slug = Column(String(40), nullable=True, index=True)  # "klaim-awal"|"ratu-puncak"|"perang-damai"|"retak-painan"|"pengusiran-penataan"
     # -- babak naratif utk halaman /linimasa, dikelompokkan dari rentang tahun yg BENAR2 punya
