@@ -7,6 +7,7 @@ pub const REQUIRED_LAYERS: &[&str] = &[
     "CD_CETAK",
     "DR_CETAK",
     "GM_CETAK",
+    "CD_CETAK",
     "PB_CETAK",
     "VOC_7964_DOCX",
     "HTR_UNCHECKED",
@@ -16,6 +17,7 @@ pub const ALLOWED_EVIDENCE_SOURCE_LAYERS: &[&str] = &[
     "CD_CETAK",
     "DR_CETAK",
     "GM_CETAK",
+    "CD_CETAK",
     "PB_CETAK",
     "VOC_7964_DOCX",
     "TRANSKRIPSI_PENELITI_DOCX",
@@ -50,6 +52,7 @@ pub const ALLOWED_SETTLEMENT_SOURCE_LAYERS: &[&str] = &[
     "CD_CETAK",
     "DR_CETAK",
     "GM_CETAK",
+    "CD_CETAK",
     "PB_CETAK",
     "VOC_7964_DOCX",
     "TRANSKRIPSI_PENELITI_DOCX",
@@ -117,6 +120,7 @@ pub const ALLOWED_PAYROLL_SOURCE_LAYERS: &[&str] = &[
     "TRANSKRIPSI_PENELITI_DOCX",
     "DR_CETAK",
     "GM_CETAK",
+    "CD_CETAK",
     "PB_CETAK",
 ];
 
@@ -126,7 +130,7 @@ pub const ALLOWED_HTR_READING_STATUSES: &[&str] = &[
     "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI",
 ];
 
-pub const OUTSIDE_BATCH_INVENTORIES: &[&str] = &["1369", "2287", "11255", "11257", "4858", "4862"];
+pub const OUTSIDE_BATCH_INVENTORIES: &[&str] = &["2287", "11255", "11257", "4858", "4862"];
 
 const BANNED_OVERCLAIM_TERMS: &[&str] = &[
     "terbukti",
@@ -354,6 +358,57 @@ pub struct PayrollLedgerRow {
 }
 
 #[derive(Clone, Debug)]
+pub struct VisumAfschrijvingRecord {
+    pub visum_id: String,
+    pub act_date: String,
+    pub death_date_recorded: String,
+    pub subjects_named: String,
+    pub subject_count: i64,
+    pub origin_recorded: String,
+    pub surgeon_name: String,
+    pub secretary_name: String,
+    pub commander_requester: String,
+    pub recorded_cause: String,
+    pub accounting_function: String,
+    pub source_layer: String,
+    pub file_path: String,
+    pub line_start: usize,
+    pub line_end: usize,
+    pub verbatim_excerpt: String,
+}
+
+#[derive(Clone, Debug)]
+pub struct EliteDebtContractRecord {
+    pub debt_id: String,
+    pub year: i64,
+    pub date_label: String,
+    pub local_counterparty: String,
+    pub site_scope: String,
+    pub contract_type: String,
+    pub amount_raw: String,
+    pub accounting_mechanism: String,
+    pub political_effect_note: String,
+    pub source_layer: String,
+    pub verification_status: String,
+    pub source_citation: String,
+}
+
+#[derive(Clone, Debug)]
+pub struct AssetConsumptieRecord {
+    pub asset_id: String,
+    pub year: i64,
+    pub date_label: String,
+    pub category: String,
+    pub item_name: String,
+    pub site_scope: String,
+    pub quantity_or_value_raw: String,
+    pub accounting_treatment: String,
+    pub source_layer: String,
+    pub verification_status: String,
+    pub source_citation: String,
+}
+
+#[derive(Clone, Debug)]
 pub struct EnclosureDataset {
     pub evidence: Vec<EvidenceRecord>,
     pub ship_manifests: Vec<ShipManifest>,
@@ -367,6 +422,10 @@ pub struct EnclosureDataset {
     pub mine_economics: Vec<MineEconomicsRecord>,
     pub voc_misconduct: Vec<VocMisconductCase>,
     pub payroll_ledgers: Vec<PayrollLedgerRow>,
+    pub visum_afschrijving: Vec<VisumAfschrijvingRecord>,
+    pub local_elite_debts: Vec<EliteDebtContractRecord>,
+    pub assets_consumptie: Vec<AssetConsumptieRecord>,
+    pub assay_currency_standards: Json,
 }
 
 pub fn normalize_for_quote_match(s: &str) -> String {
@@ -472,6 +531,24 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         root.join("data/research/enclosure_salido/salido_payroll_expense_ledgers.csv"),
     )
     .map_err(|e| format!("Failed to read salido_payroll_expense_ledgers.csv: {}", e))?;
+    let visum_raw = fs::read_to_string(
+        root.join("data/research/enclosure_salido/salido_visum_afschrijving_1736_1737.csv"),
+    )
+    .map_err(|e| format!("Failed to read salido_visum_afschrijving_1736_1737.csv: {}", e))?;
+    let debts_raw = fs::read_to_string(
+        root.join("data/research/enclosure_salido/salido_local_elite_debts_contracts.csv"),
+    )
+    .map_err(|e| format!("Failed to read salido_local_elite_debts_contracts.csv: {}", e))?;
+    let assets_raw = fs::read_to_string(
+        root.join("data/research/enclosure_salido/salido_assets_consumptie_liquidation.csv"),
+    )
+    .map_err(|e| format!("Failed to read salido_assets_consumptie_liquidation.csv: {}", e))?;
+    let assay_raw = fs::read_to_string(
+        root.join("data/research/enclosure_salido/salido_assay_currency_standards.json"),
+    )
+    .map_err(|e| format!("Failed to read salido_assay_currency_standards.json: {}", e))?;
+    let assay_currency_standards = crate::csv_json::parse_json(&assay_raw)
+        .map_err(|e| format!("Invalid salido_assay_currency_standards.json: {}", e))?;
 
     let mut evidence = Vec::new();
     for r in parse_csv(&corpus_raw)? {
@@ -807,6 +884,78 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         });
     }
 
+    let mut visum_afschrijving = Vec::new();
+    for r in parse_csv(&visum_raw)? {
+        let subject_count = req(&r, "subject_count")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid visum subject_count: {}", e))?;
+        let line_start = req(&r, "line_start")?
+            .parse::<usize>()
+            .map_err(|e| format!("Invalid visum line_start: {}", e))?;
+        let line_end = req(&r, "line_end")?
+            .parse::<usize>()
+            .map_err(|e| format!("Invalid visum line_end: {}", e))?;
+        visum_afschrijving.push(VisumAfschrijvingRecord {
+            visum_id: req(&r, "visum_id")?.to_string(),
+            act_date: req(&r, "act_date")?.to_string(),
+            death_date_recorded: req(&r, "death_date_recorded")?.to_string(),
+            subjects_named: req(&r, "subjects_named")?.to_string(),
+            subject_count,
+            origin_recorded: req(&r, "origin_recorded")?.to_string(),
+            surgeon_name: req(&r, "surgeon_name")?.to_string(),
+            secretary_name: req(&r, "secretary_name")?.to_string(),
+            commander_requester: req(&r, "commander_requester")?.to_string(),
+            recorded_cause: req(&r, "recorded_cause")?.to_string(),
+            accounting_function: req(&r, "accounting_function")?.to_string(),
+            source_layer: req(&r, "source_layer")?.to_string(),
+            file_path: req(&r, "file_path")?.to_string(),
+            line_start,
+            line_end,
+            verbatim_excerpt: req(&r, "verbatim_excerpt")?.to_string(),
+        });
+    }
+
+    let mut local_elite_debts = Vec::new();
+    for r in parse_csv(&debts_raw)? {
+        let year = req(&r, "year")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid debt year: {}", e))?;
+        local_elite_debts.push(EliteDebtContractRecord {
+            debt_id: req(&r, "debt_id")?.to_string(),
+            year,
+            date_label: req(&r, "date_label")?.to_string(),
+            local_counterparty: req(&r, "local_counterparty")?.to_string(),
+            site_scope: req(&r, "site_scope")?.to_string(),
+            contract_type: req(&r, "contract_type")?.to_string(),
+            amount_raw: req(&r, "amount_raw")?.to_string(),
+            accounting_mechanism: req(&r, "accounting_mechanism")?.to_string(),
+            political_effect_note: req(&r, "political_effect_note")?.to_string(),
+            source_layer: req(&r, "source_layer")?.to_string(),
+            verification_status: req(&r, "verification_status")?.to_string(),
+            source_citation: req(&r, "source_citation")?.to_string(),
+        });
+    }
+
+    let mut assets_consumptie = Vec::new();
+    for r in parse_csv(&assets_raw)? {
+        let year = req(&r, "year")?
+            .parse::<i64>()
+            .map_err(|e| format!("Invalid asset year: {}", e))?;
+        assets_consumptie.push(AssetConsumptieRecord {
+            asset_id: req(&r, "asset_id")?.to_string(),
+            year,
+            date_label: req(&r, "date_label")?.to_string(),
+            category: req(&r, "category")?.to_string(),
+            item_name: req(&r, "item_name")?.to_string(),
+            site_scope: req(&r, "site_scope")?.to_string(),
+            quantity_or_value_raw: req(&r, "quantity_or_value_raw")?.to_string(),
+            accounting_treatment: req(&r, "accounting_treatment")?.to_string(),
+            source_layer: req(&r, "source_layer")?.to_string(),
+            verification_status: req(&r, "verification_status")?.to_string(),
+            source_citation: req(&r, "source_citation")?.to_string(),
+        });
+    }
+
     Ok(EnclosureDataset {
         evidence,
         ship_manifests,
@@ -820,6 +969,10 @@ pub fn load_dataset(root: &Path) -> Result<EnclosureDataset, String> {
         mine_economics,
         voc_misconduct,
         payroll_ledgers,
+        visum_afschrijving,
+        local_elite_debts,
+        assets_consumptie,
+        assay_currency_standards,
     })
 }
 
@@ -1331,9 +1484,9 @@ pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<St
         }
     }
 
-    if ds.mine_economics.len() < 11 {
+    if ds.mine_economics.len() < 20 {
         errs.push(format!(
-            "Expected at least 11 mine_economics rows, found {}",
+            "Expected at least 20 mine_economics rows, found {}",
             ds.mine_economics.len()
         ));
     }
@@ -1464,6 +1617,94 @@ pub fn validate_dataset(ds: &EnclosureDataset, root: &Path) -> Result<(), Vec<St
         if !seen_pay_layers.contains(al) {
             errs.push(format!("Missing required payroll account_layer {}", al));
         }
+    }
+
+    if ds.visum_afschrijving.len() != 20 {
+        errs.push(format!(
+            "Expected exactly 20 visum_afschrijving rows, found {}",
+            ds.visum_afschrijving.len()
+        ));
+    }
+    let mut vis_ids = BTreeSet::new();
+    for v in &ds.visum_afschrijving {
+        if !vis_ids.insert(v.visum_id.clone()) {
+            errs.push(format!("Duplicate visum_id: {}", v.visum_id));
+        }
+        let analytical = format!(
+            "{} {} {} {} {} {}",
+            v.act_date, v.subjects_named, v.origin_recorded, v.surgeon_name, v.recorded_cause, v.accounting_function
+        );
+        validate_source_and_quote(
+            &v.visum_id,
+            &v.source_layer,
+            ALLOWED_PAYROLL_SOURCE_LAYERS,
+            "TRANSKRIPSI_MANUAL_PENELITI",
+            &analytical,
+            &v.file_path,
+            v.line_start,
+            v.line_end,
+            &v.verbatim_excerpt,
+            root,
+            &mut file_cache,
+            &mut errs,
+        );
+    }
+
+    if ds.local_elite_debts.len() < 8 {
+        errs.push(format!(
+            "Expected at least 8 local_elite_debts rows, found {}",
+            ds.local_elite_debts.len()
+        ));
+    }
+    let mut debt_ids = BTreeSet::new();
+    for d in &ds.local_elite_debts {
+        if !debt_ids.insert(d.debt_id.clone()) {
+            errs.push(format!("Duplicate debt_id: {}", d.debt_id));
+        }
+        if !ALLOWED_PAYROLL_SOURCE_LAYERS.contains(&d.source_layer.as_str()) {
+            errs.push(format!("{}: invalid source_layer {}", d.debt_id, d.source_layer));
+        }
+        let analytical = format!(
+            "{} {} {} {} {}",
+            d.local_counterparty, d.contract_type, d.amount_raw, d.accounting_mechanism, d.political_effect_note
+        );
+        if let Some(term) = find_banned_overclaim(&analytical) {
+            errs.push(format!("{}: banned overclaim term '{}'", d.debt_id, term));
+        }
+    }
+
+    if ds.assets_consumptie.len() < 10 {
+        errs.push(format!(
+            "Expected at least 10 assets_consumptie rows, found {}",
+            ds.assets_consumptie.len()
+        ));
+    }
+    let mut ast_ids = BTreeSet::new();
+    for a in &ds.assets_consumptie {
+        if !ast_ids.insert(a.asset_id.clone()) {
+            errs.push(format!("Duplicate asset_id: {}", a.asset_id));
+        }
+        if !ALLOWED_PAYROLL_SOURCE_LAYERS.contains(&a.source_layer.as_str()) {
+            errs.push(format!("{}: invalid source_layer {}", a.asset_id, a.source_layer));
+        }
+        let analytical = format!(
+            "{} {} {} {} {}",
+            a.category, a.item_name, a.quantity_or_value_raw, a.accounting_treatment, a.source_citation
+        );
+        if let Some(term) = find_banned_overclaim(&analytical) {
+            errs.push(format!("{}: banned overclaim term '{}'", a.asset_id, term));
+        }
+    }
+
+    if let Json::Obj(map) = &ds.assay_currency_standards {
+        if !map.contains_key("monetary_conversions") || !map.contains_key("assay_weights_standards") {
+            errs.push("assay_currency_standards missing monetary_conversions or assay_weights_standards".to_string());
+        }
+    } else {
+        errs.push("assay_currency_standards must be a JSON object".to_string());
+    }
+    if let Some(term) = find_banned_overclaim(&ds.assay_currency_standards.to_compact_string()) {
+        errs.push(format!("assay_currency_standards: banned overclaim term '{}'", term));
     }
 
     if errs.is_empty() {
@@ -2056,6 +2297,58 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
             ("account_layers", Json::Arr(pay_layers_meta)),
             ("rows", Json::Arr(pay_rows_json)),
         ])),
+        ("visum_afschrijving", Json::Arr(ds.visum_afschrijving.iter().map(|v| {
+            Json::obj(vec![
+                ("visum_id", Json::s(&v.visum_id)),
+                ("act_date", Json::s(&v.act_date)),
+                ("death_date_recorded", Json::s(&v.death_date_recorded)),
+                ("subjects_named", Json::s(&v.subjects_named)),
+                ("subject_count", Json::Int(v.subject_count)),
+                ("origin_recorded", Json::s(&v.origin_recorded)),
+                ("surgeon_name", Json::s(&v.surgeon_name)),
+                ("secretary_name", Json::s(&v.secretary_name)),
+                ("commander_requester", Json::s(&v.commander_requester)),
+                ("recorded_cause", Json::s(&v.recorded_cause)),
+                ("accounting_function", Json::s(&v.accounting_function)),
+                ("source_layer", Json::s(&v.source_layer)),
+                ("file_path", Json::s(&v.file_path)),
+                ("line_start", Json::Int(v.line_start as i64)),
+                ("line_end", Json::Int(v.line_end as i64)),
+                ("verbatim_excerpt", Json::s(&v.verbatim_excerpt)),
+            ])
+        }).collect())),
+        ("local_elite_debts", Json::Arr(ds.local_elite_debts.iter().map(|d| {
+            Json::obj(vec![
+                ("debt_id", Json::s(&d.debt_id)),
+                ("year", Json::Int(d.year)),
+                ("date_label", Json::s(&d.date_label)),
+                ("local_counterparty", Json::s(&d.local_counterparty)),
+                ("site_scope", Json::s(&d.site_scope)),
+                ("contract_type", Json::s(&d.contract_type)),
+                ("amount_raw", Json::s(&d.amount_raw)),
+                ("accounting_mechanism", Json::s(&d.accounting_mechanism)),
+                ("political_effect_note", Json::s(&d.political_effect_note)),
+                ("source_layer", Json::s(&d.source_layer)),
+                ("verification_status", Json::s(&d.verification_status)),
+                ("source_citation", Json::s(&d.source_citation)),
+            ])
+        }).collect())),
+        ("assets_consumptie", Json::Arr(ds.assets_consumptie.iter().map(|a| {
+            Json::obj(vec![
+                ("asset_id", Json::s(&a.asset_id)),
+                ("year", Json::Int(a.year)),
+                ("date_label", Json::s(&a.date_label)),
+                ("category", Json::s(&a.category)),
+                ("item_name", Json::s(&a.item_name)),
+                ("site_scope", Json::s(&a.site_scope)),
+                ("quantity_or_value_raw", Json::s(&a.quantity_or_value_raw)),
+                ("accounting_treatment", Json::s(&a.accounting_treatment)),
+                ("source_layer", Json::s(&a.source_layer)),
+                ("verification_status", Json::s(&a.verification_status)),
+                ("source_citation", Json::s(&a.source_citation)),
+            ])
+        }).collect())),
+        ("assay_currency_standards", ds.assay_currency_standards.clone()),
         ("summary", {
             let mut htr_status_counts: BTreeMap<String, i64> = BTreeMap::new();
             for p in &ds.htr_packets {
@@ -2127,6 +2420,9 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
                 ("total_mine_economics", Json::Int(ds.mine_economics.len() as i64)),
                 ("total_voc_misconduct", Json::Int(ds.voc_misconduct.len() as i64)),
                 ("total_payroll_ledgers", Json::Int(ds.payroll_ledgers.len() as i64)),
+                ("total_visum_afschrijving", Json::Int(ds.visum_afschrijving.len() as i64)),
+                ("total_local_elite_debts", Json::Int(ds.local_elite_debts.len() as i64)),
+                ("total_assets_consumptie", Json::Int(ds.assets_consumptie.len() as i64)),
                 ("opsi_coverage", Json::obj(vec![
                     ("opsi_a_gt_packets", Json::Int(opsi_a_gt)),
                     ("opsi_a_obp_packets", Json::Int(opsi_a_obp)),
@@ -2513,7 +2809,7 @@ mod tests {
             panic!("missing inventory_matrix");
         }
         if let Json::Arr(me) = &map["mine_economics"] {
-            assert!(me.len() >= 11);
+            assert!(me.len() >= 20);
         } else {
             panic!("missing mine_economics");
         }
@@ -2561,15 +2857,18 @@ mod tests {
             panic!("missing payroll_ledgers");
         }
         if let Json::Obj(sum) = &map["summary"] {
-            assert_eq!(sum["inventories_outside_batch"], Json::Int(6));
-            assert_eq!(sum["total_mine_economics"], Json::Int(11));
+            assert_eq!(sum["inventories_outside_batch"], Json::Int(5));
+            assert_eq!(sum["total_mine_economics"], Json::Int(20));
             assert_eq!(sum["total_voc_misconduct"], Json::Int(23));
             assert_eq!(sum["total_payroll_ledgers"], Json::Int(23));
+            assert_eq!(sum["total_visum_afschrijving"], Json::Int(20));
+            assert_eq!(sum["total_local_elite_debts"], Json::Int(8));
+            assert_eq!(sum["total_assets_consumptie"], Json::Int(10));
             if let Json::Obj(opsi) = &sum["opsi_coverage"] {
                 assert_eq!(opsi["opsi_a_gt_packets"], Json::Int(17));
                 assert_eq!(opsi["opsi_a_obp_packets"], Json::Int(28));
                 assert_eq!(opsi["opsi_b_transkribus_packets"], Json::Int(2));
-                assert_eq!(opsi["opsi_b_mine_economics_rows"], Json::Int(11));
+                assert_eq!(opsi["opsi_b_mine_economics_rows"], Json::Int(20));
                 assert_eq!(opsi["opsi_c_testamenten_packets"], Json::Int(14));
                 assert_eq!(opsi["opsi_c_testamenten_inventories"], Json::Int(39));
             } else {

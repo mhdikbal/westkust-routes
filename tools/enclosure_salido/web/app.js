@@ -539,6 +539,7 @@
     renderSubalternBifurcations();
     renderMisconduct();
     renderPayrollLedgers();
+    renderAkuntansiPanel();
     renderHtrPackets();
     renderMatriksNa();
     renderGlossary();
@@ -2029,6 +2030,7 @@
     renderSubalternBifurcations();
     renderMisconduct();
     renderPayrollLedgers();
+    renderAkuntansiPanel();
     renderHtrPackets();
     renderMatriksNa();
     if (map) setTimeout(() => map.invalidateSize(), 60);
@@ -2040,6 +2042,121 @@
     $("workspaceLayout").classList.remove("has-source");
     $("btn-toggle-source").setAttribute("aria-pressed", "false");
     if (map) setTimeout(() => map.invalidateSize(), 60);
+  }
+
+  function renderAkuntansiPanel() {
+    const host = $("akuntansiContent");
+    if (!host) return;
+    const me = DATA.mine_economics || [];
+    const vis = DATA.visum_afschrijving || [];
+    const debts = DATA.local_elite_debts || [];
+    const assets = DATA.assets_consumptie || [];
+    const std = DATA.assay_currency_standards || {};
+    const curList = std.monetary_conversions || [];
+    const asyList = std.assay_weights_standards || [];
+
+    const totalSubjects = vis.reduce((s, v) => s + (Number(v.subject_count) || 0), 0);
+
+    // E1 SVG timeline: key quantitative gulden/lease milestones without fabricating missing years
+    const milestones = [
+      { yr: "1674/75", lbl: "Westkust net +47,1k ƒ", val: 47120, pos: true },
+      { yr: "1677 (6m)", lbl: "Salido rugi -3,1k ƒ", val: 3100, pos: false },
+      { yr: "1682 awal", lbl: "Defisit awal -280k ƒ", val: 280000, pos: false },
+      { yr: "1687 Jun", lbl: "Jual 403,1k vs beban 473,1k ƒ", val: 403133, pos: true },
+      { yr: "1687 Jul", lbl: "Effecten 529,1k ƒ", val: 529078, pos: true },
+      { yr: "1695", lbl: "Transfer 92 budak 6,5k ƒ", val: 6520, pos: true },
+      { yr: "1733", lbl: "Tutup buku -164,4k ƒ", val: 164368, pos: false },
+      { yr: "1737/38", lbl: "Likuidasi -40,6k ƒ", val: 40635, pos: false },
+    ];
+    const maxV = Math.max(1, ...milestones.map((m) => m.val));
+    const W = 820, H = 190, padL = 50, padB = 34, barW = 70, gap = 22;
+    const svgBars = milestones.map((m, i) => {
+      const x = padL + i * (barW + gap);
+      const bh = Math.max(8, Math.round((m.val / maxV) * (H - padB - 24)));
+      const y = H - padB - bh;
+      const fill = m.pos ? "#1d6f5f" : "#b3261e";
+      return `<g>
+        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="3" fill="${fill}" opacity="0.88"></rect>
+        <text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="9.5" fill="#1e242b">${esc((m.val / 1000).toFixed(1))}k</text>
+        <text x="${x + barW / 2}" y="${H - 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e242b">${esc(m.yr)}</text>
+        <text x="${x + barW / 2}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="#5a6470">${esc(m.lbl.slice(0, 16))}</text>
+      </g>`;
+    }).join("");
+
+    const e1Rows = me.map((r) => `<tr>
+      <td><strong>${esc(r.year_fiscal)}</strong><br><span class="mono-meta">${esc(r.scope)}</span></td>
+      <td><span class="badge">${esc(r.metric_type)}</span><br><span class="mono-meta">${esc(r.period)}</span></td>
+      <td>${esc(r.revenue_raw || "—")}</td>
+      <td>${esc(r.cost_raw || "—")}</td>
+      <td><strong>${esc(r.net_raw || "—")}</strong>${r.ore_qty_raw ? `<br><span class="mono-meta">${esc(r.ore_qty_raw)}</span>` : ""}</td>
+      <td>${esc(r.confidence_note)}<br><span class="mono-meta">${esc(r.source_document)} (${esc(r.source_ref)})</span></td>
+    </tr>`).join("");
+
+    const e2Rows = vis.map((v) => `<tr>
+      <td><strong>${esc(v.visum_id)}</strong><br><span class="mono-meta">${esc(v.act_date)}</span></td>
+      <td><strong>${esc(v.subjects_named)}</strong> (${esc(String(v.subject_count))} jiwa)<br><span class="mono-meta">Asal: ${esc(v.origin_recorded)} · Wafat/Hilang: ${esc(v.death_date_recorded)}</span></td>
+      <td>${esc(v.surgeon_name)}<br><span class="mono-meta">Panitera: ${esc(v.secretary_name)}</span></td>
+      <td>${esc(v.recorded_cause)}<br><span class="mono-meta">${esc(v.accounting_function)}</span></td>
+      <td><em>"${esc(v.verbatim_excerpt)}"</em><br><span class="mono-meta">${esc(v.file_path)} L${esc(String(v.line_start))}–L${esc(String(v.line_end))}</span></td>
+    </tr>`).join("");
+
+    const e3Rows = debts.map((d) => `<tr>
+      <td><strong>${esc(d.debt_id)}</strong> · ${esc(String(d.year))}<br><span class="mono-meta">${esc(d.date_label)}</span></td>
+      <td><strong>${esc(d.local_counterparty)}</strong><br><span class="mono-meta">${esc(d.site_scope)}</span></td>
+      <td><span class="badge">${esc(d.contract_type)}</span><br><strong>${esc(d.amount_raw)}</strong></td>
+      <td>${esc(d.accounting_mechanism)}<br><span class="mono-meta">${esc(d.political_effect_note)}</span></td>
+      <td><span class="badge">${esc(d.verification_status)}</span><br><span class="mono-meta">${esc(d.source_citation)}</span></td>
+    </tr>`).join("");
+
+    const e4Rows = assets.map((a) => `<tr>
+      <td><strong>${esc(a.asset_id)}</strong> · ${esc(String(a.year))}<br><span class="mono-meta">${esc(a.category)}</span></td>
+      <td><strong>${esc(a.item_name)}</strong><br><span class="mono-meta">${esc(a.site_scope)}</span></td>
+      <td><strong>${esc(a.quantity_or_value_raw)}</strong></td>
+      <td>${esc(a.accounting_treatment)}</td>
+      <td><span class="badge">${esc(a.verification_status)}</span><br><span class="mono-meta">${esc(a.source_citation)}</span></td>
+    </tr>`).join("");
+
+    const e5CurRows = curList.map((c) => `<tr>
+      <td><strong>${esc(c.unit_name)}</strong></td>
+      <td>${esc(c.subdivision)}</td>
+      <td>${esc(c.voc_accounting_context)}</td>
+      <td><span class="mono-meta">${esc(c.source_ref)}</span></td>
+    </tr>`).join("");
+
+    const e5AsyRows = asyList.map((a) => `<tr>
+      <td><strong>${esc(a.measure)}</strong></td>
+      <td>${esc(a.ratio_definition)}</td>
+      <td>${esc(a.salido_application)}</td>
+      <td><span class="mono-meta">${esc(a.anomaly_crossref)}</span></td>
+    </tr>`).join("");
+
+    host.innerHTML = `
+      <section id="e1-neraca" style="margin-top:16px">
+        <h3>E1 · Deret Waktu Neraca &amp; Sewa Tambang Salido (1674–1738 · ${me.length} Baris)</h3>
+        <p class="mono-meta">Hijau = nilai jual / aset (Effecten) / transfer; Merah = kerugian / lastpost / defisit (satuan ribu gulden, tidak dijumlahkan lintas tahun).</p>
+        <div class="table-wrap" style="padding:10px;margin-bottom:10px">
+          <svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tonggak neraca Tambang Salido 1674-1738">${svgBars}</svg>
+        </div>
+        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tahun &amp; Cakupan</th><th>Metrik</th><th>Pendapatan / Aset</th><th>Beban</th><th>Saldo / Kuantitas</th><th>Catatan &amp; Sumber</th></tr></thead><tbody>${e1Rows}</tbody></table></div>
+      </section>
+      <section id="e2-visum" style="margin-top:22px">
+        <h3>E2 · Register 20 Akta Visum Forensik &amp; Afschrijving Budak (1736–1737 · ${vis.length} Akta, ${totalSubjects} Jiwa)</h3>
+        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tanggal Akta</th><th>Subjek &amp; Asal</th><th>Pemeriksa &amp; Panitera</th><th>Sebab &amp; Fungsi Akuntansi</th><th>Kutipan Naskah (<code>salida-1738.md</code>)</th></tr></thead><tbody>${e2Rows}</tbody></table></div>
+      </section>
+      <section id="e3-piutang" style="margin-top:22px">
+        <h3>E3 · Buku Piutang &amp; Kontrak Fiskal Elite Lokal (1681–1762 · ${debts.length} Entri)</h3>
+        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tahun</th><th>Pihak Lokal</th><th>Jenis &amp; Nominal</th><th>Mekanisme Pembukuan &amp; Dampak Politik</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e3Rows}</tbody></table></div>
+      </section>
+      <section id="e4-aset" style="margin-top:22px">
+        <h3>E4 · Inventaris Aset Tetap, Consumptie Bahan, &amp; Likuidasi Perkakas (1682–1741 · ${assets.length} Entri)</h3>
+        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Kategori</th><th>Item / Infrastruktur</th><th>Kuantitas / Nilai</th><th>Perlakuan Akuntansi</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e4Rows}</tbody></table></div>
+      </section>
+      <section id="e5-assay" style="margin-top:22px">
+        <h3>E5 · Standar Assay Kadar Bijih &amp; Konversi Kurs Moneter VOC</h3>
+        <div class="table-wrap" style="margin-bottom:12px"><table class="ledger-table"><thead><tr><th>Satuan Moneter</th><th>Subdivisi / Kurs</th><th>Konteks Pembukuan VOC</th><th>Rujukan</th></tr></thead><tbody>${e5CurRows}</tbody></table></div>
+        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Standar Bobot / Tarif Assay</th><th>Definisi Rasio</th><th>Penerapan di Salido</th><th>Tautan Anomali</th></tr></thead><tbody>${e5AsyRows}</tbody></table></div>
+      </section>
+    `;
   }
 
   function showEvidenceSource(eid) {

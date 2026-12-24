@@ -415,6 +415,58 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertEqual(len(pay["rows"]), len(rows))
         self.assertEqual(data["summary"]["total_payroll_ledgers"], len(rows))
 
+    def test_accounting_e1_to_e6_corpus_and_json_parity(self):
+        data = json.loads(VIZ_JSON.read_text(encoding="utf-8"))
+        # E1: mine_economics >= 20
+        self.assertGreaterEqual(len(data["mine_economics"]), 20)
+        self.assertEqual(data["summary"]["total_mine_economics"], len(data["mine_economics"]))
+
+        # E2: 20 visum acts verbatim matched
+        vis_csv = ROOT / "data/research/enclosure_salido/salido_visum_afschrijving_1736_1737.csv"
+        self.assertTrue(vis_csv.exists())
+        with open(vis_csv, newline="", encoding="utf-8") as fh:
+            vis_rows = list(csv.DictReader(fh))
+        self.assertEqual(len(vis_rows), 20)
+        self.assertEqual(len(data["visum_afschrijving"]), 20)
+        self.assertEqual(data["summary"]["total_visum_afschrijving"], 20)
+        salida_lines = (ROOT / "docs/transkripsi-1682-1738/md/salida-1738.md").read_text(encoding="utf-8").splitlines()
+        for r in vis_rows:
+            ls, le = int(r["line_start"]), int(r["line_end"])
+            seg = _norm("".join(salida_lines[ls - 1 : le]))
+            self.assertIn(_norm(r["verbatim_excerpt"]), seg, f"{r['visum_id']}: excerpt mismatch")
+            self.assertIsNone(BANNED_OVERCLAIM_RE.search(json.dumps(r, ensure_ascii=False)), r["visum_id"])
+
+        # E3: local_elite_debts >= 8
+        self.assertGreaterEqual(len(data["local_elite_debts"]), 8)
+        self.assertEqual(data["summary"]["total_local_elite_debts"], len(data["local_elite_debts"]))
+        for d in data["local_elite_debts"]:
+            self.assertIsNone(BANNED_OVERCLAIM_RE.search(json.dumps(d, ensure_ascii=False)), d.get("debt_id"))
+
+        # E4: assets_consumptie >= 10
+        self.assertGreaterEqual(len(data["assets_consumptie"]), 10)
+        self.assertEqual(data["summary"]["total_assets_consumptie"], len(data["assets_consumptie"]))
+        for a in data["assets_consumptie"]:
+            self.assertIsNone(BANNED_OVERCLAIM_RE.search(json.dumps(a, ensure_ascii=False)), a.get("asset_id"))
+
+        # E5: assay_currency_standards
+        std = data["assay_currency_standards"]
+        self.assertGreaterEqual(len(std["monetary_conversions"]), 6)
+        self.assertGreaterEqual(len(std["assay_weights_standards"]), 5)
+        self.assertIsNone(BANNED_OVERCLAIM_RE.search(json.dumps(std, ensure_ascii=False)))
+
+        # E6: NA 1369 updated to TERSEDIA_LOKAL; outside batch drops from 6 to 5; Tier 2 doc exists
+        inv_1369 = next(x for x in data["inventory_matrix"] if x["inventory"] == "1369")
+        self.assertEqual(inv_1369["local_status"], "TERSEDIA_LOKAL")
+        self.assertEqual(data["summary"]["inventories_outside_batch"], 5)
+        self.assertTrue((ROOT / "docs/lembar-verifikasi-citra-tier2-buku-gaji-enclosure.md").exists())
+
+        # UI HTML/JS checks: no banned overclaim words & Akuntansi tab present
+        app_js = (ROOT / "tools/enclosure_salido/web/app.js").read_text(encoding="utf-8")
+        idx_html = (ROOT / "tools/enclosure_salido/web/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-tab="akuntansi"', idx_html)
+        self.assertIn('id="panel-akuntansi"', idx_html)
+        self.assertIsNone(BANNED_OVERCLAIM_RE.search(app_js))
+
 
 if __name__ == "__main__":
     unittest.main()

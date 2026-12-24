@@ -140,6 +140,143 @@ impl Json {
     }
 }
 
+pub fn parse_json(input: &str) -> Result<Json, String> {
+    let bytes = input.as_bytes();
+    let mut pos = 0usize;
+    let skip_ws = |p: &mut usize| {
+        while *p < bytes.len() && matches!(bytes[*p], b' ' | b'\n' | b'\r' | b'\t') {
+            *p += 1;
+        }
+    };
+    fn parse_str(input: &str, p: &mut usize) -> Result<String, String> {
+        let bytes = input.as_bytes();
+        if *p >= bytes.len() || bytes[*p] != b'"' {
+            return Err(format!("Expected '\"' at byte {}", *p));
+        }
+        *p += 1;
+        let mut out = String::new();
+        while *p < bytes.len() {
+            let b = bytes[*p];
+            if b == b'"' {
+                *p += 1;
+                return Ok(out);
+            } else if b == b'\\' {
+                *p += 1;
+                if *p >= bytes.len() {
+                    return Err("Unterminated escape in JSON string".to_string());
+                }
+                match bytes[*p] {
+                    b'"' => out.push('"'),
+                    b'\\' => out.push('\\'),
+                    b'/' => out.push('/'),
+                    b'n' => out.push('\n'),
+                    b'r' => out.push('\r'),
+                    b't' => out.push('\t'),
+                    b'u' => {
+                        if *p + 4 >= bytes.len() {
+                            return Err("Invalid \\u escape in JSON".to_string());
+                        }
+                        let hex = &input[*p + 1..*p + 5];
+                        let code = u32::from_str_radix(hex, 16)
+                            .map_err(|_| format!("Invalid hex in \\u{}", hex))?;
+                        let ch = char::from_u32(code).ok_or_else(|| "Invalid unicode scalar".to_string())?;
+                        out.push(ch);
+                        *p += 4;
+                    }
+                    other => return Err(format!("Unsupported JSON escape \\{}", other as char)),
+                }
+                *p += 1;
+            } else {
+                let ch = input[*p..].chars().next().ok_or_else(|| "EOF in JSON string".to_string())?;
+                out.push(ch);
+                *p += ch.len_utf8();
+            }
+        }
+        Err("Unterminated JSON string".to_string())
+    }
+    fn parse_val(input: &str, p: &mut usize, skip_ws: &dyn Fn(&mut usize)) -> Result<Json, String> {
+        skip_ws(p);
+        let bytes = input.as_bytes();
+        if *p >= bytes.len() {
+            return Err("Unexpected EOF in JSON".to_string());
+        }
+        match bytes[*p] {
+            b'"' => Ok(Json::Str(parse_str(input, p)?)),
+            b'{' => {
+                *p += 1;
+                skip_ws(p);
+                let mut map = BTreeMap::new();
+                if *p < bytes.len() && bytes[*p] == b'}' {
+                    *p += 1;
+                    return Ok(Json::Obj(map));
+                }
+                loop {
+                    skip_ws(p);
+                    let k = parse_str(input, p)?;
+                    skip_ws(p);
+                    if *p >= bytes.len() || bytes[*p] != b':' {
+                        return Err(format!("Expected ':' after key '{}'", k));
+                    }
+                    *p += 1;
+                    let v = parse_val(input, p, skip_ws)?;
+                    map.insert(k, v);
+                    skip_ws(p);
+                    if *p < bytes.len() && bytes[*p] == b',' {
+                        *p += 1;
+                    } else if *p < bytes.len() && bytes[*p] == b'}' {
+                        *p += 1;
+                        break;
+                    } else {
+                        return Err("Expected ',' or '}' in JSON object".to_string());
+                    }
+                }
+                Ok(Json::Obj(map))
+            }
+            b'[' => {
+                *p += 1;
+                skip_ws(p);
+                let mut arr = Vec::new();
+                if *p < bytes.len() && bytes[*p] == b']' {
+                    *p += 1;
+                    return Ok(Json::Arr(arr));
+                }
+                loop {
+                    let v = parse_val(input, p, skip_ws)?;
+                    arr.push(v);
+                    skip_ws(p);
+                    if *p < bytes.len() && bytes[*p] == b',' {
+                        *p += 1;
+                    } else if *p < bytes.len() && bytes[*p] == b']' {
+                        *p += 1;
+                        break;
+                    } else {
+                        return Err("Expected ',' or ']' in JSON array".to_string());
+                    }
+                }
+                Ok(Json::Arr(arr))
+            }
+            b't' if input[*p..].starts_with("true") => { *p += 4; Ok(Json::Bool(true)) }
+            b'f' if input[*p..].starts_with("false") => { *p += 5; Ok(Json::Bool(false)) }
+            b'n' if input[*p..].starts_with("null") => { *p += 4; Ok(Json::Null) }
+            b'-' | b'0'..=b'9' => {
+                let start = *p;
+                if bytes[*p] == b'-' { *p += 1; }
+                while *p < bytes.len() && bytes[*p].is_ascii_digit() { *p += 1; }
+                let num = input[start..*p].parse::<i64>()
+                    .map_err(|e| format!("Invalid JSON integer '{}': {}", &input[start..*p], e))?;
+                Ok(Json::Int(num))
+            }
+            other => Err(format!("Unexpected byte '{}' in JSON at {}", other as char, *p)),
+        }
+    }
+    let val = parse_val(input, &mut pos, &skip_ws)?;
+    skip_ws(&mut pos);
+    if pos != bytes.len() {
+        return Err(format!("Trailing characters in JSON at byte {}", pos));
+    }
+    Ok(val)
+}
+
 fn push_escaped_str(s: &str, out: &mut String) {
     out.push('"');
     for ch in s.chars() {

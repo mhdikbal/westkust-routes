@@ -1,0 +1,85 @@
+{
+  "schema": "enclosure_salido_assay_currency/1.0",
+  "note": "Tabel referensi metodologis konversi satuan moneter VOC dan standar pengujian kadar bijih (assay) Tambang Salido (1670–1792). Digunakan untuk audit aritmetika dan penjelasan disparitas pembukuan tanpa penyatuan paksa antar-kurs.",
+  "monetary_conversions": [
+    {
+      "unit_id": "CUR-FL",
+      "unit_name": "Gulden (ƒ / fl.)",
+      "subdivision": "1 gulden = 20 stuivers = 320 penningen (1 stuiver = 16 penningen)",
+      "voc_accounting_context": "Satuan pembukuan utama negotieboek, lastpost, dan wesentlijke Effecten di Padang & Pulau Cingkuk (format f.X:Y:Z = gulden:stuivers:penningen).",
+      "source_ref": "De Vries & Van der Woude (1997); NA 8492_0274; salida-1738.md"
+    },
+    {
+      "unit_id": "CUR-RX",
+      "unit_name": "Rijksdaalder (rx / rd:s / rtx)",
+      "subdivision": "Tarif dasar 48 stuivers (= f. 2:8) atau konversi kas kolonial 50–60 stuivers; opgelt agio +4 stuivers per rx",
+      "voc_accounting_context": "Audit 8 Mei 1681 (PAY-1681-01, NA 1369_0650) membatasi kredit kas sisa pegawai wafat pada 50 stuivers/rx ke soldijboek dan membukukan opgelt 4 stuivers ke winst en verlies. Dipakai juga untuk tarif sewa tambang (80/160 rd), penebusan budak Rote (40–50 rx), kostgeld harian (1/8 rd/hari), & boedel 1762.",
+      "source_ref": "NA 1369_0650; NA 8494_0183; NA 8510_0030; NA 8519_0041; NA 6855_0613"
+    },
+    {
+      "unit_id": "CUR-RE",
+      "unit_name": "Spaanse Reaal / Realen",
+      "subdivision": "Umumnya dinilai ± 50–60 stuivers tergantung kurs lokal pantai barat",
+      "voc_accounting_context": "Satuan kontrak awal di pesisir Sumatra Barat & transaksi niaga non-Kompeni.",
+      "source_ref": "Corpus Diplomaticum II–III"
+    },
+    {
+      "unit_id": "CUR-DUC",
+      "unit_name": "Ducaton",
+      "subdivision": "± 63 stuivers (Belanda) / 78–80 stuivers (kurs Hindia)",
+      "voc_accounting_context": "Uang perak bernilai tinggi dalam pengiriman modal kas antarpos Batavia–Padang–Cingkuk.",
+      "source_ref": "NA 8519_0039; VOC OBP"
+    },
+    {
+      "unit_id": "CUR-PAI",
+      "unit_name": "Paijement (uang kecil / receh)",
+      "subdivision": "Pecahan kecil (stuivers / duiten) untuk pencairan harian",
+      "voc_accounting_context": "Krisis likuiditas Januari 1728 (PAY-1728-13, NA 8519_0039) mencatat kas Cingkuk tinggal 682¼ rd:s sehingga memerlukan 1.500 rd:s paijement untuk membayar kostgeld & goedemaanden.",
+      "source_ref": "NA 8519_0039"
+    },
+    {
+      "unit_id": "CUR-TAEL",
+      "unit_name": "Taël Emas (Taylen)",
+      "subdivision": "1 taël ≈ 1/6 Mark emas pada konversi Vogel 1687 (1.927 taylen = 321 Mark 2¾ Loth)",
+      "voc_accounting_context": "Satuan beli emas pasar lokal Pantai Barat (mis. 2.324 taël pada 1683; pengapalan den Bruyn 1.927 taylen pada 24 Jun 1687).",
+      "source_ref": "GM IV p.600; buku-vogel-1690 p.501–503"
+    }
+  ],
+  "assay_weights_standards": [
+    {
+      "std_id": "ASY-WT-1",
+      "measure": "Bobot Bijih: Centner (Ctr) & Pond (Pf)",
+      "ratio_definition": "1 Centner ≈ 100 Pond (Amsterdamsche gewicht)",
+      "salido_application": "Laporan akhir Juni 1687 mencatat 5.785 Ctr 12 Pf bijih; kapal America (1685/86) mengangkut 26.139 Pf bijih senilai f 26.241.",
+      "anomaly_crossref": "AN-001..AN-004 (NA 7964_0039/0041)"
+    },
+    {
+      "std_id": "ASY-WT-2",
+      "measure": "Bobot Logam Mulia: Mark, Loth (Lood), & Grein (Gr)",
+      "ratio_definition": "1 Mark = 16 Loth (Lood); 1 Loth = 18 Grein (pada sistem pengujian assay Jerman/VOC Salido)",
+      "salido_application": "Pengujian ganda (dual-assayer) Vogel & Hoffman (1682) melaporkan hasil lebur per 100 pond bijih ke dalam Mark, Loth, dan Grein perak & emas.",
+      "anomaly_crossref": "AN-004 (NA 7964_0041: 1 mk 14 lt 7 gr vs f 621:11:15) & 7964_0128_GT (13 lt + 2 lt dijumlahkan juru tulis menjadi 14 lt)"
+    },
+    {
+      "std_id": "ASY-RATE-1679",
+      "measure": "Disparitas Kurs Leleh Bijih Batavia vs Amsterdam (1679)",
+      "ratio_definition": "100 pond bijih di Batavia = f 112 emas + f 142 perak (= f 254/100 pond) vs 1.000 pond di Amsterdam = f 1.525 (f 152,5/100 pond)",
+      "salido_application": "Menjelaskan perdebatan efisiensi peleburan di lokasi vs pengiriman bijih mentah ke Eropa.",
+      "anomaly_crossref": "GM IV 04/p0262.xml (1679)"
+    },
+    {
+      "std_id": "ASY-RATE-1687",
+      "measure": "Tarif Valuasi Resmi Vogel (Juni 1687)",
+      "ratio_definition": "Perak dinilai 25 gulden/Mark; Emas dinilai 142 Thaler (355 gulden)/Mark",
+      "salido_application": "Menghasilkan nilai jual 5.785 Ctr bijih sebesar f 403.133:0:2 (dari 14.123 Mark 10⅓ Loth perak + 281¾ Mark 16½ Grein emas).",
+      "anomaly_crossref": "buku-vogel-1690 p.503–504"
+    },
+    {
+      "std_id": "ASY-LOSS",
+      "measure": "Batas Toleransi Susut Pengujian (< 3%)",
+      "ratio_definition": "Selisih antara sampel pembukuan uji dan hasil lebur akhir ditoleransi di bawah 3%",
+      "salido_application": "Dipakai untuk memisahkan susut teknis wajar dari anomali penjumlahan atau dugaan pencurian/penyelundupan bijih.",
+      "anomaly_crossref": "AN-001..AN-005 & VOC-MC-18 (pencucian 146.000 pond slam 1689)"
+    }
+  ]
+}
