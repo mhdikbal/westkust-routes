@@ -425,16 +425,24 @@
   const renderPlaceList = (sub) => {
     const nodeByKey = sub?.nodeByKey || new Map(state.data.nodes.map((n) => [n.key, n]));
     const actorSetsByPlace = new Map();
+    const actorSetsAll = new Map();
     state.data.edges.forEach((e) => {
-      if (!edgeMatchesFilter(e, nodeByKey, { applyPlace: false })) return;
+      if (!edgeMatchesFilter(e, nodeByKey, { domainOverride: 'ALL', applyPlace: false })) return;
       const sn = nodeByKey.get(e.source);
       const tn = nodeByKey.get(e.target);
       if (!state.showEvidenceNodes && (isEvidenceNode(sn) || isEvidenceNode(tn))) return;
+      const inDomain = state.domain === 'ALL' || hasDomain(e);
       (e.place_ids || []).forEach((pid) => {
-        if (!actorSetsByPlace.has(pid)) actorSetsByPlace.set(pid, new Set());
-        const s = actorSetsByPlace.get(pid);
-        if (sn && sn.kind !== 'PLACE') s.add(sn.key);
-        if (tn && tn.kind !== 'PLACE') s.add(tn.key);
+        if (!actorSetsAll.has(pid)) actorSetsAll.set(pid, new Set());
+        const sAll = actorSetsAll.get(pid);
+        if (sn && sn.kind !== 'PLACE') sAll.add(sn.key);
+        if (tn && tn.kind !== 'PLACE') sAll.add(tn.key);
+        if (inDomain) {
+          if (!actorSetsByPlace.has(pid)) actorSetsByPlace.set(pid, new Set());
+          const sDom = actorSetsByPlace.get(pid);
+          if (sn && sn.kind !== 'PLACE') sDom.add(sn.key);
+          if (tn && tn.kind !== 'PLACE') sDom.add(tn.key);
+        }
       });
     });
 
@@ -454,13 +462,17 @@
     const html = Object.entries(grouped).map(([zone, items]) => {
       const rows = items.map((p) => {
         const cnt = actorSetsByPlace.get(p.place_id)?.size || 0;
+        const cntAll = actorSetsAll.get(p.place_id)?.size || 0;
         const cls = [
           p.place_id === state.place ? 'is-selected' : (p.place_id === state.comparePlace ? 'is-compare' : ''),
           cnt === 0 ? 'is-empty-in-domain' : '',
         ].filter(Boolean).join(' ');
-        return `<button type="button" class="place-item ${cls}" data-place-id="${esc(p.place_id)}">
+        const metaTxt = state.domain === 'ALL'
+          ? `${cntAll} aktor`
+          : `${cnt < cntAll ? `${cnt}/${cntAll}` : cnt} aktor`;
+        return `<button type="button" class="place-item ${cls}" data-place-id="${esc(p.place_id)}" data-cnt-domain="${cnt}" data-cnt-all="${cntAll}">
           <span>${esc(p.canonical_label)}</span>
-          <span class="place-meta">${esc(cnt)} aktor</span>
+          <span class="place-meta">${esc(metaTxt)}</span>
         </button>`;
       }).join('');
       return `<div class="zone-heading">${esc(ZONE_LABELS[zone] || zone)}</div>${rows}`;
@@ -469,6 +481,13 @@
 
     document.querySelectorAll('[data-place-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const cntDom = Number(btn.dataset.cntDomain || 0);
+        const cntAll = Number(btn.dataset.cntAll || 0);
+        if (state.domain !== 'ALL' && (cntDom === 0 || (cntDom <= 2 && cntAll > cntDom * 3))) {
+          state.domain = 'ALL';
+          const sel = document.getElementById('select-domain');
+          if (sel) sel.value = 'ALL';
+        }
         state.place = btn.dataset.placeId;
         state.selectedKey = state.place;
         state.selectedEdgeId = '';
@@ -903,7 +922,8 @@
 
   const computeDynamicTemporal = (sub) => {
     const placeById = new Map(state.data.places.map((p) => [p.place_id, p]));
-    const datedEdges = sub.activeEdges.filter(
+    const fullEdges = sub.allActiveEdges || sub.activeEdges;
+    const datedEdges = fullEdges.filter(
       (e) => typeof e.year_start === 'number' && e.year_start >= 1600 && e.year_start <= 1789,
     );
 
@@ -1047,7 +1067,7 @@
 
     const actorPlaces = new Map();
     const pairKeys = new Set();
-    sub.activeEdges.forEach((e) => {
+    fullEdges.forEach((e) => {
       const pids = (e.place_ids || []).filter((p) => placeById.has(p));
       for (let i = 0; i < pids.length; i += 1) {
         for (let j = i + 1; j < pids.length; j += 1) {
@@ -1479,7 +1499,7 @@
       return '1760s+';
     };
     const counts = {};
-    sub.activeEdges.forEach((e) => {
+    (sub.allActiveEdges || sub.activeEdges).forEach((e) => {
       const d = decOf(e.year_start || 1660);
       (e.place_ids || []).forEach((pid) => {
         counts[pid] = counts[pid] || {};
@@ -1617,9 +1637,11 @@
 
   const computeMapPairs = (sub) => {
     const placeSet = new Set(state.data.places.map((p) => p.place_id));
+    const focusTargets = new Set([state.place, state.comparePlace].filter(Boolean));
     const pairMap = new Map();
     const recordPair = (p1, p2, actorNode, edgeObj, strong) => {
       if (!p1 || !p2 || p1 === p2 || !placeSet.has(p1) || !placeSet.has(p2)) return;
+      if (focusTargets.size && !focusTargets.has(p1) && !focusTargets.has(p2)) return;
       const [a, b] = p1 < p2 ? [p1, p2] : [p2, p1];
       const key = `${a}__${b}`;
       if (!pairMap.has(key)) pairMap.set(key, { a, b, actors: new Map(), edges: [], hasStrong: false });
@@ -1629,10 +1651,17 @@
       if (strong) rec.hasStrong = true;
     };
 
+    const mapEdges = sub.allActiveEdges || sub.activeEdges;
     const actorPlaces = new Map();
+    const focusActors = new Set();
     const STRONG_TIERS = new Set(['REVIEWED_G6', 'KORPUS_CETAK', 'HTR_DIVERIFIKASI_PENELITI', 'TRANSKRIPSI_PENELITI_DOCX', 'GT_PAGEXML_NA']);
 
-    sub.activeEdges.forEach((e) => {
+    const addActorPlace = (ak, pid, edge, strong) => {
+      if (!actorPlaces.has(ak)) actorPlaces.set(ak, []);
+      actorPlaces.get(ak).push({ pid, edge, strong });
+    };
+
+    mapEdges.forEach((e) => {
       const strong = STRONG_TIERS.has(e.epistemic_tier);
       const pids = e.place_ids || [];
       for (let i = 0; i < pids.length; i += 1) {
@@ -1643,15 +1672,29 @@
       const sn = sub.nodeByKey.get(e.source);
       const tn = sub.nodeByKey.get(e.target);
       if (sn && tn) {
-        if (sn.kind !== 'PLACE' && tn.kind === 'PLACE') {
-          if (!actorPlaces.has(sn.key)) actorPlaces.set(sn.key, []);
-          actorPlaces.get(sn.key).push({ pid: tn.key, edge: e, strong });
-        } else if (tn.kind !== 'PLACE' && sn.kind === 'PLACE') {
-          if (!actorPlaces.has(tn.key)) actorPlaces.set(tn.key, []);
-          actorPlaces.get(tn.key).push({ pid: sn.key, edge: e, strong });
+        if (sn.kind !== 'PLACE') focusActors.add(sn.key);
+        if (tn.kind !== 'PLACE') focusActors.add(tn.key);
+        if (!focusTargets.size) {
+          if (sn.kind !== 'PLACE' && tn.kind === 'PLACE') addActorPlace(sn.key, tn.key, e, strong);
+          else if (tn.kind !== 'PLACE' && sn.kind === 'PLACE') addActorPlace(tn.key, sn.key, e, strong);
         }
       }
     });
+
+    if (focusTargets.size) {
+      state.data.edges.forEach((e) => {
+        if (!edgeMatchesFilter(e, sub.nodeByKey, { applyPlace: false })) return;
+        const sn = sub.nodeByKey.get(e.source);
+        const tn = sub.nodeByKey.get(e.target);
+        if (!sn || !tn) return;
+        const strong = STRONG_TIERS.has(e.epistemic_tier);
+        if (sn.kind !== 'PLACE' && tn.kind === 'PLACE' && focusActors.has(sn.key)) {
+          addActorPlace(sn.key, tn.key, e, strong);
+        } else if (tn.kind !== 'PLACE' && sn.kind === 'PLACE' && focusActors.has(tn.key)) {
+          addActorPlace(tn.key, sn.key, e, strong);
+        }
+      });
+    }
 
     actorPlaces.forEach((links, actorKey) => {
       const actor = sub.nodeByKey.get(actorKey);
