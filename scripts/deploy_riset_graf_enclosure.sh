@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Idempotent deployment script for Graf Wilayah-Aktor-Bukti v2, Enclosure Salido,
+# and Ranji 3D Graf-v2 navigation links to westkust-prod (/atlas/riset/*).
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROD_USER_HOST="${PROD_SSH_HOST:-ubuntu@103.171.184.94}"
+PROD_PORT="${PROD_SSH_PORT:-22142}"
+PROD_KEY="${PROD_SSH_KEY:-/Users/ladangid/Documents/wsl-recovery/naro/.ssh/westkust-salido.pem}"
+PROD_REPO="${PROD_REPO_DIR:-/home/ubuntu/westkust-routes}"
+SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=10 -p "$PROD_PORT" -i "$PROD_KEY")
+
+echo "==> 1. Checking local Graf v2 & Enclosure bundles"
+test -f "$ROOT_DIR/tools/graph_v2/web/index.html"
+test -f "$ROOT_DIR/tools/graph_v2/web/data/graph_v2_data.json"
+test -f "$ROOT_DIR/tools/enclosure_salido/web/index.html"
+test -f "$ROOT_DIR/tools/enclosure_salido/web/app.js"
+
+echo "==> 2. Preparing target directories on $PROD_USER_HOST"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/enclosure'"
+
+echo "==> 3. Syncing Graf v2 (/atlas/riset/graf/)"
+rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/graf/"
+
+echo "==> 4. Syncing Enclosure Salido (/atlas/riset/enclosure/)"
+rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/enclosure_salido/web/" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/enclosure/"
+
+echo "==> 5. Syncing Ranji 3D cross-app Graf v2 navigation links (no delete)"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/adat_viz/index.html" \
+  "$ROOT_DIR/tools/adat_viz/app.js" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d/"
+
+echo "==> 6. Setting read permissions & reloading voc_nginx"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
+
+echo "==> 7. Live HTTPS smoke checks"
+curl -sI https://silida.org/atlas/riset/graf | head -n 5
+curl -sI https://silida.org/atlas/riset/graf/ | head -n 5
+curl -sS -i https://silida.org/atlas/riset/graf/api/config | head -n 12
+curl -sI https://silida.org/atlas/riset/enclosure/ | head -n 5
+echo "Deploy finished."
