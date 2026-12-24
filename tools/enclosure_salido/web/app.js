@@ -1187,13 +1187,27 @@
 
   const SUBALTERN_BIFURCATIONS = [
     {
+      id: "SUB-1681-PETISI",
+      filterGroup: "AGENSI",
+      period: "1681",
+      category: "Petisi Upah & Tunjangan",
+      title: "Petisi Istri Pekerja Pulau Cingkuk Menentang Pemotongan Costgelt (6½ → 3½ rx)",
+      trigger: "Pada 8 Mei 1681 (NA 1369_0684), istri-istri pejabat dan penambang yang dipindahkan dari Padang ke pos tambang Pulau Cingkuk mengajukan petisi tertulis karena tunjangan costgelt mereka dipotong hampir separuh (dari 6½ rx + 6 kannen seck menjadi 3½ rx) dan gaji ditahan sejak Desember 1680.",
+      accounting_impact: "Menyingkap celah antara tarif resmi di Padang dengan pencairan riil di sub-pos tambang Cingkuk, sekaligus menunjukkan bagaimana ambiguitas redaksi surat Batavia dipakai pengurus lokal untuk menekan beban kas.",
+      effect: "Membuka sengketa administrasi gaji antara pos induk Padang dan enklave Cingkuk-Salido sebelum integrasi paksa rekening soldij ke negotieboek (PAY-1681-01).",
+      links: [
+        { kind: "pid", id: "HTR-P1-02", label: "NA 1369_0684 (PAY-1681-02)" }
+      ]
+    },
+    {
       id: "SUB-1682",
       filterGroup: "PELARIAN",
       period: "1682–1684",
       category: "Pelarian & Perlawanan Kolektif",
       title: "Pelarian 19 Budak Rote (Luto & Toeleboe) → Rezim Bounty Adat & Permukiman Maroon 7 Rumah",
       trigger: "Sepulang dari pasar Minggu Muaro Tambang (20 Sep 1682), 19 budak Rote baru (13 laki-laki, 6 perempuan) melarikan diri atas hasutan Luto (terungkap di manuskrip NA 7964_0130, tidak disebut di buku cetak Vogel); Toeleboe bertarung dengan tombak Assagay di Salido Kecil.",
-      effect: "VOC menetapkan hadiah buru 3 Thaler 18 Groschen per jiwa kepada Radja Nang Satty dan Pongolou Cauwa (mengubah relasi adat menjadi rezim pemburu bayaran), mengusulkan pemancangan kepala Toeleboe di barak untuk memutus kabar rahasia (täglich Kundschafft), dan pada 1684 tercatat permukiman maroon 7 rumah di hutan sekitar Salido.",
+      accounting_impact: "Memunculkan pos biaya berburu manusia (3 Thaler 18 Groschen per jiwa) serta pengurangan aset tenaga kerja mendadak di luar catatan buku cetak Vogel.",
+      effect: "VOC menetapkan hadiah buru kepada Radja Nang Satty dan Pongolou Cauwa (mengubah relasi adat menjadi rezim pemburu bayaran), mengusulkan pemancangan kepala Toeleboe di barak untuk memutus kabar rahasia (täglich Kundschafft), dan pada 1684 tercatat permukiman maroon 7 rumah di hutan sekitar Salido.",
       links: [
         { kind: "pid", id: "HTR-VG-01", label: "HTR-VG-01 (7964_0130 Luto)" },
         { kind: "pid", id: "HTR-P1-16C", label: "HTR-P1-16C (Maroon 1684)" },
@@ -1207,7 +1221,8 @@
       category: "Agensi Penebusan vs Pengapalan",
       title: "Penebusan Tunai 17 Budak Rote (1690) vs Pengapalan Paksa 92 Budak Eenhoorn (1695)",
       trigger: "Pemangkasan kuota budak Padang ke 50 jiwa serta pemindahan ke tambang Salido memicu inisiatif kelompok Rote pada 4 Agustus 1690.",
-      effect: "Sebanyak 17 budak Rote menebus kemerdekaan secara tunai (50 & 40 rx) agar tetap menetap di Pantai Barat, bertolak belakang dengan penghentian fase I tanggal 7 Januari 1695 ketika 92 budak tersehat (f 6.520:10:10) justru dikapalkan paksa ke Batavia per Eenhoorn tanpa emansipasi.",
+      accounting_impact: "Pemasukan kas penebusan tunai (50 rx untuk dewasa, 40 rx untuk anak) pada 1690 berbalik menjadi transfer nilai buku aset manusia (f 6.520:10:10 untuk 92 budak) ke Batavia pada 1695.",
+      effect: "Sebanyak 17 budak Rote menebus kemerdekaan secara tunai agar tetap menetap di Pantai Barat, bertolak belakang dengan penghentian fase I tanggal 7 Januari 1695 ketika 92 budak tersehat justru dikapalkan paksa ke Batavia per Eenhoorn tanpa emansipasi.",
       links: [
         { kind: "pid", id: "HTR-ST-05", label: "HTR-ST-05 (8494_0183)" },
         { kind: "pid", id: "HTR-ST-06", label: "HTR-ST-06 (8494_0184)" },
@@ -1217,13 +1232,41 @@
       ]
     },
     {
+      id: "SUB-1691-KLEY",
+      filterGroup: "MORTALITAS",
+      period: "1691",
+      category: "Krisis Kalori & Rekening Ongelden",
+      title: "Plafon 40 lb Beras Habis 20–24 Hari → Budak Memakan Tanah Liat (Kley) & Inisiatif Tebus Diri",
+      trigger: "Pada Desember 1691 (NA 8495_0137, PAY-1691-07), jatah baku Batavia sebesar 40 pon beras per bulan bagi budak tambang habis dalam 20–24 hari, memaksa para budak memakan sejenis tanah liat gunung (seker soort van kley van 't gebergte) saat paceklik.",
+      accounting_impact: "Membongkar kesenjangan antara norma catuan kalori di atas kertas (PROVISIE_NATURA) dan kelangsungan hidup biologis pekerja di lubang galian, bersamaan dengan evaluasi rekening ongelden saat penarikan Van Werdinghoff.",
+      effect: "Krisis pangan tersebut mendorong sejumlah budak dari berbagai asal mengajukan permohonan menebus diri dengan uang tunai, sebelum penutupan sementara fase I tiga tahun kemudian.",
+      links: [
+        { kind: "pid", id: "HTR-P2-07", label: "NA 8495_0136/0137 (Kley 1691)" }
+      ]
+    },
+    {
+      id: "SUB-1728-1782-EMANSIPASI",
+      filterGroup: "AGENSI",
+      period: "1728–1782",
+      category: "Jerat Rentenir Upah & Emansipasi Testamentaria",
+      title: "Bunga Rentenir Mettenius (1728) → Ancaman Eksodus Nagari hingga Emansipasi Dina van Padang (1782)",
+      trigger: "Pada 3 Apr 1728 (NA 8519_0066, VOC-MC-04), Bergmeester Nicolaus Mettenius memungut bunga 8 stuivers per 1 rijksdaalder/bulan (~16,7%) atas pinjaman upah kuli lokal (huurlingen); di jalur panjang pasca-tambang, budak perempuan asal Padang menuntut pembebasan hukum lewat wasiat (NA 6854_0765).",
+      accounting_impact: "Menghubungkan manipulasi kostgeld rolle (1/8 rd/hari untuk 4 budak Nias lemah, PAY-1728-14) dengan pembebanan biaya akta emansipasi dan bekal 25 rx ke atas harta peninggalan Volkman bagi Dina van Padang di Ambon (1782/1784).",
+      effect: "Pemerasan upah di Salido dikhawatirkan inspeksi bakal mengosongkan nagari sekitar (de geheele negorije welhaast souden de peupleeren), sementara jalur diaspora hingga Ambon dan Batavia merekam perlawanan hukum melalui akta emansipasi berbiaya.",
+      links: [
+        { kind: "cid", id: "SL-L2-17", label: "SL-L2-17 (Dina van Padang 1782)" },
+        { kind: "cid", id: "SL-L2-16", label: "SL-L2-16 (Diana Batavia)" }
+      ]
+    },
+    {
       id: "SUB-1733-BAROS",
       filterGroup: "STRUKTUR",
       period: "1733–1734",
       category: "Perubahan Sistem Kerja VOC",
       title: "Pelarian Lintas-Laut 7 Budak Nias (Silen & Tintinde) → Henti Budak Baros & Sewa 10 Vrije Niassers",
       trigger: "Kelompok 7 budak pembakaran kapur asal Nias (Silen alias Badjiloe dan Tintinde) membunuh mandor Belanda serta pelaut di Eijland de Keijser (1733) lalu membajak perahu kembali ke Nias.",
-      effect: "Dari 30 budak di Baros (12 kabur, 14 mati), tersisa hanya 4 orang. Melalui Resolusi 23 Okt / 15 Des 1733, Dewan Padang menghentikan pengiriman budak ke Baros dan memberi izin menyewa 10 orang Nias merdeka (vrije Niassers) di bawah mandor merdeka.",
+      accounting_impact: "Menghentikan pos pengeluaran pembelian budak tetap di Baros dan menggantinya dengan pos upah sewa tenaga kerja merdeka (vrije Niassers) di bawah mandor merdeka.",
+      effect: "Dari 30 budak di Baros (12 kabur, 14 mati), tersisa hanya 4 orang. Melalui Resolusi 23 Okt / 15 Des 1733, Dewan Padang menghentikan pengiriman budak ke Baros dan memberi izin menyewa 10 orang Nias merdeka.",
       links: [
         { kind: "vid", id: "RVJ-04", label: "RVJ-04 (Silen 8528_0028)" },
         { kind: "vid", id: "RVJ-05", label: "RVJ-05 (Vrije Niassers)" },
@@ -1238,6 +1281,7 @@
       category: "Sabotase & Konflik Yurisdiksi",
       title: "Sabotase Pembakaran Pekerja Melayu & Pemberat 50 Pon → Benturan Dewan Padang vs Salido",
       trigger: "Dakwaan pembakaran rumah Opperhooft Tambang Salido oleh buruh upahan Melayu (Soetan Radja Odaro/Canoen, Radja Gumojang, Soetan Bano); di bawah siksaan pemberat kaki 50 pon, pengakuan dicabut, sementara Mansslaven VOC dipaksa menjadi algojo.",
+      accounting_impact: "Menampakkan biaya kontrol kekerasan yudisial dan perpecahan otoritas pemeriksaan antara buku pos Padang dan administrasi otonom Tambang Salido pada saat beban 1733 mencapai f 171.441:14:8.",
       effect: "Dewan Padang (4 Des 1733) mencurigai keabsahan pemeriksaan dan meminta penyerahan tahanan serta berkas, tetapi perwira Tambang Salido menolaknya secara resmi (GM IX) — membelah yurisdiksi peradilan internal VOC.",
       links: [
         { kind: "vid", id: "RVJ-01", label: "RVJ-01 (Bakar Salido)" },
@@ -1251,8 +1295,9 @@
       period: "1732–1738",
       category: "Mortalitas → Relokasi & Likuidasi",
       title: "Kematian Massal Budak Madagaskar → Pindah RS ke Tambang (1733), 20 Akta Visum, & Tutup 1738",
-      trigger: "Mortalitas beruntun kapal Binnewijsend (190 → 151), 't Huijs ten Donk (208 → 201), dan 36 kematian dalam 20 akta visum forensik dokter bedah menjelang akhir operasi (8 Okt 1736 – 10 Des 1737).",
-      effect: "Memaksa relokasi Rumah Sakit utama dari Pulau Cingkuk ke kompleks tambang (1 Nov 1733), melahirkan protokol afschrijving forensik notarial, dan menyusutkan tenaga kerja hingga evakuasi 172 budak (De Boot) + 67 (Padang) pada 26 Jan 1738 serta sewa huurlingen Kroonenburg (1739).",
+      trigger: "Mortalitas beruntun kapal Binnewijsend (190 → 151), 't Huijs ten Donk (208 → 201), dan 24 jiwa (kematian & pelarian) dalam 20 akta visum notarial menjelang akhir operasi (8 Okt 1736 – 10 Des 1737).",
+      accounting_impact: "Melahirkan 20 akta visum notarial sebagai instrumen penghapusan buku aset manusia (afschrijving), menyumbang lonjakan beban tutup buku 1733 (f 171.441:14:8) hingga penutupan lastpost 1737/38 (f 40.635:1:-).",
+      effect: "Memaksa relokasi Rumah Sakit utama dari Pulau Cingkuk ke kompleks tambang (20 Des 1733) dan menyusutkan tenaga kerja hingga evakuasi 172 budak (De Boot) + 67 (Padang) pada 26 Jan 1738 serta sewa huurlingen Kroonenburg (1739).",
       links: [
         { kind: "pid", id: "HTR-P2-14", label: "HTR-P2-14 (Binnewijsend)" },
         { kind: "mid", id: "MC-DOCX1733-HUIJS-TEN-DONK", label: "MC-DOCX1733 (201/208)" },
@@ -1268,6 +1313,7 @@
       category: "Ruang Marronage & Lintas-Etnis",
       title: "Pelarian Lintas-Etnis (Oeijlo–Kielie) & Tragedi Penolakan Kabur 3 Budak Nias (1757)",
       trigger: "Persekongkolan pelarian lintas-etnis Tionghoa–Melayu (Oeijlo & Kielie Mantarie, 1736) serta pembunuhan 3 budak Nias (Siontong, Sifolalah, Tilida, 1757) yang menolak dibujuk lari oleh Simadang dkk.",
+      accounting_impact: "Menunjukkan biaya kehilangan aset manusia di luar galian tambang dan pengetatan pengawasan hukum Raad van Justitie Padang atas mobilitas lintas batas pos.",
       effect: "Membentuk yurisprudensi gradasi hukuman antara penggagas dan penunjuk jalan di Raad van Justitie Padang sekaligus memperlihatkan bahwa pelarian bukanlah pilihan seragam, melainkan arena ketegangan antarkelompok.",
       links: [
         { kind: "vid", id: "RVJ-13", label: "RVJ-13 (Oeijlo & Kielie)" },
@@ -1297,8 +1343,9 @@
         </div>
         <div class="subaltern-bif-title">${esc(item.title)}</div>
         <div class="subaltern-bif-chain">
-          <div><strong>Pemicu dari bawah:</strong> ${esc(item.trigger)}</div>
-          <div><strong>Efek berantai / struktural:</strong> ${esc(item.effect)}</div>
+          <div><strong>1. Pemicu dari bawah:</strong> ${esc(item.trigger)}</div>
+          <div><strong>2. Dampak pembukuan &amp; aturan VOC:</strong> ${esc(item.accounting_impact || "—")}</div>
+          <div><strong>3. Efek struktural jangka panjang:</strong> ${esc(item.effect)}</div>
         </div>
         <div class="subaltern-bif-links">${btns}</div>
       </article>`;
@@ -2130,9 +2177,73 @@
       <td><span class="mono-meta">${esc(a.anomaly_crossref)}</span></td>
     </tr>`).join("");
 
+    // E0 Sankey SVG: Pencacahan Aliran Manusia yang Diperbudak (Madagaskar -> Padang/Cingkuk/Salido -> Keluaran/Afschrijving)
+    const skW = 860, skH = 310;
+    const sNodes = [
+      { id: "S1682", x: 16, y: 18, w: 175, h: 66, fill: "#2b6cb0", title: "Jagt Sillida (1682)", sub: "236 dibeli · f 10.509:4:5" },
+      { id: "S1732", x: 16, y: 104, w: 175, h: 82, fill: "#1d6f5f", title: "Binnewijsend (1732)", sub: "190 dimuat di Boina · NA 11257" },
+      { id: "S1733", x: 16, y: 206, w: 175, h: 72, fill: "#6d4c8a", title: "'t Huijs ten Donk (1733)", sub: "208 dimuat · dari-sillida-1733" },
+
+      { id: "M_MORT", x: 335, y: 18, w: 175, h: 62, fill: "#b3261e", title: "Wafat di Laut / Pascatiba", sub: "97+75 (1682) · 30+9 (1732) · 7 (1733)" },
+      { id: "M_SAL", x: 335, y: 104, w: 185, h: 174, fill: "#8c5a18", title: "Simpul Padang → Cingkuk → Salido", sub: "64 (1682) · 160→154→151 (1732) · 201 (1733)" },
+
+      { id: "O_ROTE", x: 665, y: 18, w: 180, h: 48, fill: "#1d6f5f", title: "Tebus Tunai Rote (1690)", sub: "17 jiwa · 40–50 rx (NA 8494)" },
+      { id: "O_EEN", x: 665, y: 78, w: 180, h: 52, fill: "#2b6cb0", title: "Eenhoorn → Batavia (1695)", sub: "92 budak · f 6.520:10:10" },
+      { id: "O_VIS", x: 665, y: 142, w: 180, h: 54, fill: "#b3261e", title: "20 Akta Visum (1736–1737)", sub: "24 jiwa afschrijving (salida-1738)" },
+      { id: "O_LIQ", x: 665, y: 208, w: 180, h: 70, fill: "#495057", title: "Likuidasi 26 Jan 1738", sub: "172 Batavia (De Boot) + 67 Padang (40 pria)" },
+    ];
+    const sMap = Object.fromEntries(sNodes.map((n) => [n.id, n]));
+    const sFlows = [
+      ["S1682", 0.25, "M_MORT", 0.30, 18, "#b3261e"],
+      ["S1682", 0.72, "M_SAL", 0.14, 14, "#2b6cb0"],
+      ["S1732", 0.20, "M_MORT", 0.62, 10, "#b3261e"],
+      ["S1732", 0.68, "M_SAL", 0.48, 28, "#1d6f5f"],
+      ["S1733", 0.16, "M_MORT", 0.85, 6, "#b3261e"],
+      ["S1733", 0.62, "M_SAL", 0.82, 32, "#6d4c8a"],
+      ["M_SAL", 0.12, "O_ROTE", 0.50, 8, "#1d6f5f"],
+      ["M_SAL", 0.34, "O_EEN", 0.50, 16, "#2b6cb0"],
+      ["M_SAL", 0.56, "O_VIS", 0.50, 12, "#b3261e"],
+      ["M_SAL", 0.80, "O_LIQ", 0.50, 34, "#495057"],
+    ];
+    const sankeyPaths = sFlows.map(([a, ay, b, by, sw, col]) => {
+      const na = sMap[a], nb = sMap[b];
+      const x1 = na.x + na.w, y1 = na.y + na.h * ay;
+      const x2 = nb.x, y2 = nb.y + nb.h * by;
+      const mx = (x1 + x2) / 2;
+      return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-opacity="0.34"></path>`;
+    }).join("");
+    const sankeyRects = sNodes.map((n) => `<g>
+      <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${n.fill}" opacity="0.92"></rect>
+      <text x="${n.x + 10}" y="${n.y + 21}" font-size="11" font-weight="700" fill="#fff">${esc(n.title)}</text>
+      <text x="${n.x + 10}" y="${n.y + 38}" font-size="9.5" fill="#f1f3f5">${esc(n.sub)}</text>
+    </g>`).join("");
+
     host.innerHTML = `
+      <section id="e0-sankey" style="margin-top:14px">
+        <h3>Pencacahan Arus Manusia yang Diperbudak (Sankey Kohort 1682–1738)</h3>
+        <p style="margin:6px 0 8px">Dalam pembukuan VOC, tubuh manusia yang diperbudak dicacah secara berlapis dari harga pembelian per kepala (<i>coppen</i>) hingga penyusutan di laut dan penghapusan buku (<i>afschrijving</i>). Diagram ini menelusuri kohort pelayaran langsung dari Madagaskar ke Pantai Barat Sumatra—termasuk pelayaran langsung kapal <b><i>Binnenwijzend</i> (1732)</b> dari Teluk Boina di bawah Kapten Willem Hendriksen (<code>NA 11257 × 8526_0638</code>)—serta arus keluar penebusan dan likuidasi. <b>Catatan epistemik:</b> angka tiap kohort (1682, 1732, 1733, 1738) berasal dari tahun berbeda dan <b>tidak dijumlahkan</b> menjadi satu populasi serentak.</p>
+        <div class="table-wrap" style="padding:10px;margin-bottom:10px">
+          <svg id="sankeyEnslavedSvg" width="100%" viewBox="0 0 ${skW} ${skH}" role="img" aria-label="Diagram Sankey pencacahan budak Tambang Salido 1682-1738">${sankeyPaths}${sankeyRects}</svg>
+        </div>
+      </section>
+
+      <section id="e0-nias" style="margin-top:18px">
+        <h3>Skema Pengadaan Budak Nias, Kontrak Penguasa Lokal, &amp; Rujukan Sumber Luar</h3>
+        <div class="boundary-box" style="margin-bottom:10px">
+          <p style="margin:0 0 8px"><b>Bagaimana skema budak Nias dan apakah VOC menjalin hubungan dengan penguasa di Nias?</b> Ya—arsip <i>Corpus Diplomaticum</i> dan <i>Generale Missiven</i> menunjukkan bahwa pengadaan budak Nias bertumpu pada kombinasi kontrak proteksi politik dengan raja/regenten Nias serta jaringan perantara Padang:</p>
+          <ol style="margin:0 0 8px 18px;padding:0">
+            <li><b>1668–1669 (Kontrak Proteksi Awal):</b> Ancaman serangan perbudakan dari Aceh mendorong kepala-kepala negeri di Nias Utara, Nias Selatan, dan Kepulauan Hinako mencari perjanjian perlindungan ke pos VOC di Padang.</li>
+            <li><b>1675–1680-an (Tiga Kanal Pengadaan Paralel, <code>GM IV</code> L497, L11564, L15891):</b> VOC mengirim kapal <i>opkoop</i> langsung dari Padang dengan modal barang/uang (mis. <code>f 11.178:13:1</code>), memberi lisensi dagang budak (<i>gelicenteert tot den slavenhandel</i>) kepada <b>tiga warga Tionghoa Padang</b>, serta membeli melalui perantara Melayu dengan tarif sekitar <code>f 36–40</code> per jiwa.</li>
+            <li><b>Januari–Mei 1693 (Ekspedisi Vaandrig Joannes Sas, <code>CD IV</code> <code>DIL–DLVI</code>, hlm. 13–54):</b> Joannes Sas berlayar dari Padang–Air Bangis–Baros ke <i>Goenoeng Sitoli</i>, merebut kubu Aceh (<i>pagger</i>) di <i>Gido</i>, lalu menandatangani <b>7 traktat resmi</b>—antara lain dengan <b>Radja Sillibo</b> dan para regentennya (<code>26 April 1693</code>) serta 8 desa <i>Kleyn Gido</i> (<code>2–3 Mei 1693</code>). Kontrak-kontrak itu mencatat bahwa hasil utama Nias <i>"meest bestaet in slaven en levensmiddelen"</i>, mematok monopoli pembelian budak bagi VOC, dan mewajibkan penguasa Nias mengembalikan budak maupun orang bebas pelarian (<i>"vrye off slaven, quamen weg te loopen"</i>).</li>
+            <li><b>1733 (Krisis &amp; Peralihan di Baros, <code>RVJ-04/05</code>):</b> Setelah pelarian 7 budak pembakaran kapur asal Nias (<i>Silen</i> &amp; <i>Tintinde</i>) yang membajak perahu kembali ke Nias, Dewan Padang menghentikan pengiriman budak ke Baros dan beralih menyewa <b>10 <i>vrije Niassers</i></b> (pekerja Nias merdeka) di bawah mandor merdeka.</li>
+          </ol>
+          <p style="margin:0"><b>Rujukan Silang Sumber Luar (<code>dataverse.nl</code>, ESTA / IISH, &amp; Thiébaut 2015):</b> Pencarian langsung pada <code>dataverse.nl</code> belum memuat log mentah Tambang Salido atau kapal <i>Binnewijsend</i>. Data kuantitatif lintas-samudra dan studi mikro pelayaran 1732 terhubung ke proyek <b>Exploring Slave Trade in Asia (ESTA, IISH Amsterdam)</b>, riset <b>Rafaël Thiébaut (2015)</b> (<i>"De Madagascar à Sumatra : une route négrière peu commune. Le voyage du navire Binnenwijzend de la VOC en 1732"</i> berbasis <code>NA 1.04.02 inv. 11257</code>, yang menguraikan negosiasi Kapten Willem Hendriksen dengan Kerajaan Sakalava di Boina melalui makelar <i>Don Jan Sandpinder</i> dan <i>Crismis</i>), serta korpus <b>GLOBALISE / Nationaal Archief</b>.</p>
+        </div>
+      </section>
+
       <section id="e1-neraca" style="margin-top:16px">
         <h3>E1 · Deret Waktu Neraca &amp; Sewa Tambang Salido (1674–1738 · ${me.length} Baris)</h3>
+        <p style="margin:4px 0 8px">Pembukuan tambang VOC memisahkan neraca aset akumulatif (<i>wesentlijke Effecten</i>, <code>f 529.078:4:4</code> pada 1687) dari akun beban berjalan (<i>lastpost</i>) tanpa kalkulasi depresiasi modern. Ketika defisit berulang membesar hingga tutup buku 1733 (<code>f 171.441:14:8</code>) dan likuidasi 1738 (<code>f 40.635:1:-</code>), VOC beralih dari operasi padat modal budak ke kontrak sewa tahunan bagi elite lokal (<code>80 rd/th</code> pada 1720 menjadi <code>160 rd/th</code> pada 1738).</p>
         <p class="mono-meta">Hijau = nilai jual / aset (Effecten) / transfer; Merah = kerugian / lastpost / defisit (satuan ribu gulden, tidak dijumlahkan lintas tahun).</p>
         <div class="table-wrap" style="padding:10px;margin-bottom:10px">
           <svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tonggak neraca Tambang Salido 1674-1738">${svgBars}</svg>
@@ -2141,18 +2252,22 @@
       </section>
       <section id="e2-visum" style="margin-top:22px">
         <h3>E2 · Register 20 Akta Visum Forensik &amp; Afschrijving Budak (1736–1737 · ${vis.length} Akta, ${totalSubjects} Jiwa)</h3>
+        <p style="margin:4px 0 8px">Menjelang likuidasi Januari 1738, penghapusan aset tubuh manusia dari buku tambang (<i>afschrijving</i>) tidak cukup dicatat sepihak oleh kepala tambang Johan Andreas Bollmann. Setiap kematian—serta pelarian <i>Loeppo</i> asal Malabar (<code>VIS-13</code>)—wajib dilegalisasi lewat akta notarial panitera Christoffel Stigehuijs bersama visum ahli bedah (Thomas Wildschut, Christiaan August Müller, dan Jan Barents Lont) yang menyatakan tiadanya sebab kekerasan luar.</p>
         <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tanggal Akta</th><th>Subjek &amp; Asal</th><th>Pemeriksa &amp; Panitera</th><th>Sebab &amp; Fungsi Akuntansi</th><th>Kutipan Naskah (<code>salida-1738.md</code>)</th></tr></thead><tbody>${e2Rows}</tbody></table></div>
       </section>
       <section id="e3-piutang" style="margin-top:22px">
         <h3>E3 · Buku Piutang &amp; Kontrak Fiskal Elite Lokal (1681–1762 · ${debts.length} Entri)</h3>
+        <p style="margin:4px 0 8px">Pembukuan Pulau Cingkuk bekerja sebagai mekanisme penguncian utang (<i>settling-up mechanism</i>): hak atas upeti tahunan (<i>gerechtigheid</i>) Indrapura dan Majutta disita sepihak (<i>vereffening</i>) untuk biaya perang sementara pokok utang lama <code>f 3.427:10:-</code> tetap dipertahankan di sisi debit. Pola tunggakan ini berlanjut ke elite Painan–Salido–Sungai Pagu (<i>Dato Siri Nara</i>, <i>Radja Carbouw</i>) hingga daftar <i>boedel</i> 1762 (<code>5.116 rx</code>).</p>
         <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tahun</th><th>Pihak Lokal</th><th>Jenis &amp; Nominal</th><th>Mekanisme Pembukuan &amp; Dampak Politik</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e3Rows}</tbody></table></div>
       </section>
       <section id="e4-aset" style="margin-top:22px">
         <h3>E4 · Inventaris Aset Tetap, Consumptie Bahan, &amp; Likuidasi Perkakas (1682–1741 · ${assets.length} Entri)</h3>
+        <p style="margin:4px 0 8px">Di luar upah dan catuan beras, buku tambang mencatat bahan peledak (<i>buskruit</i>), timah, arang, dan perak murni uji pada buku terpisah (<i>mijns consumptie boeckje</i>) serta aset fisik terowongan (<i>Princenstolle</i>, <i>Van Cloon</i>, rumah sakit Cingkuk). Saat penutupan 1738, pagar pertahanan (<i>bepaggering</i>) sengaja dibongkar dan diratakan sebelum pos pengawasan digeser ke <b>Kroonenburg</b>.</p>
         <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Kategori</th><th>Item / Infrastruktur</th><th>Kuantitas / Nilai</th><th>Perlakuan Akuntansi</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e4Rows}</tbody></table></div>
       </section>
       <section id="e5-assay" style="margin-top:22px">
         <h3>E5 · Standar Assay Kadar Bijih &amp; Konversi Kurs Moneter VOC</h3>
+        <p style="margin:4px 0 8px">Audit angka pembukuan Salido memerlukan pemetaan konversi antara satuan rekening Eropa (<i>gulden:stuivers:penningen</i>), koin sirkulasi Hindia (<i>rijksdaalder</i> + agio <i>opgelt</i> 4 <i>stuivers</i>, <i>paijement</i>, <i>ducaton</i>), serta bobot pengujian logam mulia (<i>Centner–Pond–Mark–Loth–Grein</i>) yang menjelaskan disparitas kurs leleh Batavia vs Amsterdam 1679 dan anomali aritmetika juru tulis <code>AN-001..AN-005</code>.</p>
         <div class="table-wrap" style="margin-bottom:12px"><table class="ledger-table"><thead><tr><th>Satuan Moneter</th><th>Subdivisi / Kurs</th><th>Konteks Pembukuan VOC</th><th>Rujukan</th></tr></thead><tbody>${e5CurRows}</tbody></table></div>
         <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Standar Bobot / Tarif Assay</th><th>Definisi Rasio</th><th>Penerapan di Salido</th><th>Tautan Anomali</th></tr></thead><tbody>${e5AsyRows}</tbody></table></div>
       </section>

@@ -460,11 +460,15 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertEqual(data["summary"]["inventories_outside_batch"], 5)
         self.assertTrue((ROOT / "docs/lembar-verifikasi-citra-tier2-buku-gaji-enclosure.md").exists())
 
-        # UI HTML/JS checks: no banned overclaim words & Akuntansi tab present
+        # UI HTML/JS checks: no banned overclaim words & Akuntansi/Bifurkasi tabs present
         app_js = (ROOT / "tools/enclosure_salido/web/app.js").read_text(encoding="utf-8")
         idx_html = (ROOT / "tools/enclosure_salido/web/index.html").read_text(encoding="utf-8")
         self.assertIn('data-tab="akuntansi"', idx_html)
+        self.assertIn('>Akuntansi &amp; Aset<', idx_html)
+        self.assertIn('>Bifurkasi dari Bawah<', idx_html)
         self.assertIn('id="panel-akuntansi"', idx_html)
+        for marker in ("sankeyEnslavedSvg", "Radja Sillibo", "Binnewijsend", "SUB-1681-PETISI", "SUB-1691-KLEY", "SUB-1728-1782-EMANSIPASI"):
+            self.assertIn(marker, app_js)
         self.assertIsNone(BANNED_OVERCLAIM_RE.search(app_js))
 
 
