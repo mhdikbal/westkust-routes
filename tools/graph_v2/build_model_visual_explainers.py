@@ -236,12 +236,13 @@ def build_markov_sankey(m2: dict) -> None:
         title=dict(
             text=(
                 "<b>Alur Perpindahan Dominasi Pelabuhan (Model 2 Markov)</b><br>"
-                "<span style='font-size:12px;color:#5a6670'>"
+                "<span style='font-size:11.5px;color:#5a6670'>"
                 "Klik tombol di kanan atas untuk membandingkan Set Penuh (223 transisi) vs Sumber Terverifikasi (110 transisi) · Kembali ke Aceh = 0 kasus</span>"
             ),
             x=0.02,
-            y=0.96,
-            font=dict(size=15, color=PALETTE["ink"], family="Georgia, serif"),
+            y=0.98,
+            yanchor="top",
+            font=dict(size=14.5, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         updatemenus=[
             dict(
@@ -250,7 +251,7 @@ def build_markov_sankey(m2: dict) -> None:
                 active=0,
                 x=0.98,
                 xanchor="right",
-                y=1.08,
+                y=1.12,
                 yanchor="top",
                 bgcolor="#efe8d8",
                 bordercolor="#cbbda5",
@@ -264,12 +265,12 @@ def build_markov_sankey(m2: dict) -> None:
         font=dict(size=11.5, color=PALETTE["ink"], family="DejaVu Sans, Arial, sans-serif"),
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
-        margin=dict(l=20, r=20, t=92, b=42),
-        height=460,
+        margin=dict(l=20, r=20, t=118, b=58),
+        height=500,
         annotations=[
             dict(
                 x=0.0,
-                y=-0.07,
+                y=-0.11,
                 xref="paper",
                 yref="paper",
                 showarrow=False,
@@ -425,18 +426,18 @@ def build_markov_dumbbell_interactive(m2: dict) -> None:
     fig.update_layout(
         title=dict(
             text="<b>Setelah Konflik atau Aliansi, Ke Arah Mana Pelabuhan Bergeser?</b><br>"
-                 "<span style='font-size:12px;color:#5a6670'>Arahkan kursor ke titik atau garis rentang untuk membaca pecahan kasus & catatan historiografis</span>",
-            x=0.02, y=0.96, font=dict(size=15, color=PALETTE["ink"], family="Georgia, serif"),
+                 "<span style='font-size:11.5px;color:#5a6670'>Arahkan kursor ke titik atau garis rentang untuk membaca pecahan kasus & catatan historiografis</span>",
+            x=0.02, y=0.98, yanchor="top", font=dict(size=14.5, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
         xaxis=dict(title="Proporsi Transisi dari Kondisi Awal (%)", range=[0, 108], gridcolor=PALETTE["grid"]),
         yaxis=dict(automargin=True),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0.0),
-        margin=dict(l=20, r=20, t=92, b=55),
-        height=460,
+        legend=dict(orientation="h", yanchor="top", y=-0.18, x=0.0),
+        margin=dict(l=20, r=20, t=105, b=115),
+        height=510,
         annotations=[dict(
-            x=0.0, y=-0.16, xref="paper", yref="paper", showarrow=False,
+            x=0.0, y=-0.30, xref="paper", yref="paper", showarrow=False,
             text="Catatan Historiografis: Rentang garis lebar menandakan frekuensi kecil (bukan kurang bermakna) dan menjadi penanda wajib close reading arsip.",
             font=dict(size=10, color=PALETTE["muted"]),
         )],
@@ -609,9 +610,9 @@ def build_hawkes_readiness_interactive() -> None:
         prec_counts[r["prec_group"]] += 1
 
     fig = make_subplots(
-        rows=2, cols=1, row_heights=[0.6, 0.4], vertical_spacing=0.18,
+        rows=2, cols=1, row_heights=[0.55, 0.45], vertical_spacing=0.25,
         subplot_titles=(
-            "A. Sebaran 141 Kandidat per 5 Tahun (Arahkan kursor untuk melihat contoh ID, lokasi, & istilah arsip)",
+            "A. Sebaran 141 Kandidat per 5 Tahun (Arahkan kursor untuk melihat tanggal, lokasi, & judul peristiwa)",
             "B. Papan Kesiapan Arsip: Lapisan Bukti vs Ketajaman Tanggal (0/10 Gerbang Kausal)",
         ),
     )
@@ -678,15 +679,16 @@ def build_hawkes_readiness_interactive() -> None:
         barmode="stack",
         title=dict(
             text="<b>Mengapa Rem Uji Efek Domino (Hawkes) Masih Ditarik? (0/10 Gerbang)</b><br>"
-                 "<span style='font-size:12px;color:#5a6670'>Arahkan kursor ke batang untuk memeriksa contoh peristiwa nyata & alasan penahanan gerbang kausal</span>",
-            x=0.02, y=0.97, font=dict(size=15, color=PALETTE["ink"], family="Georgia, serif"),
+                 "<span style='font-size:11.5px;color:#5a6670'>Arahkan kursor ke batang untuk memeriksa contoh peristiwa nyata & alasan penahanan gerbang kausal</span>",
+            x=0.02, y=0.98, yanchor="top", font=dict(size=14.5, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0.0),
-        margin=dict(l=20, r=20, t=98, b=36),
-        height=540,
+        legend=dict(orientation="h", yanchor="top", y=-0.15, x=0.0),
+        margin=dict(l=20, r=20, t=118, b=100),
+        height=600,
     )
+    fig.update_annotations(font_size=11)
     fig.update_xaxes(tickangle=-40, row=1, col=1)
     fig.update_yaxes(title_text="Kandidat", gridcolor=PALETTE["grid"], row=1, col=1)
     fig.update_xaxes(title_text="Persentase dari 141 Kandidat (%)", range=[0, 100], row=2, col=1)
@@ -854,15 +856,15 @@ def build_lorenz_scorecard_interactive() -> None:
     fig.update_layout(
         title=dict(
             text=f"<b>{len(HYPOTHESES)} Rantai Efek Kupu-Kupu: Kartu Skor Interaktif L1–L6</b><br>"
-                 "<span style='font-size:12px;color:#5a6670'>Arahkan kursor ke sel mana pun untuk membaca rincian peristiwa, wilayah, & kutipan arsip</span>",
-            x=0.02, y=0.98, font=dict(size=15, color=PALETTE["ink"], family="Georgia, serif"),
+                 "<span style='font-size:11.5px;color:#5a6670'>Arahkan kursor ke sel mana pun untuk membaca rincian peristiwa, wilayah, & kutipan arsip</span>",
+            x=0.02, y=0.98, yanchor="top", font=dict(size=14.5, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
-        xaxis=dict(side="top", tickfont=dict(size=11, color=PALETTE["ink"])),
-        yaxis=dict(automargin=True, tickfont=dict(size=10.5, color=PALETTE["ink"])),
-        margin=dict(l=20, r=20, t=105, b=25),
-        height=600,
+        xaxis=dict(side="top", tickangle=-12, tickfont=dict(size=10.5, color=PALETTE["ink"])),
+        yaxis=dict(automargin=True, tickfont=dict(size=10, color=PALETTE["ink"])),
+        margin=dict(l=20, r=20, t=145, b=30),
+        height=650,
     )
     write_plotly_both(fig, "lorenz_scorecard_interactive.html")
 
@@ -923,7 +925,7 @@ def build_ports_small_multiples_interactive(gv: dict) -> None:
     ymax = max((max(vals) for _, _, _, vals in series), default=10)
     titles = [f"<b>{lbl}</b> ({tot} sisi)" for _, lbl, tot, _ in series]
 
-    fig = make_subplots(rows=3, cols=4, subplot_titles=titles, shared_xaxes=True, shared_yaxes=True, vertical_spacing=0.11, horizontal_spacing=0.05)
+    fig = make_subplots(rows=3, cols=4, subplot_titles=titles, shared_xaxes=True, shared_yaxes=True, vertical_spacing=0.14, horizontal_spacing=0.05)
     for idx, (pid, lbl, tot, vals) in enumerate(series):
         r = idx // 4 + 1
         c = idx % 4 + 1
@@ -947,14 +949,15 @@ def build_ports_small_multiples_interactive(gv: dict) -> None:
     fig.update_layout(
         title=dict(
             text="<b>Kapan Jejak Arsip Menumpuk di Sedikit Pelabuhan, dan Kapan Menyebar?</b><br>"
-                 "<span style='font-size:12px;color:#5a6670'>Garis putus jingga = 1663 (Traktat Painan) · Kuning = 1674 (Wafat Agmetchia) · Arahkan kursor per dekade</span>",
-            x=0.02, y=0.97, font=dict(size=15, color=PALETTE["ink"], family="Georgia, serif"),
+                 "<span style='font-size:11.5px;color:#5a6670'>Garis putus jingga = 1663 (Traktat Painan) · Kuning = 1674 (Wafat Agmetchia) · Arahkan kursor per dekade</span>",
+            x=0.02, y=0.98, yanchor="top", font=dict(size=14.5, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
-        margin=dict(l=30, r=20, t=90, b=30),
-        height=540,
+        margin=dict(l=30, r=20, t=112, b=36),
+        height=580,
     )
+    fig.update_annotations(font_size=10.5)
     write_plotly_both(fig, "ports_small_multiples_interactive.html")
 
 

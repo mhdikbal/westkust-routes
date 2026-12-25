@@ -37,6 +37,8 @@
     timeLineMode: 'n1',
     timeScaleMode: 'place',
     visualExplainerTab: 'sankey',
+    dhModels: null,
+    activeDhModel: 'm1',
     activeBifurcationId: '',
     showAllBifs: false,
     mapTheme: 'light',
@@ -82,10 +84,10 @@
       decade: '1660-an',
       yearStart: 1663,
       yearEnd: 1693,
-      spanLabel: '1663–1693',
-      title: 'Koalisi 1663 → Perakitan Fiksi Stadhouder Pits (1667) → Banting-Balik & Nias (1693)',
-      summary: 'Traktat Painan 1663 (Groenewegen) adalah koalisi anti-Aceh tanpa gelar Stadhouder; fiksi Stadhouder Baros–Silebar baru dirakit pada Feb–Jul 1667 di era Jacob Pits, dibajak balik lewat pemindahan gelar Panglijma Tsjaia Radja ke Inggris (NA 8491_0323, 1686), lalu diproyeksikan mundur (CD III CDXCVII, 1687) dan diperluas ke Nias (CD IV, 1693). Uji Lorenz: rekayasa hukum (umpan balik institusional).',
-      locators: 'CD II hlm. 251 & CCCXVI; GM III L34021; NA 8491_0323; CD III CDXCVII; CD IV L2024–2031',
+      spanLabel: '1663–1713',
+      title: 'Koalisi 1663 (Tanpa Stadhouder) → Stadhouder Pits (1667) → Retroaktif 1687 & Banting-Balik 1680–1713',
+      summary: 'Tahap 1: Traktat Painan 1663 (Groenewegen) adalah koalisi anti-Aceh tanpa gelar Stadhouder. Tahap 2: payung hukum Stadhouder Baros–Silebar baru dirakit pada Feb–Jul 1667 (Jacob Pits), lalu pada 1687 (CD III CDXCVII) diproyeksikan mundur oleh VOC ke 1663. Tahap 3: dibajak balik pasca-1674 lewat Nader Verbond (1680), pemindahan gelar ke EIC (1686), doktrin een gelijck gesag (1702), & gugatan Batipuh–Pagaruyung (1713).',
+      locators: 'CD II hlm. 251 & CCCXVI; GM III L34021; DR1680 L41434; NA 8491_0323; CD III CDXCVII; NA 8368_0420; NA 8504_0146',
     },
     {
       id: 'BIF-1674',
@@ -1842,7 +1844,7 @@
       {
         id: 'sankey',
         label: 'Alur Markov (Sankey)',
-        src: './assets/visuals/markov_sankey_interactive.html?v=20261225k',
+        src: './assets/visuals/markov_sankey_interactive.html?v=20261225m',
         svgSrc: '',
         frameClass: '',
         caption: 'Pita aliran interaktif ini memperlihatkan ke arah mana status sebuah pelabuhan bergeser setelah konflik atau aliansi. Gunakan tombol di kanan atas bagan untuk membandingkan Set Penuh (223 transisi) dengan Sumber Terverifikasi (110 transisi).',
@@ -1850,32 +1852,32 @@
       {
         id: 'dumbbell',
         label: 'Rentang Markov',
-        src: './assets/visuals/markov_dumbbell_interactive.html?v=20261225k',
-        svgSrc: './assets/visuals/fig1_markov_dumbbell.svg?v=20261225k',
+        src: './assets/visuals/markov_dumbbell_interactive.html?v=20261225m',
+        svgSrc: './assets/visuals/fig1_markov_dumbbell.svg?v=20261225m',
         frameClass: '',
         caption: 'Catatan Historiografis: Rentang garis lebar menandakan frekuensi kemunculan kecil (bukan berarti peristiwanya kurang bermakna atau boleh diabaikan). Garis ini hanya membatasi generalisasi persentase statistik agar kasus langka tetap dibaca lewat close reading arsip.',
       },
       {
         id: 'hawkes',
         label: 'Rem Efek Domino (Hawkes)',
-        src: './assets/visuals/hawkes_readiness_interactive.html?v=20261225k',
-        svgSrc: './assets/visuals/fig2_hawkes_readiness.svg?v=20261225k',
+        src: './assets/visuals/hawkes_readiness_interactive.html?v=20261225m',
+        svgSrc: './assets/visuals/fig2_hawkes_readiness.svg?v=20261225m',
         frameClass: 'tall',
         caption: 'Arahkan kursor ke batang mana pun untuk memeriksa tanggal, lokasi, kategori, dan judul peristiwa sejarahnya. Uji penularan antar-kejadian menuntut tanggal hari tepat serta verifikasi sumber primer; karena baru 1 baris berstatus E1, rem kausal masih ditahan (0/10 gerbang).',
       },
       {
         id: 'lorenz',
         label: 'Kartu Skor Lorenz',
-        src: './assets/visuals/lorenz_scorecard_interactive.html?v=20261225k',
-        svgSrc: './assets/visuals/fig3_lorenz_scorecard.svg?v=20261225k',
+        src: './assets/visuals/lorenz_scorecard_interactive.html?v=20261225m',
+        svgSrc: './assets/visuals/fig3_lorenz_scorecard.svg?v=20261225m',
         frameClass: 'xtall',
         caption: `Arahkan kursor ke setiap sel untuk membaca rincian ${BIFURCATION_CHAINS.length} rantai sejarah, wilayah terkait, dan kutipan arsipnya. Bagan ini memisahkan pemicu kecil yang meledak atau memadamkan krisis dari guncangan makro dan kasus kebetulan waktu.`,
       },
       {
         id: 'ports',
         label: 'Gelombang 12 Pelabuhan',
-        src: './assets/visuals/ports_small_multiples_interactive.html?v=20261225k',
-        svgSrc: './assets/visuals/fig4_ports_small_multiples.svg?v=20261225k',
+        src: './assets/visuals/ports_small_multiples_interactive.html?v=20261225m',
+        svgSrc: './assets/visuals/fig4_ports_small_multiples.svg?v=20261225m',
         frameClass: 'tall',
         caption: 'Arahkan kursor ke tiap titik dekade untuk melihat jumlah sisi aktif per wilayah (1600–1785). Kurva ini menggantikan pembacaan angka entropi mentah untuk melihat kapan arsip menumpuk di sedikit pelabuhan dan kapan menyebar.',
       },
@@ -3041,6 +3043,69 @@
     URL.revokeObjectURL(url);
   };
 
+  const renderDhLabView = (stage) => {
+    const models = state.dhModels?.models || [];
+    if (!models.length) {
+      stage.innerHTML = `<div class="data-card"><h3>Lab DH (6 Model Matematis Sejarah)</h3><p class="muted-note">Ringkasan model DH belum dimuat. Jalankan <code>tools/dh_models/run_all_dh_models.py</code> terlebih dahulu.</p></div>`;
+      return;
+    }
+    const active = models.find((m) => m.id === state.activeDhModel) || models[0];
+    const renderModelBody = (m) => {
+      const kpisHtml = (m.kpis || []).map((k) =>
+        `<div class="dhlab-kpi"><span>${esc(k.label)}</span><strong>${esc(k.value)}</strong></div>`
+      ).join('');
+      const frameCls = (m.id === 'm3' || m.id === 'm4') ? 'visual-sankey-frame xtall' : 'visual-sankey-frame tall';
+      const spot = m.dyad_spotlight;
+      const spotMeta = (spot && typeof spot.direct_edges_count === 'number')
+        ? `<p class="muted-note" style="margin:4px 0 6px">Jejak Graf v2: <strong>${esc(spot.direct_edges_count)} sisi langsung</strong> &amp; <strong>${esc(spot.shared_nodes_count)} simpul bersama</strong> (${esc((spot.shared_node_labels || []).slice(0, 5).join(' · '))}).</p>`
+        : '';
+      const spotHtml = spot ? `
+        <div class="dhlab-spotlight-box">
+          <h4>${esc(spot.title)}</h4>
+          ${spotMeta}
+          <ul class="bridge-seq-list">${(spot.points || []).map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
+        </div>` : '';
+      return `
+        <div class="visual-stage-box is-entering">
+          <div class="dhlab-kpi-row">${kpisHtml}</div>
+          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225o" title="${esc(m.title)}" loading="lazy"></iframe>
+          ${spotHtml}
+          <div class="dhlab-caution-box"><strong>Pagar Historiografis:</strong> ${esc(m.caution || '')}</div>
+          <div class="visual-caption-bar">
+            <span class="muted-note">Seluruh metrik bersumber langsung dari korpus lokal tanpa pemaksaan hukum universal.</span>
+            <div class="visual-caption-actions">
+              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261225o" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
+              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261225o" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
+            </div>
+          </div>
+        </div>`;
+    };
+
+    stage.innerHTML = `
+      <div class="paradox-banner" role="note">
+        <strong>Lab Pemodelan Digital Humanities (Epistemically Gated Historical Modeling):</strong>
+        Enam model matematis di bawah ini dihitung langsung dari data nyata proyek (1600–1785) sebagai alat audit negatif, pelacak silensi arsip, dan kompas menuju <em>close reading</em>—bukan hukum deterministik atas sejarah.
+      </div>
+      <div class="data-card">
+        <div class="visual-tab-bar" role="tablist" aria-label="Pilih Model Digital Humanities">
+          ${models.map((m) => `<button type="button" class="visual-tab-btn" role="tab" aria-selected="${m.id === active.id ? 'true' : 'false'}" data-dh-model="${esc(m.id)}">${esc(m.title)}</button>`).join('')}
+        </div>
+        <div id="dhlab-stage">${renderModelBody(active)}</div>
+      </div>`;
+
+    stage.querySelectorAll('[data-dh-model]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeDhModel = btn.dataset.dhModel;
+        stage.querySelectorAll('[data-dh-model]').forEach((b) => {
+          b.setAttribute('aria-selected', b.dataset.dhModel === state.activeDhModel ? 'true' : 'false');
+        });
+        const nextM = models.find((m) => m.id === state.activeDhModel) || models[0];
+        const box = document.getElementById('dhlab-stage');
+        if (box) box.innerHTML = renderModelBody(nextM);
+      });
+    });
+  };
+
   const triggerStageTransition = () => {
     const stage = document.getElementById('view-stage');
     if (!stage) return;
@@ -3088,6 +3153,7 @@
         requestAnimationFrame(() => state.leafletMap?.invalidateSize());
       }
     }
+    else if (state.view === 'dhlab') renderDhLabView(stage);
     else if (state.view === 'adjudication') renderAdjudicationView(stage);
 
     renderDetail(sub);
@@ -3249,12 +3315,14 @@
       .catch(() => ({})),
     fetch('./data/paksi_pesisir_selatan_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/banda_sapuluah_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/dh_models_summary.json', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ])
-    .then(([data, cfg, paksiGeo, bandaGeo]) => {
+    .then(([data, cfg, paksiGeo, bandaGeo, dhModels]) => {
       state.data = data;
       state.cartoKey = (cfg && cfg.carto_basemap_key) || '';
       state.paksiGeo = paksiGeo;
       state.bandaGeo = bandaGeo;
+      state.dhModels = dhModels;
       data.metadata.epistemic_tiers.forEach((t) => state.activeTiers.add(t.id));
       configureNav();
       readUrlParams();
