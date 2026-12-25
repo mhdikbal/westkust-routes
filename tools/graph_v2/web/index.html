@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Graf Jejaring Wilayah–Aktor–Bukti v2 · Westkust 1600–1784</title>
+  <title>Graf Jejaring Wilayah–Aktor–Bukti v2 · Westkust 1600–1785</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=20261224d">
+  <link rel="stylesheet" href="./styles.css?v=20261225k">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script defer src="./d3.min.js"></script>
-  <script defer src="./app.js?v=20261225c"></script>
+  <script defer src="./app.js?v=20261225k"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-wrap">
       <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2</span></a>
-      <span class="brand-sub">Evolusi Het Painan Contract (1600–1784) · Berpagar Epistemik &amp; Anti-Konflasi</span>
+      <span class="brand-sub">Evolusi Het Painan Contract (1600–1785) · Berpagar Epistemik &amp; Anti-Konflasi</span>
     </div>
     <nav class="top-nav" aria-label="Tautan riset terhubung">
+      <button type="button" id="btn-open-narrative" class="nav-pill nav-essay">Esai Uji Literatur</button>
       <a href="../" class="nav-pill">Dasbor Riset</a>
       <a href="../ranji-3d/" class="nav-pill">Ranji 3D</a>
       <a href="../enclosure/" class="nav-pill">Enclosure Salido</a>
@@ -28,10 +29,28 @@
   </header>
 
   <div class="guardrail-banner" id="domain-guardrail" role="note">
-    <strong>Pratinjau Penelitian Terautentikasi (1600–1784):</strong> Identitas kandidat, relasi yang ditinjau peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta jalur Pagaruyung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.
+    <strong>Pratinjau Penelitian Terautentikasi (1600–1785):</strong> Identitas kandidat, relasi yang ditinjau peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta jalur Pagaruyung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.
   </div>
 
-  <section class="kpi-strip" id="kpi-strip" aria-label="Ringkasan graf aktif"></section>
+  <section class="hero-banner" aria-label="Ringkasan dan orientasi riset">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span>Arsip Terstruktur Pantai Barat Sumatra</span>
+          <span class="hero-context-chip" id="hero-context-chip">Semua Wilayah · 1600–1785</span>
+        </div>
+        <h2 class="hero-title">Jejaring Politik, Bifurkasi L1–L6, dan Audit Model Kausal</h2>
+        <p class="hero-lead">Telusuri keterhubungan aktor adat dan VOC per pelabuhan beserta rantai bifurkasi, matriks Markov, serta uji identifikasi Hawkes tanpa penyatuan identitas diam-diam.</p>
+        <div class="hero-actions">
+          <button class="hero-btn hero-btn-accent" type="button" data-hero-view="time">Waktu &amp; Entropi</button>
+          <button class="hero-btn" type="button" data-hero-view="network">Graf Jaringan</button>
+          <button class="hero-btn" type="button" data-hero-view="map">Peta Spasial</button>
+          <button class="hero-btn" type="button" id="btn-hero-essay">Esai &amp; Uji Literatur</button>
+        </div>
+      </div>
+      <div class="kpi-strip hero-kpi-grid" id="kpi-strip" aria-label="Ringkasan graf aktif"></div>
+    </div>
+  </section>
 
   <main class="layout-shell">
     <aside class="panel panel-left" aria-label="Navigasi wilayah dan saringan">
@@ -56,16 +75,29 @@
         <input id="actor-search" type="search" placeholder="Sri Nara, Olitsch, 8492, Potts…">
       </div>
 
+      <div class="field-group">
+        <label for="select-dh-lens">Lensa Entitas &amp; Gender (DH)</label>
+        <select id="select-dh-lens">
+          <option value="ALL">Semua Aktor &amp; Kategori</option>
+          <option value="WOMAN">Perempuan &amp; Raja Perempuan (WOMAN)</option>
+          <option value="FEMALE_ADAT_SOVEREIGN_OR_REGENT">Otoritas Adat Perempuan (Raja Perempuan)</option>
+          <option value="ADAT_LOCAL_TITLE">Gelar Adat Lokal (ADAT_LOCAL_TITLE)</option>
+          <option value="VOC_COLONIAL_TERM">Istilah Administratif VOC (VOC_COLONIAL_TERM)</option>
+          <option value="MIXED">Istilah Campuran Adat × VOC (MIXED)</option>
+          <option value="ENSLAVED_OR_SUBALTERN_ACTOR">Pekerja Diperbudak &amp; Terhukum</option>
+        </select>
+      </div>
+
       <div class="era-presets" id="era-presets" aria-label="Preset periode"></div>
 
       <div class="year-row">
         <div>
           <label for="year-min">Dari Tahun</label>
-          <input id="year-min" type="number" min="1600" max="1784" value="1600">
+          <input id="year-min" type="number" min="1600" max="1785" value="1600">
         </div>
         <div>
           <label for="year-max">Sampai Tahun</label>
-          <input id="year-max" type="number" min="1600" max="1784" value="1784">
+          <input id="year-max" type="number" min="1600" max="1785" value="1785">
         </div>
       </div>
 
@@ -134,5 +166,18 @@
       </div>
     </aside>
   </main>
+
+  <div id="narrative-modal" class="essay-modal" hidden role="dialog" aria-modal="true" aria-labelledby="essay-modal-title">
+    <div class="essay-modal-card">
+      <div class="essay-modal-head">
+        <div>
+          <strong id="essay-modal-title">Esai Kuratorial &amp; Uji Literatur (Studi Kasus Terpilih)</strong>
+          <small>Lima babak tematik yang menyandingkan literatur historiografis dengan subgraf tertentu di Graf v2</small>
+        </div>
+        <button type="button" id="btn-close-narrative" class="btn-subtle">Tutup ×</button>
+      </div>
+      <div id="narrative-modal-body" class="essay-modal-body"></div>
+    </div>
+  </div>
 </body>
 </html>

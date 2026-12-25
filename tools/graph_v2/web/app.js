@@ -19,8 +19,9 @@
     view: 'network',
     search: '',
     actorQuery: '',
+    dhLens: 'ALL',
     yearMin: 1600,
-    yearMax: 1784,
+    yearMax: 1785,
     activeTiers: new Set(),
     selectedKey: '',
     selectedEdgeId: '',
@@ -35,7 +36,9 @@
     timeStackMode: 'domain',
     timeLineMode: 'n1',
     timeScaleMode: 'place',
+    visualExplainerTab: 'sankey',
     activeBifurcationId: '',
+    showAllBifs: false,
     mapTheme: 'light',
     mapPreset: 'westkust',
     mapShowBridges: true,
@@ -53,44 +56,370 @@
 
   const BIFURCATION_CHAINS = [
     {
+      id: 'BIF-1636',
+      category: 'Geopolitik Aceh',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-ACEH', 'PL-TIKU', 'PL-PARIAMAN', 'PL-PADANG', 'PL-SALIDO', 'PL-PAINAN', 'PL-BATANG_KAPAS', 'PL-BAYANG'],
+      lorenzVerdict: 'MACRO_OR_INSTITUTIONAL_CASCADE',
+      lorenzLabel: 'Kaskade Makro-Geopolitik',
+      lorenzCheck: 'L1:FAIL · L2:PASS · L3:PASS · L5:PASS',
+      decade: '1640-an',
+      yearStart: 1636,
+      yearEnd: 1663,
+      spanLabel: '1636–1663',
+      title: 'Wafat Iskandar Muda (1636) & Iskandar Thani (1641) → Oligarki Orang Kaya → Traktat 1659 → Ledakan 1660–1663',
+      summary: 'Wafatnya Iskandar Muda (27 Des 1636) & Iskandar Thani (Feb 1641) memicu oligarki orang kaya era Sultanah Safiatuddin (Djajadiningrat; Lombard), disusul perang Perak (1651), blokade pantai barat (1656–1657), dan Traktat 1659 (beban 49.518 3/4 Real). Uji Lorenz: kaskade makro-struktural (gagal L1 sebagai kepakan mikro).',
+      locators: 'Djajadiningrat L4928, L5486–5506; Lombard L5331–5360, L6800–6828; CD II L7353–7485; De Leeuw L476–635',
+    },
+    {
       id: 'BIF-1663',
+      category: 'Fiksi Hukum',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-PAINAN', 'PL-SALIDO', 'PL-PADANG', 'PL-BATANG_KAPAS', 'PL-SILEBAR', 'PL-NIAS', 'PL-PAGARUYUNG'],
+      lorenzVerdict: 'MACRO_OR_INSTITUTIONAL_CASCADE',
+      lorenzLabel: 'Umpan Balik Institusional',
+      lorenzCheck: 'L1:FAIL · L2:PASS · L3:PASS · L5:PASS',
       decade: '1660-an',
-      yearStart: 1600,
-      yearEnd: 1669,
-      spanLabel: '1600–1663',
-      title: 'Celah Legitimasi Awal & Penguncian Jabatan Adat VOC',
-      summary: 'Belum ditemukan bukti legitimasi Pagaruyung di Pantai Barat awal 1600-an (sebutan perdana Soltan Pagaroyongh 10 Mei 1641 muncul dari Rantau Timur). Sejak Traktat Painan 1663, VOC mengangkat jabatan adat (Panglima, Gouverneur, Stadhouder) menjadi jabatan struktural guna mengunci komunikasi & komando.',
-      locators: 'DR1640–1641 L15100; CD II CCCXVI; DR1663 L9977; NA 7612_0404',
+      yearStart: 1663,
+      yearEnd: 1693,
+      spanLabel: '1663–1693',
+      title: 'Koalisi 1663 → Perakitan Fiksi Stadhouder Pits (1667) → Banting-Balik & Nias (1693)',
+      summary: 'Traktat Painan 1663 (Groenewegen) adalah koalisi anti-Aceh tanpa gelar Stadhouder; fiksi Stadhouder Baros–Silebar baru dirakit pada Feb–Jul 1667 di era Jacob Pits, dibajak balik lewat pemindahan gelar Panglijma Tsjaia Radja ke Inggris (NA 8491_0323, 1686), lalu diproyeksikan mundur (CD III CDXCVII, 1687) dan diperluas ke Nias (CD IV, 1693). Uji Lorenz: rekayasa hukum (umpan balik institusional).',
+      locators: 'CD II hlm. 251 & CCCXVI; GM III L34021; NA 8491_0323; CD III CDXCVII; CD IV L2024–2031',
     },
     {
       id: 'BIF-1674',
+      category: 'Elit & Suksesi',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-SURUASO', 'PL-SUNGAI_TARAB', 'PL-BATIPUAH', 'PL-JAMBI', 'PL-PADANG', 'PL-BATANG_KAPAS', 'PL-LIMO_KAUM'],
+      lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
+      lorenzLabel: 'Bifurkasi Elit / Kompound',
+      lorenzCheck: 'L1:PARTIAL · L2:PASS · L3:PASS · L5:PARTIAL',
       decade: '1680-an',
       yearStart: 1674,
       yearEnd: 1687,
       spanLabel: '1674–1686',
       title: 'Wafat Agmetchia (17 Nov 1674) → Efek Berantai 1679–1686',
-      summary: 'Kematian satu tokoh pada 17 Nov 1674 memecah pedalaman (de buytenkant vs de binnenkant) → penolakan duta Zulthan Califatoela (1679) → audit materai Nader Verbond (1680) → Radja Piaman Para menjemput Limo Kaum & Samuel Potts (EIC) di Batang Kapas (1686).',
+      summary: 'Kematian satu tokoh pada 17 Nov 1674 memecah pedalaman (de buytenkant vs de binnenkant) → penolakan duta Zulthan Califatoela (1679) → audit materai Nader Verbond (1680) → Radja Piaman Para menjemput Limo Kaum & Samuel Potts (EIC) di Batang Kapas (1686). Uji Lorenz: bifurkasi elit yang berinteraksi dengan faktor makro EIC pasca-Banten 1682.',
       locators: 'GM III: 943–944; DR1679 L14732; DR1680 L41434; BL IOR G/35/198; NA 8492_0068',
     },
     {
-      id: 'BIF-1690',
+      id: 'BIF-1681-EKO',
+      category: 'Ekologi & Tambang',
+      tier: 'HTR_UNCHECKED',
+      placeIds: ['PL-TAMBANG_SALIDO', 'PL-SALIDO', 'PL-PULAU_CINGKUK', 'PL-BATAVIA'],
+      lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
+      lorenzLabel: 'Bifurkasi Kompound (Prop. 1)',
+      lorenzCheck: 'L1:PARTIAL · L2:PASS · L3:PASS · L5:PASS',
+      decade: '1680-an',
+      yearStart: 1681,
+      yearEnd: 1695,
+      spanLabel: '1681–1695',
+      title: 'Gempa 7 Menit & Banjir Bendung Tambang (1681) → Krisis Biaya & Tutup Fase I (1695)',
+      summary: 'Gempa 15 Des 1681 & banjir bandang 16 Des 1681 menjebol bendung Muaro Tambang, disusul wafatnya 1 perajin genteng Tionghoa & hujan 1690 (150 budak sakit). Uji Lorenz (Proposisi 1): amplifikasi kumulatif multi-guncangan ekologis + korupsi hingga 92 budak dikapalkan ke Batavia (1695).',
+      locators: 'NA 7964_0028 (HTR_UNCHECKED); GM V: 414; NA 8366_0014 (HTR-P2-08)',
+    },
+    {
+      id: 'BIF-1686-BANTEN',
+      category: 'Pelarian Elit',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-SILEBAR'],
+      lorenzVerdict: 'PREVENTIVE_BUTTERFLY',
+      lorenzLabel: 'Lulus Kuat · Kupu-Kupu Preventif (Prop. 2)',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:PREVENTIVE · L5:PASS',
+      decade: '1680-an',
+      yearStart: 1685,
+      yearEnd: 1686,
+      spanLabel: '1685–1686',
+      title: 'Pelarian Malam 2 Pangeran Bengkulu (Jan 1686) → Runtuhnya Ekspedisi 3.000 Serdadu Banten–VOC',
+      summary: 'Saat dipaksa jenang Banten Karia Sutra Gistra ikut ke Jawa, pelarian malam Pangeran Sungai Lemau & Sungai Itam (“their escape broake ye neck of their designe”) melumpuhkan ekspedisi 3.000 serdadu Banten–VOC di Silebar dan mencegah jatuhnya York Fort Bengkulu (Proposisi 2 Lorenz).',
+      locators: 'Veevers (2020) L8286–8298; BL IOR G/35/1–2',
+    },
+    {
+      id: 'BIF-1692-ADAT',
+      category: 'Adat & Kehormatan',
+      tier: 'HTR_UNCHECKED',
+      placeIds: ['PL-AIR_HAJI', 'PL-INDRAPURA', 'PL-PADANG', 'PL-SALIDO'],
+      lorenzVerdict: 'DAMPED_OR_POST_HOC_CONTROL',
+      lorenzLabel: 'Kontrol Teredam Sebagian (Damped)',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PARTIAL · L5:FAIL',
       decade: '1690-an',
       yearStart: 1690,
-      yearEnd: 1699,
+      yearEnd: 1695,
       spanLabel: '1690–1695',
-      title: 'Penebusan 17 Budak Rote (1690) → Pengapalan Paksa Eenhoorn (1695)',
-      summary: 'Sebanyak 17 budak asal Rote menebus kemerdekaan tunai (50 & 40 rx) agar menetap di Pantai Barat, tetapi 5 tahun kemudian (7 Jan 1695) 92 budak tersehat dari tambang Salido justru dikapalkan ke Batavia tanpa emansipasi.',
-      locators: 'NA 8494_0183–0184; NA 8366_0014 (HTR-P2-08)',
+      title: 'Penggeledahan Rumah Radja Parampoan (25 Apr 1692) & Pembelotan 300 Rumah Tangga',
+      summary: 'Penggeledahan 1 rumah Radja Parampoan di Air Haji oleh Resident Boxel & upaya penangkapan Pardana Mantri (25 Apr 1692) memicu pembelotan Pardana Mantri (300 rumah tangga) ke Inggris, tetapi amarah Panglima Radja & Radja Parampoan berhasil diredam (“diverteren”) oleh Padang (kontrol gangguan teredam sebagian).',
+      locators: 'NA 8496_0078 & _0081 (HTR_UNCHECKED)',
+    },
+    {
+      id: 'BIF-1705-KERBAU',
+      category: 'Adat Mikro (Nobody)',
+      tier: 'HTR_UNCHECKED',
+      placeIds: ['PL-SALIDO', 'PL-SUNGAI_PAGU', 'PL-XIII_KOTO', 'PL-BATANG_KAPAS', 'PL-PAINAN'],
+      lorenzVerdict: 'GENERATIVE_BUTTERFLY',
+      lorenzLabel: 'Lulus (Provisional HTR) · Kupu-Kupu Generatif',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:GENERATIVE · L5:PASS',
+      decade: '1700-an',
+      yearStart: 1705,
+      yearEnd: 1705,
+      spanLabel: '1705',
+      title: 'Denda 1 Kepala Kerbau & 1 Budak → Hancurnya Negeri Salido (30 Mar 1705)',
+      summary: 'Panglima Zilida mendenda kerabat Radja Carbo soal 1 kepala kerbau & Nachoda Maharadja soal 1 budak; saksi primer mencatat rantai langsung (“verbittert zijn geworden en gem: negorije Zilida verdistrueert hebben”) oleh rakyat Sungai Pagu & XIII Koto. Lulus L1–L5 (provisional HTR_UNCHECKED).',
+      locators: 'NA 8498_0357 L8–26 (HTR_UNCHECKED)',
     },
     {
       id: 'BIF-1738',
-      decade: '1740-an',
+      category: 'Agensi Bawah (Kontrol Post Hoc)',
+      tier: 'GT_PAGEXML_NA',
+      placeIds: ['PL-TAMBANG_SALIDO', 'PL-KROONENBURG', 'PL-SALIDO', 'PL-PADANG', 'PL-BATANG_KAPAS', 'PL-AIR_HAJI'],
+      lorenzVerdict: 'DAMPED_OR_POST_HOC_CONTROL',
+      lorenzLabel: 'Kontrol Negatif / Risiko Post Hoc',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:FAIL · L5:FAIL',
+      decade: '1730-an',
       yearStart: 1738,
       yearEnd: 1742,
-      spanLabel: '1738–1742',
-      title: 'Likuidasi Salido (1738) → Ambruk Kroonenburg (1739) → Perang 1740–1741',
-      summary: 'Penutupan tambang (lastpost f 40.635, evakuasi 172+67 budak) diikuti desersi serdadu & ambruknya sudut selatan Pos Kroonenburg (18 Apr 1739, sewa huurlingen) → pecah perang lokal 1740–1741 (Abdul Jallil & Bandhara Sungai Tarab), meriam ditarik masuk, Radja Carbou mengungsi ke Sungai Pagu, lalu regent Salido memohon 4 serdadu Bugis (1742).',
-      locators: 'salida-1738.md L25–105, L5867; NA 8539_0116/0123; GM X: 655–656; NA 8542_0568/0758',
+      spanLabel: '1738–1741',
+      title: 'Pelarian 4 Budak Madagaskar (1738) vs Perang 1740–1741 (Krisis Paralel)',
+      summary: '8536_0218_GT sahih mencatat 4 budak Madagaskar lari ke tambang mencari istri mereka (Jan 1738). Namun bacaan dekat 8539_0116 & GM X (L32161–32164) menunjukkan 0 tautan kausal ke perang 1740–1741 (yang dipicu rumor Perang Jawa & lemahnya garnisun). Diposisikan jujur sebagai krisis paralel pasca-likuidasi.',
+      locators: 'NA 8536_0218_GT; NA 8539_0116; GM X: 655–656 (L32161–32164)',
+    },
+    {
+      id: 'BIF-1793-BERGMAN',
+      category: 'Aktor Tunggal (Epilog)',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-PADANG'],
+      lorenzVerdict: 'GENERATIVE_BUTTERFLY',
+      lorenzLabel: 'Lulus (Aktor Tunggal) · Kupu-Kupu Generatif',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:GENERATIVE · L5:PARTIAL',
+      decade: '1780-an',
+      yearStart: 1760,
+      yearEnd: 1785,
+      spanLabel: 'Des 1793 (Epilog)',
+      title: 'Pembelotan 1 Pegawai VOC Nicolaas Bergman (Des 1793) → Pendudukan Padang oleh Le Même',
+      summary: 'Dipisahkan 55 tahun dari likuidasi Salido 1738: pembelotan 1 pegawai VOC (Nicolaas Bergman) memandu korsar Prancis Le Même menduduki Padang ±2 minggu pada Des 1793 (klik untuk meninjau lanskap Padang akhir abad ke-18).',
+      locators: 'Netscher (1881): 71; Padang in het laatst der XVIIIe.md L2566–2947',
+    },
+    {
+      id: 'BIF-1718-TIMUR',
+      category: 'Rantau Timur & Malaka',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-PAGARUYUNG', 'PL-SIAK_KUANTAN', 'PL-MALAKA'],
+      lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
+      lorenzLabel: 'Bifurkasi Dinasti Regional (Prop. 1)',
+      lorenzCheck: 'L1:PARTIAL · L2:PASS · L3:PASS · L5:PARTIAL',
+      decade: '1710-an',
+      yearStart: 1677,
+      yearEnd: 1785,
+      spanLabel: '1677–1785',
+      title: 'Rantai Pembanding Rantau Timur: Blanco Rembau (1684) → Putri Djamilan & Radja Ketjil (1717–1718) → Rembau 1779/1785',
+      summary: 'Ekspedisi Thomas Dias membawa 2 gesegelde blanco’s Pagaruyung untuk Rembau (1684); surat Putri Djamilan (1717) & penaklukan Johor oleh Radja Ketjil / Sultan Abduldjalim Alam (1718, terpisah dari 4 Radja Kitchil Pantai Barat 1666–1693); serta kontrak Rembau 1779 (penolakan raja) & 1785 (Sulthan Achmat Ibeni Radja Baijang; 0 kemunculan nama Melewar di korpus VOC).',
+      locators: 'CD3 L9076; GM IV L33960; GM VI L34360; GM VII L13565, L16241, L21199; CD5 L18023; CD6 L8075, L17761, L23397',
+    },
+    {
+      id: 'BIF-1680-MATERAI',
+      category: 'Audit Adat & Materai',
+      tier: 'KORPUS_CETAK',
+      placeIds: ['PL-PADANG', 'PL-SURUASO', 'PL-PAUH'],
+      lorenzVerdict: 'PREVENTIVE_BUTTERFLY',
+      lorenzLabel: 'Lulus Kuat · Audit Adat Preventif (Prop. 2)',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:PREVENTIVE · L5:PASS',
+      decade: '1680-an',
+      yearStart: 1680,
+      yearEnd: 1680,
+      spanLabel: '1680',
+      title: 'Audit Materai Surat Suruaso & Nader Verbond Padang (1680) → Tolak Surat Palsu',
+      summary: 'Pemeriksaan satu materai surat utusan Suruaso oleh penghulu Padang membongkar valsche bevelbrieven dan mengunci batas somba tahunan dalam Nader Verbond.',
+      locators: 'DR1680 L41434–41830',
+    },
+    {
+      id: 'BIF-1690-ROTE',
+      category: 'Agensi Bawah (Emansipasi)',
+      tier: 'HTR_DIVERIFIKASI_PENELITI',
+      placeIds: ['PL-SALIDO', 'PL-PULAU_CINGKUK', 'PL-PADANG'],
+      lorenzVerdict: 'PREVENTIVE_BUTTERFLY',
+      lorenzLabel: 'Agensi Bawah · Emansipasi Preventif',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:PREVENTIVE · L5:PARTIAL',
+      decade: '1690-an',
+      yearStart: 1690,
+      yearEnd: 1695,
+      spanLabel: '1690–1695',
+      title: 'Penebusan Diri Tunai 17 Budak Rote (1690) vs Deportasi 92 Budak (1695)',
+      summary: '11 dewasa + 6 anak budak Rote menghimpun 50 & 40 rx tunai agar bertahan di Pasisia, memutus jalur deportasi paksa yang menimpa 92 budak lain ke Batavia pada 1695.',
+      locators: 'NA 8494_0183–0184 (Citra NA Diverifikasi); NA 8366_0014',
+    },
+    {
+      id: 'BIF-1702-PAUH',
+      category: 'Konstitusi Adat',
+      tier: 'HTR_UNCHECKED',
+      placeIds: ['PL-PAUH', 'PL-PADANG', 'PL-PADANG_GANTING', 'PL-KOTO_TANGAH'],
+      lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
+      lorenzLabel: 'Koreksi Konstitusional Adat (Provisional)',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L5:PARTIAL',
+      decade: '1700-an',
+      yearStart: 1702,
+      yearEnd: 1702,
+      spanLabel: '1702',
+      title: 'Rekayasa Surat Palsu Pauh (1702) → Doktrin Kesetaraan Een Gelijck Gesag',
+      summary: 'Klaim surat palsu 3 tokoh lokal menuntut pembunuhan Sutan Emas dibongkar Tuan Kadi Padang Ganting & Kaisar Indramacha, melahirkan rumusan kesetaraan kuasa darat–pesisir.',
+      locators: 'NA 8368_0243–0265, 0420–0421, 0445–0450 (HTR_UNCHECKED)',
+    },
+    {
+      id: 'BIF-1705-INDRAPURA',
+      category: 'Diplomasi & Peredaman',
+      tier: 'HTR_UNCHECKED',
+      placeIds: ['PL-INDRAPURA', 'PL-AIR_HAJI', 'PL-PAGARUYUNG'],
+      lorenzVerdict: 'DAMPED_OR_POST_HOC_CONTROL',
+      lorenzLabel: 'Kontrol Peredaman Diplomatik',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:PREVENTIVE · L5:FAIL',
+      decade: '1700-an',
+      yearStart: 1705,
+      yearEnd: 1705,
+      spanLabel: 'Nov 1705',
+      title: 'Seruan Perang Atas Nama Pagaruyung Diserahkan Sultan Indrapura ke Sersan VOC',
+      summary: 'Surat mobilisasi senjata Sikilang Air Bangis–Manjuto kepada Sultan Muhammad Syah Indrapura langsung diserahkan sang Sultan ke Sersan VOC Barend Hasselman di Air Haji, memadamkan front selatan.',
+      locators: 'NA 8498_0114 (HTR_UNCHECKED)',
+    },
+    {
+      id: 'BIF-1713-NISAN',
+      category: 'Simbolik & Blokade Darek',
+      tier: 'HTR_UNCHECKED',
+      placeIds: ['PL-PARIAMAN', 'PL-PAUH', 'PL-BATIPUAH', 'PL-PAGARUYUNG', 'PL-SURUASO', 'PL-SUNGAI_TARAB', 'PL-ULAKAN', 'PL-PADANG'],
+      lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
+      lorenzLabel: 'Bifurkasi Simbolik Multi-Nagari (Provisional)',
+      lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:GENERATIVE · L5:PASS',
+      decade: '1710-an',
+      yearStart: 1712,
+      yearEnd: 1713,
+      spanLabel: '1712–1713',
+      title: 'Sitaan 2 Batu Nisan Priaman (1712–1713) → Blokade Darek & Jalur Damai Putri Jamilan',
+      summary: 'Sitaan 2 batu nisan hadiah Aceh memicu blokade jalan dagang Darek–Agam & serbuan Suruaso ke Pauh, lalu dibelokkan oleh surat damai Putri Jamilan dan intelijen dagang Tuan Kadi Solok.',
+      locators: 'NA 8504_0033, 0114–0119, 0146, 0155–0167, 0281–0368 (HTR_UNCHECKED)',
+    },
+    {
+      id: 'BIF-1732-BINNEWIJSEND',
+      category: 'Akuntansi & Demografi Bawah',
+      tier: 'HTR_DIVERIFIKASI_PENELITI',
+      placeIds: ['PL-MADAGASKAR', 'PL-PADANG', 'PL-PULAU_CINGKUK', 'PL-TAMBANG_SALIDO'],
+      lorenzVerdict: 'MACRO_OR_INSTITUTIONAL_CASCADE',
+      lorenzLabel: 'Kaskade Demografis–Akuntansi (Citra NA Verif)',
+      lorenzCheck: 'L1:FAIL · L2:PASS · L3:PASS · L4:GENERATIVE · L5:PASS',
+      decade: '1730-an',
+      yearStart: 1732,
+      yearEnd: 1738,
+      spanLabel: '1732–1738',
+      title: 'Mortalitas Binnewijsend (1732) & 20 Visum (1737) → Likuidasi Tambang Salido (1738)',
+      summary: 'Pelayaran Binnewijsend (190→151 penyintas), 20 akta visum (36 kematian), perkara kolusi (8536_0320_GT), serta defisit f 171.441 / lastpost f 40.635 memaksa pembubaran resmi tambang 1738.',
+      locators: 'NA 11257; NA 8526_0638; NA 8536_0230 & _0320_GT',
+    },
+  ];
+
+  const LORENZ_MODEL_BRIDGE_ROWS = [
+    {
+      code: 'L1',
+      label: 'Skala Pemicu Mikro',
+      markov: 'Membedakan perpindahan status akibat guncangan makro (BIF-1636) dari gejolak lokal.',
+      hawkes: 'Mencegah pencampuran guncangan eksogen makro dengan eksitasi endogen antar-kejadian.',
+    },
+    {
+      code: 'L2',
+      label: 'Kondisi Awal Tak-Stabil',
+      markov: 'Menguji apakah sel transisi diam (S_t → S_t) berada di ambang ketegangan laten atau stabilitas nyata.',
+      hawkes: 'Menjelaskan mengapa intensitas latar μ(t) tidak stasioner di era transisi politik.',
+    },
+    {
+      code: 'L3',
+      label: 'Mekanisme Amplifikasi Terlacak',
+      markov: 'Pagar anti-post hoc: mencegah pembacaan P(S_{t+1} | S_t) (mis. internal_conflict → voc_alliance = 32/54; voc_alliance → internal_conflict = 28/142) sebagai hukum kausal otomatis.',
+      hawkes: 'Operasionalisasi arsip syarat E_confounding & E_identification pada G_causal = 0 (kasus BIF-1738 vs kabar Perang Jawa di GM_10 L32161–32164).',
+    },
+    {
+      code: 'L4',
+      label: 'Disproporsi & Arah (Generatif vs Preventif)',
+      markov: 'Membaca arah hasil tanpa menyamakan kegagalan eskalasi dengan ketiadaan agensi lokal.',
+      hawkes: 'Kritik kernel eksitasi positif (α ≥ 0): kasus BIF-1686-BANTEN memperlihatkan efek preventif / inhibisi yang memadamkan eskalasi.',
+    },
+    {
+      code: 'L5',
+      label: 'Kontrol Peredaman & Kontrafaktual',
+      markov: 'Membuka kotak hitam transisi bertahan voc_alliance → voc_alliance (100/142) yang memuat gangguan teredam BIF-1692-ADAT.',
+      hawkes: 'Menyediakan kasus kontrol negatif agar uji residual terbebas dari bias seleksi.',
+    },
+    {
+      code: 'L6',
+      label: 'Bobot Epistemik Arsip',
+      markov: 'Menjaga pemisahan set penuh (corpus_345_all_including_htr_unchecked) vs set sumber terverifikasi.',
+      hawkes: 'Mengunci syarat sumber G_sourcecrit & gerbang kesiapan R-O1..R-O10 (0/10 PASS).',
+    },
+  ];
+
+  const PLACE_NARRATIVE_BLURBS = {
+    'PL-ACEH': 'Pusat kesultanan maritim yang mengikat monopoli lada Pantai Barat di bawah Iskandar Muda (wafat 27 Des 1636); wafatnya Iskandar Thani (Feb 1641) memicu kebangkitan oligarki Orang Kaya era Sultanah Safiatuddin (1641–1675), Perang Perak (1651), blokade 1657, dan Traktat 1659 (beban 49.518 3/4 Real) yang menyulut ledakan 1660–1663.',
+    'PL-AIR_HAJI': 'Simpul selatan Banda Sapuluah (Paksi V) yang menyambungkan Indrapura, Silaut, dan Tapan; mencerminkan keterlibatan Radja Aier Hadje dalam konflik Nangsattij (1687), penggeledahan rumah Radja Parampoan (1692), pelarian Datou Panda ke Tapan Kitsjil (1704), serta Suku Yang Ampek & Penghulu Tiga Ibu (1710–1713).',
+    'PL-MALAKA': 'Pelabuhan kunci Selat Malaka dalam jejaring Rantau Timur: menjadi tujuan ekspedisi Thomas Dias membawa 2 blanco Pagaruyung untuk Rembau (1684), surat Putri Djamilan (1717), gejolak Siak–Bugis (1756–1761), serta kontrak Rembau 1759–1785.',
+    'PL-SIAK_KUANTAN': 'Koridor Rantau Timur (Siak, Bengkalis, Patapahan, Kuantan): pangkalan Radja Ketjil (1718) & penerusnya Radja Alam / Radja Mahomet (1756–1761) serta batas sengketa jangkauan ekspedisi Thomas Dias (1685).',
+    'PL-TIGA_LURAH_TAPAN': 'Wilayah selatan Tapan–Lunang–Silaut: penyaringan 2.012 ZIP HTR VOC mencatat 0 kemunculan istilah Basa Ampek Balai/Makhdum dan menampakkan nomenklatur sezaman Tiga Loeras / Tappang serta pelarian Datou Panda–Radia Passissir (1704–1706).',
+    'PL-PAINAN': 'Paksi IV dalam Pasisia Selatan. Pada CD III CDXLVII (10 Mar 1681), Radja Carbou berdiri sebagai tuan tanah merdeka (vryheer) di luar trah Indrapura; dalam pemetaan ESTA (HCUBNK), Painan sempat digabung dengan Sillida di ESTA_390 sehingga di Graf v2 tetap dipisahkan.',
+    'PL-PADANG': 'Kantor utama VOC Westkust sekaligus kota dewan kolektif: akta CD IV DXCVII (19 Jun 1698) memisahkan Panglima-radja, Dato Bandhara Padang, Radja d\'Ilier, Radja de Padang, dan Radja Darat; juga pusat korespondensi ibu–putri Radja Parampoan (1705, HTR_UNCHECKED).',
+    'PL-INDRAPURA': 'Kesultanan pesisir otonom (Paksi VII) yang berinteraksi dengan VOC, Banten, dan EIC; memelihara mekanisme perwalian matrilineal Radja Parampoan (1688–1707) dan dalam salinan Tambo Inderapura menolak posisi sebagai sapiah balahan dari Pagaruyung.',
+    'PL-BATANG_KAPAS': 'Titik balik krisis 1686: Radja Piaman Para menjemput utusan Limo Kaum dan Samuel Potts (EIC), lalu surat 12 Apr 1686 (NA 8491_0323, HTR_UNCHECKED) memindahkan gelar Panglijma Tsjaia Radja (Baros–Silebar) ke komandan Inggris.',
+    'PL-SALIDO': 'Paksi III sekaligus simpul Tambang Emas Salido; Dewan Salido beranggotakan 4 penghulu Sungai Pagu + 4 XIII Koto (Vogel L23660), selaras dengan 4 Soucos (Maleyo, Tigalares, Panny, Campey) pada CD III CDXCVIII (1687).',
+    'PL-SILEBAR': 'Ujung selatan formula VOC Baros–Silebar. Seperti dicatat Veevers (2020, BL IOR G/35/1–2), pada Des 1685–Jan 1686 VOC justru memakai jenang dan surat Raja Banten untuk menekan EIC di Bengkulu–Silebar ("Twin Cloaks of Suzerainty").',
+    'PL-NIAS': 'Pulau pemasok budak utama ke Pantai Barat. Pada 1693 (CD IV DIL–DLVI L2024–2031), 7 kontrak Vaandrig Joannes Sas memaksa penundukan pada stadhouder Minangkabau meski mengakui Nias belum pernah menjadi vasal raja mana pun.',
+    'PL-PAGARUYUNG': 'Toponim ini muncul lebih dulu dalam korpus VOC melalui Rantau Timur (Inderagiri 1641, Jambi 1663, Siak–Kuantan 1683–1685) sebelum hadir episodik 7 kali di Pantai Barat saat krisis EIC 1686–1687.',
+    'PL-LIMO_KAUM': 'Kelarasan Bodi Caniago di Darek yang secara adat menolak kekuasaan raja tunggal, namun dua utusannya (Radjas Duachelas) dijemput ke Batang Kapas oleh koalisi Banda Sapuluah–EIC pada 1686 (NA 8492_0068, HTR_DIVERIFIKASI_PENELITI).',
+    'PL-BAROS': 'Ujung utara formula Baros–Silebar dan bekas pos Aceh; memiliki dualisme kepemimpinan lokal Radia d\'Ilhier (Mage Radia) dan Radia d\'Houlou (CD III DXXXII, 1690) serta catatan perpindahan Suku Magek (NA 8504_0223, HTR_UNCHECKED).',
+  };
+
+  const NARRATIVE_CHAPTERS = [
+    {
+      id: 'CH-1',
+      era: '1600–1685',
+      title: 'Babak 1 · Mengapa Pasisia Bukan Rantau Nan Tigo Djoerai',
+      literature: 'L. C. Westenenk (1918), De Minangkabausche Nagari (westenenk_nagari.md L3043–3063, L1619, L3114–3136).',
+      quote: '“...de rantau nan tigo djoerai, nl. den bovenloop van de Batang Hari, dien van de Koeantan en de boven-Kampar kiri... De \'wilde Westkust\' werd niet speciaal tot de rantau gerekend.” — Westenenk (1918: 60–61, L3043–3063)',
+      gap: 'Westenenk (L3116–3136) mengaku tidak sanggup mengurai “labirin” (doolhof) gelar radjo di pesisir barat karena ketiadaan korpus surat abad ke-17 serta melewatkan jabatan politik perempuan (Radja Parampoan).',
+      answer: 'Graf v2 memetakan 5 lapis kemunculan nama Pagaruyung: sebutan perdana muncul lewat Rantau Timur (1641 Inderagiri DR1640–1641 L15100; 1663 Jambi NA 7612_0404 HTR_UNCHECKED; 1683–1685 Siak–Kuantan NA 8589/8064 HTR_UNCHECKED), baru muncul episodik 7× di Pantai Barat saat krisis EIC 1686–1687, sementara Pasisia terpetakan sebagai 4 zona polisentris otonom.',
+      preset: { domain: 'PAGARUYUNG_RANTAU', place: 'PL-PAGARUYUNG', comparePlace: '', yearMin: 1640, yearMax: 1687, dhLens: 'ALL', showEvidenceNodes: true },
+    },
+    {
+      id: 'CH-2',
+      era: '1663–1693',
+      title: 'Babak 2 · Twin Cloaks of Suzerainty & Efek Banting-Balik (Legal Boomerang)',
+      literature: 'W. J. A. de Leeuw (1926, HetPainanschContract.md L675–825); J. Kathirithamby-Wells (1977, L788–833); David Veevers (2020, The Origins of the British Empire in Asia, L8185–8298).',
+      quote: '“the Dutch were utilising ‘that threadbare Cloake the King of Bantam’ for the legitimacy to pursue ‘their wicked designes and Practices against you’.” — Veevers (2020: 191, BL IOR G/35/2, L8193–8195)',
+      gap: 'De Leeuw berhenti di 1663–1667 tanpa mengaudit proyeksi retroaktif 1687; sedangkan Veevers hanya menyorot jubah Raja Banten di Bengkulu–Silebar (1685–1686) dan tidak melihat pembajakan balik jubah Minangkabau di Batang Kapas.',
+      answer: 'Uji arsip menunjukkan 3 tahap: (1) 1663 Groenewegen adalah koalisi anti-Aceh dengan 0 Stadhouder; (2) 1667 Jacob Pits merakit fiksi Stadhouder Coning der Westerstranden (GM III L34021; CD II CCCXVI); (3) 12 Apr 1686 koalisi Batang Kapas–Limo Kaum–EIC membajak balik klaim Baros–Silebar dan memindahkan gelar Panglijma Tsjaia Radja ke komandan Inggris (NA 8491_0323 HTR_UNCHECKED; BL IOR G/35/198), yang dibalas VOC lewat proyeksi mundur CD III CDXCVII (1687) dan ekstensi fiksi ke Nias 1693 (CD IV L2024–2031: “schoon nog noyt vassalen”).',
+      preset: { domain: 'ALL', place: 'PL-BATANG_KAPAS', comparePlace: 'PL-SILEBAR', yearMin: 1663, yearMax: 1693, dhLens: 'ALL', showEvidenceNodes: true },
+    },
+    {
+      id: 'CH-3',
+      era: '1673–1713',
+      title: 'Babak 3 · Politisasi Ampek Suku, Sungai Pagu, & Kemandirian Nagari',
+      literature: 'Darwis Thaib (1965, hlm. 117–121, L273–303 & L444–453); Zainal Arifin (2017, Nagari Ba Ampek Suku, L496–592).',
+      quote: '“...kato-kato ‘Berdiri Radjo, sekato Alam’ tidak masuk Tjupak-Usali... oleh karena Kelarasan Adat Budi-Tjaniago dan Kelarasan Koto-Piliang tidak mendapat kata-sepakat membentuk Kerajaan Minangkabau.” — Darwis Thaib (1965: 121, L446–451)',
+      gap: 'Darwis Thaib berstatus gejala adat 1965 tanpa arsip abad ke-17; sementara studi Zainal Arifin (2017) di Nagari Tumenggung bersifat sinkronis abad ke-21 dan hanya menduga kapan politisasi nama Pagaruyung terjadi.',
+      answer: 'Arsip VOC menyambungkan struktur 4 Basa Andiko Sungai Pagu langsung dengan 4 Soucos Salido (CD III CDXCVIII Pasal 4, 1687, KORPUS_CETAK) dan Sri Nara (DR1673 L8420); merekam politisasi Pagaruyung/Limo Kaum secara sezaman pada 1686 (NA 8492_0068 HTR_DIVERIFIKASI_PENELITI); doktrin kesetaraan een gelijck gesag Padang Ganting (NA 8368_0420–0450, 1702, HTR_UNCHECKED); serta aktor ampatsoekoe, Sicoembang Jangampat, dan magat soekoe (NA 8501–8504, HTR_UNCHECKED).',
+      preset: { domain: 'ALL', place: 'PL-SALIDO', comparePlace: 'PL-LIMO_KAUM', yearMin: 1673, yearMax: 1715, dhLens: 'ADAT_LOCAL_TITLE', showEvidenceNodes: false },
+    },
+    {
+      id: 'CH-4',
+      era: '1673–1721',
+      title: 'Babak 4 · Sistem Politik Adat Raja Perempuan (Radja Parampoan)',
+      literature: 'Luthra, Todorov, Jeurgens, & Colavizza (2022), Unsilencing Colonial Archives via Automated Entity Recognition (docs/DH/luthra2022).',
+      quote: '“Translaat gesz: door de oude, en Jangeradja Parampoangs vrouw van den overleden, enden tegenwoordigen Panglima radia... moeder en dogter” — NA 1.04.02 inv. 8498_0118 (22 Nov 1705, HTR_UNCHECKED)',
+      gap: 'Indeks resmi kolonial dan risalah nagari standar nyaris membungkam peran politik perempuan adat pesisir, atau menyatukannya ke figur mitis tunggal.',
+      answer: 'Subgraf Raja Perempuan di Graf v2 (18 simpul otoritas perempuan adat lintas 8 tempat kanonik: 8 KORPUS_CETAK + 10 HTR_UNCHECKED) memperlihatkan jabatan kolektif serentak (ibu–putri Padang 1705; ibu–adik ibu Indrapura 1707), perwalian matrilineal Indrapura (1688/1697 GM V), penjamin hukum adat (“onse ponglou radja parampouan als borge”, NA 8504_0139), mediasi Dewan 12 Penghulu, hingga surat resmi VOC kepada “radja parampouan van minangcabou” (NA 8504_0328).',
+      preset: { domain: 'ALL', place: '', comparePlace: '', yearMin: 1655, yearMax: 1725, dhLens: 'FEMALE_ADAT_SOVEREIGN_OR_REGENT', showEvidenceNodes: false },
+    },
+    {
+      id: 'CH-5',
+      era: 'Batas Arsip',
+      title: 'Babak 5 · Empat Pertanyaan Terbuka & Disiplin Zero-Overclaim',
+      literature: 'Borrini dkk. (2026); Frossard dkk. (2026); Petram dkk. (2024); Carroll dkk. (2020) [CARE & FAIR].',
+      quote: '“Seluruh kutipan dari 2.012 bundel ZIP HTR lokal (inv. 7527–9540) yang belum dicocokkan dengan citra pindaian asli diberi label HTR_UNCHECKED.”',
+      gap: 'Empat celah yang masih terbuka: (1) naskah Melayu/Jawi pra-1681 (inv. < 7527) di balik DR1679 & GM III–IV; (2) 98 simpul & 213 sisi HTR_UNCHECKED menunggu cek citra visual NA; (3) penanggalan kapan Indrapura menolak status sapiah balahan (Tambo Inderapura); dan (4) 79 bundel SWK Zenodo yang belum ditambang.',
+      answer: 'Graf v2 menutup spekulasi dengan memisahkan identity_status dari relation_status, menghitung absence_risk_by_place per wilayah, menautkan 15/48 tempat ke ESTA (doi:10.34894/HCUBNK), dan menjaga 6 pagar anti-konflasi aktif.',
+      preset: null,
     },
   ];
 
@@ -175,7 +504,7 @@
       if (aq) aq.value = state.actorQuery;
     }
     if (p.get('y0')) state.yearMin = Math.max(1600, Number(p.get('y0')) || 1600);
-    if (p.get('y1')) state.yearMax = Math.min(1784, Number(p.get('y1')) || 1784);
+    if (p.get('y1')) state.yearMax = Math.min(1785, Number(p.get('y1')) || 1785);
     if (state.place) state.selectedKey = state.place;
   };
 
@@ -187,9 +516,20 @@
     if (state.view !== 'network') p.set('view', state.view);
     if (state.actorQuery.trim()) p.set('q', state.actorQuery.trim());
     if (state.yearMin > 1600) p.set('y0', String(state.yearMin));
-    if (state.yearMax < 1784) p.set('y1', String(state.yearMax));
+    if (state.yearMax < 1785) p.set('y1', String(state.yearMax));
     const q = p.toString();
     history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
+  };
+
+  const dhLensMatchesNode = (n) => {
+    if (!n || state.dhLens === 'ALL') return true;
+    if (state.dhLens === 'WOMAN') return n.gender === 'WOMAN';
+    if (state.dhLens === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT') return n.role_category === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT';
+    if (state.dhLens === 'ENSLAVED_OR_SUBALTERN_ACTOR') return n.role_category === 'ENSLAVED_OR_SUBALTERN_ACTOR';
+    if (state.dhLens === 'ADAT_LOCAL_TITLE' || state.dhLens === 'VOC_COLONIAL_TERM' || state.dhLens === 'MIXED') {
+      return n.term_origin === state.dhLens;
+    }
+    return true;
   };
 
   const edgeMatchesFilter = (e, nodeByKey, { domainOverride = null, applyPlace = true } = {}) => {
@@ -200,6 +540,11 @@
       const targets = new Set([state.place, state.comparePlace].filter(Boolean));
       const ep = e.place_ids || [];
       if (!ep.some((id) => targets.has(id)) && !targets.has(e.source) && !targets.has(e.target)) return false;
+    }
+    if (state.dhLens !== 'ALL') {
+      const sn = nodeByKey.get(e.source);
+      const tn = nodeByKey.get(e.target);
+      if (!dhLensMatchesNode(sn) && !dhLensMatchesNode(tn)) return false;
     }
     if (state.actorQuery.trim()) {
       const sn = nodeByKey.get(e.source);
@@ -424,28 +769,28 @@
 
   const renderPlaceList = (sub) => {
     const nodeByKey = sub?.nodeByKey || new Map(state.data.nodes.map((n) => [n.key, n]));
-    const actorSetsByPlace = new Map();
-    const actorSetsAll = new Map();
+    const actorSetsActive = new Map();
+    const actorSetsGlobal = new Map();
     state.data.edges.forEach((e) => {
-      if (!edgeMatchesFilter(e, nodeByKey, { domainOverride: 'ALL', applyPlace: false })) return;
       const sn = nodeByKey.get(e.source);
       const tn = nodeByKey.get(e.target);
       if (!state.showEvidenceNodes && (isEvidenceNode(sn) || isEvidenceNode(tn))) return;
-      const inDomain = state.domain === 'ALL' || hasDomain(e);
+      const matchesActive = edgeMatchesFilter(e, nodeByKey, { applyPlace: false });
       (e.place_ids || []).forEach((pid) => {
-        if (!actorSetsAll.has(pid)) actorSetsAll.set(pid, new Set());
-        const sAll = actorSetsAll.get(pid);
-        if (sn && sn.kind !== 'PLACE') sAll.add(sn.key);
-        if (tn && tn.kind !== 'PLACE') sAll.add(tn.key);
-        if (inDomain) {
-          if (!actorSetsByPlace.has(pid)) actorSetsByPlace.set(pid, new Set());
-          const sDom = actorSetsByPlace.get(pid);
-          if (sn && sn.kind !== 'PLACE') sDom.add(sn.key);
-          if (tn && tn.kind !== 'PLACE') sDom.add(tn.key);
+        if (!actorSetsGlobal.has(pid)) actorSetsGlobal.set(pid, new Set());
+        const sGlob = actorSetsGlobal.get(pid);
+        if (sn && sn.kind !== 'PLACE') sGlob.add(sn.key);
+        if (tn && tn.kind !== 'PLACE') sGlob.add(tn.key);
+        if (matchesActive) {
+          if (!actorSetsActive.has(pid)) actorSetsActive.set(pid, new Set());
+          const sAct = actorSetsActive.get(pid);
+          if (sn && sn.kind !== 'PLACE') sAct.add(sn.key);
+          if (tn && tn.kind !== 'PLACE') sAct.add(tn.key);
         }
       });
     });
 
+    const isFiltered = state.domain !== 'ALL' || state.yearMin > 1600 || state.yearMax < 1785 || state.dhLens !== 'ALL' || Boolean(state.actorQuery.trim());
     const q = state.search.trim().toLowerCase();
     const filtered = state.data.places.filter((p) => {
       if (!q) return true;
@@ -459,18 +804,28 @@
       (grouped[p.zone] = grouped[p.zone] || []).push(p);
     });
 
-    const html = Object.entries(grouped).map(([zone, items]) => {
+    const filterBanner = isFiltered
+      ? `<div class="place-filter-banner">
+          <span>Saring aktif (${state.yearMin}–${state.yearMax}${state.domain !== 'ALL' ? ` · ${esc(state.domain)}` : ''}): angka kiri = tersaring / kanan = total korpus.</span>
+          <button type="button" id="btn-clear-place-filters" class="btn-mini">Buka Semua (1600–1785)</button>
+        </div>`
+      : '';
+
+    const html = filterBanner + Object.entries(grouped).map(([zone, items]) => {
       const rows = items.map((p) => {
-        const cnt = actorSetsByPlace.get(p.place_id)?.size || 0;
-        const cntAll = actorSetsAll.get(p.place_id)?.size || 0;
+        const cnt = actorSetsActive.get(p.place_id)?.size || 0;
+        const cntGlobal = actorSetsGlobal.get(p.place_id)?.size || 0;
         const cls = [
           p.place_id === state.place ? 'is-selected' : (p.place_id === state.comparePlace ? 'is-compare' : ''),
           cnt === 0 ? 'is-empty-in-domain' : '',
         ].filter(Boolean).join(' ');
-        const metaTxt = state.domain === 'ALL'
-          ? `${cntAll} aktor`
-          : `${cnt < cntAll ? `${cnt}/${cntAll}` : cnt} aktor`;
-        return `<button type="button" class="place-item ${cls}" data-place-id="${esc(p.place_id)}" data-cnt-domain="${cnt}" data-cnt-all="${cntAll}">
+        const metaTxt = isFiltered
+          ? `${cnt}/${cntGlobal} aktor`
+          : `${cntGlobal} aktor`;
+        const metaTitle = isFiltered && cnt === 0 && cntGlobal > 0
+          ? ` title="0 pada saringan aktif (${state.yearMin}–${state.yearMax}) — klik untuk buka rentang penuh (${cntGlobal} aktor)"`
+          : '';
+        return `<button type="button" class="place-item ${cls}" data-place-id="${esc(p.place_id)}" data-cnt-active="${cnt}" data-cnt-global="${cntGlobal}"${metaTitle}>
           <span>${esc(p.canonical_label)}</span>
           <span class="place-meta">${esc(metaTxt)}</span>
         </button>`;
@@ -479,14 +834,40 @@
     }).join('');
     document.getElementById('place-list').innerHTML = html || '<p class="muted-note" style="padding:8px">Tidak ada wilayah cocok.</p>';
 
+    const clearFiltersToFullRange = () => {
+      state.domain = 'ALL';
+      state.yearMin = 1600;
+      state.yearMax = 1785;
+      state.dhLens = 'ALL';
+      state.actorQuery = '';
+      state.activeBifurcationId = '';
+      const domEl = document.getElementById('select-domain');
+      if (domEl) domEl.value = 'ALL';
+      const y0El = document.getElementById('year-min');
+      if (y0El) y0El.value = '1600';
+      const y1El = document.getElementById('year-max');
+      if (y1El) y1El.value = '1785';
+      const dhEl = document.getElementById('select-dh-lens');
+      if (dhEl) dhEl.value = 'ALL';
+      const aqEl = document.getElementById('actor-search');
+      if (aqEl) aqEl.value = '';
+    };
+
+    const clearBtn = document.getElementById('btn-clear-place-filters');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        clearFiltersToFullRange();
+        syncUrl();
+        renderAll();
+      });
+    }
+
     document.querySelectorAll('[data-place-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cntDom = Number(btn.dataset.cntDomain || 0);
-        const cntAll = Number(btn.dataset.cntAll || 0);
-        if (state.domain !== 'ALL' && (cntDom === 0 || (cntDom <= 2 && cntAll > cntDom * 3))) {
-          state.domain = 'ALL';
-          const sel = document.getElementById('select-domain');
-          if (sel) sel.value = 'ALL';
+        const cntAct = Number(btn.dataset.cntActive || 0);
+        const cntGlob = Number(btn.dataset.cntGlobal || 0);
+        if (cntGlob > 0 && (cntAct === 0 || (isFiltered && cntAct <= 2 && cntGlob > cntAct * 3))) {
+          clearFiltersToFullRange();
         }
         state.place = btn.dataset.placeId;
         state.selectedKey = state.place;
@@ -509,6 +890,9 @@
     document.getElementById('focus-subtitle').textContent =
       `Rentang ${state.yearMin}–${state.yearMax} · ${sub.visibleNodes.length} simpul · ${sub.activeEdges.length} sisi aktif` +
       (pObj && pObj.legacy_toponym_keys.length ? ` · Kode warisan: ${pObj.legacy_toponym_keys.slice(0, 3).join(', ')}` : '');
+
+    const heroChip = document.getElementById('hero-context-chip');
+    if (heroChip) heroChip.textContent = `${title} · ${state.yearMin}–${state.yearMax}`;
 
     document.querySelectorAll('#view-tabs [data-view]').forEach((tab) => {
       tab.setAttribute('aria-selected', tab.dataset.view === state.view ? 'true' : 'false');
@@ -582,11 +966,12 @@
     state.fitGraphToViewport = null;
 
     const edges = [...sub.activeEdges, ...sub.auditEdges];
-    const hasFocus = Boolean(state.place || state.comparePlace || state.actorQuery.trim() || state.showAll);
+    const isFocusedDhLens = state.dhLens === 'WOMAN' || state.dhLens === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT' || state.dhLens === 'ENSLAVED_OR_SUBALTERN_ACTOR' || state.dhLens === 'MIXED';
+    const hasFocus = Boolean(state.place || state.comparePlace || state.actorQuery.trim() || state.showAll || isFocusedDhLens);
     if (!hasFocus && edges.length > CLUTTER_LIMIT) {
       const topPlaces = [...state.data.places].sort((a, b) => (b.connected_edge_count || 0) - (a.connected_edge_count || 0));
       const opts = topPlaces.map((p) => `<option value="${esc(p.place_id)}">${esc(p.canonical_label)} (${p.connected_edge_count} sisi)</option>`).join('');
-      stage.innerHTML = `<div class="clutter-gate">
+    stage.innerHTML = `<div class="clutter-gate">
         <h3>Gerbang Kepadatan Graf (${edges.length} sisi melampaui ambang ${CLUTTER_LIMIT})</h3>
         <p>Untuk menjaga keterbacaan historiografis dan mencegah tumpang tindih silang korpus, pilih satu wilayah fokus atau tampilkan graf lengkap secara eksplisit.</p>
         <div class="clutter-controls">
@@ -630,9 +1015,10 @@
         <span class="legend-chip"><span class="legend-swatch" style="background:#2b6cb0"></span> Terverifikasi / Tier 1 / GT</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#b07d1c"></span> Kandidat / Cross-Corpus</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#d9480f"></span> Tokoh/Sisi Jembatan Banding</span>
+        <span class="legend-chip"><span class="legend-swatch" style="background:#a61e4d"></span> Perempuan / Raja Perempuan</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#6d4c8a"></span> Jabatan Dewan / Split</span>
         <span class="legend-chip"><span class="legend-swatch" style="background:#b3261e"></span> Audit Ditolak</span>
-        <span class="legend-chip" style="margin-left:auto;color:#5a6470">Klik simpul/sisi untuk rincian · Klik ganda simpul wilayah untuk fokus</span>
+        <span class="legend-chip" style="margin-left:auto;color:#5a6470">Panah = sisi berarah · Klik simpul/sisi untuk rincian</span>
       </div>
       <svg id="graph-svg" width="100%" height="560" viewBox="0 0 900 560"></svg>
     </div>`;
@@ -652,6 +1038,17 @@
     const svg = d3.select(svgEl);
     const width = 900;
     const height = 560;
+    svg.append('defs').append('marker')
+      .attr('id', 'arrow-directed')
+      .attr('viewBox', '0 -4 8 8')
+      .attr('refX', 16)
+      .attr('refY', 0)
+      .attr('markerWidth', 6)
+      .attr('markerHeight', 6)
+      .attr('orient', 'auto')
+      .append('path')
+      .attr('d', 'M0,-3.5L8,0L0,3.5')
+      .attr('fill', '#5a6470');
     const container = svg.append('g');
 
     let userInteracted = false;
@@ -670,6 +1067,7 @@
 
     const nodeFill = (n) => {
       if (isBridgeNode(n)) return '#d9480f';
+      if (n.gender === 'WOMAN') return '#a61e4d';
       if (n.kind === 'PLACE') return n.registry_status === 'REQUIRES_SEPARATE_ADJUDICATION' ? '#ffffff' : '#1d6f5f';
       if (n.kind === 'COUNCIL_OFFICE') return '#6d4c8a';
       if (n.epistemic_tier === 'HTR_DIVERIFIKASI_PENELITI' || n.epistemic_tier === 'TRANSKRIPSI_PENELITI_DOCX' || n.epistemic_tier === 'GT_PAGEXML_NA') return '#2b6cb0';
@@ -757,6 +1155,7 @@
       .attr('stroke', (e) => e.edge_active === false ? '#b3261e' : (isBridgeEdge(e) ? '#d9480f' : (e.relation_status === 'RELATION_SUPPORTED' ? '#1d6f5f' : '#7b8591')))
       .attr('stroke-width', (e) => (e.edge_id === state.selectedEdgeId || isBridgeEdge(e)) ? 2.8 : 1.5)
       .attr('stroke-dasharray', edgeDash)
+      .attr('marker-end', (e) => (e.directed ? 'url(#arrow-directed)' : null))
       .attr('stroke-opacity', (e) => isBridgeEdge(e) ? 0.95 : 0.78)
       .style('cursor', 'pointer')
       .on('click', (event, e) => {
@@ -1268,9 +1667,9 @@
       const turnMark = r.jsdPrev !== null && r.jsdPrev >= 0.4
         ? `<polygon points="${cx},${padT - 11} ${Number(cx) + 4},${padT - 6} ${cx},${padT - 1} ${Number(cx) - 4},${padT - 6}" fill="#b3261e"><title>Pergeseran spasial antar-dekade (JSD = ${r.jsdPrev.toFixed(3)} bit)</title></polygon>`
         : '';
-      const hasBif = BIFURCATION_CHAINS.find((c) => c.decade === r.decade);
-      const bifMark = hasBif
-        ? `<circle cx="${cx}" cy="${H - 33}" r="3.2" fill="#b07d1c" stroke="#fff" stroke-width="0.9"><title>Titik bifurkasi (${esc(hasBif.spanLabel)}): ${esc(hasBif.title)}</title></circle>`
+      const bifs = BIFURCATION_CHAINS.filter((c) => c.decade === r.decade);
+      const bifMark = bifs.length
+        ? `<circle cx="${cx}" cy="${H - 33}" r="${bifs.length > 1 ? 4.1 : 3.2}" fill="#b07d1c" stroke="#fff" stroke-width="0.9"><title>${bifs.length} rantai bifurkasi (${esc(r.decade)}): ${esc(bifs.map((b) => b.title).join(' | '))}</title></circle>`
         : '';
       const unitLbl = state.timeScaleMode === 'zone' ? 'zona' : 'wilayah';
       const smallSampleNote = r.nEdges < 15 ? ' [Sampel kecil n<15 — jangan direduksi sebagai noise karena dapat menyimpan titik bifurkasi]' : '';
@@ -1324,21 +1723,191 @@
     const evenPct = Math.round((dyn.avgEvenness || 0) * 100);
     const rhoStr = dyn.spearmanRho !== null ? dyn.spearmanRho.toFixed(2) : '—';
     const rhoWarn = dyn.spearmanRho !== null && dyn.spearmanRho >= 0.7 ? 'sejalan kuat ketebalan arsip' : 'variasi relatif sebaran bukti';
-    const isNarrowed = state.yearMin > 1600 || state.yearMax < 1784;
-    const bifCardsHtml = BIFURCATION_CHAINS.map((c) => {
+    const isNarrowed = state.yearMin > 1600 || state.yearMax < 1785;
+    const placeObj = state.place ? state.data.places.find((p) => p.place_id === state.place) : null;
+    const placeLabel = placeObj ? placeObj.canonical_label : 'Semua Wilayah (Korpus Penuh)';
+    const matchingBifs = state.place
+      ? BIFURCATION_CHAINS.filter((c) => (c.placeIds || []).includes(state.place))
+      : BIFURCATION_CHAINS;
+    const shownBifs = (state.place && !state.showAllBifs) ? matchingBifs : BIFURCATION_CHAINS;
+    const bifCardsHtml = shownBifs.map((c) => {
       const isOn = state.activeBifurcationId === c.id;
+      const isLocalHit = state.place && (c.placeIds || []).includes(state.place);
+      const vCls = `badge-lorenz-${(c.lorenzVerdict || '').toLowerCase()}`;
       return `<button type="button" class="bif-card ${isOn ? 'active' : ''}" data-bif-id="${esc(c.id)}">
-        <div class="bif-head"><span class="badge">${esc(c.spanLabel)}</span><span class="badge">${esc(c.decade)}</span></div>
+        <div class="bif-head"><span class="badge">${esc(c.category)}</span><span class="badge">${esc(c.spanLabel)}</span><span class="badge badge-tier" style="background:${esc(tierColor(c.tier))}">${esc(c.tier)}</span><span class="badge ${esc(vCls)}">${esc(c.lorenzLabel || '')}</span>${isLocalHit ? '<span class="badge">Menyentuh Wilayah Ini</span>' : ''}</div>
         <strong class="bif-title">${esc(c.title)}</strong>
         <p>${esc(c.summary)}</p>
-        <span class="bif-loc">Lokator: ${esc(c.locators)}</span>
+        <span class="bif-loc">Uji Lorenz (${esc(c.lorenzCheck || '')}) · Lokator: ${esc(c.locators)}</span>
       </button>`;
     }).join('');
 
+    const mba = state.data.network_metrics?.model_bridge_audit || {};
+    const tierShortLabel = (k) => ({
+      E1_SOURCE_VERIFIED: 'E1 · Sumber Primer',
+      E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED: 'E2 · Provenans Diaudit',
+      E3_METADATA_ONLY_OR_INSUFFICIENT: 'E3 · Metadata Saja',
+      E0_CONFIRMED_DEFECT: 'E0 · Defek Tercatat',
+      exact_day: 'Hari Tepat',
+      range: 'Rentang Tahun',
+      year: 'Tahun Saja',
+      month: 'Bulan',
+      month_or_range: 'Bulan / Rentang',
+      UNRESOLVED_BLANK: 'Tanggal Belum Diisi',
+      unknown: 'Belum Diketahui',
+    }[k] || k);
+    const fmtKV = (obj) => {
+      const entries = Object.entries(obj || {});
+      return entries.length
+        ? `<div class="bridge-badge-row">${entries.map(([k, v]) => `<span class="badge" title="${esc(k)}">${esc(tierShortLabel(k))}: ${esc(v)}</span>`).join('')}</div>`
+        : '<span class="muted-note">—</span>';
+    };
+    let bridgeDataHtml = '';
+    if (state.place && mba.by_place && mba.by_place[state.place]) {
+      const bp = mba.by_place[state.place];
+      const mk = bp.markov || {};
+      const hk = bp.hawkes || {};
+      const gt = bp.graph_temporal || {};
+      const mkTransRows = (mk.transitions || []).slice(0, 6).map((t) =>
+        `<tr><td><code>${esc(t.from)}</code> → <code>${esc(t.to)}</code></td><td><strong>${esc(t.count)}</strong></td></tr>`
+      ).join('');
+      const mkSeqHtml = (mk.sample_sequence || []).map((s) =>
+        `<li><code>${esc(s.year ?? '?')}</code> · <strong>${esc(s.status)}</strong> <span class="muted-note">(${esc(s.source)})</span></li>`
+      ).join('');
+      const hkSampleHtml = (hk.sample_events || []).map((ev) =>
+        `<li><strong>${esc(ev.event_date_raw || ev.event_id)}</strong> · ${esc(ev.title || ev.action_source_term || '—')} <div class="bridge-badge-row"><span class="badge" title="${esc(ev.evidence_tier)}">${esc(tierShortLabel(ev.evidence_tier))}</span><span class="badge" title="${esc(ev.precision_status)}">${esc(tierShortLabel(ev.precision_status))}</span></div></li>`
+      ).join('');
+      const localBifHtml = matchingBifs.length
+        ? matchingBifs.map((c) => `<li><strong>${esc(c.id)}</strong> (${esc(c.spanLabel)}): <span class="badge badge-lorenz-${esc((c.lorenzVerdict || '').toLowerCase())}">${esc(c.lorenzLabel)}</span></li>`).join('')
+        : '<li class="muted-note">Belum ada rantai bifurkasi L1–L6 yang tertaut langsung ke wilayah ini.</li>';
+
+      bridgeDataHtml = `
+        <div class="bridge-data-grid">
+          <div class="bridge-stat-box">
+            <h4>Model 2 Rantai Markov · ${esc(placeLabel)}</h4>
+            <p class="muted-note">Sumber: <code>linimasa_events.csv</code> · <strong>${esc(mk.n_events_total ?? 0)}</strong> peristiwa, <strong>${esc(mk.n_coded_status ?? 0)}</strong> berstatus dominasi, <strong>${esc(mk.n_transitions ?? 0)}</strong> transisi berurutan.</p>
+            ${mk.n_coded_status ? `
+              <div style="margin:6px 0">${fmtKV(mk.status_counts)}</div>
+              ${mkTransRows ? `<table class="bridge-mini-table"><thead><tr><th>Transisi S_t → S_{t+1}</th><th>n</th></tr></thead><tbody>${mkTransRows}</tbody></table>` : '<p class="muted-note">Hanya 1 titik status terenkode (0 pasangan transisi).</p>'}
+              ${mkSeqHtml ? `<ul class="bridge-seq-list">${mkSeqHtml}</ul>` : ''}
+            ` : `<p class="muted-note">0 baris status dominasi tercatat untuk <strong>${esc(placeLabel)}</strong> pada sampel Model 2 (<code>linimasa_events.csv</code>).</p>`}
+          </div>
+          <div class="bridge-stat-box">
+            <h4>Model 3 Hawkes Pilot (141 Baris) · ${esc(placeLabel)}</h4>
+            <p class="muted-note">Cakupan wilayah ini: <strong>${esc(hk.n_rows ?? 0)} / ${esc(mba.global?.hawkes?.total_rows ?? 141)}</strong> baris kandidat (<code>G_causal = 0 · 0/10 PASS</code>).</p>
+            ${hk.n_rows ? `
+              <div style="margin:6px 0"><strong>Tier:</strong> ${fmtKV(hk.by_evidence_tier)}</div>
+              <div style="margin:6px 0"><strong>Presisi tanggal:</strong> ${fmtKV(hk.by_precision)}</div>
+              <ul class="bridge-seq-list">${hkSampleHtml}</ul>
+            ` : `<p class="muted-note">0/141 baris pada pilot Hawkes V2 berada di <strong>${esc(placeLabel)}</strong>.</p>`}
+          </div>
+          <div class="bridge-stat-box">
+            <h4>Profil Temporal Graf v2 &amp; Uji Lorenz · ${esc(placeLabel)}</h4>
+            <p class="muted-note"><strong>${esc(gt.n_dated_edges ?? 0)}</strong> sisi bertahun (${gt.year_span ? `${gt.year_span[0]}–${gt.year_span[1]}` : '—'}) · Fano 5 thn lokal = <strong>${esc(gt.fano_5y ?? 0)}</strong> · <strong>${esc(gt.unique_locators ?? 0)}</strong> lokator unik.</p>
+            <div style="margin:6px 0">${fmtKV(gt.by_tier)}</div>
+            <h5 style="margin:8px 0 4px;font-size:0.78rem">Rantai Uji Lorenz di ${esc(placeLabel)} (${matchingBifs.length})</h5>
+            <ul class="bridge-seq-list">${localBifHtml}</ul>
+          </div>
+        </div>`;
+    } else {
+      const gm = mba.global?.markov || {};
+      const gh = mba.global?.hawkes || {};
+      const gmRows = (gm.all_345_top_transitions || []).slice(0, 6).map((t) =>
+        `<tr><td><code>${esc(t.from)}</code> → <code>${esc(t.to)}</code></td><td><strong>${esc(t.count)}</strong></td></tr>`
+      ).join('');
+      const verdictCounts = {};
+      BIFURCATION_CHAINS.forEach((c) => { verdictCounts[c.lorenzLabel] = (verdictCounts[c.lorenzLabel] || 0) + 1; });
+      bridgeDataHtml = `
+        <div class="bridge-data-grid">
+          <div class="bridge-stat-box">
+            <h4>Model 2 Markov Agregat (<code>model2_markov_audit.json</code>)</h4>
+            <p class="muted-note">Set penuh: <strong>${esc(gm.all_345_total_transitions ?? 0)}</strong> transisi · Terverifikasi saja: <strong>${esc(gm.verified_only_total_transitions ?? 0)}</strong> transisi · <code>relapse_aceh = ${esc(gm.relapse_aceh_count ?? 0)}</code>.</p>
+            ${gmRows ? `<table class="bridge-mini-table"><thead><tr><th>Top Transisi Pooled</th><th>n</th></tr></thead><tbody>${gmRows}</tbody></table>` : ''}
+          </div>
+          <div class="bridge-stat-box">
+            <h4>Model 3 Hawkes Pilot Agregat (${esc(gh.total_rows ?? 141)} Baris)</h4>
+            <p class="muted-note">Status gerbang: <strong>${esc(gh.gate_status || '0/10 PASS · G_causal = 0')}</strong></p>
+            <div style="margin:6px 0"><strong>Evidence Tier:</strong> ${fmtKV(gh.by_evidence_tier)}</div>
+            <div style="margin:6px 0"><strong>Presisi Tanggal:</strong> ${fmtKV(gh.by_precision)}</div>
+          </div>
+          <div class="bridge-stat-box">
+            <h4>Sebaran 10 Vonis Uji Lorenz (Graf v2)</h4>
+            <p class="muted-note">Klik sebuah wilayah di sidebar kiri untuk melihat data spesifik Model 2, Model 3, dan Graf v2 per lokasi.</p>
+            <div style="margin:6px 0">${fmtKV(verdictCounts)}</div>
+          </div>
+        </div>`;
+    }
+
+    const VISUAL_EXPLAINER_TABS = [
+      {
+        id: 'sankey',
+        label: 'Alur Markov (Sankey)',
+        src: './assets/visuals/markov_sankey_interactive.html?v=20261225k',
+        svgSrc: '',
+        frameClass: '',
+        caption: 'Pita aliran interaktif ini memperlihatkan ke arah mana status sebuah pelabuhan bergeser setelah konflik atau aliansi. Gunakan tombol di kanan atas bagan untuk membandingkan Set Penuh (223 transisi) dengan Sumber Terverifikasi (110 transisi).',
+      },
+      {
+        id: 'dumbbell',
+        label: 'Rentang Markov',
+        src: './assets/visuals/markov_dumbbell_interactive.html?v=20261225k',
+        svgSrc: './assets/visuals/fig1_markov_dumbbell.svg?v=20261225k',
+        frameClass: '',
+        caption: 'Catatan Historiografis: Rentang garis lebar menandakan frekuensi kemunculan kecil (bukan berarti peristiwanya kurang bermakna atau boleh diabaikan). Garis ini hanya membatasi generalisasi persentase statistik agar kasus langka tetap dibaca lewat close reading arsip.',
+      },
+      {
+        id: 'hawkes',
+        label: 'Rem Efek Domino (Hawkes)',
+        src: './assets/visuals/hawkes_readiness_interactive.html?v=20261225k',
+        svgSrc: './assets/visuals/fig2_hawkes_readiness.svg?v=20261225k',
+        frameClass: 'tall',
+        caption: 'Arahkan kursor ke batang mana pun untuk memeriksa tanggal, lokasi, kategori, dan judul peristiwa sejarahnya. Uji penularan antar-kejadian menuntut tanggal hari tepat serta verifikasi sumber primer; karena baru 1 baris berstatus E1, rem kausal masih ditahan (0/10 gerbang).',
+      },
+      {
+        id: 'lorenz',
+        label: 'Kartu Skor Lorenz',
+        src: './assets/visuals/lorenz_scorecard_interactive.html?v=20261225k',
+        svgSrc: './assets/visuals/fig3_lorenz_scorecard.svg?v=20261225k',
+        frameClass: 'xtall',
+        caption: `Arahkan kursor ke setiap sel untuk membaca rincian ${BIFURCATION_CHAINS.length} rantai sejarah, wilayah terkait, dan kutipan arsipnya. Bagan ini memisahkan pemicu kecil yang meledak atau memadamkan krisis dari guncangan makro dan kasus kebetulan waktu.`,
+      },
+      {
+        id: 'ports',
+        label: 'Gelombang 12 Pelabuhan',
+        src: './assets/visuals/ports_small_multiples_interactive.html?v=20261225k',
+        svgSrc: './assets/visuals/fig4_ports_small_multiples.svg?v=20261225k',
+        frameClass: 'tall',
+        caption: 'Arahkan kursor ke tiap titik dekade untuk melihat jumlah sisi aktif per wilayah (1600–1785). Kurva ini menggantikan pembacaan angka entropi mentah untuk melihat kapan arsip menumpuk di sedikit pelabuhan dan kapan menyebar.',
+      },
+    ];
+    const renderVisualStageInner = (tabId) => {
+      const t = VISUAL_EXPLAINER_TABS.find((x) => x.id === tabId) || VISUAL_EXPLAINER_TABS[0];
+      const cls = ['visual-sankey-frame', t.frameClass].filter(Boolean).join(' ');
+      const svgBtn = t.svgSrc ? `<a class="btn-mini" href="${esc(t.svgSrc)}" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>` : '';
+      return `
+        <div class="visual-stage-box is-entering">
+          <iframe class="${esc(cls)}" src="${esc(t.src)}" title="${esc(t.label)}" loading="lazy"></iframe>
+          <div class="visual-caption-bar">
+            <p class="muted-note" style="margin:0;flex:1 1 320px">${esc(t.caption)}</p>
+            <div class="visual-caption-actions">
+              <a class="btn-mini" href="${esc(t.src)}" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
+              ${svgBtn}
+            </div>
+          </div>
+        </div>`;
+    };
+    const visualGalleryHtml = `
+      <div class="visual-explainer-shell">
+        <div class="visual-tab-bar" role="tablist" aria-label="Galeri Penjelas Visual Markov, Hawkes, dan Lorenz">
+          ${VISUAL_EXPLAINER_TABS.map((t) => `<button type="button" class="visual-tab-btn" role="tab" aria-selected="${t.id === state.visualExplainerTab ? 'true' : 'false'}" data-visual-tab="${esc(t.id)}">${esc(t.label)}</button>`).join('')}
+        </div>
+        <div id="visual-explainer-stage">${renderVisualStageInner(state.visualExplainerTab)}</div>
+      </div>`;
+
     stage.innerHTML = `
       <div class="paradox-banner" role="note">
-        <strong>Ketegangan Paradoks Makro × Efek Kupu-Kupu (Menolak Keniscayaan &amp; Nihilisme):</strong>
-        Ketika VOC mengunci jabatan adat menjadi jabatan struktural sejak 1663 demi sentralisasi komando, jejak pengawasan arsip justru menyebar ke puncak pada <strong>1680-an</strong> (<em>paradoks pengamat</em>). Namun entropi arsip makro tidak meramal takdir: justru pada fase sunyi berentropi-arsip rendah seperti <strong>1740-an</strong> (16 sisi) atau kematian tunggal <strong>Agmetchia 17 Nov 1674</strong>, gangguan mikro memercabangkan lintasan sejarah (<em>butterfly effect</em>). Dekade bersampel kecil tetap ditampilkan utuh agar tidak menyembunyikan titik bifurkasi.
+        <strong>Uji Falsifikasi Edward N. Lorenz (1963, 1972) &times; Paradoks Pengamat:</strong>
+        Lorenz (<em>The Essence of Chaos</em>, 1972/1993) menegaskan tiga pagar: (1) penolakan monokausalitas (akumulasi gangguan), (2) simetri pencegahan (kepakan kecil dapat <em>mencegah</em> krisis, seperti <code>BIF-1686-BANTEN</code>), dan (3) gangguan mikro hanya mengubah <em>urutan</em> bila sistem tak-stabil—atau diredam (<code>BIF-1692-ADAT</code>) / gagal uji kausal <em>post hoc</em> (<code>BIF-1738</code> vs perang 1740).
       </div>
 
       <div class="time-kpi-grid">
@@ -1372,7 +1941,7 @@
             <span class="muted-note">Klik batang dekade untuk menyaring linimasa &amp; tahun aktif (${dyn.datedCount} sisi bertahun).</span>
           </div>
           <div class="seg-group">
-            ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1784</button>' : ''}
+            ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1785</button>' : ''}
             <span class="seg-label">Skala:</span>
             <button type="button" class="seg-btn ${state.timeScaleMode === 'place' ? 'active' : ''}" data-time-scale="place">${state.data.summary.total_places} Wilayah</button>
             <button type="button" class="seg-btn ${state.timeScaleMode === 'zone' ? 'active' : ''}" data-time-scale="zone">6 Zona Makro</button>
@@ -1399,10 +1968,49 @@
       </div>
 
       <section class="bifurcation-strip" aria-label="Rantai bifurkasi historis">
-        <h3>Titik Bifurkasi &amp; Rantai Efek Kupu-Kupu (Klik untuk Fokus Rentang Tahun)</h3>
-        <span class="muted-note">Menguji bagaimana pemicu mikro mengubah arah politik ketika entropi makro tidak menentukan hasil akhir.</span>
-        <div class="bifurcation-grid">${bifCardsHtml}</div>
+        <div class="row-between" style="flex-wrap:wrap;gap:6px">
+          <div>
+            <h3 style="margin:0">Titik Bifurkasi &amp; Rantai Efek Kupu-Kupu (${state.place ? `${matchingBifs.length} dari ${BIFURCATION_CHAINS.length} rantai di ${esc(placeLabel)}` : `${BIFURCATION_CHAINS.length} Rantai Teraudit`})</h3>
+            <span class="muted-note">Klik kartu untuk memfokuskan rentang tahun.</span>
+          </div>
+          ${state.place ? `<button type="button" id="btn-toggle-all-bifs" class="btn-mini">${state.showAllBifs ? `Hanya ${esc(placeLabel)} (${matchingBifs.length})` : `Tampilkan Semua ${BIFURCATION_CHAINS.length} Rantai`}</button>` : ''}
+        </div>
+        <div class="bifurcation-grid">${bifCardsHtml || `<p class="muted-note">Belum ada rantai bifurkasi Lorenz yang tertaut langsung ke ${esc(placeLabel)}; klik "Tampilkan Semua ${BIFURCATION_CHAINS.length} Rantai" untuk melihat seluruh korpus.</p>`}</div>
       </section>
+
+      <details class="data-card lorenz-bridge-card" open style="margin-bottom:12px">
+        <summary><strong>Bagian 5 · Audit Data Nyata Markov × Hawkes × Lorenz — ${esc(placeLabel)}</strong></summary>
+        <div class="lorenz-bridge-badges">
+          <span class="badge">Fokus: ${esc(placeLabel)}</span>
+          <span class="badge" title="Model 2 Markov: Audit Denominator (memoryless)">Alur Dominasi: Model 2</span>
+          <span class="badge badge-lorenz-damped_or_post_hoc_control" title="Model 3 Hawkes: G_causal = 0 · 0/10 PASS">Rem Efek Domino: 0/10 Gerbang</span>
+          <span class="badge" title="Uji 6 Kriteria Edward N. Lorenz (L1–L6)">Uji Kupu-Kupu: ${BIFURCATION_CHAINS.length} Rantai</span>
+          <a class="btn-mini" href="../pemodelan/">Buka Dasbor Pemodelan ↗</a>
+        </div>
+        ${visualGalleryHtml}
+        ${bridgeDataHtml}
+        <details class="method-accordion" style="margin-top:10px">
+          <summary>Lihat Rubrik Metodologis 6 Kriteria (L1–L6) Lintas-Model</summary>
+          <div class="lorenz-bridge-table-wrap" style="margin-top:8px">
+            <table class="lorenz-bridge-table">
+              <thead>
+                <tr>
+                  <th>Kriteria L1–L6</th>
+                  <th>Pagar Model 2 Rantai Markov</th>
+                  <th>Pagar Model 3 Hawkes Process</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${LORENZ_MODEL_BRIDGE_ROWS.map((r) => `<tr>
+                  <td><strong>${esc(r.code)}</strong><br><span class="muted-note">${esc(r.label)}</span></td>
+                  <td>${esc(r.markov)}</td>
+                  <td>${esc(r.hawkes)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </details>
 
       <div class="time-two-col">
         <div class="data-card">
@@ -1441,6 +2049,16 @@
         </div>`).join('') || '<p class="muted-note">Tidak ada peristiwa linimasa dalam saringan ini.</p>'}
       </div>`;
 
+    stage.querySelectorAll('[data-visual-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.visualExplainerTab = btn.dataset.visualTab;
+        stage.querySelectorAll('[data-visual-tab]').forEach((b) => {
+          b.setAttribute('aria-selected', b.dataset.visualTab === state.visualExplainerTab ? 'true' : 'false');
+        });
+        const vStage = document.getElementById('visual-explainer-stage');
+        if (vStage) vStage.innerHTML = renderVisualStageInner(state.visualExplainerTab);
+      });
+    });
     stage.querySelectorAll('[data-time-scale]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.timeScaleMode = btn.dataset.timeScale;
@@ -1459,6 +2077,13 @@
         renderTimeView(stage, sub);
       });
     });
+    const toggleBifsBtn = document.getElementById('btn-toggle-all-bifs');
+    if (toggleBifsBtn) {
+      toggleBifsBtn.addEventListener('click', () => {
+        state.showAllBifs = !state.showAllBifs;
+        renderTimeView(stage, sub);
+      });
+    }
     stage.querySelectorAll('[data-bif-id]').forEach((card) => {
       card.addEventListener('click', () => {
         const c = BIFURCATION_CHAINS.find((x) => x.id === card.dataset.bifId);
@@ -1466,7 +2091,7 @@
         if (state.activeBifurcationId === c.id) {
           state.activeBifurcationId = '';
           state.yearMin = 1600;
-          state.yearMax = 1784;
+          state.yearMax = 1785;
         } else {
           state.activeBifurcationId = c.id;
           state.yearMin = c.yearStart;
@@ -1483,9 +2108,9 @@
       resetYearBtn.addEventListener('click', () => {
         state.activeBifurcationId = '';
         state.yearMin = 1600;
-        state.yearMax = 1784;
+        state.yearMax = 1785;
         document.getElementById('year-min').value = '1600';
-        document.getElementById('year-max').value = '1784';
+        document.getElementById('year-max').value = '1785';
         syncUrl();
         renderAll();
       });
@@ -1495,7 +2120,7 @@
         const y0 = Number(g.dataset.decadeYear);
         state.activeBifurcationId = '';
         state.yearMin = Math.max(1600, y0);
-        state.yearMax = Math.min(1784, y0 + 9);
+        state.yearMax = Math.min(1785, y0 + 9);
         document.getElementById('year-min').value = String(state.yearMin);
         document.getElementById('year-max').value = String(state.yearMax);
         syncUrl();
@@ -1813,7 +2438,7 @@
       const presetBtns = Object.entries(MAP_PRESETS).map(([k, sp]) =>
         `<button type="button" class="seg-btn ${state.mapPreset === k ? 'active' : ''}" data-map-preset="${k}">${esc(sp.label)}</button>`
       ).join('');
-      stage.innerHTML = `<div class="map-toolbar">
+    stage.innerHTML = `<div class="map-toolbar">
           <div class="seg-group" id="graf-map-presets">
             <span class="seg-label">Kamera:</span>
             ${presetBtns}
@@ -1996,8 +2621,124 @@
     });
   };
 
+  const formatBreakdownPills = (obj, labelMap = {}) => {
+    const entries = Object.entries(obj || {}).sort((a, b) => Number(b[1]) - Number(a[1]));
+    if (!entries.length) return '<span class="muted-note">—</span>';
+    return `<div class="pill-row">${entries.map(([k, v]) =>
+      `<span class="stat-pill"><span>${esc(labelMap[k] || k)}</span><strong>${esc(v)}</strong></span>`
+    ).join('')}</div>`;
+  };
+
+  const openNarrativeModal = () => {
+    const modal = document.getElementById('narrative-modal');
+    const body = document.getElementById('narrative-modal-body');
+    if (!modal || !body) return;
+    renderNarrativeView(body);
+    modal.hidden = false;
+  };
+
+  const closeNarrativeModal = () => {
+    const modal = document.getElementById('narrative-modal');
+    if (modal) modal.hidden = true;
+  };
+
+  const applyNarrativePreset = (preset, targetView = 'network') => {
+    closeNarrativeModal();
+    if (!preset) {
+      state.view = targetView;
+      syncUrl();
+      renderAll();
+      return;
+    }
+    state.domain = preset.domain || 'ALL';
+    state.place = preset.place || '';
+    state.comparePlace = preset.comparePlace || '';
+    state.yearMin = preset.yearMin || 1600;
+    state.yearMax = preset.yearMax || 1785;
+    state.dhLens = preset.dhLens || 'ALL';
+    state.showEvidenceNodes = Boolean(preset.showEvidenceNodes);
+    state.selectedKey = state.place || '';
+    state.selectedEdgeId = '';
+    state.selectedMapPair = null;
+    state.view = targetView;
+
+    const dSel = document.getElementById('select-domain');
+    if (dSel) dSel.value = state.domain;
+    const lSel = document.getElementById('select-dh-lens');
+    if (lSel) lSel.value = state.dhLens;
+    const y0 = document.getElementById('year-min');
+    if (y0) y0.value = String(state.yearMin);
+    const y1 = document.getElementById('year-max');
+    if (y1) y1.value = String(state.yearMax);
+    const evCb = document.getElementById('toggle-evidence-nodes');
+    if (evCb) evCb.checked = state.showEvidenceNodes;
+
+    syncUrl();
+    renderAll();
+  };
+
+  const renderNarrativeView = (stage) => {
+    const chaptersHtml = NARRATIVE_CHAPTERS.map((ch) => {
+      const actionBtns = ch.preset
+        ? `<button type="button" class="btn-primary" data-ch-net="${esc(ch.id)}">Buka Subgraf Babak Ini di Jaringan →</button>
+           <button type="button" class="btn-subtle" data-ch-map="${esc(ch.id)}">Lihat di Peta Spasial</button>`
+        : `<button type="button" class="btn-primary" data-ch-audit="1">Buka Audit, Absence Risk, &amp; FAIR/CARE →</button>`;
+      return `<article class="story-chapter">
+        <div class="story-chapter-head">
+          <h3>${esc(ch.title)}</h3>
+          <span class="badge">${esc(ch.era)}</span>
+        </div>
+        <div class="story-grid">
+          <div class="story-col">
+            <h4>Rujukan &amp; Kutipan Traceable</h4>
+            <p><strong>${esc(ch.literature)}</strong></p>
+            <blockquote class="story-quote">${esc(ch.quote)}</blockquote>
+          </div>
+          <div class="story-col is-gap">
+            <h4>Celah / Pertanyaan Terbuka</h4>
+            <p>${esc(ch.gap)}</p>
+          </div>
+          <div class="story-col is-answer">
+            <h4>Temuan Graf v2 &amp; HTR</h4>
+            <p>${esc(ch.answer)}</p>
+          </div>
+        </div>
+        <div class="story-actions">${actionBtns}</div>
+      </article>`;
+    }).join('');
+
+    stage.innerHTML = `<div class="narrative-shell">
+      <div class="narrative-intro">
+        <h2>Pembacaan Terpandu: Dari Arsip Kolonial ke Bukti Komputasional (1600–1785)</h2>
+        <p><strong>Catatan Cakupan:</strong> Lima babak di bawah ini adalah <strong>studi kasus tematik terpilih</strong> atas subgraf tertentu (Pagaruyung–Rantau Timur, <em>Legal Boomerang</em> 1663–1693, Sungai Pagu–Salido–Limo Kaum, dan 18 simpul <em>Raja Perempuan</em>)—bukan uraian otomatis untuk seluruh ${esc(state.data.summary.total_nodes)} simpul. Klik tombol pada tiap babak untuk menguji subgrafnya langsung di kanvas.</p>
+      </div>
+      ${chaptersHtml}
+    </div>`;
+
+    stage.querySelectorAll('[data-ch-net]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = NARRATIVE_CHAPTERS.find((x) => x.id === btn.dataset.chNet);
+        if (ch) applyNarrativePreset(ch.preset, 'network');
+      });
+    });
+    stage.querySelectorAll('[data-ch-map]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = NARRATIVE_CHAPTERS.find((x) => x.id === btn.dataset.chMap);
+        if (ch) applyNarrativePreset(ch.preset, 'map');
+      });
+    });
+    stage.querySelectorAll('[data-ch-audit]').forEach((btn) => {
+      btn.addEventListener('click', () => applyNarrativePreset(null, 'adjudication'));
+    });
+  };
+
   const renderAdjudicationView = (stage) => {
     const adj = state.data.adjudication_summary;
+    const dh = state.data.network_metrics?.dh_typology_summary || {};
+    const absData = state.data.network_metrics?.absence_risk_by_place || {};
+    const absPlaces = (absData.places || []).filter((r) => r.risk_band === 'HIGH' || r.risk_band === 'MODERATE').slice(0, 14);
+    const fair = state.data.metadata?.fair_care_metadata || {};
+    const rp = dh.raja_perempuan_subgraph_summary || {};
     const guards = adj.anti_conflation_guards.map((g) =>
       `<div class="data-card"><h3><span class="badge badge-guard">${esc(g.id)}</span> ${esc(g.title)}</h3><p>${esc(g.summary)}</p></div>`
     ).join('');
@@ -2010,13 +2751,43 @@
     const rejActors = (state.data.audit_rejected_actors || []).map((a) =>
       `<li><strong>${esc(a.candidate_id)}</strong> — ${esc(a.display_label)} <span class="badge badge-guard">${esc(a.identity_status)}</span><br><span class="muted-note">${esc(a.blocking_reason || 'Audit only, 0 sisi historis')}</span></li>`
     ).join('');
+    const absRowsHtml = absPlaces.map((r) =>
+      `<li><strong>${esc(r.canonical_label)}</strong> <span class="badge">${esc(r.risk_band)} (${esc(r.absence_risk_score)})</span> · ${esc(r.actor_count)} aktor, ${esc(r.unique_locators)} lokator, HTR unchecked ${(Number(r.htr_unchecked_ratio || 0) * 100).toFixed(0)}%</li>`
+    ).join('');
+    const carePrincipHtml = Object.entries(fair.care_principles || {}).map(([k, v]) =>
+      `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`
+    ).join('');
+    const relPills = formatBreakdownPills(adj.g6_relation_breakdown, {
+      ARCHIVAL_ATTESTATION: 'Atestasi Arsip',
+      CO_OCCURRENCE_ONLY: 'Ko-sebutan',
+      RELATION_NOT_REVIEWED: 'Belum Ditinjau',
+      RELATION_SUPPORTED: 'Didukung Sumber',
+      CANDIDATE_RELATION: 'Kandidat Relasi',
+      RELATION_NOT_TESTABLE: 'Tak Teruji',
+    });
+    const genderPills = formatBreakdownPills(dh.gender_breakdown, {
+      MAN: 'Laki-laki',
+      WOMAN: 'Perempuan',
+      COLLECTIVE: 'Kolektif/Dewan',
+      UNSPECIFIED: 'Tak Disebut',
+    });
+    const termPills = formatBreakdownPills(dh.term_origin_breakdown, {
+      ADAT_LOCAL_TITLE: 'Gelar Adat Lokal',
+      VOC_COLONIAL_TERM: 'Istilah Kolonial VOC',
+      MIXED: 'Campuran Adat × VOC',
+      UNCLASSIFIED: 'Umum/Lainnya',
+    });
+    const rpTierPills = formatBreakdownPills(rp.epistemic_tier_breakdown, {
+      KORPUS_CETAK: 'Korpus Cetak',
+      HTR_UNCHECKED: 'HTR Unchecked',
+    });
 
     stage.innerHTML = `
       <div class="card-grid" style="margin-bottom:12px">
         <div class="data-card">
           <h3>Status Adjudikasi G6 (${esc(adj.g6_total_decisions_in_csv)} Baris)</h3>
           <p><strong>Identitas/Split diterapkan:</strong> ${esc(adj.g6_identity_split_applied)} · <strong>Relasi diterapkan:</strong> ${esc(adj.g6_relation_decisions_applied)}</p>
-          <p class="muted-note">${esc(JSON.stringify(adj.g6_relation_breakdown))}</p>
+          ${relPills}
           <p class="muted-note">Integritas: ${esc(adj.orphaned_nodes_count)} simpul yatim · ${esc(adj.dangling_active_edges_count + adj.dangling_audit_edges_count)} sisi menggantung · ${esc(adj.empty_places_count)} wilayah kosong</p>
         </div>
         <div class="data-card">
@@ -2024,7 +2795,30 @@
           <div>${tier1}</div>
         </div>
       </div>
-      <h3>5 Pagar Anti-Konflasi Aktif</h3>
+      <div class="card-grid" style="margin-bottom:12px">
+        <div class="data-card">
+          <h3>Tipologi Entitas DH &amp; Subgraf Raja Perempuan</h3>
+          <p><strong>Sebaran Gender Simpul Non-Tempat:</strong></p>
+          ${genderPills}
+          <p><strong>Asal Istilah (Term Origin):</strong></p>
+          ${termPills}
+          <p><strong>Arah Sisi:</strong> ${esc(dh.directed_edges_count || 0)} sisi berarah · ${esc(dh.undirected_edges_count || 0)} sisi tak berarah</p>
+          <p><strong>Raja Perempuan:</strong> ${esc(rp.node_count || 0)} simpul otoritas perempuan (${esc((rp.year_span || []).join('–'))})</p>
+          ${rpTierPills}
+          <button type="button" id="btn-open-raja-perempuan" class="btn-primary">Buka Subgraf Raja Perempuan di Jaringan</button>
+        </div>
+        <div class="data-card">
+          <h3>Risiko Silensi Arsip (Absence Risk per Wilayah)</h3>
+          <p class="muted-note">${esc(absData.summary?.caution || '')}</p>
+          <ul class="detail-list">${absRowsHtml || '<li class="muted-note">Tidak ada wilayah berisiko tinggi/sedang.</li>'}</ul>
+        </div>
+      </div>
+      <div class="data-card" style="margin-bottom:12px">
+        <h3>Tata Kelola FAIR &amp; CARE (${esc(fair.license || 'CC-BY-4.0')} · v${esc(fair.dataset_version || '2.2.0')})</h3>
+        <p><strong>Status URI:</strong> ${esc(fair.external_uri_status || '—')} · <strong>Sitasi:</strong> ${esc(fair.citation || '—')}</p>
+        <ul class="detail-list">${carePrincipHtml}</ul>
+      </div>
+      <h3>${esc(adj.anti_conflation_guards.length)} Pagar Anti-Konflasi Aktif</h3>
       <div class="card-grid" style="margin-bottom:12px">${guards}</div>
       <div class="card-grid">
         <div class="data-card">
@@ -2036,6 +2830,22 @@
           <ul class="detail-list">${rejActors}</ul>
         </div>
       </div>`;
+    const rpBtn = document.getElementById('btn-open-raja-perempuan');
+    if (rpBtn) {
+      rpBtn.addEventListener('click', () => {
+        state.domain = 'ALL';
+        state.place = '';
+        state.comparePlace = '';
+        state.dhLens = 'FEMALE_ADAT_SOVEREIGN_OR_REGENT';
+        state.view = 'network';
+        const dSel = document.getElementById('select-domain');
+        if (dSel) dSel.value = 'ALL';
+        const lSel = document.getElementById('select-dh-lens');
+        if (lSel) lSel.value = 'FEMALE_ADAT_SOVEREIGN_OR_REGENT';
+        syncUrl();
+        renderAll();
+      });
+    }
   };
 
   const renderDetail = (sub) => {
@@ -2085,12 +2895,13 @@
           <h3>Sisi ${esc(e.edge_id)} (${esc(e.edge_kind)})</h3>
           <span class="badge badge-tier" style="background:${esc(tierColor(e.epistemic_tier))}">${esc(e.epistemic_tier)}</span>
           <span class="badge">${esc(e.domain)}</span>
+          <span class="badge">${e.directed ? 'Berarah (Directed)' : 'Tak Berarah (Undirected)'}</span>
           <p><strong>Dari:</strong> ${esc(sub.nodeByKey.get(e.source)?.label || e.source)}</p>
           <p><strong>Ke:</strong> ${esc(sub.nodeByKey.get(e.target)?.label || e.target)}</p>
         </div>
         <div class="detail-section">
           <h3>Status Relasi (Dipisah dari Identitas)</h3>
-          <p><strong>Status Relasi:</strong> ${esc(e.relation_status)}</p>
+          <p><strong>Status Relasi:</strong> ${esc(e.relation_status)} · <strong>Basis Arah:</strong> ${esc(e.direction_basis || '—')}</p>
           ${e.reviewed_by ? `<p><strong>Peninjau:</strong> ${esc(e.reviewed_by)} (${esc(e.reviewed_at || '')})</p>` : '<p class="muted-note">Belum melalui tinjauan G6 terpisah.</p>'}
           <p><strong>Penyatuan identitas otomatis:</strong> ${e.is_identity_merge ? 'Ya' : 'Tidak (pagar aktif)'}</p>
         </div>
@@ -2142,15 +2953,30 @@
         <span class="badge">${esc(n.kind)}</span>
         <span class="badge badge-tier" style="background:${esc(tierColor(n.epistemic_tier))}">${esc(n.epistemic_tier)}</span>
         <span class="badge">${esc(n.domain)}</span>
+        ${n.gender ? `<span class="badge">Gender: ${esc(n.gender)}</span>` : ''}
+        ${n.term_origin ? `<span class="badge">Istilah: ${esc(n.term_origin)}</span>` : ''}
         ${(n.kind === 'PLACE' && n.key !== state.place) ? `<div style="margin-top:8px"><button type="button" id="btn-focus-this-place" class="btn-mini">Fokus Wilayah Ini</button></div>` : ''}
       </div>
       <div class="detail-section">
         <h3>Status Identitas (Terpisah dari Relasi)</h3>
-        <p><strong>Status Identitas:</strong> ${esc(n.identity_status || '—')}</p>
+        <p><strong>Status Identitas:</strong> ${esc(n.identity_status || '—')} · <strong>Peran DH:</strong> ${esc(n.role_category || '—')}</p>
         <p><strong>Rentang Tahun:</strong> ${esc(n.year_start)}–${esc(n.year_end)} · <strong>Korpus:</strong> ${esc(n.source_corpus)}</p>
+        ${n.kind === 'PLACE' ? (() => {
+          const ar = (state.data.network_metrics?.absence_risk_by_place?.places || []).find((x) => x.place_id === n.key);
+          const esta = n.external_ids?.esta_location_id;
+          return `<p><strong>Absence Risk:</strong> ${ar ? `${esc(ar.risk_band)} (${esc(ar.absence_risk_score)})` : '—'} · <strong>ESTA ID:</strong> ${esta ? esc(esta) : esc(n.external_authority_status || '—')}</p>`;
+        })() : ''}
         ${n.reviewed_by ? `<p><strong>Peninjau:</strong> ${esc(n.reviewed_by)} (${esc(n.reviewed_at || '')})</p>` : ''}
         ${(n.source_variants || []).length ? `<p><strong>Varian Ejaan Sumber:</strong> ${esc(n.source_variants.join(', '))}</p>` : ''}
       </div>
+      ${(() => {
+        const blurb = n.kind === 'PLACE'
+          ? PLACE_NARRATIVE_BLURBS[n.key]
+          : (n.role_category === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT'
+            ? 'Pemegang jabatan politik perempuan adat (Radja Parampoan / Radja Dewi) yang bekerja melalui jabatan kolektif serentak (ibu–putri Padang 1705; ibu–adik ibu Indrapura 1707), perwalian matrilineal, penjamin hukum (borge), serta diplomasi lintas bandar. Dijaga terpisah oleh pagar GUARD-RAJA-PEREMPUAN.'
+            : '');
+        return blurb ? `<div class="detail-narrative-box"><h3>Konteks Historiografis</h3><p>${esc(blurb)}</p></div>` : '';
+      })()}
       ${n.researcher_gloss ? `<div class="detail-section">
         <h3>Glosa Peneliti</h3>
         <p><strong>${esc(n.researcher_gloss.gloss)}</strong></p>
@@ -2215,7 +3041,31 @@
     URL.revokeObjectURL(url);
   };
 
+  const triggerStageTransition = () => {
+    const stage = document.getElementById('view-stage');
+    if (!stage) return;
+    stage.classList.remove('is-entering');
+    void stage.offsetWidth;
+    stage.classList.add('is-entering');
+  };
+
+  const runWithViewTransition = (fn, nextView = state.view) => {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && nextView !== 'map' && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(() => {
+        fn();
+      });
+      return;
+    }
+    fn();
+    triggerStageTransition();
+  };
+
   const renderAll = () => {
+    if (state.view === 'narrative') {
+      state.view = 'network';
+      openNarrativeModal();
+    }
     const sub = getFilteredSubgraph();
     renderKpis(sub);
     renderControls();
@@ -2232,7 +3082,12 @@
     else if (state.view === 'flow') renderFlowView(stage, sub);
     else if (state.view === 'time') renderTimeView(stage, sub);
     else if (state.view === 'matrix') renderMatrixView(stage, sub);
-    else if (state.view === 'map') renderMapView(stage, sub);
+    else if (state.view === 'map') {
+      renderMapView(stage, sub);
+      if (state.leafletMap) {
+        requestAnimationFrame(() => state.leafletMap?.invalidateSize());
+      }
+    }
     else if (state.view === 'adjudication') renderAdjudicationView(stage);
 
     renderDetail(sub);
@@ -2260,6 +3115,14 @@
       syncUrl();
       renderAll();
     });
+    const dhSel = document.getElementById('select-dh-lens');
+    if (dhSel) {
+      dhSel.addEventListener('change', (ev) => {
+        state.dhLens = ev.target.value;
+        syncUrl();
+        renderAll();
+      });
+    }
     document.getElementById('year-min').addEventListener('change', (ev) => {
       state.activeBifurcationId = '';
       state.yearMin = Math.max(1600, Number(ev.target.value) || 1600);
@@ -2268,7 +3131,7 @@
     });
     document.getElementById('year-max').addEventListener('change', (ev) => {
       state.activeBifurcationId = '';
-      state.yearMax = Math.min(1784, Number(ev.target.value) || 1784);
+      state.yearMax = Math.min(1785, Number(ev.target.value) || 1785);
       syncUrl();
       renderAll();
     });
@@ -2293,8 +3156,9 @@
       state.view = 'network';
       state.search = '';
       state.actorQuery = '';
+      state.dhLens = 'ALL';
       state.yearMin = 1600;
-      state.yearMax = 1784;
+      state.yearMax = 1785;
       state.selectedKey = '';
       state.selectedEdgeId = '';
       state.selectedMapPair = null;
@@ -2304,8 +3168,10 @@
       state.data.metadata.epistemic_tiers.forEach((t) => state.activeTiers.add(t.id));
       document.getElementById('place-search').value = '';
       document.getElementById('actor-search').value = '';
+      const dhEl = document.getElementById('select-dh-lens');
+      if (dhEl) dhEl.value = 'ALL';
       document.getElementById('year-min').value = '1600';
-      document.getElementById('year-max').value = '1784';
+      document.getElementById('year-max').value = '1785';
       const evCb = document.getElementById('toggle-evidence-nodes');
       if (evCb) evCb.checked = false;
       syncUrl();
@@ -2334,16 +3200,47 @@
     });
     document.querySelectorAll('#view-tabs [data-view]').forEach((tab) => {
       tab.addEventListener('click', () => {
-        state.view = tab.dataset.view;
-        state.selectedMapPair = null;
-        syncUrl();
-        renderAll();
+        const nextView = tab.dataset.view;
+        runWithViewTransition(() => {
+          state.view = nextView;
+          state.selectedMapPair = null;
+          syncUrl();
+          renderAll();
+        }, nextView);
       });
+    });
+    document.querySelectorAll('[data-hero-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextView = btn.dataset.heroView;
+        runWithViewTransition(() => {
+          state.view = nextView;
+          state.selectedMapPair = null;
+          syncUrl();
+          renderAll();
+        }, nextView);
+        const tabsEl = document.getElementById('view-tabs');
+        if (tabsEl) tabsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    const heroEssayBtn = document.getElementById('btn-hero-essay');
+    if (heroEssayBtn) heroEssayBtn.addEventListener('click', openNarrativeModal);
+    const openNarrBtn = document.getElementById('btn-open-narrative');
+    if (openNarrBtn) openNarrBtn.addEventListener('click', openNarrativeModal);
+    const closeNarrBtn = document.getElementById('btn-close-narrative');
+    if (closeNarrBtn) closeNarrBtn.addEventListener('click', closeNarrativeModal);
+    const narrModal = document.getElementById('narrative-modal');
+    if (narrModal) {
+      narrModal.addEventListener('click', (ev) => {
+        if (ev.target === narrModal) closeNarrativeModal();
+      });
+    }
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') closeNarrativeModal();
     });
   };
 
   Promise.all([
-    fetch(DATA_URL, { credentials: 'same-origin' }).then((r) => {
+    fetch(DATA_URL, { cache: 'no-store', credentials: 'same-origin' }).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     }),
