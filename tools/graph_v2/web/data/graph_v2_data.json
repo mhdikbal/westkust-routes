@@ -3,7 +3,7 @@
  "source_hashes": {
   "person_place_graph_source": "0917d8edad72f5d5",
   "researcher_decisions_g6": "e72e2d373c2678fd",
-  "westkust_places_v2": "ab57b62cf379b566",
+  "westkust_places_v2": "84f0203c8f2c532b",
   "viz_data": "813ff7310b793ccf",
   "enclosure_data": "4dda822f3b26e9a2"
  },
@@ -31,11 +31,11 @@
    "TP-XE2F421651F78A2": "PL-PAINAN",
    "TOPONYM:TP-X7A44F2364CF036": "PL-PAINAN",
    "TP-X7A44F2364CF036": "PL-PAINAN",
+   "TOPONYM:TP-X9ED3CE91AF07DA": "PL-PAINAN",
+   "TP-X9ED3CE91AF07DA": "PL-PAINAN",
+   "PL-PIENEN-PENDING": "PL-PAINAN",
+   "PIENEN-PENDING": "PL-PAINAN",
    "PLACE:PAINAN": "PL-PAINAN",
-   "PL-PIENEN-PENDING": "PL-PIENEN-PENDING",
-   "PIENEN-PENDING": "PL-PIENEN-PENDING",
-   "TOPONYM:TP-X9ED3CE91AF07DA": "PL-PIENEN-PENDING",
-   "TP-X9ED3CE91AF07DA": "PL-PIENEN-PENDING",
    "PL-TIKU": "PL-TIKU",
    "TOPONYM:TP-C002": "PL-TIKU",
    "TP-C002": "PL-TIKU",
@@ -294,8 +294,12 @@
    "legacy_toponym_keys": [
     "TOPONYM:TP-XE2F421651F78A2",
     "TOPONYM:TP-X7A44F2364CF036",
+    "TOPONYM:TP-X9ED3CE91AF07DA",
     "TP-XE2F421651F78A2",
     "TP-X7A44F2364CF036",
+    "TP-X9ED3CE91AF07DA",
+    "PL-PIENEN-PENDING",
+    "PIENEN-PENDING",
     "PLACE:PAINAN"
    ],
    "canonical_label": "Painan",
@@ -303,39 +307,20 @@
     "Painan",
     "Pynen",
     "Peinen",
+    "Pienen",
     "Peynang",
     "Paijnang",
     "Pijnang",
     "Peinang",
-    "Painang",
-    "Pienen?"
+    "Painang"
    ],
    "zone": "PASISIA_SELATAN_7PAKSI",
    "lat": -1.347,
    "lon": 100.576,
    "registry_status": "CANONICAL_PLACE",
-   "note": "Paksi IV (Painan & Bungo Pasang); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681).",
-   "connected_node_count": 26,
-   "connected_edge_count": 55
-  },
-  {
-   "place_id": "PL-PIENEN-PENDING",
-   "legacy_toponym_keys": [
-    "TOPONYM:TP-X9ED3CE91AF07DA",
-    "TP-X9ED3CE91AF07DA"
-   ],
-   "canonical_label": "Pienen (membutuhkan adjudikasi terpisah)",
-   "source_variants": [
-    "Pienen",
-    "Pienen?"
-   ],
-   "zone": "PASISIA_SELATAN_7PAKSI",
-   "lat": -1.355,
-   "lon": 100.585,
-   "registry_status": "REQUIRES_SEPARATE_ADJUDICATION",
-   "note": "Dipertahankan terpisah dari Painan kanonik hingga pemeriksaan konteks surat selesai (aturan G6 R1).",
-   "connected_node_count": 1,
-   "connected_edge_count": 1
+   "note": "Paksi IV (Painan & Bungo Pasang; varian ejaan Peinen/Pienen/Peynang/Peinang disatukan); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681).",
+   "connected_node_count": 27,
+   "connected_edge_count": 56
   },
   {
    "place_id": "PL-TIKU",
@@ -1271,68 +1256,35 @@
    "legacy_toponym_keys": [
     "TOPONYM:TP-XE2F421651F78A2",
     "TOPONYM:TP-X7A44F2364CF036",
+    "TOPONYM:TP-X9ED3CE91AF07DA",
     "TP-XE2F421651F78A2",
     "TP-X7A44F2364CF036",
+    "TP-X9ED3CE91AF07DA",
+    "PL-PIENEN-PENDING",
+    "PIENEN-PENDING",
     "PLACE:PAINAN"
    ],
    "source_variants": [
     "Painan",
     "Pynen",
     "Peinen",
+    "Pienen",
     "Peynang",
     "Paijnang",
     "Pijnang",
     "Peinang",
-    "Painang",
-    "Pienen?"
+    "Painang"
    ],
    "year_start": 1600,
    "year_end": 1784,
    "source_corpus": "PLACE_REGISTRY_V2",
    "source_locator": "data/research/place_registry/westkust_places_v2.json",
-   "anti_conflation_note": "Paksi IV (Painan & Bungo Pasang); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681).",
+   "anti_conflation_note": "Paksi IV (Painan & Bungo Pasang; varian ejaan Peinen/Pienen/Peynang/Peinang disatukan); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681).",
    "researcher_gloss": null,
    "is_evidence_node": false,
    "display_label": "Painan",
-   "connected_node_count": 26,
-   "connected_edge_count": 55
-  },
-  {
-   "key": "PL-PIENEN-PENDING",
-   "kind": "PLACE",
-   "label": "Pienen (membutuhkan adjudikasi terpisah)",
-   "domain": "PAINAN_PASISIA",
-   "domains": [
-    "PAINAN_PASISIA"
-   ],
-   "epistemic_tier": "KORPUS_CETAK",
-   "identity_status": "UNREGISTERED_PLACE",
-   "registry_status": "REQUIRES_SEPARATE_ADJUDICATION",
-   "zone": "PASISIA_SELATAN_7PAKSI",
-   "lat": -1.355,
-   "lon": 100.585,
-   "place_id": "PL-PIENEN-PENDING",
-   "place_ids": [
-    "PL-PIENEN-PENDING"
-   ],
-   "legacy_toponym_keys": [
-    "TOPONYM:TP-X9ED3CE91AF07DA",
-    "TP-X9ED3CE91AF07DA"
-   ],
-   "source_variants": [
-    "Pienen",
-    "Pienen?"
-   ],
-   "year_start": 1600,
-   "year_end": 1784,
-   "source_corpus": "PLACE_REGISTRY_V2",
-   "source_locator": "data/research/place_registry/westkust_places_v2.json",
-   "anti_conflation_note": "Dipertahankan terpisah dari Painan kanonik hingga pemeriksaan konteks surat selesai (aturan G6 R1).",
-   "researcher_gloss": null,
-   "is_evidence_node": false,
-   "display_label": "Pienen (membutuhkan adjudikasi terpisah)",
-   "connected_node_count": 1,
-   "connected_edge_count": 1
+   "connected_node_count": 27,
+   "connected_edge_count": 56
   },
   {
    "key": "PL-TIKU",
@@ -3171,9 +3123,9 @@
    "evidence_status": "CLASSIFIED_BLOCKER",
    "blocking_reason": "BLOCKER_SINGLE_LOW_CONTEXT_MENTION",
    "next_evidence_action": "cari penyebutan independen kedua (nama/gelar yang sama di dokumen lain); tanpa itu tetap ditangguhkan",
-   "place_id": "PL-PIENEN-PENDING",
+   "place_id": "PL-PAINAN",
    "place_ids": [
-    "PL-PIENEN-PENDING",
+    "PL-PAINAN",
     "PL-BUNGO_PASANG"
    ],
    "year_start": 1624,
@@ -22686,7 +22638,7 @@
   {
    "edge_id": "PP-000002",
    "source": "ACT-CAND-000004",
-   "target": "PL-PIENEN-PENDING",
+   "target": "PL-PAINAN",
    "edge_kind": "PERSON_PLACE_CANDIDATE",
    "label": "PERSON_PLACE_CANDIDATE",
    "domain": "G6_BASELINE",
@@ -22699,7 +22651,7 @@
    "model_proposed_relation_status": "RELATION_NOT_REVIEWED",
    "co_occurrence_only": true,
    "place_ids": [
-    "PL-PIENEN-PENDING"
+    "PL-PAINAN"
    ],
    "year_start": 1624,
    "year_end": 1681,
@@ -61474,11 +61426,11 @@
      "decade": "1620-an",
      "start_year": 1620,
      "n_edges": 131,
-     "active_places": 16,
+     "active_places": 15,
      "unique_locators": 34,
-     "shannon_entropy_bits": 3.508,
-     "effective_places_n1": 11.38,
-     "evenness_j": 0.877,
+     "shannon_entropy_bits": 3.478,
+     "effective_places_n1": 11.14,
+     "evenness_j": 0.89,
      "jsd_from_prev_bits": null,
      "by_domain": {
       "G6_BASELINE": 131
@@ -61833,9 +61785,9 @@
    },
    "ei_by_zone": {
     "external_ties": 169,
-    "internal_ties": 81,
-    "total_ties": 250,
-    "ei_index": 0.352
+    "internal_ties": 80,
+    "total_ties": 249,
+    "ei_index": 0.357
    },
    "peak_entropy_decade": {
     "decade": "1680-an",
@@ -61887,7 +61839,7 @@
    "HTR-P1-05": "8488_0403",
    "HTR-P1-16C": "8490_0270"
   },
-  "place_registry_v2_count": 49,
+  "place_registry_v2_count": 48,
   "gt_pagexml_count": 17,
   "voc_misconduct_count": 23,
   "raad_justitie_count": 25,
@@ -61929,13 +61881,13 @@
   ]
  },
  "summary": {
-  "total_places": 49,
-  "total_nodes": 760,
+  "total_places": 48,
+  "total_nodes": 759,
   "actor_and_event_nodes": 711,
   "total_active_edges": 1574,
   "total_audit_edges": 5,
   "domains_breakdown": {
-   "PAINAN_PASISIA": 479,
+   "PAINAN_PASISIA": 478,
    "ENCLOSURE_SALIDO": 152,
    "PAGARUYUNG_RANTAU": 73,
    "G6_BASELINE": 56

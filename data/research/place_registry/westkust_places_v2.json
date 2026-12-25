@@ -4,25 +4,14 @@
   "places": [
     {
       "place_id": "PL-PAINAN",
-      "legacy_toponym_keys": ["TOPONYM:TP-XE2F421651F78A2", "TOPONYM:TP-X7A44F2364CF036", "TP-XE2F421651F78A2", "TP-X7A44F2364CF036", "PLACE:PAINAN"],
+      "legacy_toponym_keys": ["TOPONYM:TP-XE2F421651F78A2", "TOPONYM:TP-X7A44F2364CF036", "TOPONYM:TP-X9ED3CE91AF07DA", "TP-XE2F421651F78A2", "TP-X7A44F2364CF036", "TP-X9ED3CE91AF07DA", "PL-PIENEN-PENDING", "PIENEN-PENDING", "PLACE:PAINAN"],
       "canonical_label": "Painan",
-      "source_variants": ["Painan", "Pynen", "Peinen", "Peynang", "Paijnang", "Pijnang", "Peinang", "Painang", "Pienen?"],
+      "source_variants": ["Painan", "Pynen", "Peinen", "Pienen", "Peynang", "Paijnang", "Pijnang", "Peinang", "Painang"],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.347,
       "lon": 100.576,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi IV (Painan & Bungo Pasang); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681)."
-    },
-    {
-      "place_id": "PL-PIENEN-PENDING",
-      "legacy_toponym_keys": ["TOPONYM:TP-X9ED3CE91AF07DA", "TP-X9ED3CE91AF07DA"],
-      "canonical_label": "Pienen (membutuhkan adjudikasi terpisah)",
-      "source_variants": ["Pienen", "Pienen?"],
-      "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.355,
-      "lon": 100.585,
-      "registry_status": "REQUIRES_SEPARATE_ADJUDICATION",
-      "note": "Dipertahankan terpisah dari Painan kanonik hingga pemeriksaan konteks surat selesai (aturan G6 R1)."
+      "note": "Paksi IV (Painan & Bungo Pasang; varian ejaan Peinen/Pienen/Peynang/Peinang disatukan); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681)."
     },
     {
       "place_id": "PL-TIKU",
