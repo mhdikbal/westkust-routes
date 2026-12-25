@@ -21,12 +21,15 @@ from common import (  # noqa: E402
     GRAPH_DATA_PATH,
     OUT_WEB_DIR,
     PALETTE,
+    ROOT,
     TAMBO_EXT_PATH,
     configure_matplotlib,
     ensure_dirs,
     save_fig_both,
     write_plotly_web,
 )
+
+NON_VOC_WITNESS_PATH = ROOT / "data/research/non_voc_place_witnesses.csv"
 
 
 def _witness_family(tier: str, corpus: str, locator: str) -> str:
@@ -50,6 +53,8 @@ def run() -> dict:
     abs_map = (gv.get("network_metrics") or {}).get("absence_risk_by_place") or {}
 
     fam_by_place: dict[str, Counter] = defaultdict(Counter)
+    non_voc_corpus_by_place: dict[str, Counter] = defaultdict(Counter)
+    non_voc_sources_by_place: dict[str, list[str]] = defaultdict(list)
     loc_by_place: dict[str, set] = defaultdict(set)
     edges_by_place: Counter = Counter()
 
@@ -63,19 +68,44 @@ def run() -> dict:
                 if loc:
                     loc_by_place[pid].add(loc)
 
+    # Muat indeks saksi Non-VOC terverifikasi (7 korpus teks docs/ + IISH-ESTA)
+    if NON_VOC_WITNESS_PATH.is_file():
+        with NON_VOC_WITNESS_PATH.open(encoding="utf-8") as f:
+            for wr in csv.DictReader(f):
+                pid = (wr.get("place_id") or "").strip()
+                wf = (wr.get("witness_family") or "").strip()
+                sl = (wr.get("source_label") or "").strip()
+                if pid not in places:
+                    continue
+                if "Inggris" in wf:
+                    non_voc_corpus_by_place[pid]["eic"] += 1
+                elif "Lokal" in wf:
+                    non_voc_corpus_by_place[pid]["lokal"] += 1
+                else:
+                    non_voc_corpus_by_place[pid]["eropa_iish"] += 1
+                if sl and sl not in non_voc_sources_by_place[pid]:
+                    non_voc_sources_by_place[pid].append(sl)
+
     # Tambahkan hitungan baris Tambo Inderapura eksternal
     tambo_rows = 0
     if TAMBO_EXT_PATH.is_file():
         with TAMBO_EXT_PATH.open(encoding="utf-8") as f:
             tambo_rows = sum(1 for _ in csv.DictReader(f))
 
-    # Chapman capture-recapture VOC vs Non-VOC di tingkat wilayah
+    # Chapman capture-recapture VOC vs Non-VOC (menggabungkan graf aktif + indeks Non-VOC docs/ & IISH-ESTA)
     voc_only, non_voc_only, both_seen = 0, 0, 0
+    graph_non_voc_places = 0
     place_rows = []
     for pid, p in places.items():
         fc = fam_by_place[pid]
+        nc = non_voc_corpus_by_place[pid]
         voc_n = fc["VOC Cetak (DR/GM/CD)"] + fc["VOC Manuskrip (HTR/GT/NA)"]
-        non_voc_n = fc["Inggris (EIC / BL IOR)"] + fc["Tambo Lokal"]
+        eic_n = fc["Inggris (EIC / BL IOR)"] + nc["eic"]
+        eropa_iish_n = nc["eropa_iish"]
+        lokal_n = fc["Tambo Lokal"] + nc["lokal"]
+        if (fc["Inggris (EIC / BL IOR)"] + fc["Tambo Lokal"]) > 0:
+            graph_non_voc_places += 1
+        non_voc_n = eic_n + eropa_iish_n + lokal_n
         if voc_n > 0 and non_voc_n > 0:
             both_seen += 1
         elif voc_n > 0:
@@ -92,8 +122,10 @@ def run() -> dict:
             "unique_locators": len(loc_by_place[pid]),
             "voc_cetak": fc["VOC Cetak (DR/GM/CD)"],
             "voc_ms": fc["VOC Manuskrip (HTR/GT/NA)"],
-            "eic": fc["Inggris (EIC / BL IOR)"],
-            "tambo": fc["Tambo Lokal"],
+            "eic": eic_n,
+            "eropa_iish": eropa_iish_n,
+            "tambo": lokal_n,
+            "non_voc_sources": non_voc_sources_by_place[pid],
             "risk_level": ar.get("risk_level", "RENDAH"),
             "risk_reason": ar.get("reason", "Cakupan seimbang pada korpus aktif"),
         })
@@ -119,8 +151,9 @@ def run() -> dict:
     fams = [
         ("voc_cetak", "VOC Cetak (DR/GM/CD)", PALETTE["blue"]),
         ("voc_ms", "VOC Manuskrip (HTR/GT/NA)", PALETTE["terracotta"]),
-        ("eic", "Inggris (EIC / BL IOR)", PALETTE["ochre"]),
-        ("tambo", "Tambo Lokal", PALETTE["sage"]),
+        ("eic", "Inggris (EIC / BL IOR / SFR)", PALETTE["ochre"]),
+        ("eropa_iish", "Eropa Non-VOC & IISH–ESTA", PALETTE["plum"]),
+        ("tambo", "Lokal / Melayu (Surat 1615 & Tambo)", PALETTE["sage"]),
     ]
     labels = [r["label"] for r in top14]
     for key, name, col in fams:
@@ -157,7 +190,7 @@ def run() -> dict:
             customdata=[
                 f"<b>{r['label']}</b> ({r['zone']})<br>"
                 f"Lokator unik: <b>{r['unique_locators']}</b> · Sisi aktif: <b>{r['total_edges']}</b><br>"
-                f"VOC Cetak: {r['voc_cetak']} · Manuskrip NA: {r['voc_ms']} · EIC: {r['eic']} · Tambo: {r['tambo']}<br>"
+                f"VOC Cetak: {r['voc_cetak']} · Manuskrip NA: {r['voc_ms']} · EIC: {r['eic']} · Eropa/IISH: {r['eropa_iish']} · Lokal: {r['tambo']}<br>"
                 f"Risiko Silensi: <b>{r['risk_level']}</b>"
                 for r in place_rows
             ],
@@ -223,6 +256,7 @@ def run() -> dict:
     fig_m.tight_layout(rect=[0.0, 0.02, 1.0, 0.90])
     save_fig_both(fig_m, "m1_archival_silence")
 
+    monopoly_labels = [r["label"] for r in place_rows if (r["voc_cetak"] + r["voc_ms"]) > 0 and (r["eic"] + r["eropa_iish"] + r["tambo"]) == 0]
     summary = {
         "id": "m1",
         "title": "Model 1 · Silensi Arsip & Bias Pelaporan",
@@ -234,6 +268,14 @@ def run() -> dict:
             {"label": "Estimasi Chapman (N)", "value": f"{chapman_N:.1f} wilayah"},
             {"label": "Zona Monopoli Saksi VOC", "value": f"{voc_only} wilayah"},
         ],
+        "dyad_spotlight": {
+            "title": "Triangulasi Lintas-Korpus: Menutup Celah Monopoli Saksi VOC",
+            "points": [
+                f"Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari {graph_non_voc_places} wilayah (hanya sisi graf awal) menjadi {n2} dari {len(places)} wilayah.",
+                f"Zona monopoli murni saksi VOC kini terisolasi menjadi {voc_only} wilayah ({', '.join(monopoly_labels[:8])}{'...' if len(monopoly_labels) > 8 else ''}) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
+                "Pemisahan 5 keluarga saksi juga menampilkan kontribusi korpus korupsi EIC (BL IOR SFR) dan jaringan pelayaran/harga budak IISH–DataverseNL sebagai penyeimbang narasi VOC.",
+            ],
+        },
         "caution": "Estimasi Chapman hanya menilai cakupan lintas-korpus VOC vs Non-VOC; wilayah dengan 1 keluarga saksi ditandai sebagai zona rawan pembungkaman arsip, bukan ketiadaan peristiwa.",
     }
     (OUT_WEB_DIR / "m1_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

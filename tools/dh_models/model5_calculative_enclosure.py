@@ -20,12 +20,15 @@ from common import (  # noqa: E402
     ENCLOSURE_PATH,
     OUT_WEB_DIR,
     PALETTE,
+    ROOT,
     configure_matplotlib,
     ensure_dirs,
     hex_to_rgba,
     save_fig_both,
     write_plotly_web,
 )
+
+IISH_COMP_PATH = ROOT / "data/research/enclosure_salido/salido_iish_dataverse_comparative.json"
 
 
 def _parse_gulden(raw: str) -> float | None:
@@ -144,6 +147,10 @@ def run() -> dict:
     fig_m.tight_layout()
     save_fig_both(fig_m, "m5_calculative_enclosure")
 
+    iish_data = json.loads(IISH_COMP_PATH.read_text(encoding="utf-8")) if IISH_COMP_PATH.is_file() else {}
+    n_iish_prices = len(iish_data.get("slave_price_rows") or [])
+    n_iish_bgb = len(iish_data.get("bgb_westkust_rows") or [])
+
     summary = {
         "id": "m5",
         "title": "Model 5 · Dinamika Calculative Enclosure",
@@ -151,10 +158,18 @@ def run() -> dict:
         "svg_path": "./assets/dh_models/m5_calculative_enclosure.svg",
         "kpis": [
             {"label": "Seri Fiskal Tercatat", "value": f"{len(fiscal_rows)} tahun buku"},
-            {"label": "Individu CARE Bernama", "value": f"{len(ed.get('care_named_individuals', []))} orang"},
+            {"label": "Pembanding IISH–ESTA", "value": f"{n_iish_prices} harga · {n_iish_bgb} BGB"},
             {"label": "Vonis Raad van Justitie", "value": f"{len(ed.get('raad_justitie', []))} perkara"},
             {"label": "Likuidasi Tambang (1738)", "value": "67 Padang + 172 Batavia"},
         ],
+        "dyad_spotlight": {
+            "title": "Skema Pengadaan Budak Nias, Korupsi Aparat, & Pembanding IISH–ESTA",
+            "points": [
+                "Rantai Nias–Padang–Salido: pada 1675 VOC memberi lisensi resmi kepada 3 warga Tionghoa Padang berdagang budak ke Nias (GM IV L495–497); pada 1687–1688 pegawai VOC Baros Peperman diseret ke pengadilan karena mark-up 31 budak Nias tak layak seharga 49 rsd/orang (patokan 45 rsd, GM V L10742–10756); dan pada Jan–Mei 1693 Vaandrig Joannes Sas meneken serangkaian kontrak politik-dagang di Air Bangis, Baros, dan Nias (GM V L27568–27569).",
+                "Temuan HTR (HTR_UNCHECKED): NA 7647_0413 mencatat pengiriman Pantjallang Padang membawa kargo barang dagangan untuk ditukar langsung (trocqueren) dengan budak Nias, sementara Oost-Indische Testamenten (NA 6849 & 6855) merekam individu bernama asal Nias (April, Fortuijn, Delima ca. 13 thn).",
+                f"Pembanding DataverseNL / IISH–ESTA (salido_iish_dataverse_comparative.json): memuat {n_iish_prices} baris seri harga budak & {n_iish_bgb} baris BGB Westkust sebagai tolok ukur eksternal atas biaya konsumsi dan penyusutan tubuh pekerja tambang.",
+            ],
+        },
         "caution": "Angka pada Sankey menggabungkan catatan pelayaran/inventaris berlainan tahun sebagai alur struktural fase I–II—bukan stok populasi tunggal pada satu hari yang sama.",
     }
     (OUT_WEB_DIR / "m5_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

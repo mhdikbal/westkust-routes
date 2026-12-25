@@ -1,0 +1,85 @@
+{
+  "sources": [
+    {
+      "label": "DataverseNL_GLOBALISE",
+      "url": "https://dataverse.nl/api/search?q=GLOBALISE%20VOC&type=dataset&per_page=5",
+      "status": "OK",
+      "total_count": 57,
+      "items": [
+        {
+          "name": "GLOBALISE Loghi Handwritten Text Recognition Model – August 2023",
+          "global_id": "doi:10.34894/HHM4TE",
+          "url": "https://doi.org/10.34894/HHM4TE",
+          "published_at": "2026-02-06T17:15:23Z"
+        },
+        {
+          "name": "GLOBALISE Laypa Baseline Model – August 2023",
+          "global_id": "doi:10.34894/JPS8TB",
+          "url": "https://doi.org/10.34894/JPS8TB",
+          "published_at": "2026-02-06T17:14:43Z"
+        },
+        {
+          "name": "GLOBALISE Laypa Region Model - August 2023",
+          "global_id": "doi:10.34894/E4CGBF",
+          "url": "https://doi.org/10.34894/E4CGBF",
+          "published_at": "2026-02-06T17:16:51Z"
+        },
+        {
+          "name": "GLOBALISE - VOC Document Segmentation Dataset",
+          "global_id": "doi:10.34894/XAJ12C",
+          "url": "https://doi.org/10.34894/XAJ12C",
+          "published_at": "2026-03-20T10:37:16Z"
+        },
+        {
+          "name": "GLOBALISE – VOC Census Records of Banda (1683-1742)",
+          "global_id": "doi:10.34894/NQILHT",
+          "url": "https://doi.org/10.34894/NQILHT",
+          "published_at": "2026-09-11T09:07:44Z"
+        }
+      ]
+    },
+    {
+      "label": "IISH_ESTA",
+      "url": "https://datasets.iisg.amsterdam/api/search?q=ESTA%20slavery%20Sumatra%20OR%20Nias%20OR%20Padang&type=dataset&per_page=5",
+      "status": "ERROR: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "label": "DataverseNL_Opvarenden",
+      "url": "https://dataverse.nl/api/search?q=VOC%20opvarenden&type=dataset&per_page=5",
+      "status": "OK",
+      "total_count": 48,
+      "items": [
+        {
+          "name": "VOC transcriptions - GLOBALISE",
+          "global_id": "doi:10.34894/K7IVEW",
+          "url": "https://doi.org/10.34894/K7IVEW",
+          "published_at": "2026-02-06T17:22:26Z"
+        },
+        {
+          "name": "VOC transcriptions v2 - GLOBALISE",
+          "global_id": "doi:10.34894/50ZYWS",
+          "url": "https://doi.org/10.34894/50ZYWS",
+          "published_at": "2026-02-03T06:11:27Z"
+        },
+        {
+          "name": "GLOBALISE - VOC Document Segmentation Dataset",
+          "global_id": "doi:10.34894/XAJ12C",
+          "url": "https://doi.org/10.34894/XAJ12C",
+          "published_at": "2026-03-20T10:37:16Z"
+        },
+        {
+          "name": "VOC Court Records Cochin, 1681-1792",
+          "global_id": "doi:10.34894/MORBYY",
+          "url": "https://doi.org/10.34894/MORBYY",
+          "published_at": "2026-10-08T18:06:36Z"
+        },
+        {
+          "name": "SKOS Thesauri for VOC Archival Document Classification",
+          "global_id": "doi:10.34894/B2WBZZ",
+          "url": "https://doi.org/10.34894/B2WBZZ",
+          "published_at": "2026-08-05T08:40:01Z"
+        }
+      ]
+    }
+  ]
+}

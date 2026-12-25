@@ -1,0 +1,759 @@
+{
+  "schema_version": "htr_malfeasance_nias_scan_v1",
+  "epistemic_warning": "Seluruh temuan dari bundel ZIP HTR berstatus HTR_UNCHECKED dan wajib diverifikasi terhadap citra pindaian asli sebelum menjadi klaim kausal.",
+  "duration_sec": 112.38,
+  "corpora": [
+    {
+      "corpus": "OBP_VOC_HTR",
+      "zip_count": 2012,
+      "scanned_txt_files": 1055539,
+      "westkust_matched_files": 21475,
+      "category_hit_counts": {
+        "nias_slave_scheme": 113,
+        "fiscaal_audit_officials": 518,
+        "morshandel_private_trade": 53,
+        "extortion_embezzlement": 48
+      },
+      "sample_hits": {
+        "morshandel_private_trade": [
+          {
+            "zip_archive": "7542.zip",
+            "member": "NL-HaNA_1.04.02_7542_0064.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rek van hier Ceramse korre korren, — als haren schadelijken morshandel aldaer, 'twelke volgens ’t genoteerde bij de brieff van 10=en maij 1717. reets voor een g"
+          },
+          {
+            "zip_archive": "7603.zip",
+            "member": "NL-HaNA_1.04.02_7603_0577.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "structie daar toe Hermis„ sie gaf quasi, om voor haar zelve particuliere handel te drijven wan„ „neer zij de gesteldheid van dat nest, P"
+          },
+          {
+            "zip_archive": "7644.zip",
+            "member": "NL-HaNA_1.04.02_7644_0270.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "worden na het noorden te trekken =om gerief by de Engelsche smokkel handelaars te soeken 3=o of Laastelijn om de gemelde smokkelhan delaars na mogelykheid te"
+          },
+          {
+            "zip_archive": "7644.zip",
+            "member": "NL-HaNA_1.04.02_7644_0272.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "choeloe alle mogelijke afbreuk te doen, dewijl die door den smokkel handel, de meeste voordeele trekken zullen, soolang de maatschappy zelvs teegens vast bep"
+          },
+          {
+            "zip_archive": "8198.zip",
+            "member": "NL-HaNA_1.04.02_8198_0359.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "e misdoen en Egter om redene van eijge in„ trest aan sulken morshandel meer ende meer beginnen te parsticperen, moeten wij met alle submissie uw ho: Ed:s wijser"
+          },
+          {
+            "zip_archive": "8303.zip",
+            "member": "NL-HaNA_1.04.02_8303_0012.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ten dien eijnde in alle hoeken en gatey kan inlopen welken morshandel men anders, wanneer de Chia„ „cloup elders henen was, bijna in ’t gezigt van Padang moest"
+          },
+          {
+            "zip_archive": "8506.zip",
+            "member": "NL-HaNA_1.04.02_8506_0194.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ktijts, beruard draijpon en Efdre van santen als aen voors: particuliere handel en het misbruij„ ken van ’sComp:s penn: den eenen meer en den ander minder deel hebben ae"
+          },
+          {
+            "zip_archive": "8506.zip",
+            "member": "NL-HaNA_1.04.02_8506_0196.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n alle het gene den ondergetekende wegens den particulieren morshandel ter deser Custe heeft konnen ontdecken en naspeuren mitsgrs: doorwiedit misdrijff gepleeg"
+          },
+          {
+            "zip_archive": "8506.zip",
+            "member": "NL-HaNA_1.04.02_8506_0197.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "wijdersdat haer ten dien Comptoire geende minster blijk van particuliere handel of gepleegde morserije te vooren was gekomen ookdat de regenten verklaert hadden geen red"
+          },
+          {
+            "zip_archive": "8511.zip",
+            "member": "NL-HaNA_1.04.02_8511_0052.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "antsjallang de vinxter blouom sooveel nol: de boven noemden morshandel tegen tr ge jaen mitsgaders de gesagvoorders Ende gesagvoerd jnstructie voordaer op met d"
+          },
+          {
+            "zip_archive": "8512.zip",
+            "member": "NL-HaNA_1.04.02_8512_0137.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": ", maar dat het alle Chinkeleesen en baroesen waren die dien morshandel om her en niet op tapranolij hadden g’oeffent dewijl hij de sulke aldaar niet had g’admit"
+          },
+          {
+            "zip_archive": "8512.zip",
+            "member": "NL-HaNA_1.04.02_8512_0139.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": ", maar dat het alle Chinkeleesen en baroesen waren die dien morshandel om her en niet op tapianolij hadden g’oeffent dewijl hij desulke aldaar niet had g’admitt"
+          },
+          {
+            "zip_archive": "8512.zip",
+            "member": "NL-HaNA_1.04.02_8512_0142.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "d’ Engelse als aat„ om enden sijk den schuldig waren aanden morshandel. chierders hadden schuldig gemaakt, om welke redenen de voorsz: Chinkelse regenten bevoor"
+          },
+          {
+            "zip_archive": "8513.zip",
+            "member": "NL-HaNA_1.04.02_8513_0037.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "bben toegestaan, en de Pat„ challang de Pinterbloem, om den Sluykhandel te beletten, ter bewaking gesteld, voorts med zyn vertrekt te blyven observeeren, tot de"
+          },
+          {
+            "zip_archive": "8514.zip",
+            "member": "NL-HaNA_1.04.02_8514_0024.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "t geboeften te verwagten. zullen tocken, om niet alleen den morshandel met die van aatchin en de engelschen te ver„ „ „meerderen maar om somtijds eenige aansla„"
+          },
+          {
+            "zip_archive": "8514.zip",
+            "member": "NL-HaNA_1.04.02_8514_0031.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "gen:t gooijsack, en geen kleijntjen met den In„ „sander den morshandel gedreven heeft onder het eijland onge voor Tapianoelij waar tegens den resident schriftel"
+          },
+          {
+            "zip_archive": "8516.zip",
+            "member": "NL-HaNA_1.04.02_8516_0188.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rd door een tanjongpoura tot bij Chinco en in die tijd geen morshandel gedreven, ’t welk hij egter geen klijntje na men moet presumeeren, sal heb„ ben gepleegd,"
+          },
+          {
+            "zip_archive": "8516.zip",
+            "member": "NL-HaNA_1.04.02_8516_0209.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "mede g’interesseerde en part hebbende in hunnen drijvenden morshandel te zijn dit aldus opgesteld en den Confessant in de maleijtse tale wel enduijdelijk te ve"
+          },
+          {
+            "zip_archive": "8519.zip",
+            "member": "NL-HaNA_1.04.02_8519_0016.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "e sijn na mogelijkh:d deselve Sonder de minste plegingh van morshandel, soo g’observeerd verre deselve sijn geobberveerd, ten Eersten vertrocken, gelijk daar va"
+          },
+          {
+            "zip_archive": "8519.zip",
+            "member": "NL-HaNA_1.04.02_8519_0017.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "aren geweest mitsg:s beloften van doogen zouden, dat Eenige morshandel gedreven de pangoecos vandaer tegen te sullen zijn. wierd, maer ter contrarie die gene wa"
+          },
+          {
+            "zip_archive": "8521.zip",
+            "member": "NL-HaNA_1.04.02_8521_0192.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rlijk met intentie om met de daar om her woonende inlanders morshandel tedrijven, gelyk dat ook onder„ bonden"
+          },
+          {
+            "zip_archive": "8522.zip",
+            "member": "NL-HaNA_1.04.02_8522_0016.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "weekennigen tijd op dese Cust gekruijst En na alle gedagten morshandel Cust had gekruijst om sluijkhandel te drijven met den Inlander gedreven had, gelijk dat o"
+          },
+          {
+            "zip_archive": "8524.zip",
+            "member": "NL-HaNA_1.04.02_8524_0066.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ligt te zijn daar juijst reecq: van te geve indien 'er geen morshandel / gelyk in dit geval niet geschied is / mede gedreven word dog men soude d’ keyser van in"
+          },
+          {
+            "zip_archive": "8524.zip",
+            "member": "NL-HaNA_1.04.02_8524_0117.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ligten het aankleven aan de EComp overtehalen het geene den sluykhandel onser vijanden een Considerable krak zoude"
+          },
+          {
+            "zip_archive": "8524.zip",
+            "member": "NL-HaNA_1.04.02_8524_0197.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "bekend is:) met dat Carguasoenta te Negotieeren — of Liever morshandel te drijven dat volgens de ge„ rugten een dier twee vaartuijgen reeds op de taboeijon Een"
+          }
+        ],
+        "extortion_embezzlement": [
+          {
+            "zip_archive": "7644.zip",
+            "member": "NL-HaNA_1.04.02_7644_0273.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "opregt gebieder resideert en nog zelvs nog in andere eenige knevelaryen gedald word zoo ik wist op wat wyze de tolheffing te malacca geschiede zoude ik uw hoog E"
+          },
+          {
+            "zip_archive": "7992.zip",
+            "member": "NL-HaNA_1.04.02_7992_0057.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ijl uijt alle omstandigheeden ons voorkomt, dat ’t grootste bedrog in sulx slag van zaken op Batavia selfs gepleegt werd. Nog nader Extract uijtaes voorsz:"
+          },
+          {
+            "zip_archive": "8083.zip",
+            "member": "NL-HaNA_1.04.02_8083_0493.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "en als de huijsen van de goederen beroofden mitsgad=s groot bedrog door valsche goudwerkjes pleegden dan wanneer wij tegens deselve denoodige middelen tewer"
+          },
+          {
+            "zip_archive": "8101.zip",
+            "member": "NL-HaNA_1.04.02_8101_0053.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ijl uijt alle omstandigheeden ons voor komt dat het grootse bedrog in sulk slag van saken op batavia Selfs"
+          },
+          {
+            "zip_archive": "8171.zip",
+            "member": "NL-HaNA_1.04.02_8171_0177.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "t zij onder dersel „ver bescherming veijlig rusten, en geen extorsien in hare goederen en familien behoeven te lijden, invoegen ni oordelen en absoluijt van Se"
+          },
+          {
+            "zip_archive": "8204.zip",
+            "member": "NL-HaNA_1.04.02_8204_0397.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "yjl mit alle omstandigheden ons voorkomt, dat het groot ste bedrog insulck slag van saeken op batavia selfs gepleegt worden. Vog nader Extract uijt voorm: m"
+          },
+          {
+            "zip_archive": "8491.zip",
+            "member": "NL-HaNA_1.04.02_8491_0035.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "eenemael tegen de gewoonte der javaanen zeer simster en vol bedrog daer en boven haer regenten weijn respect en minder gehoorsaemheijt bewijsende; waer door"
+          },
+          {
+            "zip_archive": "8491.zip",
+            "member": "NL-HaNA_1.04.02_8491_0284.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "en hebben, wanticq uoijt mijn aengesigte van d’ EComp=e met bedrog getrocken nog besoedeld hebbe, veel min van de H=r commandeur nog Panglima radja, dewelck"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0086.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "waer op een proef daer van namen, en bevonden doenmael het bedrog glijck hij de administrateurs had bekend gem=t Echter om ’t bedrog dat int nemen van en u"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0287.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "er Commandeur heeft gesz: k zal nu voordaen sonder Ergh old bedrog seer vernougt beijveren omd’ Ed=r commandeur Contentement te doen (ofte teeligven) Jders"
+          },
+          {
+            "zip_archive": "8498.zip",
+            "member": "NL-HaNA_1.04.02_8498_0191.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "zij door maliu Caija ter ordre van panglima radja met sware extorsien, geldboetens, Confiscatie van goederen derselver klagten &amp;amp;=a 'tzij om op geraapte"
+          },
+          {
+            "zip_archive": "8503.zip",
+            "member": "NL-HaNA_1.04.02_8503_0314.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "er presentatie van hun Ehapall„ te onderwerpen meede Zonker bedrog is onderworpen geweest, nademaet op de aenklomst van ged„e ondercoopman vlasvat, met zijn"
+          },
+          {
+            "zip_archive": "8524.zip",
+            "member": "NL-HaNA_1.04.02_8524_0058.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ghoulous bij een brievje dien negorije, heeft men van dese Extorsien niet gedaan die knevelarije weer agter gelaten niets meer vernoomen, zoo dat den handel d"
+          },
+          {
+            "zip_archive": "8531.zip",
+            "member": "NL-HaNA_1.04.02_8531_0502.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "veel te geeven als sij missen wilde, om te zien of hier een bedrog mogt onder schuylen, ofte niet waar van binne weynig dagen tyding verwagte. 'T was den 10"
+          },
+          {
+            "zip_archive": "8542.zip",
+            "member": "NL-HaNA_1.04.02_8542_0384.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "kt uijt UE gene„ „rale brieff van 17 octob: 1738 dit eyjgen bedrog op Padang is gepliegd het wrek door uE geredreseert zynde met de sculdige"
+          },
+          {
+            "zip_archive": "8558.zip",
+            "member": "NL-HaNA_1.04.02_8558_0099.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ne volk onverdraagelijk niet alleen wor„ „den maer tot geld afpersing bij dezelve /:ter houding van statie :/ overgaan en daer uijt gebooren werden een verloop"
+          },
+          {
+            "zip_archive": "8563.zip",
+            "member": "NL-HaNA_1.04.02_8563_0079.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n aangevult zijn sonder dat daar omtrent eeni ge malice of bedrog door den ondergetuken de gepleegt is, en ’t welke ook berijdt blyve des gevergt werdende"
+          },
+          {
+            "zip_archive": "8580.zip",
+            "member": "NL-HaNA_1.04.02_8580_0114.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n aangevult sijn, sonder dat daar omtrent eenige malicie of bedrog door den ondergetekende gepleegt is, en ’t welk ook bereijd blijvende des gevergt werdend"
+          },
+          {
+            "zip_archive": "8590.zip",
+            "member": "NL-HaNA_1.04.02_8590_0243.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ten, sijn huijwbare dogter ende lyff eigenen, met gewelt of bedrog mede gevoert, ende sijn huys en goederen berooft, en de bestolen heeft welken batonees ov"
+          },
+          {
+            "zip_archive": "8895.zip",
+            "member": "NL-HaNA_1.04.02_8895_0716.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "eene te kort ofte smal, beschadigde afgegate lijwaten, door bedrog onder de goede zullen mingen, op verbeurte van deselve aan D: Ecomp„s zoo aan ’t beloofde"
+          },
+          {
+            "zip_archive": "8898.zip",
+            "member": "NL-HaNA_1.04.02_8898_0175.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "op den ontfangst, geenste kort ofte of gegate lijwaten door bedrog onder de goede zullen mengen op verbeurte van desel„ „ven aan d E: Comp: Soo aan het belo"
+          },
+          {
+            "zip_archive": "8965.zip",
+            "member": "NL-HaNA_1.04.02_8965_0265.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "wyl uyt alle omstandigheeden ons voorkomt dat het grootste bedrog in sulke slag van saeken op batavia selfs gepleegd word. Nog nader Extract. uyt voorm: mi"
+          },
+          {
+            "zip_archive": "9110.zip",
+            "member": "NL-HaNA_1.04.02_9110_0023.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "alle omstandig„ heeden ons voor komt dat ders het grootste bedrog in zulken slag van zaacken op Batavia selfs ook gepleegt wordt Nog nader Extract uyt 17"
+          },
+          {
+            "zip_archive": "9216.zip",
+            "member": "NL-HaNA_1.04.02_9216_0054.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "„pleegde fraudes, bedrog, off malversatien waaren gepleegd, dan wel, off deselve alleen aan ongelukken, off onverw"
+          },
+          {
+            "zip_archive": "9216.zip",
+            "member": "NL-HaNA_1.04.02_9216_0221.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "en, ofr voorsz: te kort komingen van door gepleegde faandes bedrog of te malversatie deser „atien zijn gepleegt, dan wel of deselve alleen aan ongelukken, o"
+          }
+        ],
+        "fiscaal_audit_officials": [
+          {
+            "zip_archive": "7533.zip",
+            "member": "NL-HaNA_1.04.02_7533_0023.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "Abraham Bouden. 45. Verantwoordinge van den koopman Joannes hofman tegens ’t gene hem door den gewesen Command:r Salomon besage wegens ’t vergrooten der oli"
+          },
+          {
+            "zip_archive": "7533.zip",
+            "member": "NL-HaNA_1.04.02_7533_0210.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "s, wanneer hij de baij van Sillebaer inliep, en den koopman hofman nevens den schipper van Westbroek na land sond, om daer nevens een brief te brengen een s"
+          },
+          {
+            "zip_archive": "7535.zip",
+            "member": "NL-HaNA_1.04.02_7535_0582.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ar E: de hooge Regeeringe van Batavia, aan den H:r Gouvr C: Beernink en Raad na Maccassar 0 den 17:e februarij a: 1702: hebben gesz. 1 des maijiere waer meed"
+          },
+          {
+            "zip_archive": "7538.zip",
+            "member": "NL-HaNA_1.04.02_7538_0020.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "gevelt den 29.' october 1712. in de saak tusschen den gem. independent fiscaal abra ham van kervel en den nachoda mahomet araf, wegens 110. packen kleeden door den eers"
+          },
+          {
+            "zip_archive": "7538.zip",
+            "member": "NL-HaNA_1.04.02_7538_0561.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "nder daarige en trouwschuldige dienaaren (en was geteekent) Hofman. J: Laan Weeden. (in margine) Padang op Suma= tras westkust den 2 novb: a:o 1712.crdeert"
+          },
+          {
+            "zip_archive": "7540.zip",
+            "member": "NL-HaNA_1.04.02_7540_0149.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "maand, geteekend, door den gesaghebber Coen„ „raad Frederik Hofman en den raad, aldaer, dog voor ’t grootste gedeelte met soodanige duijstere bij voegingen"
+          },
+          {
+            "zip_archive": "7541.zip",
+            "member": "NL-HaNA_1.04.02_7541_0304.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "kelij waren; namentlijck den gesaghebber. Coenraaa Fredrick Hofman den secunder en eersten administrateur Hendrick Vlasvat, den tweden administract Francois"
+          },
+          {
+            "zip_archive": "7545.zip",
+            "member": "NL-HaNA_1.04.02_7545_0022.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ijden en den gew: gesaghebber tot Padang Coen „raad fredrik Hofman dit gaat met SEerbire over en is tevinden 53. Een verzegelde miss: van den kercken raad b"
+          },
+          {
+            "zip_archive": "7613.zip",
+            "member": "NL-HaNA_1.04.02_7613_0407.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "den het Ereguat Schooteroog met den bergmeeste sergmeester mettenius en een briev Nicolaas Mettenius nevens een briefje aan de residenten Fredrick Hendrick Mu"
+          },
+          {
+            "zip_archive": "7618.zip",
+            "member": "NL-HaNA_1.04.02_7618_0178.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "van gecommitteerd. zoo als het behoord aanden ondercoopman Hofman zal mogen geschieden daar op wij ons zullen verlaten in verwagting dese onse ordre prompt"
+          },
+          {
+            "zip_archive": "7618.zip",
+            "member": "NL-HaNA_1.04.02_7618_0179.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": ":en Octob 1683 Verklaring daar op in rade ter presentie van hofman en den Secretaris Labs te geven en doen aan tekenen daar bij voegende ook ’t geene voors:"
+          },
+          {
+            "zip_archive": "7619.zip",
+            "member": "NL-HaNA_1.04.02_7619_0351.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "uijs horende, de twee eerste uijt handen van de boekhouders hofman en de verschoning dierwegen niet vander plasse ende laeste vanden annachoda quiqua ontfan"
+          },
+          {
+            "zip_archive": "7619.zip",
+            "member": "NL-HaNA_1.04.02_7619_0362.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "lencon tot batancapas hadden gesonden, sal best den coopman boudens aderis wanneer sijn reijse die landstreke opsal sal men nu eerst ontwaert werden hebben v"
+          },
+          {
+            "zip_archive": "7619.zip",
+            "member": "NL-HaNA_1.04.02_7619_0369.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "el gesaghebber den coopman — alles te werden gedaen abraham boudens sodanigen transport van alles ten overstaen van twee gecommitteerdens laeten doen, als da"
+          },
+          {
+            "zip_archive": "7619.zip",
+            "member": "NL-HaNA_1.04.02_7619_0729.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "eggen vallende den coopmen bonders mogte wat nu den coopman boudens en raad tot padang vervolgens propositie totwering der aetchinse vaer wel geswege tot wer"
+          },
+          {
+            "zip_archive": "7619.zip",
+            "member": "NL-HaNA_1.04.02_7619_0734.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rentius vander boeke en den vander seke en den coop coopman boudens sijn ons onsmakel: voorgekomen, deselve man bouders sullen recommanderen wijden h:r commi"
+          },
+          {
+            "zip_archive": "7620.zip",
+            "member": "NL-HaNA_1.04.02_7620_0099.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rt of voldaan is, en aan de andere zijde den administratour Hofman niets tot fundament van sijn sustenue heeft als een enkele gewoonte sonder deselve te kun"
+          },
+          {
+            "zip_archive": "7620.zip",
+            "member": "NL-HaNA_1.04.02_7620_0184.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "en reets gesegt hebben, jegenwoordig met dit den Commandeur boudens, 'tgesch van Comp.s belangen behoorlijk over„ scheepje tot uE:s onder anderen over den Co"
+          },
+          {
+            "zip_archive": "7620.zip",
+            "member": "NL-HaNA_1.04.02_7620_0185.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n gedaan sullen mogen werden Buijten den Commandeur Abraham Boudens, soo gaat nu met desselfs familie denteruo gaanden coopman hof„ man tot opperhooft op p=l"
+          },
+          {
+            "zip_archive": "7620.zip",
+            "member": "NL-HaNA_1.04.02_7620_0268.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "nu derwaarts over om den Coopman Hof„ in de bedieninge van hofman te gebruijcken man sodanig tot Padang te vervangen, als bij ons meer gem: Jongste schrijv"
+          },
+          {
+            "zip_archive": "7620.zip",
+            "member": "NL-HaNA_1.04.02_7620_0275.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "moeteenige ’t extract hier nevens gaat, den Coopman Joannes Hofman sal moeten ten laste komen parcallen betallen als de westcust ende door hem voldaan werde"
+          },
+          {
+            "zip_archive": "7964.zip",
+            "member": "NL-HaNA_1.04.02_7964_0157.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "gtbare Onderdanigen en gehoorsamen dienaer was getekent J.s hofman Jn margine padangh op Sumatras WestCust desen 22 xber ao 1682: door onze expresse gecommi"
+          },
+          {
+            "zip_archive": "7969.zip",
+            "member": "NL-HaNA_1.04.02_7969_0781.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "er wessel davids.n beverloo, den assistent Coenraet Fredrik hofman, en die vande gebroeders Fredrik en Cornelis backer. 27. Memorie der op wissel getelde pe"
+          },
+          {
+            "zip_archive": "7982.zip",
+            "member": "NL-HaNA_1.04.02_7982_0236.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "desolate inboel soude vinden dan wel op padangh bij de heer Hofman om dewelcke redenen hij heer gouverneur mij uijt alle soorte van rade soopolitie als just"
+          },
+          {
+            "zip_archive": "8083.zip",
+            "member": "NL-HaNA_1.04.02_8083_0425.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ger) UE: hoog Ed= trgue schuldige dienaren (getver:) C: E: hofman d=o jonktijts, thiebault, m=r mentges, (ten zijden) Padan op Snmatras W=t Cust den 18=en"
+          }
+        ],
+        "nias_slave_scheme": [
+          {
+            "zip_archive": "7531.zip",
+            "member": "NL-HaNA_1.04.02_7531_0444.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n een daersouw kunnen aansien, na verloop vanwelkemen vande nias het gebrek welsal kunnen suppleren, welke slaven en slavinn En leersamer en tot den arbeijt bequamer sijn, dan de Madagascaren wegens de J"
+          },
+          {
+            "zip_archive": "7620.zip",
+            "member": "NL-HaNA_1.04.02_7620_0146.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "t Eijlanden zijn, daar d’ E Comp: hun gerief van dog die na nias om redenen inge„ houden. slaven, voor de sillidase mijn tragt te erlangen, buijten welcken handel aldaar niet van daan te"
+          },
+          {
+            "zip_archive": "7627.zip",
+            "member": "NL-HaNA_1.04.02_7627_0566.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "h:t den gesaghebber van brigantijn hadde gelast het Eijland nias Empassant aanteloopen, ter inruijlinge van slaven tot dienst van"
+          },
+          {
+            "zip_archive": "7647.zip",
+            "member": "NL-HaNA_1.04.02_7647_0413.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ens de preferentie foort deser Bensum. §. 64: De zending na Nias van de Pantjalling Pa„ „dang met een kleijn Cargiasoen van koopmanschappen, om daar voor slaven te trocqueeren, word gepasseerd, schoon door het een en ander de Padangse Lasten, allengs"
+          },
+          {
+            "zip_archive": "7702.zip",
+            "member": "NL-HaNA_1.04.02_7702_0128.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "lb. metale gewigt aan 83 stux 102 2/3 marck _o gewigt „ 12 slaven 18 stux slaven te weten 6: 1 rebon van Nias of menimbo van d’ Cust 1 „ april van de Cust p:s 2 slaven die Transporteeren 2p"
+          },
+          {
+            "zip_archive": "8115.zip",
+            "member": "NL-HaNA_1.04.02_8115_0177.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ek: 248:12:8. „ belast 3938: 4: —. diverse p„r de Comp:e d’ nias ontfangen van batavia„ 73: 17:8. over tfugeeren van slaven aanongelden door den Cipier ontf: 3568:19:8. diverse over ontf: p„r de Chialoup d’ Cruijs"
+          },
+          {
+            "zip_archive": "8115.zip",
+            "member": "NL-HaNA_1.04.02_8115_0363.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n opreecq: belast „. 2ƒ8.12. 8. diverse per de panthiall: d’nias ontfangen van balakijk 3937„ 4.-. op 'tfugeeren van slaven aan ongelden door den cipier volt„m 73.17. 8. diverse over, ontfang per d’ chial: d’cruij"
+          },
+          {
+            "zip_archive": "8116.zip",
+            "member": "NL-HaNA_1.04.02_8116_0299.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "st gem: plaatsen met het retour van de patif 6 „challang de Nias van daar Jongst Nog sijn toegesonden geworden 1 p:s Vroun en slaaf 1 „ maes— Welke laast gemelde egter voor zijn aan komst alhier g’amfngeerd waaromme de re"
+          },
+          {
+            "zip_archive": "8364.zip",
+            "member": "NL-HaNA_1.04.02_8364_0345.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": ":o voor den boekhouder Steur, en stuurman Goudijn wegens de slaven handel op nias gedateert als vooren 9. Copia Rapport door den vaandrigh Ioannes Jas, wegens de rencontre"
+          },
+          {
+            "zip_archive": "8364.zip",
+            "member": "NL-HaNA_1.04.02_8364_0370.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "93: Ensoogwit verkregen sijnde, moetien met de regenten van Nias spreken, en sien soo eenige goederen, off slaven bij de hand hebben, die te negotieren, an„ ders zijnde, haar te recommanderen dat tegens"
+          },
+          {
+            "zip_archive": "8364.zip",
+            "member": "NL-HaNA_1.04.02_8364_0382.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "in goede vrundschap, ’t welk de oorsaek is, dat men met die niassers niet tot de negotie kan komen, de handel der slaven, en alderleij detbare whaaren, soude volgens ’t seggen aldaar opulent wesen, wij willen h"
+          },
+          {
+            "zip_archive": "8405.zip",
+            "member": "NL-HaNA_1.04.02_8405_0066.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "uartier 55 — stuks S E Comps Lyff Eijgenen als. 31 p„s mans slaven gen„t als 1 „ panthanaling v: balij 1 „ Sajang „ Sajang 1 „ Cupido „nias 1„ narna „ martakaran 1 „ steven. „ koelop timaar 1 „ baangs 1 „ werous „palia katta „ ba"
+          },
+          {
+            "zip_archive": "8436.zip",
+            "member": "NL-HaNA_1.04.02_8436_0744.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n d: E„ Comp=e afgeleijd 10 quam Een Talloor binnen met 42. slaven van Nias, neve Een Chimese sloep van d’ Noord 11 quam van Triamang te rug d’ Pantjallang d vesewiu"
+          },
+          {
+            "zip_archive": "8436.zip",
+            "member": "NL-HaNA_1.04.02_8436_0747.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rk Bronne, kam, met een particuliere Chialoep, met 60. stux slaven van nias 19. Niets gepasseerd 20: ging de Chialoep van den Chinees Lim Tjamko, van deese rheede on"
+          },
+          {
+            "zip_archive": "8436.zip",
+            "member": "NL-HaNA_1.04.02_8436_0763.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ux mansslaven eptember _o Een gonting van Aijerbangis met 8 slaven _. Een Chialoep van Batavia met den Chins October _o Een Palloor van Nias met 20 slaven — November _o Een Talloor met 42 stux Slaven van Nias. _ Eengelse Barcq d’"
+          },
+          {
+            "zip_archive": "8436.zip",
+            "member": "NL-HaNA_1.04.02_8436_0764.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "veerde den Burger Bronnekam met Een Particuliere Chialp van Nias te rug met 60 stux slaven Februari o het schip Eliot, van Bengaalen Maart _d=o het Engelse schip Swijfftij Capt„n D"
+          },
+          {
+            "zip_archive": "8441.zip",
+            "member": "NL-HaNA_1.04.02_8441_0747.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "zijn wij in De verpligting voor het dagelijkse Werk thans 8 Niassers Huu„ „rlinge aan te houden, en terwijl in lange geene slaven aangebragt zijn en de aanhoudende Huur principaal bij een meerder getal in De sijd van"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0020.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "nge vande voord tezetten; en nadien den 2=e tot Baros den „ slaven handel op Nias &amp;amp;„a Boeckhouder Carel de hoog bij uEd=le hoog achtb„e geeerde Letteren wierd aenb"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0031.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "Van Sumatras West Cust den 11„e mar187. slaven als anders, op nias te ondernemen, en des Eoenlijk de aatchinders te verdelgen uijtwijsende desselfs mede geg"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0032.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "off hun tijd uijt was teverwisselen, en mosten zoo tot den slaven handel op nias en camphirhandel van sinckel, zirkam en Corlang 4 zoldaten en 3. peniisten van Baros over"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0034.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "off hun tijd uijt was teverwisselen, en mosten zoo tot den slaven handel op nias en camphiirhandel van sinckel, zirkam en Corlang 4 zoldaten en 3. peniisten van Baros ove"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0036.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "werden; gelijck die van door nicolaes peper„ man ondernomen Nias tot den slaven handel &amp;amp;=a door Nicol: Peperman werden staat te geschieden, des hoopen en vertrou"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0133.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "aer het Neerlands compt=r Baros, en vandaer naer 't Eijland nias, tot het bevorderen van den slaven handel voor scomp:s gout mijn op Zillida en zooveel doenelijk is het beletten van den slu"
+          },
+          {
+            "zip_archive": "8492.zip",
+            "member": "NL-HaNA_1.04.02_8492_0222.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "’t geen verder benodigde met s=r peperman den 22: april nae Nias vertrocken tot voordsettinge van den slaven handel &amp;amp;=a en zoude het zout dat volgens aen schrijven niet minder als 90 rd.s de"
+          },
+          {
+            "zip_archive": "8493.zip",
+            "member": "NL-HaNA_1.04.02_8493_0006.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ntrictie aen den adsist.t Josep Iansz: fii tot narigt jnden slaven handel tot Nias door gem:t Barose residenten Jn dato 20„e april. medegegeven Copie dagelijxe aenteeckenin"
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "OOST_INDISCHE_TESTAMENTEN_HTR",
+      "zip_count": 51,
+      "scanned_txt_files": 53370,
+      "westkust_matched_files": 531,
+      "category_hit_counts": {
+        "nias_slave_scheme": 19
+      },
+      "sample_hits": {
+        "morshandel_private_trade": [],
+        "extortion_embezzlement": [],
+        "fiscaal_audit_officials": [],
+        "nias_slave_scheme": [
+          {
+            "zip_archive": "6849.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6849_0628.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "somma van Eenhondent d„o munten voorsz met een benevens een slaaf enslaavinne genaad April van Nias en Boenga van timor —. — voorts noghan op gemelte C4 harlotta Leonora van boegis tweede v"
+          },
+          {
+            "zip_archive": "6849.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6849_0008.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "stateur hernaemt Iulij van bougis aan Pieter van Cimpen een slaaf genaamt Adam van Sumbauwa, aan Ian de haas den Jongen gen=t fortuijn van nias wijders verklaerde den tesateur die seijde geene die-nog-ad-schendenten te hebben tot sij"
+          },
+          {
+            "zip_archive": "6851.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6851_0067.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "f houdende iederzak JC: ponden of te samen 3500: ponden Den Slaven Jonge genaamd Mlaij, van Nias onderstond:/ Actum Batava datum ht supra /:was Getekend:/ A: Carelsen, Eerste Deurwaarder"
+          },
+          {
+            "zip_archive": "6855.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6855_0932.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ls onroer goederen als t Eijgen thans bewoonende huijs zijn slavin genaamt Delima van nias uijd Circa 13 Jaaren a verders menbilaire huijs Ciraaden kleederen leijwaat gout zilver g"
+          },
+          {
+            "zip_archive": "6855.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6855_0546.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "en Agter op de Plaats 1 p:s Eetens kass 56 bossen padij Aan Slaven Paartje van Maccasser 1 Achilles en van Nias twee gebroeders Augustus ponto _.o Juli bengale Primo boegies. /:onderstond:/ aldus geinv"
+          },
+          {
+            "zip_archive": "6856.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6856_0394.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "e te ontslaan en op vreije voeten te stellen seekeren vijff slaven in name meij, Iunij Pasop en sabinal alle vier geboorte van Nias benevens zusnetia geboortig van balij en aanijder der gem vijff Leijseijgenen uijt te ker"
+          },
+          {
+            "zip_archive": "6857.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6857_0771.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "te geeven zijn hem in Eygendom ertige handen toebehoorende1 sLavin, genaamt sitje van Nias, bijkens Transport daar van aam den omme nades Testateurs overlijden, te mo se na haeren"
+          },
+          {
+            "zip_archive": "6878.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6878_0226.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "tato verdeeld worden Begeerende ik Testateur al verderd myn slaven Jongen genaamd Januarnv Nias, zinde Een Metzelaar gekoozen dus aan de rept: Executeuren opgegeeven hebbende bij wien h"
+          },
+          {
+            "zip_archive": "6882.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6882_0027.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "og der dienstbaarheijd te ontslaan, de slavinne Clouije van Nias, de slaaf Batso van balij benevens zijn vijff Lena van Souratta met hun kind Boesoek van batavia, L"
+          },
+          {
+            "zip_archive": "6882.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6882_0717.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "daar bij aan gekogte vier steene pedakken en dier Erven Een slaaf genaemd Toemat van Timor Een slaaff genaemd ontong van Nias Een slaaff genaemd genae Batro van Sumbauwa en deszelvs wijff Alima van Timor, en Een „ t"
+          },
+          {
+            "zip_archive": "6882.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6882_0306.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "enla De slavinne Alima van Balij met haar zoon van Balij De slaaf Primo en zijn vijff Rosetta van Nias d„o Darius van Boegies „ d„o Augustus „ Balij — „ Wijders ter generaale erfstelling toe t"
+          },
+          {
+            "zip_archive": "6884.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6884_0029.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "e Koffers 1 rol Labak Eenige instrumenten Aan Lijstygenen 1 slaaf genaamd Andries van Bengalen sKiela „ Nias _o Bortuijn „ malebaar ziekelijk _o Engelsman, bengalen, welke bij ’t Inventariseeren des"
+          },
+          {
+            "zip_archive": "6886.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6886_0064.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rd:s — Ten vierde revoceere ter Eenemael het Legaat van d’ slaaf en Slavinne april van Nias Boenga Van Timoor als meede twe pedacken met dies Erven aan Even gemelde Caralota Leuonor"
+          },
+          {
+            "zip_archive": "6888.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6888_0172.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "teur nog zijne begeerd te zijn, als dat de drie na genoemde slaven als D =mon, Felis, en aurora, alle vaj nias na desselfs gf niet zullen mogen verkogt worden, maar moete blijve bij des Erffgenaam voo"
+          },
+          {
+            "zip_archive": "6892.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6892_0626.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "f Jndiaschee 221 _ September van balij met sijn wij Lea van Nias nevens het dogtertj van d:o September gen: Engeltina Snasarij Van nias, oude slavin Margarita van amboina Slavin Bata van bata mansslaaf Een goude ring met een robijn en twe"
+          },
+          {
+            "zip_archive": "6892.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6892_0582.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "rije valten sullen werden gesteltmijne hier nae te„ noemene slaven en Slavinnen, als Sara van Nias, getrouwt met Jasquaal van Amboina, hier vooren gen: nevens dogter, Jacoba van bat:a Jaso"
+          },
+          {
+            "zip_archive": "6892.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6892_0629.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "n te overlij„ Dorpo en Loemij onder reserve nog„ Sabina van Nias Slavin en haar landen op dat stuk g’Ema„ soontje Midin geswore schrubaten Labteur parruijkmaker"
+          },
+          {
+            "zip_archive": "6893.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6893_0551.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "escateur te lega„ Ceeren aan de Vrije vrouwe Constantia van nias sijn slaaf genaamt Achilles van salijer vervolgens tot zijn Eenige ende miverseele Erfgenaam te nomi"
+          },
+          {
+            "zip_archive": "6895.zip",
+            "member": "txt\\NL-HaNA_1.04.02_6895_0433.txt",
+            "epistemic_tier": "HTR_UNCHECKED",
+            "snippet": "ijt de Vrijdom genadelijk verleend, te te schenken aan haar slaaf Tal mit eijgen vrije en onbedwou„ van Nias ende slavinnen zijnde zijn Wijff genaamd Iamila van Balij haar ende wijse.— Lieder zoon D"
+          }
+        ]
+      }
+    }
+  ]
+}

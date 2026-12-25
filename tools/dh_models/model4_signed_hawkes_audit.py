@@ -26,11 +26,14 @@ from common import (  # noqa: E402
     HAWKES_STRATUM_PATH,
     OUT_WEB_DIR,
     PALETTE,
+    ROOT,
     configure_matplotlib,
     ensure_dirs,
     save_fig_both,
     write_plotly_web,
 )
+
+E1_AUDIT_PATH = ROOT / "data/research/hawkes_e1_cross_witness_audit.json"
 
 
 def run() -> dict:
@@ -187,6 +190,10 @@ def run() -> dict:
     fig_m.subplots_adjust(left=0.08, right=0.98, top=0.87, bottom=0.11)
     save_fig_both(fig_m, "m4_signed_hawkes")
 
+    e1_audit = json.loads(E1_AUDIT_PATH.read_text(encoding="utf-8")) if E1_AUDIT_PATH.is_file() else {}
+    n_printed_cand = e1_audit.get("printed_exact_day_candidates_count", 0)
+    n_htr_pend = e1_audit.get("htr_exact_day_pending_image_count", 0)
+
     n_prev = sum(1 for r in signed_rows if r["score"] < 0)
     n_gen = sum(1 for r in signed_rows if r["score"] > 0)
     summary = {
@@ -197,9 +204,17 @@ def run() -> dict:
         "kpis": [
             {"label": "Status Gerbang Kausal", "value": "0/10 PASS (Ditahan)"},
             {"label": "Baris Siap (E1 + Hari Tepat)", "value": f"{e1_exact} / {total_rows}"},
+            {"label": "Kandidat Cetak Hari Tepat", "value": f"{n_printed_cand} baris siap-audit"},
             {"label": "Rantai Eskalasi / Preventif", "value": f"{n_gen} / {n_prev}"},
-            {"label": "Guncangan Eksogen Dipetakan", "value": "1659, 1685, 1740"},
         ],
+        "dyad_spotlight": {
+            "title": "Peta Jalan Membuka Gerbang E1 (Tanpa Melonggarkan G_causal = 0)",
+            "points": [
+                f"Dari {total_rows} baris kandidat Hawkes, baru {e1_exact} baris yang berstatus E1 + Hari Tepat; audit silang terhadap linimasa_events.csv (data/research/hawkes_e1_cross_witness_audit.json) menemukan {n_printed_cand} baris berhari tepat tambahan yang sudah memiliki saksi cetak (DR/GM/CD/Netscher) dan siap diaudit promosi E1 tanpa menyentuh file baseline terkunci.",
+                f"Sementara itu, {n_htr_pend} baris berhari tepat lainnya bertumpu pada arsip HTR sehingga tetap ditahan pada status menunggu pemeriksaan citra Nationaal Archief.",
+                "Dengan demikian, gerbang G_causal = 0 (0/10 PASS) tetap dipertahankan secara ketat hingga verifikasi tingkat-baris selesai.",
+            ],
+        },
         "caution": "Model ini sengaja menahan estimasi parameter eksitasi/inhibisi hingga syarat sumber primer E1 dan presisi hari terpenuhi; tidak ada koefisien kausal yang dipaksakan.",
     }
     (OUT_WEB_DIR / "m4_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

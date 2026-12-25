@@ -60,6 +60,18 @@ def _brandes_betweenness(adj: dict[str, set[str]], nodes: list[str]) -> dict[str
     return {k: v * norm for k, v in cb.items()}
 
 
+def _classify_actor_bloc(node: dict) -> str:
+    src = (node.get("source_corpus") or "").upper()
+    role = (node.get("role_category") or "").upper()
+    orig = (node.get("term_origin") or "").upper()
+    lbl = (node.get("label") or "").lower()
+    if "EIC" in src or "EIC" in role or "FOREIGN" in role or "MALFEASANCE_EIC" in src or "MALFEASANCE_FOREIGN" in src or "ingles" in lbl or "le même" in lbl:
+        return "EIC & Perantara Asing"
+    if "VOC" in orig or "ENCLOSURE_VOC_MISCONDUCT" in src or "MALFEASANCE_VOC" in src or "RAAD" in src or "commandeur" in lbl or "resident" in lbl or "fiscaal" in lbl or "opperhoofd" in lbl or "bergmeester" in lbl or "pits" in lbl or "groenewegen" in lbl:
+        return "Aparat VOC"
+    return "Aktor Lokal / Adat"
+
+
 def run() -> dict:
     ensure_dirs()
     configure_matplotlib()
@@ -102,6 +114,32 @@ def run() -> dict:
         key=lambda x: (-x[1], -x[3]),
     )[:12]
 
+    # Temporal brokerage per jendela era (menutup celah agregat statis 1600-1785)
+    era_top_brokers: list[str] = []
+    for lbl, lo, hi in eras:
+        adj_e: dict[str, set[str]] = defaultdict(set)
+        active_e: set[str] = set()
+        for e in gv["edges"]:
+            ys = e.get("year_start")
+            if not isinstance(ys, int) or not (lo <= ys <= hi):
+                continue
+            s, t = e["source"], e["target"]
+            if s in nodes and t in nodes:
+                adj_e[s].add(t)
+                if not e.get("directed", True):
+                    adj_e[t].add(s)
+                active_e.add(s)
+                active_e.add(t)
+        cb_e = _brandes_betweenness(adj_e, list(active_e)) if active_e else {}
+        cand_e = sorted(
+            [(k, cb_e.get(k, 0.0)) for k in active_e if nodes[k].get("kind") != "PLACE"],
+            key=lambda x: -x[1],
+        )
+        top_names = ", ".join(f"{nodes[k]['label'][:26]} ({val*100:.1f})" for k, val in cand_e[:2]) if cand_e else "—"
+        era_top_brokers.append(f"{lbl}: {top_names}")
+
+    bloc_counts = Counter(_classify_actor_bloc(n) for n in nodes.values() if n.get("kind") != "PLACE")
+
     # Pergeseran kepadatan antar-domain per era
     era_domain_counts: dict[str, Counter] = {lbl: Counter() for lbl, _, _ in eras}
     for e in gv["edges"]:
@@ -140,17 +178,24 @@ def run() -> dict:
     b_labels = [nodes[k]["label"][:34] for k, _, _, _ in rev_b]
     b_vals = [val * 100.0 for _, val, _, _ in rev_b]
     b_layers = [lay for _, _, lay, _ in rev_b]
-    b_cols = [PALETTE["terracotta"] if lay >= 2 else PALETTE["blue"] for lay in b_layers]
+    b_blocs = [_classify_actor_bloc(nodes[k]) for k, _, _, _ in rev_b]
+    bloc_colors = {
+        "Aktor Lokal / Adat": PALETTE["terracotta"],
+        "Aparat VOC": PALETTE["blue"],
+        "EIC & Perantara Asing": PALETTE["ochre"],
+    }
+    b_cols = [bloc_colors.get(bl, PALETTE["slate"]) for bl in b_blocs]
 
     fig.add_trace(
         go.Bar(
             y=b_labels, x=b_vals, orientation="h", marker_color=b_cols, showlegend=False,
             customdata=[
                 f"<b>{nodes[k]['label']}</b><br>"
+                f"Blok Aktor: <b>{bl}</b><br>"
                 f"Skor Perantara (Betweenness): <b>{val * 100:.2f}</b><br>"
                 f"Menjembatani <b>{lay}</b> lapisan domain · <b>{cz}</b> sisi lintas-zona<br>"
                 f"Domain: {', '.join(sorted(node_domains[k]))}"
-                for k, val, lay, cz in rev_b
+                for (k, val, lay, cz), bl in zip(rev_b, b_blocs)
             ],
             hovertemplate="%{customdata}<extra></extra>",
         ),
@@ -178,8 +223,8 @@ def run() -> dict:
     fig.update_layout(
         barmode="stack",
         title=dict(
-            text="<b>Model 2 DH: Jejaring Berlapis & Penjaga Gerbang (Brokerage)</b><br>"
-                 f"<span style='font-size:11.5px;color:#5a6670'>Jingga = penghubung ≥2 lapisan domain ({multi_layer_actors} aktor) · Simpul otoritas perempuan = {female_nodes}</span>",
+            text="<b>Model 2 DH: Jejaring Berlapis &amp; Temporal Brokerage (Lokal vs VOC vs EIC/Asing)</b><br>"
+                 f"<span style='font-size:11.5px;color:#5a6670'>Terakota = Lokal/Adat ({bloc_counts['Aktor Lokal / Adat']}) · Biru = Aparat VOC ({bloc_counts['Aparat VOC']}) · Kuning = EIC/Asing ({bloc_counts['EIC & Perantara Asing']}) · ≥2 Lapisan = {multi_layer_actors}</span>",
             x=0.02, y=0.98, yanchor="top", font=dict(size=14, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         paper_bgcolor=PALETTE["paper"],
@@ -246,7 +291,7 @@ def run() -> dict:
         "svg_path": "./assets/dh_models/m2_multilayer_brokerage.svg",
         "kpis": [
             {"label": "Simpul / Sisi Aktif", "value": f"{len(nodes)} / {len(gv['edges'])}"},
-            {"label": "Aktor Lintas-Lapisan (≥2)", "value": f"{multi_layer_actors} aktor"},
+            {"label": "Komposisi Blok (Lokal/VOC/Asing)", "value": f"{bloc_counts['Aktor Lokal / Adat']} / {bloc_counts['Aparat VOC']} / {bloc_counts['EIC & Perantara Asing']}"},
             {"label": "Broker Teratas", "value": top_broker_lbl},
             {"label": "Dyad Indrapura ↔ Pagaruyung", "value": f"{len(direct_ind_pag)} sisi · {len(shared_ind_pag)} simpul bersama"},
         ],
@@ -260,6 +305,8 @@ def run() -> dict:
                 "Tambo Inderapura (2023, hlm. 139 & 233): menolak status 'sapiah balahan' dan menyatakan Inderapura setara / satu sumber dengan Pagaruyung (tidak bertakluk), meski bagian lain naskah tetap memakai sumpah daulat Pagaruyung.",
                 "1687–1705 (NA 8492_0194 & 8498_0114): Indrapura bernegosiasi otonom dengan Inggris/VOC; ketika muncul seruan perang atas nama Pagaruyung (Nov 1705) yang menyapa 'mijn vader', Sultan Indrapura justru menyerahkannya ke sersan VOC.",
                 "1713 (NA 8504_0166–0167): Kaisar Achmetchia menunjuk Sulthan Pasisir Barat [Indrapura] sebagai 'tjaedjoe / kindskind' (cucu)—menunjukkan hubungan kekerabatan-diplomatik yang lentur, bukan komando administratif tunggal.",
+                f"Temporal Brokerage per Era — { ' | '.join(era_top_brokers) }.",
+                f"Perbandingan Blok Aktor (Non-Tempat): {bloc_counts['Aktor Lokal / Adat']} Aktor Lokal/Adat vs {bloc_counts['Aparat VOC']} Aparat VOC vs {bloc_counts['EIC & Perantara Asing']} EIC/Perantara Asing (menjawab ketimpangan analisis dengan memasukkan perkara korupsi/morshandel pejabat kolonial).",
             ],
         },
         "caution": "Skor perantara (betweenness) mengukur posisi struktural di dalam arsip tercatat—gelar adat yang sama di dua pelabuhan (mis. Sri Nara lintas periode) tetap dipisah oleh pagar anti-konflasi.",
