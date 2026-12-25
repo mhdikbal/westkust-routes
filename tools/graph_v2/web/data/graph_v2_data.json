@@ -301,7 +301,7 @@
    },
    "epistemic_audit_counts": {
     "nodes_by_tier": {
-     "KORPUS_CETAK": 541,
+     "KORPUS_CETAK": 543,
      "KANDIDAT_G6": 45,
      "REVIEWED_G6": 11,
      "HTR_UNCHECKED": 107,
@@ -313,7 +313,7 @@
     "edges_by_tier": {
      "KANDIDAT_G6": 210,
      "REVIEWED_G6": 40,
-     "KORPUS_CETAK": 1065,
+     "KORPUS_CETAK": 1076,
      "HTR_UNCHECKED": 239,
      "HTR_DIVERIFIKASI_PENELITI": 140,
      "TRANSKRIPSI_PENELITI_DOCX": 33,
@@ -424,8 +424,8 @@
     "esta_location_id": "ESTA_35"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 31,
-   "connected_edge_count": 52
+   "connected_node_count": 33,
+   "connected_edge_count": 56
   },
   {
    "place_id": "PL-PARIAMAN",
@@ -454,8 +454,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 70,
-   "connected_edge_count": 121
+   "connected_node_count": 71,
+   "connected_edge_count": 123
   },
   {
    "place_id": "PL-INDRAPURA",
@@ -484,8 +484,8 @@
     "esta_location_id": "ESTA_165"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 95,
-   "connected_edge_count": 181
+   "connected_node_count": 96,
+   "connected_edge_count": 183
   },
   {
    "place_id": "PL-SALIDO",
@@ -516,8 +516,8 @@
     "esta_location_id": "ESTA_390"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 129,
-   "connected_edge_count": 199
+   "connected_node_count": 130,
+   "connected_edge_count": 200
   },
   {
    "place_id": "PL-MANJUTO",
@@ -575,8 +575,8 @@
     "esta_location_id": "ESTA_292"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 245,
-   "connected_edge_count": 409
+   "connected_node_count": 247,
+   "connected_edge_count": 411
   },
   {
    "place_id": "PL-BAROS",
@@ -766,8 +766,8 @@
     "esta_location_id": "ESTA_317"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 39,
-   "connected_edge_count": 45
+   "connected_node_count": 40,
+   "connected_edge_count": 46
   },
   {
    "place_id": "PL-TAMBANG_SALIDO",
@@ -1123,8 +1123,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 16,
-   "connected_edge_count": 25
+   "connected_node_count": 17,
+   "connected_edge_count": 26
   },
   {
    "place_id": "PL-XIII_KOTO",
@@ -1769,8 +1769,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 31,
-   "connected_edge_count": 52
+   "connected_node_count": 33,
+   "connected_edge_count": 56
   },
   {
    "key": "PL-PARIAMAN",
@@ -1820,8 +1820,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 70,
-   "connected_edge_count": 121
+   "connected_node_count": 71,
+   "connected_edge_count": 123
   },
   {
    "key": "PL-INDRAPURA",
@@ -1871,8 +1871,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 95,
-   "connected_edge_count": 181
+   "connected_node_count": 96,
+   "connected_edge_count": 183
   },
   {
    "key": "PL-SALIDO",
@@ -1925,8 +1925,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 129,
-   "connected_edge_count": 199
+   "connected_node_count": 130,
+   "connected_edge_count": 200
   },
   {
    "key": "PL-MANJUTO",
@@ -2026,8 +2026,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 245,
-   "connected_edge_count": 409
+   "connected_node_count": 247,
+   "connected_edge_count": 411
   },
   {
    "key": "PL-BAROS",
@@ -2384,8 +2384,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 39,
-   "connected_edge_count": 45
+   "connected_node_count": 40,
+   "connected_edge_count": 46
   },
   {
    "key": "PL-TAMBANG_SALIDO",
@@ -3041,8 +3041,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 16,
-   "connected_edge_count": 25
+   "connected_node_count": 17,
+   "connected_edge_count": 26
   },
   {
    "key": "PL-XIII_KOTO",
@@ -26736,6 +26736,67 @@
    "gender": "UNSPECIFIED",
    "role_category": "ENSLAVED_OR_SUBALTERN_ACTOR",
    "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "ACT:RADJA_TANCAS_1639_1648",
+   "kind": "ACTOR",
+   "label": "Radja Tancas / Tanckas (Pembesar Minangkabau–Pariaman, 1639–1648)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PARIAMAN",
+   "place_ids": [
+    "PL-PARIAMAN",
+    "PL-ACEH",
+    "PL-PADANG",
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1639,
+   "year_end": 1648,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM II hlm. 3–4 (12 Jan 1639, L442–462); DR1647–1648 hlm. 42–44 (Mar 1648, L2645–2745)",
+   "anti_conflation_note": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Tancas / Tanckas (Pembesar Minangkabau–Pariaman, 1639–1648)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Surat Historis Indrapura–Aceh (20 Jun 1673): Radja Boedjongh, Radja Malaforcha, & Asal-Usul Sri Nara",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-INDRAPURA",
+   "place_ids": [
+    "PL-INDRAPURA",
+    "PL-ACEH",
+    "PL-SALIDO",
+    "PL-SUNGAI_PAGU",
+    "PL-PADANG"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1673 hlm. 158–164 (20 Jun 1673, L8140–8435)",
+   "anti_conflation_note": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Surat Historis Indrapura–Aceh (20 Jun 1673): Radja Boedjongh, Radja Malaforcha, & Asal-Usul Sri Nara",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "ADAT_LOCAL_TITLE"
   }
  ],
  "edges": [
@@ -71540,6 +71601,240 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "SPR-ACT:RADJA_TANCAS_1639_1648-PL-PARIAMAN",
+   "source": "ACT:RADJA_TANCAS_1639_1648",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1639–1648)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1639,
+   "year_end": 1648,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM II hlm. 3–4 (12 Jan 1639, L442–462); DR1647–1648 hlm. 42–44 (Mar 1648, L2645–2745)",
+   "quote": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "anti_conflation_note": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-ACT:RADJA_TANCAS_1639_1648-PL-ACEH",
+   "source": "ACT:RADJA_TANCAS_1639_1648",
+   "target": "PL-ACEH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1639–1648)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1639,
+   "year_end": 1648,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM II hlm. 3–4 (12 Jan 1639, L442–462); DR1647–1648 hlm. 42–44 (Mar 1648, L2645–2745)",
+   "quote": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "anti_conflation_note": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-ACT:RADJA_TANCAS_1639_1648-PL-PADANG",
+   "source": "ACT:RADJA_TANCAS_1639_1648",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1639–1648)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1639,
+   "year_end": 1648,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM II hlm. 3–4 (12 Jan 1639, L442–462); DR1647–1648 hlm. 42–44 (Mar 1648, L2645–2745)",
+   "quote": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "anti_conflation_note": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-ACT:RADJA_TANCAS_1639_1648-PL-PULAU_CINGKUK",
+   "source": "ACT:RADJA_TANCAS_1639_1648",
+   "target": "PL-PULAU_CINGKUK",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1639–1648)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1639,
+   "year_end": 1648,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM II hlm. 3–4 (12 Jan 1639, L442–462); DR1647–1648 hlm. 42–44 (Mar 1648, L2645–2745)",
+   "quote": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "anti_conflation_note": "Sempat melarikan diri dan dimurkai Sultan Iskandar Thani sebelum diampuni (Jan 1639); memesan cincin intan lewat piutang VOC 2.100 real & 90 bahar lada. Pada Mar 1648 berpangkalan di Pariaman dan menagih 28 bahar lada Padang–Pulau Cingkuk lewat utusan radja Bangsoe & radja Mangsor (pagar anti-konflasi: radja Mangsor tidak disatukan otomatis dengan Raja Indrapura radja Mangsorssa).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_ACEH_DYNASTY_1673-PL-INDRAPURA",
+   "source": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "target": "PL-INDRAPURA",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1673)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-INDRAPURA"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1673 hlm. 158–164 (20 Jun 1673, L8140–8435)",
+   "quote": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "anti_conflation_note": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_ACEH_DYNASTY_1673-PL-ACEH",
+   "source": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "target": "PL-ACEH",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1673)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1673 hlm. 158–164 (20 Jun 1673, L8140–8435)",
+   "quote": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "anti_conflation_note": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_ACEH_DYNASTY_1673-PL-SALIDO",
+   "source": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "target": "PL-SALIDO",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1673)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1673 hlm. 158–164 (20 Jun 1673, L8140–8435)",
+   "quote": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "anti_conflation_note": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_ACEH_DYNASTY_1673-PL-SUNGAI_PAGU",
+   "source": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "target": "PL-SUNGAI_PAGU",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1673)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SUNGAI_PAGU"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1673 hlm. 158–164 (20 Jun 1673, L8140–8435)",
+   "quote": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "anti_conflation_note": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_ACEH_DYNASTY_1673-PL-PADANG",
+   "source": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1673)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1673 hlm. 158–164 (20 Jun 1673, L8140–8435)",
+   "quote": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "anti_conflation_note": "Surat panjang Sultan Muhammad Syah Indrapura mengurai perkawinan silang Aceh–Indrapura, Radja Boedjongh 4 tahun di takhta Aceh, Radja Malaforcha menolak takhta Aceh demi memulangkan tawanan Indrapura, serta asal-usul Mamma Siry Narra (Sungai Pagu) dan Panglima Radja (Sungai Limau/Biring).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "STRUCT-PADANG1698-1",
    "source": "COUNCIL:PADANG_1698_PANGLIMA_RADJA",
    "target": "COUNCIL:PADANG_1698_RADJA_DILIER",
@@ -72170,6 +72465,58 @@
    ],
    "directed": true,
    "direction_basis": "maritime_cargo_to_locus"
+  },
+  {
+   "edge_id": "STRUCT-TANCAS-ACEH-1639",
+   "source": "ACT:RADJA_TANCAS_1639_1648",
+   "target": "ACEH:ISKANDAR_THANI_1636_1641",
+   "edge_kind": "ACEH_SUCCESSION_CASCADE",
+   "label": "Pengampunan Radja Tancas oleh Sultan Iskandar Thani & persembahan cincin intan (1639)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH",
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1639,
+   "year_end": 1639,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "GM II hlm. 3–4 (12 Jan 1639, L442–462)",
+   "quote": "Pengampunan Radja Tancas oleh Sultan Iskandar Thani & persembahan cincin intan (1639)",
+   "anti_conflation_note": "Pengampunan Radja Tancas oleh Sultan Iskandar Thani & persembahan cincin intan (1639)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "temporal_political_cascade"
+  },
+  {
+   "edge_id": "STRUCT-INDRAPURA-ACEH-1673",
+   "source": "EVD:INDRAPURA_ACEH_DYNASTY_1673",
+   "target": "ACEH:ISKANDAR_MUDA_1607_1636",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Kesaksian historis surat Indrapura 1673 atas relasi dinasti dengan Aceh sebelum & semasa Iskandar Muda",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-INDRAPURA",
+    "PL-ACEH"
+   ],
+   "year_start": 1673,
+   "year_end": 1673,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "DR1673 hlm. 158–164 (L8356–8419)",
+   "quote": "Kesaksian historis surat Indrapura 1673 atas relasi dinasti dengan Aceh sebelum & semasa Iskandar Muda",
+   "anti_conflation_note": "Kesaksian historis surat Indrapura 1673 atas relasi dinasti dengan Aceh sebelum & semasa Iskandar Muda",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
   },
   {
    "edge_id": "LINK-PL-ACT-CAND-000004-PL-BUNGO_PASANG",
@@ -73584,6 +73931,19 @@
    "locator": "Djajadiningrat L4928, L5486–5506; Lombard L5331–5360"
   },
   {
+   "id": "TL-1639-TANCAS",
+   "year": 1639,
+   "date_label": "12 Jan 1639",
+   "title": "Radja Tancas diampuni Sultan Iskandar Thani & memesan cincin intan lewat piutang VOC (2.100 real & 90 bahar lada)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-ACEH",
+    "PL-PARIAMAN"
+   ],
+   "locator": "GM II hlm. 3–4 (L442–462)"
+  },
+  {
    "id": "TL-1641",
    "year": 1641,
    "date_label": "10 Mei 1641",
@@ -73595,6 +73955,20 @@
     "PL-PAGARUYUNG"
    ],
    "locator": "DR1640–1641 L15100"
+  },
+  {
+   "id": "TL-1648-TANCAS",
+   "year": 1648,
+   "date_label": "Mar 1648",
+   "title": "Surat Radja Tanckas ke Batavia menagih 28 bahar lada Padang–Pulau Cingkuk lewat jung Pariaman",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-PARIAMAN",
+    "PL-PADANG",
+    "PL-PULAU_CINGKUK"
+   ],
+   "locator": "DR1647–1648 hlm. 42–44 (L2645–2745)"
   },
   {
    "id": "TL-1659",
@@ -73642,6 +74016,22 @@
     "PL-PAGARUYUNG"
    ],
    "locator": "GM III L34021–34022; CD II CCCXVI L16840–16913"
+  },
+  {
+   "id": "TL-1673-INDRAPURA-ACEH",
+   "year": 1673,
+   "date_label": "20 Jun 1673",
+   "title": "Surat historis Sultan Muhammad Syah Indrapura mengurai pertalian dinasti Indrapura–Aceh serta asal-usul Sri Nara & Panglima Radja",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-INDRAPURA",
+    "PL-ACEH",
+    "PL-SALIDO",
+    "PL-SUNGAI_PAGU",
+    "PL-PADANG"
+   ],
+   "locator": "DR1673 hlm. 158–164 (L8140–8435)"
   },
   {
    "id": "TL-1674",
@@ -74327,19 +74717,19 @@
     {
      "decade": "1630-an",
      "start_year": 1630,
-     "n_edges": 13,
-     "active_places": 9,
-     "unique_locators": 6,
-     "shannon_entropy_bits": 2.95,
-     "effective_places_n1": 7.73,
-     "evenness_j": 0.931,
-     "jsd_from_prev_bits": 0.35,
+     "n_edges": 18,
+     "active_places": 10,
+     "unique_locators": 8,
+     "shannon_entropy_bits": 2.946,
+     "effective_places_n1": 7.71,
+     "evenness_j": 0.887,
+     "jsd_from_prev_bits": 0.374,
      "by_domain": {
       "ENCLOSURE_SALIDO": 2,
-      "PAINAN_PASISIA": 11
+      "PAINAN_PASISIA": 16
      },
      "by_tier": {
-      "KORPUS_CETAK": 13
+      "KORPUS_CETAK": 18
      }
     },
     {
@@ -74351,7 +74741,7 @@
      "shannon_entropy_bits": 2.741,
      "effective_places_n1": 6.68,
      "evenness_j": 0.825,
-     "jsd_from_prev_bits": 0.162,
+     "jsd_from_prev_bits": 0.166,
      "by_domain": {
       "PAGARUYUNG_RANTAU": 4,
       "PAINAN_PASISIA": 40
@@ -74404,23 +74794,23 @@
     {
      "decade": "1670-an",
      "start_year": 1670,
-     "n_edges": 156,
+     "n_edges": 162,
      "active_places": 27,
-     "unique_locators": 63,
-     "shannon_entropy_bits": 4.235,
-     "effective_places_n1": 18.83,
-     "evenness_j": 0.891,
-     "jsd_from_prev_bits": 0.277,
+     "unique_locators": 65,
+     "shannon_entropy_bits": 4.223,
+     "effective_places_n1": 18.68,
+     "evenness_j": 0.888,
+     "jsd_from_prev_bits": 0.274,
      "by_domain": {
       "ENCLOSURE_SALIDO": 42,
       "PAGARUYUNG_RANTAU": 51,
-      "PAINAN_PASISIA": 63
+      "PAINAN_PASISIA": 69
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 3,
       "HTR_UNCHECKED": 8,
       "KANDIDAT_G6": 14,
-      "KORPUS_CETAK": 131
+      "KORPUS_CETAK": 137
      }
     },
     {
@@ -74664,21 +75054,21 @@
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 38,
-    "n_events_in_window": 1773,
-    "mean_per_bin": 46.6579,
-    "variance": 2448.9619,
-    "fano_factor": 52.4876
+    "n_events_in_window": 1784,
+    "mean_per_bin": 46.9474,
+    "variance": 2449.3657,
+    "fano_factor": 52.1726
    },
    "archival_density_proxy": {
     "n_active_decades": 18,
     "pearson_r_edges_vs_unique_locators": 0.9891,
-    "spearman_rho_edges_vs_unique_locators": 0.9892
+    "spearman_rho_edges_vs_unique_locators": 0.9876
    },
    "ei_by_zone": {
-    "external_ties": 203,
+    "external_ties": 204,
     "internal_ties": 92,
-    "total_ties": 295,
-    "ei_index": 0.376
+    "total_ties": 296,
+    "ei_index": 0.378
    },
    "peak_entropy_decade": {
     "decade": "1680-an",
@@ -75067,12 +75457,12 @@
      "zone": "DAREK",
      "actor_count": 11,
      "female_actor_count": 0,
-     "edge_count": 25,
-     "unique_locators": 19,
+     "edge_count": 26,
+     "unique_locators": 20,
      "htr_unchecked_edges": 7,
-     "htr_unchecked_ratio": 0.28,
-     "verified_or_print_ratio": 0.56,
-     "absence_risk_score": 0.098,
+     "htr_unchecked_ratio": 0.269,
+     "verified_or_print_ratio": 0.577,
+     "absence_risk_score": 0.094,
      "risk_band": "LOW"
     },
     {
@@ -75123,11 +75513,11 @@
      "zone": "PASISIA_SELATAN_7PAKSI",
      "actor_count": 78,
      "female_actor_count": 1,
-     "edge_count": 199,
-     "unique_locators": 145,
+     "edge_count": 200,
+     "unique_locators": 146,
      "htr_unchecked_edges": 37,
-     "htr_unchecked_ratio": 0.186,
-     "verified_or_print_ratio": 0.648,
+     "htr_unchecked_ratio": 0.185,
+     "verified_or_print_ratio": 0.65,
      "absence_risk_score": 0.065,
      "risk_band": "LOW"
     },
@@ -75137,12 +75527,12 @@
      "zone": "PASISIA_SELATAN_7PAKSI",
      "actor_count": 92,
      "female_actor_count": 9,
-     "edge_count": 181,
-     "unique_locators": 98,
+     "edge_count": 183,
+     "unique_locators": 100,
      "htr_unchecked_edges": 31,
-     "htr_unchecked_ratio": 0.171,
-     "verified_or_print_ratio": 0.68,
-     "absence_risk_score": 0.06,
+     "htr_unchecked_ratio": 0.169,
+     "verified_or_print_ratio": 0.683,
+     "absence_risk_score": 0.059,
      "risk_band": "LOW"
     },
     {
@@ -75163,27 +75553,27 @@
      "place_id": "PL-PULAU_CINGKUK",
      "canonical_label": "Pulau Cingkuk",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 15,
+     "actor_count": 16,
      "female_actor_count": 0,
-     "edge_count": 45,
-     "unique_locators": 41,
+     "edge_count": 46,
+     "unique_locators": 42,
      "htr_unchecked_edges": 6,
-     "htr_unchecked_ratio": 0.133,
-     "verified_or_print_ratio": 0.8,
-     "absence_risk_score": 0.047,
+     "htr_unchecked_ratio": 0.13,
+     "verified_or_print_ratio": 0.804,
+     "absence_risk_score": 0.045,
      "risk_band": "LOW"
     },
     {
      "place_id": "PL-PADANG",
      "canonical_label": "Padang",
      "zone": "PASISIA_TENGAH",
-     "actor_count": 181,
+     "actor_count": 182,
      "female_actor_count": 12,
-     "edge_count": 409,
-     "unique_locators": 228,
+     "edge_count": 411,
+     "unique_locators": 230,
      "htr_unchecked_edges": 50,
      "htr_unchecked_ratio": 0.122,
-     "verified_or_print_ratio": 0.826,
+     "verified_or_print_ratio": 0.827,
      "absence_risk_score": 0.043,
      "risk_band": "LOW"
     },
@@ -75289,13 +75679,13 @@
      "place_id": "PL-PARIAMAN",
      "canonical_label": "Pariaman",
      "zone": "PASISIA_UTARA",
-     "actor_count": 65,
+     "actor_count": 66,
      "female_actor_count": 1,
-     "edge_count": 121,
-     "unique_locators": 66,
+     "edge_count": 123,
+     "unique_locators": 68,
      "htr_unchecked_edges": 5,
      "htr_unchecked_ratio": 0.041,
-     "verified_or_print_ratio": 0.711,
+     "verified_or_print_ratio": 0.715,
      "absence_risk_score": 0.014,
      "risk_band": "LOW"
     },
@@ -75359,13 +75749,13 @@
      "place_id": "PL-ACEH",
      "canonical_label": "Aceh",
      "zone": "PASISIA_UTARA",
-     "actor_count": 29,
+     "actor_count": 30,
      "female_actor_count": 3,
-     "edge_count": 52,
-     "unique_locators": 43,
+     "edge_count": 56,
+     "unique_locators": 47,
      "htr_unchecked_edges": 0,
      "htr_unchecked_ratio": 0.0,
-     "verified_or_print_ratio": 0.712,
+     "verified_or_print_ratio": 0.732,
      "absence_risk_score": 0.0,
      "risk_band": "LOW"
     }
@@ -75886,31 +76276,31 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 52,
+      "n_dated_edges": 56,
       "year_span": [
        1607,
        1760
       ],
-      "unique_locators": 43,
-      "fano_5y": 6.44,
+      "unique_locators": 47,
+      "fano_5y": 6.7,
       "by_tier": {
        "KANDIDAT_G6": 15,
        "REVIEWED_G6": 1,
-       "KORPUS_CETAK": 36
+       "KORPUS_CETAK": 40
       }
      }
     },
     "PL-PARIAMAN": {
      "markov": {
-      "n_events_total": 14,
-      "n_coded_status": 12,
+      "n_events_total": 16,
+      "n_coded_status": 14,
       "status_counts": {
-       "aceh_dominion": 2,
+       "aceh_dominion": 4,
        "voc_alliance": 8,
        "internal_conflict": 1,
        "foreign_orbit": 1
       },
-      "n_transitions": 11,
+      "n_transitions": 13,
       "transitions": [
        {
         "from": "voc_alliance",
@@ -75920,7 +76310,7 @@
        {
         "from": "aceh_dominion",
         "to": "aceh_dominion",
-        "count": 1
+        "count": 3
        },
        {
         "from": "aceh_dominion",
@@ -75944,6 +76334,18 @@
        }
       ],
       "sample_sequence": [
+       {
+        "year": 1639,
+        "status": "aceh_dominion",
+        "source": "GM2",
+        "title": "Radja Tancas diampuni Sultan Aceh dan memesan cincin intan lewat piutang VOC (2.100 real &"
+       },
+       {
+        "year": 1648,
+        "status": "aceh_dominion",
+        "source": "DR1647-1648",
+        "title": "Surat Radja Tanckas ke Batavia menagih 28 bahar lada Padang–Pulau Cingkuk lewat jung Paria"
+       },
        {
         "year": 1657,
         "status": "aceh_dominion",
@@ -75979,18 +76381,6 @@
         "status": "voc_alliance",
         "source": "8488",
         "title": "Salinan kontrak provisioneel 17 Maret 1682: regent Priaman dan kota-kota atas bersumpah se"
-       },
-       {
-        "year": 1682,
-        "status": "internal_conflict",
-        "source": "8488",
-        "title": "Surat Melayu Panglima Radia Priaman ke Padang: perang melawan Radja Makotta di Ampalatoua,"
-       },
-       {
-        "year": 1684,
-        "status": "voc_alliance",
-        "source": "CD3",
-        "title": "Priaman diserang ulang, ditundukkan lagi di tengah persaingan Inggris"
        }
       ]
      },
@@ -76075,37 +76465,37 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 121,
+      "n_dated_edges": 123,
       "year_span": [
        1607,
        1740
       ],
-      "unique_locators": 66,
-      "fano_5y": 8.71,
+      "unique_locators": 68,
+      "fano_5y": 8.56,
       "by_tier": {
        "KANDIDAT_G6": 30,
        "REVIEWED_G6": 5,
-       "KORPUS_CETAK": 81,
+       "KORPUS_CETAK": 83,
        "HTR_UNCHECKED": 5
       }
      }
     },
     "PL-INDRAPURA": {
      "markov": {
-      "n_events_total": 35,
-      "n_coded_status": 32,
+      "n_events_total": 36,
+      "n_coded_status": 33,
       "status_counts": {
        "aceh_dominion": 2,
-       "voc_alliance": 15,
+       "voc_alliance": 16,
        "foreign_orbit": 9,
        "internal_conflict": 6
       },
-      "n_transitions": 31,
+      "n_transitions": 32,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 9
+        "count": 10
        },
        {
         "from": "voc_alliance",
@@ -76191,16 +76581,16 @@
         "title": "Tiga surat Indrapura kepada Batavia: sejarah panglima Aceh dan permohonan memulihkan wilay"
        },
        {
+        "year": 1673,
+        "status": "voc_alliance",
+        "source": "DR1673",
+        "title": "Surat historis Indrapura (20 Jun 1673) mengurai pertalian dinasti Indrapura–Aceh serta asa"
+       },
+       {
         "year": 1685,
         "status": "voc_alliance",
         "source": "8490",
         "title": "1685: laporan VOC mencatat kekecualian Spoeno milik Soetang Nangsatij dan Dato Marra di Sa"
-       },
-       {
-        "year": 1685,
-        "status": "foreign_orbit",
-        "source": "GM4",
-        "title": "Indrapura membuka akses Inggris usai gagal memperoleh bantuan vs Manjuta dan sengketa cuka"
        }
       ]
      },
@@ -76287,17 +76677,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 180,
+      "n_dated_edges": 182,
       "year_span": [
        1607,
        1767
       ],
-      "unique_locators": 98,
-      "fano_5y": 9.46,
+      "unique_locators": 100,
+      "fano_5y": 9.8,
       "by_tier": {
        "KANDIDAT_G6": 26,
        "REVIEWED_G6": 7,
-       "KORPUS_CETAK": 115,
+       "KORPUS_CETAK": 117,
        "HTR_UNCHECKED": 31,
        "HTR_DIVERIFIKASI_PENELITI": 1,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
@@ -76490,18 +76880,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 199,
+      "n_dated_edges": 200,
       "year_span": [
        1607,
        1762
       ],
-      "unique_locators": 145,
-      "fano_5y": 12.12,
+      "unique_locators": 146,
+      "fano_5y": 12.13,
       "by_tier": {
        "REVIEWED_G6": 6,
        "KANDIDAT_G6": 33,
        "HTR_UNCHECKED": 37,
-       "KORPUS_CETAK": 82,
+       "KORPUS_CETAK": 83,
        "HTR_DIVERIFIKASI_PENELITI": 27,
        "TRANSKRIPSI_PENELITI_DOCX": 4,
        "GT_PAGEXML_NA": 10
@@ -76716,17 +77106,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 407,
+      "n_dated_edges": 409,
       "year_span": [
        1624,
        1782
       ],
-      "unique_locators": 228,
-      "fano_5y": 27.98,
+      "unique_locators": 230,
+      "fano_5y": 27.77,
       "by_tier": {
        "KANDIDAT_G6": 19,
        "REVIEWED_G6": 8,
-       "KORPUS_CETAK": 296,
+       "KORPUS_CETAK": 298,
        "HTR_UNCHECKED": 50,
        "TRANSKRIPSI_PENELITI_DOCX": 3,
        "HTR_DIVERIFIKASI_PENELITI": 27,
@@ -77621,16 +78011,16 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 45,
+      "n_dated_edges": 46,
       "year_span": [
-       1667,
+       1639,
        1762
       ],
-      "unique_locators": 41,
-      "fano_5y": 3.15,
+      "unique_locators": 42,
+      "fano_5y": 3.05,
       "by_tier": {
        "KANDIDAT_G6": 3,
-       "KORPUS_CETAK": 13,
+       "KORPUS_CETAK": 14,
        "HTR_UNCHECKED": 6,
        "TRANSKRIPSI_PENELITI_DOCX": 8,
        "HTR_DIVERIFIKASI_PENELITI": 10,
@@ -78204,16 +78594,16 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 24,
+      "n_dated_edges": 25,
       "year_span": [
        1624,
        1779
       ],
-      "unique_locators": 19,
-      "fano_5y": 2.2,
+      "unique_locators": 20,
+      "fano_5y": 2.42,
       "by_tier": {
        "HTR_UNCHECKED": 7,
-       "KORPUS_CETAK": 10,
+       "KORPUS_CETAK": 11,
        "KANDIDAT_G6": 3,
        "HTR_DIVERIFIKASI_PENELITI": 1,
        "GT_PAGEXML_NA": 1,
@@ -79087,33 +79477,33 @@
   "dh_typology_summary": {
    "gender_breakdown": {
     "MAN": 137,
-    "UNSPECIFIED": 517,
+    "UNSPECIFIED": 519,
     "COLLECTIVE": 71,
     "WOMAN": 23
    },
    "role_category_breakdown": {
-    "ADAT_RULER_OR_TITLEHOLDER": 369,
+    "ADAT_RULER_OR_TITLEHOLDER": 370,
     "UNSPECIFIED": 128,
     "ADAT_COUNCIL_OR_SUKU": 73,
     "VOC_OFFICIAL_OR_STAFF": 13,
     "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 21,
     "ENSLAVED_OR_SUBALTERN_ACTOR": 13,
-    "ARCHIVAL_EVENT_OR_TEXT": 128,
+    "ARCHIVAL_EVENT_OR_TEXT": 129,
     "EIC_OR_FOREIGN_AGENT": 3
    },
    "term_origin_breakdown": {
-    "ADAT_LOCAL_TITLE": 385,
+    "ADAT_LOCAL_TITLE": 387,
     "UNCLASSIFIED": 259,
     "VOC_COLONIAL_TERM": 72,
     "MIXED": 32
    },
-   "directed_edges_count": 1335,
+   "directed_edges_count": 1346,
    "undirected_edges_count": 448,
    "direction_basis_breakdown": {
     "candidate_hypothesis_undirected": 127,
     "co_occurrence_undirected": 291,
     "structural_separation_undirected": 7,
-    "actor_or_evidence_to_locus": 904,
+    "actor_or_evidence_to_locus": 914,
     "kinship_anchor_to_relative": 53,
     "temporal_title_sequence": 195,
     "descent_claim_direction": 1,
@@ -79127,7 +79517,7 @@
     "visum_to_liquidation_sequence": 1,
     "temporal_continuity_sequence": 1,
     "geographic_corridor_undirected": 3,
-    "temporal_political_cascade": 11,
+    "temporal_political_cascade": 12,
     "micro_action_to_target": 1
    },
    "raja_perempuan_subgraph_summary": {
@@ -79270,12 +79660,12 @@
  },
  "summary": {
   "total_places": 48,
-  "total_nodes": 796,
-  "actor_and_event_nodes": 748,
-  "total_active_edges": 1783,
+  "total_nodes": 798,
+  "actor_and_event_nodes": 750,
+  "total_active_edges": 1794,
   "total_audit_edges": 5,
   "domains_breakdown": {
-   "PAINAN_PASISIA": 495,
+   "PAINAN_PASISIA": 497,
    "ENCLOSURE_SALIDO": 156,
    "PAGARUYUNG_RANTAU": 89,
    "G6_BASELINE": 56
@@ -79283,13 +79673,13 @@
   "epistemic_breakdown": {
    "KANDIDAT_G6": 210,
    "REVIEWED_G6": 40,
-   "KORPUS_CETAK": 1065,
+   "KORPUS_CETAK": 1076,
    "HTR_UNCHECKED": 239,
    "HTR_DIVERIFIKASI_PENELITI": 140,
    "TRANSKRIPSI_PENELITI_DOCX": 33,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 10
   },
-  "timeline_events": 37
+  "timeline_events": 40
  }
 }
