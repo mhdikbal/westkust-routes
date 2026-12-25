@@ -4,517 +4,1187 @@
   "places": [
     {
       "place_id": "PL-PAINAN",
-      "legacy_toponym_keys": ["TOPONYM:TP-XE2F421651F78A2", "TOPONYM:TP-X7A44F2364CF036", "TOPONYM:TP-X9ED3CE91AF07DA", "TP-XE2F421651F78A2", "TP-X7A44F2364CF036", "TP-X9ED3CE91AF07DA", "PL-PIENEN-PENDING", "PIENEN-PENDING", "PLACE:PAINAN"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-XE2F421651F78A2",
+        "TOPONYM:TP-X7A44F2364CF036",
+        "TOPONYM:TP-X9ED3CE91AF07DA",
+        "TP-XE2F421651F78A2",
+        "TP-X7A44F2364CF036",
+        "TP-X9ED3CE91AF07DA",
+        "PL-PIENEN-PENDING",
+        "PIENEN-PENDING",
+        "PLACE:PAINAN"
+      ],
       "canonical_label": "Painan",
-      "source_variants": ["Painan", "Pynen", "Peinen", "Pienen", "Peynang", "Paijnang", "Pijnang", "Peinang", "Painang"],
+      "source_variants": [
+        "Painan",
+        "Pynen",
+        "Peinen",
+        "Pienen",
+        "Peynang",
+        "Paijnang",
+        "Pijnang",
+        "Peinang",
+        "Painang"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.347,
       "lon": 100.576,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi IV (Painan & Bungo Pasang; varian ejaan Peinen/Pienen/Peynang/Peinang disatukan); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681)."
+      "note": "Paksi IV (Painan & Bungo Pasang; varian ejaan Peinen/Pienen/Peynang/Peinang disatukan); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PAINAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "CONFLATED_UNDER_ESTA_390_KEPT_SEPARATE"
     },
     {
       "place_id": "PL-TIKU",
-      "legacy_toponym_keys": ["TOPONYM:TP-C002", "TP-C002", "PLACE:TIKU"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C002",
+        "TP-C002",
+        "PLACE:TIKU"
+      ],
       "canonical_label": "Tiku",
-      "source_variants": ["Tiku?", "Tico", "Ticou", "Tykou", "Ticow", "Bandaer Calipha", "Bandar Chalifah"],
+      "source_variants": [
+        "Tiku?",
+        "Tico",
+        "Ticou",
+        "Tykou",
+        "Ticow",
+        "Bandaer Calipha",
+        "Bandar Chalifah"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": -0.402,
       "lon": 99.927,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Bandar pesisir utara (Tico/Ticou) pada koridor Aceh–Pariaman–Padang dalam Dagh-Register & Ranji 3D."
+      "note": "Bandar pesisir utara (Tico/Ticou) pada koridor Aceh–Pariaman–Padang dalam Dagh-Register & Ranji 3D.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TIKU",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-ACEH",
-      "legacy_toponym_keys": ["TOPONYM:TP-C001", "TP-C001", "PLACE:ATJEH"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C001",
+        "TP-C001",
+        "PLACE:ATJEH"
+      ],
       "canonical_label": "Aceh",
-      "source_variants": ["Atchin?", "Atjeh", "Atchin", "Achin", "Acheh", "Atchien"],
+      "source_variants": [
+        "Atchin?",
+        "Atjeh",
+        "Atchin",
+        "Achin",
+        "Acheh",
+        "Atchien"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": 5.548,
       "lon": 95.324,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Kesultanan Aceh Darussalam; pemegang otoritas awal atas panglima/Tol Pantai Barat sebelum kontrak VOC 1663–1667."
+      "note": "Kesultanan Aceh Darussalam; pemegang otoritas awal atas panglima/Tol Pantai Barat sebelum kontrak VOC 1663–1667.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-ACEH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_35"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-PARIAMAN",
-      "legacy_toponym_keys": ["TOPONYM:TP-C003", "TP-C003", "PLACE:PRIAMAN"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C003",
+        "TP-C003",
+        "PLACE:PRIAMAN"
+      ],
       "canonical_label": "Pariaman",
-      "source_variants": ["Priaman?", "Priaman", "Pariaman", "Priamang", "Priamangs"],
+      "source_variants": [
+        "Priaman?",
+        "Priaman",
+        "Pariaman",
+        "Priamang",
+        "Priamangs"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": -0.625,
-      "lon": 100.120,
+      "lon": 100.12,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pelabuhan pesisir tengah-utara yang terhubung ke konflik Ulakan–Pasaman–Batipuah dan jaringan Padang."
+      "note": "Pelabuhan pesisir tengah-utara yang terhubung ke konflik Ulakan–Pasaman–Batipuah dan jaringan Padang.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PARIAMAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-INDRAPURA",
-      "legacy_toponym_keys": ["TOPONYM:TP-C004", "TP-C004", "PLACE:INDRAPURA"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C004",
+        "TP-C004",
+        "PLACE:INDRAPURA"
+      ],
       "canonical_label": "Indrapura",
-      "source_variants": ["Indrapoura?", "Indrapoura", "Indrapoera", "Indopuro", "Indrapura"],
+      "source_variants": [
+        "Indrapoura?",
+        "Indrapoura",
+        "Indrapoera",
+        "Indopuro",
+        "Indrapura"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -2.073,
       "lon": 100.935,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi VII; kesultanan pesisir otonom (Keyser Mametchia, Raja Perempuan) yang berinteraksi dengan VOC, Banten, dan EIC."
+      "note": "Paksi VII; kesultanan pesisir otonom (Keyser Mametchia, Raja Perempuan) yang berinteraksi dengan VOC, Banten, dan EIC.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-INDRAPURA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_165"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-SALIDO",
-      "legacy_toponym_keys": ["TOPONYM:TP-C005", "TP-C005", "PLACE:SILLIDA"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C005",
+        "TP-C005",
+        "PLACE:SILLIDA"
+      ],
       "canonical_label": "Salido (Koridor Muara–Cingkuk)",
-      "source_variants": ["Sillida?", "Sillida", "Salida", "Silledo", "Selida", "Zillida", "Zillidase"],
+      "source_variants": [
+        "Sillida?",
+        "Sillida",
+        "Salida",
+        "Silledo",
+        "Selida",
+        "Zillida",
+        "Zillidase"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.320,
+      "lat": -1.32,
       "lon": 100.558,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi III; dewan lokal berimbangan 4 Sungai Pagu + 4 XIII Koto di bawah Panglima Sri Nara dan lokasi Hooge Raad 1687."
+      "note": "Paksi III; dewan lokal berimbangan 4 Sungai Pagu + 4 XIII Koto di bawah Panglima Sri Nara dan lokasi Hooge Raad 1687.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SALIDO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_390"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-MANJUTO",
-      "legacy_toponym_keys": ["TOPONYM:TP-C006", "TP-C006", "PLACE:MENJUTA"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C006",
+        "TP-C006",
+        "PLACE:MENJUTA"
+      ],
       "canonical_label": "Manjuto",
-      "source_variants": ["Majutta?", "Majutta", "Majuta", "Menjuta", "Majutte", "Mandjuto"],
+      "source_variants": [
+        "Majutta?",
+        "Majutta",
+        "Majuta",
+        "Menjuta",
+        "Majutte",
+        "Mandjuto"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -2.418,
       "lon": 101.077,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Satuan lada selatan yang berbatasan dengan Indrapura dan terkena penyitaan gerechtigheid VOC (f 165)."
+      "note": "Satuan lada selatan yang berbatasan dengan Indrapura dan terkena penyitaan gerechtigheid VOC (f 165).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-MANJUTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-PADANG",
-      "legacy_toponym_keys": ["TOPONYM:TP-X678C2728B3D0CD", "TP-X678C2728B3D0CD", "PLACE:PADANG"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X678C2728B3D0CD",
+        "TP-X678C2728B3D0CD",
+        "PLACE:PADANG"
+      ],
       "canonical_label": "Padang",
-      "source_variants": ["Padang", "Padangh", "Padangs"],
+      "source_variants": [
+        "Padang",
+        "Padangh",
+        "Padangs"
+      ],
       "zone": "PASISIA_TENGAH",
       "lat": -0.947,
       "lon": 100.354,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Kantor utama VOC Westkust; akta CD4 DXCVII (19 Jun 1698) membedakan Panglima-radja, Dato Bandhara Padang, Radja d'Ilier, Radja de Padang, dan Radja Darat."
+      "note": "Kantor utama VOC Westkust; akta CD4 DXCVII (19 Jun 1698) membedakan Panglima-radja, Dato Bandhara Padang, Radja d'Ilier, Radja de Padang, dan Radja Darat.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PADANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_292"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-BAROS",
-      "legacy_toponym_keys": ["TOPONYM:TP-X442C62F4780D6A", "TP-X442C62F4780D6A", "PLACE:BAROS"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X442C62F4780D6A",
+        "TP-X442C62F4780D6A",
+        "PLACE:BAROS"
+      ],
       "canonical_label": "Baros",
-      "source_variants": ["Baros", "Barus", "Baroos", "Baroes"],
+      "source_variants": [
+        "Baros",
+        "Barus",
+        "Baroos",
+        "Baroes"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": 2.008,
       "lon": 98.404,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pelabuhan kapur barus & kemenyan di utara dengan pasangan dualistik Radia d'Ilhier (Mage Radia) dan Radia d'Houlou (CD3 DXXXII / CD4 DXCIX)."
+      "note": "Pelabuhan kapur barus & kemenyan di utara dengan pasangan dualistik Radia d'Ilhier (Mage Radia) dan Radia d'Houlou (CD3 DXXXII / CD4 DXCIX).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BAROS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_46"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-SINGKIL",
-      "legacy_toponym_keys": ["TOPONYM:TP-X6F7980ED2D9EB7", "TP-X6F7980ED2D9EB7"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X6F7980ED2D9EB7",
+        "TP-X6F7980ED2D9EB7"
+      ],
       "canonical_label": "Singkil",
-      "source_variants": ["Sinckel", "Sinkil", "Singkel", "Singkil"],
+      "source_variants": [
+        "Sinckel",
+        "Sinkil",
+        "Singkel",
+        "Singkil"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": 2.283,
-      "lon": 97.800,
-      "registry_status": "CANONICAL_PLACE"
+      "lon": 97.8,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SINGKIL",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_391"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-KOTO_TANGAH",
-      "legacy_toponym_keys": ["TOPONYM:TP-X00A67C86BF43DE", "TP-X00A67C86BF43DE", "PLACE:COTTATENGA"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X00A67C86BF43DE",
+        "TP-X00A67C86BF43DE",
+        "PLACE:COTTATENGA"
+      ],
       "canonical_label": "Koto Tangah",
-      "source_variants": ["Cottatenga", "Cotatenga", "Cotta Tenga", "Colatenga", "Cottatengers"],
+      "source_variants": [
+        "Cottatenga",
+        "Cotatenga",
+        "Cotta Tenga",
+        "Colatenga",
+        "Cottatengers"
+      ],
       "zone": "PASISIA_TENGAH",
-      "lat": -0.840,
-      "lon": 100.340,
+      "lat": -0.84,
+      "lon": 100.34,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Federasi utara Padang (glosa peneliti: kini Kecamatan Koto Tangah, Padang)."
+      "note": "Federasi utara Padang (glosa peneliti: kini Kecamatan Koto Tangah, Padang).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOTO_TANGAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-BATAVIA",
-      "legacy_toponym_keys": ["TOPONYM:TP-X7A04CB4B83EFBA", "TP-X7A04CB4B83EFBA"],
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X7A04CB4B83EFBA",
+        "TP-X7A04CB4B83EFBA"
+      ],
       "canonical_label": "Batavia",
-      "source_variants": ["Batavia", "Battavia", "Casteel Batavia"],
+      "source_variants": [
+        "Batavia",
+        "Battavia",
+        "Casteel Batavia"
+      ],
       "zone": "KOLONIAL_LUAR",
       "lat": -6.135,
       "lon": 106.813,
-      "registry_status": "CANONIAL_PLACE"
+      "registry_status": "CANONIAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATAVIA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_47"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-TARUSAN",
-      "legacy_toponym_keys": ["PLACE:TARUSAN"],
+      "legacy_toponym_keys": [
+        "PLACE:TARUSAN"
+      ],
       "canonical_label": "Tarusan",
-      "source_variants": ["Troessang", "Troussan", "Troessangh", "Trousan"],
+      "source_variants": [
+        "Troessang",
+        "Troussan",
+        "Troessangh",
+        "Trousan"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.210,
-      "lon": 100.460,
+      "lat": -1.21,
+      "lon": 100.46,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi I; dipimpin Sultan Besar & Radja Hitam, penerima kuota garam 12 coijangs."
+      "note": "Paksi I; dipimpin Sultan Besar & Radja Hitam, penerima kuota garam 12 coijangs.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TARUSAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-BAYANG",
-      "legacy_toponym_keys": ["PLACE:BAYANG"],
+      "legacy_toponym_keys": [
+        "PLACE:BAYANG"
+      ],
       "canonical_label": "Bayang–Lumpo",
-      "source_variants": ["Bayang", "Bajangh", "Lompo", "Lumpo"],
+      "source_variants": [
+        "Bayang",
+        "Bajangh",
+        "Lompo",
+        "Lumpo"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.275,
       "lon": 100.545,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi II; Bayang nan Tujuh terhubung ke XIII Koto, kuota garam 8 coijangs."
+      "note": "Paksi II; Bayang nan Tujuh terhubung ke XIII Koto, kuota garam 8 coijangs.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BAYANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-PULAU_CINGKUK",
       "legacy_toponym_keys": [],
       "canonical_label": "Pulau Cingkuk",
-      "source_variants": ["Poelo Chinco", "Chinco", "Poulo Chingko", "Pulau Chinco"],
+      "source_variants": [
+        "Poelo Chinco",
+        "Chinco",
+        "Poulo Chingko",
+        "Pulau Chinco"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.331,
       "lon": 100.546,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pulau benteng, gudang, secunde, dan titik transit budak/emas VOC untuk tambang Salido."
+      "note": "Pulau benteng, gudang, secunde, dan titik transit budak/emas VOC untuk tambang Salido.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PULAU_CINGKUK",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_317"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-TAMBANG_SALIDO",
       "legacy_toponym_keys": [],
       "canonical_label": "Tambang Emas Salido (Boven/Beneden Pagger)",
-      "source_variants": ["Tambang", "aande Tambang", "Sillidase Goudmijn", "Zilidase goutmijn"],
+      "source_variants": [
+        "Tambang",
+        "aande Tambang",
+        "Sillidase Goudmijn",
+        "Zilidase goutmijn"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.310,
+      "lat": -1.31,
       "lon": 100.625,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Enklave tambang emas-perak dengan Boven/Beneden Pagger (1682), 20 akta visum (1736–1737), dan likuidasi 26 Jan 1738."
+      "note": "Enklave tambang emas-perak dengan Boven/Beneden Pagger (1682), 20 akta visum (1736–1737), dan likuidasi 26 Jan 1738.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TAMBANG_SALIDO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-KROONENBURG",
       "legacy_toponym_keys": [],
       "canonical_label": "Pos Kroonenburg (Salido)",
-      "source_variants": ["Croonenburg", "Cronenburg", "Kroonenburg"],
+      "source_variants": [
+        "Croonenburg",
+        "Cronenburg",
+        "Kroonenburg"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.326,
       "lon": 100.562,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pos pertahanan daratan Salido (1721–1742) yang tetap bertahan sesudah pembongkaran pagar tambang 1738."
+      "note": "Pos pertahanan daratan Salido (1721–1742) yang tetap bertahan sesudah pembongkaran pagar tambang 1738.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KROONENBURG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-BUNGO_PASANG",
-      "legacy_toponym_keys": ["PLACE:BONGA_PASSAN"],
+      "legacy_toponym_keys": [
+        "PLACE:BONGA_PASSAN"
+      ],
       "canonical_label": "Bungo Pasang",
-      "source_variants": ["Bonga Passan", "Bonge Passang", "Bongepassang", "Bungo Pasang"],
+      "source_variants": [
+        "Bonga Passan",
+        "Bonge Passang",
+        "Bongepassang",
+        "Bungo Pasang"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.375,
       "lon": 100.592,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pasangan ruang Painan di pesisir selatan (DR1663 × Darwis Thaib 1965)."
+      "note": "Pasangan ruang Painan di pesisir selatan (DR1663 × Darwis Thaib 1965).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BUNGO_PASANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-BANDA_SAPULUAH",
-      "legacy_toponym_keys": ["PLACE:BANDAR_X"],
+      "legacy_toponym_keys": [
+        "PLACE:BANDAR_X"
+      ],
       "canonical_label": "Banda Sapuluah (Sepuluh Bandar)",
-      "source_variants": ["Sapoelaboad", "Sapoelo Boabandaars", "Banda Sapuluah", "10 Bandar", "thien handel plaats"],
+      "source_variants": [
+        "Sapoelaboad",
+        "Sapoelo Boabandaars",
+        "Banda Sapuluah",
+        "10 Bandar",
+        "thien handel plaats"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.620,
-      "lon": 100.680,
+      "lat": -1.62,
+      "lon": 100.68,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi V; federasi empat suku (Maleyo, Tigalares, Panny, Campey) dengan sabuk pantai 100 roeden (CDXCVIII) dan tarif 54 rx/bandar."
+      "note": "Paksi V; federasi empat suku (Maleyo, Tigalares, Panny, Campey) dengan sabuk pantai 100 roeden (CDXCVIII) dan tarif 54 rx/bandar.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANDA_SAPULUAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-BATANG_KAPAS",
-      "legacy_toponym_keys": ["PLACE:BATANGCAPAS"],
+      "legacy_toponym_keys": [
+        "PLACE:BATANGCAPAS"
+      ],
       "canonical_label": "Batang Kapas",
-      "source_variants": ["Batancapas", "Batangcapas", "Bantam Capas", "Batang Capas", "Batang Kapeh"],
+      "source_variants": [
+        "Batancapas",
+        "Batangcapas",
+        "Bantam Capas",
+        "Batang Capas",
+        "Batang Kapeh"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.525,
-      "lon": 100.630,
+      "lon": 100.63,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Muara keluar emas Sungai Pagu & arena krisis VOC vs EIC 1686–1687 (Samuel Potts & Radjas Duachelas)."
+      "note": "Muara keluar emas Sungai Pagu & arena krisis VOC vs EIC 1686–1687 (Samuel Potts & Radjas Duachelas).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATANG_KAPAS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-KAMBANG",
       "legacy_toponym_keys": [],
       "canonical_label": "Kambang",
-      "source_variants": ["Cambang", "Kambang"],
+      "source_variants": [
+        "Cambang",
+        "Kambang"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.700,
+      "lat": -1.7,
       "lon": 100.735,
-      "registry_status": "CANONICAL_PLACE"
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KAMBANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-AIR_HAJI",
       "legacy_toponym_keys": [],
       "canonical_label": "Air Haji",
-      "source_variants": ["Ayer Hadje", "Adjerady", "Ayer Radje", "Aijer Hadji", "Air Haji"],
+      "source_variants": [
+        "Ayer Hadje",
+        "Adjerady",
+        "Ayer Radje",
+        "Aijer Hadji",
+        "Air Haji"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.875,
-      "lon": 100.840,
+      "lon": 100.84,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Paksi VI; zona penyangga selatan dan pos serbuan kampanye Joan van Leene 1685."
+      "note": "Paksi VI; zona penyangga selatan dan pos serbuan kampanye Joan van Leene 1685.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AIR_HAJI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-TIGA_LURAH_TAPAN",
       "legacy_toponym_keys": [],
       "canonical_label": "Tiga Lurah (Tapan–Lunang–Silaut)",
-      "source_variants": ["Tiga Loeras", "Tappang", "Tapan", "Lunang", "Silaut"],
+      "source_variants": [
+        "Tiga Loeras",
+        "Tappang",
+        "Tapan",
+        "Lunang",
+        "Silaut"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -2.145,
-      "lon": 101.020,
+      "lon": 101.02,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Dalam 2.012 ZIP HTR VOC tercatat sebagai Tiga Loeras / Tappang dengan 0 kemunculan 'Basa Ampek Balai' (baru lahir secara administratif lewat PP 50/1999)."
+      "note": "Dalam 2.012 ZIP HTR VOC tercatat sebagai Tiga Loeras / Tappang dengan 0 kemunculan 'Basa Ampek Balai' (baru lahir secara administratif lewat PP 50/1999).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TIGA_LURAH_TAPAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-PAUH",
-      "legacy_toponym_keys": ["PLACE:PAUH"],
+      "legacy_toponym_keys": [
+        "PLACE:PAUH"
+      ],
       "canonical_label": "Pauh",
-      "source_variants": ["Pauw", "Pau", "Pauh"],
+      "source_variants": [
+        "Pauw",
+        "Pau",
+        "Pauh"
+      ],
       "zone": "PASISIA_TENGAH",
       "lat": -0.925,
       "lon": 100.435,
-      "registry_status": "CANONICAL_PLACE"
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PAUH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-PASAMAN",
-      "legacy_toponym_keys": ["PLACE:PASAMAN"],
+      "legacy_toponym_keys": [
+        "PLACE:PASAMAN"
+      ],
       "canonical_label": "Pasaman",
-      "source_variants": ["Pasaman", "Passaman"],
+      "source_variants": [
+        "Pasaman",
+        "Passaman"
+      ],
       "zone": "PASISIA_UTARA",
-      "lat": 0.140,
-      "lon": 99.830,
-      "registry_status": "CANONICAL_PLACE"
+      "lat": 0.14,
+      "lon": 99.83,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PASAMAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-ULAKAN",
-      "legacy_toponym_keys": ["PLACE:ULAKAN"],
+      "legacy_toponym_keys": [
+        "PLACE:ULAKAN"
+      ],
       "canonical_label": "Ulakan",
-      "source_variants": ["Olakan", "Oulacan", "Ulakan"],
+      "source_variants": [
+        "Olakan",
+        "Oulacan",
+        "Ulakan"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": -0.718,
       "lon": 100.195,
-      "registry_status": "CANONICAL_PLACE"
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-ULAKAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-LUBUK_ALUNG",
-      "legacy_toponym_keys": ["PLACE:LUBUK_ALUNG"],
+      "legacy_toponym_keys": [
+        "PLACE:LUBUK_ALUNG"
+      ],
       "canonical_label": "Lubuk Alung",
-      "source_variants": ["Loubou-Alang", "Loebock Alang", "Lubuk Alung"],
+      "source_variants": [
+        "Loubou-Alang",
+        "Loebock Alang",
+        "Lubuk Alung"
+      ],
       "zone": "PASISIA_TENGAH",
-      "lat": -0.680,
-      "lon": 100.280,
-      "registry_status": "CANONICAL_PLACE"
+      "lat": -0.68,
+      "lon": 100.28,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LUBUK_ALUNG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-SIGUNTUR",
-      "legacy_toponym_keys": ["PLACE:SIGUNTUR"],
+      "legacy_toponym_keys": [
+        "PLACE:SIGUNTUR"
+      ],
       "canonical_label": "Siguntur",
-      "source_variants": ["Segoentor", "Singeton?", "Siguntur"],
+      "source_variants": [
+        "Segoentor",
+        "Singeton?",
+        "Siguntur"
+      ],
       "zone": "PASISIA_SELATAN_7PAKSI",
-      "lat": -1.140,
-      "lon": 100.430,
-      "registry_status": "CANONICAL_PLACE"
+      "lat": -1.14,
+      "lon": 100.43,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SIGUNTUR",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-SUNGAI_PAGU",
-      "legacy_toponym_keys": ["PLACE:SUNGAI_PAGU"],
+      "legacy_toponym_keys": [
+        "PLACE:SUNGAI_PAGU"
+      ],
       "canonical_label": "Sungai Pagu",
-      "source_variants": ["Songy Pagou", "Zongipago", "Songeij Pagu", "Sungai Pagu"],
+      "source_variants": [
+        "Songy Pagou",
+        "Zongipago",
+        "Songeij Pagu",
+        "Sungai Pagu"
+      ],
       "zone": "DAREK",
-      "lat": -1.490,
-      "lon": 101.070,
+      "lat": -1.49,
+      "lon": 101.07,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Sumber emas utama ke Banda Sapuluah dan asal trah Panglima Sri Nara (Salido)."
+      "note": "Sumber emas utama ke Banda Sapuluah dan asal trah Panglima Sri Nara (Salido).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_PAGU",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-XIII_KOTO",
-      "legacy_toponym_keys": ["PLACE:KUBUANG_TIGO_BALEH"],
+      "legacy_toponym_keys": [
+        "PLACE:KUBUANG_TIGO_BALEH"
+      ],
       "canonical_label": "XIII Koto / Kubuang Tigo Baleh",
-      "source_variants": ["Tigablas Cotas", "XIII Kota", "Gougo/Solock/Sierokam/Tchoupack", "Kubuang Tigo Baleh"],
+      "source_variants": [
+        "Tigablas Cotas",
+        "XIII Kota",
+        "Gougo/Solock/Sierokam/Tchoupack",
+        "Kubuang Tigo Baleh"
+      ],
       "zone": "DAREK",
-      "lat": -0.820,
-      "lon": 100.660,
+      "lat": -0.82,
+      "lon": 100.66,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pemasok 4 penghulu dewan Salido dan sekutu historis Bayang (Vogel 1704)."
+      "note": "Pemasok 4 penghulu dewan Salido dan sekutu historis Bayang (Vogel 1704).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-XIII_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-SURUASO",
-      "legacy_toponym_keys": ["PLACE:SURUASO"],
+      "legacy_toponym_keys": [
+        "PLACE:SURUASO"
+      ],
       "canonical_label": "Suruaso",
-      "source_variants": ["Serrowassa", "Sourouassa", "Suroassa", "Suruaso", "Saruaso"],
+      "source_variants": [
+        "Serrowassa",
+        "Sourouassa",
+        "Suroassa",
+        "Suruaso",
+        "Saruaso"
+      ],
       "zone": "DAREK",
       "lat": -0.495,
-      "lon": 100.610,
-      "registry_status": "CANONICAL_PLACE"
+      "lon": 100.61,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SURUASO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-SUNGAI_TARAB",
-      "legacy_toponym_keys": ["PLACE:SUNGAI_TARAP"],
+      "legacy_toponym_keys": [
+        "PLACE:SUNGAI_TARAP"
+      ],
       "canonical_label": "Sungai Tarab",
-      "source_variants": ["Songy Tarap", "Songitarap", "Bunga Setangkai", "Sungai Tarab"],
+      "source_variants": [
+        "Songy Tarap",
+        "Songitarap",
+        "Bunga Setangkai",
+        "Sungai Tarab"
+      ],
       "zone": "DAREK",
       "lat": -0.435,
-      "lon": 100.560,
-      "registry_status": "CANONICAL_PLACE"
+      "lon": 100.56,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_TARAB",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-LIMO_KAUM",
-      "legacy_toponym_keys": ["PLACE:LIMO_KAUM"],
+      "legacy_toponym_keys": [
+        "PLACE:LIMO_KAUM"
+      ],
       "canonical_label": "Limo Kaum",
-      "source_variants": ["limo kouwen", "Limacaon", "Limo Kaum", "tegen wigt hout van minancabou"],
+      "source_variants": [
+        "limo kouwen",
+        "Limacaon",
+        "Limo Kaum",
+        "tegen wigt hout van minancabou"
+      ],
       "zone": "DAREK",
       "lat": -0.465,
       "lon": 100.575,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Blok Bodi Caniago yang direkrut dari bawah oleh Radja Piaman Para (NA 8492_0068, 1686)."
+      "note": "Blok Bodi Caniago yang direkrut dari bawah oleh Radja Piaman Para (NA 8492_0068, 1686).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMO_KAUM",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-PAGARUYUNG",
-      "legacy_toponym_keys": ["PLACE:MINANGKABAU"],
+      "legacy_toponym_keys": [
+        "PLACE:MINANGKABAU"
+      ],
       "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
-      "source_variants": ["Pagaroyongh", "Pagger Oedjong", "Pagarroeijong", "pagger roedjong", "Manicabo"],
+      "source_variants": [
+        "Pagaroyongh",
+        "Pagger Oedjong",
+        "Pagarroeijong",
+        "pagger roedjong",
+        "Manicabo"
+      ],
       "zone": "DAREK",
       "lat": -0.475,
       "lon": 100.618,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Toponim Pagaruyung muncul 1641–1685 di Rantau Timur, masuk episodik di Pantai Barat pada krisis EIC 1686–1687, dan mapan di korespondensi Barat pada 1702–1725."
+      "note": "Toponim Pagaruyung muncul 1641–1685 di Rantau Timur, masuk episodik di Pantai Barat pada krisis EIC 1686–1687, dan mapan di korespondensi Barat pada 1702–1725.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PAGARUYUNG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-PADANG_GANTING",
       "legacy_toponym_keys": [],
       "canonical_label": "Padang Ganting",
-      "source_variants": ["Padang Gantingh", "Padang Ganting"],
+      "source_variants": [
+        "Padang Gantingh",
+        "Padang Ganting"
+      ],
       "zone": "DAREK",
       "lat": -0.535,
       "lon": 100.695,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Lokasi Touan Kali Machamedsa & perumusan doktrin een gelijck gesag (NA 8368, 1702)."
+      "note": "Lokasi Touan Kali Machamedsa & perumusan doktrin een gelijck gesag (NA 8368, 1702).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PADANG_GANTING",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-BATIPUAH",
       "legacy_toponym_keys": [],
       "canonical_label": "Batipuah",
-      "source_variants": ["Batinpoe", "Batipoe", "Batipuah"],
+      "source_variants": [
+        "Batinpoe",
+        "Batipoe",
+        "Batipuah"
+      ],
       "zone": "DAREK",
       "lat": -0.485,
       "lon": 100.465,
-      "registry_status": "CANONICAL_PLACE"
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATIPUAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-KERINCI",
-      "legacy_toponym_keys": ["PLACE:KERINCI"],
+      "legacy_toponym_keys": [
+        "PLACE:KERINCI"
+      ],
       "canonical_label": "Kerinci",
-      "source_variants": ["Corincien", "Corintise", "Corintje", "Kerinci"],
+      "source_variants": [
+        "Corincien",
+        "Corintise",
+        "Corintje",
+        "Kerinci"
+      ],
       "zone": "DAREK",
-      "lat": -2.080,
-      "lon": 101.450,
-      "registry_status": "CANONICAL_PLACE"
+      "lat": -2.08,
+      "lon": 101.45,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KERINCI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-INDERAGIRI",
-      "legacy_toponym_keys": ["PLACE:LUAR"],
+      "legacy_toponym_keys": [
+        "PLACE:LUAR"
+      ],
       "canonical_label": "Inderagiri",
-      "source_variants": ["Andragirj", "Andragiry", "Inderagiri"],
+      "source_variants": [
+        "Andragirj",
+        "Andragiry",
+        "Inderagiri"
+      ],
       "zone": "RANTAU_TIMUR",
-      "lat": -0.400,
-      "lon": 102.550,
+      "lat": -0.4,
+      "lon": 102.55,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Jalur kemunculan perdana toponim Soltan Pagaroyongh dalam korpus VOC (10 Mei 1641, DR1640–1641)."
+      "note": "Jalur kemunculan perdana toponim Soltan Pagaroyongh dalam korpus VOC (10 Mei 1641, DR1640–1641).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-INDERAGIRI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_164"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-JAMBI",
       "legacy_toponym_keys": [],
       "canonical_label": "Jambi & Hulu Batang Hari",
-      "source_variants": ["Jamby", "Jambi", "Battingh Karry", "Sigentang Panggiringan"],
+      "source_variants": [
+        "Jamby",
+        "Jambi",
+        "Battingh Karry",
+        "Sigentang Panggiringan"
+      ],
       "zone": "RANTAU_TIMUR",
-      "lat": -1.610,
-      "lon": 103.610,
+      "lat": -1.61,
+      "lon": 103.61,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Koridor Radja Pagger Oedjong (1663, 7612_0404) & surat Zulthan Califatoela (1679, DR1679)."
+      "note": "Koridor Radja Pagger Oedjong (1663, 7612_0404) & surat Zulthan Califatoela (1679, DR1679).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-JAMBI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_170"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-SIAK_KUANTAN",
       "legacy_toponym_keys": [],
       "canonical_label": "Siak – Patapahan – Kuantan",
-      "source_variants": ["Siacca", "Patapahan", "Quantam", "Kuantan"],
+      "source_variants": [
+        "Siacca",
+        "Patapahan",
+        "Quantam",
+        "Kuantan"
+      ],
       "zone": "RANTAU_TIMUR",
-      "lat": 0.520,
-      "lon": 101.450,
+      "lat": 0.52,
+      "lon": 101.45,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Jalur duta Pagger Oejong ke Malaka (1683–1685) & kesaksian Panglima Radja bahwa Thomas Dias hanya mencapai Kuantan (8064_0178)."
+      "note": "Jalur duta Pagger Oejong ke Malaka (1683–1685) & kesaksian Panglima Radja bahwa Thomas Dias hanya mencapai Kuantan (8064_0178).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SIAK_KUANTAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-MALAKA",
       "legacy_toponym_keys": [],
       "canonical_label": "Malaka",
-      "source_variants": ["Malacca", "Mallacca", "Malaka"],
+      "source_variants": [
+        "Malacca",
+        "Mallacca",
+        "Malaka"
+      ],
       "zone": "KOLONIAL_LUAR",
       "lat": 2.189,
-      "lon": 102.250,
-      "registry_status": "CANONICAL_PLACE"
+      "lon": 102.25,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-MALAKA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_225"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-SILEBAR",
       "legacy_toponym_keys": [],
       "canonical_label": "Silebar & Bengkulu (York Fort EIC)",
-      "source_variants": ["Sillebaar", "Sillebaer", "Silebar", "Bencoolen", "York Fort"],
+      "source_variants": [
+        "Sillebaar",
+        "Sillebaer",
+        "Silebar",
+        "Bencoolen",
+        "York Fort"
+      ],
       "zone": "KOLONIAL_LUAR",
-      "lat": -3.840,
-      "lon": 102.290,
-      "registry_status": "CANONICAL_PLACE"
+      "lat": -3.84,
+      "lon": 102.29,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SILEBAR",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_52"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-NIAS",
       "legacy_toponym_keys": [],
       "canonical_label": "Pulau Nias",
-      "source_variants": ["Nias", "Niasse", "Niassers"],
+      "source_variants": [
+        "Nias",
+        "Niasse",
+        "Niassers"
+      ],
       "zone": "KOLONIAL_LUAR",
-      "lat": 1.130,
-      "lon": 97.620,
+      "lat": 1.13,
+      "lon": 97.62,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Sumber utama budak Tambang Salido serta kampung 'vrije Niassers' di Padang (1726–1765)."
+      "note": "Sumber utama budak Tambang Salido serta kampung 'vrije Niassers' di Padang (1726–1765).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-NIAS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_331"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-MADAGASKAR",
       "legacy_toponym_keys": [],
       "canonical_label": "Madagaskar (Teluk Magelage)",
-      "source_variants": ["Madagascar", "Madagascaaren", "baai van Magelage"],
+      "source_variants": [
+        "Madagascar",
+        "Madagascaaren",
+        "baai van Magelage"
+      ],
       "zone": "KOLONIAL_LUAR",
-      "lat": -16.200,
-      "lon": 45.200,
+      "lat": -16.2,
+      "lon": 45.2,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Pelayaran pasok budak Jagt Sillida (1682), Binnewijsend (1732), dan 't Huijs ten Donk (1733)."
+      "note": "Pelayaran pasok budak Jagt Sillida (1682), Binnewijsend (1732), dan 't Huijs ten Donk (1733).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-MADAGASKAR",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_216"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-AMBON",
       "legacy_toponym_keys": [],
       "canonical_label": "Ambon (Kastil Nieuw Victoria)",
-      "source_variants": ["Ambon", "Amboina", "Castel Nieuw Victoria"],
+      "source_variants": [
+        "Ambon",
+        "Amboina",
+        "Castel Nieuw Victoria"
+      ],
       "zone": "KOLONIAL_LUAR",
       "lat": -3.695,
       "lon": 128.181,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Lokasi akta emansipasi testamentaria Dina van Padang (NA 6854_0765, 1782/1784)."
+      "note": "Lokasi akta emansipasi testamentaria Dina van Padang (NA 6854_0765, 1782/1784).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AMBON",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_11"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
     },
     {
       "place_id": "PL-AIR_BANGIS",
       "legacy_toponym_keys": [],
       "canonical_label": "Air Bangis",
-      "source_variants": ["Air Bangis", "Ayer Bangies", "Ajer Bangis", "Ayer Bangis"],
+      "source_variants": [
+        "Air Bangis",
+        "Ayer Bangies",
+        "Ajer Bangis",
+        "Ayer Bangis"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": 0.198,
       "lon": 99.383,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Simpul Pasisia Utara antara Pasaman dan Natal (CD IV p.24 1693 & CD VI p.301 1767)."
+      "note": "Simpul Pasisia Utara antara Pasaman dan Natal (CD IV p.24 1693 & CD VI p.301 1767).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AIR_BANGIS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-NATAL",
       "legacy_toponym_keys": [],
       "canonical_label": "Natal",
-      "source_variants": ["Natal", "Nattal", "Natall"],
+      "source_variants": [
+        "Natal",
+        "Nattal",
+        "Natall"
+      ],
       "zone": "PASISIA_UTARA",
       "lat": 0.556,
       "lon": 99.114,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Bandar Pasisia Utara & arena kontestasi VOC–Inggris–Prancis (CD VI p.210/223, 1760)."
+      "note": "Bandar Pasisia Utara & arena kontestasi VOC–Inggris–Prancis (CD VI p.210/223, 1760).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-NATAL",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     },
     {
       "place_id": "PL-UMUM",
-      "legacy_toponym_keys": ["PLACE:UMUM"],
+      "legacy_toponym_keys": [
+        "PLACE:UMUM"
+      ],
       "canonical_label": "Pesisir Barat (Tempat Tak Tentu dalam Sumber)",
-      "source_variants": ["Westkust", "Sumatra's Westkust", "(tidak disebut tempat)"],
+      "source_variants": [
+        "Westkust",
+        "Sumatra's Westkust",
+        "(tidak disebut tempat)"
+      ],
       "zone": "PASISIA_TENGAH",
-      "lat": -1.050,
-      "lon": 100.100,
+      "lat": -1.05,
+      "lon": 100.1,
       "registry_status": "UNSPECIFIED_LOCATION",
-      "note": "Penampung pemegang gelar Ranji 3D atau aktor korpus tanpa penyebutan lokasi spesifik dalam kutipan sumber."
+      "note": "Penampung pemegang gelar Ranji 3D atau aktor korpus tanpa penyebutan lokasi spesifik dalam kutipan sumber.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-UMUM",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     }
   ]
 }

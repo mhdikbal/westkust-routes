@@ -37,6 +37,10 @@ TITLE_CAND_PATH = ROOT / "data/research/adat_tree/title_form_candidates.csv"
 ENCLOSURE_DATA_PATH = ROOT / "tools/enclosure_salido/web/data/enclosure_data.json"
 ENCLOSURE_WEB_DATA_DIR = ROOT / "tools/enclosure_salido/web/data"
 ENCLOSURE_GEOJSON_FILES = ("paksi_pesisir_selatan_v1.geojson", "banda_sapuluah_v1.geojson")
+MODEL2_MARKOV_AUDIT_PATH = ROOT / "data/export/model2_markov_audit.json"
+LINIMASA_EVENTS_PATH = ROOT / "data/research/linimasa_events.csv"
+HAWKES_ONTO_PATH = ROOT / "docs/thesis/pilot_annotation/hawkes_baseline_v2/HAWKES_BASELINE_V2_ACTOR_ACTION_OUTCOME_ONTOLOGY.csv"
+HAWKES_STRATUM_PATH = ROOT / "docs/thesis/pilot_annotation/hawkes_baseline_v2/model_input_candidate/HAWKES_V2_141_ROW_STRATUM_ASSIGNMENT.csv"
 DEFAULT_OUT = ROOT / "tools/graph_v2/web/data/graph_v2_data.json"
 
 TIER1_PACKETS_20 = {
@@ -67,6 +71,236 @@ YEAR_RE = re.compile(r"\b(1[567]\d{2})\b")
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def _infer_ranji_tier(loc: dict | None, note: str = "") -> str:
+    loc = loc or {}
+    combined = f"{loc.get('file', '')} {loc.get('volume', '')} {note}"
+    for scan in TIER1_PACKETS_20.values():
+        if scan in combined:
+            return "HTR_DIVERIFIKASI_PENELITI"
+    if "htr_extracts" in combined or "HTR_UNCHECKED" in combined or "BELUM_DIPERIKSA" in combined:
+        return "HTR_UNCHECKED"
+    vol = str(loc.get("volume", "")).strip().upper()
+    if re.match(r"^NA\d+", vol):
+        return "HTR_UNCHECKED"
+    return "KORPUS_CETAK"
+
+
+_COLLECTIVE_ACTOR_RE = re.compile(
+    r"\b(?:kapal|schip|jagt|raad van justitie|komisi|aparat|utusan|penghulu|panghulu|pouglous|poenglous|ponglou|"
+    r"regenten|hoofden|suku|soekoe|stammen|onderdanen|tambo|kompeni|perekrut|terhukum|huurlingen|"
+    r"92 budak|17 orang budak|28 budak|budak berpasangan|dewan)\b",
+    re.I,
+)
+_MALE_HEAD_PHRASE_RE = re.compile(
+    r"\b(?:vader van|broeder van|gewesen broeder|zoon|soon|susterszone|broeders kind|mijn oom|syn vrouw|suami|man van|neef)\b",
+    re.I,
+)
+_WOMAN_ACTOR_RE = re.compile(
+    r"\b(?:radja\s+paramp\w*|radia\s+paramp\w*|jangeradja\s+paramp\w*|radja\s+peremp\w*|radja\s+parampoetan|radja\s+dewi|dewi\s*\(grootmoeder|"
+    r"een\s+dochter|broeders\s+dogter|dochter\s+van|dogter\s+van|moeder|weduwe|dina\s+van\s+padang|diana\s+van\s+padang|"
+    r"ratu|koningin|coninginn\w*|sultanah|safiatuddin|putri\s+djamilan|patrie\s+jamielan|putri|puteri|slavin|nyai|vrouw)\b|wed:",
+    re.I,
+)
+_FEMALE_SOVEREIGN_RE = re.compile(
+    r"\b(?:radja\s+paramp\w*|radia\s+paramp\w*|jangeradja\s+paramp\w*|radja\s+peremp\w*|radja\s+parampoetan|radja\s+dewi|ratu|koningin|coninginn\w*|sultanah|safiatuddin|putri\s+djamilan|patrie\s+jamielan)\b|dewi\s*\(grootmoeder",
+    re.I,
+)
+_MAN_ACTOR_RE = re.compile(
+    r"\b(?:commandeur|opperhooft|gezaghebber|assaijeur|bergmeester|chirurgijn|vaandrig|kapitein|sergeant|gouverneur|"
+    r"raad extraordinaris|resident|coopman|priester|boekhouder|schipper|sulthan|sultan|panglima|keyser|keijser|"
+    r"koning|coning|coninck|prince|prins|touan\s+kali|tuanku|abdul\s+jalil|jacob|abraham|nicolaas|thomas|"
+    r"samuel|benjamin|joan|melchior|coenraad|johann|henrik|willem|agmetchia|califatoela|indermasyah|mangsorsa)\b",
+    re.I,
+)
+_COLONIAL_TERM_RE = re.compile(
+    r"\b(?:keyser|keijser|koning|coning|coninck|coninginne|stadhouder|vryheer|regent|regenten|commandeur|gouverneur|"
+    r"gezaghebber|opperhooft|resident|raad|bergmeester|assaijeur|chirurgijn|vaandrig|kapitein|maleyers|niassers|"
+    r"onderdanen|hooft|hoofden|borge|slaven|slaaf|comp:)\b|wed:",
+    re.I,
+)
+_LOCAL_TERM_RE = re.compile(
+    r"\b(?:radja|raja|radia|paramp\w*|peremp\w*|panglima|penghulu|panghulu|ponglou|poenglous|pouglous|dato|datou|"
+    r"bandhara|bandara|suku|soekoe|soekoh\w*|ampat\s+soek\w*|stammen|jang\s+di\s*pertuan|jang\s+dipertuan|sultan|sulthan|sultanah|orang\s*kaya|orangcaya|hulubalang|"
+    r"maharadja|tuanku|touan|sri\s+nara|siry\s+nara|tiga\s+lurah|tiga\s+ibu|paksi|nagari|tambo|khalifatullah|califatoela|putri|patrie)\b",
+    re.I,
+)
+
+
+def _classify_node_dh_attributes(node: dict) -> tuple[str | None, str, str]:
+    kind = node.get("kind", "")
+    lbl = str(node.get("label", ""))
+    key = str(node.get("key", ""))
+    low = lbl.lower()
+
+    if kind == "PLACE":
+        return None, "PLACE", "TOPONYM"
+
+    has_col = bool(_COLONIAL_TERM_RE.search(lbl))
+    has_loc = bool(_LOCAL_TERM_RE.search(lbl))
+    if has_col and has_loc:
+        term_origin = "MIXED"
+    elif has_col:
+        term_origin = "VOC_COLONIAL_TERM"
+    elif has_loc:
+        term_origin = "ADAT_LOCAL_TITLE"
+    else:
+        term_origin = "UNCLASSIFIED"
+
+    if kind == "EVENT_EVIDENCE":
+        return "UNSPECIFIED", "ARCHIVAL_EVENT_OR_TEXT", term_origin
+    if kind == "COUNCIL_OFFICE":
+        return "COLLECTIVE", "ADAT_COUNCIL_OR_SUKU", "MIXED" if has_col else "ADAT_LOCAL_TITLE"
+
+    # ACTOR gender (strict priority: collective -> male head phrase -> woman -> man -> unspecified)
+    if key.startswith(("ENC:SHIP:", "ENC:RVJ:", "ENC:MC:")) and _COLLECTIVE_ACTOR_RE.search(lbl):
+        gender = "COLLECTIVE"
+    elif _FEMALE_SOVEREIGN_RE.search(lbl) and not _MALE_HEAD_PHRASE_RE.search(lbl):
+        gender = "WOMAN"
+    elif _COLLECTIVE_ACTOR_RE.search(lbl):
+        gender = "COLLECTIVE"
+    elif _MALE_HEAD_PHRASE_RE.search(lbl):
+        gender = "MAN"
+    elif _WOMAN_ACTOR_RE.search(lbl):
+        gender = "WOMAN"
+    elif _MAN_ACTOR_RE.search(lbl):
+        gender = "MAN"
+    else:
+        gender = "UNSPECIFIED"
+
+    # ACTOR role_category
+    if gender == "WOMAN" and _FEMALE_SOVEREIGN_RE.search(lbl):
+        role = "FEMALE_ADAT_SOVEREIGN_OR_REGENT"
+    elif key.startswith(("ENC:CARE:", "ENC:RVJ:")) or any(w in low for w in ("budak", "slaaf", "slavin", "dina van padang", "diana van padang", "huurlingen", "terhukum")):
+        role = "ENSLAVED_OR_SUBALTERN_ACTOR"
+    elif key.startswith("ENC:SHIP:") or "kapal " in low or "jagt " in low:
+        role = "SHIP_OR_LOGISTICS"
+    elif key.startswith("ENC:MC:") or any(w in low for w in ("commandeur", "gezaghebber", "opperhooft", "bergmeester", "assaijeur", "chirurgijn", "resident", "raad van justitie", "vogel", "hoffman", "bollmann", "stigehuijs", "hurdt", "van leene", "boxel", "schepmoes", "patras")):
+        role = "VOC_OFFICIAL_OR_STAFF"
+    elif key.startswith("EIC:") or any(w in low for w in ("potts", "bloome", "thomas dias")):
+        role = "EIC_OR_FOREIGN_AGENT"
+    elif any(w in low for w in ("penghulu", "panghulu", "pouglous", "poenglous", "soekoe", "suku", "stammen", "regenten", "hoofden", "tiga ibu")):
+        role = "ADAT_COUNCIL_OR_SUKU"
+    elif any(w in low for w in ("radja", "raja", "radia", "sultan", "sulthan", "panglima", "jang di pertuan", "jang dipertuan", "dato", "datou", "bandhara", "bandara", "orangkaya", "orangcaya", "maharadja", "keyser", "keijser", "coning", "koning", "siri nara", "siry nara", "sri nara", "tuanku", "touan")):
+        role = "ADAT_RULER_OR_TITLEHOLDER"
+    else:
+        role = "UNSPECIFIED"
+
+    return gender, role, term_origin
+
+
+_DIRECTED_EDGE_BASES = {
+    "TITLE_CHAIN": "temporal_title_sequence",
+    "KIN": "kinship_anchor_to_relative",
+    "ALLIANCE_OVERLORDSHIP": "overlordship_claim_direction",
+    "ALLIANCE_DESCENT_CLAIM": "descent_claim_direction",
+    "ALLIANCE_FOLLOWER": "subordination_direction",
+    "ALLIANCE_REFUGE": "refuge_movement_direction",
+    "SLAVE_VOYAGE_OR_CARGO": "maritime_cargo_to_locus",
+    "RAAD_VAN_JUSTITIE_VERDICT": "colonial_record_to_locus",
+    "VOC_MISCONDUCT_CASE": "colonial_record_to_locus",
+    "ATTESTED_AT_PLACE": "actor_or_evidence_to_locus",
+    "POLITY_OR_COUNCIL_ATTESTATION": "actor_or_evidence_to_locus",
+    "ENCLAVE_ACTOR_AT_PLACE": "actor_or_evidence_to_locus",
+    "CARE_NAMED_PERSON": "actor_or_evidence_to_locus",
+    "TIER1_VERIFIED_ARCHIVE": "actor_or_evidence_to_locus",
+    "GT_PAGEXML_ATTESTATION": "actor_or_evidence_to_locus",
+    "EVIDENCE_PLACE_LINK": "actor_or_evidence_to_locus",
+    "ENCLAVE_EVIDENCE_LINK": "actor_or_evidence_to_locus",
+    "AFSCHRIJVING_PROTOCOL": "visum_to_liquidation_sequence",
+    "PASISIA_RESISTANCE_CORRIDOR": "temporal_continuity_sequence",
+    "ACEH_SUCCESSION_CASCADE": "temporal_political_cascade",
+    "RANTAU_TIMUR_CHAIN": "temporal_political_cascade",
+    "MICRO_TRIGGER_ACTION": "micro_action_to_target",
+}
+
+_UNDIRECTED_EDGE_BASES = {
+    "CO_MENTIONED_PLACE": "co_occurrence_undirected",
+    "PLACE_CONTEXT_ATTESTATION": "co_occurrence_undirected",
+    "PLACE_LINK": "co_occurrence_undirected",
+    "SAME_PASSAGE": "co_occurrence_undirected",
+    "PERSON_PERSON_CO_MENTION": "co_occurrence_undirected",
+    "PERSON_PLACE_CANDIDATE": "candidate_hypothesis_undirected",
+    "PERSON_PERSON_CANDIDATE": "candidate_hypothesis_undirected",
+    "CANDIDATE_SAME_HOLDER": "candidate_hypothesis_undirected",
+    "CROSS_CORPUS_CANDIDATE": "candidate_hypothesis_undirected",
+    "CROSS_CORPUS_TITLE_FORM": "candidate_hypothesis_undirected",
+    "SYNCHRONIC_SEPARATION": "structural_separation_undirected",
+    "GEOGRAPHIC_SEPARATION": "structural_separation_undirected",
+    "SPLIT_LINEAGE": "structural_separation_undirected",
+    "ALLIANCE_ALLIANCE": "symmetric_coalition_or_conflict",
+    "ALLIANCE_HOSTILE": "symmetric_coalition_or_conflict",
+    "ALLIANCE_PLAN": "symmetric_coalition_or_conflict",
+    "BOTTOM_UP_COALITION": "symmetric_coalition_or_conflict",
+    "DUAL_ASSAYER_CONTROL": "symmetric_coalition_or_conflict",
+    "PASISIA_UTARA_CORRIDOR": "geographic_corridor_undirected",
+    "RANTAU_NORTH_COAST_LINK": "geographic_corridor_undirected",
+    "TAMBO_DISCOURSE_LINK": "discourse_reference_undirected",
+}
+
+
+def _classify_edge_direction(edge: dict) -> tuple[bool, str]:
+    ek = str(edge.get("edge_kind", ""))
+    if ek in _DIRECTED_EDGE_BASES:
+        return True, _DIRECTED_EDGE_BASES[ek]
+    if ek in _UNDIRECTED_EDGE_BASES:
+        return False, _UNDIRECTED_EDGE_BASES[ek]
+    if edge.get("co_occurrence_only"):
+        return False, "co_occurrence_undirected"
+    return False, "unclassified_undirected"
+
+
+def _compute_absence_risk_by_place(places: list[dict], nodes_list: list[dict], edges_list: list[dict]) -> dict:
+    by_place = []
+    for p in places:
+        pid = p["place_id"]
+        rel_nodes = [n for n in nodes_list if n.get("kind") != "PLACE" and pid in (n.get("place_ids") or [])]
+        rel_edges = [e for e in edges_list if pid in (e.get("place_ids") or []) or e.get("source") == pid or e.get("target") == pid]
+        actor_count = sum(1 for n in rel_nodes if n.get("kind") == "ACTOR")
+        female_actor_count = sum(1 for n in rel_nodes if n.get("gender") == "WOMAN")
+        edge_count = len(rel_edges)
+        unique_locators = len({(e.get("source_locator") or "").strip() for e in rel_edges if (e.get("source_locator") or "").strip()})
+        htr_unchecked_edges = sum(1 for e in rel_edges if e.get("epistemic_tier") == "HTR_UNCHECKED")
+        htr_unchecked_ratio = round((htr_unchecked_edges / edge_count), 3) if edge_count else 1.0
+        verified_or_print = sum(
+            1 for e in rel_edges
+            if e.get("epistemic_tier") in ("KORPUS_CETAK", "REVIEWED_G6", "HTR_DIVERIFIKASI_PENELITI", "GT_PAGEXML_NA", "TRANSKRIPSI_PENELITI_DOCX")
+        )
+        verified_or_print_ratio = round((verified_or_print / edge_count), 3) if edge_count else 0.0
+        score = round(
+            0.35 * max(0.0, 1.0 - min(actor_count, 10) / 10.0)
+            + 0.35 * htr_unchecked_ratio
+            + 0.30 * max(0.0, 1.0 - min(unique_locators, 8) / 8.0),
+            3,
+        )
+        band = "HIGH" if score >= 0.60 else ("MODERATE" if score >= 0.35 else "LOW")
+        by_place.append({
+            "place_id": pid,
+            "canonical_label": p["canonical_label"],
+            "zone": p.get("zone", ""),
+            "actor_count": actor_count,
+            "female_actor_count": female_actor_count,
+            "edge_count": edge_count,
+            "unique_locators": unique_locators,
+            "htr_unchecked_edges": htr_unchecked_edges,
+            "htr_unchecked_ratio": htr_unchecked_ratio,
+            "verified_or_print_ratio": verified_or_print_ratio,
+            "absence_risk_score": score,
+            "risk_band": band,
+        })
+    by_place.sort(key=lambda r: (-r["absence_risk_score"], r["actor_count"], r["place_id"]))
+    return {
+        "places": by_place,
+        "summary": {
+            "total_places": len(by_place),
+            "high_risk_places": sum(1 for r in by_place if r["risk_band"] == "HIGH"),
+            "moderate_risk_places": sum(1 for r in by_place if r["risk_band"] == "MODERATE"),
+            "low_risk_places": sum(1 for r in by_place if r["risk_band"] == "LOW"),
+            "formula": "0.35*(1 - min(actor_count,10)/10) + 0.35*htr_unchecked_ratio + 0.30*(1 - min(unique_locators,8)/8)",
+            "caution": "Skor tinggi menandakan silensi arsip VOC atau ketergantungan pada HTR_UNCHECKED, bukan ketiadaan kehidupan politik lokal.",
+        },
+    }
 
 
 def _extract_years(text_or_val, fallback=(1624, 1681)):
@@ -105,7 +339,7 @@ def _match_place_ids(text: str, legacy_map: dict, places: list) -> list:
             found.append(pid)
     rules = [
         ("PL-TIKU", ("tiku", "tico", "ticou", "tykou", "tickos", "bander chalifah", "bandar chalifah")),
-        ("PL-ACEH", ("aceh", "atjeh", "atchin", "achin")),
+        ("PL-ACEH", ("aceh", "atjeh", "atjehs", "atchin", "atchijn", "achin", "aetchin", "atjih", "darusalam", "darussalam", "banda aceh")),
         ("PL-PARIAMAN", ("pariaman", "priaman", "priamang")),
         ("PL-PAINAN", ("painan", "pynen", "peinen", "peynang", "paijnang", "pijnang", "peinang", "carbao", "carbau", "carbou")),
         ("PL-SALIDO", ("salido", "sillida", "salida", "silledo", "selida", "zillida", "cillida", "chillida")),
@@ -120,14 +354,14 @@ def _match_place_ids(text: str, legacy_map: dict, places: list) -> list:
         ("PL-KOTO_TANGAH", ("koto tangah", "cottatenga", "cotatenga", "cotta tenga", "colatenga")),
         ("PL-TARUSAN", ("tarusan", "troessang", "troussan", "trousan")),
         ("PL-BAYANG", ("bayang", "bajangh", "lumpo", "lompo")),
-        ("PL-BUNGO_PASANG", ("bungo pasang", "bonge passang", "bonga passan")),
+        ("PL-BUNGO_PASANG", ("bungo pasang", "bonge passang", "bonga passan", "boenga pasang")),
         ("PL-BANDA_SAPULUAH", ("banda sapuluah", "sapoelaboad", "sapoelo", "10 bandar", "thien handel", "bandar x")),
         ("PL-BATANG_KAPAS", ("batang kapas", "batancapas", "batangcapas", "bantam capas", "batang capeh")),
-        ("PL-KAMBANG", ("kambang", "cambang")),
-        ("PL-AIR_HAJI", ("air haji", "ayer hadje", "adjerady", "ayer radje", "aijer hadji")),
-        ("PL-TIGA_LURAH_TAPAN", ("tiga lurah", "tiga loeras", "tapan", "tappang", "lunang", "silaut")),
+        ("PL-KAMBANG", ("kambang", "kambangh", "cambang", "cambangh")),
+        ("PL-AIR_HAJI", ("air haji", "airhadji", "ayer hadje", "ayer hadja", "ayer hadji", "ayerhadjy", "aijer hadji", "aijer hadje", "aijerhadja", "aijeradja", "aier hadje", "ajer hadji", "ajerhadje", "aer hadjie", "adjerady", "ajeradja", "ayer radje")),
+        ("PL-TIGA_LURAH_TAPAN", ("tiga lurah", "tiga loeras", "tapan", "tappang", "tapan bazaer", "tapan kitsjil", "lunang", "silaut", "silauwt")),
         ("PL-PAUH", ("pauh", "pauw")),
-        ("PL-PASAMAN", ("pasaman", "passaman")),
+        ("PL-PASAMAN", ("pasaman", "passaman", "passamang", "kinali")),
         ("PL-AIR_BANGIS", ("air bangis", "ayer bangies", "ajer bangis", "ayer bangis")),
         ("PL-NATAL", ("natal", "nattal", "natall")),
         ("PL-ULAKAN", ("ulakan", "olakan", "oulacan")),
@@ -144,9 +378,9 @@ def _match_place_ids(text: str, legacy_map: dict, places: list) -> list:
         ("PL-KERINCI", ("kerinci", "corincien", "corintise")),
         ("PL-INDERAGIRI", ("inderagiri", "andragir", "indragiri")),
         ("PL-JAMBI", ("jambi", "jamby", "batang hari", "battingh karry")),
-        ("PL-SIAK_KUANTAN", ("siak", "patapahan", "kuantan", "quantam")),
-        ("PL-MALAKA", ("malaka", "malacca", "mallacca")),
-        ("PL-SILEBAR", ("silebar", "sillebaar", "sillebaer", "bengkulu", "bencoolen", "bancaholon", "york fort")),
+        ("PL-SIAK_KUANTAN", ("siak", "siac", "patapahan", "pattapahan", "kuantan", "quantam", "bengkalis", "bencalis", "mapoura", "bouquit batoe")),
+        ("PL-MALAKA", ("malaka", "malacca", "mallacca", "rembau", "rombou", "rombouw", "naning", "nanning", "sirimenanting", "sri menanti")),
+        ("PL-SILEBAR", ("silebar", "sillebaar", "sillebaer", "bengkulu", "bencoolen", "bancaholon", "york fort", "sungai lemau", "sungai itam")),
         ("PL-NIAS", ("nias", "niasse", "niassers")),
         ("PL-MADAGASKAR", ("madagaskar", "madagascar", "magelage")),
         ("PL-AMBON", ("ambon", "amboina", "nieuw victoria")),
@@ -292,9 +526,9 @@ def _compute_graph_v2_temporal(edges: list[dict], nodes: dict[str, dict], places
         if tot > 0:
             prev_counts = pc
 
-    bins = [0] * ((1785 - 1600) // 5)
+    bins = [0] * ((1790 - 1600) // 5)
     for y in years:
-        if 1600 <= y < 1785:
+        if 1600 <= y < 1790:
             bins[(y - 1600) // 5] += 1
     k_bins = len(bins)
     mean_bin = (sum(bins) / k_bins) if k_bins else 0.0
@@ -369,6 +603,209 @@ def _compute_graph_v2_temporal(edges: list[dict], nodes: dict[str, dict], places
             "fano": "Fano = varians / rata-rata jumlah sisi per bin 5 tahun; F > 1 menandai pengelompokan temporal deskriptif.",
         },
         "caution": "Seluruh metrik temporal bersifat deskriptif-eksploratif atas sisi bertahun yang terinventarisasi, dipengaruhi kepadatan bundel arsip VOC, tanpa jitter buatan dan tanpa pemodelan proses titik maupun klaim kausalitas.",
+    }
+
+
+def _build_model_bridge_audit(places: list[dict], edges: list[dict], nodes: dict[str, dict], legacy_map: dict) -> dict:
+    """Bangun audit data nyata Model 2 Markov, Model 3 Hawkes (141 baris), dan Graf v2 per wilayah."""
+    explicit_loc = {
+        "fort york": "PL-SILEBAR",
+        "fort marlborough": "PL-SILEBAR",
+        "sorkam": "PL-BAROS",
+        "inderapura": "PL-INDRAPURA",
+        "pulau cingkuak": "PL-PULAU_CINGKUK",
+    }
+
+    def _resolve_pids(loc_text: str) -> list[str]:
+        raw = (loc_text or "").strip()
+        if not raw or raw.upper() == "UNRESOLVED":
+            return []
+        low = raw.lower()
+        out_pids = []
+        if low in explicit_loc:
+            out_pids.append(explicit_loc[low])
+        for pid in _match_place_ids(raw, legacy_map, places):
+            if pid not in out_pids:
+                out_pids.append(pid)
+        return out_pids
+
+    # 1. Global Model 2 Markov from model2_markov_audit.json
+    global_markov = {"available": False}
+    if MODEL2_MARKOV_AUDIT_PATH.is_file():
+        m2 = json.loads(MODEL2_MARKOV_AUDIT_PATH.read_text(encoding="utf-8"))
+        ds_all = (m2.get("datasets") or {}).get("corpus_345_all_including_htr_unchecked", {})
+        ds_ver = (m2.get("datasets") or {}).get("corpus_345_verified_only", {})
+
+        def _top_transitions(counts_dict: dict) -> list[dict]:
+            pairs = []
+            for src_st, row in (counts_dict or {}).items():
+                for dst_st, cnt in (row or {}).items():
+                    if cnt:
+                        pairs.append({"from": src_st, "to": dst_st, "count": int(cnt)})
+            pairs.sort(key=lambda x: (-x["count"], x["from"], x["to"]))
+            return pairs
+
+        all_pairs = _top_transitions(ds_all.get("counts") or {})
+        ver_pairs = _top_transitions(ds_ver.get("counts") or {})
+        global_markov = {
+            "available": True,
+            "caution": m2.get("caution", ""),
+            "all_345_total_transitions": sum(p["count"] for p in all_pairs),
+            "all_345_top_transitions": all_pairs[:10],
+            "verified_only_total_transitions": sum(p["count"] for p in ver_pairs),
+            "verified_only_top_transitions": ver_pairs[:8],
+            "relapse_aceh_count": sum(p["count"] for p in all_pairs if p["from"] == "relapse_aceh" or p["to"] == "relapse_aceh"),
+        }
+
+    # 2. Per-place Model 2 Markov sequences from linimasa_events.csv
+    import hashlib
+    linimasa_by_hash: dict[str, dict] = {}
+    markov_all_rows_by_place: dict[str, int] = Counter()
+    markov_coded_by_place: dict[str, list[tuple[int, int, str, str, str]]] = defaultdict(list)
+    if LINIMASA_EVENTS_PATH.is_file():
+        with LINIMASA_EVENTS_PATH.open(encoding="utf-8") as f:
+            for idx, row in enumerate(csv.DictReader(f)):
+                hkey = "|".join([
+                    row.get("source_document", ""),
+                    row.get("source_page", ""),
+                    row.get("book_page", ""),
+                    row.get("event_date_raw", ""),
+                    row.get("title", ""),
+                ])
+                linimasa_by_hash[hashlib.sha1(hkey.encode("utf-8")).hexdigest()[:4]] = row
+                fort = (row.get("fort_name") or "").strip()
+                pids = _resolve_pids(fort)
+                if not pids:
+                    continue
+                dom_st = (row.get("dominion_status") or "").strip()
+                yr_raw = (row.get("year") or "").strip()
+                yr = int(yr_raw) if yr_raw.isdigit() else 9999
+                src_doc = (row.get("source_document") or "").strip()
+                title = (row.get("title") or "").strip()
+                for pid in pids:
+                    markov_all_rows_by_place[pid] += 1
+                    if dom_st:
+                        markov_coded_by_place[pid].append((yr, idx, dom_st, src_doc, title))
+
+    # 3. Global & Per-place Model 3 Hawkes 141-row pilot
+    global_hawkes = {"available": False, "total_rows": 0}
+    hawkes_rows_by_place: dict[str, list[dict]] = defaultdict(list)
+    if HAWKES_ONTO_PATH.is_file() and HAWKES_STRATUM_PATH.is_file():
+        with HAWKES_ONTO_PATH.open(encoding="utf-8") as f:
+            onto_map = {r["event_id"]: r for r in csv.DictReader(f)}
+        with HAWKES_STRATUM_PATH.open(encoding="utf-8") as f:
+            strat_rows = list(csv.DictReader(f))
+        g_tiers = Counter()
+        g_prec = Counter()
+        g_prov = Counter()
+        for sr in strat_rows:
+            eid = sr["event_id"]
+            orow = onto_map.get(eid, {})
+            lm = linimasa_by_hash.get(eid.split("-")[-1], {})
+            raw_loc = (lm.get("fort_name") or "").strip() or (orow.get("location") or "").strip()
+            loc = "Lintas Pelabuhan / Regional" if (not raw_loc or raw_loc == "UNRESOLVED") else raw_loc
+            ev_tier = (sr.get("evidence_tier") or "").strip()
+            prec = (sr.get("precision_status") or "").strip()
+            prov = (sr.get("provenance_status") or "").strip()
+            g_tiers[ev_tier] += 1
+            g_prec[prec] += 1
+            g_prov[prov] += 1
+            title = (lm.get("title") or "").strip() or (orow.get("action_project_analytic_category") or "Peristiwa arsip").strip()
+            rec = {
+                "event_id": eid,
+                "location": loc,
+                "event_date_raw": (lm.get("event_date_raw") or "").strip(),
+                "title": title[:90],
+                "action_source_term": title[:64],
+                "event_type": (lm.get("event_type") or orow.get("action_project_analytic_category") or "").strip(),
+                "source_document": (lm.get("source_document") or "").strip(),
+                "evidence_tier": ev_tier,
+                "precision_status": prec,
+                "provenance_status": prov,
+            }
+            for pid in _resolve_pids(raw_loc):
+                hawkes_rows_by_place[pid].append(rec)
+        global_hawkes = {
+            "available": True,
+            "total_rows": len(strat_rows),
+            "gate_status": "0/10 PASS · G_ontology = 0 · G_causal = 0",
+            "by_evidence_tier": dict(g_tiers),
+            "by_precision": dict(g_prec),
+            "by_provenance": dict(g_prov),
+        }
+
+    # 4. Assemble per-place audit dictionary
+    by_place: dict[str, dict] = {}
+    for p in places:
+        pid = p["place_id"]
+
+        # Markov per place
+        coded = sorted(markov_coded_by_place.get(pid, []), key=lambda x: (x[0], x[1]))
+        st_counts = Counter(x[2] for x in coded)
+        trans_counts = Counter()
+        for i in range(len(coded) - 1):
+            trans_counts[(coded[i][2], coded[i + 1][2])] += 1
+        trans_list = [
+            {"from": a, "to": b, "count": c}
+            for (a, b), c in sorted(trans_counts.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))
+        ]
+        sample_seq = [
+            {"year": x[0] if x[0] < 9999 else None, "status": x[2], "source": x[3], "title": x[4][:90]}
+            for x in coded[:8]
+        ]
+
+        # Hawkes per place
+        h_list = hawkes_rows_by_place.get(pid, [])
+        h_tiers = Counter(x["evidence_tier"] for x in h_list)
+        h_prec = Counter(x["precision_status"] for x in h_list)
+        h_prov = Counter(x["provenance_status"] for x in h_list)
+
+        # Graph v2 local temporal profile
+        p_edges = [
+            e for e in edges
+            if pid in (e.get("place_ids") or []) or e["source"] == pid or e["target"] == pid
+        ]
+        p_years = [e.get("year_start") for e in p_edges if isinstance(e.get("year_start"), int) and 1600 <= e.get("year_start") <= 1789]
+        p_locs = {e.get("source_locator", "").strip() for e in p_edges if (e.get("source_locator") or "").strip()}
+        p_tiers = Counter(e.get("epistemic_tier") or "LAINNYA" for e in p_edges)
+        p_bins = [0] * ((1790 - 1600) // 5)
+        for y in p_years:
+            p_bins[(y - 1600) // 5] += 1
+        p_mean = sum(p_bins) / len(p_bins) if p_bins else 0.0
+        p_var = sum((b - p_mean) ** 2 for b in p_bins) / len(p_bins) if p_bins else 0.0
+        p_fano = round(p_var / p_mean, 2) if p_mean > 0 else 0.0
+
+        by_place[pid] = {
+            "markov": {
+                "n_events_total": markov_all_rows_by_place.get(pid, 0),
+                "n_coded_status": len(coded),
+                "status_counts": dict(st_counts),
+                "n_transitions": sum(trans_counts.values()),
+                "transitions": trans_list[:10],
+                "sample_sequence": sample_seq,
+            },
+            "hawkes": {
+                "n_rows": len(h_list),
+                "by_evidence_tier": dict(h_tiers),
+                "by_precision": dict(h_prec),
+                "by_provenance": dict(h_prov),
+                "sample_events": h_list[:5],
+            },
+            "graph_temporal": {
+                "n_dated_edges": len(p_years),
+                "year_span": [min(p_years), max(p_years)] if p_years else None,
+                "unique_locators": len(p_locs),
+                "fano_5y": p_fano,
+                "by_tier": dict(p_tiers),
+            },
+        }
+
+    return {
+        "global": {
+            "markov": global_markov,
+            "hawkes": global_hawkes,
+        },
+        "by_place": by_place,
     }
 
 
@@ -457,6 +894,9 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "lon": p["lon"],
             "place_id": pid,
             "place_ids": [pid],
+            "persistent_uri": p.get("persistent_uri", f"https://silida.org/atlas/riset/graf/?place={pid}"),
+            "external_ids": p.get("external_ids", {"geonames": None, "wikidata": None, "esta_location_id": None}),
+            "external_authority_status": p.get("external_authority_status", "STAGED_PENDING_VERIFIED_AUTHORITY_CROSSWALK"),
             "legacy_toponym_keys": p.get("legacy_toponym_keys", []),
             "source_variants": p.get("source_variants", []),
             "year_start": 1600,
@@ -592,13 +1032,24 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         })
 
     # 2. Source 2: Ranji 3D (viz_data.json multi-place + edges + 12 alliance_edges + candidate crosswalks)
+    ranji_aceh_1640_ids = {
+        "H:BENDHARA_SEGOL_KSELAM_PANGLIMA_PADANG_1641",
+        "H:INDRA_WANGHSA_PANGLIMA_INDRAPURA_1641",
+        "H:PADUCCA_SIRY_PANGLIMA_TIKU_1641",
+        "H:SIRIBIDJ_PANGLIMA_PRIAMAN_1641",
+        "H:MARADJA_DEESSA_PANGLIMA_PRIAMAN_1648",
+        "H:SIRIJ_PADUCCA_MARADJA_PANGLIMA_TIKU_1648",
+        "H:SWARRA_RADJA_GALIFFA_1648",
+    }
     ranji_holder_to_node = {}
     for h in viz["holders"]:
         hid = h["id"]
         nkey = f"RANJI:{hid}"
         ranji_holder_to_node[hid] = nkey
         primary_pid = legacy_key_to_place_id.get(h.get("place_id"))
-        hint_pids = _match_place_ids(f"{h.get('place_id','')} {h.get('place_hint','')}", legacy_key_to_place_id, places)
+        hint_pids = _match_place_ids(f"{h.get('place_id','')} {h.get('place_hint','')} {h.get('label','')} {h.get('polity','')}", legacy_key_to_place_id, places)
+        if hid in ranji_aceh_1640_ids and "PL-ACEH" not in hint_pids:
+            hint_pids.append("PL-ACEH")
         all_pids = []
         for x in ([primary_pid] if primary_pid else []) + hint_pids:
             if x and x in place_by_id and x not in all_pids:
@@ -612,12 +1063,13 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         id_st = h.get("identity_status") or "HISTORICAL_HOLDER_ATTESTATION"
         gloss = _attach_gloss(h.get("label", ""), "ACTOR", glosses_v2)
         dom = _domain_for_places(all_pids, f"{h.get('polity','')} {h.get('label','')}")
+        ranji_tier = _infer_ranji_tier(loc0, str(h.get("note", "")))
         add_node({
             "key": nkey,
             "kind": "ACTOR",
             "label": f"{h['label']} ({y1}" + (f"–{y2}" if y2 != y1 else "") + ")",
             "domain": dom,
-            "epistemic_tier": "KORPUS_CETAK",
+            "epistemic_tier": ranji_tier,
             "identity_status": id_st,
             "place_id": all_pids[0],
             "place_ids": all_pids,
@@ -639,7 +1091,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 "edge_kind": "ATTESTED_AT_PLACE" if idx_p == 0 else "CO_MENTIONED_PLACE",
                 "label": f"Atestasi tempat ({y1})" if idx_p == 0 else f"Ko-sebutan wilayah ({y1})",
                 "domain": dom,
-                "epistemic_tier": "KORPUS_CETAK" if idx_p == 0 else "KANDIDAT_G6",
+                "epistemic_tier": ranji_tier if idx_p == 0 else "KANDIDAT_G6",
                 "relation_status": "ARCHIVAL_ATTESTATION" if idx_p == 0 else "CO_OCCURRENCE_ONLY",
                 "place_ids": [pid],
                 "year_start": y1,
@@ -660,6 +1112,12 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         loc_str = f"{loc.get('volume','')}:{loc.get('line_start','')}-{loc.get('line_end','')}" if loc else "viz_data.json"
         y1, y2 = _extract_years(f"{re_item.get('id','')} {loc.get('volume','')}", (nodes[src]["year_start"], nodes[tgt]["year_end"]))
         pids = list(dict.fromkeys((nodes[src].get("place_ids") or []) + (nodes[tgt].get("place_ids") or [])))
+        if loc:
+            edge_tier = _infer_ranji_tier(loc, str(re_item.get("caveat", "")))
+        elif nodes[src].get("epistemic_tier") == "HTR_UNCHECKED" or nodes[tgt].get("epistemic_tier") == "HTR_UNCHECKED":
+            edge_tier = "HTR_UNCHECKED"
+        else:
+            edge_tier = "KORPUS_CETAK"
         add_edge({
             "edge_id": f"RJ-E-{re_item['id']}",
             "source": src,
@@ -667,7 +1125,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "edge_kind": re_item.get("type", "RANJI_RELATION"),
             "label": re_item.get("kin_term") or re_item.get("relation_type") or re_item.get("type"),
             "domain": _domain_for_places(pids, f"{nodes[src]['label']} {nodes[tgt]['label']}"),
-            "epistemic_tier": "KORPUS_CETAK",
+            "epistemic_tier": edge_tier,
             "relation_status": "CANDIDATE_RELATION" if "CANDIDATE" in str(re_item.get("type", "")) else "ARCHIVAL_ATTESTATION",
             "place_ids": pids,
             "year_start": y1,
@@ -1288,6 +1746,46 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("EVD:SINGKIL_CHINCOL_1712", "Bukti HTR Mobilisasi 400 Onderdanen Singkil/Chincol (NA 8503_0143, 1712)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-SINGKIL", "PL-BAROS"], 1712, 1712, "NA 8503_0143", "Laporan VOC 1712 mengenai pergerakan penghulu bersama sekitar 400 onderdanen dari Singkil/Chincol ke pedalaman."),
         ("EVD:XIII_KOTO_SOLOK_1668", "Bukti Kontrak & Jalur Pedalaman XIII Koto / Kubuang Tigo Baleh", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-XIII_KOTO", "PL-PADANG", "PL-PAUH"], 1668, 1760, "CD2–CD6; linimasa_events.csv", "Simpul penghubung pedalaman Kubuang Tigo Baleh/XIII Koto dalam alur niaga emas dan konflik dengan pesisir Padang–Pauh."),
         ("EVD:LUBUK_ALUNG_1680", "Bukti Poros Lubuk Alung antara Padang, Pauh, & Pariaman", "EVENT_EVIDENCE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-LUBUK_ALUNG", "PL-PARIAMAN", "PL-PAUH"], 1680, 1741, "CD3–CD5; NA 8488", "Koridor penghubung pesisir Padang–Pauh menuju Ulakan–Pariaman dalam pergerakan pasukan dan kontrak damai."),
+        ("EVD:STADHOUDER_PITS_1667", "Fiksi Hukum Stadhouder VOC di Era Jacob Pits (Feb & 25 Jul 1667)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-SALIDO", "PL-PADANG", "PL-PULAU_CINGKUK", "PL-PAGARUYUNG"], 1667, 1667, "GM III L34021–34022; CD II CCCXVI L16840–16913", "Kontrak 1663 Groenewegen belum memuat gelar Stadhouder maupun klaim Baros–Silebar; formula wali atas nama Coning der Westerstranden baru dirakit pada 1667 di bawah Jacob Pits (Bintara radja / Panglima Tsjaja Radja)."),
+        ("EVD:BOOMERANG_TSJAIA_RADJA_1686", "Banting-Balik Gelar Panglijma Tsjaia Radja & Payung Banten di Silebar (12 Apr 1686)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-BATANG_KAPAS", "PL-BANDA_SAPULUAH", "PL-LIMO_KAUM", "PL-SILEBAR"], 1686, 1686, "NA 8491_0323 L11–32 (HTR_UNCHECKED); BL IOR G/35/198 L3 & L10", "Surat 12 Apr 1686 memindahkan gelar Commandeur off eijgente Panglijma tsjaia Radja (van sillebaer af tot bares toe) kepada komandan Inggris di Batang Kapas, sementara di Silebar (BL IOR L10) VOC memakai surat Raja Banten."),
+        ("EVD:NIAS_STADHOUDER_FICTION_1693", "Ekstensi Fiksi Stadhouder ke Pulau Nias (7 Traktat Joannes Sas, 1693)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-NIAS", "PL-PADANG"], 1693, 1693, "CD IV DIL–DLVI L2024–2031", "Akta kontrak Nias 1693 menundukkan kepala-kepala Nias kepada stadhouder van den Minangcabousen conink meski mengakui eksplisit 'schoon nog noyt vassalen off subjecten van coningen ... sijn geweest'."),
+        ("EVD:ACEH_ISKANDAR_SULTANAH_1636_1641", "Wafat Iskandar Muda (1636), Iskandar Thani (1641), & Era Sultanah–Orang Kaya Aceh", "EVENT_EVIDENCE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG"], 1636, 1641, "Djajadiningrat (1911) L4928, L5486–5506; Lombard L5331–5360, L6800–6828", "Wafatnya Iskandar Muda (27 Des 1636) dan Iskandar Thani (Feb 1641) diikuti naiknya Sultanah Taj al-Alam Safiyat al-Din serta menguatnya oligarki orang kaya dan panglima pelabuhan Pantai Barat."),
+        ("EVD:ACEH_TRAKTAT_1659_LEDAKAN_1660", "Perang Perak–Blokade (1651–1657) & Traktat VOC–Sultanah Aceh 1659 (Beban 49.518 Real)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-SALIDO", "PL-PARIAMAN", "PL-TIKU", "PL-PADANG"], 1651, 1661, "CD II L7353–7485 (20 Jun / 5 Okt 1659); De Leeuw (1926) L476–635", "Traktat 1659 membebankan ganti rugi 49.518 3/4 Real kepada panglima Pantai Barat dan membuka loji tetap Padang (1660), memicu lonjakan aktivitas 1660-an hingga Traktat Painan 1663."),
+        ("EVD:BENCANA_SALIDO_1681", "Gempa 7 Menit & Banjir Bandang Jebol Bendung Muaro Tambang Salido (15–16 Des 1681)", "EVENT_EVIDENCE", "ENCLOSURE_SALIDO", "HTR_UNCHECKED", ["PL-TAMBANG_SALIDO", "PL-SALIDO"], 1681, 1681, "NA 7964_0028 (HTR_UNCHECKED); bencana-alam-ekstraktif L27–76", "Gempa ±7–8 menit (15 Des 1681) disusul banjir bandang (16 Des 1681) menjebol bendung di atas Muaro Tambang dan melumpuhkan gerobak pasokan bijih."),
+        ("EVD:KEPALA_KERBAU_SALIDO_1705", "Denda 1 Kepala Kerbau & 1 Budak → Penghancuran Negeri Salido (30 Mar 1705)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-SALIDO", "PL-SUNGAI_PAGU", "PL-XIII_KOTO", "PL-BATANG_KAPAS"], 1705, 1705, "NA 8498_0357 L8–26 (HTR_UNCHECKED)", "Panglima Zilida mendenda kerabat Radja Carbo soal 1 kepala kerbau dan Nachoda Maharadja soal 1 budak; rakyat Sungai Pagu dan XIII Koto membalas dengan menghancurkan negeri Salido."),
+        # 4d. Rantai Geopolitik Aceh (1607–1663): Efek Berantai Wafat Iskandar Muda & Iskandar Thani → Oligarki Orang Kaya → Traktat 1659 → Ledakan 1660–1663
+        ("ACEH:ISKANDAR_MUDA_1607_1636", "Sultan Iskandar Muda (Aceh, 1607–27 Des 1636)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-BAROS", "PL-PASAMAN", "PL-TIKU", "PL-PARIAMAN", "PL-SALIDO", "PL-INDRAPURA", "PL-SILEBAR"], 1607, 1636, "DJAJADININGRAT.md L4928; KerajaanAcehZamanSultanIskandarMuda.md L4975–6828, L12444", "Penguasa sentralistik Aceh yang menaklukkan dan mengikat monopoli lada bandar-bandar Pantai Barat Sumatra hingga wafat pada 27 Des 1636."),
+        ("ACEH:ISKANDAR_THANI_1636_1641", "Sultan Iskandar Thani (1636–15/18 Feb 1641)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-INDRAPURA", "PL-SALIDO"], 1636, 1641, "DJAJADININGRAT.md L4948, L5486–5496, L5644; HetPainanschContract.md L175–195; Lombard L12105–12107", "Menantu dan penerus Iskandar Muda; menolak membantu VOC merebut Malaka sebelum berpisah dengan Johor, lalu wafat pada Feb 1641 dan memicu krisis suksesi berdarah."),
+        ("ACEH:SULTANAH_SAFIATUDDIN_1641_1675", "Sultanah Taj al-Alam Safiatuddin Syah (Ratu Aceh, 1641–1675)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG", "PL-SALIDO", "PL-INDRAPURA"], 1641, 1675, "DJAJADININGRAT.md L5496–5506, L5610–5628; CD2.md L7399–7485; HetPainanschContract.md L194–255, L594–635", "Putri Iskandar Muda dan janda Iskandar Thani; memerintah di tengah naiknya pengaruh orang kaya, menyetujui perdamaian 1659, serta tetap memungut pajak pelabuhan (Lombard L12108–12110)."),
+        ("ACEH:ORANG_KAYA_COUNCIL_1641_1663", "Dewan Orang Kaya & Hulubalang Aceh (1641–1663)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG", "PL-SALIDO"], 1641, 1663, "DJAJADININGRAT.md L5504–5607; Lombard L3993–4149, L5331–5360; HetPainanschContract.md L197–220", "Oligarki bangsawan kota dan panglima pelabuhan yang memulihkan pengaruhnya pasca-1641 (karunia taraf), menghalangi pernikahan Sultanah dengan Sultan Johor, dan mengendalikan akses niaga pesisir."),
+        ("ACEH:ENVOYS_SOURY_VLAMING_1643_1645", "Utusan VOC Pieter Soury (1643) & Arnold de Vlaming van Outshoorn (1645)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG", "PL-SALIDO", "PL-INDRAPURA", "PL-MANJUTO", "PL-SILEBAR"], 1643, 1645, "HetPainanschContract.md L234–255", "Misi diplomatik VOC ke istana Sultanah Safiatuddin terkait pembelian lada Inggris di Tiku serta sengketa klaim monopoli timah Perak dan Pantai Barat."),
+        ("ACEH:VOORST_RADJA_LEJLA_1656_1657", "Anthony van Voorst (Blokade 1657) & Radja Lejla (Batang Kapas–Salido–Bayang, 1657)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-BATANG_KAPAS", "PL-SALIDO", "PL-BAYANG", "PL-TIKU", "PL-PARIAMAN", "PL-INDRAPURA"], 1656, 1657, "CD2.md L7369–7374; HetPainanschContract.md L476–593", "Menyusul penyitaan f 120.000 aset VOC oleh panglima Aceh (1656), blokade Van Voorst (1657) memutus perdagangan hingga Radja Lejla pertama kali meminta perlindungan VOC lepas dari Aceh."),
+        ("ACEH:ENVOYS_1659_BORT_KEYSER", "Siry Bidie Indra, Siry Nara Wangsa, Balthasar Bort & Jacob Keyser (Traktat Aceh 1659)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-BATAVIA", "PL-PADANG", "PL-SALIDO", "PL-PARIAMAN", "PL-TIKU", "PL-INDRAPURA"], 1659, 1661, "CD2.md L7374–7485; HetPainanschContract.md L594–635", "Negosiator Aceh–VOC dalam Traktat 20 Jun / 5 Okt 1659 yang membebankan ganti rugi 49.518 3/4 Real langsung kepada panglima dan penduduk Pantai Barat."),
+        ("ACEH:GROENEWEGEN_COUTER_KETTING_1660_1663", "Jan van Groenewegen, Jacob Couter, & Pieter Ketting (1660–1663)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-PADANG", "PL-SALIDO", "PL-PAINAN", "PL-INDRAPURA", "PL-TIKU", "PL-PARIAMAN"], 1660, 1663, "HetPainanschContract.md L598–671, L1123–1180; CD2 hlm. 251", "Pejabat VOC yang membuka loji Padang (1660) dan menagih utang Tiku f 28.000, Pariaman f 34.000, dan Salido f 29.000 pasca-Traktat 1659 hingga merakit koalisi Traktat Painan 1663."),
+        # 4e. Rantai Pembanding Rantau Timur (1677–1785): Raja Kecik (1718) & Koridor Pagaruyung–Rembau–Malaka
+        ("PGY:RADJA_IBRAHIM_REMBAU_1677", "Radja Ibrahim (Mobilisasi Naning & Rembau, 1677–1680)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-PAGARUYUNG"], 1677, 1680, "CD3.md L9076–9119", "Melayu Sumatra yang menggerakkan perlawanan politis-religius di Naning dan Rembau terhadap Malaka sebelum dibunuh pengikutnya sendiri dan berujung kontrak 1680."),
+        ("PGY:THOMAS_DIAS_BLANCO_1684", "Thomas Dias & 2 Utusan Pagaruyung (2 Gesegelde Blanco's untuk Rembau, 1684)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-SIAK_KUANTAN", "PL-PAGARUYUNG"], 1684, 1686, "GeneraleMissiven_4.md L33960–33986", "Ekspedisi Thomas Dias dari Malaka ke pedalaman kembali 2 Nov 1684 membawa 2 surat kosong berstempel Pagaruyung, salah satunya untuk memerintah orang Rembau."),
+        ("PGY:PUTRI_DJAMILAN_1717", "Putri Djamilan (Phatra Baginda Patrie Jamielan) & Utusan Hadje Abdul Rachman (1717)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-MALAKA", "PL-SIAK_KUANTAN"], 1711, 1717, "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583", "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil."),
+        ("PGY:RADJA_KETJIL_SIAK_1718", "Radja Ketjil / Sultan Abduldjalim Alam (Siak–Johor–Malaka, 1717–1746)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-SIAK_KUANTAN", "PL-MALAKA", "PL-PAGARUYUNG"], 1717, 1746, "GeneraleMissiven_7.md L16241–16266, L21199; CD5.md L18023–18033", "Penakluk Johor (1718) yang berangkat dari Bengkalis lalu memerintah Siak; dipisahkan tegas dari 4 pemegang gelar Radja Kitchil Pantai Barat (1666–1693)."),
+        ("PGY:RADJA_ALAM_MAHOMET_SIAK_1756", "Radja Alam & Radja Mahomet (Faksi Siak–Patapahan–Malaka, 1756–1761)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-SIAK_KUANTAN", "PL-MALAKA", "PL-PAGARUYUNG"], 1756, 1761, "GM_13.txt L2289–2318, L12501–12507; GM_14.txt L3951–3968, L21692–21696", "Penerus konflik dinasti Siak yang memicu blokade Bukit Batu, ekspedisi Mapoura, dan gesekan dengan Pagaruyung atas Patapahan."),
+        ("PGY:RADJA_HADIL_REMBAU_1758", "Radja Hadil van Rombouw, Dain Cambodia, & Ampat Soekoh's (Rembau–Sri Menanti, 1758–1779)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-PAGARUYUNG"], 1758, 1779, "GM_13.txt L12461–12487; CD6.md L8075–8140, L8810–8815, L17761–17780", "Penguasa sembilan negori Rembau dalam kontrak VOC Malaka (1758, 1759, 1764) bersama Dain Cambodia dan Ampat Soekoh's yang mencakup timah Sirimenanting."),
+        ("PGY:SULTHAN_ACHMAT_REMBAU_1785", "Sulthan Achmat Ibeni Radja Baijang & Penghulu Abdul Ingsaf + Ampat Soekoes (Rembau, 1779–1785)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-PAGARUYUNG"], 1779, 1785, "CD6.md L17761–17813, L23397–23448; westenenk_nagari.md L1608–1609", "Setelah wafat Radja Hadil, Penghulu & Ampat Soekoes sempat menolak raja baru (11 Agt 1779) sebelum memilih Sulthan Achmat Ibeni Radja Baijang (19 Feb 1785); 0 kemunculan nama Melewar di korpus VOC."),
+        ("EVD:RANTAU_TIMUR_KETJIL_REMBAU_1677_1785", "Bukti Rantau Timur: Blanco Rembau (1684), Putri Djamilan–Radja Ketjil (1717–1718), & Rembau (1779–1785)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-SIAK_KUANTAN", "PL-PAGARUYUNG"], 1677, 1785, "GM IV L33960; GM VII L13565, L16241; CD3 L9076; CD5 L18023; CD6 L17761, L23397", "Rantai pembanding Rantau Timur terhadap tesis Pasisia Barat dan catatan silensi nama Melewar dalam kontrak primer Malaka–Rembau."),
+        # 4f. Pengayaan Air Haji (PL-AIR_HAJI) & Wilayah Tipis Penting Lainnya
+        ("POL:AIR_HAJI_NANGSATTIJ_1687", "Radja Aier Hadje vs Jang de Pertuan Nangsattij (20 Okt 1687)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-AIR_HAJI", "PL-INDRAPURA"], 1687, 1687, "NA 8492_0357; linimasa_htr_batch_8492_1687.csv L6", "Surat Melayu Nangsattij yang menuding Radja Aier Hadje bersekutu dengan VOC menekan Indrapura dan Sultan Muhametchia."),
+        ("POL:RADJA_PARAMPOAN_AIR_HAJI_1692", "Radja Parampoan di Air Haji (istri Panglima Radja Padang, 25 Apr 1692)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-AIR_HAJI", "PL-INDRAPURA", "PL-PADANG"], 1692, 1692, "NA 8496_0077–0081; linimasa_htr_batch_carbouw_parampoan_1683_1707.csv L8", "Pemegang otoritas perempuan di Air Haji yang rumahnya digeledah VOC sehingga memicu surat rahasia ke Indrapura dan kemarahan Panglima Radja."),
+        ("POL:RESIDENT_BOXEL_AIR_HAJI_1692", "Resident Boxel (Penggeledahan di Air Haji, 25 Apr 1692)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-AIR_HAJI", "PL-PADANG"], 1692, 1692, "NA 8496_0077–0081", "Pejabat VOC yang menggeledah kediaman Radja Parampoan di Air Haji, menjadi pemicu mikro ketegangan adat–politik 1692."),
+        ("POL:TAPAN_AIR_HAJI_1704", "Radia Aijeradja, Datou Panda, & 4 Penghulu Baru Tapan Kitsjil (9 Nov 1704)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-TIGA_LURAH_TAPAN", "PL-AIR_HAJI", "PL-INDRAPURA"], 1704, 1704, "NA 8497_0148/0150; linimasa_htr_batch_pagaruyung_tapan_1663_1736.csv L10", "Pelarian Datou Panda ke Tapan Kitsjil ditangani bersama Radia Aijeradja untuk mengangkat radia sittia Indra, sittir phalawan, datou sirrinarra, dan Lenang bongzoe."),
+        ("POL:SILAUT_PASSISIR_1704", "Radia Passissir (Muda) di Silaut & 7 Menteri Tapan Bazaer (1704–1706)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-TIGA_LURAH_TAPAN", "PL-AIR_HAJI", "PL-INDRAPURA"], 1704, 1706, "NA 8497_0148/0150; NA 8499_0086–0087", "Dinamika suksesi selatan pasca-wafat Sultan Muhametchia yang dikabarkan dari Air Haji dan melibatkan Silaut serta Tapan Bazaer."),
+        ("POL:PANGERAN_BENGKULU_1686", "Pangeran Sungai Lemau, Pangeran Sungai Itam, & Jenang Banten Karia Sutra Gistra (1685–1686)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-SILEBAR"], 1685, 1686, "BL IOR G/35/1–2; Veevers (2020) L8286–8298", "Pelarian malam dua pangeran Bengkulu dari Silebar saat dipaksa jenang Banten ke Jawa melumpuhkan ekspedisi 3.000 serdadu Banten–VOC."),
+        ("POL:PENGHULU_BUNGO_PASANG_1687", "Penghulu & Regenten Bungo Pasang–Painan (1687)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-BUNGO_PASANG", "PL-PAINAN", "PL-SALIDO"], 1687, 1687, "CD3 CDXCVIII; darwis-thaib-1965", "Penghulu kolektif di pasangan adat Bungo Pasang–Painan dalam struktur Akta Submissie 1687."),
+        ("POL:EMPAT_PENGHULU_XIII_KOTO_SALIDO_1682", "4 Penghulu XIII Koto & 4 Penghulu Sungai Pagu (Dewan Salido, 1682–1705)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-XIII_KOTO", "PL-SUNGAI_PAGU", "PL-SALIDO"], 1682, 1705, "Vogel L23660; CD3 CDXCVIII; NA 8498_0357", "Komposisi dewan adat di balik Salido yang terlibat dalam peradilan tambang dan pembalasan penghancuran Salido 1705."),
+        ("POL:PENGHULU_PADANG_GANTING_SURUASO_1687", "Dewan Penghulu Padang Ganting & Suruaso (1687–1702)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-PADANG_GANTING", "PL-SURUASO", "PL-PAGARUYUNG"], 1687, 1702, "NA 8368_0420–0450; NA 8492", "Penghulu darat Padang Ganting–Suruaso dalam verifikasi surat dan perundingan kesetaraan kuasa pesisir–darat."),
+        ("POL:KROONENBURG_BUGIS_GARRISON_1742", "Posholder Kroonenburg & Detasemen 4 Serdadu Bugis (1739–1742)", "ACTOR", "ENCLOSURE_SALIDO", "HTR_UNCHECKED", ["PL-KROONENBURG", "PL-SALIDO", "PL-PAINAN"], 1739, 1742, "NA 8539_0116/0123; NA 8542_0568/0758", "Garnisun kecil dan serdadu Bugis yang mempertahankan Pos Kroonenburg setelah ambruknya sudut selatan pos dan perang 1740–1741."),
+        ("ENC:ACTOR:HESSE_1682", "Elias Hesse (Berghschrijver Tambang Salido, 1681–1682)", "ACTOR", "ENCLOSURE_SALIDO", "HTR_DIVERIFIKASI_PENELITI", ["PL-TAMBANG_SALIDO", "PL-SALIDO", "PL-PULAU_CINGKUK"], 1681, 1682, "NA 7964_0055; 07_human_role_location_time.csv (P-HESSE)", "Juru tulis tambang rekan Johann Wilhelm Vogel yang mencatat inventaris 244 coppen per 6 Jan 1682 dan menulis kronik perjalanan tambang Salido."),
+        ("POL:RADJA_PAUW_1663_1666", "Radja Pauw & Pejuang Pauh–Koto Tangah (Basis Anti-VOC / Pro-Aceh, 1663–1666)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PAUH", "PL-PADANG", "PL-KOTO_TANGAH", "PL-ACEH"], 1663, 1666, "DR1663 L4395; DR1665 L11662–11677; DR1666–1667 L8636–8654", "Kampung Pauh dan Koto Tangah menentang Padang/VOC sejak 1663 hingga ekspedisi militer VOC 1666–1667 menewaskan Radja Pauw beserta putranya dan ratusan penduduk Pauh."),
+        ("POL:JOANNES_SAS_NIAS_1693", "Vaandrig Joannes Sas & Para Kepala 7 Kontrak Nias (23 Mar – 3 Mei 1693)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-NIAS", "PL-BAROS", "PL-PADANG", "PL-TAMBANG_SALIDO"], 1693, 1693, "CD4.md L2024–2080 (DIL–DLVI); hagerdal_claims_cross_test.csv HC-02", "Meneken 7 kontrak monopoli slaven en levensmiddelen di Nias dengan fiksi stadhouder Minangkabau meski mengakui Nias belum pernah menjadi vasal raja mana pun."),
+        ("ENC:ACTOR:NIAS_SLAVE_NETWORK_1671_1693", "Jejaring Pemasok Budak & Pangan Nias untuk Tambang Salido (1671–1693)", "ACTOR", "ENCLOSURE_SALIDO", "KORPUS_CETAK", ["PL-NIAS", "PL-TAMBANG_SALIDO", "PL-SALIDO", "PL-BAROS", "PL-PADANG"], 1671, 1693, "DR1678; GM III (1671); GM IV (1676); CD4 DIL–DLVI; hagerdal_claims_cross_test.csv HC-02", "Jalur pengadaan tenaga kerja paksa Nias lintas Baros, Padang, dan Tambang Emas Salido."),
     ]
     for k, lbl, kind, dom, tier, pids, y1, y2, loc_s, note in sparse_enrichment:
         doms = _domains_list(dom, pids)
@@ -1341,6 +1839,20 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("STRUCT-NORTH-PARIAMAN-TIKU-1676", "PGY:BATIPUAH_1676", "POL:ORANGKAYA_BESAER_TIKU_1676", "RANTAU_NORTH_COAST_LINK", "Pertemuan poros darat Batipuah–Sungai Tarab dengan Tiku–Pariaman (1676)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-TIKU", "PL-PARIAMAN", "PL-BATIPUAH", "PL-SUNGAI_TARAB"], 1676, 1676, "GM IV L3224-3255"),
         ("STRUCT-NORTH-PASAMAN-AIRBANGIS-1767", "POL:RAJA_IBRAHIM_KINALI_PASAMAN", "POL:SULTHAN_LAWI_APY_1767", "PASISIA_UTARA_CORRIDOR", "Koridor otoritas Tiku–Kinali–Pasaman–Air Bangis (1666–1767)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PASAMAN", "PL-AIR_BANGIS", "PL-TIKU"], 1666, 1767, "CD6 p.301; linimasa_events.csv"),
         ("STRUCT-NORTH-NATAL-SINGKIL-BAROS", "POL:BAGINDA_MAHARADJA_NATAL_1760", "POL:REGENTEN_SINGKIL_1672_1707", "PASISIA_UTARA_CORRIDOR", "Jalur pantai utara Natal–Baros–Singkil (1672–1760)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-NATAL", "PL-BAROS", "PL-SINGKIL"], 1672, 1760, "CD2-CD6"),
+        ("STRUCT-ACEH-1636", "ACEH:ISKANDAR_MUDA_1607_1636", "ACEH:ISKANDAR_THANI_1636_1641", "ACEH_SUCCESSION_CASCADE", "Suksesi Iskandar Muda (27 Des 1636) ke Iskandar Thani", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH"], 1636, 1636, "Djajadiningrat L4928"),
+        ("STRUCT-ACEH-1641", "ACEH:ISKANDAR_THANI_1636_1641", "ACEH:SULTANAH_SAFIATUDDIN_1641_1675", "ACEH_SUCCESSION_CASCADE", "Wafat Iskandar Thani (Feb 1641) → naiknya Sultanah Safiatuddin", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH"], 1641, 1641, "Djajadiningrat L5486–5501"),
+        ("STRUCT-ACEH-OK-1641", "ACEH:SULTANAH_SAFIATUDDIN_1641_1675", "ACEH:ORANG_KAYA_COUNCIL_1641_1663", "ACEH_SUCCESSION_CASCADE", "Kebangkitan oligarki Orang Kaya & panglima daerah (1641–1663)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN"], 1641, 1663, "Djajadiningrat L5504; Lombard L5331"),
+        ("STRUCT-ACEH-1657", "ACEH:ORANG_KAYA_COUNCIL_1641_1663", "ACEH:VOORST_RADJA_LEJLA_1656_1657", "ACEH_SUCCESSION_CASCADE", "Penyitaan f 120.000 (1656) & blokade Pantai Barat (1657)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-SALIDO", "PL-BATANG_KAPAS"], 1656, 1657, "CD2 L7369–7374; De Leeuw L581"),
+        ("STRUCT-ACEH-1659", "ACEH:VOORST_RADJA_LEJLA_1656_1657", "ACEH:ENVOYS_1659_BORT_KEYSER", "ACEH_SUCCESSION_CASCADE", "Traktat Aceh 1659 membebankan 49.518 3/4 Real ke Pantai Barat", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-ACEH", "PL-SALIDO", "PL-PARIAMAN", "PL-TIKU"], 1659, 1659, "CD2 L7353–7485"),
+        ("STRUCT-ACEH-1660", "ACEH:ENVOYS_1659_BORT_KEYSER", "ACEH:GROENEWEGEN_COUTER_KETTING_1660_1663", "ACEH_SUCCESSION_CASCADE", "Penagihan utang 1660–1662 memicu ledakan menuju Traktat Painan 1663", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG", "PL-PAINAN", "PL-SALIDO"], 1660, 1663, "De Leeuw L594–671"),
+        ("STRUCT-TIMUR-1684", "PGY:RADJA_IBRAHIM_REMBAU_1677", "PGY:THOMAS_DIAS_BLANCO_1684", "RANTAU_TIMUR_CHAIN", "Dari perlawanan Rembau 1677 ke 2 blanco Pagaruyung Thomas Dias 1684", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-PAGARUYUNG"], 1684, 1684, "CD3 L9076; GM IV L33960"),
+        ("STRUCT-TIMUR-1718", "PGY:PUTRI_DJAMILAN_1717", "PGY:RADJA_KETJIL_SIAK_1718", "RANTAU_TIMUR_CHAIN", "Legitimasi Putri Djamilan & pengasuhan Radja Ketjil (1717–1718)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-SIAK_KUANTAN", "PL-MALAKA"], 1717, 1718, "GM VI L34360; GM VII L13565, L16247"),
+        ("STRUCT-TIMUR-1756", "PGY:RADJA_KETJIL_SIAK_1718", "PGY:RADJA_ALAM_MAHOMET_SIAK_1756", "RANTAU_TIMUR_CHAIN", "Konflik penerus Radja Ketjil di Siak–Malaka (1746–1761)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-SIAK_KUANTAN", "PL-MALAKA"], 1746, 1761, "CD5 L18023; GM XIII L2289"),
+        ("STRUCT-TIMUR-1758", "PGY:RADJA_ALAM_MAHOMET_SIAK_1756", "PGY:RADJA_HADIL_REMBAU_1758", "RANTAU_TIMUR_CHAIN", "Koalisi Bugis–Minangkabau–Rembau & kontrak Radja Hadil (1758–1779)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-SIAK_KUANTAN"], 1758, 1779, "GM XIII L12461; CD6 L8075"),
+        ("STRUCT-TIMUR-1785", "PGY:RADJA_HADIL_REMBAU_1758", "PGY:SULTHAN_ACHMAT_REMBAU_1785", "RANTAU_TIMUR_CHAIN", "Wafat Radja Hadil (1779, tanpa raja) → Sulthan Achmat Ibeni Radja Baijang (1785)", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-MALAKA", "PL-PAGARUYUNG"], 1779, 1785, "CD6 L17761, L23397"),
+        ("STRUCT-AIR-HAJI-1692", "POL:RESIDENT_BOXEL_AIR_HAJI_1692", "POL:RADJA_PARAMPOAN_AIR_HAJI_1692", "MICRO_TRIGGER_ACTION", "Penggeledahan rumah Radja Parampoan di Air Haji oleh Resident Boxel (25 Apr 1692)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-AIR_HAJI", "PL-PADANG"], 1692, 1692, "NA 8496_0077–0081"),
+        ("STRUCT-SALIDO-HESSE-VOGEL", "ENC:ACTOR:HESSE_1682", "ENC:ACTOR:VOGEL", "DUAL_ASSAYER_CONTROL", "Kolaborasi pencatatan tambang Elias Hesse & Johann Wilhelm Vogel (1681–1682)", "ENCLOSURE_SALIDO", "HTR_DIVERIFIKASI_PENELITI", ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK"], 1681, 1682, "NA 7964_0055; bsb10468472.txt"),
+        ("STRUCT-NIAS-SALIDO-1693", "POL:JOANNES_SAS_NIAS_1693", "ENC:ACTOR:NIAS_SLAVE_NETWORK_1671_1693", "SLAVE_VOYAGE_OR_CARGO", "Ekstensi 7 kontrak Nias 1693 untuk jalur budak & pangan ke Tambang Salido", "ENCLOSURE_SALIDO", "KORPUS_CETAK", ["PL-NIAS", "PL-TAMBANG_SALIDO"], 1693, 1693, "CD4 DIL–DLVI; HC-02"),
     ]
     for eid, s, t, ek, lbl, dom, tier, pids, y1, y2, loc_s in structural_edges:
         add_edge({
@@ -1501,6 +2013,15 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
 
     # Recompute place counts & integrity checks
     node_list = list(nodes.values())
+    for nd in node_list:
+        g_val, r_val, to_val = _classify_node_dh_attributes(nd)
+        nd["gender"] = g_val
+        nd["role_category"] = r_val
+        nd["term_origin"] = to_val
+    for e in edges:
+        is_dir, dir_basis = _classify_edge_direction(e)
+        e["directed"] = is_dir
+        e["direction_basis"] = dir_basis
     node_key_set = set(nodes.keys())
     for pid, pnode in [(k, v) for k, v in nodes.items() if v["kind"] == "PLACE"]:
         rel_n = sum(1 for n in node_list if n["kind"] != "PLACE" and pid in (n.get("place_ids") or []))
@@ -1518,20 +2039,28 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
     # Timeline (1600–1784) covering all domains
     timeline = [
         {"id": "TL-1600", "year": 1600, "date_label": "1600–1637", "title": "Kontrak lada awal VOC–Aceh & hegemoni Iskandar Muda atas pantai barat", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG"], "locator": "CD I"},
+        {"id": "TL-1636", "year": 1636, "date_label": "27 Des 1636 – Feb 1641", "title": "Wafat Iskandar Muda (1636) & Iskandar Thani (1641): kebangkitan oligarki orang kaya era Sultanah Safiyat al-Din (Djajadiningrat; Lombard)", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG"], "locator": "Djajadiningrat L4928, L5486–5506; Lombard L5331–5360"},
         {"id": "TL-1641", "year": 1641, "date_label": "10 Mei 1641", "title": "Penyebutan perdana 'Soltan Pagaroyongh' dalam korpus VOC melalui Inderagiri (Rantau Timur)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-INDERAGIRI", "PL-PAGARUYUNG"], "locator": "DR1640–1641 L15100"},
-        {"id": "TL-1663", "year": 1663, "date_label": "27 Jul 1663", "title": "Traktat Painan & fiksi hukum Stadhouder VOC (Baros–Silebar); di timur muncul 'Radja Pagger Oedjong' via Jambi", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAINAN", "PL-PADANG", "PL-TIKU", "PL-INDRAPURA", "PL-JAMBI"], "locator": "CD II CCCXVI; DR1663 L9977; NA 7612_0404"},
+        {"id": "TL-1659", "year": 1659, "date_label": "20 Jun / 5 Okt 1659", "title": "Traktat VOC–Sultanah Aceh pasca-Perang Perak (beban ganti rugi 49.518 Real di Pantai Barat → loji Padang 1660 & ledakan 1660–1663)", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-SALIDO", "PL-PARIAMAN", "PL-TIKU", "PL-PADANG"], "locator": "CD II L7353–7485; De Leeuw L476–635"},
+        {"id": "TL-1663", "year": 1663, "date_label": "6 Jul 1663", "title": "Traktat Painan (Jan van Groenewegen): koalisi pesisir anti-Aceh tanpa gelar Stadhouder maupun klaim Baros–Silebar; di timur muncul 'Radja Pagger Oedjong' via Jambi", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAINAN", "PL-PADANG", "PL-TIKU", "PL-INDRAPURA", "PL-JAMBI"], "locator": "CD II hlm. 251 (L11785–11950); DR1663 L9977; NA 7612_0404"},
+        {"id": "TL-1667", "year": 1667, "date_label": "Feb & 25 Jul 1667", "title": "Kelahiran fiksi hukum Stadhouder VOC di era Jacob Pits (Bintara radja / Panglima Tsjaja Radja) atas nama Coning der Westerstranden", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-SALIDO", "PL-PADANG", "PL-PULAU_CINGKUK", "PL-PAGARUYUNG"], "locator": "GM III L34021–34022; CD II CCCXVI L16840–16913"},
         {"id": "TL-1674", "year": 1674, "date_label": "17 Nov 1674", "title": "Wafatnya Kaisar Minangkabau Agmetchia memecah pedalaman ke de buytenkant vs de binnenkant (6 tahun sebelum '1680' Marsden)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-SURUASO", "PL-SUNGAI_TARAB", "PL-BATIPUAH"], "locator": "GM III: 943–944; GM IV L567–593"},
         {"id": "TL-1679", "year": 1679, "date_label": "5 Jun 1679", "title": "Zulthan Califatoela dari hulu Batang Hari mengutus duta lewat Jambi menagih uang tahunan; ditolak Batavia", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-JAMBI", "PL-BATAVIA"], "locator": "DR1679 L14732–14761"},
         {"id": "TL-1680", "year": 1680, "date_label": "20–24 Agt 1680", "title": "Nader Verbond Padang: penghulu mengaudit materai surat Suruaso, menolak valsche bevelbrieven, dan membatasi somba tahunan", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG", "PL-SURUASO", "PL-PAUH"], "locator": "DR1680 L41434–41830"},
         {"id": "TL-1681", "year": 1681, "date_label": "27 Feb & 10 Mar 1681", "title": "Pematokan hukum enklave Salido–Painan (CDXLVI & CDXLVII Radja Carbou sebagai vryheer); 214 budak tiba di tambang", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-SALIDO", "PL-PAINAN", "PL-TAMBANG_SALIDO"], "locator": "CD III CDXLVI–CDXLVII; DR1681"},
+        {"id": "TL-1681-BENCANA", "year": 1681, "date_label": "15–16 Des 1681", "title": "Gempa 7–8 menit & banjir bandang menjebol bendung Muaro Tambang Salido (pemicu ekologis krisis biaya)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-TAMBANG_SALIDO", "PL-SALIDO"], "locator": "NA 7964_0028"},
         {"id": "TL-1682", "year": 1682, "date_label": "6 Jan – 8 Jul 1682", "title": "Serah-terima Boven/Beneden Pagger (244 coppen, NA 7964_0055), dual-assayer Vogel–Hoffman, & inventaris Olitsch", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK", "PL-PADANG"], "locator": "NA 7964_0039/0041/0055/0056; NA 8488_0403; penelitian-salida-1682.md"},
+        {"id": "TL-1684-REMBAU", "year": 1684, "date_label": "2 Nov 1684", "title": "Thomas Dias kembali dari Pagger Oudjangh ke Malaka membawa 2 gesegelde blanco's untuk Rembau", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-MALAKA", "PL-SIAK_KUANTAN", "PL-PAGARUYUNG"], "locator": "GM IV L33960–33986"},
         {"id": "TL-1685", "year": 1685, "date_label": "1685", "title": "Kampanye Joan van Leene ke Banda Sapuluah–Air Haji; di Malaka Panglima Radja menyatakan Thomas Dias hanya ke Kuantan", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-BANDA_SAPULUAH", "PL-AIR_HAJI", "PL-SIAK_KUANTAN", "PL-MALAKA"], "locator": "NA 8681_0215–0332; NA 8064_0178"},
-        {"id": "TL-1686", "year": 1686, "date_label": "Apr–Sep 1686", "title": "Krisis Batang Kapas: Radja Piaman Para menjemput Limo Kaum + EIC (Potts/Bloome); muncul 7 halaman 'Pagaruyung' di SWK", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-BATANG_KAPAS", "PL-LIMO_KAUM", "PL-BANDA_SAPULUAH", "PL-SILEBAR"], "locator": "BL IOR G/35/198; NA 8492_0068, 0166–0176"},
-        {"id": "TL-1687", "year": 1687, "date_label": "24 Jun & 25 Jul 1687", "title": "Akta Submissie (sabuk 100 roeden & Hooge Raad) + tutup buku Effecten f 529.078 vs lastpost f 138.310 (NA 8492_0274)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK"], "locator": "CD III CDXCVIII; NA 8492_0260–0263, 0274"},
+        {"id": "TL-1686", "year": 1686, "date_label": "Apr–Sep 1686", "title": "Krisis Batang Kapas & banting-balik gelar Panglijma Tsjaia Radja (Baros–Silebar) ke Inggris (NA 8491_0323) vs surat Raja Banten di Silebar (BL IOR)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-BATANG_KAPAS", "PL-LIMO_KAUM", "PL-BANDA_SAPULUAH", "PL-SILEBAR"], "locator": "BL IOR G/35/198 L3 & L10; NA 8491_0323; NA 8492_0068"},
+        {"id": "TL-1687", "year": 1687, "date_label": "23 Jan – 25 Jul 1687", "title": "CD III CDXCVII (proyeksi retroaktif Stadhouder Baros–Silebar ke Groenewegen 1663), Akta Submissie (CDXCVIII), & tutup buku Effecten f 529.078 (NA 8492_0274)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK"], "locator": "CD III CDXCVII–CDXCVIII; NA 8492_0260–0263, 0274"},
         {"id": "TL-1690", "year": 1690, "date_label": "4 Agt 1690", "title": "17 orang budak Rote menebus kemerdekaan secara tunai (50 & 40 rx) agar tetap di Pantai Barat; di Baros dilantik Radia d'Ilhier", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BAROS"], "locator": "NA 8494_0183–0184; CD3 DXXXII"},
+        {"id": "TL-1693", "year": 1693, "date_label": "Jan–Mei 1693", "title": "7 traktat Vaandrig Joannes Sas di Nias memakai fiksi Stadhouder Minangkabau meski mengakui Nias belum pernah menjadi vasal raja mana pun", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-NIAS", "PL-PADANG"], "locator": "CD IV DIL–DLVI L2024–2031"},
         {"id": "TL-1695", "year": 1695, "date_label": "7 Jan 1695", "title": "Penghentian fase I: 92 budak tersehat (f 6.520:10:10) dikapalkan ke Batavia per Eenhoorn tanpa emansipasi", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BATAVIA"], "locator": "NA 8366_0014 (HTR-P2-08)"},
         {"id": "TL-1698", "year": 1698, "date_label": "19 Jun 1698", "title": "Akta Padang CD4 DXCVII memisahkan Panglima-radja, Dato Bandhara, Radja d'Ilier, Radja de Padang, & Radja Darat secara simultan", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG", "PL-BAROS"], "locator": "CD4 DXCVII L6305–6314; DXCIX L6597"},
         {"id": "TL-1702", "year": 1702, "date_label": "25 Sep 1702", "title": "Touan Kali Machamedsa & Padang Ganting merumuskan doktrin kesetaraan kuasa 'een gelijck gesag' raja darat vs panglima pesisir", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG_GANTING", "PL-PADANG", "PL-PAUH"], "locator": "NA 8368_0420–0450"},
+        {"id": "TL-1705-SALIDO", "year": 1705, "date_label": "30 Mar 1705", "title": "Denda 1 kepala kerbau & 1 budak oleh Panglima Zilida memicu rakyat Sungai Pagu & XIII Koto menghancurkan negeri Salido", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-SALIDO", "PL-SUNGAI_PAGU", "PL-XIII_KOTO", "PL-BATANG_KAPAS"], "locator": "NA 8498_0357"},
+        {"id": "TL-1717-DJAMILAN", "year": 1717, "date_label": "30 Nov 1717 – Des 1718", "title": "Surat Putri Djamilan (Pagger Oedjong) ke Malaka & penaklukan Johor oleh Radja Ketjil (Sultan Abduldjalim Alam)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-SIAK_KUANTAN", "PL-MALAKA"], "locator": "GM VII L13565–13583, L16241–16266, L21199"},
         {"id": "TL-1720", "year": 1720, "date_label": "18 Jan 1720", "title": "Panglima Sri Nara menyewa tambang Salido 80 rd/tahun (NA 8510_0030 HTR_DIVERIFIKASI_PENELITI; koreksi bacaan HTR 1739->1720)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-TAMBANG_SALIDO"], "locator": "NA 8510_0030 × GM VII L21287"},
         {"id": "TL-1732", "year": 1732, "date_label": "25 Apr – Nov 1732", "title": "Kapal Jagt Binnewijsend mengangkut 190 budak Madagaskar → 160 Padang → 154 Cingkuk → 151 penyintas (NA 11257 × 8526_0638)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-MADAGASKAR", "PL-PADANG", "PL-PULAU_CINGKUK"], "locator": "NA 11257; NA 8526_0638"},
         {"id": "TL-1733", "year": 1733, "date_label": "1733–1734", "title": "Sidang Vergaderinge van Justitie (6891_0683/0685), 't Huijs ten Donk (201/208), pindah RS, tutup buku f 171.441, & vonis 9372_0023", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX", "place_ids": ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK", "PL-BAROS"], "locator": "dari-sillida-1733.md; NA 6891_0683/0685; NA 9372_0023; NA 8528_0028"},
@@ -1541,17 +2070,41 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         {"id": "TL-1746", "year": 1746, "date_label": "17 Mar 1746", "title": "Laporan Padang–Baros pasca-perang awal 1740-an terkait dinamika emas dan pos Pantai Barat (NA 8547_0023)", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG", "PL-BAROS"], "locator": "NA 8547_0023"},
         {"id": "TL-1749", "year": 1749, "date_label": "31 Jan 1749", "title": "Jurnal & korespondensi Padang–Nias–Baros tentang arus niaga dan tenaga kerja Pantai Barat (NA 8550_0012)", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG", "PL-NIAS", "PL-BAROS"], "locator": "NA 8550_0012"},
         {"id": "TL-1756", "year": 1756, "date_label": "14 Des 1756", "title": "Register surat Padang mengenai komoditas emas dan lada Pantai Barat menjelang akhir dekade 1750-an (NA 8559_0029)", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG"], "locator": "NA 8559_0029"},
+        {"id": "TL-1758-REMBAU", "year": 1758, "date_label": "1 Jan 1758 – 11 Nov 1759", "title": "Kontrak VOC Malaka–Linggi–Rembau: Radja Hadil, Dain Cambodia, & Ampat Soekoh's (termasuk timah Sirimenanting)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-MALAKA", "PL-PAGARUYUNG"], "locator": "GM XIII L12461–12487; CD6 L8075–8140, L8810–8815"},
         {"id": "TL-1762", "year": 1762, "date_label": "18 Apr 1762", "title": "Boedel Cingkuk: 28 budak berpasangan keluarga & piutang komisi 5.116 rx atas D' konining van Zillida, Radja Carbouw, dkk.", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-PULAU_CINGKUK", "PL-PAINAN", "PL-SALIDO"], "locator": "NA 6855_0612–0613 (HTR-SLV-05/06)"},
         {"id": "TL-1767", "year": 1767, "date_label": "28 Feb 1767", "title": "Laporan Padang–Baros menyebut Radja van Troesang (Tarusan) serta aktivitas emas pesisir (NA 8572_0046)", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-TARUSAN", "PL-PADANG", "PL-BAROS"], "locator": "NA 8572_0046"},
         {"id": "TL-1782", "year": 1782, "date_label": "27 Nov 1782 (reg. 1784)", "title": "Emansipasi Dina van Padang di Ambon dengan bekal 25 rx (terpisah dari Diana van Padang Batavia 6847_0829)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-PADANG", "PL-AMBON"], "locator": "NA 6854_0765 (HTR-SLV-07)"},
+        {"id": "TL-1779-1785-REMBAU", "year": 1785, "date_label": "11 Agt 1779 & 19 Feb 1785", "title": "Kontrak Rembau: penolakan raja baru pasca-Radja Hadil (1779) lalu pengukuhan Sulthan Achmat Ibeni Radja Baijang (1785)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-MALAKA", "PL-PAGARUYUNG"], "locator": "CD6 L17761–17813, L23397–23448"},
     ]
 
     network_metrics = dict(viz.get("network_metrics", {}) or {})
     network_metrics["graph_v2_temporal"] = _compute_graph_v2_temporal(edges, nodes, places)
+    network_metrics["absence_risk_by_place"] = _compute_absence_risk_by_place(places, node_list, edges)
+    network_metrics["model_bridge_audit"] = _build_model_bridge_audit(places, edges, nodes, legacy_key_to_place_id)
 
+    rp_nodes = [n for n in node_list if n.get("role_category") == "FEMALE_ADAT_SOVEREIGN_OR_REGENT"]
+    rp_places = sorted({pid for n in rp_nodes for pid in (n.get("place_ids") or [])})
+    rp_years = [y for n in rp_nodes for y in (n.get("year_start"), n.get("year_end")) if isinstance(y, int)]
+    network_metrics["dh_typology_summary"] = {
+        "gender_breakdown": dict(Counter(n["gender"] for n in node_list if n["kind"] != "PLACE")),
+        "role_category_breakdown": dict(Counter(n["role_category"] for n in node_list if n["kind"] != "PLACE")),
+        "term_origin_breakdown": dict(Counter(n["term_origin"] for n in node_list if n["kind"] != "PLACE")),
+        "directed_edges_count": sum(1 for e in edges if e.get("directed") is True),
+        "undirected_edges_count": sum(1 for e in edges if e.get("directed") is False),
+        "direction_basis_breakdown": dict(Counter(e.get("direction_basis") for e in edges)),
+        "raja_perempuan_subgraph_summary": {
+            "node_count": len(rp_nodes),
+            "node_keys": [n["key"] for n in rp_nodes],
+            "connected_places": rp_places,
+            "year_span": [min(rp_years), max(rp_years)] if rp_years else None,
+            "epistemic_tier_breakdown": dict(Counter(n["epistemic_tier"] for n in rp_nodes)),
+        },
+    }
+
+    esta_linked_count = sum(1 for p in places if (p.get("external_ids") or {}).get("esta_location_id"))
     rel_counter = Counter(e["relation_status"] for e in edges if e["source_corpus"] == "G6")
     out = {
-        "schema": "westkust_graph_v2/1.1",
+        "schema": "westkust_graph_v2/1.2",
         "source_hashes": {
             "person_place_graph_source": _sha256(ROOT / "data/research/graph/person_place_graph_source.json"),
             "researcher_decisions_g6": _sha256(DECISIONS_G6_PATH),
@@ -1561,7 +2114,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         },
         "metadata": {
             "title": "Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (v2)",
-            "year_range": [1600, 1784],
+            "year_range": [1600, 1785],
             "legacy_key_to_place_id": legacy_key_to_place_id,
             "domains": [
                 {"id": "ALL", "label": "Semua Korpus (Lintas-Arsip)", "description": "Menampilkan seluruh jejaring dengan pemisahan badge domain dan lapis bukti."},
@@ -1582,13 +2135,30 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 {"id": "AUDIT_DITOLAK", "label": "Ditolak (Hanya Audit)", "color": "#b3261e"},
             ],
             "era_presets": [
-                {"id": "all", "label": "Semua (1600–1784)", "start": 1600, "end": 1784},
+                {"id": "all", "label": "Semua (1600–1785)", "start": 1600, "end": 1785},
                 {"id": "aceh", "label": "Pra-1663 (Aceh & Rantau Timur)", "start": 1600, "end": 1662},
                 {"id": "painan", "label": "1663–1681 (Kontrak Painan–G6)", "start": 1663, "end": 1681},
                 {"id": "enclave_eic", "label": "1682–1687 (Enklave & Krisis EIC)", "start": 1682, "end": 1687},
                 {"id": "salido_late", "label": "1688–1738 (Krisis & Likuidasi Salido)", "start": 1688, "end": 1738},
-                {"id": "post_mine", "label": "1739–1784 (Kroonenburg & Diaspora)", "start": 1739, "end": 1784},
+                {"id": "post_mine", "label": "1739–1785 (Kroonenburg & Diaspora)", "start": 1739, "end": 1785},
             ],
+            "fair_care_metadata": {
+                "dataset_version": "2.2.0",
+                "license": "CC-BY-4.0",
+                "citation": "Ikbal, M. (2026). Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (Graf v2). Silida.org.",
+                "persistent_project_url": "https://silida.org/atlas/riset/graf/",
+                "external_uri_status": f"INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_{esta_linked_count}_OF_{len(places)}",
+                "care_principles": {
+                    "collective_benefit": "Membuka jejak aktor lokal, perempuan adat, dan komunitas nagari tanpa memusatkan sejarah pada narasi kolonial tunggal.",
+                    "authority_to_control": "Memisahkan istilah administratif VOC dari gelar adat Minangkabau melalui atribut term_origin dan menjaga batas ranah studi.",
+                    "responsibility": "Menandai status epistemic_tier secara eksplisit agar pembacaan mesin HTR_UNCHECKED tidak diperlakukan setara dengan citra terverifikasi.",
+                    "ethics": "Menjaga martabat aktor perempuan serta pekerja yang diperbudak/terhukum tanpa penggabungan identitas spekulatif.",
+                },
+                "epistemic_audit_counts": {
+                    "nodes_by_tier": dict(Counter(n["epistemic_tier"] for n in node_list)),
+                    "edges_by_tier": dict(Counter(e["epistemic_tier"] for e in edges)),
+                },
+            },
         },
         "places": places,
         "nodes": node_list,
@@ -1626,6 +2196,8 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 {"id": "GUARD-CROSS-CORPUS", "title": "Pagar Lintas Korpus G6 ↔ Ranji 3D ↔ Salido", "summary": "Simpul G6 (ACT-CAND-*) tidak pernah dilebur diam-diam ke pemegang Ranji 3D (RANJI:*) atau aktor Salido (ENC:*); ko-kemunculan hanya ditautkan sebagai sisi hipotesis CROSS_CORPUS_CANDIDATE / CROSS_CORPUS_TITLE_FORM."},
                 {"id": "GUARD-TAPAN-HTR", "title": "Tiga Lurah Tapan vs Nomenklatur Modern Basa Ampek Balai", "summary": "Penyaringan 2.012 ZIP HTR VOC mencatat 0 kemunculan 'Basa Ampek Balai'/'Makhdum' di Pesisir Selatan; nama abad ke-17–18 adalah Tiga Loeras / Tappang (kecamatan dibentuk lewat PP 50/1999)."},
                 {"id": "GUARD-DINA-DIANA", "title": "Pemisahan Budak Perempuan Padang (Diana vs Dina)", "summary": "Diana van Padang (Batavia, NA 6847_0829) dan Dina van Padang (Ambon, NA 6854_0765) dijaga sebagai dua individu terpisah."},
+                {"id": "GUARD-RAJA-PEREMPUAN", "title": "Pemisahan Pemegang Gelar Radja Parampoan (1688–1721)", "summary": "Radja Parampoan merupakan jabatan politik perempuan multi-pemegang (bisa dipegang dua orang serentak di Padang 1705 maupun Indrapura 1707) dan dilarang dilebur lintas lokus atau dekade."},
+                {"id": "GUARD-RADJA-KETJIL-MELEWAR", "title": "Pemisahan 5 Radja Ketjil/Kitchil & Silensi Nama Melewar (1666–1785)", "summary": "Radja Ketjil penakluk Johor 1718 / penguasa Siak (Sultan Abduldjalim Alam, asuhan Putri Djamilan) dipisahkan tegas dari Orangcaya Quitchil (1666–1667), Touan Mameth Quitchil (1675), Radja Kitchil putra Panglima Radja (†1693), dan Setongel alias Radja Kitchil (Batahan 1693); sementara nama Melewar mencatat 0 kemunculan di korpus VOC lokal dibanding Radja Hadil (1758–1779) dan Sulthan Achmat Ibeni Radja Baijang (1785)."},
             ],
         },
         "summary": {
