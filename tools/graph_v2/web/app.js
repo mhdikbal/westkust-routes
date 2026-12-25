@@ -775,8 +775,8 @@
       .force('collision', d3.forceCollide().radius(22));
     state.simulation = sim;
 
-    // Pre-settle initial layout synchronously so viewport fits cleanly on first paint
-    sim.tick(160);
+    // Pre-settle lightly so viewport fits cleanly on first paint while keeping nodes alive
+    sim.tick(24);
 
     const fitGraphToViewport = (animate = false) => {
       if (!simNodes.length || !state.zoomBehavior) return;
@@ -889,6 +889,26 @@
     updatePositions();
     fitGraphToViewport(false);
     applyHighlight();
+    sim.alpha(0.45).alphaDecay(0.022).restart();
+
+    const physBtn = $('btn-toggle-physics');
+    if (physBtn) {
+      physBtn.textContent = 'Jeda Fisika';
+      physBtn.dataset.paused = '0';
+      physBtn.onclick = () => {
+        if (!state.simulation) return;
+        const paused = physBtn.dataset.paused === '1';
+        if (paused) {
+          state.simulation.alpha(0.45).restart();
+          physBtn.dataset.paused = '0';
+          physBtn.textContent = 'Jeda Fisika';
+        } else {
+          state.simulation.stop();
+          physBtn.dataset.paused = '1';
+          physBtn.textContent = 'Gerakkan Node';
+        }
+      };
+    }
   };
 
   const renderFlowView = (stage, sub) => {

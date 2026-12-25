@@ -1276,6 +1276,59 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 "is_identity_merge": False,
             })
 
+    # 4c. Pengayaan wilayah tipis (<= 2 aktor atau 0 bukti) dengan simpul aktor & EVENT_EVIDENCE terkurasi
+    sparse_enrichment = [
+        ("POL:AIR_HAJI_SOEKOE_1710", "Radja Aijerhadja, Suku Yang Ampek, & Penghulu Tiga Ibu (1710–1713)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-AIR_HAJI", "PL-BANDA_SAPULUAH", "PL-PADANG"], 1710, 1713, "NA 8501_0185; 8504_0126", "Korespondensi Melayu dari Air Haji bersama Panghulu Tiga Ibu, Suku Yang Ampek (soekoe Jangampat), 9 Penghulu Punggasan, dan 5 Penghulu Sungai Tunu."),
+        ("POL:RADJA_PALANGIT_SIKUMBANG_1711", "Jang Dipertuan Radja Palangit & Suku Sikumbang Nan Ampek (1711)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK"], 1711, 1711, "NA 8502_0306", "Surat 10 Okt 1711 kepada Opperhooft Nicolaas de Groot di Pulau Cingkuk yang menyinggung stammen Sicoembang Jangampat (Sikumbang Nan Ampek)."),
+        ("POL:SUKU_MAGEK_BAROS_1713", "Suku Magek (Magat Soekoe) & Radja Manoewarsah di Baros (1713)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-BAROS", "PL-SINGKIL"], 1713, 1713, "NA 8504_0223", "Laporan 24 Apr 1713 bahwa Suku Magek (magat soekoe) menetap di Baros melalui peranan Radja Manoewarsah di tengah kontrak pasokan papan Sontamas."),
+        ("POL:PADUCCA_MAGAT_1682", "Paducca Magat (Panglima Perang Padang–Pariaman, 1682–1684)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PADANG", "PL-PARIAMAN", "PL-LUBUK_ALUNG"], 1682, 1684, "NA 8488_0037, 0053, 0408; 8489_0512", "Panglima militer Padang yang memimpin 200–500 prajurit bersama Radja Boedjang dan menjadi saksi perjanjian di Pariaman/Tiku."),
+        ("EVD:PADANG_GANTING_1702", "Bukti Arsip Doktrin Een Gelijck Gesag Padang Ganting (NA 8368, 1702)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-PADANG_GANTING", "PL-PADANG", "PL-PAUH"], 1702, 1702, "NA 8368_0420-0450", "Surat & pemeriksaan 25 Sep 1702 mengenai keabsahan surat dan kesetaraan kuasa (een gelijck gesag) antara raja darat dan Panglima pesisir."),
+        ("EVD:BATIPUAH_SUNGAI_TARAB_1676", "Bukti GM IV Mobilisasi Batipuah & Sungai Tarab ke Ulakan–Pariaman (1676)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-BATIPUAH", "PL-SUNGAI_TARAB", "PL-ULAKAN", "PL-PARIAMAN"], 1676, 1676, "GM IV L3224–3255 (23 Nov 1676)", "Catatan Generale Missiven tentang kebuntuan empat rijxraden dan pengiriman pasukan oleh Bandhara Panjangh (Batipuah) serta Bandara Pouty (Sungai Tarab)."),
+        ("EVD:SIAK_KUANTAN_MALAKA_1685", "Bukti Rantau Timur: Ekspedisi Kuantan & Sanggahan Malaka (NA 8064, 1685)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-SIAK_KUANTAN", "PL-MALAKA", "PL-PAGARUYUNG"], 1663, 1685, "NA 7612_0404; 8589_0076; 8064_0178", "Laporan Pantai Timur/Malaka tentang jangkauan ekspedisi Thomas Dias hingga Kuantan dan pengakuan atas nama Pagaruyung di Rantau Timur."),
+        ("EVD:SINGKIL_CHINCOL_1712", "Bukti HTR Mobilisasi 400 Onderdanen Singkil/Chincol (NA 8503_0143, 1712)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-SINGKIL", "PL-BAROS"], 1712, 1712, "NA 8503_0143", "Laporan VOC 1712 mengenai pergerakan penghulu bersama sekitar 400 onderdanen dari Singkil/Chincol ke pedalaman."),
+        ("EVD:XIII_KOTO_SOLOK_1668", "Bukti Kontrak & Jalur Pedalaman XIII Koto / Kubuang Tigo Baleh", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-XIII_KOTO", "PL-PADANG", "PL-PAUH"], 1668, 1760, "CD2–CD6; linimasa_events.csv", "Simpul penghubung pedalaman Kubuang Tigo Baleh/XIII Koto dalam alur niaga emas dan konflik dengan pesisir Padang–Pauh."),
+        ("EVD:LUBUK_ALUNG_1680", "Bukti Poros Lubuk Alung antara Padang, Pauh, & Pariaman", "EVENT_EVIDENCE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-LUBUK_ALUNG", "PL-PARIAMAN", "PL-PAUH"], 1680, 1741, "CD3–CD5; NA 8488", "Koridor penghubung pesisir Padang–Pauh menuju Ulakan–Pariaman dalam pergerakan pasukan dan kontrak damai."),
+    ]
+    for k, lbl, kind, dom, tier, pids, y1, y2, loc_s, note in sparse_enrichment:
+        doms = _domains_list(dom, pids)
+        add_node({
+            "key": k,
+            "kind": kind,
+            "label": lbl,
+            "domain": dom,
+            "domains": doms,
+            "epistemic_tier": tier,
+            "identity_status": "EVIDENCE_LOCUS_VERIFIED" if kind == "EVENT_EVIDENCE" else "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y1,
+            "year_end": y2,
+            "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+            "source_locator": loc_s,
+            "anti_conflation_note": note,
+            "researcher_gloss": _attach_gloss(lbl, kind, glosses_v2),
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"SPR-{k}-{pl}",
+                "source": k,
+                "target": pl,
+                "edge_kind": "EVIDENCE_PLACE_LINK" if kind == "EVENT_EVIDENCE" else "POLITY_OR_COUNCIL_ATTESTATION",
+                "label": f"Bukti arsip ({y1}" + (f"–{y2}" if y2 != y1 else "") + ")" if kind == "EVENT_EVIDENCE" else f"Atestasi ({y1}" + (f"–{y2}" if y2 != y1 else "") + ")",
+                "domain": dom,
+                "domains": doms,
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y1,
+                "year_end": y2,
+                "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+                "source_locator": loc_s,
+                "quote": note,
+                "anti_conflation_note": note,
+                "is_identity_merge": False,
+            })
+
     # Structural separation & coalition edges
     structural_edges = [
         ("STRUCT-PADANG1698-1", "COUNCIL:PADANG_1698_PANGLIMA_RADJA", "COUNCIL:PADANG_1698_RADJA_DILIER", "SYNCHRONIC_SEPARATION", "Terpisah dalam tanda tangan CD4 DXCVII (19 Jun 1698)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG"], 1698, 1698, "CD4.md L6305-6314"),

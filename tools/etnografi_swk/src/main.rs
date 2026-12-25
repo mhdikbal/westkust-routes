@@ -187,6 +187,29 @@ pub fn build_bundle(root: &Path) -> Result<(String, usize, usize, usize), String
     let pop = csv_to_objects(&pop_raw)?;
     let bg = csv_to_objects(&bg_raw)?;
 
+    for row in soekoe.iter().chain(pop.iter()) {
+        for (k, v) in row {
+            if k == "verbatim_excerpt" && v.trim_start().starts_with('|') {
+                return Err(format!("Broken markdown table fragment in verbatim_excerpt: {}", v));
+            }
+        }
+    }
+
+    let mut seen_pop = std::collections::HashSet::new();
+    for row in &pop {
+        let get = |key: &str| -> String {
+            row.iter().find(|(k, _)| k == key).map(|(_, v)| v.clone()).unwrap_or_default()
+        };
+        let pclass = get("population_class");
+        if pclass != "POPULASI_SIPIL_NAGARI" && pclass != "GARNISUN_MILITER_VOC" {
+            return Err(format!("Invalid population_class '{}' in {}", pclass, get("record_id")));
+        }
+        let dedup_key = (get("place_std"), get("year_or_era"), get("numeric_excerpt"), get("source_citation"));
+        if !seen_pop.insert(dedup_key.clone()) {
+            return Err(format!("Duplicate population row detected: {:?}", dedup_key));
+        }
+    }
+
     let json = format!(
         "{{\n  \"metadata\": {{\n    \"module\": \"/atlas/riset/etnografi/\",\n    \"epistemic_boundary\": \"Terpisah penuh dari tesis S2 akuntansi kritis (Calculative Enclosure Salido); entri HTR berstatus HTR_UNCHECKED hingga cek citra NA; cacah populasi tidak dijumlahkan lintas abad.\"\n  }},\n  \"counts\": {{\n    \"soekoe_rows\": {},\n    \"population_rows\": {},\n    \"bg_catalog\": {}\n  }},\n  \"soekoe_rows\": {},\n  \"population_rows\": {},\n  \"bg_catalog\": {},\n  \"gaps_bundle\": {}\n}}\n",
         soekoe.len(),
@@ -256,8 +279,10 @@ mod tests {
         let root = repo_root();
         let (json, s_cnt, p_cnt, b_cnt) = build_bundle(&root).expect("corpus valid");
         assert!(s_cnt >= 6, "expected >= 6 soekoe rows, got {}", s_cnt);
-        assert!(p_cnt >= 40, "expected >= 40 population rows, got {}", p_cnt);
+        assert!(p_cnt >= 8, "expected >= 8 cleansed population rows, got {}", p_cnt);
         assert!(b_cnt >= 8, "expected >= 8 BG catalog rows, got {}", b_cnt);
         assert!(json.contains("\"module\": \"/atlas/riset/etnografi/\""));
+        assert!(json.contains("POPULASI_SIPIL_NAGARI"));
+        assert!(json.contains("GARNISUN_MILITER_VOC"));
     }
 }
