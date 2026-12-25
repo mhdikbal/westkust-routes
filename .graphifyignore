@@ -1,0 +1,19 @@
+# Cakupan graf: kode, tes, dan dokumen kerja kecil. Korpus besar dan keluaran sementara tidak ikut (pemindaian >2000 berkas tidak menghasilkan simpul).
+outputs/
+docs/DR/
+docs/cd/
+docs/Plakaatboek/
+docs/DH/
+docs/archive/
+docs/*.pdf
+docs/*.jpg
+docs/*.txt
+data/salido_solver_snapshot/
+data/sources/
+node_modules/
+frontend/node_modules/
+**/node_modules/
+*.sqlite
+*.csv
+tools/adat_viz/data/viz_data.json
+tools/graph_v2/web/assets/visuals/plotly.min.js
