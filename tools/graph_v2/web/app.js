@@ -108,18 +108,18 @@
     {
       id: 'BIF-1681-EKO',
       category: 'Ekologi & Tambang',
-      tier: 'HTR_UNCHECKED',
+      tier: 'HTR_DIVERIFIKASI_PENELITI',
       placeIds: ['PL-TAMBANG_SALIDO', 'PL-SALIDO', 'PL-PULAU_CINGKUK', 'PL-BATAVIA'],
       lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
-      lorenzLabel: 'Bifurkasi Kompound (Prop. 1)',
+      lorenzLabel: 'Bifurkasi Kompound (GM V + Citra NA Verif)',
       lorenzCheck: 'L1:PARTIAL · L2:PASS · L3:PASS · L5:PASS',
       decade: '1680-an',
       yearStart: 1681,
       yearEnd: 1695,
       spanLabel: '1681–1695',
       title: 'Gempa 7 Menit & Banjir Bendung Tambang (1681) → Krisis Biaya & Tutup Fase I (1695)',
-      summary: 'Gempa 15 Des 1681 & banjir bandang 16 Des 1681 menjebol bendung Muaro Tambang, disusul wafatnya 1 perajin genteng Tionghoa & hujan 1690 (150 budak sakit). Uji Lorenz (Proposisi 1): amplifikasi kumulatif multi-guncangan ekologis + korupsi hingga 92 budak dikapalkan ke Batavia (1695).',
-      locators: 'NA 7964_0028 (HTR_UNCHECKED); GM V: 414; NA 8366_0014 (HTR-P2-08)',
+      summary: 'Gempa 15 Des 1681 & banjir bandang 16 Des 1681 menjebol bendung Muaro Tambang, disusul hujan deras Nov–Des 1690 (GM V: 414; 150 budak sakit). Uji Lorenz (Proposisi 1): amplifikasi kumulatif multi-guncangan ekologis + korupsi hingga 92 budak dikapalkan ke Batavia (1695, citra NA 8366_0014 diverifikasi).',
+      locators: 'GM V hlm. 414; NA 8366_0014 (HTR-P2-08, verif); pendamping NA 7964_0028',
     },
     {
       id: 'BIF-1686-BANTEN',
@@ -140,18 +140,18 @@
     {
       id: 'BIF-1692-ADAT',
       category: 'Adat & Kehormatan',
-      tier: 'HTR_UNCHECKED',
+      tier: 'KORPUS_CETAK',
       placeIds: ['PL-AIR_HAJI', 'PL-INDRAPURA', 'PL-PADANG', 'PL-SALIDO'],
       lorenzVerdict: 'DAMPED_OR_POST_HOC_CONTROL',
-      lorenzLabel: 'Kontrol Teredam Sebagian (Damped)',
+      lorenzLabel: 'Kontrol Teredam (Saksi Cetak GM V)',
       lorenzCheck: 'L1:PASS · L2:PASS · L3:PARTIAL · L5:FAIL',
       decade: '1690-an',
       yearStart: 1690,
       yearEnd: 1695,
       spanLabel: '1690–1695',
       title: 'Penggeledahan Rumah Radja Parampoan (25 Apr 1692) & Pembelotan 300 Rumah Tangga',
-      summary: 'Penggeledahan 1 rumah Radja Parampoan di Air Haji oleh Resident Boxel & upaya penangkapan Pardana Mantri (25 Apr 1692) memicu pembelotan Pardana Mantri (300 rumah tangga) ke Inggris, tetapi amarah Panglima Radja & Radja Parampoan berhasil diredam (“diverteren”) oleh Padang (kontrol gangguan teredam sebagian).',
-      locators: 'NA 8496_0078 & _0081 (HTR_UNCHECKED)',
+      summary: 'Saksi cetak GM V (11 Des 1692, hlm. 539) & surat NA 8496 mencatat tindakan Resident Boxel di Air Haji terhadap Radja Mangsor & Radja Parampoan memicu pembelotan Pardana Mentry (300 rumah tangga) ke Inggris, sementara amarah Panglima Radja diredam (“diverteren”) Padang.',
+      locators: 'GM V hlm. 539 (L24712–24720); pendamping NA 8496_0078 & _0081',
     },
     {
       id: 'BIF-1705-KERBAU',
@@ -284,18 +284,18 @@
     {
       id: 'BIF-1713-NISAN',
       category: 'Simbolik & Blokade Darek',
-      tier: 'HTR_UNCHECKED',
+      tier: 'KORPUS_CETAK',
       placeIds: ['PL-PARIAMAN', 'PL-PAUH', 'PL-BATIPUAH', 'PL-PAGARUYUNG', 'PL-SURUASO', 'PL-SUNGAI_TARAB', 'PL-ULAKAN', 'PL-PADANG'],
       lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
-      lorenzLabel: 'Bifurkasi Simbolik Multi-Nagari (Provisional)',
+      lorenzLabel: 'Bifurkasi Simbolik (Saksi Cetak GM VII)',
       lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:GENERATIVE · L5:PASS',
       decade: '1710-an',
       yearStart: 1712,
       yearEnd: 1713,
       spanLabel: '1712–1713',
       title: 'Sitaan 2 Batu Nisan Priaman (1712–1713) → Blokade Darek & Jalur Damai Putri Jamilan',
-      summary: 'Sitaan 2 batu nisan hadiah Aceh memicu blokade jalan dagang Darek–Agam & serbuan Suruaso ke Pauh, lalu dibelokkan oleh surat damai Putri Jamilan dan intelijen dagang Tuan Kadi Solok.',
-      locators: 'NA 8504_0033, 0114–0119, 0146, 0155–0167, 0281–0368 (HTR_UNCHECKED)',
+      summary: 'Saksi cetak GM VII (20 Nov 1713, hlm. 15) mencatat tuntutan pengembalian 2 graffsteenen Priaman, mediasi Sultan Indrapura, & serbuan Radja Soeroewassa ke Pauh; pendamping NA 8504 memuat surat damai Putri Jamilan & intelijen dagang Tuan Kadi Solok.',
+      locators: 'GM VII hlm. 15 (L825–849); pendamping NA 8504_0033–0368',
     },
     {
       id: 'BIF-1732-BINNEWIJSEND',
@@ -3068,14 +3068,14 @@
       return `
         <div class="visual-stage-box is-entering">
           <div class="dhlab-kpi-row">${kpisHtml}</div>
-          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225o" title="${esc(m.title)}" loading="lazy"></iframe>
+          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225p" title="${esc(m.title)}" loading="lazy"></iframe>
           ${spotHtml}
           <div class="dhlab-caution-box"><strong>Pagar Historiografis:</strong> ${esc(m.caution || '')}</div>
           <div class="visual-caption-bar">
             <span class="muted-note">Seluruh metrik bersumber langsung dari korpus lokal tanpa pemaksaan hukum universal.</span>
             <div class="visual-caption-actions">
-              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261225o" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
-              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261225o" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
+              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261225p" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
+              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261225p" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
             </div>
           </div>
         </div>`;
