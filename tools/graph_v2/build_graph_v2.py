@@ -1392,6 +1392,8 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         gt_count += 1
 
     # 23 VOC Misconduct cases
+    place_by_id = {p["place_id"]: p for p in places}
+    colonial_malfeasance_cases: list[dict] = []
     mc_count = 0
     for c in enc["voc_misconduct"]["cases"]:
         mc_id = c["misconduct_id"]
@@ -1406,6 +1408,8 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "domain": "ENCLOSURE_SALIDO",
             "epistemic_tier": tier,
             "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "term_origin": "VOC_COLONIAL_TERM",
+            "role_category": "COLONIAL_OFFICIAL_MALFEASANCE",
             "place_id": pids[0],
             "place_ids": pids,
             "year_start": y,
@@ -1414,6 +1418,24 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "source_locator": f"{c.get('source_citation','')} ({c.get('file_path','')}:{c.get('line_start','')}-{c.get('line_end','')})",
             "quote": (c.get("verbatim_quote") or "")[:240],
             "anti_conflation_note": f"{c.get('category','')}: {c.get('modus_operandi','')}",
+        })
+        colonial_malfeasance_cases.append({
+            "case_id": mc_id,
+            "node_key": nkey,
+            "actor_bloc": "VOC",
+            "category": (c.get("category") or "VOC_MISCONDUCT").strip(),
+            "year": y,
+            "date_label": (c.get("date_label") or str(y)).strip(),
+            "place_ids": pids,
+            "place_labels": [place_by_id[pid]["canonical_label"] for pid in pids if pid in place_by_id],
+            "actors": (c.get("officials_and_actors") or mc_id).strip(),
+            "modus_operandi": (c.get("modus_operandi") or "").strip(),
+            "institutional_response": (c.get("batavia_or_audit_response") or "").strip(),
+            "epistemic_tier": tier,
+            "source_citation": (c.get("source_citation") or "").strip(),
+            "file_path": (c.get("file_path") or "").strip(),
+            "line_ref": f"{c.get('line_start','')}-{c.get('line_end','')}",
+            "verbatim_excerpt": (c.get("verbatim_quote") or "").strip(),
         })
         for pl in pids:
             add_edge({
@@ -1435,6 +1457,85 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 "is_identity_merge": False,
             })
         mc_count += 1
+
+    # Colonial & Foreign Malfeasance Corpus (EIC, VOC luar Salido, & Perantara Asing)
+    mal_csv_path = ROOT / "data/research/colonial_foreign_malfeasance_corpus.csv"
+    mal_count = 0
+    if mal_csv_path.is_file():
+        with mal_csv_path.open(encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                cid = (row.get("case_id") or "").strip()
+                if not cid:
+                    continue
+                y_raw = (row.get("year") or "1700").strip()
+                y = int(y_raw) if y_raw.isdigit() else 1700
+                tier = (row.get("epistemic_tier") or "KORPUS_CETAK").strip()
+                bloc = (row.get("actor_bloc") or "VOC").strip()
+                raw_pids = [p.strip() for p in (row.get("place_ids") or "").split(";") if p.strip() in place_by_id]
+                pids = raw_pids or ["PL-PADANG"]
+                nkey = f"MAL:{cid}"
+                dom = "ENCLOSURE_SALIDO" if "PL-SALIDO" in pids else "PAINAN_PASISIA"
+                term_orig = "VOC_COLONIAL_TERM" if bloc == "VOC" else "MIXED"
+                role_cat = (
+                    "EIC_RESIDENT_PRIVATE_TRADE" if bloc == "EIC"
+                    else ("FOREIGN_INTERMEDIARY" if bloc == "FOREIGN_INTERMEDIARY" else "COLONIAL_OFFICIAL_MALFEASANCE")
+                )
+                add_node({
+                    "key": nkey,
+                    "kind": "EVENT_EVIDENCE",
+                    "label": f"[{cid}] {row.get('actors', cid)} ({row.get('date_label', y)})",
+                    "domain": dom,
+                    "epistemic_tier": tier,
+                    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+                    "term_origin": term_orig,
+                    "role_category": role_cat,
+                    "place_id": pids[0],
+                    "place_ids": pids,
+                    "year_start": y,
+                    "year_end": y,
+                    "source_corpus": f"MALFEASANCE_{bloc}",
+                    "source_locator": f"{row.get('source_citation','')} ({row.get('file_path','')}:{row.get('line_ref','')})",
+                    "quote": (row.get("verbatim_excerpt") or "")[:240],
+                    "anti_conflation_note": f"{row.get('category','')}: {row.get('modus_operandi','')}",
+                })
+                for pl in pids:
+                    add_edge({
+                        "edge_id": f"MAL-{cid}-{pl}",
+                        "source": nkey,
+                        "target": pl,
+                        "edge_kind": "COLONIAL_FOREIGN_MALFEASANCE",
+                        "label": f"[{bloc}] {row.get('category', '')} ({y})",
+                        "domain": dom,
+                        "epistemic_tier": tier,
+                        "relation_status": "ARCHIVAL_ATTESTATION",
+                        "place_ids": [pl],
+                        "year_start": y,
+                        "year_end": y,
+                        "source_corpus": f"MALFEASANCE_{bloc}",
+                        "source_locator": row.get("source_citation", ""),
+                        "quote": (row.get("modus_operandi") or "")[:220],
+                        "anti_conflation_note": row.get("institutional_response", ""),
+                        "is_identity_merge": False,
+                    })
+                colonial_malfeasance_cases.append({
+                    "case_id": cid,
+                    "node_key": nkey,
+                    "actor_bloc": bloc,
+                    "category": (row.get("category") or "").strip(),
+                    "year": y,
+                    "date_label": (row.get("date_label") or str(y)).strip(),
+                    "place_ids": pids,
+                    "place_labels": [place_by_id[pid]["canonical_label"] for pid in pids if pid in place_by_id],
+                    "actors": (row.get("actors") or cid).strip(),
+                    "modus_operandi": (row.get("modus_operandi") or "").strip(),
+                    "institutional_response": (row.get("institutional_response") or "").strip(),
+                    "epistemic_tier": tier,
+                    "source_citation": (row.get("source_citation") or "").strip(),
+                    "file_path": (row.get("file_path") or "").strip(),
+                    "line_ref": (row.get("line_ref") or "").strip(),
+                    "verbatim_excerpt": (row.get("verbatim_excerpt") or "").strip(),
+                })
+                mal_count += 1
 
     # 25 Raad van Justitie verdicts
     rvj_count = 0
@@ -1624,6 +1725,11 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("COUNCIL:BAROS_1690_RADIA_DILHIER", "Radia d'Ilhier (Mage Radia) — Baros (CD3 DXXXII 1690 & CD4 DXCIX 1698)", "COUNCIL_OFFICE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-BAROS"], 1690, 1698, "CD3.md L23549-23638; CD4.md L6597", "Pasangan dualistik Radia d'Houlou di Baros; dibedakan eksplisit dari orangkaya Panglima-radja Padang dan Radja d'Ilier Padang."),
         ("EIC:POTTS_BLOOME_1686", "Samuel Potts & Benjamin Bloome (EIC Batang Kapas–Silebar, 1686)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-BATANG_KAPAS", "PL-SILEBAR", "PL-INDRAPURA"], 1686, 1687, "BL IOR G/35/198 ff. 87-90; NA 8492_0166-0176", "Surat 18 Sep 1686 (Bloome) menelanjangi klaim penyerahan Baros–Silebar dan menyebut posisi Batang Kapas sekadar 'Bravado' tanpa kemampuan militer melawan 'first Possession' VOC."),
         ("PGY:PIAMAN_PARA_1686", "Radja Piaman Para & 10/11 Mantri Banda Sapuluah (Rekrutmen Limo Kaum 1686)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_DIVERIFIKASI_PENELITI", ["PL-BANDA_SAPULUAH", "PL-BATANG_KAPAS", "PL-LIMO_KAUM"], 1686, 1687, "NA 8492_0068 L19-37; NA 8492_0166-0170", "Elite Banda Sapuluah yang menjemput utusan kecil Limo Kaum (Radjas Duachelas: cegam gam & celikan) ke Batang Kapas — contoh politisasi legitimasi dari bawah."),
+        ("PGY:MONANCABO_1600_1632", "Fase Pra-Pagaruyung: Monancabo / Manincabo (0 Kemunculan Pagaruyung, 1600–1632)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-PADANG", "PL-PARIAMAN", "PL-ACEH"], 1600, 1632, "DR1624–1634; CD I; audit-sultan-alif L41–52", "Catatan pelaut Portugis (1512+) dan laporan awal VOC (1600–1632) memakai nama kolektif Monancabo/Manincabo dengan 0 kemunculan toponim Pagaruyung."),
+        ("PGY:ACEH_JAMES_1615_NO_PGY", "Surat Emas Iskandar Muda ke Raja James I: Klaim Barus–Silebar Tanpa Pagaruyung (1615)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-ACEH", "PL-PAGARUYUNG", "PL-BAROS", "PL-TIKU", "PL-PARIAMAN", "PL-INDRAPURA", "PL-SILEBAR"], 1615, 1615, "MS. Laud Or. b. I (R); biostor-176520.md L1215–1240", "Surat diplomatik 1615/1024 H mencantumkan Barus–Silebar sebagai pihak maghrib Aceh tanpa menyebut Pagaruyung, sekaligus menolak izin dagang Inggris di Tiku–Pariaman ('negri dusun, lagi jauh deri-pada kita')."),
+        ("PGY:SOLTAN_PAGAROYONGH_1641", "Soltan Pagaroyongh — Coninck der Manicabersen in Andragirj (10 Mei 1641)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-INDERAGIRI", "PL-BATAVIA"], 1641, 1641, "DR1640–1641 L15092–15115", "Penyebutan perdana toponim Pagaruyung dalam korpus cetak VOC melalui Rantau Timur (Inderagiri): mengutus Nachoda Poete ke GG Antonio van Diemen dengan ungkapan 'Batavia is Pagaroyongh ende Pagaroyongh is Batavia', 33 tahun sebelum wafatnya Kaisar 1674."),
+        ("PGY:RADJA_PAGGER_OEDJONG_1663", "Radja Pagger Oedjong & 4 Subalterne Regenten via Jambi (17 Mei 1663)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-JAMBI"], 1663, 1663, "DR1663 L9977–9985; pendamping HTR NA 7612_0404", "Laporan residen VOC Evert Michiels dari Jambi mencatat pemberontak Tanjung–Kumang bersekutu dengan 1 dari 4 subalterne regenten di bawah Radja Pagger Oedjong (disebut penguasa emas dan lada timur–barat Sumatra)."),
+        ("PGY:BUNGA_SETANGKAI_1669", "Siry Sulthan Agmettha — Takhta 'Een Bondel Bloemkens' / Bunga Setangkai (1669)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-SUNGAI_TARAB", "PL-PADANG"], 1669, 1669, "DR1668–1669 L14166–14203", "Surat resmi 26 Sep 1076 H (dimuat 19 Mar 1669) ditulis di atas takhta 'een bondel bloemkens' (Bunga Setangkai), menyebut leluhur Iskandar Sulcornenny dan menegaskan Jacob Pits (Panglima Tsiaya Radja) sebagai wakil di pesisir."),
         ("PGY:ZULTHAN_CALIFATOELA_1679", "Zulthan Califatoela (Utusan Hulu Batang Hari ke Batavia, 1679)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-JAMBI", "PL-BATAVIA", "PL-PAGARUYUNG"], 1679, 1679, "DR1679 L14732-14761", "Mengirim 2 duta lewat Jambi menagih uang tahunan Baros–Silebar; ditolak Batavia sesudah audit Padang (DR1679)."),
         ("PGY:EAST_DIAS_1685", "Panglima Radja vs Ekspedisi Thomas Dias (Kuantan bukan Pagaruyung, 1685)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-SIAK_KUANTAN", "PL-MALAKA", "PL-PAGARUYUNG"], 1683, 1685, "NA 7612_0404 (1663); 8589_0076 (1683); 8064_0178 (1685)", "Toponim Pagaruyung hadir perdana di Rantau Timur (1641–1685); pada 8064_0178 Panglima Radja menyanggah bahwa Dias hanya sampai Kuantan."),
         ("PGY:PADANG_GANTING_1702", "Touan Kali Machamedsa & Penghulu Padang Ganting (Doktrin Een Gelijck Gesag, 1702)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-PADANG_GANTING", "PL-PADANG", "PL-PAUH"], 1702, 1702, "NA 8368_0420-0450", "Membongkar surat palsu dan merumuskan doktrin kesetaraan kuasa (een gelijck gesag) antara raja darat dan Panglima pesisir."),
@@ -2040,33 +2146,41 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
     dangling_audit = [e["edge_id"] for e in g6_audit_edges if e["source"] not in node_key_set or e["target"] not in node_key_set]
     empty_places = [p["place_id"] for p in places if p["connected_node_count"] == 0 and p["connected_edge_count"] == 0]
 
-    # Timeline (1600–1784) covering all domains
+    # Timeline (1600–1785) covering all domains
     timeline = [
+        {"id": "TL-1600-MONANCABO", "year": 1600, "date_label": "1600–1632", "title": "Fase Pra-Pagaruyung (Monancabo / Manincabo): sumber awal Portugis (1512+) & VOC memakai nama kolektif Monancabo/Manincabo dengan 0 kemunculan toponim Pagaruyung", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-PADANG", "PL-PARIAMAN", "PL-ACEH"], "locator": "DR1624–1634; CD I; audit-sultan-alif L41–52"},
         {"id": "TL-1600", "year": 1600, "date_label": "1600–1637", "title": "Kontrak lada awal VOC–Aceh & hegemoni Iskandar Muda atas pantai barat", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG"], "locator": "CD I"},
+        {"id": "TL-1615-ACEH-JAMES", "year": 1615, "date_label": "1615 (1024 H)", "title": "Surat Emas Sultan Iskandar Muda ke Raja James I: klaim diplomatik Aceh atas Barus–Pasaman–Tiku–Pariaman–Salido–Indrapura–Silebar tanpa menyebut Pagaruyung", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-PAGARUYUNG", "PL-BAROS", "PL-TIKU", "PL-PARIAMAN", "PL-INDRAPURA", "PL-SILEBAR"], "locator": "MS. Laud Or. b. I (R); biostor-176520.md L1215–1240"},
         {"id": "TL-1636", "year": 1636, "date_label": "27 Des 1636 – Feb 1641", "title": "Wafat Iskandar Muda (1636) & Iskandar Thani (1641): kebangkitan oligarki orang kaya era Sultanah Safiyat al-Din (Djajadiningrat; Lombard)", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-TIKU", "PL-PARIAMAN", "PL-PADANG"], "locator": "Djajadiningrat L4928, L5486–5506; Lombard L5331–5360"},
         {"id": "TL-1639-TANCAS", "year": 1639, "date_label": "12 Jan 1639", "title": "Radja Tancas diampuni Sultan Iskandar Thani & memesan cincin intan lewat piutang VOC (2.100 real & 90 bahar lada)", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-PARIAMAN"], "locator": "GM II hlm. 3–4 (L442–462)"},
-        {"id": "TL-1641", "year": 1641, "date_label": "10 Mei 1641", "title": "Penyebutan perdana 'Soltan Pagaroyongh' dalam korpus VOC melalui Inderagiri (Rantau Timur)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-INDERAGIRI", "PL-PAGARUYUNG"], "locator": "DR1640–1641 L15100"},
+        {"id": "TL-1641", "year": 1641, "date_label": "10 Mei 1641", "title": "Penyebutan perdana 'Soltan Pagaroyongh' dalam korpus VOC melalui Inderagiri (Rantau Timur) dengan ungkapan 'Batavia is Pagaroyongh ende Pagaroyongh is Batavia'", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-INDERAGIRI", "PL-PAGARUYUNG", "PL-BATAVIA"], "locator": "DR1640–1641 L15092–15115"},
         {"id": "TL-1648-TANCAS", "year": 1648, "date_label": "Mar 1648", "title": "Surat Radja Tanckas ke Batavia menagih 28 bahar lada Padang–Pulau Cingkuk lewat jung Pariaman", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PARIAMAN", "PL-PADANG", "PL-PULAU_CINGKUK"], "locator": "DR1647–1648 hlm. 42–44 (L2645–2745)"},
         {"id": "TL-1659", "year": 1659, "date_label": "20 Jun / 5 Okt 1659", "title": "Traktat VOC–Sultanah Aceh pasca-Perang Perak (beban ganti rugi 49.518 Real di Pantai Barat → loji Padang 1660 & ledakan 1660–1663)", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-ACEH", "PL-SALIDO", "PL-PARIAMAN", "PL-TIKU", "PL-PADANG"], "locator": "CD II L7353–7485; De Leeuw L476–635"},
+        {"id": "TL-1663-PAGGER-OEDJONG", "year": 1663, "date_label": "17 Mei 1663", "title": "Laporan Evert Michiels dari Jambi mencatat Radja Pagger Oedjong beserta 4 subalterne regenten di hulu Tanjung–Kumang", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-JAMBI"], "locator": "DR1663 L9977–9985; pendamping HTR NA 7612_0404"},
         {"id": "TL-1663", "year": 1663, "date_label": "6 Jul 1663", "title": "Traktat Painan (Jan van Groenewegen): koalisi pesisir anti-Aceh tanpa gelar Stadhouder maupun klaim Baros–Silebar; di timur muncul 'Radja Pagger Oedjong' via Jambi", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAINAN", "PL-PADANG", "PL-TIKU", "PL-INDRAPURA", "PL-JAMBI"], "locator": "CD II hlm. 251 (L11785–11950); DR1663 L9977; NA 7612_0404"},
         {"id": "TL-1667", "year": 1667, "date_label": "Feb & 25 Jul 1667", "title": "Kelahiran fiksi hukum Stadhouder VOC di era Jacob Pits (Bintara radja / Panglima Tsjaja Radja) atas nama Coning der Westerstranden", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-SALIDO", "PL-PADANG", "PL-PULAU_CINGKUK", "PL-PAGARUYUNG"], "locator": "GM III L34021–34022; CD II CCCXVI L16840–16913"},
+        {"id": "TL-1669-BUNGA-SETANGKAI", "year": 1669, "date_label": "26 Sep 1076 H / 19 Mar 1669", "title": "Surat Siry Sulthan Agmettha ditulis di takhta 'een bondel bloemkens' (Bunga Setangkai) yang menegaskan Jacob Pits sebagai wakil pesisir", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-SUNGAI_TARAB", "PL-PADANG"], "locator": "DR1668–1669 L14166–14203"},
         {"id": "TL-1673-INDRAPURA-ACEH", "year": 1673, "date_label": "20 Jun 1673", "title": "Surat historis Sultan Muhammad Syah Indrapura mengurai pertalian dinasti Indrapura–Aceh serta asal-usul Sri Nara & Panglima Radja", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-INDRAPURA", "PL-ACEH", "PL-SALIDO", "PL-SUNGAI_PAGU", "PL-PADANG"], "locator": "DR1673 hlm. 158–164 (L8140–8435)"},
-        {"id": "TL-1674", "year": 1674, "date_label": "17 Nov 1674", "title": "Wafatnya Kaisar Minangkabau Agmetchia memecah pedalaman ke de buytenkant vs de binnenkant (6 tahun sebelum '1680' Marsden)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-SURUASO", "PL-SUNGAI_TARAB", "PL-BATIPUAH"], "locator": "GM III: 943–944; GM IV L567–593"},
-        {"id": "TL-1679", "year": 1679, "date_label": "5 Jun 1679", "title": "Zulthan Califatoela dari hulu Batang Hari mengutus duta lewat Jambi menagih uang tahunan; ditolak Batavia", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-JAMBI", "PL-BATAVIA"], "locator": "DR1679 L14732–14761"},
-        {"id": "TL-1680", "year": 1680, "date_label": "20–24 Agt 1680", "title": "Nader Verbond Padang: penghulu mengaudit materai surat Suruaso, menolak valsche bevelbrieven, dan membatasi somba tahunan", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG", "PL-SURUASO", "PL-PAUH"], "locator": "DR1680 L41434–41830"},
+        {"id": "TL-1674", "year": 1674, "date_label": "17 Nov 1674", "title": "Wafatnya Kaisar Minangkabau Agmetchia memecah pedalaman ke de buytenkant vs de binnenkant (6 tahun sebelum '1680' Marsden)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-SURUASO", "PL-SUNGAI_TARAB", "PL-BATIPUAH"], "locator": "GM III: 943–944; GM IV L567–593"},
+        {"id": "TL-1679", "year": 1679, "date_label": "5 Jun 1679", "title": "Zulthan Califatoela dari hulu Batang Hari mengutus duta lewat Jambi menagih uang tahunan; ditolak Batavia", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-JAMBI", "PL-BATAVIA"], "locator": "DR1679 L14732–14761"},
+        {"id": "TL-1680", "year": 1680, "date_label": "20–24 Agt 1680", "title": "Nader Verbond Padang: penghulu mengaudit materai surat Suruaso, menolak valsche bevelbrieven, dan membatasi somba tahunan", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG", "PL-SURUASO", "PL-PAUH", "PL-PAGARUYUNG"], "locator": "DR1680 L41434–41830"},
         {"id": "TL-1681", "year": 1681, "date_label": "27 Feb & 10 Mar 1681", "title": "Pematokan hukum enklave Salido–Painan (CDXLVI & CDXLVII Radja Carbou sebagai vryheer); 214 budak tiba di tambang", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-SALIDO", "PL-PAINAN", "PL-TAMBANG_SALIDO"], "locator": "CD III CDXLVI–CDXLVII; DR1681"},
         {"id": "TL-1681-BENCANA", "year": 1681, "date_label": "15–16 Des 1681", "title": "Gempa 7–8 menit & banjir bandang menjebol bendung Muaro Tambang Salido (pemicu ekologis krisis biaya)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-TAMBANG_SALIDO", "PL-SALIDO"], "locator": "NA 7964_0028"},
         {"id": "TL-1682", "year": 1682, "date_label": "6 Jan – 8 Jul 1682", "title": "Serah-terima Boven/Beneden Pagger (244 coppen, NA 7964_0055), dual-assayer Vogel–Hoffman, & inventaris Olitsch", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK", "PL-PADANG"], "locator": "NA 7964_0039/0041/0055/0056; NA 8488_0403; penelitian-salida-1682.md"},
+        {"id": "TL-1683-SIAK-PAGARUYUNG", "year": 1683, "date_label": "1 Mei – 16 Sep 1683", "title": "Jalur Rantau Timur (Siak–Patapahan–Malaka): Dato Bhandara melapor ke pagger roedjong, ancaman penarikan 4–5.000 pekerja lada Palembang, & surat jalan Sulthan Siri Pada Moeda Coning van paggar Oejong", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PAGARUYUNG", "PL-SIAK_KUANTAN", "PL-MALAKA", "PL-JAMBI"], "locator": "NA 8589_0076, 0080–0081, 0103"},
         {"id": "TL-1684-REMBAU", "year": 1684, "date_label": "2 Nov 1684", "title": "Thomas Dias kembali dari Pagger Oudjangh ke Malaka membawa 2 gesegelde blanco's untuk Rembau", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-MALAKA", "PL-SIAK_KUANTAN", "PL-PAGARUYUNG"], "locator": "GM IV L33960–33986"},
-        {"id": "TL-1685", "year": 1685, "date_label": "1685", "title": "Kampanye Joan van Leene ke Banda Sapuluah–Air Haji; di Malaka Panglima Radja menyatakan Thomas Dias hanya ke Kuantan", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-BANDA_SAPULUAH", "PL-AIR_HAJI", "PL-SIAK_KUANTAN", "PL-MALAKA"], "locator": "NA 8681_0215–0332; NA 8064_0178"},
-        {"id": "TL-1686", "year": 1686, "date_label": "Apr–Sep 1686", "title": "Krisis Batang Kapas & banting-balik gelar Panglijma Tsjaia Radja (Baros–Silebar) ke Inggris (NA 8491_0323) vs surat Raja Banten di Silebar (BL IOR)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-BATANG_KAPAS", "PL-LIMO_KAUM", "PL-BANDA_SAPULUAH", "PL-SILEBAR"], "locator": "BL IOR G/35/198 L3 & L10; NA 8491_0323; NA 8492_0068"},
-        {"id": "TL-1687", "year": 1687, "date_label": "23 Jan – 25 Jul 1687", "title": "CD III CDXCVII (proyeksi retroaktif Stadhouder Baros–Silebar ke Groenewegen 1663), Akta Submissie (CDXCVIII), & tutup buku Effecten f 529.078 (NA 8492_0274)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK"], "locator": "CD III CDXCVII–CDXCVIII; NA 8492_0260–0263, 0274"},
+        {"id": "TL-1685", "year": 1685, "date_label": "1685", "title": "Kampanye Joan van Leene ke Banda Sapuluah–Air Haji; di Malaka Panglima Radja menyatakan Thomas Dias hanya ke Kuantan", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-BANDA_SAPULUAH", "PL-AIR_HAJI", "PL-SIAK_KUANTAN", "PL-MALAKA", "PL-PAGARUYUNG"], "locator": "NA 8681_0215–0332; NA 8064_0178"},
+        {"id": "TL-1686-PAGAR-ROEIJONG", "year": 1686, "date_label": "12 Apr – 10 Okt 1686", "title": "Kemunculan episodik perdana toponim Pagaruyung di Pantai Barat (7× pada 1686–1687): surat radja pager roeijong en sulten Jscander Zulcornijn & proklamasi 12 Apr 1686 memindahkan gelar Panglijma Tsjaia Radja (Baros–Silebar) ke Inggris di Batang Kapas", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PAGARUYUNG", "PL-BATANG_KAPAS", "PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK"], "locator": "NA 8491_0275, 0295–0299, 0323"},
+        {"id": "TL-1686", "year": 1686, "date_label": "Apr–Sep 1686", "title": "Krisis Batang Kapas & banting-balik gelar Panglijma Tsjaia Radja (Baros–Silebar) ke Inggris (NA 8491_0323) vs surat Raja Banten di Silebar (BL IOR)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-BATANG_KAPAS", "PL-LIMO_KAUM", "PL-BANDA_SAPULUAH", "PL-SILEBAR", "PL-PAGARUYUNG"], "locator": "BL IOR G/35/198 L3 & L10; NA 8491_0323; NA 8492_0068"},
+        {"id": "TL-1687", "year": 1687, "date_label": "23 Jan – 25 Jul 1687", "title": "CD III CDXCVII (proyeksi retroaktif Stadhouder Baros–Silebar ke Groenewegen 1663), Akta Submissie (CDXCVIII), & tutup buku Effecten f 529.078 (NA 8492_0274)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK", "PL-PAGARUYUNG"], "locator": "CD III CDXCVII–CDXCVIII; NA 8492_0260–0263, 0274"},
         {"id": "TL-1690", "year": 1690, "date_label": "4 Agt 1690", "title": "17 orang budak Rote menebus kemerdekaan secara tunai (50 & 40 rx) agar tetap di Pantai Barat; di Baros dilantik Radia d'Ilhier", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BAROS"], "locator": "NA 8494_0183–0184; CD3 DXXXII"},
         {"id": "TL-1693", "year": 1693, "date_label": "Jan–Mei 1693", "title": "7 traktat Vaandrig Joannes Sas di Nias memakai fiksi Stadhouder Minangkabau meski mengakui Nias belum pernah menjadi vasal raja mana pun", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-NIAS", "PL-PADANG"], "locator": "CD IV DIL–DLVI L2024–2031"},
         {"id": "TL-1695", "year": 1695, "date_label": "7 Jan 1695", "title": "Penghentian fase I: 92 budak tersehat (f 6.520:10:10) dikapalkan ke Batavia per Eenhoorn tanpa emansipasi", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-BATAVIA"], "locator": "NA 8366_0014 (HTR-P2-08)"},
         {"id": "TL-1698", "year": 1698, "date_label": "19 Jun 1698", "title": "Akta Padang CD4 DXCVII memisahkan Panglima-radja, Dato Bandhara, Radja d'Ilier, Radja de Padang, & Radja Darat secara simultan", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG", "PL-BAROS"], "locator": "CD4 DXCVII L6305–6314; DXCIX L6597"},
-        {"id": "TL-1702", "year": 1702, "date_label": "25 Sep 1702", "title": "Touan Kali Machamedsa & Padang Ganting merumuskan doktrin kesetaraan kuasa 'een gelijck gesag' raja darat vs panglima pesisir", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG_GANTING", "PL-PADANG", "PL-PAUH"], "locator": "NA 8368_0420–0450"},
+        {"id": "TL-1702", "year": 1702, "date_label": "25 Sep 1702", "title": "Touan Kali Machamedsa & Padang Ganting merumuskan doktrin kesetaraan kuasa 'een gelijck gesag' raja darat vs panglima pesisir", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG_GANTING", "PL-PADANG", "PL-PAUH", "PL-PAGARUYUNG"], "locator": "NA 8368_0420–0450"},
         {"id": "TL-1705-SALIDO", "year": 1705, "date_label": "30 Mar 1705", "title": "Denda 1 kepala kerbau & 1 budak oleh Panglima Zilida memicu rakyat Sungai Pagu & XIII Koto menghancurkan negeri Salido", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-SALIDO", "PL-SUNGAI_PAGU", "PL-XIII_KOTO", "PL-BATANG_KAPAS"], "locator": "NA 8498_0357"},
+        {"id": "TL-1710-CAMPONG-PAGAR", "year": 1710, "date_label": "23 Agt / 3 Nov 1710", "title": "Surat Sultan Indramachia dari Campong paggar roeijang merekonstruksi ulang memori piagam moyangnya (Goenong Perappi) atas kontrak Padang–VOC", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PAGARUYUNG", "PL-PADANG"], "locator": "NA 8501_0213–0214"},
+        {"id": "TL-1713-PAGARUYUNG", "year": 1713, "date_label": "Feb–Nov 1713", "title": "Puncak krisis 1713: tuntutan 2 batu nisan Priaman oleh Achmetchia, memori perjanjian Groenewegen oleh Batipuh, peralihan ke Radja Gagar Alam, & surat damai Putri Jamilan", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-PARIAMAN", "PL-BATIPUAH", "PL-SURUASO", "PL-PAUH", "PL-PADANG"], "locator": "GM VII hlm. 15 L825–849; pendamping HTR NA 8504_0033–0368"},
         {"id": "TL-1717-DJAMILAN", "year": 1717, "date_label": "30 Nov 1717 – Des 1718", "title": "Surat Putri Djamilan (Pagger Oedjong) ke Malaka & penaklukan Johor oleh Radja Ketjil (Sultan Abduldjalim Alam)", "domain": "PAGARUYUNG_RANTAU", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PAGARUYUNG", "PL-SIAK_KUANTAN", "PL-MALAKA"], "locator": "GM VII L13565–13583, L16241–16266, L21199"},
         {"id": "TL-1720", "year": 1720, "date_label": "18 Jan 1720", "title": "Panglima Sri Nara menyewa tambang Salido 80 rd/tahun (NA 8510_0030 HTR_DIVERIFIKASI_PENELITI; koreksi bacaan HTR 1739->1720)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-TAMBANG_SALIDO"], "locator": "NA 8510_0030 × GM VII L21287"},
         {"id": "TL-1732", "year": 1732, "date_label": "25 Apr – Nov 1732", "title": "Kapal Jagt Binnewijsend mengangkut 190 budak Madagaskar → 160 Padang → 154 Cingkuk → 151 penyintas (NA 11257 × 8526_0638)", "domain": "ENCLOSURE_SALIDO", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-MADAGASKAR", "PL-PADANG", "PL-PULAU_CINGKUK"], "locator": "NA 11257; NA 8526_0638"},
@@ -2175,6 +2289,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         "title_lines": title_lines_v2["title_lines"],
         "researcher_glosses": glosses_v2,
         "timeline": timeline,
+        "colonial_malfeasance_cases": sorted(colonial_malfeasance_cases, key=lambda x: (x["year"], x["case_id"])),
         "network_metrics": network_metrics,
         "adjudication_summary": {
             "g6_total_decisions_in_csv": 125,
@@ -2187,6 +2302,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "place_registry_v2_count": len(places),
             "gt_pagexml_count": gt_count,
             "voc_misconduct_count": mc_count,
+            "colonial_foreign_malfeasance_count": mal_count,
             "raad_justitie_count": rvj_count,
             "ship_manifests_count": ship_count,
             "care_individuals_count": care_count,
@@ -2235,4 +2351,4 @@ if __name__ == "__main__":
     print("SUMMARY:", json.dumps(result["summary"], ensure_ascii=False))
     adj = result["adjudication_summary"]
     print("INTEGRITY:", {k: adj[k] for k in ("orphaned_nodes_count", "dangling_active_edges_count", "dangling_audit_edges_count", "empty_places_count")})
-    print("ADDED_COUNTS:", {k: adj[k] for k in ("gt_pagexml_count", "voc_misconduct_count", "raad_justitie_count", "ship_manifests_count", "care_individuals_count", "alliance_edges_count", "title_form_crosswalk_count", "tambo_nodes_count")})
+    print("ADDED_COUNTS:", {k: adj[k] for k in ("gt_pagexml_count", "voc_misconduct_count", "colonial_foreign_malfeasance_count", "raad_justitie_count", "ship_manifests_count", "care_individuals_count", "alliance_edges_count", "title_form_crosswalk_count", "tambo_nodes_count")})

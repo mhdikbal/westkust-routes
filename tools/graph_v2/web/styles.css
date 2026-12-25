@@ -1507,3 +1507,125 @@ select, input[type="search"], input[type="number"] {
   font-size: 0.86rem;
   color: #17232c;
 }
+
+
+/* ===== Menu Korupsi & Manipulasi Kolonial / Asing ===== */
+.colonial-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 12px;
+}
+
+.colonial-filter-bar select,
+.colonial-filter-bar input[type="search"] {
+  padding: 5px 9px;
+  border: 1px solid #d5cab6;
+  border-radius: 6px;
+  background: #faf7f0;
+  font-size: 0.82rem;
+  color: #17232c;
+}
+
+.colonial-filter-bar input[type="search"] {
+  min-width: 210px;
+  flex: 1 1 210px;
+}
+
+.colonial-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+.colonial-case-card {
+  background: #faf7f0;
+  border: 1px solid #dfd7c7;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.colonial-case-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bloc-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bloc-badge-voc { background: #e1eef4; color: #16485b; border: 1px solid #b5d2df; }
+.bloc-badge-eic { background: #faeed7; color: #7a4b0b; border: 1px solid #e3c287; }
+.bloc-badge-foreign { background: #f3e4eb; color: #5b2548; border: 1px solid #d8b4c7; }
+
+.colonial-quote-box {
+  background: #f3ede0;
+  border-left: 3px solid #9f5222;
+  padding: 6px 9px;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #2d3842;
+  border-radius: 0 5px 5px 0;
+}
+
+.colonial-place-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.colonial-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dfd7c7;
+  border-radius: 8px;
+  background: #faf7f0;
+}
+
+.colonial-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+  line-height: 1.38;
+}
+
+.colonial-data-table th {
+  background: #f3ede0;
+  color: #17232c;
+  text-align: left;
+  padding: 8px 9px;
+  border-bottom: 1px solid #d5cab6;
+  white-space: nowrap;
+}
+
+.colonial-data-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #ebe4d5;
+  vertical-align: top;
+}
+
+.colonial-data-table tr:hover td {
+  background: #f7f3ea;
+}
+
+.colonial-quote-details summary {
+  cursor: pointer;
+  color: #1f5a70;
+  font-size: 0.74rem;
+  margin-top: 3px;
+}

@@ -1,5 +1,5 @@
 (() => {
-  const DATA_URL = './data/graph_v2_data.json';
+  const DATA_URL = './data/graph_v2_data.json?v=20261225z';
   const CLUTTER_LIMIT = 60;
 
   const ZONE_LABELS = {
@@ -39,6 +39,7 @@
     visualExplainerTab: 'sankey',
     dhModels: null,
     activeDhModel: 'm1',
+    colonialVizTab: 'timeline',
     activeBifurcationId: '',
     showAllBifs: false,
     mapTheme: 'light',
@@ -93,7 +94,7 @@
       id: 'BIF-1674',
       category: 'Elit & Suksesi',
       tier: 'KORPUS_CETAK',
-      placeIds: ['PL-SURUASO', 'PL-SUNGAI_TARAB', 'PL-BATIPUAH', 'PL-JAMBI', 'PL-PADANG', 'PL-BATANG_KAPAS', 'PL-LIMO_KAUM'],
+      placeIds: ['PL-SURUASO', 'PL-SUNGAI_TARAB', 'PL-BATIPUAH', 'PL-JAMBI', 'PL-PADANG', 'PL-BATANG_KAPAS', 'PL-LIMO_KAUM', 'PL-PAGARUYUNG'],
       lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
       lorenzLabel: 'Bifurkasi Elit / Kompound',
       lorenzCheck: 'L1:PARTIAL · L2:PASS · L3:PASS · L5:PARTIAL',
@@ -221,7 +222,7 @@
       id: 'BIF-1680-MATERAI',
       category: 'Audit Adat & Materai',
       tier: 'KORPUS_CETAK',
-      placeIds: ['PL-PADANG', 'PL-SURUASO', 'PL-PAUH'],
+      placeIds: ['PL-PADANG', 'PL-SURUASO', 'PL-PAUH', 'PL-PAGARUYUNG'],
       lorenzVerdict: 'PREVENTIVE_BUTTERFLY',
       lorenzLabel: 'Lulus Kuat · Audit Adat Preventif (Prop. 2)',
       lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L4:PREVENTIVE · L5:PASS',
@@ -253,7 +254,7 @@
       id: 'BIF-1702-PAUH',
       category: 'Konstitusi Adat',
       tier: 'HTR_UNCHECKED',
-      placeIds: ['PL-PAUH', 'PL-PADANG', 'PL-PADANG_GANTING', 'PL-KOTO_TANGAH'],
+      placeIds: ['PL-PAUH', 'PL-PADANG', 'PL-PADANG_GANTING', 'PL-KOTO_TANGAH', 'PL-PAGARUYUNG'],
       lorenzVerdict: 'COMPOUND_OR_ELITE_BIFURCATION',
       lorenzLabel: 'Koreksi Konstitusional Adat (Provisional)',
       lorenzCheck: 'L1:PASS · L2:PASS · L3:PASS · L5:PARTIAL',
@@ -499,7 +500,9 @@
     const dom = p.get('domain');
     if (dom && (state.data.metadata.domains || []).some((d) => d.id === dom)) state.domain = dom;
     const vw = p.get('view');
-    if (['network', 'flow', 'time', 'matrix', 'map', 'adjudication'].includes(vw)) state.view = vw;
+    if (['network', 'flow', 'time', 'matrix', 'map', 'dhlab', 'colonial', 'adjudication'].includes(vw)) state.view = vw;
+    const md = p.get('model');
+    if (['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].includes(md)) state.activeDhModel = md;
     if (p.get('q')) {
       state.actorQuery = p.get('q');
       const aq = document.getElementById('actor-search');
@@ -516,6 +519,7 @@
     if (state.comparePlace) p.set('compare', state.comparePlace);
     if (state.domain !== 'ALL') p.set('domain', state.domain);
     if (state.view !== 'network') p.set('view', state.view);
+    if (state.view === 'dhlab' && state.activeDhModel) p.set('model', state.activeDhModel);
     if (state.actorQuery.trim()) p.set('q', state.actorQuery.trim());
     if (state.yearMin > 1600) p.set('y0', String(state.yearMin));
     if (state.yearMax < 1785) p.set('y1', String(state.yearMax));
@@ -528,6 +532,9 @@
     if (state.dhLens === 'WOMAN') return n.gender === 'WOMAN';
     if (state.dhLens === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT') return n.role_category === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT';
     if (state.dhLens === 'ENSLAVED_OR_SUBALTERN_ACTOR') return n.role_category === 'ENSLAVED_OR_SUBALTERN_ACTOR';
+    if (['COLONIAL_OFFICIAL_MALFEASANCE', 'EIC_RESIDENT_PRIVATE_TRADE', 'FOREIGN_INTERMEDIARY'].includes(state.dhLens)) {
+      return n.role_category === state.dhLens;
+    }
     if (state.dhLens === 'ADAT_LOCAL_TITLE' || state.dhLens === 'VOC_COLONIAL_TERM' || state.dhLens === 'MIXED') {
       return n.term_origin === state.dhLens;
     }
@@ -604,7 +611,8 @@
   const getFilteredSubgraph = () => {
     const nodeByKey = new Map(state.data.nodes.map((n) => [n.key, n]));
     const allActiveEdges = state.data.edges.filter((e) => edgeMatchesFilter(e, nodeByKey));
-    const activeEdges = state.showEvidenceNodes
+    const isMalLens = ['COLONIAL_OFFICIAL_MALFEASANCE', 'EIC_RESIDENT_PRIVATE_TRADE', 'FOREIGN_INTERMEDIARY'].includes(state.dhLens);
+    const activeEdges = (state.showEvidenceNodes || isMalLens)
       ? allActiveEdges
       : allActiveEdges.filter((e) => !isEvidenceNode(nodeByKey.get(e.source)) && !isEvidenceNode(nodeByKey.get(e.target)));
     const auditEdges = state.activeTiers.has('AUDIT_DITOLAK')
@@ -718,7 +726,7 @@
       { val: `${sub.activeEdges.length} / ${state.data.summary.total_active_edges}`, lbl: 'Sisi Aktif / Total Korpus' },
       { val: `${revCount} / ${adj.g6_relation_decisions_applied}`, lbl: 'Relasi G6 Ditinjau Peneliti' },
       { val: `${adj.tier1_na_verified_count}/20 + ${adj.gt_pagexml_count} GT`, lbl: 'Tier 1 NA & Ground Truth' },
-      { val: `${adj.voc_misconduct_count} MC · ${adj.raad_justitie_count} RvJ · ${adj.care_individuals_count} CARE`, lbl: 'Arsip Enklave Salido' },
+      { val: `${adj.voc_misconduct_count} MC + ${adj.colonial_foreign_malfeasance_count || 0} Mal · ${adj.raad_justitie_count} RvJ`, lbl: 'Perkara Aparat VOC/EIC/Asing & RvJ' },
     ];
     document.getElementById('kpi-strip').innerHTML = cards.map((c) =>
       `<div class="kpi-card"><span class="kpi-val">${esc(c.val)}</span><span class="kpi-lbl">${esc(c.lbl)}</span></div>`
@@ -968,7 +976,7 @@
     state.fitGraphToViewport = null;
 
     const edges = [...sub.activeEdges, ...sub.auditEdges];
-    const isFocusedDhLens = state.dhLens === 'WOMAN' || state.dhLens === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT' || state.dhLens === 'ENSLAVED_OR_SUBALTERN_ACTOR' || state.dhLens === 'MIXED';
+    const isFocusedDhLens = state.dhLens === 'WOMAN' || state.dhLens === 'FEMALE_ADAT_SOVEREIGN_OR_REGENT' || state.dhLens === 'ENSLAVED_OR_SUBALTERN_ACTOR' || state.dhLens === 'MIXED' || ['COLONIAL_OFFICIAL_MALFEASANCE', 'EIC_RESIDENT_PRIVATE_TRADE', 'FOREIGN_INTERMEDIARY'].includes(state.dhLens);
     const hasFocus = Boolean(state.place || state.comparePlace || state.actorQuery.trim() || state.showAll || isFocusedDhLens);
     if (!hasFocus && edges.length > CLUTTER_LIMIT) {
       const topPlaces = [...state.data.places].sort((a, b) => (b.connected_edge_count || 0) - (a.connected_edge_count || 0));
@@ -1292,7 +1300,7 @@
     applyHighlight();
     sim.alpha(0.45).alphaDecay(0.022).restart();
 
-    const physBtn = $('btn-toggle-physics');
+    const physBtn = document.getElementById('btn-toggle-physics');
     if (physBtn) {
       physBtn.textContent = 'Jeda Fisika';
       physBtn.dataset.paused = '0';
@@ -1717,7 +1725,7 @@
       if (t.year < state.yearMin || t.year > state.yearMax) return false;
       if (state.place && !(t.place_ids || []).includes(state.place)) return false;
       return true;
-    });
+    }).sort((a, b) => (a.year - b.year) || String(a.id).localeCompare(String(b.id)));
 
     const scaleWord = state.timeScaleMode === 'zone' ? 'zona' : 'wil.';
     const peakTxt = dyn.peak ? `${dyn.peak.N1.toFixed(1)} ${scaleWord} setara (${dyn.peak.decade})` : '—';
@@ -1844,7 +1852,7 @@
       {
         id: 'sankey',
         label: 'Alur Markov (Sankey)',
-        src: './assets/visuals/markov_sankey_interactive.html?v=20261225m',
+        src: './assets/visuals/markov_sankey_interactive.html?v=20261225z',
         svgSrc: '',
         frameClass: '',
         caption: 'Pita aliran interaktif ini memperlihatkan ke arah mana status sebuah pelabuhan bergeser setelah konflik atau aliansi. Gunakan tombol di kanan atas bagan untuk membandingkan Set Penuh (223 transisi) dengan Sumber Terverifikasi (110 transisi).',
@@ -1852,32 +1860,32 @@
       {
         id: 'dumbbell',
         label: 'Rentang Markov',
-        src: './assets/visuals/markov_dumbbell_interactive.html?v=20261225m',
-        svgSrc: './assets/visuals/fig1_markov_dumbbell.svg?v=20261225m',
+        src: './assets/visuals/markov_dumbbell_interactive.html?v=20261225z',
+        svgSrc: './assets/visuals/fig1_markov_dumbbell.svg?v=20261225z',
         frameClass: '',
         caption: 'Catatan Historiografis: Rentang garis lebar menandakan frekuensi kemunculan kecil (bukan berarti peristiwanya kurang bermakna atau boleh diabaikan). Garis ini hanya membatasi generalisasi persentase statistik agar kasus langka tetap dibaca lewat close reading arsip.',
       },
       {
         id: 'hawkes',
         label: 'Rem Efek Domino (Hawkes)',
-        src: './assets/visuals/hawkes_readiness_interactive.html?v=20261225m',
-        svgSrc: './assets/visuals/fig2_hawkes_readiness.svg?v=20261225m',
+        src: './assets/visuals/hawkes_readiness_interactive.html?v=20261225z',
+        svgSrc: './assets/visuals/fig2_hawkes_readiness.svg?v=20261225z',
         frameClass: 'tall',
         caption: 'Arahkan kursor ke batang mana pun untuk memeriksa tanggal, lokasi, kategori, dan judul peristiwa sejarahnya. Uji penularan antar-kejadian menuntut tanggal hari tepat serta verifikasi sumber primer; karena baru 1 baris berstatus E1, rem kausal masih ditahan (0/10 gerbang).',
       },
       {
         id: 'lorenz',
         label: 'Kartu Skor Lorenz',
-        src: './assets/visuals/lorenz_scorecard_interactive.html?v=20261225m',
-        svgSrc: './assets/visuals/fig3_lorenz_scorecard.svg?v=20261225m',
+        src: './assets/visuals/lorenz_scorecard_interactive.html?v=20261225z',
+        svgSrc: './assets/visuals/fig3_lorenz_scorecard.svg?v=20261225z',
         frameClass: 'xtall',
         caption: `Arahkan kursor ke setiap sel untuk membaca rincian ${BIFURCATION_CHAINS.length} rantai sejarah, wilayah terkait, dan kutipan arsipnya. Bagan ini memisahkan pemicu kecil yang meledak atau memadamkan krisis dari guncangan makro dan kasus kebetulan waktu.`,
       },
       {
         id: 'ports',
         label: 'Gelombang 12 Pelabuhan',
-        src: './assets/visuals/ports_small_multiples_interactive.html?v=20261225m',
-        svgSrc: './assets/visuals/fig4_ports_small_multiples.svg?v=20261225m',
+        src: './assets/visuals/ports_small_multiples_interactive.html?v=20261225z',
+        svgSrc: './assets/visuals/fig4_ports_small_multiples.svg?v=20261225z',
         frameClass: 'tall',
         caption: 'Arahkan kursor ke tiap titik dekade untuk melihat jumlah sisi aktif per wilayah (1600–1785). Kurva ini menggantikan pembacaan angka entropi mentah untuk melihat kapan arsip menumpuk di sedikit pelabuhan dan kapan menyebar.',
       },
@@ -1888,7 +1896,7 @@
       const svgBtn = t.svgSrc ? `<a class="btn-mini" href="${esc(t.svgSrc)}" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>` : '';
       return `
         <div class="visual-stage-box is-entering">
-          <iframe class="${esc(cls)}" src="${esc(t.src)}" title="${esc(t.label)}" loading="lazy"></iframe>
+          <iframe class="${esc(cls)}" src="${esc(t.src)}" title="${esc(t.label)}" loading="lazy" sandbox="allow-scripts"></iframe>
           <div class="visual-caption-bar">
             <p class="muted-note" style="margin:0;flex:1 1 320px">${esc(t.caption)}</p>
             <div class="visual-caption-actions">
@@ -2041,7 +2049,9 @@
         </ul>
       </details>
 
-      <div>
+      <div class="data-card" style="margin-top:12px">
+        <h3 style="margin:0 0 6px">Linimasa Peristiwa &amp; Klaim Kronologis — ${esc(placeLabel)} (${evs.length} entri${evs.length ? `, ${evs[0].year}–${evs[evs.length - 1].year}` : ''})</h3>
+        ${state.place === 'PL-PAGARUYUNG' ? '<p class="muted-note" style="margin:0 0 8px">Lima lapisan kemunculan toponim <em>Pagaruyung</em> dalam arsip: <strong>1600–1632</strong> <em>Monancabo/Manincabo</em> (0 Pagaruyung) → <strong>1641–1685</strong> Rantau Timur (Inderagiri, Jambi, Siak–Malaka) → <strong>1686–1687</strong> kemunculan episodik perdana di Pantai Barat → <strong>1702–1730-an</strong> konsolidasi keraton.</p>' : ''}
         ${evs.map((t) => `<div class="timeline-item">
           <span class="badge">${esc(t.date_label)}</span>
           <span class="badge badge-tier" style="background:${esc(tierColor(t.epistemic_tier))}">${esc(t.epistemic_tier)}</span>
@@ -3068,14 +3078,14 @@
       return `
         <div class="visual-stage-box is-entering">
           <div class="dhlab-kpi-row">${kpisHtml}</div>
-          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225p" title="${esc(m.title)}" loading="lazy"></iframe>
+          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225z" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts"></iframe>
           ${spotHtml}
           <div class="dhlab-caution-box"><strong>Pagar Historiografis:</strong> ${esc(m.caution || '')}</div>
           <div class="visual-caption-bar">
             <span class="muted-note">Seluruh metrik bersumber langsung dari korpus lokal tanpa pemaksaan hukum universal.</span>
             <div class="visual-caption-actions">
-              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261225p" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
-              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261225p" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
+              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261225z" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
+              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261225z" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
             </div>
           </div>
         </div>`;
@@ -3096,12 +3106,142 @@
     stage.querySelectorAll('[data-dh-model]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.activeDhModel = btn.dataset.dhModel;
+        syncUrl();
         stage.querySelectorAll('[data-dh-model]').forEach((b) => {
           b.setAttribute('aria-selected', b.dataset.dhModel === state.activeDhModel ? 'true' : 'false');
         });
         const nextM = models.find((m) => m.id === state.activeDhModel) || models[0];
         const box = document.getElementById('dhlab-stage');
         if (box) box.innerHTML = renderModelBody(nextM);
+      });
+    });
+  };
+
+  const renderColonialMalfeasanceView = (stage) => {
+    const RUMPUN_MAP = {
+      MORSHANDEL_DAN_KORUPSI_KAS: 'Dagang Pribadi & Morshandel',
+      PRIVATE_TRADE_MORSHANDEL: 'Dagang Pribadi & Morshandel',
+      MANIPULASI_TAKARAN_DAN_KADAR: 'Takaran, Kadar, & Selisih Harga',
+      WEIGHT_ASSAY_PRICE_FRAUD: 'Takaran, Kadar, & Selisih Harga',
+      PEMERASAN_DAN_EKSPLOITASI: 'Utang Paksa, Bunga, & Ekstraksi Kerja',
+      COERCIVE_DEBT_SLAVERY_AND_EXTORTION: 'Utang Paksa, Bunga, & Ekstraksi Kerja',
+      BRIBERY_OFFICE_ABUSE: 'Wewenang Jabatan, Suap, & Yurisdiksi',
+      PELAMPAUAN_WEWENANG_HUKUM_POLITIK: 'Wewenang Jabatan, Suap, & Yurisdiksi',
+      KOLUSI_DAN_SELEKSI_BUDAK: 'Jaringan Budak & Perantara Lintas-Bendera',
+      FOREIGN_INTERMEDIARY_COLLUSION: 'Jaringan Budak & Perantara Lintas-Bendera',
+    };
+    const allCases = (state.data.colonial_malfeasance_cases || []).map((c) => ({
+      ...c,
+      rumpun: RUMPUN_MAP[c.category] || 'Wewenang Jabatan, Suap, & Yurisdiksi',
+    }));
+    const blocLabels = { VOC: 'VOC', EIC: 'EIC / Inggris', FOREIGN_INTERMEDIARY: 'Perantara & Asing' };
+    const blocCls = { VOC: 'bloc-badge-voc', EIC: 'bloc-badge-eic', FOREIGN_INTERMEDIARY: 'bloc-badge-foreign' };
+
+    const cntVoc = allCases.filter((c) => c.actor_bloc === 'VOC').length;
+    const cntEic = allCases.filter((c) => c.actor_bloc === 'EIC').length;
+    const cntFor = allCases.filter((c) => c.actor_bloc === 'FOREIGN_INTERMEDIARY').length;
+    const cntHtr = allCases.filter((c) => c.epistemic_tier === 'HTR_UNCHECKED').length;
+
+    const vizTabs = [
+      {
+        id: 'timeline',
+        label: '1. Peta Cerita Kronologis Beranotasi (1635–1793)',
+        src: './assets/dh_models/m7_colonial_annotated_timeline.html?v=20261225z',
+        frameCls: 'visual-sankey-frame tall',
+        note: 'Menampilkan seluruh 43 perkara pada 3 lajur blok (VOC, EIC, Perantara Asing) lengkap dengan 10 catatan editorial di kanvas. Arahkan kursor ke titik mana pun untuk membaca pelaku, modus, dan kutipan sumbernya.',
+      },
+      {
+        id: 'sankey',
+        label: '2. Alur Praktik → Respons Kelembagaan (Sankey)',
+        src: './assets/dh_models/m7_colonial_foreign_sankey.html?v=20261225z',
+        frameCls: 'visual-sankey-frame',
+        note: 'Menghubungkan Blok Aktor → 5 Rumpun Praktik → 4 Tipe Respons Kelembagaan (7 perkara berujung proses hukum/pemecatan/denda, 13 teguran/audit, 3 reformasi aturan, 20 tercatat/HTR).',
+      },
+      {
+        id: 'matrix',
+        label: '3. Matriks Pelabuhan × Rumpun Praktik',
+        src: './assets/dh_models/m7_colonial_port_matrix.html?v=20261225z',
+        frameCls: 'visual-sankey-frame',
+        note: 'Menunjukkan konsentrasi perkara per pelabuhan utama (Padang, Salido, Pulau Cingkuak, Silebar, Barus, Nias, Indrapura, Banda Sapuluah, Air Haji, Natal).',
+      },
+    ];
+    const activeViz = vizTabs.find((v) => v.id === state.colonialVizTab) || vizTabs[0];
+
+    const tableRowsHtml = allCases.map((c) => {
+      const bLbl = blocLabels[c.actor_bloc] || c.actor_bloc;
+      const bClass = blocCls[c.actor_bloc] || 'bloc-badge-voc';
+      const placeBtns = (c.place_ids || []).map((pid, idx) => {
+        const pLbl = (c.place_labels && c.place_labels[idx]) || pid;
+        return `<button type="button" class="btn-mini" data-jump-place="${esc(pid)}" data-jump-node="${esc(c.node_key)}">${esc(pLbl)} ↗</button>`;
+      }).join(' ');
+      return `
+        <tr>
+          <td><strong>${esc(c.year)}</strong><br><span class="muted-note" style="font-size:0.72rem">${esc(c.date_label)}</span></td>
+          <td><span class="bloc-badge ${bClass}">${esc(bLbl)}</span><br><span class="badge" style="margin-top:3px">${esc(c.case_id)}</span></td>
+          <td><strong>${esc(c.actors)}</strong></td>
+          <td>${esc(c.rumpun)}</td>
+          <td>${placeBtns}</td>
+          <td><span class="badge">${esc(c.epistemic_tier)}</span></td>
+          <td>
+            <div>${esc(c.modus_operandi)}</div>
+            <div class="muted-note" style="margin-top:3px"><strong>Respons:</strong> ${esc(c.institutional_response)}</div>
+            <div class="muted-note" style="margin-top:2px"><strong>Sumber:</strong> ${esc(c.source_citation)}</div>
+            ${c.verbatim_excerpt ? `<details class="colonial-quote-details"><summary>Lihat kutipan sumber</summary><div class="colonial-quote-box">“${esc(c.verbatim_excerpt)}”</div></details>` : ''}
+          </td>
+        </tr>`;
+    }).join('');
+
+    stage.innerHTML = `
+      <div class="paradox-banner" role="note">
+        <strong>Aktor Kolonial &amp; Asing (VOC · EIC · Perantara): Praktik Ekonomi-Politik, Dagang Pribadi, &amp; Tata Kelola (1635–1793)</strong> —
+        Menyeimbangkan pembacaan sejarah Pantai Barat dengan memetakan seluruh 43 perkara terstruktur secara utuh dalam grafik beranotasi Python (tanpa kotak pencarian atau penyaringan yang menyembunyikan data).
+      </div>
+      <div class="dhlab-kpi-row">
+        <div class="dhlab-kpi"><span>Total Perkara Utuh</span><strong>${allCases.length} perkara (1635–1793)</strong></div>
+        <div class="dhlab-kpi"><span>Blok VOC (Salido &amp; Westkust)</span><strong>${cntVoc} perkara</strong></div>
+        <div class="dhlab-kpi"><span>Blok EIC / Inggris (BL IOR)</span><strong>${cntEic} perkara</strong></div>
+        <div class="dhlab-kpi"><span>Perantara Asing / HTR Unchecked</span><strong>${cntFor} asing · ${cntHtr} HTR</strong></div>
+      </div>
+      <div class="data-card" style="margin-bottom:12px">
+        <div class="visual-tab-bar" role="tablist" aria-label="Pilih Grafik Beranotasi Python">
+          ${vizTabs.map((v) => `<button type="button" class="visual-tab-btn" aria-selected="${v.id === activeViz.id ? 'true' : 'false'}" data-col-viz="${v.id}">${v.label}</button>`).join('')}
+        </div>
+        <iframe class="${activeViz.frameCls}" src="${esc(activeViz.src)}" title="${esc(activeViz.label)}" loading="lazy" sandbox="allow-scripts"></iframe>
+        <p class="muted-note" style="margin:8px 0 6px;font-size:0.8rem">${esc(activeViz.note)}</p>
+        <div class="visual-caption-bar">
+          <span class="muted-note">Dibangun dengan Python (<code>pandas</code> + <code>plotly</code> + <code>matplotlib</code> 300 DPI) dari korpus terstruktur lokal.</span>
+          <div class="visual-caption-actions">
+            <a class="btn-mini" href="${esc(activeViz.src)}" target="_blank" rel="noopener">Buka Grafik Penuh ↗</a>
+            <a class="btn-mini" href="./assets/dh_models/m7_colonial_foreign.svg?v=20261225z" target="_blank" rel="noopener">Unduh Cetak SVG 300 DPI ↗</a>
+          </div>
+        </div>
+      </div>
+      <details class="data-card">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;color:#17232c">Lampiran Daftar Utuh ${allCases.length} Sumber Primer Aktor Kolonial &amp; Asing (1635–1793) — Klik untuk Membuka Tabel</summary>
+        <div class="colonial-table-wrap" style="margin-top:10px">
+          <table class="colonial-data-table">
+            <thead><tr><th>Tahun</th><th>Kode &amp; Blok</th><th>Pelaku</th><th>Rumpun Praktik</th><th>Lokus</th><th>Status Bukti</th><th>Praktik, Respons, &amp; Sumber</th></tr></thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+        </div>
+      </details>`;
+
+    stage.querySelectorAll('[data-col-viz]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.colonialVizTab = btn.dataset.colViz;
+        renderColonialMalfeasanceView(stage);
+      });
+    });
+    stage.querySelectorAll('[data-jump-place]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.place = btn.dataset.jumpPlace;
+        state.selectedKey = btn.dataset.jumpNode || btn.dataset.jumpPlace;
+        state.showEvidenceNodes = true;
+        const evCb = document.getElementById('toggle-evidence-nodes');
+        if (evCb) evCb.checked = true;
+        state.view = 'network';
+        syncUrl();
+        renderAll();
       });
     });
   };
@@ -3154,6 +3294,7 @@
       }
     }
     else if (state.view === 'dhlab') renderDhLabView(stage);
+    else if (state.view === 'colonial') renderColonialMalfeasanceView(stage);
     else if (state.view === 'adjudication') renderAdjudicationView(stage);
 
     renderDetail(sub);
@@ -3315,7 +3456,7 @@
       .catch(() => ({})),
     fetch('./data/paksi_pesisir_selatan_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/banda_sapuluah_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/dh_models_summary.json', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/dh_models_summary.json?v=20261225z', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ])
     .then(([data, cfg, paksiGeo, bandaGeo, dhModels]) => {
       state.data = data;

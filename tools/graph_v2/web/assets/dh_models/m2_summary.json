@@ -6,26 +6,27 @@
   "kpis": [
     {
       "label": "Simpul / Sisi Aktif",
-      "value": "798 / 1794"
+      "value": "823 / 1848"
     },
     {
-      "label": "Aktor Lintas-Lapisan (≥2)",
-      "value": "41 aktor"
+      "label": "Komposisi Blok (Lokal/VOC/Asing)",
+      "value": "639 / 122 / 14"
     },
     {
       "label": "Broker Teratas",
-      "value": "Siery Nara (Salido 1669–1670)"
+      "value": "Naskah Tambo Inderapura (Salinan"
     },
     {
       "label": "Dyad Indrapura ↔ Pagaruyung",
-      "value": "4 sisi · 7 simpul bersama"
+      "value": "4 sisi · 8 simpul bersama"
     }
   ],
   "dyad_spotlight": {
     "title": "Uji Relasi Indrapura ↔ Pagaruyung (Adat, Kekerabatan, atau Ketaklukan?)",
     "direct_edges_count": 4,
-    "shared_nodes_count": 7,
+    "shared_nodes_count": 8,
     "shared_node_labels": [
+      "Surat Emas Iskandar Muda ke Raja James I: Klaim Barus–Silebar Tanpa Pagaruyung (1615)",
       "Paducca Siery Sulthan Agha Metcha (1667)",
       "titulairen Konink van Manicabo, genaamt Jang de Pertuan (1686)",
       "Radja Malasharsa (1667)",
@@ -38,7 +39,9 @@
       "1667 (DR 1666–1667:14688–14690): surat-surat awal menyebut relasi kekerabatan 'soon en soons sonen' melalui tokoh bersama (Agha Metcha, Sulthan Monghametsa, Radja Suleman).",
       "Tambo Inderapura (2023, hlm. 139 & 233): menolak status 'sapiah balahan' dan menyatakan Inderapura setara / satu sumber dengan Pagaruyung (tidak bertakluk), meski bagian lain naskah tetap memakai sumpah daulat Pagaruyung.",
       "1687–1705 (NA 8492_0194 & 8498_0114): Indrapura bernegosiasi otonom dengan Inggris/VOC; ketika muncul seruan perang atas nama Pagaruyung (Nov 1705) yang menyapa 'mijn vader', Sultan Indrapura justru menyerahkannya ke sersan VOC.",
-      "1713 (NA 8504_0166–0167): Kaisar Achmetchia menunjuk Sulthan Pasisir Barat [Indrapura] sebagai 'tjaedjoe / kindskind' (cucu)—menunjukkan hubungan kekerabatan-diplomatik yang lentur, bukan komando administratif tunggal."
+      "1713 (NA 8504_0166–0167): Kaisar Achmetchia menunjuk Sulthan Pasisir Barat [Indrapura] sebagai 'tjaedjoe / kindskind' (cucu)—menunjukkan hubungan kekerabatan-diplomatik yang lentur, bukan komando administratif tunggal.",
+      "Temporal Brokerage per Era — 1600–1674: Songy Pangouwers and other (6.3), Sulthan Mahomelcha of Indr (4.5) | 1675–1713: [VOC-HTR-01] Koopman Joann (8.8), Radja Ebrahim ofte panglim (7.9) | 1714–1785: de regenten van Padang en  (4.8), der Padangse regenten (172 (4.5).",
+      "Perbandingan Blok Aktor (Non-Tempat): 639 Aktor Lokal/Adat vs 122 Aparat VOC vs 14 EIC/Perantara Asing (menjawab ketimpangan analisis dengan memasukkan perkara korupsi/morshandel pejabat kolonial)."
     ]
   },
   "caution": "Skor perantara (betweenness) mengukur posisi struktural di dalam arsip tercatat—gelar adat yang sama di dua pelabuhan (mis. Sri Nara lintas periode) tetap dipisah oleh pagar anti-konflasi."

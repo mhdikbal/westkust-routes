@@ -10,7 +10,7 @@
     },
     {
       "label": "Wilayah dengan Saksi Non-VOC",
-      "value": "9 (irisan 9)"
+      "value": "36 (irisan 36)"
     },
     {
       "label": "Estimasi Chapman (N)",
@@ -18,8 +18,16 @@
     },
     {
       "label": "Zona Monopoli Saksi VOC",
-      "value": "39 wilayah"
+      "value": "12 wilayah"
     }
   ],
+  "dyad_spotlight": {
+    "title": "Triangulasi Lintas-Korpus: Menutup Celah Monopoli Saksi VOC",
+    "points": [
+      "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 36 dari 48 wilayah.",
+      "Zona monopoli murni saksi VOC kini terisolasi menjadi 12 wilayah (Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batavia, Manjuto, Inderagiri, Siguntur, Jambi & Hulu Batang Hari, Kambang, Kerinci...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
+      "Pemisahan 5 keluarga saksi juga menampilkan kontribusi korpus korupsi EIC (BL IOR SFR) dan jaringan pelayaran/harga budak IISH–DataverseNL sebagai penyeimbang narasi VOC."
+    ]
+  },
   "caution": "Estimasi Chapman hanya menilai cakupan lintas-korpus VOC vs Non-VOC; wilayah dengan 1 keluarga saksi ditandai sebagai zona rawan pembungkaman arsip, bukan ketiadaan peristiwa."
 }

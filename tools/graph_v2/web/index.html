@@ -6,10 +6,10 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Graf Jejaring Wilayah–Aktor–Bukti v2 · Westkust 1600–1785</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=20261225p">
+  <link rel="stylesheet" href="./styles.css?v=20261225z">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script defer src="./d3.min.js"></script>
-  <script defer src="./app.js?v=20261225p"></script>
+  <script defer src="./app.js?v=20261225z"></script>
 </head>
 <body>
   <header class="topbar">
@@ -46,6 +46,7 @@
           <button class="hero-btn" type="button" data-hero-view="network">Graf Jaringan</button>
           <button class="hero-btn" type="button" data-hero-view="map">Peta Spasial</button>
           <button class="hero-btn" type="button" data-hero-view="dhlab">Lab DH (6 Model)</button>
+          <button class="hero-btn" type="button" data-hero-view="colonial">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
           <button class="hero-btn" type="button" id="btn-hero-essay">Esai &amp; Uji Literatur</button>
         </div>
       </div>
@@ -86,6 +87,9 @@
           <option value="VOC_COLONIAL_TERM">Istilah Administratif VOC (VOC_COLONIAL_TERM)</option>
           <option value="MIXED">Istilah Campuran Adat × VOC (MIXED)</option>
           <option value="ENSLAVED_OR_SUBALTERN_ACTOR">Pekerja Diperbudak &amp; Terhukum</option>
+          <option value="COLONIAL_OFFICIAL_MALFEASANCE">Praktik Ekonomi-Politik Aparat VOC</option>
+          <option value="EIC_RESIDENT_PRIVATE_TRADE">Dagang Pribadi &amp; Fiskal EIC (Inggris)</option>
+          <option value="FOREIGN_INTERMEDIARY">Perantara &amp; Aktor Lintas-Bendera</option>
         </select>
       </div>
 
@@ -151,6 +155,7 @@
         <button type="button" role="tab" data-view="matrix" aria-selected="false">Matriks</button>
         <button type="button" role="tab" data-view="map" aria-selected="false">Peta Spasial</button>
         <button type="button" role="tab" data-view="dhlab" aria-selected="false">Lab DH (6 Model)</button>
+        <button type="button" role="tab" data-view="colonial" aria-selected="false">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
         <button type="button" role="tab" data-view="adjudication" aria-selected="false">Audit &amp; Adjudikasi</button>
       </div>
 

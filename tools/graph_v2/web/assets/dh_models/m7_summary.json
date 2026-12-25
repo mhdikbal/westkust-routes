@@ -1,0 +1,27 @@
+{
+  "id": "m7",
+  "title": "Aktor Kolonial & Asing (VOC · EIC · Perantara)",
+  "timeline_html": "./assets/dh_models/m7_colonial_annotated_timeline.html",
+  "sankey_html": "./assets/dh_models/m7_colonial_foreign_sankey.html",
+  "matrix_html": "./assets/dh_models/m7_colonial_port_matrix.html",
+  "svg_path": "./assets/dh_models/m7_colonial_foreign.svg",
+  "total_cases": 43,
+  "by_bloc": {
+    "VOC": 32,
+    "EIC": 6,
+    "FOREIGN_INTERMEDIARY": 5
+  },
+  "by_rumpun": {
+    "Dagang Pribadi & Morshandel": 14,
+    "Takaran, Kadar, & Selisih Harga": 9,
+    "Utang Paksa, Bunga, & Ekstraksi Kerja": 8,
+    "Jaringan Budak & Perantara Lintas-Bendera": 6,
+    "Wewenang Jabatan, Suap, & Yurisdiksi": 6
+  },
+  "by_response": {
+    "Terdokumentasi / Antrean Cek HTR": 20,
+    "Teguran / Pemanggilan / Audit": 13,
+    "Proses Hukum / Pemecatan / Denda": 7,
+    "Reformasi Aturan / Lisensi": 3
+  }
+}

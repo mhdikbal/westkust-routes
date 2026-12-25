@@ -6,15 +6,15 @@
   "kpis": [
     {
       "label": "Frasa Kunci Dilacak",
-      "value": "8 frasa"
+      "value": "12 frasa"
     },
     {
       "label": "Korpus Diakronik",
-      "value": "5 blok era"
+      "value": "6 blok era"
     },
     {
       "label": "Total Kemunculan Terdeteksi",
-      "value": "1649 kali"
+      "value": "2523 kali"
     },
     {
       "label": "Tahap Legal Boomerang",
@@ -27,8 +27,9 @@
       "1. Traktat Painan 1663 (CD II hlm. 251, L11785–11950): pada masa Jan van Groenewegen, gelar Stadhouder Baros–Silebar belum ada; perjanjian masih berupa koalisi pelabuhan-pelabuhan pesisir anti-Aceh.",
       "2. Perakitan 1667 & Proyeksi Retroaktif 1687 (GM III L34021–34022; CD II CCCXVI L16840–16913; CD III CDXCVII): payung hukum tunggal Stadhouder (Bintara radja / Panglima Tsjaja Radja atas nama Coning der Westerstranden) baru dirakit pada 1667 era Jacob Pits, lalu pada 1687 diproyeksikan mundur oleh VOC seolah-olah sudah ada sejak Groenewegen 1663.",
       "3. Pembajakan Balik Pasca-1674 (1680 & 1686): penghulu Padang mengaudit materai surat Suruaso dan menolak valsche bevelbrieven lewat Nader Verbond (1680, DR1680 L41434–41830), lalu kubu Batang Kapas–Limo Kaum memindahkan gelar Panglijma Tsjaia Radja Baros–Silebar ke pihak Inggris/EIC (1686, NA 8491_0323; BL IOR G/35/198).",
-      "4. Pembajakan Balik Lanjutan (1702 & 1713): Tuan Kadi Padang Ganting membongkar surat palsu Pauh dan merumuskan kesetaraan kuasa darat–pesisir 'een gelijck gesag' (1702, NA 8368_0420–0450), sedangkan Batipuh dan Pagaruyung mengutip balik ingatan perjanjian Groenewegen untuk membatasi tindakan sepihak VOC (1713, NA 8504_0146, 0166–0167)."
+      "4. Pembajakan Balik Lanjutan (1702 & 1713): Tuan Kadi Padang Ganting membongkar surat palsu Pauh dan merumuskan kesetaraan kuasa darat–pesisir 'een gelijck gesag' (1702, NA 8368_0420–0450), sedangkan Batipuh dan Pagaruyung mengutip balik ingatan perjanjian Groenewegen untuk membatasi tindakan sepihak VOC (1713, NA 8504_0146, 0166–0167).",
+      "5. Leksikon Korupsi Kolonial VOC × EIC (Normalisasi 100rb Kata): memetakan penyebaran istilah morshandel/particuliere handel/knoeierij/knevelarij di sisi VOC & Plakaatboek sejajar dengan private trade/debt-slavery/fraud di korpus EIC Fort Marlborough."
     ]
   },
-  "caution": "Frekuensi teks dipengaruhi panjang masing-masing berkas korpus; setiap kecocokan frasa wajib dibaca konteks kalimatnya melalui cuplikan hover atau sumber primer."
+  "caution": "Laju frekuensi telah dinormalisasi per 100.000 token kata agar perbandingan antar-blok korpus tidak terdistorsi panjang dokumen; setiap kecocokan frasa wajib dibaca konteks kalimatnya."
 }

@@ -13,13 +13,21 @@
       "value": "1 / 141"
     },
     {
-      "label": "Rantai Eskalasi / Preventif",
-      "value": "9 / 4"
+      "label": "Kandidat Cetak Hari Tepat",
+      "value": "57 baris siap-audit"
     },
     {
-      "label": "Guncangan Eksogen Dipetakan",
-      "value": "1659, 1685, 1740"
+      "label": "Rantai Eskalasi / Preventif",
+      "value": "9 / 4"
     }
   ],
+  "dyad_spotlight": {
+    "title": "Peta Jalan Membuka Gerbang E1 (Tanpa Melonggarkan G_causal = 0)",
+    "points": [
+      "Dari 141 baris kandidat Hawkes, baru 1 baris yang berstatus E1 + Hari Tepat; audit silang terhadap linimasa_events.csv (data/research/hawkes_e1_cross_witness_audit.json) menemukan 57 baris berhari tepat tambahan yang sudah memiliki saksi cetak (DR/GM/CD/Netscher) dan siap diaudit promosi E1 tanpa menyentuh file baseline terkunci.",
+      "Sementara itu, 14 baris berhari tepat lainnya bertumpu pada arsip HTR sehingga tetap ditahan pada status menunggu pemeriksaan citra Nationaal Archief.",
+      "Dengan demikian, gerbang G_causal = 0 (0/10 PASS) tetap dipertahankan secara ketat hingga verifikasi tingkat-baris selesai."
+    ]
+  },
   "caution": "Model ini sengaja menahan estimasi parameter eksitasi/inhibisi hingga syarat sumber primer E1 dan presisi hari terpenuhi; tidak ada koefisien kausal yang dipaksakan."
 }
