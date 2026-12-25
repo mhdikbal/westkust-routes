@@ -1,0 +1,34 @@
+{
+  "id": "m3",
+  "title": "Model 3 · Semi-Markov & Linimasa Kalender",
+  "interactive_html": "./assets/dh_models/m3_semimarkov_survival_interactive.html",
+  "svg_path": "./assets/dh_models/m3_semimarkov_survival.svg",
+  "kpis": [
+    {
+      "label": "Episode Status Tercatat",
+      "value": "115 (20 pelabuhan)"
+    },
+    {
+      "label": "Median Durasi Aliansi VOC",
+      "value": "8 tahun"
+    },
+    {
+      "label": "Seri Inderapura Utuh",
+      "value": "16 episode (1633–1783)"
+    },
+    {
+      "label": "Keluar Aliansi → Konflik / Asing",
+      "value": "28 / 10"
+    }
+  ],
+  "dyad_spotlight": {
+    "title": "Klaim Kedaulatan 1615 vs Kendali Efektif & Penyatuan Seri Inderapura (1633–1783)",
+    "points": [
+      "Surat Emas Sultan Iskandar Muda ke Raja James I (1024 H / 1615 M, MS. Laud Or. b. I (R); Shellabear 1898, docs/biostor-176520.md L1215–1240, L1271) mencantumkan Barus, Pasaman, Tiku, Priaman, Salida (tambang emas), Indrapura, Bengkulu, dan Silebar sebagai wilayah taklukan pihak maghrib.",
+      "Namun isi surat yang sama menolak izin dagang Inggris di Tiku–Priaman karena 'negri itu negri dusun, lagi jauh deri-pada kita' (L1236–1240). Denys Lombard (hlm. 132 cat. 5, L6815–6823) menegaskan daftar itu merupakan klaim kedaulatan resmi, sehingga pada Panel B hanya ditandai sebagai lapisan ◇ non-operasional (tidak dihitung sebagai durasi Semi-Markov).",
+      "Penyatuan ejaan Indrapura → Inderapura memulihkan seri utuh Inderapura (1633–1783; 36 entri, termasuk surat dinasti Indrapura–Aceh 20 Jun 1673 dalam DR1673 hlm. 158–164) yang sebelumnya terpecah menjadi satu batang terisolasi 1673–1673.",
+      "Kesaksian Johann Wilhelm Vogel (1 Jan 1682, docs/bsb10468472.txt L9875–9932) merekam Sultan Mametchia Indrapura datang ke Pulau Cingkuak menerima pembayaran tahunan VOC atas kebebasan dagang lada sebelum retaknya aliansi 1685–1686."
+    ]
+  },
+  "caution": "Panel A menyelaraskan tiap pelabuhan ke t=0 (tahun awal Aliansi VOC masing-masing); Panel B menampilkan tahun kalender aslinya (1600–1785) dan memisahkan penanda ◇ Klaim Surat Emas 1615 dari perhitungan dwell time agar klaim diplomatik tidak bercampur dengan kendali operasional."
+}

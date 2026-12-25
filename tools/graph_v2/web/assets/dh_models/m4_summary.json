@@ -1,0 +1,25 @@
+{
+  "id": "m4",
+  "title": "Model 4 · Signed Hawkes & Peta Jalan E1",
+  "interactive_html": "./assets/dh_models/m4_signed_hawkes_interactive.html",
+  "svg_path": "./assets/dh_models/m4_signed_hawkes.svg",
+  "kpis": [
+    {
+      "label": "Status Gerbang Kausal",
+      "value": "0/10 PASS (Ditahan)"
+    },
+    {
+      "label": "Baris Siap (E1 + Hari Tepat)",
+      "value": "1 / 141"
+    },
+    {
+      "label": "Rantai Eskalasi / Preventif",
+      "value": "9 / 4"
+    },
+    {
+      "label": "Guncangan Eksogen Dipetakan",
+      "value": "1659, 1685, 1740"
+    }
+  ],
+  "caution": "Model ini sengaja menahan estimasi parameter eksitasi/inhibisi hingga syarat sumber primer E1 dan presisi hari terpenuhi; tidak ada koefisien kausal yang dipaksakan."
+}

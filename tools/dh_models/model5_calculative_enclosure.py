@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Model 5 DH: Dinamika Sistem Calculative Enclosure (Tambang Salido 1682-1738)."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+THIS_DIR = Path(__file__).resolve().parent
+if str(THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(THIS_DIR))
+
+from common import (  # noqa: E402
+    ENCLOSURE_PATH,
+    OUT_WEB_DIR,
+    PALETTE,
+    configure_matplotlib,
+    ensure_dirs,
+    hex_to_rgba,
+    save_fig_both,
+    write_plotly_web,
+)
+
+
+def _parse_gulden(raw: str) -> float | None:
+    if not raw:
+        return None
+    m = re.search(r"f\.?\s*([0-9]+)", raw.replace(",", ""))
+    if m:
+        return float(m.group(1))
+    return None
+
+
+def run() -> dict:
+    ensure_dirs()
+    configure_matplotlib()
+    ed = json.loads(ENCLOSURE_PATH.read_text(encoding="utf-8"))
+    econ = ed.get("mine_economics") or []
+
+    # Seri fiskal Westkust / Tambang dari enclosure_data.json
+    fiscal_rows = []
+    for r in econ:
+        rev = _parse_gulden(r.get("revenue_raw", ""))
+        cost = _parse_gulden(r.get("cost_raw", ""))
+        if rev is not None or cost is not None:
+            fiscal_rows.append({
+                "year": r.get("year_fiscal", "?"),
+                "scope": r.get("scope", ""),
+                "rev": rev or 0.0,
+                "cost": cost or 0.0,
+                "rev_raw": r.get("revenue_raw", ""),
+                "cost_raw": r.get("cost_raw", ""),
+                "net_raw": r.get("net_raw", ""),
+            })
+    fiscal_rows.sort(key=lambda x: x["year"])
+
+    # Arus Demografis-Akuntansi (berdasarkan catatan primer terverifikasi di enclosure_data.json & linimasa)
+    sankey_nodes = [
+        "Kedatangan & Stok Tambang (1681–1682: 214→244)",  # 0
+        "Pelayaran Madagaskar Binnewijsend (1732: 190)",     # 1
+        "Tenaga Kerja Tambang Salido & Cingkuk",            # 2
+        "17 Budak Rote Tebus Tunai (1690)",                 # 3
+        "Deportasi ke Batavia Fase I (1695: 92)",           # 4
+        "36 Kematian & 20 Visum Forensik (1737)",           # 5
+        "Likuidasi Akhir Salido (1738: 239)",               # 6
+        "Afschrijving & Lastpost f 40.635 / Defisit f 171.441",  # 7
+    ]
+    sankey_colors = [
+        PALETTE["blue"], PALETTE["terracotta"], PALETTE["ink"],
+        PALETTE["sage"], PALETTE["ochre"], PALETTE["brick"], PALETTE["slate"], PALETTE["plum"],
+    ]
+    links = [
+        (0, 2, 244, "244 orang dicatat saat serah-terima Boven/Beneden Pagger (1682, NA 7964_0055)."),
+        (1, 2, 154, "190 dimuat di Madagaskar → 160 Padang → 154 Cingkuk → 151 penyintas (NA 11257 × 8526_0638)."),
+        (1, 5, 36, "Mortalitas pelayaran Binnewijsend (36 tidak selamat hingga Cingkuk)."),
+        (2, 3, 17, "11 dewasa + 6 anak budak Rote menebus kemerdekaan tunai (50 & 40 rx, NA 8494_0183–0184)."),
+        (2, 4, 92, "92 budak tersehat (nilai f 6.520:10:10) dikapalkan ke Batavia per Eenhoorn (1695, NA 8366_0014)."),
+        (2, 5, 36, "20 akta visum dokter bedah melegalkan afschrijving 36 kematian budak (1737, NA 8536)."),
+        (2, 6, 239, "Likuidasi resmi 1738: 67 ke Padang (40 terpilih) + 172 ke Batavia (NA 8536_0230)."),
+        (5, 7, 72, "Kematian & penyusutan tenaga kerja masuk ke penghapusan aset (afschrijving)."),
+        (6, 7, 239, "Pembubaran tambang dipicu defisit kumulatif f 171.441 (1733) & lastpost f 40.635 (1738)."),
+    ]
+
+    # Plotly Sankey Interaktif
+    fig = go.Figure(data=[go.Sankey(
+        arrangement="snap",
+        node=dict(
+            pad=16, thickness=18,
+            line=dict(color=PALETTE["ink"], width=0.6),
+            label=sankey_nodes, color=sankey_colors,
+            hovertemplate="%{label}<br>Total arus: %{value}<extra></extra>",
+        ),
+        link=dict(
+            source=[l[0] for l in links],
+            target=[l[1] for l in links],
+            value=[l[2] for l in links],
+            color=[hex_to_rgba(sankey_colors[l[0]], 0.35) for l in links],
+            customdata=[f"<b>{sankey_nodes[l[0]]} → {sankey_nodes[l[1]]}</b><br>Jumlah: <b>{l[2]}</b><br>{l[3]}" for l in links],
+            hovertemplate="%{customdata}<extra></extra>",
+        ),
+    )])
+    fig.update_layout(
+        title=dict(
+            text="<b>Model 5 DH: Alur Demografis–Akuntansi Calculative Enclosure (1681–1738)</b><br>"
+                 "<span style='font-size:11.5px;color:#5a6670'>Menghubungkan mobilitas & mortalitas manusia diperbudak dengan neraca penyusutan (afschrijving) hingga likuidasi 1738</span>",
+            x=0.02, y=0.98, yanchor="top", font=dict(size=14, color=PALETTE["ink"], family="Georgia, serif"),
+        ),
+        paper_bgcolor=PALETTE["paper"],
+        plot_bgcolor=PALETTE["paper"],
+        margin=dict(l=20, r=20, t=105, b=62),
+        height=520,
+        annotations=[dict(
+            x=0.0, y=-0.11, xref="paper", yref="paper", showarrow=False,
+            text=f"Sumber: enclosure_data.json ({len(ed.get('assets_consumptie', []))} aset, {len(ed.get('care_named_individuals', []))} individu bernama, {len(ed.get('raad_justitie', []))} vonis Raad van Justitie).",
+            font=dict(size=10, color=PALETTE["muted"]),
+        )],
+    )
+    write_plotly_web(fig, "m5_calculative_enclosure_interactive.html")
+
+    # Matplotlib cetak 300 DPI: Seri Fiskal (Penerimaan vs Beban)
+    fig_m, ax = plt.subplots(figsize=(10.5, 5.0))
+    if fiscal_rows:
+        yrs = [r["year"] for r in fiscal_rows]
+        revs = [r["rev"] / 1000.0 for r in fiscal_rows]
+        costs = [r["cost"] / 1000.0 for r in fiscal_rows]
+        x = np.arange(len(yrs))
+        w = 0.36
+        ax.bar(x - w / 2, revs, width=w, color=PALETTE["blue"], label="Penerimaan (ribuan gulden)")
+        ax.bar(x + w / 2, costs, width=w, color=PALETTE["terracotta"], label="Beban / Lasten (ribuan gulden)")
+        ax.set_xticks(x)
+        ax.set_xticklabels(yrs, rotation=35, ha="right", fontsize=8)
+    ax.set_ylabel("Ribuan Gulden (f.)")
+    ax.set_title("Model 5 DH: Penerimaan vs Beban Fiskal Tambang & Westkust (enclosure_data.json)", loc="left", fontweight="bold")
+    ax.grid(axis="y", linestyle="--", lw=0.6, color=PALETTE["grid"])
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(frameon=True, facecolor=PALETTE["surface"])
+    fig_m.tight_layout()
+    save_fig_both(fig_m, "m5_calculative_enclosure")
+
+    summary = {
+        "id": "m5",
+        "title": "Model 5 · Dinamika Calculative Enclosure",
+        "interactive_html": "./assets/dh_models/m5_calculative_enclosure_interactive.html",
+        "svg_path": "./assets/dh_models/m5_calculative_enclosure.svg",
+        "kpis": [
+            {"label": "Seri Fiskal Tercatat", "value": f"{len(fiscal_rows)} tahun buku"},
+            {"label": "Individu CARE Bernama", "value": f"{len(ed.get('care_named_individuals', []))} orang"},
+            {"label": "Vonis Raad van Justitie", "value": f"{len(ed.get('raad_justitie', []))} perkara"},
+            {"label": "Likuidasi Tambang (1738)", "value": "67 Padang + 172 Batavia"},
+        ],
+        "caution": "Angka pada Sankey menggabungkan catatan pelayaran/inventaris berlainan tahun sebagai alur struktural fase I–II—bukan stok populasi tunggal pada satu hari yang sama.",
+    }
+    (OUT_WEB_DIR / "m5_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), ensure_ascii=False))

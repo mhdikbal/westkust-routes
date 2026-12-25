@@ -1,0 +1,25 @@
+{
+  "id": "m1",
+  "title": "Model 1 · Silensi Arsip & Bias Pelaporan",
+  "interactive_html": "./assets/dh_models/m1_archival_silence_interactive.html",
+  "svg_path": "./assets/dh_models/m1_archival_silence.svg",
+  "kpis": [
+    {
+      "label": "Wilayah Terekam VOC",
+      "value": "48 / 48"
+    },
+    {
+      "label": "Wilayah dengan Saksi Non-VOC",
+      "value": "9 (irisan 9)"
+    },
+    {
+      "label": "Estimasi Chapman (N)",
+      "value": "48.0 wilayah"
+    },
+    {
+      "label": "Zona Monopoli Saksi VOC",
+      "value": "39 wilayah"
+    }
+  ],
+  "caution": "Estimasi Chapman hanya menilai cakupan lintas-korpus VOC vs Non-VOC; wilayah dengan 1 keluarga saksi ditandai sebagai zona rawan pembungkaman arsip, bukan ketiadaan peristiwa."
+}
