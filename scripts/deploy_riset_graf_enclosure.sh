@@ -17,12 +17,27 @@ test -f "$ROOT_DIR/tools/enclosure_salido/web/index.html"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/app.js"
 
 echo "==> 2. Preparing target directories on $PROD_USER_HOST"
-ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/data' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor'"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi/data' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/data' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor'"
 
 echo "==> 3. Syncing Graf v2 (/atlas/riset/graf/)"
 rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/graph_v2/web/" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/graf/"
+
+echo "==> 3b. Syncing Standalone Ethnography (/atlas/riset/etnografi/)"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/etnografi.html" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/etnografi/index.html"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/etnografi.js" \
+  "$ROOT_DIR/tools/graph_v2/web/styles.css" \
+  "$ROOT_DIR/tools/graph_v2/web/d3.min.js" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/etnografi/"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/data/etnografi_data.json" \
+  "$ROOT_DIR/tools/graph_v2/web/data/nagari_soekoe_crosswalk.json" \
+  "$ROOT_DIR/tools/graph_v2/web/data/paleography_queue.json" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/etnografi/data/"
 
 echo "==> 4. Syncing Enclosure Salido (/atlas/riset/enclosure/)"
 rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
@@ -43,7 +58,7 @@ rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor/"
 
 echo "==> 6. Setting read permissions & reloading voc_nginx"
-ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
 
 echo "==> 7. Live HTTPS smoke checks"
 curl -sI https://silida.org/atlas/api/health | head -n 5

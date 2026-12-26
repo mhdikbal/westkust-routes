@@ -64,13 +64,15 @@
   };
 
   const configureNav = () => {
-    const isDjango = window.location.pathname.includes('/riset/');
+    const p = window.location.pathname;
+    const isRiset = p.includes('/riset/');
+    const isStandaloneDir = p.includes('/riset/etnografi');
     const signout = document.getElementById('link-signout');
-    if (signout && isDjango) signout.hidden = false;
+    if (signout && isRiset) signout.hidden = false;
     const grafLink = document.getElementById('link-graf');
-    if (grafLink && isDjango) grafLink.href = '../graf/';
+    if (grafLink && isRiset) grafLink.href = isStandaloneDir ? '../graf/' : './';
     const etnLink = document.getElementById('link-etnografi');
-    if (etnLink && isDjango) etnLink.href = './';
+    if (etnLink && isRiset) etnLink.href = isStandaloneDir ? './' : './etnografi.html';
   };
 
   const fmtLayer = (ly) => LAYER_LABELS[ly] || ly || '';
