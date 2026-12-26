@@ -601,15 +601,17 @@ body.hide-right .panel { display: none; }
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 8px;
+  bottom: 38px;
   margin: 0;
   font-size: 10.5px;
   color: var(--muted);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
-  padding: 2px 6px;
+  padding: 2px 8px;
   border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
   pointer-events: none;
   white-space: nowrap;
+  z-index: 2;
 }
 
 /* Kamera & zoom mengambang di kanvas (bukan di bilah atas) */
@@ -681,32 +683,77 @@ body.hide-right .panel { display: none; }
   left: 0;
   right: 0;
   top: 0;
-  height: 118px;
-  pointer-events: none;
-  z-index: 3;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+  z-index: 5;
   overflow: hidden;
 }
+.place-ruler[hidden] { display: none; }
+.zone-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.zone-tab {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zone-tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.ruler-scroll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-bottom: 1px;
+}
 .ruler-item {
-  position: absolute;
-  left: 0;
-  top: 0;
+  position: static;
+  flex-shrink: 0;
   pointer-events: auto;
   white-space: nowrap;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: -0.005em;
-  padding: 0 5px;            /* sempit seperti baseline: 22 label wilayah harus muat pada 1100 px (V-74) */
+  padding: 2px 7px;
   line-height: 1.3;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
+}
+.ruler-item.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 .ruler-item:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
+.ruler-item.active:hover { color: var(--accent-ink); }
 
 /* Kartu klaster & garis penunjuk */
 .canvas-host .label.card {
@@ -1595,7 +1642,7 @@ body[data-audience="awam"] .sidebar .filters { display: none; }
 
 .awam-bar {
   position: absolute;
-  top: 34px;
+  top: 44px;
   left: 10px;
   right: 10px;
   z-index: 12;
@@ -1610,6 +1657,53 @@ body[data-audience="awam"] .sidebar .filters { display: none; }
   box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 10%, transparent);
   pointer-events: auto;
 }
+.analysis-menu {
+  position: relative;
+  display: inline-block;
+}
+.analysis-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.analysis-menu > summary::-webkit-details-marker { display: none; }
+.analysis-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.analysis-popover .tab-btn {
+  text-align: left;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+.badge-tier {
+  color: #fff;
+  border: none;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+.sidebar.cluster-first {
+  display: flex;
+  flex-direction: column;
+}
+.sidebar.cluster-first #nav-section-place { order: 1; }
+.sidebar.cluster-first #nav-section-title { order: 2; }
+.sidebar.cluster-first .filters { order: 3; }
+.sidebar.cluster-first .legend { order: 4; }
+.empty-titles-fold { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.empty-titles-fold summary { cursor: pointer; font-weight: 600; }
 .awam-bar[hidden] { display: none; }
 .awam-row {
   display: flex;

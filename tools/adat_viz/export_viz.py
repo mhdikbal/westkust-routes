@@ -58,20 +58,88 @@ CROSSREAD_LINKS = {
     "CR15": ["TITLE:SIRY_NARA"],
 }
 TIMELINE_VOLUME_MAP = {
+    "CD1": "CD1",
     "CD2": "CD2",
     "CD3": "CD3",
     "CD4": "CD4",
+    "CD5": "CD5",
     "CD6": "CD6",
-    "DR1666-1667": "1666-1667",
+    "DR1640-1641": "1640-1641",
+    "DR1647-1648": "1647-1648",
     "DR1663": "1663",
     "DR1664": "1664",
+    "DR1666-1667": "1666-1667",
+    "DR1673": "1673",
     "DR1681": "1681",
-    "NA8488": "na-8488",
     "GM04": "gm-vol04-05",
     "GM05": "gm-vol04-05",
+    "GM06": "GM6",
+    "GM07": "GM7",
+    "GM08": "GM8",
+    "GM09": "GM9",
+    "GM10": "GM10",
+    "GM14": "GM14",
+    "NA1557": "1557",
+    "NA7531": "7531",
+    "NA7536": "7536",
+    "NA7612": "7612",
+    "NA7619": "7619",
+    "NA7654": "7654",
+    "NA7936": "7936",
+    "NA8083": "8083",
+    "NA8364": "8364",
+    "NA8365": "8365",
+    "NA8366": "8366",
+    "NA8368": "8368",
+    "NA8377": "8377",
+    "NA8436": "8436",
+    "NA8488": "na-8488",
+    "NA8490": "8490",
+    "NA8491": "8491",
+    "NA8492": "8492",
+    "NA8493": "8493",
+    "NA8494": "8494",
+    "NA8495": "8495",
+    "NA8496": "8496",
+    "NA8498": "8498",
+    "NA8499": "8499",
+    "NA8500": "8500",
+    "NA8501": "8501",
+    "NA8502": "8502",
+    "NA8503": "8503",
+    "NA8504": "8504",
+    "NA8505": "8505",
+    "NA8506": "8506",
+    "NA8509": "8509",
+    "NA8514": "8514",
+    "NA8515": "8515",
+    "NA8518": "8518",
+    "NA8520": "8520",
+    "NA8527": "8527",
+    "NA8528": "8528",
+    "NA8531": "8531",
+    "NA8533": "8533",
+    "NA8535": "8535",
+    "NA8539": "8539",
+    "NA8541": "8541",
+    "NA8543": "8543",
+    "NA8545": "8545",
+    "NA8547": "8547",
+    "NA8548": "8548",
+    "NA8552": "8552",
+    "NA8553": "8553",
+    "NA8556": "8556",
+    "NA8557": "8557",
+    "NA8564": "8564",
+    "NA8565": "8565",
+    "NA8569": "8569",
+    "NA8577": "8577",
+    "NA8580": "8580",
+    "NA8589": "8589",
 }
+GRAPH_V2_DATA = ROOT / "tools/graph_v2/web/data/graph_v2_data.json"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
-YEAR_MIN, YEAR_MAX = 1625, 1790
+YEAR_MIN, YEAR_MAX = 1600, 1790
 Z_ATTEST = 3.0
 Z_LOCAL, Z_EXONYM = 0.0, -8.0
 COL_GAP, GROUP_GAP = 4.0, 6.0
@@ -124,7 +192,24 @@ PLACE_DEFS = [
     ("PLACE:TARUSAN", "Tarusan", r"tarus|troes+an|trous+an|troessang|trusan|trou?sh?an", "Tarusan; ejaan sumber Troessangh", "SUMBER"),
     ("PLACE:BAYANG", "Bayang", r"b[aq][yj]ang", "Bayang", "SUMBER"),
     ("PLACE:INDRAPURA", "Indrapura", r"[iïf]?ndra\s*-?\s*p[a-z]{0,3}r|indera", "Indrapura; ejaan sumber Indrapoura/Indrapoera", "SUMBER"),
-    ("PLACE:BAROS", "Barus (Baros)", r"baros|barus|sinckel|singkel|sillebar|celebar", "Barus; ejaan sumber Baros", "SUMBER"),
+    ("PLACE:BAROS", "Barus (Baros)", r"baros|barus", "Barus; ejaan sumber Baros", "SUMBER"),
+    ("PLACE:SINGKIL", "Singkil", r"sinckel|singkel|singkil", "Singkil / Sinckel (korpus VOC & kontrak pesisir utara)", "SUMBER"),
+    ("PLACE:NATAL", "Natal", r"\bnatal\b|\bnatter\b", "Natal / Natter (persaingan dagang pantai barat utara & kontrak 1760)", "SUMBER"),
+    ("PLACE:AIR_BANGIS", "Air Bangis", r"a[iy][eo]?r\s*-?\s*bang[iy]s|aijerbangij", "Air Bangis (pos pesisir utara & niaga minyak/lada)", "SUMBER"),
+    ("PLACE:AIR_HAJI", "Air Haji", r"air\s*haji|airha\(\^i|aijerhadja", "Air Haji (Aijerhadja, paksi selatan Banda Sapuluah)", "SUMBER"),
+    ("PLACE:SILEBAR", "Silebar", r"sillebar|silebar|celebar", "Silebar (batas selatan formula Baros–Silebar & krisis EIC–Banten)", "SUMBER"),
+    ("PLACE:AGAM", "Agam", r"agammers|agamse|agamsche|loeboe\s*agamm?e?|saloeboe\s*agam|selveboe\s*agam|loubou\s*agam|\bvan\s+agg?am\b|\buijt\s+agg?am\b|\bagam\b(?!ath|etchia)",
+     "Agam (Luhak Darek di atas Tiku–Pariaman; tambang emas, garam, beras, kapas & 5 nagari Agam 1676–1780)", "SUMBER"),
+    ("PLACE:BATIPUAH", "Batipuah", r"\bb[ae]tip[ou]e?h?|\bbatinpoe|\bbalipoe|saboe\s+andalas|sompoe\s+malala",
+     "Batipuah (poros 4 hoofdregenten & 7+7 regent; Sabu–Andaleh hingga Sumpur–Malalo 1686–1713)", "SUMBER"),
+    ("PLACE:V_KOTO", "V Koto (Lima Cotta)", r"lima\s*c[oa]tt?a|\bv\s*koto\b",
+     "V Koto (Lima Cotta), wilayah penyangga Pariaman–Agam (Soutan Jbrahim 1714 & sengketa pasar 1726)", "SUMBER"),
+    ("PLACE:VII_KOTO", "VII Koto (Toedjoe Cottas)", r"toedj[ou]e?\s*[ck]ott?a|toesjoe\s*cotta|tousjou\s*cotta|toije\s*kotta|\bvii\s*koto\b",
+     "VII Koto (Toedjoe Cottas / Pakandangan), penyangga antara Pariaman dan Agam", "SUMBER"),
+    ("PLACE:IX_KOTO", "VIII–IX Koto (Salappan & Sambilang Cottas)", r"samb[ie]+lang\s*c[oa]tt?a|salappan\s*cotta|\bix\s*koto\b",
+     "VIII–IX Koto (Salappan & Sambilang Cottas), koridor naik Pariaman–Batipuah–Agam", "SUMBER"),
+    ("PLACE:DANAU", "Danau (Maninjau)", r"\bdann?auw(?:ers)?\b|danau\s*maninjau",
+     "Danau Maninjau (Dannauw), sekutu Agam menyerang pos Tiku (Mei 1759)", "SUMBER"),
     ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|m[ea]nang\w*[ck]ab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
     ("PLACE:BANDAR_X", "Bandar X",
      r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
@@ -136,7 +221,7 @@ PLACE_DEFS = [
      "Lubuk Alung (ejaan sumber Loubou-Alang/Sintoe Louboualong), utara Padang (keputusan peneliti 16 Des 2026)", "SUMBER"),
     ("PLACE:PAUH", "Pauw / Pauh", r"pa+e?uw|pauh|paoeh", "Pauw (ejaan sumber); kemungkinan Pauh, identifikasi belum diverifikasi", "SUMBER"),
     ("PLACE:PASAMAN", "Pasaman / Passaman", r"pa+ssaman|pasaman|patiou?pangen|patiopangen", "Pasaman (ejaan sumber Passaman/Patioupangen)", "SUMBER"),
-    ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan|ou?lacc?[ak]n?|ulaka\b", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
+    ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan|ou?lacc?[ak]n?|ulaka\b|vlakan", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
     ("PLACE:KERINCI", "Kerinci (Corincien / Corintise)", r"corin\w*|crintj\w*|kerinc\w*|korint\w*",
      "Kerinci; ejaan sumber Corincien, Corintise gebergte, Corintsche, Crintjesse, Corintijs gebergte", "SUMBER"),
     ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\bmanna\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
@@ -144,15 +229,111 @@ PLACE_DEFS = [
 ]
 
 
-# Tata letak klaster: slot x dari utara ke selatan menurut garis pantai, jalur z pedalaman di belakang jalur pesisir.
-# Urutan geografis kasar untuk tata letak (bukan koordinat); Sungai Pagu dan Minangkabau berada di jalur pedalaman.
+# Tata letak klaster: 5 Zona Geografis × 3 jalur kedalaman Z (z=+4 Pasisia & Pulau, z=-8 Darek, z=-18 Rantau Timur & Eksternal).
+ZONES = [
+    {"id": "PASISIA_UTARA", "label": "Pasisia Utara", "z": 4},
+    {"id": "PASISIA_TENGAH", "label": "Pasisia Tengah", "z": 4},
+    {"id": "ENKLAVE_SELATAN", "label": "Enklave & Selatan", "z": 4},
+    {"id": "DAREK", "label": "Darek / Pedalaman", "z": -8},
+    {"id": "RANTAU_LUAR", "label": "Rantau Timur & Luar", "z": -18},
+]
+
+EXTRA_GRAF_V2_PLACES = [
+    ("PLACE:NIAS", "Pulau Nias", "Pulau Nias (7 traktat Vaandrig Sas 1693 & rantai pasok budak)", "KORPUS_CETAK", "PL-NIAS"),
+    ("PLACE:PULAU_CINGKUK", "Pulau Cingkuk", "Pulau Cingkuk (Poulo Chinco, loji berbenteng & pelabuhan enclave Salido)", "KORPUS_CETAK", "PL-PULAU_CINGKUK"),
+    ("PLACE:TAMBANG_SALIDO", "Tambang Emas Salido", "Tambang Emas Salido (Sillida Mijn, 1680–1738)", "KORPUS_CETAK", "PL-TAMBANG_SALIDO"),
+    ("PLACE:KROONENBURG", "Pos Kroonenburg", "Pos Kroonenburg (pos penjagaan pasca-likuidasi Salido 1721–1742)", "HTR_UNCHECKED", "PL-KROONENBURG"),
+    ("PLACE:KAMBANG", "Kambang", "Kambang (koridor keluar emas Sungai Pagu & Banda Sapuluah)", "KORPUS_CETAK", "PL-KAMBANG"),
+    ("PLACE:TIGA_LURAH_TAPAN", "Tiga Lurah (Tapan–Lunang–Silaut)", "Tiga Loeras / Tappang (penyangga selatan di luar Basa Ampek Balai)", "HTR_UNCHECKED", "PL-TIGA_LURAH_TAPAN"),
+    ("PLACE:PAGARUYUNG", "Pagaruyung", "Pagaruyung (muncul 1641–1685 di Rantau Timur, episodik 1686–1687 di Barat)", "KORPUS_CETAK", "PL-PAGARUYUNG"),
+    ("PLACE:PADANG_GANTING", "Padang Ganting", "Padang Ganting (Tuan Kadi & doktrin kesetaraan kuasa 'een gelijck gesag' 1702)", "HTR_UNCHECKED", "PL-PADANG_GANTING"),
+    ("PLACE:ACEH", "Aceh", "Kesultanan Aceh (panglima pesisir barat pra-1663 & Surat Emas 1615)", "KORPUS_CETAK", "PL-ACEH"),
+    ("PLACE:INDERAGIRI", "Inderagiri", "Inderagiri (koridor Rantau Timur: Soltan Pagaroyongh 10 Mei 1641)", "KORPUS_CETAK", "PL-INDERAGIRI"),
+    ("PLACE:JAMBI", "Jambi", "Jambi (koridor hulu Batang Hari: Radja Pagger Oedjong 1663 & Zulthan Califatoela 1679)", "KORPUS_CETAK", "PL-JAMBI"),
+    ("PLACE:SIAK_KUANTAN", "Siak & Kuantan", "Siak–Petapahan–Kuantan (jalur Thomas Dias 1684 & Siak 1683–1685)", "KORPUS_CETAK", "PL-SIAK_KUANTAN"),
+    ("PLACE:MALAKA", "Malaka", "Malaka (poros VOC Malaka, Rembau, & Radja Ketjil 1717–1785)", "KORPUS_CETAK", "PL-MALAKA"),
+    ("PLACE:BATAVIA", "Batavia", "Batavia (markas besar VOC, pengadilan & tujuan deportasi budak)", "KORPUS_CETAK", "PL-BATAVIA"),
+    ("PLACE:MADAGASKAR", "Madagaskar", "Madagaskar (asal pelayaran budak Binnewijsend 1732 & 't Huijs ten Donk 1733)", "KORPUS_CETAK", "PL-MADAGASKAR"),
+    ("PLACE:AMBON", "Ambon", "Ambon (lokasi emansipasi Dina van Padang 1782)", "HTR_DIVERIFIKASI_PENELITI", "PL-AMBON"),
+]
+EXTRA_GV2_PROJECTION_PIDS = {
+    "PL-AGAM": "PLACE:AGAM",
+    "PL-BATIPUAH": "PLACE:BATIPUAH",
+    "PL-V_KOTO": "PLACE:V_KOTO",
+    "PL-VII_KOTO": "PLACE:VII_KOTO",
+    "PL-IX_KOTO": "PLACE:IX_KOTO",
+    "PL-DANAU": "PLACE:DANAU",
+    "PL-PASAMAN": "PLACE:PASAMAN",
+    "PL-SINGKIL": "PLACE:SINGKIL",
+    "PL-NATAL": "PLACE:NATAL",
+    "PL-AIR_BANGIS": "PLACE:AIR_BANGIS",
+    "PL-AIR_HAJI": "PLACE:AIR_HAJI",
+    "PL-SILEBAR": "PLACE:SILEBAR",
+}
+
+PLACE_ZONE = {
+    "PLACE:SINGKIL": "PASISIA_UTARA", "PLACE:BAROS": "PASISIA_UTARA", "PLACE:NATAL": "PASISIA_UTARA",
+    "PLACE:AIR_BANGIS": "PASISIA_UTARA", "PLACE:PASAMAN": "PASISIA_UTARA", "PLACE:TIKU": "PASISIA_UTARA",
+    "PLACE:ULAKAN": "PASISIA_UTARA", "PLACE:PRIAMAN": "PASISIA_UTARA", "PLACE:LUBUK_ALUNG": "PASISIA_UTARA",
+    "PLACE:NIAS": "PASISIA_UTARA",
+    "PLACE:COTTATENGA": "PASISIA_TENGAH", "PLACE:PADANG": "PASISIA_TENGAH", "PLACE:PAUH": "PASISIA_TENGAH",
+    "PLACE:TARUSAN": "ENKLAVE_SELATAN", "PLACE:SIGUNTUR": "ENKLAVE_SELATAN", "PLACE:BAYANG": "ENKLAVE_SELATAN",
+    "PLACE:SILLIDA": "ENKLAVE_SELATAN", "PLACE:PULAU_CINGKUK": "ENKLAVE_SELATAN", "PLACE:TAMBANG_SALIDO": "ENKLAVE_SELATAN",
+    "PLACE:KROONENBURG": "ENKLAVE_SELATAN", "PLACE:PAINAN": "ENKLAVE_SELATAN", "PLACE:BONGA_PASSAN": "ENKLAVE_SELATAN",
+    "PLACE:BANDAR_X": "ENKLAVE_SELATAN", "PLACE:BATANGCAPAS": "ENKLAVE_SELATAN", "PLACE:KAMBANG": "ENKLAVE_SELATAN",
+    "PLACE:AIR_HAJI": "ENKLAVE_SELATAN", "PLACE:INDRAPURA": "ENKLAVE_SELATAN", "PLACE:TIGA_LURAH_TAPAN": "ENKLAVE_SELATAN",
+    "PLACE:MENJUTA": "ENKLAVE_SELATAN", "PLACE:SILEBAR": "ENKLAVE_SELATAN",
+    "PLACE:PAGARUYUNG": "DAREK", "PLACE:MINANGKABAU": "DAREK", "PLACE:SURUASO": "DAREK", "PLACE:AGAM": "DAREK", "PLACE:DANAU": "DAREK",
+    "PLACE:V_KOTO": "DAREK", "PLACE:VII_KOTO": "DAREK", "PLACE:IX_KOTO": "DAREK",
+    "PLACE:SUNGAI_TARAP": "DAREK", "PLACE:LIMO_KAUM": "DAREK", "PLACE:BATIPUAH": "DAREK",
+    "PLACE:PADANG_GANTING": "DAREK", "PLACE:KUBUANG_TIGO_BALEH": "DAREK", "PLACE:SUNGAI_PAGU": "DAREK",
+    "PLACE:KERINCI": "DAREK",
+    "PLACE:ACEH": "RANTAU_LUAR", "PLACE:INDERAGIRI": "RANTAU_LUAR", "PLACE:JAMBI": "RANTAU_LUAR",
+    "PLACE:SIAK_KUANTAN": "RANTAU_LUAR", "PLACE:MALAKA": "RANTAU_LUAR", "PLACE:BATAVIA": "RANTAU_LUAR",
+    "PLACE:MADAGASKAR": "RANTAU_LUAR", "PLACE:AMBON": "RANTAU_LUAR", "PLACE:LUAR": "RANTAU_LUAR",
+    "PLACE:UMUM": "RANTAU_LUAR",
+}
+
+PLACE_GRAF_V2_ID = {
+    "PLACE:BONGA_PASSAN": "PL-BUNGO_PASANG", "PLACE:COTTATENGA": "PL-KOTO_TANGAH", "PLACE:SILLIDA": "PL-SALIDO",
+    "PLACE:MENJUTA": "PL-MANJUTO", "PLACE:BATANGCAPAS": "PL-BATANG_KAPAS", "PLACE:PAINAN": "PL-PAINAN",
+    "PLACE:PADANG": "PL-PADANG", "PLACE:PRIAMAN": "PL-PARIAMAN", "PLACE:TIKU": "PL-TIKU",
+    "PLACE:SURUASO": "PL-SURUASO", "PLACE:LIMO_KAUM": "PL-LIMO_KAUM", "PLACE:SUNGAI_TARAP": "PL-SUNGAI_TARAB",
+    "PLACE:SUNGAI_PAGU": "PL-SUNGAI_PAGU", "PLACE:SIGUNTUR": "PL-SIGUNTUR", "PLACE:TARUSAN": "PL-TARUSAN",
+    "PLACE:BAYANG": "PL-BAYANG", "PLACE:INDRAPURA": "PL-INDRAPURA", "PLACE:BAROS": "PL-BAROS",
+    "PLACE:MINANGKABAU": "PL-PAGARUYUNG", "PLACE:BANDAR_X": "PL-BANDA_SAPULUAH",
+    "PLACE:KUBUANG_TIGO_BALEH": "PL-XIII_KOTO", "PLACE:LUBUK_ALUNG": "PL-LUBUK_ALUNG", "PLACE:PAUH": "PL-PAUH",
+    "PLACE:PASAMAN": "PL-PASAMAN", "PLACE:ULAKAN": "PL-ULAKAN", "PLACE:KERINCI": "PL-KERINCI",
+    "PLACE:AGAM": "PL-AGAM", "PLACE:BATIPUAH": "PL-BATIPUAH", "PLACE:V_KOTO": "PL-V_KOTO",
+    "PLACE:VII_KOTO": "PL-VII_KOTO", "PLACE:IX_KOTO": "PL-IX_KOTO", "PLACE:DANAU": "PL-DANAU",
+    "PLACE:LUAR": "PL-BATAVIA", "PLACE:UMUM": "PL-PADANG",
+    **{pid: gid for pid, _, _, _, gid in EXTRA_GRAF_V2_PLACES},
+}
+
 PLACE_SLOTS = {
-    "PLACE:BAROS": (0, 0), "PLACE:TIKU": (7, 0), "PLACE:PRIAMAN": (14, 0), "PLACE:PADANG": (21, 0), "PLACE:COTTATENGA": (28, 0),
-    "PLACE:BAYANG": (35, 0), "PLACE:TARUSAN": (42, 0), "PLACE:PAINAN": (49, 0), "PLACE:SILLIDA": (56, 0), "PLACE:BONGA_PASSAN": (63, 0),
-    "PLACE:BATANGCAPAS": (70, 0), "PLACE:INDRAPURA": (77, 0), "PLACE:MENJUTA": (84, 0),
-    "PLACE:PAUH": (24.5, 0), "PLACE:BANDAR_X": (52.5, 0), "PLACE:KUBUANG_TIGO_BALEH": (47, -10), "PLACE:PASAMAN": (3.5, 0), "PLACE:ULAKAN": (17.5, 0), "PLACE:LUAR": (88, 0),
-    "PLACE:MINANGKABAU": (35, -10), "PLACE:LIMO_KAUM": (32.5, -10), "PLACE:SUNGAI_PAGU": (60, -10), "PLACE:SURUASO": (30, -10), "PLACE:SUNGAI_TARAP": (40, -10), "PLACE:SIGUNTUR": (38.5, -4), "PLACE:LUBUK_ALUNG": (19, -4), "PLACE:KERINCI": (79, -10), "PLACE:UMUM": (95, 0),
-    "PLACE:ANAK_SUNGAI": (91, 0),
+    # Jalur 1: Pasisia & Pulau (z = +4) — Utara -> Tengah -> Selatan
+    "PLACE:SINGKIL": (-18, 4), "PLACE:BAROS": (-10, 4), "PLACE:NATAL": (-4, 4), "PLACE:AIR_BANGIS": (2, 4),
+    "PLACE:PASAMAN": (8, 4), "PLACE:TIKU": (14, 4), "PLACE:ULAKAN": (20, 4), "PLACE:PRIAMAN": (26, 4),
+    "PLACE:LUBUK_ALUNG": (32, 4), "PLACE:NIAS": (-14, 9),
+    "PLACE:PADANG": (38, 4), "PLACE:PAUH": (44, 4), "PLACE:COTTATENGA": (50, 4),
+    "PLACE:TARUSAN": (56, 4), "PLACE:SIGUNTUR": (62, 4), "PLACE:BAYANG": (68, 4),
+    "PLACE:PAINAN": (74, 4), "PLACE:BANDAR_X": (80, 4), "PLACE:SILLIDA": (86, 4),
+    "PLACE:PULAU_CINGKUK": (86, 9), "PLACE:TAMBANG_SALIDO": (92, 4), "PLACE:KROONENBURG": (98, 4),
+    "PLACE:BONGA_PASSAN": (104, 4), "PLACE:BATANGCAPAS": (110, 4), "PLACE:KAMBANG": (116, 4),
+    "PLACE:AIR_HAJI": (122, 4), "PLACE:INDRAPURA": (128, 4), "PLACE:TIGA_LURAH_TAPAN": (134, 4),
+    "PLACE:MENJUTA": (140, 4), "PLACE:SILEBAR": (146, 4),
+    # Jalur 2: Darek / Pedalaman (z = -8) & Penyangga (z = -2)
+    "PLACE:DANAU": (10, -8), "PLACE:V_KOTO": (14, -2), "PLACE:VII_KOTO": (20, -2), "PLACE:IX_KOTO": (26, -2),
+    "PLACE:AGAM": (18, -8), "PLACE:BATIPUAH": (26, -8), "PLACE:SUNGAI_TARAP": (34, -8), "PLACE:LIMO_KAUM": (42, -8),
+    "PLACE:SURUASO": (50, -8), "PLACE:PAGARUYUNG": (58, -8), "PLACE:MINANGKABAU": (66, -8),
+    "PLACE:PADANG_GANTING": (74, -8), "PLACE:KUBUANG_TIGO_BALEH": (82, -8),
+    "PLACE:SUNGAI_PAGU": (94, -8), "PLACE:KERINCI": (110, -8),
+    # Jalur 3: Rantau Timur & Eksternal (z = -18)
+    "PLACE:ACEH": (-14, -18), "PLACE:SIAK_KUANTAN": (22, -18), "PLACE:MALAKA": (36, -18),
+    "PLACE:INDERAGIRI": (52, -18), "PLACE:JAMBI": (68, -18), "PLACE:BATAVIA": (84, -18),
+    "PLACE:MADAGASKAR": (100, -18), "PLACE:AMBON": (114, -18),
+    "PLACE:LUAR": (128, -18), "PLACE:UMUM": (156, -18),
+    "PLACE:ANAK_SUNGAI": (136, 4),
 }
 GOLDEN = 2.399963229728653
 
@@ -181,6 +362,74 @@ def _place_of(*texts):
         if m and (best is None or m.start() < best[0]):
             best = (m.start(), pid)
     return best[1] if best else "PLACE:UMUM"
+
+
+def _place_of_holder(place_hint, source_form):
+    pid = _place_of(place_hint)
+    return pid if pid != "PLACE:UMUM" else _place_of(source_form)
+
+
+OCR_DISPLAY_CLEAN = {
+    "H:SOUIAN_ABDUI_JAHL_PADANG_1717": "Sultan Abdul Jalil [OCR: Souian AbduI Jahl]",
+    "H:RAC_A_PASISIR_BARAT_NOPLACE_1718": "Radja Pasisir Barat [OCR: Rac^a]",
+    "H:RA_JA_IBRAHIM_PADANG_1724": "Radja Ibrahim [OCR: Ra^ja ïbrahim]",
+    "H:RA_JA_MINANGKELANG_AIR_HAJI_1724": "Radja Minangkelang [OCR: Ra^ja]",
+    "H:RA4IA_GELUMAT_ANAK_SUNGAI_1719": "Radja Gelumat [OCR: Ra4ia]",
+    "H:RADJA_GAGAR_ALAM_OOK_RA_JA_SURASOAN_GEHETEN_WESTKUST_1715": "Radja Gagar Alam / Radja Surasoan [OCR: Ra^ja]",
+    "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767": "Iman Maharadja Sulthan Lawi Apy Gampong Alam Sinaro Soetan-moedo [OCR: I.awi]",
+    "H:MAHARADJA_LEUI_PADANG_1705": "Maharadja Lela [OCR: LeUi]",
+    "H:MAHARADJA_HESAR_PADANG_1706": "Maharadja Besar [OCR: Hesar]",
+    "H:RADJA_AGMEICHA_OURY_1717": "Radja Agmetcha (hooftregent Urai) [OCR: Agmeicha]",
+    "H:RADJA_PARAMPOAN_JONGE_PADANG_1705": "Jonge Radja Parampoang [OCR: Jangeradja]",
+    "H:JDP_INDRAGIRI_1680": "Jang de Pertuan dan saudaranya (Indragiri) [OCR: brander]",
+    "H:DUA_BELAS_DEPATI_CORINCIEN_1668": "12 Depati / outsten Corincien [OCR: depaus]",
+    "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757": "Dato Bandhara Pouti nang Moeto alias nang Sattij (Sungai Tarab)",
+    "H:RADJA_MANORSSA_PADANG_1705": "Radja Mansur / Manorssa [OCR]",
+}
+
+
+def _clean_holder_label(hid, raw_sf):
+    return OCR_DISPLAY_CLEAN.get(hid, raw_sf)
+
+
+def _norm_card_name(s):
+    s = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", (s or "").lower())
+    s = re.split(r"[,/;]", s)[0]
+    s = s.replace("orangkaija", "orangkaya").replace("orangcaya", "orangkaya").replace("orangkaja", "orangkaya")
+    s = s.replace("radia", "radja").replace("dj", "j").replace("ij", "i").replace("y", "i")
+    s = s.replace("cc", "k").replace("ck", "k").replace("c", "k").replace("oe", "u").replace("ou", "u").replace("ph", "f").replace("dh", "d")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _dedup_card_names(ms):
+    from difflib import SequenceMatcher
+    ordered = sorted(ms, key=lambda t: (-t[0], t[1]))  # holders (1) terlebih dahulu daripada attestations (0)
+    kept = []  # (norm_name, display_name)
+    for kind, _id, rec, raw_name in ordered:
+        txt = (raw_name or "").strip()
+        if not txt:
+            continue
+        low = txt.lower()
+        if low in ("(tanpa nama)", "(kolektif)", "tanpa nama"):
+            if not any(kn in ("tanpa nama", "kolektif") for kn, _ in kept):
+                kept.append((low.strip("()"), txt))
+            continue
+        is_toc = kind == 0 and "daftar isi editor" in (rec.get("notes") or "").lower()
+        nn = _norm_card_name(txt)
+        if not nn:
+            continue
+        dup = False
+        for kn, _ in kept:
+            if nn == kn:
+                dup = True; break
+            if len(nn) >= 6 and len(kn) >= 6 and (nn in kn or kn in nn):
+                dup = True; break
+            if SequenceMatcher(None, nn, kn).ratio() >= (0.72 if is_toc else 0.82):
+                dup = True; break
+        if not dup:
+            kept.append((nn, txt[:30]))
+    names = [d for _, d in kept]
+    return names[:6], len(names)
 
 
 def _norm(s):
@@ -321,9 +570,11 @@ def build_alliances(claims):
                      "Wells 1976 hlm. 73: wafatnya 'Sultan Ahmad Syah, ruler at Pagar Ruyung' 1676, gelar Raja Alam diperebutkan antara anak dan kemenakannya, selesai 1683 menurut sistem matrilineal (sumber: Andaya 1972/73, tidak tersedia); di sana Ahmad Syah adalah yang WAFAT. "
                      "Sumber VOC: surat 'Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos' (DR1666-1667 L35353, 1667-1669) menamai raja Minangkabau Agmettha; kabar wafat 1674 (GM III) dan pembagian anak/sepupu 1676 (GM IV); DR1679: raja lama wafat, kerajaan dibagi anak angkat dan neve; Califatoela/Ahhmadschaah 1679 adalah vassal raja lama, bukan raja itu; GM IV 1685 (catatan editor): Raja Sakti/Sri Paduka Achmadsjah adalah petualang. "
                      "Ini hipotesis kerja (bukan temuan): dua orang, Ahmad Syah I (Pagaruyung, surat 1667-1669, wafat 1674 atau 1676) dan Ahmad Syah II (Califatoela 1679, kemungkinan Raja Sakti 1685-1691). Belum ada teks yang menyatakan kedua hal itu."},
-            {"id": "KEYSER_DEATH_DATE", "label": "Tanggal wafat Keyser Minangkabau (Pagaruyung)",
-             "note": "Tiga tanggal yang tidak cocok: kabar wafat 17 Nov 1674 dengan penerus susterszone (GM III) dan Wells 1970 (1674); Wells 1976 (1676) dan GM IV 28 Nov 1676 (empat bandhaars membagi antara anak dan sepupu); Marsden 1811 dan Bickmore 1868: 'sultan Alif' wafat 1680 tanpa ahli waris, lalu terbagi tiga di Suruasa, Pagaruyung, Sungai Tarab. "
-                     "Marsden tidak menyebut sumber; 'Alif' di stempel Marsden adalah gelar saudara tertua (Rum), dan DR1680 memuat surat 'Siry Sultan Agmetchia, Coninck van Maancabau'. Akta 27 Feb 1681 (CD3 CDXLVI) ditandatangani sultan Bayang, Indrapura, dan Troesang, bukan raja Minangkabau, jadi bukan bukti hidupnya. Belum bisa diputuskan."},
+            {"id": "KEYSER_DEATH_DATE", "label": "Tanggal wafat Keyser Minangkabau (Pagaruyung) & 3 Tahap Legal Boomerang",
+             "note": "Tiga tanggal yang tidak cocok: kabar wafat 17 Nov 1674 dengan penerus susterszone (GM III) dan Wells 1970 (1674); Wells 1976 (1676) dan GM IV 28 Nov 1676 (empat bandhaars membagi antara anak dan sepupu); Marsden 1811 dan Bickmore 1868: 'sultan Alif' wafat 1680 tanpa ahli waris. "
+                     "Audit korpus DR1670–1680 & CD III menemukan 7 kemunculan kata 'Alif' seluruhnya merujuk pada penanggalan tahun windu Hijriah ('t jaar Alif, 1089–1091 H / 1678–1680 M), sedangkan DR1680 (L41436–41438) menyebut Sultan Agmetchia sudah wafat beberapa tahun sebelum 1680 (hipotesis filologis, bukan kesimpulan final). "
+                     "Akta 27 Feb 1681 (CD3 CDXLVI) ditandatangani sultan Bayang, Indrapura, dan Troesang, bukan raja Minangkabau, jadi bukan bukti hidupnya. "
+                     "Sementara itu, formula Stadhouder Baros–Silebar baru dirakit pada era Jacob Pits 1667 (belum ada pada Traktat Painan 1663), diproyeksikan mundur oleh VOC pada 1687 (CD III CDXCVII), dan dibalikkan oleh penantang 1679, 1686, 1702, dan 1713."},
             {"id": "SUNGAI_PAGU_INDRAPURA", "label": "Hubungan Sungai Pagu dengan Indrapura",
              "note": "Belum ada teks yang menghubungkan keduanya. Satu-satunya petunjuk adalah letak geografis (Vogel: pegunungan emas Songy Pagoe di belakang Indrapura dan Majutta)."}]
     return E, gaps
@@ -571,7 +822,19 @@ def build_graph_links(seed, holders):
                 })
 
     coverage["passage_pairs"] = len(passage)
-    return {"passage": passage, "title_form": title_form, "coverage": coverage}
+    graf_v2_meta = {}
+    if GRAPH_V2_DATA.exists():
+        gv2 = json.loads(GRAPH_V2_DATA.read_text(encoding="utf-8"))
+        gv2_sum = gv2.get("summary", {})
+        graf_v2_meta = {
+            "schema": gv2.get("schema"),
+            "total_places": len(gv2.get("places", [])),
+            "total_nodes": len(gv2.get("nodes", [])),
+            "total_edges": len(gv2.get("edges", [])),
+            "g6_decisions": gv2.get("adjudication_summary", {}).get("g6_total_decisions_in_csv", 125),
+            "place_crosswalk": PLACE_GRAF_V2_ID,
+        }
+    return {"passage": passage, "title_form": title_form, "coverage": coverage, "graph_v2": graf_v2_meta}
 
 
 def build_timeline(holders):
@@ -1184,11 +1447,14 @@ def build(seed_path=SEED):
             voc_excluded.append({"id": h["holder_id"], "label": h["source_form"], "period": h["period"], "reason": "EUROPEAN_BESTOWED"})
             continue
         per = _period(h["period"])
-        rec = {"id": h["holder_id"], "label": h["source_form"], "kind": h["holder_kind"], "title_line_id": h.get("title_line_id"),
-               "place_id": _place_of(h.get("place_hint"), h["source_form"]),
+        clean_lbl = _clean_holder_label(h["holder_id"], h["source_form"])
+        rec = {"id": h["holder_id"], "label": clean_lbl, "kind": h["holder_kind"], "title_line_id": h.get("title_line_id"),
+               "place_id": _place_of_holder(h.get("place_hint"), h["source_form"]),
                "period": per, "y": y_of(per), "place_hint": h.get("place_hint"), "identity_status": h["identity_status"],
                "note": h.get("note"), "polity": h.get("polity"), "evidence": [_ev(e) for e in h.get("evidence", [])],
                "voc": voc_side["holders"].get(h["holder_id"])}
+        if clean_lbl != h["source_form"]:
+            rec["raw_label"] = h["source_form"]
         if h["holder_id"] in place_ctx:   # tempat dari konteks kalimat (bukan dari kutipan holder sendiri)
             pc = place_ctx[h["holder_id"]]
             rec["place_id"], rec["place_context"] = pc["place_id"], {"status": pc["status"], "basis": pc["basis"]}
@@ -1400,12 +1666,18 @@ def build(seed_path=SEED):
         if pid in pn:
             gloss, status = pn[pid]["gloss"], "HYPOTHESIS_RESEARCHER"
         places.append({"id": pid, "label": label, "gloss": gloss, "status": status, "pattern": pat, "n_attestations": len(ats), "n_holders": len(hs),
+                       "n_graf_v2": 0, "zone": PLACE_ZONE.get(pid, "RANTAU_LUAR"), "graf_v2_place_id": PLACE_GRAF_V2_ID.get(pid),
                        "first_year": min(yrs) if yrs else None, "last_year": max(yrs) if yrs else None,
                        "slot_x": PLACE_SLOTS[pid][0], "lane_z": PLACE_SLOTS[pid][1], "variants": PLACE_VARIANTS.get(pid, []), "researcher_glosses": [dict(g, source=PLACE_GLOSS_SRC) for g in PLACE_GLOSS_LIST if g["place_id"] == pid], "source_forms": sorted({a["place"] for a in ats if a["place"]})[:12]})
+    for pid, label, gloss, status, gv2_pid in EXTRA_GRAF_V2_PLACES:
+        places.append({"id": pid, "label": label, "gloss": gloss, "status": status, "pattern": "", "n_attestations": 0, "n_holders": 0,
+                       "n_graf_v2": 0, "zone": PLACE_ZONE.get(pid, "RANTAU_LUAR"), "graf_v2_place_id": gv2_pid,
+                       "first_year": None, "last_year": None,
+                       "slot_x": PLACE_SLOTS[pid][0], "lane_z": PLACE_SLOTS[pid][1], "variants": [], "researcher_glosses": [], "source_forms": []})
     anchors = []
     plx = {p["id"]: p for p in places}
-    for polity, (ax, az, label) in {"ACEH": (-14, 0, "Aceh (utara)"), "VOC": (21, 9, "VOC (Padang/Batavia)"), "OTHER": (108, 0, "Pihak luar lain"),
-                                    "JAMBI": (108, -4, "Jambi"), "BANTEN": (108, 4, "Banten")}.items():
+    for polity, (ax, az, label) in {"ACEH": (-14, -18, "Aceh (utara)"), "VOC": (44, 14, "VOC (Padang/Batavia)"), "OTHER": (152, -18, "Pihak luar lain"),
+                                    "JAMBI": (68, -18, "Jambi"), "BANTEN": (152, 4, "Banten")}.items():
         anchors.append({"polity": polity, "label": label, "x": ax, "z": az})
     for polity, pid in {"MINANGKABAU_KING": "PLACE:MINANGKABAU", "SUNGAI_PAGU": "PLACE:SUNGAI_PAGU", "BANDA_X": "PLACE:BANDAR_X", "INDRAPURA": "PLACE:INDRAPURA",
                         "PADANG_LOCAL": "PLACE:PADANG", "BAYANG_LOCAL": "PLACE:BAYANG", "KUBUANG_TIGO_BALEH": "PLACE:KUBUANG_TIGO_BALEH", "PRIAMAN_LOCAL": "PLACE:PRIAMAN", "PAINAN_LOCAL": "PLACE:PAINAN", "TIKU_LOCAL": "PLACE:TIKU",
@@ -1418,6 +1690,54 @@ def build(seed_path=SEED):
     for h in holders:
         members.setdefault((h["place_id"], h["period"][0]), []).append((1, h["id"], h, h["label"]))
     slot = {p["id"]: (p["slot_x"], p["lane_z"]) for p in places}
+    # Proyeksi simpul Graf v2 untuk 20 wilayah baru + PLACE:PASAMAN agar seluruh 48 wilayah kanonik tampil berisi di mode Klaster tempat
+    graf_v2_nodes = []
+    gv2_members = {}
+    if GRAPH_V2_DATA.exists():
+        gv2 = json.loads(GRAPH_V2_DATA.read_text(encoding="utf-8"))
+        target_gv2_map = {gv2_pid: pid for pid, _, _, _, gv2_pid in EXTRA_GRAF_V2_PLACES}
+        target_gv2_map.update(EXTRA_GV2_PROJECTION_PIDS)
+        seen_gv2 = set()
+        for n in gv2.get("nodes", []):
+            if n.get("kind") == "PLACE":
+                continue
+            ys = n.get("year_start")
+            if not isinstance(ys, int) or not (YEAR_MIN <= ys <= YEAR_MAX):
+                continue
+            for gp in (n.get("place_ids") or []):
+                if gp not in target_gv2_map:
+                    continue
+                rpid = target_gv2_map[gp]
+                if (rpid, n["key"]) in seen_gv2:
+                    continue
+                seen_gv2.add((rpid, n["key"]))
+                rec = {
+                    "id": f"GV2:{rpid}:{n['key']}",
+                    "place_id": rpid,
+                    "year": ys,
+                    "year_end": n.get("year_end") or ys,
+                    "label": n.get("label", n["key"])[:110],
+                    "kind": n.get("kind", "ACTOR"),
+                    "domain": n.get("domain", "PAINAN_PASISIA"),
+                    "epistemic_tier": n.get("epistemic_tier", "KORPUS_CETAK"),
+                    "source_locator": n.get("source_locator", "")[:120],
+                    "note": (n.get("anti_conflation_note") or "")[:140],
+                }
+                graf_v2_nodes.append(rec)
+                gv2_members.setdefault((rpid, ys), []).append(rec)
+                plx[rpid]["n_graf_v2"] += 1
+                if plx[rpid]["first_year"] is None or ys < plx[rpid]["first_year"]:
+                    plx[rpid]["first_year"] = ys
+                ye = rec["year_end"] if isinstance(rec["year_end"], int) else ys
+                if plx[rpid]["last_year"] is None or ye > plx[rpid]["last_year"]:
+                    plx[rpid]["last_year"] = ye
+
+    for (pid, year), ms in sorted(gv2_members.items()):
+        sx, sz = slot[pid]
+        for i, rec in enumerate(ms):
+            r = 0.55 * math.sqrt(i); ang = i * GOLDEN
+            rec["cluster"] = {"x": round(sx + r * math.cos(ang), 3), "y": year - YEAR_MIN, "z": round(sz + r * math.sin(ang), 3)}
+
     cards = []
     for (pid, year), ms in sorted(members.items()):
         ms.sort(key=lambda t: (t[0], t[1]))
@@ -1425,8 +1745,10 @@ def build(seed_path=SEED):
         for i, (_, _, rec, _) in enumerate(ms):
             r = 0.55 * math.sqrt(i); ang = i * GOLDEN
             rec["cluster"] = {"x": round(sx + r * math.cos(ang), 3), "y": year - YEAR_MIN, "z": round(sz + r * math.sin(ang), 3)}
-        cards.append({"place_id": pid, "year": year, "n": len(ms), "ids": [t[1] for t in ms],
-                      "names": [t[3][:30] for t in ms[:6]], "x": sx, "y": year - YEAR_MIN, "z": sz})
+        uniq_names, n_unique = _dedup_card_names(ms)
+        cards.append({"place_id": pid, "year": year, "n": len(ms), "n_unique": n_unique,
+                      "ids": [t[1] for t in ms],
+                      "names": uniq_names, "x": sx, "y": year - YEAR_MIN, "z": sz})
     years = [p for h in holders for p in h["period"]]
     tl_by_year, tl_links, tl_unmapped = build_timeline(holders)
     mc_keyser = build_multiclaim_keyser({h["id"] for h in holders})
@@ -1437,7 +1759,8 @@ def build(seed_path=SEED):
         "years": {"min": YEAR_MIN, "max": YEAR_MAX, "attested_min": min(years), "attested_max": max(years)},
         "layout": {"unit_per_year": 1, "z_local": Z_LOCAL, "z_exonym": Z_EXONYM, "z_attest": Z_ATTEST},
         "groups": groups, "title_lines": title_lines, "holders": holders, "voc_excluded": voc_excluded, "edges": edges, "secondary": secondary,
-        "attestations": attestations, "places": places, "cluster_cards": cards,
+        "attestations": attestations, "places": places, "zones": ZONES, "cluster_cards": cards,
+        "graph_v2_cluster_nodes": graf_v2_nodes,
         "paksi_corridor": build_paksi_corridor(places, holders, attestations),
         "political_summary": political_summary, "polity_anchors": anchors,
         "findings": build_findings({h["id"] for h in holders}),

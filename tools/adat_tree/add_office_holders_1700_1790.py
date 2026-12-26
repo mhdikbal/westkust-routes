@@ -16,6 +16,25 @@ SEED = AT / "adat_tree_seed.json"
 MARK = "Jabatan kolektif 1700-1790 (office_statements)"
 TITLE = {"PENGHULU": "TITLE:PENGHULU_PONGLOU", "REGENT": "TITLE:REGENT", "MANTRI": "TITLE:MANTRI", "PANGLIMA": "TITLE:PANGLIMA_RADJA_PADANG", "BENDAHARA": "TITLE:BENDAHARA"}
 LABEL = {"PENGHULU": "penghulu (ponglou)", "REGENT": "regent", "MANTRI": "mantri", "PANGLIMA": "panglima", "BENDAHARA": "datu bendahara"}
+PLACE_CLEAN = {
+    "Vlakan": "Ulakan",
+    "Ulaka": "Ulakan",
+    "Oulaccan": "Ulakan",
+    "Natter": "Natal",
+    "Ayerbangis": "Air Bangis",
+    "Ayor Bangis": "Air Bangis",
+    "Chincol": "Singkil (Chincol)",
+    "Ticou": "Tiku",
+    "Troussang": "Tarusan",
+    "Tello": "Kubuang Tigo Baleh (Tello)",
+    "Salida": "Sillida",
+    "Cottatenga": "Cottatenga",
+    "Sicarbou": "Sicarbou",
+    "Sikilang": "Sikilang",
+    "Goegoe": "Goegoe",
+    "Larago": "Larago",
+    "Mangopo": "Mangopo",
+}
 POLITY = {"PLACE:PADANG": "PADANG", "PLACE:INDRAPURA": "INDRAPURA", "PLACE:MINANGKABAU": "MINANGKABAU", "PLACE:SILLIDA": "BANDAR_X", "PLACE:BANDAR_X": "BANDAR_X", "PLACE:BAYANG": "BAYANG"}
 NEW_TITLE_LINES = [
     {"title_line_id": "TITLE:PENGHULU_PONGLOU", "label": "Penghulu / Ponglou / Panghulu (jabatan kolektif)", "layer": "LOCAL_GELAR", "multi_polity": True, "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS",
@@ -81,7 +100,13 @@ def _entry(spec):
     items = spec["items"]; c = spec["cls"]
     counts = [it["count"] or "jumlah tidak tertulis" for it in items]
     confs = sorted({it["conf"] for it in items})
-    note = (f"{MARK}. Jabatan kolektif, bukan satu orang: {LABEL[c]} di {spec['place']} pada {spec['year']}; jumlah tertulis per pernyataan: {', '.join(counts)}. "
+    place_clean = PLACE_CLEAN.get(spec["place"], spec["place"])
+    raw_role = spec["rows"][0]["role_as_written"]
+    num_counts = [it["count"] for it in items if (it["count"] or "").isdigit()]
+    count_prefix = f"{num_counts[0]} " if len(set(num_counts)) == 1 else ""
+    clean_sf = f"{count_prefix}{LABEL[c]} {place_clean} (kolektif)"
+    note = (f"{MARK}. Jabatan kolektif, bukan satu orang: {LABEL[c]} di {place_clean} pada {spec['year']}; jumlah tertulis per pernyataan: {', '.join(counts)}. "
+            f"Frasa tertulis pada CSV: {raw_role}. "
             f"Pernyataan sumber: {', '.join(spec['statements'])}. Kedudukan (tempat) ditentukan algoritma atribusi lokasi (office_place.py; keyakinan {'/'.join(x.lower() for x in confs)}; "
             "terhadap anotasi independen kedudukan sekitar 76 sampai 79%), bukan pernyataan peneliti. source_form adalah ringkasan peneliti (bukan teks sumber). "
             "Tidak ditautkan dengan pemegang lain, tempat lain, atau tahun lain.")
@@ -94,8 +119,8 @@ def _entry(spec):
         a, b, q = locate({"id": r["id"], "file": r["file"], "quote": r["quote"], "line_start": r["line_start"], "line_end": r["line_end"]})
         ev.append({"quote": q, "locator": {"file": r["file"], "line_start": a, "line_end": b, "volume": _volume(r["file"])}})
     pid = spec["place_id"]
-    return {"holder_id": spec["holder_id"], "holder_kind": "TITLED_AT_TIME", "identity_status": "UNRESOLVED", "note": note, "period": spec["year"], "place_hint": spec["place"],
-            "polity": POLITY.get(pid, "OTHER"), "source_form": spec["rows"][0]["role_as_written"], "title_line_id": TITLE[c], "evidence": ev}
+    return {"holder_id": spec["holder_id"], "holder_kind": "TITLED_AT_TIME", "identity_status": "UNRESOLVED", "note": note, "period": spec["year"], "place_hint": place_clean,
+            "polity": POLITY.get(pid, "OTHER"), "source_form": clean_sf, "title_line_id": TITLE[c], "evidence": ev}
 
 
 def apply(raw):

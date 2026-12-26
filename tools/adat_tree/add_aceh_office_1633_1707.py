@@ -29,10 +29,10 @@ TITLE_LINES = [
      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS", "individual_identity_claimed": False, "multi_polity": True,
      "source_forms": ["Panglima", "Panghlymas off Gouverneurs van de Westcust", "gouverneur panglima van Cillida", "Orangh Panglima van Indrapoera"],
      "note": "Jabatan perwakilan Aceh, bukan gelar adat (GM I 9 Des 1637: catatan Coolhaas 'titel van de vertegenwoordigers van den Atjohsen vorst ter Westkust'). 'Gouverneur' sudah dipakai untuk jabatan ini pada 1640 dan 1648, sebelum Siry Nara 1663 dan sebelum pos VOC tetap di Sillida. Nama pemegang berlainan ejaan dan tidak disatukan. Orang Belanda dapat disebut berjabatan ini (Dolingh, tuturan 1673; EUROPEAN_BESTOWED)."},
-    {"title_line_id": "TITLE:RADJA_SWARRA", "label": "Swarra/Warca radja (penguasa tanah dan bandar Galiffa/Tiku)", "layer": "LOCAL_GELAR",
+    {"title_line_id": "TITLE:RADJA_SWARRA", "label": "Swarra radja (penguasa tanah dan bandar Galiffa / Tiku)", "layer": "LOCAL_GELAR",
      "holder_model": "UNKNOWN_SUCCESSIVE_HOLDERS", "individual_identity_claimed": False, "multi_polity": False,
-     "source_forms": ["Swarra radja", "warca radja"],
-     "note": "Satu kemunculan 1648 (DR1647-1648; HTR 7610 memberi 'warca'). Tidak ada glosa. Galiffa = Tiku didukung catatan kaki 'Ticou' pada DR1640-1641 hlm. 426, belum satu kalimat yang menyamakan keduanya."},
+     "source_forms": ["Swarra radja"],
+     "note": "Satu kemunculan 1648 (DR1647-1648 L2755-2758, L2782). Bacaan HTR mentah inv. 7610 (BELUM_DIPERIKSA_PENELITI) memberi 'warca radja'. Korespondensi Bandaer Calipha = Ticou = bandhaer Galiffa didukung teks internal Firman Ratu Aceh 7 Sep 1641 (DR1640-1641 L22823-22844: empat kota alamat 'Bandaer Calipha, Priaman, Indra Poura, Padangh' dirujuk 10 baris di bawahnya sebagai 'Ticou, Priaman, Indrapoura en Padangh — dese vier genoemde steeden', dan surat 9 Sep 1641 L22992-23003 memakai 'bandhaer Galiffa') serta daftar 6 panglima Aceh 1664 (DR1664 L3614-3623, 'Bandar Chalifah'). Kontras dengan panglima wakil Aceh (Sirij Paducka Maradja, 1648), Swarra radja disebut penguasa tanah dan bandar lokal ('die het lant ende de bandhaer Galiffa toecompt'). Catatan pembanding tanpa penyatuan individu: 'Soure Radja van Tikoe' (1662-1663, DR1663/De Leeuw) dan 'orangcaya Souradja' (CD4)."},
 ]
 
 
@@ -128,10 +128,8 @@ LIN = [
 
 def apply_seed(raw):
     seed = json.loads(raw)
-    have_t = {t["title_line_id"] for t in seed["title_lines"]}
-    for t in TITLE_LINES:
-        if t["title_line_id"] not in have_t:
-            seed["title_lines"].append(dict(t))
+    mine_t = {t["title_line_id"] for t in TITLE_LINES}
+    seed["title_lines"] = [t for t in seed["title_lines"] if t["title_line_id"] not in mine_t] + [dict(t) for t in TITLE_LINES]
     seed["title_lines"].sort(key=lambda t: t["title_line_id"])
     mine = {h["holder_id"] for h in HOLDERS}
     taken = {h["holder_id"] for h in seed["holders"]}

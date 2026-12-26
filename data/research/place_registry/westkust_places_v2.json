@@ -55,13 +55,16 @@
         "Tykou",
         "Ticow",
         "Bandaer Calipha",
-        "Bandar Chalifah"
+        "Bandar Chalifah",
+        "Bhandar Califa",
+        "Bandhaer Galiffa",
+        "Galiffa"
       ],
       "zone": "PASISIA_UTARA",
       "lat": -0.402,
       "lon": 99.927,
       "registry_status": "CANONICAL_PLACE",
-      "note": "Bandar pesisir utara (Tico/Ticou) pada koridor Aceh–Pariaman–Padang dalam Dagh-Register & Ranji 3D.",
+      "note": "Bandar pesisir utara (Tico/Ticou; disebut Bandaer Calipha / Bandhaer Galiffa / Bandar Chalifah dalam firman dan surat 1641, 1648, 1664 — DR1640-1641 L22823-22844 'dese vier genoemde steeden', DR1647-1648, DR1664 L3615-3622) pada koridor Aceh–Pariaman–Padang dalam Dagh-Register & Ranji 3D.",
       "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TIKU",
       "external_ids": {
         "geonames": null,
@@ -899,13 +902,47 @@
       "source_variants": [
         "Batinpoe",
         "Batipoe",
-        "Batipuah"
+        "Batipuah",
+        "Betipo",
+        "Batipo",
+        "Batipoh",
+        "Saboe Andalas",
+        "Sompoe Malala",
+        "Bungo Tanjuang",
+        "Pitalah"
       ],
       "zone": "DAREK",
       "lat": -0.485,
       "lon": 100.465,
       "registry_status": "CANONICAL_PLACE",
       "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATIPUAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+      "note": "Poros 4 hoofdregenten (1686–1713) dan 7+7=14 regent Batipuah Bawah & Atas (NA 8503_0339, 1712) dari Sabu–Andaleh hingga Sumpur–Malalo; Orangkaija Nang Gadang tercatat 1686/1711 (dipisahkan dari tradisi Tuan Gadang); 0 kemunculan Tuan Gadang & Simawang di korpus VOC XVII–XVIII."
+    },
+    {
+      "place_id": "PL-AGAM",
+      "legacy_toponym_keys": [
+        "PLACE:AGAM"
+      ],
+      "canonical_label": "Agam",
+      "source_variants": [
+        "Agam",
+        "Agammers",
+        "Agamma",
+        "Agamse gebergte",
+        "Loeboe Agamme"
+      ],
+      "zone": "DAREK",
+      "lat": -0.305,
+      "lon": 100.37,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Luhak Darek di pedalaman utara langsung di atas Tiku (tambang emas Agam, GM V hlm. 844; NA 7533_0219) dan terhubung ke Pariaman–Ulakan lewat koridor V/VII/VIII/IX Koto–Batipuah (GM IV hlm. 556, 558; GM V hlm. 86, 134, 227, 325; GM VII hlm. 154, 599; GM VIII hlm. 48).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AGAM",
       "external_ids": {
         "geonames": null,
         "wikidata": null,
@@ -1179,6 +1216,111 @@
       "registry_status": "UNSPECIFIED_LOCATION",
       "note": "Penampung pemegang gelar Ranji 3D atau aktor korpus tanpa penyebutan lokasi spesifik dalam kutipan sumber.",
       "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-UMUM",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-V_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:V_KOTO"
+      ],
+      "canonical_label": "V Koto (Lima Cotta)",
+      "source_variants": [
+        "Lima Cotta",
+        "Lima Cottas",
+        "Lima Cattas",
+        "V Koto"
+      ],
+      "zone": "DAREK",
+      "lat": -0.545,
+      "lon": 100.145,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Penyangga antara Agam dan Pariaman; wilayah Soutan Jbrahim (1714) serta sengketa pasar Agam vs VII Koto (1726–1727).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-V_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-VII_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:VII_KOTO"
+      ],
+      "canonical_label": "VII Koto (Toedjoe Cottas)",
+      "source_variants": [
+        "Toedjoe Cottas",
+        "Toedjoe Kottas",
+        "Toesjoe Cottas",
+        "Toedjou Cottas",
+        "Tousjou Cotta",
+        "VII Koto",
+        "Pakandangan"
+      ],
+      "zone": "DAREK",
+      "lat": -0.585,
+      "lon": 100.185,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Koridor Pakandangan–VII Koto di belakang Pariaman; poros Radja Macota (1682–83), Radja Macoeta (1726–33), dan Radja Ange/Angat (1733–42).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-VII_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-IX_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:IX_KOTO"
+      ],
+      "canonical_label": "VIII–IX Koto (Salappan & Sambilang Cottas)",
+      "source_variants": [
+        "Sambilang Cottas",
+        "Sambilang Cotas",
+        "Salappan Cottas",
+        "Dallapan en Sambilang Cottas",
+        "IX Koto",
+        "VIII Koto"
+      ],
+      "zone": "DAREK",
+      "lat": -0.515,
+      "lon": 100.315,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Jalur pegunungan penghubung Pariaman menuju Batipuah dan Agam (NA 8366_0090; NA 8504_0107; NA 8553_0209–0451).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-IX_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-DANAU",
+      "legacy_toponym_keys": [
+        "PLACE:DANAU"
+      ],
+      "canonical_label": "Danau (Maninjau)",
+      "source_variants": [
+        "Dannauw",
+        "Dannauwers",
+        "Danau",
+        "Maninjau"
+      ],
+      "zone": "DAREK",
+      "lat": -0.325,
+      "lon": 100.205,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Lanskap Danau Maninjau (Dannauw) dalam koalisi Danau–Agam bersama Bandhara Radja menyerang pos Tiku (Mei 1759, NA 8564_0113).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-DANAU",
       "external_ids": {
         "geonames": null,
         "wikidata": null,

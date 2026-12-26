@@ -15,6 +15,35 @@ CSV = ROOT / "data/research/adat_tree/ranji_1700_1790_statements.csv"
 PANGLIMA_ROWS = {"RS099", "RS112", "RS117", "RS125"}  # "Padangsen panglima (radja)" tertulis sebagai pemegang pada tahun itu
 SKIPPED_LISTS = ["RS003", "RS007", "RS017", "RS020", "RS022", "RS023", "RS025", "RS028", "RS032", "RS036", "RS039",
                  "RS042", "RS052", "RS060", "RS061", "RS092", "RS097"]
+CLEAN_PLACE_HINT = {
+    "fndrapura": "Indrapura",
+    "ïndrapura": "Indrapura",
+    "Indrapoura": "Indrapura",
+    "Airha(^i": "Air Haji",
+    "Paeuw": "Pauw",
+    "Pauw": "Pauh",
+    "Oulacca": "Oulacka",
+    "Menangkabau": "Minangkabau",
+    "Manangcaboe": "Minangkabau",
+    "Maningcabou": "Minangkabau",
+    "Minangcaboe": "Minangkabau",
+}
+# Penyatuan varian ejaan/kapitalisasi/OCR HANYA dalam tahun, tempat/polity, dan konteks episode yang sama (TIDAK pernah lintas tahun).
+SAME_YEAR_CANONICAL_FORM = {
+    ("1707", "radja-Baros"): "Radja-Baros",
+    ("1707", "Minuassa"): "Radja Minuassa",
+    ("1707", "Radja Putih"): "Radja Pouty",
+    ("1713", "radjaGagarAlam"): "Radja Gagaralam",
+    ("1714", "Racija Gagaraiam"): "Radja Gagar Alam",
+    ("1714", "Berbangsa Diradja"): "Berbangsa di Radja",
+    ("1714", "Marah Laut"): "Moara Laout",
+    ("1714", "Radja Djouhan Palawan Alam"): "Radja Djouhan Pahalawan Alam",
+    ("1716", "Radja Itam [hij]"): "Radja Itam",
+    ("1717", "Radja Pasisir Barat"): "Radja Pasisser",
+    ("1755", "radja Lingang"): "Radja Lingang",
+    ("1755", "radja Lingangh"): "Radja Lingang",
+    ("1755", "radja I.ingang"): "Radja Lingang",
+}
 _MINANG = re.compile(r"^(men|man|min)[a-z]*(cab|kab)", re.I)
 _INDRA = re.compile(r"^[^a-z]?[ifn]?[^a-z]?n?drap[ou]", re.I)
 
@@ -23,7 +52,12 @@ def place_first(p):
     p = (p or "").strip()
     if not p or p == "TIDAK_ADA":
         return None
-    return p.split(";")[0].strip() or None
+    raw = p.split(";")[0].strip() or None
+    return CLEAN_PLACE_HINT.get(raw, raw) if raw else None
+
+
+def canonical_form_of(year, form):
+    return SAME_YEAR_CANONICAL_FORM.get((str(year), form), form)
 
 
 def polity_of(place):
@@ -96,16 +130,24 @@ def build_specs(rows, taken=frozenset()):
         r = rows[rid]
         if r["form_as_written"] in ("TANPA_NAMA", "TIDAK_ADA") or not r["year"].isdigit() or ";" in r["form_as_written"]:
             continue
-        key = (r["form_as_written"], r["year"], polity_of(r["place_as_written"]), place_first(r["place_as_written"]))
+        cform = canonical_form_of(r["year"], r["form_as_written"])
+        key = (cform, r["year"], polity_of(r["place_as_written"]), place_first(r["place_as_written"]))
         groups.setdefault(key, []).append(rid)
     specs, used = [], set(taken)
     for (form, year, pol, place), rids in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][0], kv[1][0])):
         loc = pol if pol != "OTHER" else (_ascii(place) if place else "NOPLACE")
         base = f"H:{_ascii(form)}_{loc}_{year}"
-        hid, n = base, 1
-        while hid in used:
-            n += 1
-            hid = f"{base}_{n}"
+        hid = base
+        if hid in used:
+            vol = volume_of(rows[rids[0]]["volume"])
+            cand = f"{base}_{vol}"
+            if cand not in used:
+                hid = cand
+            else:
+                n = 2
+                while f"{base}_{n}" in used:
+                    n += 1
+                hid = f"{base}_{n}"
         used.add(hid)
         titled = all(r in PANGLIMA_ROWS for r in rids)
         specs.append({"holder_id": hid, "kind": "TITLED_AT_TIME" if titled else "NAMED_UNBOUND",
@@ -125,7 +167,13 @@ def _entry(spec, rows):
     places = sorted({r["place_as_written"] for r in rs if r["place_as_written"] not in ("TIDAK_ADA", "")})
     kin = sorted({r["kin_statement"] for r in rs if r["kin_statement"] not in ("TIDAK_ADA", "")})
     note = (f"Bacaan ranji_1700_1790_statements.csv ({roles}). Nama pada waktu itu menurut ejaan yang tertulis; "
-            "tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain.")
+            "tidak ditautkan lintas tahun atau antar-individu; gelar bukan nama personal.")
+    raw_forms = []
+    for r in rs:
+        if r["form_as_written"] not in raw_forms:
+            raw_forms.append(r["form_as_written"])
+    if len(raw_forms) > 1 or raw_forms[0] != spec["source_form"]:
+        note += f" Varian ejaan/OCR dalam tahun & konteks yang sama: {' | '.join(raw_forms)}."
     if places:
         note += f" Tempat tertulis: {' | '.join(places)}."
     if any(r["status"] == "CATATAN_EDITOR" for r in rs):

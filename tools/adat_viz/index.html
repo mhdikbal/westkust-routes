@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pohon Adat Pantai Barat</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=20261224a">
+<link rel="stylesheet" href="style.css?v=20261225z">
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/"
 } }
 </script>
 </head>
@@ -17,7 +17,7 @@
 <header class="top">
   <div class="top-row">
     <div class="brand">
-      <h1>Pohon Adat Pantai Barat <span class="tag">prototipe</span></h1>
+      <h1>Pohon Adat Pantai Barat</h1>
       <span id="stats" class="stats" aria-live="polite"></span>
     </div>
     <div class="top-primary" role="group" aria-label="Mode tampilan utama">
@@ -33,6 +33,7 @@
         <a id="link-dashboard" class="util-btn" href="../" hidden>← Dashboard</a>
         <a id="link-graf" class="util-btn" href="../graf/" hidden>Graf v2</a>
         <a id="link-enclosure" class="util-btn" href="../enclosure/" hidden>Enclosure</a>
+        <a id="link-etnografi" class="util-btn" href="../etnografi/" hidden>Etnografi</a>
         <a id="link-signout" class="util-btn" href="/atlas/accounts/signout/" hidden>Keluar</a>
         <button id="btn-toggle-left" class="util-btn" type="button" aria-pressed="false" title="Ciutkan atau buka panel kiri">Jelajah</button>
         <button id="btn-toggle-right" class="util-btn" type="button" aria-pressed="false" title="Ciutkan atau buka panel bukti">Bukti</button>
@@ -47,18 +48,22 @@
       <button id="btn-names" class="tab-btn" type="button" aria-pressed="false" title="Tampilkan nama semua pemegang (N)">Semua nama</button>
       <button id="btn-view" class="tab-btn" type="button" aria-pressed="false" title="Tabel yang bisa dibaca keyboard (T)">Tabel</button>
       <button id="btn-offices" class="tab-btn" type="button" aria-pressed="false" title="Lapisan Jabatan negara: Bendahara per kerajaan (J)">Jabatan negara</button>
+      <button id="btn-alliance-labels" class="tab-btn" type="button" aria-pressed="false" title="Tampilkan label kartu aliansi jingga di mode Klaster tempat">Label aliansi</button>
     </div>
     <span class="tab-sep" aria-hidden="true"></span>
-    <div class="tab-group" role="group" aria-label="Panel analisis">
-      <button id="btn-findings" class="tab-btn" type="button" title="Kartu temuan penting dari register yang sudah diverifikasi">Temuan penting</button>
-      <button id="btn-crosstest" class="tab-btn" type="button" title="Uji silang delapan gejala antara register VOC dan dua naskah lokal (Bagian 15)">Uji silang naskah</button>
-      <button id="btn-patterns" class="tab-btn" type="button" title="Tabel pola peralihan jabatan (Bagian 11, 13, 14) dengan label n kecil">Pola peralihan</button>
-      <button id="btn-jabatan" class="tab-btn" type="button" title="Pernyataan jabatan kolektif tak bernama 1700-1790 dan atribusi lokasinya (keyakinan ditampilkan)">Jabatan &amp; lokasi</button>
-      <button id="btn-crossread" class="tab-btn" type="button" title="Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain">Pembacaan silang</button>
-      <button id="btn-multiclaim" class="tab-btn" type="button" title="Peta multi-klaim Keyser / Jang de Pertuan (1680–1692): Painan, Rajo Duo Selo, Indrapura–Menjuta (6 arena) + audit NA 8492">Multi-klaim Keyser</button>
-      <button id="btn-metrics" class="tab-btn" type="button" title="Indeks E-I Krackhardt, Entropi Shannon H(t), &amp; Koridor 7 Paksi Pesisir Selatan">Metrik jaringan</button>
-      <button id="btn-analysis" class="tab-btn" type="button" title="Ringkasan relasi politik per periode (musuh bersama, VOC)">Analisis politik</button>
-    </div>
+    <details id="analysis-menu" class="analysis-menu">
+      <summary class="tab-btn" role="button" aria-haspopup="true">Panel Analisis (8) ▾</summary>
+      <div class="analysis-popover" role="group" aria-label="Panel analisis">
+        <button id="btn-findings" class="tab-btn" type="button" title="Kartu temuan penting dari register yang sudah diverifikasi">Temuan penting</button>
+        <button id="btn-crosstest" class="tab-btn" type="button" title="Uji silang delapan gejala antara register VOC dan dua naskah lokal (Bagian 15)">Uji silang naskah</button>
+        <button id="btn-patterns" class="tab-btn" type="button" title="Tabel pola peralihan jabatan (Bagian 11, 13, 14) dengan label n kecil">Pola peralihan</button>
+        <button id="btn-jabatan" class="tab-btn" type="button" title="Pernyataan jabatan kolektif tak bernama 1700-1790 dan atribusi lokasinya (keyakinan ditampilkan)">Jabatan &amp; lokasi</button>
+        <button id="btn-crossread" class="tab-btn" type="button" title="Pembacaan silang surat raja-raja Indrapura (DR1673) dengan sumber lain">Pembacaan silang</button>
+        <button id="btn-multiclaim" class="tab-btn" type="button" title="Peta multi-klaim Keyser / Jang de Pertuan (1680–1692): Painan, Rajo Duo Selo, Indrapura–Menjuta (6 arena) + audit NA 8492">Multi-klaim Keyser</button>
+        <button id="btn-metrics" class="tab-btn" type="button" title="Indeks E-I Krackhardt, Entropi Shannon H(t), &amp; Koridor 7 Paksi Pesisir Selatan">Metrik jaringan</button>
+        <button id="btn-analysis" class="tab-btn" type="button" title="Ringkasan relasi politik per periode (musuh bersama, VOC)">Analisis politik</button>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -77,10 +82,14 @@
       <input id="search" type="search" placeholder="Cari nama atau ejaan… ( / )" autocomplete="off" aria-controls="search-results">
     </label>
     <ul id="search-results" class="results" role="listbox" hidden></ul>
-    <h2>Garis gelar</h2>
-    <div id="title-nav" class="title-nav"></div>
-    <h2>Tempat</h2>
-    <div id="place-nav" class="title-nav"></div>
+    <div id="nav-section-title">
+      <h2>Garis gelar</h2>
+      <div id="title-nav" class="title-nav"></div>
+    </div>
+    <div id="nav-section-place">
+      <h2>Tempat (per Zona)</h2>
+      <div id="place-nav" class="title-nav"></div>
+    </div>
     <details class="filters">
       <summary>Penyaring tampilan</summary>
       <label><input type="checkbox" data-layer="LOCAL_GELAR" checked> Gelar lokal</label>
@@ -182,6 +191,6 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=20261224a"></script>
+<script type="module" src="app.js?v=20261225z"></script>
 </body>
 </html>

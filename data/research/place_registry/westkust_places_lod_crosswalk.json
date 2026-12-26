@@ -1,6 +1,6 @@
 {
   "schema_version": "westkust_places_lod_crosswalk_v1",
-  "total_places": 48,
+  "total_places": 53,
   "esta_mapped_count": 15,
   "places": [
     {
@@ -400,6 +400,17 @@
       "wikidata_candidate": "PENDING_WIKIDATA_LINK"
     },
     {
+      "place_id": "PL-AGAM",
+      "canonical_label": "Agam",
+      "zone": "DAREK",
+      "lat": -0.305,
+      "lon": 100.37,
+      "internal_uri": "https://silida.org/atlas/riset/graf/?place=PL-AGAM",
+      "esta_location_id": "UNMAPPED_IN_ESTA",
+      "geonames_candidate": "PENDING_GEONAMES_LINK",
+      "wikidata_candidate": "PENDING_WIKIDATA_LINK"
+    },
+    {
       "place_id": "PL-KERINCI",
       "canonical_label": "Kerinci",
       "zone": "DAREK",
@@ -527,6 +538,50 @@
       "lat": -1.05,
       "lon": 100.1,
       "internal_uri": "https://silida.org/atlas/riset/graf/?place=PL-UMUM",
+      "esta_location_id": "UNMAPPED_IN_ESTA",
+      "geonames_candidate": "PENDING_GEONAMES_LINK",
+      "wikidata_candidate": "PENDING_WIKIDATA_LINK"
+    },
+    {
+      "place_id": "PL-V_KOTO",
+      "canonical_label": "V Koto (Lima Cotta)",
+      "zone": "DAREK",
+      "lat": -0.545,
+      "lon": 100.145,
+      "internal_uri": "https://silida.org/atlas/riset/graf/?place=PL-V_KOTO",
+      "esta_location_id": "UNMAPPED_IN_ESTA",
+      "geonames_candidate": "PENDING_GEONAMES_LINK",
+      "wikidata_candidate": "PENDING_WIKIDATA_LINK"
+    },
+    {
+      "place_id": "PL-VII_KOTO",
+      "canonical_label": "VII Koto (Toedjoe Cottas)",
+      "zone": "DAREK",
+      "lat": -0.585,
+      "lon": 100.185,
+      "internal_uri": "https://silida.org/atlas/riset/graf/?place=PL-VII_KOTO",
+      "esta_location_id": "UNMAPPED_IN_ESTA",
+      "geonames_candidate": "PENDING_GEONAMES_LINK",
+      "wikidata_candidate": "PENDING_WIKIDATA_LINK"
+    },
+    {
+      "place_id": "PL-IX_KOTO",
+      "canonical_label": "VIII–IX Koto (Salappan & Sambilang Cottas)",
+      "zone": "DAREK",
+      "lat": -0.515,
+      "lon": 100.315,
+      "internal_uri": "https://silida.org/atlas/riset/graf/?place=PL-IX_KOTO",
+      "esta_location_id": "UNMAPPED_IN_ESTA",
+      "geonames_candidate": "PENDING_GEONAMES_LINK",
+      "wikidata_candidate": "PENDING_WIKIDATA_LINK"
+    },
+    {
+      "place_id": "PL-DANAU",
+      "canonical_label": "Danau (Maninjau)",
+      "zone": "DAREK",
+      "lat": -0.325,
+      "lon": 100.205,
+      "internal_uri": "https://silida.org/atlas/riset/graf/?place=PL-DANAU",
       "esta_location_id": "UNMAPPED_IN_ESTA",
       "geonames_candidate": "PENDING_GEONAMES_LINK",
       "wikidata_candidate": "PENDING_WIKIDATA_LINK"

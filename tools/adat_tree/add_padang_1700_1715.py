@@ -19,19 +19,14 @@ def _h(hid, kind, title, form, year, rows):
 
 
 HOLDERS = [
-    # --- panglima (jabatan tertulis sebagai pemegang atau bekas pemegang) ---
+    # --- panglima (jabatan tertulis sebagai pemegang atau bekas pemegang; dipisah ketat per tahun) ---
     _h("H:RADJA_ALAM_PADANG_1705", T, PR, "Radja Alam", 1705, ["PO020", "PO022", "PO037"]),
-    _h("H:MARAH_LAUT_PADANG_1705", T, PR, "Marah Laut", 1705, ["PO033"]),
-    _h("H:MAHARA_LAUWT_PADANG_1705", T, PR, "Mahara Lauwt", 1705, ["PO025"]),
-    _h("H:MARA_LAOUT_PADANG_1705", T, PR, "Mara Laout", 1705, ["PO096", "PO098", "PO099"]),
+    _h("H:MAHARA_LAUWT_PADANG_1705", T, PR, "Marah Laut / Mara Laout / Mahara Lauwt", 1705, ["PO025", "PO033", "PO096", "PO098", "PO099"]),
     _h("H:MARAH_LAUT_PADANG_1706", T, PR, "Marah Laut", 1706, ["PO041"]),
     _h("H:RADJA_ALAM_PADANG_1706", T, PR, "Radja Alam", 1706, ["PO043"]),
     _h("H:RADJA_ALAM_PADANG_1709", T, PR, "radja Alam", 1709, ["PO049"]),
-    _h("H:MARALAUT_PADANG_1711", T, PR, "Maralaut", 1711, ["PO055"]),
-    _h("H:MAHARADJA_LAUT_PADANG_1711", T, PR, "Maharadja Laut", 1711, ["PO063"]),
-    _h("H:RADJA_MOARA_LAOUWT_PADANG_1712", T, PR, "Radja Moara Laouwt", 1712, ["PO068"]),
-    _h("H:RADJA_MOARA_LAOUT_PADANG_1712", T, PR, "Radja Moara Laout", 1712, ["PO070"]),
-    _h("H:MOARA_LAOUT_PADANG_1712", T, PR, "Moara-laout", 1712, ["PO101"]),
+    _h("H:MARALAUT_PADANG_1711", T, PR, "Maralaut / Maharadja Laut", 1711, ["PO055", "PO063"]),
+    _h("H:MOARA_LAOUT_PADANG_1712", T, PR, "Radja Moara Laout / Radja Moara Laouwt / Moara-laout", 1712, ["PO068", "PO070", "PO101"]),
     # --- datou bandhara ---
     _h("H:RADJA_DARAD_BENDAHARA_PADANG_1706", T, BD, "Radja Darad", 1706, ["PO045"]),
     # --- nama tanpa garis gelar (kandidat, penghulu/ponglou, utusan, instrumen) ---
@@ -69,7 +64,13 @@ def _entry(spec, rows):
     rs = [rows[r] for r in spec["rows"]]
     roles = "; ".join(f'{r["id"]}: {r["role_as_written"]}' for r in rs)
     kin = sorted({r["kin_statement"] for r in rs if r["kin_statement"] not in ("TIDAK_ADA", "")})
-    note = f"Bacaan padang_offices_1698_1715.csv ({roles}). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain, ejaan lain, atau tahun lain."
+    note = f"Bacaan padang_offices_1698_1715.csv ({roles}). Pemegang atau nama pada waktu itu menurut ejaan yang tertulis; tidak ditautkan dengan pemegang lain atau tahun lain; gelar bukan nama personal."
+    raw_forms = []
+    for r in rs:
+        if r["form_as_written"] not in raw_forms:
+            raw_forms.append(r["form_as_written"])
+    if len(raw_forms) > 1:
+        note += f" Varian ejaan dalam tahun yang sama: {' | '.join(raw_forms)}."
     if any(r["status"] == "CATATAN_EDITOR" for r in rs):
         note += " Termasuk catatan editor GM atau CD (bukan pernyataan sumber VOC)."
     if kin:
@@ -85,17 +86,22 @@ def _entry(spec, rows):
     return e
 
 
+RETIRED = {
+    "H:MARAH_LAUT_PADANG_1705",
+    "H:MARA_LAOUT_PADANG_1705",
+    "H:MAHARADJA_LAUT_PADANG_1711",
+    "H:RADJA_MOARA_LAOUWT_PADANG_1712",
+    "H:RADJA_MOARA_LAOUT_PADANG_1712",
+}
+
+
 def apply(raw):
     seed = json.loads(raw)
     rows = {r["id"]: r for r in csv.DictReader(open(CSV, newline="", encoding="utf-8"))}
-    by_id = {h["holder_id"]: h for h in seed["holders"]}
+    mine = {spec["holder_id"] for spec in HOLDERS} | RETIRED
+    seed["holders"] = [h for h in seed["holders"] if h["holder_id"] not in mine]
     for spec in HOLDERS:
-        entry = _entry(spec, rows)
-        if spec["holder_id"] not in by_id:
-            seed["holders"].append(entry)
-        elif (by_id[spec["holder_id"]].get("holder_kind"), by_id[spec["holder_id"]].get("title_line_id")) != (entry["holder_kind"], entry["title_line_id"]):
-            by_id[spec["holder_id"]]["holder_kind"] = entry["holder_kind"]
-            by_id[spec["holder_id"]]["title_line_id"] = entry["title_line_id"]
+        seed["holders"].append(_entry(spec, rows))
     seed["holders"].sort(key=lambda h: h["holder_id"])
     return S.canonical_dumps(seed)
 
