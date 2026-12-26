@@ -105,6 +105,17 @@ class OfficeHolders(unittest.TestCase):
         before = SEED.read_text(encoding="utf-8")
         self.assertEqual(M.apply(before), before)
 
+    def test_collective_source_forms_unique_and_ocr_clean(self):
+        seen = {}
+        for s in self.specs:
+            h = self.h[s["holder_id"]]
+            sf = h["source_form"]
+            for bad in ("penghu/us", "pangUma", "depanglima", "tweepenghutus", "Vlakan"):
+                self.assertNotIn(bad, sf, s["holder_id"])
+            key = (s["place_id"], s["year"], sf)
+            self.assertNotIn(key, seen, f"duplikat label kolektif: {key}")
+            seen[key] = s["holder_id"]
+
 
 if __name__ == "__main__":
     unittest.main()

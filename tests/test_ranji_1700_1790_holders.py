@@ -46,7 +46,7 @@ class Ranji1700To1790Holders(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for s in self.specs:
             rs = [self.rows[r] for r in s["rows"]]
-            self.assertEqual({r["form_as_written"] for r in rs}, {s["source_form"]}, s["holder_id"])
+            self.assertEqual({M.canonical_form_of(r["year"], r["form_as_written"]) for r in rs}, {s["source_form"]}, s["holder_id"])
             self.assertEqual({r["year"] for r in rs}, {str(s["year"])}, s["holder_id"])
             self.assertEqual({M.polity_of(r["place_as_written"]) for r in rs}, {s["polity"]}, s["holder_id"])
             self.assertEqual({M.place_first(r["place_as_written"]) for r in rs}, {s["place_hint"]}, s["holder_id"])
@@ -109,6 +109,11 @@ class Ranji1700To1790Holders(unittest.TestCase):
         for hid in ("H:RADJA_MINUASSA_BAROS_1707", "H:RADJA_MINUASSA_BAROS_1712", "H:RADJA_MINUASA_BAROS_1712"):
             self.assertIn(hid, taken, hid)  # milik modul pesisir; tidak ditimpa
         self.assertEqual(self.h["H:RADJA_MINUASSA_BAROS_1707"]["source_form"], "radja Minuassa")
+        # 1718 GM07:15567-15569 eksplisit menyebut dua Radja Pasisir berbeda: wajib tetap terpisah
+        self.assertIn("H:RAC_A_PASISIR_BARAT_NOPLACE_1718", self.h)
+        self.assertIn("H:RADJA_PASISIR_SURUASO_1718", self.h)
+        self.assertNotIn("H:RADJA_LINGANG_PADANG_1755_2", self.h)
+        self.assertNotIn("H:RADJA_I_INGANG_PADANG_1755", self.h)
 
     def test_apply_is_idempotent(self):
         before = SEED.read_text(encoding="utf-8")

@@ -27,10 +27,12 @@ class Padang1700Holders(unittest.TestCase):
         self.assertEqual(errs, [], errs[:5])
 
     def test_exactly_the_mapped_holders_were_added(self):
-        self.assertEqual(len(M.HOLDERS), 36)
+        self.assertEqual(len(M.HOLDERS), 31)
         self.assertGreaterEqual(len(self.seed["holders"]), N_BEFORE + len(M.HOLDERS))  # total pasti dikunci di test_dr1673_holder_evidence
         for spec in M.HOLDERS:
             self.assertIn(spec["holder_id"], self.h)
+        for yr_id in ("H:MAHARA_LAUWT_PADANG_1705", "H:MARAH_LAUT_PADANG_1706", "H:MARALAUT_PADANG_1711", "H:MOARA_LAOUT_PADANG_1712"):
+            self.assertIn(yr_id, self.h)  # kronologi per tahun tetap terpisah
 
     def test_every_mapped_row_is_used_once_and_exists_in_csv(self):
         used = [rid for spec in M.HOLDERS for rid in spec["rows"]]
@@ -50,7 +52,8 @@ class Padang1700Holders(unittest.TestCase):
             self.assertEqual(h["place_hint"], "Padang")
             self.assertEqual(h["identity_status"], "UNRESOLVED")
             self.assertEqual(h["source_form"], spec["source_form"])
-            self.assertEqual({self.rows[r]["form_as_written"] for r in spec["rows"]}, {spec["source_form"]}, spec["holder_id"])
+            parts = {p.strip() for p in spec["source_form"].split("/")}
+            self.assertTrue({self.rows[r]["form_as_written"] for r in spec["rows"]} <= parts, spec["holder_id"])
             self.assertEqual(len(h["evidence"]), len(spec["rows"]))
             for e, rid in zip(h["evidence"], spec["rows"]):
                 r = self.rows[rid]

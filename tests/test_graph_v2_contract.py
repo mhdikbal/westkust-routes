@@ -46,7 +46,9 @@ class GraphV2ContractTests(unittest.TestCase):
         self.assertEqual(lmap["TOPONYM:TP-C002"], "PL-TIKU")
         self.assertEqual(lmap["TP-C005"], "PL-SALIDO")
         self.assertIn("Tico", self.places["PL-TIKU"]["source_variants"])
-        self.assertEqual(self.places["PL-PIENEN-PENDING"]["registry_status"], "REQUIRES_SEPARATE_ADJUDICATION")
+        self.assertIn("Bandar Chalifah", self.places["PL-TIKU"]["source_variants"])
+        self.assertIn("Bandhaer Galiffa", self.places["PL-TIKU"]["source_variants"])
+        self.assertEqual(lmap["PL-PIENEN-PENDING"], "PL-PAINAN")
 
     def test_g6_37_relation_decisions_applied_with_status_separation(self):
         adj = self.data["adjudication_summary"]
@@ -101,7 +103,15 @@ class GraphV2ContractTests(unittest.TestCase):
 
     def test_graph_integrity_and_expanded_corpora(self):
         adj = self.data["adjudication_summary"]
-        self.assertEqual(self.data["summary"]["total_places"], 49)
+        self.assertEqual(self.data["summary"]["total_places"], 53)
+        self.assertIn("PL-AGAM", self.places)
+        agam_sources = {e["source"] for e in self.data["edges"] if e["target"] == "PL-AGAM"}
+        self.assertGreaterEqual(len(agam_sources), 5)
+        self.assertTrue(any("PL-TIKU" in self.nodes[s].get("place_ids", []) for s in agam_sources))
+        self.assertTrue(any("PL-PARIAMAN" in self.nodes[s].get("place_ids", []) for s in agam_sources))
+        swarra_targets = {e["target"] for e in self.data["edges"] if e["source"] == "RANJI:H:SWARRA_RADJA_GALIFFA_1648"}
+        self.assertIn("PL-TIKU", swarra_targets)
+        self.assertNotIn("PL-ACEH", swarra_targets)
         self.assertEqual(adj["orphaned_nodes_count"], 0)
         self.assertEqual(adj["dangling_active_edges_count"], 0)
         self.assertEqual(adj["dangling_audit_edges_count"], 0)
@@ -228,7 +238,7 @@ class GraphV2ContractTests(unittest.TestCase):
 
     def test_five_domain_bfs_connectivity_and_northern_pasisia_actors(self):
         from collections import defaultdict, deque
-        for pid in ("PL-AIR_BANGIS", "PL-NATAL", "PL-PAUH", "PL-KOTO_TANGAH", "PL-PARIAMAN", "PL-TIKU", "PL-ULAKAN", "PL-PASAMAN", "PL-SINGKIL", "PL-BAROS"):
+        for pid in ("PL-AIR_BANGIS", "PL-NATAL", "PL-PAUH", "PL-KOTO_TANGAH", "PL-PARIAMAN", "PL-TIKU", "PL-ULAKAN", "PL-PASAMAN", "PL-SINGKIL", "PL-BAROS", "PL-AGAM"):
             self.assertIn(pid, self.nodes, f"Missing place {pid}")
         for ak in ("POL:RADJA_POETI_1680", "POL:ABDUL_JALIL_1740", "POL:SIRIJ_PADUCCA_TIKU_1660", "POL:REGENTEN_AIR_BANGIS_1693", "POL:BAGINDA_MAHARADJA_NATAL_1760", "POL:REGENTEN_SINGKIL_1672_1707"):
             self.assertIn(ak, self.nodes, f"Missing Northern/Central Pasisia actor {ak}")

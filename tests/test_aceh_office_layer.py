@@ -55,6 +55,9 @@ class AcehOfficeLayer(unittest.TestCase):
         self.assertEqual((p["layer"], p["individual_identity_claimed"], p["multi_polity"]), ("ACEH_OFFICE_OBSERVED", False, True))
         self.assertIn("bukan gelar adat", p["note"])
         self.assertIn("vertegenwoordigers", p["note"])
+        sw = self.t["TITLE:RADJA_SWARRA"]
+        self.assertNotIn("Warca", sw["label"])
+        self.assertIn("vier genoemde steeden", sw["note"])
 
     def test_holders_present_unresolved_and_kinds(self):
         for hid in TITLED:
@@ -96,13 +99,13 @@ class AcehOfficeLayer(unittest.TestCase):
 
     def test_counts(self):
         self.assertEqual(len(self.seed["title_lines"]), 28)
-        self.assertEqual(len(self.seed["holders"]), 436)
-        self.assertEqual(len(self.seed["holder_links"]), 18)
+        self.assertEqual(len(self.seed["holders"]), 501)
+        self.assertEqual(len(self.seed["holder_links"]), 22)
         self.assertEqual(len(self.seed["kin_edges"]), 54)
 
     def test_linimasa_rows_added(self):
         rows = list(csv.DictReader(open(LINIMASA, newline="", encoding="utf-8")))
-        self.assertEqual(len(rows), 333)  # +10 Aceh, +17 HTR, +11 Track 2 Indrapura-Kerinci GM
+        self.assertEqual(len(rows), 412)
         by = {(r["source_document"], r["event_date_raw"]): r for r in rows}
         for k in [("GM1", "15 Desember 1633"), ("1673", "20 Juni 1673"), ("CD3", "9 Juni 1687"), ("1661", "5 Desember 1661")]:
             self.assertIn(k, by)

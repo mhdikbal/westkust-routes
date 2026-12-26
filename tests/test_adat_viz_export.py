@@ -380,8 +380,9 @@ class VizExport(unittest.TestCase):
     def test_size_budget(self):
         # Batas 2.000.000 -> 2.500.000 (2026-12-10), lalu 2.500.000 -> 3.000.000 pretty / 2.500.000 kompak (2026-12-16):
         # gelombang audit Nangsatti menambah pemegang 400 -> 428 dan linimasa 293 -> 322 baris.
-        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 3_000_000)
-        self.assertLess(len(json.dumps(self.v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 2_500_000)
+        # gelombang pemodelan Agam, Batipuah, & Darek (2026-12-26) menambah pemegang 450 -> 494 dan linimasa 371 -> 406 baris.
+        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 3_450_000)
+        self.assertLess(len(json.dumps(self.v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 2_900_000)
 
     def test_offices_layer_exported_with_three_evidence_classes_and_no_descent_fields(self):
         self.assertIn("offices", self.v)
@@ -581,7 +582,7 @@ class VizExport(unittest.TestCase):
         csv_path = ROOT / "data/research/linimasa_events.csv"
         with open(csv_path, newline="", encoding="utf-8") as fh:
             expected_total = sum(1 for _ in csv.DictReader(fh))
-        self.assertEqual(expected_total, 361)  # +5 klaster akhir VOC 1791-1793 (3962, 3985, netscher-1881)
+        self.assertEqual(expected_total, 412)  # +21 Agam + 8 Batipuah/5 Nagari/NA8553 + 6 Darek/Suku + 6 Pasisia/Rantau
 
         tl = self.v["timeline"]
         self.assertIsInstance(tl, dict)
@@ -598,7 +599,7 @@ class VizExport(unittest.TestCase):
         self.assertEqual(len(all_evs), expected_total)
         self.assertTrue(any(1600 <= int(y) <= 1700 for y in tl))
 
-        vol_map = {"CD2": "CD2", "CD3": "CD3", "CD4": "CD4", "CD6": "CD6", "DR1666-1667": "1666-1667", "DR1663": "1663", "DR1664": "1664", "DR1681": "1681", "NA8488": "na-8488", "GM04": "gm-vol04-05", "GM05": "gm-vol04-05"}
+        vol_map = X.TIMELINE_VOLUME_MAP
         tlinks = self.v["timeline_links"]
         self.assertIsInstance(tlinks, dict)
         self.assertTrue(len(tlinks) > 0)
@@ -617,9 +618,13 @@ class VizExport(unittest.TestCase):
                 self.assertTrue(lo <= ev["year"] <= hi, (hid, eid, ev["year"], lo, hi))
 
         unmapped = set(self.v["timeline_unmapped_volumes"])
-        for vol in ("DR1673", "DR1679", "DR1680", "GM03", "GM06"):
+        for vol in ("DR166", "DR1679", "DR1680", "GM03"):
             self.assertIn(vol, unmapped)
         self.assertFalse(unmapped & set(vol_map))
+        self.assertIn("zones", self.v)
+        self.assertEqual(len(self.v["zones"]), 5)
+        self.assertTrue(len(self.v["places"]) >= 48)
+        self.assertIn("graph_v2", self.v["graph_links"])
         for hid, h in self.h.items():
             vols = {ev["locator"].get("volume") for ev in h["evidence"] if ev["locator"].get("volume")}
             if vols and not (vols & set(vol_map)):
@@ -744,6 +749,21 @@ class VizExport(unittest.TestCase):
         mc = nm["shannon_entropy"]["multiclaim_keyser_1680_1692"]
         self.assertEqual(mc["n_arenas"], 6)
         self.assertGreater(mc["shannon_entropy_bits"], 0.0)
+
+    def test_cluster_card_dedup_ocr_clean_and_northern_place_routing(self):
+        tiku_1648 = next(c for c in self.v["cluster_cards"] if c["place_id"] == "PLACE:TIKU" and c["year"] == 1648)
+        self.assertEqual(tiku_1648["n_unique"], 2)
+        self.assertEqual(len(tiku_1648["names"]), 2)
+        pl = {p["id"]: p for p in self.v["places"]}
+        for pid in ("PLACE:NATAL", "PLACE:AIR_BANGIS", "PLACE:SINGKIL", "PLACE:AIR_HAJI", "PLACE:ULAKAN"):
+            self.assertGreaterEqual(pl[pid]["n_holders"], 1, pid)
+        for hid in ("H:SOUIAN_ABDUI_JAHL_PADANG_1717", "H:RAC_A_PASISIR_BARAT_NOPLACE_1718"):
+            self.assertIn("[OCR:", self.h[hid]["label"])
+            self.assertIn("raw_label", self.h[hid])
+        self.assertIn("PLACE:AGAM", pl)
+        self.assertEqual(pl["PLACE:AGAM"]["zone"], "DAREK")
+        self.assertEqual(pl["PLACE:AGAM"]["graf_v2_place_id"], "PL-AGAM")
+        self.assertGreaterEqual(pl["PLACE:AGAM"]["n_graf_v2"], 5)
 
 
 if __name__ == "__main__":
