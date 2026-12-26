@@ -1709,6 +1709,294 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             })
         care_count += 1
 
+    # 3b. 6 Remaining Enclosure Salido Modules (payroll_ledgers, local_elite_debts, settlement_4layers, visum_afschrijving, assets_consumptie, mine_economics)
+    payroll_ledgers_count = 0
+    for row in enc.get("payroll_ledgers", {}).get("rows", []):
+        lid = row["ledger_id"]
+        y = int(row.get("year") or 1681)
+        tier = _map_enclosure_tier(row.get("verification_status", ""), row.get("source_layer", ""))
+        pids = _match_place_ids(
+            f"{row.get('site_scope', '')} {row.get('ranks_or_actors', '')} {row.get('accounting_mechanism', '')}",
+            legacy_key_to_place_id,
+            places,
+        ) or ["PL-TAMBANG_SALIDO", "PL-PADANG"]
+        nkey = f"ENC:PAY:{lid}"
+        add_node({
+            "key": nkey,
+            "kind": "EVENT_EVIDENCE",
+            "label": f"[{lid}] Gaji/Beban {row.get('account_layer', '')}: {row.get('ranks_or_actors', lid)[:52]} ({y})",
+            "domain": "ENCLOSURE_SALIDO",
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y,
+            "year_end": y,
+            "source_corpus": "ENCLOSURE_PAYROLL_LEDGERS",
+            "source_locator": row.get("source_citation", ""),
+            "quote": (row.get("verbatim_quote") or row.get("recorded_amount_raw") or "")[:240],
+            "anti_conflation_note": f"{row.get('recorded_amount_raw', '')} — {row.get('critical_accounting_note', '')}"[:260],
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"ENC-PAY-{lid}-{pl}",
+                "source": nkey,
+                "target": pl,
+                "edge_kind": "PAYROLL_SOLDIJ_LEDGER",
+                "label": f"Buku gaji {row.get('account_layer', '')} ({y})",
+                "domain": "ENCLOSURE_SALIDO",
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y,
+                "year_end": y,
+                "source_corpus": "ENCLOSURE_PAYROLL_LEDGERS",
+                "source_locator": row.get("source_citation", ""),
+                "quote": (row.get("recorded_amount_raw") or "")[:220],
+                "anti_conflation_note": (row.get("critical_accounting_note") or "")[:220],
+                "is_identity_merge": False,
+            })
+        payroll_ledgers_count += 1
+
+    local_elite_debts_count = 0
+    for row in enc.get("local_elite_debts", []):
+        did = row["debt_id"]
+        y = int(row.get("year") or 1681)
+        tier = _map_enclosure_tier(row.get("verification_status", ""), row.get("source_layer", ""))
+        pids = _match_place_ids(
+            f"{row.get('site_scope', '')} {row.get('local_counterparty', '')} {row.get('political_effect_note', '')}",
+            legacy_key_to_place_id,
+            places,
+        ) or ["PL-PULAU_CINGKUK", "PL-SALIDO"]
+        nkey = f"ENC:DEBT:{did}"
+        add_node({
+            "key": nkey,
+            "kind": "EVENT_EVIDENCE",
+            "label": f"[{did}] Utang/Kontrak {row.get('local_counterparty', did)[:52]} ({y})",
+            "domain": "ENCLOSURE_SALIDO",
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y,
+            "year_end": y,
+            "source_corpus": "ENCLOSURE_LOCAL_ELITE_DEBTS",
+            "source_locator": row.get("source_citation", ""),
+            "quote": (row.get("amount_raw") or row.get("accounting_mechanism") or "")[:240],
+            "anti_conflation_note": (row.get("political_effect_note") or row.get("accounting_mechanism") or "")[:260],
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"ENC-DEBT-{did}-{pl}",
+                "source": nkey,
+                "target": pl,
+                "edge_kind": "ELITE_DEBT_CONTRACT",
+                "label": f"Piutang/kontrak {row.get('contract_type', '')[:28]} ({y})",
+                "domain": "ENCLOSURE_SALIDO",
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y,
+                "year_end": y,
+                "source_corpus": "ENCLOSURE_LOCAL_ELITE_DEBTS",
+                "source_locator": row.get("source_citation", ""),
+                "quote": (row.get("amount_raw") or "")[:220],
+                "anti_conflation_note": (row.get("political_effect_note") or "")[:220],
+                "is_identity_merge": False,
+            })
+        local_elite_debts_count += 1
+
+    settlement_4layers_count = 0
+    for row in enc.get("settlement_4layers", {}).get("cases", []):
+        cid = row["case_id"]
+        y = int(row.get("year") or 1682)
+        tier = _map_enclosure_tier(row.get("verification_status", ""), row.get("source_layer", ""))
+        pids = _match_place_ids(
+            f"{row.get('place_context', '')} {row.get('actors_summary', '')} {row.get('analytical_summary', '')}",
+            legacy_key_to_place_id,
+            places,
+        ) or ["PL-TAMBANG_SALIDO", "PL-PADANG"]
+        nkey = f"ENC:SET:{cid}"
+        add_node({
+            "key": nkey,
+            "kind": "EVENT_EVIDENCE",
+            "label": f"[{cid}] Lapis {row.get('layer_num', '')} {row.get('settlement_pathway', '')}: {row.get('actors_summary', cid)[:48]} ({y})",
+            "domain": "ENCLOSURE_SALIDO",
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y,
+            "year_end": y,
+            "source_corpus": "ENCLOSURE_SETTLEMENT_4LAYERS",
+            "source_locator": f"{row.get('source_citation', '')} ({row.get('file_path', '')})",
+            "quote": (row.get("verbatim_quote") or row.get("analytical_summary") or "")[:240],
+            "anti_conflation_note": (row.get("analytical_summary") or "")[:260],
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"ENC-SET-{cid}-{pl}",
+                "source": nkey,
+                "target": pl,
+                "edge_kind": "SETTLEMENT_4LAYERS_CASE",
+                "label": f"Permukiman lapis {row.get('layer_num', '')} ({y})",
+                "domain": "ENCLOSURE_SALIDO",
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y,
+                "year_end": y,
+                "source_corpus": "ENCLOSURE_SETTLEMENT_4LAYERS",
+                "source_locator": row.get("source_citation", ""),
+                "quote": (row.get("analytical_summary") or "")[:220],
+                "anti_conflation_note": "Dijaga pada domain Enclosure Salido.",
+                "is_identity_merge": False,
+            })
+        settlement_4layers_count += 1
+
+    visum_afschrijving_count = 0
+    for row in enc.get("visum_afschrijving", []):
+        vid = row["visum_id"]
+        y, _ = _extract_years(row.get("act_date", ""), (1736, 1737))
+        tier = _map_enclosure_tier("", row.get("source_layer", ""))
+        pids = _match_place_ids(
+            f"{row.get('origin_recorded', '')} Tambang Salido Pulau Cingkuk",
+            legacy_key_to_place_id,
+            places,
+        ) or ["PL-TAMBANG_SALIDO", "PL-PULAU_CINGKUK"]
+        nkey = f"ENC:VISUM:{vid}"
+        add_node({
+            "key": nkey,
+            "kind": "EVENT_EVIDENCE",
+            "label": f"[{vid}] Visum Afschrijving ({row.get('subject_count', 1)} jiwa): {row.get('subjects_named', vid)[:46]} ({y})",
+            "domain": "ENCLOSURE_SALIDO",
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y,
+            "year_end": y,
+            "source_corpus": "ENCLOSURE_VISUM_AFSCHRIJVING",
+            "source_locator": f"{row.get('file_path', '')} L{row.get('line_start', '')}-{row.get('line_end', '')} ({row.get('act_date', '')})",
+            "quote": (row.get("verbatim_excerpt") or "")[:240],
+            "anti_conflation_note": f"Pemeriksa: {row.get('surgeon_name', '')} / {row.get('secretary_name', '')} / {row.get('commander_requester', '')} | {row.get('accounting_function', '')}"[:260],
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"ENC-VISUM-{vid}-{pl}",
+                "source": nkey,
+                "target": pl,
+                "edge_kind": "VISUM_AFSCHRIJVING_ACT",
+                "label": f"Akta visum {vid} ({y})",
+                "domain": "ENCLOSURE_SALIDO",
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y,
+                "year_end": y,
+                "source_corpus": "ENCLOSURE_VISUM_AFSCHRIJVING",
+                "source_locator": f"{row.get('file_path', '')} ({row.get('act_date', '')})",
+                "quote": (row.get("recorded_cause") or "")[:220],
+                "anti_conflation_note": (row.get("accounting_function") or "")[:220],
+                "is_identity_merge": False,
+            })
+        visum_afschrijving_count += 1
+
+    assets_consumptie_count = 0
+    for row in enc.get("assets_consumptie", []):
+        aid = row["asset_id"]
+        y = int(row.get("year") or 1682)
+        tier = _map_enclosure_tier(row.get("verification_status", ""), row.get("source_layer", ""))
+        pids = _match_place_ids(
+            f"{row.get('site_scope', '')} {row.get('item_name', '')}",
+            legacy_key_to_place_id,
+            places,
+        ) or ["PL-TAMBANG_SALIDO"]
+        nkey = f"ENC:ASSET:{aid}"
+        add_node({
+            "key": nkey,
+            "kind": "EVENT_EVIDENCE",
+            "label": f"[{aid}] Aset/Konsumsi {row.get('category', '')}: {row.get('item_name', aid)[:48]} ({y})",
+            "domain": "ENCLOSURE_SALIDO",
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y,
+            "year_end": y,
+            "source_corpus": "ENCLOSURE_ASSETS_CONSUMPTIE",
+            "source_locator": row.get("source_citation", ""),
+            "quote": (row.get("quantity_or_value_raw") or row.get("item_name") or "")[:240],
+            "anti_conflation_note": (row.get("accounting_treatment") or "")[:260],
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"ENC-ASSET-{aid}-{pl}",
+                "source": nkey,
+                "target": pl,
+                "edge_kind": "ASSET_CONSUMPTIE_LIQUIDATION",
+                "label": f"Aset {row.get('category', '')} ({y})",
+                "domain": "ENCLOSURE_SALIDO",
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y,
+                "year_end": y,
+                "source_corpus": "ENCLOSURE_ASSETS_CONSUMPTIE",
+                "source_locator": row.get("source_citation", ""),
+                "quote": (row.get("quantity_or_value_raw") or "")[:220],
+                "anti_conflation_note": (row.get("accounting_treatment") or "")[:220],
+                "is_identity_merge": False,
+            })
+        assets_consumptie_count += 1
+
+    mine_economics_count = 0
+    for idx, row in enumerate(enc.get("mine_economics", []), start=1):
+        y, _ = _extract_years(row.get("year_fiscal", ""), (1680, 1680))
+        pids = _match_place_ids(
+            f"{row.get('scope', '')} {row.get('confidence_note', '')} Padang Tambang Salido",
+            legacy_key_to_place_id,
+            places,
+        ) or ["PL-PADANG", "PL-TAMBANG_SALIDO"]
+        nkey = f"ENC:ECON:{idx:02d}"
+        quote_econ = f"Winst/Rev: {row.get('revenue_raw') or '-'} | Lasten/Cost: {row.get('cost_raw') or '-'} | Net: {row.get('net_raw') or '-'} | Ore: {row.get('ore_qty_raw') or '-'}"[:240]
+        add_node({
+            "key": nkey,
+            "kind": "EVENT_EVIDENCE",
+            "label": f"[ECON-{idx:02d}] Neraca {row.get('metric_type', '')} {row.get('scope', '')} ({row.get('year_fiscal', y)})",
+            "domain": "ENCLOSURE_SALIDO",
+            "epistemic_tier": "KORPUS_CETAK",
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y,
+            "year_end": y,
+            "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+            "source_locator": f"{row.get('source_document', '')} · {row.get('source_ref', '')} ({row.get('year_fiscal', '')})",
+            "quote": quote_econ,
+            "anti_conflation_note": (row.get("confidence_note") or "Neraca periodik tanpa agregasi lintas buku.")[:260],
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"ENC-ECON-{idx:02d}-{pl}",
+                "source": nkey,
+                "target": pl,
+                "edge_kind": "MINE_ECONOMICS_LEDGER",
+                "label": f"Neraca {row.get('year_fiscal', y)}",
+                "domain": "ENCLOSURE_SALIDO",
+                "epistemic_tier": "KORPUS_CETAK",
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y,
+                "year_end": y,
+                "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+                "source_locator": f"{row.get('source_document', '')} {row.get('source_ref', '')}",
+                "quote": quote_econ[:220],
+                "anti_conflation_note": (row.get("confidence_note") or "Neraca periodik tanpa agregasi lintas buku.")[:220],
+                "is_identity_merge": False,
+            })
+        mine_economics_count += 1
+
     # Key TRANSKRIPSI_PENELITI_DOCX & Pos Kroonenburg nodes
     docx_kroon_nodes = [
         ("ENC:DOCX:1733_HUIJS_TEN_DONK", "Kapal 't Huijs ten Donk (201/208 budak Madagaskar & tutup buku f 171.441)", ["PL-PULAU_CINGKUK", "PL-TAMBANG_SALIDO", "PL-MADAGASKAR"], 1733, 1733, "TRANSKRIPSI_PENELITI_DOCX", "dari-sillida-1733.md L14-20, L134-148"),
@@ -2415,7 +2703,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "domains": [
                 {"id": "ALL", "label": "Semua Korpus (Lintas-Arsip)", "description": "Menampilkan seluruh jejaring dengan pemisahan badge domain dan lapis bukti."},
                 {"id": "PAINAN_PASISIA", "label": "Kontrak Painan & Politik Pasisia (1624–1716)", "description": "G6 baseline, Dagh-Register, CD II–IV, Ranji Pesisir, & Dewan Padang 1698."},
-                {"id": "ENCLOSURE_SALIDO", "label": "Enklave Tambang Emas Salido (1680–1784)", "description": "Tesis akuntansi: 20/20 Tier 1 NA, 17 GT NA, 23 VOC-MC, 25 RVJ, 18 Kapal, 8 CARE, transkripsi 1682–1738, & Kroonenburg."},
+                {"id": "ENCLOSURE_SALIDO", "label": "Enklave Tambang Emas Salido (1680–1784)", "description": "Tesis akuntansi: 20/20 Tier 1 NA, 17 GT NA, 23 VOC-MC, 25 RVJ, 18 Kapal, 8 CARE, 23 buku gaji/soldij, 8 utang elite lokal, 48 kasus permukiman 4 lapis, 20 akta visum afschrijving, 10 aset/likuidasi, 20 neraca ekonomi, transkripsi 1682–1738, & Kroonenburg."},
                 {"id": "PAGARUYUNG_RANTAU", "label": "Jalur Pagaruyung & Rantau Timur (1641–1713)", "description": "Kajian terpisah Pasisia vs Rantau Pagaruyung: Inderagiri–Jambi–Siak, Limo Kaum 1686, & Tiga Lurah Tapan."},
                 {"id": "G6_BASELINE", "label": "Baseline Adjudikasi G6 (1624–1681)", "description": "Khusus 70 simpul / 101 sisi G6 dengan 37 keputusan relasi dan koreksi lokator."},
             ],
@@ -2481,6 +2769,12 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "raad_justitie_count": rvj_count,
             "ship_manifests_count": ship_count,
             "care_individuals_count": care_count,
+            "payroll_ledgers_count": payroll_ledgers_count,
+            "local_elite_debts_count": local_elite_debts_count,
+            "settlement_4layers_count": settlement_4layers_count,
+            "visum_afschrijving_count": visum_afschrijving_count,
+            "assets_consumptie_count": assets_consumptie_count,
+            "mine_economics_count": mine_economics_count,
             "alliance_edges_count": alliance_count,
             "title_form_crosswalk_count": title_crosswalk_count,
             "tambo_nodes_count": 3,

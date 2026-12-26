@@ -43326,8 +43326,8 @@
     "PLACE:V_KOTO": "PL-V_KOTO"
    },
    "schema": "westkust_graph_v2/1.2",
-   "total_edges": 2256,
-   "total_nodes": 949,
+   "total_edges": 2611,
+   "total_nodes": 1078,
    "total_places": 53
   },
   "passage": [
@@ -50199,9 +50199,2967 @@
   },
   {
    "cluster": {
+    "x": 93.038,
+    "y": 81,
+    "z": 3.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1681-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1681-01] Gaji/Beban MAANDGELD_SOLDIJ: Administrateur Pembukuan Padang & Almarhum Personel (1681)",
+   "note": "50 stuivers per rijksdaalder pada soldijboek + 4 stuivers opgelt ke winst en verlies — Menunjukkan mekanisme akuntansi kematian pegawai/serd",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 1369 scan 0650 (GLOBALISE OBP SWK, 8 Mei 1681)",
+   "year": 1681,
+   "year_end": 1681
+  },
+  {
+   "cluster": {
+    "x": 83.594,
+    "y": 81,
+    "z": -17.628
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:BATAVIA:ENC:PAY:PAY-1681-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1681-01] Gaji/Beban MAANDGELD_SOLDIJ: Administrateur Pembukuan Padang & Almarhum Personel (1681)",
+   "note": "50 stuivers per rijksdaalder pada soldijboek + 4 stuivers opgelt ke winst en verlies — Menunjukkan mekanisme akuntansi kematian pegawai/serd",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA 1.04.02 inv.nr. 1369 scan 0650 (GLOBALISE OBP SWK, 8 Mei 1681)",
+   "year": 1681,
+   "year_end": 1681
+  },
+  {
+   "cluster": {
+    "x": 86.58,
+    "y": 81,
+    "z": 9.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1681-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1681-02] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Petisi Istri Pejabat/Penambang di Pulau Cingkuk (1681)",
+   "note": "Padang 6½ rx: costgelt + 6 kannen seck (anggur) vs. Pulau Cingkuk dipotong menjadi 3½ rx:; menunggak sejak 1 Des 1680 — Ambiguitas redaksi i",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 1369 scan 0684 (GLOBALISE OBP SWK, 8 Mei 1681)",
+   "year": 1681,
+   "year_end": 1681
+  },
+  {
+   "cluster": {
+    "x": 84.068,
+    "y": 81,
+    "z": -18.775
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:BATAVIA:ENC:PAY:PAY-1681-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1681-02] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Petisi Istri Pejabat/Penambang di Pulau Cingkuk (1681)",
+   "note": "Padang 6½ rx: costgelt + 6 kannen seck (anggur) vs. Pulau Cingkuk dipotong menjadi 3½ rx:; menunggak sejak 1 Des 1680 — Ambiguitas redaksi i",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA 1.04.02 inv.nr. 1369 scan 0684 (GLOBALISE OBP SWK, 8 Mei 1681)",
+   "year": 1681,
+   "year_end": 1681
+  },
+  {
+   "cluster": {
+    "x": 91.329,
+    "y": 82,
+    "z": 2.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1682-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1682-03] Gaji/Beban MIJNS_CONSUMPTIE_AUDIT: Dispensier Hendrik Rosciar & Koopman Francois Backer (1682)",
+   "note": "10 stucx Originele soldij reecq: verdiende maandgelden saldo ƒ 2867:16:13 (ult. Sept 1681) — Memperlihatkan keterkaitan langsung audit keboc",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 8488 scan 0428 (Register 28 Des 1682)",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 87,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1687-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1687-04] Gaji/Beban MAANDGELD_SOLDIJ: Guarnisoen Boekhouder, Negotie Boekhouder, Dispensie (1687)",
+   "note": "Pemisahan buku bulanan: mijn bij de mijns [boecken] vs. poulo chincqse boecken — Bukti arsitektur pusat biaya (cost-center separation) antar",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 8492 scan 0253 (24 Jun 1687)",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 87,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1687-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1687-04] Gaji/Beban MAANDGELD_SOLDIJ: Guarnisoen Boekhouder, Negotie Boekhouder, Dispensie (1687)",
+   "note": "Pemisahan buku bulanan: mijn bij de mijns [boecken] vs. poulo chincqse boecken — Bukti arsitektur pusat biaya (cost-center separation) antar",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 8492 scan 0253 (24 Jun 1687)",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 92.0,
+    "y": 88,
+    "z": 4.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1688-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1688-05] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Komisaris VOC, Berghopman Gabriel Müller & Lijffeijg (1688)",
+   "note": "Usul penjualan budak berlebih/tidak produktif demi menghapus beban kostgeld — Logika likuidasi aset hidup: begitu nilai produktivitas kerja ",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 1453 scan 1051 (GLOBALISE OBP SWK, 15 Feb 1688)",
+   "year": 1688,
+   "year_end": 1688
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 88,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1688-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1688-06] Gaji/Beban MAANDGELD_SOLDIJ: Boeckhouder van den Bergh -> Zoldij Boeckhouder & Di (1688)",
+   "note": "Pengangkatan juru buku tambang menjadi zoldij boeckhouder ende dispencier — Menjelaskan kerapuhan kontrol internal pembukuan gaji akibat kri",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 1453 scan 1059 (GLOBALISE OBP SWK, 15 Feb 1688)",
+   "year": 1688,
+   "year_end": 1688
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 88,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1688-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1688-06] Gaji/Beban MAANDGELD_SOLDIJ: Boeckhouder van den Bergh -> Zoldij Boeckhouder & Di (1688)",
+   "note": "Pengangkatan juru buku tambang menjadi zoldij boeckhouder ende dispencier — Menjelaskan kerapuhan kontrol internal pembukuan gaji akibat kri",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 1453 scan 1059 (GLOBALISE OBP SWK, 15 Feb 1688)",
+   "year": 1688,
+   "year_end": 1688
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 90,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1690-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1690-07] Gaji/Beban MAANDGELD_SOLDIJ: Adsistent Salomon Vermeeren & Adsistent Isaacq Croos (1690)",
+   "note": "Gaji adsistent Salomon Vermeeren ƒ 18:- per bulan (naik ke pangkat boekhouder) — Memberi angka patokan gaji nominal rendah (ƒ 18/bulan) bagi",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 8494 scan 0053 (20 Apr 1690)",
+   "year": 1690,
+   "year_end": 1690
+  },
+  {
+   "cluster": {
+    "x": 85.594,
+    "y": 91,
+    "z": 9.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1691-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1691-08] Gaji/Beban PROVISIE_NATURA: Budak Tambang Salido, Mandoor Budak, Commandeur & Ko (1691)",
+   "note": "40 lb. rijst per bulan (habis dalam 20–24 hari; tanggungan 1–3 anak) — Bukti langsung batas kalori pembukuan VOC: standar buku 40 lb. beras/",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 1498 scan 0972 (GLOBALISE OBP SWK, 10 Mar 1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 91,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1691-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1691-08] Gaji/Beban PROVISIE_NATURA: Budak Tambang Salido, Mandoor Budak, Commandeur & Ko (1691)",
+   "note": "40 lb. rijst per bulan (habis dalam 20–24 hari; tanggungan 1–3 anak) — Bukti langsung batas kalori pembukuan VOC: standar buku 40 lb. beras/",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 1498 scan 0972 (GLOBALISE OBP SWK, 10 Mar 1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 91,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:BATAVIA:ENC:PAY:PAY-1691-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1691-08] Gaji/Beban PROVISIE_NATURA: Budak Tambang Salido, Mandoor Budak, Commandeur & Ko (1691)",
+   "note": "40 lb. rijst per bulan (habis dalam 20–24 hari; tanggungan 1–3 anak) — Bukti langsung batas kalori pembukuan VOC: standar buku 40 lb. beras/",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA 1.04.02 inv.nr. 1498 scan 0972 (GLOBALISE OBP SWK, 10 Mar 1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 91,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1691-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1691-09] Gaji/Beban PROVISIE_NATURA: Budak Tambang Salido, Berghopman, Opperstijgers & Pe (1691)",
+   "note": "Nihil cadangan akhir bulan (bekerja siang-malam dengan perut lapar) — Menjelaskan dampak fisik langsung dari pengetatan rasio natura 40 lb.:",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 1498 scan 0973 (GLOBALISE OBP SWK, 10 Mar 1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 91,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1691-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1691-10] Gaji/Beban MIJNS_CONSUMPTIE_AUDIT: Mijns Administrateur Abraham Weijns, Adam Hendrik Pe (1691)",
+   "note": "Selisih kurang 36 vaten buspoeder terhadap neraca 4-bulanan mijns consumptie boeckjes (3/89) — Menunjukkan pola audit caturwulanan Tambang S",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 1498 scan 1088 (GLOBALISE OBP SWK, 29 Des 1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 90.917,
+    "y": 91,
+    "z": 3.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1691-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1691-10] Gaji/Beban MIJNS_CONSUMPTIE_AUDIT: Mijns Administrateur Abraham Weijns, Adam Hendrik Pe (1691)",
+   "note": "Selisih kurang 36 vaten buspoeder terhadap neraca 4-bulanan mijns consumptie boeckjes (3/89) — Menunjukkan pola audit caturwulanan Tambang S",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 1498 scan 1088 (GLOBALISE OBP SWK, 29 Des 1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 96,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1696-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1696-11] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Quartiermeester Willem Kool van Keulen & Asistennya (1696)",
+   "note": "Gaji pokok ƒ 16 / bln + kostgeld 2¼ Rx=s / bln; pembantunya 1¾ Rtx=s kostpenningen — Menyajikan perbandingan tarif langsung antara gaji poko",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 1578 scan 0655 (GLOBALISE Independent Fiscaal Willem Witmont, 3 Jul 1696)",
+   "year": 1696,
+   "year_end": 1696
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 128,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1728-13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1728-13] Gaji/Beban KOSTPENNINGEN_RANDSOEN: J. H. Mumme & Jacobus Tierens (Pulau Cingkuk) (1728)",
+   "note": "Sisa kas rd:s 682¼ vs. kebutuhan permintaan 1500 rd:s uang kecil (paijement) untuk kostgeld Feb & goede maanden — Menunjukkan kerentanan lik",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 8519 scan 0039 (25 Jan 1728)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 128,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1728-13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1728-13] Gaji/Beban KOSTPENNINGEN_RANDSOEN: J. H. Mumme & Jacobus Tierens (Pulau Cingkuk) (1728)",
+   "note": "Sisa kas rd:s 682¼ vs. kebutuhan permintaan 1500 rd:s uang kecil (paijement) untuk kostgeld Feb & goede maanden — Menunjukkan kerentanan lik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 8519 scan 0039 (25 Jan 1728)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 128,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1728-14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1728-14] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Bergmeester Nicolaus Mettenius, Komisi Inspeksi & 4  (1728)",
+   "note": "4 budak Nias dibeli 48 rx; dibebankan ke kostgeld rolle 1/8 rd:s per hari (nilai kerja < 2 stuivers/hari) — Contoh konkret manipulasi daftar",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 8519 scan 0041 (3 Apr 1728)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 128,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:NIAS:ENC:PAY:PAY-1728-14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1728-14] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Bergmeester Nicolaus Mettenius, Komisi Inspeksi & 4  (1728)",
+   "note": "4 budak Nias dibeli 48 rx; dibebankan ke kostgeld rolle 1/8 rd:s per hari (nilai kerja < 2 stuivers/hari) — Contoh konkret manipulasi daftar",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA 1.04.02 inv.nr. 8519 scan 0041 (3 Apr 1728)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 135,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:BATAVIA:ENC:PAY:PAY-1735-15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1735-15] Gaji/Beban KOSTPENNINGEN_RANDSOEN: Prajurit (Soldaten) & Pelaut (Mattroosen) Korban Kar (1735)",
+   "note": "1½ maanden kostgeld (soldaten) & 3½ maanden kostgeld (mattroosen) dibebankan sementara ke soldij reekeningen — Memperlihatkan sifat ganda ba",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA 1.04.02 inv.nr. 8530 scan 0103 (4 Feb 1735, pasca badai 13–14 Des 1734)",
+   "year": 1735,
+   "year_end": 1735
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 135,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1735-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1735-16] Gaji/Beban MAANDGELD_SOLDIJ: Dewan Padang & Penambang/Pedagang Emas (1735)",
+   "note": "Rijxd: 8000:- uang kecil (paijement) per kapal Strijkebolle; defisit laba cust ƒ 4733:9:4 — Menghubungkan sistem moneter lokal dengan pengga",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 2347 scan 0037 (GLOBALISE OBP SWK, 4 Feb 1735)",
+   "year": 1735,
+   "year_end": 1735
+  },
+  {
+   "cluster": {
+    "x": 83.594,
+    "y": 135,
+    "z": -17.628
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:BATAVIA:ENC:PAY:PAY-1735-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1735-16] Gaji/Beban MAANDGELD_SOLDIJ: Dewan Padang & Penambang/Pedagang Emas (1735)",
+   "note": "Rijxd: 8000:- uang kecil (paijement) per kapal Strijkebolle; defisit laba cust ƒ 4733:9:4 — Menghubungkan sistem moneter lokal dengan pengga",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA 1.04.02 inv.nr. 2347 scan 0037 (GLOBALISE OBP SWK, 4 Feb 1735)",
+   "year": 1735,
+   "year_end": 1735
+  },
+  {
+   "cluster": {
+    "x": 121.594,
+    "y": 137,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:AIR_HAJI:ENC:PAY:PAY-1737-17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1737-17] Gaji/Beban MAANDGELD_SOLDIJ: Residen W. J. Schoester, Personel Eropa & Inlands di (1737)",
+   "note": "Op zoldij Reek tekstil + kas mondkost rds 336:145 | Europeesz soldijboek 80:45 | Inlands soldij boek 26:37:8 — Potret paling rinci struktur ",
+   "place_id": "PLACE:AIR_HAJI",
+   "source_locator": "NA 1.04.02 inv.nr. 2411 scan 0357 (GLOBALISE OBP SWK, Air Haji ult. Feb 1737)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 91.329,
+    "y": 138,
+    "z": 2.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1738-18",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1738-18] Gaji/Beban PROVISIE_NATURA: Dewan Tambang (J. A. Bollman, Zigenhirtt, Meyer, Kos (1738)",
+   "note": "Tambahan +5 lb rijst/bln untuk manslaven pekerja tambang; 0 untuk anak & perempuan di luar galian; 1 last untuk Eropa berbayar — Kalkulus bi",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 8536 scan 0032 (26 Jan 1738)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 86.58,
+    "y": 138,
+    "z": 9.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:PAY:PAY-1738-19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1738-19] Gaji/Beban MAANDGELD_SOLDIJ: Berglieden Eropa, Secunde Ernst August Zigenhirtt &  (1738)",
+   "note": "Permohonan pencairan 3 maanden gagie + pengajuan pinjaman kas 400 rd:s Contant — Menjelaskan proses likuidasi rekening gaji (afsluiting): di",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv.nr. 8536 scan 0155 (26 Jan 1738)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 93.461,
+    "y": 138,
+    "z": 4.534
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:PAY:PAY-1738-19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[PAY-1738-19] Gaji/Beban MAANDGELD_SOLDIJ: Berglieden Eropa, Secunde Ernst August Zigenhirtt &  (1738)",
+   "note": "Permohonan pencairan 3 maanden gagie + pengajuan pinjaman kas 400 rd:s Contant — Menjelaskan proses likuidasi rekening gaji (afsluiting): di",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv.nr. 8536 scan 0155 (26 Jan 1738)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 84.917,
+    "y": 81,
+    "z": 8.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:DEBT:DEBT-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-01] Utang/Kontrak Sultan Indrapura (Keyser Mametchia) (1681)",
+   "note": "Mengubah hak upeti/recognitie tahunan menjadi agunan pelunasan sepihak di buku Pulau Cingkuk.",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv. 7618 scan 0182",
+   "year": 1681,
+   "year_end": 1681
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 85,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:DEBT:DEBT-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-02] Utang/Kontrak Sultan Indrapura & Majutta (1685)",
+   "note": "Melumpuhkan kapasitas fiskal istana Indrapura di tengah konflik suksesi menuju krisis Radja Parampoan (1688–1692).",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv. 8490_0324–0325 & inv. 8681_0325–0326",
+   "year": 1685,
+   "year_end": 1685
+  },
+  {
+   "cluster": {
+    "x": 85.594,
+    "y": 87,
+    "z": 9.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:DEBT:DEBT-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-03] Utang/Kontrak Dato Siri Nara, Radja Carbouw, & Ponglous Ampat Souc (1687)",
+   "note": "Menempatkan elite Painan–Sungai Pagu–Salido di posisi pengutang tetap yang terikat kepatuhan politik pada pos Cingkuk.",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/penelitian-salida-1682.md L14641",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 87,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:DEBT:DEBT-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-04] Utang/Kontrak Regenten & Pangulu Banda Sapuluah–Salido (1687)",
+   "note": "Mengunci ulang kontrol teritorial pesisir selatan di bawah komando Hooge Raad dan pos Salido–Cingkuk.",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "Corpus Diplomaticum III CDXCVIII (24 Jun 1687)",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 120,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:DEBT:DEBT-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-05] Utang/Kontrak Panglima Sri Nara (1720)",
+   "note": "Menjadikan elite lokal penanggung risiko operasi ketika Kompeni membekukan investasi langsung.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv. 8510_0030 × GM VII L21287",
+   "year": 1720,
+   "year_end": 1720
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 128,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:DEBT:DEBT-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-06] Utang/Kontrak Huurlingen (kuli upahan lokal) & Bergmeester Nicolau (1728)",
+   "note": "Mendorong ancaman pelarian massal dari nagari sekitar tambang akibat jerat utang upah bulanan.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv. 8519_0066 L10–31 (VOC-MC-04)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 90.475,
+    "y": 138,
+    "z": 4.63
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:DEBT:DEBT-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-07] Utang/Kontrak Penyewa Tambang Lokal Pasca-Likuidasi (1738)",
+   "note": "Menunjukkan transisi dari enklave padat modal budak menuju ekstraksi sewa tetap tanpa menanggung lastpost.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L25–L105 (NA 8536_0230)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 86.58,
+    "y": 162,
+    "z": 9.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:DEBT:DEBT-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-08] Utang/Kontrak D' konining van Zillida, Radja Carbouw, & mitra Cing (1762)",
+   "note": "Memperlihatkan keberlanjutan relasi utang-piutang pribadi pejabat pos Cingkuk dan penguasa Salido–Painan 24 tahun pasca-tutup tambang.",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 1.04.02 inv. 6855_0612–0613 (HTR-SLV-05/06)",
+   "year": 1762,
+   "year_end": 1762
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 162,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:DEBT:DEBT-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[DEBT-08] Utang/Kontrak D' konining van Zillida, Radja Carbouw, & mitra Cing (1762)",
+   "note": "Memperlihatkan keberlanjutan relasi utang-piutang pribadi pejabat pos Cingkuk dan penguasa Salido–Painan 24 tahun pasca-tutup tambang.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv. 6855_0612–0613 (HTR-SLV-05/06)",
+   "year": 1762,
+   "year_end": 1762
+  },
+  {
+   "cluster": {
+    "x": 93.461,
+    "y": 82,
+    "z": 4.534
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-01] Lapis 1 INTERNAL_ENKLAVE: Kepala Tambang, Mandoors, Mandoreſſe, pasangan b (1682)",
+   "note": "Catatan harian Vogel merekam pernikahan monogami antar-budak di dalam Tambang Salido yang disahkan Kepala Tambang beserta Mandoors dan Mando",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "Vogel (1704), hlm. 350-351 (docs/bsb10468472.txt)",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 84,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-07] Lapis 1 MAROONAGE_SALIDO: 23 pelarian budak tambang bersama istri dan anak (1684)",
+   "note": "Vogel merekam perkampungan maroon swadaya berisi 7 rumah, gardu jaga, dan ladang tebu, ubi jalar, serta padi tempat para pelarian hidup bers",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "Vogel (1704), hlm. 391-392 (docs/bsb10468472.txt)",
+   "year": 1684,
+   "year_end": 1684
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 86,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-02] Lapis 1 INTERNAL_ENKLAVE: Para budak perempuan dengan bayi menyusui (slavi (1686)",
+   "note": "Laporan Tambang Salido 1686 mencatat bahwa para perempuan budak yang sedang menyusui anak tetap dipekerjakan memilah sisa bijih kadar ketiga",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8360, scan 0139 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8360_0139.txt)",
+   "year": 1686,
+   "year_end": 1686
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 90,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-03] Lapis 1 PENEBUSAN_DIRI_TUNAI: 11 budak Rote Kompeni + 6 anak kecilnya (= 17 ji (1690)",
+   "note": "Laporan bulanan Tambang Salido (Van Werdinghoff) mencatat pada 4 Agt 1690 sebanyak 11 budak Rote Kompeni bersama 6 anak kecilnya (17 jiwa) d",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8494, scan 0344 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8494_0344.txt)",
+   "year": 1690,
+   "year_end": 1690
+  },
+  {
+   "cluster": {
+    "x": 93.038,
+    "y": 91,
+    "z": 3.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-04] Lapis 1 PENEBUSAN_DIRI_TUNAI: 17 jiwa kelompok budak Rote tambang (tarif 40-50 (1691)",
+   "note": "Surat SWK Padang 8 Jan 1691 menjelaskan bahwa saat mendengar akan dipindahkan ke Batavia, para budak Rote di Salido menghimpun dana bersama ",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8494, scan 0183 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8494_0183.txt)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 83.594,
+    "y": 91,
+    "z": -17.628
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L1-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-04] Lapis 1 PENEBUSAN_DIRI_TUNAI: 17 jiwa kelompok budak Rote tambang (tarif 40-50 (1691)",
+   "note": "Surat SWK Padang 8 Jan 1691 menjelaskan bahwa saat mendengar akan dipindahkan ke Batavia, para budak Rote di Salido menghimpun dana bersama ",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8494, scan 0183 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8494_0183.txt)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 92,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-09] Lapis 1 INTERNAL_ENKLAVE: 3 perempuan budak Cafferinne, 1 perempuan Rote,  (1692)",
+   "note": "Laporan bulanan Willem Roelingh di Tambang Salido (Okt 1692) mencatat kelahiran 4 bayi dari 3 perempuan 'Cafferinne' (Afrika/Madagaskar) dan",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8364, scan 0390 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8364_0390.txt)",
+   "year": 1692,
+   "year_end": 1692
+  },
+  {
+   "cluster": {
+    "x": 100.0,
+    "y": 92,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:SET:SL-L1-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-09] Lapis 1 INTERNAL_ENKLAVE: 3 perempuan budak Cafferinne, 1 perempuan Rote,  (1692)",
+   "note": "Laporan bulanan Willem Roelingh di Tambang Salido (Okt 1692) mencatat kelahiran 4 bayi dari 3 perempuan 'Cafferinne' (Afrika/Madagaskar) dan",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8364, scan 0390 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8364_0390.txt)",
+   "year": 1692,
+   "year_end": 1692
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 92,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-10] Lapis 1 PENEBUSAN_DIRI_TUNAI: 13 budak laki-laki & perempuan tua/lemah, 3 anak (1692)",
+   "note": "Laporan SWK 24 Nov 1692 mencatat 13 budak tua/lemah (afgeleeft) dan 3 anak berusia 4-5 tahun menebus kemerdekaan dirinya dengan nilai total ",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8725, scan 0313 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8725_0313.txt)",
+   "year": 1692,
+   "year_end": 1692
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 137,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-05] Lapis 1 INTERNAL_ENKLAVE: Bayi budak laki-laki baru lahir; Mandador Louren (1737)",
+   "note": "Akta kesaksian Lourens Ysenkrout di Salido mencatat kelahiran dan wafatnya seorang bayi budak laki-laki yang baru lahir di dalam barak budak",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8536, scan 0068 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8536_0068.txt)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 137,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-08] Lapis 1 INTERNAL_ENKLAVE: 70-80 budak sakit/tua/hamil & beranak kecil di T (1737)",
+   "note": "Laporan tambang Salido 11 Jan 1737 mencatat 70 hingga 80 budak tambang tidak cakap kerja berat akibat sakit, cacat, tua, hamil (swangere mij",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8585, scan 0033 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8585_0033.txt)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 92.737,
+    "y": 138,
+    "z": 2.425
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-06] Lapis 1 RELOKASI_PASCA_TUTUP: Istri-istri budak tambang Salido beserta 3 anak (1738)",
+   "note": "Saat penutupan Tambang Salido Jan 1738, para istri budak laki-laki yang dikirim lebih dulu bersama 3 anak dikapalkan menuju Kantor Induk Pad",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8536, scan 0160 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8536_0160.txt)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 84.917,
+    "y": 138,
+    "z": 8.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L1-DOCX1738-RELOKASI",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-DOCX1738-RELOKASI] Lapis 1 RELOKASI_PASCA_TUTUP: 40 budak laki-laki, 24 budak perempuan, & 3 anak (1738",
+   "note": "Laporan penutupan Tambang Sillida (26 Jan 1738) memisahkan relokasi budak pasca-pembongkaran pagar tambang: 67 jiwa diserahkan ke pos Padang",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NL-HaNA 1.04.02 inv. 8536 scan 0230 (Salida-1738.docx) (docs/transkripsi-1682-1738/md/salida-1738.md)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 92.546,
+    "y": 138,
+    "z": 5.741
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L1-DOCX1738-RELOKASI",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-DOCX1738-RELOKASI] Lapis 1 RELOKASI_PASCA_TUTUP: 40 budak laki-laki, 24 budak perempuan, & 3 anak (1738",
+   "note": "Laporan penutupan Tambang Sillida (26 Jan 1738) memisahkan relokasi budak pasca-pembongkaran pagar tambang: 67 jiwa diserahkan ke pos Padang",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NL-HaNA 1.04.02 inv. 8536 scan 0230 (Salida-1738.docx) (docs/transkripsi-1682-1738/md/salida-1738.md)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 84.58,
+    "y": 138,
+    "z": -17.244
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L1-DOCX1738-RELOKASI",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L1-DOCX1738-RELOKASI] Lapis 1 RELOKASI_PASCA_TUTUP: 40 budak laki-laki, 24 budak perempuan, & 3 anak (1738",
+   "note": "Laporan penutupan Tambang Sillida (26 Jan 1738) memisahkan relokasi budak pasca-pembongkaran pagar tambang: 67 jiwa diserahkan ke pos Padang",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NL-HaNA 1.04.02 inv. 8536 scan 0230 (Salida-1738.docx) (docs/transkripsi-1682-1738/md/salida-1738.md)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 82,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L2-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-01] Lapis 2 EMANSIPASI_TESTAMENTARIA: Mardijker Jochem Claesz van Chormandel + eks-bud (1682)",
+   "note": "Catatan terawal SWK mengenai keluarga campuran di Padang: Mardijker Jochem Claesz memiliki dua anak dari budak perempuan Nias-nya yang kemud",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8488, scan 0085 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8488_0085.txt)",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 116,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L2-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-10] Lapis 2 INTERNAL_ENKLAVE: Pegawai VOC beranak luar nikah dengan perempuan  (1716)",
+   "note": "Plakat 16 Okt 1716 melarang pegawai VOC yang memiliki anak luar nikah dengan perempuan lokal untuk pulang ke Belanda agar tetap menanggung a",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "Plakaatboek IV (16 Okt 1716), hlm. 89 (docs/Plakaatboek/PB-4-1709-1743.md)",
+   "year": 1716,
+   "year_end": 1716
+  },
+  {
+   "cluster": {
+    "x": 90.917,
+    "y": 128,
+    "z": 3.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L2-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-03] Lapis 2 INTERNAL_ENKLAVE: Bergmeester Mettenius & maleijts slavinne en con (1728)",
+   "note": "Laporan inspeksi Salido melarang Bergmeester Mettenius yang memerintahkan penabuhan genderang pribumi ketika budak perempuan dan gundik Mela",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8519, scan 0066 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8519_0066.txt)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 93.038,
+    "y": 128,
+    "z": 3.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L2-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-04] Lapis 2 INTERNAL_ENKLAVE: Chirurgijn Tambang Salido & budak perempuan yang (1728)",
+   "note": "Di Tambang Salido pada 4 Apr 1728, juru bedah yang hendak meninggal awalnya berniat memerdekakan budak perempuannya yang diduga hamil olehny",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8520, scan 0120 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8520_0120.txt)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": -13.932,
+    "y": 134,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L2-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-05] Lapis 2 EMANSIPASI_TESTAMENTARIA: Sersan Hendrik Mulder, Sara van Mandaar (dimerde (1734)",
+   "note": "Testamen Sersan Hendrik Mulder di Padang memerdekakan budak perempuannya Sara van Mandaar sesuai plakat Batavia serta mewariskan 50 rd dan s",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6887, scan 0116 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6887_0116.txt)",
+   "year": 1734,
+   "year_end": 1734
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 134,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L2-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-05] Lapis 2 EMANSIPASI_TESTAMENTARIA: Sersan Hendrik Mulder, Sara van Mandaar (dimerde (1734)",
+   "note": "Testamen Sersan Hendrik Mulder di Padang memerdekakan budak perempuannya Sara van Mandaar sesuai plakat Batavia serta mewariskan 50 rd dan s",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6887, scan 0116 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6887_0116.txt)",
+   "year": 1734,
+   "year_end": 1734
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 149,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L2-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-11] Lapis 2 EMANSIPASI_TESTAMENTARIA: Huijstimmerman Jan Bresselaar, vrije Vrouw Sara  (1749)",
+   "note": "Karena Pendeta Hermanus Griesen sakit, tukang kayu Eropa Jan Bresselaar dan perempuan merdeka Sara van Batavia diizinkan melangsungkan akad ",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8550, scan 0399 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8550_0399.txt)",
+   "year": 1749,
+   "year_end": 1749
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 149,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L2-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-11] Lapis 2 EMANSIPASI_TESTAMENTARIA: Huijstimmerman Jan Bresselaar, vrije Vrouw Sara  (1749)",
+   "note": "Karena Pendeta Hermanus Griesen sakit, tukang kayu Eropa Jan Bresselaar dan perempuan merdeka Sara van Batavia diizinkan melangsungkan akad ",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8550, scan 0399 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8550_0399.txt)",
+   "year": 1749,
+   "year_end": 1749
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 167,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L2-14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-14] Lapis 2 INTERNAL_ENKLAVE: Assistent Georgius Wilhelmus Snijder, istrinya C (1767)",
+   "note": "Akta wasiat timbal balik di Pulau Cingkuk (6 Jul 1767, dicatat oleh Thomas van Kempen Jansz.) merekam perkawinan sah ('Egte lieden') antara ",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6856, scan 0233 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6856_0233.txt)",
+   "year": 1767,
+   "year_end": 1767
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 171,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L2-15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-15] Lapis 2 INTERNAL_ENKLAVE: Jan Kalkoen van Limburg, Mejuffrouw Ida Bela Gri (1771)",
+   "note": "Koreksi arsip rumah tangga Opperhoofd terakhir Pulau Cingkuk (Thomas van Kempen Jansz.): akta 6855_0935 bersama 6847_0749 & 6850_0488 menunj",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6855, scan 0935 (× 6847_0749 & 6850_0488) (data/research/enclosure_salido/htr_extracts/NL-HaNA_1",
+   "year": 1771,
+   "year_end": 1771
+  },
+  {
+   "cluster": {
+    "x": 114.0,
+    "y": 171,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:AMBON:ENC:SET:SL-L2-15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-15] Lapis 2 INTERNAL_ENKLAVE: Jan Kalkoen van Limburg, Mejuffrouw Ida Bela Gri (1771)",
+   "note": "Koreksi arsip rumah tangga Opperhoofd terakhir Pulau Cingkuk (Thomas van Kempen Jansz.): akta 6855_0935 bersama 6847_0749 & 6850_0488 menunj",
+   "place_id": "PLACE:AMBON",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6855, scan 0935 (× 6847_0749 & 6850_0488) (data/research/enclosure_salido/htr_extracts/NL-HaNA_1",
+   "year": 1771,
+   "year_end": 1771
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 171,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L2-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-16] Lapis 2 EMANSIPASI_TESTAMENTARIA: Resident Baros B.F. Forcade, mendiang Elisabeth  (1771)",
+   "note": "Wasiat Resident Baros B.F. Forcade (26 Mar 1771) mewariskan dua anak budak (termasuk Ontong van Nias) dan seluruh busana 'mustisse klederagi",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6877, scan 0595 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6877_0595.txt)",
+   "year": 1771,
+   "year_end": 1771
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 180,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L2-13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-13] Lapis 2 INTERNAL_ENKLAVE: Opperhooft Tomas van Kempen Sz., Corporaal Merts (1780)",
+   "note": "Dewan Padang mengingatkan Opperhooft Pulau Cingkuk Tomas van Kempen Sz. bahwa pemberian lisensi pernikahan (Licentie tot het aangaen van een",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8578, scan 0141 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8578_0141.txt)",
+   "year": 1780,
+   "year_end": 1780
+  },
+  {
+   "cluster": {
+    "x": 114.068,
+    "y": 182,
+    "z": -18.775
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:AMBON:ENC:SET:SL-L2-17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L2-17] Lapis 2 EMANSIPASI_TESTAMENTARIA: Herman Gustaaf Coenraad Volkman (Baas tukang kay (1782)",
+   "note": "Testamen di Kastil Nieuw Victoria Ambon (27 Nov 1782) memerdekakan budak perempuan asal Padang bernama Dina van Padang serta mewajibkan pela",
+   "place_id": "PLACE:AMBON",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6854, scan 0765 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6854_0765.txt)",
+   "year": 1782,
+   "year_end": 1782
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 86,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-01] Lapis 3 PENEBUSAN_DIRI_TUNAI: 8 budak Nias tua Kompeni (termasuk 3-4 anak keci (1686)",
+   "note": "Berdasarkan resolusi 17 Okt [1685], Padang menerbitkan surat emansipasi kepada 8 budak Nias tua Kompeni bersama 3-4 anak kecil disertai pene",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8491, scan 0040 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8491_0040.txt)",
+   "year": 1686,
+   "year_end": 1686
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 88,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L3-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-02] Lapis 3 PENEBUSAN_DIRI_TUNAI: 46 budak tua tak terpakai di Tambang Salido (1688)",
+   "note": "Generale Missiven V (13 Mar 1688) melaporkan bahwa 46 budak tua di tambang Salido diizinkan membeli kemerdekaan diri mereka sendiri.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "GM V, 13 Mar 1688, hlm. 181 (docs/GM/GeneraleMissiven_5.md)",
+   "year": 1688,
+   "year_end": 1688
+  },
+  {
+   "cluster": {
+    "x": 91.65,
+    "y": 91,
+    "z": 5.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L3-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-03] Lapis 3 PENEBUSAN_DIRI_TUNAI: 79 budak tua laki-laki dan perempuan berbagai as (1691)",
+   "note": "Saat mundur dari Salido pada Des 1691, Van Werdinghoff mencatat 79 budak tua berbagai bangsa yang ditinggalkan berniat membeli kemerdekaan d",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8495, scan 0137 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8495_0137.txt)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 97,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L3-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-04] Lapis 3 RELOKASI_PASCA_TUTUP: 37 budak tambang Salido (bagian dari 117 budak d (1697)",
+   "note": "Pasca-likuidasi awal tambang, mantan Commandeur Boudens memindahkan 37 budak dari tambang emas ke tanah pribadinya di Telok Biton sebelum di",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "GM V, 19 Feb 1697, hlm. 830 (docs/GM/GeneraleMissiven_5.md)",
+   "year": 1697,
+   "year_end": 1697
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 113,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L3-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-11] Lapis 3 INTERNAL_ENKLAVE: Sabandhaar mixties Padang (1713)",
+   "note": "Dewan Padang menanyakan kepada Batavia apakah seorang pejabat Sabandhaar kelahiran mixties boleh ikut duduk di dalam Vergaderinge van Polici",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8504, scan 0277 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8504_0277.txt)",
+   "year": 1713,
+   "year_end": 1713
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 126,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-05] Lapis 3 KAMPUNG_NIAS_VRIJE_NIASSERS: 82 pelaut VOC + warga Kampung Nias di seberang a (1726)",
+   "note": "Dokumen pengamanan Padang 22 Feb 1726 menyebut langsung permukiman khusus Kampung Nias (het niasse quartier) yang sudah mapan tepat di utara",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8515, scan 0362 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8515_0362.txt)",
+   "year": 1726,
+   "year_end": 1726
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 131,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-06] Lapis 3 KAMPUNG_NIAS_VRIJE_NIASSERS: Pongoulou der vrije Niassers bersama penguasa lo (1731)",
+   "note": "Penghulu orang Nias merdeka diakui sebagai pemimpin korporasi etnis resmi di Padang dan ikut bersumpah setia bersama Raja Indrapura, Raja Ta",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8524, scan 0150 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8524_0150.txt)",
+   "year": 1731,
+   "year_end": 1731
+  },
+  {
+   "cluster": {
+    "x": -13.42,
+    "y": 133,
+    "z": 9.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-12",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-12] Lapis 3 KAMPUNG_NIAS_VRIJE_NIASSERS: 10 vrije Niassers + mandor Nias merdeka di pemba (1733)",
+   "note": "Akibat 12 budak kabur ke Nias dan 14 mati dari 30 budak di Baros, VOC menghentikan pengiriman budak ke Baros dan beralih menyewa 10 vrije Ni",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8528, scan 0029 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8528_0029.txt)",
+   "year": 1733,
+   "year_end": 1733
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 136,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-07] Lapis 3 KAMPUNG_NIAS_VRIJE_NIASSERS: Intje Amat (Ponghoulou over de vrije niassers) (1736)",
+   "note": "Pengangkatan Intje Amat sebagai Ponghoulou atas warga Nias merdeka di Padang memadukan gelar Melayu (Encik) dan nama Islam (Amat), memberi i",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8531, scan 0167 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8531_0167.txt)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": -14.406,
+    "y": 136,
+    "z": 9.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-08] Lapis 3 KAMPUNG_NIAS_VRIJE_NIASSERS: Warga vrije Niassers yang menggadaikan diri (ver (1736)",
+   "note": "Dewan Padang mencatat banyak warga Nias merdeka menggadaikan diri masuk ke rumah tangga Eropa dan pribumi (zoo van de Europeesen als Jnlands",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8531, scan 0400 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8531_0400.txt)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 142,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L3-13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-13] Lapis 3 INTERNAL_ENKLAVE: Prajurit milisi pribumi VOC & masyarakat Melayu  (1742)",
+   "note": "Surat SWK 26 Nov 1742 memohon bantuan prajurit Eropa karena milisi pribumi VOC kurang disegani dan lewat perkawinan mereka sesama Muslim men",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 8544, scan 0061 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_8544_0061.txt)",
+   "year": 1742,
+   "year_end": 1742
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 151,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-16] Lapis 3 EMANSIPASI_TESTAMENTARIA: Pewaris Padang J. van Rijswijk, April van Nias ( (1751)",
+   "note": "Testamen Padang (25 Jul 1751) mewariskan 10 dukaton ke Diakonij Padang serta memerdekakan budak anak laki-laki asal Nias bernama April van N",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6877, scan 1080 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6877_1080.txt)",
+   "year": 1751,
+   "year_end": 1751
+  },
+  {
+   "cluster": {
+    "x": 84.917,
+    "y": 162,
+    "z": 8.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:SET:SL-L3-17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-17] Lapis 3 INTERNAL_ENKLAVE: Jannuarij & Aurora (man en vrouw), Februarij & G (1762)",
+   "note": "Daftar boedel Pulau Cingkuk (18 Apr 1762) mencatat 28 jiwa budak pribadi di pos maritim selatan beserta pasangan suami-istri resmi budak ('m",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6855, scan 0612 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6855_0612.txt)",
+   "year": 1762,
+   "year_end": 1762
+  },
+  {
+   "cluster": {
+    "x": -14.0,
+    "y": 165,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:NIAS:ENC:SET:SL-L3-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L3-09] Lapis 3 KAMPUNG_NIAS_VRIJE_NIASSERS: Vrije Christen vrouw Leona; 2 anak adopsi Willem (1765)",
+   "note": "Testamen Padang Agustus 1765 mewariskan 100 rd serta sebidang tanah beserta rumah di Kampung Nias timur benteng Padang berakta jual-beli (Co",
+   "place_id": "PLACE:NIAS",
+   "source_locator": "NA VOC 1.04.02, inv.nr. 6855, scan 1064 (data/research/enclosure_salido/htr_extracts/NL-HaNA_1.04.02_6855_1064.txt)",
+   "year": 1765,
+   "year_end": 1765
+  },
+  {
+   "cluster": {
+    "x": 90.475,
+    "y": 82,
+    "z": 4.63
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:SET:SL-L4-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L4-01] Lapis 4 BATAS_STRUKTURAL_NAGARI: Radja Nang Satty & Pongolou Cauwa vs pelarian bu (1682)",
+   "note": "Kendala struktural pertama di Nagari Salido: penguasa lokal menerima premi tangkap 3 Thaler 18 Groschen per pelarian dari Kompeni untuk memb",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "Vogel (1704), hlm. 343 (docs/bsb10468472.txt)",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 86,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:BATAVIA:ENC:SET:SL-L4-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[SL-L4-02] Lapis 4 BATAS_STRUKTURAL_NAGARI: Schepenen, Diaconie, Notaris/Sekretaris, budak d (1686)",
+   "note": "Kendala struktural kedua dan ketiga: aturan emansipasi VOC 1686 mewajibkan bukti kemampuan hidup mandiri 6 tahun di depan otoritas kolonial ",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "Plakaatboek III (1686), hlm. 176 (docs/Plakaatboek/PB-3-1678-1709.md)",
+   "year": 1686,
+   "year_end": 1686
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 136,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-01] Visum Afschrijving (4 jiwa): Jabec, Wire, Angelle, dan Maria (1736)",
+   "note": "Pemeriksa: Christiaan August Müller (ahli bedah bawahan) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku (afschrijvin",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L615-651 (1736-10-08)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 136,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-01] Visum Afschrijving (4 jiwa): Jabec, Wire, Angelle, dan Maria (1736)",
+   "note": "Pemeriksa: Christiaan August Müller (ahli bedah bawahan) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku (afschrijvin",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L615-651 (1736-10-08)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 100.068,
+    "y": 136,
+    "z": -18.775
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-01] Visum Afschrijving (4 jiwa): Jabec, Wire, Angelle, dan Maria (1736)",
+   "note": "Pemeriksa: Christiaan August Müller (ahli bedah bawahan) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku (afschrijvin",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L615-651 (1736-10-08)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 137,
+    "z": 9.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-02] Visum Afschrijving (1 jiwa): Manta (1737)",
+   "note": "Pemeriksa: Jan Barents Lont (ahli bedah Pulau Cingkuk) / Christoffel Stigehuijs / Johan Andreas Bollman | Verifikasi retrospektif kematian O",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L653-687 (1737-02-12)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 90.917,
+    "y": 137,
+    "z": 3.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-02] Visum Afschrijving (1 jiwa): Manta (1737)",
+   "note": "Pemeriksa: Jan Barents Lont (ahli bedah Pulau Cingkuk) / Christoffel Stigehuijs / Johan Andreas Bollman | Verifikasi retrospektif kematian O",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L653-687 (1737-02-12)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 100.068,
+    "y": 137,
+    "z": -18.775
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-02] Visum Afschrijving (1 jiwa): Manta (1737)",
+   "note": "Pemeriksa: Jan Barents Lont (ahli bedah Pulau Cingkuk) / Christoffel Stigehuijs / Johan Andreas Bollman | Verifikasi retrospektif kematian O",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L653-687 (1737-02-12)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 86.58,
+    "y": 136,
+    "z": 9.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-03] Visum Afschrijving (1 jiwa): Moerawera (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Bukti kematian non-kekerasan untuk pengha",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L689-723 (1736-11-18)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 136,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-03] Visum Afschrijving (1 jiwa): Moerawera (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Bukti kematian non-kekerasan untuk pengha",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L689-723 (1736-11-18)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 100.58,
+    "y": 136,
+    "z": -17.244
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-03] Visum Afschrijving (1 jiwa): Moerawera (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Bukti kematian non-kekerasan untuk pengha",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L689-723 (1736-11-18)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 84.917,
+    "y": 136,
+    "z": 8.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-04] Visum Afschrijving (1 jiwa): Timuwe (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Penghapusan buku budak muda kelahiran kom",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L725-759 (1736-12-18)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 90.917,
+    "y": 136,
+    "z": 3.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-04] Visum Afschrijving (1 jiwa): Timuwe (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Penghapusan buku budak muda kelahiran kom",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L725-759 (1736-12-18)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 87.038,
+    "y": 136,
+    "z": 8.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-05] Visum Afschrijving (1 jiwa): Sambiso (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L761-795 (1736-12-19)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 93.038,
+    "y": 136,
+    "z": 3.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-05] Visum Afschrijving (1 jiwa): Sambiso (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L761-795 (1736-12-19)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 98.917,
+    "y": 136,
+    "z": -18.192
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-05] Visum Afschrijving (1 jiwa): Sambiso (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L761-795 (1736-12-19)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 85.65,
+    "y": 136,
+    "z": 10.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-06] Visum Afschrijving (1 jiwa): Simalaradja (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L797-831 (1736-12-24)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 91.65,
+    "y": 136,
+    "z": 5.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-06] Visum Afschrijving (1 jiwa): Simalaradja (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L797-831 (1736-12-24)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 101.038,
+    "y": 136,
+    "z": -18.66
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-06] Visum Afschrijving (1 jiwa): Simalaradja (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L797-831 (1736-12-24)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 85.329,
+    "y": 136,
+    "z": 7.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-07] Visum Afschrijving (1 jiwa): Baping Boeting (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L833-867 (1736-12-27)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 91.329,
+    "y": 136,
+    "z": 2.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-07] Visum Afschrijving (1 jiwa): Baping Boeting (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L833-867 (1736-12-27)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 99.65,
+    "y": 136,
+    "z": -16.699
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-07] Visum Afschrijving (1 jiwa): Baping Boeting (1736)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / J. A. Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L833-867 (1736-12-27)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 85.594,
+    "y": 137,
+    "z": 9.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-08] Visum Afschrijving (1 jiwa): Schalaffa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku awal tahun 17",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L869-905 (1737-01-01)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 93.038,
+    "y": 137,
+    "z": 3.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-08] Visum Afschrijving (1 jiwa): Schalaffa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku awal tahun 17",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L869-905 (1737-01-01)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 100.58,
+    "y": 137,
+    "z": -17.244
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-08] Visum Afschrijving (1 jiwa): Schalaffa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku awal tahun 17",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L869-905 (1737-01-01)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 137,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-09] Visum Afschrijving (1 jiwa): Perempuan diperbudak tanpa nama tercatat (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Penghapusan buku aset manusia tanpa penca",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L907-941 (1737-01-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 91.65,
+    "y": 137,
+    "z": 5.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-09] Visum Afschrijving (1 jiwa): Perempuan diperbudak tanpa nama tercatat (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Penghapusan buku aset manusia tanpa penca",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L907-941 (1737-01-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 86.58,
+    "y": 137,
+    "z": 9.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-10] Visum Afschrijving (1 jiwa): Lijnspossen (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L943-977 (1737-01-22)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 91.329,
+    "y": 137,
+    "z": 2.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-10] Visum Afschrijving (1 jiwa): Lijnspossen (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L943-977 (1737-01-22)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 98.917,
+    "y": 137,
+    "z": -18.192
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-10] Visum Afschrijving (1 jiwa): Lijnspossen (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku aset manusia",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L943-977 (1737-01-22)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 84.917,
+    "y": 137,
+    "z": 8.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-11] Visum Afschrijving (1 jiwa): Kitijl (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Penghapusan buku anak laki-laki kelahiran",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L979-1013 (1737-02-25)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 93.461,
+    "y": 137,
+    "z": 4.534
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-11] Visum Afschrijving (1 jiwa): Kitijl (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Penghapusan buku anak laki-laki kelahiran",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L979-1013 (1737-02-25)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 87.038,
+    "y": 137,
+    "z": 8.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-12",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-12] Visum Afschrijving (2 jiwa): Jannes dan Janne (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku 2 individu se",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1015-1079 (1737-02-28)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 90.475,
+    "y": 137,
+    "z": 4.63
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-12",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-12] Visum Afschrijving (2 jiwa): Jannes dan Janne (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku 2 individu se",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1015-1079 (1737-02-28)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 101.038,
+    "y": 137,
+    "z": -18.66
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-12",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-12] Visum Afschrijving (2 jiwa): Jannes dan Janne (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku 2 individu se",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1015-1079 (1737-02-28)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 85.65,
+    "y": 137,
+    "z": 10.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-13] Visum Afschrijving (1 jiwa): Loeppo (1737)",
+   "note": "Pemeriksa: Lourens Ysenkrout (mandoor asal Flensburg; bukan ahli bedah) / Christoffel Stigehuijs / Johan Andreas Bollman | Akta kehilangan a",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1483-1517 (1737-08-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 92.737,
+    "y": 137,
+    "z": 2.425
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-13] Visum Afschrijving (1 jiwa): Loeppo (1737)",
+   "note": "Pemeriksa: Lourens Ysenkrout (mandoor asal Flensburg; bukan ahli bedah) / Christoffel Stigehuijs / Johan Andreas Bollman | Akta kehilangan a",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1483-1517 (1737-08-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 87.038,
+    "y": 138,
+    "z": 8.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-14] Visum Afschrijving (1 jiwa): Parradijs (1738)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Akta kematian tercantum bertanggal 17 Agu",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1519-1653 (1738-08-17)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 90.352,
+    "y": 138,
+    "z": 3.045
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-14] Visum Afschrijving (1 jiwa): Parradijs (1738)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Akta kematian tercantum bertanggal 17 Agu",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1519-1653 (1738-08-17)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 85.329,
+    "y": 137,
+    "z": 7.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-15] Visum Afschrijving (1 jiwa): Wira (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1853-1887 (1737-10-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 92.546,
+    "y": 137,
+    "z": 5.741
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-15] Visum Afschrijving (1 jiwa): Wira (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1853-1887 (1737-10-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 99.65,
+    "y": 137,
+    "z": -16.699
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-15] Visum Afschrijving (1 jiwa): Wira (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1853-1887 (1737-10-14)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 87.461,
+    "y": 137,
+    "z": 9.534
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-16] Visum Afschrijving (1 jiwa): Lissa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1889-1923 (1737-10-26)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 90.352,
+    "y": 137,
+    "z": 3.045
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-16] Visum Afschrijving (1 jiwa): Lissa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1889-1923 (1737-10-26)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 99.329,
+    "y": 137,
+    "z": -19.291
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-16] Visum Afschrijving (1 jiwa): Lissa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1889-1923 (1737-10-26)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 84.475,
+    "y": 137,
+    "z": 9.63
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-17] Visum Afschrijving (1 jiwa): Carpa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1925-1959 (1737-10-27)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 93.937,
+    "y": 137,
+    "z": 3.574
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-17] Visum Afschrijving (1 jiwa): Carpa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1925-1959 (1737-10-27)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 101.461,
+    "y": 137,
+    "z": -17.466
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-17] Visum Afschrijving (1 jiwa): Carpa (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1925-1959 (1737-10-27)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 86.737,
+    "y": 137,
+    "z": 7.425
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-18",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-18] Visum Afschrijving (1 jiwa): April (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1961-1999 (1737-10-30)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 90.816,
+    "y": 137,
+    "z": 5.684
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-18",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-18] Visum Afschrijving (1 jiwa): April (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L1961-1999 (1737-10-30)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 86.546,
+    "y": 137,
+    "z": 10.741
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-19] Visum Afschrijving (1 jiwa): Leo (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L2001-2037 (1737-11-20)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 91.726,
+    "y": 137,
+    "z": 1.888
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-19] Visum Afschrijving (1 jiwa): Leo (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L2001-2037 (1737-11-20)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 98.475,
+    "y": 137,
+    "z": -17.37
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-19] Visum Afschrijving (1 jiwa): Leo (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / Christoffel Stigehuijs / Johan Andreas Bollman | Legalisasi penghapusan buku menjelang lik",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L2001-2037 (1737-11-20)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 84.352,
+    "y": 137,
+    "z": 8.045
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:VISUM:VIS-20",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-20] Visum Afschrijving (1 jiwa): Angalla (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / C. Stigehuijs / Johan Andreas Bollman | Akta penutup rangkaian sebelum instruksi penghapus",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L2039-2119 (1737-12-10)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 93.682,
+    "y": 137,
+    "z": 5.418
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:VISUM:VIS-20",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-20] Visum Afschrijving (1 jiwa): Angalla (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / C. Stigehuijs / Johan Andreas Bollman | Akta penutup rangkaian sebelum instruksi penghapus",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L2039-2119 (1737-12-10)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 100.737,
+    "y": 137,
+    "z": -19.575
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:VISUM:VIS-20",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[VIS-20] Visum Afschrijving (1 jiwa): Angalla (1737)",
+   "note": "Pemeriksa: Thomas Wildschut (ahli bedah kepala) / C. Stigehuijs / Johan Andreas Bollman | Akta penutup rangkaian sebelum instruksi penghapus",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L2039-2119 (1737-12-10)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 92.737,
+    "y": 82,
+    "z": 2.425
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-01] Aset/Konsumsi INFRASTRUKTUR_GALIAN: Terowongan Princenstolle, Oudemijne, & Zuijdersc (1682)",
+   "note": "Dicatat dalam laporan inspeksi teknik dan serah-terima aset fisik kepada GG Cornelis Speelman.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/penelitian-salida-1682.md L7–L45 (NA 7964_0023)",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 92.546,
+    "y": 82,
+    "z": 5.741
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-02] Aset/Konsumsi INVENTARIS_PERKAKAS: Harta peninggalan & perkakas kepala tambang Benj (1682)",
+   "note": "Inventarisasi aset tetap serta barang pribadi pasca-wafat pejabat tambang guna pemisahan hak ahli waris vs Kompeni.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/penelitian-salida-1682.md L8797",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 90.352,
+    "y": 82,
+    "z": 3.045
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-03] Aset/Konsumsi CONSUMPTIE_BAHAN: Mijns consumptie boeckje (mesiu/buskruit, timah, (1682)",
+   "note": "Pembukuan khusus bahan peledak, bahan bakar leleh, dan reagen uji bijih (essai) agar beban konsumsi tambang terukur terpisah.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv. 8488_0413 & inv. 8536_0136",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 87,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-04] Aset/Konsumsi NERACA_EFFECTEN: Wesentlijke Effecten (aset tetap & persediaan) v (1687)",
+   "note": "Neraca pra-modern VOC memisahkan nilai aset akumulatif (Effecten) dari akun beban operasional (lastpost) tanpa depresiasi otomatis.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA 1.04.02 inv. 8492_0274 (HTR-SLV-04)",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 89,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-05] Aset/Konsumsi ANOMALI_CONSUMPTIE: Krisis mesiu (buskruit) & pencucian 146.000 pond (1689)",
+   "note": "Ketiadaan pasokan mesiu dijadikan dalih Berghopman Gabriel Müller mencuci lumpur bijih secara ilegal menggunakan budak Kompeni.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "Generale Missiven V p. 326–327 (VOC-MC-18)",
+   "year": 1689,
+   "year_end": 1689
+  },
+  {
+   "cluster": {
+    "x": 92.0,
+    "y": 121,
+    "z": 4.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-06] Aset/Konsumsi KERUSAKAN_INFRASTRUKTUR: Ambruknya struktur terowongan Prince Stolle (1721)",
+   "note": "Menyebabkan penghentian galian berat sebelum rencana reaktivasi dekade 1730-an.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "Generale Missiven VII (1721)",
+   "year": 1721,
+   "year_end": 1721
+  },
+  {
+   "cluster": {
     "x": 87.038,
     "y": 133,
     "z": 8.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:ASSET:AST-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-07] Aset/Konsumsi FASILITAS_MEDIS: Pemindahan & pembangunan Rumah Sakit dari Pulau  (1733)",
+   "note": "Investasi fisik infrastruktur perawatan untuk menekan mortalitas di lokasi galian langsung masuk ke akun beban tahunan 1733.",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "docs/transkripsi-1682-1738/md/dari-sillida-1733.md L48–L76",
+   "year": 1733,
+   "year_end": 1733
+  },
+  {
+   "cluster": {
+    "x": 93.461,
+    "y": 133,
+    "z": 4.534
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-07] Aset/Konsumsi FASILITAS_MEDIS: Pemindahan & pembangunan Rumah Sakit dari Pulau  (1733)",
+   "note": "Investasi fisik infrastruktur perawatan untuk menekan mortalitas di lokasi galian langsung masuk ke akun beban tahunan 1733.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/dari-sillida-1733.md L48–L76",
+   "year": 1733,
+   "year_end": 1733
+  },
+  {
+   "cluster": {
+    "x": 93.461,
+    "y": 136,
+    "z": 4.534
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-08] Aset/Konsumsi INFRASTRUKTUR_GALIAN: Terowongan Van Cloon, Lubang Udara, & Printsen (1736)",
+   "note": "Pemantauan progres fisik konstruksi terowongan baru di fase akhir sebelum keputusan likuidasi.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salido-1736.md L19 (NA 8463_0031)",
+   "year": 1736,
+   "year_end": 1736
+  },
+  {
+   "cluster": {
+    "x": 93.937,
+    "y": 138,
+    "z": 3.574
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ASSET:AST-09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-09] Aset/Konsumsi LIKUIDASI_ASET: Pembongkaran pagar (bepaggering), pengosongan pe (1738)",
+   "note": "Penghapusan fisik enklave (demolisi pagar pertahanan agar tidak dipakai pihak lain) sekaligus tutup buku akhir f 40.635:1:-.",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "docs/transkripsi-1682-1738/md/salida-1738.md L25–L105 & L2103",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 97.594,
+    "y": 139,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "id": "GV2:PLACE:KROONENBURG:ENC:ASSET:AST-10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-10] Aset/Konsumsi PERTAHANAN_POS: Sudut selatan Pos Kroonenburg & penarikan meriam (1739)",
+   "note": "Biaya pemeliharaan pos pengganti pasca-penutupan tambang saat perang lokal meletus di Pesisir Selatan.",
+   "place_id": "PLACE:KROONENBURG",
+   "source_locator": "NA 1.04.02 inv. 8539_0116/0123; GM X: 655–656",
+   "year": 1739,
+   "year_end": 1739
+  },
+  {
+   "cluster": {
+    "x": 92.0,
+    "y": 74,
+    "z": 4.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:01",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-01] Neraca winst_lasten westkust_total (1674/75)",
+   "note": "TIDAK termasuk administrasi Pulau Tjingkuk (eksplisit disebutkan terpisah di sumber) -- net dihitung manual dr revenue-cost, bukan disebut e",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0083.xml (1674/75)",
+   "year": 1674,
+   "year_end": 1674
+  },
+  {
+   "cluster": {
+    "x": 92.0,
+    "y": 76,
+    "z": 4.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:02",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-02] Neraca winst baros_only (1676/77)",
+   "note": "1 tahun, disebut 'in een jaar gewonnen'",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0183.xml (1676/77)",
+   "year": 1676,
+   "year_end": 1676
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 76,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:03",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-03] Neraca winst priaman_only (1676/77)",
+   "note": "Periode sama dgn baris Barus di atas, 1 surat sama",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0183.xml (1676/77)",
+   "year": 1676,
+   "year_end": 1676
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 77,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:04",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-04] Neraca lasten_net salida_only (1677)",
+   "note": "RUGI 6 bulan (bukan untung) -- 'in 6 maand is te Salida maar f.3099.18.6 verloren'. Editor catat perbaikan krn 'goede zorgen' opperkoopman M",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0183.xml (1677)",
+   "year": 1677,
+   "year_end": 1677
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 79,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:05",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-05] Neraca conversion_rate salida_only (1679)",
+   "note": "BUKAN winst/lasten -- kurs leleh bijih. 1000 pond = f.1525 di Amsterdam (disparitas harga leleh lokal vs Eropa, ~9x lipat per satuan sama)",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0262.xml (1679)",
+   "year": 1679,
+   "year_end": 1679
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 83,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:06",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-06] Neraca ore_qty_only salida_only (1683)",
+   "note": "Kuantitas SAJA, tak ada nilai gulden eksplisit -- 'van Salida werd enkel 293 vat erts ontvangen', produksi menurun tajam vs tahun2 sblmnya",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0600.xml (1683)",
+   "year": 1683,
+   "year_end": 1683
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 83,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:07",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-07] Neraca revenue_only westkust_total (1683)",
+   "note": "Kargo 5 kapal westkust, 31 Mei-9 Des 1683 -- juga catat 2324 taël emas dibeli tahun ini (angka terpisah, tak dikonversi ke gulden di sumber)",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "gm-vol04-05 · 04/p0600.xml (1683)",
+   "year": 1683,
+   "year_end": 1683
+  },
+  {
+   "cluster": {
+    "x": 93.937,
+    "y": 82,
+    "z": 3.574
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:08",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-08] Neraca defisit_kumulatif salida_only (1682-1687)",
+   "note": "Defisit tambang TURUN TAJAM selama era Vogel jadi Ober-Haupt (1682-87) -- bukan 1 titik tahun, tp perbandingan awal-akhir explisit di lapora",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "buku-vogel-1690 · 543/503-504 (1682-1687)",
+   "year": 1682,
+   "year_end": 1682
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 86,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:09",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-09] Neraca winst_lasten salida_only (1686/87)",
+   "note": "Laporan resmi hingga akhir Juni 1687: 5785 Ctr bijih = 14123 Marck 10⅓ Loth perak + 281¾ Marck 16½ Gr emas, nilai jual dihitung f.403133.0.2",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "buku-vogel-1690 · 543/503-504 (1686/87)",
+   "year": 1686,
+   "year_end": 1686
+  },
+  {
+   "cluster": {
+    "x": 90.917,
+    "y": 87,
+    "z": 3.808
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:10",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-10] Neraca export_only salida_export (1687)",
+   "note": "24 Juni 1687, kapal 'den Bruyn', juru mudi Pieter Marcellus -- BUKAN winst/lasten tahunan, 1 pengapalan spesifik",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "buku-vogel-1690 · 542/501-503 (1687)",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 92.0,
+    "y": 85,
+    "z": 4.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-11] Neraca export_only salida_export (1685/86)",
+   "note": "Kapal 'America' -- disebut dlm surat resmi VOC (14197-14297 range) yg dikutip Vogel, tanggal presisi tak eksplisit",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "buku-vogel-1690 · - (1685/86)",
+   "year": 1685,
+   "year_end": 1685
+  },
+  {
+   "cluster": {
+    "x": 93.038,
+    "y": 87,
+    "z": 3.34
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:12",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-12] Neraca effecten_vs_lastpost salida_only (1687)",
+   "note": "Tutup buku resmi 25 Jul 1687 (HTR diverifikasi peneliti): wesentlijke Effecten f 529.078:4:4 berbanding akumulasi lastpost f 138.310:5:-",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA-8492_0274 · HTR-SLV-04 (1687)",
+   "year": 1687,
+   "year_end": 1687
+  },
+  {
+   "cluster": {
+    "x": 91.329,
+    "y": 91,
+    "z": 2.709
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:13",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-13] Neraca ongelden_audit salida_only (1691)",
+   "note": "Evaluasi rekening ongelden tambang saat penarikan Van Werdinghoff (29 Des 1691, HTR belum dicek citra)",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA-8495_0136 · HTR-P2-07 (1691)",
+   "year": 1691,
+   "year_end": 1691
+  },
+  {
+   "cluster": {
+    "x": 91.594,
+    "y": 95,
+    "z": 4.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-14] Neraca slave_asset_transfer salida_export (1695)",
+   "note": "Penghentian fase I (7 Jan 1695): 92 budak tersehat dari Tambang Salido dialihkan ke Batavia per kapal Eenhoorn dengan nilai buku f 6.520:10:",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA-8366_0014 · HTR-P2-08 (1695)",
+   "year": 1695,
+   "year_end": 1695
+  },
+  {
+   "cluster": {
+    "x": 83.594,
+    "y": 95,
+    "z": -17.628
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:BATAVIA:ENC:ECON:14",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-14] Neraca slave_asset_transfer salida_export (1695)",
+   "note": "Penghentian fase I (7 Jan 1695): 92 budak tersehat dari Tambang Salido dialihkan ke Batavia per kapal Eenhoorn dengan nilai buku f 6.520:10:",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA-8366_0014 · HTR-P2-08 (1695)",
+   "year": 1695,
+   "year_end": 1695
+  },
+  {
+   "cluster": {
+    "x": 92.068,
+    "y": 120,
+    "z": 3.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:15",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-15] Neraca lease_revenue salida_lease (1720)",
+   "note": "Sewa tambang Salido oleh Panglima Sri Nara 80 rijksdaalder/tahun (18 Jan 1720; koreksi bacaan HTR 1739->1720 silang GM VII)",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA-8510_0030 · GM-VII-L21287 (1720)",
+   "year": 1720,
+   "year_end": 1720
+  },
+  {
+   "cluster": {
+    "x": 85.594,
+    "y": 128,
+    "z": 9.372
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:ECON:16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-16] Neraca cash_shortfall cingkuk_cash (1728)",
+   "note": "Sisa kas Pulau Cingkuk hanya 682¼ rd:s sehingga butuh suplai 1.500 rd:s uang kecil (paijement) untuk kostgeld dan goedemaanden",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA-8519_0039 · PAY-1728-13 (1728)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 91.65,
+    "y": 128,
+    "z": 5.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:16",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-16] Neraca cash_shortfall cingkuk_cash (1728)",
+   "note": "Sisa kas Pulau Cingkuk hanya 682¼ rd:s sehingga butuh suplai 1.500 rd:s uang kecil (paijement) untuk kostgeld dan goedemaanden",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA-8519_0039 · PAY-1728-13 (1728)",
+   "year": 1728,
+   "year_end": 1728
+  },
+  {
+   "cluster": {
+    "x": 86.068,
+    "y": 132,
+    "z": 8.225
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:ECON:17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-17] Neraca slave_supply_reactivation salida_reactivation (1732)",
+   "note": "Reaktivasi tambang era Bruijnink: kapal Jagt Binnewijsend mengangkut 190 budak Madagaskar -> 160 Padang -> 154 Cingkuk -> 151 penyintas",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA-8526_0638 · NA-11257 (1732)",
+   "year": 1732,
+   "year_end": 1732
+  },
+  {
+   "cluster": {
+    "x": 92.58,
+    "y": 132,
+    "z": 4.756
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-17] Neraca slave_supply_reactivation salida_reactivation (1732)",
+   "note": "Reaktivasi tambang era Bruijnink: kapal Jagt Binnewijsend mengangkut 190 budak Madagaskar -> 160 Padang -> 154 Cingkuk -> 151 penyintas",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "NA-8526_0638 · NA-11257 (1732)",
+   "year": 1732,
+   "year_end": 1732
+  },
+  {
+   "cluster": {
+    "x": 100.0,
+    "y": 132,
+    "z": -18.0
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:MADAGASKAR:ENC:ECON:17",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-17] Neraca slave_supply_reactivation salida_reactivation (1732)",
+   "note": "Reaktivasi tambang era Bruijnink: kapal Jagt Binnewijsend mengangkut 190 budak Madagaskar -> 160 Padang -> 154 Cingkuk -> 151 penyintas",
+   "place_id": "PLACE:MADAGASKAR",
+   "source_locator": "NA-8526_0638 · NA-11257 (1732)",
+   "year": 1732,
+   "year_end": 1732
+  },
+  {
+   "cluster": {
+    "x": 85.65,
+    "y": 133,
+    "z": 10.301
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:PULAU_CINGKUK:ENC:ECON:18",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-18] Neraca lasten_close salida_only (1733)",
+   "note": "Tutup buku tahun 1733 (20 Des 1733): beban kotor f 171.441:14:8 dengan saldo beban bersih -f 164.368:1:- setelah relokasi RS Cingkuk",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "dari-sillida-1733.md · L48-L76 (1733)",
+   "year": 1733,
+   "year_end": 1733
+  },
+  {
+   "cluster": {
+    "x": 90.475,
+    "y": 133,
+    "z": 4.63
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:18",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-18] Neraca lasten_close salida_only (1733)",
+   "note": "Tutup buku tahun 1733 (20 Des 1733): beban kotor f 171.441:14:8 dengan saldo beban bersih -f 164.368:1:- setelah relokasi RS Cingkuk",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "dari-sillida-1733.md · L48-L76 (1733)",
+   "year": 1733,
+   "year_end": 1733
+  },
+  {
+   "cluster": {
+    "x": 89.734,
+    "y": 137,
+    "z": 4.094
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-19] Neraca liquidation_close salida_only (1737/38)",
+   "note": "Likuidasi resmi Tambang Salido (26 Jan 1738): lastpost penutupan f 40.635:1:- (saldo bersih -f 38.013), 67 budak ke Padang dan 172 ke Batavi",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "salida-1738.md · L25-L105 (1737/38)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 83.594,
+    "y": 137,
+    "z": -17.628
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:BATAVIA:ENC:ECON:19",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-19] Neraca liquidation_close salida_only (1737/38)",
+   "note": "Likuidasi resmi Tambang Salido (26 Jan 1738): lastpost penutupan f 40.635:1:- (saldo bersih -f 38.013), 67 budak ke Padang dan 172 ke Batavi",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "salida-1738.md · L25-L105 (1737/38)",
+   "year": 1737,
+   "year_end": 1737
+  },
+  {
+   "cluster": {
+    "x": 90.816,
+    "y": 138,
+    "z": 5.684
+   },
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:TAMBANG_SALIDO:ENC:ECON:20",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-20] Neraca lease_revenue salida_lease (1738)",
+   "note": "Kontrak sewa pasca-likuidasi 1738: hak gali lokal disewakan sebesar 160 rijksdaalder per tahun (dua kali lipat tarif sewa 1720)",
+   "place_id": "PLACE:TAMBANG_SALIDO",
+   "source_locator": "salida-1738.md · L25-L105 (1738)",
+   "year": 1738,
+   "year_end": 1738
+  },
+  {
+   "cluster": {
+    "x": 85.329,
+    "y": 133,
+    "z": 7.709
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50216,9 +53174,9 @@
   },
   {
    "cluster": {
-    "x": 93.461,
+    "x": 92.737,
     "y": 133,
-    "z": 4.534
+    "z": 2.425
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50250,9 +53208,9 @@
   },
   {
    "cluster": {
-    "x": 90.475,
+    "x": 92.546,
     "y": 133,
-    "z": 4.63
+    "z": 5.741
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50284,9 +53242,9 @@
   },
   {
    "cluster": {
-    "x": 92.068,
+    "x": 90.475,
     "y": 136,
-    "z": 3.225
+    "z": 4.63
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50301,9 +53259,9 @@
   },
   {
    "cluster": {
-    "x": 86.068,
+    "x": 87.461,
     "y": 136,
-    "z": 8.225
+    "z": 9.534
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50318,9 +53276,9 @@
   },
   {
    "cluster": {
-    "x": 100.068,
+    "x": 99.329,
     "y": 136,
-    "z": -18.775
+    "z": -19.291
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50335,9 +53293,9 @@
   },
   {
    "cluster": {
-    "x": 91.329,
+    "x": 91.726,
     "y": 138,
-    "z": 2.709
+    "z": 1.888
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -50352,9 +53310,9 @@
   },
   {
    "cluster": {
-    "x": 84.58,
+    "x": 82.917,
     "y": 138,
-    "z": -17.244
+    "z": -18.192
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "TRANSKRIPSI_PENELITI_DOCX",
@@ -51406,9 +54364,9 @@
   },
   {
    "cluster": {
-    "x": 93.038,
+    "x": 91.65,
     "y": 81,
-    "z": 3.34
+    "z": 5.301
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "HTR_UNCHECKED",
@@ -52154,9 +55112,9 @@
   },
   {
    "cluster": {
-    "x": 97.594,
+    "x": 98.068,
     "y": 139,
-    "z": 4.372
+    "z": 3.225
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "HTR_UNCHECKED",
@@ -52171,9 +55129,9 @@
   },
   {
    "cluster": {
-    "x": 91.65,
+    "x": 91.329,
     "y": 81,
-    "z": 5.301
+    "z": 2.709
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
@@ -52188,9 +55146,9 @@
   },
   {
    "cluster": {
-    "x": 86.58,
+    "x": 87.038,
     "y": 81,
-    "z": 9.756
+    "z": 8.34
    },
    "domain": "ENCLOSURE_SALIDO",
    "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
@@ -85651,7 +88609,7 @@
    "lane_z": 4,
    "last_year": 1737,
    "n_attestations": 0,
-   "n_graf_v2": 16,
+   "n_graf_v2": 17,
    "n_holders": 1,
    "pattern": "air\\s*haji|airha\\(\\^i|aijerhadja",
    "researcher_glosses": [],
@@ -86238,9 +89196,9 @@
    "id": "PLACE:NIAS",
    "label": "Pulau Nias",
    "lane_z": 9,
-   "last_year": 1760,
+   "last_year": 1771,
    "n_attestations": 0,
-   "n_graf_v2": 31,
+   "n_graf_v2": 43,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -86257,9 +89215,9 @@
    "id": "PLACE:PULAU_CINGKUK",
    "label": "Pulau Cingkuk",
    "lane_z": 9,
-   "last_year": 1762,
+   "last_year": 1780,
    "n_attestations": 0,
-   "n_graf_v2": 43,
+   "n_graf_v2": 89,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -86278,7 +89236,7 @@
    "lane_z": 4,
    "last_year": 1762,
    "n_attestations": 0,
-   "n_graf_v2": 74,
+   "n_graf_v2": 156,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -86297,7 +89255,7 @@
    "lane_z": 4,
    "last_year": 1742,
    "n_attestations": 0,
-   "n_graf_v2": 7,
+   "n_graf_v2": 8,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -86487,7 +89445,7 @@
    "lane_z": -18,
    "last_year": 1784,
    "n_attestations": 0,
-   "n_graf_v2": 45,
+   "n_graf_v2": 59,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -86506,7 +89464,7 @@
    "lane_z": -18,
    "last_year": 1738,
    "n_attestations": 0,
-   "n_graf_v2": 14,
+   "n_graf_v2": 30,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -86525,7 +89483,7 @@
    "lane_z": -18,
    "last_year": 1784,
    "n_attestations": 0,
-   "n_graf_v2": 3,
+   "n_graf_v2": 5,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
