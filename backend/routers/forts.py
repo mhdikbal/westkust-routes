@@ -389,6 +389,67 @@ class PowerStatusItem(BaseModel):
     rmse: Optional[float] = None
 
 
+class PublicPowerStatusEvent(BaseModel):
+    """Small status label used by the public Atlas marker layer."""
+    year: Optional[int] = None
+    title: str
+
+
+class PublicPowerStatusItem(BaseModel):
+    fort_id: int
+    fort_name: str
+    dominion_status: str
+    as_of_event: PublicPowerStatusEvent
+
+
+@router.get("/power-status-summary", response_model=List[PublicPowerStatusItem], tags=["Map"])
+async def get_public_power_status_summary(
+    response: Response,
+    year: int = Query(...),
+    db: AsyncSession = Depends(get_db),
+):
+    """Public map summary: identity, current status, year, and displayed title only.
+
+    Source quotations, provenance internals, and model diagnostics stay on the
+    authenticated /api/research detail path.
+    """
+    cache_key = make_key("forts-power-status-summary-v1", {"year": year})
+    cached = await cache_get(cache_key)
+    if cached is not None:
+        response.headers["X-Cache"] = "HIT"
+        return cached
+
+    query = (
+        select(
+            LinimasaEvent.fort_id,
+            Fort.name.label("fort_name"),
+            LinimasaEvent.dominion_status,
+            LinimasaEvent.year,
+            LinimasaEvent.title,
+        )
+        .join(Fort, Fort.id == LinimasaEvent.fort_id)
+        .where(LinimasaEvent.fort_id.isnot(None))
+        .where(LinimasaEvent.dominion_status.isnot(None))
+        .where(LinimasaEvent.year.isnot(None))
+        .where(LinimasaEvent.year <= year)
+        .distinct(LinimasaEvent.fort_id)
+        .order_by(LinimasaEvent.fort_id, LinimasaEvent.year.desc(), LinimasaEvent.id.desc())
+    )
+    rows = (await db.execute(query)).all()
+    payload = [
+        PublicPowerStatusItem(
+            fort_id=row.fort_id,
+            fort_name=row.fort_name,
+            dominion_status=row.dominion_status,
+            as_of_event=PublicPowerStatusEvent(year=row.year, title=row.title),
+        ).model_dump()
+        for row in rows
+    ]
+    await cache_set(cache_key, payload)
+    response.headers["X-Cache"] = "MISS"
+    return payload
+
+
 @router.get("/power-status", response_model=List[PowerStatusItem], tags=["Map"])
 async def get_power_status(
     response: Response,

@@ -3638,6 +3638,11 @@ class GrafV2RouteTests(LoggedInTestCase):
         for url in (
             reverse("riset_graf"),
             reverse("riset_graf_asset", kwargs={"asset_path": "data/graph_v2_data.json"}),
+            reverse("riset_graf_asset", kwargs={"asset_path": "data/etnografi_data.json"}),
+            reverse("riset_graf_asset", kwargs={"asset_path": "data/paleography_queue.json"}),
+            reverse("riset_graf_asset", kwargs={"asset_path": "data/nagari_soekoe_crosswalk.json"}),
+            reverse("riset_etnografi"),
+            reverse("riset_etnografi_asset", kwargs={"asset_path": "data/etnografi_data.json"}),
         ):
             response = anon.get(url)
             self.assertEqual(response.status_code, 302)
@@ -3667,7 +3672,13 @@ class GrafV2RouteTests(LoggedInTestCase):
     def test_graf_routes_serve_when_authenticated(self):
         for name, kwargs, mime in (
             ("riset_graf", {}, "text/html"),
+            ("riset_etnografi", {}, "text/html"),
+            ("riset_etnografi_asset", {"asset_path": "etnografi.js"}, "application/javascript"),
+            ("riset_etnografi_asset", {"asset_path": "data/etnografi_data.json"}, "application/json"),
             ("riset_graf_asset", {"asset_path": "data/graph_v2_data.json"}, "application/json"),
+            ("riset_graf_asset", {"asset_path": "data/etnografi_data.json"}, "application/json"),
+            ("riset_graf_asset", {"asset_path": "data/paleography_queue.json"}, "application/json"),
+            ("riset_graf_asset", {"asset_path": "data/nagari_soekoe_crosswalk.json"}, "application/json"),
             ("riset_graf_asset", {"asset_path": "data/paksi_pesisir_selatan_v1.geojson"}, "application/geo+json"),
             ("riset_graf_asset", {"asset_path": "data/banda_sapuluah_v1.geojson"}, "application/geo+json"),
             ("riset_graf_asset", {"asset_path": "app.js"}, "application/javascript"),

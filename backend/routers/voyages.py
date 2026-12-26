@@ -167,7 +167,9 @@ async def list_voyages(
     product: Optional[str] = None,
     search: Optional[str] = None,
     skip: int = Query(default=0, ge=0),
-    limit: int = Query(default=200, ge=1, le=5000),
+    # Public Atlas reads are still needed for route and ship-detail rendering,
+    # but a single request must not dump the full voyage table.
+    limit: int = Query(default=200, ge=1, le=200),
     db: AsyncSession = Depends(get_db),
 ):
     """List all voyages with optional filters. Cache-aside Redis (ADR-001)."""

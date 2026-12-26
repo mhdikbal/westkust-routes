@@ -23,6 +23,9 @@ app = FastAPI(
     title="VOC Sumatera Westkust API",
     description="API untuk data jalur perdagangan VOC di Sumatera Barat",
     version="1.0.0",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
     lifespan=lifespan,
 )
 

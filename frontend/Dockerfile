@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN python manage.py collectstatic --noinput || true
+# collectstatic runs in the Compose startup command after runtime settings and
+# SECRET_KEY are provided; do not mask a configuration failure during build.
 
 EXPOSE 8001

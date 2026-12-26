@@ -64,6 +64,7 @@ export default function Sidebar({
         <p className="text-sm text-white/50 leading-relaxed mb-3">
           Jalur Pelayaran VOC Sumatera Westkust (1700-1789)
         </p>
+
         
         <div className="mb-4">
           <Button

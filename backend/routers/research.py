@@ -26,8 +26,19 @@ from cache import make_key, cache_get, cache_set
 # docstring. Import langsung fungsinya (bukan modul) supaya gampang di-patch
 # di test (patch("routers.research.build_dashboard", ...)).
 from build_bokeh_dashboard import build_dashboard
+from routers.forts import PowerStatusItem, get_power_status
 
 router = APIRouter()
+
+
+@router.get("/forts/power-status-detail", response_model=List[PowerStatusItem])
+async def get_power_status_detail(
+    response: Response,
+    year: int = Query(...),
+    db: AsyncSession = Depends(get_db),
+):
+    """Full evidence and model detail; Nginx gates /api/research by login."""
+    return await get_power_status(response=response, year=year, db=db)
 
 NO_YEAR_BUCKET = "Tak bertahun"
 UNKNOWN_PORT = "Tidak diketahui"

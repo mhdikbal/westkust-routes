@@ -147,11 +147,8 @@ def build_hawkes_intensity():
     ditumpangkan sbg titik di sepanjang kurva (y diinterpolasi dari grid
     intensitas via np.interp -- pola sama Model 5: titik aktual HANYA di tahun
     event nyata, bukan garis simulasi yg diinterpolasi terus-menerus).
-    Judul menyertakan statistik kunci LANGSUNG dari file (alpha, beta, LR,
-    p-value, n) -- JANGAN hardcode angka dari memori sesi lama, itu sudah
-    berubah (mis. hasil stratifikasi per klaster beda dari hasil pooled di
-    file ini) [[project_markov_hawkes_models]]. p_value dibulatkan ke 0.0 di
-    file -> ditampilkan sbg 'p<0.0001', bukan literal 'p=0.0'."""
+    Judul arsip menampilkan label eksploratif dan parameter deskriptif
+    tanpa klaim signifikansi; koordinat dan nilai dari artefak lama tidak diubah."""
     with open(HAWKES_FILE, encoding="utf-8") as f:
         hk = json.load(f)
 
@@ -164,12 +161,11 @@ def build_hawkes_intensity():
     curve_src = ColumnDataSource(dict(year=years, lam=lam))
     event_src = ColumnDataSource(dict(year=events, lam=event_lam))
 
-    p_str = "p<0.0001" if params["p_value"] < 0.0001 else f"p={params['p_value']:.4f}"
     p = figure(
         title=(
             f"Model 3 — Baseline Hawkes Eksploratif "
-            f"(α={params['alpha']:.3f}, β={params['beta']:.3f}/thn, "
-            f"LR={params['LR']:.1f}, {p_str}, n={params['n']})"
+            f"— arsip eksploratif (α={params['alpha']:.3f}, "
+            f"β={params['beta']:.3f}/thn, n={params['n']})"
         ),
         x_axis_label="Tahun", y_axis_label="λ(t) — intensitas kondisional",
         height=420, width=780,

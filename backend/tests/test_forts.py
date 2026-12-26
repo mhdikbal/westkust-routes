@@ -500,6 +500,84 @@ async def test_power_status_returns_latest_event_per_fort():
 
 
 @pytest.mark.asyncio
+async def test_public_power_status_summary_omits_research_detail(monkeypatch):
+    """Anonymous-map contract must not expose quotations, provenance, or model metrics."""
+    rows = [
+        make_power_row(
+            5, "Barus", "voc_withdrawal", 187, 1775, "23 Januari 1775",
+            "VOC tarik mundur dari loge Barus", "PRIVATE SOURCE QUOTE",
+            "CD6", cluster="Siklus", p_self_current_status=0.777,
+            dynamics_series=[{"year": 1775, "sim_I": 1.0}], rmse=0.634,
+        ),
+    ]
+
+    async def mock_get_db():
+        session = AsyncMock()
+        session.execute.side_effect = [make_rows_result(rows)]
+        yield session
+
+    from database import get_db
+    import routers.forts as forts_router
+    monkeypatch.setattr(forts_router, "cache_get", AsyncMock(return_value=None))
+    monkeypatch.setattr(forts_router, "cache_set", AsyncMock())
+    app.dependency_overrides[get_db] = mock_get_db
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.get("/api/forts/power-status-summary?year=1780")
+    app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    item = response.json()[0]
+    assert item["fort_name"] == "Barus"
+    assert item["as_of_event"]["year"] == 1775
+    assert item["as_of_event"]["title"] == "VOC tarik mundur dari loge Barus"
+    assert set(item) == {"fort_id", "fort_name", "dominion_status", "as_of_event"}
+    assert set(item["as_of_event"]) == {"year", "title"}
+    serialized = response.text
+    for private_value in ("PRIVATE SOURCE QUOTE", "Siklus", "0.777", "dynamics_series", "provenance"):
+        assert private_value not in serialized
+
+
+@pytest.mark.asyncio
+async def test_protected_power_status_detail_route_retains_full_fields(monkeypatch):
+    """Protected detail endpoint keeps the existing researcher payload intact."""
+    rows = [
+        make_power_row(
+            5, "Barus", "voc_withdrawal", 187, 1775, "23 Januari 1775",
+            "Event title", "SOURCE QUOTE", "CD6", cluster="Siklus",
+            p_self_current_status=0.777,
+        ),
+    ]
+
+    async def mock_get_db():
+        session = AsyncMock()
+        session.execute.side_effect = [make_rows_result(rows)]
+        yield session
+
+    from database import get_db
+    import routers.forts as forts_router
+    monkeypatch.setattr(forts_router, "cache_get", AsyncMock(return_value=None))
+    monkeypatch.setattr(forts_router, "cache_set", AsyncMock())
+    app.dependency_overrides[get_db] = mock_get_db
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.get("/api/research/forts/power-status-detail?year=1780")
+    app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    item = response.json()[0]
+    assert item["as_of_event"]["text_asli"] == "SOURCE QUOTE"
+    assert item["cluster"] == "Siklus"
+    assert item["p_self_current_status"] == pytest.approx(0.777)
+
+
+@pytest.mark.asyncio
+async def test_openapi_and_interactive_docs_are_disabled():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        for url in ("/openapi.json", "/docs", "/redoc"):
+            response = await client.get(url)
+            assert response.status_code == 404
+
+
+@pytest.mark.asyncio
 async def test_power_status_empty_before_any_event():
     """GET /api/forts/power-status?year=1600 — sebelum event manapun, list kosong
     (bukan fort dgn status netral/default -- PRD §5)."""

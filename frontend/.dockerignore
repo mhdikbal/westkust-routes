@@ -1,0 +1,9 @@
+node_modules/
+build/
+staticfiles/
+**/__pycache__/
+**/*.py[cod]
+**/*.sqlite3
+.env
+.env.*
+map_app/data/enclave_1682_solver_run/

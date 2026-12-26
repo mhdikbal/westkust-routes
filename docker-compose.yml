@@ -38,11 +38,12 @@ services:
     container_name: voc_backend
     restart: always
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-vocuser}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vocdb}
-      DATABASE_SYNC_URL: postgresql://${POSTGRES_USER:-vocuser}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vocdb}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_APP_USER:-vocapp_runtime}:${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD is required}@db:5432/${POSTGRES_DB:-vocdb}
+      DATABASE_SYNC_URL: postgresql://${POSTGRES_APP_USER:-vocapp_runtime}:${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD is required}@db:5432/${POSTGRES_DB:-vocdb}
       # Alias nama yang dipakai test integrasi US-06 + alembic (fallback
       # hardcoded-nya di-scrub saat US-07, jadi env ini wajib ada)
-      SYNC_DATABASE_URL: postgresql://${POSTGRES_USER:-vocuser}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vocdb}
+      SYNC_DATABASE_URL: postgresql://${POSTGRES_APP_USER:-vocapp_runtime}:${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD is required}@db:5432/${POSTGRES_DB:-vocdb}
+      SEED_DATABASE_ON_STARTUP: ${SEED_DATABASE_ON_STARTUP:-false}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8084}
       REDIS_URL: redis://redis:6379/0
       PYTHONUNBUFFERED: "1"
@@ -59,8 +60,7 @@ services:
     # Untuk debug langsung: docker compose exec backend curl localhost:8000/docs
     expose:
       - "8000"
-    command: >
-      sh -c "python seed_data.py && uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+    command: ["sh", "-c", "if [ \"$$SEED_DATABASE_ON_STARTUP\" = \"true\" ]; then python seed_data.py; fi; exec uvicorn main:app --host 0.0.0.0 --port 8000 --reload"]
 
   frontend:
     build:
@@ -71,6 +71,7 @@ services:
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
       DEBUG: ${DEBUG:-False}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,silida.org,www.silida.org}
       API_BASE_URL: ${API_BASE_URL:-http://backend:8000}
       CARTO_BASEMAP_KEY: ${CARTO_BASEMAP_KEY:-}
       SALIDO_HDT_DATA_DIR: /app/data/salido_hdt_model_v0_4_1
@@ -86,16 +87,17 @@ services:
     volumes:
       - ./docs/enclave/salido_hdt_model_v0_4_1:/app/data/salido_hdt_model_v0_4_1:ro
       - ./frontend/map_app/data/enclave_1682_solver_run:/app/data/salido_solver_snapshot:ro
+      - ./tools/graph_v2/web:/app/data/graph_v2_web:ro
       - frontend_auth_db:/app/data/auth-db
     command: >
-      sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && python manage.py runserver 0.0.0.0:8001"
+      sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8001 --workers 2 --timeout 60 --access-logfile - --error-logfile -"
 
   nginx:
     image: nginx:1.25-alpine
     container_name: voc_nginx
     restart: always
     ports:
-      - "8084:80"
+      - "127.0.0.1:8084:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
