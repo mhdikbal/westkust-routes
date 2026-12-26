@@ -2284,6 +2284,35 @@ pub fn build_export_json(ds: &EnclosureDataset) -> Json {
                 "Potret angka lintas tahun (DR1681: 214; VOC 7964 Jan 1682: 244 + Feb 1682: 64 Madagaskar; GM5 Des 1687: 510 + 90 + 70) dipisahkan dan TIDAK dijumlahkan menjadi satu agregat. Bahan HTR_UNCHECKED wajib diverifikasi pada citra scan asli.",
             ),
         ),
+        (
+            "fair_care_metadata",
+            Json::obj(vec![
+                ("dataset_version", Json::s("1.1.0")),
+                ("license", Json::s("CC-BY-4.0")),
+                (
+                    "persistent_project_url",
+                    Json::s("https://silida.org/atlas/riset/enclosure/"),
+                ),
+                (
+                    "citation",
+                    Json::s(
+                        "Ikbal, M. (2026). Calculative Enclosure Tambang Emas Salido (1682-1738). Modul Riset Silida.org.",
+                    ),
+                ),
+                (
+                    "care_notice",
+                    Json::s(
+                        "Anti-death-work: potret cacah pekerja yang diperbudak tidak dijumlahkan lintas tahun; nama individu pada care_named_individuals dijaga terpisah sebagai subjek historis bermartabat.",
+                    ),
+                ),
+                (
+                    "htr_verification_note",
+                    Json::s(
+                        "20/20 paket Tier 1 NA diverifikasi pada citra pindaian asli; berkas HTR_UNCHECKED tetap dipisahkan hingga cek citra Tier 2 selesai.",
+                    ),
+                ),
+            ]),
+        ),
         ("raad_justitie", Json::obj(vec![
             ("categories", Json::Arr(rv_categories_meta)),
             ("verdicts", Json::Arr(rv_verdicts_json)),
@@ -2747,6 +2776,7 @@ mod tests {
             panic!("expected root object");
         };
         assert_eq!(map["schema_version"], Json::s("enclosure_salido/1"));
+        assert!(map.contains_key("fair_care_metadata"));
         if let Json::Arr(manifests) = &map["ship_manifests"] {
             assert_eq!(manifests.len(), 18);
         } else {
