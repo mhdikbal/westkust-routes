@@ -14,6 +14,7 @@ build/
 venv/
 env/
 .venv-solver/
+.venv-nlp/
 
 # Django
 staticfiles/
@@ -385,3 +386,8 @@ outputs/graph-foundation-staging-v1/
 
 # Arsip dokumen usang (dipindah, bukan dihapus); berkas yang sudah terlacak tetap terlacak
 docs/archive/
+
+# Graphify knowledge-graph cache & Rust build artifacts (regenerable locally)
+graphify-out/
+tools/etnografi_swk/target/
+scripts/graph_projection/disposable_projection_output.json

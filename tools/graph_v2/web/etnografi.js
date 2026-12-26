@@ -73,6 +73,8 @@
     if (grafLink && isRiset) grafLink.href = isStandaloneDir ? '../graf/' : './';
     const etnLink = document.getElementById('link-etnografi');
     if (etnLink && isRiset) etnLink.href = isStandaloneDir ? './' : './etnografi.html';
+    const surLink = document.getElementById('link-surat');
+    if (surLink && isRiset) surLink.href = isStandaloneDir ? '../surat/' : './surat.html';
   };
 
   const fmtLayer = (ly) => LAYER_LABELS[ly] || ly || '';

@@ -511,14 +511,17 @@ def enclosure_config(request):
 _GRAPH_V2_MIME = {
     "index.html": "text/html; charset=utf-8",
     "etnografi.html": "text/html; charset=utf-8",
+    "surat.html": "text/html; charset=utf-8",
     "styles.css": "text/css; charset=utf-8",
     "app.js": "application/javascript; charset=utf-8",
     "etnografi.js": "application/javascript; charset=utf-8",
+    "surat.js": "application/javascript; charset=utf-8",
     "d3.min.js": "application/javascript; charset=utf-8",
     "data/graph_v2_data.json": "application/json; charset=utf-8",
     "data/paksi_pesisir_selatan_v1.geojson": "application/geo+json; charset=utf-8",
     "data/banda_sapuluah_v1.geojson": "application/geo+json; charset=utf-8",
     "data/etnografi_data.json": "application/json; charset=utf-8",
+    "data/surat_data.json": "application/json; charset=utf-8",
     "data/paleography_queue.json": "application/json; charset=utf-8",
     "data/nagari_soekoe_crosswalk.json": "application/json; charset=utf-8",
 }
@@ -597,4 +600,29 @@ def riset_etnografi_index(request):
 @never_cache
 def riset_etnografi_asset(request, asset_path: str):
     """Authenticated static/data asset allowlist for /riset/etnografi/."""
+    return _serve_graph_v2_file(request, asset_path)
+
+
+@require_safe
+@never_cache
+def riset_surat_slash_redirect(request):
+    """Redirect /riset/surat (no trailing slash) cleanly to surat/."""
+    from django.http import HttpResponseRedirect
+
+    query_string = request.META.get("QUERY_STRING", "")
+    target = f"surat/?{query_string}" if query_string else "surat/"
+    return HttpResponseRedirect(target)
+
+
+@require_safe
+@never_cache
+def riset_surat_index(request):
+    """Authenticated standalone SWK Letters Atlas HTML shell."""
+    return _serve_graph_v2_file(request, "surat.html")
+
+
+@require_safe
+@never_cache
+def riset_surat_asset(request, asset_path: str):
+    """Authenticated static/data asset allowlist for /riset/surat/."""
     return _serve_graph_v2_file(request, asset_path)

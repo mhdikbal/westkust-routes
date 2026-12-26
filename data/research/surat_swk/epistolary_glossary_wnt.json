@@ -1,0 +1,1464 @@
+{
+  "schema": "epistolary_glossary_wnt/1",
+  "total_entries": 113,
+  "sources": [
+    "IvDNT Woordenboek der Nederlandsche Taal (gtb.ivdnt.org)",
+    "data/research/enclosure_salido/wnt_salido_glossary.json",
+    "scrawling/seed_glossary.py (VOC Glossarium)",
+    "data/research/graph/adjudication/researcher_glosses_v2.json"
+  ],
+  "entries": [
+    {
+      "lemma_id": "GL-001",
+      "lemma_modern": "vriendschap",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "vriendschap",
+        "vrundschap",
+        "vrindschap",
+        "vriendschappen"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Persahabatan diplomatik atau persekutuan damai; lazim dipakai pada salam pembuka maupun penegasan traktat.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=vriendschap"
+    },
+    {
+      "lemma_id": "GL-002",
+      "lemma_modern": "broederschap",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "broederschap",
+        "broederschappen"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Persaudaraan politik antar-penguasa atau antara raja pedalaman dan Kompeni.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=broederschap"
+    },
+    {
+      "lemma_id": "GL-003",
+      "lemma_modern": "verbond",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "verbond",
+        "verbont",
+        "nader verbond",
+        "contract",
+        "tractaet",
+        "traktaat"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Ikatan perjanjian atau kontrak politik-dagang tertulis (mis. Nader Verbond 1680).",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=verbond"
+    },
+    {
+      "lemma_id": "GL-004",
+      "lemma_modern": "bevelbrief",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "bevelbrief",
+        "bevelbrieven",
+        "bevelschrift"
+      ],
+      "category": "OTORITAS_MATERAI",
+      "definition_id": "Surat perintah atau piagam titah resmi dari raja/pembesar kepada utusan atau wilayah pesisir.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=bevelbrief"
+    },
+    {
+      "lemma_id": "GL-005",
+      "lemma_modern": "valsch",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "valsch",
+        "valsche",
+        "vals",
+        "vervalscht"
+      ],
+      "category": "OTORITAS_MATERAI",
+      "definition_id": "Palsu atau dipalsukan; dalam surat Westkust merujuk pada penolakan atas bevelbrief bermaterai palsu.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=valsch"
+    },
+    {
+      "lemma_id": "GL-006",
+      "lemma_modern": "zegel",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "zegel",
+        "gesegelde",
+        "gesegelde blanco",
+        "materai",
+        "tjap",
+        "cap"
+      ],
+      "category": "OTORITAS_MATERAI",
+      "definition_id": "Cap/materai resmi penguasa yang mengesahkan keabsahan surat atau blanco berstempel.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=zegel"
+    },
+    {
+      "lemma_id": "GL-007",
+      "lemma_modern": "translaat",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "translaat",
+        "translaet",
+        "overgeset"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Terjemahan resmi surat Melayu/Minangkabau ke dalam bahasa Belanda untuk arsip VOC.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=translaat"
+    },
+    {
+      "lemma_id": "GL-008",
+      "lemma_modern": "gezant",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "gezant",
+        "gesant",
+        "afgesant",
+        "afgesanten",
+        "utusan"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Utusan atau duta resmi yang membawa surat dan berunding langsung atas nama penguasa.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=gezant"
+    },
+    {
+      "lemma_id": "GL-009",
+      "lemma_modern": "hommage",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "homagie",
+        "hommage",
+        "hulde"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Penghormatan atau pengakuan ketundukan/kesetiaan politik dalam tata krama istana.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=hommage"
+    },
+    {
+      "lemma_id": "GL-010",
+      "lemma_modern": "sembah",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "sombayen",
+        "sembah",
+        "menjunjung",
+        "somba"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Penghormatan adat tertinggi atau upeti pengakuan kepada penguasa.",
+      "source_ref": "Korpus Melayu–VOC SWK"
+    },
+    {
+      "lemma_id": "GL-011",
+      "lemma_modern": "puji-pujian",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "puji-pujian",
+        "segenap hormat",
+        "salam",
+        "tabik"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Formula pembuka surat Melayu klasik berisi salam hormat sebelum masuk ke pokok tuntutan.",
+      "source_ref": "Korpus Epistoler Melayu"
+    },
+    {
+      "lemma_id": "GL-012",
+      "lemma_modern": "surat emas",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "surat emas",
+        "golden letter",
+        "gouden brief"
+      ],
+      "category": "OTORITAS_MATERAI",
+      "definition_id": "Surat diplomatik kerajaan berhias emas dan cap kebesaran (seperti surat Sultan Iskandar Muda 1615).",
+      "source_ref": "MS. Laud Or. b. I (1615)"
+    },
+    {
+      "lemma_id": "GL-013",
+      "lemma_modern": "gelijk gezag",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "een gelijck gesag",
+        "gelijck gesag",
+        "gelijk gezag"
+      ],
+      "category": "NEGOSIASI_KUASA",
+      "definition_id": "Doktrin kesetaraan kewenangan antara raja/penghulu pedalaman (Darek) dan panglima pesisir (Padang Ganting 1702).",
+      "source_ref": "NA 8368_0420–0450"
+    },
+    {
+      "lemma_id": "GL-014",
+      "lemma_modern": "onverdraaglijk",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "onverdraaglijk",
+        "onverdraeglijck",
+        "onverdraeglijk"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Tak tertahankan; dipakai berulang dalam frasa 'onverdraeglijck jock' terhadap kekuasaan Aceh.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=onverdraaglijk"
+    },
+    {
+      "lemma_id": "GL-015",
+      "lemma_modern": "juk",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "juk",
+        "jock",
+        "juck"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Kuk atau beban penindasan/kekuasaan yang dipikul oleh negeri bawahan.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=juk"
+    },
+    {
+      "lemma_id": "GL-016",
+      "lemma_modern": "klagen",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "klagen",
+        "clagen",
+        "claegen",
+        "geclaegt",
+        "klacht"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Mengeluh atau menyampaikan pengaduan resmi atas pelanggaran, pemerasan, atau ketidakadilan.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=klagen"
+    },
+    {
+      "lemma_id": "GL-017",
+      "lemma_modern": "protesteren",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "protesteren",
+        "protest",
+        "tegenspreken",
+        "weigeren"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Menyatakan keberatan, bantahan, atau penolakan resmi atas tuntutan maupun perjanjian.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=protesteren"
+    },
+    {
+      "lemma_id": "GL-018",
+      "lemma_modern": "dreigen",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "dreigen",
+        "dreijgen",
+        "gedreijgt",
+        "dreigement"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Mengancam atau memberi peringatan keras apabila tuntutan atau larangan tidak dipenuhi.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=dreigen"
+    },
+    {
+      "lemma_id": "GL-019",
+      "lemma_modern": "oorlog",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "oorlog",
+        "oorlogen",
+        "vijand",
+        "vyand",
+        "aanval"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Perang, permusuhan bersenjata, atau penyerangan antar-negeri.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=oorlog"
+    },
+    {
+      "lemma_id": "GL-020",
+      "lemma_modern": "vrede",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "vrede",
+        "vreede",
+        "verzoening",
+        "versoening",
+        "damai"
+      ],
+      "category": "FORMULAIK_DIPLOMASI",
+      "definition_id": "Perdamaian, pemulihan hubungan, atau penghentian perselisihan bersenjata.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=vrede"
+    },
+    {
+      "lemma_id": "GL-021",
+      "lemma_modern": "bijstand",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "bijstand",
+        "bystand",
+        "adsistentie",
+        "assistentie",
+        "hulp",
+        "hulpe",
+        "protectie"
+      ],
+      "category": "PERMOHONAN_BANTUAN",
+      "definition_id": "Bantuan militer, dukungan logistik, atau perlindungan politik yang dimohonkan dalam surat.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=bijstand"
+    },
+    {
+      "lemma_id": "GL-022",
+      "lemma_modern": "verzoeken",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "verzoeken",
+        "versoecken",
+        "versoek",
+        "verzoek"
+      ],
+      "category": "PERMOHONAN_BANTUAN",
+      "definition_id": "Memohon, meminta izin, atau mengajukan usulan resmi (mis. pembukaan kembali pasar/balai).",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=verzoeken"
+    },
+    {
+      "lemma_id": "GL-023",
+      "lemma_modern": "gerechtigheid",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "gerechtigheid",
+        "geregtigheijt",
+        "gerechtigheijt"
+      ],
+      "category": "NEGOSIASI_KUASA",
+      "definition_id": "Hak pungut/upeti adat, keadilan hukum, atau bagian cukai yang sah bagi penguasa lokal.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=gerechtigheid"
+    },
+    {
+      "lemma_id": "GL-024",
+      "lemma_modern": "onderdanigheid",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "onderdanigheid",
+        "onderdanigheijt",
+        "onderdaen"
+      ],
+      "category": "OTORITAS_MATERAI",
+      "definition_id": "Status bawahan atau ketundukan administratif terhadap suatu otoritas politik.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=onderdanigheid"
+    },
+    {
+      "lemma_id": "GL-025",
+      "lemma_modern": "gehoorzaamheid",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "gehoorzaamheid",
+        "gehoorsaemheijt"
+      ],
+      "category": "OTORITAS_MATERAI",
+      "definition_id": "Kepatuhan atau ketaatan terhadap perintah dan ikatan kontrak.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=gehoorzaamheid"
+    },
+    {
+      "lemma_id": "GL-026",
+      "lemma_modern": "boete",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "boete",
+        "boeten",
+        "denda"
+      ],
+      "category": "HUKUM_ADAT",
+      "definition_id": "Denda hukum adat maupun peradilan VOC atas pelanggaran aturan atau kesepakatan.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=boete"
+    },
+    {
+      "lemma_id": "GL-027",
+      "lemma_modern": "eed",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "eed",
+        "eede",
+        "alcoran",
+        "reuckwercken",
+        "benzuin",
+        "sumpah"
+      ],
+      "category": "HUKUM_ADAT",
+      "definition_id": "Sumpah pengesahan perjanjian (di atas Al-Qur'an, membakar kemenyan, atau minum air keris).",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=eed"
+    },
+    {
+      "lemma_id": "GL-028",
+      "lemma_modern": "buffel",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "buffel",
+        "buffels",
+        "carbouw",
+        "kerbau"
+      ],
+      "category": "HUKUM_ADAT",
+      "definition_id": "Kerbau yang disembelih sebagai ritus sumpah, perdamaian adat, atau isyarat mobilisasi.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=buffel"
+    },
+    {
+      "lemma_id": "GL-029",
+      "lemma_modern": "tol",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "tol",
+        "tollen",
+        "beea",
+        "cukai",
+        "salimoet"
+      ],
+      "category": "NEGOSIASI_KUASA",
+      "definition_id": "Bea masuk/keluar pelabuhan atau pungutan dagang yang sering menjadi pokok negosiasi surat.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=tol"
+    },
+    {
+      "lemma_id": "GL-030",
+      "lemma_modern": "monopolie",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "monopolie",
+        "alleenhandel",
+        "geforceert",
+        "dwang"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Hak dagang tunggal atau pemaksaan niaga yang kerap memicu keluhan penguasa lokal.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=monopolie"
+    },
+    {
+      "lemma_id": "GL-031",
+      "lemma_modern": "slaven",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "slaven",
+        "slaaf",
+        "lijfeigenen",
+        "budak",
+        "tawanan"
+      ],
+      "category": "PROTES_KONFLIK",
+      "definition_id": "Orang-orang diperbudak atau tawanan dalam sengketa antar-nagari maupun pos dagang.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=slaaf"
+    },
+    {
+      "lemma_id": "GL-032",
+      "lemma_modern": "suku",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "soekoe",
+        "souco",
+        "soucco",
+        "souccos",
+        "suku",
+        "geslagten"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Satuan kekerabatan matrilineal Minangkabau yang diwakili oleh penghulu dalam musyawarah.",
+      "source_ref": "Korpus VOC & Westenenk 1918"
+    },
+    {
+      "lemma_id": "GL-033",
+      "lemma_modern": "penghulu",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "pounglou",
+        "pounglous",
+        "ponglou",
+        "ponglous",
+        "panghulu",
+        "penghulu"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Kepala kaum atau pemuka adat nagari yang menandatangani surat dan memutus perkara.",
+      "source_ref": "Korpus VOC & Tambo"
+    },
+    {
+      "lemma_id": "GL-034",
+      "lemma_modern": "nagari",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "negorij",
+        "negory",
+        "negorijen",
+        "nagari",
+        "cotta",
+        "koto"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Kesatuan wilayah adat berpemerintahan sendiri (terdiri atas suku-suku dan balai adat).",
+      "source_ref": "Korpus VOC & Westenenk 1918"
+    },
+    {
+      "lemma_id": "GL-035",
+      "lemma_modern": "regent",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "regent",
+        "regenten",
+        "hoofdregenten",
+        "gesamentlijke regenten"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Istilah administratif VOC untuk para kepala/pemerintah nagari atau distrik di Westkust.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=regent"
+    },
+    {
+      "lemma_id": "GL-036",
+      "lemma_modern": "radja",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "radja",
+        "radjas",
+        "raja",
+        "radia"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Gelar penguasa lokal pesisir maupun pedalaman (beragam tingkat kewenangan).",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-037",
+      "lemma_modern": "sultan",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "sulthan",
+        "sultan",
+        "soltan",
+        "sulten"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Gelar kedaulatan bertradisi Islam yang dipakai penguasa Aceh, Indrapura, Pagaruyung, dan Siak.",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-038",
+      "lemma_modern": "panglima",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "panglima",
+        "panglijma",
+        "panglima radja"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Gelar pemimpin pemerintahan/militer pesisir (Padang, Pariaman, Tiku) — berbeda dari raja pedalaman.",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-039",
+      "lemma_modern": "bandhara",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "bandhara",
+        "bhandara",
+        "bandara",
+        "bandaro"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Gelar pejabat tinggi adat (seperti Dato Bandhara Panjang di Batipuah atau Bandhara Pariangan/Sungai Tarab).",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-040",
+      "lemma_modern": "datuk",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "datou",
+        "dato",
+        "datoe",
+        "datuk"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Gelar penghulu adat yang memegang tampuk pimpinan kaum dan perundingan nagari.",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-041",
+      "lemma_modern": "balai",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "baleij",
+        "balei",
+        "balai",
+        "bazaar",
+        "pasar"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Ruang sidang adat terbuka atau gedung musyawarah tempat surat dibacakan dan diputuskan.",
+      "source_ref": "NA 7612_0265 & Westenenk 1918"
+    },
+    {
+      "lemma_id": "GL-042",
+      "lemma_modern": "keizer",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "keyser",
+        "keijser",
+        "keizer",
+        "vorst",
+        "coninck",
+        "koning"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Gelar Eropa (Kaisar/Raja) yang disematkan VOC kepada penguasa Minangkabau tanpa identifikasi personal otomatis.",
+      "source_ref": "https://gtb.ivdnt.org/iWDB/search?wdb=WNT&lemmodern=keizer"
+    },
+    {
+      "lemma_id": "GL-043",
+      "lemma_modern": "orang kaya",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "orangcaya",
+        "orangkaija",
+        "orang kaya",
+        "grooten"
+      ],
+      "category": "INSTITUSI_ADAT",
+      "definition_id": "Pembesar atau tokoh terpandang di pelabuhan pantai barat yang turut meneken akta dan surat.",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-044",
+      "lemma_modern": "bunga setangkai",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "bondel bloemkens",
+        "bunga setangkai",
+        "goenong perappi"
+      ],
+      "category": "SIMBOL_LEGITIMASI",
+      "definition_id": "Sebutan takhta/pusat simbolik dalam surat 1669 & 1710 (een bondel bloemkens; Goenong Perappi).",
+      "source_ref": "DR1668–1669 & NA 8501"
+    },
+    {
+      "lemma_id": "GL-045",
+      "lemma_modern": "batu nisan",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "grafsteen",
+        "batu nisan",
+        "steenen"
+      ],
+      "category": "SIMBOL_LEGITIMASI",
+      "definition_id": "Tanda kehormatan diplomatik (mis. tuntutan dua batu nisan Priaman oleh Achmetchia pada 1713).",
+      "source_ref": "GM VII hlm. 15"
+    },
+    {
+      "lemma_id": "GL-046",
+      "lemma_modern": "niaga pasar",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "niaga pasar",
+        "pasar",
+        "paffaers",
+        "negotie",
+        "handel",
+        "beras",
+        "rijs",
+        "zout",
+        "garam"
+      ],
+      "category": "EKONOMI_DAGANG",
+      "definition_id": "Aktivitas perdagangan pedalaman–pesisir, pembukaan balai pasar, serta pasokan beras dan garam.",
+      "source_ref": "Korpus VOC SWK"
+    },
+    {
+      "lemma_id": "GL-047",
+      "lemma_modern": "afschrijving",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "afschrijving",
+        "afschrijven",
+        "affschrijvinge"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Penghapusan buku (budak meninggal/melarikan diri dan susut barang <=3%).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-048",
+      "lemma_modern": "staken",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "staken",
+        "gestaekt",
+        "te staaken"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Penghentian resmi operasi tambang atas perintah Batavia (1737-1738).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-049",
+      "lemma_modern": "abandonneren",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "abandonneren",
+        "abandoneeren",
+        "'t abandoneren",
+        "abandonneeren"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Pelepasan/penelantaran resmi konsesi dan instalasi tambang.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-050",
+      "lemma_modern": "bepaggering",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "bepaggering",
+        "paggar",
+        "omver gehaald"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Pagar palisade kayu pengurung enklave (diratakan 16 Jan 1738).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-051",
+      "lemma_modern": "pagger",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "pagger",
+        "bovenpagger",
+        "benedenpagger"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Benteng/kamp berpagar kayu VOC di tambang dan hilir.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-052",
+      "lemma_modern": "verklaring",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "verklaring",
+        "verklaringen",
+        "declaratie"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Akta kesaksian tertulis resmi (medis ahli bedah atau inspeksi).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-053",
+      "lemma_modern": "opneming",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "opneming",
+        "opneminge",
+        "opnemingh en bevindingh"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Audit/inventarisasi fisik serah-terima aset dan persediaan gudang.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-054",
+      "lemma_modern": "lastpost",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "lastpost",
+        "lastposten",
+        "lastrekening"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Pos beban/rugi operasional pada pembukuan pos VOC.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-055",
+      "lemma_modern": "lijfeigene",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "lijfeigene",
+        "lijfeijgenen",
+        "lijfijgene",
+        "lyfeygene"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Istilah hukum-administratif VOC untuk orang terperbudak.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-056",
+      "lemma_modern": "rantsoen",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "rantsoen",
+        "rijstrantsoenen",
+        "randsoen"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Jatah pangan standar bulanan (40 pon beras/kapita + tambahan 5 pon pekerja berat).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-057",
+      "lemma_modern": "schicht",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "schicht",
+        "schichten",
+        "schigten"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Giliran kerja / shift penambang dan budak di lorong tambang.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-058",
+      "lemma_modern": "schacht",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "schacht",
+        "schagt",
+        "zuijder-schagt",
+        "ziehschagt",
+        "vaartschagt"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Sumuran/poros vertikal tambang; bergabung dengan awalan Jerman.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-059",
+      "lemma_modern": "schot",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "schot",
+        "schooten",
+        "schoten",
+        "afschieten"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Peledakan lubang bor mesiu di batuan keras.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-060",
+      "lemma_modern": "bergboor",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "bergboor",
+        "berghboters",
+        "berghborers",
+        "bergborens"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Bor batu tambang (verifikasi varian OCR berghboters/berghborers pada inv. 7964).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-061",
+      "lemma_modern": "zitbank",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "zitbank",
+        "sitbanck",
+        "scheijdebanck"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Bangku kayu / meja kerja pemilahan bijih atau perabot pos (inv. 7964).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-062",
+      "lemma_modern": "instrijken",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "instrijken",
+        "sonder in stricen"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Menyapukan/melapiskan lempung atau mortir pada penyangga sumuran (inv. 8536).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-063",
+      "lemma_modern": "pennist",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "pennisten",
+        "pennist"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Juru tulis / klerek administrasi dan pembukuan VOC (inv. 8536).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-064",
+      "lemma_modern": "wondheler",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "wondseringen",
+        "wondheler",
+        "chirurgijn"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Terkait alat bedah/perawatan luka (klene thine wondseringen: spuit/semprit luka berbahan timah).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-065",
+      "lemma_modern": "buskruit",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "buskruit",
+        "buskruijt",
+        "buskhuijt"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Mesiu untuk peledakan batuan dan pertahanan pos (inv. 8536).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-066",
+      "lemma_modern": "smokkelen",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "smokkelen",
+        "smokelen",
+        "smakelen",
+        "sworkelen van buskruijt"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Penyelundupan/penggelapan mesiu di tambang (inv. 8536).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-067",
+      "lemma_modern": "brandstichting",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "brandstichting",
+        "brandstigting",
+        "verbranding"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Pembakaran sengaja/sabotase bangunan tambang (inv. 9372 & 8530, 1733-1735).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-068",
+      "lemma_modern": "huurling",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "huurling",
+        "huurlingen"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Tenaga upahan/kuli sewaan pra-enklave (ekspedisi Thomas de Lima 1681, inv. 1369).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-069",
+      "lemma_modern": "boei",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "boei",
+        "boeij met 5 beugels",
+        "boeij met drie beugels"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Padanan asli Belanda untuk 'belenggu' (SP-01267 / SP-01344 pada inv. 7964).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-070",
+      "lemma_modern": "recognitie",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "recognitie",
+        "80 rd=rs recognitie"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Uang sewa/pengakuan hak garap tambang oleh penguasa lokal (inv. 8510).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-071",
+      "lemma_modern": "soldij",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "soldij",
+        "zoldij boeken",
+        "soldij rekening"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Buku rekening upah dan potongan pegawai/serdadu VOC (inv. 8526, 8536).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-072",
+      "lemma_modern": "spillage",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "spillage",
+        "spellagien",
+        "spielagie",
+        "ondermaat"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Susut timbang/takar akibat pengangkutan, penguapan, atau penjatahan (inv. 8530, 8536).",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-073",
+      "lemma_modern": "afdingen",
+      "language": "DUTCH_VOC_WNT",
+      "archival_variants": [
+        "afdingen",
+        "affugie",
+        "fugie",
+        "wegloopers"
+      ],
+      "category": "AKUNTANSI_HUKUM_VOC",
+      "definition_id": "Pelarian/desersi orang terperbudak; catat juga padanan Latin-hukum 'affugie' pada inv. 8536.",
+      "source_ref": "wnt_salido_glossary.json (WNT IvDNT)"
+    },
+    {
+      "lemma_id": "GL-074",
+      "lemma_modern": "benzoë",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "benzoë"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kemenyan; resin harum dari pohon Styrax benzoin, tumbuh di Sumatra",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-075",
+      "lemma_modern": "benzoin",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "benzoin"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kemenyan; resin harum dari pohon Styrax benzoin, tumbuh di Sumatra",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-076",
+      "lemma_modern": "kamfer",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "kamfer"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kamper; zat kristal putih beraroma dari pohon Cinnamomum camphora",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-077",
+      "lemma_modern": "peper",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "peper"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Lada hitam; rempah utama perdagangan VOC dari Sumatra Barat",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-078",
+      "lemma_modern": "goud",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "goud"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Emas; logam mulia, komoditas ekspor utama dari tambang Minangkabau",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-079",
+      "lemma_modern": "foelie",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "foelie"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Fuli; selaput biji pala (Myristica fragrans), rempah bernilai tinggi",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-080",
+      "lemma_modern": "nootmuskaat",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "nootmuskaat"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Pala; biji Myristica fragrans dari Maluku, monopoli VOC",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-081",
+      "lemma_modern": "bindrotan",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "bindrotan"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Rotan ikat; rotan kecil untuk anyaman dan pengikat",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-082",
+      "lemma_modern": "tin",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "tin"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Timah putih; logam dari Bangka-Belitung, komoditas ekspor penting",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-083",
+      "lemma_modern": "koper",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "koper"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Tembaga; logam merah untuk peralatan dan persenjataan",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-084",
+      "lemma_modern": "indigo",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "indigo"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Nila; tanaman penghasil pewarna biru alami",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-085",
+      "lemma_modern": "sapanhout",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "sapanhout"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kayu secang (Caesalpinia sappan); kayu merah untuk pewarna dan obat",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-086",
+      "lemma_modern": "arak",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "arak"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Arak; minuman keras sulingan dari beras atau nira kelapa",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-087",
+      "lemma_modern": "rijst",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "rijst"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Beras; bahan makanan pokok dan perbekalan kapal",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-088",
+      "lemma_modern": "zeep",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "zeep"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Sabun; produk manufaktur VOC",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-089",
+      "lemma_modern": "lood",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "lood"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Timbal; logam untuk peluru dan pemberat jaring",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-090",
+      "lemma_modern": "garioffelnagel",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "garioffelnagel"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Cengkih (Syzygium aromaticum); rempah Maluku, monopoli VOC",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-091",
+      "lemma_modern": "kamferolie",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "kamferolie"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Minyak kapur barus; minyak esensial dari kayu kamper Sumatra",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-092",
+      "lemma_modern": "drakenbloed",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "drakenbloed"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Damar naga (Daemonorops draco); resin merah untuk cat dan obat",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-093",
+      "lemma_modern": "calaturshout",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "calaturshout"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kayu kalatur; kayu keras tropis Sumatra",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-094",
+      "lemma_modern": "kadjangmat",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "kadjangmat"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kajang; tikar anyaman dari daun pandan atau rumbia",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-095",
+      "lemma_modern": "sits",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "sits"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kain cetis (chintz); kain katun bermotif dari India",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-096",
+      "lemma_modern": "salempuris",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "salempuris"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kain salempuri; kain katun putih halus dari India",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-097",
+      "lemma_modern": "laken",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "laken"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Kain laken; kain wol tebal dari Eropa",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-098",
+      "lemma_modern": "brandewijn",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "brandewijn"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Brendi; minuman keras sulingan dari Eropa",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-099",
+      "lemma_modern": "spijker",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "spijker"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Paku besi; bahan bangunan dan perkapalan",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-100",
+      "lemma_modern": "ijzer",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "ijzer"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Besi; logam dasar untuk perkakas dan bangunan kapal",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-101",
+      "lemma_modern": "koffieboon",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "koffieboon"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Biji kopi; tanaman introduksi VOC dari Arabia ke Jawa (~1696)",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-102",
+      "lemma_modern": "poedersuiker",
+      "language": "COMMODITY_VOC",
+      "archival_variants": [
+        "poedersuiker"
+      ],
+      "category": "KOMODITAS_DAGANG",
+      "definition_id": "Gula bubuk; hasil penggilingan dari perkebunan tebu Jawa",
+      "source_ref": "scrawling/seed_glossary.py (VOC Glossarium)"
+    },
+    {
+      "lemma_id": "GL-103",
+      "lemma_modern": "Songy Pangouwers",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Songy Pangouwers"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Orang Sungai Pagu",
+      "source_ref": "GLOSS-001 ·"
+    },
+    {
+      "lemma_id": "GL-104",
+      "lemma_modern": "Maharadja Leyla",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Maharadja Leyla"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Maharajo Lelo (bentuk Minangkabau)",
+      "source_ref": "GLOSS-002 ·"
+    },
+    {
+      "lemma_id": "GL-105",
+      "lemma_modern": "Poety",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Poety"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Gelar (garis gelar), bukan satu orang: gelar pusako diwariskan, pemegang ke berapa belum ditetapkan.",
+      "source_ref": "GLOSS-003 ·"
+    },
+    {
+      "lemma_id": "GL-106",
+      "lemma_modern": "Radja Carbou",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Radja Carbou"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Gelar pusako/eksonim Belanda ('Koning van de buffels') untuk vryheer Painan–Bungo Pasang (CD III CDXLVII 1681; terpisah dari trah Bayang–Indrapura–Tarusan).",
+      "source_ref": "GLOSS-004 ·"
+    },
+    {
+      "lemma_id": "GL-107",
+      "lemma_modern": "Raden van India",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Raden van India"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Jabatan/lembaga (Raad van Indië), bukan individu.",
+      "source_ref": "GLOSS-005 ·"
+    },
+    {
+      "lemma_id": "GL-108",
+      "lemma_modern": "Radja Magsorssa",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Radja Magsorssa"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Hipotesis peneliti: bentuk ejaan Belanda dari Raja Mansur Syah; nama ini dapat dipegang lebih dari satu orang (1640–1672).",
+      "source_ref": "GLOSS-006 ·"
+    },
+    {
+      "lemma_id": "GL-109",
+      "lemma_modern": "Cottatenga",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Cottatenga"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Koto Tangah (kini kecamatan di Kota Padang); 'Cottatengers' = penduduk Koto Tangah.",
+      "source_ref": "GLOSS-007 ·"
+    },
+    {
+      "lemma_id": "GL-110",
+      "lemma_modern": "Nara",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Nara"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Pembakuan gelar/tokoh Salido asal Sungai Pagu ('Mamma' di DR1673 L8420 = gelar Mamak). Jabatan Gubernur/Panglima Salido adalah penamaan legalistik VOC.",
+      "source_ref": "GLOSS-008 ·"
+    },
+    {
+      "lemma_id": "GL-111",
+      "lemma_modern": "d'Ilier",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "d'Ilier"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Pagar anti-konflasi: dalam CD4 DXCVII (19 Jun 1698), Panglima-radja, Radja d'Ilier, Radja de Padang, dan Radja Darat meneken terpisah secara simultan; Radia d'Ilhier Baros (1690/1698) terpisah di pantai utara.",
+      "source_ref": "GLOSS-009 ·"
+    },
+    {
+      "lemma_id": "GL-112",
+      "lemma_modern": "Radja Akkat",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Radja Akkat"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Hipotesis pembacaan HTR peneliti: 'Radja Akkat' (NA 8553_0209/0451, 1757) kemungkinan salah baca mesin untuk 'Raja Adat' yang memisahkan diri dari pasukan 'Vorst van Paggerroeijang'. Wajib verifikasi citra NA sebelum pembakuan.",
+      "source_ref": "GLOSS-010 ·"
+    },
+    {
+      "lemma_id": "GL-113",
+      "lemma_modern": "Gadang",
+      "language": "MALAY_MINANG",
+      "archival_variants": [
+        "Gadang"
+      ],
+      "category": "GLOS_PENELITI",
+      "definition_id": "Catatan paleografi HTR: varian 'Giddang'/'Gidang' dalam transkripsi mesin kerap mencerminkan 'Gadang' ('Orangkaija Nang Gadang' vs 'datou giddang' di Batipuah 1686/1711). Tidak menyatukan pemegang gelar antar-periode.",
+      "source_ref": "GLOSS-011 ·"
+    }
+  ]
+}

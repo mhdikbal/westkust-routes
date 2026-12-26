@@ -43,6 +43,7 @@ HAWKES_ONTO_PATH = ROOT / "docs/thesis/pilot_annotation/hawkes_baseline_v2/HAWKE
 HAWKES_STRATUM_PATH = ROOT / "docs/thesis/pilot_annotation/hawkes_baseline_v2/model_input_candidate/HAWKES_V2_141_ROW_STRATUM_ASSIGNMENT.csv"
 PALEOGRAPHY_QUEUE_PATH = ROOT / "data/research/paleography_verification_queue.csv"
 ETNOGRAFI_DATA_SRC = ROOT / "tools/etnografi_swk/out/etnografi_data.json"
+SURAT_DATA_SRC = ROOT / "tools/surat_swk/out/surat_data.json"
 NAGARI_CROSSWALK_PATH = ROOT / "data/research/etnografi_swk/swk_nagari_soekoe_crosswalk.csv"
 DEFAULT_OUT = ROOT / "tools/graph_v2/web/data/graph_v2_data.json"
 
@@ -2813,6 +2814,8 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 shutil.copy2(src_geo, output_path.parent / geo_name)
         if ETNOGRAFI_DATA_SRC.is_file():
             shutil.copy2(ETNOGRAFI_DATA_SRC, output_path.parent / "etnografi_data.json")
+        if SURAT_DATA_SRC.is_file():
+            shutil.copy2(SURAT_DATA_SRC, output_path.parent / "surat_data.json")
         if PALEOGRAPHY_QUEUE_PATH.is_file():
             with PALEOGRAPHY_QUEUE_PATH.open(newline="", encoding="utf-8") as pqf:
                 pq_items = list(csv.DictReader(pqf))

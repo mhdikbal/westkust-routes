@@ -17,7 +17,7 @@ test -f "$ROOT_DIR/tools/enclosure_salido/web/index.html"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/app.js"
 
 echo "==> 2. Preparing target directories on $PROD_USER_HOST"
-ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi/data' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/data' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor'"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi/data' '$PROD_REPO/astro-dist/atlas/riset/surat/data' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/data' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor'"
 
 echo "==> 3. Syncing Graf v2 (/atlas/riset/graf/)"
 rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
@@ -38,6 +38,19 @@ rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/graph_v2/web/data/nagari_soekoe_crosswalk.json" \
   "$ROOT_DIR/tools/graph_v2/web/data/paleography_queue.json" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/etnografi/data/"
+
+echo "==> 3c. Syncing Standalone Letters Atlas (/atlas/riset/surat/)"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/surat.html" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/surat/index.html"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/surat.js" \
+  "$ROOT_DIR/tools/graph_v2/web/styles.css" \
+  "$ROOT_DIR/tools/graph_v2/web/d3.min.js" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/surat/"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/graph_v2/web/data/surat_data.json" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/surat/data/"
 
 echo "==> 4. Syncing Enclosure Salido (/atlas/riset/enclosure/)"
 rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \

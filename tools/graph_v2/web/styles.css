@@ -2042,3 +2042,494 @@ select, input[type="search"], input[type="number"] {
     height: 300px;
   }
 }
+
+/* --- Korpus Surat SWK (.sur-*) --- */
+.sur-muted {
+  color: #55606b;
+}
+
+.sur-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: #334155;
+  margin-top: 8px;
+}
+
+.sur-legend-row i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.sur-com-strip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2d9c6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.sur-paradox-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #fdf2f0;
+  color: #b3261e;
+  border: 1px solid #eab7b2;
+}
+
+.sur-tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sur-wnt-hit {
+  border: 1px solid #c5a86a;
+  background: #fbf5e6;
+  color: #6b4e16;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.sur-wnt-hit:hover {
+  background: #f4e6c3;
+}
+
+.sur-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sur-audit-btn,
+.sur-nn-btn {
+  border: 1px solid #0c5d75;
+  background: #f2f8fa;
+  color: #0c5d75;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sur-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sur-drawer-head h4 {
+  margin: 4px 0 0;
+  font-family: Georgia, serif;
+}
+
+.sur-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.sur-drawer-grid h5 {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: #1e293b;
+}
+
+.sur-mini-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sur-mini-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  padding: 3px 6px;
+  background: #fff;
+  border: 1px solid #ebe4d5;
+  border-radius: 5px;
+}
+
+.sur-stem-line {
+  font-size: 0.77rem;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+.sur-stem-line code {
+  background: #efe9dc;
+  padding: 1px 4px;
+  border-radius: 4px;
+  margin-right: 3px;
+}
+
+.sur-nn-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.sur-essay-block {
+  background: #fdfaf3;
+  border: 1px solid #dfd5c0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sur-essay-lead h2 {
+  margin: 0 0 6px;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  color: #17232c;
+}
+
+.sur-essay-lead p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: #2e3842;
+}
+
+.sur-zone-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sur-zone-card {
+  background: #fff;
+  border: 1px solid #e2d9c6;
+  border-top: 3px solid var(--z-accent, #1d6f5f);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sur-zone-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.sur-zone-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.sur-zone-meta-line {
+  font-size: 0.76rem;
+  color: #55606b;
+}
+
+.sur-synth-strip {
+  background: #f2f8fa;
+  border: 1px solid #cde2e8;
+  border-left: 4px solid #0c5d75;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.sur-synth-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0c5d75;
+  margin-bottom: 3px;
+}
+
+.sur-synth-strip p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: #17232c;
+}
+
+.sur-guide-box {
+  background: #faf6eb;
+  border: 1px dashed #d6c8aa;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #3f4a56;
+  margin-bottom: 10px;
+}
+
+.sur-reading-note {
+  margin-top: 8px;
+  padding: 8px 11px;
+  background: #f8fafc;
+  border-left: 3px solid #1d6f5f;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #1e293b;
+}
+
+.sur-reading-sheet {
+  background: #fcfaf4;
+  border: 1px solid #d5cab2;
+  border-left: 4px solid #9c6b19;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.sur-reading-summary {
+  margin: 6px 0;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: #1e293b;
+}
+
+.sur-reading-interp {
+  margin: 8px 0 4px;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #17232c;
+  background: #f5efe0;
+  padding: 7px 10px;
+  border-radius: 7px;
+}
+
+.sur-raw-audit {
+  margin-top: 10px;
+  border-top: 1px dashed #ddd3be;
+  padding-top: 8px;
+  font-size: 0.78rem;
+}
+
+.sur-raw-audit summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #0c5d75;
+}
+
+.sur-map-split {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.sur-map-narrative {
+  background: #faf7f0;
+  border: 1px solid #e2d9c6;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.sur-map-narrative h4 {
+  margin: 0 0 6px;
+  font-family: Georgia, serif;
+  font-size: 0.94rem;
+}
+
+.sur-corridor-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: #2e3842;
+}
+
+.sur-heatmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+
+.sur-heatmap-table th,
+.sur-heatmap-table td {
+  border: 1px solid #e4dccb;
+  padding: 6px 8px;
+}
+
+.sur-heatmap-table th {
+  background: #f5f0e4;
+  text-align: left;
+  color: #1e293b;
+}
+
+.sur-heatmap-table tr.active td {
+  outline: 2px solid #0c5d75;
+}
+
+.sur-topic-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #0c5d75;
+  font-weight: 600;
+  font-size: 0.79rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sur-card-stance {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.44;
+  color: #3f4a56;
+  background: #f8f5ec;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.sur-inline-gloss {
+  font-size: 0.77rem;
+  line-height: 1.42;
+  background: #fbf5e6;
+  border: 1px solid #dec996;
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: #42310f;
+}
+
+.sur-sankey-link {
+  transition: stroke-opacity 0.15s ease;
+}
+
+.sur-sankey-link:hover {
+  stroke-opacity: 0.78;
+}
+
+.sur-doctype-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sur-doctype-card {
+  background: #fff;
+  border: 1px solid #e2d9c6;
+  border-left: 3px solid #9c6b19;
+  border-radius: 10px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.81rem;
+}
+
+.sur-doctype-card p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.46;
+}
+
+@media (max-width: 960px) {
+  .sur-zone-cards,
+  .sur-map-split,
+  .sur-doctype-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sur-cross-panel {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2d9c6;
+}
+
+.sur-cross-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.sur-trigger-chip {
+  border: 1px solid #d5cab2;
+  background: #faf7f0;
+  color: #1e293b;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.sur-trigger-chip.active {
+  border-color: #b3261e;
+  background: #fdf2f0;
+  color: #8b1e17;
+  font-weight: 700;
+}
+
+.sur-cross-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.sur-cross-table th,
+.sur-cross-table td {
+  border: 1px solid #e4dccb;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+.sur-cross-table th,
+.sur-cross-table td:first-child {
+  background: #f5f0e4;
+  text-align: left;
+  color: #1e293b;
+}
+
+.sur-cross-diag {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.sur-cross-zero {
+  color: #cbd5e1;
+}
+
+.sur-cross-cell {
+  border: 1px solid #cde2e8;
+  background: #ebf5f8;
+  color: #0c5d75;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.sur-cross-cell.active {
+  border-color: #b3261e;
+  background: #fdf2f0;
+  color: #b3261e;
+}
