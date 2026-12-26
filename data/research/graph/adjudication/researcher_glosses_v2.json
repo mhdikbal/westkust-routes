@@ -102,6 +102,28 @@
       "effect": "GLOSS_DISPLAY_ONLY",
       "identity_confirmed": false,
       "gloss_kind": "ANTI_CONFLATION"
+    },
+    {
+      "gloss_id": "GLOSS-010",
+      "source_forms": ["Radja Akkat"],
+      "researcher_stated_variants": ["Raja Adat (CANDIDATE_READING)"],
+      "gloss": "Hipotesis pembacaan HTR peneliti: 'Radja Akkat' (NA 8553_0209/0451, 1757) kemungkinan salah baca mesin untuk 'Raja Adat' yang memisahkan diri dari pasukan 'Vorst van Paggerroeijang'. Wajib verifikasi citra NA sebelum pembakuan.",
+      "applies_to_label_contains": "Radja Akkat",
+      "authority": "catatan paleografi peneliti (Muhammad Ikbal), 2026-12-26",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "HTR_READING_HYPOTHESIS"
+    },
+    {
+      "gloss_id": "GLOSS-011",
+      "source_forms": ["Orangkaija Nang Gadang", "datou giddang", "Gidang", "Cotta Gadang"],
+      "researcher_stated_variants": ["Gadang / Gedang"],
+      "gloss": "Catatan paleografi HTR: varian 'Giddang'/'Gidang' dalam transkripsi mesin kerap mencerminkan 'Gadang' ('Orangkaija Nang Gadang' vs 'datou giddang' di Batipuah 1686/1711). Tidak menyatukan pemegang gelar antar-periode.",
+      "applies_to_label_contains": "Gadang",
+      "authority": "catatan paleografi peneliti (Muhammad Ikbal), 2026-12-26",
+      "effect": "GLOSS_DISPLAY_ONLY",
+      "identity_confirmed": false,
+      "gloss_kind": "HTR_READING_HYPOTHESIS"
     }
   ]
 }

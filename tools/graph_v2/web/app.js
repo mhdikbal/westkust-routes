@@ -487,9 +487,14 @@
   };
 
   const configureNav = () => {
+    const isDjango = window.location.pathname.includes('/riset/');
     const signout = document.getElementById('link-signout');
-    if (signout && window.location.pathname.includes('/riset/')) {
+    if (signout && isDjango) {
       signout.hidden = false;
+    }
+    const etnLink = document.getElementById('link-etnografi');
+    if (etnLink && isDjango) {
+      etnLink.href = '../etnografi/';
     }
   };
 

@@ -1,0 +1,1511 @@
+{
+  "metadata": {
+    "module": "/atlas/riset/etnografi/",
+    "epistemic_boundary": "Terpisah penuh dari tesis S2 akuntansi kritis (Calculative Enclosure Salido); entri HTR etnografi telah ditinjau peneliti (HTR_DIVERIFIKASI_PENELITI); mencakup suku, populasi, ritual membantai kerbau, makanan, hukum adat, arsitektur nagari, daur hidup, busana-senjata, maritim-pertanian, dan kesenian tanpa agregasi lintas abad.",
+    "fair_care_metadata": {
+      "dataset_version": "2.0.0",
+      "license": "CC-BY-4.0",
+      "persistent_project_url": "https://silida.org/atlas/riset/etnografi/",
+      "citation": "Ikbal, M. (2026). Korpus Etnografi, Budaya, dan Populasi Nagari Pesisir Barat Sumatra (SWK). Modul Riset Silida.org.",
+      "care_notice": "Nama suku matrilineal, praktik budaya 8 tema, populasi sipil nagari, serta garnisun VOC dipisahkan secara ketat; tidak ada agregasi lintas abad."
+    }
+  },
+  "counts": {
+    "soekoe_rows": 26,
+    "population_rows": 14,
+    "cultural_practices_rows": 68,
+    "bg_catalog": 8
+  },
+  "soekoe_rows": [
+    {"record_id": "ETN-SOEKOE-001", "place_std": "Air Haji", "soekoe_or_clan_terms": "Ampat Soekoe (Ampek Suku), Panghulu Tiga Ibu", "year_or_era": "1710", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8501, scan 0185", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8501/file/NL-HaNA_1.04.02_8501_0185", "verbatim_excerpt": "dit brieffje van Zuijvere opregte vruntschap van radja aijeradja, de panghoeloes van pain tiga iboe, en de panghoeloes van ampatsoekoe, komt onder godes geleijde aan den heer gouverneur generaal", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menandai struktur kolektif Penghulu Tiga Ibu dan Penghulu Ampat Soekoe di Air Haji."},
+    {"record_id": "ETN-SOEKOE-002", "place_std": "Pelangai / Pulau Cingkuk (Banda Sapuluah)", "soekoe_or_clan_terms": "Suku Sikumbang Nan Ampek (Sicoembang Jangampat)", "year_or_era": "1711", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8502, scan 0306", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8502/file/NL-HaNA_1.04.02_8502_0306", "verbatim_excerpt": "Translaat uijt Een maleijtse missive ontf: den 10' octob: 1711 door Jang divertuan, radja Palangit aan 't opperhooft tot p:l Chinco mons: Nicolaas de groot... bekend gemaakt de genegenth:t van de stammen Sicoembang Jangampat", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); penyebutan eksplisit 'de stammen Sicoembang Jangampat' (Suku Sikumbang Nan Ampek) dalam surat Raja Palangai ke Pulau Cingkuk."},
+    {"record_id": "ETN-SOEKOE-003", "place_std": "Air Haji, Punggasan, Sungai Tunu", "soekoe_or_clan_terms": "Suku Yang Ampek (soekoe Jangampat), Panghulu Tiga Ibu", "year_or_era": "1713", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8504, scan 0126", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8504/file/NL-HaNA_1.04.02_8504_0126", "verbatim_excerpt": "Translaat, uijt Een maleijtse brief, door radja aijerhadja nevens soekoe Jangampat, en pam Jangtiga Jboe, mitsgaders de negen ponglous van Pongassang ende 5. pougl: van soungij tounon aan den E. Heer gesaghebber, nevens den raad tot padang", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); korespondensi gabungan Air Haji (Suku Yang Ampek & Tiga Ibu), 9 Penghulu Punggasan, dan 5 Penghulu Sungai Tunu."},
+    {"record_id": "ETN-SOEKOE-004", "place_std": "Baros", "soekoe_or_clan_terms": "Suku Magek (magat soekoe)", "year_or_era": "1713", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8504, scan 0223", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8504/file/NL-HaNA_1.04.02_8504_0223", "verbatim_excerpt": "dewijl magat soekoe, sig tot baros, metter woon ter neder geset heeft, door bedrijf van radja manoewarsah, den welken ook onder 's hands de negorij soutamas magtig maakt", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merujuk Suku Magek (magat soekoe) yang bermukim di Baros di bawah dinamika Radja Manoewarsah."},
+    {"record_id": "ETN-SOEKOE-005", "place_std": "Padang", "soekoe_or_clan_terms": "Paducca Magat (gelar/afiliasi Magek di Padang–Pariaman)", "year_or_era": "1682–1684", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8488, scan 0037 & 0408; inv. 8489, scan 0512", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8488/file/NL-HaNA_1.04.02_8488_0037", "verbatim_excerpt": "sendende paducca magat en radia boudjangh met ruijm 200 krijgers... den padangsen krijgs Oversten paducca magat... datou bandhara Radja nang kaijo ende paducca Magat alle drie Regenten tot padangh", "epistemic_note": "Menunjukkan kemunculan figur/gelar Magat (Magek) di jajaran tiga regen dan panglima perang Padang abad ke-17; perlu verifikasi apakah berafiliasi dengan Suku Magek."},
+    {"record_id": "ETN-SOEKOE-006", "place_std": "Minangkabau / Pesisir Barat", "soekoe_or_clan_terms": "Malajoe, Kuti Anyir, Panai, Sikumbang", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), De Minangkabausche Nagari, westenenk_nagari.md:L945", "na_scan_url": "", "verbatim_excerpt": "later gekomen soekoe's Malajoe, Koeti Arjir, Panai,", "epistemic_note": "Sumber etnografi awal abad ke-20 (prosa bersih, bebas potongan tabel)."},
+    {"record_id": "ETN-SOEKOE-007", "place_std": "Minangkabau / Nagari", "soekoe_or_clan_terms": "Panghoeloe soekoe pendiri nagari", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), De Minangkabausche Nagari, westenenk_nagari.md:L930", "na_scan_url": "", "verbatim_excerpt": "de adat, dat de eerste panghoeloe's van die soekoe's:", "epistemic_note": "Sumber etnografi awal abad ke-20 (prosa bersih, bebas potongan tabel)."},
+    {"record_id": "ETN-SOEKOE-008", "place_std": "Pesisir (Benedenlanden)", "soekoe_or_clan_terms": "Tanah soekoe vs hak ulayat nagari", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), De Minangkabausche Nagari, westenenk_nagari.md:L729", "na_scan_url": "", "verbatim_excerpt": "Hollanders, die in de benedenlanden met „soekoe-grond\" had­", "epistemic_note": "Sumber etnografi awal abad ke-20 (prosa bersih, bebas potongan tabel)."},
+    {"record_id": "ETN-SOEKOE-009", "place_std": "Pesisir Selatan (Bayang, Bungo Pasang, Painan, Sungai Pagu)", "soekoe_or_clan_terms": "Penghulu suku, Bayang nan Tujuh, 4 Basa Andiko Sungai Pagu", "year_or_era": "1965 (Tambo/Adat)", "source_layer": "TAMBO_GEJALA", "source_citation": "Darwis Thaib Datuk Sidi Bandaro (1965), hlm. 112–121, darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md", "na_scan_url": "", "verbatim_excerpt": "Pola Bayang nan Tujuh, pasangan Bungo Pasang–Painan, 4 Basa Andiko Sungai Pagu, serta prinsip kato pusako 'Berdiri Radjo, sekato Alam'.", "epistemic_note": "Tambo sebagai gejala (memori adat); dianalisis terpisah dari sumber primer VOC."},
+    {"record_id": "ETN-SOEKOE-010", "place_std": "Batipuah – Singkarak (X Koto)", "soekoe_or_clan_terms": "Jumlah suku per nagari: Pitalah (5), Bungo Tanjuang (4), Gunuang Rajo (4), Tanjuang Barulak (6), Sumpur (6), Malalo (12), Batu Taba (4), Gunuang Bongsu–Pincuran Tujuah (8), Sabu–Andaleh (8)", "year_or_era": "1713", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8504, scan 0106–0107 & 0145", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8504/file/NL-HaNA_1.04.02_8504_0106", "verbatim_excerpt": "de Lima souccos tot petala, ampat soeccos tot boenga tonjong, ampat souccos tot goenong radja anam sonccos tot tanjong beroela, anam Sonccos ... souccos tot Compoe douablas sonccos tot malala, ampat, souccos tot batou tabal salapan sonccos tot goenong bongsoe en pintjoeran toedjou dalapan sonccos tot saboe en audalas", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); mencatat jumlah suku (souccos/sonccos) per nagari di jalur Batipuah–Singkarak tanpa menyebut nama suku satu per satu."},
+    {"record_id": "ETN-SOEKOE-011", "place_std": "Pariaman – Pakandangan – VIII Koto", "soekoe_or_clan_terms": "5 gelar suku: Dato de Paniale (Panyalai), Paducca Maget (Magek), Dato Dijomba (Jambak), Dato Ditanjong (Tanjuang), Dato Sicombang (Sikumbang)", "year_or_era": "1757 (header HTR 1751/1734)", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8553, scan 0209 & 0451", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8553/file/NL-HaNA_1.04.02_8553_0451", "verbatim_excerpt": "schelmse regenten en orang touas namens dato de paniale, Paducca Maget dato Dijomba dato dintanjong ... Dato Sicombang ... (8553_0209: Dato de Sanjule, Daducca Maget ... Dato dijanila, Dato ditonjong en Dato siCombang; Radja Akkat)", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26). Perbandingan 8553_0209 vs 8553_0451 menampilkan varian mesin Sanjule/paniale dan dijanila/Dijomba; CANDIDATE_READING: Radja Akkat sebagai kemungkinan bacaan untuk Raja Adat (perlu cek citra scan NA)."},
+    {"record_id": "ETN-SOEKOE-012", "place_std": "Batipuah (Ateh & Baruah)", "soekoe_or_clan_terms": "7 + 7 = 14 Regent Batipuah (Bawah & Atas); tradisi 7 suku Batipuah (Panjalai, Sikumbang, Malaju, Gutji, Koto, Pisang, Djambak)", "year_or_era": "1712 / 1965", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8503, scan 0339 × Darwis Thaib 1965 hlm. 113", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8503/file/NL-HaNA_1.04.02_8503_0339", "verbatim_excerpt": "van de seeven regenten beneeden en seeven regenten van boven de negorije batipoe (8503_0339) | Suku dalam Negeri itu 7 buah, jaitu: Panjalai: Sikumbang: Malaju Gutji: Koto: Pisang: Djambak (darwis-thaib-1965 L79-80)", "epistemic_note": "Pemisahan lapisan sumber: arsip VOC 1712 hanya menyebut struktur 7 regent bawah + 7 regent atas, sedangkan rincian nama 7 suku Batipuah berasal dari tradisi/etnografi 1965."},
+    {"record_id": "ETN-SOEKOE-013", "place_std": "Batipuah & X Koto (Koto Laweh, Panjalajan)", "soekoe_or_clan_terms": "Suku Koto, Si Koembang (Sikumbang), Goetji, Pisang, Panjalai, Djambak", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), De Minangkabausche Nagari, westenenk_nagari.md:L2506–2541 & L2676–2678", "na_scan_url": "", "verbatim_excerpt": "Nagari Koto Lawèh- federatie der VI Koto, Loehak Agam (nu in de afdeeling Batipoeh en X Koto): I Koto, II Si Koembang, III Goetji, IV Pisang | Panjalajan: Koto, Panjalai, Djambak, Si Pisang, Si Koembang", "epistemic_note": "Sumber etnografi awal abad ke-20; menempatkan sebagian besar wilayah Batipuah & X Koto dalam orbit adat Bodi Caniago dan bahasa Luhak Agam."},
+    {"record_id": "ETN-SOEKOE-014", "place_std": "Tiku – Masang (Agam Pesisir)", "soekoe_or_clan_terms": "Suku Jambak (die van Jambak)", "year_or_era": "1725", "source_layer": "KORPUS_CETAK", "source_citation": "GM VII (Coolhaas, 1979), hlm. 752 / Docs GeneraleMissiven_7.md L31341–31345", "na_scan_url": "https://resources.huygens.knaw.nl/generale_missiven", "verbatim_excerpt": "seker hevig verschil tusschen de regenten van Ticou onder den anderen ontstaen soo wegens het oprigten van een bazaar tot Massang ten eynde de nagelegene bergvolkeren aldaer ten handel aan te locken als over het afsetten van een wilde buffelsjagt, de welke die van Jambak niet hadden willen gedogen.", "epistemic_note": "Sumber cetak VOC: menyebut kelompok 'die van Jambak' (Suku Jambak) yang menolak perburuan kerbau liar dalam sengketa para regen Tiku terkait pasar Masang untuk menarik penduduk gunung."},
+    {"record_id": "ETN-SOEKOE-015", "place_std": "Banda Sapuluah, Salido", "soekoe_or_clan_terms": "4 Suku Utama (Maleyo", "year_or_era": " Tigalares", "source_layer": " Panny", "source_citation": " Campey)", "na_scan_url": "1687", "verbatim_excerpt": "KORPUS_CETAK", "epistemic_note": "CD III (Heeres, 1934), hlm. 427 & NA VOC 1.04.02 inv. 7619 scan 0530 / 7663 scan 0305"},
+    {"record_id": "ETN-SOEKOE-016", "place_std": "Sungai Pagu", "soekoe_or_clan_terms": "Radja Soucco Ampat & 4 Geslagten (Maleijo, Panij, Tigalaras, Campij)", "year_or_era": "1702", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8368, scan 0185–0186", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8368/file/NL-HaNA_1.04.02_8368_0186", "verbatim_excerpt": "dog t is de gewoonte van radja soucco ampat noijt sijne beloften te veranderen ... de voornaamste die dit werck bestieren sal, is Malim Samporna alam in songij pagou en de gemagtigdens van ons vande geslagten maleijo Cattip alam mede in songij pagou; en die van panij sulthan Maradja Lebe, Tigalaras Cattip phalawan en radja bongsou, en van Campij Soutan Cackel", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menampilkan afiliasi suku per individu (Maleijo"},
+    {"record_id": "ETN-SOEKOE-017", "place_std": "Pelangai (Banda Sapuluah)", "soekoe_or_clan_terms": "Tiga Laras & Sicoembang ampathboebij (Sikumbang Nan Ampek Ibu)", "year_or_era": "1711", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8502, scan 0281", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8502/file/NL-HaNA_1.04.02_8502_0281", "verbatim_excerpt": "ik de vier pougl:, benevens destammen van tiga Laras, en Sicoembang ampathboebij Een hebben doen vergaderen, en haar te kennen gegeven, dat ik gaarn Een vervanger, in mijn plaats soude stellen", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); mewartakan musyawarah 4 penghulu bersama dua kelompok suku ('tiga Laras' dan 'Sicoembang ampathboebij') untuk menetapkan pengganti penguasa Pelangai (Radja Seleman)."},
+    {"record_id": "ETN-SOEKOE-018", "place_std": "Baros – Dairi", "soekoe_or_clan_terms": "maget souka (perlu verifikasi: gelar/nama atau Suku Magek)", "year_or_era": "1710", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8501, scan 0012, 0028, 0287", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8501/file/NL-HaNA_1.04.02_8501_0287", "verbatim_excerpt": "Contract off stilstand van Hostiliteijten, tusschen den radja nevens de ponglous van baros met eenen maget souka ende depongloust van het dirise gebergte", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); mencatat perundingan gencatan senjata Baros dengan 'maget souka' dan penghulu pegunungan Dairi (terpisah dari Suku Magek di Pariaman/Baros 1713 hingga verifikasi citra)."},
+    {"record_id": "ETN-SOEKOE-019", "place_std": "Sumatra's Westkust (Korpus VOC XVII–XVIII)", "soekoe_or_clan_terms": "Silensi arsip VOC atas nama suku Piliang, Caniago, Bodi, Guci, Bendang", "year_or_era": "1663–1780", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "Sapuan 2.012 zip HTR VOC + 46 berkas GM/CD/DR (soekoe_darek_htr_index.json)", "na_scan_url": "", "verbatim_excerpt": "0 kemunculan Piliang, Caniago, Bodi (dalam konteks suku), Guci, dan Bendang di 2.012 zip HTR maupun 46 berkas korpus cetak VOC.", "epistemic_note": "Temuan batas epistemik: kategori dikotomi dua laras (Koto Piliang vs Bodi Caniago) tidak muncul sebagai satuan pelaporan utama dalam korespondensi VOC abad XVII–XVIII."},
+    {"record_id": "ETN-SOEKOE-020", "place_std": "Danau Maninjau (X Koto)", "soekoe_or_clan_terms": "IV Koto di mudiak (Maninjau, Sungai Batang, Tandjung Sani, Bajur) & VI Koto di hilir", "year_or_era": "1965 (Tambo/Adat)", "source_layer": "TAMBO_GEJALA", "source_citation": "Darwis Thaib Datuk Sidi Bandaro (1965), hlm. 116–117, darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md:L216–224", "na_scan_url": "", "verbatim_excerpt": "Negari-negari Manindjau, Sungai Batang, Tandjung Sani, Bajur terbentuk mendjadi IV Koto, Sebab itu ranah sekeliling danau Manindjau bernama ranah X Koto, jaitu : IV Koto di mudiak, VI Koto dihilir.", "epistemic_note": "Tambo sebagai gejala (memori adat); dianalisis terpisah karena toponim Maninjau mencatat 0 kemunculan di 2.012 zip HTR dan 46 korpus cetak VOC."},
+    {"record_id": "ETN-SOEKOE-021", "place_std": "Pariangan – Padang Panjang (Tanah Datar)", "soekoe_or_clan_terms": "Pariangan: Dalimo, Dalimo Pandjang, Pidang Laweh, Paliang, Malajoe, Pisang, Koto, Si Koembang; Padang Panjang: Dalimo, Piliang Sani, Piliang Laweh, Koeantan", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), westenenk_nagari.md:L2438–2504", "na_scan_url": "", "verbatim_excerpt": "Pariangan ... Dalimo, Dalimo Pandjang, Pidang Laweh, Paliang, Malajoe, Pisang, Koto, Si Koembang", "epistemic_note": "Daftar suku etnografi awal abad ke-20 untuk nagari inti Tanah Datar."},
+    {"record_id": "ETN-SOEKOE-022", "place_std": "Sumpur Kudus (Tanah Datar)", "soekoe_or_clan_terms": "Malajoe (Kampai, Malajoe), Domo (Bendang, Mandahilieng), Piliang (Patapang, 2 Piliang), Tjaniago", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), westenenk_nagari.md:L2363–2388", "na_scan_url": "", "verbatim_excerpt": "Malajoe ... Domo ... Piliang ... Tjaniago", "epistemic_note": "Pemetaan empat suku Sumpur Kudus dalam lapisan etnografi 1918."},
+    {"record_id": "ETN-SOEKOE-023", "place_std": "Tigo Balai / Pagaruyung", "soekoe_or_clan_terms": "Goedam (kedudukan radjo alam), Kampoeng Tangah (asal radjo adat), Balai Djanggo", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), westenenk_nagari.md:L2547–2565", "na_scan_url": "", "verbatim_excerpt": "Goedam ... Kampoeng Tangah ... Balai Djanggo", "epistemic_note": "Struktur tiga kelompok adat di pusat Pagaruyung menurut Westenenk (1918)."},
+    {"record_id": "ETN-SOEKOE-024", "place_std": "Soeliki & Koto Laweh (Limo Puluah Koto)", "soekoe_or_clan_terms": "Nan IX (Koto, Piliang, Tandjoeng, Si Maboea, Si Koembang, Si Pisang, Goetji), Nan IV (Bodi, Tjaniago, Si Pandjang, Singkoeang), Nan V (Djambak, Patapang, Koeti Anjir, Salo, Banoe Hampoe)", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), westenenk_nagari.md:L2194–2235", "na_scan_url": "", "verbatim_excerpt": "Nan IX ... Nan IV ... Nan V", "epistemic_note": "Pembanding konfederasi suku Luhak Limo Puluah terhadap korpus pesisir VOC."},
+    {"record_id": "ETN-SOEKOE-025", "place_std": "Tilatang & Kamang (Luhak Agam)", "soekoe_or_clan_terms": "Koto, Piliang, Sikumbang, Guci, Jambak, Pisang, Panyalai (konfederasi rimbo oerang nan sapoeloeah)", "year_or_era": "1918", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), westenenk_nagari.md:L967–1007", "na_scan_url": "", "verbatim_excerpt": "In de laras Tilatang, bij Fort de Kock ... rimbo oerang nan sapoeloeah", "epistemic_note": "Menunjukkan keterikatan satuan suku di Agam dengan hak ulayat rimbo."},
+    {"record_id": "ETN-SOEKOE-026", "place_std": "Padang & Koridor VII–VIII Koto", "soekoe_or_clan_terms": "Perhimpunan penduduk Pauh, Koto Tangah, Tigabelas Kota, IX Koto, VII Koto, & perantau Agam", "year_or_era": "1780–1790", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L827", "na_scan_url": "", "verbatim_excerpt": "de goud- en zilversmeden zijn Agammers; dus is Padang een verzameling van volkeren", "epistemic_note": "Menggambarkan komposisi sosial lintas nagari di pelabuhan Padang akhir abad ke-18."}
+  ],
+  "population_rows": [
+    {"record_id": "ETN-POP-001", "place_std": "Pariaman, Koto Tangah", "year_or_era": "1705", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "negorijen", "numeric_excerpt": "7 negorijen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8498, scan 0142", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8498/file/NL-HaNA_1.04.02_8498_0142", "verbatim_excerpt": "panglou van priaman, Seriamat ponglou van priaman, en twee ponglous van d' Coesie Cottas, of 7. negorijen", "epistemic_note": "Satuan permukiman/konfederasi nagari (Toedjoeh Koto); HTR telah ditinjau peneliti (2026-12-26)."},
+    {"record_id": "ETN-POP-002", "place_std": "Singkil (Chincol) / Baros", "year_or_era": "1712", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "koppen (onderdanen)", "numeric_excerpt": "400 koppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8503, scan 0143", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8503/file/NL-HaNA_1.04.02_8503_0143", "verbatim_excerpt": "hebben de poungl: haar landwaart in met alle de onderdanen van Chincol wel 400. koppen", "epistemic_note": "Perkiraan jumlah penduduk/bawahan yang mengungsi ke pedalaman; HTR telah ditinjau peneliti (2026-12-26)."},
+    {"record_id": "ETN-POP-003", "place_std": "Baros (Sontamas)", "year_or_era": "1713", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "koppen (penjaga negorij)", "numeric_excerpt": "40–50 koppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8504, scan 0223", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8504/file/NL-HaNA_1.04.02_8504_0223", "verbatim_excerpt": "soo moeter tot soutamas geen meer volk wesen, om die negorij te bewaken, als maar 40. of 50 kop; ende dat om de nodige planken voor de Comp te besorgen, edog tegenwoordig is het getal aldaar aangegroeijt", "epistemic_note": "Batas kontrak jumlah warga penjaga negori pemasok papan kayu di Sontamas (Baros); HTR telah ditinjau peneliti (2026-12-26)."},
+    {"record_id": "ETN-POP-004", "place_std": "Padang & Pesisir Selatan (Padang–Cingkuk–Salido–Baros)", "year_or_era": "1741", "population_class": "GARNISUN_MILITER_VOC", "metric_type": "coppen (garnisun)", "numeric_excerpt": "350 Coppen (184 Padang/Pariaman, 31 Cingkuk/Salido, 15 Baros)", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8539 / 8542, cacah pos 1741", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8542/file/NL-HaNA_1.04.02_8542_0037", "verbatim_excerpt": "184 op Padang en Priamang, 31 Chinko en Zillida, 15 Baros zoo dat er thans 350 Coppen...", "epistemic_note": "Kekuatan garnisun/personel pos VOC (bukan populasi sipil nagari); dipisahkan tegas agar tidak menggelembungkan sensus penduduk."},
+    {"record_id": "ETN-POP-005", "place_std": "Pariaman", "year_or_era": "1705", "population_class": "GARNISUN_MILITER_VOC", "metric_type": "coppen (soldaten)", "numeric_excerpt": "20 Coppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8498, scan 0139", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8498/file/NL-HaNA_1.04.02_8498_0139", "verbatim_excerpt": "Europ: en 12. bouginese soldaten, makende met de bovengem: gecommitteerdens 20. Coppen", "epistemic_note": "Detasemen militer VOC (Eropa & prajurit Bugis); bukan populasi sipil."},
+    {"record_id": "ETN-POP-006", "place_std": "Pariaman, Pauh", "year_or_era": "1712", "population_class": "GARNISUN_MILITER_VOC", "metric_type": "coppen (besettinge)", "numeric_excerpt": "63 Coppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8503, scan 0304", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8503/file/NL-HaNA_1.04.02_8503_0304", "verbatim_excerpt": "verdere nodige krijgs munctien, met een besettinge van 63 Coppen", "epistemic_note": "Garnisun pos militer VOC; bukan populasi sipil."},
+    {"record_id": "ETN-POP-007", "place_std": "Padang", "year_or_era": "1712", "population_class": "GARNISUN_MILITER_VOC", "metric_type": "coppen (Europeanen)", "numeric_excerpt": "167 Coppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8503, scan 0351", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8503/file/NL-HaNA_1.04.02_8503_0351", "verbatim_excerpt": "Van Sum:s west Cust, onder dato 25:' 9b:r 1712. 167 Coppen Europeanen p:r transport", "epistemic_note": "Daftar kekuatan personel Eropa VOC; bukan populasi sipil."},
+    {"record_id": "ETN-POP-008", "place_std": "Padang & Pantai Barat", "year_or_era": "1697", "population_class": "GARNISUN_MILITER_VOC", "metric_type": "coppen (garnisun)", "numeric_excerpt": "580 Coppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8503 (retrospektif 1697)", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8503/file/NL-HaNA_1.04.02_8503_0355", "verbatim_excerpt": "580 Coppen op Padang en d' onderhoorige Comptoiren", "epistemic_note": "Total kekuatan personel pos VOC di Padang dan kantor bawahan; bukan populasi sipil."},
+    {"record_id": "ETN-POP-009", "place_std": "Batipuah, Bungo Tanjuang, Sumpur", "year_or_era": "1695", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "koppen", "numeric_excerpt": "4.000 koppen", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8366, scan 0090", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8366/file/NL-HaNA_1.04.02_8366_0090", "verbatim_excerpt": "de Eerste plaats boven gekomen zijnde werd genaamd Batipo heeft met zijn onderhorige plaatsen Bonjetonij, en Sompo vier duijsend koppen, en welcke meest uijt kooplieden bestaan.", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); perkiraan populasi sipil Batipuah beserta Bungo Tanjuang dan Sumpur ('vier duijsend koppen',  mayoritas pedagang)."},
+    {"record_id": "ETN-POP-010", "place_std": "Limo Kaum", "year_or_era": "1695", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "coppen & hoofden", "numeric_excerpt": "30.000 coppen (HTR: deruig duijsend Coppan) & 5 hoofden", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8366, scan 0090", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8366/file/NL-HaNA_1.04.02_8366_0090", "verbatim_excerpt": "Wat dieper Landwaarts in heeftmen Tinno kouwen, word geregeerd door vijffhoofden als koningen, en heeft onder sig Boekit ombajen Beleganjer leverd uijt deruig duijsend Coppan", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); HTR membaca 'Tinno kouwen' dan 'deruig duijsend Coppan' (kandidat pembacaan: Limo Kaum & dertig duijsend coppen); HTR telah ditinjau peneliti (2026-12-26)."},
+    {"record_id": "ETN-POP-011", "place_std": "Padang (Kota & Kampung Dagang)", "year_or_era": "1865", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "JUMLAH_JIWA_KOTA", "numeric_excerpt": "~12.000 jiwa (termasuk Nias, Jawa, Tionghoa, Arab, & mestizo)", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L12947–12948", "na_scan_url": "", "verbatim_excerpt": "Its population numbers about twelve thousand, and is composed of emigrants from Nias, Java, some Chinese and Arabs", "epistemic_note": "Cacah populasi kota pelabuhan pertengahan abad ke-19; dipisahkan dari angka abad XVII–XVIII."},
+    {"record_id": "ETN-POP-012", "place_std": "Padang (Garnisun & Staf Pos)", "year_or_era": "1781", "population_class": "GARNISUN_MILITER_VOC", "metric_type": "PERSONEL_POS_PADANG", "numeric_excerpt": "Pos Eropa, perumahan Tionghoa, & pasar pedagang lokal", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L108–117", "na_scan_url": "", "verbatim_excerpt": "uit eene rei, meest door Europeanen bewoonde, huizen ... door Chinesche woningen; en een klein eind verder begon de pasar", "epistemic_note": "Gambaran struktur demografis berdasar zona permukiman Padang 1781 tanpa angka agregat."},
+    {"record_id": "ETN-POP-013", "place_std": "Padang & Pesisir Selatan (Keluarga Pos)", "year_or_era": "1755–1760", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "PEREMPUAN_ANAK_POS", "numeric_excerpt": ">40 perempuan & anak-anak menikah dengan pekerja/serdadu pos", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 3962, scan 0454", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@3962/file/NL-HaNA_1.04.02_3962_0454", "verbatim_excerpt": "nog ruijm 40. vrouwen en kinderen die bij Retabliseeren van deese Plaats ... getrouwd", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam komponen keluarga sipil di sekitar pos VOC."},
+    {"record_id": "ETN-POP-014", "place_std": "Saloeboe Agam – VII Koto", "year_or_era": "1742", "population_class": "POPULASI_SIPIL_NAGARI", "metric_type": "DELEGASI_PENGHULU", "numeric_excerpt": "60 orang rombongan penghulu Saloeboe Agam ke pasar VII Koto", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8541, scan 0610", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8541/file/NL-HaNA_1.04.02_8541_0610", "verbatim_excerpt": "60 orang penghulu Saloeboe Agam menemui Radja Angat & regent Pariaman", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); angka ukuran delegasi adat bukan sensus menyeluruh."}
+  ],
+  "cultural_practices_rows": [
+    {"record_id": "ETN-CUL-001", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Sumpah Kolektif Pembagian Suku", "place_std": "Banda Sapuluah, Salido", "year_or_era": "1681", "cultural_practice": "Membantai kerbau di setiap negeri utama untuk mengikat sumpah menuntut penetapan tempat bagi suku", "source_layer": "KORPUS_CETAK", "source_citation": "GM IV (Coolhaas, 1971), hlm. 173 / GeneraleMissiven_4.md L7547", "na_scan_url": "https://resources.huygens.knaw.nl/generale_missiven", "verbatim_excerpt": "als hebbende bereyts in ijder hooftplaats een buffel geslacht en geswooren gehad geen homagie aan hun Radjas te doen, voor en alleer de plaats voor haar souco aangewesen was", "epistemic_note": "Sumber cetak VOC: memperlihatkan fungsi ritual penyembelihan kerbau sebagai pengesahan sumpah politik dan tuntutan ruang suku."},
+    {"record_id": "ETN-CUL-002", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Denda Kepala Kerbau Sembelihan", "place_std": "Painan, Banda Sapuluah", "year_or_era": "1705", "cultural_practice": "Kewajiban adat menyerahkan kepala kerbau sembelihan kepada penguasa (Radja Carbo) dan sanksi denda bila dilanggar", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8498, scan 0357", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8498/file/NL-HaNA_1.04.02_8498_0357", "verbatim_excerpt": "hebbende voorts de Cousijn van radja Carbo om dat hij een buffel geslagt, en hem het hooft daar van niet gebragt hadde, in boete beslagen", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam hak adat atas kepala kerbau sembelihan di kawasan Painan–Banda Sapuluah."},
+    {"record_id": "ETN-CUL-003", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Makan Daging Kerbau sebagai Isyarat Perang", "place_std": "Sorkam, Baros", "year_or_era": "1705", "cultural_practice": "Menyembelih dan memakan daging kerbau sebagai tanda kesiapan dan pengumuman perang antar-negeri", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8498, scan 0113", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8498/file/NL-HaNA_1.04.02_8498_0113", "verbatim_excerpt": "negorije Surkam aangevallen is, tegenwoordig besig zijnde, om buffels vlees te Eeten, tot een teeken dat sij oorlogen willen", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menandai makna simbolis makan daging kerbau sebelum mobilisasi bersenjata."},
+    {"record_id": "ETN-CUL-004", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Jamuan Besar Sembelihan Kerbau", "place_std": "Pesisir Barat Sumatra", "year_or_era": "1711", "cultural_practice": "Penyembelihan kerbau untuk jamuan bersama khalayak ramai yang ditutup dengan suasana sukacita", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8502, scan 0076", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8502/file/NL-HaNA_1.04.02_8502_0076", "verbatim_excerpt": "daar ook 'sanderen daags Een groote meenigte verscheenen, wanneer hij Een buffel liet slagten, en met veel vreugden die maaltijt wierd g'eyndigt", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); mencatat peran jamuan daging kerbau dalam pertemuan publik."},
+    {"record_id": "ETN-CUL-005", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Makan Kerbau Penyelesaian Sengketa", "place_std": "Pesisir Barat Sumatra", "year_or_era": "1719", "cultural_practice": "Ritual makan kerbau bersama sebagai syarat pengakhiran perselisihan antar-pihak", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8515, scan 0080", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8515/file/NL-HaNA_1.04.02_8515_0080", "verbatim_excerpt": "Edog dewijle sijl: niet den anderen nog een buffel moeten eeten ter afdoening harer verschillen", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menegaskan fungsi makan kerbau sebagai ritus perdamaian adat."},
+    {"record_id": "ETN-CUL-006", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Sembah Adat & Penyembelihan Kerbau", "place_std": "Baros, Nias, Pesisir Utara", "year_or_era": "1693", "cultural_practice": "Penyembelihan kerbau dan tradisi sombayen (sembah) sebagai bentuk pengakuan kehormatan adat", "source_layer": "KORPUS_CETAK", "source_citation": "CD IV (Heeres, 1935), CD4.md L3684", "na_scan_url": "https://resources.huygens.knaw.nl/corpus_diplomaticum", "verbatim_excerpt": "De erkentenisse in 't slagten der buffels, het sombayen", "epistemic_note": "Sumber cetak VOC: memadukan penyembelihan kerbau dengan ritus penghormatan."},
+    {"record_id": "ETN-CUL-007", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Perburuan Kerbau Liar & Larangan Suku Jambak", "place_std": "Tiku, Masang", "year_or_era": "1725", "cultural_practice": "Perselisihan para regen Tiku terkait penolakan Suku Jambak atas perburuan kerbau liar di sekitar pasar Masang", "source_layer": "KORPUS_CETAK", "source_citation": "GM VII (Coolhaas, 1979), hlm. 752 / GeneraleMissiven_7.md L31341–31345", "na_scan_url": "https://resources.huygens.knaw.nl/generale_missiven", "verbatim_excerpt": "over het afsetten van een wilde buffelsjagt, de welke die van Jambak niet hadden willen gedogen.", "epistemic_note": "Sumber cetak VOC: memperlihatkan otoritas suku dalam mengatur perburuan kerbau liar."},
+    {"record_id": "ETN-CUL-008", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Denda Terberat & Perdamaian Karbouw", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Penyembelihan kerbau (karbouw) sebagai denda adat terberat dan makan bersama untuk berdamai", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), De Minangkabausche Nagari, westenenk_nagari.md:L1255 & L4648", "na_scan_url": "", "verbatim_excerpt": "door A. en B. een karbouw geslacht om gezamenlijk ... De zwaarste straf is het slachten van een karbouw,", "epistemic_note": "Sumber etnografi awal abad ke-20 yang sejalan dengan catatan VOC abad ke-17–18."},
+    {"record_id": "ETN-CUL-009", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Jamuan Makan di Balai Perundingan", "place_std": "Banda Sapuluah / Salido", "year_or_era": "1663", "cultural_practice": "Perjamuan makan bersama (maeltijdt) setelah para penghulu berkumpul dan berunding di balai", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 7612, scan 0268", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@7612/file/NL-HaNA_1.04.02_7612_0268", "verbatim_excerpt": "is het geselschap, dat dus lang ter baleij geseten hadde, weder boven geroepen, en sijn sij, nae gedane maeltijdt", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menggambarkan tata urutan pertemuan balai dan jamuan makan."},
+    {"record_id": "ETN-CUL-010", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Logistik Beras & Gudang Garam Agam–Pariaman", "place_std": "Agam, Pariaman", "year_or_era": "1694", "cultural_practice": "Diplomasi pasokan beras (rijs) dari pedalaman Agam dan kebutuhan garam di pesisir Pariaman", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 1557, scan 0860–0862", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@1557/file/NL-HaNA_1.04.02_1557_0860", "verbatim_excerpt": "afgesant van Dato Sirinarra genaamt Mahorom ... pasokan beras dan gudang garam di Pariaman", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menyoroti pertukaran komoditas pangan pokok beras darat dan garam pesisir."},
+    {"record_id": "ETN-CUL-011", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Ikan Kering, Garam, Padi, & Daging", "place_std": "Pesisir Barat Sumatra", "year_or_era": "1765", "cultural_practice": "Ransum dan bahan pangan harian: beras (rijs/padij), garam (zout), daging kerbau, dan ikan asin/kering (carrawaat / zoute visch)", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 7658, scan 0048, 0060, 0340", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@7658/file/NL-HaNA_1.04.02_7658_0340", "verbatim_excerpt": "rijs, speck, soute visch ... eenige buffels of gedroogde carrawaat of zoute visch voord' Jnlanders", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); mencatat jenis lauk pauk dan pangan yang dikonsumsi penduduk lokal maupun garnisun."},
+    {"record_id": "ETN-CUL-012", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Sirih dan Pinang dalam Tata Krama Adat", "place_std": "Minangkabau", "year_or_era": "Naskah Adat", "cultural_practice": "Penggunaan sirih, pinang pasir, kunyit sari, cubadak, dan padi dalam simbolisme penyambutan serta peradilan adat", "source_layer": "TAMBO_GEJALA", "source_citation": "Undang-Undang Adat Lembaga Minangkabau, UndangAdatLembagaMinang.md:L659, L1988, L2065", "na_scan_url": "", "verbatim_excerpt": "sekaki jadi pinang pasir; dan sekaki jadi sirih ... mintak sirih tidak mintak pinang pun tidak ... padi atau kunit sari atau cubadak atau sirih", "epistemic_note": "Sumber naskah adat lokal; merekam posisi sirih-pinang sebagai pembuka tata krama dan penanda niat adat."},
+    {"record_id": "ETN-CUL-013", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Sumpah Adat Membakar Kemenyan & Dupa", "place_std": "Sungai Pagu, Salido", "year_or_era": "1702", "cultural_practice": "Peneguhan janji tertulis dengan sumpah sambil membakar kemenyan dan dupa (reuckwercken en benzuin)", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8368, scan 0186", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8368/file/NL-HaNA_1.04.02_8368_0186", "verbatim_excerpt": "presentie van onse vermaagtschapten (de bestelders van desen) onder troocken van reuckwucken en benruin met eede te bevestigen", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); bukti primer praktik pembakaran kemenyan/benzoin dalam sumpah korespondensi Melayu."},
+    {"record_id": "ETN-CUL-014", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Sumpah di Atas Alquran", "place_std": "Pakandangan, Indrapura", "year_or_era": "1713–1716", "cultural_practice": "Pengukuhan perjanjian dan kesaksian politik melalui sumpah di atas Alquran (op den alcoran)", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8504 scan 0167 & CD IV hlm. 483–484", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8504/file/NL-HaNA_1.04.02_8504_0167", "verbatim_excerpt": "den alcoran, op pakandangan, aan ons ... op een plegtige wyse door aflegginge van den eed op haren alcoran", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26) & korpus cetak CD4; memadukan legitimasi Islam dan perjanjian adat."},
+    {"record_id": "ETN-CUL-015", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Denda Adat Dewan Penghulu Sungai Pagu", "place_std": "Sungai Pagu, Banda Sapuluah", "year_or_era": "1686", "cultural_practice": "Penjatuhan denda adat oleh para Penghulu Sungai Pagu terhadap pihak yang melanggar kesepakatan rantau", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8492, scan 0077", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8492/file/NL-HaNA_1.04.02_8492_0077", "verbatim_excerpt": "Ponglous van songij pago menjatuhkan denda adat kepada Radjas Duachelas dan Sapoeloeh Boeah Bandar", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menunjukkan yurisdiksi peradilan adat lintas rantau."},
+    {"record_id": "ETN-CUL-016", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Kato Pusako & Cupak Usali", "place_std": "Minangkabau", "year_or_era": "1965 (Tambo/Adat)", "cultural_practice": "Prinsip hukum adat 'Kato pusako' dan 'Cupak-Usali' sebagai ukuran keabsahan aturan nagari", "source_layer": "TAMBO_GEJALA", "source_citation": "Darwis Thaib Datuk Sidi Bandaro (1965), hlm. 119–121, darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md:L434–441", "na_scan_url": "", "verbatim_excerpt": "dimaksud dengan Kato-pusako ialah : segala ... Adat dalam bidang Tjupak-Usali.", "epistemic_note": "Sumber adat abad ke-20; dianalisis terpisah dari arsip VOC abad XVII–XVIII."},
+    {"record_id": "ETN-CUL-017", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Pesta Adat & Perkawinan Anak/Kemenakan Penghulu", "place_std": "Padang", "year_or_era": "Akhir Abad XVIII", "cultural_practice": "Perhelatan hari raya dan pesta perkawinan berhari-hari (feestdagen, bruiloften van dochters) di rumah pembesar Padang", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), Padang in het laatst der XVIIIe eeuw, Padang in het laatst der XVIIIe.md:L858–895", "na_scan_url": "", "verbatim_excerpt": "eene of andere frivole voorwendselen van feestdagen, bruiloften van dochters ... Gedurende zijne aanhoudende feesten", "epistemic_note": "Sumber cetak abad ke-19 yang merekam biaya sosial dan intensitas perjamuan pesta perkawinan elite Padang."},
+    {"record_id": "ETN-CUL-018", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Arsitektur Balai Musyawarah & Masjid Jami", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Syarat fisik nagari berupa balai (ruang sidang terbuka/bangunan adat) dan masjid hari Jumat (Vrijdagsmoskee)", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), De Minangkabausche Nagari, westenenk_nagari.md:L361–415", "na_scan_url": "", "verbatim_excerpt": "balai (raadzaal in de open lucht, grasplein; later ... masdjid en een balai bouwt, is een nagari.", "epistemic_note": "Sumber etnografi awal abad ke-20; berkorespondensi dengan penyebutan 'baleij' pada NA 7612_0265 (1663)."},
+    {"record_id": "ETN-CUL-019", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Kain Kebesaran & Hadiah Diplomasi", "place_std": "Padang Ganting, Kerinci, Manjuta", "year_or_era": "1668–1702", "cultural_practice": "Pemberian kain halus (basta brootchia, moeris, salempoeris, baaijties) sebagai tanda kehormatan dan pengikat perjanjian", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8368 scan 0448 & CD II hlm. 411", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8368/file/NL-HaNA_1.04.02_8368_0448", "verbatim_excerpt": "twee p=s basta brootchia, swarte; twee p=l d=o witte; ses p=s fijne gebleeckte moeris en een p=l gebleeckte salempoeris", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26) & CD2; memperlihatkan budaya material tekstil dalam diplomasi pedalaman–pesisir."},
+    {"record_id": "ETN-CUL-020", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Pembagian Mata Pencaharian Pedagang vs Penambang", "place_std": "Batipuah, Limo Kaum", "year_or_era": "1695", "cultural_practice": "Kontras sosial-ekonomi: Batipuah mayoritas pedagang (kooplieden), sedangkan Limo Kaum bertani dan mengolah tambang emas", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8366, scan 0090", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8366/file/NL-HaNA_1.04.02_8366_0090", "verbatim_excerpt": "Batipo heeft ... vier duijsend koppen, en welcke meest uijt kooplieden bestaan ... Tinno kouwen ... die haar met den Landbouw, en ook het bearbeijden der goudmijnen besighouden", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam spesialisasi budaya mata pencaharian antara gerbang niaga Batipuah dan pedalaman Limo Kaum."},
+    {"record_id": "ETN-CUL-021", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Denda Kerbau & Emas Pengantin", "place_std": "Padang, Pesisir Selatan", "year_or_era": "1678", "cultural_practice": "Penjatuhan denda adat berupa satu ekor kerbau dan satu tahil emas kepada pihak mempelai atas pelanggaran adat", "source_layer": "KORPUS_CETAK", "source_citation": "GM IV (Coolhaas, 1971), hlm. 262 / gm_corpus_filtered_1660_1789.csv", "na_scan_url": "https://resources.huygens.knaw.nl/generale_missiven", "verbatim_excerpt": "sijne misdaat met een buffel en een teyl gout aan den voorm. bruydegom ... te boeten", "epistemic_note": "Sumber cetak VOC: menunjukkan konversi pelanggaran adat menjadi pembayaran ritual kerbau dan emas."},
+    {"record_id": "ETN-CUL-022", "domain_theme": "RITUAL_MEMBANTAI_KERBAU", "sub_theme": "Kerbau Liar di Hutan Pesisir", "place_std": "Salido, Pesisir Selatan", "year_or_era": "1680–1688", "cultural_practice": "Kesaksian langsung keberadaan kerbau liar berukuran besar di semak belukar pedalaman sekitar pos tambang Salido", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), Ost-Indianische Reise-Beschreibung, docs/bsb10468472.txt:L5692", "na_scan_url": "", "verbatim_excerpt": "indem ich einen wilden ungeheuren Büffel-Ochsen gans grimmig aus dem Gebrisch sahe springen", "epistemic_note": "Sumber etnografi saksi mata abad ke-17 mengenai ekologi kerbau liar sebelum diburu atau disembelih."},
+    {"record_id": "ETN-CUL-023", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Budidaya Sirih & Pinang", "place_std": "Salido, Padang", "year_or_era": "1680–1688", "cultural_practice": "Penanaman luas pohon pinang (areca) dan pembungkusan buahnya dengan daun sirih (Siriboa / Betel) untuk dikunyah bersama kapur", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L7657–7691", "na_scan_url": "", "verbatim_excerpt": "So werden auch die Pinangh-over Areecka-Baume in grosser Menge ... Siriboa Blat/ welches die Portugiesen Betele nennen/ gewickelt/ und im Munde ge", "epistemic_note": "Sumber saksi mata abad ke-17 tentang konsumsi harian sirih-pinang di pantai barat Sumatra."},
+    {"record_id": "ETN-CUL-024", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Arak & Nasi Putih Harian", "place_std": "Salido, Pulau Cingkuk", "year_or_era": "1680–1688", "cultural_practice": "Konsumsi nasi tanak kering (druckenen gekochten Reiß) dan minuman sulingan arak atau tuak nira di pos pesisir", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L9382", "na_scan_url": "", "verbatim_excerpt": "Arack, außer dem ordinari lieben druckenen gekochten Reiß.", "epistemic_note": "Merekam pola makan pokok nasi kering serta minuman fermentasi/sulingan pada abad ke-17."},
+    {"record_id": "ETN-CUL-025", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Garam, Lada, & Pondok Garam Pantai", "place_std": "Salido, Bungo Pasang", "year_or_era": "1680–1688", "cultural_practice": "Pengolahan garam di gubuk pesisir pantai serta penggunaan garam dan lada tumbuk dalam bumbu masakan harian", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L12510 & L15785", "na_scan_url": "", "verbatim_excerpt": "Salz und gestoffener Pfeffer ... campirten wir am Strande in einer Salz-Kothe / so aus zwey Häusern bestunde", "epistemic_note": "Sumber abad ke-17 tentang pembuatan garam pantai dan bumbu lada-garam."},
+    {"record_id": "ETN-CUL-026", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Nasi, Ikan Kering, Pisang, & Telur", "place_std": "Pesisir & Lembah Agam", "year_or_era": "1865", "cultural_practice": "Menu pangan pokok masyarakat berupa nasi dengan ikan kering, pisang, telur, dan ayam sebagai lauk pelengkap", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), Travels in the East Indian Archipelago, docs/travelsineastind00bick.md:L13997", "na_scan_url": "", "verbatim_excerpt": "Rice is the chief article of food of the natives here, with dried fish and bananas, and a few eggs and chickens", "epistemic_note": "Pengamatan lapangan abad ke-19 mengenai komposisi pangan harian di darat Sumatra Barat."},
+    {"record_id": "ETN-CUL-027", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Gudang Garam & Beras di Pariaman", "place_std": "Agam, Pariaman", "year_or_era": "1694", "cultural_practice": "Perundingan penghulu Agam mengenai terbakarnya gudang garam dan beras (zout en rijst pakhuijs) sebagai penopang niaga darat–pesisir", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 1557, scan 0861", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@1557/file/NL-HaNA_1.04.02_1557_0861", "verbatim_excerpt": "om met de Pounglous van Agam te spreeken wegens het afbranden van t zout, en rijst pakhuijs", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menegaskan ketergantungan timbal balik beras pedalaman dan garam pesisir."},
+    {"record_id": "ETN-CUL-028", "domain_theme": "MAKANAN_PANGAN_JAMUAN", "sub_theme": "Pasokan Padi Gunung ke Pasar Padang", "place_std": "Padang, Pedalaman", "year_or_era": "1780–1790", "cultural_practice": "Pedagang pedalaman membawa beras dan perbekalan pangan dari pegunungan ke pasar pesisir Padang sesuai musim panen padi", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), Padang in het laatst der XVIIIe eeuw, docs/Padang in het laatst der XVIIIe.md:L838 & L945", "na_scan_url": "", "verbatim_excerpt": "dat het nu tijd werd om padi of rijst te planten ... welke zooveel rijst en andere provisien uit het gebergte medebrengen", "epistemic_note": "Sumber cetak abad ke-19 yang merekam ritme musim tanam padi dan suplai pangan gunung–pantai."},
+    {"record_id": "ETN-CUL-029", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Sumpah Keris & Air Garam", "place_std": "Salido, Painan, Padang", "year_or_era": "1680–1688", "cultural_practice": "Ritual sumpah kesetiaan di hadapan mangkuk porselen berisi air garam: pembesar melepas destar, mencelupkan ujung keris tiga kali, dan mengucap ikrar haram", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L14585–14610", "na_scan_url": "", "verbatim_excerpt": "eine Porcellanen Schale darinnen Wasser mit Salz vermischt ... entblöste seinen ander Seite tragenden Kris, tunckte dessen Spize drey mahl nach einander in die Schale ... maeu harram jadij hamba", "epistemic_note": "Kesaksian mata langsung paling rinci tentang tata cara sumpah minum air keris abad ke-17."},
+    {"record_id": "ETN-CUL-030", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Sumpah Para Penghulu di Atas Keris", "place_std": "Padang", "year_or_era": "1781", "cultural_practice": "Para regent dan penghulu Padang berkumpul dalam sidang dan mengangkat sumpah bersama di atas bilah keris mereka", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L936", "na_scan_url": "", "verbatim_excerpt": "en de overige Regenten bij mij in vergadering op hunne krissen zwoeren gezamelijk hun best te zullen doen", "epistemic_note": "Menunjukkan kesinambungan praktik sumpah keris dalam majelis penguasa Padang hingga akhir abad ke-18."},
+    {"record_id": "ETN-CUL-031", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Hukum Bangun & Denda Pelukaan", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Asas hukum pidana adat Minangkabau: pembunuhan dibayar dengan bangun (tebusan darah) dan pelukaan dengan pampas (ganti rugi)", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L2131", "na_scan_url": "", "verbatim_excerpt": "Salah boenoeah mambari bangoen; bij verwonding wordt vergoeding betaald", "epistemic_note": "Formulasi peribahasa hukum adat yang dicatat Westenenk untuk peradilan penghulu nagari."},
+    {"record_id": "ETN-CUL-032", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Harta Pusako & Hak Sawah Kemenakan", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Penguasaan sawah dan harta pusaka berada dalam hak kolektif kaum melalui garis ibu dan diwariskan kepada kemenakan (kamanakan)", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L387 & L778", "na_scan_url": "", "verbatim_excerpt": "rechthebbenden zijn in de harto poesako dier familie's ... de sawah's van de kamanakans", "epistemic_note": "Sumber etnografi awal abad ke-20 mengenai sistem matrilineal atas tanah pusaka."},
+    {"record_id": "ETN-CUL-033", "domain_theme": "ADAT_SUMPAH_HUKUM", "sub_theme": "Pengelolaan Rimbo & Djaring Nagari", "place_std": "Tilatang, Kamang (Agam)", "year_or_era": "1918", "cultural_practice": "Aturan hak ulayat hutan nagari (rimbo oerang nan sapoeloeah) serta pembagian wilayah perburuan/penangkapan di laras Tilatang dan Kamang", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L967 & L1007", "na_scan_url": "", "verbatim_excerpt": "In de laras Tilatang, bij Fort de Kock, heeft zelfs elke nagari, die rimbo heeft, dergelijke djaring's ... rimbo oerang nan sapoeloeah", "epistemic_note": "Merekam tata kelola hutan komunal nagari-nagari Agam."},
+    {"record_id": "ETN-CUL-034", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Atap Rumah Gadang Berbentuk Tanduk", "place_std": "Agam, Padang Panjang, Darek", "year_or_era": "1865", "cultural_practice": "Bangunan adat dan rumah di atas tiang panggung dengan bubungan melengkung tajam ke atas di kedua ujung menyerupai tanduk bulan sabit", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L13194–13222", "na_scan_url": "", "verbatim_excerpt": "They are perched upon posts like the houses. The ridge-pole, instead of being horizontal, curves up so high at each end, that the roof comes to have the form of a crescent with the horns pointing upward.", "epistemic_note": "Deskripsi visual abad ke-19 atas siluet atap gonjong khas pedalaman Minangkabau."},
+    {"record_id": "ETN-CUL-035", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Rumah Gadang & Lumbung Rangkiang", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Kompleks hunian kaum terdiri atas rumah gadang dan deretan lumbung padi rangkiang (katigo rangkiang rondjong pirai, loemboeang bapereng)", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L422 & L4225", "na_scan_url": "", "verbatim_excerpt": "katigo rangkiang róndjong pirai ... Roemah gadang, loemboeang bapèrèng", "epistemic_note": "Merekam pasangan fungsional rumah kaum dan lumbung ketahanan pangan nagari."},
+    {"record_id": "ETN-CUL-036", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Surau Tuanku & Masjid Nagari", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Keberadaan surau para tuanku sebagai pusat pengajaran agama di samping balai adat para penghulu dan masjid jami nagari", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L3749", "na_scan_url": "", "verbatim_excerpt": "de toeankoe's soerau, ten verdriete van de panghoeloe's en ten nadeele van de nagari-belangen", "epistemic_note": "Menggambarkan ketegangan ruang otoritas antara surau keagamaan dan balai penghulu."},
+    {"record_id": "ETN-CUL-037", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Aset Fisik Nagari: Balai, Pasar, & Loods", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Kelengkapan ruang publik nagari mencakup balai adat, masjid, lapangan pasar, los pasar (pasarloodsen), dan rumah nagari", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L3408–3409", "na_scan_url": "", "verbatim_excerpt": "Behalve hare bezittingen: balai en masdjid, pasar en pasarloodsen, nagarihuizen, schoolgebouwen", "epistemic_note": "Inventarisasi infrastruktur komunal nagari menjelang awal abad ke-20."},
+    {"record_id": "ETN-CUL-038", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Zona Pasar, Kampung Tionghoa, & Kota Padang", "place_std": "Padang", "year_or_era": "1781", "cultural_practice": "Tata ruang pelabuhan Padang: deretan rumah Eropa, permukiman Tionghoa, dan kawasan pasar tempat pedagang pribumi bermukim di tepi hutan belukar", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L108–117", "na_scan_url": "", "verbatim_excerpt": "door Chinesche woningen; en een klein eind verder begon de pasar of de wijk, waar voornamelijk de inlandsche handelaars woonden.", "epistemic_note": "Rekonstruksi spasial segregasi kampung dagang di Padang akhir abad ke-18."},
+    {"record_id": "ETN-CUL-039", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Pagger Kayu & Kubu Tambang Salido", "place_std": "Salido, Pulau Cingkuk", "year_or_era": "1680–1688", "cultural_practice": "Struktur pertahanan kayu palisade (pagger) bawah dan atas di kaki bukit tambang emas Salido dekat kampung Bungo Pasang", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L10020–10030", "na_scan_url": "", "verbatim_excerpt": "Bergkwercks niedern Pagger oder Fortreff, so unten am Berge gelegen ... Zwischen Sillida und Moero Cayman ist eine Negrey Pongo Passangh", "epistemic_note": "Sumber saksi mata langsung arsitektur kubu pagger dan toponim kampung sekitar Salido."},
+    {"record_id": "ETN-CUL-040", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Pembuatan Palisade Pagger Pulau Cingkuk", "place_std": "Pulau Cingkuk, Salido", "year_or_era": "1694", "cultural_practice": "Penebangan kayu setempat untuk memperbaiki gudang dan memancang pagar pertahanan pagger di Pulau Cingkuk dan Salido", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 1557, scan 0861", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@1557/file/NL-HaNA_1.04.02_1557_0861", "verbatim_excerpt": "Pakhuijis repareren en van t aldaar vallende hout, pallisaden tot de pagger kappen ... op P=lo Chinco, en sillida", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menunjukkan pemanfaatan kayu lokal untuk benteng pagar pantai."},
+    {"record_id": "ETN-CUL-041", "domain_theme": "ARSITEKTUR_RUANG_NAGARI", "sub_theme": "Sisa Rumah Gadang & Makam Raja Inderapura", "place_std": "Inderapura", "year_or_era": "Tambo / Modern", "cultural_practice": "Keberadaan tapak sejarah berupa sisa bangunan rumah gadang kerajaan dan kompleks makam raja-raja di Inderapura", "source_layer": "TAMBO_GEJALA", "source_citation": "Tambo Inderapura (2023), docs/TAMBO INDERAPURA_2023.md:L214", "na_scan_url": "", "verbatim_excerpt": "sisa bangunan rumah (rumah gadang) kerajaan, makam raja-raja Inderapura", "epistemic_note": "Sumber kajian tambo lokal yang memetakan memori ruang istana di pesisir selatan."},
+    {"record_id": "ETN-CUL-042", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Tata Cara Perkabungan & Nikah Ulang Janda", "place_std": "Salido, Padang", "year_or_era": "1680–1688", "cultural_practice": "Pengamatan abad ke-17 atas prosesi ratapan pemakaman dan praktik pernikahan kembali janda tidak lama setelah upacara penguburan suami", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L12655–12678", "na_scan_url": "", "verbatim_excerpt": "den Verlust des Mannes gar bald vergessen, indem sie gemeiniglich den andern oder dritten Tag nach den Begräbniß einen andern Bräutigam haben", "epistemic_note": "Catatan pengamatan langsung pengelana Eropa mengenai ritus penguburan dan ikatan perkawinan pesisir."},
+    {"record_id": "ETN-CUL-043", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Adat Melebarkan Daun Telinga Perempuan Agam", "place_std": "Fort de Kock (Agam)", "year_or_era": "1865", "cultural_practice": "Kebiasaan masa kecil anak perempuan di kampung sekitar Fort de Kock menyisipkan gulungan daun kaku ke sayatan cuping telinga untuk memanjangkannya", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L13292–13310", "na_scan_url": "", "verbatim_excerpt": "women at the kampong here at Fort de Kock. When young, an incision is made in the lobe, and a stiff leaf is rolled up, and thrust into it", "epistemic_note": "Sumber foto dan pengamatan etnografis abad ke-19 di dataran tinggi Agam."},
+    {"record_id": "ETN-CUL-044", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Perkawinan Perempuan Lokal & Pekerja Pos", "place_std": "Padang, Pesisir Barat", "year_or_era": "1755–1760", "cultural_practice": "Catatan keluarga rumah tangga pos pesisir yang mencakup lebih dari 40 perempuan dan anak-anak hasil perkawinan dengan pekerja dan serdadu", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 3962, scan 0454", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@3962/file/NL-HaNA_1.04.02_3962_0454", "verbatim_excerpt": "nog ruijm 40. vrouwen en kinderen die bij Retabliseeren van deese Plaats successivelijk aan nieuw overgesondene Dienaeren getrouwd", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam pembentukan keluarga lintas komunitas di pos pantai barat."},
+    {"record_id": "ETN-CUL-045", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Pengiriman Anak-Anak Pedagang ke Pesisir", "place_std": "Pedalaman, Padang", "year_or_era": "1702", "cultural_practice": "Tradisi keluarga pedagang kaya dan terpandang di darat mengirim anak-anak mereka turun berniaga ke pelabuhan Padang", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8368, scan 0446", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8368/file/NL-HaNA_1.04.02_8368_0446", "verbatim_excerpt": "alle Ervarene coopluijden, rijcke en aansienelijk luijden haar kinderen, ter Negotie nade beneden landen te laten afgaan", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); menggambarkan magang dagang lintas generasi antara darat dan rantau."},
+    {"record_id": "ETN-CUL-046", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Jaminan Perlindungan Anak & Kekerabatan Koalisi", "place_std": "Agam, Pariaman, Padang", "year_or_era": "1714", "cultural_practice": "Komitmen politik antar-negeri untuk menjaga ikatan pernikahan dan melindungi anak-anak utusan yang dikirim ke pesisir", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8083, scan 0425", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8083/file/NL-HaNA_1.04.02_8083_0425", "verbatim_excerpt": "zoodanige trouwd althoos in een goed geheugen en hunne afgesondene kinderen onder goede protectie tesullen houden", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); memperlihatkan peran ikatan keluarga dalam diplomasi Agam–Pariaman."},
+    {"record_id": "ETN-CUL-047", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Pengukuhan Nama & Gelar Penghulu di Balai", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Prosesi adat pengangkatan penghulu (verheffing tot panghoeloe) yang diputuskan secara mufakat di balai dan diketahui seluruh anak kemenakan", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L361–363 & L1869", "na_scan_url": "", "verbatim_excerpt": "rijk is waarlijk de panghoeloe, niet door goud maar door familieleden en familiegoed, door (de kennis van) adat", "epistemic_note": "Menegaskan ukuran martabat daur kepemimpinan adat Minangkabau berbasis kaum dan pengetahuan adat."},
+    {"record_id": "ETN-CUL-048", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Pandai Emas, Perak, Keris, & Bedil Minangkabau", "place_std": "Agam, Pedalaman", "year_or_era": "1865", "cultural_practice": "Keahlian penduduk pedalaman dalam menempa perhiasan emas-perak serta menambang, melebur besi, dan membuat bilah keris, meriam, dan senapan lontak sendiri", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L15855–15862", "na_scan_url": "", "verbatim_excerpt": "The skilful work of these people in silver and gold ... They were also very skilful in the manufacture of kris-blades, cannon, and matchlocks — mining, smelting, and forging the iron entirely themselves.", "epistemic_note": "Kesaksian abad ke-19 tentang kemandirian teknologi metalurgi dan kerajinan senjata di darat."},
+    {"record_id": "ETN-CUL-049", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Busana Sarong Terbuka di Sisi Kanan", "place_std": "Fort de Kock (Agam)", "year_or_era": "1865", "cultural_practice": "Cara mengenakan kain sarong oleh penduduk sekitar Fort de Kock yang disimpulkan di pinggang dan terbuka di sisi kanan saat melangkah", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L13285–13290", "na_scan_url": "", "verbatim_excerpt": "tucked under, so as to form a rude knot. As the sarong is thus open on the right side, it is thrown apart higher than the knee at every step", "epistemic_note": "Detail etnografis cara berpakaian sehari-hari di dataran tinggi Agam."},
+    {"record_id": "ETN-CUL-050", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Pakaian Merah Cerah Hari Pasar", "place_std": "Kayu Tanam, Pedalaman", "year_or_era": "1865", "cultural_practice": "Kebiasaan warga mengenakan busana berwarna merah menyala (bright red) dan warna-warna semarak saat menghadiri hari pasar dan perayaan", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L13112 & L15848", "na_scan_url": "", "verbatim_excerpt": "Their holiday dress here as elsewhere is a bright red ... on all market-days and festive occasions they array themselves in as gaudy colors", "epistemic_note": "Menggambarkan preferensi warna busana publik pada hari pekan di jalur Padang–Darek."},
+    {"record_id": "ETN-CUL-051", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Perajin Emas & Perak Asal Agam di Padang", "place_std": "Padang, Agam", "year_or_era": "1780–1790", "cultural_practice": "Spesialisasi kelompok perantau Agam di kota Padang sebagai tukang emas dan pandai perak (goud- en zilversmeden)", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L827", "na_scan_url": "", "verbatim_excerpt": "de goud- en zilversmeden zijn Agammers; dus is Padang een verzameling van volkeren uit het rondsom gelegen land", "epistemic_note": "Sumber cetak abad ke-19 mengenai diaspora keahlian pandai emas Agam di pesisir."},
+    {"record_id": "ETN-CUL-052", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Penyerahan Keris Tanda Takluk Politik", "place_std": "Painan, Salido", "year_or_era": "1680–1688", "cultural_practice": "Penyerahan senjata keris (Kriſſe) oleh para pemimpin lokal kepada komandan ekspedisi sebagai simbol penghentian perang dan permohonan pengampunan", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L16062", "na_scan_url": "", "verbatim_excerpt": "nicht allein die Kriſſe vom Herrn Ober Befehlbaber angenommen und ihnen Perdon", "epistemic_note": "Memperlihatkan posisi keris bukan sekadar senjata tajam melainkan lambang kedaulatan pribadi."},
+    {"record_id": "ETN-CUL-053", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Pencurian Houwer, Musket, & Snaphaan", "place_std": "Pariaman, Agam", "year_or_era": "1694", "cultural_practice": "Senjata api dan senjata tajam yang beredar di pos pantai barat: pedang pendek (houwer), musket, senapan lontak (snaphaan), dan karabin", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 1557, scan 0860", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@1557/file/NL-HaNA_1.04.02_1557_0860", "verbatim_excerpt": "uijt'sComp:s pagger een houwer, een musquet, een snaphaan, en een Carbijn gestoolen", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam ragam persenjataan yang melintasi pos pesisir dan pedalaman."},
+    {"record_id": "ETN-CUL-054", "domain_theme": "BUSANA_TEKSTIL_SENJATA", "sub_theme": "Destar Saluk Puncak Gunung Berapi & Keris", "place_std": "Inderapura", "year_or_era": "Tambo / Adat", "cultural_practice": "Atribut kebesaran pemimpin adat berupa ikat kepala saluk menyerupai puncak gunung berapi dan sebilah keris di pinggang", "source_layer": "TAMBO_GEJALA", "source_citation": "Tambo Inderapura (2023), docs/TAMBO INDERAPURA_2023.md:L490", "na_scan_url": "", "verbatim_excerpt": "bersaluk seperti puncak gunung berapi, berkeris, menjadi kebesaran oleh mereka itu.", "epistemic_note": "Sumber tambo pesisir selatan yang melukiskan simbolisme busana kebesaran adat."},
+    {"record_id": "ETN-CUL-055", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Sawah Berundak & Irigasi Lereng Merapi", "place_std": "Agam, Singkarak", "year_or_era": "1865", "cultural_practice": "Teknik pertanian sawah berteras-teras rapi dengan pengairan gravitasi di lereng Gunung Merapi yang menghadap Danau Singkarak", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L13230–13239", "na_scan_url": "", "verbatim_excerpt": "This acclivity is very nicely terraced, and the water is ... rice-fields. Near the crest of the col we could look down the flanks of the Merapi to Lake Sinkara", "epistemic_note": "Pengamatan teknologi irigasi sawah berteras di jantung Luhak Agam dan Tanah Datar."},
+    {"record_id": "ETN-CUL-056", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Kebun Lada Bulat & Lada Panjang", "place_std": "Salido, Pesisir Selatan", "year_or_era": "1680–1688", "cultural_practice": "Budidaya dua jenis tanaman lada oleh penduduk pesisir: lada bulat dan lada panjang yang merambat pada tanaman penopang", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L10032–10038", "na_scan_url": "", "verbatim_excerpt": "in welcher schöne Pfeffer-Garten angebauet sind: Es ist aber der Pfeffer zweyerley/ rund und langer.", "epistemic_note": "Kesaksian abad ke-17 mengenai agronomi lada rakyat di sekitar Salido."},
+    {"record_id": "ETN-CUL-057", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Penambangan Emas & Pencucian Pasir Sungai", "place_std": "Salido, Sungai Pagu", "year_or_era": "1680–1688", "cultural_practice": "Teknik tradisional masyarakat mendulang serpihan emas murni (gediegene Flämlein Gold) dari pasir sungai dan lereng tambang", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L6706 & L10325", "na_scan_url": "", "verbatim_excerpt": "Ob nun zwar in dieser gediegene Flämlein Gold ausgewaschen worden ... Bergwerck Sillidaſe Tambangh", "epistemic_note": "Catatan ahli uji emas (assaijeur) VOC tentang keterampilan pendulangan emas tradisional."},
+    {"record_id": "ETN-CUL-058", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Pelayaran Perahu Pantjalling di Pesisir", "place_std": "Air Haji, Pesisir Selatan", "year_or_era": "1738–1739", "cultural_practice": "Penggunaan perahu layar lokal jenis pantjalling untuk mengangkut hasil bumi dan menjaga patroli pesisir antara Padang dan Air Haji", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8539, scan 0116 & 0302", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8539/file/NL-HaNA_1.04.02_8539_0116", "verbatim_excerpt": "de pantjalling de beschermer ... Pantjalling D' talmerije welk kieltje uE ten spoedighten na Adjerhadja", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam tipe perahu layar cepat yang lazim di pesisir barat."},
+    {"record_id": "ETN-CUL-059", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Kapal Snaauw & Perahu Niaga Pesisir", "place_std": "Padang, Pulau Cingkuk", "year_or_era": "1781", "cultural_practice": "Aktivitas pelayaran menggunakan kapal snaauw, banting, dan perahu dagang Cina serta lokal yang keluar-masuk pelabuhan Padang", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L329 & L430", "na_scan_url": "", "verbatim_excerpt": "Een snaauw is een thans weinig bekend vaartuig ... met een Chineesch vaartuig", "epistemic_note": "Sumber cetak abad ke-19 mengenai tipologi armada niaga di pantai barat."},
+    {"record_id": "ETN-CUL-060", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Panen Padi Sebelum Perjalanan ke Pesisir", "place_std": "Suruaso, Darek", "year_or_era": "1720", "cultural_practice": "Keterikatan agenda diplomatik dan perjalanan utusan pedalaman pada selesainya musim panen padi (Padij of rijs) di sawah", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8510, scan 0021", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8510/file/NL-HaNA_1.04.02_8510_0021", "verbatim_excerpt": "soo haast de Padij of rijs, die althans daer op staat, sal sijn ingeoeght. Van den Minancaboesen Vorsten Radja tot sourouassa", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); memperlihatkan bagaimana kalender panen padi mengatur mobilitas utusan darat."},
+    {"record_id": "ETN-CUL-061", "domain_theme": "MARITIM_PERTANIAN_NAFKAH", "sub_theme": "Bagi Hasil Tambang Emas Adat 15/16 : 1/16", "place_std": "Agam, Hulu Tiku", "year_or_era": "1697", "cultural_practice": "Aturan adat pengusahaan tambang emas di pedalaman Agam hulu Tiku yang membagi 15/16 hasil untuk penambang dan 1/16 bagi pemilik hak tambang", "source_layer": "KORPUS_CETAK", "source_citation": "GM V (Coolhaas, 1975), hlm. 844 / GeneraleMissiven_5.md L38530–38532", "na_scan_url": "https://resources.huygens.knaw.nl/generale_missiven", "verbatim_excerpt": "15/16 voor de werckers en 1/16 voor den eygenaer der goudmijn", "epistemic_note": "Sumber cetak VOC yang merekam norma bagi hasil ekonomi rakyat di hulu Agam–Tiku."},
+    {"record_id": "ETN-CUL-062", "domain_theme": "KESENIAN_PERMAINAN_BUDAYA", "sub_theme": "Sabung Ayam di Hari Pasar (Paffaers)", "place_std": "Salido, Painan, Pesisir Barat", "year_or_era": "1680–1688", "cultural_practice": "Kegemaran besar pada sabung ayam (Hahnen fechten) di pasar-pasar dengan taruhan uang tinggi serta perawatan khusus ayam aduan dalam sangkar terpisah", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L13755–13830", "na_scan_url": "", "verbatim_excerpt": "ein sonderlich Plaisier im Hahnen fechten/ mit welchen sie öffters ein grosses Geld verspielen/ insonderheit auff den Paffaers oder Märckten", "epistemic_note": "Kesaksian mata abad ke-17 mengenai permainan rakyat dan ekonomi taruhan di arena pasar pesisir."},
+    {"record_id": "ETN-CUL-063", "domain_theme": "KESENIAN_PERMAINAN_BUDAYA", "sub_theme": "Protokol Tembakan Meriam & Utusan Melayu", "place_std": "Baros, Pesisir Utara", "year_or_era": "1695", "cultural_practice": "Tata cara penyambutan pelabuhan dengan melepas jangkar, mengibarkan bendera, melepaskan 1–3 tembakan meriam isyarat, lalu mengirim perantara Melayu ke darat", "source_layer": "HTR_DIVERIFIKASI_PENELITI", "source_citation": "NA VOC 1.04.02 inv. 8364, scan 0360", "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8364/file/NL-HaNA_1.04.02_8364_0360", "verbatim_excerpt": "de vlagge waijende, een, twe, a drie Canon schooten doen, wanneer een, off meer maleijers ... naar land send", "epistemic_note": "HTR telah diverifikasi peneliti (2026-12-26); merekam etiket komunikasi maritim antara kapal dan penguasa pelabuhan."},
+    {"record_id": "ETN-CUL-064", "domain_theme": "KESENIAN_PERMAINAN_BUDAYA", "sub_theme": "Parade Kehormatan & Hari Raya Pesisir", "place_std": "Padang, Pedalaman", "year_or_era": "1865", "cultural_practice": "Perayaan resmi dan keramaian adat di Padang yang memadukan barisan kehormatan, pakaian kebesaran berhias emas, serta iring-iringan pembesar lokal", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L15330–15351", "na_scan_url": "", "verbatim_excerpt": "After the parade the governor, as the representative of the king, received the congratulations of all the ... gold lace", "epistemic_note": "Pengamatan abad ke-19 mengenai seremonial politik dan tontonan publik di pusat kota Padang."},
+    {"record_id": "ETN-CUL-065", "domain_theme": "KESENIAN_PERMAINAN_BUDAYA", "sub_theme": "Sajak & Pepatah Adat dalam Musyawarah", "place_std": "Minangkabau / Nagari", "year_or_era": "1918", "cultural_practice": "Penyampaian keputusan adat dan batas hukum melalui ungkapan puitis serta pepatah-petitih yang dihafal para penghulu di balai", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "L.C. Westenenk (1918), docs/westenenk_nagari.md:L1867–1875", "na_scan_url": "", "verbatim_excerpt": "kajo dèi barili djan poesako ... rijk is waarlijk de panghoeloe, niet door goud maar door familieleden", "epistemic_note": "Menunjukkan tradisi lisan sastra adat sebagai instrumen otoritas budaya di nagari."},
+    {"record_id": "ETN-CUL-066", "domain_theme": "KESENIAN_PERMAINAN_BUDAYA", "sub_theme": "Salute Meriam & Sambutan di Pagger Salido", "place_std": "Salido, Pulau Cingkuk", "year_or_era": "1680–1688", "cultural_practice": "Upacara penerimaan tamu terhormat di gerbang kubu pagger dengan tiga kali tembakan salvo senapan dan dentuman meriam", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "J.W. Vogel (1690), docs/bsb10468472.txt:L10080", "na_scan_url": "", "verbatim_excerpt": "niedern Pagger angelanget/ wurden sie mit Losung des Geschußes u. dreymaliger Salve", "epistemic_note": "Merekam seremonial penyambutan suara meriam dan salvo di pesisir selatan."},
+    {"record_id": "ETN-CUL-067", "domain_theme": "KESENIAN_PERMAINAN_BUDAYA", "sub_theme": "Pasar Pekanan sebagai Ruang Pertukaran Sosial", "place_std": "Kayu Tanam, Agam", "year_or_era": "1865", "cultural_practice": "Hari pasar mingguan berfungsi sebagai ruang pertemuan warga desa-desa sekitar yang datang berbusana pesta sambil berjual-beli hasil kebun", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "A.S. Bickmore (1868), docs/travelsineastind00bick.md:L13112 & L13963", "na_scan_url": "", "verbatim_excerpt": "Here it was market-day, and, while we stopped to rest ... Their holiday dress here as elsewhere is a bright red.", "epistemic_note": "Menyoroti fungsi ganda pasar nagari sebagai ruang ekonomi sekaligus ruang perayaan sosial."},
+    {"record_id": "ETN-CUL-068", "domain_theme": "DAUR_HIDUP_PERHELATAN", "sub_theme": "Perjamuan Hari Raya & Penghormatan Tamu", "place_std": "Padang", "year_or_era": "1781", "cultural_practice": "Tradisi tuan rumah bangsawan Padang menyelenggarakan jamuan hari raya beruntun sebagai penanda kehormatan dan ikatan sosial antarelite", "source_layer": "ETNOGRAFI_PRINTED", "source_citation": "E. Netscher (1881), docs/Padang in het laatst der XVIIIe.md:L858–895", "na_scan_url": "", "verbatim_excerpt": "feestdagen, bruiloften van dochters ... Gedurende zijne aanhoudende feesten", "epistemic_note": "Memperlihatkan peran perhelatan berkala dalam mempertahankan jaringan prestise di Padang akhir abad ke-18."}
+  ],
+  "bg_catalog": [
+    {"catalog_id": "BG-01", "series": "VBG Deel XLI", "author_year": "E. Netscher (1881)", "title": "Padang in het laatst der XVIIIe eeuw", "local_status": "TERSEDIA_LOKAL", "local_path_or_url": "docs/Padang in het laatst der XVIIIe.md", "focus": "Administrasi Padang akhir abad XVIII, warga, budak, & struktur sosial"},
+    {"catalog_id": "BG-02", "series": "Monograf Etnografi / Encyclopaedisch Bureau", "author_year": "L.C. Westenenk (1918)", "title": "De Minangkabausche Nagari", "local_status": "TERSEDIA_LOKAL", "local_path_or_url": "docs/westenenk_nagari.md", "focus": "Daftar suku (soekoe), laras, dan pemetaan nagari Sumatra Barat"},
+    {"catalog_id": "BG-03", "series": "Tambo / Adat", "author_year": "Darwis Thaib Dt. Sidi Bandaro (1965)", "title": "Seluk Beluk Adat Minangkabau Bagian I (hlm. 112–121)", "local_status": "TERSEDIA_LOKAL", "local_path_or_url": "docs/darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md", "focus": "Struktur penghulu suku dan crosswalk gejala adat"},
+    {"catalog_id": "BG-04", "series": "VBG / TBG (Target Unduhan)", "author_year": "E. Francis (1839)", "title": "Korte beschrijving van het Nederlandsch grondgebied ter Westkust Sumatra", "local_status": "BELUM_DIUNDUH_TARGET_OPEN_ACCESS", "local_path_or_url": "Tijdschrift voor Neerland's Indie / Delpher", "focus": "Sensus awal penduduk, soekoe, dan distrik Painan–Indrapura–Padang"},
+    {"catalog_id": "BG-05", "series": "VBG Deel XXX / TBG (Target Unduhan)", "author_year": "H. von Rosenberg (1854–1863)", "title": "Beschrijving van het eiland Nias / De Mentawei-eilanden", "local_status": "BELUM_DIUNDUH_TARGET_OPEN_ACCESS", "local_path_or_url": "Archive.org / Delpher (VBG XXX)", "focus": "Demografi, marga/klan, dan sistem perbudakan Nias–Mentawai"},
+    {"catalog_id": "BG-06", "series": "TBG / Indische Gids (Target Unduhan)", "author_year": "P.J. Kooreman (1892–1900)", "title": "De feitelijke toestand in het gouvernementsgebied van Sumatra's Westkust", "local_status": "BELUM_DIUNDUH_TARGET_OPEN_ACCESS", "local_path_or_url": "Delpher / Koninklijke Bibliotheek", "focus": "Struktur soekoe, penghoeloe, dan statistik nagari"},
+    {"catalog_id": "BG-07", "series": "TBG / BKI (Target Unduhan)", "author_year": "E.B. Kielstra (1887–1892)", "title": "Sumatra's Westkust van 1819–1849", "local_status": "BELUM_DIUNDUH_TARGET_OPEN_ACCESS", "local_path_or_url": "KITLV / Brill Open Access / Delpher", "focus": "Dinamika distrik pesisir dan pedalaman awal abad XIX"},
+    {"catalog_id": "BG-08", "series": "VBG / TBG (Target Unduhan)", "author_year": "J.L. van der Toorn (1885–1891)", "title": "Aantekeningen uit het Minangkabausch volksleven", "local_status": "BELUM_DIUNDUH_TARGET_OPEN_ACCESS", "local_path_or_url": "Archive.org / DBNL", "focus": "Etnografi kehidupan masyarakat dan adat Minangkabau"}
+  ],
+  "gaps_bundle": {
+  "module": "/atlas/riset/etnografi/",
+  "separation_policy": "Terpisah penuh dari tesis S2 akuntansi kritis (Calculative Enclosure Salido).",
+  "key_ethnographic_gaps": [
+    {
+      "gap_id": "GAP-ETN-01",
+      "title": "Aktor Lokal NA 9372 Hanya Dilabeli 'Maleyers' Tanpa Sebaran Suku",
+      "detail": "Sutan Rajo Bano, Radja Mare, Radja Gumayang, Sipinge [?], Soetan Barat, Mananti Pier, dan Jndje Plouwan dicatat tanpa klan matrilineal (suku).",
+      "fieldwork_target": "Cocokkan silsilah nagari di Salido, Painan, dan Batang Kapas serta bandingkan dengan tabel suku Westenenk (1918)."
+    },
+    {
+      "gap_id": "GAP-ETN-02",
+      "title": "Celah Demografi Permukiman Painan–Salido Abad XVII–XVIII",
+      "detail": "Arsip VOC mencatat elite (Raja Karbo, Sri Nara) dan benteng/tambang, tetapi jarang mencatat jumlah rumah tangga/penduduk sipil nagari secara konsisten.",
+      "fieldwork_target": "Verifikasi scan NA 8498, 8503, 8542, 8497 serta unduh E. Francis (1839) & Kooreman (1892) sebagai pembanding abad XIX."
+    },
+    {
+      "gap_id": "GAP-ETN-03",
+      "title": "Asal Marga/Desa Diaspora Budak Nias ('t Niasse quartier)",
+      "detail": "Buku polisi/yudisial Padang menyebut vrije Niassers dan Intje Amat (1736), tetapi tidak merinci asal marga/ori di Nias Utara maupun Selatan.",
+      "fieldwork_target": "Unduh VBG XXX H. von Rosenberg dan silangkan dengan traktat Joannes Sas (CD IV 1693)."
+    },
+    {
+      "gap_id": "GAP-ETN-04",
+      "title": "Ketimpangan Pelaporan Suku Spesifik vs Hitungan Souccos Anonim di Arsip VOC",
+      "detail": "Arsip VOC kerap mencatat jumlah suku per nagari secara anonim (seperti 9 nagari Batipuah–Singkarak pada NA 8504_0106–0107) atau 4 suku utama pesisir selatan (Malayu, Panai, Kampai, Tiga Laras), sementara istilah Piliang, Caniago, Bodi, Guci, dan Bendang mencatat 0 kemunculan dalam sapuan 2.012 zip HTR dan 46 korpus cetak.",
+      "fieldwork_target": "Periksa citra NA 8553_0209/0451 (5 gelar suku Panyalai, Magek, Jambak, Tanjuang, Sikumbang) dan NA 8368_0186 (Sungai Pagu) serta silangkan dengan inventarisasi suku per nagari dalam Westenenk (1918)."
+    },
+    {
+      "gap_id": "GAP-ETN-05",
+      "title": "Kesenjangan Leksikal Abad XIX–XX (Tuan Gadang, Basa Ampek Balai, Maninjau) vs Korpus VOC",
+      "detail": "Istilah adat populer dalam Tambo dan etnografi kolonial akhir (Tuan Gadang Batipuah, Basa Ampek Balai, serta Maninjau) tidak muncul secara harfiah di korpus VOC abad XVII–XVIII (0 hit), meskipun tempat-tempat penyangganya (Batipuah, Sungai Tarab, Suruaso, Padang Ganting, Pariangan, Sumanik) aktif berkorespondensi.",
+      "fieldwork_target": "Pertahankan pemisahan lapis antara sumber primer VOC (HTR_UNCHECKED / KORPUS_CETAK) dan literatur adat/etnografi abad XIX–XX tanpa pemaksaan proyeksi mundur."
+    }
+  ]
+},
+  "places_registry": {
+  "schema": "westkust_places_v2/1.0",
+  "note": "Registri tempat terpadu v2 (aditif di atas R1 Painan dan 14 simpul tempat G6 + 28 tempat Ranji 3D + lokus Salido & Rantau Timur). Ejaan sumber asli dipertahankan.",
+  "places": [
+    {
+      "place_id": "PL-PAINAN",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-XE2F421651F78A2",
+        "TOPONYM:TP-X7A44F2364CF036",
+        "TOPONYM:TP-X9ED3CE91AF07DA",
+        "TP-XE2F421651F78A2",
+        "TP-X7A44F2364CF036",
+        "TP-X9ED3CE91AF07DA",
+        "PL-PIENEN-PENDING",
+        "PIENEN-PENDING",
+        "PLACE:PAINAN"
+      ],
+      "canonical_label": "Painan",
+      "source_variants": [
+        "Painan",
+        "Pynen",
+        "Peinen",
+        "Pienen",
+        "Peynang",
+        "Paijnang",
+        "Pijnang",
+        "Peinang",
+        "Painang"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.347,
+      "lon": 100.576,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi IV (Painan & Bungo Pasang; varian ejaan Peinen/Pienen/Peynang/Peinang disatukan); hak vryheer dipegang Sultan Sampurna / Radja Carbou (CD III CDXLVII, 10 Mar 1681).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PAINAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "CONFLATED_UNDER_ESTA_390_KEPT_SEPARATE"
+    },
+    {
+      "place_id": "PL-TIKU",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C002",
+        "TP-C002",
+        "PLACE:TIKU"
+      ],
+      "canonical_label": "Tiku",
+      "source_variants": [
+        "Tiku?",
+        "Tico",
+        "Ticou",
+        "Tykou",
+        "Ticow",
+        "Bandaer Calipha",
+        "Bandar Chalifah",
+        "Bhandar Califa",
+        "Bandhaer Galiffa",
+        "Galiffa"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": -0.402,
+      "lon": 99.927,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Bandar pesisir utara (Tico/Ticou; disebut Bandaer Calipha / Bandhaer Galiffa / Bandar Chalifah dalam firman dan surat 1641, 1648, 1664 — DR1640-1641 L22823-22844 'dese vier genoemde steeden', DR1647-1648, DR1664 L3615-3622) pada koridor Aceh–Pariaman–Padang dalam Dagh-Register & Ranji 3D.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TIKU",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-ACEH",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C001",
+        "TP-C001",
+        "PLACE:ATJEH"
+      ],
+      "canonical_label": "Aceh",
+      "source_variants": [
+        "Atchin?",
+        "Atjeh",
+        "Atchin",
+        "Achin",
+        "Acheh",
+        "Atchien"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 5.548,
+      "lon": 95.324,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Kesultanan Aceh Darussalam; pemegang otoritas awal atas panglima/Tol Pantai Barat sebelum kontrak VOC 1663–1667.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-ACEH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_35"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-PARIAMAN",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C003",
+        "TP-C003",
+        "PLACE:PRIAMAN"
+      ],
+      "canonical_label": "Pariaman",
+      "source_variants": [
+        "Priaman?",
+        "Priaman",
+        "Pariaman",
+        "Priamang",
+        "Priamangs"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": -0.625,
+      "lon": 100.12,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pelabuhan pesisir tengah-utara yang terhubung ke konflik Ulakan–Pasaman–Batipuah dan jaringan Padang.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PARIAMAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-INDRAPURA",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C004",
+        "TP-C004",
+        "PLACE:INDRAPURA"
+      ],
+      "canonical_label": "Indrapura",
+      "source_variants": [
+        "Indrapoura?",
+        "Indrapoura",
+        "Indrapoera",
+        "Indopuro",
+        "Indrapura"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -2.073,
+      "lon": 100.935,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi VII; kesultanan pesisir otonom (Keyser Mametchia, Raja Perempuan) yang berinteraksi dengan VOC, Banten, dan EIC.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-INDRAPURA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_165"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-SALIDO",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C005",
+        "TP-C005",
+        "PLACE:SILLIDA"
+      ],
+      "canonical_label": "Salido (Koridor Muara–Cingkuk)",
+      "source_variants": [
+        "Sillida?",
+        "Sillida",
+        "Salida",
+        "Silledo",
+        "Selida",
+        "Zillida",
+        "Zillidase"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.32,
+      "lon": 100.558,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi III; dewan lokal berimbangan 4 Sungai Pagu + 4 XIII Koto di bawah Panglima Sri Nara dan lokasi Hooge Raad 1687.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SALIDO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_390"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-MANJUTO",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-C006",
+        "TP-C006",
+        "PLACE:MENJUTA"
+      ],
+      "canonical_label": "Manjuto",
+      "source_variants": [
+        "Majutta?",
+        "Majutta",
+        "Majuta",
+        "Menjuta",
+        "Majutte",
+        "Mandjuto"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -2.418,
+      "lon": 101.077,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Satuan lada selatan yang berbatasan dengan Indrapura dan terkena penyitaan gerechtigheid VOC (f 165).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-MANJUTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PADANG",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X678C2728B3D0CD",
+        "TP-X678C2728B3D0CD",
+        "PLACE:PADANG"
+      ],
+      "canonical_label": "Padang",
+      "source_variants": [
+        "Padang",
+        "Padangh",
+        "Padangs"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.947,
+      "lon": 100.354,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Kantor utama VOC Westkust; akta CD4 DXCVII (19 Jun 1698) membedakan Panglima-radja, Dato Bandhara Padang, Radja d'Ilier, Radja de Padang, dan Radja Darat.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PADANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_292"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-BAROS",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X442C62F4780D6A",
+        "TP-X442C62F4780D6A",
+        "PLACE:BAROS"
+      ],
+      "canonical_label": "Baros",
+      "source_variants": [
+        "Baros",
+        "Barus",
+        "Baroos",
+        "Baroes"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 2.008,
+      "lon": 98.404,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pelabuhan kapur barus & kemenyan di utara dengan pasangan dualistik Radia d'Ilhier (Mage Radia) dan Radia d'Houlou (CD3 DXXXII / CD4 DXCIX).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BAROS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_46"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-SINGKIL",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X6F7980ED2D9EB7",
+        "TP-X6F7980ED2D9EB7"
+      ],
+      "canonical_label": "Singkil",
+      "source_variants": [
+        "Sinckel",
+        "Sinkil",
+        "Singkel",
+        "Singkil"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 2.283,
+      "lon": 97.8,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SINGKIL",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_391"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-KOTO_TANGAH",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X00A67C86BF43DE",
+        "TP-X00A67C86BF43DE",
+        "PLACE:COTTATENGA"
+      ],
+      "canonical_label": "Koto Tangah",
+      "source_variants": [
+        "Cottatenga",
+        "Cotatenga",
+        "Cotta Tenga",
+        "Colatenga",
+        "Cottatengers"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.84,
+      "lon": 100.34,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Federasi utara Padang (glosa peneliti: kini Kecamatan Koto Tangah, Padang).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOTO_TANGAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BATAVIA",
+      "legacy_toponym_keys": [
+        "TOPONYM:TP-X7A04CB4B83EFBA",
+        "TP-X7A04CB4B83EFBA"
+      ],
+      "canonical_label": "Batavia",
+      "source_variants": [
+        "Batavia",
+        "Battavia",
+        "Casteel Batavia"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": -6.135,
+      "lon": 106.813,
+      "registry_status": "CANONIAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATAVIA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_47"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-TARUSAN",
+      "legacy_toponym_keys": [
+        "PLACE:TARUSAN"
+      ],
+      "canonical_label": "Tarusan",
+      "source_variants": [
+        "Troessang",
+        "Troussan",
+        "Troessangh",
+        "Trousan"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.21,
+      "lon": 100.46,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi I; dipimpin Sultan Besar & Radja Hitam, penerima kuota garam 12 coijangs.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TARUSAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BAYANG",
+      "legacy_toponym_keys": [
+        "PLACE:BAYANG"
+      ],
+      "canonical_label": "Bayang–Lumpo",
+      "source_variants": [
+        "Bayang",
+        "Bajangh",
+        "Lompo",
+        "Lumpo"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.275,
+      "lon": 100.545,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi II; Bayang nan Tujuh terhubung ke XIII Koto, kuota garam 8 coijangs.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BAYANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PULAU_CINGKUK",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Pulau Cingkuk",
+      "source_variants": [
+        "Poelo Chinco",
+        "Chinco",
+        "Poulo Chingko",
+        "Pulau Chinco"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.331,
+      "lon": 100.546,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pulau benteng, gudang, secunde, dan titik transit budak/emas VOC untuk tambang Salido.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PULAU_CINGKUK",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_317"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-TAMBANG_SALIDO",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Tambang Emas Salido (Boven/Beneden Pagger)",
+      "source_variants": [
+        "Tambang",
+        "aande Tambang",
+        "Sillidase Goudmijn",
+        "Zilidase goutmijn"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.31,
+      "lon": 100.625,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Enklave tambang emas-perak dengan Boven/Beneden Pagger (1682), 20 akta visum (1736–1737), dan likuidasi 26 Jan 1738.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TAMBANG_SALIDO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-KROONENBURG",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Pos Kroonenburg (Salido)",
+      "source_variants": [
+        "Croonenburg",
+        "Cronenburg",
+        "Kroonenburg"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.326,
+      "lon": 100.562,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pos pertahanan daratan Salido (1721–1742) yang tetap bertahan sesudah pembongkaran pagar tambang 1738.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KROONENBURG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BUNGO_PASANG",
+      "legacy_toponym_keys": [
+        "PLACE:BONGA_PASSAN"
+      ],
+      "canonical_label": "Bungo Pasang",
+      "source_variants": [
+        "Bonga Passan",
+        "Bonge Passang",
+        "Bongepassang",
+        "Bungo Pasang"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.375,
+      "lon": 100.592,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pasangan ruang Painan di pesisir selatan (DR1663 × Darwis Thaib 1965).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BUNGO_PASANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BANDA_SAPULUAH",
+      "legacy_toponym_keys": [
+        "PLACE:BANDAR_X"
+      ],
+      "canonical_label": "Banda Sapuluah (Sepuluh Bandar)",
+      "source_variants": [
+        "Sapoelaboad",
+        "Sapoelo Boabandaars",
+        "Banda Sapuluah",
+        "10 Bandar",
+        "thien handel plaats"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.62,
+      "lon": 100.68,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi V; federasi empat suku (Maleyo, Tigalares, Panny, Campey) dengan sabuk pantai 100 roeden (CDXCVIII) dan tarif 54 rx/bandar.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANDA_SAPULUAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BATANG_KAPAS",
+      "legacy_toponym_keys": [
+        "PLACE:BATANGCAPAS"
+      ],
+      "canonical_label": "Batang Kapas",
+      "source_variants": [
+        "Batancapas",
+        "Batangcapas",
+        "Bantam Capas",
+        "Batang Capas",
+        "Batang Kapeh"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.525,
+      "lon": 100.63,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Muara keluar emas Sungai Pagu & arena krisis VOC vs EIC 1686–1687 (Samuel Potts & Radjas Duachelas).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATANG_KAPAS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-KAMBANG",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Kambang",
+      "source_variants": [
+        "Cambang",
+        "Kambang"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.7,
+      "lon": 100.735,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KAMBANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-AIR_HAJI",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Air Haji",
+      "source_variants": [
+        "Ayer Hadje",
+        "Adjerady",
+        "Ayer Radje",
+        "Aijer Hadji",
+        "Air Haji"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.875,
+      "lon": 100.84,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Paksi VI; zona penyangga selatan dan pos serbuan kampanye Joan van Leene 1685.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AIR_HAJI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-TIGA_LURAH_TAPAN",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Tiga Lurah (Tapan–Lunang–Silaut)",
+      "source_variants": [
+        "Tiga Loeras",
+        "Tappang",
+        "Tapan",
+        "Lunang",
+        "Silaut"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -2.145,
+      "lon": 101.02,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Dalam 2.012 ZIP HTR VOC tercatat sebagai Tiga Loeras / Tappang dengan 0 kemunculan 'Basa Ampek Balai' (baru lahir secara administratif lewat PP 50/1999).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TIGA_LURAH_TAPAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PAUH",
+      "legacy_toponym_keys": [
+        "PLACE:PAUH"
+      ],
+      "canonical_label": "Pauh",
+      "source_variants": [
+        "Pauw",
+        "Pau",
+        "Pauh"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.925,
+      "lon": 100.435,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PAUH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PASAMAN",
+      "legacy_toponym_keys": [
+        "PLACE:PASAMAN"
+      ],
+      "canonical_label": "Pasaman",
+      "source_variants": [
+        "Pasaman",
+        "Passaman"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 0.14,
+      "lon": 99.83,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PASAMAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-ULAKAN",
+      "legacy_toponym_keys": [
+        "PLACE:ULAKAN"
+      ],
+      "canonical_label": "Ulakan",
+      "source_variants": [
+        "Olakan",
+        "Oulacan",
+        "Ulakan"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": -0.718,
+      "lon": 100.195,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-ULAKAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-LUBUK_ALUNG",
+      "legacy_toponym_keys": [
+        "PLACE:LUBUK_ALUNG"
+      ],
+      "canonical_label": "Lubuk Alung",
+      "source_variants": [
+        "Loubou-Alang",
+        "Loebock Alang",
+        "Lubuk Alung"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.68,
+      "lon": 100.28,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LUBUK_ALUNG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SIGUNTUR",
+      "legacy_toponym_keys": [
+        "PLACE:SIGUNTUR"
+      ],
+      "canonical_label": "Siguntur",
+      "source_variants": [
+        "Segoentor",
+        "Singeton?",
+        "Siguntur"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.14,
+      "lon": 100.43,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SIGUNTUR",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SUNGAI_PAGU",
+      "legacy_toponym_keys": [
+        "PLACE:SUNGAI_PAGU"
+      ],
+      "canonical_label": "Sungai Pagu",
+      "source_variants": [
+        "Songy Pagou",
+        "Zongipago",
+        "Songeij Pagu",
+        "Sungai Pagu"
+      ],
+      "zone": "DAREK",
+      "lat": -1.49,
+      "lon": 101.07,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Sumber emas utama ke Banda Sapuluah dan asal trah Panglima Sri Nara (Salido).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_PAGU",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-XIII_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:KUBUANG_TIGO_BALEH"
+      ],
+      "canonical_label": "XIII Koto / Kubuang Tigo Baleh",
+      "source_variants": [
+        "Tigablas Cotas",
+        "XIII Kota",
+        "Gougo/Solock/Sierokam/Tchoupack",
+        "Kubuang Tigo Baleh"
+      ],
+      "zone": "DAREK",
+      "lat": -0.82,
+      "lon": 100.66,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pemasok 4 penghulu dewan Salido dan sekutu historis Bayang (Vogel 1704).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-XIII_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SURUASO",
+      "legacy_toponym_keys": [
+        "PLACE:SURUASO"
+      ],
+      "canonical_label": "Suruaso",
+      "source_variants": [
+        "Serrowassa",
+        "Sourouassa",
+        "Suroassa",
+        "Suruaso",
+        "Saruaso"
+      ],
+      "zone": "DAREK",
+      "lat": -0.495,
+      "lon": 100.61,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SURUASO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SUNGAI_TARAB",
+      "legacy_toponym_keys": [
+        "PLACE:SUNGAI_TARAP"
+      ],
+      "canonical_label": "Sungai Tarab",
+      "source_variants": [
+        "Songy Tarap",
+        "Songitarap",
+        "Bunga Setangkai",
+        "Sungai Tarab"
+      ],
+      "zone": "DAREK",
+      "lat": -0.435,
+      "lon": 100.56,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_TARAB",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-LIMO_KAUM",
+      "legacy_toponym_keys": [
+        "PLACE:LIMO_KAUM"
+      ],
+      "canonical_label": "Limo Kaum",
+      "source_variants": [
+        "limo kouwen",
+        "Limacaon",
+        "Limo Kaum",
+        "tegen wigt hout van minancabou"
+      ],
+      "zone": "DAREK",
+      "lat": -0.465,
+      "lon": 100.575,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Blok Bodi Caniago yang direkrut dari bawah oleh Radja Piaman Para (NA 8492_0068, 1686).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMO_KAUM",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PAGARUYUNG",
+      "legacy_toponym_keys": [
+        "PLACE:MINANGKABAU"
+      ],
+      "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
+      "source_variants": [
+        "Pagaroyongh",
+        "Pagger Oedjong",
+        "Pagarroeijong",
+        "pagger roedjong",
+        "Manicabo"
+      ],
+      "zone": "DAREK",
+      "lat": -0.475,
+      "lon": 100.618,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Toponim Pagaruyung muncul 1641–1685 di Rantau Timur, masuk episodik di Pantai Barat pada krisis EIC 1686–1687, dan mapan di korespondensi Barat pada 1702–1725.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PAGARUYUNG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PADANG_GANTING",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Padang Ganting",
+      "source_variants": [
+        "Padang Gantingh",
+        "Padang Ganting"
+      ],
+      "zone": "DAREK",
+      "lat": -0.535,
+      "lon": 100.695,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Lokasi Touan Kali Machamedsa & perumusan doktrin een gelijck gesag (NA 8368, 1702).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PADANG_GANTING",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BATIPUAH",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Batipuah",
+      "source_variants": [
+        "Batinpoe",
+        "Batipoe",
+        "Batipuah",
+        "Betipo",
+        "Batipo",
+        "Batipoh",
+        "Saboe Andalas",
+        "Sompoe Malala",
+        "Bungo Tanjuang",
+        "Pitalah"
+      ],
+      "zone": "DAREK",
+      "lat": -0.485,
+      "lon": 100.465,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BATIPUAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+      "note": "Poros 4 hoofdregenten (1686–1713) dan 7+7=14 regent Batipuah Bawah & Atas (NA 8503_0339, 1712) dari Sabu–Andaleh hingga Sumpur–Malalo; Orangkaija Nang Gadang tercatat 1686/1711 (dipisahkan dari tradisi Tuan Gadang); 0 kemunculan Tuan Gadang & Simawang di korpus VOC XVII–XVIII."
+    },
+    {
+      "place_id": "PL-AGAM",
+      "legacy_toponym_keys": [
+        "PLACE:AGAM"
+      ],
+      "canonical_label": "Agam",
+      "source_variants": [
+        "Agam",
+        "Agammers",
+        "Agamma",
+        "Agamse gebergte",
+        "Loeboe Agamme"
+      ],
+      "zone": "DAREK",
+      "lat": -0.305,
+      "lon": 100.37,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Luhak Darek di pedalaman utara langsung di atas Tiku (tambang emas Agam, GM V hlm. 844; NA 7533_0219) dan terhubung ke Pariaman–Ulakan lewat koridor V/VII/VIII/IX Koto–Batipuah (GM IV hlm. 556, 558; GM V hlm. 86, 134, 227, 325; GM VII hlm. 154, 599; GM VIII hlm. 48).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AGAM",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-KERINCI",
+      "legacy_toponym_keys": [
+        "PLACE:KERINCI"
+      ],
+      "canonical_label": "Kerinci",
+      "source_variants": [
+        "Corincien",
+        "Corintise",
+        "Corintje",
+        "Kerinci"
+      ],
+      "zone": "DAREK",
+      "lat": -2.08,
+      "lon": 101.45,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KERINCI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-INDERAGIRI",
+      "legacy_toponym_keys": [
+        "PLACE:LUAR"
+      ],
+      "canonical_label": "Inderagiri",
+      "source_variants": [
+        "Andragirj",
+        "Andragiry",
+        "Inderagiri"
+      ],
+      "zone": "RANTAU_TIMUR",
+      "lat": -0.4,
+      "lon": 102.55,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Jalur kemunculan perdana toponim Soltan Pagaroyongh dalam korpus VOC (10 Mei 1641, DR1640–1641).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-INDERAGIRI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_164"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-JAMBI",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Jambi & Hulu Batang Hari",
+      "source_variants": [
+        "Jamby",
+        "Jambi",
+        "Battingh Karry",
+        "Sigentang Panggiringan"
+      ],
+      "zone": "RANTAU_TIMUR",
+      "lat": -1.61,
+      "lon": 103.61,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Koridor Radja Pagger Oedjong (1663, 7612_0404) & surat Zulthan Califatoela (1679, DR1679).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-JAMBI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_170"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-SIAK_KUANTAN",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Siak – Patapahan – Kuantan",
+      "source_variants": [
+        "Siacca",
+        "Patapahan",
+        "Quantam",
+        "Kuantan"
+      ],
+      "zone": "RANTAU_TIMUR",
+      "lat": 0.52,
+      "lon": 101.45,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Jalur duta Pagger Oejong ke Malaka (1683–1685) & kesaksian Panglima Radja bahwa Thomas Dias hanya mencapai Kuantan (8064_0178).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SIAK_KUANTAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-MALAKA",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Malaka",
+      "source_variants": [
+        "Malacca",
+        "Mallacca",
+        "Malaka"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": 2.189,
+      "lon": 102.25,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-MALAKA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_225"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-SILEBAR",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Silebar & Bengkulu (York Fort EIC)",
+      "source_variants": [
+        "Sillebaar",
+        "Sillebaer",
+        "Silebar",
+        "Bencoolen",
+        "York Fort"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": -3.84,
+      "lon": 102.29,
+      "registry_status": "CANONICAL_PLACE",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SILEBAR",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_52"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-NIAS",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Pulau Nias",
+      "source_variants": [
+        "Nias",
+        "Niasse",
+        "Niassers"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": 1.13,
+      "lon": 97.62,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Sumber utama budak Tambang Salido serta kampung 'vrije Niassers' di Padang (1726–1765).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-NIAS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_331"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-MADAGASKAR",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Madagaskar (Teluk Magelage)",
+      "source_variants": [
+        "Madagascar",
+        "Madagascaaren",
+        "baai van Magelage"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": -16.2,
+      "lon": 45.2,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pelayaran pasok budak Jagt Sillida (1682), Binnewijsend (1732), dan 't Huijs ten Donk (1733).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-MADAGASKAR",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_216"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-AMBON",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Ambon (Kastil Nieuw Victoria)",
+      "source_variants": [
+        "Ambon",
+        "Amboina",
+        "Castel Nieuw Victoria"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": -3.695,
+      "lon": 128.181,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Lokasi akta emansipasi testamentaria Dina van Padang (NA 6854_0765, 1782/1784).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AMBON",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": "ESTA_11"
+      },
+      "external_authority_status": "LINKED_ESTA_HCUBNK"
+    },
+    {
+      "place_id": "PL-AIR_BANGIS",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Air Bangis",
+      "source_variants": [
+        "Air Bangis",
+        "Ayer Bangies",
+        "Ajer Bangis",
+        "Ayer Bangis"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 0.198,
+      "lon": 99.383,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Simpul Pasisia Utara antara Pasaman dan Natal (CD IV p.24 1693 & CD VI p.301 1767).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AIR_BANGIS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-NATAL",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Natal",
+      "source_variants": [
+        "Natal",
+        "Nattal",
+        "Natall"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 0.556,
+      "lon": 99.114,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Bandar Pasisia Utara & arena kontestasi VOC–Inggris–Prancis (CD VI p.210/223, 1760).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-NATAL",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-UMUM",
+      "legacy_toponym_keys": [
+        "PLACE:UMUM"
+      ],
+      "canonical_label": "Pesisir Barat (Tempat Tak Tentu dalam Sumber)",
+      "source_variants": [
+        "Westkust",
+        "Sumatra's Westkust",
+        "(tidak disebut tempat)"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -1.05,
+      "lon": 100.1,
+      "registry_status": "UNSPECIFIED_LOCATION",
+      "note": "Penampung pemegang gelar Ranji 3D atau aktor korpus tanpa penyebutan lokasi spesifik dalam kutipan sumber.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-UMUM",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-V_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:V_KOTO"
+      ],
+      "canonical_label": "V Koto (Lima Cotta)",
+      "source_variants": [
+        "Lima Cotta",
+        "Lima Cottas",
+        "Lima Cattas",
+        "V Koto"
+      ],
+      "zone": "DAREK",
+      "lat": -0.545,
+      "lon": 100.145,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Penyangga antara Agam dan Pariaman; wilayah Soutan Jbrahim (1714) serta sengketa pasar Agam vs VII Koto (1726–1727).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-V_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-VII_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:VII_KOTO"
+      ],
+      "canonical_label": "VII Koto (Toedjoe Cottas)",
+      "source_variants": [
+        "Toedjoe Cottas",
+        "Toedjoe Kottas",
+        "Toesjoe Cottas",
+        "Toedjou Cottas",
+        "Tousjou Cotta",
+        "VII Koto",
+        "Pakandangan"
+      ],
+      "zone": "DAREK",
+      "lat": -0.585,
+      "lon": 100.185,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Koridor Pakandangan–VII Koto di belakang Pariaman; poros Radja Macota (1682–83), Radja Macoeta (1726–33), dan Radja Ange/Angat (1733–42).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-VII_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-IX_KOTO",
+      "legacy_toponym_keys": [
+        "PLACE:IX_KOTO"
+      ],
+      "canonical_label": "VIII–IX Koto (Salappan & Sambilang Cottas)",
+      "source_variants": [
+        "Sambilang Cottas",
+        "Sambilang Cotas",
+        "Salappan Cottas",
+        "Dallapan en Sambilang Cottas",
+        "IX Koto",
+        "VIII Koto"
+      ],
+      "zone": "DAREK",
+      "lat": -0.515,
+      "lon": 100.315,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Jalur pegunungan penghubung Pariaman menuju Batipuah dan Agam (NA 8366_0090; NA 8504_0107; NA 8553_0209–0451).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-IX_KOTO",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-DANAU",
+      "legacy_toponym_keys": [
+        "PLACE:DANAU"
+      ],
+      "canonical_label": "Danau (Maninjau)",
+      "source_variants": [
+        "Dannauw",
+        "Dannauwers",
+        "Danau",
+        "Maninjau"
+      ],
+      "zone": "DAREK",
+      "lat": -0.325,
+      "lon": 100.205,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Lanskap Danau Maninjau (Dannauw) dalam koalisi Danau–Agam bersama Bandhara Radja menyerang pos Tiku (Mei 1759, NA 8564_0113).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-DANAU",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    }
+  ]
+}
+}
