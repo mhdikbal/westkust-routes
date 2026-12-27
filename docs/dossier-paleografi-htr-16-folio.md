@@ -1,6 +1,6 @@
 # Dossier Kolasi Paleografi HTR (16 Folio Prioritas *Nationaal Archief*)
 
-Dokumen ini disusun otomatis dari [paleography_verification_queue.csv](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/data/research/paleography_verification_queue.csv) dan berkas ekstrak HTR lokal (`16/16` terverifikasi citra; seluruh baris yang belum diperiksa peneliti tetap berstatus `PENDING_IMAGE_CHECK` / `HTR_UNCHECKED`).
+Dokumen ini disusun otomatis dari [paleography_verification_queue.csv](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/data/research/paleography_verification_queue.csv) dan berkas ekstrak HTR lokal (`16/20` terverifikasi citra; seluruh baris yang belum diperiksa peneliti tetap berstatus `PENDING_IMAGE_CHECK` / `HTR_UNCHECKED`).
 
 ---
 
@@ -359,4 +359,84 @@ L25	gestelt door bandhara moeda, en de negen ponglous
 - **Perintah Catat Hasil Cek Citra:**
 ```bash
 python3 tools/graph_v2/record_paleography_check.py --packet PALEO-016 --status VERIFIED_MATCH --reading "Sintuk–Lubuk Alung; Bandhara Moeda; 9 Penghulu Batipuah; Tapakis" --by "Muhammad Ikbal" --rebuild
+```
+
+### PALEO-017 — `NA 8498_0015` (1705, Padang, Pauh, XIII Koto, Batavia)
+- **Status:** `NEEDS_VISUAL_CHECK` | **Tautan Citra NA:** [8498_0015](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0015)
+- **Token Target HTR:** `maracamat; panglima radja alam; algemeene gerechtigheijt; bongise militairen`
+- **Kandidat Bacaan Peneliti:** Marah Laut; Panglima Radja Alam I; Rekening van Algemeene Geregtigheijt; Buginese militairen
+- **Catatan Epistemik:** Berkas inti reformasi Padang 1705 (scans 0015-0020, hlm. 7-12). Token HTR maracamat perlu dicek visual terhadap Marah Laut.
+- **Konteks Berkas Lokal** ([NL-HaNA_1.04.02_8498_0015.txt](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/data/research/htr_extracts/NL-HaNA_1.04.02_8498_0015.txt)) (`data/research/htr_extracts/NL-HaNA_1.04.02_8498_0015.txt`):
+```text
+dimoveeren van Panglima radja alam, tegens wien
+persoon sij lieden soo seer ingenomen waren, ende
+de aanstellinge van Maharadja Jndra in desselfs
+plaats, mitsgaders van sijnen broeder maracamat
+nadat den eerstgenoemden weijnig dagen na dese
+syne Promotie tot Panglima desen plaatse onge„
+„luckig tot batavia omt leven geraakt was.
+```
+- **Perintah Catat Hasil Cek Citra:**
+```bash
+python3 tools/graph_v2/record_paleography_check.py --packet PALEO-017 --status VERIFIED_MATCH --reading "Marah Laut; Panglima Radja Alam I; Rekening van Algemeene Geregtigheijt; Buginese militairen" --by "Muhammad Ikbal" --rebuild
+```
+
+### PALEO-018 — `NA 8505_0029` (1716, Padang)
+- **Status:** `NEEDS_VISUAL_CHECK` | **Tautan Citra NA:** [8505_0029](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8505/file/NL-HaNA_1.04.02_8505_0029)
+- **Token Target HTR:** `belij messian; samague; tanjang; mandejling; magesamporna; moara laant`
+- **Kandidat Bacaan Peneliti:** Balaimansiang; Caniago (?); Tanjung; Mandailing; Magesamporna; Marah Laut
+- **Catatan Epistemik:** Memori konstitusi dan silsilah suku 12 penghulu Padang 1666-1716 (scans 0028-0031, fol. 20-23). Perlu cek visual ejaan nama suku dan pemegang jabatan.
+- **Konteks Berkas Lokal** ([NL-HaNA_1.04.02_8505_0029.txt](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/data/research/htr_extracts/NL-HaNA_1.04.02_8505_0029.txt)) (`data/research/htr_extracts/NL-HaNA_1.04.02_8505_0029.txt`):
+```text
+—
+aantoont namentlijk
+Den Panglimaradja gen=t orangcaija kitchil uijt
+’t geslagte belij messian heeft tot opvolgen gehad
+—
+desselfs zoone gen=t radja alam welcke
+om zijn wrevelmoed afgeset zijnde wierde
+```
+- **Perintah Catat Hasil Cek Citra:**
+```bash
+python3 tools/graph_v2/record_paleography_check.py --packet PALEO-018 --status VERIFIED_MATCH --reading "Balaimansiang; Caniago (?); Tanjung; Mandailing; Magesamporna; Marah Laut" --by "Muhammad Ikbal" --rebuild
+```
+
+### PALEO-019 — `NA 8508_0086` (1719, Padang, Salido, Pulau Cingkuk)
+- **Status:** `NEEDS_VISUAL_CHECK` | **Tautan Citra NA:** [8508_0086](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8508/file/NL-HaNA_1.04.02_8508_0086)
+- **Token Target HTR:** `recognitie; saliemoe; abraham verspreet; negotie grootboeken`
+- **Kandidat Bacaan Peneliti:** Recognitie / Algemeene Geregtigheijt; Salimoet; Instruksi Abraham Verspreet 23 Mei 1667
+- **Catatan Epistemik:** Laporan keuangan Recognitie Abraham Patras 27 Mar 1719 (scans 0050, 0085-0090, fol. 42, 77-82). Perlu cek visual angka tahun dan nominal gulden pada scan 0089.
+- **Konteks Berkas Lokal** ([NL-HaNA_1.04.02_8508_0086.txt](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/data/research/htr_extracts/NL-HaNA_1.04.02_8508_0086.txt)) (`data/research/htr_extracts/NL-HaNA_1.04.02_8508_0086.txt`):
+```text
+van Sumatras west Cust onder dato 27. maart 1719.
+hoe sij voormaels van allerleij Coopmansz.
+welkke tegens goud getrocqueert wierden
+gewoon waren geweest eenige recognitie te
+genieten, en dat sulx nu eenelijk maer geschiede
+van vierderleij soort, wijders te ordonneeren
+uhoog Ed:s gestr: te onderrigten, waer uijt die
+```
+- **Perintah Catat Hasil Cek Citra:**
+```bash
+python3 tools/graph_v2/record_paleography_check.py --packet PALEO-019 --status VERIFIED_MATCH --reading "Recognitie / Algemeene Geregtigheijt; Salimoet; Instruksi Abraham Verspreet 23 Mei 1667" --by "Muhammad Ikbal" --rebuild
+```
+
+### PALEO-020 — `NA 8557_0294` (1755, Padang)
+- **Status:** `NEEDS_VISUAL_CHECK` | **Tautan Citra NA:** [8557_0294](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8557/file/NL-HaNA_1.04.02_8557_0294)
+- **Token Target HTR:** `radija Pingang; radpa mongsor; banthara Southan bazaar; koningelijk geslagt`
+- **Kandidat Bacaan Peneliti:** Radja Lingang; Radja Mangsor; Bandhara Sutan Besar; koninklijk geslacht
+- **Catatan Epistemik:** Laporan Dewan Padang 23 Apr 1755 (scans 0293-0295, fol. 263-265) mengenai pensiunnya Radja Alam II dan dilema bekwaam vs naaste.
+- **Konteks Berkas Lokal** ([NL-HaNA_1.04.02_8557_0294.txt](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/data/research/htr_extracts/NL-HaNA_1.04.02_8557_0294.txt)) (`data/research/htr_extracts/NL-HaNA_1.04.02_8557_0294.txt`):
+```text
+„than bazaar ende Poughoulous radja
+mangsor radpa boeijang dato Caija en
+marra Hindo dog den wackiel radja Lin„
+„gang en den Pong houlous radpa mongsor
+voorm: zijn de Eenigste die in aanmerking
+komen de eerste een ijverig man indienst
+van d EComp: zijnde dewelke wel gecontri„
+```
+- **Perintah Catat Hasil Cek Citra:**
+```bash
+python3 tools/graph_v2/record_paleography_check.py --packet PALEO-020 --status VERIFIED_MATCH --reading "Radja Lingang; Radja Mangsor; Bandhara Sutan Besar; koninklijk geslacht" --by "Muhammad Ikbal" --rebuild
 ```

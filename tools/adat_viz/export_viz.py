@@ -1033,6 +1033,7 @@ NA8492_AUDIT = ROOT / "data/research/adat_tree/na8492_htr_verification_audit.csv
 MULTICLAIM_KEYSER = ROOT / "data/research/adat_tree/multiclaim_keyser_jdp_1680_1692.csv"
 PADANG_SUCC = ROOT / "data/research/adat_tree/padang_office_successions.csv"
 PADANG_SUCC_SUMMARY = ROOT / "data/research/adat_tree/padang_office_successions_summary.csv"
+PADANG_SUCC_1713_1762 = ROOT / "data/research/adat_tree/padang_office_successions_1713_1762.csv"
 ROYAL_RESULT = ROOT / "data/research/adat_tree/royal_succession_result.json"
 ROYAL_DR = ROOT / "data/research/adat_tree/royal_succession_statements_dr.csv"
 ROYAL_CD = ROOT / "data/research/adat_tree/royal_succession_statements_cd.csv"
@@ -1767,6 +1768,11 @@ def build(seed_path=SEED):
         "multiclaim_keyser": mc_keyser,
         "network_metrics": build_network_metrics(holders, edges, attestations, mc_keyser),
         "succession_patterns": build_succession_patterns(),
+        "padang_successions_1713_1762": {
+            "label": "Perluasan Suksesi Panglima Radja & Datou Bandhara Padang (1666/1713–1762)",
+            "note": "Tabel perluasan deskriptif di luar Bagian 13 (1666–1715); tidak ada klaim dominasi.",
+            "rows": _read_csv(PADANG_SUCC_1713_1762) if PADANG_SUCC_1713_1762.exists() else [],
+        },
         "crosstest": build_crosstest(),
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
         "structure": {"structures": [{"id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "note": x.get("note", "")} for x in seed.get("structures", [])],

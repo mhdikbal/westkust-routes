@@ -807,7 +807,7 @@
   Promise.all([
     fetch('./data/etnografi_data.json?v=20261226d', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)),
     fetch('./data/nagari_soekoe_crosswalk.json?v=20261226d', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/paleography_queue.json?v=20261226d', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/paleography_queue.json?v=20261227a', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./api/config', { credentials: 'same-origin' })
       .then((r) => (r.ok ? r.json() : fetch('../enclosure/api/config', { credentials: 'same-origin' }).then((x) => (x.ok ? x.json() : {}))))
       .catch(() => ({})),

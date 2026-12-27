@@ -103,8 +103,10 @@ class GraphV2ContractTests(unittest.TestCase):
 
     def test_graph_integrity_and_expanded_corpora(self):
         adj = self.data["adjudication_summary"]
-        self.assertEqual(self.data["summary"]["total_places"], 53)
+        self.assertEqual(self.data["summary"]["total_places"], 55)
         self.assertIn("PL-AGAM", self.places)
+        self.assertIn("PL-BANDA", self.places)
+        self.assertIn("PL-KAAP", self.places)
         agam_sources = {e["source"] for e in self.data["edges"] if e["target"] == "PL-AGAM"}
         self.assertGreaterEqual(len(agam_sources), 5)
         self.assertTrue(any("PL-TIKU" in self.nodes[s].get("place_ids", []) for s in agam_sources))

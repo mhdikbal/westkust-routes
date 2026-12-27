@@ -71,7 +71,7 @@ rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor/"
 
 echo "==> 6. Setting read permissions & reloading voc_nginx"
-ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi' '$PROD_REPO/astro-dist/atlas/riset/surat' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
 
 echo "==> 7. Live HTTPS smoke checks"
 curl -sI https://silida.org/atlas/api/health | head -n 5
@@ -81,6 +81,7 @@ curl -sI https://silida.org/atlas/riset/graf/ | head -n 5
 curl -sS -i https://silida.org/atlas/riset/graf/api/config | head -n 12
 curl -sI https://silida.org/atlas/riset/etnografi/ | head -n 5
 curl -sS -i https://silida.org/atlas/riset/etnografi/api/config | head -n 12
+curl -sI https://silida.org/atlas/riset/surat/ | head -n 5
 curl -sI https://silida.org/atlas/riset/ranji-3d/ | head -n 5
 curl -sI https://silida.org/atlas/riset/enclosure/ | head -n 5
 echo "Deploy finished."

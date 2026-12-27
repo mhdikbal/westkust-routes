@@ -1327,6 +1327,50 @@
         "esta_location_id": null
       },
       "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BANDA",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Kepulauan Banda (Neira / Kasteel Belgica)",
+      "source_variants": [
+        "Banda",
+        "Kasteel Belgica",
+        "Neira"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": -4.525,
+      "lon": 129.898,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Lokasi pembuangan Panglima Radja Marah Laut dan Penghulu Berbangsa Diradja dari Padang via Pulau Edam Batavia (GM7 hlm. 69, 168; NA 8505_0029-0030, 1714-1715).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANDA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLINKED_COLONIAL_EXILE"
+    },
+    {
+      "place_id": "PL-KAAP",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Tanjung Harapan (de Kaap de Goede Hoop)",
+      "source_variants": [
+        "de Kaap",
+        "Kaap de Goede Hoop",
+        "Cabo de Boa Esperança"
+      ],
+      "zone": "KOLONIAL_LUAR",
+      "lat": -33.925,
+      "lon": 18.424,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Lokasi pembuangan empat pendukung Panglima Radja Alam I (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty) pada 1705 (GM6 hlm. 360).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KAAP",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLINKED_COLONIAL_EXILE"
     }
   ]
 }

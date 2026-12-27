@@ -1,6 +1,6 @@
 {
  "schema": "paleography_queue/1",
- "total": 16,
+ "total": 20,
  "verified_count": 16,
  "pending_count": 0,
  "items": [
@@ -259,6 +259,70 @@
    "verified_by": "Muhammad Ikbal",
    "verified_date": "2026-12-26",
    "epistemic_note": "Verifikasi surat Radja Jouhan Phalouwan Alam (Ulakan) tentang pembebasan Sintuk–Lubuk Alung."
+  },
+  {
+   "packet_id": "PALEO-017",
+   "inv_scan": "8498_0015",
+   "year_approx": "1705",
+   "place_scope": "Padang, Pauh, XIII Koto, Batavia",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0015",
+   "local_htr_file": "data/research/htr_extracts/NL-HaNA_1.04.02_8498_0015.txt",
+   "target_htr_tokens": "maracamat; panglima radja alam; algemeene gerechtigheijt; bongise militairen",
+   "researcher_candidate_reading": "Marah Laut; Panglima Radja Alam I; Rekening van Algemeene Geregtigheijt; Buginese militairen",
+   "raw_htr_excerpt": "het dimoveeren van Panglima radja alam ... ende de aanstellinge van Maharadja Jndra in desselfs plaats, mitsgaders van sijnen broeder maracamat",
+   "verification_status": "NEEDS_VISUAL_CHECK",
+   "verified_reading": "",
+   "verified_by": "",
+   "verified_date": "",
+   "epistemic_note": "Berkas inti reformasi Padang 1705 (scans 0015-0020, hlm. 7-12). Token HTR maracamat perlu dicek visual terhadap Marah Laut."
+  },
+  {
+   "packet_id": "PALEO-018",
+   "inv_scan": "8505_0029",
+   "year_approx": "1716",
+   "place_scope": "Padang",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8505/file/NL-HaNA_1.04.02_8505_0029",
+   "local_htr_file": "data/research/htr_extracts/NL-HaNA_1.04.02_8505_0029.txt",
+   "target_htr_tokens": "belij messian; samague; tanjang; mandejling; magesamporna; moara laant",
+   "researcher_candidate_reading": "Balaimansiang; Caniago (?); Tanjung; Mandailing; Magesamporna; Marah Laut",
+   "raw_htr_excerpt": "Den Panglimaradja gen=t orangcaija kitchil uijt 't geslagte belij messian ... Den dato bhandaragen=t magesamporna uijt geslagte belij messian",
+   "verification_status": "NEEDS_VISUAL_CHECK",
+   "verified_reading": "",
+   "verified_by": "",
+   "verified_date": "",
+   "epistemic_note": "Memori konstitusi dan silsilah suku 12 penghulu Padang 1666-1716 (scans 0028-0031, fol. 20-23). Perlu cek visual ejaan nama suku dan pemegang jabatan."
+  },
+  {
+   "packet_id": "PALEO-019",
+   "inv_scan": "8508_0086",
+   "year_approx": "1719",
+   "place_scope": "Padang, Salido, Pulau Cingkuk",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8508/file/NL-HaNA_1.04.02_8508_0086",
+   "local_htr_file": "data/research/htr_extracts/NL-HaNA_1.04.02_8508_0086.txt",
+   "target_htr_tokens": "recognitie; saliemoe; abraham verspreet; negotie grootboeken",
+   "researcher_candidate_reading": "Recognitie / Algemeene Geregtigheijt; Salimoet; Instruksi Abraham Verspreet 23 Mei 1667",
+   "raw_htr_excerpt": "agtervolgens het ter nederstaende inde jnstructie, nagelaten doorwijlen dE: heer abraham verspreet ... gedateerd den 23. maij 1667",
+   "verification_status": "NEEDS_VISUAL_CHECK",
+   "verified_reading": "",
+   "verified_by": "",
+   "verified_date": "",
+   "epistemic_note": "Laporan keuangan Recognitie Abraham Patras 27 Mar 1719 (scans 0050, 0085-0090, fol. 42, 77-82). Perlu cek visual angka tahun dan nominal gulden pada scan 0089."
+  },
+  {
+   "packet_id": "PALEO-020",
+   "inv_scan": "8557_0294",
+   "year_approx": "1755",
+   "place_scope": "Padang",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8557/file/NL-HaNA_1.04.02_8557_0294",
+   "local_htr_file": "data/research/htr_extracts/NL-HaNA_1.04.02_8557_0294.txt",
+   "target_htr_tokens": "radija Pingang; radpa mongsor; banthara Southan bazaar; koningelijk geslagt",
+   "researcher_candidate_reading": "Radja Lingang; Radja Mangsor; Bandhara Sutan Besar; koninklijk geslacht",
+   "raw_htr_excerpt": "de eerste een ijverig man indienst van d EComp: zijnde ... dog aan geen koningelijk geslagt ende andere in directe linie daer van is afdaalende",
+   "verification_status": "NEEDS_VISUAL_CHECK",
+   "verified_reading": "",
+   "verified_by": "",
+   "verified_date": "",
+   "epistemic_note": "Laporan Dewan Padang 23 Apr 1755 (scans 0293-0295, fol. 263-265) mengenai pensiunnya Radja Alam II dan dilema bekwaam vs naaste."
   }
  ]
 }

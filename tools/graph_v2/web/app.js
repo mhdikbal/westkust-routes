@@ -1,5 +1,5 @@
 (() => {
-  const DATA_URL = './data/graph_v2_data.json?v=20261225z';
+  const DATA_URL = './data/graph_v2_data.json?v=20261227a';
   const CLUTTER_LIMIT = 60;
 
   const ZONE_LABELS = {

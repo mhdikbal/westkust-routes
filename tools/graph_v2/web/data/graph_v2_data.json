@@ -3,8 +3,8 @@
  "source_hashes": {
   "person_place_graph_source": "0917d8edad72f5d5",
   "researcher_decisions_g6": "e72e2d373c2678fd",
-  "westkust_places_v2": "1366cdc2dbaea9ed",
-  "viz_data": "f851ed3ba920518a",
+  "westkust_places_v2": "166aaeb177afd606",
+  "viz_data": "5bf32641cf5446f9",
   "enclosure_data": "1b208454febc84d1"
  },
  "metadata": {
@@ -188,7 +188,11 @@
    "PLACE:IX_KOTO": "PL-IX_KOTO",
    "PL-DANAU": "PL-DANAU",
    "DANAU": "PL-DANAU",
-   "PLACE:DANAU": "PL-DANAU"
+   "PLACE:DANAU": "PL-DANAU",
+   "PL-BANDA": "PL-BANDA",
+   "BANDA": "PL-BANDA",
+   "PL-KAAP": "PL-KAAP",
+   "KAAP": "PL-KAAP"
   },
   "domains": [
    {
@@ -307,7 +311,7 @@
    "license": "CC-BY-4.0",
    "citation": "Ikbal, M. (2026). Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (Graf v2). Silida.org.",
    "persistent_project_url": "https://silida.org/atlas/riset/graf/",
-   "external_uri_status": "INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_15_OF_53",
+   "external_uri_status": "INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_15_OF_55",
    "care_principles": {
     "collective_benefit": "Membuka jejak aktor lokal, perempuan adat, dan komunitas nagari tanpa memusatkan sejarah pada narasi kolonial tunggal.",
     "authority_to_control": "Memisahkan istilah administratif VOC dari gelar adat Minangkabau melalui atribut term_origin dan menjaga batas ranah studi.",
@@ -316,10 +320,10 @@
    },
    "epistemic_audit_counts": {
     "nodes_by_tier": {
-     "KORPUS_CETAK": 621,
+     "KORPUS_CETAK": 636,
      "KANDIDAT_G6": 45,
      "REVIEWED_G6": 11,
-     "HTR_UNCHECKED": 203,
+     "HTR_UNCHECKED": 219,
      "HTR_DIVERIFIKASI_PENELITI": 135,
      "TRANSKRIPSI_PENELITI_DOCX": 39,
      "GT_PAGEXML_NA": 18,
@@ -328,8 +332,8 @@
     "edges_by_tier": {
      "KANDIDAT_G6": 246,
      "REVIEWED_G6": 40,
-     "KORPUS_CETAK": 1289,
-     "HTR_UNCHECKED": 524,
+     "KORPUS_CETAK": 1314,
+     "HTR_UNCHECKED": 560,
      "HTR_DIVERIFIKASI_PENELITI": 319,
      "TRANSKRIPSI_PENELITI_DOCX": 130,
      "GT_PAGEXML_NA": 46,
@@ -442,8 +446,8 @@
     "esta_location_id": "ESTA_35"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 39,
-   "connected_edge_count": 65
+   "connected_node_count": 40,
+   "connected_edge_count": 66
   },
   {
    "place_id": "PL-PARIAMAN",
@@ -534,8 +538,8 @@
     "esta_location_id": "ESTA_390"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 223,
-   "connected_edge_count": 293
+   "connected_node_count": 225,
+   "connected_edge_count": 295
   },
   {
    "place_id": "PL-MANJUTO",
@@ -593,8 +597,8 @@
     "esta_location_id": "ESTA_292"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 336,
-   "connected_edge_count": 493
+   "connected_node_count": 365,
+   "connected_edge_count": 535
   },
   {
    "place_id": "PL-BAROS",
@@ -705,8 +709,8 @@
     "esta_location_id": "ESTA_47"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 59,
-   "connected_edge_count": 85
+   "connected_node_count": 68,
+   "connected_edge_count": 97
   },
   {
    "place_id": "PL-TARUSAN",
@@ -1015,8 +1019,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 18,
-   "connected_edge_count": 31
+   "connected_node_count": 20,
+   "connected_edge_count": 33
   },
   {
    "place_id": "PL-PASAMAN",
@@ -1168,8 +1172,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 12,
-   "connected_edge_count": 17
+   "connected_node_count": 13,
+   "connected_edge_count": 18
   },
   {
    "place_id": "PL-SURUASO",
@@ -1770,6 +1774,54 @@
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
    "connected_node_count": 4,
    "connected_edge_count": 5
+  },
+  {
+   "place_id": "PL-BANDA",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Kepulauan Banda (Neira / Kasteel Belgica)",
+   "source_variants": [
+    "Banda",
+    "Kasteel Belgica",
+    "Neira"
+   ],
+   "zone": "KOLONIAL_LUAR",
+   "lat": -4.525,
+   "lon": 129.898,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Lokasi pembuangan Panglima Radja Marah Laut dan Penghulu Berbangsa Diradja dari Padang via Pulau Edam Batavia (GM7 hlm. 69, 168; NA 8505_0029-0030, 1714-1715).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANDA",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLINKED_COLONIAL_EXILE",
+   "connected_node_count": 2,
+   "connected_edge_count": 3
+  },
+  {
+   "place_id": "PL-KAAP",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Tanjung Harapan (de Kaap de Goede Hoop)",
+   "source_variants": [
+    "de Kaap",
+    "Kaap de Goede Hoop",
+    "Cabo de Boa Esperança"
+   ],
+   "zone": "KOLONIAL_LUAR",
+   "lat": -33.925,
+   "lon": 18.424,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Lokasi pembuangan empat pendukung Panglima Radja Alam I (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty) pada 1705 (GM6 hlm. 360).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KAAP",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLINKED_COLONIAL_EXILE",
+   "connected_node_count": 2,
+   "connected_edge_count": 3
   }
  ],
  "nodes": [
@@ -1939,8 +1991,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 39,
-   "connected_edge_count": 65
+   "connected_node_count": 40,
+   "connected_edge_count": 66
   },
   {
    "key": "PL-PARIAMAN",
@@ -2095,8 +2147,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 223,
-   "connected_edge_count": 293
+   "connected_node_count": 225,
+   "connected_edge_count": 295
   },
   {
    "key": "PL-MANJUTO",
@@ -2196,8 +2248,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 336,
-   "connected_edge_count": 493
+   "connected_node_count": 365,
+   "connected_edge_count": 535
   },
   {
    "key": "PL-BAROS",
@@ -2412,8 +2464,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 59,
-   "connected_edge_count": 85
+   "connected_node_count": 68,
+   "connected_edge_count": 97
   },
   {
    "key": "PL-TARUSAN",
@@ -2976,8 +3028,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 18,
-   "connected_edge_count": 31
+   "connected_node_count": 20,
+   "connected_edge_count": 33
   },
   {
    "key": "PL-PASAMAN",
@@ -3259,8 +3311,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 12,
-   "connected_edge_count": 17
+   "connected_node_count": 13,
+   "connected_edge_count": 18
   },
   {
    "key": "PL-SURUASO",
@@ -4349,6 +4401,96 @@
    "term_origin": "TOPONYM",
    "connected_node_count": 4,
    "connected_edge_count": 5
+  },
+  {
+   "key": "PL-BANDA",
+   "kind": "PLACE",
+   "label": "Kepulauan Banda (Neira / Kasteel Belgica)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "KOLONIAL_LUAR",
+   "lat": -4.525,
+   "lon": 129.898,
+   "place_id": "PL-BANDA",
+   "place_ids": [
+    "PL-BANDA"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANDA",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLINKED_COLONIAL_EXILE",
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Banda",
+    "Kasteel Belgica",
+    "Neira"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Lokasi pembuangan Panglima Radja Marah Laut dan Penghulu Berbangsa Diradja dari Padang via Pulau Edam Batavia (GM7 hlm. 69, 168; NA 8505_0029-0030, 1714-1715).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Kepulauan Banda (Neira / Kasteel Belgica)",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 2,
+   "connected_edge_count": 3
+  },
+  {
+   "key": "PL-KAAP",
+   "kind": "PLACE",
+   "label": "Tanjung Harapan (de Kaap de Goede Hoop)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "KOLONIAL_LUAR",
+   "lat": -33.925,
+   "lon": 18.424,
+   "place_id": "PL-KAAP",
+   "place_ids": [
+    "PL-KAAP"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KAAP",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLINKED_COLONIAL_EXILE",
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "de Kaap",
+    "Kaap de Goede Hoop",
+    "Cabo de Boa Esperança"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Lokasi pembuangan empat pendukung Panglima Radja Alam I (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty) pada 1705 (GM6 hlm. 360).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Tanjung Harapan (de Kaap de Goede Hoop)",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 2,
+   "connected_edge_count": 3
   },
   {
    "key": "ACT-CAND-000001",
@@ -11942,6 +12084,35 @@
    "term_origin": "UNCLASSIFIED"
   },
   {
+   "key": "RANJI:H:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "kind": "ACTOR",
+   "label": "Magat Sattia Radja (1730)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1730,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM09:3624-3624",
+   "quote": "zekeren Magat Sattia Radja, alle welke persoonen dan als de naaste en bequaamste tot",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Diangkat sebagai penghulu Padang berdasarkan kriteria 'de naaste en bequaamste' (GM9, 31 Jan 1730).",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Magat Sattia Radja (1730)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
    "key": "RANJI:H:MAGA_INKAN_BAROS_1700",
    "kind": "ACTOR",
    "label": "Maga Inkan (1700)",
@@ -11969,6 +12140,35 @@
    "gender": "UNSPECIFIED",
    "role_category": "UNSPECIFIED",
    "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "RANJI:H:MAGESAMPORNA_PADANG_1666",
+   "kind": "ACTOR",
+   "label": "Magesamporna (Dato Bhandara) (1666)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8505:35-37",
+   "quote": "Den dato bhandaragen=t magesamporna uijt geslagte belij messian zijnde de onderbroeder van den panglima radija orangcaija kitchil",
+   "anti_conflation_note": "[padang_regent_1665_1762] [HTR_UNCHECKED] Datu Bandhara pertama Padang (1666) dari suku Belij Messian; kakak/saudara Panglima Radja Orang Kaya Ketjil (rekaman 31 Jan 1716).",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:MAGESAMPORNA_PADANG_1666",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Magesamporna (Dato Bhandara) (1666)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
   },
   {
    "key": "RANJI:H:MAHARADJA_BASAAR_PADANG_1711",
@@ -12615,6 +12815,35 @@
    "term_origin": "ADAT_LOCAL_TITLE"
   },
   {
+   "key": "RANJI:H:MARAH_INDO_PADANG_1756",
+   "kind": "ACTOR",
+   "label": "Marah Indo (Maro Hindo) (1756)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1756,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM13:7271-7271",
+   "quote": "tot panglima, Maro Hindo tot wackiel bandhara en Radja Kitjil tot koning van Poulut",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Regent Padang yang diangkat menjadi Wackiel Bandhara pada Nov 1756 menggantikan Radja Mangsor dan disahkan Batavia 31 Des 1757.",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:MARAH_INDO_PADANG_1756",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Marah Indo (Maro Hindo) (1756)",
+   "gender": "UNSPECIFIED",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
    "key": "RANJI:H:MARAH_LAUT_PADANG_1706",
    "kind": "ACTOR",
    "label": "Marah Laut (1706)",
@@ -12996,6 +13225,35 @@
    "term_origin": "UNCLASSIFIED"
   },
   {
+   "key": "RANJI:H:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "kind": "ACTOR",
+   "label": "Orangkaya Basaar & Radja Palawan (1666)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8505:37-41",
+   "quote": "de twee den oude regenten namelijk deperzoonen van orangcaijabasaar, en radja palawan over dat de zijde den aatchinders gehouden hadden met alle harenacomelingen ten eenwigen dage toe daar uijt verbande",
+   "anti_conflation_note": "[padang_regent_1665_1762] [HTR_UNCHECKED] Dua penghulu lama Padang yang memihak Aceh dan disingkirkan beserta keturunannya pada penataan 1666.",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Orangkaya Basaar & Radja Palawan (1666)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
    "key": "RANJI:H:OULARGADAN_TIGABLAS_COTTA_1740",
    "kind": "ACTOR",
    "label": "Oulargadan van tigablas Cotta (1740) (1740)",
@@ -13052,6 +13310,35 @@
    ],
    "is_evidence_node": false,
    "display_label": "Orangcava Paducca Siry, radja Panglima (1641)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "RANJI:H:PANGLIMA_DIRADJA_PADANG_1725",
+   "kind": "ACTOR",
+   "label": "Panglima Diradja (1725)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1725,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM08:2179-2179",
+   "quote": "hebben bekend gestaan den panglima diradja, den dathu bandhara en desselfs zoon",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Panglima Padang yang bersama Datu Bandhara dituduh berkonspirasi dengan Pauh/Hadje lalu dikirim ke Batavia (1725-1726).",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:PANGLIMA_DIRADJA_PADANG_1725",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Panglima Diradja (1725)",
    "gender": "MAN",
    "role_category": "ADAT_RULER_OR_TITLEHOLDER",
    "term_origin": "ADAT_LOCAL_TITLE"
@@ -14098,6 +14385,35 @@
    "display_label": "Radja Akkat & 5 Penghulu Suku (Salappan Cottas, 1757) (1757)",
    "gender": "COLLECTIVE",
    "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "RANJI:H:RADJA_ALAM_II_PADANG_1745",
+   "kind": "ACTOR",
+   "label": "Radja Alam II (Panglima Padang 1744-1755) (1745)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1745,
+   "year_end": 1745,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM11:12427-12427",
+   "quote": "anno passato tot panglima opgetreeden Radja Alam en den overleden Maharadja Lello,",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Pemegang kursi Panglima Padang generasi pertengahan abad XVIII (naik 1744, mundur 17 Mar 1755); dipisahkan kronologis dari Radja Alam I (1700-1705).",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:RADJA_ALAM_II_PADANG_1745",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Radja Alam II (Panglima Padang 1744-1755) (1745)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
    "term_origin": "ADAT_LOCAL_TITLE"
   },
   {
@@ -15828,6 +16144,35 @@
    "term_origin": "ADAT_LOCAL_TITLE"
   },
   {
+   "key": "RANJI:H:RADJA_JOAN_PADANG_1725",
+   "kind": "ACTOR",
+   "label": "Radja Joan (Johan) (1725)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1725,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM08:618-618",
+   "quote": "Wanschikkelijk gedrag van den Padangse panglima door aanradinge der soon",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Putra Datu Bandhara Padang yang dikirim ke Batavia pada 1725-1726; pemulangannya dituntut dalam krisis 1726.",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:RADJA_JOAN_PADANG_1725",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Radja Joan (Johan) (1725)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
    "key": "RANJI:H:RADJA_JOUHAN_PHALOUWAN_ALAM_1730",
    "kind": "ACTOR",
    "label": "radja jouhan phalouwan alam tot oulaccan (1730) (1730)",
@@ -16402,6 +16747,35 @@
    "term_origin": "MIXED"
   },
   {
+   "key": "RANJI:H:RADJA_MANGSOR_PADANG_1756",
+   "kind": "ACTOR",
+   "label": "Radja Mangsor (Panglima Padang 1756-1757) (1756)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1756,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM13:7270-7270",
+   "quote": "de door de bediendens gedane verkiesing en aanstelling van Radja Mangsor",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Wackiel Bandhara garis langsung raja yang diangkat menjadi Panglima Padang Nov 1756 & disahkan 31 Des 1757; dipisahkan dari Radja Mangsor 1692/1717/Batang Kapas 1755.",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:RADJA_MANGSOR_PADANG_1756",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Radja Mangsor (Panglima Padang 1756-1757) (1756)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
    "key": "RANJI:H:RADJA_MANNINGTAN_PADANG_1711",
    "kind": "ACTOR",
    "label": "Radja Manningtan (1711)",
@@ -16912,7 +17286,7 @@
    "year_start": 1754,
    "year_end": 1755,
    "source_corpus": "RANJI_3D",
-   "source_locator": "NA8557:19-25",
+   "source_locator": "NA8557:16-25",
    "quote": "tot radja nangsattij is Sillida instteede van de door ou„ tot poughul van zillula genomineert „derdom ontslaagene Paducco radja nanglattij daer toe genomineert is en Eijndelijk dat",
    "anti_conflation_note": "[nangsatti_audit_waves] HTR_UNCHECKED (BELUM_DIPERIKSA_PENELITI). Laporan Padang 23 April [1755] (header mesin '176', di antara seri 23 Feb 1755): 'radja nangsattij' dicalonkan sebagai penghulu Sillida menggantikan 'Paducco radja nanglattij' yang diberhentikan karena lanjut usia. Tidak ditautkan dengan pemegang lain di tempat berbeda atau tahun berbeda. ",
    "researcher_gloss": null,
@@ -20411,6 +20785,35 @@
    "term_origin": "UNCLASSIFIED"
   },
   {
+   "key": "RANJI:H:SOETAN_BASAR_PADANG_1762",
+   "kind": "ACTOR",
+   "label": "Soetan Basar (Bandahara -> Panglima 1762) (1762)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1762,
+   "year_end": 1762,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8569:3-6",
+   "quote": "den Bandahara gen=t Soetan Basar tot Panglima van Padang zijnde een der oudste Regenten en een man van goede con„ „duite bekwaam tot Comp: dienst",
+   "anti_conflation_note": "[padang_regent_1665_1762] [HTR_UNCHECKED] Bandhara senior yang dipilih dari 12 penghulu menjadi Panglima Padang pada 15 Mar 1762 (NA 8569_0184).",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:SOETAN_BASAR_PADANG_1762",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Soetan Basar (Bandahara -> Panglima 1762) (1762)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
    "key": "RANJI:H:SOETTA_NANGSATTIJ_BAYANG_1726",
    "kind": "ACTOR",
    "label": "soetta nangsattij (baijanger) (1726)",
@@ -21628,6 +22031,35 @@
    "gender": "UNSPECIFIED",
    "role_category": "ADAT_RULER_OR_TITLEHOLDER",
    "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "RANJI:H:SYOHOR_PADANG_1742",
+   "kind": "ACTOR",
+   "label": "Syohor (1742)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "UNRESOLVED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1742,
+   "year_end": 1742,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM10:43090-43090",
+   "quote": "Dilhier tot ponghoulou aangesteld eenen Syohor, dewelke de ministers als de naaste",
+   "anti_conflation_note": "[padang_regent_1665_1762] [KORPUS_CETAK] Diangkat menjadi penghulu Padang menggantikan almarhum Radja Dilhier sebagai 'de naaste en bequaamste' (GM10, 5 Des 1742).",
+   "researcher_gloss": null,
+   "title_line_id": null,
+   "ranji_holder_id": "H:SYOHOR_PADANG_1742",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "is_evidence_node": false,
+   "display_label": "Syohor (1742)",
+   "gender": "UNSPECIFIED",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "UNCLASSIFIED"
   },
   {
    "key": "RANJI:H:TOMBESIE_SILLIDA_1663",
@@ -35078,6 +35510,521 @@
    "gender": "UNSPECIFIED",
    "role_category": "ARCHIVAL_EVENT_OR_TEXT",
    "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "POL:MAGESAMPORNA_PADANG_1666",
+   "kind": "ACTOR",
+   "label": "Magesamporna (Datu Bandhara Padang Pertama, 1666)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0029 (fol. 21)",
+   "anti_conflation_note": "Kakak/saudara Panglima Radja Orang Kaya Ketjil (suku Belij Messian) yang menerima gelar baru Datu Bandhara ketika dewan Padang diperluas menjadi 12 penghulu (1666).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Magesamporna (Datu Bandhara Padang Pertama, 1666)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "kind": "ACTOR",
+   "label": "Orangkaya Basaar & Radja Palawan (2 Penghulu Pro-Aceh Disingkirkan, 1666)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-ACEH"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0028 (fol. 20)",
+   "anti_conflation_note": "Dua penghulu lama Padang yang memihak Aceh dan disingkirkan beserta seluruh keturunannya dalam penataan 1666.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Orangkaya Basaar & Radja Palawan (2 Penghulu Pro-Aceh Disingkirkan, 1666)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_ALAM_I_EXILES_KAAP_1705",
+   "kind": "ACTOR",
+   "label": "Empat Pengikut Radja Alam I yang Dibuang ke de Kaap (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty, 1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-KAAP"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM6 hlm. 360 (fol. 142r–143r)",
+   "anti_conflation_note": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Empat Pengikut Radja Alam I yang Dibuang ke de Kaap (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty, 1705)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715",
+   "kind": "ACTOR",
+   "label": "Marah Laut & Berbangsa Diradja (Dibuang ke Pulau Edam & Banda / Kasteel Belgica, 1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-BANDA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186; NA 8505_0029–0030; GM7 hlm. 15, 69, 168",
+   "anti_conflation_note": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Marah Laut & Berbangsa Diradja (Dibuang ke Pulau Edam & Banda / Kasteel Belgica, 1713–1715)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "POL:PANGLIMA_DIRADJA_PADANG_1725_1726",
+   "kind": "ACTOR",
+   "label": "Panglima Diradja Padang (Dikirim ke Batavia, 1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-PAUH"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49–50",
+   "anti_conflation_note": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Panglima Diradja Padang (Dikirim ke Batavia, 1725–1726)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_JOAN_PADANG_1725_1726",
+   "kind": "ACTOR",
+   "label": "Radja Joan / Johan (Putra Datu Bandhara Padang, 1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49; NA 8516_0170",
+   "anti_conflation_note": "Putra Datu Bandhara Padang yang dikirim ke Batavia dan dimintakan pemulangannya oleh kelompok pemberontak pada 30 Desember 1726.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Joan / Johan (Putra Datu Bandhara Padang, 1725–1726)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "kind": "ACTOR",
+   "label": "Magat Sattia Radja (Penghulu Padang, 1730)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1730,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM9 hlm. 78",
+   "anti_conflation_note": "Diangkat sebagai penghulu Padang pada 13 Agustus 1730 berdasarkan kriteria 'de naaste en bequaamste'.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Magat Sattia Radja (Penghulu Padang, 1730)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:SYOHOR_PADANG_1742",
+   "kind": "ACTOR",
+   "label": "Syohor (Penghulu Padang Pengganti Radja Dilhier, 1742)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1742,
+   "year_end": 1742,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM10 hlm. 878",
+   "anti_conflation_note": "Diangkat menggantikan almarhum Radja Dilhier sebagai 'de naaste en bequaamste' di tengah penguatan subsidi denda bagi para regent setia.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Syohor (Penghulu Padang Pengganti Radja Dilhier, 1742)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_ALAM_II_PADANG_1744_1755",
+   "kind": "ACTOR",
+   "label": "Radja Alam II (Panglima / Hoofdregent Padang, 1744–1755)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1744,
+   "year_end": 1755,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM11 hlm. 260; GM12 hlm. 549; NA 8557_0293",
+   "anti_conflation_note": "Pemegang kursi Panglima Padang pertengahan abad XVIII (suku Belij Messian) yang mundur karena uzur pada 17 Maret 1755; dipisahkan dari Radja Alam I (1700–1705).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Alam II (Panglima / Hoofdregent Padang, 1744–1755)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_MANGSOR_PADANG_1756_1757",
+   "kind": "ACTOR",
+   "label": "Radja Mangsor (Wackiel Bandhara & Panglima Padang, 1756–1757)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA"
+   ],
+   "year_start": 1755,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8557_0294; NA 8558_0032; NA 8559_0016–0017; GM13 hlm. 151–152, 261",
+   "anti_conflation_note": "Kandidat garis langsung raja yang sempat kalah oleh Radja Lingang (1755), lalu diangkat Nov 1756 dan disahkan Batavia 31 Des 1757; dipisahkan dari Radja Mangsor 1692/1717/Batang Kapas.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Mangsor (Wackiel Bandhara & Panglima Padang, 1756–1757)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:MARAH_INDO_PADANG_1756_1757",
+   "kind": "ACTOR",
+   "label": "Marah Indo / Maro Hindo (Wackiel Bandhara Padang, 1756–1757)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1757,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8559_0017; GM13 hlm. 151",
+   "anti_conflation_note": "Regent Padang yang diangkat menjadi Wackiel Bandhara menggantikan Radja Mangsor pada November 1756 dan disahkan Batavia pada 31 Desember 1757.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Marah Indo / Maro Hindo (Wackiel Bandhara Padang, 1756–1757)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:SOETAN_BASAR_PADANG_1762",
+   "kind": "ACTOR",
+   "label": "Soetan Basar (Bandhara → Panglima Padang, 1762)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1762,
+   "year_end": 1762,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8569_0184",
+   "anti_conflation_note": "Bandhara senior yang dipilih dari 12 penghulu menjadi Panglima Padang pada 15 Maret 1762 ('een der oudste Regenten ... bekwaam tot Comp: dienst') disertai Soetan Boengsoe sebagai Bandhara.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Soetan Basar (Bandhara → Panglima Padang, 1762)",
+   "gender": "MAN",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758",
+   "kind": "ACTOR",
+   "label": "Arsitek Kelembagaan Padang VOC (Cauw, Verspreet, Schepmoes, Patras, Van Herzeele)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-SALIDO"
+   ],
+   "year_start": 1665,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1665; NA 8498; NA 8508; NA 8557; GM13 hlm. 151, 261",
+   "anti_conflation_note": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Arsitek Kelembagaan Padang VOC (Cauw, Verspreet, Schepmoes, Patras, Van Herzeele)",
+   "gender": "UNSPECIFIED",
+   "role_category": "VOC_OFFICIAL_OR_STAFF",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "EVD:PADANG_CONSTITUTION_8_TO_12_1666",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Memori Konstitusi & Silsilah Suku 12 Penghulu Padang (1666–1716)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1716,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0028–0031 (fol. 20–23)",
+   "anti_conflation_note": "Dokumentasi transisi 8 penghulu setara menjadi 1 Panglima Radja + 12 penghulu + Datu Bandhara serta silsilah suku (Belij Messian, Samague, Tanjang, Mandejling, Maleijo, Jamba, Mandelika).",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Memori Konstitusi & Silsilah Suku 12 Penghulu Padang (1666–1716)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "EVD:PADANG_RECOGNITIE_LEDGER_1667_1753",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Audit Keuangan Recognitie & Algemeene Geregtigheijt Padang (1667–1753)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-SALIDO"
+   ],
+   "year_start": 1667,
+   "year_end": 1753,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0050, 0085–0090 (fol. 42, 77–82); CD2 CCCXXX; CD4 DXCVII; GM12 hlm. 331",
+   "anti_conflation_note": "Laporan Abraham Patras (27 Mar 1719) mengenai pembagian 1/3–2/3 sejak Reglemen Verspreet (1667), pelepasan salimoet (1698), dan kemerosotan penerimaan dari f 11.656 (1671/72) ke f 2.085 (1717/18) dan rds. 1.044,42 (1752/53).",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Audit Keuangan Recognitie & Algemeene Geregtigheijt Padang (1667–1753)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Reformasi 1705, Kontrak Suksesi CD4 DCXXXII, & Pembuangan ke de Kaap",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-KAAP",
+    "PL-PAUH",
+    "PL-XIII_KOTO"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8498_0015–0020 (hlm. 7–12); CD4 DCXXXII hlm. 238–241; GM6 hlm. 359–361",
+   "anti_conflation_note": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Reformasi 1705, Kontrak Suksesi CD4 DCXXXII, & Pembuangan ke de Kaap",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Pemakzulan Marah Laut & Berbangsa Diradja serta Pembuangan ke Banda (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-BANDA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186 (fol. 172–176); GM7 hlm. 15, 69, 168",
+   "anti_conflation_note": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Pemakzulan Marah Laut & Berbangsa Diradja serta Pembuangan ke Banda (1713–1715)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "EVD:PADANG_1755_BEKWAAM_VS_NAASTE",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Doktrin 'De Bequaamste en Naaste' & Dilema Suksesi Padang (1730–1756)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1756,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8549_0089; NA 8552_0083; NA 8557_0293–0295; NA 8558_0032; NA 8559_0016–0017; GM12 hlm. 549",
+   "anti_conflation_note": "Penerapan kriteria kolonial 'paling cakap dan paling dekat' hingga benturan terbuka 1755 antara Radja Lingang (cakap, bukan darah raja) dan Radja Mangsor (garis langsung raja).",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Doktrin 'De Bequaamste en Naaste' & Dilema Suksesi Padang (1730–1756)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "EVD:PADANG_1757_OVERVAART_SUSTERS_SOON",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Hak Overvaart & Suksesi Matrilineal Susters Soon dengan Veto VOC (1757–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA"
+   ],
+   "year_start": 1757,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM13 hlm. 151–152, 261",
+   "anti_conflation_note": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Hak Overvaart & Suksesi Matrilineal Susters Soon dengan Veto VOC (1757–1758)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
   }
  ],
  "edges": [
@@ -43792,6 +44739,31 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
+   "edge_id": "RJ-PL-H:MAGAT_SATTIA_RADJA_PADANG_1730-PL-PADANG",
+   "source": "RANJI:H:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1730)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1730,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM09:3624-3624",
+   "quote": "zekeren Magat Sattia Radja, alle welke persoonen dan als de naaste en bequaamste tot",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:MAGA_INKAN_BAROS_1700-PL-BAROS",
    "source": "RANJI:H:MAGA_INKAN_BAROS_1700",
    "target": "PL-BAROS",
@@ -43808,6 +44780,31 @@
    "source_corpus": "RANJI_3D",
    "source_locator": "GM06:5775-5778",
    "quote": "Sijnde door ons ook goedgekeurt de aanstelling tot Baros van eenen Maga Inkan tot ponglou aldaar in plaatse van den overleden Orangkaya Baleeuw, omdat men ona denselven daartoe almede als de naaste en wettigste heeft voo",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "RJ-PL-H:MAGESAMPORNA_PADANG_1666-PL-PADANG",
+   "source": "RANJI:H:MAGESAMPORNA_PADANG_1666",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1666)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8505:35-37",
+   "quote": "Den dato bhandaragen=t magesamporna uijt geslagte belij messian zijnde de onderbroeder van den panglima radija orangcaija kitchil",
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
    "domains": [
@@ -44446,6 +45443,31 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
+   "edge_id": "RJ-PL-H:MARAH_INDO_PADANG_1756-PL-PADANG",
+   "source": "RANJI:H:MARAH_INDO_PADANG_1756",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1756)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1756,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM13:7271-7271",
+   "quote": "tot panglima, Maro Hindo tot wackiel bandhara en Radja Kitjil tot koning van Poulut",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:MARAH_LAUT_PADANG_1706-PL-PADANG",
    "source": "RANJI:H:MARAH_LAUT_PADANG_1706",
    "target": "PL-PADANG",
@@ -44847,6 +45869,31 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "RJ-PL-H:ORANGKAYA_BASAAR_PALAWAN_1666-PL-PADANG",
+   "source": "RANJI:H:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1666)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8505:37-41",
+   "quote": "de twee den oude regenten namelijk deperzoonen van orangcaijabasaar, en radja palawan over dat de zijde den aatchinders gehouden hadden met alle harenacomelingen ten eenwigen dage toe daar uijt verbande",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:OULARGADAN_TIGABLAS_COTTA_1740-PL-KOTO_TANGAH",
    "source": "RANJI:H:OULARGADAN_TIGABLAS_COTTA_1740",
    "target": "PL-KOTO_TANGAH",
@@ -44970,6 +46017,31 @@
    ],
    "directed": false,
    "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-PL-H:PANGLIMA_DIRADJA_PADANG_1725-PL-PADANG",
+   "source": "RANJI:H:PANGLIMA_DIRADJA_PADANG_1725",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1725)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1725,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM08:2179-2179",
+   "quote": "hebben bekend gestaan den panglima diradja, den dathu bandhara en desselfs zoon",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
   },
   {
    "edge_id": "RJ-PL-H:PANGLIMA_RADJA_ALAM_ALMARHUM_1710-PL-PADANG",
@@ -46196,6 +47268,31 @@
    ],
    "directed": false,
    "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-PL-H:RADJA_ALAM_II_PADANG_1745-PL-PADANG",
+   "source": "RANJI:H:RADJA_ALAM_II_PADANG_1745",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1745)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1745,
+   "year_end": 1745,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM11:12427-12427",
+   "quote": "anno passato tot panglima opgetreeden Radja Alam en den overleden Maharadja Lello,",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
   },
   {
    "edge_id": "RJ-PL-H:RADJA_ALAM_NOPLACE_1721-PL-PADANG",
@@ -48080,6 +49177,31 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
+   "edge_id": "RJ-PL-H:RADJA_JOAN_PADANG_1725-PL-PADANG",
+   "source": "RANJI:H:RADJA_JOAN_PADANG_1725",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1725)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1725,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM08:618-618",
+   "quote": "Wanschikkelijk gedrag van den Padangse panglima door aanradinge der soon",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:RADJA_JOUHAN_PHALOUWAN_ALAM_1730-PL-ULAKAN",
    "source": "RANJI:H:RADJA_JOUHAN_PHALOUWAN_ALAM_1730",
    "target": "PL-ULAKAN",
@@ -48891,6 +50013,31 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
+   "edge_id": "RJ-PL-H:RADJA_MANGSOR_PADANG_1756-PL-PADANG",
+   "source": "RANJI:H:RADJA_MANGSOR_PADANG_1756",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1756)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1756,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM13:7270-7270",
+   "quote": "de door de bediendens gedane verkiesing en aanstelling van Radja Mangsor",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:RADJA_MANNINGTAN_PADANG_1711-PL-PADANG",
    "source": "RANJI:H:RADJA_MANNINGTAN_PADANG_1711",
    "target": "PL-PADANG",
@@ -49359,7 +50506,7 @@
    "year_start": 1754,
    "year_end": 1755,
    "source_corpus": "RANJI_3D",
-   "source_locator": "NA8557:19-25",
+   "source_locator": "NA8557:16-25",
    "quote": "tot radja nangsattij is Sillida instteede van de door ou„ tot poughul van zillula genomineert „derdom ontslaagene Paducco radja nanglattij daer toe genomineert is en Eijndelijk dat",
    "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
    "is_identity_merge": false,
@@ -53127,6 +54274,31 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "RJ-PL-H:SOETAN_BASAR_PADANG_1762-PL-PADANG",
+   "source": "RANJI:H:SOETAN_BASAR_PADANG_1762",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1762)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1762,
+   "year_end": 1762,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8569:3-6",
+   "quote": "den Bandahara gen=t Soetan Basar tot Panglima van Padang zijnde een der oudste Regenten en een man van goede con„ „duite bekwaam tot Comp: dienst",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:SOETTA_NANGSATTIJ_BAYANG_1726-PL-BAYANG",
    "source": "RANJI:H:SOETTA_NANGSATTIJ_BAYANG_1726",
    "target": "PL-BAYANG",
@@ -54418,6 +55590,31 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "RJ-PL-H:SYOHOR_PADANG_1742-PL-PADANG",
+   "source": "RANJI:H:SYOHOR_PADANG_1742",
+   "target": "PL-PADANG",
+   "edge_kind": "ATTESTED_AT_PLACE",
+   "label": "Atestasi tempat (1742)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1742,
+   "year_end": 1742,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM10:43090-43090",
+   "quote": "Dilhier tot ponghoulou aangesteld eenen Syohor, dewelke de ministers als de naaste",
+   "anti_conflation_note": "Tempat utama atestasi Ranji 3D.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "RJ-PL-H:TOMBESIE_SILLIDA_1663-PL-SALIDO",
    "source": "RANJI:H:TOMBESIE_SILLIDA_1663",
    "target": "PL-SALIDO",
@@ -55596,6 +56793,56 @@
    "source_locator": "DR1666-1667:35414-35415",
    "quote": "Generael; voor eerst, soo heeft de zoon van Siery Radja Oulobolangh, geheeten Radja Baley Mesiangh, zzyynnddee eeeenn raetsheer in Cottatenga, Siery Radja",
    "anti_conflation_note": "Istilah kerabat Belanda (L1); bisa anak, kemenakan, pewaris, atau sapaan; tidak menentukan garis matrilineal/patrilineal.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "kinship_anchor_to_relative"
+  },
+  {
+   "edge_id": "RJ-E-K:PADANG_BANDHARA_RADJA_JOAN_1725",
+   "source": "RANJI:H:MAHARADJA_BESAR_PADANG_1719",
+   "target": "RANJI:H:RADJA_JOAN_PADANG_1725",
+   "edge_kind": "KIN",
+   "label": "zoon",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1719,
+   "year_end": 1725,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "GM08:2179-2179",
+   "quote": "den panglima diradja, den dathu bandhara en desselfs zoon",
+   "anti_conflation_note": "GM8 hlm. 49 menyebut Radja Joan sebagai putra ('desselfs zoon') Datu Bandhara Padang yang dikirim ke Batavia 1725-1726; ditautkan ke Maharadja Besar Padang (Bandhara) eksisting sebagai rujukan jabatan tanpa klaim penyatuan identitas lintas berkas.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "kinship_anchor_to_relative"
+  },
+  {
+   "edge_id": "RJ-E-K:PADANG_MAGESAMPORNA_ORANGKAJA_KITCHIL_1716",
+   "source": "RANJI:H:MAGESAMPORNA_PADANG_1666",
+   "target": "RANJI:H:ORANGKAJA_KITCHIL_PADANG_1717",
+   "edge_kind": "KIN",
+   "label": "onderbroeder",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1717,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "NA8505:35-37",
+   "quote": "Den dato bhandaragen=t magesamporna uijt geslagte belij messian zijnde de onderbroeder van den panglima radija orangcaija kitchil",
+   "anti_conflation_note": "Sumber 31 Jan 1716 (NA 8505_0029) menyebut Magesamporna sebagai 'onderbroeder' (saudara) Panglima Radja Orang Kaya Ketjil; ditautkan ke simpul Orang Kaya Ketjil eksisting di seed sebagai atestasi silsilah retrospektif tanpa penyatuan identitas lintas tahun.",
    "is_identity_merge": false,
    "domains": [
     "PAINAN_PASISIA"
@@ -64022,6 +65269,31 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
+   "edge_id": "RJ-E-PL:H:ORANGKAYA_BASAAR_PALAWAN_1666->H:RADJA_IBRAHIM_PADANG_1701",
+   "source": "RANJI:H:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "target": "RANJI:H:RADJA_IBRAHIM_PADANG_1701",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1701,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
    "edge_id": "RJ-E-PL:H:RADJA_IBRAHIM_PADANG_1701->H:MAHARADJA_INDRA_PADANG_1702",
    "source": "RANJI:H:RADJA_IBRAHIM_PADANG_1701",
    "target": "RANJI:H:MAHARADJA_INDRA_PADANG_1702",
@@ -64730,58 +66002,8 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
-   "edge_id": "RJ-E-PL:H:RADJA_MANUASA_PADANG_1715->H:ORANGKAJA_KITCHIL_PADANG_1717",
+   "edge_id": "RJ-E-PL:H:RADJA_MANUASA_PADANG_1715->H:RADJA_ALAM_NOPLACE_1721",
    "source": "RANJI:H:RADJA_MANUASA_PADANG_1715",
-   "target": "RANJI:H:ORANGKAJA_KITCHIL_PADANG_1717",
-   "edge_kind": "PLACE_LINK",
-   "label": "PLACE_LINK",
-   "domain": "PAINAN_PASISIA",
-   "epistemic_tier": "KORPUS_CETAK",
-   "relation_status": "ARCHIVAL_ATTESTATION",
-   "place_ids": [
-    "PL-PADANG"
-   ],
-   "year_start": 1715,
-   "year_end": 1717,
-   "source_corpus": "RANJI_3D",
-   "source_locator": "viz_data.json",
-   "quote": "",
-   "anti_conflation_note": "",
-   "is_identity_merge": false,
-   "domains": [
-    "PAINAN_PASISIA"
-   ],
-   "directed": false,
-   "direction_basis": "co_occurrence_undirected"
-  },
-  {
-   "edge_id": "RJ-E-PL:H:ORANGKAJA_KITCHIL_PADANG_1717->H:MAHARADJA_BESAR_PADANG_1719",
-   "source": "RANJI:H:ORANGKAJA_KITCHIL_PADANG_1717",
-   "target": "RANJI:H:MAHARADJA_BESAR_PADANG_1719",
-   "edge_kind": "PLACE_LINK",
-   "label": "PLACE_LINK",
-   "domain": "PAINAN_PASISIA",
-   "epistemic_tier": "KORPUS_CETAK",
-   "relation_status": "ARCHIVAL_ATTESTATION",
-   "place_ids": [
-    "PL-PADANG"
-   ],
-   "year_start": 1717,
-   "year_end": 1719,
-   "source_corpus": "RANJI_3D",
-   "source_locator": "viz_data.json",
-   "quote": "",
-   "anti_conflation_note": "",
-   "is_identity_merge": false,
-   "domains": [
-    "PAINAN_PASISIA"
-   ],
-   "directed": false,
-   "direction_basis": "co_occurrence_undirected"
-  },
-  {
-   "edge_id": "RJ-E-PL:H:MAHARADJA_BESAR_PADANG_1719->H:RADJA_ALAM_NOPLACE_1721",
-   "source": "RANJI:H:MAHARADJA_BESAR_PADANG_1719",
    "target": "RANJI:H:RADJA_ALAM_NOPLACE_1721",
    "edge_kind": "PLACE_LINK",
    "label": "PLACE_LINK",
@@ -64791,7 +66013,7 @@
    "place_ids": [
     "PL-PADANG"
    ],
-   "year_start": 1719,
+   "year_start": 1715,
    "year_end": 1721,
    "source_corpus": "RANJI_3D",
    "source_locator": "viz_data.json",
@@ -64855,9 +66077,9 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
-   "edge_id": "RJ-E-PL:H:RA_JA_IBRAHIM_PADANG_1724->H:RADJA_LINGANG_PADANG_1755",
+   "edge_id": "RJ-E-PL:H:RA_JA_IBRAHIM_PADANG_1724->H:PANGLIMA_DIRADJA_PADANG_1725",
    "source": "RANJI:H:RA_JA_IBRAHIM_PADANG_1724",
-   "target": "RANJI:H:RADJA_LINGANG_PADANG_1755",
+   "target": "RANJI:H:PANGLIMA_DIRADJA_PADANG_1725",
    "edge_kind": "PLACE_LINK",
    "label": "PLACE_LINK",
    "domain": "PAINAN_PASISIA",
@@ -64867,6 +66089,106 @@
     "PL-PADANG"
    ],
    "year_start": 1724,
+   "year_end": 1725,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:PANGLIMA_DIRADJA_PADANG_1725->H:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "source": "RANJI:H:PANGLIMA_DIRADJA_PADANG_1725",
+   "target": "RANJI:H:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1730,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:MAGAT_SATTIA_RADJA_PADANG_1730->H:SYOHOR_PADANG_1742",
+   "source": "RANJI:H:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "target": "RANJI:H:SYOHOR_PADANG_1742",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1742,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:SYOHOR_PADANG_1742->H:RADJA_ALAM_II_PADANG_1745",
+   "source": "RANJI:H:SYOHOR_PADANG_1742",
+   "target": "RANJI:H:RADJA_ALAM_II_PADANG_1745",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1742,
+   "year_end": 1745,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:RADJA_ALAM_II_PADANG_1745->H:RADJA_LINGANG_PADANG_1755",
+   "source": "RANJI:H:RADJA_ALAM_II_PADANG_1745",
+   "target": "RANJI:H:RADJA_LINGANG_PADANG_1755",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1745,
    "year_end": 1755,
    "source_corpus": "RANJI_3D",
    "source_locator": "viz_data.json",
@@ -64880,9 +66202,9 @@
    "direction_basis": "co_occurrence_undirected"
   },
   {
-   "edge_id": "RJ-E-PL:H:RADJA_LINGANG_PADANG_1755->H:SOETANG_BONGSOE_PADANG_1767",
+   "edge_id": "RJ-E-PL:H:RADJA_LINGANG_PADANG_1755->H:MARAH_INDO_PADANG_1756",
    "source": "RANJI:H:RADJA_LINGANG_PADANG_1755",
-   "target": "RANJI:H:SOETANG_BONGSOE_PADANG_1767",
+   "target": "RANJI:H:MARAH_INDO_PADANG_1756",
    "edge_kind": "PLACE_LINK",
    "label": "PLACE_LINK",
    "domain": "PAINAN_PASISIA",
@@ -64892,6 +66214,81 @@
     "PL-PADANG"
    ],
    "year_start": 1755,
+   "year_end": 1756,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:MARAH_INDO_PADANG_1756->H:RADJA_MANGSOR_PADANG_1756",
+   "source": "RANJI:H:MARAH_INDO_PADANG_1756",
+   "target": "RANJI:H:RADJA_MANGSOR_PADANG_1756",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1756,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:RADJA_MANGSOR_PADANG_1756->H:SOETAN_BASAR_PADANG_1762",
+   "source": "RANJI:H:RADJA_MANGSOR_PADANG_1756",
+   "target": "RANJI:H:SOETAN_BASAR_PADANG_1762",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1762,
+   "source_corpus": "RANJI_3D",
+   "source_locator": "viz_data.json",
+   "quote": "",
+   "anti_conflation_note": "",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "co_occurrence_undirected"
+  },
+  {
+   "edge_id": "RJ-E-PL:H:SOETAN_BASAR_PADANG_1762->H:SOETANG_BONGSOE_PADANG_1767",
+   "source": "RANJI:H:SOETAN_BASAR_PADANG_1762",
+   "target": "RANJI:H:SOETANG_BONGSOE_PADANG_1767",
+   "edge_kind": "PLACE_LINK",
+   "label": "PLACE_LINK",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1762,
    "year_end": 1767,
    "source_corpus": "RANJI_3D",
    "source_locator": "viz_data.json",
@@ -100167,6 +101564,961 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "SPR-POL:MAGESAMPORNA_PADANG_1666-PL-PADANG",
+   "source": "POL:MAGESAMPORNA_PADANG_1666",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1666)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0029 (fol. 21)",
+   "quote": "Kakak/saudara Panglima Radja Orang Kaya Ketjil (suku Belij Messian) yang menerima gelar baru Datu Bandhara ketika dewan Padang diperluas menjadi 12 penghulu (1666).",
+   "anti_conflation_note": "Kakak/saudara Panglima Radja Orang Kaya Ketjil (suku Belij Messian) yang menerima gelar baru Datu Bandhara ketika dewan Padang diperluas menjadi 12 penghulu (1666).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:ORANGKAYA_BASAAR_PALAWAN_1666-PL-PADANG",
+   "source": "POL:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1666)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0028 (fol. 20)",
+   "quote": "Dua penghulu lama Padang yang memihak Aceh dan disingkirkan beserta seluruh keturunannya dalam penataan 1666.",
+   "anti_conflation_note": "Dua penghulu lama Padang yang memihak Aceh dan disingkirkan beserta seluruh keturunannya dalam penataan 1666.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:ORANGKAYA_BASAAR_PALAWAN_1666-PL-ACEH",
+   "source": "POL:ORANGKAYA_BASAAR_PALAWAN_1666",
+   "target": "PL-ACEH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1666)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ACEH"
+   ],
+   "year_start": 1666,
+   "year_end": 1666,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0028 (fol. 20)",
+   "quote": "Dua penghulu lama Padang yang memihak Aceh dan disingkirkan beserta seluruh keturunannya dalam penataan 1666.",
+   "anti_conflation_note": "Dua penghulu lama Padang yang memihak Aceh dan disingkirkan beserta seluruh keturunannya dalam penataan 1666.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_ALAM_I_EXILES_KAAP_1705-PL-PADANG",
+   "source": "POL:RADJA_ALAM_I_EXILES_KAAP_1705",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM6 hlm. 360 (fol. 142r–143r)",
+   "quote": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "anti_conflation_note": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_ALAM_I_EXILES_KAAP_1705-PL-BATAVIA",
+   "source": "POL:RADJA_ALAM_I_EXILES_KAAP_1705",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM6 hlm. 360 (fol. 142r–143r)",
+   "quote": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "anti_conflation_note": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_ALAM_I_EXILES_KAAP_1705-PL-KAAP",
+   "source": "POL:RADJA_ALAM_I_EXILES_KAAP_1705",
+   "target": "PL-KAAP",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KAAP"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM6 hlm. 360 (fol. 142r–143r)",
+   "quote": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "anti_conflation_note": "Empat elite pendukung Radja Alam I yang dibawa Wan Abdul Bagus ke Batavia dan dibuang ke Tanjung Harapan (de Kaap) pada 1705.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715-PL-PADANG",
+   "source": "POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186; NA 8505_0029–0030; GM7 hlm. 15, 69, 168",
+   "quote": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "anti_conflation_note": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715-PL-BATAVIA",
+   "source": "POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186; NA 8505_0029–0030; GM7 hlm. 15, 69, 168",
+   "quote": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "anti_conflation_note": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715-PL-BANDA",
+   "source": "POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715",
+   "target": "PL-BANDA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BANDA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186; NA 8505_0029–0030; GM7 hlm. 15, 69, 168",
+   "quote": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "anti_conflation_note": "Panglima Padang Marah Laut dan Penghulu Berbangsa Diradja yang dimakzulkan 1713 atas aduan 10 penghulu Padang, ditahan di Pulau Edam, lalu dibuang ke Banda dengan sengketa maandgeld di Kasteel Belgica.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:PANGLIMA_DIRADJA_PADANG_1725_1726-PL-PADANG",
+   "source": "POL:PANGLIMA_DIRADJA_PADANG_1725_1726",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49–50",
+   "quote": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "anti_conflation_note": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:PANGLIMA_DIRADJA_PADANG_1725_1726-PL-BATAVIA",
+   "source": "POL:PANGLIMA_DIRADJA_PADANG_1725_1726",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49–50",
+   "quote": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "anti_conflation_note": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:PANGLIMA_DIRADJA_PADANG_1725_1726-PL-PAUH",
+   "source": "POL:PANGLIMA_DIRADJA_PADANG_1725_1726",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49–50",
+   "quote": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "anti_conflation_note": "Panglima Padang yang bersama Datu Bandhara dituduh mengadakan pertemuan rahasia malam hari dengan Pauh/Hadje lalu dikirim ke Batavia atas kesaksian 10 penghulu Padang.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_JOAN_PADANG_1725_1726-PL-PADANG",
+   "source": "POL:RADJA_JOAN_PADANG_1725_1726",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49; NA 8516_0170",
+   "quote": "Putra Datu Bandhara Padang yang dikirim ke Batavia dan dimintakan pemulangannya oleh kelompok pemberontak pada 30 Desember 1726.",
+   "anti_conflation_note": "Putra Datu Bandhara Padang yang dikirim ke Batavia dan dimintakan pemulangannya oleh kelompok pemberontak pada 30 Desember 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_JOAN_PADANG_1725_1726-PL-BATAVIA",
+   "source": "POL:RADJA_JOAN_PADANG_1725_1726",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM8 hlm. 16, 49; NA 8516_0170",
+   "quote": "Putra Datu Bandhara Padang yang dikirim ke Batavia dan dimintakan pemulangannya oleh kelompok pemberontak pada 30 Desember 1726.",
+   "anti_conflation_note": "Putra Datu Bandhara Padang yang dikirim ke Batavia dan dimintakan pemulangannya oleh kelompok pemberontak pada 30 Desember 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:MAGAT_SATTIA_RADJA_PADANG_1730-PL-PADANG",
+   "source": "POL:MAGAT_SATTIA_RADJA_PADANG_1730",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1730)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1730,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM9 hlm. 78",
+   "quote": "Diangkat sebagai penghulu Padang pada 13 Agustus 1730 berdasarkan kriteria 'de naaste en bequaamste'.",
+   "anti_conflation_note": "Diangkat sebagai penghulu Padang pada 13 Agustus 1730 berdasarkan kriteria 'de naaste en bequaamste'.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:SYOHOR_PADANG_1742-PL-PADANG",
+   "source": "POL:SYOHOR_PADANG_1742",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1742)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1742,
+   "year_end": 1742,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM10 hlm. 878",
+   "quote": "Diangkat menggantikan almarhum Radja Dilhier sebagai 'de naaste en bequaamste' di tengah penguatan subsidi denda bagi para regent setia.",
+   "anti_conflation_note": "Diangkat menggantikan almarhum Radja Dilhier sebagai 'de naaste en bequaamste' di tengah penguatan subsidi denda bagi para regent setia.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_ALAM_II_PADANG_1744_1755-PL-PADANG",
+   "source": "POL:RADJA_ALAM_II_PADANG_1744_1755",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1744–1755)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1744,
+   "year_end": 1755,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM11 hlm. 260; GM12 hlm. 549; NA 8557_0293",
+   "quote": "Pemegang kursi Panglima Padang pertengahan abad XVIII (suku Belij Messian) yang mundur karena uzur pada 17 Maret 1755; dipisahkan dari Radja Alam I (1700–1705).",
+   "anti_conflation_note": "Pemegang kursi Panglima Padang pertengahan abad XVIII (suku Belij Messian) yang mundur karena uzur pada 17 Maret 1755; dipisahkan dari Radja Alam I (1700–1705).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_MANGSOR_PADANG_1756_1757-PL-PADANG",
+   "source": "POL:RADJA_MANGSOR_PADANG_1756_1757",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1755–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1755,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8557_0294; NA 8558_0032; NA 8559_0016–0017; GM13 hlm. 151–152, 261",
+   "quote": "Kandidat garis langsung raja yang sempat kalah oleh Radja Lingang (1755), lalu diangkat Nov 1756 dan disahkan Batavia 31 Des 1757; dipisahkan dari Radja Mangsor 1692/1717/Batang Kapas.",
+   "anti_conflation_note": "Kandidat garis langsung raja yang sempat kalah oleh Radja Lingang (1755), lalu diangkat Nov 1756 dan disahkan Batavia 31 Des 1757; dipisahkan dari Radja Mangsor 1692/1717/Batang Kapas.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_MANGSOR_PADANG_1756_1757-PL-BATAVIA",
+   "source": "POL:RADJA_MANGSOR_PADANG_1756_1757",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1755–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1755,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8557_0294; NA 8558_0032; NA 8559_0016–0017; GM13 hlm. 151–152, 261",
+   "quote": "Kandidat garis langsung raja yang sempat kalah oleh Radja Lingang (1755), lalu diangkat Nov 1756 dan disahkan Batavia 31 Des 1757; dipisahkan dari Radja Mangsor 1692/1717/Batang Kapas.",
+   "anti_conflation_note": "Kandidat garis langsung raja yang sempat kalah oleh Radja Lingang (1755), lalu diangkat Nov 1756 dan disahkan Batavia 31 Des 1757; dipisahkan dari Radja Mangsor 1692/1717/Batang Kapas.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:MARAH_INDO_PADANG_1756_1757-PL-PADANG",
+   "source": "POL:MARAH_INDO_PADANG_1756_1757",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1756–1757)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1756,
+   "year_end": 1757,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8559_0017; GM13 hlm. 151",
+   "quote": "Regent Padang yang diangkat menjadi Wackiel Bandhara menggantikan Radja Mangsor pada November 1756 dan disahkan Batavia pada 31 Desember 1757.",
+   "anti_conflation_note": "Regent Padang yang diangkat menjadi Wackiel Bandhara menggantikan Radja Mangsor pada November 1756 dan disahkan Batavia pada 31 Desember 1757.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:SOETAN_BASAR_PADANG_1762-PL-PADANG",
+   "source": "POL:SOETAN_BASAR_PADANG_1762",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1762)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1762,
+   "year_end": 1762,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8569_0184",
+   "quote": "Bandhara senior yang dipilih dari 12 penghulu menjadi Panglima Padang pada 15 Maret 1762 ('een der oudste Regenten ... bekwaam tot Comp: dienst') disertai Soetan Boengsoe sebagai Bandhara.",
+   "anti_conflation_note": "Bandhara senior yang dipilih dari 12 penghulu menjadi Panglima Padang pada 15 Maret 1762 ('een der oudste Regenten ... bekwaam tot Comp: dienst') disertai Soetan Boengsoe sebagai Bandhara.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758-PL-PADANG",
+   "source": "EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1665–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1665,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1665; NA 8498; NA 8508; NA 8557; GM13 hlm. 151, 261",
+   "quote": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "anti_conflation_note": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758-PL-BATAVIA",
+   "source": "EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1665–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1665,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1665; NA 8498; NA 8508; NA 8557; GM13 hlm. 151, 261",
+   "quote": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "anti_conflation_note": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758-PL-SALIDO",
+   "source": "EXT:VOC_PADANG_REGENT_ARCHITECTS_1665_1758",
+   "target": "PL-SALIDO",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1665–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1665,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "DR1665; NA 8498; NA 8508; NA 8557; GM13 hlm. 151, 261",
+   "quote": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "anti_conflation_note": "Jajaran komisaris, gezaghebber, dan commandeur VOC yang membentuk serta mengendalikan kursi Panglima–Regent Padang sejak pengusiran Aceh hingga sengketa overvaart 1758.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_CONSTITUTION_8_TO_12_1666-PL-PADANG",
+   "source": "EVD:PADANG_CONSTITUTION_8_TO_12_1666",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1666–1716)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1666,
+   "year_end": 1716,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0028–0031 (fol. 20–23)",
+   "quote": "Dokumentasi transisi 8 penghulu setara menjadi 1 Panglima Radja + 12 penghulu + Datu Bandhara serta silsilah suku (Belij Messian, Samague, Tanjang, Mandejling, Maleijo, Jamba, Mandelika).",
+   "anti_conflation_note": "Dokumentasi transisi 8 penghulu setara menjadi 1 Panglima Radja + 12 penghulu + Datu Bandhara serta silsilah suku (Belij Messian, Samague, Tanjang, Mandejling, Maleijo, Jamba, Mandelika).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_RECOGNITIE_LEDGER_1667_1753-PL-PADANG",
+   "source": "EVD:PADANG_RECOGNITIE_LEDGER_1667_1753",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1667–1753)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1667,
+   "year_end": 1753,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0050, 0085–0090 (fol. 42, 77–82); CD2 CCCXXX; CD4 DXCVII; GM12 hlm. 331",
+   "quote": "Laporan Abraham Patras (27 Mar 1719) mengenai pembagian 1/3–2/3 sejak Reglemen Verspreet (1667), pelepasan salimoet (1698), dan kemerosotan penerimaan dari f 11.656 (1671/72) ke f 2.085 (1717/18) dan rds. 1.044,42 (1752/53).",
+   "anti_conflation_note": "Laporan Abraham Patras (27 Mar 1719) mengenai pembagian 1/3–2/3 sejak Reglemen Verspreet (1667), pelepasan salimoet (1698), dan kemerosotan penerimaan dari f 11.656 (1671/72) ke f 2.085 (1717/18) dan rds. 1.044,42 (1752/53).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_RECOGNITIE_LEDGER_1667_1753-PL-SALIDO",
+   "source": "EVD:PADANG_RECOGNITIE_LEDGER_1667_1753",
+   "target": "PL-SALIDO",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1667–1753)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1667,
+   "year_end": 1753,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0050, 0085–0090 (fol. 42, 77–82); CD2 CCCXXX; CD4 DXCVII; GM12 hlm. 331",
+   "quote": "Laporan Abraham Patras (27 Mar 1719) mengenai pembagian 1/3–2/3 sejak Reglemen Verspreet (1667), pelepasan salimoet (1698), dan kemerosotan penerimaan dari f 11.656 (1671/72) ke f 2.085 (1717/18) dan rds. 1.044,42 (1752/53).",
+   "anti_conflation_note": "Laporan Abraham Patras (27 Mar 1719) mengenai pembagian 1/3–2/3 sejak Reglemen Verspreet (1667), pelepasan salimoet (1698), dan kemerosotan penerimaan dari f 11.656 (1671/72) ke f 2.085 (1717/18) dan rds. 1.044,42 (1752/53).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1705_REFORM_DCXXXII-PL-PADANG",
+   "source": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8498_0015–0020 (hlm. 7–12); CD4 DCXXXII hlm. 238–241; GM6 hlm. 359–361",
+   "quote": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "anti_conflation_note": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1705_REFORM_DCXXXII-PL-BATAVIA",
+   "source": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "target": "PL-BATAVIA",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8498_0015–0020 (hlm. 7–12); CD4 DCXXXII hlm. 238–241; GM6 hlm. 359–361",
+   "quote": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "anti_conflation_note": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1705_REFORM_DCXXXII-PL-KAAP",
+   "source": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "target": "PL-KAAP",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KAAP"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8498_0015–0020 (hlm. 7–12); CD4 DCXXXII hlm. 238–241; GM6 hlm. 359–361",
+   "quote": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "anti_conflation_note": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1705_REFORM_DCXXXII-PL-PAUH",
+   "source": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "target": "PL-PAUH",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8498_0015–0020 (hlm. 7–12); CD4 DCXXXII hlm. 238–241; GM6 hlm. 359–361",
+   "quote": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "anti_conflation_note": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1705_REFORM_DCXXXII-PL-XIII_KOTO",
+   "source": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "target": "PL-XIII_KOTO",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-XIII_KOTO"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8498_0015–0020 (hlm. 7–12); CD4 DCXXXII hlm. 238–241; GM6 hlm. 359–361",
+   "quote": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "anti_conflation_note": "Penghapusan dominasi Padang atas negeri tetangga, pemakzulan Radja Alam I, penguncian hak veto/penggantian VOC (13 Agu 1705), serta pembuangan 4 pengikut Radja Alam ke Tanjung Harapan (de Kaap).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715-PL-PADANG",
+   "source": "EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186 (fol. 172–176); GM7 hlm. 15, 69, 168",
+   "quote": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "anti_conflation_note": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715-PL-BATAVIA",
+   "source": "EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715",
+   "target": "PL-BATAVIA",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186 (fol. 172–176); GM7 hlm. 15, 69, 168",
+   "quote": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "anti_conflation_note": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715-PL-BANDA",
+   "source": "EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715",
+   "target": "PL-BANDA",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1713–1715)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BANDA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8504_0180–0186 (fol. 172–176); GM7 hlm. 15, 69, 168",
+   "quote": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "anti_conflation_note": "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1755_BEKWAAM_VS_NAASTE-PL-PADANG",
+   "source": "EVD:PADANG_1755_BEKWAAM_VS_NAASTE",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1730–1756)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1730,
+   "year_end": 1756,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8549_0089; NA 8552_0083; NA 8557_0293–0295; NA 8558_0032; NA 8559_0016–0017; GM12 hlm. 549",
+   "quote": "Penerapan kriteria kolonial 'paling cakap dan paling dekat' hingga benturan terbuka 1755 antara Radja Lingang (cakap, bukan darah raja) dan Radja Mangsor (garis langsung raja).",
+   "anti_conflation_note": "Penerapan kriteria kolonial 'paling cakap dan paling dekat' hingga benturan terbuka 1755 antara Radja Lingang (cakap, bukan darah raja) dan Radja Mangsor (garis langsung raja).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1757_OVERVAART_SUSTERS_SOON-PL-PADANG",
+   "source": "EVD:PADANG_1757_OVERVAART_SUSTERS_SOON",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1757–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1757,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM13 hlm. 151–152, 261",
+   "quote": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
+   "anti_conflation_note": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:PADANG_1757_OVERVAART_SUSTERS_SOON-PL-BATAVIA",
+   "source": "EVD:PADANG_1757_OVERVAART_SUSTERS_SOON",
+   "target": "PL-BATAVIA",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1757–1758)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1757,
+   "year_end": 1758,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "GM13 hlm. 151–152, 261",
+   "quote": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
+   "anti_conflation_note": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "STRUCT-PADANG1698-1",
    "source": "COUNCIL:PADANG_1698_PANGLIMA_RADJA",
    "target": "COUNCIL:PADANG_1698_RADJA_DILIER",
@@ -101359,6 +103711,136 @@
    ],
    "directed": false,
    "direction_basis": "geographic_corridor_undirected"
+  },
+  {
+   "edge_id": "STRUCT-PADANG-EXILE-KAAP-1705",
+   "source": "POL:RADJA_ALAM_I_EXILES_KAAP_1705",
+   "target": "PL-KAAP",
+   "edge_kind": "EXILE_TRANSFER",
+   "label": "Pembuangan 4 pengikut Radja Alam I (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty) ke de Kaap (1705)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-KAAP"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "GM6 hlm. 360",
+   "quote": "Pembuangan 4 pengikut Radja Alam I (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty) ke de Kaap (1705)",
+   "anti_conflation_note": "Pembuangan 4 pengikut Radja Alam I (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty) ke de Kaap (1705)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "exile_transfer_direction"
+  },
+  {
+   "edge_id": "STRUCT-PADANG-EXILE-BANDA-1714",
+   "source": "POL:BERBANGSA_MARAH_LAUT_BANDA_1713_1715",
+   "target": "PL-BANDA",
+   "edge_kind": "EXILE_TRANSFER",
+   "label": "Pembuangan Panglima Marah Laut & Penghulu Berbangsa Diradja dari Pulau Edam Batavia ke Banda / Kasteel Belgica (1714–1715)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-BANDA"
+   ],
+   "year_start": 1713,
+   "year_end": 1715,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8504_0180–0186; GM7 hlm. 69, 168",
+   "quote": "Pembuangan Panglima Marah Laut & Penghulu Berbangsa Diradja dari Pulau Edam Batavia ke Banda / Kasteel Belgica (1714–1715)",
+   "anti_conflation_note": "Pembuangan Panglima Marah Laut & Penghulu Berbangsa Diradja dari Pulau Edam Batavia ke Banda / Kasteel Belgica (1714–1715)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "exile_transfer_direction"
+  },
+  {
+   "edge_id": "STRUCT-PADANG-EXILE-BATAVIA-1726",
+   "source": "POL:PANGLIMA_DIRADJA_PADANG_1725_1726",
+   "target": "PL-BATAVIA",
+   "edge_kind": "EXILE_TRANSFER",
+   "label": "Pengiriman Panglima Diradja, Datu Bandhara, & Radja Joan dari Padang ke Batavia (1725–1726)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA"
+   ],
+   "year_start": 1725,
+   "year_end": 1726,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "GM8 hlm. 49–50; NA 8516_0170",
+   "quote": "Pengiriman Panglima Diradja, Datu Bandhara, & Radja Joan dari Padang ke Batavia (1725–1726)",
+   "anti_conflation_note": "Pengiriman Panglima Diradja, Datu Bandhara, & Radja Joan dari Padang ke Batavia (1725–1726)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": true,
+   "direction_basis": "exile_transfer_direction"
+  },
+  {
+   "edge_id": "STRUCT-PADANG-SEP-RADJA-ALAM",
+   "source": "EVD:PADANG_1705_REFORM_DCXXXII",
+   "target": "POL:RADJA_ALAM_II_PADANG_1744_1755",
+   "edge_kind": "GEOGRAPHIC_SEPARATION",
+   "label": "Pemisahan kronologis Radja Alam I (Panglima 1700–1705) dan Radja Alam II (Panglima 1744–1755); tidak digabung lintas generasi",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1700,
+   "year_end": 1755,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "GM6 hlm. 125, 359 × GM11 hlm. 260 × NA 8557_0293",
+   "quote": "Pemisahan kronologis Radja Alam I (Panglima 1700–1705) dan Radja Alam II (Panglima 1744–1755); tidak digabung lintas generasi",
+   "anti_conflation_note": "Pemisahan kronologis Radja Alam I (Panglima 1700–1705) dan Radja Alam II (Panglima 1744–1755); tidak digabung lintas generasi",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "structural_separation_undirected"
+  },
+  {
+   "edge_id": "STRUCT-PADANG-SEP-RADJA-MANGSOR",
+   "source": "EVD:PADANG_1755_BEKWAAM_VS_NAASTE",
+   "target": "POL:RADJA_MANGSOR_PADANG_1756_1757",
+   "edge_kind": "GEOGRAPHIC_SEPARATION",
+   "label": "Pemisahan Radja Mangsor Panglima Padang (1756–1757) dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1755,
+   "year_end": 1758,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8557_0294 × NA 8559_0016–0017 × GM13 hlm. 151",
+   "quote": "Pemisahan Radja Mangsor Panglima Padang (1756–1757) dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)",
+   "anti_conflation_note": "Pemisahan Radja Mangsor Panglima Padang (1756–1757) dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "directed": false,
+   "direction_basis": "structural_separation_undirected"
   },
   {
    "edge_id": "LINK-PL-ACT-CAND-000004-PL-BUNGO_PASANG",
@@ -103732,6 +106214,162 @@
     "PL-PAGARUYUNG"
    ],
    "locator": "NA 8553_0209–0210, 0214, 0451"
+  },
+  {
+   "id": "TL-1665-PADANG-ACEH",
+   "year": 1665,
+   "date_label": "13 Jan 1665",
+   "title": "Pengusiran Panglima Aceh dari Padang, Salido, Tiku, dan Pariaman oleh ekspedisi Komisaris Jacob Cauw",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-SALIDO",
+    "PL-ACEH"
+   ],
+   "locator": "DR1665 hlm. 5–6"
+  },
+  {
+   "id": "TL-1666-PADANG-KONSTITUSI",
+   "year": 1666,
+   "date_label": "1666 (rek. 31 Jan 1716)",
+   "title": "Rekayasa konstitusi Padang: 8 penghulu setara menjadi 1 Panglima Radja (Orang Kaya Ketjil) + 12 penghulu + Datu Bandhara (Magesamporna); 2 penghulu pro-Aceh disingkirkan",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "locator": "NA 8505_0028–0029 (fol. 20–21)"
+  },
+  {
+   "id": "TL-1667-PADANG-RECOGNITIE",
+   "year": 1667,
+   "date_label": "23 Mei 1667",
+   "title": "Reglemen Recognitie / Algemeene Geregtigheijt Verspreet: bagi hasil 1/3 Panglima Radja & 2/3 dua belas penghulu Padang",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-SALIDO"
+   ],
+   "locator": "NA 8508_0086 (fol. 78)"
+  },
+  {
+   "id": "TL-1700-PADANG-RADJA-ALAM",
+   "year": 1700,
+   "date_label": "2 Jun & 1 Des 1700",
+   "title": "Wafatnya Panglima Radja I & pemilihan sementara Radja Alam I (susters soon dan menantu) dengan approbatie Batavia",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "locator": "GM6 hlm. 125 (fol. 259v–260r)"
+  },
+  {
+   "id": "TL-1705-PADANG-DCXXXII",
+   "year": 1705,
+   "date_label": "21 Jul – 22 Nov 1705",
+   "title": "Pemakzulan Radja Alam I, pencabutan dominasi Padang, pelantikan Marah Laut & kontrak suksesi CD4 DCXXXII, serta pembuangan 4 pengikut ke de Kaap",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-KAAP",
+    "PL-PAUH"
+   ],
+   "locator": "NA 8498_0015–0020; CD4 DCXXXII; GM6 hlm. 359–361"
+  },
+  {
+   "id": "TL-1713-PADANG-BANDA",
+   "year": 1713,
+   "date_label": "22 Mar 1713 – Feb 1714",
+   "title": "Gugatan 10 penghulu Padang, pemakzulan Marah Laut & Berbangsa Diradja, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA",
+    "PL-BANDA"
+   ],
+   "locator": "NA 8504_0180–0186; GM7 hlm. 15, 69, 168"
+  },
+  {
+   "id": "TL-1714-PADANG-BEVELBRIEF",
+   "year": 1714,
+   "date_label": "30 Nov 1714",
+   "title": "Bevel brief berstempel hitam Yang di-Pertuan Gagar Alam & Puteri Jamilan mengukuhkan Panglima Radja Darat & Bandhara Maradja Bazaar bersama 12 regent Padang",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-PAGARUYUNG"
+   ],
+   "locator": "NA 8377_0171 (fol. 49)"
+  },
+  {
+   "id": "TL-1719-PADANG-PATRAS",
+   "year": 1719,
+   "date_label": "27 Mar 1719",
+   "title": "Audit buku besar Recognitie Padang oleh Abraham Patras: merosot dari f 11.656 (1671/72) menjadi f 684–2.085 (1717/18)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-SALIDO"
+   ],
+   "locator": "NA 8508_0050, 0085–0090 (fol. 42, 77–82)"
+  },
+  {
+   "id": "TL-1726-PADANG-BATAVIA",
+   "year": 1726,
+   "date_label": "30 Nov 1725 – 30 Des 1726",
+   "title": "Kesaksian 10 penghulu Padang & Radja Parampoan: pengiriman Panglima Diradja, Datu Bandhara (wafat Batavia), dan Radja Joan ke Batavia",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA"
+   ],
+   "locator": "GM8 hlm. 16, 49–50; NA 8516_0170"
+  },
+  {
+   "id": "TL-1745-PADANG-RADJA-ALAM-II",
+   "year": 1745,
+   "date_label": "31 Des 1745",
+   "title": "Penerapan doktrin 'de naaste en bequaamste' & naiknya Radja Alam II menjadi Panglima Padang (digantikan Radja Lingang sebagai penghulu)",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "locator": "GM11 hlm. 260; GM9 hlm. 78; GM10 hlm. 878"
+  },
+  {
+   "id": "TL-1755-PADANG-LINGANG-MANGSOR",
+   "year": 1755,
+   "date_label": "23 Apr 1755 – 22 Des 1756",
+   "title": "Pensiunnya Radja Alam II & benturan 'bekwaam' (Radja Lingang) vs 'naaste' (Radja Mangsor), disusul naiknya Radja Mangsor Nov 1756",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "locator": "NA 8557_0293–0295; NA 8559_0016–0017; GM12 hlm. 549"
+  },
+  {
+   "id": "TL-1758-PADANG-OVERVAART",
+   "year": 1758,
+   "date_label": "31 Des 1757 – 25 Feb 1758",
+   "title": "Pengesahan Radja Mangsor & suksesi susters soon dengan veto VOC, serta penolakan Benteng Padang mengembalikan hak overvaart",
+   "domain": "PAINAN_PASISIA",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-PADANG",
+    "PL-BATAVIA"
+   ],
+   "locator": "GM13 hlm. 151–152, 261"
   }
  ],
  "colonial_malfeasance_cases": [
@@ -104779,10 +107417,10 @@
   "cross_model_note": "Metrik jaringan deskriptif ini mendampingi halaman /riset/pemodelan/ (Model 2 Rantai Markov dalam audit denominator dan Model 3 jalur temporal deskriptif bebas-jitter; jalur Hawkes waktu-titik terdahulu berstatus arsip eksploratif).",
   "ei_index": {
    "kin_by_place": {
-    "ei_index": -0.021,
+    "ei_index": -0.061,
     "external_ties": 23,
-    "internal_ties": 24,
-    "total_ties": 47
+    "internal_ties": 26,
+    "total_ties": 49
    },
    "political_by_period": [
     {
@@ -104862,9 +107500,9 @@
     {
      "active_places": 21,
      "decade": "1660-an",
-     "evenness_j": 0.857,
-     "n_records": 423,
-     "shannon_entropy_bits": 3.765,
+     "evenness_j": 0.856,
+     "n_records": 425,
+     "shannon_entropy_bits": 3.761,
      "start_year": 1660
     },
     {
@@ -104910,41 +107548,41 @@
     {
      "active_places": 14,
      "decade": "1720-an",
-     "evenness_j": 0.888,
-     "n_records": 31,
-     "shannon_entropy_bits": 3.38,
+     "evenness_j": 0.861,
+     "n_records": 33,
+     "shannon_entropy_bits": 3.277,
      "start_year": 1720
     },
     {
-     "active_places": 6,
+     "active_places": 7,
      "decade": "1730-an",
-     "evenness_j": 0.967,
-     "n_records": 8,
-     "shannon_entropy_bits": 2.5,
+     "evenness_j": 0.971,
+     "n_records": 9,
+     "shannon_entropy_bits": 2.725,
      "start_year": 1730
     },
     {
-     "active_places": 5,
+     "active_places": 6,
      "decade": "1740-an",
-     "evenness_j": 0.969,
-     "n_records": 8,
-     "shannon_entropy_bits": 2.25,
+     "evenness_j": 0.976,
+     "n_records": 10,
+     "shannon_entropy_bits": 2.522,
      "start_year": 1740
     },
     {
      "active_places": 14,
      "decade": "1750-an",
-     "evenness_j": 0.977,
-     "n_records": 19,
-     "shannon_entropy_bits": 3.722,
+     "evenness_j": 0.969,
+     "n_records": 21,
+     "shannon_entropy_bits": 3.69,
      "start_year": 1750
     },
     {
      "active_places": 8,
      "decade": "1760-an",
-     "evenness_j": 0.879,
-     "n_records": 14,
-     "shannon_entropy_bits": 2.638,
+     "evenness_j": 0.867,
+     "n_records": 15,
+     "shannon_entropy_bits": 2.6,
      "start_year": 1760
     },
     {
@@ -105108,20 +107746,20 @@
     {
      "decade": "1660-an",
      "start_year": 1660,
-     "n_edges": 221,
+     "n_edges": 234,
      "active_places": 39,
-     "unique_locators": 95,
-     "shannon_entropy_bits": 4.38,
-     "effective_places_n1": 20.82,
-     "evenness_j": 0.829,
-     "jsd_from_prev_bits": 0.367,
+     "unique_locators": 102,
+     "shannon_entropy_bits": 4.37,
+     "effective_places_n1": 20.67,
+     "evenness_j": 0.827,
+     "jsd_from_prev_bits": 0.355,
      "by_domain": {
       "ENCLOSURE_SALIDO": 5,
       "PAGARUYUNG_RANTAU": 61,
-      "PAINAN_PASISIA": 155
+      "PAINAN_PASISIA": 168
      },
      "by_tier": {
-      "HTR_UNCHECKED": 18,
+      "HTR_UNCHECKED": 31,
       "KANDIDAT_G6": 28,
       "KORPUS_CETAK": 175
      }
@@ -105135,7 +107773,7 @@
      "shannon_entropy_bits": 4.264,
      "effective_places_n1": 19.21,
      "evenness_j": 0.878,
-     "jsd_from_prev_bits": 0.287,
+     "jsd_from_prev_bits": 0.274,
      "by_domain": {
       "ENCLOSURE_SALIDO": 60,
       "PAGARUYUNG_RANTAU": 61,
@@ -105197,156 +107835,156 @@
     {
      "decade": "1700-an",
      "start_year": 1700,
-     "n_edges": 198,
-     "active_places": 32,
-     "unique_locators": 81,
-     "shannon_entropy_bits": 3.642,
-     "effective_places_n1": 12.49,
-     "evenness_j": 0.728,
+     "n_edges": 208,
+     "active_places": 33,
+     "unique_locators": 85,
+     "shannon_entropy_bits": 3.71,
+     "effective_places_n1": 13.09,
+     "evenness_j": 0.735,
      "jsd_from_prev_bits": 0.275,
      "by_domain": {
       "ENCLOSURE_SALIDO": 10,
       "PAGARUYUNG_RANTAU": 36,
-      "PAINAN_PASISIA": 152
+      "PAINAN_PASISIA": 162
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 5,
-      "HTR_UNCHECKED": 61,
+      "HTR_UNCHECKED": 67,
       "KANDIDAT_G6": 9,
-      "KORPUS_CETAK": 123
+      "KORPUS_CETAK": 127
      }
     },
     {
      "decade": "1710-an",
      "start_year": 1710,
-     "n_edges": 447,
-     "active_places": 41,
-     "unique_locators": 177,
-     "shannon_entropy_bits": 4.268,
-     "effective_places_n1": 19.27,
+     "n_edges": 453,
+     "active_places": 42,
+     "unique_locators": 181,
+     "shannon_entropy_bits": 4.297,
+     "effective_places_n1": 19.66,
      "evenness_j": 0.797,
-     "jsd_from_prev_bits": 0.198,
+     "jsd_from_prev_bits": 0.203,
      "by_domain": {
       "ENCLOSURE_SALIDO": 22,
       "PAGARUYUNG_RANTAU": 175,
-      "PAINAN_PASISIA": 250
+      "PAINAN_PASISIA": 256
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 44,
-      "HTR_UNCHECKED": 105,
+      "HTR_UNCHECKED": 112,
       "KANDIDAT_G6": 36,
-      "KORPUS_CETAK": 262
+      "KORPUS_CETAK": 261
      }
     },
     {
      "decade": "1720-an",
      "start_year": 1720,
-     "n_edges": 132,
+     "n_edges": 141,
      "active_places": 25,
-     "unique_locators": 49,
-     "shannon_entropy_bits": 3.967,
-     "effective_places_n1": 15.64,
-     "evenness_j": 0.854,
-     "jsd_from_prev_bits": 0.312,
+     "unique_locators": 54,
+     "shannon_entropy_bits": 3.956,
+     "effective_places_n1": 15.52,
+     "evenness_j": 0.852,
+     "jsd_from_prev_bits": 0.299,
      "by_domain": {
       "ENCLOSURE_SALIDO": 54,
       "PAGARUYUNG_RANTAU": 35,
-      "PAINAN_PASISIA": 43
+      "PAINAN_PASISIA": 52
      },
      "by_tier": {
       "GT_PAGEXML_NA": 3,
       "HTR_DIVERIFIKASI_PENELITI": 24,
       "HTR_UNCHECKED": 30,
       "KANDIDAT_G6": 5,
-      "KORPUS_CETAK": 70
+      "KORPUS_CETAK": 79
      }
     },
     {
      "decade": "1730-an",
      "start_year": 1730,
-     "n_edges": 306,
+     "n_edges": 310,
      "active_places": 32,
-     "unique_locators": 109,
-     "shannon_entropy_bits": 3.633,
-     "effective_places_n1": 12.41,
-     "evenness_j": 0.727,
-     "jsd_from_prev_bits": 0.208,
+     "unique_locators": 112,
+     "shannon_entropy_bits": 3.624,
+     "effective_places_n1": 12.33,
+     "evenness_j": 0.725,
+     "jsd_from_prev_bits": 0.201,
      "by_domain": {
       "ENCLOSURE_SALIDO": 270,
       "PAGARUYUNG_RANTAU": 26,
-      "PAINAN_PASISIA": 10
+      "PAINAN_PASISIA": 14
      },
      "by_tier": {
       "GT_PAGEXML_NA": 37,
       "HTR_DIVERIFIKASI_PENELITI": 63,
-      "HTR_UNCHECKED": 50,
+      "HTR_UNCHECKED": 51,
       "KANDIDAT_G6": 6,
-      "KORPUS_CETAK": 32,
+      "KORPUS_CETAK": 35,
       "TRANSKRIPSI_PENELITI_DOCX": 118
      }
     },
     {
      "decade": "1740-an",
      "start_year": 1740,
-     "n_edges": 53,
+     "n_edges": 59,
      "active_places": 22,
-     "unique_locators": 19,
-     "shannon_entropy_bits": 4.217,
-     "effective_places_n1": 18.59,
-     "evenness_j": 0.946,
-     "jsd_from_prev_bits": 0.439,
+     "unique_locators": 23,
+     "shannon_entropy_bits": 4.089,
+     "effective_places_n1": 17.02,
+     "evenness_j": 0.917,
+     "jsd_from_prev_bits": 0.42,
      "by_domain": {
       "ENCLOSURE_SALIDO": 17,
       "PAGARUYUNG_RANTAU": 27,
-      "PAINAN_PASISIA": 9
+      "PAINAN_PASISIA": 15
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 12,
-      "HTR_UNCHECKED": 24,
+      "HTR_UNCHECKED": 25,
       "KANDIDAT_G6": 9,
-      "KORPUS_CETAK": 8
+      "KORPUS_CETAK": 13
      }
     },
     {
      "decade": "1750-an",
      "start_year": 1750,
-     "n_edges": 97,
-     "active_places": 27,
-     "unique_locators": 39,
-     "shannon_entropy_bits": 4.305,
-     "effective_places_n1": 19.76,
-     "evenness_j": 0.905,
-     "jsd_from_prev_bits": 0.408,
+     "n_edges": 107,
+     "active_places": 28,
+     "unique_locators": 45,
+     "shannon_entropy_bits": 4.251,
+     "effective_places_n1": 19.04,
+     "evenness_j": 0.884,
+     "jsd_from_prev_bits": 0.356,
      "by_domain": {
       "ENCLOSURE_SALIDO": 20,
       "PAGARUYUNG_RANTAU": 43,
-      "PAINAN_PASISIA": 34
+      "PAINAN_PASISIA": 44
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 27,
-      "HTR_UNCHECKED": 30,
+      "HTR_UNCHECKED": 35,
       "KANDIDAT_G6": 4,
-      "KORPUS_CETAK": 36
+      "KORPUS_CETAK": 41
      }
     },
     {
      "decade": "1760-an",
      "start_year": 1760,
-     "n_edges": 60,
+     "n_edges": 63,
      "active_places": 19,
-     "unique_locators": 23,
-     "shannon_entropy_bits": 3.836,
-     "effective_places_n1": 14.28,
-     "evenness_j": 0.903,
-     "jsd_from_prev_bits": 0.44,
+     "unique_locators": 25,
+     "shannon_entropy_bits": 3.783,
+     "effective_places_n1": 13.77,
+     "evenness_j": 0.891,
+     "jsd_from_prev_bits": 0.421,
      "by_domain": {
       "ENCLOSURE_SALIDO": 21,
       "PAGARUYUNG_RANTAU": 3,
-      "PAINAN_PASISIA": 36
+      "PAINAN_PASISIA": 39
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 18,
-      "HTR_UNCHECKED": 7,
+      "HTR_UNCHECKED": 10,
       "KANDIDAT_G6": 2,
       "KORPUS_CETAK": 33
      }
@@ -105360,7 +107998,7 @@
      "shannon_entropy_bits": 3.085,
      "effective_places_n1": 8.49,
      "evenness_j": 0.973,
-     "jsd_from_prev_bits": 0.585,
+     "jsd_from_prev_bits": 0.57,
      "by_domain": {
       "ENCLOSURE_SALIDO": 6,
       "PAGARUYUNG_RANTAU": 3,
@@ -105395,21 +108033,21 @@
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 38,
-    "n_events_in_window": 2586,
-    "mean_per_bin": 68.0526,
-    "variance": 5281.3657,
-    "fano_factor": 77.6071
+    "n_events_in_window": 2647,
+    "mean_per_bin": 69.6579,
+    "variance": 5404.9093,
+    "fano_factor": 77.5922
    },
    "archival_density_proxy": {
     "n_active_decades": 19,
-    "pearson_r_edges_vs_unique_locators": 0.9947,
+    "pearson_r_edges_vs_unique_locators": 0.9944,
     "spearman_rho_edges_vs_unique_locators": 0.9925
    },
    "ei_by_zone": {
-    "external_ties": 277,
-    "internal_ties": 140,
-    "total_ties": 417,
-    "ei_index": 0.329
+    "external_ties": 283,
+    "internal_ties": 142,
+    "total_ties": 425,
+    "ei_index": 0.332
    },
    "peak_entropy_decade": {
     "decade": "1680-an",
@@ -105429,6 +108067,20 @@
   "absence_risk_by_place": {
    "places": [
     {
+     "place_id": "PL-BANDA",
+     "canonical_label": "Kepulauan Banda (Neira / Kasteel Belgica)",
+     "zone": "KOLONIAL_LUAR",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 3,
+     "unique_locators": 3,
+     "htr_unchecked_edges": 3,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.853,
+     "risk_band": "HIGH"
+    },
+    {
      "place_id": "PL-DANAU",
      "canonical_label": "Danau (Maninjau)",
      "zone": "DAREK",
@@ -105440,6 +108092,20 @@
      "htr_unchecked_ratio": 0.6,
      "verified_or_print_ratio": 0.2,
      "absence_risk_score": 0.675,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-KAAP",
+     "canonical_label": "Tanjung Harapan (de Kaap de Goede Hoop)",
+     "zone": "KOLONIAL_LUAR",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 3,
+     "unique_locators": 3,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 0.333,
+     "verified_or_print_ratio": 0.667,
+     "absence_risk_score": 0.619,
      "risk_band": "HIGH"
     },
     {
@@ -105527,6 +108193,20 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-XIII_KOTO",
+     "canonical_label": "XIII Koto / Kubuang Tigo Baleh",
+     "zone": "DAREK",
+     "actor_count": 7,
+     "female_actor_count": 0,
+     "edge_count": 18,
+     "unique_locators": 15,
+     "htr_unchecked_edges": 9,
+     "htr_unchecked_ratio": 0.5,
+     "verified_or_print_ratio": 0.389,
+     "absence_risk_score": 0.28,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-LIMO_KAUM",
      "canonical_label": "Limo Kaum",
      "zone": "DAREK",
@@ -105538,20 +108218,6 @@
      "htr_unchecked_ratio": 0.389,
      "verified_or_print_ratio": 0.5,
      "absence_risk_score": 0.276,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-XIII_KOTO",
-     "canonical_label": "XIII Koto / Kubuang Tigo Baleh",
-     "zone": "DAREK",
-     "actor_count": 7,
-     "female_actor_count": 0,
-     "edge_count": 17,
-     "unique_locators": 14,
-     "htr_unchecked_edges": 8,
-     "htr_unchecked_ratio": 0.471,
-     "verified_or_print_ratio": 0.412,
-     "absence_risk_score": 0.27,
      "risk_band": "LOW"
     },
     {
@@ -105779,6 +108445,20 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-PAUH",
+     "canonical_label": "Pauh",
+     "zone": "PASISIA_TENGAH",
+     "actor_count": 13,
+     "female_actor_count": 1,
+     "edge_count": 33,
+     "unique_locators": 25,
+     "htr_unchecked_edges": 11,
+     "htr_unchecked_ratio": 0.333,
+     "verified_or_print_ratio": 0.636,
+     "absence_risk_score": 0.117,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-BATANG_KAPAS",
      "canonical_label": "Batang Kapas",
      "zone": "PASISIA_SELATAN_7PAKSI",
@@ -105790,20 +108470,6 @@
      "htr_unchecked_ratio": 0.333,
      "verified_or_print_ratio": 0.606,
      "absence_risk_score": 0.117,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-PAUH",
-     "canonical_label": "Pauh",
-     "zone": "PASISIA_TENGAH",
-     "actor_count": 12,
-     "female_actor_count": 1,
-     "edge_count": 31,
-     "unique_locators": 23,
-     "htr_unchecked_edges": 10,
-     "htr_unchecked_ratio": 0.323,
-     "verified_or_print_ratio": 0.645,
-     "absence_risk_score": 0.113,
      "risk_band": "LOW"
     },
     {
@@ -105919,6 +108585,20 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-PADANG",
+     "canonical_label": "Padang",
+     "zone": "PASISIA_TENGAH",
+     "actor_count": 211,
+     "female_actor_count": 12,
+     "edge_count": 535,
+     "unique_locators": 351,
+     "htr_unchecked_edges": 110,
+     "htr_unchecked_ratio": 0.206,
+     "verified_or_print_ratio": 0.757,
+     "absence_risk_score": 0.072,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-NATAL",
      "canonical_label": "Natal",
      "zone": "PASISIA_UTARA",
@@ -105936,14 +108616,14 @@
      "place_id": "PL-SALIDO",
      "canonical_label": "Salido (Koridor Muara–Cingkuk)",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 78,
+     "actor_count": 79,
      "female_actor_count": 1,
-     "edge_count": 293,
-     "unique_locators": 235,
-     "htr_unchecked_edges": 55,
-     "htr_unchecked_ratio": 0.188,
-     "verified_or_print_ratio": 0.703,
-     "absence_risk_score": 0.066,
+     "edge_count": 295,
+     "unique_locators": 237,
+     "htr_unchecked_edges": 57,
+     "htr_unchecked_ratio": 0.193,
+     "verified_or_print_ratio": 0.698,
+     "absence_risk_score": 0.068,
      "risk_band": "LOW"
     },
     {
@@ -105971,20 +108651,6 @@
      "htr_unchecked_edges": 30,
      "htr_unchecked_ratio": 0.176,
      "verified_or_print_ratio": 0.659,
-     "absence_risk_score": 0.062,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-PADANG",
-     "canonical_label": "Padang",
-     "zone": "PASISIA_TENGAH",
-     "actor_count": 188,
-     "female_actor_count": 12,
-     "edge_count": 493,
-     "unique_locators": 317,
-     "htr_unchecked_edges": 87,
-     "htr_unchecked_ratio": 0.176,
-     "verified_or_print_ratio": 0.783,
      "absence_risk_score": 0.062,
      "risk_band": "LOW"
     },
@@ -106059,6 +108725,20 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-BATAVIA",
+     "canonical_label": "Batavia",
+     "zone": "KOLONIAL_LUAR",
+     "actor_count": 20,
+     "female_actor_count": 0,
+     "edge_count": 97,
+     "unique_locators": 69,
+     "htr_unchecked_edges": 12,
+     "htr_unchecked_ratio": 0.124,
+     "verified_or_print_ratio": 0.701,
+     "absence_risk_score": 0.043,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-MANJUTO",
      "canonical_label": "Manjuto",
      "zone": "PASISIA_SELATAN_7PAKSI",
@@ -106087,6 +108767,20 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-ACEH",
+     "canonical_label": "Aceh",
+     "zone": "PASISIA_UTARA",
+     "actor_count": 33,
+     "female_actor_count": 3,
+     "edge_count": 66,
+     "unique_locators": 56,
+     "htr_unchecked_edges": 7,
+     "htr_unchecked_ratio": 0.106,
+     "verified_or_print_ratio": 0.682,
+     "absence_risk_score": 0.037,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-PAINAN",
      "canonical_label": "Painan",
      "zone": "PASISIA_SELATAN_7PAKSI",
@@ -106101,20 +108795,6 @@
      "risk_band": "LOW"
     },
     {
-     "place_id": "PL-ACEH",
-     "canonical_label": "Aceh",
-     "zone": "PASISIA_UTARA",
-     "actor_count": 32,
-     "female_actor_count": 3,
-     "edge_count": 65,
-     "unique_locators": 55,
-     "htr_unchecked_edges": 6,
-     "htr_unchecked_ratio": 0.092,
-     "verified_or_print_ratio": 0.692,
-     "absence_risk_score": 0.032,
-     "risk_band": "LOW"
-    },
-    {
      "place_id": "PL-UMUM",
      "canonical_label": "Pesisir Barat (Tempat Tak Tentu dalam Sumber)",
      "zone": "PASISIA_TENGAH",
@@ -106126,20 +108806,6 @@
      "htr_unchecked_ratio": 0.092,
      "verified_or_print_ratio": 0.829,
      "absence_risk_score": 0.032,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-BATAVIA",
-     "canonical_label": "Batavia",
-     "zone": "KOLONIAL_LUAR",
-     "actor_count": 14,
-     "female_actor_count": 0,
-     "edge_count": 85,
-     "unique_locators": 57,
-     "htr_unchecked_edges": 6,
-     "htr_unchecked_ratio": 0.071,
-     "verified_or_print_ratio": 0.729,
-     "absence_risk_score": 0.025,
      "risk_band": "LOW"
     },
     {
@@ -106172,8 +108838,8 @@
     }
    ],
    "summary": {
-    "total_places": 53,
-    "high_risk_places": 1,
+    "total_places": 55,
+    "high_risk_places": 3,
     "moderate_risk_places": 5,
     "low_risk_places": 47,
     "formula": "0.35*(1 - min(actor_count,10)/10) + 0.35*htr_unchecked_ratio + 0.30*(1 - min(unique_locators,8)/8)",
@@ -106694,18 +109360,18 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 65,
+      "n_dated_edges": 66,
       "year_span": [
        1600,
        1760
       ],
-      "unique_locators": 55,
-      "fano_5y": 5.5,
+      "unique_locators": 56,
+      "fano_5y": 5.41,
       "by_tier": {
        "KANDIDAT_G6": 14,
        "REVIEWED_G6": 1,
        "KORPUS_CETAK": 42,
-       "HTR_UNCHECKED": 6,
+       "HTR_UNCHECKED": 7,
        "HTR_DIVERIFIKASI_PENELITI": 2
       }
      }
@@ -107311,17 +109977,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 292,
+      "n_dated_edges": 294,
       "year_span": [
        1607,
        1762
       ],
-      "unique_locators": 235,
-      "fano_5y": 18.44,
+      "unique_locators": 237,
+      "fano_5y": 18.41,
       "by_tier": {
        "REVIEWED_G6": 6,
        "KANDIDAT_G6": 32,
-       "HTR_UNCHECKED": 55,
+       "HTR_UNCHECKED": 57,
        "KORPUS_CETAK": 117,
        "HTR_DIVERIFIKASI_PENELITI": 41,
        "TRANSKRIPSI_PENELITI_DOCX": 32,
@@ -107362,29 +110028,29 @@
     },
     "PL-PADANG": {
      "markov": {
-      "n_events_total": 79,
-      "n_coded_status": 62,
+      "n_events_total": 91,
+      "n_coded_status": 74,
       "status_counts": {
-       "internal_conflict": 20,
-       "voc_alliance": 40,
+       "internal_conflict": 22,
+       "voc_alliance": 50,
        "foreign_orbit": 2
       },
-      "n_transitions": 61,
+      "n_transitions": 73,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 26
+        "count": 34
        },
        {
         "from": "internal_conflict",
         "to": "voc_alliance",
-        "count": 14
+        "count": 16
        },
        {
         "from": "voc_alliance",
         "to": "internal_conflict",
-        "count": 12
+        "count": 14
        },
        {
         "from": "internal_conflict",
@@ -107416,6 +110082,24 @@
         "title": "VOC dirikan factorij Padang, dukung Sultan Mametcha"
        },
        {
+        "year": 1665,
+        "status": "voc_alliance",
+        "source": "1665",
+        "title": "Pengusiran Panglima Aceh dari Padang, Salido, Tiku, dan Pariaman oleh ekspedisi VOC"
+       },
+       {
+        "year": 1666,
+        "status": "voc_alliance",
+        "source": "8505",
+        "title": "Rekayasa konstitusi Padang: 8 penghulu setara menjadi 1 Panglima Radja + 12 penghulu + Dat"
+       },
+       {
+        "year": 1667,
+        "status": "voc_alliance",
+        "source": "8508",
+        "title": "Reglemen Recognitie / Algemeene Geregtigheijt Verspreet untuk regent Padang dan Salido"
+       },
+       {
         "year": 1671,
         "status": "voc_alliance",
         "source": "CD2",
@@ -107432,24 +110116,6 @@
         "status": "internal_conflict",
         "source": "8488",
         "title": "Verbandschrift sepuluh geslagten Kotta Tengah (Cottatenga): minta pengampunan, menyerahkan"
-       },
-       {
-        "year": 1686,
-        "status": "voc_alliance",
-        "source": "8491",
-        "title": "Surat Melayu Panglima Radja: peristiwa di Priaman, kedatangan maharadja lapamana dengan su"
-       },
-       {
-        "year": 1686,
-        "status": "voc_alliance",
-        "source": "8491",
-        "title": "Salinan surat Melayu para radja ke Padang dengan daftar penandatangan"
-       },
-       {
-        "year": 1687,
-        "status": "voc_alliance",
-        "source": "8492",
-        "title": "Surat Melayu Panglima Radja Padang ke Batavia: keponakannya Radja Lelawangsa yang dibuang "
        }
       ]
      },
@@ -107537,18 +110203,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 485,
+      "n_dated_edges": 527,
       "year_span": [
        1600,
        1782
       ],
-      "unique_locators": 317,
-      "fano_5y": 24.32,
+      "unique_locators": 351,
+      "fano_5y": 23.3,
       "by_tier": {
        "KANDIDAT_G6": 18,
        "REVIEWED_G6": 8,
-       "KORPUS_CETAK": 313,
-       "HTR_UNCHECKED": 87,
+       "KORPUS_CETAK": 332,
+       "HTR_UNCHECKED": 110,
        "TRANSKRIPSI_PENELITI_DOCX": 5,
        "HTR_DIVERIFIKASI_PENELITI": 56,
        "GT_PAGEXML_NA": 4,
@@ -108043,20 +110709,20 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 85,
+      "n_dated_edges": 97,
       "year_span": [
        1624,
        1782
       ],
-      "unique_locators": 57,
-      "fano_5y": 12.72,
+      "unique_locators": 69,
+      "fano_5y": 11.02,
       "by_tier": {
        "KANDIDAT_G6": 17,
        "REVIEWED_G6": 16,
-       "KORPUS_CETAK": 29,
+       "KORPUS_CETAK": 35,
        "HTR_DIVERIFIKASI_PENELITI": 9,
        "GT_PAGEXML_NA": 4,
-       "HTR_UNCHECKED": 6,
+       "HTR_UNCHECKED": 12,
        "TRANSKRIPSI_PENELITI_DOCX": 4
       }
      }
@@ -108897,17 +111563,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 31,
+      "n_dated_edges": 33,
       "year_span": [
        1663,
        1782
       ],
-      "unique_locators": 23,
-      "fano_5y": 5.67,
+      "unique_locators": 25,
+      "fano_5y": 5.53,
       "by_tier": {
-       "KORPUS_CETAK": 18,
+       "KORPUS_CETAK": 19,
        "KANDIDAT_G6": 1,
-       "HTR_UNCHECKED": 10,
+       "HTR_UNCHECKED": 11,
        "HTR_DIVERIFIKASI_PENELITI": 2
       }
      }
@@ -109088,17 +111754,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 17,
+      "n_dated_edges": 18,
       "year_span": [
        1667,
        1755
       ],
-      "unique_locators": 14,
-      "fano_5y": 2.32,
+      "unique_locators": 15,
+      "fano_5y": 2.3,
       "by_tier": {
        "KORPUS_CETAK": 7,
        "KANDIDAT_G6": 2,
-       "HTR_UNCHECKED": 8
+       "HTR_UNCHECKED": 9
       }
      }
     },
@@ -110129,40 +112795,99 @@
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
      }
+    },
+    "PL-BANDA": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 3,
+      "year_span": [
+       1713,
+       1713
+      ],
+      "unique_locators": 3,
+      "fano_5y": 2.92,
+      "by_tier": {
+       "HTR_UNCHECKED": 3
+      }
+     }
+    },
+    "PL-KAAP": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 3,
+      "year_span": [
+       1705,
+       1705
+      ],
+      "unique_locators": 3,
+      "fano_5y": 2.92,
+      "by_tier": {
+       "KORPUS_CETAK": 2,
+       "HTR_UNCHECKED": 1
+      }
+     }
     }
    }
   },
   "dh_typology_summary": {
    "gender_breakdown": {
-    "MAN": 149,
-    "UNSPECIFIED": 775,
-    "COLLECTIVE": 78,
+    "MAN": 159,
+    "UNSPECIFIED": 790,
+    "COLLECTIVE": 82,
     "WOMAN": 23
    },
    "role_category_breakdown": {
-    "ADAT_RULER_OR_TITLEHOLDER": 417,
-    "UNSPECIFIED": 172,
-    "ADAT_COUNCIL_OR_SUKU": 60,
-    "VOC_OFFICIAL_OR_STAFF": 13,
+    "ADAT_RULER_OR_TITLEHOLDER": 434,
+    "UNSPECIFIED": 174,
+    "ADAT_COUNCIL_OR_SUKU": 63,
+    "VOC_OFFICIAL_OR_STAFF": 14,
     "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 21,
     "ENSLAVED_OR_SUBALTERN_ACTOR": 15,
-    "ARCHIVAL_EVENT_OR_TEXT": 324,
+    "ARCHIVAL_EVENT_OR_TEXT": 330,
     "EIC_OR_FOREIGN_AGENT": 3
    },
    "term_origin_breakdown": {
-    "ADAT_LOCAL_TITLE": 475,
-    "UNCLASSIFIED": 404,
+    "ADAT_LOCAL_TITLE": 495,
+    "UNCLASSIFIED": 413,
     "VOC_COLONIAL_TERM": 107,
     "MIXED": 39
    },
-   "directed_edges_count": 1701,
-   "undirected_edges_count": 910,
+   "directed_edges_count": 1754,
+   "undirected_edges_count": 918,
    "direction_basis_breakdown": {
     "candidate_hypothesis_undirected": 127,
-    "co_occurrence_undirected": 347,
-    "structural_separation_undirected": 8,
-    "actor_or_evidence_to_locus": 1262,
-    "kinship_anchor_to_relative": 53,
+    "co_occurrence_undirected": 353,
+    "structural_separation_undirected": 10,
+    "actor_or_evidence_to_locus": 1310,
+    "kinship_anchor_to_relative": 55,
     "temporal_title_sequence": 199,
     "descent_claim_direction": 1,
     "subordination_direction": 1,
@@ -110177,7 +112902,8 @@
     "temporal_continuity_sequence": 4,
     "geographic_corridor_undirected": 18,
     "temporal_political_cascade": 12,
-    "micro_action_to_target": 1
+    "micro_action_to_target": 1,
+    "exile_transfer_direction": 3
    },
    "raja_perempuan_subgraph_summary": {
     "node_count": 21,
@@ -110266,7 +112992,7 @@
    "HTR-P1-05": "8488_0403",
    "HTR-P1-16C": "8490_0270"
   },
-  "place_registry_v2_count": 53,
+  "place_registry_v2_count": 55,
   "gt_pagexml_count": 17,
   "voc_misconduct_count": 23,
   "colonial_foreign_malfeasance_count": 20,
@@ -110321,17 +113047,27 @@
     "id": "GUARD-RADJA-KETJIL-MELEWAR",
     "title": "Pemisahan 5 Radja Ketjil/Kitchil & Silensi Nama Melewar (1666–1785)",
     "summary": "Radja Ketjil penakluk Johor 1718 / penguasa Siak (Sultan Abduldjalim Alam, asuhan Putri Djamilan) dipisahkan tegas dari Orangcaya Quitchil (1666–1667), Touan Mameth Quitchil (1675), Radja Kitchil putra Panglima Radja (†1693), dan Setongel alias Radja Kitchil (Batahan 1693); sementara nama Melewar mencatat 0 kemunculan di korpus VOC lokal dibanding Radja Hadil (1758–1779) dan Sulthan Achmat Ibeni Radja Baijang (1785)."
+   },
+   {
+    "id": "GUARD-PADANG-RADJA-ALAM-I-II",
+    "title": "Pemisahan Kronologis Radja Alam I (1700–1705) vs Radja Alam II (1744–1755)",
+    "summary": "Radja Alam I yang dimakzulkan pada 1705 dan melarikan diri ke XIII Kota (NA 8498) dijaga terpisah dari Radja Alam II (suku Belij Messian) yang naik menjadi Panglima Padang pada 1744 dan mengundurkan diri karena usia lanjut pada 17 Maret 1755 (GM11 hlm. 260; NA 8557_0293)."
+   },
+   {
+    "id": "GUARD-PADANG-RADJA-MANGSOR",
+    "title": "Pemisahan Pemegang Gelar Radja Mangsor (Indrapura/Manjuto/Batang Kapas vs Padang 1756–1757)",
+    "summary": "Radja Mangsor Panglima Padang (garis langsung raja, diangkat Nov 1756 & disahkan 31 Des 1757, NA 8557_0294 & GM13 hlm. 151) dipisahkan tegas dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)."
    }
   ]
  },
  "summary": {
-  "total_places": 53,
-  "total_nodes": 1078,
-  "actor_and_event_nodes": 1025,
-  "total_active_edges": 2611,
+  "total_places": 55,
+  "total_nodes": 1109,
+  "actor_and_event_nodes": 1054,
+  "total_active_edges": 2672,
   "total_audit_edges": 5,
   "domains_breakdown": {
-   "PAINAN_PASISIA": 516,
+   "PAINAN_PASISIA": 547,
    "ENCLOSURE_SALIDO": 289,
    "PAGARUYUNG_RANTAU": 217,
    "G6_BASELINE": 56
@@ -110339,13 +113075,13 @@
   "epistemic_breakdown": {
    "KANDIDAT_G6": 246,
    "REVIEWED_G6": 40,
-   "KORPUS_CETAK": 1289,
-   "HTR_UNCHECKED": 524,
+   "KORPUS_CETAK": 1314,
+   "HTR_UNCHECKED": 560,
    "HTR_DIVERIFIKASI_PENELITI": 319,
    "TRANSKRIPSI_PENELITI_DOCX": 130,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 17
   },
-  "timeline_events": 67
+  "timeline_events": 79
  }
 }
