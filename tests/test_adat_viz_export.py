@@ -381,8 +381,9 @@ class VizExport(unittest.TestCase):
         # Batas 2.000.000 -> 2.500.000 (2026-12-10), lalu 2.500.000 -> 3.000.000 pretty / 2.500.000 kompak (2026-12-16):
         # gelombang audit Nangsatti menambah pemegang 400 -> 428 dan linimasa 293 -> 322 baris.
         # gelombang pemodelan Agam, Batipuah, & Darek (2026-12-26) menambah pemegang 450 -> 494 dan linimasa 371 -> 406 baris.
-        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 3_450_000)
-        self.assertLess(len(json.dumps(self.v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 2_900_000)
+        # gelombang Paket A+B kekerabatan & Pagaruyung 1641-1754 (2026-12-29) menambah pemegang 519 -> 550 & kin_edges 56 -> 77.
+        self.assertLess(len(X.dumps(self.v).encode("utf-8")), 3_650_000)
+        self.assertLess(len(json.dumps(self.v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 3_050_000)
 
     def test_offices_layer_exported_with_three_evidence_classes_and_no_descent_fields(self):
         self.assertIn("offices", self.v)

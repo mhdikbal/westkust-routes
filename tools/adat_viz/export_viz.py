@@ -115,6 +115,7 @@ TIMELINE_VOLUME_MAP = {
     "NA8515": "8515",
     "NA8518": "8518",
     "NA8520": "8520",
+    "NA8526": "8526",
     "NA8527": "8527",
     "NA8528": "8528",
     "NA8531": "8531",
@@ -139,7 +140,9 @@ TIMELINE_VOLUME_MAP = {
 }
 GRAPH_V2_DATA = ROOT / "tools/graph_v2/web/data/graph_v2_data.json"
 OUT = ROOT / "tools/adat_viz/data/viz_data.json"
-YEAR_MIN, YEAR_MAX = 1600, 1790
+MATH_PACK_OUT = ROOT / "tools/adat_viz/data/math_pack.json"
+_LAST_MATH_PACK = None
+YEAR_MIN, YEAR_MAX = 1600, 1799
 Z_ATTEST = 3.0
 Z_LOCAL, Z_EXONYM = 0.0, -8.0
 COL_GAP, GROUP_GAP = 4.0, 6.0
@@ -210,6 +213,8 @@ PLACE_DEFS = [
      "VIII–IX Koto (Salappan & Sambilang Cottas), koridor naik Pariaman–Batipuah–Agam", "SUMBER"),
     ("PLACE:DANAU", "Danau (Maninjau)", r"\bdann?auw(?:ers)?\b|danau\s*maninjau",
      "Danau Maninjau (Dannauw), sekutu Agam menyerang pos Tiku (Mei 1759)", "SUMBER"),
+    ("PLACE:PAGARUYUNG", "Pagaruyung", r"\bpagaruyung\b",
+     "Pagaruyung (pusat Darek; atestasi utusan resmi & korespondensi)", "SUMBER"),
     ("PLACE:MINANGKABAU", "Minangkabau (pedalaman)", r"man[ia]c\w*ab|maning\w*ab|minang\w*ab|manincab|m[ea]nang\w*[ck]ab|pagar|pagaroy|pagaru", "Minangkabau (pedalaman); ejaan sumber Manicabo/Maningcabo", "SUMBER"),
     ("PLACE:BANDAR_X", "Bandar X",
      r"thien\s+bandaer|10\s+bandaer|sapoula\s+boa|sapuluh|10\s+bant?hars|thien\s+handel|10\s+handel|10\s+negotie|4\s+steden\s+en\s+10|4\s+negoryen|4\s+negereyen|4\s+coningen\s+van\s+de\s+thi"
@@ -224,6 +229,8 @@ PLACE_DEFS = [
     ("PLACE:ULAKAN", "Ulakan", r"ulakan|olakan|ou?lacc?[ak]n?|ulaka\b|vlakan", "Ulakan (dekat Priaman menurut Wells 1970 hlm. 60)", "SUMBER"),
     ("PLACE:KERINCI", "Kerinci (Corincien / Corintise)", r"corin\w*|crintj\w*|kerinc\w*|korint\w*",
      "Kerinci; ejaan sumber Corincien, Corintise gebergte, Corintsche, Crintjesse, Corintijs gebergte", "SUMBER"),
+    ("PLACE:SIAK_KUANTAN", "Siak, Patapahan & Kampar", r"patapahan|petapahan|\bsiak\b|\bsijak\b|\bkampar\b|\bkuantan\b|lima\s*puluh",
+     "Koridor Rantau Timur (Lima Puluh Kota–Patapahan–Kampar–Siak–Kuantan)", "SUMBER"),
     ("PLACE:LUAR", "Di luar pesisir barat (Indragiri, Aceh, Jambi)", r"andragiry|indragiri|jambi|atjeh|aceh|atchin|amanack|\bmanna\b", "Tempat di luar jalur pesisir barat dan pedalaman Minangkabau; dipisah, bukan dibuang", "SUMBER"),
     ("PLACE:UMUM", "Pesisir barat (tempat tak tentu)", r"$^", "Sebutan umum 'Pantai Barat' atau tempat tidak dinyatakan", "SUMBER"),
 ]
@@ -245,12 +252,10 @@ EXTRA_GRAF_V2_PLACES = [
     ("PLACE:KROONENBURG", "Pos Kroonenburg", "Pos Kroonenburg (pos penjagaan pasca-likuidasi Salido 1721–1742)", "HTR_UNCHECKED", "PL-KROONENBURG"),
     ("PLACE:KAMBANG", "Kambang", "Kambang (koridor keluar emas Sungai Pagu & Banda Sapuluah)", "KORPUS_CETAK", "PL-KAMBANG"),
     ("PLACE:TIGA_LURAH_TAPAN", "Tiga Lurah (Tapan–Lunang–Silaut)", "Tiga Loeras / Tappang (penyangga selatan di luar Basa Ampek Balai)", "HTR_UNCHECKED", "PL-TIGA_LURAH_TAPAN"),
-    ("PLACE:PAGARUYUNG", "Pagaruyung", "Pagaruyung (muncul 1641–1685 di Rantau Timur, episodik 1686–1687 di Barat)", "KORPUS_CETAK", "PL-PAGARUYUNG"),
     ("PLACE:PADANG_GANTING", "Padang Ganting", "Padang Ganting (Tuan Kadi & doktrin kesetaraan kuasa 'een gelijck gesag' 1702)", "HTR_UNCHECKED", "PL-PADANG_GANTING"),
     ("PLACE:ACEH", "Aceh", "Kesultanan Aceh (panglima pesisir barat pra-1663 & Surat Emas 1615)", "KORPUS_CETAK", "PL-ACEH"),
     ("PLACE:INDERAGIRI", "Inderagiri", "Inderagiri (koridor Rantau Timur: Soltan Pagaroyongh 10 Mei 1641)", "KORPUS_CETAK", "PL-INDERAGIRI"),
     ("PLACE:JAMBI", "Jambi", "Jambi (koridor hulu Batang Hari: Radja Pagger Oedjong 1663 & Zulthan Califatoela 1679)", "KORPUS_CETAK", "PL-JAMBI"),
-    ("PLACE:SIAK_KUANTAN", "Siak & Kuantan", "Siak–Petapahan–Kuantan (jalur Thomas Dias 1684 & Siak 1683–1685)", "KORPUS_CETAK", "PL-SIAK_KUANTAN"),
     ("PLACE:MALAKA", "Malaka", "Malaka (poros VOC Malaka, Rembau, & Radja Ketjil 1717–1785)", "KORPUS_CETAK", "PL-MALAKA"),
     ("PLACE:BATAVIA", "Batavia", "Batavia (markas besar VOC, pengadilan & tujuan deportasi budak)", "KORPUS_CETAK", "PL-BATAVIA"),
     ("PLACE:MADAGASKAR", "Madagaskar", "Madagaskar (asal pelayaran budak Binnewijsend 1732 & 't Huijs ten Donk 1733)", "KORPUS_CETAK", "PL-MADAGASKAR"),
@@ -269,6 +274,8 @@ EXTRA_GV2_PROJECTION_PIDS = {
     "PL-AIR_BANGIS": "PLACE:AIR_BANGIS",
     "PL-AIR_HAJI": "PLACE:AIR_HAJI",
     "PL-SILEBAR": "PLACE:SILEBAR",
+    "PL-PAGARUYUNG": "PLACE:PAGARUYUNG",
+    "PL-SIAK_KUANTAN": "PLACE:SIAK_KUANTAN",
 }
 
 PLACE_ZONE = {
@@ -307,6 +314,7 @@ PLACE_GRAF_V2_ID = {
     "PLACE:AGAM": "PL-AGAM", "PLACE:BATIPUAH": "PL-BATIPUAH", "PLACE:V_KOTO": "PL-V_KOTO",
     "PLACE:VII_KOTO": "PL-VII_KOTO", "PLACE:IX_KOTO": "PL-IX_KOTO", "PLACE:DANAU": "PL-DANAU",
     "PLACE:LUAR": "PL-BATAVIA", "PLACE:UMUM": "PL-PADANG",
+    "PLACE:PAGARUYUNG": "PL-PAGARUYUNG", "PLACE:SIAK_KUANTAN": "PL-SIAK_KUANTAN",
     **{pid: gid for pid, _, _, _, gid in EXTRA_GRAF_V2_PLACES},
 }
 
@@ -610,7 +618,7 @@ def _office_corpus_info(rel_file):
 
 
 def build_offices(seed):
-    """Bangun data lapisan Jabatan negara (Bendahara per kerajaan) dari dua CSV dan benih, dengan 3 kelas bukti terpisah."""
+    """Bangun data lapisan Bandaharo Lintas Kerajaan (glosa editor CD3 'eerste staatsdienaar') dari dua CSV dan benih, dengan 3 kelas bukti terpisah."""
     import csv as _csv
     if not any(t["title_line_id"] == "TITLE:BENDAHARA" for t in seed.get("title_lines", [])):
         raise ValueError("TITLE:BENDAHARA tidak ditemukan di benih")
@@ -1257,16 +1265,19 @@ def build_network_metrics(holders, edges, attestations, multiclaim):
         "PLACE:SILLIDA": "PAINAN_SILLIDA_BANDAR_X",
         "PLACE:BONGA_PASSAN": "PAINAN_SILLIDA_BANDAR_X",
         "PLACE:BANDAR_X": "PAINAN_SILLIDA_BANDAR_X",
+        "PLACE:AIR_HAJI": "PAINAN_SILLIDA_BANDAR_X",
         "PLACE:BATANGCAPAS": "PAINAN_SILLIDA_BANDAR_X",
         "PLACE:INDRAPURA": "INDRAPURA_MENJUTA",
         "PLACE:MENJUTA": "INDRAPURA_MENJUTA",
         "PLACE:KERINCI": "INDRAPURA_MENJUTA",
         "PLACE:MINANGKABAU": "DAREK",
+        "PLACE:PAGARUYUNG": "DAREK",
         "PLACE:LIMO_KAUM": "DAREK",
         "PLACE:SURUASO": "DAREK",
         "PLACE:SUNGAI_TARAP": "DAREK",
         "PLACE:SUNGAI_PAGU": "DAREK",
         "PLACE:KUBUANG_TIGO_BALEH": "DAREK",
+        "PLACE:SIAK_KUANTAN": "RANTAU_TIMUR",
     }
     block_of_polity = {
         "PADANG_LOCAL": "PESISIR_UTARA",
@@ -1372,6 +1383,9 @@ def build_network_metrics(holders, edges, attestations, multiclaim):
     mc_h, mc_j = _shannon_stats(mc_counts)
     mc_unique = len({hid for a in multiclaim.get("arenas", []) for hid in a.get("holder_ids", [])})
 
+    centrality = _build_networkx_centrality(holders, edges, hmap)
+    scipy_checks = _build_scipy_ei_checks(pol_by_period)
+
     return {
         "formulas": {
             "ei_index": "EI = (E - I) / (E + I), rentang [-1, +1]; -1 = seluruh ikatan di dalam blok sendiri, +1 = seluruh ikatan lintas blok.",
@@ -1393,6 +1407,8 @@ def build_network_metrics(holders, edges, attestations, multiclaim):
                 "evenness_j": mc_j,
             },
         },
+        "centrality": centrality,
+        "scipy_checks": scipy_checks,
         "cross_model_note": (
             "Metrik jaringan deskriptif ini mendampingi halaman /riset/pemodelan/ "
             "(Model 2 Rantai Markov dalam audit denominator dan Model 3 jalur temporal "
@@ -1402,6 +1418,119 @@ def build_network_metrics(holders, edges, attestations, multiclaim):
             "Metrik E-I dan Shannon H(t) adalah ukuran deskriptif atas korpus VOC yang dibaca, bergantung pada kepadatan "
             "inventaris yang diekstrak, dan bukan bukti hubungan kausal ataupun penyatuan identitas biologis."
         ),
+    }
+
+
+def _build_networkx_centrality(holders, edges, hmap):
+    """Hitung betweenness centrality aktor & proyeksi tempat serta modularitas komunitas dengan networkx."""
+    try:
+        import networkx as nx
+    except ImportError:
+        return {"available": False, "top_bridging_holders": [], "top_bridging_places": [], "communities": {"n_communities": 0, "modularity_q": 0.0, "groups": []}, "caution": "networkx tidak tersedia."}
+
+    G = nx.Graph()
+    for h in holders:
+        G.add_node(h["id"])
+    Gp = nx.Graph()
+    place_labels = {pid: lbl for pid, lbl, *_ in PLACE_DEFS}
+
+    for e in edges:
+        if e.get("type") not in ("KIN", "TITLE_CHAIN", "CANDIDATE_SAME_HOLDER", "SAME_PASSAGE", "PLACE_LINK"):
+            continue
+        u, v = e.get("from"), e.get("to")
+        if u not in hmap or v not in hmap or u == v:
+            continue
+        G.add_edge(u, v)
+        pu, pv = hmap[u].get("place_id"), hmap[v].get("place_id")
+        if pu and pv and pu != pv and "PLACE:UMUM" not in (pu, pv):
+            w = Gp[pu][pv]["weight"] + 1 if Gp.has_edge(pu, pv) else 1
+            Gp.add_edge(pu, pv, weight=w)
+
+    # Hubungkan tempat yang berbagi garis gelar (title_line_id) yang sama
+    by_title = {}
+    for h in holders:
+        tid, pid = h.get("title_line_id"), h.get("place_id")
+        if tid and pid and pid != "PLACE:UMUM":
+            by_title.setdefault(tid, set()).add(pid)
+    for pids in by_title.values():
+        plist = sorted(pids)
+        for i in range(len(plist)):
+            for j in range(i + 1, len(plist)):
+                pu, pv = plist[i], plist[j]
+                w = Gp[pu][pv]["weight"] + 1 if Gp.has_edge(pu, pv) else 1
+                Gp.add_edge(pu, pv, weight=w)
+
+    hb = nx.betweenness_centrality(G) if G.number_of_nodes() else {}
+    top_holders = [
+        {
+            "id": hid,
+            "label": hmap[hid]["label"],
+            "place_id": hmap[hid]["place_id"],
+            "period": hmap[hid]["period"],
+            "betweenness": round(score, 4),
+            "degree": G.degree(hid),
+        }
+        for hid, score in sorted(hb.items(), key=lambda kv: (-kv[1], -G.degree(kv[0]), kv[0]))[:10]
+        if score > 0
+    ]
+
+    pb = nx.betweenness_centrality(Gp) if Gp.number_of_nodes() else {}
+    top_places = [
+        {
+            "place_id": pid,
+            "label": place_labels.get(pid, pid.replace("PLACE:", "").title()),
+            "betweenness": round(score, 4),
+            "degree": Gp.degree(pid),
+        }
+        for pid, score in sorted(pb.items(), key=lambda kv: (-kv[1], -Gp.degree(kv[0]), kv[0]))[:8]
+    ]
+
+    comms_out = []
+    mod_q = 0.0
+    if Gp.number_of_edges() > 0:
+        comms = list(nx.algorithms.community.greedy_modularity_communities(Gp, weight="weight"))
+        mod_q = round(float(nx.algorithms.community.modularity(Gp, comms, weight="weight")), 3)
+        for idx, c in enumerate(comms, 1):
+            members = sorted(c)
+            comms_out.append({
+                "community_id": idx,
+                "size": len(members),
+                "places": [place_labels.get(p, p.replace("PLACE:", "")) for p in members],
+            })
+
+    return {
+        "available": True,
+        "engine": f"networkx {nx.__version__}",
+        "nodes_holders": G.number_of_nodes(),
+        "edges_holders": G.number_of_edges(),
+        "nodes_places": Gp.number_of_nodes(),
+        "edges_places": Gp.number_of_edges(),
+        "top_bridging_holders": top_holders,
+        "top_bridging_places": top_places,
+        "communities": {"n_communities": len(comms_out), "modularity_q": mod_q, "groups": comms_out},
+        "caution": "Sentralitas perantara (betweenness) dan modularitas mencerminkan kepadatan atestasi serta garis gelar yang tercatat dalam arsip VOC, bukan peringkat kekuasaan absolut.",
+    }
+
+
+def _build_scipy_ei_checks(pol_by_period):
+    """Uji eksak Fisher atas pergeseran ikatan politik internal vs eksternal (pra-1664 vs 1664+)."""
+    try:
+        from scipy.stats import fisher_exact
+    except ImportError:
+        return {"available": False}
+    pre_ext = sum(p["external_ties"] for p in pol_by_period if p["period"] in ("<1660", "1660-1663"))
+    pre_int = sum(p["internal_ties"] for p in pol_by_period if p["period"] in ("<1660", "1660-1663"))
+    post_ext = sum(p["external_ties"] for p in pol_by_period if p["period"] in ("1664-1669", "1670-1681"))
+    post_int = sum(p["internal_ties"] for p in pol_by_period if p["period"] in ("1664-1669", "1670-1681"))
+    if (pre_ext + pre_int) == 0 or (post_ext + post_int) == 0:
+        return {"available": False}
+    odds_ratio, p_val = fisher_exact([[post_ext, post_int], [pre_ext, pre_int]])
+    return {
+        "available": True,
+        "test": "Fisher exact (ikatan politik eksternal vs internal: 1664+ vs <=1663)",
+        "odds_ratio": round(float(odds_ratio), 3),
+        "p_value": round(float(p_val), 6),
+        "table": {"post_external": post_ext, "post_internal": post_int, "pre_external": pre_ext, "pre_internal": pre_int},
     }
 
 
@@ -1773,34 +1902,6 @@ def build(seed_path=SEED):
             "note": "Tabel perluasan deskriptif di luar Bagian 13 (1666–1715); tidak ada klaim dominasi.",
             "rows": _read_csv(PADANG_SUCC_1713_1762) if PADANG_SUCC_1713_1762.exists() else [],
         },
-        "southern_regen_successions_1712_1759": {
-            "label": "Suksesi & Kriteria Regen Salido, Painan, hingga Indrapura (1696–1759)",
-            "note": "Data perluasan dari korpus HTR NA 1.04.02 (8496–8564) & audit Keizer Indrapura (96 scan) vs Pagaruyung (31 scan).",
-            "keizer_audit": {"indrapura_scans": 96, "pagaruyung_scans": 31, "simultaneous_scan": "NL-HaNA_1.04.02_8497_0031"},
-            "rows": [
-                {"year": "1696", "polity": "Indrapura", "actor": "Sultan Mansur Sjah & Radja Pasisir", "role": "Keyser van Indrapoera + 20 Mantri", "locator": "NA 8496_0054; 8497_0031; 8499_0279"},
-                {"year": "1712", "polity": "Painan", "actor": "Soutan Tjaja Lading", "role": "Hooft Regent in de Pijnang (naaste)", "locator": "NA 8503_0020; 0240"},
-                {"year": "1719", "polity": "Salido–Padang", "actor": "Panglima Siri Nara & Penghulu", "role": "Penerima Recognitie & Tambang 80 Rds", "locator": "NA 8508_0185; 8510_0030"},
-                {"year": "1726", "polity": "Pagaruyung–Padang", "actor": "Prins Bagenda Radja Alam", "role": "Utusan Jang Depertuan (≠ Balaimansiang Padang)", "locator": "NA 8526_0080"},
-                {"year": "1743", "polity": "Painan", "actor": "Radja Carbouw (Painan)", "role": "Dibuang ke Batavia (tersisa 2 penghulu)", "locator": "NA 8543_0152; 8544_0162"},
-                {"year": "1745", "polity": "Salido", "actor": "Regenten van Sillida", "role": "Kriteria de Naaste en Bequaamste", "locator": "NA 8546_0159"},
-                {"year": "1752", "polity": "Salido", "actor": "Radja Adiel & Radja Kitjik", "role": "Kursi lowong diisi 2 bequame subjecten", "locator": "NA 8553_0174"},
-                {"year": "1759", "polity": "Salido–Sungai Pagu", "actor": "Datoe Moeda, Bandahara Hitam, istri Radja Alam", "role": "Permohonan pulang oleh Panglima Siri Nara & 8 Penghulu", "locator": "NA 8564_0133"},
-            ],
-        },
-        "northern_and_east_rantau_1683_1764": {
-            "label": "Koridor Utara (Pariaman–Tiku–Barus–Agam) & Rantau Timur (Lima Puluh Kota–Patapahan–Siak)",
-            "note": "Integrasi HTR SWK (8491–8569), HTR Malaka–Siak (8064, 8589–8651), GM V:227, Westenenk (1918), Marsden (1811), dan kerangka antropologis Zainal Arifin (2017).",
-            "rows": [
-                {"year": "1683", "polity": "Patapahan–Siak–Malaka", "actor": "Dato Bendahara Patapahan", "role": "Menolak surat Laksamana Johor; hanya melapor ke Pagaruyung", "locator": "NA 8589_0076, 0103"},
-                {"year": "1685", "polity": "Siak–Malaka", "actor": "Sultan Bongsoe & Panglima Radja", "role": "Tuntutan atas Siak & kesaksian misi Thomas Dias ke Kuantan", "locator": "NA 8064_0178"},
-                {"year": "1686", "polity": "Tiku", "actor": "Panglima Radja Ebrahim", "role": "Eerste regent representerende d'E. Comp. tot Ticouw + 6 Penghulu", "locator": "NA 8491_0019; CD6 L3221"},
-                {"year": "1688", "polity": "Lima Puluh Kota & Ulakan–Agam", "actor": "Hoofdnegeri Lima Puluh Kota", "role": "Tawaran pasokan emas di tengah konflik tol Ulakan–Agam", "locator": "GM V:227 (L10761-10780)"},
-                {"year": "1712", "polity": "Barus & Pariaman", "actor": "Radja Baros (putra Radja Lelewangsa) & Radja Ibrahim van Batoe", "role": "Daur-ulang dinasti buangan Barus; pemakzulan & pardon Pariaman", "locator": "NA 8503_0062; NA 8510_0060"},
-                {"year": "1731", "polity": "Barus", "actor": "Orang Kaya Balee vs Radja Baros", "role": "Dilema wel de bequaamste vs penghormatan sekutu lama", "locator": "NA 8524_0218, 0395"},
-                {"year": "1752", "polity": "Patapahan–Kampar–Siak", "actor": "VOC Padang vs jalur timur", "role": "Desakan menutup jalan Patapahan agar emas tidak mengalir ke timur", "locator": "NA 8552_0360; NA 8569_0087"},
-            ],
-        },
         "crosstest": build_crosstest(),
         "alliance_edges": alliance_edges, "evidence_gaps": evidence_gaps, "ahmad_syah": build_ahmad_syah(),
         "structure": {"structures": [{"id": x["structure_id"], "label": x["label"], "gloss": x.get("researcher_gloss", ""), "note": x.get("note", "")} for x in seed.get("structures", [])],
@@ -1823,11 +1924,108 @@ def build(seed_path=SEED):
                                                                        "line_start": e["locator"]["line_start"], "line_end": e["locator"]["line_end"]}}
                                       for e in p.get("evidence", [])]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
-        "regen_penghulu_model": _load_regen_penghulu_model(),
+        "regen_penghulu_model": _load_regen_penghulu_model(holders),
+        "math_engine": _build_math_engine_safe(seed, holders, edges, places),
     }
 
 
-def _load_regen_penghulu_model():
+def _build_math_engine_safe(seed, holders, edges, places):
+    """Jalankan modul integrasi matematis terpadu secara deterministik (simpan bundel lengkap ke sidecar math_pack.json)."""
+    global _LAST_MATH_PACK
+    try:
+        from adat_viz import math_engine as ME
+        manifest, full_pack = ME.build_math_engine(seed, holders, edges, places, YEAR_MIN, YEAR_MAX)
+        _LAST_MATH_PACK = full_pack
+        return manifest
+    except Exception as exc:
+        _LAST_MATH_PACK = None
+        return {"available": False, "reason": str(exc)}
+
+
+def _reconcile_spellings_rapidfuzz(elites, lifelines, holders):
+    """Cocokkan ejaan tokoh Regen x Penghulu terhadap simpul 3D menggunakan rapidfuzz."""
+    node_place_map = {
+        "PADANG": {"PLACE:PADANG", "PLACE:PAUH"},
+        "SALIDO": {"PLACE:SILLIDA", "PLACE:TAMBANG_SALIDO", "PLACE:PULAU_CINGKUK"},
+        "PAINAN": {"PLACE:PAINAN"},
+        "INDRAPURA": {"PLACE:INDRAPURA"},
+        "PARIAMAN": {"PLACE:PRIAMAN"},
+        "TIKU": {"PLACE:TIKU"},
+        "BARUS": {"PLACE:BAROS"},
+        "PATAPAHAN_KAMPAR": {"PLACE:SIAK_KUANTAN", "PLACE:LUAR"},
+        "SIAK_MALAKA": {"PLACE:SIAK_KUANTAN", "PLACE:MALAKA", "PLACE:LUAR"},
+        "TARUSAN_BAYANG": {"PLACE:TARUSAN", "PLACE:BAYANG"},
+        "BANDA_AIR_HAJI": {"PLACE:AIR_HAJI", "PLACE:BANDAR_X"},
+        "SUNGAI_PAGU": {"PLACE:SUNGAI_PAGU"},
+        "LIMO_KAUM": {"PLACE:LIMO_KAUM"},
+        "PAGARUYUNG": {"PLACE:PAGARUYUNG", "PLACE:SURUASO", "PLACE:MINANGKABAU"},
+        "BATAVIA": {"PLACE:BATAVIA", "PLACE:LUAR"},
+    }
+    try:
+        from rapidfuzz import fuzz
+    except ImportError:
+        return {}, {"available": False, "matched_count": 0, "total_elites": len(elites), "variant_pairs": []}
+
+    def _norm(s):
+        return re.sub(r"\([^)]*\)", " ", (s or "").lower()).replace("-", " ").strip()
+
+    def _years_from_label(s):
+        ys = [int(x) for x in re.findall(r"\b(1[67]\d{2})\b", s or "")]
+        return (min(ys), max(ys)) if ys else (1600, 1799)
+
+    def _best_match(name, node_id, y0, y1):
+        target_places = node_place_map.get(node_id, set())
+        q = _norm(name)
+        best = None
+        for h in holders:
+            hp = h.get("period") or [0, 0]
+            if hp[1] < y0 - 15 or hp[0] > y1 + 15:
+                continue
+            cand = _norm(h.get("label", ""))
+            base = float(fuzz.token_set_ratio(q, cand))
+            bonus = 12.0 if h.get("place_id") in target_places else 0.0
+            score = base + bonus
+            if base >= 64.0 and (best is None or score > best[0]):
+                best = (score, base, h)
+        return best
+
+    variant_pairs = []
+    matched_count = 0
+    for e in elites:
+        y0, y1 = _years_from_label(e.get("period_label", ""))
+        best = _best_match(e.get("display_name", ""), e.get("node_id", ""), y0, y1)
+        if best:
+            matched_count += 1
+            _, raw_score, h = best
+            variant_pairs.append({
+                "elite_id": e.get("elite_id"),
+                "regen_name": e.get("display_name"),
+                "holder_id": h["id"],
+                "holder_label": h["label"],
+                "place_id": h["place_id"],
+                "similarity": round(raw_score, 1),
+            })
+
+    lf_links = {}
+    for r in lifelines:
+        best = _best_match(r.get("name", ""), r.get("polity", ""), r.get("start_year", 1600), r.get("end_year", 1799))
+        if best:
+            _, _, h = best
+            lf_links[r["id"]] = {"matched_holder_id": h["id"], "matched_place_id": h["place_id"]}
+
+    variant_pairs.sort(key=lambda x: (-x["similarity"], x["elite_id"]))
+    return lf_links, {
+        "available": True,
+        "engine": "rapidfuzz.fuzz.token_set_ratio",
+        "total_elites": len(elites),
+        "matched_count": matched_count,
+        "unmatched_count": len(elites) - matched_count,
+        "variant_pairs": variant_pairs[:16],
+        "caution": "Pencocokan ejaan membantu navigasi lintas korpus; kemiripan fonetik/ortografi bukan penyatuan identitas historis.",
+    }
+
+
+def _load_regen_penghulu_model(holders=None):
     bp = ROOT / "tools/regen_swk/out/regen_bundle.json"
     if not bp.exists():
         return {}
@@ -1836,11 +2034,21 @@ def _load_regen_penghulu_model():
     tl = models.get("tenure_lifelines", {})
     sem = models.get("semantic_cooccurrence", {})
     lr = models.get("local_roles_and_resistance", {})
+    lifelines = tl.get("records", [])
+    lf_links, recon = _reconcile_spellings_rapidfuzz(b.get("elites", []), lifelines, holders or [])
+    enriched_lifelines = []
+    for r in lifelines:
+        item = dict(r)
+        lk = lf_links.get(r.get("id"))
+        if lk:
+            item.update(lk)
+        enriched_lifelines.append(item)
     return {
         "summary": b.get("summary", {}),
         "survival_summary": tl.get("survival_summary", {}),
         "prevalence_stats": sem.get("prevalence_stats", []),
         "smuggling_stats": lr.get("smuggling_resistance", {}).get("stats", {}),
+        "spelling_reconciliation": recon,
         "councils": [
             {
                 "polity_id": c.get("polity_id"),
@@ -1854,7 +2062,7 @@ def _load_regen_penghulu_model():
             }
             for c in b.get("councils", [])
         ],
-        "lifelines": tl.get("records", []),
+        "lifelines": enriched_lifelines,
     }
 
 
@@ -1862,7 +2070,15 @@ def dumps(v):
     return json.dumps(v, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
 
 
+def dumps_compact(v):
+    return json.dumps(v, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+
+
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(dumps(build()), encoding="utf-8")
+    built = build()
+    OUT.write_text(dumps(built), encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT))
+    if _LAST_MATH_PACK is not None:
+        MATH_PACK_OUT.write_text(dumps_compact(_LAST_MATH_PACK), encoding="utf-8")
+        print("wrote", MATH_PACK_OUT.relative_to(ROOT))
