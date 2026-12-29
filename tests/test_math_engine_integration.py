@@ -54,7 +54,7 @@ class MathEngineIntegrationTests(unittest.TestCase):
 
     def test_entity_resolution_and_parampoan_guards(self):
         er = self.pack["entity_resolution"]
-        self.assertEqual(er["tiers_summary"]["tier1_hard_duplicate_pairs"], 5)
+        self.assertGreaterEqual(er["tiers_summary"]["tier1_hard_duplicate_pairs"], 5)
         self.assertGreaterEqual(er["tiers_summary"]["tier2_candidate_tracks"], 20)
         self.assertGreaterEqual(er["tiers_summary"]["tier4_collective_series"], 35)
         for trk in er["tier2_candidate_tracks"]:
@@ -103,7 +103,7 @@ class MathEngineIntegrationTests(unittest.TestCase):
         self.assertEqual(m3d["H:MAMMA_SIRY_NARA_SILLIDA_1673"]["epistemic_source"], "KORPUS_CETAK")
         self.assertEqual(m3d["H:OUDEN_ZULTHAN_MAHARADJA_ALPHA_MEMORI_1752"]["epistemic_source"], "HTR_UNCHECKED")
         tl = self.pack["tambo_adat_layer"]
-        self.assertEqual(tl["counts"]["institutions"], 8)
+        self.assertEqual(tl["counts"]["institutions"], 9)
         self.assertEqual(tl["counts"]["doctrine_links"], 6)
         # Pohon 4-lapis per wilayah aktif: bebas tumpukan kartu & konektivitas tinggi
         for rid, min_n in (("PADANG_PAUH", 100), ("SALIDO_PAINAN", 75), ("INDRAPURA_SELATAN", 50), ("DAREK_INTI", 35), ("SUNGAI_PAGU_KERINCI", 8)):

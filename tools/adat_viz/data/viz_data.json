@@ -31222,14 +31222,16 @@
    "ids": [
     "H:RADJA_GAGARALAM_PAGAROEDJANG_MINANGKABAU_1714",
     "H:RADJA_GAGAR_ALAM_MINANGKABAU_1714",
-    "H:RADJA_SOUROEASSA_MINANGKABAU_1714"
+    "H:RADJA_SOUROEASSA_MINANGKABAU_1714",
+    "H:SYEIKH_SIJOENJONG_1714"
    ],
-   "n": 3,
-   "n_unique": 3,
+   "n": 4,
+   "n_unique": 4,
    "names": [
     "Radja Gagaralam Pagaroedjang",
     "Radja Gagar Alam",
-    "Radja Souroeassa"
+    "Radja Souroeassa",
+    "den priester / Touan Chieq Sij"
    ],
    "place_id": "PLACE:MINANGKABAU",
    "x": 66,
@@ -32553,6 +32555,21 @@
   },
   {
    "ids": [
+    "H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Soutan Maharadja & ponglous va"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 112,
+   "year": 1712,
+   "z": -8
+  },
+  {
+   "ids": [
     "H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713",
     "H:SULTHAN_GAGAR_ALAM_PAGARUYUNG_1713"
    ],
@@ -32585,12 +32602,20 @@
   },
   {
    "ids": [
-    "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740"
+    "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740",
+    "H:DATO_MELOKANG_JAMBI_1740",
+    "H:JDP_BEGINDE_DULJAWAL_SOMPOE_1740",
+    "H:JDP_BOEO_MINANGKABAU_1740",
+    "H:KEIZER_PAGARUYUNG_JAMBI_1740"
    ],
-   "n": 1,
-   "n_unique": 1,
+   "n": 5,
+   "n_unique": 5,
    "names": [
-    "Abdul Jalliel (zoons zoon van "
+    "Abdul Jalliel (zoons zoon van ",
+    "Dato Melokang",
+    "Jan dipertuan beginde duljawal",
+    "Jan dipertuan di Boeo (vorsten",
+    "den manacabosen keijser (pagge"
    ],
    "place_id": "PLACE:PAGARUYUNG",
    "x": 58,
@@ -33658,6 +33683,40 @@
    "x": 22,
    "y": 83,
    "year": 1683,
+   "z": -18
+  },
+  {
+   "ids": [
+    "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1708",
+    "H:RADJA_MAHOMETH_BATOEDJINGI_SATION_1708"
+   ],
+   "n": 2,
+   "n_unique": 2,
+   "names": [
+    "Baginda Ratoe (hooft van Sigon",
+    "Radja Mahometh (Batoedjingi) &"
+   ],
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "x": 22,
+   "y": 108,
+   "year": 1708,
+   "z": -18
+  },
+  {
+   "ids": [
+    "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1723",
+    "H:TOEAN_MOEHAMET_GAGAH_SIGUNTUR_1723"
+   ],
+   "n": 2,
+   "n_unique": 2,
+   "names": [
+    "Baginda Ratoe (besitter van de",
+    "Toean Moehamet Gagah"
+   ],
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "x": 22,
+   "y": 123,
+   "year": 1723,
    "z": -18
   },
   {
@@ -40382,6 +40441,78 @@
    "type": "KIN"
   },
   {
+   "caveat": "HTR_UNCHECKED: Istilah Belanda 'behuwden broeder' (ipar/saudara semenda) menegaskan relasi afinal Soutan di Jamboe sebagai wakil Radja Baros; BUKAN Kerajaan Jambu Lipo Sijunjung.",
+   "confidence": "MEDIUM",
+   "from": "H:RADJA_BAROS_BAROS_1707",
+   "id": "KIN:BAROS_BEHUWDEN_BROEDER_SOUTAN_JAMBOE_1707",
+   "kin_term": "sijnen behuwden, broeder",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8499_0288.txt",
+    "line_end": 6,
+    "line_start": 3,
+    "volume": "NA8499"
+   },
+   "quote": "uijtverkoren heeft radja baros sijnen behuwden, broeder soutan jamboe",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:SUTAN_DJAMBU_BAROS_1707",
+   "type": "KIN"
+  },
+  {
+   "caveat": "HTR_UNCHECKED: Relasi kolegalitas cap bersama di bawah mandat Yang Dipertuan Pagaruyung (drie bovenlandse regenten di Siguntur Dharmasraya); bukan klaim hubungan darah.",
+   "confidence": "MEDIUM",
+   "from": "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1723",
+   "id": "KIN:SIGUNTUR_DHARMASRAYA_COSEAL_1723",
+   "kin_term": "Even als Een en tselve zegel / drie bovenlandse regenten",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8450_0087.txt",
+    "line_end": 43,
+    "line_start": 32,
+    "volume": "NA8450"
+   },
+   "quote": "Even als Een en tselve zegel is",
+   "relation_type": "OTHER",
+   "to": "H:TOEAN_MOEHAMET_GAGAH_SIGUNTUR_1723",
+   "type": "KIN"
+  },
+  {
+   "caveat": "HTR_UNCHECKED: Kesaksian Dato Melokang (OBP Jambi, 2 Feb 1740) mengenai kedudukan Boeo (Buo) sebagai poros ketiga Rajo Tigo Selo yang berhak mewarisi oppergezag.",
+   "confidence": "MEDIUM",
+   "from": "H:KEIZER_PAGARUYUNG_JAMBI_1740",
+   "id": "KIN:TRIO_VORSTENDOMMEN_PAGARUYUNG_BOEO_1740",
+   "kin_term": "by afsterving van d=o keijser zonder Erven, geen Ander als een van haar beijde",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0177.txt",
+    "line_end": 17,
+    "line_start": 9,
+    "volume": "NA8466"
+   },
+   "quote": "vermits by afsterving van d=o keijser zonder Erven, geen Ander als een van haar beijde, tot dat oppergezag tsoude benoemd worden",
+   "relation_type": "SUCCESSION_WITHIN_KIN",
+   "to": "H:JDP_BOEO_MINANGKABAU_1740",
+   "type": "KIN"
+  },
+  {
+   "caveat": "HTR_UNCHECKED: Kesaksian Dato Melokang (OBP Jambi, 2 Feb 1740) menyatakan hak suksesi takhta Kaisar Pagaruyung berada di antara kedua Yang Dipertuan (Sompoe & Boeo).",
+   "confidence": "MEDIUM",
+   "from": "H:KEIZER_PAGARUYUNG_JAMBI_1740",
+   "id": "KIN:TRIO_VORSTENDOMMEN_PAGARUYUNG_SOMPOE_1740",
+   "kin_term": "by afsterving van d=o keijser zonder Erven, geen Ander als een van haar beijde",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0177.txt",
+    "line_end": 17,
+    "line_start": 9,
+    "volume": "NA8466"
+   },
+   "quote": "vermits by afsterving van d=o keijser zonder Erven, geen Ander als een van haar beijde, tot dat oppergezag tsoude benoemd worden",
+   "relation_type": "SUCCESSION_WITHIN_KIN",
+   "to": "H:JDP_BEGINDE_DULJAWAL_SOMPOE_1740",
+   "type": "KIN"
+  },
+  {
    "alias_forms": [
     "Bintara Radja",
     "Panglima Taya Radja"
@@ -42597,15 +42728,7 @@
   },
   {
    "from": "H:RADJA_MINUASSA_BAROS_1707_CD4",
-   "id": "PL:H:RADJA_MINUASSA_BAROS_1707_CD4->H:SUTAN_DJAMBU_BAROS_1707",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:BAROS",
-   "to": "H:SUTAN_DJAMBU_BAROS_1707",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:SUTAN_DJAMBU_BAROS_1707",
-   "id": "PL:H:SUTAN_DJAMBU_BAROS_1707->H:MANGAT_SOUCA_BAROS_1709",
+   "id": "PL:H:RADJA_MINUASSA_BAROS_1707_CD4->H:MANGAT_SOUCA_BAROS_1709",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:BAROS",
    "to": "H:MANGAT_SOUCA_BAROS_1709",
@@ -42989,7 +43112,15 @@
   },
   {
    "from": "H:RADJA_SOUROEASSA_MINANGKABAU_1714",
-   "id": "PL:H:RADJA_SOUROEASSA_MINANGKABAU_1714->H:RADJA_SOUROEASSA_MINANGKABAU_1716",
+   "id": "PL:H:RADJA_SOUROEASSA_MINANGKABAU_1714->H:SYEIKH_SIJOENJONG_1714",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:MINANGKABAU",
+   "to": "H:SYEIKH_SIJOENJONG_1714",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:SYEIKH_SIJOENJONG_1714",
+   "id": "PL:H:SYEIKH_SIJOENJONG_1714->H:RADJA_SOUROEASSA_MINANGKABAU_1716",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:MINANGKABAU",
    "to": "H:RADJA_SOUROEASSA_MINANGKABAU_1716",
@@ -43349,7 +43480,15 @@
   },
   {
    "from": "H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704",
-   "id": "PL:H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704->H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "id": "PL:H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704->H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712",
+   "id": "PL:H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712->H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PAGARUYUNG",
    "to": "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
@@ -43365,7 +43504,15 @@
   },
   {
    "from": "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740",
-   "id": "PL:H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740->H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
+   "id": "PL:H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740->H:DATO_MELOKANG_JAMBI_1740",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:DATO_MELOKANG_JAMBI_1740",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:DATO_MELOKANG_JAMBI_1740",
+   "id": "PL:H:DATO_MELOKANG_JAMBI_1740->H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PAGARUYUNG",
    "to": "H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
@@ -43449,6 +43596,14 @@
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PRIAMAN",
    "to": "H:SIJOENJOE_PRIAMAN_1714",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1708",
+   "id": "PL:H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1708->H:RADJA_MAHOMETH_BATOEDJINGI_SATION_1708",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "to": "H:RADJA_MAHOMETH_BATOEDJINGI_SATION_1708",
    "type": "PLACE_LINK"
   },
   {
@@ -44176,7 +44331,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "7958c13cc741e0f30d81c5735434168a0e08c00b5dcafc0bd0bbc0ec8accf144"
+  "seed_sha256": "2d5182854ac5c80871e2001059b6ac7c987beeebac9cb7ca5560ca99c28624c0"
  },
  "generic_forms": [
   {
@@ -58956,7 +59111,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 437.2,
+   "x_end": 449.2,
    "x_start": 124.0
   }
  ],
@@ -59614,6 +59769,80 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 22.0,
+    "y": 108,
+    "z": -18.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8372_0091.txt",
+      "line_end": 14,
+      "line_start": 11,
+      "volume": "NA8372"
+     },
+     "quote": "baginda ratoe, hooft van sigontor"
+    }
+   ],
+   "id": "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1708",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Baginda Ratoe (hooft van Sigontor, Dharmasraya)",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Penguasa Kerajaan Siguntur di hulu Batang Hari (Dharmasraya; gelar dinasti lokal Tuanku Bagindo Ratu) pada 1708 bersama Sitiung (Sation) & Batoedjingi. BUKAN Siguntur Pesisir (Tarusan/Bayang).",
+   "period": [
+    1708,
+    1708
+   ],
+   "place_hint": "Siguntur (Dharmasraya, Hulu Batang Hari)",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 132.4,
+   "y": 108.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 22.0,
+    "y": 123,
+    "z": -18.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8450_0087.txt",
+      "line_end": 24,
+      "line_start": 21,
+      "volume": "NA8450"
+     },
+     "quote": "bagindaratoe besitter van den Coningl throon in de negorije sigoentor"
+    }
+   ],
+   "id": "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1723",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Baginda Ratoe (besitter van den Coningl. throon in Sigoentor)",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Penguasa Kerajaan Siguntur di hulu Batang Hari (Dharmasraya) pada 1723 di bawah mandat Yang Dipertuan Pagaruyung (drie bovenlandse regenten). Atestasi terpisah dari 1708 demi disiplin identitas.",
+   "period": [
+    1723,
+    1723
+   ],
+   "place_hint": "Siguntur (Dharmasraya, Hulu Batang Hari)",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 133.6,
+   "y": 123.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 86.0,
     "y": 82,
     "z": 4.0
@@ -59654,7 +59883,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 132.4,
+   "x": 134.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -59691,7 +59920,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 133.6,
+   "x": 136.0,
    "y": 103.0,
    "z": 1.5
   },
@@ -59765,7 +59994,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 134.8,
+   "x": 137.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -59838,7 +60067,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 136.0,
+   "x": 138.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -60229,7 +60458,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 137.2,
+   "x": 139.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -60396,7 +60625,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 138.4,
+   "x": 140.8,
    "y": 112.0,
    "z": 1.5
   },
@@ -60480,7 +60709,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 139.6,
+   "x": 142.0,
    "y": 115.0,
    "z": 1.5
   },
@@ -60517,7 +60746,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 140.8,
+   "x": 143.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -60554,7 +60783,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 142.0,
+   "x": 144.4,
    "y": 159.0,
    "z": 1.5
   },
@@ -60647,7 +60876,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 143.2,
+   "x": 145.6,
    "y": 111.0,
    "z": 1.5
   },
@@ -60723,7 +60952,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 144.4,
+   "x": 146.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -60796,7 +61025,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 145.6,
+   "x": 148.0,
    "y": 83.0,
    "z": 1.5
   },
@@ -60833,7 +61062,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 146.8,
+   "x": 149.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -60870,7 +61099,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 148.0,
+   "x": 150.4,
    "y": 111.0,
    "z": 1.5
   },
@@ -60907,7 +61136,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 149.2,
+   "x": 151.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -60944,7 +61173,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 150.4,
+   "x": 152.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -61017,7 +61246,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 151.6,
+   "x": 154.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -61090,7 +61319,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 152.8,
+   "x": 155.2,
    "y": 111.0,
    "z": 1.5
   },
@@ -61127,7 +61356,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 154.0,
+   "x": 156.4,
    "y": 110.0,
    "z": 1.5
   },
@@ -61164,7 +61393,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 155.2,
+   "x": 157.6,
    "y": 113.0,
    "z": 1.5
   },
@@ -61201,7 +61430,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 156.4,
+   "x": 158.8,
    "y": 113.0,
    "z": 1.5
   },
@@ -61275,7 +61504,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 157.6,
+   "x": 160.0,
    "y": 154.0,
    "z": 1.5
   },
@@ -61348,8 +61577,45 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 158.8,
+   "x": 161.2,
    "y": 115.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 57.594,
+    "y": 140,
+    "z": -7.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0177.txt",
+      "line_end": 9,
+      "line_start": 5,
+      "volume": "NA8466"
+     },
+     "quote": "quam dato melokang indese Log E: voor Contant eenige kleeden coopen"
+    }
+   ],
+   "id": "H:DATO_MELOKANG_JAMBI_1740",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Dato Melokang",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Informan Minangkabau di Loji VOC Jambi (2 Feb 1740) yang menjelaskan pembagian tiga kerajaan Pagaruyung–Sompoe–Boeo kepada residen VOC.",
+   "period": [
+    1740,
+    1740
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 162.4,
+   "y": 140.0,
    "z": 1.5
   },
   {
@@ -61457,7 +61723,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 160.0,
+   "x": 163.6,
    "y": 63.0,
    "z": 1.5
   },
@@ -61494,7 +61760,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 161.2,
+   "x": 164.8,
    "y": 94.0,
    "z": 1.5
   },
@@ -61605,7 +61871,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 162.4,
+   "x": 166.0,
    "y": 118.0,
    "z": 1.5
   },
@@ -61653,7 +61919,7 @@
    "raw_label": "de 12 depaus off outsten van Corincien",
    "title_line_id": null,
    "voc": null,
-   "x": 163.6,
+   "x": 167.2,
    "y": 68.0,
    "z": 1.5
   },
@@ -61690,7 +61956,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 164.8,
+   "x": 168.4,
    "y": 75.0,
    "z": 1.5
   },
@@ -61757,7 +62023,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 166.0,
+   "x": 169.6,
    "y": 155.0,
    "z": 1.5
   },
@@ -61794,7 +62060,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 167.2,
+   "x": 170.8,
    "y": 113.0,
    "z": 1.5
   },
@@ -61831,7 +62097,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 168.4,
+   "x": 172.0,
    "y": 113.0,
    "z": 1.5
   },
@@ -61943,7 +62209,7 @@
    "raw_label": "Iman Maharadja Sulthan I.awi Apy Gampong Alam Sinaro Soetan-moedo",
    "title_line_id": null,
    "voc": null,
-   "x": 169.6,
+   "x": 173.2,
    "y": 167.0,
    "z": 1.5
   },
@@ -62053,7 +62319,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 170.8,
+   "x": 174.4,
    "y": 116.0,
    "z": 1.5
   },
@@ -62090,7 +62356,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 172.0,
+   "x": 175.6,
    "y": 155.0,
    "z": 1.5
   },
@@ -62127,8 +62393,92 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 173.2,
+   "x": 176.8,
    "y": 167.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.068,
+    "y": 140,
+    "z": -8.775
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0176.txt",
+      "line_end": 25,
+      "line_start": 23,
+      "volume": "NA8466"
+     },
+     "quote": "Bunnendese Loge van dipertuan beginde duljawal"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0177.txt",
+      "line_end": 11,
+      "line_start": 9,
+      "volume": "NA8466"
+     },
+     "quote": "paggerCoejong, sompoe, en boeo: waar van het Eerst gem: den manacabosen keijser, het 2=de den hier zijnde"
+    }
+   ],
+   "id": "H:JDP_BEGINDE_DULJAWAL_SOMPOE_1740",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Jan dipertuan beginde duljawal (vorstendom Sompoe)",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Pangeran kedua ('het 2=de den hier zijnde', Sompoe = Sumpur Kudus) yang berkunjung langsung ke Loji VOC Jambi 21 Jan 1740 sebelum pulang via Limun. Mengonfirmasi Rajo Tigo Selo lewat OBP Pantai Timur.",
+   "period": [
+    1740,
+    1740
+   ],
+   "place_hint": "Sumpur Kudus (Sompoe) / Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 178.0,
+   "y": 140.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.58,
+    "y": 140,
+    "z": -7.244
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0177.txt",
+      "line_end": 14,
+      "line_start": 9,
+      "volume": "NA8466"
+     },
+     "quote": "het derde weederom een ander, jan dipertuan inbesitting had"
+    }
+   ],
+   "id": "H:JDP_BOEO_MINANGKABAU_1740",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Jan dipertuan di Boeo (vorstendom boeo)",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Pangeran ketiga dari tiga kerajaan Minangkabau (Boeo = Buo, dalam skema Rajo Tigo Selo) yang sama-sama menyandang gelar Yang Dipertuan dan berhak menggantikan Kaisar Pagaruyung bila mangkat tanpa pewaris.",
+   "period": [
+    1740,
+    1740
+   ],
+   "place_hint": "Buo (Boeo) / Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 179.2,
+   "y": 140.0,
    "z": 1.5
   },
   {
@@ -62494,7 +62844,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 174.4,
+   "x": 180.4,
    "y": 102.0,
    "z": 1.5
   },
@@ -62531,7 +62881,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 175.6,
+   "x": 181.6,
    "y": 122.0,
    "z": 1.5
   },
@@ -62568,8 +62918,45 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 176.8,
+   "x": 182.8,
    "y": 111.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 56.917,
+    "y": 140,
+    "z": -8.192
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8466_0177.txt",
+      "line_end": 11,
+      "line_start": 7,
+      "volume": "NA8466"
+     },
+     "quote": "het manocabise rijk, in 3. vorstendommen bestond, in Name paggerCoejong, sompoe, en boeo: waar van het Eerst gem: den manacabosen keijser"
+    }
+   ],
+   "id": "H:KEIZER_PAGARUYUNG_JAMBI_1740",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den manacabosen keijser (paggerCoejong)",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Kesaksian Dato Melokang di Loji VOC Jambi (2 Feb 1740): raja pertama dari tiga kerajaan Minangkabau (Pagaruyung–Sumpur Kudus–Buo), 44 tahun sebelum Marsden (1784).",
+   "period": [
+    1740,
+    1740
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 184.0,
+   "y": 140.0,
    "z": 1.5
   },
   {
@@ -62851,7 +63238,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 178.0,
+   "x": 185.2,
    "y": 121.0,
    "z": 1.5
   },
@@ -64258,7 +64645,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 179.2,
+   "x": 186.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -64413,7 +64800,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 180.4,
+   "x": 187.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -64460,7 +64847,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 181.6,
+   "x": 188.8,
    "y": 156.0,
    "z": 1.5
   },
@@ -65709,7 +66096,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 182.8,
+   "x": 190.0,
    "y": 165.0,
    "z": 1.5
   },
@@ -65857,7 +66244,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 184.0,
+   "x": 191.2,
    "y": 125.0,
    "z": 1.5
   },
@@ -65894,7 +66281,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 185.2,
+   "x": 192.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -65931,7 +66318,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 186.4,
+   "x": 193.6,
    "y": 100.0,
    "z": 1.5
   },
@@ -65968,7 +66355,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 187.6,
+   "x": 194.8,
    "y": 66.0,
    "z": 1.5
   },
@@ -66005,7 +66392,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 188.8,
+   "x": 196.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -66042,7 +66429,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 190.0,
+   "x": 197.2,
    "y": 119.0,
    "z": 1.5
   },
@@ -66080,7 +66467,7 @@
    "raw_label": "Maharadja Hesar",
    "title_line_id": null,
    "voc": null,
-   "x": 191.2,
+   "x": 198.4,
    "y": 106.0,
    "z": 1.5
   },
@@ -66117,7 +66504,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 192.4,
+   "x": 199.6,
    "y": 102.0,
    "z": 1.5
   },
@@ -66154,7 +66541,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 193.6,
+   "x": 200.8,
    "y": 103.0,
    "z": 1.5
   },
@@ -66228,7 +66615,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 194.8,
+   "x": 202.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -66265,7 +66652,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 196.0,
+   "x": 203.2,
    "y": 111.0,
    "z": 1.5
   },
@@ -66302,7 +66689,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 197.2,
+   "x": 204.4,
    "y": 57.0,
    "z": 1.5
   },
@@ -66340,7 +66727,7 @@
    "raw_label": "Maharadja LeUi",
    "title_line_id": null,
    "voc": null,
-   "x": 198.4,
+   "x": 205.6,
    "y": 105.0,
    "z": 1.5
   },
@@ -66459,7 +66846,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 199.6,
+   "x": 206.8,
    "y": 105.0,
    "z": 1.5
   },
@@ -66736,7 +67123,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 200.8,
+   "x": 208.0,
    "y": 73.0,
    "z": 1.5
   },
@@ -66809,7 +67196,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 202.0,
+   "x": 209.2,
    "y": 109.0,
    "z": 1.5
   },
@@ -66846,7 +67233,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 203.2,
+   "x": 210.4,
    "y": 113.0,
    "z": 1.5
   },
@@ -66919,7 +67306,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 204.4,
+   "x": 211.6,
    "y": 156.0,
    "z": 1.5
   },
@@ -67074,7 +67461,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 205.6,
+   "x": 212.8,
    "y": 112.0,
    "z": 1.5
   },
@@ -67111,7 +67498,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 206.8,
+   "x": 214.0,
    "y": 143.0,
    "z": 1.5
   },
@@ -67260,7 +67647,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 208.0,
+   "x": 215.2,
    "y": 104.0,
    "z": 1.5
   },
@@ -67297,7 +67684,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 209.2,
+   "x": 216.4,
    "y": 85.0,
    "z": 1.5
   },
@@ -67334,7 +67721,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 210.4,
+   "x": 217.6,
    "y": 105.0,
    "z": 1.5
   },
@@ -67454,7 +67841,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 211.6,
+   "x": 218.8,
    "y": 86.0,
    "z": 1.5
   },
@@ -67491,7 +67878,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 212.8,
+   "x": 220.0,
    "y": 117.0,
    "z": 1.5
   },
@@ -67528,7 +67915,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 214.0,
+   "x": 221.2,
    "y": 66.0,
    "z": 1.5
   },
@@ -67565,7 +67952,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 215.2,
+   "x": 222.4,
    "y": 152.0,
    "z": 1.5
   },
@@ -67602,7 +67989,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 216.4,
+   "x": 223.6,
    "y": 140.0,
    "z": 1.5
   },
@@ -67675,7 +68062,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 217.6,
+   "x": 224.8,
    "y": 125.0,
    "z": 1.5
   },
@@ -68404,7 +68791,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 218.8,
+   "x": 226.0,
    "y": 63.0,
    "z": 1.5
   },
@@ -68451,7 +68838,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 220.0,
+   "x": 227.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -68508,7 +68895,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 221.2,
+   "x": 228.4,
    "y": 63.0,
    "z": 1.5
   },
@@ -68565,7 +68952,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 222.4,
+   "x": 229.6,
    "y": 63.0,
    "z": 1.5
   },
@@ -68622,7 +69009,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 223.6,
+   "x": 230.8,
    "y": 63.0,
    "z": 1.5
   },
@@ -68731,7 +69118,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 224.8,
+   "x": 232.0,
    "y": 140.0,
    "z": 1.5
   },
@@ -68768,7 +69155,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 226.0,
+   "x": 233.2,
    "y": 105.0,
    "z": 1.5
   },
@@ -68805,7 +69192,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 227.2,
+   "x": 234.4,
    "y": 113.0,
    "z": 1.5
   },
@@ -68842,7 +69229,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 228.4,
+   "x": 235.6,
    "y": 126.0,
    "z": 1.5
   },
@@ -68879,7 +69266,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 229.6,
+   "x": 236.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -68916,7 +69303,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 230.8,
+   "x": 238.0,
    "y": 107.0,
    "z": 1.5
   },
@@ -68954,7 +69341,7 @@
    "raw_label": "Ra4ia Gelumat",
    "title_line_id": null,
    "voc": null,
-   "x": 232.0,
+   "x": 239.2,
    "y": 119.0,
    "z": 1.5
   },
@@ -68992,7 +69379,7 @@
    "raw_label": "Rac^a Pasisir Barat",
    "title_line_id": null,
    "voc": null,
-   "x": 233.2,
+   "x": 240.4,
    "y": 118.0,
    "z": 1.5
   },
@@ -69096,7 +69483,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 234.4,
+   "x": 241.6,
    "y": 117.0,
    "z": 1.5
   },
@@ -69143,7 +69530,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 235.6,
+   "x": 242.8,
    "y": 107.0,
    "z": 1.5
   },
@@ -69180,7 +69567,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 236.8,
+   "x": 244.0,
    "y": 152.0,
    "z": 1.5
   },
@@ -69227,7 +69614,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 238.0,
+   "x": 245.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -69274,7 +69661,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 239.2,
+   "x": 246.4,
    "y": 89.0,
    "z": 1.5
   },
@@ -69311,7 +69698,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 240.4,
+   "x": 247.6,
    "y": 116.0,
    "z": 1.5
   },
@@ -69349,7 +69736,7 @@
    "raw_label": "den hooftregent tot Oury Radja Agmeicha",
    "title_line_id": null,
    "voc": null,
-   "x": 241.6,
+   "x": 248.8,
    "y": 117.0,
    "z": 1.5
   },
@@ -69386,7 +69773,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 242.8,
+   "x": 250.0,
    "y": 106.0,
    "z": 1.5
   },
@@ -69433,7 +69820,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 244.0,
+   "x": 251.2,
    "y": 157.0,
    "z": 1.5
   },
@@ -69470,7 +69857,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 245.2,
+   "x": 252.4,
    "y": 145.0,
    "z": 1.5
   },
@@ -69511,7 +69898,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 246.4,
+   "x": 253.6,
    "y": 121.0,
    "z": 1.5
   },
@@ -69712,7 +70099,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 247.6,
+   "x": 254.8,
    "y": 117.0,
    "z": 1.5
   },
@@ -69749,7 +70136,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 248.8,
+   "x": 256.0,
    "y": 133.0,
    "z": 1.5
   },
@@ -69786,7 +70173,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 250.0,
+   "x": 257.2,
    "y": 155.0,
    "z": 1.5
   },
@@ -69823,7 +70210,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 251.2,
+   "x": 258.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -69860,7 +70247,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 252.4,
+   "x": 259.6,
    "y": 66.5,
    "z": 1.5
   },
@@ -69943,7 +70330,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 253.6,
+   "x": 260.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -69990,7 +70377,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 254.8,
+   "x": 262.0,
    "y": 107.0,
    "z": 1.5
   },
@@ -70027,7 +70414,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 256.0,
+   "x": 263.2,
    "y": 119.0,
    "z": 1.5
   },
@@ -70064,7 +70451,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 257.2,
+   "x": 264.4,
    "y": 120.0,
    "z": 1.5
   },
@@ -70101,7 +70488,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 258.4,
+   "x": 265.6,
    "y": 112.0,
    "z": 1.5
   },
@@ -70138,7 +70525,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 259.6,
+   "x": 266.8,
    "y": 106.0,
    "z": 1.5
   },
@@ -70231,7 +70618,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 260.8,
+   "x": 268.0,
    "y": 112.0,
    "z": 1.5
   },
@@ -70268,7 +70655,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 262.0,
+   "x": 269.2,
    "y": 111.0,
    "z": 1.5
   },
@@ -70305,7 +70692,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 263.2,
+   "x": 270.4,
    "y": 105.0,
    "z": 1.5
   },
@@ -70342,7 +70729,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 264.4,
+   "x": 271.6,
    "y": 63.0,
    "z": 1.5
   },
@@ -70379,7 +70766,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 265.6,
+   "x": 272.8,
    "y": 67.0,
    "z": 1.5
   },
@@ -70426,7 +70813,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 266.8,
+   "x": 274.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -70499,7 +70886,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 268.0,
+   "x": 275.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -70674,7 +71061,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 269.2,
+   "x": 276.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -70783,7 +71170,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 270.4,
+   "x": 277.6,
    "y": 160.0,
    "z": 1.5
   },
@@ -70830,7 +71217,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 271.6,
+   "x": 278.8,
    "y": 105.0,
    "z": 1.5
   },
@@ -70867,7 +71254,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 272.8,
+   "x": 280.0,
    "y": 114.0,
    "z": 1.5
   },
@@ -70941,7 +71328,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 274.0,
+   "x": 281.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -70978,7 +71365,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 275.2,
+   "x": 282.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -71025,7 +71412,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 276.4,
+   "x": 283.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -71062,7 +71449,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 277.6,
+   "x": 284.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -71099,7 +71486,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 278.8,
+   "x": 286.0,
    "y": 102.0,
    "z": 1.5
   },
@@ -71220,7 +71607,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 280.0,
+   "x": 287.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -71257,7 +71644,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 281.2,
+   "x": 288.4,
    "y": 114.0,
    "z": 1.5
   },
@@ -71304,7 +71691,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 282.4,
+   "x": 289.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -71342,7 +71729,7 @@
    "raw_label": "Radja Gagar Alam, ook Ra^ja Surasoan geheten",
    "title_line_id": null,
    "voc": null,
-   "x": 283.6,
+   "x": 290.8,
    "y": 115.0,
    "z": 1.5
   },
@@ -71379,7 +71766,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 284.8,
+   "x": 292.0,
    "y": 118.0,
    "z": 1.5
   },
@@ -71416,7 +71803,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 286.0,
+   "x": 293.2,
    "y": 101.0,
    "z": 1.5
   },
@@ -71453,7 +71840,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 287.2,
+   "x": 294.4,
    "y": 111.0,
    "z": 1.5
   },
@@ -71490,7 +71877,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 288.4,
+   "x": 295.6,
    "y": 112.0,
    "z": 1.5
   },
@@ -71527,7 +71914,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 289.6,
+   "x": 296.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -71564,7 +71951,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 290.8,
+   "x": 298.0,
    "y": 76.0,
    "z": 1.5
   },
@@ -71601,7 +71988,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 292.0,
+   "x": 299.2,
    "y": 111.0,
    "z": 1.5
   },
@@ -71685,7 +72072,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 293.2,
+   "x": 300.4,
    "y": 107.0,
    "z": 1.5
   },
@@ -71732,7 +72119,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 294.4,
+   "x": 301.6,
    "y": 116.0,
    "z": 1.5
   },
@@ -71806,7 +72193,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 295.6,
+   "x": 302.8,
    "y": 111.0,
    "z": 1.5
   },
@@ -71843,7 +72230,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 296.8,
+   "x": 304.0,
    "y": 125.0,
    "z": 1.5
   },
@@ -71880,7 +72267,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 298.0,
+   "x": 305.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -71917,7 +72304,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 299.2,
+   "x": 306.4,
    "y": 130.0,
    "z": 1.5
   },
@@ -72075,7 +72462,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 300.4,
+   "x": 307.6,
    "y": 63.0,
    "z": 1.5
   },
@@ -72192,7 +72579,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 301.6,
+   "x": 308.8,
    "y": 155.0,
    "z": 1.5
   },
@@ -72265,7 +72652,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 302.8,
+   "x": 310.0,
    "y": 83.0,
    "z": 1.5
   },
@@ -72302,7 +72689,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 304.0,
+   "x": 311.2,
    "y": 73.0,
    "z": 1.5
   },
@@ -72339,7 +72726,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 305.2,
+   "x": 312.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -72376,8 +72763,45 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 306.4,
+   "x": 313.6,
    "y": 117.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.594,
+    "y": 108,
+    "z": -17.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8372_0091.txt",
+      "line_end": 15,
+      "line_start": 12,
+      "volume": "NA8372"
+     },
+     "quote": "radja mahometh d„o batoedjingi, en"
+    }
+   ],
+   "id": "H:RADJA_MAHOMETH_BATOEDJINGI_SATION_1708",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Mahometh (Batoedjingi) & Sation [Sitiung]",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Sekutu hulu Batang Hari yang dicatat bersama Baginda Ratoe (Siguntur Dharmasraya) dan Sation (Sitiung) dalam daftar pemimpin Minangkabau hulu di OBP Jambi 1708.",
+   "period": [
+    1708,
+    1708
+   ],
+   "place_hint": "Sitiung & Batang Hari (Dharmasraya)",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 314.8,
+   "y": 108.0,
    "z": 1.5
   },
   {
@@ -72505,7 +72929,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 307.6,
+   "x": 316.0,
    "y": 112.0,
    "z": 1.5
   },
@@ -72589,7 +73013,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 308.8,
+   "x": 317.2,
    "y": 63.0,
    "z": 1.5
   },
@@ -72709,7 +73133,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 310.0,
+   "x": 318.4,
    "y": 110.0,
    "z": 1.5
   },
@@ -72783,7 +73207,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 311.2,
+   "x": 319.6,
    "y": 117.0,
    "z": 1.5
   },
@@ -72820,7 +73244,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 312.4,
+   "x": 320.8,
    "y": 156.0,
    "z": 1.5
   },
@@ -72857,7 +73281,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 313.6,
+   "x": 322.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -72895,7 +73319,7 @@
    "raw_label": "Radja Manorssa",
    "title_line_id": null,
    "voc": null,
-   "x": 314.8,
+   "x": 323.2,
    "y": 105.0,
    "z": 1.5
   },
@@ -73005,7 +73429,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 316.0,
+   "x": 324.4,
    "y": 105.0,
    "z": 1.5
   },
@@ -73042,7 +73466,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 317.2,
+   "x": 325.6,
    "y": 115.0,
    "z": 1.5
   },
@@ -73079,7 +73503,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 318.4,
+   "x": 326.8,
    "y": 113.0,
    "z": 1.5
   },
@@ -73116,7 +73540,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 319.6,
+   "x": 328.0,
    "y": 114.0,
    "z": 1.5
   },
@@ -73153,7 +73577,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 320.8,
+   "x": 329.2,
    "y": 120.0,
    "z": 1.5
   },
@@ -73190,7 +73614,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 322.0,
+   "x": 330.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -73227,7 +73651,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 323.2,
+   "x": 331.6,
    "y": 107.0,
    "z": 1.5
   },
@@ -73274,7 +73698,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 324.4,
+   "x": 332.8,
    "y": 107.0,
    "z": 1.5
   },
@@ -73311,7 +73735,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 325.6,
+   "x": 334.0,
    "y": 112.0,
    "z": 1.5
   },
@@ -73348,7 +73772,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 326.8,
+   "x": 335.2,
    "y": 93.0,
    "z": 1.5
   },
@@ -74653,7 +75077,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 328.0,
+   "x": 336.4,
    "y": 116.0,
    "z": 1.5
   },
@@ -74874,7 +75298,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 329.2,
+   "x": 337.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -74911,7 +75335,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 330.4,
+   "x": 338.8,
    "y": 167.0,
    "z": 1.5
   },
@@ -75565,7 +75989,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 331.6,
+   "x": 340.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -75602,7 +76026,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 332.8,
+   "x": 341.2,
    "y": 104.0,
    "z": 1.5
   },
@@ -75639,7 +76063,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 334.0,
+   "x": 342.4,
    "y": 121.0,
    "z": 1.5
   },
@@ -75676,7 +76100,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 335.2,
+   "x": 343.6,
    "y": 118.0,
    "z": 1.5
   },
@@ -75713,7 +76137,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 336.4,
+   "x": 344.8,
    "y": 119.0,
    "z": 1.5
   },
@@ -75760,7 +76184,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 337.6,
+   "x": 346.0,
    "y": 117.0,
    "z": 1.5
   },
@@ -75797,7 +76221,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 338.8,
+   "x": 347.2,
    "y": 118.0,
    "z": 1.5
   },
@@ -75871,7 +76295,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 340.0,
+   "x": 348.4,
    "y": 116.0,
    "z": 1.5
   },
@@ -75968,7 +76392,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 341.2,
+   "x": 349.6,
    "y": 104.0,
    "z": 1.5
   },
@@ -76005,7 +76429,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 342.4,
+   "x": 350.8,
    "y": 113.0,
    "z": 1.5
   },
@@ -76042,7 +76466,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 343.6,
+   "x": 352.0,
    "y": 114.0,
    "z": 1.5
   },
@@ -76116,7 +76540,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 344.8,
+   "x": 353.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -76157,7 +76581,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 346.0,
+   "x": 354.4,
    "y": 121.0,
    "z": 1.5
   },
@@ -76204,7 +76628,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 347.2,
+   "x": 355.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -76251,7 +76675,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 348.4,
+   "x": 356.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -76298,7 +76722,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 349.6,
+   "x": 358.0,
    "y": 107.0,
    "z": 1.5
   },
@@ -76335,7 +76759,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 350.8,
+   "x": 359.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -76409,7 +76833,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 352.0,
+   "x": 360.4,
    "y": 117.0,
    "z": 1.5
   },
@@ -76446,7 +76870,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 353.2,
+   "x": 361.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -76520,7 +76944,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 354.4,
+   "x": 362.8,
    "y": 110.0,
    "z": 1.5
   },
@@ -76557,7 +76981,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 355.6,
+   "x": 364.0,
    "y": 110.0,
    "z": 1.5
   },
@@ -76594,7 +77018,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 356.8,
+   "x": 365.2,
    "y": 117.0,
    "z": 1.5
   },
@@ -76631,7 +77055,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 358.0,
+   "x": 366.4,
    "y": 121.0,
    "z": 1.5
   },
@@ -76668,7 +77092,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 359.2,
+   "x": 367.6,
    "y": 113.0,
    "z": 1.5
   },
@@ -76705,7 +77129,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 360.4,
+   "x": 368.8,
    "y": 102.0,
    "z": 1.5
   },
@@ -76752,7 +77176,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 361.6,
+   "x": 370.0,
    "y": 114.0,
    "z": 1.5
   },
@@ -76789,7 +77213,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 362.8,
+   "x": 371.2,
    "y": 116.0,
    "z": 1.5
   },
@@ -76826,7 +77250,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 364.0,
+   "x": 372.4,
    "y": 118.0,
    "z": 1.5
   },
@@ -76863,7 +77287,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 365.2,
+   "x": 373.6,
    "y": 112.0,
    "z": 1.5
   },
@@ -76900,7 +77324,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 366.4,
+   "x": 374.8,
    "y": 117.0,
    "z": 1.5
   },
@@ -76974,7 +77398,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 367.6,
+   "x": 376.0,
    "y": 119.0,
    "z": 1.5
   },
@@ -77011,7 +77435,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 368.8,
+   "x": 377.2,
    "y": 121.0,
    "z": 1.5
   },
@@ -77048,7 +77472,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 370.0,
+   "x": 378.4,
    "y": 120.0,
    "z": 1.5
   },
@@ -77085,7 +77509,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 371.2,
+   "x": 379.6,
    "y": 67.0,
    "z": 1.5
   },
@@ -77122,7 +77546,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 372.4,
+   "x": 380.8,
    "y": 118.0,
    "z": 1.5
   },
@@ -77205,7 +77629,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 373.6,
+   "x": 382.0,
    "y": 73.0,
    "z": 1.5
   },
@@ -77242,7 +77666,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 374.8,
+   "x": 383.2,
    "y": 106.0,
    "z": 1.5
   },
@@ -77279,7 +77703,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 376.0,
+   "x": 384.4,
    "y": 106.0,
    "z": 1.5
   },
@@ -77317,7 +77741,7 @@
    "raw_label": "Ra^ja ïbrahim",
    "title_line_id": null,
    "voc": null,
-   "x": 377.2,
+   "x": 385.6,
    "y": 124.0,
    "z": 1.5
   },
@@ -77355,7 +77779,7 @@
    "raw_label": "Ra^ja Minangkelang",
    "title_line_id": null,
    "voc": null,
-   "x": 378.4,
+   "x": 386.8,
    "y": 124.0,
    "z": 1.5
   },
@@ -77428,7 +77852,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 379.6,
+   "x": 388.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -77465,7 +77889,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 380.8,
+   "x": 389.2,
    "y": 125.0,
    "z": 1.5
   },
@@ -77502,7 +77926,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 382.0,
+   "x": 390.4,
    "y": 93.0,
    "z": 1.5
   },
@@ -77611,7 +78035,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 383.2,
+   "x": 391.6,
    "y": 66.5,
    "z": 1.5
   },
@@ -77648,7 +78072,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 384.4,
+   "x": 392.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -77685,7 +78109,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 385.6,
+   "x": 394.0,
    "y": 63.0,
    "z": 1.5
   },
@@ -77876,7 +78300,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 386.8,
+   "x": 395.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -77913,7 +78337,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 388.0,
+   "x": 396.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -78104,7 +78528,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 389.2,
+   "x": 397.6,
    "y": 109.0,
    "z": 1.5
   },
@@ -78269,7 +78693,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 390.4,
+   "x": 398.8,
    "y": 87.0,
    "z": 1.5
   },
@@ -78306,7 +78730,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 391.6,
+   "x": 400.0,
    "y": 167.0,
    "z": 1.5
   },
@@ -78389,7 +78813,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 392.8,
+   "x": 401.2,
    "y": 162.0,
    "z": 1.5
   },
@@ -78509,7 +78933,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 394.0,
+   "x": 402.4,
    "y": 41.0,
    "z": 1.5
   },
@@ -78584,7 +79008,7 @@
    "raw_label": "Souian AbduI Jahl",
    "title_line_id": null,
    "voc": null,
-   "x": 395.2,
+   "x": 403.6,
    "y": 117.0,
    "z": 1.5
   },
@@ -78621,7 +79045,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 396.4,
+   "x": 404.8,
    "y": 111.0,
    "z": 1.5
   },
@@ -78658,8 +79082,45 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 397.6,
+   "x": 406.0,
    "y": 114.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 112,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0096.txt",
+      "line_end": 28,
+      "line_start": 26,
+      "volume": "NA8504"
+     },
+     "quote": "ponglous van Padang siboessoe"
+    }
+   ],
+   "id": "H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Soutan Maharadja & ponglous van Padang Siboessoe",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Penerima/pengirim surat tertanggal 22 Des 1712 di OBP Padang; Padang Sibusuk juga muncul dalam daftar Koto Piliang pada memorandum adat 1716 (NA 8505_0025).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Padang Sibusuk (Padang Siboessoe)",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 407.2,
+   "y": 112.0,
    "z": 1.5
   },
   {
@@ -78771,7 +79232,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 398.8,
+   "x": 408.4,
    "y": 118.0,
    "z": 1.5
   },
@@ -78808,7 +79269,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 400.0,
+   "x": 409.6,
    "y": 121.0,
    "z": 1.5
   },
@@ -78845,7 +79306,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 401.2,
+   "x": 410.8,
    "y": 115.0,
    "z": 1.5
   },
@@ -78882,7 +79343,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 402.4,
+   "x": 412.0,
    "y": 117.0,
    "z": 1.5
   },
@@ -78919,7 +79380,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 403.6,
+   "x": 413.2,
    "y": 117.0,
    "z": 1.5
   },
@@ -78956,7 +79417,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 404.8,
+   "x": 414.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -79159,7 +79620,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 406.0,
+   "x": 415.6,
    "y": 95.0,
    "z": 1.5
   },
@@ -79196,7 +79657,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 407.2,
+   "x": 416.8,
    "y": 95.0,
    "z": 1.5
   },
@@ -79243,7 +79704,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 408.4,
+   "x": 418.0,
    "y": 106.0,
    "z": 1.5
   },
@@ -79280,7 +79741,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 409.6,
+   "x": 419.2,
    "y": 82.0,
    "z": 1.5
   },
@@ -79389,7 +79850,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 410.8,
+   "x": 420.4,
    "y": 118.0,
    "z": 1.5
   },
@@ -79426,7 +79887,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 412.0,
+   "x": 421.6,
    "y": 102.0,
    "z": 1.5
   },
@@ -79463,7 +79924,7 @@
    "polity": "BAYANG",
    "title_line_id": null,
    "voc": null,
-   "x": 413.2,
+   "x": 422.8,
    "y": 67.0,
    "z": 1.5
   },
@@ -79510,7 +79971,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 414.4,
+   "x": 424.0,
    "y": 152.0,
    "z": 1.5
   },
@@ -79547,7 +80008,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 415.6,
+   "x": 425.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -79584,7 +80045,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 416.8,
+   "x": 426.4,
    "y": 83.0,
    "z": 1.5
   },
@@ -79667,7 +80128,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 418.0,
+   "x": 427.6,
    "y": 113.0,
    "z": 1.5
   },
@@ -79704,7 +80165,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 419.2,
+   "x": 428.8,
    "y": 83.0,
    "z": 1.5
   },
@@ -79787,7 +80248,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 420.4,
+   "x": 430.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -79861,7 +80322,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 421.6,
+   "x": 431.2,
    "y": 167.0,
    "z": 1.5
   },
@@ -79935,7 +80396,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 422.8,
+   "x": 432.4,
    "y": 67.0,
    "z": 1.5
   },
@@ -80028,7 +80489,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 424.0,
+   "x": 433.6,
    "y": 155.0,
    "z": 1.5
   },
@@ -80185,7 +80646,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 425.2,
+   "x": 434.8,
    "y": 107.0,
    "z": 1.5
   },
@@ -80222,7 +80683,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 426.4,
+   "x": 436.0,
    "y": 155.0,
    "z": 1.5
   },
@@ -80265,6 +80726,43 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 66.58,
+    "y": 114,
+    "z": -7.244
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8377_0069.txt",
+      "line_end": 26,
+      "line_start": 24,
+      "volume": "NA8377"
+     },
+     "quote": "den verwaanden priester sijoenjong, welke de uijtvoering op sig genomen"
+    }
+   ],
+   "id": "H:SYEIKH_SIJOENJONG_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den priester / Touan Chieq Sijoenjong",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Tokoh keagamaan anti-VOC yang berulang kali disebut di OBP 1713-1735 (NA 8504, 8377, 8521, 8530). Keterkaitan nama 'Sijoenjong' dengan nagari Sijunjung belum diverifikasi paleografis.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Minangkabau (pedalaman)",
+   "place_id": "PLACE:MINANGKABAU",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 437.2,
+   "y": 114.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 38.0,
     "y": 142,
     "z": 4.0
@@ -80295,7 +80793,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 427.6,
+   "x": 438.4,
    "y": 142.0,
    "z": 1.5
   },
@@ -80334,6 +80832,43 @@
    "x": 110.0,
    "y": 183.0,
    "z": -8.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 21.594,
+    "y": 123,
+    "z": -17.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8450_0087.txt",
+      "line_end": 25,
+      "line_start": 23,
+      "volume": "NA8450"
+     },
+     "quote": "van sijn hoogh:t tou mahamet gagah"
+    }
+   ],
+   "id": "H:TOEAN_MOEHAMET_GAGAH_SIGUNTUR_1723",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Toean Moehamet Gagah",
+   "note": "[gelombang1_eastern_darek_htr] [HTR_UNCHECKED] Rekan penguasa/pemegang cap bersama Baginda Ratoe di Siguntur (Dharmasraya) dalam surat 1723 ke Pangeran Nattaningrat Jambi tentang batas wilayah tiga regent pedalaman Pagaruyung.",
+   "period": [
+    1723,
+    1723
+   ],
+   "place_hint": "Siguntur (Dharmasraya, Hulu Batang Hari)",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 439.6,
+   "y": 123.0,
+   "z": 1.5
   },
   {
    "anchor": null,
@@ -80378,7 +80913,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 428.8,
+   "x": 440.8,
    "y": 63.0,
    "z": 1.5
   },
@@ -80415,7 +80950,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 430.0,
+   "x": 442.0,
    "y": 68.0,
    "z": 1.5
   },
@@ -80488,7 +81023,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 431.2,
+   "x": 443.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -80525,7 +81060,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 432.4,
+   "x": 444.4,
    "y": 102.0,
    "z": 1.5
   },
@@ -80562,7 +81097,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 433.6,
+   "x": 445.6,
    "y": 149.0,
    "z": 1.5
   },
@@ -80635,7 +81170,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 434.8,
+   "x": 446.8,
    "y": 73.0,
    "z": 1.5
   },
@@ -80708,7 +81243,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 436.0,
+   "x": 448.0,
    "y": 104.0,
    "z": 1.5
   },
@@ -80745,7 +81280,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 437.2,
+   "x": 449.2,
    "y": 106.0,
    "z": 1.5
   }
@@ -80787,14 +81322,14 @@
   },
   "quality_metrics": {
    "candidates_pruned": 22,
-   "cannot_link_pairs": 107,
+   "cannot_link_pairs": 111,
    "cannot_link_violations": 0,
    "collisions_3d": 0,
-   "iters": 53,
-   "mean_anchor_drift": 1.174,
+   "iters": 56,
+   "mean_anchor_drift": 1.182,
    "min_pair_dist": 2.4,
-   "p95_anchor_drift": 2.773,
-   "sumatra_active_holders": 542,
+   "p95_anchor_drift": 2.702,
+   "sumatra_active_holders": 552,
    "sumatra_bridges": 22,
    "sumatra_map_collisions_3d": 0,
    "sumatra_quarantined_holders": 8,
@@ -80808,7 +81343,7 @@
     "PLACE:SIAK_KUANTAN": 0,
     "PLACE:SILLIDA": 0,
     "REGION:AGAM_BATIPUAH": 0,
-    "REGION:BARUS_UTARA": 0,
+    "REGION:BARUS_UTARA": 1,
     "REGION:DAREK_INTI": 6,
     "REGION:INDRAPURA_SELATAN": 1,
     "REGION:PADANG_PAUH": 59,
@@ -81235,7 +81770,7 @@
        "Minangkabau (pedalaman)",
        "Padang",
        "Pauw / Pauh",
-       "Siak, Patapahan & Kampar",
+       "Siak, Patapahan, Kampar & Hulu Batang Hari",
        "Suruaso / Saruaso"
       ],
       "size": 9
@@ -81244,14 +81779,14 @@
     "modularity_q": 0.197,
     "n_communities": 3
    },
-   "edges_holders": 472,
+   "edges_holders": 479,
    "edges_places": 222,
    "engine": "networkx 3.7",
-   "nodes_holders": 550,
+   "nodes_holders": 560,
    "nodes_places": 33,
    "top_bridging_holders": [
     {
-     "betweenness": 0.0041,
+     "betweenness": 0.004,
      "degree": 3,
      "id": "H:PANGLIMA_RADJA_PADANG_1695",
      "label": "panglima radja",
@@ -81262,7 +81797,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.004,
+     "betweenness": 0.0039,
      "degree": 3,
      "id": "H:MAHARA_LAUWT_PADANG_1705",
      "label": "Marah Laut / Mara Laout / Mahara Lauwt",
@@ -81273,7 +81808,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.004,
+     "betweenness": 0.0039,
      "degree": 3,
      "id": "H:PANGLIMA_RADJA_PADANG_1691",
      "label": "panglima radja",
@@ -81284,7 +81819,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.004,
+     "betweenness": 0.0038,
      "degree": 2,
      "id": "H:PANGLIMA_RADJA_PADANG_1700",
      "label": "panglima radja",
@@ -81295,7 +81830,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.004,
+     "betweenness": 0.0038,
      "degree": 2,
      "id": "H:RADJA_ALAM_PADANG_1700",
      "label": "Radja Alam",
@@ -81306,7 +81841,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.004,
+     "betweenness": 0.0038,
      "degree": 2,
      "id": "H:KOLEKTIF_PANGLIMA_PADANG_1704",
      "label": "1 panglima Padang (kolektif)",
@@ -81317,7 +81852,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.0039,
+     "betweenness": 0.0038,
      "degree": 2,
      "id": "H:KOLEKTIF_PANGLIMA_PADANG_1705",
      "label": "1 panglima Padang (kolektif)",
@@ -81328,7 +81863,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.0039,
+     "betweenness": 0.0038,
      "degree": 3,
      "id": "H:PANGLIMA_RADJA_PADANG_1688",
      "label": "panglima radja",
@@ -81339,7 +81874,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.0038,
+     "betweenness": 0.0037,
      "degree": 2,
      "id": "H:RADJA_ALAM_PADANG_1705",
      "label": "Radja Alam",
@@ -81350,7 +81885,7 @@
      "place_id": "PLACE:PADANG"
     },
     {
-     "betweenness": 0.0037,
+     "betweenness": 0.0036,
      "degree": 3,
      "id": "H:PANGLIMA_RADJA_PADANG_1684",
      "label": "Panglima Radja van Padang",
@@ -81415,10 +81950,10 @@
   "cross_model_note": "Metrik jaringan deskriptif ini mendampingi halaman /riset/pemodelan/ (Model 2 Rantai Markov dalam audit denominator dan Model 3 jalur temporal deskriptif bebas-jitter; jalur Hawkes waktu-titik terdahulu berstatus arsip eksploratif).",
   "ei_index": {
    "kin_by_place": {
-    "ei_index": -0.159,
+    "ei_index": -0.205,
     "external_ties": 29,
-    "internal_ties": 40,
-    "total_ties": 69
+    "internal_ties": 44,
+    "total_ties": 73
    },
    "political_by_period": [
     {
@@ -81540,27 +82075,27 @@
      "start_year": 1690
     },
     {
-     "active_places": 16,
+     "active_places": 17,
      "decade": "1700-an",
-     "evenness_j": 0.672,
-     "n_records": 76,
-     "shannon_entropy_bits": 2.688,
+     "evenness_j": 0.683,
+     "n_records": 78,
+     "shannon_entropy_bits": 2.791,
      "start_year": 1700
     },
     {
      "active_places": 25,
      "decade": "1710-an",
-     "evenness_j": 0.807,
-     "n_records": 147,
-     "shannon_entropy_bits": 3.75,
+     "evenness_j": 0.811,
+     "n_records": 149,
+     "shannon_entropy_bits": 3.767,
      "start_year": 1710
     },
     {
-     "active_places": 15,
+     "active_places": 16,
      "decade": "1720-an",
-     "evenness_j": 0.854,
-     "n_records": 36,
-     "shannon_entropy_bits": 3.336,
+     "evenness_j": 0.864,
+     "n_records": 38,
+     "shannon_entropy_bits": 3.457,
      "start_year": 1720
     },
     {
@@ -81574,9 +82109,9 @@
     {
      "active_places": 7,
      "decade": "1740-an",
-     "evenness_j": 0.969,
-     "n_records": 13,
-     "shannon_entropy_bits": 2.719,
+     "evenness_j": 0.906,
+     "n_records": 17,
+     "shannon_entropy_bits": 2.542,
      "start_year": 1740
     },
     {
@@ -92008,7 +92543,7 @@
    "n_attestations": 95,
    "n_graf_v2": 0,
    "n_holders": 133,
-   "pattern": "padang|padaug|padatig",
+   "pattern": "padang(?!\\s*(?:sibusuk|siboessoe))|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 38,
    "source_forms": [
@@ -92234,7 +92769,7 @@
   },
   {
    "first_year": 1688,
-   "gloss": "Siguntur (ejaan sumber Segoentor/Sigountor/Sigoentor), wilayah Pesisir Selatan di atas Tarusan (keputusan peneliti 16 Des 2026)",
+   "gloss": "Siguntur (ejaan sumber Segoentor/Sigountor/Sigoentor), wilayah Pesisir Selatan di atas Tarusan (dipisahkan tegas dari Kerajaan Siguntur Dharmasraya di Hulu Batang Hari)",
    "graf_v2_place_id": "PL-SIGUNTUR",
    "id": "PLACE:SIGUNTUR",
    "label": "Siguntur (Segoentor)",
@@ -92243,7 +92778,7 @@
    "n_attestations": 0,
    "n_graf_v2": 0,
    "n_holders": 15,
-   "pattern": "s[ei]go[eu]nt[eo]u?r|siguntur|pegoeintour|sagounter|regontor|higontor",
+   "pattern": "(?!.*(?:dharmasraya|batang\\s*hari|sitiung))(?:s[ei]go[eu]nt[eo]u?r|siguntur|pegoeintour|sagounter|regontor|higontor)",
    "researcher_glosses": [
     {
      "form": "Segoentor / Sigountor / Sigoentor",
@@ -92615,7 +93150,7 @@
   },
   {
    "first_year": 1600,
-   "gloss": "Pagaruyung (pusat Darek; atestasi utusan resmi & korespondensi)",
+   "gloss": "Pagaruyung & poros Darek Inti (termasuk Sumpur Kudus/Sompoe, Buo/Boeo, Padang Sibusuk, Sumanik)",
    "graf_v2_place_id": "PL-PAGARUYUNG",
    "id": "PLACE:PAGARUYUNG",
    "label": "Pagaruyung",
@@ -92623,8 +93158,8 @@
    "last_year": 1785,
    "n_attestations": 0,
    "n_graf_v2": 108,
-   "n_holders": 11,
-   "pattern": "\\bpagaruyung\\b",
+   "n_holders": 16,
+   "pattern": "\\bpagaruyung\\b|sumpur\\s*kudus|\\bsompoe\\b(?!\\s*malala)|\\bbuo\\b|\\bboeo\\b|padang\\s*sibusuk|padang\\s*siboessoe|sumanik|soemanik",
    "researcher_glosses": [],
    "slot_x": 58,
    "source_forms": [],
@@ -92642,7 +93177,7 @@
    "last_year": 1767,
    "n_attestations": 70,
    "n_graf_v2": 0,
-   "n_holders": 24,
+   "n_holders": 25,
    "pattern": "man[ia]c\\w*ab|maning\\w*ab|minang\\w*ab|manincab|m[ea]nang\\w*[ck]ab|pagar|pagaroy|pagaru",
    "researcher_glosses": [
     {
@@ -93011,16 +93546,16 @@
   },
   {
    "first_year": 1663,
-   "gloss": "Koridor Rantau Timur (Lima Puluh Kota–Patapahan–Kampar–Siak–Kuantan)",
+   "gloss": "Koridor Rantau Timur (Lima Puluh Kota–Patapahan–Kampar–Siak–Kuantan & Hulu Batang Hari: Siguntur Dharmasraya, Sitiung)",
    "graf_v2_place_id": "PL-SIAK_KUANTAN",
    "id": "PLACE:SIAK_KUANTAN",
-   "label": "Siak, Patapahan & Kampar",
+   "label": "Siak, Patapahan, Kampar & Hulu Batang Hari",
    "lane_z": -18,
    "last_year": 1785,
    "n_attestations": 0,
    "n_graf_v2": 12,
-   "n_holders": 1,
-   "pattern": "patapahan|petapahan|\\bsiak\\b|\\bsijak\\b|\\bkampar\\b|\\bkuantan\\b|lima\\s*puluh",
+   "n_holders": 5,
+   "pattern": "patapahan|petapahan|\\bsiak\\b|\\bsijak\\b|\\bkampar\\b|\\bkuantan\\b|lima\\s*puluh|dharmasraya|batang\\s*hari|sitiung",
    "researcher_glosses": [],
    "slot_x": 22,
    "source_forms": [],
@@ -113610,6 +114145,23 @@
     "NA8377"
    ]
   },
+  "H:SOUTAN_MAHARADJA_PADANG_SIBUSUK_1712": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-260",
+    "LM-264",
+    "LM-343",
+    "LM-383",
+    "LM-398",
+    "LM-418"
+   ],
+   "source_documents": [
+    "8504"
+   ],
+   "volumes": [
+    "NA8504"
+   ]
+  },
   "H:SOUTAN_TJAJA_LADING_PAINAN_1712": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -114160,6 +114712,20 @@
     "DR1647-1648"
    ]
   },
+  "H:SYEIKH_SIJOENJONG_1714": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-384",
+    "LM-399",
+    "LM-419"
+   ],
+   "source_documents": [
+    "8377"
+   ],
+   "volumes": [
+    "NA8377"
+   ]
+  },
   "H:SYOHOR_PADANG_1742": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -114319,6 +114885,9 @@
   "GM13",
   "LIT-NETSCHER1881",
   "NA6855",
+  "NA8372",
+  "NA8450",
+  "NA8466",
   "NA8497",
   "NA8511",
   "NA8540",
