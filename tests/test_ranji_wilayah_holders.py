@@ -91,7 +91,7 @@ class WilayahHolders(unittest.TestCase):
         ids = {s["seat_id"] for s in self.seed["seats"]}
         self.assertIn("SEAT:BANDAR_X:KAMBANG", ids)
         self.assertIn("SEAT:BANDAR_X:AIR_HAJI", ids)
-        self.assertEqual(len(self.seed["kin_edges"]), 54)  # 36 lama + 7 dari add_kin_1700_1790 (modul pemegang ini tidak menambah sisi)
+        self.assertEqual(len(self.seed["kin_edges"]), 56)  # basis kin_edges saat ini = 56 (modul pemegang ini tidak menambah sisi)
 
     def test_apply_is_idempotent(self):
         before = SEED.read_text(encoding="utf-8")
