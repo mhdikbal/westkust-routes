@@ -142,34 +142,8 @@ conceptsOrder.forEach((cid, idx) => {
   conceptCoords[cid] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), anchor };
 });
 
-// --- 4. Council Dumbbell SVG Geometry ---
-const dbW = 960;
-const dbPadL = 235;
-const dbPadR = 44;
-const dbPadT = 26;
-const dbRowH = 26;
-const dbPadB = 34;
+// --- 4. Smuggling & Local Roles ---
 const councilsList = localRoles.council_counts || [];
-const dbH = dbPadT + councilsList.length * dbRowH + dbPadB;
-const dbPlotW = dbW - dbPadL - dbPadR;
-const dbMax = 22;
-const xCount = (n: number) => dbPadL + (Math.min(dbMax, n) / dbMax) * dbPlotW;
-const trendColor: Record<string, string> = {
-  MEKAR: '#1b5e4a',
-  MENYUSUT: '#9e2629',
-  STABIL_HIBRIDA: '#1d4e68',
-  DUALISME: '#8c5a12',
-  OTONOM: '#5b3f82',
-};
-const dbRows = councilsList.map((c: any, idx: number) => ({
-  ...c,
-  idx,
-  x1: Number(xCount(c.initial_count).toFixed(1)),
-  x2: Number(xCount(c.voc_count).toFixed(1)),
-  cy: Number((dbPadT + idx * dbRowH + dbRowH / 2).toFixed(1)),
-  color: trendColor[c.trend] || '#444',
-}));
-const dbTicks = [0, 4, 8, 12, 16, 20].map((v) => ({ v, x: Number(xCount(v).toFixed(1)) }));
 const smugStats = localRoles.smuggling_resistance?.stats || {};
 const smugCases = localRoles.smuggling_resistance?.cases || [];
 ---
@@ -196,7 +170,7 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
       <RegenIcon name="map" size={16} /> Konteks Kata HTR (6 Jabatan)
     </button>
     <button type="button" class="btn" data-model-tab="localroles" aria-selected="false">
-      <RegenIcon name="crown" size={16} /> Jumlah Penghulu, Peran Lokal, &amp; Penyelundupan
+      <RegenIcon name="crown" size={16} /> Peran Lokal &amp; Penyelundupan
     </button>
   </div>
 
@@ -389,38 +363,10 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
     </div>
   </div>
 
-  <!-- TAB 4: JUMLAH PENGHULU, PERAN LOKAL, & PENYELUNDUPAN -->
+  <!-- TAB 4: PERAN LOKAL & PENYELUNDUPAN -->
   <div id="model-panel-localroles" class="model-panel" hidden>
     <div class="mp-lead">
-      Perbandingan jumlah penghulu/mantri di <strong>12 wilayah</strong> memperlihatkan bahwa jabatan lokal tidak hilang saat <em>Regent</em> diberlakukan: ada yang dimekarkan (Padang), ada yang menyusut (Barus, Painan), ada yang hibrida (Salido, Pariaman, Tiku), dan ada yang terpisah dari skema <em>recognitie</em> (Indrapura, Patapahan–Kampar).
-    </div>
-
-    <div class="tl-svg-wrap">
-      <svg viewBox={`0 0 ${dbW} ${dbH}`} class="full-svg" role="img" aria-label="Perbandingan jumlah penghulu dan mantri awal vs masa VOC">
-        {dbTicks.map((t) => (
-          <g>
-            <line x1={t.x} y1={dbPadT - 6} x2={t.x} y2={dbH - dbPadB} stroke="#dfd4bf" stroke-dasharray="2 3" />
-            <text x={t.x} y={dbH - 12} text-anchor="middle" font-size="10.5" font-family="monospace" fill="#52483d">{t.v}</text>
-          </g>
-        ))}
-        {dbRows.map((r: any) => (
-          <g class={`db-row ${r.idx === 6 ? 'active' : ''}`} data-db-idx={r.idx} tabindex="0">
-            <rect x="0" y={r.cy - dbRowH / 2} width={dbW} height={dbRowH} fill={r.idx % 2 === 0 ? '#faf6ec' : '#fffdf8'} class="db-bg" />
-            <text x="10" y={r.cy + 4} font-size="10.3" font-weight="600" fill="#231e17">{r.polity} ({r.zone_group})</text>
-            <line x1={r.x1} y1={r.cy} x2={r.x2} y2={r.cy} stroke={r.color} stroke-width="4" stroke-linecap="round" />
-            <circle cx={r.x1} cy={r.cy} r="5.5" fill="#fffdf8" stroke={r.color} stroke-width="2" />
-            <circle cx={r.x2} cy={r.cy} r="6" fill={r.color} stroke="#fffdf8" stroke-width="1.4" />
-            <text x={Math.max(r.x1, r.x2) + 12} y={r.cy + 3.5} font-size="9.5" font-family="monospace" fill="#433b31">
-              {r.initial_count === r.voc_count ? `${r.voc_count}` : `${r.initial_count} → ${r.voc_count}`} ({r.trend.replace('_', ' ')})
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
-
-    <div class="lf-detail" style="margin-top:10px;" id="db-detail-box">
-      <div class="mono lf-kicker">RINCIAN JUMLAH PENGHULU / MANTRI TERPILIH</div>
-      <div id="db-detail-body"></div>
+      Perubahan jumlah penghulu/mantri per tahun (1663–1764) kini terpadu langsung di <a href="#regen-timeline-section">Bagian 2 (Linimasa Pergeseran Jabatan &amp; Jumlah Penghulu)</a>. Empat pola peran di bawah merangkum posisi jabatan lokal terhadap <em>Regent</em> dan perlawanan ekonomi melalui jalur dagang gelap.
     </div>
 
     <div class="role-grid">
@@ -508,7 +454,7 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
   :global(.sem-node-g:hover circle), :global(.sem-node-g.active circle) { stroke: #162420; stroke-width: 2.3; }
 </style>
 
-<script is:inline define:vars={{ tlRows, alRibbons, semantic, conceptCoords, cx, cy, dbRows }}>
+<script is:inline define:vars={{ tlRows, alRibbons, semantic, conceptCoords, cx, cy }}>
   (function initRegenModels() {
     function setup() {
       const sec = document.getElementById('regen-models-section');
@@ -677,25 +623,6 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
         });
       });
       renderSemantic();
-
-      // 4. Dumbbell council counts click
-      const dbEls = Array.from(sec.querySelectorAll('.db-row'));
-      const dbBody = document.getElementById('db-detail-body');
-      function showDb(idx) {
-        const r = dbRows.find((it) => it.idx === idx);
-        if (!r || !dbBody) return;
-        dbEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-db-idx') || '-1', 10) === idx));
-        dbBody.innerHTML =
-          `<strong>${esc(r.polity)}</strong> (${esc(r.zone_group)}) — Awal: <em>${esc(r.initial_label)}</em> → Masa VOC: <em>${esc(r.voc_label)}</em><br>` +
-          `<span>Pola peran: ${esc(r.role_pattern)}</span>` +
-          `<div class="mono" style="margin-top:4px;font-size:0.72rem;color:#5a5146;">Sumber: ${esc(r.locator)}</div>`;
-      }
-      dbEls.forEach((el) => {
-        const idx = parseInt(el.getAttribute('data-db-idx') || '0', 10);
-        el.addEventListener('click', () => showDb(idx));
-        el.addEventListener('mouseenter', () => showDb(idx));
-      });
-      showDb(6);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
     else setup();
