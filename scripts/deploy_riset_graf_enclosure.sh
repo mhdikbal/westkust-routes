@@ -10,9 +10,14 @@ PROD_KEY="${PROD_SSH_KEY:-/Users/ladangid/Documents/wsl-recovery/naro/.ssh/westk
 PROD_REPO="${PROD_REPO_DIR:-/home/ubuntu/westkust-routes}"
 SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=10 -p "$PROD_PORT" -i "$PROD_KEY")
 
-echo "==> 1. Checking local Graf v2 & Enclosure bundles"
+echo "==> 1. Checking local Graf v2, Regen, Ranji 3D & Enclosure bundles"
 test -f "$ROOT_DIR/tools/graph_v2/web/index.html"
 test -f "$ROOT_DIR/tools/graph_v2/web/data/graph_v2_data.json"
+test -f "$ROOT_DIR/tools/graph_v2/web/regen/index.html"
+test -f "$ROOT_DIR/tools/adat_viz/sumatra_maplibre.js"
+test -f "$ROOT_DIR/tools/adat_viz/geni_tree.js"
+test -f "$ROOT_DIR/tools/adat_viz/cluster_3d_math.js"
+test -f "$ROOT_DIR/tools/adat_viz/data/math_pack.json"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/index.html"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/app.js"
 test -f "$ROOT_DIR/tools/diaspora_minang/web/dist/index.html"
@@ -73,10 +78,14 @@ echo "==> 5. Syncing Ranji 3D assets & Graf v2 navigation links (no delete)"
 rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/adat_viz/index.html" \
   "$ROOT_DIR/tools/adat_viz/app.js" \
+  "$ROOT_DIR/tools/adat_viz/geni_tree.js" \
+  "$ROOT_DIR/tools/adat_viz/cluster_3d_math.js" \
+  "$ROOT_DIR/tools/adat_viz/sumatra_maplibre.js" \
   "$ROOT_DIR/tools/adat_viz/style.css" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d/"
 rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/adat_viz/data/viz_data.json" \
+  "$ROOT_DIR/tools/adat_viz/data/math_pack.json" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d/data/"
 rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/adat_viz/vendor/" \
@@ -90,6 +99,7 @@ curl -sI https://silida.org/atlas/api/health | head -n 5
 curl -sI https://silida.org/atlas/linimasa/ | head -n 5
 curl -sI https://silida.org/atlas/riset/graf | head -n 5
 curl -sI https://silida.org/atlas/riset/graf/ | head -n 5
+curl -sI https://silida.org/atlas/riset/graf/regen/ | head -n 5
 curl -sS -i https://silida.org/atlas/riset/graf/api/config | head -n 12
 curl -sI https://silida.org/atlas/riset/etnografi/ | head -n 5
 curl -sS -i https://silida.org/atlas/riset/etnografi/api/config | head -n 12
