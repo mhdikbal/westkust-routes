@@ -91,6 +91,11 @@ rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/adat_viz/vendor/" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d/vendor/"
 
+echo "==> 5b. Syncing Nginx config (CSP MapLibre)"
+rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/nginx/nginx.conf" \
+  "$PROD_USER_HOST:$PROD_REPO/nginx/nginx.conf"
+
 echo "==> 6. Setting read permissions & reloading voc_nginx"
 ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi' '$PROD_REPO/astro-dist/atlas/riset/surat' '$PROD_REPO/astro-dist/atlas/riset/diaspora' '$PROD_REPO/astro-dist/atlas/riset/penyakit' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
 
