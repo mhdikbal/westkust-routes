@@ -1371,6 +1371,31 @@
         "esta_location_id": null
       },
       "external_authority_status": "UNLINKED_COLONIAL_EXILE"
+    },
+    {
+      "place_id": "PL-LIMA_PULUH_KOTA",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Lima Puluh Kota (Luhak nan Bungsu)",
+      "source_variants": [
+        "Lima Puluh Kota",
+        "Lima Poeloe Koto",
+        "Vijftig Cottas",
+        "Taram",
+        "Payakumbuh",
+        "Suliki"
+      ],
+      "zone": "DAREK",
+      "lat": -0.22,
+      "lon": 100.63,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Luhak nan Bungsu yang hampir tidak tampak di HTR VOC Padang (hanya GM V:227 tahun 1688) karena arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak (Westenenk 1918).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMA_PULUH_KOTA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
     }
   ]
 }
