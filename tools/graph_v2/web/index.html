@@ -4,28 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Graf Jejaring Wilayah–Aktor–Bukti v2 · Westkust 1600–1785</title>
+  <title>Graf Jejaring Wilayah–Aktor–Bukti v2.1 · Westkust 1600–1785</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=20261227a">
+  <link rel="stylesheet" href="./styles.css?v=20261229b">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script defer src="./d3.min.js"></script>
-  <script defer src="./app.js?v=20261229a"></script>
+  <script defer src="./app.js?v=20261229c"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-wrap">
-      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2</span></a>
-      <span class="brand-sub">Evolusi Het Painan Contract (1600–1785) · Berpagar Epistemik &amp; Anti-Konflasi</span>
+      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2.1</span></a>
+      <span class="brand-sub">Evolusi Het Painan Contract &amp; Panglima → Regen (1600–1785) · Berpagar Epistemik</span>
     </div>
     <nav class="top-nav" aria-label="Tautan riset terhubung">
       <button type="button" id="btn-open-narrative" class="nav-pill nav-essay">Esai Uji Literatur</button>
       <a href="../" class="nav-pill">Dasbor Riset</a>
-      <a href="../ranji-3d/" class="nav-pill">Ranji 3D</a>
-      <a href="../enclosure/" class="nav-pill">Enclosure Salido</a>
-      <a href="../pemodelan/" class="nav-pill">Pemodelan</a>
       <a href="../../linimasa/" class="nav-pill">Linimasa</a>
-      <a id="link-etnografi" href="./etnografi.html" class="nav-pill">Etnografi</a>
-      <a id="link-surat" href="./surat.html" class="nav-pill">Surat</a>
+      <details class="nav-dropdown">
+        <summary class="nav-pill">Modul Riset ▾</summary>
+        <div class="nav-dropdown-menu">
+          <a href="./regen/">Panglima → Regen (Folio &amp; Prosopografi)</a>
+          <a id="link-etnografi" href="./etnografi.html">Etnografi SWK</a>
+          <a id="link-surat" href="./surat.html">Atlas Surat SWK</a>
+          <a href="../enclosure/">Enclosure Salido</a>
+          <a href="../ranji-3d/">Ranji 3D</a>
+          <a href="../diaspora/">Diaspora Minangkabau</a>
+          <a href="../penyakit/">Penyakit &amp; Hospitaal</a>
+          <a href="../pemodelan/">Pemodelan</a>
+        </div>
+      </details>
       <a id="link-signout" href="../../accounts/signout/" class="nav-pill nav-signout" hidden>Keluar</a>
     </nav>
   </header>
@@ -49,6 +57,7 @@
           <button class="hero-btn" type="button" data-hero-view="map">Peta Spasial</button>
           <button class="hero-btn" type="button" data-hero-view="dhlab">Lab DH (6 Model)</button>
           <button class="hero-btn" type="button" data-hero-view="colonial">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
+          <a class="hero-btn" href="./regen/" style="text-decoration:none;border-color:#d9983e;color:#f7dfb6">Panglima → Regen (Padang–Indrapura) ↗</a>
           <button class="hero-btn" type="button" id="btn-hero-essay">Esai &amp; Uji Literatur</button>
         </div>
       </div>

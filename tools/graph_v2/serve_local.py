@@ -13,6 +13,7 @@ import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB_DIR = ROOT / "tools/graph_v2/web"
@@ -58,6 +59,9 @@ class GrafV2RequestHandler(SimpleHTTPRequestHandler):
         return  # Keep terminal output concise and free of noisy access logs
 
     def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         if not getattr(self, "_cache_header_sent", False):
             self.send_header("Cache-Control", "no-store, max-age=0")
         super().end_headers()
@@ -74,7 +78,14 @@ class GrafV2RequestHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:  # noqa: N802
-        clean = self.path.split("?", 1)[0]
+        clean = unquote(self.path.split("?", 1)[0])
+        if ".." in clean.split("/"):
+            self.send_error(403, "Forbidden")
+            return
+        if clean.startswith("/atlas/riset/graf/"):
+            rel = clean[len("/atlas/riset/graf"):]
+            self.path = rel or "/index.html"
+            clean = rel
         if clean in ("/api/config", "/api/config/"):
             self._send_json(200, {"carto_basemap_key": load_carto_key()})
             return

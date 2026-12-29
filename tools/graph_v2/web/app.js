@@ -427,6 +427,7 @@
   ];
 
   const DOMAIN_COLORS = {
+    PANGLIMA_REGEN: '#8f2326',
     PAINAN_PASISIA: '#1d6f5f',
     ENCLOSURE_SALIDO: '#b07d1c',
     PAGARUYUNG_RANTAU: '#6d4c8a',
@@ -434,6 +435,7 @@
   };
 
   const DOMAIN_SHORT = {
+    PANGLIMA_REGEN: 'Panglima → Regen',
     PAINAN_PASISIA: 'Painan & Pasisia',
     ENCLOSURE_SALIDO: 'Enclosure Salido',
     PAGARUYUNG_RANTAU: 'Pagaruyung & Rantau',
@@ -2756,9 +2758,12 @@
     const absPlaces = (absData.places || []).filter((r) => r.risk_band === 'HIGH' || r.risk_band === 'MODERATE').slice(0, 14);
     const fair = state.data.metadata?.fair_care_metadata || {};
     const rp = dh.raja_perempuan_subgraph_summary || {};
-    const guards = adj.anti_conflation_guards.map((g) =>
-      `<div class="data-card"><h3><span class="badge badge-guard">${esc(g.id)}</span> ${esc(g.title)}</h3><p>${esc(g.summary)}</p></div>`
-    ).join('');
+    const guards = adj.anti_conflation_guards.map((g) => {
+      const extraLink = g.id === 'GUARD-RADJA-ALAM-5-HOMONYMS'
+        ? `<p style="margin-top:6px"><a class="btn-subtle" href="./regen/#regen-transcription-section">Buka Pembaca Folio Paralel 14 Berkas Mahkota (Panglima → Regen) →</a></p>`
+        : '';
+      return `<div class="data-card"><h3><span class="badge badge-guard">${esc(g.id)}</span> ${esc(g.title)}</h3><p>${esc(g.summary)}</p>${extraLink}</div>`;
+    }).join('');
     const tier1 = Object.entries(adj.tier1_na_packets || {}).map(([k, v]) =>
       `<span class="badge badge-tier" style="background:#2b6cb0">${esc(k)} · ${esc(v)}</span>`
     ).join(' ');
@@ -3012,11 +3017,40 @@
         <h3>Dokumen &amp; Bukti Arsip Terkait (${evidenceEdges.length})</h3>
         <ul class="detail-list">${evListHtml}</ul>
       </div>` : ''}
+      ${(() => {
+        const regenCouncils = {
+          'PL-PADANG': 'Padang: Panglima Radja → Hoofd Regent & 12 Penghulu (suku Balaimansiang ≠ Pagaruyung, NA 8505).',
+          'PL-SALIDO': 'Salido: Panglima Siri Nara + 8 Penghulu (4 Salido + 4 ampek suku), gaji kawal 4 rd/bln, & pengasingan Sungai Pagu.',
+          'PL-PAINAN': 'Painan (de Pijnang): Sultan Samporna → Hooft Regent Soutan Tjaja Lading (1712) & pembuangan Radja Carbouw (1743).',
+          'PL-INDRAPURA': 'Indrapura: Kesultanan/Keizerrijk + 20 Mantri, perwalian regent, sumpah Al-Qur’an 1731, & kontrak 1755–1756.',
+        };
+        const targetPid = regenCouncils[n.key] ? n.key : (n.place_ids || []).find((p) => regenCouncils[p]);
+        if (!targetPid) return '';
+        return `<div class="detail-section" style="background:#f6f1e4;border-left:4px solid #8f2326;padding:8px 10px;border-radius:4px">
+          <h3 style="margin-top:0;color:#8f2326">Panel Panglima → Regen (1665–1759)</h3>
+          <p style="margin:4px 0 8px;font-size:0.82rem">${esc(regenCouncils[targetPid])}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <button type="button" id="btn-filter-regen-domain" class="btn-mini">Saring Subgraf Panglima → Regen</button>
+            <a class="btn-link" href="./regen/">Buka Folio &amp; Prosopografi (14 Berkas) →</a>
+          </div>
+        </div>`;
+      })()}
       <div class="detail-section">
         <h3>Tautan Lintas Aplikasi</h3>
+        <a class="btn-link" href="./regen/">Panglima → Regen ↗</a>
         <a class="btn-link" href="../ranji-3d/">Buka di Ranji 3D ↗</a>
         <a class="btn-link" href="../enclosure/">Buka Enclosure Salido ↗</a>
       </div>`;
+
+    if (document.getElementById('btn-filter-regen-domain')) {
+      document.getElementById('btn-filter-regen-domain').addEventListener('click', () => {
+        state.domain = 'PANGLIMA_REGEN';
+        const sel = document.getElementById('select-domain');
+        if (sel) sel.value = 'PANGLIMA_REGEN';
+        syncUrl();
+        renderAll();
+      });
+    }
 
     if (document.getElementById('btn-focus-this-place')) {
       document.getElementById('btn-focus-this-place').addEventListener('click', () => {

@@ -1,14 +1,14 @@
 {
- "schema": "westkust_graph_v2/1.2",
+ "schema": "westkust_graph_v2/2.1",
  "source_hashes": {
   "person_place_graph_source": "0917d8edad72f5d5",
   "researcher_decisions_g6": "e72e2d373c2678fd",
   "westkust_places_v2": "166aaeb177afd606",
-  "viz_data": "5bf32641cf5446f9",
+  "viz_data": "43f9271175ed9135",
   "enclosure_data": "1b208454febc84d1"
  },
  "metadata": {
-  "title": "Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (v2)",
+  "title": "Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (v2.1)",
   "year_range": [
    1600,
    1785
@@ -201,6 +201,11 @@
     "description": "Menampilkan seluruh jejaring dengan pemisahan badge domain dan lapis bukti."
    },
    {
+    "id": "PANGLIMA_REGEN",
+    "label": "Transformasi Panglima → Regen (Padang–Salido–Painan–Indrapura, 1665–1759)",
+    "description": "Perbandingan 12 Penghulu Padang, 8 Penghulu Salido (4+4), Hooft Regent Painan, 20 Mantri Indrapura, recognitie VOC, serta pemisahan 5 homonim Radja Alam."
+   },
+   {
     "id": "PAINAN_PASISIA",
     "label": "Kontrak Painan & Politik Pasisia (1624–1716)",
     "description": "G6 baseline, Dagh-Register, CD II–IV, Ranji Pesisir, & Dewan Padang 1698."
@@ -324,7 +329,7 @@
      "KANDIDAT_G6": 45,
      "REVIEWED_G6": 11,
      "HTR_UNCHECKED": 219,
-     "HTR_DIVERIFIKASI_PENELITI": 135,
+     "HTR_DIVERIFIKASI_PENELITI": 143,
      "TRANSKRIPSI_PENELITI_DOCX": 39,
      "GT_PAGEXML_NA": 18,
      "TAMBO_ADAT_SEBAGAI_GEJALA": 6
@@ -334,7 +339,7 @@
      "REVIEWED_G6": 40,
      "KORPUS_CETAK": 1314,
      "HTR_UNCHECKED": 560,
-     "HTR_DIVERIFIKASI_PENELITI": 319,
+     "HTR_DIVERIFIKASI_PENELITI": 338,
      "TRANSKRIPSI_PENELITI_DOCX": 130,
      "GT_PAGEXML_NA": 46,
      "TAMBO_ADAT_SEBAGAI_GEJALA": 17
@@ -380,8 +385,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "CONFLATED_UNDER_ESTA_390_KEPT_SEPARATE",
-   "connected_node_count": 37,
-   "connected_edge_count": 71
+   "connected_node_count": 39,
+   "connected_edge_count": 73
   },
   {
    "place_id": "PL-TIKU",
@@ -506,8 +511,8 @@
     "esta_location_id": "ESTA_165"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 107,
-   "connected_edge_count": 194
+   "connected_node_count": 108,
+   "connected_edge_count": 195
   },
   {
    "place_id": "PL-SALIDO",
@@ -538,8 +543,8 @@
     "esta_location_id": "ESTA_390"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 225,
-   "connected_edge_count": 295
+   "connected_node_count": 229,
+   "connected_edge_count": 300
   },
   {
    "place_id": "PL-MANJUTO",
@@ -597,8 +602,8 @@
     "esta_location_id": "ESTA_292"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 365,
-   "connected_edge_count": 535
+   "connected_node_count": 369,
+   "connected_edge_count": 540
   },
   {
    "place_id": "PL-BAROS",
@@ -709,8 +714,8 @@
     "esta_location_id": "ESTA_47"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 68,
-   "connected_edge_count": 97
+   "connected_node_count": 69,
+   "connected_edge_count": 98
   },
   {
    "place_id": "PL-TARUSAN",
@@ -788,8 +793,8 @@
     "esta_location_id": "ESTA_317"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 89,
-   "connected_edge_count": 96
+   "connected_node_count": 92,
+   "connected_edge_count": 99
   },
   {
    "place_id": "PL-TAMBANG_SALIDO",
@@ -1145,8 +1150,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 26,
-   "connected_edge_count": 36
+   "connected_node_count": 27,
+   "connected_edge_count": 38
   },
   {
    "place_id": "PL-XIII_KOTO",
@@ -1280,8 +1285,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 109,
-   "connected_edge_count": 209
+   "connected_node_count": 110,
+   "connected_edge_count": 211
   },
   {
    "place_id": "PL-PADANG_GANTING",
@@ -1883,8 +1888,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 37,
-   "connected_edge_count": 71
+   "connected_node_count": 39,
+   "connected_edge_count": 73
   },
   {
    "key": "PL-TIKU",
@@ -2093,8 +2098,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 107,
-   "connected_edge_count": 194
+   "connected_node_count": 108,
+   "connected_edge_count": 195
   },
   {
    "key": "PL-SALIDO",
@@ -2147,8 +2152,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 225,
-   "connected_edge_count": 295
+   "connected_node_count": 229,
+   "connected_edge_count": 300
   },
   {
    "key": "PL-MANJUTO",
@@ -2248,8 +2253,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 365,
-   "connected_edge_count": 535
+   "connected_node_count": 369,
+   "connected_edge_count": 540
   },
   {
    "key": "PL-BAROS",
@@ -2464,8 +2469,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 68,
-   "connected_edge_count": 97
+   "connected_node_count": 69,
+   "connected_edge_count": 98
   },
   {
    "key": "PL-TARUSAN",
@@ -2606,8 +2611,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 89,
-   "connected_edge_count": 96
+   "connected_node_count": 92,
+   "connected_edge_count": 99
   },
   {
    "key": "PL-TAMBANG_SALIDO",
@@ -3263,8 +3268,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 26,
-   "connected_edge_count": 36
+   "connected_node_count": 27,
+   "connected_edge_count": 38
   },
   {
    "key": "PL-XIII_KOTO",
@@ -3505,8 +3510,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 109,
-   "connected_edge_count": 209
+   "connected_node_count": 110,
+   "connected_edge_count": 211
   },
   {
    "key": "PL-PADANG_GANTING",
@@ -31747,7 +31752,8 @@
    "label": "Bukti Arsip Doktrin Een Gelijck Gesag Padang Ganting (NA 8368, 1702)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -34165,7 +34171,8 @@
    "label": "Koalisi Nagari Darek (Suruaso, Sungai Tarab, Batipuah, Pariangan, Sumanik, Padang Ganting, XIII Koto, 1713–1715)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -34195,7 +34202,8 @@
    "label": "Status Sekutu Poros Padang Ganting–Sungai Tarab–Batipuah terhadap Pagaruyung–Suruaso (1687)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -35517,7 +35525,8 @@
    "label": "Magesamporna (Datu Bandhara Padang Pertama, 1666)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35543,7 +35552,8 @@
    "label": "Orangkaya Basaar & Radja Palawan (2 Penghulu Pro-Aceh Disingkirkan, 1666)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35570,7 +35580,8 @@
    "label": "Empat Pengikut Radja Alam I yang Dibuang ke de Kaap (Radja Manorssa, Nachoda Lela, Ponglou Moara, Radja Nangsatty, 1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35598,7 +35609,8 @@
    "label": "Marah Laut & Berbangsa Diradja (Dibuang ke Pulau Edam & Banda / Kasteel Belgica, 1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35626,7 +35638,8 @@
    "label": "Panglima Diradja Padang (Dikirim ke Batavia, 1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35654,7 +35667,8 @@
    "label": "Radja Joan / Johan (Putra Datu Bandhara Padang, 1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35681,7 +35695,8 @@
    "label": "Magat Sattia Radja (Penghulu Padang, 1730)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35707,7 +35722,8 @@
    "label": "Syohor (Penghulu Padang Pengganti Radja Dilhier, 1742)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35733,7 +35749,8 @@
    "label": "Radja Alam II (Panglima / Hoofdregent Padang, 1744–1755)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35759,7 +35776,8 @@
    "label": "Radja Mangsor (Wackiel Bandhara & Panglima Padang, 1756–1757)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35786,7 +35804,8 @@
    "label": "Marah Indo / Maro Hindo (Wackiel Bandhara Padang, 1756–1757)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35812,7 +35831,8 @@
    "label": "Soetan Basar (Bandhara → Panglima Padang, 1762)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35839,7 +35859,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "ARCHIVE_ACTOR_VERIFIED",
@@ -35867,7 +35888,8 @@
    "label": "Memori Konstitusi & Silsilah Suku 12 Penghulu Padang (1666–1716)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -35894,7 +35916,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -35921,7 +35944,8 @@
    "label": "Reformasi 1705, Kontrak Suksesi CD4 DCXXXII, & Pembuangan ke de Kaap",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -35951,7 +35975,8 @@
    "label": "Pemakzulan Marah Laut & Berbangsa Diradja serta Pembuangan ke Banda (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -35979,7 +36004,8 @@
    "label": "Doktrin 'De Bequaamste en Naaste' & Dilema Suksesi Padang (1730–1756)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -36005,7 +36031,8 @@
    "label": "Hak Overvaart & Suksesi Matrilineal Susters Soon dengan Veto VOC (1757–1758)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "identity_status": "EVIDENCE_LOCUS_VERIFIED",
@@ -36022,6 +36049,255 @@
    "researcher_gloss": null,
    "is_evidence_node": true,
    "display_label": "Hak Overvaart & Suksesi Matrilineal Susters Soon dengan Veto VOC (1757–1758)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "POL:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "kind": "ACTOR",
+   "label": "Soutan Tjaja Lading (Hooft Regent in de Pijnang, 1712)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAINAN",
+   "place_ids": [
+    "PL-PAINAN",
+    "PL-SALIDO"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8503_0020, 0240",
+   "anti_conflation_note": "Pengganti almarhum Sultan Samporna sebagai hoofdregent Painan berdasarkan permohonan bersama dan kedekatan garis kerabat (uijt hoofde de naaste).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Soutan Tjaja Lading (Hooft Regent in de Pijnang, 1712)",
+   "gender": "UNSPECIFIED",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "VOC_COLONIAL_TERM"
+  },
+  {
+   "key": "POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+   "kind": "ACTOR",
+   "label": "Radja Carbouw Painan (Dibuang ke Batavia, 1743–1744)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAINAN",
+   "place_ids": [
+    "PL-PAINAN",
+    "PL-PULAU_CINGKUK",
+    "PL-BATAVIA"
+   ],
+   "year_start": 1743,
+   "year_end": 1744,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8543_0152; NA 8544_0162",
+   "anti_conflation_note": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "researcher_gloss": {
+    "gloss_id": "GLOSS-004",
+    "source_forms": [
+     "Radja Carbou",
+     "Radja Carbao",
+     "Radja Carbauw",
+     "Radja Carbouw"
+    ],
+    "researcher_stated_variants": [
+     "Raja Karbo"
+    ],
+    "gloss": "Gelar pusako/eksonim Belanda ('Koning van de buffels') untuk vryheer Painan–Bungo Pasang (CD III CDXLVII 1681; terpisah dari trah Bayang–Indrapura–Tarusan).",
+    "applies_to_label_contains": "Radja Carbou",
+    "authority": "pemutakhiran riset (Muhammad Ikbal), 2026-12-23",
+    "effect": "GLOSS_DISPLAY_ONLY",
+    "identity_confirmed": false,
+    "gloss_kind": "TITLE_LINE"
+   },
+   "is_evidence_node": false,
+   "display_label": "Radja Carbouw Painan (Dibuang ke Batavia, 1743–1744)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_ADIEL_KITJIK_SALIDO_1752",
+   "kind": "ACTOR",
+   "label": "Radja Adiel & Radja Kitjik (Kursi Penghulu Salido, 1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1752,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0174",
+   "anti_conflation_note": "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Adiel & Radja Kitjik (Kursi Penghulu Salido, 1752)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "kind": "ACTOR",
+   "label": "Datoe Moeda, Bandahara Hitam, & Istri Radja Alam (Sungai Pagu, 1759)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-SUNGAI_PAGU"
+   ],
+   "year_start": 1759,
+   "year_end": 1759,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8564_0133",
+   "anti_conflation_note": "Elite Salido yang menetap di Sungai Pagu dan dimohonkan kepulangannya oleh Panglima Siri Nara bersama 8 penghulu Salido pada 1759.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Datoe Moeda, Bandahara Hitam, & Istri Radja Alam (Sungai Pagu, 1759)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:PONGLOE_RADJA_ALAM_PADANG_1716",
+   "kind": "ACTOR",
+   "label": "Pongloe Radja Alam (Suku Balaimansiang, Kemenakan Radja Adil, Padang, 1716)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PADANG",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1716,
+   "year_end": 1716,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0030",
+   "anti_conflation_note": "Penghulu Padang satu suku (Balaimansiang) yang menggantikan mamaknya Radja Adil; terpisah dari Panglima Radja Alam I (wafat 1708).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Pongloe Radja Alam (Suku Balaimansiang, Kemenakan Radja Adil, Padang, 1716)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "kind": "ACTOR",
+   "label": "Prins Bagenda Radja Alam (Utusan Resmi Yang Dipertuan Pagaruyung, 1726)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAGARUYUNG",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8526_0080",
+   "anti_conflation_note": "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimansiang Padang.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Prins Bagenda Radja Alam (Utusan Resmi Yang Dipertuan Pagaruyung, 1726)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Recognitie Padang–Salido (1719), Tambang 80 Rds (1720), & Kriteria Naaste en Bequaamste (1745–1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-PADANG",
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1719,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0185; NA 8510_0030; NA 8546_0159; NA 8553_0174",
+   "anti_conflation_note": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Recognitie Padang–Salido (1719), Tambang 80 Rds (1720), & Kriteria Naaste en Bequaamste (1745–1752)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Dewan 20 Mantri Indrapura (Denda 220 Rds 1749) & Renovasi Kontrak Selatan (1755–1756)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-INDRAPURA",
+   "place_ids": [
+    "PL-INDRAPURA",
+    "PL-PADANG"
+   ],
+   "year_start": 1749,
+   "year_end": 1756,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8550_0057; NA 8557_0308; CD6 L2591",
+   "anti_conflation_note": "Pelaporan denda adat 220 rds oleh 18 mantri kepada Gezaghebber Padang dan pembaruan kontrak bersama seluruh vorsten en regenten dari Tarusan hingga Indrapura.",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Dewan 20 Mantri Indrapura (Denda 220 Rds 1749) & Renovasi Kontrak Selatan (1755–1756)",
    "gender": "UNSPECIFIED",
    "role_category": "ARCHIVAL_EVENT_OR_TEXT",
    "term_origin": "UNCLASSIFIED"
@@ -90174,7 +90450,8 @@
    "label": "Bukti arsip (1702)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -90199,7 +90476,8 @@
    "label": "Bukti arsip (1702)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -90224,7 +90502,8 @@
    "label": "Bukti arsip (1702)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -97859,7 +98138,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -97884,7 +98164,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -97909,7 +98190,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -97934,7 +98216,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -97959,7 +98242,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -97984,7 +98268,8 @@
    "label": "Bukti arsip (1687)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -98009,7 +98294,8 @@
    "label": "Bukti arsip (1687)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -98034,7 +98320,8 @@
    "label": "Bukti arsip (1687)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
-    "PAGARUYUNG_RANTAU"
+    "PAGARUYUNG_RANTAU",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101571,7 +101858,8 @@
    "label": "Atestasi (1666)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101596,7 +101884,8 @@
    "label": "Atestasi (1666)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101621,7 +101910,8 @@
    "label": "Atestasi (1666)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101646,7 +101936,8 @@
    "label": "Atestasi (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101671,7 +101962,8 @@
    "label": "Atestasi (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101696,7 +101988,8 @@
    "label": "Atestasi (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101721,7 +102014,8 @@
    "label": "Atestasi (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101746,7 +102040,8 @@
    "label": "Atestasi (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101771,7 +102066,8 @@
    "label": "Atestasi (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101796,7 +102092,8 @@
    "label": "Atestasi (1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101821,7 +102118,8 @@
    "label": "Atestasi (1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101846,7 +102144,8 @@
    "label": "Atestasi (1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101871,7 +102170,8 @@
    "label": "Atestasi (1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101896,7 +102196,8 @@
    "label": "Atestasi (1725–1726)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101921,7 +102222,8 @@
    "label": "Atestasi (1730)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101946,7 +102248,8 @@
    "label": "Atestasi (1742)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101971,7 +102274,8 @@
    "label": "Atestasi (1744–1755)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -101996,7 +102300,8 @@
    "label": "Atestasi (1755–1758)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102021,7 +102326,8 @@
    "label": "Atestasi (1755–1758)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102046,7 +102352,8 @@
    "label": "Atestasi (1756–1757)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102071,7 +102378,8 @@
    "label": "Atestasi (1762)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102097,7 +102405,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102123,7 +102432,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102149,7 +102459,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102174,7 +102485,8 @@
    "label": "Bukti arsip (1666–1716)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102200,7 +102512,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102226,7 +102539,8 @@
    "domain": "PAINAN_PASISIA",
    "domains": [
     "PAINAN_PASISIA",
-    "ENCLOSURE_SALIDO"
+    "ENCLOSURE_SALIDO",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102251,7 +102565,8 @@
    "label": "Bukti arsip (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102276,7 +102591,8 @@
    "label": "Bukti arsip (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102301,7 +102617,8 @@
    "label": "Bukti arsip (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102326,7 +102643,8 @@
    "label": "Bukti arsip (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102351,7 +102669,8 @@
    "label": "Bukti arsip (1705)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102376,7 +102695,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102401,7 +102721,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102426,7 +102747,8 @@
    "label": "Bukti arsip (1713–1715)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102451,7 +102773,8 @@
    "label": "Bukti arsip (1730–1756)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "HTR_UNCHECKED",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102476,7 +102799,8 @@
    "label": "Bukti arsip (1757–1758)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102501,7 +102825,8 @@
    "label": "Bukti arsip (1757–1758)",
    "domain": "PAINAN_PASISIA",
    "domains": [
-    "PAINAN_PASISIA"
+    "PAINAN_PASISIA",
+    "PANGLIMA_REGEN"
    ],
    "epistemic_tier": "KORPUS_CETAK",
    "relation_status": "ARCHIVAL_ATTESTATION",
@@ -102514,6 +102839,463 @@
    "source_locator": "GM13 hlm. 151–152, 261",
    "quote": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
    "anti_conflation_note": "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:SOUTAN_TJAJA_LADING_PAINAN_1712-PL-PAINAN",
+   "source": "POL:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "target": "PL-PAINAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1712)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAINAN"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8503_0020, 0240",
+   "quote": "Pengganti almarhum Sultan Samporna sebagai hoofdregent Painan berdasarkan permohonan bersama dan kedekatan garis kerabat (uijt hoofde de naaste).",
+   "anti_conflation_note": "Pengganti almarhum Sultan Samporna sebagai hoofdregent Painan berdasarkan permohonan bersama dan kedekatan garis kerabat (uijt hoofde de naaste).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:SOUTAN_TJAJA_LADING_PAINAN_1712-PL-SALIDO",
+   "source": "POL:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "target": "PL-SALIDO",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1712)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8503_0020, 0240",
+   "quote": "Pengganti almarhum Sultan Samporna sebagai hoofdregent Painan berdasarkan permohonan bersama dan kedekatan garis kerabat (uijt hoofde de naaste).",
+   "anti_conflation_note": "Pengganti almarhum Sultan Samporna sebagai hoofdregent Painan berdasarkan permohonan bersama dan kedekatan garis kerabat (uijt hoofde de naaste).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743-PL-PAINAN",
+   "source": "POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+   "target": "PL-PAINAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1743–1744)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAINAN"
+   ],
+   "year_start": 1743,
+   "year_end": 1744,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8543_0152; NA 8544_0162",
+   "quote": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "anti_conflation_note": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743-PL-PULAU_CINGKUK",
+   "source": "POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+   "target": "PL-PULAU_CINGKUK",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1743–1744)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1743,
+   "year_end": 1744,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8543_0152; NA 8544_0162",
+   "quote": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "anti_conflation_note": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743-PL-BATAVIA",
+   "source": "POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+   "target": "PL-BATAVIA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1743–1744)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BATAVIA"
+   ],
+   "year_start": 1743,
+   "year_end": 1744,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8543_0152; NA 8544_0162",
+   "quote": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "anti_conflation_note": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_ADIEL_KITJIK_SALIDO_1752-PL-SALIDO",
+   "source": "POL:RADJA_ADIEL_KITJIK_SALIDO_1752",
+   "target": "PL-SALIDO",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1752,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0174",
+   "quote": "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk.",
+   "anti_conflation_note": "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:RADJA_ADIEL_KITJIK_SALIDO_1752-PL-PULAU_CINGKUK",
+   "source": "POL:RADJA_ADIEL_KITJIK_SALIDO_1752",
+   "target": "PL-PULAU_CINGKUK",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1752,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0174",
+   "quote": "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk.",
+   "anti_conflation_note": "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759-PL-SALIDO",
+   "source": "POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "target": "PL-SALIDO",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1759)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1759,
+   "year_end": 1759,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8564_0133",
+   "quote": "Elite Salido yang menetap di Sungai Pagu dan dimohonkan kepulangannya oleh Panglima Siri Nara bersama 8 penghulu Salido pada 1759.",
+   "anti_conflation_note": "Elite Salido yang menetap di Sungai Pagu dan dimohonkan kepulangannya oleh Panglima Siri Nara bersama 8 penghulu Salido pada 1759.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759-PL-SUNGAI_PAGU",
+   "source": "POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "target": "PL-SUNGAI_PAGU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1759)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SUNGAI_PAGU"
+   ],
+   "year_start": 1759,
+   "year_end": 1759,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8564_0133",
+   "quote": "Elite Salido yang menetap di Sungai Pagu dan dimohonkan kepulangannya oleh Panglima Siri Nara bersama 8 penghulu Salido pada 1759.",
+   "anti_conflation_note": "Elite Salido yang menetap di Sungai Pagu dan dimohonkan kepulangannya oleh Panglima Siri Nara bersama 8 penghulu Salido pada 1759.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:PONGLOE_RADJA_ALAM_PADANG_1716-PL-PADANG",
+   "source": "POL:PONGLOE_RADJA_ALAM_PADANG_1716",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1716)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1716,
+   "year_end": 1716,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8505_0030",
+   "quote": "Penghulu Padang satu suku (Balaimansiang) yang menggantikan mamaknya Radja Adil; terpisah dari Panglima Radja Alam I (wafat 1708).",
+   "anti_conflation_note": "Penghulu Padang satu suku (Balaimansiang) yang menggantikan mamaknya Radja Adil; terpisah dari Panglima Radja Alam I (wafat 1708).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726-PL-PAGARUYUNG",
+   "source": "POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "target": "PL-PAGARUYUNG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1726)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8526_0080",
+   "quote": "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimansiang Padang.",
+   "anti_conflation_note": "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimansiang Padang.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726-PL-PADANG",
+   "source": "POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1726)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8526_0080",
+   "quote": "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimansiang Padang.",
+   "anti_conflation_note": "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimansiang Padang.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752-PL-SALIDO",
+   "source": "EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752",
+   "target": "PL-SALIDO",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1719–1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1719,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0185; NA 8510_0030; NA 8546_0159; NA 8553_0174",
+   "quote": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "anti_conflation_note": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752-PL-PADANG",
+   "source": "EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1719–1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1719,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0185; NA 8510_0030; NA 8546_0159; NA 8553_0174",
+   "quote": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "anti_conflation_note": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752-PL-PULAU_CINGKUK",
+   "source": "EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752",
+   "target": "PL-PULAU_CINGKUK",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1719–1752)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PULAU_CINGKUK"
+   ],
+   "year_start": 1719,
+   "year_end": 1752,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8508_0185; NA 8510_0030; NA 8546_0159; NA 8553_0174",
+   "quote": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "anti_conflation_note": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756-PL-INDRAPURA",
+   "source": "EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756",
+   "target": "PL-INDRAPURA",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1749–1756)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-INDRAPURA"
+   ],
+   "year_start": 1749,
+   "year_end": 1756,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8550_0057; NA 8557_0308; CD6 L2591",
+   "quote": "Pelaporan denda adat 220 rds oleh 18 mantri kepada Gezaghebber Padang dan pembaruan kontrak bersama seluruh vorsten en regenten dari Tarusan hingga Indrapura.",
+   "anti_conflation_note": "Pelaporan denda adat 220 rds oleh 18 mantri kepada Gezaghebber Padang dan pembaruan kontrak bersama seluruh vorsten en regenten dari Tarusan hingga Indrapura.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756-PL-PADANG",
+   "source": "EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1749–1756)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1749,
+   "year_end": 1756,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8550_0057; NA 8557_0308; CD6 L2591",
+   "quote": "Pelaporan denda adat 220 rds oleh 18 mantri kepada Gezaghebber Padang dan pembaruan kontrak bersama seluruh vorsten en regenten dari Tarusan hingga Indrapura.",
+   "anti_conflation_note": "Pelaporan denda adat 220 rds oleh 18 mantri kepada Gezaghebber Padang dan pembaruan kontrak bersama seluruh vorsten en regenten dari Tarusan hingga Indrapura.",
    "is_identity_merge": false,
    "directed": true,
    "direction_basis": "actor_or_evidence_to_locus"
@@ -103841,6 +104623,62 @@
    ],
    "directed": false,
    "direction_basis": "structural_separation_undirected"
+  },
+  {
+   "edge_id": "STRUCT-RADJA-ALAM-PAGARUYUNG-SEP",
+   "source": "POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "target": "POL:PONGLOE_RADJA_ALAM_PADANG_1716",
+   "edge_kind": "GEOGRAPHIC_SEPARATION",
+   "label": "Pemisahan Prins Bagenda Radja Alam (utusan Yang Dipertuan Pagaruyung, NA 8526_0080) dari garis Balaimansiang Padang (NA 8505_0029–0030)",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "year_start": 1716,
+   "year_end": 1726,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8505_0029–0030 × NA 8526_0080",
+   "quote": "Pemisahan Prins Bagenda Radja Alam (utusan Yang Dipertuan Pagaruyung, NA 8526_0080) dari garis Balaimansiang Padang (NA 8505_0029–0030)",
+   "anti_conflation_note": "Pemisahan Prins Bagenda Radja Alam (utusan Yang Dipertuan Pagaruyung, NA 8526_0080) dari garis Balaimansiang Padang (NA 8505_0029–0030)",
+   "is_identity_merge": false,
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "directed": false,
+   "direction_basis": "structural_separation_undirected"
+  },
+  {
+   "edge_id": "STRUCT-SALIDO-SUNGAI-PAGU-1759",
+   "source": "POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "target": "PL-SALIDO",
+   "edge_kind": "EXILE_TRANSFER",
+   "label": "Permohonan Panglima Siri Nara dan 8 penghulu Salido atas kepulangan Datoe Moeda, Bandahara Hitam, dan istri Radja Alam dari Sungai Pagu (1759)",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-SUNGAI_PAGU"
+   ],
+   "year_start": 1759,
+   "year_end": 1759,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8564_0133",
+   "quote": "Permohonan Panglima Siri Nara dan 8 penghulu Salido atas kepulangan Datoe Moeda, Bandahara Hitam, dan istri Radja Alam dari Sungai Pagu (1759)",
+   "anti_conflation_note": "Permohonan Panglima Siri Nara dan 8 penghulu Salido atas kepulangan Datoe Moeda, Bandahara Hitam, dan istri Radja Alam dari Sungai Pagu (1759)",
+   "is_identity_merge": false,
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": true,
+   "direction_basis": "exile_transfer_direction"
   },
   {
    "edge_id": "LINK-PL-ACT-CAND-000004-PL-BUNGO_PASANG",
@@ -106370,6 +107208,85 @@
     "PL-BATAVIA"
    ],
    "locator": "GM13 hlm. 151–152, 261"
+  },
+  {
+   "id": "TL-1712-PAINAN-TJAJA-LADING",
+   "year": 1712,
+   "date_label": "1712",
+   "title": "Pengangkatan Soutan Tjaja Lading sebagai Hooft Regent in de Pijnang menggantikan Sultan Samporna dengan alasan kedekatan kerabat (naaste)",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-PAINAN",
+    "PL-SALIDO"
+   ],
+   "locator": "NA 8503_0020, 0240"
+  },
+  {
+   "id": "TL-1719-SALIDO-RECOGNITIE",
+   "year": 1719,
+   "date_label": "1719–1720",
+   "title": "Penerimaan uang recognitie oleh panglima dan penghulu Padang serta Salido, disusul perpanjangan kontrak tambang 80 rds",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-PADANG"
+   ],
+   "locator": "NA 8508_0185; NA 8510_0030"
+  },
+  {
+   "id": "TL-1726-PAGARUYUNG-BAGENDA-RADJA-ALAM",
+   "year": 1726,
+   "date_label": "1726",
+   "title": "Prins Bagenda Radja Alam hadir di Benteng Padang sebagai utusan resmi Jang Depertuan Pagaruyung (terpisah dari suku Balaimansiang Padang)",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "locator": "NA 8526_0080"
+  },
+  {
+   "id": "TL-1743-PAINAN-CARBOUW-BATAVIA",
+   "year": 1743,
+   "date_label": "1743–1744",
+   "title": "Pembuangan Radja Carbouw (penghulu Painan) ke Batavia hingga hanya tersisa dua penghulu Painan melapor ke Pulau Cingkuk",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-PAINAN",
+    "PL-PULAU_CINGKUK",
+    "PL-BATAVIA"
+   ],
+   "locator": "NA 8543_0152; NA 8544_0162"
+  },
+  {
+   "id": "TL-1745-SALIDO-NAASTE-BEQUAAM",
+   "year": 1745,
+   "date_label": "1745–1752",
+   "title": "Pernyataan Regenten Salido atas kriteria 'de Naaste en Bequaamste' dan pencarian dua subjek cakap untuk kursi Radja Adiel & Radja Kitjik",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-PULAU_CINGKUK"
+   ],
+   "locator": "NA 8546_0159; NA 8553_0174"
+  },
+  {
+   "id": "TL-1759-SALIDO-SUNGAI-PAGU",
+   "year": 1759,
+   "date_label": "1759",
+   "title": "Panglima Siri Nara dan 8 penghulu Salido memohon pemulangan Datoe Moeda, Bandahara Hitam, dan istri Radja Alam dari Sungai Pagu",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-SUNGAI_PAGU"
+   ],
+   "locator": "NA 8564_0133"
   }
  ],
  "colonial_malfeasance_cases": [
@@ -107857,20 +108774,21 @@
     {
      "decade": "1710-an",
      "start_year": 1710,
-     "n_edges": 453,
+     "n_edges": 460,
      "active_places": 42,
-     "unique_locators": 181,
-     "shannon_entropy_bits": 4.297,
-     "effective_places_n1": 19.66,
+     "unique_locators": 185,
+     "shannon_entropy_bits": 4.299,
+     "effective_places_n1": 19.69,
      "evenness_j": 0.797,
      "jsd_from_prev_bits": 0.203,
      "by_domain": {
       "ENCLOSURE_SALIDO": 22,
       "PAGARUYUNG_RANTAU": 175,
-      "PAINAN_PASISIA": 256
+      "PAINAN_PASISIA": 256,
+      "PANGLIMA_REGEN": 7
      },
      "by_tier": {
-      "HTR_DIVERIFIKASI_PENELITI": 44,
+      "HTR_DIVERIFIKASI_PENELITI": 51,
       "HTR_UNCHECKED": 112,
       "KANDIDAT_G6": 36,
       "KORPUS_CETAK": 261
@@ -107879,21 +108797,22 @@
     {
      "decade": "1720-an",
      "start_year": 1720,
-     "n_edges": 141,
+     "n_edges": 143,
      "active_places": 25,
-     "unique_locators": 54,
-     "shannon_entropy_bits": 3.956,
-     "effective_places_n1": 15.52,
-     "evenness_j": 0.852,
-     "jsd_from_prev_bits": 0.299,
+     "unique_locators": 55,
+     "shannon_entropy_bits": 3.943,
+     "effective_places_n1": 15.38,
+     "evenness_j": 0.849,
+     "jsd_from_prev_bits": 0.29,
      "by_domain": {
       "ENCLOSURE_SALIDO": 54,
       "PAGARUYUNG_RANTAU": 35,
-      "PAINAN_PASISIA": 52
+      "PAINAN_PASISIA": 52,
+      "PANGLIMA_REGEN": 2
      },
      "by_tier": {
       "GT_PAGEXML_NA": 3,
-      "HTR_DIVERIFIKASI_PENELITI": 24,
+      "HTR_DIVERIFIKASI_PENELITI": 26,
       "HTR_UNCHECKED": 30,
       "KANDIDAT_G6": 5,
       "KORPUS_CETAK": 79
@@ -107908,7 +108827,7 @@
      "shannon_entropy_bits": 3.624,
      "effective_places_n1": 12.33,
      "evenness_j": 0.725,
-     "jsd_from_prev_bits": 0.201,
+     "jsd_from_prev_bits": 0.203,
      "by_domain": {
       "ENCLOSURE_SALIDO": 270,
       "PAGARUYUNG_RANTAU": 26,
@@ -107926,20 +108845,21 @@
     {
      "decade": "1740-an",
      "start_year": 1740,
-     "n_edges": 59,
-     "active_places": 22,
-     "unique_locators": 23,
-     "shannon_entropy_bits": 4.089,
-     "effective_places_n1": 17.02,
-     "evenness_j": 0.917,
-     "jsd_from_prev_bits": 0.42,
+     "n_edges": 64,
+     "active_places": 23,
+     "unique_locators": 25,
+     "shannon_entropy_bits": 4.131,
+     "effective_places_n1": 17.52,
+     "evenness_j": 0.913,
+     "jsd_from_prev_bits": 0.405,
      "by_domain": {
       "ENCLOSURE_SALIDO": 17,
       "PAGARUYUNG_RANTAU": 27,
-      "PAINAN_PASISIA": 15
+      "PAINAN_PASISIA": 15,
+      "PANGLIMA_REGEN": 5
      },
      "by_tier": {
-      "HTR_DIVERIFIKASI_PENELITI": 12,
+      "HTR_DIVERIFIKASI_PENELITI": 17,
       "HTR_UNCHECKED": 25,
       "KANDIDAT_G6": 9,
       "KORPUS_CETAK": 13
@@ -107948,20 +108868,21 @@
     {
      "decade": "1750-an",
      "start_year": 1750,
-     "n_edges": 107,
-     "active_places": 28,
-     "unique_locators": 45,
-     "shannon_entropy_bits": 4.251,
-     "effective_places_n1": 19.04,
-     "evenness_j": 0.884,
-     "jsd_from_prev_bits": 0.356,
+     "n_edges": 112,
+     "active_places": 30,
+     "unique_locators": 47,
+     "shannon_entropy_bits": 4.346,
+     "effective_places_n1": 20.33,
+     "evenness_j": 0.886,
+     "jsd_from_prev_bits": 0.331,
      "by_domain": {
       "ENCLOSURE_SALIDO": 20,
       "PAGARUYUNG_RANTAU": 43,
-      "PAINAN_PASISIA": 44
+      "PAINAN_PASISIA": 44,
+      "PANGLIMA_REGEN": 5
      },
      "by_tier": {
-      "HTR_DIVERIFIKASI_PENELITI": 27,
+      "HTR_DIVERIFIKASI_PENELITI": 32,
       "HTR_UNCHECKED": 35,
       "KANDIDAT_G6": 4,
       "KORPUS_CETAK": 41
@@ -107976,7 +108897,7 @@
      "shannon_entropy_bits": 3.783,
      "effective_places_n1": 13.77,
      "evenness_j": 0.891,
-     "jsd_from_prev_bits": 0.421,
+     "jsd_from_prev_bits": 0.4,
      "by_domain": {
       "ENCLOSURE_SALIDO": 21,
       "PAGARUYUNG_RANTAU": 3,
@@ -108033,15 +108954,15 @@
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 38,
-    "n_events_in_window": 2647,
-    "mean_per_bin": 69.6579,
-    "variance": 5404.9093,
-    "fano_factor": 77.5922
+    "n_events_in_window": 2666,
+    "mean_per_bin": 70.1579,
+    "variance": 5439.4488,
+    "fano_factor": 77.5315
    },
    "archival_density_proxy": {
     "n_active_decades": 19,
     "pearson_r_edges_vs_unique_locators": 0.9944,
-    "spearman_rho_edges_vs_unique_locators": 0.9925
+    "spearman_rho_edges_vs_unique_locators": 0.9921
    },
    "ei_by_zone": {
     "external_ties": 283,
@@ -108518,28 +109439,14 @@
      "place_id": "PL-SUNGAI_PAGU",
      "canonical_label": "Sungai Pagu",
      "zone": "DAREK",
-     "actor_count": 14,
+     "actor_count": 15,
      "female_actor_count": 0,
-     "edge_count": 36,
-     "unique_locators": 29,
+     "edge_count": 38,
+     "unique_locators": 30,
      "htr_unchecked_edges": 10,
-     "htr_unchecked_ratio": 0.278,
-     "verified_or_print_ratio": 0.611,
-     "absence_risk_score": 0.097,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-PAGARUYUNG",
-     "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
-     "zone": "DAREK",
-     "actor_count": 98,
-     "female_actor_count": 1,
-     "edge_count": 209,
-     "unique_locators": 113,
-     "htr_unchecked_edges": 49,
-     "htr_unchecked_ratio": 0.234,
-     "verified_or_print_ratio": 0.522,
-     "absence_risk_score": 0.082,
+     "htr_unchecked_ratio": 0.263,
+     "verified_or_print_ratio": 0.632,
+     "absence_risk_score": 0.092,
      "risk_band": "LOW"
     },
     {
@@ -108557,17 +109464,31 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-PAGARUYUNG",
+     "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
+     "zone": "DAREK",
+     "actor_count": 99,
+     "female_actor_count": 1,
+     "edge_count": 211,
+     "unique_locators": 115,
+     "htr_unchecked_edges": 49,
+     "htr_unchecked_ratio": 0.232,
+     "verified_or_print_ratio": 0.526,
+     "absence_risk_score": 0.081,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-PULAU_CINGKUK",
      "canonical_label": "Pulau Cingkuk",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 17,
+     "actor_count": 19,
      "female_actor_count": 0,
-     "edge_count": 96,
-     "unique_locators": 91,
+     "edge_count": 99,
+     "unique_locators": 94,
      "htr_unchecked_edges": 21,
-     "htr_unchecked_ratio": 0.219,
-     "verified_or_print_ratio": 0.771,
-     "absence_risk_score": 0.077,
+     "htr_unchecked_ratio": 0.212,
+     "verified_or_print_ratio": 0.778,
+     "absence_risk_score": 0.074,
      "risk_band": "LOW"
     },
     {
@@ -108588,14 +109509,14 @@
      "place_id": "PL-PADANG",
      "canonical_label": "Padang",
      "zone": "PASISIA_TENGAH",
-     "actor_count": 211,
+     "actor_count": 213,
      "female_actor_count": 12,
-     "edge_count": 535,
-     "unique_locators": 351,
+     "edge_count": 540,
+     "unique_locators": 356,
      "htr_unchecked_edges": 110,
-     "htr_unchecked_ratio": 0.206,
-     "verified_or_print_ratio": 0.757,
-     "absence_risk_score": 0.072,
+     "htr_unchecked_ratio": 0.204,
+     "verified_or_print_ratio": 0.759,
+     "absence_risk_score": 0.071,
      "risk_band": "LOW"
     },
     {
@@ -108616,14 +109537,14 @@
      "place_id": "PL-SALIDO",
      "canonical_label": "Salido (Koridor Muara–Cingkuk)",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 79,
+     "actor_count": 82,
      "female_actor_count": 1,
-     "edge_count": 295,
-     "unique_locators": 237,
+     "edge_count": 300,
+     "unique_locators": 241,
      "htr_unchecked_edges": 57,
-     "htr_unchecked_ratio": 0.193,
-     "verified_or_print_ratio": 0.698,
-     "absence_risk_score": 0.068,
+     "htr_unchecked_ratio": 0.19,
+     "verified_or_print_ratio": 0.703,
+     "absence_risk_score": 0.066,
      "risk_band": "LOW"
     },
     {
@@ -108632,11 +109553,11 @@
      "zone": "PASISIA_SELATAN_7PAKSI",
      "actor_count": 95,
      "female_actor_count": 9,
-     "edge_count": 194,
-     "unique_locators": 111,
+     "edge_count": 195,
+     "unique_locators": 112,
      "htr_unchecked_edges": 36,
-     "htr_unchecked_ratio": 0.186,
-     "verified_or_print_ratio": 0.67,
+     "htr_unchecked_ratio": 0.185,
+     "verified_or_print_ratio": 0.672,
      "absence_risk_score": 0.065,
      "risk_band": "LOW"
     },
@@ -108728,13 +109649,13 @@
      "place_id": "PL-BATAVIA",
      "canonical_label": "Batavia",
      "zone": "KOLONIAL_LUAR",
-     "actor_count": 20,
+     "actor_count": 21,
      "female_actor_count": 0,
-     "edge_count": 97,
-     "unique_locators": 69,
+     "edge_count": 98,
+     "unique_locators": 70,
      "htr_unchecked_edges": 12,
-     "htr_unchecked_ratio": 0.124,
-     "verified_or_print_ratio": 0.701,
+     "htr_unchecked_ratio": 0.122,
+     "verified_or_print_ratio": 0.704,
      "absence_risk_score": 0.043,
      "risk_band": "LOW"
     },
@@ -108784,14 +109705,14 @@
      "place_id": "PL-PAINAN",
      "canonical_label": "Painan",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 28,
+     "actor_count": 30,
      "female_actor_count": 1,
-     "edge_count": 71,
-     "unique_locators": 38,
+     "edge_count": 73,
+     "unique_locators": 40,
      "htr_unchecked_edges": 7,
-     "htr_unchecked_ratio": 0.099,
-     "verified_or_print_ratio": 0.662,
-     "absence_risk_score": 0.035,
+     "htr_unchecked_ratio": 0.096,
+     "verified_or_print_ratio": 0.671,
+     "absence_risk_score": 0.034,
      "risk_band": "LOW"
     },
     {
@@ -109135,18 +110056,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 70,
+      "n_dated_edges": 72,
       "year_span": [
        1624,
        1762
       ],
-      "unique_locators": 38,
-      "fano_5y": 10.62,
+      "unique_locators": 40,
+      "fano_5y": 10.24,
       "by_tier": {
        "KANDIDAT_G6": 16,
        "REVIEWED_G6": 7,
        "KORPUS_CETAK": 33,
-       "HTR_DIVERIFIKASI_PENELITI": 6,
+       "HTR_DIVERIFIKASI_PENELITI": 8,
        "HTR_UNCHECKED": 7,
        "TRANSKRIPSI_PENELITI_DOCX": 1,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
@@ -109769,19 +110690,19 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 193,
+      "n_dated_edges": 194,
       "year_span": [
        1607,
        1767
       ],
-      "unique_locators": 111,
-      "fano_5y": 9.27,
+      "unique_locators": 112,
+      "fano_5y": 9.17,
       "by_tier": {
        "KANDIDAT_G6": 27,
        "REVIEWED_G6": 7,
        "KORPUS_CETAK": 121,
        "HTR_UNCHECKED": 36,
-       "HTR_DIVERIFIKASI_PENELITI": 2,
+       "HTR_DIVERIFIKASI_PENELITI": 3,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
      }
@@ -109977,19 +110898,19 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 294,
+      "n_dated_edges": 299,
       "year_span": [
        1607,
        1762
       ],
-      "unique_locators": 237,
-      "fano_5y": 18.41,
+      "unique_locators": 241,
+      "fano_5y": 17.93,
       "by_tier": {
        "REVIEWED_G6": 6,
        "KANDIDAT_G6": 32,
        "HTR_UNCHECKED": 57,
        "KORPUS_CETAK": 117,
-       "HTR_DIVERIFIKASI_PENELITI": 41,
+       "HTR_DIVERIFIKASI_PENELITI": 46,
        "TRANSKRIPSI_PENELITI_DOCX": 32,
        "GT_PAGEXML_NA": 10
       }
@@ -110203,20 +111124,20 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 527,
+      "n_dated_edges": 532,
       "year_span": [
        1600,
        1782
       ],
-      "unique_locators": 351,
-      "fano_5y": 23.3,
+      "unique_locators": 356,
+      "fano_5y": 23.41,
       "by_tier": {
        "KANDIDAT_G6": 18,
        "REVIEWED_G6": 8,
        "KORPUS_CETAK": 332,
        "HTR_UNCHECKED": 110,
        "TRANSKRIPSI_PENELITI_DOCX": 5,
-       "HTR_DIVERIFIKASI_PENELITI": 56,
+       "HTR_DIVERIFIKASI_PENELITI": 61,
        "GT_PAGEXML_NA": 4,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 2
       }
@@ -110709,18 +111630,18 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 97,
+      "n_dated_edges": 98,
       "year_span": [
        1624,
        1782
       ],
-      "unique_locators": 69,
-      "fano_5y": 11.02,
+      "unique_locators": 70,
+      "fano_5y": 10.91,
       "by_tier": {
        "KANDIDAT_G6": 17,
        "REVIEWED_G6": 16,
        "KORPUS_CETAK": 35,
-       "HTR_DIVERIFIKASI_PENELITI": 9,
+       "HTR_DIVERIFIKASI_PENELITI": 10,
        "GT_PAGEXML_NA": 4,
        "HTR_UNCHECKED": 12,
        "TRANSKRIPSI_PENELITI_DOCX": 4
@@ -111127,17 +112048,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 96,
+      "n_dated_edges": 99,
       "year_span": [
        1639,
        1780
       ],
-      "unique_locators": 91,
-      "fano_5y": 10.31,
+      "unique_locators": 94,
+      "fano_5y": 9.93,
       "by_tier": {
        "KORPUS_CETAK": 22,
        "KANDIDAT_G6": 1,
-       "HTR_DIVERIFIKASI_PENELITI": 16,
+       "HTR_DIVERIFIKASI_PENELITI": 19,
        "HTR_UNCHECKED": 21,
        "TRANSKRIPSI_PENELITI_DOCX": 31,
        "GT_PAGEXML_NA": 5
@@ -111718,17 +112639,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 35,
+      "n_dated_edges": 37,
       "year_span": [
        1624,
        1779
       ],
-      "unique_locators": 29,
-      "fano_5y": 2.71,
+      "unique_locators": 30,
+      "fano_5y": 2.57,
       "by_tier": {
        "HTR_UNCHECKED": 10,
        "KORPUS_CETAK": 16,
-       "HTR_DIVERIFIKASI_PENELITI": 2,
+       "HTR_DIVERIFIKASI_PENELITI": 4,
        "KANDIDAT_G6": 3,
        "GT_PAGEXML_NA": 1,
        "TRANSKRIPSI_PENELITI_DOCX": 1,
@@ -111881,18 +112802,18 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 207,
+      "n_dated_edges": 209,
       "year_span": [
        1600,
        1779
       ],
-      "unique_locators": 113,
-      "fano_5y": 15.58,
+      "unique_locators": 115,
+      "fano_5y": 15.52,
       "by_tier": {
        "KANDIDAT_G6": 50,
        "KORPUS_CETAK": 105,
        "HTR_UNCHECKED": 49,
-       "HTR_DIVERIFIKASI_PENELITI": 4,
+       "HTR_DIVERIFIKASI_PENELITI": 6,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
      }
@@ -112860,33 +113781,33 @@
   "dh_typology_summary": {
    "gender_breakdown": {
     "MAN": 159,
-    "UNSPECIFIED": 790,
-    "COLLECTIVE": 82,
+    "UNSPECIFIED": 795,
+    "COLLECTIVE": 85,
     "WOMAN": 23
    },
    "role_category_breakdown": {
-    "ADAT_RULER_OR_TITLEHOLDER": 434,
-    "UNSPECIFIED": 174,
-    "ADAT_COUNCIL_OR_SUKU": 63,
+    "ADAT_RULER_OR_TITLEHOLDER": 437,
+    "UNSPECIFIED": 175,
+    "ADAT_COUNCIL_OR_SUKU": 65,
     "VOC_OFFICIAL_OR_STAFF": 14,
     "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 21,
     "ENSLAVED_OR_SUBALTERN_ACTOR": 15,
-    "ARCHIVAL_EVENT_OR_TEXT": 330,
+    "ARCHIVAL_EVENT_OR_TEXT": 332,
     "EIC_OR_FOREIGN_AGENT": 3
    },
    "term_origin_breakdown": {
-    "ADAT_LOCAL_TITLE": 495,
-    "UNCLASSIFIED": 413,
-    "VOC_COLONIAL_TERM": 107,
+    "ADAT_LOCAL_TITLE": 500,
+    "UNCLASSIFIED": 415,
+    "VOC_COLONIAL_TERM": 108,
     "MIXED": 39
    },
-   "directed_edges_count": 1754,
-   "undirected_edges_count": 918,
+   "directed_edges_count": 1772,
+   "undirected_edges_count": 919,
    "direction_basis_breakdown": {
     "candidate_hypothesis_undirected": 127,
     "co_occurrence_undirected": 353,
-    "structural_separation_undirected": 10,
-    "actor_or_evidence_to_locus": 1310,
+    "structural_separation_undirected": 11,
+    "actor_or_evidence_to_locus": 1327,
     "kinship_anchor_to_relative": 55,
     "temporal_title_sequence": 199,
     "descent_claim_direction": 1,
@@ -112903,7 +113824,7 @@
     "geographic_corridor_undirected": 18,
     "temporal_political_cascade": 12,
     "micro_action_to_target": 1,
-    "exile_transfer_direction": 3
+    "exile_transfer_direction": 4
    },
    "raja_perempuan_subgraph_summary": {
     "node_count": 21,
@@ -113057,31 +113978,42 @@
     "id": "GUARD-PADANG-RADJA-MANGSOR",
     "title": "Pemisahan Pemegang Gelar Radja Mangsor (Indrapura/Manjuto/Batang Kapas vs Padang 1756–1757)",
     "summary": "Radja Mangsor Panglima Padang (garis langsung raja, diangkat Nov 1756 & disahkan 31 Des 1757, NA 8557_0294 & GM13 hlm. 151) dipisahkan tegas dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)."
+   },
+   {
+    "id": "GUARD-RADJA-ALAM-5-HOMONYMS",
+    "title": "Pemisahan 5 Pemegang Gelar Radja Alam (Balaimansiang Padang vs Salido vs Pagaruyung vs Siak)",
+    "summary": "Panglima Radja Alam Padang (suku Balaimansiang, NA 8498 & 8505_0029, wafat 1708) dan Pongloe Radja Alam Padang (1716, NA 8505_0030) dipisahkan dari Radja Alam Salido/Sungai Pagu (suku Melayu, NA 8519/8524), Prins Bagenda Radja Alam utusan Jang Depertuan Pagaruyung (NA 8526_0080), dan Radja Alam putra Raja Kecil di Siak."
+   },
+   {
+    "id": "GUARD-COUNCIL-12-8-20",
+    "title": "Pembedaan Dewan Adat: 12 Penghulu Padang vs 8 Penghulu Salido vs Hooft Regent Painan vs 20 Mantri Indrapura",
+    "summary": "Keempat wilayah berada di bawah mekanisme recognitie dan seleksi naaste en bequaamste VOC dengan struktur dewan yang berbeda: Padang memakai 12 penghulu, Salido memakai Panglima Siri Nara + 8 penghulu (4+4), Painan memakai Hooft Regent, dan Indrapura memakai Sultan/Keizer + 20 mantri."
    }
   ]
  },
  "summary": {
   "total_places": 55,
-  "total_nodes": 1109,
-  "actor_and_event_nodes": 1054,
-  "total_active_edges": 2672,
+  "total_nodes": 1117,
+  "actor_and_event_nodes": 1062,
+  "total_active_edges": 2691,
   "total_audit_edges": 5,
   "domains_breakdown": {
    "PAINAN_PASISIA": 547,
    "ENCLOSURE_SALIDO": 289,
    "PAGARUYUNG_RANTAU": 217,
-   "G6_BASELINE": 56
+   "G6_BASELINE": 56,
+   "PANGLIMA_REGEN": 8
   },
   "epistemic_breakdown": {
    "KANDIDAT_G6": 246,
    "REVIEWED_G6": 40,
    "KORPUS_CETAK": 1314,
    "HTR_UNCHECKED": 560,
-   "HTR_DIVERIFIKASI_PENELITI": 319,
+   "HTR_DIVERIFIKASI_PENELITI": 338,
    "TRANSKRIPSI_PENELITI_DOCX": 130,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 17
   },
-  "timeline_events": 79
+  "timeline_events": 85
  }
 }

@@ -439,6 +439,8 @@ def _domain_for_places(place_ids: list, label: str = "") -> str:
 
 def _domains_list(primary: str, place_ids: list, include_g6: bool = False) -> list:
     ds = [primary]
+    if primary == "PANGLIMA_REGEN" and "PAINAN_PASISIA" not in ds:
+        ds.append("PAINAN_PASISIA")
     if include_g6 and "PAINAN_PASISIA" not in ds:
         ds.append("PAINAN_PASISIA")
     if any(p in place_ids for p in ("PL-TAMBANG_SALIDO", "PL-KROONENBURG", "PL-PULAU_CINGKUK", "PL-SALIDO")) and "ENCLOSURE_SALIDO" not in ds:
@@ -2333,9 +2335,20 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("EVD:PADANG_MARAH_LAUT_BANDA_EXILE_1713_1715", "Pemakzulan Marah Laut & Berbangsa Diradja serta Pembuangan ke Banda (1713–1715)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PADANG", "PL-BATAVIA", "PL-BANDA"], 1713, 1715, "NA 8504_0180–0186 (fol. 172–176); GM7 hlm. 15, 69, 168", "Pengaduan 10 penghulu Padang atas pemerasan dan Land verraad, penahanan di Pulau Edam, dan pembuangan ke Banda (Kasteel Belgica) dengan sengketa maandgeld."),
         ("EVD:PADANG_1755_BEKWAAM_VS_NAASTE", "Doktrin 'De Bequaamste en Naaste' & Dilema Suksesi Padang (1730–1756)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PADANG"], 1730, 1756, "NA 8549_0089; NA 8552_0083; NA 8557_0293–0295; NA 8558_0032; NA 8559_0016–0017; GM12 hlm. 549", "Penerapan kriteria kolonial 'paling cakap dan paling dekat' hingga benturan terbuka 1755 antara Radja Lingang (cakap, bukan darah raja) dan Radja Mangsor (garis langsung raja)."),
         ("EVD:PADANG_1757_OVERVAART_SUSTERS_SOON", "Hak Overvaart & Suksesi Matrilineal Susters Soon dengan Veto VOC (1757–1758)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG", "PL-BATAVIA"], 1757, 1758, "GM13 hlm. 151–152, 261", "Perintah Batavia (31 Des 1757) agar jabatan Padang diwariskan kepada susters soon sepanjang tidak ada keberatan pejabat VOC, serta penolakan Benteng Padang mengembalikan hak overvaart pada 25 Feb 1758."),
+        # 4l. Transformasi Kepemimpinan Salido, Painan, & Indrapura (1665–1759) & Pemisahan 5 Radja Alam
+        ("POL:SOUTAN_TJAJA_LADING_PAINAN_1712", "Soutan Tjaja Lading (Hooft Regent in de Pijnang, 1712)", "ACTOR", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-PAINAN", "PL-SALIDO"], 1712, 1712, "NA 8503_0020, 0240", "Pengganti almarhum Sultan Samporna sebagai hoofdregent Painan berdasarkan permohonan bersama dan kedekatan garis kerabat (uijt hoofde de naaste)."),
+        ("POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743", "Radja Carbouw Painan (Dibuang ke Batavia, 1743–1744)", "ACTOR", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-PAINAN", "PL-PULAU_CINGKUK", "PL-BATAVIA"], 1743, 1744, "NA 8543_0152; NA 8544_0162", "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/Radja Carbouw abad ke-17."),
+        ("POL:RADJA_ADIEL_KITJIK_SALIDO_1752", "Radja Adiel & Radja Kitjik (Kursi Penghulu Salido, 1752)", "ACTOR", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-SALIDO", "PL-PULAU_CINGKUK"], 1752, 1752, "NA 8553_0174", "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk."),
+        ("POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759", "Datoe Moeda, Bandahara Hitam, & Istri Radja Alam (Sungai Pagu, 1759)", "ACTOR", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-SALIDO", "PL-SUNGAI_PAGU"], 1759, 1759, "NA 8564_0133", "Elite Salido yang menetap di Sungai Pagu dan dimohonkan kepulangannya oleh Panglima Siri Nara bersama 8 penghulu Salido pada 1759."),
+        ("POL:PONGLOE_RADJA_ALAM_PADANG_1716", "Pongloe Radja Alam (Suku Balaimansiang, Kemenakan Radja Adil, Padang, 1716)", "ACTOR", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-PADANG"], 1716, 1716, "NA 8505_0030", "Penghulu Padang satu suku (Balaimansiang) yang menggantikan mamaknya Radja Adil; terpisah dari Panglima Radja Alam I (wafat 1708)."),
+        ("POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726", "Prins Bagenda Radja Alam (Utusan Resmi Yang Dipertuan Pagaruyung, 1726)", "ACTOR", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-PAGARUYUNG", "PL-PADANG"], 1726, 1726, "NA 8526_0080", "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimansiang Padang."),
+        ("EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752", "Recognitie Padang–Salido (1719), Tambang 80 Rds (1720), & Kriteria Naaste en Bequaamste (1745–1752)", "EVENT_EVIDENCE", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-SALIDO", "PL-PADANG", "PL-PULAU_CINGKUK"], 1719, 1752, "NA 8508_0185; NA 8510_0030; NA 8546_0159; NA 8553_0174", "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda paling dekat dan paling cakap di Salido."),
+        ("EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756", "Dewan 20 Mantri Indrapura (Denda 220 Rds 1749) & Renovasi Kontrak Selatan (1755–1756)", "EVENT_EVIDENCE", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-INDRAPURA", "PL-PADANG"], 1749, 1756, "NA 8550_0057; NA 8557_0308; CD6 L2591", "Pelaporan denda adat 220 rds oleh 18 mantri kepada Gezaghebber Padang dan pembaruan kontrak bersama seluruh vorsten en regenten dari Tarusan hingga Indrapura."),
     ]
     for k, lbl, kind, dom, tier, pids, y1, y2, loc_s, note in sparse_enrichment:
         doms = _domains_list(dom, pids)
+        if k.startswith(("POL:MAGESAMPORNA", "POL:ORANGKAYA_BASAAR", "POL:RADJA_ALAM_I", "POL:BERBANGSA", "POL:PANGLIMA_DIRADJA", "POL:RADJA_JOAN", "POL:MAGAT_SATTIA", "POL:SYOHOR", "POL:RADJA_ALAM_II", "POL:RADJA_MANGSOR", "POL:MARAH_INDO", "POL:SOETAN_BASAR", "EXT:VOC_PADANG", "EVD:PADANG_")) and "PANGLIMA_REGEN" not in doms:
+            doms.append("PANGLIMA_REGEN")
         add_node({
             "key": k,
             "kind": kind,
@@ -2426,6 +2439,8 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("STRUCT-PADANG-EXILE-BATAVIA-1726", "POL:PANGLIMA_DIRADJA_PADANG_1725_1726", "PL-BATAVIA", "EXILE_TRANSFER", "Pengiriman Panglima Diradja, Datu Bandhara, & Radja Joan dari Padang ke Batavia (1725–1726)", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG", "PL-BATAVIA"], 1725, 1726, "GM8 hlm. 49–50; NA 8516_0170"),
         ("STRUCT-PADANG-SEP-RADJA-ALAM", "EVD:PADANG_1705_REFORM_DCXXXII", "POL:RADJA_ALAM_II_PADANG_1744_1755", "GEOGRAPHIC_SEPARATION", "Pemisahan kronologis Radja Alam I (Panglima 1700–1705) dan Radja Alam II (Panglima 1744–1755); tidak digabung lintas generasi", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PADANG"], 1700, 1755, "GM6 hlm. 125, 359 × GM11 hlm. 260 × NA 8557_0293"),
         ("STRUCT-PADANG-SEP-RADJA-MANGSOR", "EVD:PADANG_1755_BEKWAAM_VS_NAASTE", "POL:RADJA_MANGSOR_PADANG_1756_1757", "GEOGRAPHIC_SEPARATION", "Pemisahan Radja Mangsor Panglima Padang (1756–1757) dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PADANG"], 1755, 1758, "NA 8557_0294 × NA 8559_0016–0017 × GM13 hlm. 151"),
+        ("STRUCT-RADJA-ALAM-PAGARUYUNG-SEP", "POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726", "POL:PONGLOE_RADJA_ALAM_PADANG_1716", "GEOGRAPHIC_SEPARATION", "Pemisahan Prins Bagenda Radja Alam (utusan Yang Dipertuan Pagaruyung, NA 8526_0080) dari garis Balaimansiang Padang (NA 8505_0029–0030)", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-PAGARUYUNG", "PL-PADANG"], 1716, 1726, "NA 8505_0029–0030 × NA 8526_0080"),
+        ("STRUCT-SALIDO-SUNGAI-PAGU-1759", "POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759", "PL-SALIDO", "EXILE_TRANSFER", "Permohonan Panglima Siri Nara dan 8 penghulu Salido atas kepulangan Datoe Moeda, Bandahara Hitam, dan istri Radja Alam dari Sungai Pagu (1759)", "PANGLIMA_REGEN", "HTR_DIVERIFIKASI_PENELITI", ["PL-SALIDO", "PL-SUNGAI_PAGU"], 1759, 1759, "NA 8564_0133"),
     ]
     for eid, s, t, ek, lbl, dom, tier, pids, y1, y2, loc_s in structural_edges:
         add_edge({
@@ -2690,6 +2705,12 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         {"id": "TL-1745-PADANG-RADJA-ALAM-II", "year": 1745, "date_label": "31 Des 1745", "title": "Penerapan doktrin 'de naaste en bequaamste' & naiknya Radja Alam II menjadi Panglima Padang (digantikan Radja Lingang sebagai penghulu)", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG"], "locator": "GM11 hlm. 260; GM9 hlm. 78; GM10 hlm. 878"},
         {"id": "TL-1755-PADANG-LINGANG-MANGSOR", "year": 1755, "date_label": "23 Apr 1755 – 22 Des 1756", "title": "Pensiunnya Radja Alam II & benturan 'bekwaam' (Radja Lingang) vs 'naaste' (Radja Mangsor), disusul naiknya Radja Mangsor Nov 1756", "domain": "PAINAN_PASISIA", "epistemic_tier": "HTR_UNCHECKED", "place_ids": ["PL-PADANG"], "locator": "NA 8557_0293–0295; NA 8559_0016–0017; GM12 hlm. 549"},
         {"id": "TL-1758-PADANG-OVERVAART", "year": 1758, "date_label": "31 Des 1757 – 25 Feb 1758", "title": "Pengesahan Radja Mangsor & suksesi susters soon dengan veto VOC, serta penolakan Benteng Padang mengembalikan hak overvaart", "domain": "PAINAN_PASISIA", "epistemic_tier": "KORPUS_CETAK", "place_ids": ["PL-PADANG", "PL-BATAVIA"], "locator": "GM13 hlm. 151–152, 261"},
+        {"id": "TL-1712-PAINAN-TJAJA-LADING", "year": 1712, "date_label": "1712", "title": "Pengangkatan Soutan Tjaja Lading sebagai Hooft Regent in de Pijnang menggantikan Sultan Samporna dengan alasan kedekatan kerabat (naaste)", "domain": "PANGLIMA_REGEN", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-PAINAN", "PL-SALIDO"], "locator": "NA 8503_0020, 0240"},
+        {"id": "TL-1719-SALIDO-RECOGNITIE", "year": 1719, "date_label": "1719–1720", "title": "Penerimaan uang recognitie oleh panglima dan penghulu Padang serta Salido, disusul perpanjangan kontrak tambang 80 rds", "domain": "PANGLIMA_REGEN", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-PADANG"], "locator": "NA 8508_0185; NA 8510_0030"},
+        {"id": "TL-1726-PAGARUYUNG-BAGENDA-RADJA-ALAM", "year": 1726, "date_label": "1726", "title": "Prins Bagenda Radja Alam hadir di Benteng Padang sebagai utusan resmi Jang Depertuan Pagaruyung (terpisah dari suku Balaimansiang Padang)", "domain": "PANGLIMA_REGEN", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-PAGARUYUNG", "PL-PADANG"], "locator": "NA 8526_0080"},
+        {"id": "TL-1743-PAINAN-CARBOUW-BATAVIA", "year": 1743, "date_label": "1743–1744", "title": "Pembuangan Radja Carbouw (penghulu Painan) ke Batavia hingga hanya tersisa dua penghulu Painan melapor ke Pulau Cingkuk", "domain": "PANGLIMA_REGEN", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-PAINAN", "PL-PULAU_CINGKUK", "PL-BATAVIA"], "locator": "NA 8543_0152; NA 8544_0162"},
+        {"id": "TL-1745-SALIDO-NAASTE-BEQUAAM", "year": 1745, "date_label": "1745–1752", "title": "Pernyataan Regenten Salido atas kriteria 'de Naaste en Bequaamste' dan pencarian dua subjek cakap untuk kursi Radja Adiel & Radja Kitjik", "domain": "PANGLIMA_REGEN", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-PULAU_CINGKUK"], "locator": "NA 8546_0159; NA 8553_0174"},
+        {"id": "TL-1759-SALIDO-SUNGAI-PAGU", "year": 1759, "date_label": "1759", "title": "Panglima Siri Nara dan 8 penghulu Salido memohon pemulangan Datoe Moeda, Bandahara Hitam, dan istri Radja Alam dari Sungai Pagu", "domain": "PANGLIMA_REGEN", "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI", "place_ids": ["PL-SALIDO", "PL-SUNGAI_PAGU"], "locator": "NA 8564_0133"},
     ]
 
     for tl in timeline:
@@ -2727,7 +2748,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
     esta_linked_count = sum(1 for p in places if (p.get("external_ids") or {}).get("esta_location_id"))
     rel_counter = Counter(e["relation_status"] for e in edges if e["source_corpus"] == "G6")
     out = {
-        "schema": "westkust_graph_v2/1.2",
+        "schema": "westkust_graph_v2/2.1",
         "source_hashes": {
             "person_place_graph_source": _sha256(ROOT / "data/research/graph/person_place_graph_source.json"),
             "researcher_decisions_g6": _sha256(DECISIONS_G6_PATH),
@@ -2736,11 +2757,12 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
             "enclosure_data": _sha256(ENCLOSURE_DATA_PATH),
         },
         "metadata": {
-            "title": "Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (v2)",
+            "title": "Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (v2.1)",
             "year_range": [1600, 1785],
             "legacy_key_to_place_id": legacy_key_to_place_id,
             "domains": [
                 {"id": "ALL", "label": "Semua Korpus (Lintas-Arsip)", "description": "Menampilkan seluruh jejaring dengan pemisahan badge domain dan lapis bukti."},
+                {"id": "PANGLIMA_REGEN", "label": "Transformasi Panglima → Regen (Padang–Salido–Painan–Indrapura, 1665–1759)", "description": "Perbandingan 12 Penghulu Padang, 8 Penghulu Salido (4+4), Hooft Regent Painan, 20 Mantri Indrapura, recognitie VOC, serta pemisahan 5 homonim Radja Alam."},
                 {"id": "PAINAN_PASISIA", "label": "Kontrak Painan & Politik Pasisia (1624–1716)", "description": "G6 baseline, Dagh-Register, CD II–IV, Ranji Pesisir, & Dewan Padang 1698."},
                 {"id": "ENCLOSURE_SALIDO", "label": "Enklave Tambang Emas Salido (1680–1784)", "description": "Tesis akuntansi: 20/20 Tier 1 NA, 17 GT NA, 23 VOC-MC, 25 RVJ, 18 Kapal, 8 CARE, 23 buku gaji/soldij, 8 utang elite lokal, 48 kasus permukiman 4 lapis, 20 akta visum afschrijving, 10 aset/likuidasi, 20 neraca ekonomi, transkripsi 1682–1738, & Kroonenburg."},
                 {"id": "PAGARUYUNG_RANTAU", "label": "Jalur Pagaruyung & Rantau Timur (1641–1713)", "description": "Kajian terpisah Pasisia vs Rantau Pagaruyung: Inderagiri–Jambi–Siak, Limo Kaum 1686, & Tiga Lurah Tapan."},
@@ -2831,6 +2853,8 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 {"id": "GUARD-RADJA-KETJIL-MELEWAR", "title": "Pemisahan 5 Radja Ketjil/Kitchil & Silensi Nama Melewar (1666–1785)", "summary": "Radja Ketjil penakluk Johor 1718 / penguasa Siak (Sultan Abduldjalim Alam, asuhan Putri Djamilan) dipisahkan tegas dari Orangcaya Quitchil (1666–1667), Touan Mameth Quitchil (1675), Radja Kitchil putra Panglima Radja (†1693), dan Setongel alias Radja Kitchil (Batahan 1693); sementara nama Melewar mencatat 0 kemunculan di korpus VOC lokal dibanding Radja Hadil (1758–1779) dan Sulthan Achmat Ibeni Radja Baijang (1785)."},
                 {"id": "GUARD-PADANG-RADJA-ALAM-I-II", "title": "Pemisahan Kronologis Radja Alam I (1700–1705) vs Radja Alam II (1744–1755)", "summary": "Radja Alam I yang dimakzulkan pada 1705 dan melarikan diri ke XIII Kota (NA 8498) dijaga terpisah dari Radja Alam II (suku Belij Messian) yang naik menjadi Panglima Padang pada 1744 dan mengundurkan diri karena usia lanjut pada 17 Maret 1755 (GM11 hlm. 260; NA 8557_0293)."},
                 {"id": "GUARD-PADANG-RADJA-MANGSOR", "title": "Pemisahan Pemegang Gelar Radja Mangsor (Indrapura/Manjuto/Batang Kapas vs Padang 1756–1757)", "summary": "Radja Mangsor Panglima Padang (garis langsung raja, diangkat Nov 1756 & disahkan 31 Des 1757, NA 8557_0294 & GM13 hlm. 151) dipisahkan tegas dari Radja Mangsor 1692 (Indrapura), 1717 (Manjuto), dan 1755 (Batang Kapas)."},
+                {"id": "GUARD-RADJA-ALAM-5-HOMONYMS", "title": "Pemisahan 5 Pemegang Gelar Radja Alam (Balaimansiang Padang vs Salido vs Pagaruyung vs Siak)", "summary": "Panglima Radja Alam Padang (suku Balaimansiang, NA 8498 & 8505_0029, wafat 1708) dan Pongloe Radja Alam Padang (1716, NA 8505_0030) dipisahkan dari Radja Alam Salido/Sungai Pagu (suku Melayu, NA 8519/8524), Prins Bagenda Radja Alam utusan Jang Depertuan Pagaruyung (NA 8526_0080), dan Radja Alam putra Raja Kecil di Siak."},
+                {"id": "GUARD-COUNCIL-12-8-20", "title": "Pembedaan Dewan Adat: 12 Penghulu Padang vs 8 Penghulu Salido vs Hooft Regent Painan vs 20 Mantri Indrapura", "summary": "Keempat wilayah berada di bawah mekanisme recognitie dan seleksi naaste en bequaamste VOC dengan struktur dewan yang berbeda: Padang memakai 12 penghulu, Salido memakai Panglima Siri Nara + 8 penghulu (4+4), Painan memakai Hooft Regent, dan Indrapura memakai Sultan/Keizer + 20 mantri."},
             ],
         },
         "summary": {

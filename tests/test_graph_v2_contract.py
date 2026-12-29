@@ -283,6 +283,28 @@ class GraphV2ContractTests(unittest.TestCase):
                 disconnected = [a for a in actors if a not in seen]
                 self.assertEqual(disconnected, [], f"{pid} in {dom} has disconnected actors: {disconnected[:5]}")
 
+    def test_v2_1_panglima_regen_integration_and_radja_alam_guards(self):
+        self.assertEqual(self.data["schema"], "westkust_graph_v2/2.1")
+        dom_ids = {d["id"] for d in self.data["metadata"]["domains"]}
+        self.assertIn("PANGLIMA_REGEN", dom_ids)
+
+        for key in (
+            "POL:SOUTAN_TJAJA_LADING_PAINAN_1712",
+            "POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+            "POL:RADJA_ADIEL_KITJIK_SALIDO_1752",
+            "POL:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+            "POL:PONGLOE_RADJA_ALAM_PADANG_1716",
+            "POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+            "EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752",
+            "EVD:INDRAPURA_20_MANTRI_CONTRACT_1749_1756",
+        ):
+            self.assertIn(key, self.nodes)
+            self.assertIn("PANGLIMA_REGEN", self.nodes[key].get("domains", []))
+
+        guard_ids = {g["id"] for g in self.data["adjudication_summary"]["anti_conflation_guards"]}
+        self.assertIn("GUARD-RADJA-ALAM-5-HOMONYMS", guard_ids)
+        self.assertIn("GUARD-COUNCIL-12-8-20", guard_ids)
+
 
 if __name__ == "__main__":
     unittest.main()
