@@ -12,6 +12,7 @@ from django.urls import reverse
 from .evidence_registry import load_registry, public_link_context
 from .letter_corpus_b6 import load_letter_corpus, letter_by_id
 from .het_painan_data import FrozenPackageError, load_het_painan_page_data
+from .middleware import is_allowed_penyakit_path, is_penyakit_only_user
 
 API_BASE = os.getenv("API_BASE_URL", "http://voc_backend:8000")
 
@@ -19,9 +20,14 @@ API_BASE = os.getenv("API_BASE_URL", "http://voc_backend:8000")
 @require_safe
 def internal_auth_check(request):
     """Nginx auth_request target; return status only, never redirect or user data."""
-    if request.user.is_authenticated:
-        return HttpResponse(status=204)
-    return HttpResponse(status=401)
+    if not request.user.is_authenticated:
+        return HttpResponse(status=401)
+    if is_penyakit_only_user(request.user):
+        orig_uri = request.META.get("HTTP_X_ORIGINAL_URI", "")
+        if is_allowed_penyakit_path(orig_uri):
+            return HttpResponse(status=204)
+        return HttpResponse(status=403)
+    return HttpResponse(status=204)
 
 # source_document="CD1".."CD6" (kode file scan internal) -> judul buku asli.
 # Baris Dagh-register pakai source_document spt "1624-1629" -- bukan kode CD,

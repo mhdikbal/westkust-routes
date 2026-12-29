@@ -50,6 +50,8 @@ urlpatterns = [
     ),
     path("riset/enclosure/api/config", views.enclosure_config, name="enclosure_config"),
     path("riset/enclosure/api/config/", views.enclosure_config, name="enclosure_config_slash"),
+    path("riset/penyakit/api/config", views.enclosure_config, name="penyakit_config"),
+    path("riset/penyakit/api/config/", views.enclosure_config, name="penyakit_config_slash"),
     path("linimasa/", views.linimasa, name="linimasa"),
     path("ports/<slug:slug>/", views.port_detail, name="port_detail"),
     path("accounts/login/", auth_views.LoginView.as_view(template_name="map_app/login.html"), name="login"),
