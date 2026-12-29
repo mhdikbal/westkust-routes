@@ -26,6 +26,8 @@ const ZONE_TO_LANE: Record<string, string> = {
   BANDA_AIR_HAJI: 'BANDA_AIR_HAJI',
   SUNGAI_PAGU: 'SUNGAI_PAGU',
   INDRAPURA: 'INDRAPURA',
+  LIMO_KAUM: 'LIMO_KAUM',
+  PAGARUYUNG: 'PAGARUYUNG',
   LIMA_PULUH_KOTA: 'RANTAU_TIMUR',
   PATAPAHAN_KAMPAR: 'RANTAU_TIMUR',
   SIAK_MALAKA: 'RANTAU_TIMUR',
@@ -43,6 +45,8 @@ const COUNCIL_ID_TO_LANE: Record<string, string> = {
   'POL-TARUSAN-BAYANG': 'TARUSAN_BAYANG',
   'POL-BANDA-AIRHAJI': 'BANDA_AIR_HAJI',
   'POL-SUNGAI-PAGU': 'SUNGAI_PAGU',
+  'POL-LIMO-KAUM': 'LIMO_KAUM',
+  'POL-PAGARUYUNG': 'PAGARUYUNG',
 };
 
 const councilByLane: Record<string, any> = {};
@@ -52,10 +56,11 @@ for (const c of councils || []) {
 }
 
 const REGEN_ELITE_IDS = new Set([
-  'EL-01', 'EL-02', 'EL-03', 'EL-08', 'EL-09', 'EL-10',
+  'EL-01', 'EL-02', 'EL-03', 'EL-06', 'EL-08', 'EL-09', 'EL-10',
   'EL-14', 'EL-16', 'EL-17', 'EL-18', 'EL-19', 'EL-20', 'EL-21', 'EL-25',
   'EL-26', 'EL-27', 'EL-28', 'EL-29', 'EL-30', 'EL-31',
   'EL-32', 'EL-33', 'EL-34', 'EL-35', 'EL-36',
+  'EL-37', 'EL-39', 'EL-40', 'EL-41',
 ]);
 
 function parsePeriodRange(periodLabel: string): [number, number] {
@@ -104,6 +109,14 @@ const ADAT_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start:
   RANTAU_TIMUR: [
     { name: 'Dato Bendahara Patapahan, Orang Besar Binje, & Penghulu Ka-Ampèk Soekoe (V/VI/XII Koto)', role: 'Otoritas Penghulu Adat Rantau Timur & Lima Puluh Kota', start: 1683, end: 1761, locator: 'NL-HaNA 1.04.02 inv. 8589_0076; inv. 8552_0360; Westenenk 1918' },
   ],
+  LIMO_KAUM: [
+    { name: 'Mentri Ampat nan Duo Selo / Ampatnan Doachelas & Pengikut Bersenjata Limo Kaum', role: 'Dewan Mentri & Pengikut Limo Kaum (Limo Kouwen)', start: 1686, end: 1721, locator: 'NL-HaNA 1.04.02 inv. 8492_0068, 0166; GM VII L24396' },
+    { name: 'Mentrie Cadsa (Wackiel Batipuh & Limo Kaum)', role: 'Perwakilan Adat Batipuh & Limo Kaum ke Padang (1745)', start: 1745, end: 1746, locator: 'NL-HaNA 1.04.02 inv. 8545_0131' },
+  ],
+  PAGARUYUNG: [
+    { name: '4 Subalterne Regenten Pagaruyung (1663) & Maharadja Laxamana (1687)', role: 'Perangkat Kerajaan & Duta Istana Minangkabau', start: 1663, end: 1687, locator: 'NL-HaNA 1.04.02 inv. 7612_0404-0405; inv. 8491_0299; inv. 8492_0068' },
+    { name: 'Touan Kali Mahamedsa (Padang Ganting), Ponglous Lima Jango, Datoe Bandhara Sungai Tarap, & Datoe Bandhara Priangan', role: 'Basa Ampek Balai & Penghulu Lima Jango Pendamping Yang Dipertuan', start: 1702, end: 1726, locator: 'NL-HaNA 1.04.02 inv. 8368_0445-0449; inv. 8083_0415' },
+  ],
 };
 
 const REGEN_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start: number; end: number; locator: string }>> = {
@@ -137,7 +150,7 @@ for (const e of elites || []) {
 for (const r of tenureLifelines?.records || []) {
   const laneKey = ZONE_TO_LANE[r.polity] || 'PADANG';
   const roleLow = String(r.role || '').toLowerCase();
-  const isRegen = /panglima|gouverneur|regent|hoofdregent|eerste regent|radja baros|radja air haji|radja tarusan|radja lelewangsa|keizer|sultan|vrijheer|hoofd pariaman/.test(roleLow);
+  const isRegen = /panglima|gouverneur|regent|hoofdregent|eerste regent|radja baros|radja air haji|radja tarusan|radja lelewangsa|keizer|sultan|vrijheer|hoofd pariaman|radjas dua selas|ampatnan|jang depertuan|jang dipertuan|radja suruaso|gagar alam|puteri jamilan/.test(roleLow);
   rosterItems.push({
     laneKey,
     group: isRegen ? 'REGEN' : 'ADAT',

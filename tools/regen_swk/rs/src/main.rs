@@ -324,10 +324,10 @@ mod tests {
         let res = build_bundle(&root);
         assert!(res.is_ok(), "build_bundle failed: {:?}", res.err());
         let (_, _, n, t, e, c, m) = res.unwrap();
-        assert_eq!(n, 18);
-        assert_eq!(t, 55);
-        assert_eq!(e, 36);
-        assert_eq!(c, 11);
+        assert_eq!(n, 19);
+        assert_eq!(t, 63);
+        assert_eq!(e, 41);
+        assert_eq!(c, 13);
         assert_eq!(m, 15);
     }
 }

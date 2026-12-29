@@ -22,6 +22,8 @@ const ZONES = [
   { key: 'BANDA_AIR_HAJI', label: 'Banda X & Air Haji · Radja & 4 Mantri', color: '#2b6a6c', tint: '#f1f8f8' },
   { key: 'SUNGAI_PAGU', label: 'Sungai Pagu · 4 Hoofdregenten (4 Suku)', color: '#7a4988', tint: '#f8f3fa' },
   { key: 'INDRAPURA', label: 'Indrapura · Sultan/Keizer & 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
+  { key: 'LIMO_KAUM', label: 'Limo Kaum · Rajo Duo Selo', color: '#7b3e19', tint: '#faf3ec' },
+  { key: 'PAGARUYUNG', label: 'Pagaruyung–Suruaso · Yang Dipertuan', color: '#9a6b12', tint: '#fbf8ed' },
   { key: 'RANTAU_TIMUR', label: 'Lima Puluh–Patapahan–Siak · Dato Bendahara', color: '#1f6f5b', tint: '#eef6f3' },
 ];
 
@@ -36,6 +38,8 @@ const ZONE_TO_LANE: Record<string, string> = {
   BANDA_AIR_HAJI: 'BANDA_AIR_HAJI',
   SUNGAI_PAGU: 'SUNGAI_PAGU',
   INDRAPURA: 'INDRAPURA',
+  LIMO_KAUM: 'LIMO_KAUM',
+  PAGARUYUNG: 'PAGARUYUNG',
   LIMA_PULUH_KOTA: 'RANTAU_TIMUR',
   PATAPAHAN_KAMPAR: 'RANTAU_TIMUR',
   SIAK_MALAKA: 'RANTAU_TIMUR',
@@ -61,6 +65,10 @@ const COUNCIL_TIMELINE_POINTS = [
   { id: 'CP-IND-1695', lane: 'INDRAPURA', year: 1695, badge: 'Sultan + 20 Mantri', trend: 'STABIL', title: 'Sultan Mansur Sjah & 20 Mantri Indrapura', detail: 'Dewan 20 mantri (18 di Manjuta) mendampingi Sultan di luar skema gaji recognitie.', locator: 'GM V L33276; inv. 8495_0107' },
   { id: 'CP-IND-1756', lane: 'INDRAPURA', year: 1756, badge: 'Keizer + 20 Mantri', trend: 'STABIL', title: 'Keizer Indrapura & 20 Mantri dalam Kontrak 1756', detail: 'Dewan 20 mantri tetap bertahan dalam pembaruan kontrak VOC.', locator: 'NL-HaNA 1.04.02 inv. 8550_0057; CD6 L2591' },
   { id: 'CP-RTM-1683', lane: 'RANTAU_TIMUR', year: 1683, badge: 'Dato + 4/nagari', trend: 'OTONOM', title: 'Dato Bendahara Patapahan & Penghulu Ka-Ampèk Soekoe', detail: 'Di luar kendali Benteng Padang; berkoordinasi dengan Pagaruyung & berdagang ke Malaka–Siak.', locator: 'NL-HaNA 1.04.02 inv. 8589_0076; Westenenk 1918' },
+  { id: 'CP-LKM-1687', lane: 'LIMO_KAUM', year: 1687, badge: 'Rajo Duo Selo (Limo Kaum)', trend: 'HIBRIDA', title: 'Rajo Duo Selo (Radjas Duachelas) dari Limo Kaum di Batang Kapas & Salido', detail: 'Pasangan penguasa Limo Kaum (cegam gam & celikan / ampatnan doachelas) berkoalisi dengan EIC di Batang Kapas (1686) lalu disergap VOC di rumah Panglima Siri Nara Salido (27 Jan 1687).', locator: 'GM V L2706, L6469; CD3 CDXCVII; inv. 8492_0078-0081, 0166' },
+  { id: 'CP-LKM-1745', lane: 'LIMO_KAUM', year: 1745, badge: 'Wackiel Batipuh & Limo Kaum', trend: 'OTONOM', title: 'Mentrie Cadsa sebagai Wackiel Batipuh & Limo Kaum (1745)', detail: 'Utusan adat Batipuh & Limo Kaum membawa surat resmi ke Padang di luar struktur gaji recognitie.', locator: 'NL-HaNA 1.04.02 inv. 8545_0131' },
+  { id: 'CP-PGR-1702', lane: 'PAGARUYUNG', year: 1702, badge: 'Yang Dipertuan + Touan Kali', trend: 'OTONOM', title: 'Jang Dipertuan Sultan Indermasyah & Touan Kali Padang Ganting (1687–1702)', detail: 'Istana Suruaso-Pagaruyung menolak keabsahan Rajo Duo Selo (1687), dan Touan Kali Padang Ganting merumuskan kesetaraan kuasa darat-pantai (een gelijck gesag) pada 1702.', locator: 'inv. 8492_0068, 0218; inv. 8368_0445-0449' },
+  { id: 'CP-PGR-1714', lane: 'PAGARUYUNG', year: 1714, badge: 'Gagar Alam & Puteri Jamilan', trend: 'OTONOM', title: 'Radja Gagar Alam, Puteri Jamilan, & Radja Suruaso (1713–1726)', detail: 'Mengirim surat damai & mengukuhkan bevelbrief ke pesisir (1714), disusul duta resmi Prins Bagenda Radja Alam ke Padang (1726).', locator: 'CD4 L21379; GM VII L825; inv. 8504_0165-0332; inv. 8526_0080' },
 ];
 
 const SHORT_BAR_LABELS: Record<string, string> = {
@@ -93,10 +101,14 @@ const SHORT_BAR_LABELS: Record<string, string> = {
   'TLF-27': '4 Hoofdregenten',
   'TLF-28': 'Radja Lelewangsa',
   'TLF-29': 'Maradja Nenda',
+  'TLF-30': 'Rajo Duo Selo (Limo Kaum)',
+  'TLF-31': 'JDP Sultan Indermasyah',
+  'TLF-32': 'Gagar Alam & Puteri Jamilan',
+  'TLF-33': 'Radja Suruaso',
 };
 
 const chartW = 980;
-const chartH = 930;
+const chartH = 1090;
 const padL = 228;
 const padR = 36;
 const padT = 18;
@@ -477,7 +489,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       <p class="lf-lead">
         Setiap batang memperlihatkan rentang masa jabatan tokoh di arsip. Simbol penutup membedakan akhir jabatan wajar dari pemakzulan (✕), pembuangan politik (▸), atau pelarian/otonom (●). Klik salah satu baris untuk membaca Mini-Blog dan daftar tokohnya.
       </p>
-      <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label="Rincian masa jabatan 29 tokoh pesisir">
+      <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label="Rincian masa jabatan 33 tokoh pesisir dan darek">
         {tlTicks.map((t) => (
           <g>
             <line x1={t.x} y1={tlPadT - 6} x2={t.x} y2={tlH - tlPadB} stroke="#e7dfd0" stroke-width="0.9" />

@@ -43,14 +43,14 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
         bundle = json.loads((OUT_DIR / "regen_bundle.json").read_text(encoding="utf-8"))
-        self.assertEqual(bundle["summary"]["nodes_count"], 18)
-        self.assertEqual(bundle["summary"]["transitions_count"], 55)
-        self.assertEqual(bundle["summary"]["elites_count"], 36)
-        self.assertEqual(bundle["summary"]["councils_count"], 11)
+        self.assertEqual(bundle["summary"]["nodes_count"], 19)
+        self.assertEqual(bundle["summary"]["transitions_count"], 63)
+        self.assertEqual(bundle["summary"]["elites_count"], 41)
+        self.assertEqual(bundle["summary"]["councils_count"], 13)
         self.assertEqual(bundle["summary"]["mechanisms_count"], 15)
 
         self.assertIn("models", bundle)
-        self.assertEqual(len(bundle["models"]["tenure_lifelines"]["records"]), 29)
+        self.assertEqual(len(bundle["models"]["tenure_lifelines"]["records"]), 33)
         self.assertEqual(len(bundle["models"]["alluvial_flows"]["links"]), 15)
         self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["phases"]), 2)
         self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["prevalence_stats"]), 6)
@@ -62,7 +62,7 @@ class RegenSwkPipelineTests(unittest.TestCase):
 
         geo = json.loads((OUT_DIR / "regen_map.geojson").read_text(encoding="utf-8"))
         self.assertEqual(geo["type"], "FeatureCollection")
-        self.assertEqual(len(geo["features"]), 18)
+        self.assertEqual(len(geo["features"]), 19)
 
     def test_astro_dist_built_with_bundle_and_geojson(self):
         self.assertTrue((DIST_DIR / "index.html").is_file(), "Astro dist/index.html missing")
@@ -112,6 +112,13 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertIn("Radja Air Haji", html)
         self.assertIn("Radja Tarusan", html)
         self.assertIn("Dato Bendahara", html)
+        self.assertIn("Rajo Duo Selo", html)
+        self.assertIn("Limo Kaum", html)
+        self.assertIn("Indermasyah", html)
+        self.assertIn("Gagar Alam", html)
+        self.assertIn("Puteri Jamilan", html)
+        self.assertIn("Radja Suruaso", html)
+        self.assertIn("Touan Kali", html)
 
         yr_tags = re.findall(r'<text\b([^>]*class="[^"]*tl-yr-lbl[^"]*"[^>]*)>\s*(\d{4})\s*</text>', html)
         self.assertGreater(len(yr_tags), 30)
