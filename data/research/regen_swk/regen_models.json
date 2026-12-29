@@ -1,7 +1,7 @@
 {
   "tenure_lifelines": {
     "min_year": 1660,
-    "max_year": 1764,
+    "max_year": 1799,
     "records": [
       {
         "id": "TLF-01",
@@ -436,65 +436,98 @@
         "event_rupture": false,
         "locator": "GM VII L825, L17404, L24394; inv. 8504_0285",
         "duration_years": 8
+      },
+      {
+        "id": "TLF-34",
+        "name": "Panglima Radja Djalil / Jelel (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima of Koning van Padang",
+        "start_year": 1780,
+        "end_year": 1782,
+        "outcome": "DIMAKZULKAN_AFGESET",
+        "outcome_label": "Digulingkan penduduk Pauh & Koto Tangah pasca-evakuasi EIC (Mar 1782)",
+        "event_rupture": true,
+        "locator": "E. Netscher 1881; Kathirithamby 1965 hlm. 318",
+        "duration_years": 2
+      },
+      {
+        "id": "TLF-35",
+        "name": "Dato Nansatie & 4 Regent Sungai Pagu (1779)",
+        "polity": "SUNGAI_PAGU",
+        "role": "Keempat Regent Sungai Pagu",
+        "start_year": 1779,
+        "end_year": 1784,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Menandatangani kesaksian bersumpah di hadapan F. van Kempen (1779)",
+        "event_rupture": false,
+        "collective_title": true,
+        "locator": "NL-HaNA 1.04.02 inv. 8577_0063",
+        "duration_years": 5
       }
     ],
     "survival_summary": {
-      "individual_count": 28,
-      "rupture_count": 9,
+      "individual_count": 29,
+      "rupture_count": 10,
       "median_duration_years": 11,
       "checkpoints_pct": {
-        "5": 89.0,
-        "10": 71.5,
-        "15": 66.0,
-        "20": 59.4,
-        "30": 59.4
+        "5": 85.8,
+        "10": 68.9,
+        "15": 63.6,
+        "20": 57.3,
+        "30": 57.3
       },
       "km_steps": [
         {
           "year": 0,
           "survival_pct": 100.0,
-          "at_risk": 28,
+          "at_risk": 29,
           "events": 0
         },
         {
           "year": 1,
-          "survival_pct": 92.9,
-          "at_risk": 28,
+          "survival_pct": 93.1,
+          "at_risk": 29,
           "events": 2
         },
         {
+          "year": 2,
+          "survival_pct": 89.5,
+          "at_risk": 26,
+          "events": 1
+        },
+        {
           "year": 5,
-          "survival_pct": 89.0,
+          "survival_pct": 85.8,
           "at_risk": 24,
           "events": 1
         },
         {
           "year": 7,
-          "survival_pct": 80.5,
+          "survival_pct": 77.6,
           "at_risk": 21,
           "events": 2
         },
         {
           "year": 8,
-          "survival_pct": 76.3,
+          "survival_pct": 73.5,
           "at_risk": 19,
           "events": 1
         },
         {
           "year": 9,
-          "survival_pct": 71.5,
+          "survival_pct": 68.9,
           "at_risk": 16,
           "events": 1
         },
         {
           "year": 13,
-          "survival_pct": 66.0,
+          "survival_pct": 63.6,
           "at_risk": 13,
           "events": 1
         },
         {
           "year": 16,
-          "survival_pct": 59.4,
+          "survival_pct": 57.3,
           "at_risk": 10,
           "events": 1
         }
@@ -503,12 +536,12 @@
         "early_n": 10,
         "early_median": 29.5,
         "early_ruptures": 1,
-        "late_n": 18,
-        "late_median": 7.5,
-        "late_ruptures": 8,
-        "mann_whitney_u": 167.0,
+        "late_n": 19,
+        "late_median": 7.0,
+        "late_ruptures": 9,
+        "mann_whitney_u": 177.0,
         "p_duration": 0.0002,
-        "p_rupture": 0.098
+        "p_rupture": 0.0976
       },
       "method_note": "Estimasi langkah Kaplan-Meier atas 17 pemegang jabatan individual (di luar gelar kolektif Dato Siri Nara): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
     }

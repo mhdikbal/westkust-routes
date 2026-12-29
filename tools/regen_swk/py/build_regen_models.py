@@ -425,6 +425,31 @@ TENURE_RECORDS = [
         "event_rupture": False,
         "locator": "GM VII L825, L17404, L24394; inv. 8504_0285",
     },
+    {
+        "id": "TLF-34",
+        "name": "Panglima Radja Djalil / Jelel (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima of Koning van Padang",
+        "start_year": 1780,
+        "end_year": 1782,
+        "outcome": "DIMAKZULKAN_AFGESET",
+        "outcome_label": "Digulingkan penduduk Pauh & Koto Tangah pasca-evakuasi EIC (Mar 1782)",
+        "event_rupture": True,
+        "locator": "E. Netscher 1881; Kathirithamby 1965 hlm. 318",
+    },
+    {
+        "id": "TLF-35",
+        "name": "Dato Nansatie & 4 Regent Sungai Pagu (1779)",
+        "polity": "SUNGAI_PAGU",
+        "role": "Keempat Regent Sungai Pagu",
+        "start_year": 1779,
+        "end_year": 1784,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Menandatangani kesaksian bersumpah di hadapan F. van Kempen (1779)",
+        "event_rupture": False,
+        "collective_title": True,
+        "locator": "NL-HaNA 1.04.02 inv. 8577_0063",
+    },
 ]
 
 ALLUVIAL_NODES = [
@@ -597,7 +622,7 @@ def build_tenure_lifelines() -> dict:
 
     return {
         "min_year": 1660,
-        "max_year": 1764,
+        "max_year": 1799,
         "records": records,
         "survival_summary": {
             "individual_count": n_total,

@@ -325,8 +325,8 @@ mod tests {
         assert!(res.is_ok(), "build_bundle failed: {:?}", res.err());
         let (_, _, n, t, e, c, m) = res.unwrap();
         assert_eq!(n, 19);
-        assert_eq!(t, 63);
-        assert_eq!(e, 41);
+        assert_eq!(t, 73);
+        assert_eq!(e, 44);
         assert_eq!(c, 13);
         assert_eq!(m, 15);
     }

@@ -6,12 +6,12 @@ const alluvial = models?.alluvial_flows || { nodes: [], links: [] };
 const semantic = models?.semantic_cooccurrence || { window_lines: 3, anchor_labels: {}, prevalence_stats: [], phases: [] };
 const localRoles = models?.local_roles_and_resistance || { council_counts: [], role_typology: [], smuggling_resistance: { stats: {}, cases: [] } };
 
-// --- 1. Alluvial Diagram geometry ---
-const alW = 960;
-const alH = 420;
-const colX = [30, 385, 740];
-const boxW = 190;
-const layerColors = ['#7c4a16', '#1b5e4a', '#1d4e68'];
+// --- 1. Proportional Archival Sankey Diagram geometry ---
+const alW = 980;
+const alH = 470;
+const nodeW = 16;
+const colX = [224, 482, 740];
+const layerColors = ['#8c5319', '#1b5e4a', '#1d4e68'];
 
 const nodesByLayer: Record<number, any[]> = { 0: [], 1: [], 2: [] };
 for (const n of alluvial.nodes) {
@@ -19,21 +19,39 @@ for (const n of alluvial.nodes) {
   nodesByLayer[n.layer].push(n);
 }
 
-const nodePos: Record<string, { x: number; y: number; h: number; layer: number; label: string; sub: string }> = {};
+const nodeWeights: Record<string, number> = {};
+for (const n of alluvial.nodes) {
+  const outW = alluvial.links.filter((x: any) => x.from === n.id).reduce((s: number, x: any) => s + x.weight, 0);
+  const inW = alluvial.links.filter((x: any) => x.to === n.id).reduce((s: number, x: any) => s + x.weight, 0);
+  nodeWeights[n.id] = Math.max(outW, inW, 1);
+}
+
+const colWeights = [0, 1, 2].map((layer) =>
+  (nodesByLayer[layer] || []).reduce((s: number, n: any) => s + nodeWeights[n.id], 0)
+);
+const maxColWeight = Math.max(...colWeights, 1);
+const maxColItems = Math.max(...[0, 1, 2].map((l) => (nodesByLayer[l] || []).length), 1);
+const unitPx = (alH - 76 - (maxColItems - 1) * 14) / maxColWeight;
+
+const nodePos: Record<string, { x: number; y: number; h: number; layer: number; label: string; sub: string; weight: number; color: string }> = {};
 for (const layer of [0, 1, 2]) {
   const arr = nodesByLayer[layer] || [];
-  const gap = 12;
-  const totalAvail = alH - 44 - (arr.length - 1) * gap;
-  const h = Math.max(38, Math.floor(totalAvail / Math.max(1, arr.length)));
-  arr.forEach((n, idx) => {
+  const gap = 14;
+  const totalH = arr.reduce((s: number, n: any) => s + Math.max(26, nodeWeights[n.id] * unitPx), 0) + (arr.length - 1) * gap;
+  let curY = Math.round(38 + (alH - 52 - totalH) / 2);
+  arr.forEach((n) => {
+    const h = Math.round(Math.max(26, nodeWeights[n.id] * unitPx));
     nodePos[n.id] = {
       x: colX[layer],
-      y: 28 + idx * (h + gap),
+      y: curY,
       h,
       layer,
       label: n.label,
       sub: n.sub,
+      weight: nodeWeights[n.id],
+      color: layerColors[layer],
     };
+    curY += h + gap;
   });
 }
 
@@ -44,21 +62,25 @@ const alRibbons = alluvial.links.map((lk: any, idx: number) => {
   const dst = nodePos[lk.to];
   const outDeg = alluvial.links.filter((x: any) => x.from === lk.from).reduce((s: number, x: any) => s + x.weight, 0);
   const inDeg = alluvial.links.filter((x: any) => x.to === lk.to).reduce((s: number, x: any) => s + x.weight, 0);
-  const sh = (src.h - 10) * (lk.weight / Math.max(1, outDeg));
-  const dh = (dst.h - 10) * (lk.weight / Math.max(1, inDeg));
-  const y1 = src.y + 5 + (outOffsets[lk.from] || 0) + sh / 2;
-  const y2 = dst.y + 5 + (inOffsets[lk.to] || 0) + dh / 2;
+  const sh = src.h * (lk.weight / Math.max(1, outDeg));
+  const dh = dst.h * (lk.weight / Math.max(1, inDeg));
+  const y1Top = src.y + (outOffsets[lk.from] || 0);
+  const y1Bot = y1Top + sh;
+  const y2Top = dst.y + (inOffsets[lk.to] || 0);
+  const y2Bot = y2Top + dh;
   outOffsets[lk.from] = (outOffsets[lk.from] || 0) + sh;
   inOffsets[lk.to] = (inOffsets[lk.to] || 0) + dh;
-  const x1 = src.x + boxW;
+  const x1 = src.x + nodeW;
   const x2 = dst.x;
   const mx = ((x1 + x2) / 2).toFixed(1);
   return {
     idx,
     ...lk,
-    d: `M ${x1},${y1.toFixed(1)} C ${mx},${y1.toFixed(1)} ${mx},${y2.toFixed(1)} ${x2},${y2.toFixed(1)}`,
-    sw: Number(Math.max(4, Math.min(18, (sh + dh) / 2)).toFixed(1)),
-    color: layerColors[src.layer] || '#1b5e4a',
+    fromLabel: src.label,
+    toLabel: dst.label,
+    d: `M ${x1},${y1Top.toFixed(1)} C ${mx},${y1Top.toFixed(1)} ${mx},${y2Top.toFixed(1)} ${x2},${y2Top.toFixed(1)} L ${x2},${y2Bot.toFixed(1)} C ${mx},${y2Bot.toFixed(1)} ${mx},${y1Bot.toFixed(1)} ${x1},${y1Bot.toFixed(1)} Z`,
+    srcColor: src.color,
+    dstColor: dst.color,
   };
 });
 
@@ -116,28 +138,90 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
       Aliran tiga lapis berikut memperlihatkan bagaimana struktur kepemimpinan lokal sebelum kedatangan VOC berubah di bawah Kompeni dan perangkat kendali apa yang bekerja di tiap wilayah. Klik salah satu pita untuk membaca penjelasannya.
     </div>
     <div class="tl-svg-wrap">
-      <svg viewBox={`0 0 ${alW} ${alH}`} class="full-svg" role="img" aria-label="Diagram Alluvial perubahan kelembagaan">
-        <text x={colX[0]} y="16" font-size="11" font-weight="700" fill="#7c4a16">1. STRUKTUR PRA-VOC</text>
-        <text x={colX[1]} y="16" font-size="11" font-weight="700" fill="#1b5e4a">2. BENTUK MASA VOC</text>
-        <text x={colX[2]} y="16" font-size="11" font-weight="700" fill="#1d4e68">3. PERANGKAT KENDALI</text>
-        {alRibbons.map((rb: any) => (
-          <path
-            d={rb.d}
-            fill="none"
-            stroke={rb.color}
-            stroke-width={rb.sw}
-            stroke-opacity="0.28"
-            class="al-ribbon"
-            data-al-idx={rb.idx}
-          />
-        ))}
-        {Object.entries(nodePos).map(([id, np]) => (
-          <g class="al-node" data-al-node={id}>
-            <rect x={np.x} y={np.y} width={boxW} height={np.h} rx="5" fill="#fffdf8" stroke={layerColors[np.layer]} stroke-width="1.6" />
-            <text x={np.x + 8} y={np.y + 17} font-size="10.2" font-weight="700" fill="#162420">{np.label}</text>
-            <text x={np.x + 8} y={np.y + 30} font-size="8.7" fill="#5d5245">{np.sub}</text>
-          </g>
-        ))}
+      <svg viewBox={`0 0 ${alW} ${alH}`} class="full-svg sankey-svg" role="img" aria-label="Diagram Sankey proporsional perubahan kelembagaan">
+        <defs>
+          {alRibbons.map((rb: any) => (
+            <linearGradient id={`sankey-grad-${rb.idx}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color={rb.srcColor} />
+              <stop offset="100%" stop-color={rb.dstColor} />
+            </linearGradient>
+          ))}
+        </defs>
+
+        <g class="sankey-headers">
+          <rect x={colX[0] - 110} y="6" width="126" height="20" rx="4" fill="#f7efe5" stroke="#dec7ae" />
+          <text x={colX[0] - 47} y="19.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c4a16">1. STRUKTUR PRA-VOC</text>
+
+          <rect x={colX[1] - 62} y="6" width="140" height="20" rx="4" fill="#eaf3ee" stroke="#bdd6c9" />
+          <text x={colX[1] + nodeW / 2} y="19.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5e4a">2. BENTUK MASA VOC</text>
+
+          <rect x={colX[2]} y="6" width="146" height="20" rx="4" fill="#e9f1f5" stroke="#b9cfdb" />
+          <text x={colX[2] + 73} y="19.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4e68">3. PERANGKAT KENDALI</text>
+        </g>
+
+        <g class="sankey-ribbons">
+          {alRibbons.map((rb: any) => (
+            <path
+              d={rb.d}
+              fill={`url(#sankey-grad-${rb.idx})`}
+              fill-opacity="0.30"
+              stroke={`url(#sankey-grad-${rb.idx})`}
+              stroke-opacity="0.45"
+              stroke-width="0.8"
+              class="al-ribbon"
+              data-al-idx={rb.idx}
+              data-from={rb.from}
+              data-to={rb.to}
+            />
+          ))}
+        </g>
+
+        <g class="sankey-nodes">
+          {Object.entries(nodePos).map(([id, np]) => (
+            <g class="al-node" data-al-node={id} tabindex="0">
+              <rect
+                x={np.x}
+                y={np.y}
+                width={nodeW}
+                height={np.h}
+                rx="4"
+                fill={np.color}
+                stroke="#fffdf8"
+                stroke-width="1.5"
+                class="sn-bar"
+              />
+              {np.layer === 0 && (
+                <g class="sn-lbl">
+                  <text x={np.x - 10} y={np.y + np.h / 2 - 2} text-anchor="end" font-size="10.4" font-weight="700" fill="#162420">{np.label}</text>
+                  <text x={np.x - 10} y={np.y + np.h / 2 + 10.5} text-anchor="end" font-size="8.6" fill="#5d5245">{np.sub}</text>
+                </g>
+              )}
+              {np.layer === 1 && (
+                <g class="sn-lbl" style="pointer-events:none;">
+                  <rect
+                    x={np.x + nodeW / 2 - 84}
+                    y={np.y + np.h / 2 - 14}
+                    width="168"
+                    height="28"
+                    rx="4"
+                    fill="#fffdf8"
+                    fill-opacity="0.90"
+                    stroke="#ddd2bf"
+                    stroke-width="0.9"
+                  />
+                  <text x={np.x + nodeW / 2} y={np.y + np.h / 2 - 2} text-anchor="middle" font-size="9.6" font-weight="700" fill="#162420">{np.label}</text>
+                  <text x={np.x + nodeW / 2} y={np.y + np.h / 2 + 9.5} text-anchor="middle" font-size="8.0" fill="#5d5245">{np.sub}</text>
+                </g>
+              )}
+              {np.layer === 2 && (
+                <g class="sn-lbl">
+                  <text x={np.x + nodeW + 10} y={np.y + np.h / 2 - 2} text-anchor="start" font-size="10.2" font-weight="700" fill="#162420">{np.label}</text>
+                  <text x={np.x + nodeW + 10} y={np.y + np.h / 2 + 10.5} text-anchor="start" font-size="8.5" fill="#5d5245">{np.sub}</text>
+                </g>
+              )}
+            </g>
+          ))}
+        </g>
       </svg>
     </div>
     <div class="lf-detail" id="al-detail-box">
@@ -263,8 +347,11 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
     border-radius: 5px; padding: 10px 13px; font-size: 0.83rem;
   }
   .lf-kicker { font-size: 0.7rem; font-weight: 700; color: var(--crimson); margin-bottom: 4px; }
-  .al-ribbon { cursor: pointer; transition: stroke-opacity 0.15s ease; }
-  .al-ribbon:hover, .al-ribbon.active { stroke-opacity: 0.85; }
+  .al-ribbon { cursor: pointer; transition: fill-opacity 0.18s ease, stroke-opacity 0.18s ease; }
+  .al-ribbon.is-dimmed { fill-opacity: 0.07; stroke-opacity: 0.12; }
+  .al-ribbon:hover, .al-ribbon.active { fill-opacity: 0.76; stroke-opacity: 0.92; }
+  .al-node { cursor: pointer; }
+  .al-node.active .sn-bar, .al-node:hover .sn-bar { stroke: #162420; stroke-width: 2.2; }
   .sem-top { display: grid; gap: 10px; margin-bottom: 12px; }
   .sem-anchor-btns { display: flex; flex-wrap: wrap; gap: 6px; }
   .sem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 12px; }
@@ -320,20 +407,62 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
         });
       });
 
-      // 1. Alluvial click
+      // 1. Sankey / Alluvial interactive highlight
+      const sankeySvg = sec.querySelector('.sankey-svg');
       const ribbons = Array.from(sec.querySelectorAll('.al-ribbon'));
+      const alNodes = Array.from(sec.querySelectorAll('.al-node'));
       const alBody = document.getElementById('al-detail-body');
+
+      function resetSankeyHighlight() {
+        ribbons.forEach((el) => { el.classList.remove('active'); el.classList.remove('is-dimmed'); });
+        alNodes.forEach((el) => el.classList.remove('active'));
+      }
+
       function showAl(idx) {
         const rb = alRibbons.find((it) => it.idx === idx);
         if (!rb || !alBody) return;
-        ribbons.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-al-idx') || '-1', 10) === idx));
-        alBody.innerHTML = `<strong>${esc(rb.polities)}</strong>: ${esc(rb.note)}`;
+        ribbons.forEach((el) => {
+          const hit = parseInt(el.getAttribute('data-al-idx') || '-1', 10) === idx;
+          el.classList.toggle('active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+        alNodes.forEach((el) => {
+          const nid = el.getAttribute('data-al-node');
+          el.classList.toggle('active', nid === rb.from || nid === rb.to);
+        });
+        alBody.innerHTML =
+          `<strong>${esc(rb.polities)}</strong> <span class="mono" style="font-size:0.74rem;color:#5d5245;">(${esc(rb.fromLabel)} → ${esc(rb.toLabel)})</span><br>` +
+          `${esc(rb.note)}`;
       }
+
+      function showAlNode(nodeId) {
+        const connected = alRibbons.filter((r) => r.from === nodeId || r.to === nodeId);
+        if (!connected.length || !alBody) return;
+        ribbons.forEach((el) => {
+          const hit = el.getAttribute('data-from') === nodeId || el.getAttribute('data-to') === nodeId;
+          el.classList.toggle('active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+        alNodes.forEach((el) => el.classList.toggle('active', el.getAttribute('data-al-node') === nodeId));
+        alBody.innerHTML = connected
+          .map((rb) => `<strong>${esc(rb.polities)}</strong> (${esc(rb.fromLabel)} → ${esc(rb.toLabel)}): ${esc(rb.note)}`)
+          .join('<br>');
+      }
+
       ribbons.forEach((el) => {
         const idx = parseInt(el.getAttribute('data-al-idx') || '0', 10);
         el.addEventListener('click', () => showAl(idx));
         el.addEventListener('mouseenter', () => showAl(idx));
       });
+      alNodes.forEach((el) => {
+        const nid = el.getAttribute('data-al-node') || '';
+        el.addEventListener('click', () => showAlNode(nid));
+        el.addEventListener('mouseenter', () => showAlNode(nid));
+      });
+      if (sankeySvg) {
+        sankeySvg.addEventListener('mouseleave', resetSankeyHighlight);
+      }
+      if (alRibbons.length) showAl(0);
 
       // 3. Semantic Co-occurrence (6 anchors)
       let activeAnchor = 'PANGLIMA';

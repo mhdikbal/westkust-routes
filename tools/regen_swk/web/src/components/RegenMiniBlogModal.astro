@@ -60,12 +60,12 @@ const REGEN_ELITE_IDS = new Set([
   'EL-14', 'EL-16', 'EL-17', 'EL-18', 'EL-19', 'EL-20', 'EL-21', 'EL-25',
   'EL-26', 'EL-27', 'EL-28', 'EL-29', 'EL-30', 'EL-31',
   'EL-32', 'EL-33', 'EL-34', 'EL-35', 'EL-36',
-  'EL-37', 'EL-39', 'EL-40', 'EL-41',
+  'EL-37', 'EL-39', 'EL-40', 'EL-41', 'EL-42', 'EL-44',
 ]);
 
 function parsePeriodRange(periodLabel: string): [number, number] {
   const matches = String(periodLabel || '').match(/\d{4}/g);
-  if (!matches || !matches.length) return [1660, 1764];
+  if (!matches || !matches.length) return [1660, 1799];
   const nums = matches.map((m) => parseInt(m, 10));
   return [nums[0], nums[nums.length - 1]];
 }
@@ -77,6 +77,7 @@ const ADAT_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start:
     { name: 'Datu Bandhara Radja Darat, Maharadja Leli, Radja Budjang, Radja Boumy, Radja Manningtan, Abdul Carim, & Radja Indraboumy', role: 'Datu Bandhara (Hooft de Justitie) & Para Penghulu Padang 1705–1713', start: 1705, end: 1713, locator: 'GM VI L16262-16294, L32100, L34544; inv. 8504_0180-0186' },
     { name: 'Datoe Maradja Bezaar (Datu Bandhara 1714), Radja Adil, & Pongloe Radja Alam (1716)', role: 'Datu Bandhara & Penghulu Garis Suku Balaimansiang / Samague', start: 1714, end: 1726, locator: 'NL-HaNA 1.04.02 inv. 8377_0171; inv. 8505_0030; GM VIII L2179' },
     { name: 'Dewan 12 Penghulu Padang, Wackiel Bandhara Marah Indo (1756), & Bandhara Soetan Boengsoe (1762)', role: 'Dewan Penghulu & Pejabat Bandhara Mendampingi Regent Padang', start: 1744, end: 1764, locator: 'GM XII–XIII; NL-HaNA 1.04.02 inv. 8559_0016; inv. 8569_0184' },
+    { name: 'Tengku Bendahara Padang, Radja Djohan (Hoofd-Panghoeloe Pauh), & 5 Kepala Padang', role: 'Bendahara & Dewan Penghulu Padang–Pauh (Masa Penyerahan EIC 1781–1799)', start: 1780, end: 1799, locator: 'Botham Letter 12 Okt 1781; Kathirithamby 1965 hlm. 315; E. Netscher 1881' },
   ],
   SALIDO: [
     { name: 'Dewan 8 Penghulu Salido (4 Salido + 4 Ampek Suku: Maleyo, Tigalares, Panny, Campey)', role: 'Hooge Raad & Dewan Penghulu Adat Salido', start: 1687, end: 1759, locator: 'NL-HaNA 1.04.02 inv. 8492_0260-0262; inv. 8564_0133' },

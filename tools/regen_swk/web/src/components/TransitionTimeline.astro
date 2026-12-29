@@ -4,7 +4,7 @@ import RegenIcon from './RegenIcon.astro';
 const {
   transitions,
   councilCounts = [],
-  tenureLifelines = { min_year: 1660, max_year: 1764, records: [], survival_summary: {} },
+  tenureLifelines = { min_year: 1660, max_year: 1799, records: [], survival_summary: {} },
 } = Astro.props as {
   transitions: any[];
   councilCounts?: any[];
@@ -12,19 +12,19 @@ const {
 };
 
 const ZONES = [
-  { key: 'BARUS', label: 'Barus · Radja Baros & 9→4 Regenten', color: '#5b3f82', tint: '#f6f3fa' },
-  { key: 'TIKU', label: 'Tiku · Eerste Regent & 6 Penghulu', color: '#8f6415', tint: '#faf7ee' },
-  { key: 'PARIAMAN', label: 'Pariaman · Hoofdregent & 12 Regenten', color: '#a34717', tint: '#fcf5ef' },
-  { key: 'PADANG', label: 'Padang · Panglima→Regent & 12 Penghulu', color: '#8f2326', tint: '#fbf4f2' },
-  { key: 'TARUSAN_BAYANG', label: 'Tarusan & Bayang · Radja & 8 Penghulu', color: '#6b4f2d', tint: '#f9f5ee' },
-  { key: 'SALIDO', label: 'Salido · Gouverneur Siri Nara & 8 Penghulu', color: '#1b5e4a', tint: '#f3f8f5' },
-  { key: 'PAINAN', label: 'Painan · Vrijheer→Hooft Regent & 4→2', color: '#8c5a12', tint: '#fcf7ec' },
-  { key: 'BANDA_AIR_HAJI', label: 'Banda X & Air Haji · Radja & 4 Mantri', color: '#2b6a6c', tint: '#f1f8f8' },
-  { key: 'SUNGAI_PAGU', label: 'Sungai Pagu · 4 Hoofdregenten (4 Suku)', color: '#7a4988', tint: '#f8f3fa' },
-  { key: 'INDRAPURA', label: 'Indrapura · Sultan/Keizer & 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
-  { key: 'LIMO_KAUM', label: 'Limo Kaum · Rajo Duo Selo', color: '#7b3e19', tint: '#faf3ec' },
-  { key: 'PAGARUYUNG', label: 'Pagaruyung–Suruaso · Yang Dipertuan', color: '#9a6b12', tint: '#fbf8ed' },
-  { key: 'RANTAU_TIMUR', label: 'Lima Puluh–Patapahan–Siak · Dato Bendahara', color: '#1f6f5b', tint: '#eef6f3' },
+  { key: 'BARUS', title: 'Barus', sub: 'Radja Baros & 9→4 Regenten', label: 'Barus · Radja Baros & 9→4 Regenten', color: '#5b3f82', tint: '#f6f3fa' },
+  { key: 'TIKU', title: 'Tiku', sub: 'Eerste Regent & 6 Penghulu', label: 'Tiku · Eerste Regent & 6 Penghulu', color: '#8f6415', tint: '#faf7ee' },
+  { key: 'PARIAMAN', title: 'Pariaman', sub: 'Hoofdregent & 12 Regenten', label: 'Pariaman · Hoofdregent & 12 Regenten', color: '#a34717', tint: '#fcf5ef' },
+  { key: 'PADANG', title: 'Padang', sub: 'Panglima→Regent & 12 Penghulu', label: 'Padang · Panglima→Regent & 12 Penghulu', color: '#8f2326', tint: '#fbf4f2' },
+  { key: 'TARUSAN_BAYANG', title: 'Tarusan & Bayang', sub: 'Radja & 8 Penghulu', label: 'Tarusan & Bayang · Radja & 8 Penghulu', color: '#6b4f2d', tint: '#f9f5ee' },
+  { key: 'SALIDO', title: 'Salido', sub: 'Gouverneur Siri Nara & 8', label: 'Salido · Gouverneur Siri Nara & 8 Penghulu', color: '#1b5e4a', tint: '#f3f8f5' },
+  { key: 'PAINAN', title: 'Painan', sub: 'Vrijheer→Hooft Regent & 4→2', label: 'Painan · Vrijheer→Hooft Regent & 4→2', color: '#8c5a12', tint: '#fcf7ec' },
+  { key: 'BANDA_AIR_HAJI', title: 'Banda X & Air Haji', sub: 'Radja & 4 Mantri', label: 'Banda X & Air Haji · Radja & 4 Mantri', color: '#2b6a6c', tint: '#f1f8f8' },
+  { key: 'SUNGAI_PAGU', title: 'Sungai Pagu', sub: '4 Hoofdregenten (4 Suku)', label: 'Sungai Pagu · 4 Hoofdregenten (4 Suku)', color: '#7a4988', tint: '#f8f3fa' },
+  { key: 'INDRAPURA', title: 'Indrapura', sub: 'Sultan/Keizer & 20 Mantri', label: 'Indrapura · Sultan/Keizer & 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
+  { key: 'LIMO_KAUM', title: 'Limo Kaum', sub: 'Rajo Duo Selo', label: 'Limo Kaum · Rajo Duo Selo', color: '#7b3e19', tint: '#faf3ec' },
+  { key: 'PAGARUYUNG', title: 'Pagaruyung–Suruaso', sub: 'Yang Dipertuan', label: 'Pagaruyung–Suruaso · Yang Dipertuan', color: '#9a6b12', tint: '#fbf8ed' },
+  { key: 'RANTAU_TIMUR', title: 'Lima Puluh–Patapahan–Siak', sub: 'Dato Bendahara & Penghulu', label: 'Lima Puluh–Patapahan–Siak · Dato Bendahara', color: '#1f6f5b', tint: '#eef6f3' },
 ];
 
 const ZONE_TO_LANE: Record<string, string> = {
@@ -105,19 +105,21 @@ const SHORT_BAR_LABELS: Record<string, string> = {
   'TLF-31': 'JDP Sultan Indermasyah',
   'TLF-32': 'Gagar Alam & Puteri Jamilan',
   'TLF-33': 'Radja Suruaso',
+  'TLF-34': 'Panglima Radja Djalil',
+  'TLF-35': 'Dato Nansatie (4 Regent)',
 };
 
 const chartW = 980;
 const chartH = 1090;
-const padL = 228;
-const padR = 36;
+const padL = 176;
+const padR = 30;
 const padT = 18;
 const padB = 42;
 const plotW = chartW - padL - padR;
 const plotH = chartH - padT - padB;
 const laneH = plotH / ZONES.length;
 const minYear = 1660;
-const maxYear = 1766;
+const maxYear = 1802;
 
 function xForYear(y: number): number {
   const clamped = Math.max(minYear, Math.min(maxYear, y));
@@ -257,7 +259,7 @@ const tlPadB = 34;
 const tlH = tlPadT + lfRecords.length * tlRowH + tlPadB;
 const tlPlotW = tlW - tlPadL - tlPadR;
 const lfMinY = tenureLifelines?.min_year || 1660;
-const lfMaxY = tenureLifelines?.max_year || 1764;
+const lfMaxY = tenureLifelines?.max_year || 1799;
 const xYearLf = (yr: number) => tlPadL + ((Math.max(lfMinY, Math.min(lfMaxY, yr)) - lfMinY) / (lfMaxY - lfMinY)) * tlPlotW;
 
 const occRight0: Record<string, number> = {};
@@ -315,7 +317,7 @@ for (const [lk, arr] of Object.entries(byLaneLf)) {
 }
 const tlRows = tlRowsRaw;
 
-const tlTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755].map((y) => ({ y, x: Number(xYearLf(y).toFixed(1)) }));
+const tlTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755, 1770, 1785, 1799].map((y) => ({ y, x: Number(xYearLf(y).toFixed(1)) }));
 
 const kmW = 420;
 const kmH = 155;
@@ -344,7 +346,7 @@ if (kmSteps.length) {
   kmPath += ` L ${kmX(kmMaxX).toFixed(1)},${prevY.toFixed(1)}`;
 }
 
-const yearTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755, 1765].map((y) => ({
+const yearTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755, 1770, 1785, 1799].map((y) => ({
   y,
   x: Number(xForYear(y).toFixed(1)),
 }));
@@ -359,7 +361,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
   <div class="section-head">
     <h2>
       <RegenIcon name="scroll" size={20} />
-      2. Linimasa Terpadu: Pergeseran Regen, Jumlah Penghulu/Mantri, &amp; Masa Jabatan Elite (1661–1764)
+      2. Linimasa Terpadu: Pergeseran Regen, Jumlah Penghulu/Mantri, &amp; Masa Jabatan Elite (1661–1799)
     </h2>
     <span class="meta">Arahkan kursor untuk pratinjau · <strong>klik titik, pil, atau batang nama</strong> untuk membuka Mini-Blog Arsip &amp; daftar Datuk/Regen</span>
   </div>
@@ -387,8 +389,9 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         {lanes.map((l) => (
           <g>
             <rect x={padL} y={l.y0} width={plotW} height={l.laneH} fill={l.tint} stroke="#e7dfd0" stroke-width="0.8" />
-            <circle cx="12" cy={l.cy} r="4.8" fill={l.color} />
-            <text x="22" y={l.cy + 3.5} font-size="10.0" font-weight="600" fill="#2c2620">{l.label}</text>
+            <circle cx="10" cy={l.cy} r="4.5" fill={l.color} />
+            <text x="20" y={l.cy - 2} font-size="9.6" font-weight="700" fill="#231e17">{l.title}</text>
+            <text x="20" y={l.cy + 9.5} font-size="8.0" fill="#5d5245">{l.sub}</text>
           </g>
         ))}
 
