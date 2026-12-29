@@ -1,7 +1,7 @@
 {
   "corpus": {
-    "holders": 560,
-    "edges": 499,
+    "holders": 571,
+    "edges": 507,
     "places": 55
   },
   "exp1_time_warping": [
@@ -12,34 +12,34 @@
       "share_1705_1717_pct": 6.03,
       "share_1765_1799_pct": 17.09,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 21.55
+      "p95_holders_per_unit_y": 21.45
     },
     {
       "alpha": 0.5,
       "strictly_monotone": true,
       "min_dy_per_year": 0.4523,
-      "share_1705_1717_pct": 16.79,
-      "share_1765_1799_pct": 9.48,
+      "share_1705_1717_pct": 16.68,
+      "share_1765_1799_pct": 9.46,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 20.35
+      "p95_holders_per_unit_y": 20.25
     },
     {
       "alpha": 0.65,
       "strictly_monotone": true,
       "min_dy_per_year": 0.3166,
-      "share_1705_1717_pct": 20.02,
-      "share_1765_1799_pct": 7.2,
+      "share_1705_1717_pct": 19.87,
+      "share_1765_1799_pct": 7.18,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 20.5
+      "p95_holders_per_unit_y": 20.55
     },
     {
       "alpha": 0.75,
       "strictly_monotone": true,
       "min_dy_per_year": 0.2261,
-      "share_1705_1717_pct": 22.17,
-      "share_1765_1799_pct": 5.68,
+      "share_1705_1717_pct": 22.0,
+      "share_1765_1799_pct": 5.65,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 20.4
+      "p95_holders_per_unit_y": 20.3
     }
   ],
   "exp2_2d_layouts": {
@@ -64,7 +64,7 @@
         "total_edge_len_px": 26278.0,
         "canvas_w": 2504.2,
         "canvas_h": 3850.0,
-        "runtime_ms": 4.1
+        "runtime_ms": 4.12
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 94,
@@ -75,7 +75,7 @@
         "total_edge_len_px": 53932.0,
         "canvas_w": 11627.0,
         "canvas_h": 3850.0,
-        "runtime_ms": 1.69
+        "runtime_ms": 1.77
       },
       "igraph_component_sugiyama": {
         "n_nodes": 94,
@@ -86,53 +86,53 @@
         "total_edge_len_px": 11143.3,
         "canvas_w": 9828.2,
         "canvas_h": 2116.0,
-        "runtime_ms": 1.57
+        "runtime_ms": 1.58
       }
     },
     "kin_forest_94": {
       "baseline_role_grid": {
-        "n_nodes": 138,
-        "n_edges": 80,
+        "n_nodes": 146,
+        "n_edges": 85,
         "edge_crossings": 88,
         "card_overlaps": 0,
-        "mean_edge_len_px": 1544.0,
-        "total_edge_len_px": 123519.4,
+        "mean_edge_len_px": 1493.9,
+        "total_edge_len_px": 126978.2,
         "canvas_w": 1196.0,
-        "canvas_h": 9664.0,
-        "runtime_ms": 0.16
+        "canvas_h": 10174.0,
+        "runtime_ms": 0.2
       },
       "scipy_barycenter_vpsc": {
-        "n_nodes": 138,
-        "n_edges": 80,
-        "edge_crossings": 22,
+        "n_nodes": 146,
+        "n_edges": 85,
+        "edge_crossings": 23,
         "card_overlaps": 0,
-        "mean_edge_len_px": 544.7,
-        "total_edge_len_px": 43573.1,
-        "canvas_w": 2660.0,
-        "canvas_h": 3952.0,
-        "runtime_ms": 4.12
+        "mean_edge_len_px": 550.2,
+        "total_edge_len_px": 46763.2,
+        "canvas_w": 2720.1,
+        "canvas_h": 4156.0,
+        "runtime_ms": 4.03
       },
       "igraph_sugiyama_vpsc": {
-        "n_nodes": 138,
-        "n_edges": 80,
-        "edge_crossings": 0,
+        "n_nodes": 146,
+        "n_edges": 85,
+        "edge_crossings": 3,
         "card_overlaps": 0,
-        "mean_edge_len_px": 573.3,
-        "total_edge_len_px": 45864.2,
-        "canvas_w": 24132.0,
-        "canvas_h": 3952.0,
-        "runtime_ms": 1.26
+        "mean_edge_len_px": 572.1,
+        "total_edge_len_px": 48627.9,
+        "canvas_w": 24620.0,
+        "canvas_h": 4156.0,
+        "runtime_ms": 1.27
       },
       "igraph_component_sugiyama": {
-        "n_nodes": 138,
-        "n_edges": 80,
+        "n_nodes": 146,
+        "n_edges": 85,
         "edge_crossings": 0,
         "card_overlaps": 0,
-        "mean_edge_len_px": 260.5,
-        "total_edge_len_px": 20842.1,
-        "canvas_w": 39258.8,
+        "mean_edge_len_px": 265.3,
+        "total_edge_len_px": 22550.1,
+        "canvas_w": 41614.6,
         "canvas_h": 280.0,
-        "runtime_ms": 1.82
+        "runtime_ms": 1.87
       }
     },
     "salido_all": {
@@ -145,7 +145,7 @@
         "total_edge_len_px": 6026.9,
         "canvas_w": 952.0,
         "canvas_h": 1912.0,
-        "runtime_ms": 0.05
+        "runtime_ms": 0.06
       },
       "scipy_barycenter_vpsc": {
         "n_nodes": 33,
@@ -156,7 +156,7 @@
         "total_edge_len_px": 4584.6,
         "canvas_w": 1440.0,
         "canvas_h": 2422.0,
-        "runtime_ms": 1.63
+        "runtime_ms": 1.6
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 33,
@@ -167,7 +167,7 @@
         "total_edge_len_px": 4781.4,
         "canvas_w": 1440.0,
         "canvas_h": 2422.0,
-        "runtime_ms": 0.26
+        "runtime_ms": 0.25
       },
       "igraph_component_sugiyama": {
         "n_nodes": 33,
@@ -183,81 +183,81 @@
     },
     "full_non_isolates_301": {
       "baseline_role_grid": {
-        "n_nodes": 338,
-        "n_edges": 308,
-        "edge_crossings": 679,
+        "n_nodes": 346,
+        "n_edges": 313,
+        "edge_crossings": 674,
         "card_overlaps": 0,
-        "mean_edge_len_px": 1499.4,
-        "total_edge_len_px": 461822.6,
+        "mean_edge_len_px": 1496.3,
+        "total_edge_len_px": 468354.7,
         "canvas_w": 1196.0,
-        "canvas_h": 15784.0,
-        "runtime_ms": 0.39
+        "canvas_h": 16294.0,
+        "runtime_ms": 0.42
       },
       "scipy_barycenter_vpsc": {
-        "n_nodes": 338,
-        "n_edges": 308,
-        "edge_crossings": 817,
+        "n_nodes": 346,
+        "n_edges": 313,
+        "edge_crossings": 856,
         "card_overlaps": 0,
-        "mean_edge_len_px": 717.2,
-        "total_edge_len_px": 220913.0,
-        "canvas_w": 4807.8,
-        "canvas_h": 8542.0,
-        "runtime_ms": 13.58
+        "mean_edge_len_px": 729.6,
+        "total_edge_len_px": 228375.8,
+        "canvas_w": 4807.9,
+        "canvas_h": 8746.0,
+        "runtime_ms": 13.53
       },
       "igraph_sugiyama_vpsc": {
-        "n_nodes": 338,
-        "n_edges": 308,
-        "edge_crossings": 391,
+        "n_nodes": 346,
+        "n_edges": 313,
+        "edge_crossings": 404,
         "card_overlaps": 0,
-        "mean_edge_len_px": 2274.0,
-        "total_edge_len_px": 700393.7,
-        "canvas_w": 35129.4,
-        "canvas_h": 8542.0,
-        "runtime_ms": 8.47
+        "mean_edge_len_px": 2273.4,
+        "total_edge_len_px": 711589.2,
+        "canvas_w": 36593.4,
+        "canvas_h": 8746.0,
+        "runtime_ms": 8.51
       },
       "igraph_component_sugiyama": {
-        "n_nodes": 338,
-        "n_edges": 308,
+        "n_nodes": 346,
+        "n_edges": 313,
         "edge_crossings": 52,
         "card_overlaps": 0,
-        "mean_edge_len_px": 283.4,
-        "total_edge_len_px": 87291.6,
-        "canvas_w": 33922.6,
+        "mean_edge_len_px": 284.3,
+        "total_edge_len_px": 88999.6,
+        "canvas_w": 36278.4,
         "canvas_h": 2728.0,
-        "runtime_ms": 6.02
+        "runtime_ms": 6.32
       }
     }
   },
   "exp3_3d_layout": {
     "r_min_3d": 2.4,
     "v1_linear_spiral": {
-      "collisions_3d": 1369,
+      "collisions_3d": 1360,
       "min_pair_dist_3d": 0.551,
-      "mean_kin_edge_3d_len": 18.31,
+      "mean_kin_edge_3d_len": 17.28,
       "mean_anchor_drift": 0.54,
       "runtime_ms": 0.0
     },
     "v2_warped_stress_kdtree": {
       "collisions_3d": 0,
-      "min_pair_dist_3d": 2.407,
-      "mean_kin_edge_3d_len": 6.54,
-      "mean_anchor_drift": 9.04,
-      "runtime_ms": 68.83
+      "min_pair_dist_3d": 2.401,
+      "mean_kin_edge_3d_len": 6.38,
+      "mean_anchor_drift": 8.9,
+      "runtime_ms": 69.75
     }
   },
   "exp4_decomposition": {
-    "total_holders": 560,
-    "stratum_a_kin_nodes": 138,
+    "total_holders": 571,
+    "stratum_a_kin_nodes": 146,
     "stratum_b_chain_non_kin": 200,
-    "stratum_c_isolates_raw": 222,
+    "stratum_c_isolates_raw": 225,
     "stratum_c_super_nodes": 66,
-    "initial_nodes_after_folding": 404,
-    "visual_load_reduction_pct": 27.9,
+    "initial_nodes_after_folding": 412,
+    "visual_load_reduction_pct": 27.8,
     "top_super_nodes": [
       {
         "place_id": "PLACE:PADANG",
         "era": "1705-1764",
-        "n_isolates": 33
+        "n_isolates": 32
       },
       {
         "place_id": "PLACE:BAROS",
