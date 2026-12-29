@@ -1,0 +1,321 @@
+{
+  "schema": "eic_post1780_west_sumatra_index_v1",
+  "sources_scanned": 9,
+  "total_lines_scanned": 57593,
+  "jambu_lipo_hits": 0,
+  "entity_line_totals": {
+    "SMUGGLING_TRADE_DIVERSION": 466,
+    "PADANG": 438,
+    "PARIAMAN_TIKU_BARUS": 139,
+    "INDRAPURA_AIR_HAJI": 59,
+    "PULAU_CINGKUK": 57,
+    "REGENT_PENGHULU_ELITES": 54,
+    "EAST_COAST_SIAK_JAMBI_PALEMBANG": 20,
+    "PAGARUYUNG_MINANGKABAU": 17,
+    "PAINAN_SALIDO": 3
+  },
+  "key_post1780_actors": {
+    "Chasse (VOC Padang 1795-1799)": 70,
+    "Francois Le Meme (French Corsair 1793)": 68,
+    "Henry Botham (EIC Expedition 1781)": 56,
+    "Van Kempen (VOC Pulau Cingkuk 1781)": 13,
+    "Capt. John Clements (Ship Glatton 1781)": 12,
+    "Hew Stewart / Fort Marlborough Council (1781)": 4,
+    "L. Harries (EIC Poolo Cinquo 1781)": 3,
+    "Tengku / Dato Bendahara (1781)": 3,
+    "Raddeen Tamonggong & 2 Sons (Pulau Cingkuk 1781)": 2,
+    "Panglima Radja Djalil / Jelel (Padang 1782)": 2
+  },
+  "year_mentions_1780_1799": {
+    "1780": 42,
+    "1781": 100,
+    "1782": 56,
+    "1783": 33,
+    "1784": 24,
+    "1785": 36,
+    "1786": 24,
+    "1787": 27,
+    "1788": 21,
+    "1789": 20,
+    "1790": 15,
+    "1791": 10,
+    "1792": 8,
+    "1793": 23,
+    "1794": 14,
+    "1795": 27,
+    "1796": 8,
+    "1797": 5,
+    "1798": 8,
+    "1799": 10
+  },
+  "catalog_audit_rows": 18,
+  "key_excerpts": [
+    {
+      "source_id": "FM_1781_KETERANGAN",
+      "line": 4,
+      "excerpt": "copy of minute by Henry Botham, presented in ... 25 June 1781"
+    },
+    {
+      "source_id": "FM_1781_KETERANGAN2",
+      "line": 13,
+      "excerpt": "Origin: Sumatra was visited by ships of the first Company voyage. Captain Lancaster reached Achin in 1602 and obtained permission to trade there. A factory was established in 1615, and at around the same time others were established at Tiku, Priaman and Jambi."
+    },
+    {
+      "source_id": "NETSCHER_PADANG_18C",
+      "line": 507,
+      "excerpt": "C) Volgens de legenda van de kaart van Padang (1782), behoorende tot de «Collection of Plans of Ports"
+    },
+    {
+      "source_id": "NETSCHER_PADANG_18C",
+      "line": 508,
+      "excerpt": "\"in the Bast lndies\" door A. Dalrymple, 3e uitgaaf, was Poeloe Tjinko in 1781 bewapend met acht zes-ponders"
+    },
+    {
+      "source_id": "NETSCHER_PADANG_18C",
+      "line": 708,
+      "excerpt": "|            | ,/Padang, the 18 August  |     |     | Ao. 1781.  |     |     | .   | ,  hreef de  | heer  |"
+    },
+    {
+      "source_id": "NETSCHER_PADANG_18C",
+      "line": 712,
+      "excerpt": "//Padang, the 19  August A° 1781.  p dmur etc  hereby  ratify  and"
+    },
+    {
+      "source_id": "BRITISH_WEST_SUMATRA",
+      "line": 10941,
+      "excerpt": "vol.183(29) Establishment at Padang, 5 Sept*1783,"
+    }
+  ],
+  "per_source": [
+    {
+      "source_id": "FM_1781_NO30",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/30.txt",
+      "exists": true,
+      "lines": 20,
+      "years_1780_1799": {
+        "1781": 2,
+        "1798": 1
+      },
+      "entity_line_hits": {
+        "PADANG": 1
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 1,
+        "Capt. John Clements (Ship Glatton 1781)": 1,
+        "Hew Stewart / Fort Marlborough Council (1781)": 1
+      }
+    },
+    {
+      "source_id": "FM_1781_NO36",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/36.txt",
+      "exists": true,
+      "lines": 23,
+      "years_1780_1799": {
+        "1781": 1
+      },
+      "entity_line_hits": {
+        "PADANG": 3,
+        "PULAU_CINGKUK": 1,
+        "REGENT_PENGHULU_ELITES": 1
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 4,
+        "L. Harries (EIC Poolo Cinquo 1781)": 1,
+        "Raddeen Tamonggong & 2 Sons (Pulau Cingkuk 1781)": 1,
+        "Hew Stewart / Fort Marlborough Council (1781)": 1
+      }
+    },
+    {
+      "source_id": "FM_1781_KETERANGAN",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/Sumatra Letters, & c., from Fort Marlborough, 14 ..., 14 Apr 1781 - 8 Sep 1798/keterangan",
+      "exists": true,
+      "lines": 20,
+      "years_1780_1799": {
+        "1781": 3
+      },
+      "entity_line_hits": {
+        "PADANG": 2
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 2,
+        "Capt. John Clements (Ship Glatton 1781)": 1
+      }
+    },
+    {
+      "source_id": "FM_1781_KETERANGAN2",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/Sumatra Letters, & c., from Fort Marlborough, 14 ..., 14 Apr 1781 - 8 Sep 1798/keterangan2",
+      "exists": true,
+      "lines": 22,
+      "years_1780_1799": {
+        "1781": 3,
+        "1785": 1,
+        "1798": 2
+      },
+      "entity_line_hits": {
+        "PADANG": 3,
+        "PULAU_CINGKUK": 1,
+        "PARIAMAN_TIKU_BARUS": 1,
+        "EAST_COAST_SIAK_JAMBI_PALEMBANG": 1,
+        "SMUGGLING_TRADE_DIVERSION": 1
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 3,
+        "L. Harries (EIC Poolo Cinquo 1781)": 1,
+        "Raddeen Tamonggong & 2 Sons (Pulau Cingkuk 1781)": 1
+      }
+    },
+    {
+      "source_id": "FM_1781_DOCX",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/Sumatra Letters, & c., from Fort Marlborough, 14 ..., 14 Apr 1781 - 8 Sep 1798/30/Translasi-Terjemahan-Surat.docx",
+      "exists": true,
+      "lines": 32,
+      "years_1780_1799": {
+        "1781": 2
+      },
+      "entity_line_hits": {
+        "PADANG": 2
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 2,
+        "Capt. John Clements (Ship Glatton 1781)": 2,
+        "Hew Stewart / Fort Marlborough Council (1781)": 2
+      }
+    },
+    {
+      "source_id": "BOTHAM_1781_DOCX",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/translasi-dan-surat-henry-botham.docx",
+      "exists": true,
+      "lines": 12,
+      "years_1780_1799": {
+        "1781": 2
+      },
+      "entity_line_hits": {
+        "PADANG": 2,
+        "INDRAPURA_AIR_HAJI": 2,
+        "REGENT_PENGHULU_ELITES": 3
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 2
+      }
+    },
+    {
+      "source_id": "KEMPEN_1781_RTF",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/Surat-Berita-Penangkapan-Kempen.rtf",
+      "exists": true,
+      "lines": 40578,
+      "years_1780_1799": {
+        "1781": 2,
+        "1782": 4
+      },
+      "entity_line_hits": {
+        "PADANG": 15,
+        "SMUGGLING_TRADE_DIVERSION": 1
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 13,
+        "Van Kempen (VOC Pulau Cingkuk 1781)": 4
+      }
+    },
+    {
+      "source_id": "NETSCHER_PADANG_18C",
+      "epistemic_tier": "KORPUS_CETAK",
+      "file": "docs/Padang in het laatst der XVIIIe.md",
+      "exists": true,
+      "lines": 5600,
+      "years_1780_1799": {
+        "1780": 1,
+        "1781": 17,
+        "1782": 7,
+        "1783": 4,
+        "1784": 5,
+        "1785": 6,
+        "1786": 9,
+        "1787": 7,
+        "1788": 6,
+        "1789": 9,
+        "1790": 10,
+        "1791": 5,
+        "1792": 7,
+        "1793": 17,
+        "1794": 13,
+        "1795": 19,
+        "1796": 7,
+        "1797": 4,
+        "1798": 2,
+        "1799": 6
+      },
+      "entity_line_hits": {
+        "PADANG": 349,
+        "PULAU_CINGKUK": 55,
+        "PAINAN_SALIDO": 2,
+        "PARIAMAN_TIKU_BARUS": 34,
+        "INDRAPURA_AIR_HAJI": 1,
+        "PAGARUYUNG_MINANGKABAU": 4,
+        "EAST_COAST_SIAK_JAMBI_PALEMBANG": 1,
+        "REGENT_PENGHULU_ELITES": 39,
+        "SMUGGLING_TRADE_DIVERSION": 30
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 9,
+        "Van Kempen (VOC Pulau Cingkuk 1781)": 9,
+        "Capt. John Clements (Ship Glatton 1781)": 5,
+        "Francois Le Meme (French Corsair 1793)": 68,
+        "Chasse (VOC Padang 1795-1799)": 70,
+        "Panglima Radja Djalil / Jelel (Padang 1782)": 1
+      }
+    },
+    {
+      "source_id": "BRITISH_WEST_SUMATRA",
+      "epistemic_tier": "EIC_PARALLEL_WITNESS",
+      "file": "docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md",
+      "exists": true,
+      "lines": 11286,
+      "years_1780_1799": {
+        "1780": 41,
+        "1781": 68,
+        "1782": 45,
+        "1783": 29,
+        "1784": 19,
+        "1785": 29,
+        "1786": 15,
+        "1787": 20,
+        "1788": 15,
+        "1789": 11,
+        "1790": 5,
+        "1791": 5,
+        "1792": 1,
+        "1793": 6,
+        "1794": 1,
+        "1795": 8,
+        "1796": 1,
+        "1797": 1,
+        "1798": 3,
+        "1799": 4
+      },
+      "entity_line_hits": {
+        "PADANG": 61,
+        "PAINAN_SALIDO": 1,
+        "PARIAMAN_TIKU_BARUS": 104,
+        "INDRAPURA_AIR_HAJI": 56,
+        "PAGARUYUNG_MINANGKABAU": 13,
+        "EAST_COAST_SIAK_JAMBI_PALEMBANG": 18,
+        "REGENT_PENGHULU_ELITES": 11,
+        "SMUGGLING_TRADE_DIVERSION": 434
+      },
+      "actor_line_hits": {
+        "Henry Botham (EIC Expedition 1781)": 20,
+        "L. Harries (EIC Poolo Cinquo 1781)": 1,
+        "Capt. John Clements (Ship Glatton 1781)": 3,
+        "Panglima Radja Djalil / Jelel (Padang 1782)": 1,
+        "Tengku / Dato Bendahara (1781)": 3
+      }
+    }
+  ]
+}
