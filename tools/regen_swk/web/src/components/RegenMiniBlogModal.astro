@@ -382,6 +382,11 @@ const htrList = (transcriptions || []).map((t: any) => ({
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
+      function safeNaUrl(u) {
+        const s = String(u || '');
+        return /^https:\/\//i.test(s) ? s : '#';
+      }
+
       function matchHtr(locator, laneKey, year) {
         const loc = String(locator || '');
         const invMatches = loc.match(/\b(8\d{3}|7\d{3})\b/g) || [];
@@ -500,7 +505,7 @@ const htrList = (transcriptions || []).map((t: any) => ({
               .join('\n');
           }
           if (htrTransEl) htrTransEl.textContent = htr.translation_id || '';
-          if (naLink) naLink.setAttribute('href', htr.na_url || '#');
+          if (naLink) naLink.setAttribute('href', safeNaUrl(htr.na_url));
           if (jumpBtn) jumpBtn.disabled = false;
         } else {
           currentDocId = '';

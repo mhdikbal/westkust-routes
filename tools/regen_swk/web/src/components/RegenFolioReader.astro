@@ -102,13 +102,18 @@ const { items } = Astro.props as { items: any[] };
       const noteEl = document.getElementById('rg-archival-note');
       if (!btns.length || !htrEl) return;
 
+      function safeNaUrl(u) {
+        const s = String(u || '');
+        return /^https:\/\//i.test(s) ? s : '#';
+      }
+
       function openDoc(docId) {
         const it = items.find((x) => x.doc_id === docId) || items[0];
         if (!it) return;
         btns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-doc-id') === it.doc_id));
         if (codeEl) codeEl.textContent = `${it.doc_id} · ${it.date_label} · ${it.source_tier}`;
         if (titleEl) titleEl.textContent = it.title;
-        if (naLink) naLink.setAttribute('href', it.na_url || '#');
+        if (naLink) naLink.setAttribute('href', safeNaUrl(it.na_url));
         htrEl.textContent = (it.htr_lines || []).map((ln, idx) => `${String(idx + 1).padStart(2, '0')}: ${ln}`).join('\n');
         if (idEl) idEl.textContent = it.translation_id || '';
         if (noteEl) noteEl.textContent = `Catatan Kritis: ${it.archival_note || ''}`;
