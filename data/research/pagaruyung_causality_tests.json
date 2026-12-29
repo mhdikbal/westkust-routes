@@ -1,0 +1,855 @@
+{
+  "schema": "pagaruyung_dyadic_causality_v1",
+  "anti_overclaim_policy": {
+    "banned_words": [
+      "terbukti",
+      "dikonfirmasi",
+      "terkonfirmasi",
+      "mengonfirmasi",
+      "membuktikan",
+      "identik",
+      "mutlak",
+      "tuntas",
+      "confirmed"
+    ],
+    "verdict_scale": [
+      "ATTESTED_PRIMARY",
+      "ATTESTED_INDIRECT_MEDIATED",
+      "SYMBOLIC_PATRONAGE_ONLY",
+      "NON_ATTESTED_IN_CORPUS",
+      "TAMBO_SYMPTOM_ONLY"
+    ],
+    "causality_scale": [
+      "TEMPORAL_PRECEDENCE_CONSISTENT",
+      "MEDIATED_INSTITUTIONAL_ASSOCIATION",
+      "OBSERVATIONAL_CORRELATION_CONFOUNDED",
+      "NULL_OR_INSUFFICIENT_POWER"
+    ]
+  },
+  "anchor_verification": {
+    "PAGARUYUNG_INDRAPURA": {
+      "verified": 3,
+      "total": 3,
+      "details": [
+        "OK: DR 1666-1667 (sapaan epistolari Agha Metcha -> Indrapura) [docs/DR/DR1666-1667.md]",
+        "OK: DR 1673 (poros dinastik Aceh-Indrapura) [docs/DR/DR1673.md]",
+        "OK: Gallop 2015 (klaim Ujung Pagaruyung & adopsi titulatur abad ke-19) [docs/2015-IMW-Minangkabau seals.md]"
+      ]
+    },
+    "PAGARUYUNG_SUNGAI_PAGU": {
+      "verified": 2,
+      "total": 2,
+      "details": [
+        "OK: DR 1673 (asal-usul Mamma Siry Narra Salido dari Sungai Pagu) [docs/DR/DR1673.md]",
+        "OK: Rekam kelembagaan Sungai Pagu (Radja Soucco Ampat / 4 Geslagten) [data/research/regen_swk/office_transitions.csv]"
+      ]
+    },
+    "PAGARUYUNG_PADANG": {
+      "verified": 3,
+      "total": 3,
+      "details": [
+        "OK: GM VII 1718 (koreksi VOC atas rumor pernikahan utusan Suruaso) [docs/GM/GeneraleMissiven_7.md]",
+        "OK: GM VII 1718 (aliansi pernikahan lateral neef Suruaso <-> putri Panglima) [docs/GM/GeneraleMissiven_7.md]",
+        "OK: GLOBALISE v2 inv. 8303/3583/3908 (1779-1789 saksi kontrak Al-Qur'an di Padang) [data/research/globalise_v2_out_of_window_scan.json]"
+      ]
+    },
+    "PAGARUYUNG_SALIDO_PAINAN_BANDAR_X": {
+      "verified": 2,
+      "total": 2,
+      "details": [
+        "OK: DR 1664 (kekerabatan horizontal Salido <-> Bayang & Indrapura) [docs/DR/DR1664.md]",
+        "OK: Struktur dewan penghulu Salido/Painan/Banda Sapuluah [data/research/regen_swk/council_structures.csv]"
+      ]
+    },
+    "PAGARUYUNG_PARIAMAN_TIKU_BARUS_AGAM": {
+      "verified": 2,
+      "total": 2,
+      "details": [
+        "OK: NA 8504_0349 (1713 adopsi politik-adat Putri Jamilan -> Radja Jonhan Ulakan) [data/research/htr_extracts/NL-HaNA_1.04.02_8504_0349.txt]",
+        "OK: GM V (jaringan anak Panglima Padang di Pariaman & Tiku) [docs/GM/GeneraleMissiven_5.md]"
+      ]
+    },
+    "PAGARUYUNG_SIGUNTUR_SITIUNG_JAMBI": {
+      "verified": 3,
+      "total": 3,
+      "details": [
+        "OK: GLOBALISE v2 inv. 1155 (1645 Sitiung -> Pagger Oedjongh 'hun Heere') [data/research/htr_extracts/GLOBALISE_V2_1155_1645_SITIJONGH.txt]",
+        "OK: NA 8450_0087 (1723 formula kaki Gunung Berapi <-> Gallop Fig. 5) [data/research/htr_extracts/NL-HaNA_1.04.02_8450_0087.txt]",
+        "OK: NA 8459_0179 (1732 laporan Hulu Batang Hari / Limun) [data/research/htr_extracts/NL-HaNA_1.04.02_8459_0179.txt]"
+      ]
+    },
+    "PAGARUYUNG_EAST_RANTAU": {
+      "verified": 2,
+      "total": 2,
+      "details": [
+        "OK: Cross-test Gallop-Drakard-VOC (Sultan Abdul Jalil, Buantan, Batu Bara) [data/research/crosstest_gallop_drakard_voc.json]",
+        "OK: Gallop 2015 (patronase cap wakil al-mutlaq / mengaku anak) [docs/2015-IMW-Minangkabau seals.md]"
+      ]
+    },
+    "PAGARUYUNG_JAMBU_LIPO_CTRL": {
+      "verified": 1,
+      "total": 1,
+      "details": [
+        "OK: Model 1-2 Computational Evidence Pack (0/4 stream, p_det=0.9557) [data/research/journal_computational_evidence_pack.json]"
+      ]
+    }
+  },
+  "dyadic_matrix": [
+    {
+      "dyad_id": "PAGARUYUNG_INDRAPURA",
+      "polity_label": "Indrapura (termasuk Anak Sungai / Manjuta)",
+      "printed_cooccur_windows": 4,
+      "printed_year_span": "1661-1668",
+      "curated_surat_hits": 0,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 3,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "SYMBOLIC_PATRONAGE_ONLY",
+      "axis2_adat_structure_verdict": "ATTESTED_INDIRECT_MEDIATED",
+      "axis3_institutional_seal_verdict": "ATTESTED_PRIMARY",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 0,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 2,
+      "printed_hits_econ": 1,
+      "anchors_verified": "3/3",
+      "sample_locators": "DR:DR166.md:L22480 (1661) | DR:DR1666-1667.md:L35452 (1668) | DR:DR1668-1669.md:L14282 (1668) | DR:DR1670-1671.md:L22146 (1667)",
+      "anti_overclaim_summary": "Relasi biologis langsung Pagaruyung-Indrapura tidak terverifikasi di korpus primer; sapaan 'myn soon en soons sonen' (DR 1666-1667) bersifat epistolari/patronase, sedangkan perkawinan dinastik Indrapura yang terverifikasi justru berporos ke Aceh (DR 1673) dan Padang (NA 8496 1692). Kesetaraan gelar 'Keizer' (VOC) dan adopsi titulatur Minangkabau abad ke-19 (Gallop #1414/#1853) menunjukkan kompetisi legitimasi diplomatik, bukan garis darah tunggal."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_SUNGAI_PAGU",
+      "polity_label": "Sungai Pagu",
+      "printed_cooccur_windows": 0,
+      "printed_year_span": "NONE",
+      "curated_surat_hits": 0,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 0,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis2_adat_structure_verdict": "ATTESTED_INDIRECT_MEDIATED",
+      "axis3_institutional_seal_verdict": "ATTESTED_INDIRECT_MEDIATED",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 0,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 0,
+      "printed_hits_econ": 0,
+      "anchors_verified": "2/2",
+      "sample_locators": "",
+      "anti_overclaim_summary": "Tidak ditemukan saksi arsip primer kekerabatan biologis maupun cap langsung Pagaruyung <-> Sungai Pagu dalam korpus VOC. Sebaliknya, yang terverifikasi kuat adalah struktur adat lokal ('Radja Soucco Ampat' & '4 Geslagten', 1702), hubungan asal-usul & layanan elite Sungai Pagu ke Salido ('geslaghte van Mamma Siry Narra', DR 1673), dan jalur tambang emas pedalaman ke pesisir barat serta hulu sungai timur."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_PADANG",
+      "polity_label": "Padang (Panglima & 12 Penghulu)",
+      "printed_cooccur_windows": 10,
+      "printed_year_span": "1661-1735",
+      "curated_surat_hits": 20,
+      "seed_kin_bio_marriage": 1,
+      "seed_kin_fictive_political": 0,
+      "axis1_kinship_bio_verdict": "ATTESTED_INDIRECT_MEDIATED",
+      "axis1b_kinship_fictive_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis2_adat_structure_verdict": "ATTESTED_PRIMARY",
+      "axis3_institutional_seal_verdict": "ATTESTED_PRIMARY",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 2,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 1,
+      "printed_hits_seal_inst": 3,
+      "printed_hits_econ": 3,
+      "anchors_verified": "3/3",
+      "sample_locators": "DR:DR166.md:L22480 (1661) | DR:DR1665.md:L11671 (1665) | DR:DR1665.md:L11674 (1665) | DR:DR1665.md:L15526 (1665) | DR:DR1665.md:L15529 (1665)",
+      "anti_overclaim_summary": "Dinasti Panglima Padang (Balaimansiang / Orang Kaya Kecil) tidak memiliki garis keturunan biologis dari Pagaruyung; rumor pernikahan 1718 sempat dicatat VOC 'ten deele onwaar bevonden' sebelum GM VII mencatat pernikahan 'een andere Radja Pasisir, neef van Suruaso' dengan putri Panglima (aliansi pernikahan lateral, bukan asal-usul dinasti). Relasi utama Pagaruyung/Suruaso-Sungai Tarap dengan Padang bersifat kelembagaan-diplomatik dan ritual: kunjungan Sultan Abdul Jalil (1716-1717), utusan 10 Des 1752, dan saksi kontrak bersumpah Al-Qur'an (1779-1789)."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_SALIDO_PAINAN_BANDAR_X",
+      "polity_label": "Salido, Painan, Tarusan, Bayang, & Banda Sapuluah",
+      "printed_cooccur_windows": 5,
+      "printed_year_span": "1661-1755",
+      "curated_surat_hits": 0,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 0,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis2_adat_structure_verdict": "ATTESTED_PRIMARY",
+      "axis3_institutional_seal_verdict": "ATTESTED_INDIRECT_MEDIATED",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 1,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 1,
+      "printed_hits_econ": 1,
+      "anchors_verified": "2/2",
+      "sample_locators": "DR:DR166.md:L22480 (1661) | DR:DR1666-1667.md:L11906 (1666) | DR:DR1670-1671.md:L22090 (1667) | DR:DR1670-1671.md:L22146 (1667) | GM:GM_13.txt:L2392 (1755)",
+      "anti_overclaim_summary": "Tidak ada bukti kekerabatan biologis Pagaruyung dengan elite Salido/Painan/Banda Sapuluah; jaringan kekerabatan yang terverifikasi justru bersifat horizontal pesisir-kaki bukit (Salido <-> Sungai Pagu, Salido <-> Bayang <-> Indrapura, Tarusan <-> Padang). Otoritas lokal digerakkan dewan penghulu (8/12/14 penghulu) yang bernegosiasi langsung dengan kas recognitie VOC."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_PARIAMAN_TIKU_BARUS_AGAM",
+      "polity_label": "Pariaman, Ulakan, Tiku, Barus, & Agam",
+      "printed_cooccur_windows": 10,
+      "printed_year_span": "1665-1734",
+      "curated_surat_hits": 10,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 1,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "ATTESTED_PRIMARY",
+      "axis2_adat_structure_verdict": "ATTESTED_PRIMARY",
+      "axis3_institutional_seal_verdict": "ATTESTED_PRIMARY",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 2,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 2,
+      "printed_hits_econ": 0,
+      "anchors_verified": "2/2",
+      "sample_locators": "DR:DR1665.md:L15526 (1665) | DR:DR1666-1667.md:L35457 (1668) | DR:DR1668-1669.md:L14287 (1668) | DR:DR1670-1671.md:L11355 (1684) | DR:DR1670-1671.md:L11359 (1684)",
+      "anti_overclaim_summary": "Relasi Pagaruyung dengan koridor utara (Ulakan-Pariaman) memperlihatkan mekanisme adopsi politik-adat yang eksplisit ('als haar Eijgen soon, heeft aangenomen' oleh Putri Jamilan atas Radja Jonhan di Ulakan, NA 8504_0349, 1713) — bukan kekerabatan biologis. Di Tiku dan Pariaman, garis keturunan yang terverifikasi justru bertaut ke Panglima Padang (GM V 1684-1695), sementara Barus berporos pada persaingan Aceh-VOC dan otonomi penghulu lokal."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_SIGUNTUR_SITIUNG_JAMBI",
+      "polity_label": "Siguntur Dharmasraya, Sitiung, & Jambi (Hulu Batang Hari)",
+      "printed_cooccur_windows": 23,
+      "printed_year_span": "1625-1725",
+      "curated_surat_hits": 0,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 1,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "ATTESTED_PRIMARY",
+      "axis2_adat_structure_verdict": "ATTESTED_PRIMARY",
+      "axis3_institutional_seal_verdict": "ATTESTED_PRIMARY",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 3,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 7,
+      "printed_hits_econ": 8,
+      "anchors_verified": "3/3",
+      "sample_locators": "DR:DR1624-1629.md:L15854 (1625) | DR:DR1640-1641.md:L6492 (1640) | DR:DR166.md:L18435 (1661) | DR:DR1663.md:L7128 (1663) | DR:DR1663.md:L7496 (1662)",
+      "anti_overclaim_summary": "Koridor Batang Hari merupakan bukti paling awal dan paling konsisten atas otoritas politik-dagang Pagaruyung: 1645 Sitiung menyebut 'radia pagger Oedjongh' sebagai 'hun Heere' dan mengalihkan lada ke Indragiri (GLOBALISE v2 inv. 1155); 1723 formula batas 'de voeten der brandende bergen' muncul sejajar dengan cap Gallop Fig. 5 (NA 8450_0087); dan 1726-1732 triad 'Manongcabosse onderconingen' (Siguntur-Sitiung-Batudjingi) beroperasi sebagai simpul hulu. Meski demikian, relasi ini adalah hierarki politik-kelembagaan & patronase ('onderconingen'/'confrater'), bukan bukti biologis."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_EAST_RANTAU",
+      "polity_label": "Indragiri, Patapahan/Kampar, Siak, Batu Bara, & Rembau",
+      "printed_cooccur_windows": 17,
+      "printed_year_span": "1641-1691",
+      "curated_surat_hits": 7,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 0,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "SYMBOLIC_PATRONAGE_ONLY",
+      "axis2_adat_structure_verdict": "ATTESTED_PRIMARY",
+      "axis3_institutional_seal_verdict": "ATTESTED_PRIMARY",
+      "axis4_economic_corridor_verdict": "ATTESTED_PRIMARY",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 1,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 1,
+      "printed_hits_econ": 10,
+      "anchors_verified": "2/2",
+      "sample_locators": "DR:DR1640-1641.md:L15374 (1641) | DR:DR1640-1641.md:L15386 (1641) | DR:DR1640-1641.md:L15390 (1641) | DR:DR1641-1642.md:L7328 (1642) | DR:DR166.md:L18982 (1691)",
+      "anti_overclaim_summary": "Koridor rantau timur memperlihatkan kepadatan tertinggi patronase cap/bevelbrief ('wakil al-mutlaq', 'mengaku anak', surat Sultan Abdul Jalil 1716-1717, Radja Ketjil Siak/Buantan 1718-1732, Dato Bendahara Patapahan, Batu Bara 1737, Rembau). Hubungan ini bersifat kelembagaan-sigilografis dan ekonomi lintas DAS (jalur lada/emas/kain yang memintas monopoli Padang), bukan rantai komando fiskal atau kekerabatan darah terverifikasi."
+    },
+    {
+      "dyad_id": "PAGARUYUNG_JAMBU_LIPO_CTRL",
+      "polity_label": "Jambu Lipo [Kontrol Negatif Sirkuit Pusaka]",
+      "printed_cooccur_windows": 0,
+      "printed_year_span": "NONE",
+      "curated_surat_hits": 0,
+      "seed_kin_bio_marriage": 0,
+      "seed_kin_fictive_political": 0,
+      "axis1_kinship_bio_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis1b_kinship_fictive_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis2_adat_structure_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis3_institutional_seal_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis4_economic_corridor_verdict": "NON_ATTESTED_IN_CORPUS",
+      "axis5_tambo_symptom_verdict": "TAMBO_SYMPTOM_ONLY",
+      "printed_hits_kin_bio": 0,
+      "printed_hits_kin_fictive": 0,
+      "printed_hits_adat": 0,
+      "printed_hits_seal_inst": 0,
+      "printed_hits_econ": 0,
+      "anchors_verified": "1/1",
+      "sample_locators": "",
+      "anti_overclaim_summary": "Kontrol negatif metodologis: 0 atestasi terverifikasi lintas ~3,86 juta unit teks (DR, GM, CD, HTR VOC, GLOBALISE v2, EIC, Testamenten, & katalog cap Gallop 2015). Ketidakmunculan ini dibaca secara hati-hati sebagai batas sirkuit arsip eksternal (non-attested in corpus), bukan klaim ketiadaan historis."
+    }
+  ],
+  "test1_temporal_causality": {
+    "window": "1660-1789 (N=130 annual bins)",
+    "tests": [
+      {
+        "pair": "VOC_INSTITUTIONAL_SHOCK -> PAGARUYUNG_DIPLOMACY_SEAL",
+        "x_sum": 152,
+        "y_sum": 65,
+        "granger_forward_X_to_Y": {
+          "f_stat": 1.1082,
+          "p_value": 0.348606,
+          "df1": 3,
+          "df2": 120
+        },
+        "granger_reverse_placebo_Y_to_X": {
+          "f_stat": 0.6806,
+          "p_value": 0.565569,
+          "df1": 3,
+          "df2": 120
+        },
+        "lead_lag_circular_perm": {
+          "-5": {
+            "r": 0.0728,
+            "p_perm": 0.43364
+          },
+          "-4": {
+            "r": -0.0052,
+            "p_perm": 0.96026
+          },
+          "-3": {
+            "r": 0.0746,
+            "p_perm": 0.41165
+          },
+          "-2": {
+            "r": 0.1386,
+            "p_perm": 0.12197
+          },
+          "-1": {
+            "r": 0.0827,
+            "p_perm": 0.36916
+          },
+          "0": {
+            "r": 0.0809,
+            "p_perm": 0.35216
+          },
+          "1": {
+            "r": 0.0132,
+            "p_perm": 0.89903
+          },
+          "2": {
+            "r": -0.0142,
+            "p_perm": 0.90702
+          },
+          "3": {
+            "r": 0.1254,
+            "p_perm": 0.16646
+          },
+          "4": {
+            "r": 0.0572,
+            "p_perm": 0.56036
+          },
+          "5": {
+            "r": -0.0188,
+            "p_perm": 0.88003
+          }
+        },
+        "verdict": "NULL_OR_INSUFFICIENT_POWER"
+      },
+      {
+        "pair": "VOC_INSTITUTIONAL_SHOCK -> EAST_COAST_SLUIKHANDEL",
+        "x_sum": 152,
+        "y_sum": 768,
+        "granger_forward_X_to_Y": {
+          "f_stat": 2.002,
+          "p_value": 0.117352,
+          "df1": 3,
+          "df2": 120
+        },
+        "granger_reverse_placebo_Y_to_X": {
+          "f_stat": 1.2056,
+          "p_value": 0.310786,
+          "df1": 3,
+          "df2": 120
+        },
+        "lead_lag_circular_perm": {
+          "-5": {
+            "r": 0.1329,
+            "p_perm": 0.2167
+          },
+          "-4": {
+            "r": 0.1268,
+            "p_perm": 0.25319
+          },
+          "-3": {
+            "r": 0.1467,
+            "p_perm": 0.16396
+          },
+          "-2": {
+            "r": 0.157,
+            "p_perm": 0.15371
+          },
+          "-1": {
+            "r": 0.0752,
+            "p_perm": 0.54636
+          },
+          "0": {
+            "r": 0.0672,
+            "p_perm": 0.5911
+          },
+          "1": {
+            "r": -0.1036,
+            "p_perm": 0.3804
+          },
+          "2": {
+            "r": -0.0643,
+            "p_perm": 0.61585
+          },
+          "3": {
+            "r": -0.0922,
+            "p_perm": 0.45814
+          },
+          "4": {
+            "r": 0.0084,
+            "p_perm": 0.94501
+          },
+          "5": {
+            "r": -0.0737,
+            "p_perm": 0.57261
+          }
+        },
+        "verdict": "NULL_OR_INSUFFICIENT_POWER"
+      },
+      {
+        "pair": "PAGARUYUNG_DIPLOMACY_SEAL -> EAST_COAST_SLUIKHANDEL",
+        "x_sum": 65,
+        "y_sum": 768,
+        "granger_forward_X_to_Y": {
+          "f_stat": 1.3862,
+          "p_value": 0.25034,
+          "df1": 3,
+          "df2": 120
+        },
+        "granger_reverse_placebo_Y_to_X": {
+          "f_stat": 4.0777,
+          "p_value": 0.008497,
+          "df1": 3,
+          "df2": 120
+        },
+        "lead_lag_circular_perm": {
+          "-5": {
+            "r": 0.275,
+            "p_perm": 0.06023
+          },
+          "-4": {
+            "r": 0.3905,
+            "p_perm": 0.008
+          },
+          "-3": {
+            "r": 0.4039,
+            "p_perm": 0.00025
+          },
+          "-2": {
+            "r": 0.394,
+            "p_perm": 0.00725
+          },
+          "-1": {
+            "r": 0.3186,
+            "p_perm": 0.02624
+          },
+          "0": {
+            "r": 0.2116,
+            "p_perm": 0.15271
+          },
+          "1": {
+            "r": 0.1086,
+            "p_perm": 0.47188
+          },
+          "2": {
+            "r": 0.1538,
+            "p_perm": 0.27268
+          },
+          "3": {
+            "r": 0.1256,
+            "p_perm": 0.3954
+          },
+          "4": {
+            "r": 0.1739,
+            "p_perm": 0.2052
+          },
+          "5": {
+            "r": 0.2368,
+            "p_perm": 0.08473
+          }
+        },
+        "verdict": "NULL_OR_INSUFFICIENT_POWER"
+      }
+    ],
+    "archival_volume_confounder_check": {
+      "corr_voc_shock_with_archive_volume": 0.1308,
+      "corr_pag_diplomacy_with_archive_volume": 0.3615,
+      "corr_east_sluik_with_archive_volume": 0.7622,
+      "warning": "Korelasi dengan volume baris cetak (DR/GM/CD) wajib dilaporkan; lonjakan bersamaan dapat mencerminkan kepadatan pencatatan VOC, bukan kausalitas murni."
+    }
+  },
+  "test2_spatial_did": {
+    "pre_window": "1665-1704",
+    "post_window": "1705-1760",
+    "counts": {
+      "west_pre": {
+        "n": 21,
+        "voc_control_events": 6,
+        "share": 0.2857
+      },
+      "west_post": {
+        "n": 22,
+        "voc_control_events": 20,
+        "share": 0.9091
+      },
+      "east_pre": {
+        "n": 6,
+        "voc_control_events": 0,
+        "share": 0.0
+      },
+      "east_post": {
+        "n": 9,
+        "voc_control_events": 1,
+        "share": 0.1111
+      }
+    },
+    "did_estimate": 0.5123,
+    "bootstrap_95_ci": [
+      0.1905,
+      0.8095
+    ],
+    "post_period_west_vs_east_fisher_p": 4.7e-05,
+    "verdict": "MEDIATED_INSTITUTIONAL_ASSOCIATION",
+    "confounder_caveat": "Sampel koridor timur pada periode pre (1665-1704) kecil karena fokus pencatatan VOC SWK berada di Benteng Padang; hasil DiD ini mengukur perbedaan komposisi mekanisme kelembagaan yang terekam, bukan eksperimen acak."
+  },
+  "test3_qca_necessary_sufficient": {
+    "n_polities": 16,
+    "n_coopted_regen": 10,
+    "conditions": {
+      "has_voc_recognitie": {
+        "table_2x2": [
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "necessity_consistency": 0.7,
+        "sufficiency_consistency": 0.7778,
+        "fisher_exact_p": 0.302448
+      },
+      "has_east_das": {
+        "table_2x2": [
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "necessity_consistency": 0.2,
+        "sufficiency_consistency": 0.4,
+        "fisher_exact_p": 0.299451
+      },
+      "has_pag_cap": {
+        "table_2x2": [
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "necessity_consistency": 0.4,
+        "sufficiency_consistency": 0.4444,
+        "fisher_exact_p": 0.145105
+      },
+      "has_council": {
+        "table_2x2": [
+          [
+            10,
+            6
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "necessity_consistency": 1.0,
+        "sufficiency_consistency": 0.625,
+        "fisher_exact_p": 1.0
+      }
+    },
+    "polity_coding": [
+      {
+        "polity_id": "POL-PADANG",
+        "polity_name": "Padang",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 0,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-SALIDO",
+        "polity_name": "Salido & Banda Sapuluah",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 0,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-PAINAN",
+        "polity_name": "Painan (de Pijnang)",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 0,
+        "has_east_das": 0,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-INDRAPURA",
+        "polity_name": "Indrapura",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 0,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-PARIAMAN",
+        "polity_name": "Pariaman (Priaman)",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 0,
+        "has_east_das": 0,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-TIKU",
+        "polity_name": "Tiku (Ticou / Bandar Chalifah)",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 0,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-BARUS",
+        "polity_name": "Barus (Baros)",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 0,
+        "has_east_das": 0,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-PATAPAHAN",
+        "polity_name": "Patapahan - Kampar - Lima Puluh Kota",
+        "coopted_regen": 0,
+        "has_voc_recognitie": 0,
+        "has_east_das": 1,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-TARUSAN-BAYANG",
+        "polity_name": "Tarusan & Bayang",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 0,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-BANDA-AIRHAJI",
+        "polity_name": "Banda Sapuluah & Air Haji",
+        "coopted_regen": 0,
+        "has_voc_recognitie": 0,
+        "has_east_das": 0,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-SUNGAI-PAGU",
+        "polity_name": "Sungai Pagu (Pedalaman)",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 1,
+        "has_pag_cap": 0,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-LIMO-KAUM",
+        "polity_name": "Limo Kaum (Rajo Duo Selo)",
+        "coopted_regen": 0,
+        "has_voc_recognitie": 0,
+        "has_east_das": 0,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-PAGARUYUNG",
+        "polity_name": "Pagaruyung & Suruaso (Yang Dipertuan)",
+        "coopted_regen": 0,
+        "has_voc_recognitie": 1,
+        "has_east_das": 0,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-SIGUNTUR-DHARMASRAYA",
+        "polity_name": "Siguntur Dharmasraya · Sitiung · Batoedjingi",
+        "coopted_regen": 0,
+        "has_voc_recognitie": 0,
+        "has_east_das": 1,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-JAMBI-BATANG-HARI",
+        "polity_name": "Jambi & Hulu Batang Hari (Tambesi · Limun · VII–IX Koto)",
+        "coopted_regen": 1,
+        "has_voc_recognitie": 1,
+        "has_east_das": 1,
+        "has_pag_cap": 1,
+        "has_council": 1
+      },
+      {
+        "polity_id": "POL-KUANTAN-INDRAGIRI",
+        "polity_name": "Kuantan & Indragiri",
+        "coopted_regen": 0,
+        "has_voc_recognitie": 1,
+        "has_east_das": 1,
+        "has_pag_cap": 1,
+        "has_council": 1
+      }
+    ],
+    "anti_overclaim_note": "QCA pada N=16 politi mengidentifikasi syarat perlu/cukup deskriptif dalam sampel terverifikasi; bukan klaim deterministik di luar politi yang terekam."
+  },
+  "test4_kinship_horizontal_vs_vertical": {
+    "contingency_table_2x2": {
+      "rows": [
+        "vertical_pagaruyung_cross_polity",
+        "horizontal_coastal_foothill"
+      ],
+      "cols": [
+        "bio_marriage",
+        "fictive_or_political"
+      ],
+      "values": [
+        [
+          1,
+          7
+        ],
+        [
+          29,
+          5
+        ]
+      ]
+    },
+    "fisher_exact_odds_ratio": 0.0246,
+    "fisher_exact_p_value": 0.000205,
+    "vertical_edges_detail": [
+      {
+        "edge_id": "K:AGHA_METCHA_INDRAPURA_MALASHARSA_1667",
+        "bucket": "fictive_or_political",
+        "from": "Minangkabau",
+        "to": "Indrapura",
+        "term": "soon en soons sonen"
+      },
+      {
+        "edge_id": "K:AGHA_METCHA_INDRAPURA_MONGHAMETSA_1667",
+        "bucket": "fictive_or_political",
+        "from": "Minangkabau",
+        "to": "Indrapura",
+        "term": "soon en soons sonen"
+      },
+      {
+        "edge_id": "K:AGHA_METCHA_INDRAPURA_SULEMAN_1667",
+        "bucket": "fictive_or_political",
+        "from": "Minangkabau",
+        "to": "Indrapura",
+        "term": "soon en soons sonen"
+      },
+      {
+        "edge_id": "K:DJAMILANG_AANGENOMEN_SOON_RADJA_JONHAN_1713",
+        "bucket": "fictive_or_political",
+        "from": "MINANGKABAU Pagaruyung",
+        "to": "MINANGKABAU Ulakan",
+        "term": "als haar Eijgen soon, heeft aangenomen"
+      },
+      {
+        "edge_id": "K:KEYSER_ADOPTED_SON_1679",
+        "bucket": "fictive_or_political",
+        "from": "Minangkabau",
+        "to": "buitenkant (sisi luar)",
+        "term": "geadopteerden soon"
+      },
+      {
+        "edge_id": "K:KEYSER_NEVE_1679",
+        "bucket": "fictive_or_political",
+        "from": "Minangkabau",
+        "to": "binnenkant (sisi dalam)",
+        "term": "neve"
+      },
+      {
+        "edge_id": "K:RADJA_PASISIR_SURUASO_PADANG_MARRIAGE_1718",
+        "bucket": "bio_marriage",
+        "from": "OTHER Suruaso",
+        "to": "PADANG Padang",
+        "term": "trouwde te Padang met de dochter van den panglima"
+      },
+      {
+        "edge_id": "KIN:SITIJONGH_SUBORDINATE_PAGGER_OEDJONGH_1645",
+        "bucket": "fictive_or_political",
+        "from": "MINANGKABAU Sitiung & Batang Hari (Dharmasraya)",
+        "to": "MINANGKABAU Pagaruyung",
+        "term": "hun Heere die verre van daer telande woont"
+      }
+    ],
+    "horizontal_edges_count": 34,
+    "internal_same_polity_or_darek": {
+      "bio_marriage": 34,
+      "fictive_or_political": 13
+    },
+    "dyad_kin_counts": {
+      "PAGARUYUNG_INDRAPURA": {
+        "bio_marriage": 0,
+        "fictive_or_political": 3
+      },
+      "PAGARUYUNG_SUNGAI_PAGU": {
+        "bio_marriage": 0,
+        "fictive_or_political": 0
+      },
+      "PAGARUYUNG_PADANG": {
+        "bio_marriage": 1,
+        "fictive_or_political": 0
+      },
+      "PAGARUYUNG_SALIDO_PAINAN_BANDAR_X": {
+        "bio_marriage": 0,
+        "fictive_or_political": 0
+      },
+      "PAGARUYUNG_PARIAMAN_TIKU_BARUS_AGAM": {
+        "bio_marriage": 0,
+        "fictive_or_political": 1
+      },
+      "PAGARUYUNG_SIGUNTUR_SITIUNG_JAMBI": {
+        "bio_marriage": 0,
+        "fictive_or_political": 1
+      },
+      "PAGARUYUNG_EAST_RANTAU": {
+        "bio_marriage": 0,
+        "fictive_or_political": 0
+      },
+      "PAGARUYUNG_JAMBU_LIPO_CTRL": {
+        "bio_marriage": 0,
+        "fictive_or_political": 0
+      }
+    },
+    "anti_overclaim_note": "Uji Fisher membandingkan proporsi relasi biologis/perkawinan vs relasi adopsi/epistolari/politik pada edge lintas-politi dalam adat_tree_seed.json (89 kin_edges). Menunjukkan perbedaan struktur relasi antara jaringan horizontal pesisir-kaki bukit vs poros vertikal Pagaruyung, bukan sensus genealogis lengkap."
+  }
+}
