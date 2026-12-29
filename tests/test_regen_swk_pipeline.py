@@ -49,6 +49,11 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertEqual(bundle["summary"]["councils_count"], 8)
         self.assertEqual(bundle["summary"]["mechanisms_count"], 15)
 
+        self.assertIn("models", bundle)
+        self.assertEqual(len(bundle["models"]["tenure_lifelines"]["records"]), 18)
+        self.assertEqual(len(bundle["models"]["alluvial_flows"]["links"]), 15)
+        self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["phases"]), 2)
+
         for tr in bundle["transitions"]:
             self.assertIsNone(BANNED_RE.search(tr["title"] + " " + tr["summary"]), tr["event_id"])
 
@@ -64,6 +69,9 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertIn("Balaimansiang", html)
         self.assertIn("Soutan Tjaja Lading", html)
         self.assertIn("20 Mantri", html)
+        self.assertIn("Garis Masa Jabatan", html)
+        self.assertIn("Aliran Kelembagaan", html)
+        self.assertIn("Konteks Kata HTR", html)
         self.assertIn("escapeHtml(p.name)", html)
         self.assertNotIn("HTR_UNCHECKED", html)
 

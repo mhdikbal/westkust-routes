@@ -6,6 +6,7 @@ import RegenIcon from '../components/RegenIcon.astro';
 import RegenMap from '../components/RegenMap.astro';
 import TransitionTimeline from '../components/TransitionTimeline.astro';
 import CouncilAndRadjaAlam from '../components/CouncilAndRadjaAlam.astro';
+import RegenModelsPanel from '../components/RegenModelsPanel.astro';
 import RegenDossierGrid from '../components/RegenDossierGrid.astro';
 import RegenFolioReader from '../components/RegenFolioReader.astro';
 import RegenGlossaryAndSweep from '../components/RegenGlossaryAndSweep.astro';
@@ -71,6 +72,7 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
 
   <RegenMap summary={bundle.summary} mapGeoJson={mapGeoJson} transitions={bundle.transitions} />
   <TransitionTimeline transitions={bundle.transitions} />
+  <RegenModelsPanel models={bundle.models} />
   <CouncilAndRadjaAlam councils={bundle.councils} />
   <RegenDossierGrid
     elites={bundle.elites}

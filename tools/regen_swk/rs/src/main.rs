@@ -156,6 +156,8 @@ fn build_bundle(root: &Path) -> Result<(String, String, usize, usize, usize, usi
         .map_err(|e| format!("Failed reading regen_htr_sweep.json: {}", e))?;
     let east_raw = fs::read_to_string(data_dir.join("east_coast_htr_extracts.json"))
         .map_err(|e| format!("Failed reading east_coast_htr_extracts.json: {}", e))?;
+    let models_raw = fs::read_to_string(data_dir.join("regen_models.json"))
+        .map_err(|e| format!("Failed reading regen_models.json: {}", e))?;
 
     let mut nodes_json = Vec::new();
     let mut features_json = Vec::new();
@@ -228,7 +230,7 @@ fn build_bundle(root: &Path) -> Result<(String, String, usize, usize, usize, usi
     let east_rantau_nodes = nodes.iter().filter(|r| r[2] == "RANTAU_TIMUR").count();
 
     let bundle = format!(
-        "{{\n  \"summary\": {{\"nodes_count\": {}, \"transitions_count\": {}, \"elites_count\": {}, \"councils_count\": {}, \"mechanisms_count\": {}, \"corridor_summary\": {{\"central_south\": {}, \"north_swk\": {}, \"east_rantau\": {}}}}},\n  \"nodes\": [{}],\n  \"transitions\": [{}],\n  \"elites\": [{}],\n  \"councils\": [{}],\n  \"mechanisms\": [{}],\n  \"glossary\": {},\n  \"transcriptions\": {},\n  \"sweep\": {},\n  \"east_coast_extracts\": {}\n}}\n",
+        "{{\n  \"summary\": {{\"nodes_count\": {}, \"transitions_count\": {}, \"elites_count\": {}, \"councils_count\": {}, \"mechanisms_count\": {}, \"corridor_summary\": {{\"central_south\": {}, \"north_swk\": {}, \"east_rantau\": {}}}}},\n  \"nodes\": [{}],\n  \"transitions\": [{}],\n  \"elites\": [{}],\n  \"councils\": [{}],\n  \"mechanisms\": [{}],\n  \"glossary\": {},\n  \"transcriptions\": {},\n  \"sweep\": {},\n  \"east_coast_extracts\": {},\n  \"models\": {}\n}}\n",
         nodes.len(),
         transitions.len(),
         elites.len(),
@@ -246,6 +248,7 @@ fn build_bundle(root: &Path) -> Result<(String, String, usize, usize, usize, usi
         trans_raw.trim(),
         sweep_raw.trim(),
         east_raw.trim(),
+        models_raw.trim(),
     );
 
     if bundle.contains("HTR_UNCHECKED") {
