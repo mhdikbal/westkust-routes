@@ -1,0 +1,165 @@
+---
+import MedicalIcon from './MedicalIcon.astro';
+
+const roles = [
+  {
+    code: '01 · Pengobatan di Luar Benteng',
+    title: 'Rujukan Pengobatan Pribumi di Luar Hospitaal VOC',
+    tier: 'HTR_CHECKED',
+    locator: 'GM IX hlm. 431; NL-HaNA 1.04.02 inv. 8501 scan 0078 (1705)',
+    body:
+      'Dalam praktik di luar benteng Kompeni, penguasa lokal kerap memanggil tabib pribumi (inlandse meesters) terlebih dahulu sebelum meminta bantuan Hollandsen chirurgijn. Berkas HTR 1705 juga merekam dua orang budak milik Radja Adil yang berangkat ke Indrapura khusus untuk diobati secara lokal ("aldaar gecureert te werden").',
+  },
+  {
+    code: '02 · Tanaman & Ramuan Lokal',
+    title: 'Pengetahuan Tanaman Obat & Pemasok Materia Medica Pesisir',
+    tier: 'HTR_CHECKED',
+    locator: 'GM V L3175; inv. 8547 scans 0021 & 0097; inv. 8510 scan 0350; DR 1670–1674',
+    body:
+      'Heren XVII sejak 1685 memerintahkan pemanfaatan tanaman obat lokal ("inlandse medicinale cruyden") guna menekan ketergantungan kiriman Eropa. Di Pantai Barat Sumatra, kapur Baros, minyak kamper, akar obat (wortelen), serta biji-bijian pesisir (1746) dan rebusan kruijden di ketel stoofpan bertumpu pada pengetahuan botani setempat.',
+  },
+  {
+    code: '03 · Dukun dalam Tambo Adat',
+    title: 'Kedudukan Dukun dalam Tradisi Nagari & Tambo',
+    tier: 'KORPUS_CETAK',
+    locator: 'TAMBO INDERAPURA_2023.md L1601–1604',
+    body:
+      'Naskah adat pesisir selatan memandang peran dukun bukan sekadar peramu obat fisik, melainkan pemegang laku bertarak yang disahkan oleh titah Sultan ("Gajah Tunggal menjadi dukun karena kuat baertarak disuruh oleh Sultan... inilah asalnya dukun kini").',
+  },
+  {
+    code: '04 · Dugaan Racun & Pemeriksaan Kematian',
+    title: 'Dugaan Peracunan (Vergiftiging) & Pemeriksaan Jenazah',
+    tier: 'HTR_CHECKED',
+    locator: 'Westenenk Nagari L4604; NL-HaNA 1.04.02 inv. 8541 scan 0101',
+    body:
+      'Catatan adat merekam kekhawatiran terhadap perkara peracunan yang berujung sakit atau kematian ("vergiftiging, gevolgd door ziekte of dood"). Di sisi lain, rapat penghulu dan pejabat VOC pada inv. 8541_0101 mencatat penggalian jenazah (lyk ontgraven) untuk memeriksa tuduhan pembunuhan versus kematian wajar.',
+  },
+  {
+    code: '05 · Catatan Pembanding & Batas Sumber',
+    title: 'Moor Tua di Salido (Vogel) & Ruang Medis Chinees–Moors',
+    tier: 'KORPUS_CETAK',
+    locator: 'Vogel II hlm. 383–385; GM XII hlm. 609; 110 zip HTR SWK',
+    body:
+      'Dalam catatan Vogel (II hlm. 383–385), "seorang Moor tua yang tinggal di Salido" (ein alter zu Sillida wohnender Mohr) dipanggil dengan upah 6 taler sebagai pawang buaya, sementara luka prajurit ditangani Barbier Pulau Cingkuk. Di Batavia, eks-Komandan SWK Meijert Johan van Idsinga mengelola "Chinees en Moors hospitaal". Pada 110 berkas zip HTR SWK lokal, sebutan "Moor tua" sebagai tabib tidak ditemukan.',
+  },
+  {
+    code: '06 · Pengobatan Vogel: Mandi Uap Herba & Cacar Air Dingin',
+    title: 'Tabib Perempuan Bali (Schwitz-Bad), Kunyit Borry-Borry, & Ibu-ibu Salido',
+    tier: 'KORPUS_CETAK',
+    locator: 'Vogel (BSB 10468472) II hlm. 188–194, 515, & 518–519',
+    body:
+      'Setelah chirurgijn VOC gagal menyembuhkannya, Vogel pulih di tangan tabib perempuan Bali (Aerztin) memakai rebusan herba-akar, diet pantang, dan mandi uap Schwitz-Bad (panci herba dengan batu membara). Vogel juga mencatat resep lokal Borry-Borry (kunyit) + cendana kuning + minyak kelapa untuk sakit kepala, serta kebiasaan ibu-ibu di tambang Salido memandikan anak penderita cacar (Kinder-Pocken) di air sungai dingin pagi dan sore.',
+  },
+];
+
+const comparisonRows = [
+  {
+    aspect: 'Basis Legitimasi',
+    local: 'Laku bertarak, mandat adat/Sultan (Tambo), kepercayaan nagari & keluarga penguasa.',
+    voc: 'Surat pengangkatan resmi Kompeni (Opper-/Onderchirurgijn) & sumpah dinas.',
+  },
+  {
+    aspect: 'Bahan & Metode',
+    local: 'Kruijden, wortelen (akar), kapur/minyak Baros, ramuan rebusan, serta pemulihan batin.',
+    voc: 'Medicijnkisten dari Batavia, pluksel (kain kasa), instrumen bedah, dan diet hospitaal.',
+  },
+  {
+    aspect: 'Ruang Praktik',
+    local: 'Nagari, istana penguasa pesisir (Indrapura, Pariaman), dan kampung di luar benteng.',
+    voc: 'Hospitaal Sungai Padang, Hospitaal Tambang Salido, dan Medicinale Winkel Cingkuk/Barus.',
+  },
+  {
+    aspect: 'Jejak di Arsip VOC',
+    local: 'Tersirat lewat rujukan pasien lokal (inv. 8501), laporan tanaman obat (inv. 8547), dan GM IX.',
+    voc: 'Tercatat eksplisit dalam daftar gaji, serah terima apotek (inv. 8510), dan laporan kematian.',
+  },
+];
+---
+
+<section class="card" id="local-healers-section">
+  <div class="section-head">
+    <h2>
+      <MedicalIcon name="doctor" size={20} />
+      2C. Peran Tabib Lokal (<em>Dukun</em> &amp; <em>Inlandse Meesters</em>) vs <em>Chirurgijn</em> VOC
+    </h2>
+    <span class="meta">6 catatan dari HTR SWK, Generale Missiven, Tambo Inderapura, &amp; Vogel (BSB 10468472)</span>
+  </div>
+
+  <div class="lh-grid">
+    {roles.map((r) => (
+      <article class="lh-card">
+        <div class="lh-top">
+          <span class="lh-code mono">{r.code}</span>
+          <span class={`badge tier-${r.tier}`}>{r.tier}</span>
+        </div>
+        <h3>{r.title}</h3>
+        <p>{r.body}</p>
+        <div class="lh-loc mono">{r.locator}</div>
+      </article>
+    ))}
+  </div>
+
+  <div class="lh-table-wrap">
+    <div class="lh-table-kicker mono">RINGKASAN PERBEDAAN: TABIB LOKAL VS CHIRURGIJN VOC</div>
+    <table class="lh-table">
+      <thead>
+        <tr>
+          <th>Aspek</th>
+          <th>Tabib Lokal (<em>Dukun</em> / <em>Inlandse Meesters</em>)</th>
+          <th><em>Chirurgijn</em> &amp; <em>Hospitaal</em> VOC</th>
+        </tr>
+      </thead>
+      <tbody>
+        {comparisonRows.map((row) => (
+          <tr>
+            <td class="mono fw">{row.aspect}</td>
+            <td>{row.local}</td>
+            <td>{row.voc}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .lh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .lh-card {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brass);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lh-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .lh-code { font-size: 0.7rem; font-weight: 700; color: #7a4b0b; }
+  .lh-card h3 { margin: 0; font-size: 0.96rem; color: #162420; }
+  .lh-card p { margin: 0; font-size: 0.81rem; color: var(--ink-soft); line-height: 1.48; }
+  .lh-loc { margin-top: auto; padding-top: 4px; font-size: 0.7rem; color: var(--muted); }
+
+  .lh-table-wrap {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+  .lh-table-kicker { font-size: 0.7rem; font-weight: 700; color: var(--pharma); margin-bottom: 8px; }
+  .lh-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+  .lh-table th, .lh-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  .lh-table th { background: #f2ece0; color: #162420; font-weight: 700; }
+  .lh-table td.fw { font-weight: 700; color: #3a3228; width: 16%; }
+</style>

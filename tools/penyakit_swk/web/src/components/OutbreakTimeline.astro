@@ -1,0 +1,372 @@
+---
+import MedicalIcon from './MedicalIcon.astro';
+
+const { outbreaks } = Astro.props as { outbreaks: any[] };
+
+function bucketForCat(cat: string): string {
+  if (cat === 'KINDERPOKKEN') return 'cacar';
+  if (cat === 'KOORTSEN_MALARIA') return 'demam';
+  if (cat === 'SLAVE_MINE_EPIDEMIC') return 'tambang';
+  if (cat === 'LAMMIGHEID_SCURVY') return 'lammigheid';
+  return 'westcust';
+}
+
+const CAT_META = [
+  { key: 'demam', label: 'Demam & Malaria (Koortsen)', short: 'Demam', color: '#c0392b', tint: '#fbf4f2' },
+  { key: 'westcust', label: 'Westcust Sieckte & Miasma', short: 'Westcust', color: '#7b1e1f', tint: '#f7f1ee' },
+  { key: 'cacar', label: 'Cacar (Kinderpokken)', short: 'Cacar', color: '#d47400', tint: '#fcf8ef' },
+  { key: 'tambang', label: 'Wabah Tambang Salido', short: 'Tambang', color: '#6c3483', tint: '#f8f4fb' },
+  { key: 'lammigheid', label: 'Kelumpuhan (Lammigheden)', short: 'Lammigheden', color: '#1d4e68', tint: '#f2f7fa' },
+];
+
+const chartW = 960;
+const chartH = 365;
+const padL = 178;
+const padR = 26;
+const padT = 54;
+const padB = 46;
+const plotW = chartW - padL - padR;
+const plotH = chartH - padT - padB;
+const laneH = plotH / CAT_META.length;
+const minYear = 1620;
+const maxYear = 1762;
+
+function xForYear(y: number): number {
+  const clamped = Math.max(minYear, Math.min(maxYear, y));
+  return padL + ((clamped - minYear) / (maxYear - minYear)) * plotW;
+}
+
+const lanes = CAT_META.map((c, idx) => {
+  const y0 = padT + idx * laneH;
+  const cy = y0 + laneH / 2;
+  return { ...c, idx, y0, cy, laneH };
+});
+
+const laneMap: Record<string, { idx: number; cy: number; color: string; label: string }> = {};
+lanes.forEach((l) => {
+  laneMap[l.key] = { idx: l.idx, cy: l.cy, color: l.color, label: l.label };
+});
+
+// Compute deterministic bubble positions & radius by severity/mentions
+const sortedOutbreaks = [...outbreaks].sort((a, b) => {
+  const ya = parseInt(a.year || '1700', 10);
+  const yb = parseInt(b.year || '1700', 10);
+  return ya - yb || String(a.outbreak_id).localeCompare(String(b.outbreak_id));
+});
+
+const sameSpotCounter: Record<string, number> = {};
+const bubbles = sortedOutbreaks.map((o, idx) => {
+  const yr = parseInt(o.year || '1700', 10);
+  const key = bucketForCat(o.disease_category);
+  const lm = laneMap[key] || laneMap.westcust;
+  const spotKey = `${key}_${Math.round(yr / 3)}`;
+  const seq = sameSpotCounter[spotKey] || 0;
+  sameSpotCounter[spotKey] = seq + 1;
+  const jitterY = seq === 0 ? 0 : (seq % 2 === 1 ? -1 : 1) * Math.min(13, 6 + seq * 3);
+  const x = xForYear(yr);
+  const y = lm.cy + jitterY;
+  const textLen = String(o.victims_summary || '').length + String(o.notes || '').length;
+  const hasHighPeak = /150|61|wafat|wabah|krisis|puncak|banyak/i.test(
+    `${o.title} ${o.victims_summary} ${o.notes}`
+  );
+  const r = hasHighPeak ? 9.5 : textLen > 130 ? 8 : 6.8;
+  return {
+    idx,
+    id: o.outbreak_id,
+    year: yr,
+    date_label: o.date_label,
+    node_id: o.node_id,
+    title: o.title,
+    cat: o.disease_category,
+    laneKey: key,
+    laneLabel: lm.label,
+    color: lm.color,
+    victims: o.victims_summary,
+    locator: o.locator,
+    notes: o.notes,
+    x: Number(x.toFixed(1)),
+    y: Number(y.toFixed(1)),
+    r,
+  };
+});
+
+// Build smooth organic epidemic intensity ribbon along bottom of plot
+const waveBuckets = [1620, 1630, 1640, 1650, 1660, 1670, 1680, 1690, 1700, 1710, 1720, 1730, 1740, 1750, 1760];
+const wavePts = waveBuckets.map((b) => {
+  const cnt = bubbles.filter((ev) => ev.year >= b - 4 && ev.year <= b + 6).length;
+  const x = xForYear(b);
+  const baseY = padT + plotH;
+  const amp = Math.min(68, cnt * 14 + (b === 1730 ? 18 : 0));
+  return { x, y: baseY - amp, cnt };
+});
+
+function buildSmoothAreaPath(pts: { x: number; y: number }[], baseY: number): string {
+  if (!pts.length) return '';
+  let line = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i];
+    const p1 = pts[i + 1];
+    const mx = ((p0.x + p1.x) / 2).toFixed(1);
+    line += ` C ${mx},${p0.y.toFixed(1)} ${mx},${p1.y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+  }
+  const last = pts[pts.length - 1];
+  const first = pts[0];
+  return `${line} L ${last.x.toFixed(1)},${baseY.toFixed(1)} L ${first.x.toFixed(1)},${baseY.toFixed(1)} Z`;
+}
+
+function buildSmoothStrokePath(pts: { x: number; y: number }[]): string {
+  if (!pts.length) return '';
+  let line = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i];
+    const p1 = pts[i + 1];
+    const mx = ((p0.x + p1.x) / 2).toFixed(1);
+    line += ` C ${mx},${p0.y.toFixed(1)} ${mx},${p1.y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+  }
+  return line;
+}
+
+const ribbonAreaD = buildSmoothAreaPath(wavePts, padT + plotH);
+const ribbonLineD = buildSmoothStrokePath(wavePts);
+
+const yearTicks = [1625, 1640, 1660, 1680, 1700, 1720, 1740, 1760].map((y) => ({
+  y,
+  x: Number(xForYear(y).toFixed(1)),
+}));
+
+// 4 organic callouts pointing to key historical outbreak bubbles
+const calloutSpecs = [
+  { matchYear: 1665, title: '1665: Westcust Sieckte', boxX: 350, boxY: 12 },
+  { matchYear: 1690, title: '1690: 150 Budak Salido Sakit', boxX: 500, boxY: 28 },
+  { matchYear: 1711, title: '1711: Wafatnya Sultan Moeda (Cacar)', boxX: 650, boxY: 12 },
+  { matchYear: 1730, title: '1730–31: Wabah & Cacar Padang', boxX: 790, boxY: 28 },
+];
+
+const calloutNodes = calloutSpecs
+  .map((spec) => {
+    const target =
+      bubbles.find((b) => Math.abs(b.year - spec.matchYear) <= 1) ||
+      bubbles.reduce((best, cur) =>
+        Math.abs(cur.year - spec.matchYear) < Math.abs(best.year - spec.matchYear) ? cur : best
+      );
+    if (!target) return null;
+    const anchorX = Math.min(chartW - padR - 74, Math.max(padL + 74, spec.boxX));
+    const ctrlX = ((anchorX + target.x) / 2).toFixed(1);
+    const ctrlY = (spec.boxY + 34).toFixed(1);
+    const curveD = `M ${anchorX.toFixed(1)},${(spec.boxY + 20).toFixed(1)} Q ${ctrlX},${ctrlY} ${target.x},${(target.y - target.r - 2).toFixed(1)}`;
+    return { ...spec, anchorX, target, curveD };
+  })
+  .filter(Boolean);
+
+const defaultBubble =
+  bubbles.find((b) => b.year >= 1730 && b.year <= 1731) || bubbles[bubbles.length - 1] || bubbles[0];
+const defaultIdx = defaultBubble ? defaultBubble.idx : 0;
+---
+
+<section class="card" id="timeline-section">
+  <div class="section-head">
+    <h2>
+      <MedicalIcon name="mortality" size={20} />
+      2. Sebaran Waktu Wabah &amp; Jenis Penyakit (1624–1760)
+    </h2>
+    <span class="meta">Setiap titik menandai satu laporan wabah pada tahun terjadinya; klik atau arahkan kursor untuk membaca rincian arsip</span>
+  </div>
+
+  <div class="tl-controls">
+    <div class="tl-filters" role="group" aria-label="Saring jalur penyakit">
+      <button type="button" class="btn active" data-lane-filter="ALL">Semua Jalur ({bubbles.length})</button>
+      {CAT_META.map((c) => (
+        <button type="button" class="btn" data-lane-filter={c.key}>
+          <i class="dot-swatch" style={`background:${c.color}`}></i> {c.short}
+        </button>
+      ))}
+    </div>
+    <span class="tl-hint mono">Area arsiran bawah menunjukkan kepadatan laporan per periode</span>
+  </div>
+
+  <div class="tl-wrap">
+    <svg viewBox={`0 0 ${chartW} ${chartH}`} class="tl-svg" role="img" aria-label="Pita gelombang epidemi dan swimlane gelembung peristiwa wabah">
+      <defs>
+        <linearGradient id="epiWaveGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b83237" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#b83237" stop-opacity="0.03" />
+        </linearGradient>
+      </defs>
+
+      <!-- 5 Swimlanes -->
+      {lanes.map((l) => (
+        <g>
+          <rect x={padL} y={l.y0} width={plotW} height={l.laneH} fill={l.tint} stroke="#e7dfd0" stroke-width="0.8" />
+          <line x1={padL} y1={l.cy} x2={chartW - padR} y2={l.cy} stroke="#dfd4bf" stroke-dasharray="3 4" />
+          <circle cx="14" cy={l.cy} r="5" fill={l.color} />
+          <text x="26" y={l.cy + 4} font-size="11" font-weight="600" fill="#2c2620">
+            {l.label}
+          </text>
+        </g>
+      ))}
+
+      <!-- Year vertical grid lines -->
+      {yearTicks.map((t) => (
+        <g>
+          <line x1={t.x} y1={padT} x2={t.x} y2={padT + plotH} stroke="#dfd4bf" stroke-dasharray="2 3" />
+          <text x={t.x} y={chartH - 18} text-anchor="middle" font-size="11" fill="#4b433a" font-family="monospace">
+            {t.y}
+          </text>
+        </g>
+      ))}
+
+      <!-- Organic Epidemic Intensity Ribbon -->
+      <path d={ribbonAreaD} fill="url(#epiWaveGrad)" pointer-events="none" />
+      <path d={ribbonLineD} fill="none" stroke="#9b2226" stroke-width="1.6" stroke-opacity="0.55" pointer-events="none" />
+
+      <!-- Bottom axis -->
+      <line x1={padL} y1={padT + plotH} x2={chartW - padR} y2={padT + plotH} stroke="#9c8d74" stroke-width="1.4" />
+
+      <!-- Organic curved callout annotations -->
+      {calloutNodes.map((co: any) => (
+        <g pointer-events="none">
+          <path d={co.curveD} fill="none" stroke="#9b2226" stroke-width="1.2" stroke-dasharray="3 2" />
+          <rect x={co.anchorX - 74} y={co.boxY} width="148" height="20" rx="10" fill="#fdf2f2" stroke="#d19393" />
+          <text x={co.anchorX} y={co.boxY + 13} text-anchor="middle" font-size="9.5" font-weight="700" fill="#7b1e1f">
+            {co.title}
+          </text>
+        </g>
+      ))}
+
+      <!-- Proportional Event Bubbles -->
+      {bubbles.map((b) => (
+        <g
+          class={`tl-bubble ${b.idx === defaultIdx ? 'active' : ''}`}
+          data-bubble-idx={b.idx}
+          data-lane-key={b.laneKey}
+          tabindex="0"
+        >
+          <circle cx={b.x} cy={b.y} r={b.r + 6} fill={b.color} fill-opacity="0.14" class="tl-halo" />
+          <circle cx={b.x} cy={b.y} r={b.r} fill={b.color} stroke="#fffdf8" stroke-width="1.8" class="tl-core" />
+          <text x={b.x} y={b.y + b.r + 11} text-anchor="middle" font-size="8.8" font-family="monospace" fill="#4b433a" class="tl-yr">
+            {b.year}
+          </text>
+        </g>
+      ))}
+    </svg>
+
+    <div class="tl-detail-box" id="tl-detail-box">
+      <div class="tl-detail-head mono" id="tl-detail-head">SOROT GELEMBUNG PERISTIWA UNTUK RINCIAN WABAH</div>
+      <div id="tl-detail-body" class="tl-detail-body">
+        Klik atau arahkan kursor ke salah satu gelembung peristiwa di atas untuk melihat rincian penyakit, lokasi, serta rujukan arsipnya.
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tl-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tl-filters .btn { padding: 4px 9px; font-size: 0.75rem; }
+  .dot-swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+  .tl-hint { font-size: 0.72rem; color: var(--muted); }
+  .tl-wrap {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .tl-svg { width: 100%; height: auto; display: block; }
+  .tl-bubble { cursor: pointer; transition: opacity 0.25s ease; }
+  .tl-bubble.is-dimmed { opacity: 0.16; pointer-events: none; }
+  .tl-bubble:hover .tl-core,
+  .tl-bubble.active .tl-core {
+    stroke: #162420;
+    stroke-width: 2.4;
+  }
+  .tl-bubble:hover .tl-halo,
+  .tl-bubble.active .tl-halo {
+    fill-opacity: 0.34;
+    animation: pulseHalo 1.8s ease-in-out infinite;
+  }
+  .tl-bubble.active .tl-yr { font-weight: 700; fill: #162420; }
+  @keyframes pulseHalo {
+    0%, 100% { transform-origin: center; fill-opacity: 0.28; }
+    50% { fill-opacity: 0.45; }
+  }
+  .tl-detail-box {
+    margin-top: 10px;
+    background: #f6f2e8;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--epidemic);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+  }
+  .tl-detail-head { font-size: 0.72rem; font-weight: 700; color: var(--epidemic); margin-bottom: 4px; }
+  .tl-detail-body p { margin: 4px 0 0; color: var(--ink-soft); }
+</style>
+
+<script is:inline define:vars={{ bubbles, defaultIdx }}>
+  (function initWaveTimeline() {
+    function setup() {
+      const bubbleEls = Array.from(document.querySelectorAll('#timeline-section .tl-bubble'));
+      const filterBtns = Array.from(document.querySelectorAll('#timeline-section [data-lane-filter]'));
+      const head = document.getElementById('tl-detail-head');
+      const body = document.getElementById('tl-detail-body');
+      if (!bubbleEls.length || !head || !body) return;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function showBubble(idx) {
+        const b = bubbles.find((it) => it.idx === idx);
+        if (!b) return;
+        bubbleEls.forEach((el) => {
+          const bIdx = parseInt(el.getAttribute('data-bubble-idx') || '-1', 10);
+          el.classList.toggle('active', bIdx === idx);
+        });
+        head.textContent = `${b.date_label} · ${b.node_id} · ${b.laneLabel.toUpperCase()}`;
+        body.innerHTML =
+          `<strong>${esc(b.title)}</strong> (<code>${esc(b.cat)}</code>)<br/>` +
+          `<span>Dampak / Korban: ${esc(b.victims)}</span>` +
+          `<p>${esc(b.notes)}</p>` +
+          `<div class="mono" style="margin-top:4px;font-size:0.72rem;color:#5a5146;">Sumber: ${esc(b.locator)}</div>`;
+      }
+
+      bubbleEls.forEach((el) => {
+        const idx = parseInt(el.getAttribute('data-bubble-idx') || '0', 10);
+        el.addEventListener('mouseenter', () => showBubble(idx));
+        el.addEventListener('click', () => showBubble(idx));
+        el.addEventListener('focus', () => showBubble(idx));
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const lane = btn.getAttribute('data-lane-filter') || 'ALL';
+          let firstVisibleIdx = null;
+          bubbleEls.forEach((el) => {
+            const match = lane === 'ALL' || el.getAttribute('data-lane-key') === lane;
+            el.classList.toggle('is-dimmed', !match);
+            if (match && firstVisibleIdx === null) {
+              firstVisibleIdx = parseInt(el.getAttribute('data-bubble-idx') || '0', 10);
+            }
+          });
+          if (firstVisibleIdx !== null) showBubble(firstVisibleIdx);
+        });
+      });
+
+      showBubble(defaultIdx);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

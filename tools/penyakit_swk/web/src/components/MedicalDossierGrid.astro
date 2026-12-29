@@ -1,0 +1,318 @@
+---
+import MedicalIcon from './MedicalIcon.astro';
+
+const { outbreaks, facilities, practitioners, transcriptions = [] } = Astro.props as {
+  outbreaks: any[];
+  facilities: any[];
+  practitioners: any[];
+  transcriptions?: any[];
+};
+
+function iconForCategory(cat: string) {
+  if (cat === 'KINDERPOKKEN') return 'smallpox';
+  if (cat === 'HOSPITAAL') return 'hospital';
+  if (cat === 'APOTHEEK' || cat === 'PHARMA_SUPPLY') return 'pharma';
+  if (cat === 'CHIRURGIJN') return 'doctor';
+  if (cat === 'WESTCUST_SIECKTE') return 'quarantine';
+  return 'fever';
+}
+
+function findScan(locator: string) {
+  const loc = locator || '';
+  return transcriptions.find((t) => t.inv && loc.includes(t.inv));
+}
+---
+
+<section class="card" id="medical-dossiers-section">
+  <div class="section-head">
+    <h2>
+      <MedicalIcon name="doctor" size={20} />
+      3. Dossier Wabah, Rumah Sakit (Hospitaal), Apotek, &amp; Tenaga Medis (Chirurgijn)
+    </h2>
+    <div class="bio-head-actions">
+      <span class="meta" id="med-dossier-count">{outbreaks.length} wabah · {facilities.length} fasilitas · {practitioners.length} dokter</span>
+      <button type="button" class="btn" id="btn-open-all-med">Buka Semua Dossier</button>
+      <button type="button" class="btn" id="btn-close-all-med">Tutup Semua</button>
+    </div>
+  </div>
+
+  <div class="med-tabs" role="tablist" aria-label="Pilih klaster dossier medis">
+    <button type="button" class="btn active" data-med-tab="outbreaks" aria-selected="true">
+      <MedicalIcon name="smallpox" size={16} /> Wabah &amp; Penyakit ({outbreaks.length})
+    </button>
+    <button type="button" class="btn" data-med-tab="facilities" aria-selected="false">
+      <MedicalIcon name="hospital" size={16} /> Hospitaal &amp; Apotek ({facilities.length})
+    </button>
+    <button type="button" class="btn" data-med-tab="practitioners" aria-selected="false">
+      <MedicalIcon name="doctor" size={16} /> Dokter &amp; Chirurgijn ({practitioners.length})
+    </button>
+  </div>
+
+  <div id="med-filter-banner" class="bio-filter-banner" hidden>
+    <span id="med-filter-banner-text">Filter peta aktif.</span>
+    <button type="button" class="btn" id="btn-reset-med-filter">Tampilkan Semua Data</button>
+  </div>
+
+  <div class="dossier-grid" id="panel-outbreaks">
+    {outbreaks.map((o, idx) => {
+      const scan = findScan(o.locator);
+      const isFirst = idx === 0;
+      return (
+        <article
+          class="dossier-folder"
+          data-open={isFirst ? 'true' : 'false'}
+          data-cat={o.disease_category}
+          data-year={o.year}
+        >
+          <div class="dossier-tab">
+            <MedicalIcon name={iconForCategory(o.disease_category)} size={14} />
+            <span>{o.outbreak_id} · {o.date_label}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge cat-${o.disease_category}`}>{o.disease_category}</span>
+                <span class={`badge tier-${o.source_tier}`}>{o.source_tier}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{o.title}</h3>
+            <div class="flap-sub">{o.node_id} · {o.victims_summary}</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">{o.notes}</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{o.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-med-scan" data-scan-id={scan.doc_id}>
+                    <MedicalIcon name="folio" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="dossier-grid" id="panel-facilities" hidden>
+    {facilities.map((f, idx) => {
+      const scan = findScan(f.locator);
+      const isFirst = idx === 0;
+      return (
+        <article
+          class="dossier-folder"
+          data-open={isFirst ? 'true' : 'false'}
+          data-cat={f.facility_type}
+          data-year={f.year_start}
+        >
+          <div class="dossier-tab">
+            <MedicalIcon name={iconForCategory(f.facility_type)} size={14} />
+            <span>{f.facility_id} · {f.year_start}–{f.year_end}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge cat-${f.facility_type}`}>{f.facility_type}</span>
+                <span class={`badge tier-${f.source_tier}`}>{f.source_tier}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{f.name}</h3>
+            <div class="flap-sub">Lokasi: {f.node_id}</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">{f.description}</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{f.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-med-scan" data-scan-id={scan.doc_id}>
+                    <MedicalIcon name="folio" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="dossier-grid" id="panel-practitioners" hidden>
+    {practitioners.map((d, idx) => {
+      const scan = findScan(d.locator);
+      const isFirst = idx === 0;
+      return (
+        <article
+          class="dossier-folder"
+          data-open={isFirst ? 'true' : 'false'}
+          data-cat="CHIRURGIJN"
+          data-year={d.year_start}
+        >
+          <div class="dossier-tab">
+            <MedicalIcon name="doctor" size={14} />
+            <span>{d.practitioner_id} · {d.year_start}–{d.year_end}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class="badge cat-CHIRURGIJN">{d.rank_or_role}</span>
+                <span class={`badge tier-${d.source_tier}`}>{d.source_tier}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{d.display_name}</h3>
+            <div class="flap-sub">Pos Tugas: {d.node_id}</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">{d.biography_note}</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{d.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-med-scan" data-scan-id={scan.doc_id}>
+                    <MedicalIcon name="folio" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .bio-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .med-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .bio-filter-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fbf3e2;
+    border: 1px solid #d1a971;
+    border-left: 4px solid var(--epidemic);
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.83rem;
+  }
+  .bio-filter-banner[hidden] { display: none; }
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .dossier-grid[hidden] { display: none; }
+  @media (max-width: 640px) { .dossier-grid { grid-template-columns: 1fr; } }
+  .flap-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; }
+  .flap-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .flap-toggle-label { font-size: 0.72rem; color: var(--pharma); font-weight: 700; white-space: nowrap; }
+  .flap-title { margin: 2px 0 0; font-size: 1.02rem; color: #162420; }
+  .flap-sub { font-size: 0.8rem; color: var(--muted); }
+  .bio-fate { margin: 0; font-size: 0.86rem; color: var(--ink); }
+  .bio-loc { font-size: 0.76rem; color: var(--muted); }
+  .btn-open-med-scan { font-size: 0.77rem; background: #e4ece6; border-color: #88a898; color: #163b2f; align-self: flex-start; }
+</style>
+
+<script is:inline>
+  (function initMedicalDossiers() {
+    function setup() {
+      const sec = document.getElementById('medical-dossiers-section');
+      if (!sec) return;
+      const tabs = Array.from(sec.querySelectorAll('[data-med-tab]'));
+      const panels = {
+        outbreaks: document.getElementById('panel-outbreaks'),
+        facilities: document.getElementById('panel-facilities'),
+        practitioners: document.getElementById('panel-practitioners'),
+      };
+      const folders = Array.from(sec.querySelectorAll('.dossier-folder'));
+      const banner = document.getElementById('med-filter-banner');
+      const bannerText = document.getElementById('med-filter-banner-text');
+      const resetBtn = document.getElementById('btn-reset-med-filter');
+      const openAllBtn = document.getElementById('btn-open-all-med');
+      const closeAllBtn = document.getElementById('btn-close-all-med');
+
+      function setOpen(folder, open) {
+        folder.setAttribute('data-open', open ? 'true' : 'false');
+        const flap = folder.querySelector('.dossier-flap');
+        const lbl = folder.querySelector('.flap-toggle-label');
+        if (flap) flap.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (lbl) lbl.textContent = open ? 'Tutup ▴' : 'Buka ▾';
+      }
+
+      function switchTab(name) {
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-med-tab') === name;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        Object.entries(panels).forEach(([k, el]) => {
+          if (el) el.hidden = k !== name;
+        });
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.getAttribute('data-med-tab'))));
+      folders.forEach((f) => {
+        const flap = f.querySelector('.dossier-flap');
+        if (flap) flap.addEventListener('click', () => setOpen(f, f.getAttribute('data-open') !== 'true'));
+      });
+
+      if (openAllBtn) openAllBtn.addEventListener('click', () => folders.forEach((f) => !f.classList.contains('is-hidden') && setOpen(f, true)));
+      if (closeAllBtn) closeAllBtn.addEventListener('click', () => folders.forEach((f) => setOpen(f, false)));
+
+      sec.querySelectorAll('.btn-open-med-scan').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-scan-id');
+          if (!docId) return;
+          window.dispatchEvent(new CustomEvent('penyakit:open-scan', { detail: { docId } }));
+          const reader = document.getElementById('med-transcription-section');
+          if (reader) reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      window.addEventListener('penyakit:filter', (ev) => {
+        const detail = (ev && ev.detail) || {};
+        const flt = detail.filter || 'ALL';
+        const maxYear = parseInt(detail.maxYear || '1785', 10);
+
+        if (flt === 'HOSPITAAL' || flt === 'PHARMA') switchTab('facilities');
+        else if (flt === 'KINDERPOKKEN' || flt === 'KOORTSEN') switchTab('outbreaks');
+
+        let hiddenCount = 0;
+        folders.forEach((f) => {
+          const cat = f.getAttribute('data-cat') || '';
+          const yr = parseInt(f.getAttribute('data-year') || '0', 10);
+          let okCat = true;
+          if (flt === 'KINDERPOKKEN') okCat = cat === 'KINDERPOKKEN';
+          else if (flt === 'KOORTSEN') okCat = ['KOORTSEN_MALARIA', 'WESTCUST_SIECKTE', 'LAMMIGHEID_SCURVY', 'SLAVE_MINE_EPIDEMIC', 'MIASMA_CLIMATE'].includes(cat);
+          else if (flt === 'HOSPITAAL') okCat = cat === 'HOSPITAAL';
+          else if (flt === 'PHARMA') okCat = ['APOTHEEK', 'PHARMA_SUPPLY'].includes(cat);
+
+          const vis = okCat && yr <= maxYear;
+          f.classList.toggle('is-hidden', !vis);
+          if (!vis) hiddenCount += 1;
+        });
+
+        if (banner && bannerText) {
+          const isFiltered = flt !== 'ALL' || maxYear < 1785;
+          banner.hidden = !isFiltered;
+          if (isFiltered) {
+            bannerText.textContent = `Filter peta aktif (${flt}, maks. tahun ${maxYear}) menyaring daftar dossier (${hiddenCount} entri disembunyikan).`;
+          }
+        }
+      });
+
+      if (resetBtn) resetBtn.addEventListener('click', () => window.dispatchEvent(new CustomEvent('penyakit:reset-filter')));
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

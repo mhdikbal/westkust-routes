@@ -1,0 +1,361 @@
+---
+import MedicalIcon from './MedicalIcon.astro';
+
+const { nodes, outbreaks, facilities, practitioners, materiaMedica } = Astro.props as {
+  nodes: any[];
+  outbreaks: any[];
+  facilities: any[];
+  practitioners: any[];
+  materiaMedica: any[];
+};
+
+const corridorNodes = nodes
+  .filter((n) => n.region_group === 'PASISIA' || n.id === 'BATAVIA')
+  .map((n) => {
+    const outCnt = outbreaks.filter((o) => o.node_id === n.id).length;
+    const facCnt = facilities.filter((f) => f.node_id === n.id).length;
+    const docCnt = practitioners.filter((d) => d.node_id === n.id).length;
+    const mmCnt = materiaMedica.filter((m) => m.source_node_id === n.id).length;
+    return {
+      id: n.id,
+      name: n.name,
+      region_group: n.region_group,
+      lat: Number(n.lat),
+      lon: Number(n.lon),
+      role: n.role_type,
+      note: n.historical_note,
+      outCnt,
+      facCnt,
+      docCnt,
+      mmCnt,
+      total: outCnt + facCnt + docCnt + mmCnt,
+    };
+  });
+
+const swkCount = nodes.filter((n) => n.region_group === 'PASISIA').length;
+---
+
+<section class="card" id="hospitaal-pharma-section">
+  <div class="section-head">
+    <h2>
+      <MedicalIcon name="pharma" size={20} />
+      2B. Peta Jaringan Rumah Sakit, Pos Obat, &amp; Distribusi Bahan Medis
+    </h2>
+    <span class="meta">{swkCount} titik Pantai Barat Sumatra · {materiaMedica.length} komoditas &amp; perbekalan obat</span>
+  </div>
+
+  <div class="hp-two-col">
+    <!-- Panel A: Peta Asli Leaflet Jaringan Medis & Simbol VOC di Laut -->
+    <div class="hp-panel">
+      <div class="hp-kicker mono">PETA JARINGAN MEDIS PANTAI BARAT SUMATRA &amp; RUTE PASOKAN BATAVIA</div>
+      <h3>Sebaran Hospitaal, Pos Tambang, &amp; Jalur Pasokan VOC</h3>
+      <div class="port-legend">
+        <span><i class="sw-zone"></i> Wilayah Sorotan Pantai Barat</span>
+        <span><i class="arc-sw arc-bat"></i> Pasokan VOC dari Batavia</span>
+        <span><i class="arc-sw arc-ref"></i> Rujukan Salido → Padang</span>
+        <span><i class="arc-sw arc-herb"></i> Camphur Baros → Padang</span>
+      </div>
+
+      <div class="corridor-wrap">
+        <div id="corridor-real-map" class="corridor-map" aria-label="Peta jaringan medis Pantai Barat Sumatra"></div>
+
+        <div class="hub-inspector" id="hub-inspector">
+          <div class="hub-insp-head mono" id="hub-insp-head">SIMPUL TERPILIH: PADANG (HOSPITAAL &amp; MEDICINALE WINKEL)</div>
+          <div id="hub-insp-body" class="hub-insp-body">
+            Klik atau arahkan kursor ke salah satu titik pelabuhan pada peta untuk melihat rincian catatan wabah, rumah sakit, tenaga medis, serta bahan obatnya.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel B: Distribusi Obat-obatan & Tanaman (Materia Medica) -->
+    <div class="hp-panel">
+      <div class="hp-head-row">
+        <div>
+          <div class="hp-kicker mono">DISTRIBUSI OBAT &amp; TANAMAN LOKAL (MATERIA MEDICA)</div>
+          <h3>Kapur Barus, Akar Obat, Kruijden, Pluksel, &amp; Stoofpan</h3>
+        </div>
+        <div class="mm-filters" role="group" aria-label="Saring materia medica">
+          <button type="button" class="btn active" data-mm-type="ALL">Semua ({materiaMedica.length})</button>
+          <button type="button" class="btn" data-mm-type="TANAMAN_LOKAL">Tanaman Lokal</button>
+          <button type="button" class="btn" data-mm-type="PERBEKALAN_MEDIS">Perbekalan VOC</button>
+        </div>
+      </div>
+
+      <div class="mm-grid" id="mm-grid">
+        {materiaMedica.map((m) => (
+          <article class="mm-card" data-mm-origin={m.origin_type}>
+            <div class="mm-top">
+              <span class={`badge ${m.origin_type === 'TANAMAN_LOKAL' ? 'cat-PHARMA' : 'cat-HOSPITAAL'}`}>
+                {m.origin_type === 'TANAMAN_LOKAL' ? 'TANAMAN / BAHAN LOKAL' : 'PERBEKALAN MEDIS VOC'}
+              </span>
+              <span class={`badge tier-${m.source_tier}`}>{m.source_tier}</span>
+            </div>
+            <h4>{m.name}</h4>
+            <div class="mm-route mono">{m.source_node_id} → {m.destination_label}</div>
+            <p>{m.usage_note}</p>
+            <div class="mm-loc mono">{m.locator}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hp-two-col {
+    display: grid;
+    grid-template-columns: 1.04fr 1.12fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .hp-two-col { grid-template-columns: 1fr; } }
+  .hp-panel {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .hp-kicker { font-size: 0.69rem; font-weight: 700; color: var(--pharma); letter-spacing: 0.05em; }
+  .hp-panel h3 { margin: 2px 0 8px; font-size: 1rem; color: #162420; }
+  .port-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 0.74rem; color: var(--muted); margin-bottom: 10px; }
+  .sw-zone {
+    display: inline-block;
+    width: 12px;
+    height: 10px;
+    border-radius: 2px;
+    background: rgba(27, 94, 74, 0.22);
+    border: 1px solid #1b5e4a;
+    vertical-align: -1px;
+    margin-right: 4px;
+  }
+  .arc-sw { display: inline-block; width: 16px; border-top: 2px dashed; vertical-align: 3px; margin-right: 4px; }
+  .arc-ref { border-color: #b83237; }
+  .arc-bat { border-color: #1b5e4a; }
+  .arc-herb { border-color: #9c6615; }
+
+  .corridor-wrap { display: grid; gap: 10px; }
+  .corridor-map {
+    width: 100%;
+    height: 410px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #e5dfd2;
+  }
+  :global(.voc-sea-emblem) {
+    background: transparent;
+    border: none;
+  }
+  :global(.voc-emblem-box) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    pointer-events: auto;
+  }
+  :global(.voc-emblem-lbl) {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: #162420;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid #9c6615;
+    border-radius: 3px;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+
+  .hub-inspector {
+    background: #f6f2e8;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--pharma);
+    border-radius: 4px;
+    padding: 9px 11px;
+    font-size: 0.8rem;
+  }
+  .hub-insp-head { font-size: 0.7rem; font-weight: 700; color: var(--pharma); margin-bottom: 3px; }
+  .hub-insp-body p { margin: 4px 0 0; color: var(--ink-soft); }
+
+  .hp-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .mm-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mm-filters .btn { padding: 4px 8px; font-size: 0.74rem; }
+  .mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; max-height: 500px; overflow-y: auto; padding-right: 4px; }
+  .mm-card {
+    background: #fbf8f0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mm-card.is-hidden { display: none; }
+  .mm-top { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mm-card h4 { margin: 2px 0 0; font-family: var(--serif); font-size: 0.92rem; color: #162420; }
+  .mm-route { font-size: 0.72rem; color: var(--pharma); font-weight: 700; }
+  .mm-card p { margin: 2px 0; font-size: 0.79rem; color: var(--ink-soft); }
+  .mm-loc { margin-top: auto; font-size: 0.7rem; color: var(--muted); }
+</style>
+
+<script is:inline define:vars={{ corridorNodes }}>
+  (function initCorridorAndPharma() {
+    function setup() {
+      const head = document.getElementById('hub-insp-head');
+      const body = document.getElementById('hub-insp-body');
+      const btns = Array.from(document.querySelectorAll('#hospitaal-pharma-section [data-mm-type]'));
+      const cards = Array.from(document.querySelectorAll('#mm-grid .mm-card'));
+      const mapEl = document.getElementById('corridor-real-map');
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function showHub(id) {
+        const node = corridorNodes.find((n) => n.id === id);
+        if (!node || !head || !body) return;
+        head.textContent = `SIMPUL WILAYAH: ${node.name.toUpperCase()} (${node.role})`;
+        body.innerHTML =
+          `<strong>Wabah:</strong> ${node.outCnt} · <strong>Hospitaal/Apotek:</strong> ${node.facCnt} · ` +
+          `<strong>Tenaga Medis:</strong> ${node.docCnt} · <strong>Bahan Obat:</strong> ${node.mmCnt}` +
+          `<p>${escapeHtml(node.note)}</p>`;
+      }
+
+      showHub('PADANG_HOSPITAAL');
+
+      if (btns.length && cards.length) {
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const t = btn.getAttribute('data-mm-type') || 'ALL';
+            cards.forEach((c) => {
+              const ok = t === 'ALL' || c.getAttribute('data-mm-origin') === t;
+              c.classList.toggle('is-hidden', !ok);
+            });
+          });
+        });
+      }
+
+      if (!mapEl || typeof L === 'undefined') return;
+
+      const map = L.map(mapEl, { worldCopyJump: true }).setView([-1.2, 99.6], 6);
+
+      (async function attachBasemap() {
+        let cartoKey = '';
+        for (const cfgUrl of ['./api/config', '/api/config', '/atlas/riset/graf/api/config', '/atlas/riset/etnografi/api/config']) {
+          try {
+            const resp = await fetch(cfgUrl, { cache: 'no-store' });
+            if (resp.ok) {
+              const cfg = await resp.json();
+              if (cfg && cfg.carto_basemap_key) {
+                cartoKey = String(cfg.carto_basemap_key).trim();
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+        const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+        const osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+        if (!cartoKey && isLocalHost) {
+          L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
+          return;
+        }
+        const cartoUrl = cartoKey
+          ? `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`
+          : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+        const layer = L.tileLayer(cartoUrl, { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 });
+        layer.on('tileerror', () => {
+          if (!map._osmFallback) {
+            map._osmFallback = true;
+            L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
+          }
+        });
+        layer.addTo(map);
+      })();
+
+      // Highlight polygon covering West Coast of Sumatra (Barus -> Silebar)
+      const westCoastPoly = [
+        [2.35, 98.05],
+        [0.45, 99.15],
+        [-0.45, 99.85],
+        [-1.35, 100.28],
+        [-2.25, 100.78],
+        [-4.05, 102.05],
+        [-3.75, 102.55],
+        [-1.95, 101.25],
+        [-0.85, 100.75],
+        [0.35, 99.75],
+        [2.15, 98.75],
+      ];
+      L.polygon(westCoastPoly, {
+        color: '#1b5e4a',
+        weight: 1.5,
+        dashArray: '4 4',
+        fillColor: '#1b5e4a',
+        fillOpacity: 0.14,
+      })
+        .bindPopup('<strong>Koridor Pantai Barat Sumatra (Sumatras Westkust)</strong><br>Wilayah utama laporan wabah, Hospitaal Padang–Salido, dan pos obat VOC.')
+        .addTo(map);
+
+      // VOC Monogram Emblem in the Indian Ocean representing supply & surgeon dispatches from Batavia
+      const vocPos = [-3.1, 97.5];
+      const vocSvg = `
+        <div class="voc-emblem-box">
+          <svg width="46" height="46" viewBox="0 0 64 64" aria-label="Simbol VOC">
+            <circle cx="32" cy="32" r="29" fill="#fffdf8" fill-opacity="0.94" stroke="#9c6615" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#162420" stroke-width="1" stroke-dasharray="2 2"/>
+            <path d="M20 20 L32 45 L44 20" fill="none" stroke="#162420" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21" cy="33" r="6.5" fill="none" stroke="#9c6615" stroke-width="2.6"/>
+            <path d="M48 27 A6.5 6.5 0 1 0 48 39" fill="none" stroke="#9c6615" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span class="voc-emblem-lbl">VOC · Dari Batavia</span>
+        </div>
+      `;
+      L.marker(vocPos, {
+        icon: L.divIcon({ className: 'voc-sea-emblem', html: vocSvg, iconSize: [96, 66], iconAnchor: [48, 33] }),
+      })
+        .bindPopup('<strong>Pasokan Medis VOC dari Batavia</strong><br>Pengiriman <em>opperchirurgijn</em>, <em>onderchirurgijn</em>, serta kotak obat (<em>medicijnkisten</em>) ke Padang, Pulau Cingkuk, dan Barus.')
+        .addTo(map);
+
+      // Maritime supply & referral polylines
+      const padangPos = [-0.9471, 100.4172];
+      const cingkukPos = [-1.3519, 100.5567];
+      const salidoPos = [-1.3347, 100.5625];
+      const barusPos = [2.0089, 98.3958];
+
+      [padangPos, cingkukPos, barusPos].forEach((dest) => {
+        L.polyline([vocPos, dest], { color: '#1b5e4a', weight: 2, dashArray: '6 5', opacity: 0.8 }).addTo(map);
+      });
+      L.polyline([salidoPos, padangPos], { color: '#b83237', weight: 2.3, opacity: 0.85 }).addTo(map);
+      L.polyline([barusPos, padangPos], { color: '#9c6615', weight: 2, dashArray: '3 4', opacity: 0.85 }).addTo(map);
+
+      // Port markers
+      corridorNodes
+        .filter((n) => n.region_group === 'PASISIA')
+        .forEach((n) => {
+          const isHosp = n.role === 'HOSPITAAL' || n.role === 'APOTHEEK';
+          const isPharma = n.role === 'PHARMA_SOURCE';
+          const fill = isHosp ? '#1b5e4a' : isPharma ? '#9c6615' : '#9b2226';
+          const marker = L.circleMarker([n.lat, n.lon], {
+            radius: Math.min(11, 5.5 + n.total * 0.6),
+            color: '#162420',
+            weight: 1.5,
+            fillColor: fill,
+            fillOpacity: 0.9,
+          })
+            .bindPopup(
+              `<strong>${escapeHtml(n.name)}</strong><br><small>Wabah: ${n.outCnt} · Hospitaal/Apotek: ${n.facCnt} · Tenaga Medis: ${n.docCnt} · Bahan Obat: ${n.mmCnt}</small><br>${escapeHtml(n.note)}`
+            )
+            .addTo(map);
+
+          marker.on('click', () => showHub(n.id));
+          marker.on('mouseover', () => showHub(n.id));
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

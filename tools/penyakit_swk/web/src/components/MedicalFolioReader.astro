@@ -1,0 +1,207 @@
+---
+import MedicalIcon from './MedicalIcon.astro';
+
+const { items } = Astro.props as { items: any[] };
+---
+
+<section class="card" id="med-transcription-section">
+  <div class="section-head">
+    <h2>
+      <MedicalIcon name="folio" size={20} />
+      4. Buku Folio Transkripsi HTR Medis &amp; Terjemahan Paralel ({items.length} Scan)
+    </h2>
+    <span class="meta">Asli HTR Belanda VOC [HTR_CHECKED] ↔ Terjemahan Kerja Bahasa Indonesia</span>
+  </div>
+
+  <div class="reader-controls">
+    <select id="med-scan-select" aria-label="Pilih berkas scan HTR medis">
+      {items.map((it, idx) => (
+        <option value={it.doc_id} selected={idx === 0}>
+          [{it.section}] inv. {it.inv} scan {it.scan} — {it.date_label} ({it.line_count} baris)
+        </option>
+      ))}
+    </select>
+    <input id="med-scan-search" type="search" placeholder="Cari token medis (mis. hospitaal, koortsen, kinderpokjes, chirurgijn, camphur)..." />
+    <button type="button" class="btn" id="btn-copy-med-htr">Salin HTR</button>
+    <button type="button" class="btn" id="btn-copy-med-id">Salin Terjemahan</button>
+  </div>
+
+  <div class="folio-spread">
+    <aside class="folio-page-left">
+      <div class="folio-running-head mono">HALAMAN KIRI · PROVENANSI MEDIS</div>
+      <div id="med-scan-meta" class="scan-meta-panel"></div>
+      <div class="scan-verify-box">
+        <strong>Status Arsip:</strong> <code>HTR_CHECKED</code> &amp; <code>TERJEMAHAN_KERJA_HTR_CHECKED</code>.
+        <div class="verify-links">
+          <a id="med-na-link" href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02" target="_blank" rel="noopener">
+            Portal Nationaal Archief (1.04.02) ↗
+          </a>
+          <a href="https://transcriptions.globalise.huygens.knaw.nl/" target="_blank" rel="noopener">
+            GLOBALISE Huygens Viewer ↗
+          </a>
+        </div>
+      </div>
+      <div class="scan-quick-list" id="med-quick-list">
+        {items.map((it, idx) => (
+          <button type="button" class={`quick-scan-btn ${idx === 0 ? 'active' : ''}`} data-doc-id={it.doc_id}>
+            <span class="mono">[{it.section}] {it.inv} · {it.scan}</span>
+            <small>{it.date_label}</small>
+          </button>
+        ))}
+      </div>
+    </aside>
+
+    <div class="folio-page-right">
+      <div class="folio-right-head">
+        <span class="folio-running-head mono">HALAMAN KANAN · ALIH AKSARA &amp; TERJEMAHAN PARALEL</span>
+        <div class="mode-switch" role="group" aria-label="Mode tampilan">
+          <button type="button" class="btn mode-btn active" data-med-mode="parallel">Paralel (Asli ↔ ID)</button>
+          <button type="button" class="btn mode-btn" data-med-mode="htr">Asli HTR</button>
+          <button type="button" class="btn mode-btn" data-med-mode="id">Terjemahan ID</button>
+        </div>
+      </div>
+      <div class="parallel-grid" id="med-view-grid" data-mode="parallel">
+        <div class="pane-htr">
+          <div class="pane-label mono">TEKS ASLI HTR (BELANDA VOC · HTR_CHECKED)</div>
+          <div id="med-scan-body" class="scan-body"></div>
+        </div>
+        <div class="pane-id">
+          <div class="pane-label mono">TERJEMAHAN KERJA BAHASA INDONESIA</div>
+          <div id="med-tr-body" class="translation-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reader-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .reader-controls select, .reader-controls input {
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.85rem; background: var(--paper-bright);
+  }
+  .reader-controls select { flex: 2 1 320px; }
+  .reader-controls input { flex: 1 1 220px; }
+  .folio-running-head { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--pharma); border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+  .folio-right-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 7px; }
+  .folio-right-head .folio-running-head { border-bottom: none; padding-bottom: 0; }
+  .mode-switch { display: flex; gap: 5px; }
+  .mode-btn { padding: 4px 9px; font-size: 0.75rem; }
+  .parallel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .parallel-grid[data-mode="htr"] { grid-template-columns: 1fr; }
+  .parallel-grid[data-mode="htr"] .pane-id { display: none; }
+  .parallel-grid[data-mode="id"] { grid-template-columns: 1fr; }
+  .parallel-grid[data-mode="id"] .pane-htr { display: none; }
+  @media (max-width: 1080px) { .parallel-grid { grid-template-columns: 1fr; } }
+  .pane-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .scan-meta-panel { font-size: 0.83rem; }
+  .scan-verify-box { background: #e8f1ec; border: 1px dashed #6b9e89; border-radius: 5px; padding: 9px 11px; font-size: 0.78rem; color: #163b2f; }
+  .verify-links { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+  .verify-links a { color: var(--pharma); font-weight: 600; text-decoration: none; }
+  .scan-quick-list { display: flex; flex-direction: column; gap: 5px; max-height: 240px; overflow-y: auto; }
+  .quick-scan-btn {
+    text-align: left; cursor: pointer; background: var(--paper-bright); border: 1px solid var(--line);
+    border-radius: 4px; padding: 6px 8px; display: flex; justify-content: space-between; font-size: 0.74rem;
+  }
+  .quick-scan-btn.active { background: var(--pharma); border-color: var(--pharma); color: #fff; }
+  .scan-body, .translation-body {
+    background: #fffef9; border: 1px solid var(--line-soft); border-radius: 4px; padding: 12px 14px; height: 470px; overflow: auto;
+  }
+  .scan-body { font-family: var(--mono); font-size: 0.77rem; line-height: 1.54; }
+  .translation-body { background: #f8fbf9; font-size: 0.86rem; line-height: 1.6; }
+  .scan-body :global(.scan-line) { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 2px 4px; border-bottom: 1px dotted #ebe1ce; }
+  .scan-body :global(.scan-ln) { color: var(--pharma); font-weight: 700; }
+  .translation-body :global(.tr-title) { font-family: var(--serif); font-size: 1.02rem; font-weight: 700; margin: 6px 0 8px; }
+  .translation-body :global(.tr-notes) { margin-top: 12px; background: #e8f1ec; border-left: 3px solid var(--pharma); padding: 8px 10px; font-size: 0.78rem; }
+  .scan-body :global(mark), .translation-body :global(mark) { background: #f7dc6f; padding: 0 2px; border-radius: 2px; }
+</style>
+
+<script is:inline define:vars={{ items }}>
+  (function initMedicalReader() {
+    function setup() {
+      const sel = document.getElementById('med-scan-select');
+      const inp = document.getElementById('med-scan-search');
+      const meta = document.getElementById('med-scan-meta');
+      const body = document.getElementById('med-scan-body');
+      const trBody = document.getElementById('med-tr-body');
+      const grid = document.getElementById('med-view-grid');
+      const naLink = document.getElementById('med-na-link');
+      const copyHtr = document.getElementById('btn-copy-med-htr');
+      const copyId = document.getElementById('btn-copy-med-id');
+      const quickBtns = Array.from(document.querySelectorAll('#med-quick-list .quick-scan-btn'));
+      const modeBtns = Array.from(document.querySelectorAll('#med-transcription-section .mode-btn'));
+      if (!sel || !inp || !meta || !body || !trBody || !grid) return;
+
+      let htrText = '';
+      let idText = '';
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function highlight(text, q) {
+        const safe = escapeHtml(text);
+        if (!q) return safe;
+        const escQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp(`(${escQ})`, 'gi'), '<mark>$1</mark>');
+      }
+
+      function renderDoc() {
+        const doc = items.find((d) => d.doc_id === sel.value) || items[0];
+        if (!doc) return;
+        const q = (inp.value || '').trim();
+        const qLow = q.toLowerCase();
+
+        quickBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-doc-id') === doc.doc_id));
+        meta.innerHTML =
+          `<span class="badge tier-HTR_CHECKED">${escapeHtml(doc.source_tier)}</span> ` +
+          `<span class="badge cat-${escapeHtml(doc.section)}">${escapeHtml(doc.section)}</span>` +
+          `<div class="mono" style="font-weight:700;margin-top:4px;">${escapeHtml(doc.doc_id)}</div>` +
+          `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">${escapeHtml(doc.date_label)} · ${doc.line_count} baris</div>` +
+          `<div>${escapeHtml(doc.summary)}</div>`;
+
+        if (naLink) naLink.href = doc.na_url || 'https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02';
+
+        const filtered = qLow
+          ? doc.lines.filter((l) => l.text.toLowerCase().includes(qLow) || l.line.toLowerCase().includes(qLow))
+          : doc.lines;
+        htrText = filtered.map((l) => `${l.line.padEnd(4, ' ')} ${l.text}`).join('\n');
+        body.innerHTML = filtered.length
+          ? filtered.map((l) => `<div class="scan-line"><span class="scan-ln">${escapeHtml(l.line)}</span><span>${highlight(l.text, q)}</span></div>`).join('')
+          : '<div style="color:var(--muted)">(Tidak ada baris cocok)</div>';
+
+        const tr = doc.translation_id;
+        if (tr) {
+          idText = [tr.title, '', ...(tr.paragraphs || [])].join('\n\n');
+          trBody.innerHTML =
+            `<span class="badge tier-HTR_CHECKED">${escapeHtml(tr.translation_status)}</span>` +
+            `<div class="tr-title">${highlight(tr.title, q)}</div>` +
+            (tr.paragraphs || []).map((p) => `<p>${highlight(p, q)}</p>`).join('') +
+            ((tr.philological_notes || []).length
+              ? `<div class="tr-notes"><strong>Catatan Filologis:</strong><ul>${tr.philological_notes.map((n) => `<li>${highlight(n, q)}</li>`).join('')}</ul></div>`
+              : '');
+        }
+      }
+
+      sel.addEventListener('change', renderDoc);
+      inp.addEventListener('input', renderDoc);
+      modeBtns.forEach((b) => b.addEventListener('click', () => {
+        const m = b.getAttribute('data-med-mode') || 'parallel';
+        grid.setAttribute('data-mode', m);
+        modeBtns.forEach((x) => x.classList.toggle('active', x === b));
+      }));
+      quickBtns.forEach((b) => b.addEventListener('click', () => {
+        sel.value = b.getAttribute('data-doc-id');
+        renderDoc();
+      }));
+
+      if (copyHtr) copyHtr.addEventListener('click', () => navigator.clipboard.writeText(htrText).catch(() => {}));
+      if (copyId) copyId.addEventListener('click', () => navigator.clipboard.writeText(idText).catch(() => {}));
+      window.addEventListener('penyakit:open-scan', (ev) => {
+        const id = ev && ev.detail && ev.detail.docId;
+        if (id) { sel.value = id; renderDoc(); }
+      });
+      renderDoc();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

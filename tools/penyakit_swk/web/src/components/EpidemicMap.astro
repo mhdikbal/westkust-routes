@@ -1,0 +1,330 @@
+---
+import MedicalIcon from './MedicalIcon.astro';
+
+const { summary, mapGeoJson, outbreaks, facilities } = Astro.props as {
+  summary: { nodes_count: number; outbreaks_count: number; facilities_count: number };
+  mapGeoJson: any;
+  outbreaks: any[];
+  facilities: any[];
+};
+---
+
+<section class="card" id="epidemic-map-section">
+  <div class="section-head">
+    <h2>
+      <MedicalIcon name="hospital" size={20} />
+      1. Peta Sebaran Wabah, Hospitaal, &amp; Apotek Pantai Barat Sumatra (1624–1785)
+    </h2>
+    <div class="map-head-meta">
+      <span class="meta" id="med-count-pill">
+        {summary.nodes_count} simpul · {summary.outbreaks_count} wabah · {summary.facilities_count} fasilitas/farmasi
+      </span>
+      <span class="basemap-chip mono" id="penyakit-basemap-chip">Basemap: Memuat…</span>
+    </div>
+  </div>
+
+  <div class="map-controls">
+    <div class="filter-group" role="group" aria-label="Penyaring kategori medis">
+      <button type="button" class="btn active" data-med-filter="ALL" aria-pressed="true">
+        <MedicalIcon name="folio" size={15} /> Semua ({outbreaks.length + facilities.length})
+      </button>
+      <button type="button" class="btn" data-med-filter="KINDERPOKKEN" aria-pressed="false">
+        <MedicalIcon name="smallpox" size={15} /> Cacar (Kinderpokken)
+      </button>
+      <button type="button" class="btn" data-med-filter="KOORTSEN" aria-pressed="false">
+        <MedicalIcon name="fever" size={15} /> Demam &amp; Malaria
+      </button>
+      <button type="button" class="btn" data-med-filter="HOSPITAAL" aria-pressed="false">
+        <MedicalIcon name="hospital" size={15} /> Rumah Sakit (Hospitaal)
+      </button>
+      <button type="button" class="btn" data-med-filter="PHARMA" aria-pressed="false">
+        <MedicalIcon name="pharma" size={15} /> Apotek &amp; Obat Lokal
+      </button>
+    </div>
+    <label class="year-ctl">
+      Tahun maksimal: <strong id="med-year-val">1785</strong>
+      <input id="med-year-slider" type="range" min="1625" max="1785" value="1785" step="1" />
+    </label>
+  </div>
+
+  <div id="penyakit-map" class="map-canvas"></div>
+  <div class="map-legend">
+    <span><i class="dot" style="background:var(--pharma)"></i> Hospitaal &amp; Medicinale Winkel</span>
+    <span><i class="dot" style="background:var(--epidemic)"></i> Pusat Wabah / Kematian (Sterfte)</span>
+    <span><i class="dot" style="background:var(--brass)"></i> Sumber Farmasi Lokal (Camphur Baros / Akar Obat)</span>
+    <span><i class="dot" style="background:var(--hospital)"></i> Rujukan Eksternal (Batavia / Kaap)</span>
+  </div>
+</section>
+
+<style>
+  .map-head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .basemap-chip {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #e4ece6;
+    border: 1px solid #9ab4a7;
+    color: #19382e;
+  }
+  .map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-ctl { font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .map-canvas {
+    height: 410px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #e5dfd2;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+  :global(.voc-sea-icon) { background: transparent; border: none; }
+  :global(.voc-sea-wrap) { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  :global(.voc-sea-lbl) {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: #162420;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid #9c6615;
+    border-radius: 3px;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+</style>
+
+<script is:inline define:vars={{ mapGeoJson, outbreaks, facilities }}>
+  (function bootPenyakitMap() {
+    function setup() {
+      const geo = mapGeoJson || { type: 'FeatureCollection', features: [] };
+      let activeFilter = 'ALL';
+      let maxYear = 1785;
+      let map = null;
+      let layerGroup = null;
+
+      const countPill = document.getElementById('med-count-pill');
+      const basemapChip = document.getElementById('penyakit-basemap-chip');
+      const filterBtns = Array.from(document.querySelectorAll('#epidemic-map-section [data-med-filter]'));
+      const slider = document.getElementById('med-year-slider');
+      const yearVal = document.getElementById('med-year-val');
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function nodeColor(role) {
+        if (role === 'HOSPITAAL' || role === 'APOTHEEK') return '#1b5e4a';
+        if (role === 'PHARMA_SOURCE') return '#9c6615';
+        if (role === 'REFERRAL_HUB') return '#1d4e68';
+        return '#9b2226';
+      }
+
+      function nodeMatches(nodeId) {
+        const outs = outbreaks.filter((o) => o.node_id === nodeId && parseInt(o.year || '0', 10) <= maxYear);
+        const facs = facilities.filter((f) => f.node_id === nodeId && parseInt(f.year_start || '0', 10) <= maxYear);
+        if (activeFilter === 'ALL') return outs.length + facs.length > 0 || nodeId === 'BATAVIA' || nodeId === 'KAAP_HOSPITAAL';
+        if (activeFilter === 'KINDERPOKKEN') return outs.some((o) => o.disease_category === 'KINDERPOKKEN');
+        if (activeFilter === 'KOORTSEN') return outs.some((o) => ['KOORTSEN_MALARIA', 'WESTCUST_SIECKTE', 'LAMMIGHEID_SCURVY', 'SLAVE_MINE_EPIDEMIC', 'MIASMA_CLIMATE'].includes(o.disease_category));
+        if (activeFilter === 'HOSPITAAL') return facs.some((f) => f.facility_type === 'HOSPITAAL');
+        if (activeFilter === 'PHARMA') return facs.some((f) => ['APOTHEEK', 'PHARMA_SUPPLY'].includes(f.facility_type));
+        return true;
+      }
+
+      function renderMapLayers() {
+        let shownNodes = 0;
+        for (const feat of geo.features || []) {
+          const p = feat.properties || {};
+          if (nodeMatches(p.id)) shownNodes += 1;
+        }
+        if (countPill) {
+          countPill.textContent = `Menampilkan ${shownNodes} dari ${(geo.features || []).length} simpul medis (maks. tahun ${maxYear})`;
+        }
+
+        if (!map || !layerGroup || typeof L === 'undefined') return;
+        layerGroup.clearLayers();
+
+        for (const feat of geo.features || []) {
+          const p = feat.properties || {};
+          if (!nodeMatches(p.id)) continue;
+          const [lon, lat] = feat.geometry.coordinates;
+          const col = nodeColor(p.role_type);
+          const totalItems = parseInt(p.outbreaks_count || '0', 10) + parseInt(p.facilities_count || '0', 10);
+          L.circleMarker([lat, lon], {
+            radius: Math.min(13, 6 + totalItems * 0.8),
+            color: '#162420',
+            weight: 1.5,
+            fillColor: col,
+            fillOpacity: 0.88,
+          })
+            .bindPopup(
+              `<strong>${escapeHtml(p.name)}</strong><br><small>${escapeHtml(p.role_type)} · Wabah: ${escapeHtml(p.outbreaks_count)} · Fasilitas: ${escapeHtml(p.facilities_count)} · Dokter: ${escapeHtml(p.practitioners_count)}</small><br>${escapeHtml(p.historical_note || '')}`
+            )
+            .addTo(layerGroup);
+        }
+      }
+
+      function broadcastFilter() {
+        renderMapLayers();
+        window.dispatchEvent(new CustomEvent('penyakit:filter', { detail: { filter: activeFilter, maxYear } }));
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeFilter = btn.getAttribute('data-med-filter') || 'ALL';
+          broadcastFilter();
+        });
+      });
+
+      if (slider && yearVal) {
+        slider.addEventListener('input', () => {
+          maxYear = parseInt(slider.value, 10) || 1785;
+          yearVal.textContent = String(maxYear);
+          broadcastFilter();
+        });
+      }
+
+      window.addEventListener('penyakit:reset-filter', () => {
+        activeFilter = 'ALL';
+        maxYear = 1785;
+        filterBtns.forEach((b) => {
+          const isAll = b.getAttribute('data-med-filter') === 'ALL';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        if (slider && yearVal) {
+          slider.value = '1785';
+          yearVal.textContent = '1785';
+        }
+        broadcastFilter();
+      });
+
+      const mapEl = document.getElementById('penyakit-map');
+      if (!mapEl || typeof L === 'undefined') {
+        if (basemapChip) basemapChip.textContent = 'Basemap: Peta tidak termuat';
+        broadcastFilter();
+        return;
+      }
+
+      map = L.map(mapEl, { worldCopyJump: true }).setView([-1.2, 99.6], 6);
+      layerGroup = L.layerGroup().addTo(map);
+
+      // Highlight West Sumatra coast corridor & VOC maritime emblem in Indian Ocean
+      const westCoastZone = [
+        [2.35, 98.05],
+        [0.45, 99.15],
+        [-0.45, 99.85],
+        [-1.35, 100.28],
+        [-2.25, 100.78],
+        [-4.05, 102.05],
+        [-3.75, 102.55],
+        [-1.95, 101.25],
+        [-0.85, 100.75],
+        [0.35, 99.75],
+        [2.15, 98.75],
+      ];
+      L.polygon(westCoastZone, {
+        color: '#1b5e4a',
+        weight: 1.4,
+        dashArray: '4 4',
+        fillColor: '#1b5e4a',
+        fillOpacity: 0.12,
+      })
+        .bindPopup('<strong>Wilayah Sorotan: Pantai Barat Sumatra</strong><br>Koridor pengamatan wabah, rumah sakit, dan apotek VOC.')
+        .addTo(map);
+
+      const vocSeaPos = [-3.3, 97.4];
+      const vocEmblemHtml = `
+        <div class="voc-sea-wrap">
+          <svg width="44" height="44" viewBox="0 0 64 64" aria-label="Simbol VOC">
+            <circle cx="32" cy="32" r="29" fill="#fffdf8" fill-opacity="0.94" stroke="#9c6615" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#162420" stroke-width="1" stroke-dasharray="2 2"/>
+            <path d="M20 20 L32 45 L44 20" fill="none" stroke="#162420" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21" cy="33" r="6.5" fill="none" stroke="#9c6615" stroke-width="2.6"/>
+            <path d="M48 27 A6.5 6.5 0 1 0 48 39" fill="none" stroke="#9c6615" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span class="voc-sea-lbl">VOC · Batavia</span>
+        </div>
+      `;
+      L.marker(vocSeaPos, {
+        icon: L.divIcon({ className: 'voc-sea-icon', html: vocEmblemHtml, iconSize: [90, 62], iconAnchor: [45, 31] }),
+      })
+        .bindPopup('<strong>Jalur VOC dari Batavia</strong><br>Pengiriman dokter (<em>chirurgijn</em>) dan kotak obat ke Padang, Pulau Cingkuk, serta Barus.')
+        .addTo(map);
+
+      [
+        [-0.9471, 100.4172],
+        [-1.3519, 100.5567],
+        [2.0089, 98.3958],
+      ].forEach((dest) => {
+        L.polyline([vocSeaPos, dest], { color: '#1b5e4a', weight: 1.5, dashArray: '5 5', opacity: 0.65 }).addTo(map);
+      });
+
+      broadcastFilter();
+
+      (async function resolveBasemap() {
+        let cartoKey = '';
+        for (const cfgUrl of ['./api/config', '/api/config', '/atlas/riset/graf/api/config', '/atlas/riset/etnografi/api/config']) {
+          try {
+            const resp = await fetch(cfgUrl, { cache: 'no-store' });
+            if (resp.ok) {
+              const cfg = await resp.json();
+              if (cfg && cfg.carto_basemap_key) {
+                cartoKey = String(cfg.carto_basemap_key).trim();
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+
+        const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+        const osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+        if (!cartoKey && isLocalHost) {
+          L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
+          if (basemapChip) basemapChip.textContent = 'Basemap: OSM Lokal (tanpa CARTO key)';
+          return;
+        }
+
+        const cartoUrl = cartoKey
+          ? `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`
+          : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+
+        const primaryLayer = L.tileLayer(cartoUrl, { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 });
+        primaryLayer.on('tileerror', () => {
+          if (!map._osmFallbackAdded) {
+            map._osmFallbackAdded = true;
+            L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
+            if (basemapChip) basemapChip.textContent = 'Basemap: OSM (Fallback)';
+          }
+        });
+        primaryLayer.addTo(map);
+        if (basemapChip) basemapChip.textContent = cartoKey ? 'Basemap: CARTO (API Key)' : 'Basemap: CARTO Publik';
+      })();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

@@ -1,0 +1,152 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MedicalIcon from '../components/MedicalIcon.astro';
+import EpidemicMap from '../components/EpidemicMap.astro';
+import OutbreakTimeline from '../components/OutbreakTimeline.astro';
+import HospitalAndPharmaCharts from '../components/HospitalAndPharmaCharts.astro';
+import LocalHealersSection from '../components/LocalHealersSection.astro';
+import MedicalDossierGrid from '../components/MedicalDossierGrid.astro';
+import MedicalFolioReader from '../components/MedicalFolioReader.astro';
+import MedicalGlossaryAndSweep from '../components/MedicalGlossaryAndSweep.astro';
+
+const bundlePath = path.resolve(process.cwd(), '../out/penyakit_bundle.json');
+const geojsonPath = path.resolve(process.cwd(), '../out/penyakit_map.geojson');
+const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf-8'));
+const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
+---
+
+<BaseLayout
+  title="Sejarah Penyakit, Hospitaal, & Chirurgijn Pantai Barat Sumatra (1624–1785)"
+  subtitle="Register Wabah (Kinderpokken · Koortsen · Westcust Sieckte), Rumah Sakit Padang–Salido, Apotek, & Tenaga Medis VOC"
+>
+  <section class="card bundel-cover" aria-label="Sampul Register Medis">
+    <div class="bundel-top">
+      <div>
+        <div class="bundel-code mono">REGISTER MEDIS &amp; HOSPITAAL · NL-HaNA 1.04.02 · KORPUS CETAK &amp; HTR</div>
+        <h2>Register Penyakit, Rumah Sakit, &amp; Dokter (<em>Chirurgijn</em>) Pantai Barat Sumatra</h2>
+        <p class="bundel-desc">
+          Rekam jejak wabah pesisir (<em>kinderpokken</em>, <em>heete/koude koortsen</em>, <em>Westcust sieckte</em>,
+          <em>lammigheden</em>), operasional <em>Hospitaal</em> Padang &amp; Salido, jaringan tiga <em>Medicinale Winkel</em>
+          (Padang–Pulau Cingkuk–Barus), pasokan <em>camphur Baros</em> &amp; akar obat lokal, serta prosopografi para
+          <em>opperchirurgijn</em> dan <em>onderchirurgijn</em> (1624–1785).
+        </p>
+      </div>
+      <div class="bundel-metrics">
+        <div class="m-chip">
+          <MedicalIcon name="smallpox" size={18} />
+          <strong>{bundle.summary.outbreaks_count}</strong>
+          <span>Peristiwa Wabah</span>
+        </div>
+        <div class="m-chip">
+          <MedicalIcon name="hospital" size={18} />
+          <strong>{bundle.summary.facilities_count}</strong>
+          <span>Hospitaal &amp; Apotek</span>
+        </div>
+        <div class="m-chip">
+          <MedicalIcon name="doctor" size={18} />
+          <strong>{bundle.summary.practitioners_count}</strong>
+          <span>Dokter / Chirurgijn</span>
+        </div>
+        <div class="m-chip">
+          <MedicalIcon name="folio" size={18} />
+          <strong>{bundle.transcriptions.total_scans}</strong>
+          <span>Scan Paralel ID</span>
+        </div>
+        <div class="m-chip">
+          <MedicalIcon name="pharma" size={18} />
+          <strong>{bundle.sweep.distinct_inventories}</strong>
+          <span>Inventaris HTR</span>
+        </div>
+        <div class="m-chip">
+          <MedicalIcon name="mortality" size={18} />
+          <strong>{bundle.sweep.total_scans}</strong>
+          <span>Hit Scan Medis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EpidemicMap summary={bundle.summary} mapGeoJson={mapGeoJson} outbreaks={bundle.outbreaks} facilities={bundle.facilities} />
+  <OutbreakTimeline outbreaks={bundle.outbreaks} />
+  <HospitalAndPharmaCharts
+    nodes={bundle.nodes}
+    outbreaks={bundle.outbreaks}
+    facilities={bundle.facilities}
+    practitioners={bundle.practitioners}
+    materiaMedica={bundle.materia_medica}
+  />
+  <LocalHealersSection />
+  <MedicalDossierGrid
+    outbreaks={bundle.outbreaks}
+    facilities={bundle.facilities}
+    practitioners={bundle.practitioners}
+    transcriptions={bundle.transcriptions.items}
+  />
+  <MedicalFolioReader items={bundle.transcriptions.items} />
+  <MedicalGlossaryAndSweep
+    glossary={bundle.glossary}
+    sweep={bundle.sweep}
+    transCount={bundle.transcriptions.total_scans}
+  />
+</BaseLayout>
+
+<style>
+  .bundel-cover {
+    background: linear-gradient(135deg, #f3efe6 0%, #fcfaf3 55%, #e4ece6 100%);
+    border: 1px solid #aebaa8;
+    border-left: 6px solid var(--pharma);
+  }
+  .bundel-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .bundel-code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--pharma);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .bundel-top h2 {
+    margin: 0 0 6px;
+    font-size: 1.32rem;
+    color: #162420;
+  }
+  .bundel-desc {
+    margin: 0;
+    max-width: 700px;
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+  }
+  .bundel-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(96px, 1fr));
+    gap: 8px;
+    min-width: 300px;
+  }
+  .m-chip {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 8px 9px;
+    text-align: center;
+    color: var(--pharma);
+  }
+  .m-chip strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    color: #162420;
+    line-height: 1.15;
+    margin-top: 2px;
+  }
+  .m-chip span {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+</style>
