@@ -1,0 +1,855 @@
+{
+  "corpus": {
+    "n_holders": 519,
+    "n_edges": 471,
+    "total_runtime_ms": 101.1
+  },
+  "model_1_correspondence_analysis": {
+    "matrix_shape": [
+      26,
+      23
+    ],
+    "n_titled_observations": 235,
+    "total_inertia": 4.8869,
+    "chi2_stat": 1148.43,
+    "dof": 550,
+    "chi2_p_value": 2.106e-44,
+    "cramers_v": 0.4713,
+    "variance_explained_dim1_2_pct": [
+      16.9,
+      15.3
+    ],
+    "place_seriation_extremes": {
+      "negative_pole": [
+        {
+          "place": "PLACE:BANDAR_X",
+          "dim1": -0.603,
+          "dim2": -1.852,
+          "n": 2
+        },
+        {
+          "place": "PLACE:SUNGAI_PAGU",
+          "dim1": -0.603,
+          "dim2": -1.852,
+          "n": 2
+        },
+        {
+          "place": "PLACE:SIGUNTUR",
+          "dim1": -0.603,
+          "dim2": -1.852,
+          "n": 12
+        },
+        {
+          "place": "PLACE:LUBUK_ALUNG",
+          "dim1": -0.603,
+          "dim2": -1.852,
+          "n": 3
+        },
+        {
+          "place": "PLACE:SILLIDA",
+          "dim1": -0.525,
+          "dim2": -1.513,
+          "n": 22
+        }
+      ],
+      "positive_pole": [
+        {
+          "place": "PLACE:PAINAN",
+          "dim1": 0.156,
+          "dim2": 0.043,
+          "n": 10
+        },
+        {
+          "place": "PLACE:TARUSAN",
+          "dim1": 0.226,
+          "dim2": 0.303,
+          "n": 2
+        },
+        {
+          "place": "PLACE:LUAR",
+          "dim1": 0.228,
+          "dim2": 0.216,
+          "n": 8
+        },
+        {
+          "place": "PLACE:MENJUTA",
+          "dim1": 0.236,
+          "dim2": 0.749,
+          "n": 3
+        },
+        {
+          "place": "PLACE:MINANGKABAU",
+          "dim1": 4.181,
+          "dim2": -0.79,
+          "n": 10
+        }
+      ]
+    },
+    "title_seriation_extremes": {
+      "negative_pole": [
+        {
+          "title": "TITLE:SIRY_NARA",
+          "dim1": -0.578,
+          "dim2": -1.752,
+          "n": 8
+        },
+        {
+          "title": "TITLE:RADJA_NANGSATTI",
+          "dim1": -0.548,
+          "dim2": -1.599,
+          "n": 36
+        },
+        {
+          "title": "TITLE:MAHARADJA_NENDA_PRIAMAN",
+          "dim1": -0.405,
+          "dim2": 0.312,
+          "n": 5
+        },
+        {
+          "title": "TITLE:SIRI_NARA_PESISIR_UTARA",
+          "dim1": -0.372,
+          "dim2": 0.382,
+          "n": 4
+        },
+        {
+          "title": "TITLE:TOMMONGON_PESISIR_UTARA",
+          "dim1": -0.339,
+          "dim2": 0.452,
+          "n": 2
+        }
+      ],
+      "positive_pole": [
+        {
+          "title": "TITLE:RADJA_PANJANG",
+          "dim1": 0.104,
+          "dim2": 0.267,
+          "n": 3
+        },
+        {
+          "title": "TITLE:RADJA_CARBOU",
+          "dim1": 0.115,
+          "dim2": 0.14,
+          "n": 5
+        },
+        {
+          "title": "TITLE:JANG_DE_PERTUAN",
+          "dim1": 0.598,
+          "dim2": 0.123,
+          "n": 10
+        },
+        {
+          "title": "TITLE:ACHMET_CHIA_MINANGKABAU",
+          "dim1": 3.931,
+          "dim2": -0.7,
+          "n": 7
+        },
+        {
+          "title": "TITLE:KEYSER_MINANCABO",
+          "dim1": 4.601,
+          "dim2": -0.914,
+          "n": 3
+        }
+      ]
+    },
+    "runtime_ms": 1.51
+  },
+  "model_2_leiden_communities_and_brokers": {
+    "n_non_isolates": 506,
+    "n_communities": 65,
+    "leiden_modularity_Q": 0.9522,
+    "nmi_vs_geographic_zones": 0.4085,
+    "top_communities": [
+      {
+        "community_id": 1,
+        "size": 42,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            42
+          ]
+        ],
+        "top_titles": [
+          [
+            "UNBOUND",
+            42
+          ]
+        ]
+      },
+      {
+        "community_id": 32,
+        "size": 25,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            25
+          ]
+        ],
+        "top_titles": [
+          [
+            "TITLE:PANGLIMA_RADJA_PADANG",
+            24
+          ],
+          [
+            "UNBOUND",
+            1
+          ]
+        ]
+      },
+      {
+        "community_id": 33,
+        "size": 25,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            9
+          ],
+          [
+            "PLACE:AGAM",
+            3
+          ]
+        ],
+        "top_titles": [
+          [
+            "TITLE:PENGHULU_PONGLOU",
+            23
+          ],
+          [
+            "UNBOUND",
+            2
+          ]
+        ]
+      },
+      {
+        "community_id": 13,
+        "size": 24,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            13
+          ],
+          [
+            "PLACE:LUAR",
+            3
+          ]
+        ],
+        "top_titles": [
+          [
+            "TITLE:BENDAHARA",
+            15
+          ],
+          [
+            "TITLE:PANGLIMA_RADJA_PADANG",
+            5
+          ]
+        ]
+      },
+      {
+        "community_id": 5,
+        "size": 23,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            4
+          ],
+          [
+            "PLACE:AGAM",
+            3
+          ]
+        ],
+        "top_titles": [
+          [
+            "TITLE:REGENT",
+            23
+          ]
+        ]
+      },
+      {
+        "community_id": 11,
+        "size": 23,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            8
+          ],
+          [
+            "PLACE:UMUM",
+            5
+          ]
+        ],
+        "top_titles": [
+          [
+            "TITLE:REGENT",
+            22
+          ],
+          [
+            "UNBOUND",
+            1
+          ]
+        ]
+      },
+      {
+        "community_id": 29,
+        "size": 20,
+        "top_places": [
+          [
+            "PLACE:INDRAPURA",
+            19
+          ],
+          [
+            "PLACE:UMUM",
+            1
+          ]
+        ],
+        "top_titles": [
+          [
+            "UNBOUND",
+            20
+          ]
+        ]
+      },
+      {
+        "community_id": 18,
+        "size": 19,
+        "top_places": [
+          [
+            "PLACE:SILLIDA",
+            17
+          ],
+          [
+            "PLACE:BONGA_PASSAN",
+            2
+          ]
+        ],
+        "top_titles": [
+          [
+            "TITLE:SIRY_NARA",
+            9
+          ],
+          [
+            "TITLE:RADJA_NANGSATTI",
+            9
+          ]
+        ]
+      }
+    ],
+    "top_cross_community_brokers": [
+      {
+        "id": "H:AGMETCHIA_OVERLEDEN_1680",
+        "label": "Paducca Siry Sultan Agmet-chia (sudah wafat)",
+        "period": [
+          1680,
+          1680
+        ],
+        "place": "PLACE:MINANGKABAU",
+        "degree": 4,
+        "communities_bridged": 2,
+        "participation_coeff": 0.5
+      },
+      {
+        "id": "H:AHHMADSCHAAH_1679",
+        "label": "Sulthan Ahhmadschaah",
+        "period": [
+          1679,
+          1679
+        ],
+        "place": "PLACE:MINANGKABAU",
+        "degree": 3,
+        "communities_bridged": 2,
+        "participation_coeff": 0.444
+      },
+      {
+        "id": "H:ARDIMANTCHIE_1680",
+        "label": "Padueca Siry Sulthan Ardimantchie",
+        "period": [
+          1680,
+          1680
+        ],
+        "place": "PLACE:PADANG",
+        "degree": 3,
+        "communities_bridged": 2,
+        "participation_coeff": 0.444
+      },
+      {
+        "id": "H:PANGLIMA_RADJA_PADANG_1695",
+        "label": "panglima radja",
+        "period": [
+          1695,
+          1695
+        ],
+        "place": "PLACE:PADANG",
+        "degree": 3,
+        "communities_bridged": 2,
+        "participation_coeff": 0.444
+      },
+      {
+        "id": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+        "label": "de twee radia parampoans (adik ibu)",
+        "period": [
+          1707,
+          1707
+        ],
+        "place": "PLACE:INDRAPURA",
+        "degree": 3,
+        "communities_bridged": 2,
+        "participation_coeff": 0.444
+      },
+      {
+        "id": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+        "label": "radja parampouan wed: van den gew: panglima radja alam",
+        "period": [
+          1710,
+          1711
+        ],
+        "place": "PLACE:PAUH",
+        "degree": 6,
+        "communities_bridged": 2,
+        "participation_coeff": 0.278
+      }
+    ],
+    "runtime_ms": 4.41
+  },
+  "model_3_semantic_zoom_lod": {
+    "k_core_distribution": {
+      "0": 13,
+      "1": 484,
+      "2": 22
+    },
+    "max_k_core": 2,
+    "lod_tier_counts": {
+      "L0_macro_landmarks_zoom_out": 35,
+      "L1_structural_core_k_ge_2": 22,
+      "L2_full_detail_all_holders": 519
+    },
+    "top_12_macro_landmarks": [
+      {
+        "id": "H:MAHARA_LAUWT_PADANG_1705",
+        "label": "Marah Laut / Mara Laout / Mahara Lauwt",
+        "period": [
+          1705,
+          1705
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00298,
+        "betweenness": 0.0043,
+        "lod_score": 0.6997
+      },
+      {
+        "id": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+        "label": "radja parampouan wed: van den gew: panglima radja alam",
+        "period": [
+          1710,
+          1711
+        ],
+        "place": "PLACE:PAUH",
+        "k_core": 1,
+        "pagerank": 0.00572,
+        "betweenness": 0.0009,
+        "lod_score": 0.6633
+      },
+      {
+        "id": "H:PANGLIMA_RADJA_PADANG_1691",
+        "label": "panglima radja",
+        "period": [
+          1691,
+          1691
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.0026,
+        "betweenness": 0.0044,
+        "lod_score": 0.6434
+      },
+      {
+        "id": "H:PANGLIMA_RADJA_PADANG_1695",
+        "label": "panglima radja",
+        "period": [
+          1695,
+          1695
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00253,
+        "betweenness": 0.0045,
+        "lod_score": 0.6106
+      },
+      {
+        "id": "H:PANGLIMA_RADJA_PADANG_1688",
+        "label": "panglima radja",
+        "period": [
+          1688,
+          1688
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00264,
+        "betweenness": 0.0042,
+        "lod_score": 0.6036
+      },
+      {
+        "id": "H:KOLEKTIF_PANGLIMA_PADANG_1705",
+        "label": "1 panglima Padang (kolektif)",
+        "period": [
+          1705,
+          1705
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00165,
+        "betweenness": 0.0042,
+        "lod_score": 0.6003
+      },
+      {
+        "id": "H:BENDAHARA_PADANG_1683",
+        "label": "Dato Bandhara (oudere broeder van Panglima Radja)",
+        "period": [
+          1683,
+          1683
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00286,
+        "betweenness": 0.0039,
+        "lod_score": 0.5971
+      },
+      {
+        "id": "H:RADJA_ALAM_PADANG_1705",
+        "label": "Radja Alam",
+        "period": [
+          1705,
+          1705
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00178,
+        "betweenness": 0.004,
+        "lod_score": 0.5957
+      },
+      {
+        "id": "H:PANGLIMA_RADJA_PADANG_1684",
+        "label": "Panglima Radja van Padang",
+        "period": [
+          1684,
+          1684
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00268,
+        "betweenness": 0.0041,
+        "lod_score": 0.5939
+      },
+      {
+        "id": "H:RADJA_ALAM_PADANG_1700",
+        "label": "Radja Alam",
+        "period": [
+          1700,
+          1700
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00243,
+        "betweenness": 0.0043,
+        "lod_score": 0.5926
+      },
+      {
+        "id": "H:PANGLIMA_RADJA_PADANG_1700",
+        "label": "panglima radja",
+        "period": [
+          1700,
+          1700
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00239,
+        "betweenness": 0.0043,
+        "lod_score": 0.5898
+      },
+      {
+        "id": "H:KOLEKTIF_REGENT_PADANG_1716",
+        "label": "regent Padang (kolektif)",
+        "period": [
+          1716,
+          1716
+        ],
+        "place": "PLACE:PADANG",
+        "k_core": 1,
+        "pagerank": 0.00199,
+        "betweenness": 0.0036,
+        "lod_score": 0.5832
+      }
+    ],
+    "runtime_ms": 50.42
+  },
+  "model_4_temporal_bursts": {
+    "n_holders_1600_1799": 519,
+    "bin_width_years": 5,
+    "mean_per_5yr_bin": 12.97,
+    "dispersion_index_var_over_mean": 29.31,
+    "overdispersed_clustered": true,
+    "significant_burst_windows_z_ge_2": [
+      {
+        "window": "1710-1714",
+        "count": 97,
+        "expected_poisson": 12.97,
+        "z_score": 23.33,
+        "poisson_p_value": 2.599e-50,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            32
+          ],
+          [
+            "PLACE:AGAM",
+            8
+          ],
+          [
+            "PLACE:PRIAMAN",
+            7
+          ]
+        ]
+      },
+      {
+        "window": "1715-1719",
+        "count": 55,
+        "expected_poisson": 12.97,
+        "z_score": 11.67,
+        "poisson_p_value": 3.945e-18,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            17
+          ],
+          [
+            "PLACE:UMUM",
+            13
+          ],
+          [
+            "PLACE:SURUASO",
+            5
+          ]
+        ]
+      },
+      {
+        "window": "1705-1709",
+        "count": 49,
+        "expected_poisson": 12.97,
+        "z_score": 10.0,
+        "poisson_p_value": 1.789e-14,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            27
+          ],
+          [
+            "PLACE:INDRAPURA",
+            7
+          ],
+          [
+            "PLACE:BAROS",
+            6
+          ]
+        ]
+      },
+      {
+        "window": "1680-1684",
+        "count": 32,
+        "expected_poisson": 12.97,
+        "z_score": 5.28,
+        "poisson_p_value": 5.975e-06,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            4
+          ],
+          [
+            "PLACE:PRIAMAN",
+            4
+          ],
+          [
+            "PLACE:UMUM",
+            4
+          ]
+        ]
+      },
+      {
+        "window": "1685-1689",
+        "count": 31,
+        "expected_poisson": 12.97,
+        "z_score": 5.0,
+        "poisson_p_value": 1.502e-05,
+        "top_places": [
+          [
+            "PLACE:MENJUTA",
+            4
+          ],
+          [
+            "PLACE:BANDAR_X",
+            4
+          ],
+          [
+            "PLACE:SILLIDA",
+            3
+          ]
+        ]
+      },
+      {
+        "window": "1660-1664",
+        "count": 27,
+        "expected_poisson": 12.97,
+        "z_score": 3.89,
+        "poisson_p_value": 0.0004392,
+        "top_places": [
+          [
+            "PLACE:SILLIDA",
+            6
+          ],
+          [
+            "PLACE:INDRAPURA",
+            5
+          ],
+          [
+            "PLACE:BANDAR_X",
+            3
+          ]
+        ]
+      },
+      {
+        "window": "1665-1669",
+        "count": 26,
+        "expected_poisson": 12.97,
+        "z_score": 3.62,
+        "poisson_p_value": 0.0009406,
+        "top_places": [
+          [
+            "PLACE:INDRAPURA",
+            4
+          ],
+          [
+            "PLACE:KERINCI",
+            3
+          ],
+          [
+            "PLACE:MINANGKABAU",
+            3
+          ]
+        ]
+      },
+      {
+        "window": "1670-1674",
+        "count": 26,
+        "expected_poisson": 12.97,
+        "z_score": 3.62,
+        "poisson_p_value": 0.0009406,
+        "top_places": [
+          [
+            "PLACE:INDRAPURA",
+            11
+          ],
+          [
+            "PLACE:SILLIDA",
+            4
+          ],
+          [
+            "PLACE:BATANGCAPAS",
+            3
+          ]
+        ]
+      },
+      {
+        "window": "1720-1724",
+        "count": 25,
+        "expected_poisson": 12.97,
+        "z_score": 3.34,
+        "poisson_p_value": 0.001945,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            9
+          ],
+          [
+            "PLACE:BAROS",
+            3
+          ],
+          [
+            "PLACE:SILLIDA",
+            2
+          ]
+        ]
+      },
+      {
+        "window": "1700-1704",
+        "count": 23,
+        "expected_poisson": 12.97,
+        "z_score": 2.78,
+        "poisson_p_value": 0.007462,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            10
+          ],
+          [
+            "PLACE:INDRAPURA",
+            3
+          ],
+          [
+            "PLACE:COTTATENGA",
+            2
+          ]
+        ]
+      },
+      {
+        "window": "1755-1759",
+        "count": 21,
+        "expected_poisson": 12.97,
+        "z_score": 2.23,
+        "poisson_p_value": 0.02457,
+        "top_places": [
+          [
+            "PLACE:PADANG",
+            3
+          ],
+          [
+            "PLACE:BATANGCAPAS",
+            2
+          ],
+          [
+            "PLACE:INDRAPURA",
+            2
+          ]
+        ]
+      }
+    ],
+    "runtime_ms": 2.23
+  },
+  "model_5_3d_edge_bundling": {
+    "n_cross_zone_edges": 100,
+    "n_zone_corridors": 10,
+    "beta_sweep": [
+      {
+        "beta": 0.0,
+        "mean_corridor_midpoint_spread": 54.23,
+        "mean_curve_length_overhead": 1.0,
+        "clutter_spread_reduction_pct": 0.0
+      },
+      {
+        "beta": 0.45,
+        "mean_corridor_midpoint_spread": 51.88,
+        "mean_curve_length_overhead": 1.043,
+        "clutter_spread_reduction_pct": 4.3
+      },
+      {
+        "beta": 0.7,
+        "mean_corridor_midpoint_spread": 50.65,
+        "mean_curve_length_overhead": 1.101,
+        "clutter_spread_reduction_pct": 6.6
+      },
+      {
+        "beta": 0.85,
+        "mean_corridor_midpoint_spread": 49.93,
+        "mean_curve_length_overhead": 1.145,
+        "clutter_spread_reduction_pct": 7.9
+      }
+    ],
+    "runtime_ms": 16.18
+  }
+}

@@ -1,0 +1,2314 @@
+{
+  "meta": {
+    "seed_holders": 553,
+    "viz_holders": 550,
+    "named_titled_holders": 443,
+    "collective_holders": 94,
+    "other_excluded_holders": 16,
+    "cpu_count": 10,
+    "rapidfuzz_cdist_ms": 40.23,
+    "total_runtime_ms": 169.02,
+    "cannot_link_pairs": 107,
+    "cannot_link_violations": 0
+  },
+  "fellegi_sunter_em": {
+    "candidate_pairs_scored": 377,
+    "pi_match": 0.5067,
+    "m_probs": [
+      [
+        0.7135,
+        0.0152,
+        0.0167,
+        0.2546
+      ],
+      [
+        0.7913,
+        0.1251,
+        0.0636,
+        0.0201
+      ],
+      [
+        0.0599,
+        0.2914,
+        0.4441,
+        0.2046
+      ],
+      [
+        0.4961,
+        0.2229,
+        0.281
+      ],
+      [
+        0.1501,
+        0.8223,
+        0.0276
+      ],
+      [
+        0.0128,
+        0.4333,
+        0.5539
+      ]
+    ],
+    "u_probs": [
+      [
+        0.0387,
+        0.2761,
+        0.2849,
+        0.4003
+      ],
+      [
+        0.0422,
+        0.3091,
+        0.0754,
+        0.5732
+      ],
+      [
+        0.0844,
+        0.1645,
+        0.4297,
+        0.3214
+      ],
+      [
+        0.4253,
+        0.1491,
+        0.4256
+      ],
+      [
+        0.1609,
+        0.8255,
+        0.0137
+      ],
+      [
+        0.0079,
+        0.3059,
+        0.6862
+      ]
+    ]
+  },
+  "cannot_link_vetoes": {
+    "counts": {
+      "CL_MULTI_HOLDER_TITLE_GUARD": 46,
+      "CL_KIN_EDGE": 1,
+      "CL_EXPLICIT_AB_SPLIT": 1,
+      "CL_OUT_OF_CATEGORY": 1
+    },
+    "examples": {
+      "CL_MULTI_HOLDER_TITLE_GUARD": [
+        {
+          "a": "H:BANDHARA_RADJA_DANAU_AGAM_1759",
+          "place_a": "PLACE:AGAM",
+          "period_a": "1759",
+          "b": "H:RADJA_DARAT_NATTER_1760",
+          "place_b": "PLACE:NATAL",
+          "period_b": "1760"
+        },
+        {
+          "a": "H:JDP_INDRAGIRI_1668",
+          "place_a": "PLACE:LUAR",
+          "period_a": "1668",
+          "b": "H:JDP_MAJUTTE_1689",
+          "place_b": "PLACE:MENJUTA",
+          "period_b": "1689"
+        },
+        {
+          "a": "H:MAMMA_SIRY_NARA_SILLIDA_1673",
+          "place_a": "PLACE:SILLIDA",
+          "period_a": "1673",
+          "b": "H:SIRY_NARRA_PRIAMAN_1671",
+          "place_b": "PLACE:PRIAMAN",
+          "period_b": "1671"
+        },
+        {
+          "a": "H:PANGLIMA_RADJA_PADANG_1683",
+          "place_a": "PLACE:PADANG",
+          "period_a": "1683",
+          "b": "H:PANGLIMA_RADJA_PADANG_1688",
+          "place_b": "PLACE:PADANG",
+          "period_b": "1688"
+        },
+        {
+          "a": "H:PANGLIMA_RADJA_PADANG_1683",
+          "place_a": "PLACE:PADANG",
+          "period_a": "1683",
+          "b": "H:PANGLIMA_RADJA_PADANG_1691",
+          "place_b": "PLACE:PADANG",
+          "period_b": "1691"
+        },
+        {
+          "a": "H:PANGLIMA_RADJA_PADANG_1683",
+          "place_a": "PLACE:PADANG",
+          "period_a": "1683",
+          "b": "H:PANGLIMA_RADJA_PADANG_1695",
+          "place_b": "PLACE:PADANG",
+          "period_b": "1695"
+        }
+      ],
+      "CL_KIN_EDGE": [
+        {
+          "a": "H:PANGLIMA_RADJA_ALAM_ALMARHUM_1710",
+          "b": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+          "sim": 62.0
+        }
+      ],
+      "CL_EXPLICIT_AB_SPLIT": [
+        {
+          "a": "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+          "label_a": "de twee radia parampoans (ibu)",
+          "b": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+          "label_b": "de twee radia parampoans (adik ibu)",
+          "sim": 100.0
+        }
+      ]
+    }
+  },
+  "tiers_summary": {
+    "tier1_hard_duplicate_pairs": 5,
+    "tier2_candidate_track_pairs": 86,
+    "tier2_candidate_tracks": 21,
+    "tier2_attestations_grouped": 64,
+    "tier3_cross_place_mobility_pairs": 2,
+    "tier3_pruned_candidates": 22,
+    "tier4_collective_series": 44
+  },
+  "candidate_cleaning": {
+    "model": "Sample-Adjusted Spatial Entropy H_adj(t) + Effective Core Info I_eff + Spatio-Temporal Kernel K(dt, d_km)",
+    "thresholds": {
+      "max_h_adj_bits": 1.05,
+      "min_i_eff_bits": 2.4,
+      "min_k_spatiotemporal": 0.18
+    },
+    "pruned_counts": {
+      "HIGH_ENTROPY_TITLE_HOMONYM": 19,
+      "LOW_SPATIOTEMPORAL_PLAUSIBILITY": 2,
+      "OUT_OF_CATEGORY": 1
+    },
+    "pruned_total": 22,
+    "pruned_candidates": [
+      {
+        "fs_prob": 0.9983,
+        "fs_weight_bits": 9.16,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 3,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASISIR_INDRAPURA_1721",
+        "label_a": "Radja Pasisir",
+        "period_a": "1721",
+        "place_a": "PLACE:INDRAPURA",
+        "region_a": "INDRAPURA_SELATAN",
+        "holder_b": "H:RADJA_PASISIR_SURUASO_1718",
+        "label_b": "Radja Pasisir",
+        "period_b": "1718",
+        "place_b": "PLACE:SURUASO",
+        "region_b": "DAREK_INTI",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 185.9,
+        "k_spatiotemporal": 0.362,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9983,
+        "fs_weight_bits": 9.16,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 2,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASISIR_INDRAPURA_1721",
+        "label_a": "Radja Pasisir",
+        "period_a": "1721",
+        "place_a": "PLACE:INDRAPURA",
+        "region_a": "INDRAPURA_SELATAN",
+        "holder_b": "H:RADJA_PASISIR_SURUASO_1719",
+        "label_b": "Radja Pasisir",
+        "period_b": "1719",
+        "place_b": "PLACE:SURUASO",
+        "region_b": "DAREK_INTI",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 185.9,
+        "k_spatiotemporal": 0.4,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9983,
+        "fs_weight_bits": 9.16,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 3,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASISIR_INDRAPURA_1721",
+        "label_a": "Radja Pasisir",
+        "period_a": "1721",
+        "place_a": "PLACE:INDRAPURA",
+        "region_a": "INDRAPURA_SELATAN",
+        "holder_b": "H:RADJA_PASISSIR_PADANG_1718",
+        "label_b": "Radja Pasissir",
+        "period_b": "1718",
+        "place_b": "PLACE:PADANG",
+        "region_b": "PADANG_PAUH",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 154.6,
+        "k_spatiotemporal": 0.409,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9983,
+        "fs_weight_bits": 9.16,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 1,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASISIR_SURUASO_1719",
+        "label_a": "Radja Pasisir",
+        "period_a": "1719",
+        "place_a": "PLACE:SURUASO",
+        "region_a": "DAREK_INTI",
+        "holder_b": "H:RADJA_PASISSIR_PADANG_1718",
+        "label_b": "Radja Pasissir",
+        "period_b": "1718",
+        "place_b": "PLACE:PADANG",
+        "region_b": "PADANG_PAUH",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 66.8,
+        "k_spatiotemporal": 0.7,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9971,
+        "fs_weight_bits": 8.38,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 4,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_ALAM_NOPLACE_1721",
+        "label_a": "Radja Alam",
+        "period_a": "1721",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_ALAM_TOBOH_1717",
+        "label_b": "Radja Alam",
+        "period_b": "1717",
+        "place_b": "PLACE_HINT:TOBOH",
+        "region_b": "PARIAMAN_TIKU",
+        "i_eff_bits": 0.65,
+        "max_h_adj_bits": 1.908,
+        "distance_km": 62.2,
+        "k_spatiotemporal": 0.528,
+        "matched_tokens": [
+          "alam"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.91 bit, I_eff=0.65 bit, token=['alam'])"
+      },
+      {
+        "fs_prob": 0.9971,
+        "fs_weight_bits": 8.38,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 10,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_IBRAHIM_PADANG_1701",
+        "label_a": "Radja Ibrahim",
+        "period_a": "1701",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_IBRAHIM_PRIAMAN_1711",
+        "label_b": "Radja Ibrahim",
+        "period_b": "1711",
+        "place_b": "PLACE:PRIAMAN",
+        "region_b": "PARIAMAN_TIKU",
+        "i_eff_bits": 2.06,
+        "max_h_adj_bits": 1.097,
+        "distance_km": 62.2,
+        "k_spatiotemporal": 0.29,
+        "matched_tokens": [
+          "ibrahim"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.10 bit, I_eff=2.06 bit, token=['ibrahim'])"
+      },
+      {
+        "fs_prob": 0.9971,
+        "fs_weight_bits": 8.38,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 11,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_IBRAHIM_PADANG_1701",
+        "label_a": "Radja Ibrahim",
+        "period_a": "1701",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_IBRAHIM_PRIAMAN_1712",
+        "label_b": "Radja Ibrahim",
+        "period_b": "1712",
+        "place_b": "PLACE:PRIAMAN",
+        "region_b": "PARIAMAN_TIKU",
+        "i_eff_bits": 2.06,
+        "max_h_adj_bits": 1.097,
+        "distance_km": 62.2,
+        "k_spatiotemporal": 0.262,
+        "matched_tokens": [
+          "ibrahim"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.10 bit, I_eff=2.06 bit, token=['ibrahim'])"
+      },
+      {
+        "fs_prob": 0.997,
+        "fs_weight_bits": 8.35,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 3,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711",
+        "label_a": "radja passisir barat (haar broeders kind)",
+        "period_a": "1711",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_PASSISSIR_BARAT_INDRAPURA_1714",
+        "label_b": "Radja Passissir Barat",
+        "period_b": "1714",
+        "place_b": "PLACE:INDRAPURA",
+        "region_b": "INDRAPURA_SELATAN",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 154.6,
+        "k_spatiotemporal": 0.409,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9958,
+        "fs_weight_bits": 7.84,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 0,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASISIR_SURUASO_1718",
+        "label_a": "Radja Pasisir",
+        "period_a": "1718",
+        "place_a": "PLACE:SURUASO",
+        "region_a": "DAREK_INTI",
+        "holder_b": "H:RADJA_PASISSIR_PADANG_1718",
+        "label_b": "Radja Pasissir",
+        "period_b": "1718",
+        "place_b": "PLACE:PADANG",
+        "region_b": "PADANG_PAUH",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 66.8,
+        "k_spatiotemporal": 0.773,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9949,
+        "fs_weight_bits": 7.57,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 12,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_ALAM_PADANG_1705",
+        "label_a": "Radja Alam",
+        "period_a": "1705",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_ALAM_TOBOH_1717",
+        "label_b": "Radja Alam",
+        "period_b": "1717",
+        "place_b": "PLACE_HINT:TOBOH",
+        "region_b": "PARIAMAN_TIKU",
+        "i_eff_bits": 0.65,
+        "max_h_adj_bits": 1.908,
+        "distance_km": 62.2,
+        "k_spatiotemporal": 0.237,
+        "matched_tokens": [
+          "alam"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.91 bit, I_eff=0.65 bit, token=['alam'])"
+      },
+      {
+        "fs_prob": 0.9949,
+        "fs_weight_bits": 7.57,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 11,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_ALAM_PADANG_1706",
+        "label_a": "Radja Alam",
+        "period_a": "1706",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_ALAM_TOBOH_1717",
+        "label_b": "Radja Alam",
+        "period_b": "1717",
+        "place_b": "PLACE_HINT:TOBOH",
+        "region_b": "PARIAMAN_TIKU",
+        "i_eff_bits": 0.65,
+        "max_h_adj_bits": 1.908,
+        "distance_km": 62.2,
+        "k_spatiotemporal": 0.262,
+        "matched_tokens": [
+          "alam"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.91 bit, I_eff=0.65 bit, token=['alam'])"
+      },
+      {
+        "fs_prob": 0.9949,
+        "fs_weight_bits": 7.57,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 8,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_ALAM_PADANG_1709",
+        "label_a": "radja Alam",
+        "period_a": "1709",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_ALAM_TOBOH_1717",
+        "label_b": "Radja Alam",
+        "period_b": "1717",
+        "place_b": "PLACE_HINT:TOBOH",
+        "region_b": "PARIAMAN_TIKU",
+        "i_eff_bits": 0.65,
+        "max_h_adj_bits": 1.908,
+        "distance_km": 62.2,
+        "k_spatiotemporal": 0.354,
+        "matched_tokens": [
+          "alam"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.91 bit, I_eff=0.65 bit, token=['alam'])"
+      },
+      {
+        "fs_prob": 0.9949,
+        "fs_weight_bits": 7.57,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 5,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711",
+        "label_a": "radja passisir barat (haar broeders kind)",
+        "period_a": "1711",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADJA_PASSISIR_BARAT_INDRAPURA_1716",
+        "label_b": "Radja Passisir Barat",
+        "period_b": "1716",
+        "place_b": "PLACE:INDRAPURA",
+        "region_b": "INDRAPURA_SELATAN",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 154.6,
+        "k_spatiotemporal": 0.335,
+        "matched_tokens": [
+          "pasisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasisir'])"
+      },
+      {
+        "fs_prob": 0.9946,
+        "fs_weight_bits": 7.47,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 5,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_NANGSATTI_PRIAMAN_1733",
+        "label_a": "Radja nangsatti (makker van den dief radja Mage)",
+        "period_a": "1733",
+        "place_a": "PLACE:PRIAMAN",
+        "region_a": "PARIAMAN_TIKU",
+        "holder_b": "H:RADJA_NANGSATTI_SILLIDA_1728",
+        "label_b": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
+        "period_b": "1728",
+        "place_b": "PLACE:SILLIDA",
+        "region_b": "SALIDO_PAINAN",
+        "i_eff_bits": 1.75,
+        "max_h_adj_bits": 0.873,
+        "distance_km": 122.8,
+        "k_spatiotemporal": 0.378,
+        "matched_tokens": [
+          "nangsati"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=0.87 bit, I_eff=1.75 bit, token=['nangsati'])"
+      },
+      {
+        "fs_prob": 0.9435,
+        "fs_weight_bits": 4.02,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 7,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASAISIR_AYER_HADJA_BANDAR_X_1711",
+        "label_a": "Radja Pasaisir",
+        "period_a": "1711",
+        "place_a": "PLACE:BANDAR_X",
+        "region_a": "SALIDO_PAINAN",
+        "holder_b": "H:RADJA_PASISIR_INDRAPURA_1704",
+        "label_b": "Radja Pasisir",
+        "period_b": "1704",
+        "place_b": "PLACE:INDRAPURA",
+        "region_b": "INDRAPURA_SELATAN",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 93.5,
+        "k_spatiotemporal": 0.347,
+        "matched_tokens": [
+          "pasaisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasaisir'])"
+      },
+      {
+        "fs_prob": 0.9049,
+        "fs_weight_bits": 3.21,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 10,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASAISIR_AYER_HADJA_BANDAR_X_1711",
+        "label_a": "Radja Pasaisir",
+        "period_a": "1711",
+        "place_a": "PLACE:BANDAR_X",
+        "region_a": "SALIDO_PAINAN",
+        "holder_b": "H:RADJA_PASISIR_INDRAPURA_1721",
+        "label_b": "Radja Pasisir",
+        "period_b": "1721",
+        "place_b": "PLACE:INDRAPURA",
+        "region_b": "INDRAPURA_SELATAN",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 93.5,
+        "k_spatiotemporal": 0.257,
+        "matched_tokens": [
+          "pasaisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasaisir'])"
+      },
+      {
+        "fs_prob": 0.8079,
+        "fs_weight_bits": 2.03,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 7,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASAISIR_AYER_HADJA_BANDAR_X_1711",
+        "label_a": "Radja Pasaisir",
+        "period_a": "1711",
+        "place_a": "PLACE:BANDAR_X",
+        "region_a": "SALIDO_PAINAN",
+        "holder_b": "H:RADJA_PASISIR_SURUASO_1718",
+        "label_b": "Radja Pasisir",
+        "period_b": "1718",
+        "place_b": "PLACE:SURUASO",
+        "region_b": "DAREK_INTI",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 101.6,
+        "k_spatiotemporal": 0.336,
+        "matched_tokens": [
+          "pasaisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasaisir'])"
+      },
+      {
+        "fs_prob": 0.8079,
+        "fs_weight_bits": 2.03,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 8,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASAISIR_AYER_HADJA_BANDAR_X_1711",
+        "label_a": "Radja Pasaisir",
+        "period_a": "1711",
+        "place_a": "PLACE:BANDAR_X",
+        "region_a": "SALIDO_PAINAN",
+        "holder_b": "H:RADJA_PASISIR_SURUASO_1719",
+        "label_b": "Radja Pasisir",
+        "period_b": "1719",
+        "place_b": "PLACE:SURUASO",
+        "region_b": "DAREK_INTI",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 101.6,
+        "k_spatiotemporal": 0.304,
+        "matched_tokens": [
+          "pasaisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasaisir'])"
+      },
+      {
+        "fs_prob": 0.8079,
+        "fs_weight_bits": 2.03,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 7,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PASAISIR_AYER_HADJA_BANDAR_X_1711",
+        "label_a": "Radja Pasaisir",
+        "period_a": "1711",
+        "place_a": "PLACE:BANDAR_X",
+        "region_a": "SALIDO_PAINAN",
+        "holder_b": "H:RADJA_PASISSIR_PADANG_1718",
+        "label_b": "Radja Pasissir",
+        "period_b": "1718",
+        "place_b": "PLACE:PADANG",
+        "region_b": "PADANG_PAUH",
+        "i_eff_bits": 1.52,
+        "max_h_adj_bits": 1.276,
+        "distance_km": 61.2,
+        "k_spatiotemporal": 0.392,
+        "matched_tokens": [
+          "pasaisir"
+        ],
+        "prune_reason": "HIGH_ENTROPY_TITLE_HOMONYM",
+        "reason": "Homonim gelar lintas wilayah (H_adj=1.28 bit, I_eff=1.52 bit, token=['pasaisir'])"
+      },
+      {
+        "fs_prob": 0.9949,
+        "fs_weight_bits": 7.57,
+        "sim_full": 100.0,
+        "sim_core": 100.0,
+        "dt": 10,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_MACOTA_TOEDJOE_COTTAS_1683",
+        "label_a": "Radja Macota (Toedjoe Cottas, 1683)",
+        "period_a": "1683",
+        "place_a": "PLACE:AGAM",
+        "region_a": "AGAM_BATIPUAH",
+        "holder_b": "H:RADJA_MACOTTA_1673",
+        "label_b": "Radja Macotta",
+        "period_b": "1673",
+        "place_b": "PLACE:INDRAPURA",
+        "region_b": "INDRAPURA_SELATAN",
+        "i_eff_bits": 4.36,
+        "max_h_adj_bits": 0.5,
+        "distance_km": 212.8,
+        "k_spatiotemporal": 0.162,
+        "matched_tokens": [
+          "makota"
+        ],
+        "prune_reason": "LOW_SPATIOTEMPORAL_PLAUSIBILITY",
+        "reason": "Plausibilitas spasio-temporal rendah (dt=10 thn, d=213 km, K=0.16)"
+      },
+      {
+        "fs_prob": 0.8079,
+        "fs_weight_bits": 2.03,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 9,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_MANUASA_PADANG_1715",
+        "label_a": "Radja Manuasa",
+        "period_a": "1715",
+        "place_a": "PLACE:PADANG",
+        "region_a": "PADANG_PAUH",
+        "holder_b": "H:RADZJA_MANNUARSSA_BAROS_1706",
+        "label_b": "Radzja Mannuarssa",
+        "period_b": "1706",
+        "place_b": "PLACE:BAROS",
+        "region_b": "BARUS_UTARA",
+        "i_eff_bits": 4.36,
+        "max_h_adj_bits": 0.5,
+        "distance_km": 350.7,
+        "k_spatiotemporal": 0.106,
+        "matched_tokens": [
+          "manuasa"
+        ],
+        "prune_reason": "LOW_SPATIOTEMPORAL_PLAUSIBILITY",
+        "reason": "Plausibilitas spasio-temporal rendah (dt=9 thn, d=351 km, K=0.11)"
+      },
+      {
+        "fs_prob": 0.7975,
+        "fs_weight_bits": 1.94,
+        "sim_full": 96.0,
+        "sim_core": 93.3,
+        "dt": 10,
+        "same_place": false,
+        "same_region": false,
+        "same_locator": false,
+        "already_linked": false,
+        "holder_a": "H:RADJA_PANJANG_1663",
+        "label_a": "Radja Panjang",
+        "period_a": "1663",
+        "place_a": "PLACE:UMUM",
+        "region_a": "SALIDO_PAINAN",
+        "holder_b": "H:RADJA_PANJANG_1673_ATCHIN_REF",
+        "label_b": "Radja Panjangh",
+        "period_b": "1673",
+        "place_b": "PLACE:LUAR",
+        "region_b": null,
+        "prune_reason": "OUT_OF_CATEGORY",
+        "reason": "Salah satu entri berada di luar 9 kategori wilayah aktif (karantina luar/tak tentu)"
+      }
+    ]
+  },
+  "visual_load_projection": {
+    "raw_viz_nodes": 550,
+    "after_collective_collapse": 500,
+    "after_collective_and_tracks": 457,
+    "saved_by_collective": 50,
+    "saved_by_candidate_tracks": 43
+  },
+  "parampoan_place_audit": [
+    {
+      "holder_id": "H:AYAH_RADJA_PARAMPOAN_PANGLIMA_1710",
+      "label": "mijnvaders regeringe / den ouden overleden panglima (vader van radja parampoean)",
+      "period": "1710",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:ISTRI_NANG_VOETIJ_1716",
+      "label": "de broeders dogter van radja parampouan",
+      "period": "1716",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:PANGLIMA_RADJA_SUAMI_1692",
+      "label": "panglima Radja (syn vrouw radja parampoan)",
+      "period": "1692",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:PANGLIMA_TICOU_SAUDARA_1711",
+      "label": "panglima ticon, gewesen broeder van radja Parampouang",
+      "period": "1711",
+      "place_hint": "Loenang (tanah Indrapura)",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
+      "label": "onse ponglou radja parampouan (als borge voor ons)",
+      "period": "1713",
+      "place_hint": "Padang / Air Bangis",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_AYERHAJI_1692",
+      "label": "radja parampoan",
+      "period": "1692",
+      "place_hint": "Ayer Haji / tanah Indrapura",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_A_INDRAPURA_1707",
+      "label": "de twee radia parampoans (ibu)",
+      "period": "1707",
+      "place_hint": "Indrapura",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_B_INDRAPURA_1707",
+      "label": "de twee radia parampoans (adik ibu)",
+      "period": "1707",
+      "place_hint": "Indrapura",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+      "label": "Jangeradja Parampoang",
+      "period": "1705",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_MINANGCABOU_1713",
+      "label": "radja parampouan van minangcabou",
+      "period": "1713",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+      "label": "de oude Radja Parampoang",
+      "period": "1705",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_PADANG_1726",
+      "label": "Radja Parampoan, weduwe van den vorige Padangse panglima (1726)",
+      "period": "1726",
+      "place_hint": "Padang (terkait koalisi penghulu Pauh)",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOAN_PAUH_1710_1711",
+      "label": "radja parampouan wed: van den gew: panglima radja alam",
+      "period": "1710-1711",
+      "place_hint": "Pauh / Padang",
+      "effective_place": "PLACE:PAUH",
+      "viz_current_place": "PLACE:PAUH"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOETAN_PADANG_1717",
+      "label": "Radja parampoetan van Padang",
+      "period": "1717",
+      "place_hint": "Padang",
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOWAN_1688",
+      "label": "Radja Parampowan",
+      "period": "1688",
+      "place_hint": "Indrapura",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOWAN_1689",
+      "label": "Radja Parampouan",
+      "period": "1689",
+      "place_hint": "Manjuta, lalu Padang",
+      "effective_place": "PLACE:MENJUTA",
+      "viz_current_place": "PLACE:MENJUTA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOWAN_1696",
+      "label": "Radja Parampoean",
+      "period": "1696",
+      "place_hint": "Indrapura",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PARAMPOWAN_1697",
+      "label": "Radja Parampoang",
+      "period": "1697",
+      "place_hint": "Indrapura",
+      "effective_place": "PLACE:INDRAPURA",
+      "viz_current_place": "PLACE:INDRAPURA"
+    },
+    {
+      "holder_id": "H:RADJA_PEREMPUAN_NOPLACE_1721",
+      "label": "Radja Perempuan",
+      "period": "1721",
+      "place_hint": null,
+      "effective_place": "PLACE:PADANG",
+      "viz_current_place": "PLACE:PADANG"
+    }
+  ],
+  "tier1_hard_duplicates": [
+    {
+      "fs_prob": 0.9981,
+      "fs_weight_bits": 9.02,
+      "sim_full": 100.0,
+      "sim_core": 100.0,
+      "dt": 0,
+      "same_place": false,
+      "same_region": true,
+      "same_locator": false,
+      "already_linked": false,
+      "holder_a": "H:RADJA_SOEROEASSA_MINANGKABAU_1721",
+      "label_a": "Radja Soeroeassa",
+      "period_a": "1721",
+      "place_a": "PLACE:MINANGKABAU",
+      "region_a": "DAREK_INTI",
+      "holder_b": "H:RADJA_SURUASO_SURUASO_1721",
+      "label_b": "Radja Suruaso",
+      "period_b": "1721",
+      "place_b": "PLACE:SURUASO",
+      "region_b": "DAREK_INTI",
+      "tier": "TIER1_HARD_DUPLICATE_REVIEW",
+      "reason": "Tahun sama, wilayah cocok, fonetik VOC-Melayu >=90",
+      "suggested_action": "AUDIT_MERGE_OR_DISAMBIGUATE"
+    },
+    {
+      "fs_prob": 0.9979,
+      "fs_weight_bits": 8.85,
+      "sim_full": 100.0,
+      "sim_core": 100.0,
+      "dt": 0,
+      "same_place": true,
+      "same_region": true,
+      "same_locator": true,
+      "already_linked": false,
+      "holder_a": "H:DATO_SIERE_NARE_BONGEPASSANG_1663",
+      "label_a": "Dato Siere Nare (van wegen die van Songey Pagou over Bongepassang, 1663)",
+      "period_a": "1663",
+      "place_a": "PLACE:BONGA_PASSAN",
+      "region_a": "SALIDO_PAINAN",
+      "holder_b": "H:SIRE_NARE_BONGE_PASSANG_1663",
+      "label_b": "Dato Siere Nare",
+      "period_b": "1663",
+      "place_b": "PLACE:BONGA_PASSAN",
+      "region_b": "SALIDO_PAINAN",
+      "tier": "TIER1_HARD_DUPLICATE_REVIEW",
+      "reason": "Lokator arsip identik",
+      "suggested_action": "AUDIT_MERGE_OR_DISAMBIGUATE"
+    },
+    {
+      "fs_prob": 0.9976,
+      "fs_weight_bits": 8.66,
+      "sim_full": 100.0,
+      "sim_core": 100.0,
+      "dt": 0,
+      "same_place": true,
+      "same_region": true,
+      "same_locator": false,
+      "already_linked": false,
+      "holder_a": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+      "label_a": "Radja Darat (datou bandhara van Padang)",
+      "period_a": "1705",
+      "place_a": "PLACE:PADANG",
+      "region_a": "PADANG_PAUH",
+      "holder_b": "H:RADJA_DARAT_PADANG_1705",
+      "label_b": "Radja Darat",
+      "period_b": "1705",
+      "place_b": "PLACE:PADANG",
+      "region_b": "PADANG_PAUH",
+      "tier": "TIER1_HARD_DUPLICATE_REVIEW",
+      "reason": "Tahun sama, wilayah cocok, fonetik VOC-Melayu >=90",
+      "suggested_action": "AUDIT_MERGE_OR_DISAMBIGUATE"
+    },
+    {
+      "fs_prob": 0.9976,
+      "fs_weight_bits": 8.66,
+      "sim_full": 100.0,
+      "sim_core": 100.0,
+      "dt": 0,
+      "same_place": true,
+      "same_region": true,
+      "same_locator": false,
+      "already_linked": false,
+      "holder_a": "H:RADJA_MINUASA_BAROS_1712",
+      "label_a": "Radja Minuasa",
+      "period_a": "1712",
+      "place_a": "PLACE:BAROS",
+      "region_a": "BARUS_UTARA",
+      "holder_b": "H:RADJA_MINUASSA_BAROS_1712",
+      "label_b": "Radja Minuassa",
+      "period_b": "1712",
+      "place_b": "PLACE:BAROS",
+      "region_b": "BARUS_UTARA",
+      "tier": "TIER1_HARD_DUPLICATE_REVIEW",
+      "reason": "Tahun sama, wilayah cocok, fonetik VOC-Melayu >=90",
+      "suggested_action": "AUDIT_MERGE_OR_DISAMBIGUATE"
+    },
+    {
+      "fs_prob": 0.9976,
+      "fs_weight_bits": 8.66,
+      "sim_full": 100.0,
+      "sim_core": 100.0,
+      "dt": 0,
+      "same_place": true,
+      "same_region": true,
+      "same_locator": false,
+      "already_linked": false,
+      "holder_a": "H:RADJA_MINUASSA_BAROS_1707",
+      "label_a": "radja Minuassa",
+      "period_a": "1707",
+      "place_a": "PLACE:BAROS",
+      "region_a": "BARUS_UTARA",
+      "holder_b": "H:RADJA_MINUASSA_BAROS_1707_CD4",
+      "label_b": "Radja Minuassa",
+      "period_b": "1707",
+      "place_b": "PLACE:BAROS",
+      "region_b": "BARUS_UTARA",
+      "tier": "TIER1_HARD_DUPLICATE_REVIEW",
+      "reason": "Tahun sama, wilayah cocok, fonetik VOC-Melayu >=90",
+      "suggested_action": "AUDIT_MERGE_OR_DISAMBIGUATE"
+    }
+  ],
+  "tier2_candidate_tracks": [
+    {
+      "track_id": "TRK:001",
+      "n_attestations": 9,
+      "year_min": 1713,
+      "year_max": 1721,
+      "places": [
+        "PLACE:MINANGKABAU",
+        "PLACE:SURUASO"
+      ],
+      "representative_label": "Radja Saurouassa",
+      "holder_ids": [
+        "H:RADJA_SAUROUASSA_MINANGKABAU_1713",
+        "H:RADJA_SOUROEASSA_MINANGKABAU_1714",
+        "H:RADJA_SOUROEASSA_MINANGKABAU_1716",
+        "H:RADJA_SOEROEASSA_MINANGKABAU_1717",
+        "H:RADJA_SOUROUASSA_MINANGKABAU_1718",
+        "H:RADJA_SURUASO_SURUASO_1719",
+        "H:RADJA_SURUASSO_SURUASSO_1720",
+        "H:RADJA_SOEROEASSA_MINANGKABAU_1721",
+        "H:RADJA_SURUASO_SURUASO_1721"
+      ],
+      "labels": [
+        "Radja Saurouassa (1713)",
+        "Radja Souroeassa (1714)",
+        "Radja Souroeassa (1716)",
+        "Radja Soeroeassa (1717)",
+        "Radja Sourouassa (1718)",
+        "Radja Suruaso (1719)",
+        "Radja Suruasso (1720)",
+        "Radja Soeroeassa (1721)",
+        "Radja Suruaso (1721)"
+      ]
+    },
+    {
+      "track_id": "TRK:002",
+      "n_attestations": 6,
+      "year_min": 1697,
+      "year_max": 1721,
+      "places": [
+        "PLACE:INDRAPURA"
+      ],
+      "representative_label": "Radja Passysier",
+      "holder_ids": [
+        "H:RADJA_PASSYSIER_1697",
+        "H:RADJA_PASISIR_INDRAPURA_1704",
+        "H:RADJA_PASSISSER_INDRAPURA_1704",
+        "H:RADZJA_PASSISSER_INDRAPURA_1706",
+        "H:RADJA_PASISSER_INDRAPURA_1717",
+        "H:RADJA_PASISIR_INDRAPURA_1721"
+      ],
+      "labels": [
+        "Radja Passysier (1697)",
+        "Radja Pasisir (1704)",
+        "Radja Passisser (1704)",
+        "Radzja Passisser (1706)",
+        "Radja Pasisser (1717)",
+        "Radja Pasisir (1721)"
+      ]
+    },
+    {
+      "track_id": "TRK:003",
+      "n_attestations": 5,
+      "year_min": 1700,
+      "year_max": 1721,
+      "places": [
+        "PLACE:PADANG"
+      ],
+      "representative_label": "Radja Alam",
+      "holder_ids": [
+        "H:RADJA_ALAM_PADANG_1700",
+        "H:RADJA_ALAM_PADANG_1705",
+        "H:RADJA_ALAM_PADANG_1706",
+        "H:RADJA_ALAM_PADANG_1709",
+        "H:RADJA_ALAM_NOPLACE_1721"
+      ],
+      "labels": [
+        "Radja Alam (1700)",
+        "Radja Alam (1705)",
+        "Radja Alam (1706)",
+        "radja Alam (1709)",
+        "Radja Alam (1721)"
+      ]
+    },
+    {
+      "track_id": "TRK:004",
+      "n_attestations": 5,
+      "year_min": 1693,
+      "year_max": 1712,
+      "places": [
+        "PLACE:BAROS",
+        "PLACE:SINGKIL"
+      ],
+      "representative_label": "Radja Minuassa (dogterssoon van radja d'Houlou tot Sinckel, 1693)",
+      "holder_ids": [
+        "H:RADJA_MINUASSA_SINCKEL_1693",
+        "H:RADJA_MINUASSA_BAROS_1707",
+        "H:RADJA_MINUASSA_BAROS_1707_CD4",
+        "H:RADJA_MINUASA_BAROS_1712",
+        "H:RADJA_MINUASSA_BAROS_1712"
+      ],
+      "labels": [
+        "Radja Minuassa (dogterssoon van radja d'Houlou tot Sinckel, 1693) (1693)",
+        "radja Minuassa (1707)",
+        "Radja Minuassa (1707)",
+        "Radja Minuasa (1712)",
+        "Radja Minuassa (1712)"
+      ]
+    },
+    {
+      "track_id": "TRK:005",
+      "n_attestations": 4,
+      "year_min": 1702,
+      "year_max": 1711,
+      "places": [
+        "PLACE:PADANG"
+      ],
+      "representative_label": "Maharadja Indra",
+      "holder_ids": [
+        "H:MAHARADJA_INDRA_PADANG_1702",
+        "H:MAHARADJA_INDRA_PADANG_1703",
+        "H:MAHARADJA_INDRA_PADANG_1705",
+        "H:MAHARADJA_INDRA_PADANG_1711"
+      ],
+      "labels": [
+        "Maharadja Indra (1702)",
+        "Maharadja Indra (1703)",
+        "Maharadja Indra (1705)",
+        "Maharadja Indra (1711)"
+      ]
+    },
+    {
+      "track_id": "TRK:006",
+      "n_attestations": 3,
+      "year_min": 1663,
+      "year_max": 1682,
+      "places": [
+        "PLACE:BANDAR_X"
+      ],
+      "representative_label": "Radja Cambang",
+      "holder_ids": [
+        "H:RADJA_CAMBANG_BANDAR_X_1663",
+        "H:RADJA_CAMBANG_BANDAR_X_1667",
+        "H:RADJA_CAMBANG_BANDAR_X_1682"
+      ],
+      "labels": [
+        "Radja Cambang (1663)",
+        "Radja Cambang (1667)",
+        "Radja Cambangh (1682)"
+      ]
+    },
+    {
+      "track_id": "TRK:007",
+      "n_attestations": 3,
+      "year_min": 1705,
+      "year_max": 1714,
+      "places": [
+        "PLACE:PADANG"
+      ],
+      "representative_label": "Radja Darat (datou bandhara van Padang)",
+      "holder_ids": [
+        "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+        "H:RADJA_DARAT_PADANG_1705",
+        "H:RADJA_DARAT_PADANG_1714"
+      ],
+      "labels": [
+        "Radja Darat (datou bandhara van Padang) (1705)",
+        "Radja Darat (1705)",
+        "Radja Darat (1714)"
+      ]
+    },
+    {
+      "track_id": "TRK:008",
+      "n_attestations": 3,
+      "year_min": 1711,
+      "year_max": 1714,
+      "places": [
+        "PLACE:PRIAMAN"
+      ],
+      "representative_label": "Radja Ibrahim",
+      "holder_ids": [
+        "H:RADJA_IBRAHIM_PRIAMAN_1711",
+        "H:RADJA_IBRAHIM_PRIAMAN_1712",
+        "H:RADJA_IBRAHIM_PRIAMAN_1714"
+      ],
+      "labels": [
+        "Radja Ibrahim (1711)",
+        "Radja Ibrahim (1712)",
+        "Radja Ibrahim (1714)"
+      ]
+    },
+    {
+      "track_id": "TRK:009",
+      "n_attestations": 2,
+      "year_min": 1663,
+      "year_max": 1663,
+      "places": [
+        "PLACE:BONGA_PASSAN"
+      ],
+      "representative_label": "Dato Siere Nare (van wegen die van Songey Pagou over Bongepassang, 1663)",
+      "holder_ids": [
+        "H:DATO_SIERE_NARE_BONGEPASSANG_1663",
+        "H:SIRE_NARE_BONGE_PASSANG_1663"
+      ],
+      "labels": [
+        "Dato Siere Nare (van wegen die van Songey Pagou over Bongepassang, 1663) (1663)",
+        "Dato Siere Nare (1663)"
+      ]
+    },
+    {
+      "track_id": "TRK:010",
+      "n_attestations": 2,
+      "year_min": 1706,
+      "year_max": 1713,
+      "places": [
+        "PLACE:PADANG"
+      ],
+      "representative_label": "Marah Laut",
+      "holder_ids": [
+        "H:MARAH_LAUT_PADANG_1706",
+        "H:MARAH_LAUT_PADANG_1713"
+      ],
+      "labels": [
+        "Marah Laut (1706)",
+        "Marah Laut (1713)"
+      ]
+    },
+    {
+      "track_id": "TRK:011",
+      "n_attestations": 2,
+      "year_min": 1666,
+      "year_max": 1682,
+      "places": [
+        "PLACE:PAINAN",
+        "PLACE:UMUM"
+      ],
+      "representative_label": "Radja Carbou",
+      "holder_ids": [
+        "H:RADJA_CARBOU_PIENEN_1666",
+        "H:RADJA_CARBOU_1682"
+      ],
+      "labels": [
+        "Radja Carbou (1666-1667)",
+        "Radja Carbou (1682)"
+      ]
+    },
+    {
+      "track_id": "TRK:012",
+      "n_attestations": 2,
+      "year_min": 1663,
+      "year_max": 1673,
+      "places": [
+        "PLACE:BATANGCAPAS",
+        "PLACE:SILLIDA"
+      ],
+      "representative_label": "Radja Mamoulia (Coning van Sillida)",
+      "holder_ids": [
+        "H:RADJA_MAMOULIA_SILLIDA_1663",
+        "H:RADJA_MAMOELIA_1673"
+      ],
+      "labels": [
+        "Radja Mamoulia (Coning van Sillida) (1663-1664)",
+        "Radja Mamoelia (1673)"
+      ]
+    },
+    {
+      "track_id": "TRK:013",
+      "n_attestations": 2,
+      "year_min": 1671,
+      "year_max": 1690,
+      "places": [
+        "PLACE:BAYANG",
+        "PLACE:SILLIDA"
+      ],
+      "representative_label": "Radja Nangsatti (eerste regent van negorij Moro Tambang)",
+      "holder_ids": [
+        "H:RADJA_NANGSATTI_MORO_TAMBANG_1671",
+        "H:RADJA_NANSATI_BAYANG_1690"
+      ],
+      "labels": [
+        "Radja Nangsatti (eerste regent van negorij Moro Tambang) (1671)",
+        "Radja Nansati (een soon van den ouden soetan van bajang) (1690)"
+      ]
+    },
+    {
+      "track_id": "TRK:014",
+      "n_attestations": 2,
+      "year_min": 1702,
+      "year_max": 1705,
+      "places": [
+        "PLACE:PADANG"
+      ],
+      "representative_label": "radja Nangsatt (cammanackan vanden ouden panglima sulthan abdul Cacquir)",
+      "holder_ids": [
+        "H:RADJA_NANGSATT_PADANG_1702",
+        "H:RADJA_NANGSATTY_PADANG_1705"
+      ],
+      "labels": [
+        "radja Nangsatt (cammanackan vanden ouden panglima sulthan abdul Cacquir) (1702)",
+        "Radja Nangsatty (1705)"
+      ]
+    },
+    {
+      "track_id": "TRK:015",
+      "n_attestations": 2,
+      "year_min": 1718,
+      "year_max": 1719,
+      "places": [
+        "PLACE:SURUASO"
+      ],
+      "representative_label": "Radja Pasisir",
+      "holder_ids": [
+        "H:RADJA_PASISIR_SURUASO_1718",
+        "H:RADJA_PASISIR_SURUASO_1719"
+      ],
+      "labels": [
+        "Radja Pasisir (1718)",
+        "Radja Pasisir (1719)"
+      ]
+    },
+    {
+      "track_id": "TRK:016",
+      "n_attestations": 2,
+      "year_min": 1714,
+      "year_max": 1716,
+      "places": [
+        "PLACE:INDRAPURA"
+      ],
+      "representative_label": "Radja Passissir Barat",
+      "holder_ids": [
+        "H:RADJA_PASSISSIR_BARAT_INDRAPURA_1714",
+        "H:RADJA_PASSISIR_BARAT_INDRAPURA_1716"
+      ],
+      "labels": [
+        "Radja Passissir Barat (1714)",
+        "Radja Passisir Barat (1716)"
+      ]
+    },
+    {
+      "track_id": "TRK:017",
+      "n_attestations": 2,
+      "year_min": 1712,
+      "year_max": 1717,
+      "places": [
+        "PLACE:INDRAPURA",
+        "PLACE:UMUM"
+      ],
+      "representative_label": "Radja Sulaiman",
+      "holder_ids": [
+        "H:RADJA_SULAIMAN_INDRAPURA_1712",
+        "H:RADJA_SULAIMAN_NOPLACE_1717"
+      ],
+      "labels": [
+        "Radja Sulaiman (1712)",
+        "Radja Sulaiman (1717)"
+      ]
+    },
+    {
+      "track_id": "TRK:018",
+      "n_attestations": 2,
+      "year_min": 1680,
+      "year_max": 1682,
+      "places": [
+        "PLACE:SILLIDA"
+      ],
+      "representative_label": "Sirre Narra, gouverneur tot Sillida",
+      "holder_ids": [
+        "H:SIRRE_NARRA_SILLIDA_1680",
+        "H:SIRRENARRA_SILLIDA_1682"
+      ],
+      "labels": [
+        "Sirre Narra, gouverneur tot Sillida (1680)",
+        "gouverneur Siri Narra tot Sillida (1682)"
+      ]
+    },
+    {
+      "track_id": "TRK:019",
+      "n_attestations": 2,
+      "year_min": 1661,
+      "year_max": 1663,
+      "places": [
+        "PLACE:PAINAN",
+        "PLACE:SILLIDA"
+      ],
+      "representative_label": "Soutan Samporna",
+      "holder_ids": [
+        "H:SOUTAN_SAMPORNA_1661",
+        "H:SULTAN_SAMPORNA_1663"
+      ],
+      "labels": [
+        "Soutan Samporna (1661)",
+        "Sultan Samporna (1663)"
+      ]
+    },
+    {
+      "track_id": "TRK:020",
+      "n_attestations": 2,
+      "year_min": 1718,
+      "year_max": 1721,
+      "places": [
+        "PLACE:SILLIDA"
+      ],
+      "representative_label": "Sri Nara",
+      "holder_ids": [
+        "H:SRI_NARA_NOPLACE_1718",
+        "H:SRI_NARA_SALIDA_1721"
+      ],
+      "labels": [
+        "Sri Nara (1718)",
+        "Sri Nara (1721)"
+      ]
+    },
+    {
+      "track_id": "TRK:021",
+      "n_attestations": 2,
+      "year_min": 1683,
+      "year_max": 1687,
+      "places": [
+        "PLACE:AGAM"
+      ],
+      "representative_label": "sulthan becopia (Duablas Cotas, 1683)",
+      "holder_ids": [
+        "H:SULTHAN_BECOPIA_DUABLAS_COTAS_1683",
+        "H:SULTHAN_BECOPIA_1687"
+      ],
+      "labels": [
+        "sulthan becopia (Duablas Cotas, 1683) (1683)",
+        "sultan becopia (batou bangaun, 1687) (1687)"
+      ]
+    }
+  ],
+  "tier3_cross_place_mobility": [
+    {
+      "fs_prob": 0.9949,
+      "fs_weight_bits": 7.57,
+      "sim_full": 100.0,
+      "sim_core": 100.0,
+      "dt": 7,
+      "same_place": false,
+      "same_region": false,
+      "same_locator": false,
+      "already_linked": false,
+      "holder_a": "H:RADJA_ADIL_1682",
+      "label_a": "Radja Adil",
+      "period_a": "1682",
+      "place_a": "PLACE:UMUM",
+      "region_a": "SALIDO_PAINAN",
+      "holder_b": "H:RADJA_ADIL_INDRAPURA_1689",
+      "label_b": "Radja Adil (regeringe op Indrapoura)",
+      "period_b": "1689",
+      "place_b": "PLACE:INDRAPURA",
+      "region_b": "INDRAPURA_SELATAN",
+      "i_eff_bits": 3.67,
+      "max_h_adj_bits": 0.612,
+      "distance_km": 93.5,
+      "k_spatiotemporal": 0.347,
+      "matched_tokens": [
+        "adil"
+      ],
+      "tier": "TIER3_CROSS_PLACE_MOBILITY",
+      "reason": "Lintas wilayah (SALIDO_PAINAN <-> INDRAPURA_SELATAN), selisih 7 thn, I_eff=3.67b, K=0.35",
+      "suggested_action": "KEEP_SEPARATE_ADD_MOBILITY_CANDIDATE"
+    },
+    {
+      "fs_prob": 0.9267,
+      "fs_weight_bits": 3.62,
+      "sim_full": 96.0,
+      "sim_core": 93.3,
+      "dt": 1,
+      "same_place": false,
+      "same_region": false,
+      "same_locator": false,
+      "already_linked": false,
+      "holder_a": "H:RADJA_MANUASA_PADANG_1715",
+      "label_a": "Radja Manuasa",
+      "period_a": "1715",
+      "place_a": "PLACE:PADANG",
+      "region_a": "PADANG_PAUH",
+      "holder_b": "H:RADJA_MANUWASSA_BAROS_UYT_HET_HUYS_VAN_DILHEER_IN_DAT_VAN_DHOULOE_1714",
+      "label_b": "Radja Manuwassa",
+      "period_b": "1714",
+      "place_b": "PLACE:BAROS",
+      "region_b": "BARUS_UTARA",
+      "i_eff_bits": 4.36,
+      "max_h_adj_bits": 0.5,
+      "distance_km": 350.7,
+      "k_spatiotemporal": 0.235,
+      "matched_tokens": [
+        "manuasa"
+      ],
+      "tier": "TIER3_CROSS_PLACE_MOBILITY",
+      "reason": "Lintas wilayah (PADANG_PAUH <-> BARUS_UTARA), selisih 1 thn, I_eff=4.36b, K=0.23",
+      "suggested_action": "KEEP_SEPARATE_ADD_MOBILITY_CANDIDATE"
+    }
+  ],
+  "tier4_collective_series": [
+    {
+      "series_id": "SER:PADANG__PANGLIMA_RADJA_PADANG",
+      "place_id": "PLACE:PADANG",
+      "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+      "n_attestations": 12,
+      "year_min": 1704,
+      "year_max": 1763,
+      "holder_ids": [
+        "H:KOLEKTIF_PANGLIMA_PADANG_1704",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1705",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1706",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1709",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1711",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1712",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1713",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1716",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1717",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1721",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1724",
+        "H:KOLEKTIF_PANGLIMA_PADANG_1763"
+      ],
+      "sample_labels": [
+        "1 panglima Padang (kolektif)",
+        "1 panglima Padang (kolektif)",
+        "1 panglima Padang (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PADANG__REGENT",
+      "place_id": "PLACE:PADANG",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 10,
+      "year_min": 1705,
+      "year_max": 1721,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_PADANG_1705",
+        "H:KOLEKTIF_REGENT_PADANG_1709",
+        "H:KOLEKTIF_REGENT_PADANG_1711",
+        "H:KOLEKTIF_REGENT_PADANG_1714",
+        "H:KOLEKTIF_REGENT_PADANG_1715",
+        "H:KOLEKTIF_REGENT_PADANG_1716",
+        "H:KOLEKTIF_REGENT_PADANG_1717",
+        "H:KOLEKTIF_REGENT_PADANG_1719",
+        "H:KOLEKTIF_REGENT_PADANG_1720",
+        "H:KOLEKTIF_REGENT_PADANG_1721"
+      ],
+      "sample_labels": [
+        "regent Padang (kolektif)",
+        "regent Padang (kolektif)",
+        "regent Padang (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PADANG__PENGHULU_PONGLOU",
+      "place_id": "PLACE:PADANG",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 9,
+      "year_min": 1704,
+      "year_max": 1763,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_PADANG_1704",
+        "H:KOLEKTIF_PENGHULU_PADANG_1705",
+        "H:KOLEKTIF_PENGHULU_PADANG_1712",
+        "H:KOLEKTIF_PENGHULU_PADANG_1713",
+        "H:KOLEKTIF_PENGHULU_PADANG_1714",
+        "H:KOLEKTIF_PENGHULU_PADANG_1717",
+        "H:KOLEKTIF_PENGHULU_PADANG_1721",
+        "H:KOLEKTIF_PENGHULU_PADANG_1724",
+        "H:KOLEKTIF_PENGHULU_PADANG_1763"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Padang (kolektif)",
+        "penghulu (ponglou) Padang (kolektif)",
+        "12 penghulu (ponglou) Padang (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:KERINCI__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:KERINCI",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 4,
+      "year_min": 1668,
+      "year_max": 1715,
+      "holder_ids": [
+        "H:12_DEPAUS_CORINCIEN_1668",
+        "H:DUA_BELAS_DEPATI_CORINCIEN_1668",
+        "H:CORINTISE_BERGVOLKEREN_1712",
+        "H:CRINTJESSE_VOLKEREN_1715"
+      ],
+      "sample_labels": [
+        "de 12 depaus off outsten van Corincien (1668)",
+        "de 12 depaus off outsten van Corincien",
+        "de Corintise bergvolkeren / die van 't Corintsise gebergte"
+      ]
+    },
+    {
+      "series_id": "SER:TIKU__REGENT",
+      "place_id": "PLACE:TIKU",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 4,
+      "year_min": 1712,
+      "year_max": 1755,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_TIKU_1712",
+        "H:KOLEKTIF_REGENT_TIKU_1714",
+        "H:KOLEKTIF_REGENT_TIKU_1724",
+        "H:KOLEKTIF_REGENT_TIKU_1755"
+      ],
+      "sample_labels": [
+        "regent TIKU (kolektif)",
+        "regent Tiku (kolektif)",
+        "regent Tiku (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:BATANGCAPAS__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:BATANGCAPAS",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 3,
+      "year_min": 1687,
+      "year_max": 1756,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_BATANG_KAPAS_1687",
+        "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755",
+        "H:KOLEKTIF_REGENT_BATANG_KAPAS_1756"
+      ],
+      "sample_labels": [
+        "Radjas en Regenten der Sapoelaboabandaars (Batang kappar)",
+        "de vier hoofdponghoulous van de negorie Battang Cappas (Dato Cando, Maer-di-radja, Radja Alam, Radja Mangsor)",
+        "de regenten van Bajang en Batang Capas"
+      ]
+    },
+    {
+      "series_id": "SER:INDRAPURA__MANTRI",
+      "place_id": "PLACE:INDRAPURA",
+      "title_line_id": "TITLE:MANTRI",
+      "n_attestations": 3,
+      "year_min": 1715,
+      "year_max": 1755,
+      "holder_ids": [
+        "H:KOLEKTIF_MANTRI_INDRAPURA_1715",
+        "H:KOLEKTIF_MANTRI_INDRAPURA_1718",
+        "H:KOLEKTIF_MANTRI_INDRAPURA_1755"
+      ],
+      "sample_labels": [
+        "10 mantri Indrapura (kolektif)",
+        "mantri Indrapura (kolektif)",
+        "20 mantri Indrapoura (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PRIAMAN__REGENT",
+      "place_id": "PLACE:PRIAMAN",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 3,
+      "year_min": 1704,
+      "year_max": 1714,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_PRIAMAN_1704",
+        "H:KOLEKTIF_REGENT_PRIAMAN_1711",
+        "H:KOLEKTIF_REGENT_PRIAMAN_1714"
+      ],
+      "sample_labels": [
+        "regent Priaman (kolektif)",
+        "1 regent PRIAMAN (kolektif)",
+        "regent Priaman (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:SUNGAI_PAGU__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:SUNGAI_PAGU",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 3,
+      "year_min": 1686,
+      "year_max": 1759,
+      "holder_ids": [
+        "H:KOLEKTIF_PONGLOUS_SUNGAI_PAGU_1686",
+        "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
+        "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759"
+      ],
+      "sample_labels": [
+        "de Ponglous van songij pago",
+        "de 4 hooftregenten van Songy Pagy",
+        "Datoe Moeda, Bandahara Hitam en de Huijstrouw van Radja Alam in Soengi Pagoe (1759)"
+      ]
+    },
+    {
+      "series_id": "SER:AIR_BANGIS__REGENT",
+      "place_id": "PLACE:AIR_BANGIS",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 2,
+      "year_min": 1716,
+      "year_max": 1718,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_AYERBANGIS_1716",
+        "H:KOLEKTIF_REGENT_AYERBANGIS_1718"
+      ],
+      "sample_labels": [
+        "regent Air Bangis (kolektif)",
+        "regent Air Bangis (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:LIMO_KAUM__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:LIMO_KAUM",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 2,
+      "year_min": 1686,
+      "year_max": 1721,
+      "holder_ids": [
+        "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687",
+        "H:KOLEKTIF_LIMO_KAUM_1721"
+      ],
+      "sample_labels": [
+        "Radjas Dua Selas / radjas duachelas (cegam gam en celikan)",
+        "die van Limacaon"
+      ]
+    },
+    {
+      "series_id": "SER:NATAL__PENGHULU_PONGLOU",
+      "place_id": "PLACE:NATAL",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 2,
+      "year_min": 1760,
+      "year_max": 1760,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_NATAL_1760",
+        "H:KOLEKTIF_PENGHULU_NATTER_1760"
+      ],
+      "sample_labels": [
+        "2 penghulu (ponglou) Natal (kolektif)",
+        "7 penghulu (ponglou) Natal (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:NATAL__REGENT",
+      "place_id": "PLACE:NATAL",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 2,
+      "year_min": 1724,
+      "year_max": 1760,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_NATAL_1724",
+        "H:KOLEKTIF_REGENT_NATAL_1760"
+      ],
+      "sample_labels": [
+        "1 regent Natal (kolektif)",
+        "regent Natal (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PAGARUYUNG__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:PAGARUYUNG",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 2,
+      "year_min": 1675,
+      "year_max": 1749,
+      "holder_ids": [
+        "H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675",
+        "H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749"
+      ],
+      "sample_labels": [
+        "de 4 hoofdbandhares of rijxraden (Minangkabau, 1675)",
+        "de vorsten van Paggeroeijong, Songitrop en Sourouassa (1749)"
+      ]
+    },
+    {
+      "series_id": "SER:PASAMAN__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:PASAMAN",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 2,
+      "year_min": 1693,
+      "year_max": 1765,
+      "holder_ids": [
+        "H:REGENTEN_PASSAMAN_CONTRACT_1693",
+        "H:KONINGEN_PASSAMANG_KINALI_1760S"
+      ],
+      "sample_labels": [
+        "de regenten, Pounglous, en gemeente van't landschap Passaman (5 Feb 1693)",
+        "de Koningen van groot en klein Passamang en van Kinali"
+      ]
+    },
+    {
+      "series_id": "SER:TIKU__PENGHULU_PONGLOU",
+      "place_id": "PLACE:TIKU",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 2,
+      "year_min": 1720,
+      "year_max": 1755,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_TIKU_1720",
+        "H:KOLEKTIF_PENGHULU_TIKU_1755"
+      ],
+      "sample_labels": [
+        "2 penghulu (ponglou) Tiku (kolektif)",
+        "6 penghulu (ponglou) Tiku (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:ULAKAN__REGENT",
+      "place_id": "PLACE:ULAKAN",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 2,
+      "year_min": 1704,
+      "year_max": 1714,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_ULAKAN_1704",
+        "H:KOLEKTIF_REGENT_VLAKAN_1714"
+      ],
+      "sample_labels": [
+        "regent Ulakan (kolektif)",
+        "regent Ulakan (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:AGAM__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:AGAM",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1725,
+      "year_max": 1725,
+      "holder_ids": [
+        "H:LOEBOE_AGAMME_COLLECTIVE_1725"
+      ],
+      "sample_labels": [
+        "die van Loeboe Agamme (1725)"
+      ]
+    },
+    {
+      "series_id": "SER:BAROS__PENGHULU_PONGLOU",
+      "place_id": "PLACE:BAROS",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1721,
+      "year_max": 1721,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_BAROS_1721"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Baros (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:BAROS__REGENT",
+      "place_id": "PLACE:BAROS",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1724,
+      "year_max": 1724,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_BAROS_1724"
+      ],
+      "sample_labels": [
+        "regent Baros (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:BATIPUAH__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:BATIPUAH",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1712,
+      "year_max": 1712,
+      "holder_ids": [
+        "H:BATIPOE_14_REGENTEN_1712"
+      ],
+      "sample_labels": [
+        "seeyen regenten boven en seeven regenten beneeden batipoe (1712)"
+      ]
+    },
+    {
+      "series_id": "SER:BAYANG__REGENT",
+      "place_id": "PLACE:BAYANG",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1704,
+      "year_max": 1704,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_BAYANG_1704"
+      ],
+      "sample_labels": [
+        "regent Bayang (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:COTTATENGA__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:COTTATENGA",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1740,
+      "year_max": 1740,
+      "holder_ids": [
+        "H:PONGHOULS_13_COTTAS_1740S"
+      ],
+      "sample_labels": [
+        "Ponghouls van de 13 Cottas (korespondensi kapuk Indrapura–Batang Kapas)"
+      ]
+    },
+    {
+      "series_id": "SER:COTTATENGA__PENGHULU_PONGLOU",
+      "place_id": "PLACE:COTTATENGA",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1755,
+      "year_max": 1755,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_COTTATENGA_1755"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Cottatenga (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:COTTATENGA__REGENT",
+      "place_id": "PLACE:COTTATENGA",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1704,
+      "year_max": 1704,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_COTTATENGA_1704"
+      ],
+      "sample_labels": [
+        "regent Cottatenga (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:INDRAPURA__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:INDRAPURA",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1663,
+      "year_max": 1663,
+      "holder_ids": [
+        "H:INDRAPURA_LETTER_COLLECTIVE_1663"
+      ],
+      "sample_labels": [
+        "wy / onse (surat Indrapura)"
+      ]
+    },
+    {
+      "series_id": "SER:KUBUANG_TIGO_BALEH__PENGHULU_PONGLOU",
+      "place_id": "PLACE:KUBUANG_TIGO_BALEH",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1755,
+      "year_max": 1755,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_KUBUANG_TIGO_BALEH_1755"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Kubuang Tigo Baleh (Tello) (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PADANG__BENDAHARA",
+      "place_id": "PLACE:PADANG",
+      "title_line_id": "TITLE:BENDAHARA",
+      "n_attestations": 1,
+      "year_min": 1714,
+      "year_max": 1714,
+      "holder_ids": [
+        "H:KOLEKTIF_BENDAHARA_PADANG_1714"
+      ],
+      "sample_labels": [
+        "1 datu bendahara Padang (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PAUH__REGENT",
+      "place_id": "PLACE:PAUH",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1713,
+      "year_max": 1713,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_PAUH_1713"
+      ],
+      "sample_labels": [
+        "10 regent Pauw (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PRIAMAN__PENGHULU_PONGLOU",
+      "place_id": "PLACE:PRIAMAN",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1724,
+      "year_max": 1724,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_PRIAMAN_1724"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Priaman (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:SILLIDA__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:SILLIDA",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1752,
+      "year_max": 1752,
+      "holder_ids": [
+        "H:RADJA_ADIEL_RADJA_KITJIK_SALIDO_1752"
+      ],
+      "sample_labels": [
+        "radja Adiel en radja Kitjik (vacante Ponghouls plaatsen in't rijk van Sillida, 1751-1752)"
+      ]
+    },
+    {
+      "series_id": "SER:SILLIDA__PENGHULU_PONGLOU",
+      "place_id": "PLACE:SILLIDA",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1720,
+      "year_max": 1720,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_SILLIDA_1720"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Sillida (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:SILLIDA__REGENT",
+      "place_id": "PLACE:SILLIDA",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1719,
+      "year_max": 1719,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_SILLIDA_1719"
+      ],
+      "sample_labels": [
+        "regent Sillida (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:SINGKIL__PENGHULU_PONGLOU",
+      "place_id": "PLACE:SINGKIL",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1707,
+      "year_max": 1707,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_CHINCOL_1707"
+      ],
+      "sample_labels": [
+        "penghulu (ponglou) Singkil (Chincol) (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:SINGKIL__REGENT",
+      "place_id": "PLACE:SINGKIL",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1712,
+      "year_max": 1712,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_CHINCOL_1712"
+      ],
+      "sample_labels": [
+        "regent Singkil (Chincol) (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:SURUASO__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:SURUASO",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1707,
+      "year_max": 1707,
+      "holder_ids": [
+        "H:AFGESANTEN_SOUROUASSA_SONGITARAP_1707"
+      ],
+      "sample_labels": [
+        "de affgesanten van de Huijsen Sourouassa en Songitarap (1707)"
+      ]
+    },
+    {
+      "series_id": "SER:TARUSAN__REGENT",
+      "place_id": "PLACE:TARUSAN",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1704,
+      "year_max": 1704,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_TARUSAN_1704"
+      ],
+      "sample_labels": [
+        "regent Tarusan (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:TIKU__COLLECTIVE_UNBOUND",
+      "place_id": "PLACE:TIKU",
+      "title_line_id": "COLLECTIVE_UNBOUND",
+      "n_attestations": 1,
+      "year_min": 1725,
+      "year_max": 1725,
+      "holder_ids": [
+        "H:REGENTEN_TICOU_JAMBAK_1725"
+      ],
+      "sample_labels": [
+        "de regenten van Ticou & die van Jambak (sengketa pasar Masang, 1725)"
+      ]
+    },
+    {
+      "series_id": "SER:ULAKAN__PENGHULU_PONGLOU",
+      "place_id": "PLACE:ULAKAN",
+      "title_line_id": "TITLE:PENGHULU_PONGLOU",
+      "n_attestations": 1,
+      "year_min": 1755,
+      "year_max": 1755,
+      "holder_ids": [
+        "H:KOLEKTIF_PENGHULU_ULAKAN_1755"
+      ],
+      "sample_labels": [
+        "6 penghulu (ponglou) Ulakan (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PLACE_HINT:GOEGOE__REGENT",
+      "place_id": "PLACE_HINT:GOEGOE",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1716,
+      "year_max": 1716,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_GOEGOE_1716"
+      ],
+      "sample_labels": [
+        "1 regent Goegoe (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PLACE_HINT:LARAGO__REGENT",
+      "place_id": "PLACE_HINT:LARAGO",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1716,
+      "year_max": 1716,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_LARAGO_1716"
+      ],
+      "sample_labels": [
+        "1 regent Larago (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PLACE_HINT:MANGOPO__REGENT",
+      "place_id": "PLACE_HINT:MANGOPO",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1714,
+      "year_max": 1714,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_MANGOPO_1714"
+      ],
+      "sample_labels": [
+        "regent Mangopo (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PLACE_HINT:SICARBOU__REGENT",
+      "place_id": "PLACE_HINT:SICARBOU",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1716,
+      "year_max": 1716,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_SICARBOU_1716"
+      ],
+      "sample_labels": [
+        "regent Sicarbou (kolektif)"
+      ]
+    },
+    {
+      "series_id": "SER:PLACE_HINT:SIKILANG__REGENT",
+      "place_id": "PLACE_HINT:SIKILANG",
+      "title_line_id": "TITLE:REGENT",
+      "n_attestations": 1,
+      "year_min": 1716,
+      "year_max": 1716,
+      "holder_ids": [
+        "H:KOLEKTIF_REGENT_SIKILANG_1716"
+      ],
+      "sample_labels": [
+        "regent Sikilang (kolektif)"
+      ]
+    }
+  ]
+}

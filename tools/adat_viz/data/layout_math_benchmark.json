@@ -1,0 +1,299 @@
+{
+  "corpus": {
+    "holders": 550,
+    "edges": 492,
+    "places": 55
+  },
+  "exp1_time_warping": [
+    {
+      "alpha": 0.0,
+      "strictly_monotone": true,
+      "min_dy_per_year": 0.9045,
+      "share_1705_1717_pct": 6.03,
+      "share_1765_1799_pct": 17.09,
+      "max_holders_per_unit_y": 32,
+      "p95_holders_per_unit_y": 21.0
+    },
+    {
+      "alpha": 0.5,
+      "strictly_monotone": true,
+      "min_dy_per_year": 0.4523,
+      "share_1705_1717_pct": 16.75,
+      "share_1765_1799_pct": 9.5,
+      "max_holders_per_unit_y": 32,
+      "p95_holders_per_unit_y": 20.5
+    },
+    {
+      "alpha": 0.65,
+      "strictly_monotone": true,
+      "min_dy_per_year": 0.3166,
+      "share_1705_1717_pct": 19.97,
+      "share_1765_1799_pct": 7.23,
+      "max_holders_per_unit_y": 32,
+      "p95_holders_per_unit_y": 20.55
+    },
+    {
+      "alpha": 0.75,
+      "strictly_monotone": true,
+      "min_dy_per_year": 0.2261,
+      "share_1705_1717_pct": 22.11,
+      "share_1765_1799_pct": 5.71,
+      "max_holders_per_unit_y": 32,
+      "p95_holders_per_unit_y": 20.45
+    }
+  ],
+  "exp2_2d_layouts": {
+    "padang_non_isolates": {
+      "baseline_role_grid": {
+        "n_nodes": 94,
+        "n_edges": 59,
+        "edge_crossings": 14,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 332.8,
+        "total_edge_len_px": 19632.8,
+        "canvas_w": 952.0,
+        "canvas_h": 4258.0,
+        "runtime_ms": 0.11
+      },
+      "scipy_barycenter_vpsc": {
+        "n_nodes": 94,
+        "n_edges": 59,
+        "edge_crossings": 51,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 445.4,
+        "total_edge_len_px": 26278.0,
+        "canvas_w": 2504.2,
+        "canvas_h": 3850.0,
+        "runtime_ms": 4.22
+      },
+      "igraph_sugiyama_vpsc": {
+        "n_nodes": 94,
+        "n_edges": 59,
+        "edge_crossings": 7,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 914.1,
+        "total_edge_len_px": 53932.0,
+        "canvas_w": 11627.0,
+        "canvas_h": 3850.0,
+        "runtime_ms": 1.78
+      },
+      "igraph_component_sugiyama": {
+        "n_nodes": 94,
+        "n_edges": 59,
+        "edge_crossings": 0,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 188.9,
+        "total_edge_len_px": 11143.3,
+        "canvas_w": 9828.2,
+        "canvas_h": 2116.0,
+        "runtime_ms": 1.58
+      }
+    },
+    "kin_forest_94": {
+      "baseline_role_grid": {
+        "n_nodes": 132,
+        "n_edges": 76,
+        "edge_crossings": 88,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 1594.5,
+        "total_edge_len_px": 121178.5,
+        "canvas_w": 1196.0,
+        "canvas_h": 9358.0,
+        "runtime_ms": 0.16
+      },
+      "scipy_barycenter_vpsc": {
+        "n_nodes": 132,
+        "n_edges": 76,
+        "edge_crossings": 22,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 552.3,
+        "total_edge_len_px": 41977.6,
+        "canvas_w": 2660.0,
+        "canvas_h": 3748.0,
+        "runtime_ms": 3.68
+      },
+      "igraph_sugiyama_vpsc": {
+        "n_nodes": 132,
+        "n_edges": 76,
+        "edge_crossings": 0,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 576.8,
+        "total_edge_len_px": 43833.7,
+        "canvas_w": 23888.0,
+        "canvas_h": 3748.0,
+        "runtime_ms": 1.15
+      },
+      "igraph_component_sugiyama": {
+        "n_nodes": 132,
+        "n_edges": 76,
+        "edge_crossings": 0,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 255.0,
+        "total_edge_len_px": 19378.1,
+        "canvas_w": 37525.6,
+        "canvas_h": 280.0,
+        "runtime_ms": 1.96
+      }
+    },
+    "salido_all": {
+      "baseline_role_grid": {
+        "n_nodes": 33,
+        "n_edges": 16,
+        "edge_crossings": 0,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 376.7,
+        "total_edge_len_px": 6026.9,
+        "canvas_w": 952.0,
+        "canvas_h": 1912.0,
+        "runtime_ms": 0.06
+      },
+      "scipy_barycenter_vpsc": {
+        "n_nodes": 33,
+        "n_edges": 16,
+        "edge_crossings": 2,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 286.5,
+        "total_edge_len_px": 4584.6,
+        "canvas_w": 1440.0,
+        "canvas_h": 2422.0,
+        "runtime_ms": 1.63
+      },
+      "igraph_sugiyama_vpsc": {
+        "n_nodes": 33,
+        "n_edges": 16,
+        "edge_crossings": 2,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 298.8,
+        "total_edge_len_px": 4781.4,
+        "canvas_w": 1440.0,
+        "canvas_h": 2422.0,
+        "runtime_ms": 0.29
+      },
+      "igraph_component_sugiyama": {
+        "n_nodes": 33,
+        "n_edges": 16,
+        "edge_crossings": 1,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 196.6,
+        "total_edge_len_px": 3145.7,
+        "canvas_w": 1574.6,
+        "canvas_h": 1606.0,
+        "runtime_ms": 0.25
+      }
+    },
+    "full_non_isolates_301": {
+      "baseline_role_grid": {
+        "n_nodes": 332,
+        "n_edges": 304,
+        "edge_crossings": 678,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 1501.7,
+        "total_edge_len_px": 456522.9,
+        "canvas_w": 1196.0,
+        "canvas_h": 15478.0,
+        "runtime_ms": 0.41
+      },
+      "scipy_barycenter_vpsc": {
+        "n_nodes": 332,
+        "n_edges": 304,
+        "edge_crossings": 809,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 720.1,
+        "total_edge_len_px": 218915.5,
+        "canvas_w": 4807.8,
+        "canvas_h": 8440.0,
+        "runtime_ms": 13.41
+      },
+      "igraph_sugiyama_vpsc": {
+        "n_nodes": 332,
+        "n_edges": 304,
+        "edge_crossings": 381,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 2172.8,
+        "total_edge_len_px": 660520.0,
+        "canvas_w": 33809.6,
+        "canvas_h": 8440.0,
+        "runtime_ms": 8.56
+      },
+      "igraph_component_sugiyama": {
+        "n_nodes": 332,
+        "n_edges": 304,
+        "edge_crossings": 52,
+        "card_overlaps": 0,
+        "mean_edge_len_px": 282.3,
+        "total_edge_len_px": 85827.6,
+        "canvas_w": 32189.4,
+        "canvas_h": 2728.0,
+        "runtime_ms": 6.71
+      }
+    }
+  },
+  "exp3_3d_layout": {
+    "r_min_3d": 2.4,
+    "v1_linear_spiral": {
+      "collisions_3d": 1325,
+      "min_pair_dist_3d": 0.551,
+      "mean_kin_edge_3d_len": 19.21,
+      "mean_anchor_drift": 0.54,
+      "runtime_ms": 0.0
+    },
+    "v2_warped_stress_kdtree": {
+      "collisions_3d": 0,
+      "min_pair_dist_3d": 2.4,
+      "mean_kin_edge_3d_len": 6.7,
+      "mean_anchor_drift": 9.16,
+      "runtime_ms": 68.45
+    }
+  },
+  "exp4_decomposition": {
+    "total_holders": 550,
+    "stratum_a_kin_nodes": 132,
+    "stratum_b_chain_non_kin": 200,
+    "stratum_c_isolates_raw": 218,
+    "stratum_c_super_nodes": 65,
+    "initial_nodes_after_folding": 397,
+    "visual_load_reduction_pct": 27.8,
+    "top_super_nodes": [
+      {
+        "place_id": "PLACE:PADANG",
+        "era": "1705-1764",
+        "n_isolates": 32
+      },
+      {
+        "place_id": "PLACE:BAROS",
+        "era": "1705-1764",
+        "n_isolates": 11
+      },
+      {
+        "place_id": "PLACE:UMUM",
+        "era": "1705-1764",
+        "n_isolates": 10
+      },
+      {
+        "place_id": "PLACE:AGAM",
+        "era": "1705-1764",
+        "n_isolates": 9
+      },
+      {
+        "place_id": "PLACE:SURUASO",
+        "era": "1705-1764",
+        "n_isolates": 8
+      },
+      {
+        "place_id": "PLACE:PRIAMAN",
+        "era": "1705-1764",
+        "n_isolates": 8
+      },
+      {
+        "place_id": "PLACE:INDRAPURA",
+        "era": "1665-1704",
+        "n_isolates": 8
+      },
+      {
+        "place_id": "PLACE:MINANGKABAU",
+        "era": "1705-1764",
+        "n_isolates": 8
+      }
+    ]
+  }
+}

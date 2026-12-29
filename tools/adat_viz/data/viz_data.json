@@ -28077,6 +28077,21 @@
   },
   {
    "ids": [
+    "H:NACHODA_INTCHE_ALAM_AIR_HAJI_1685"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "nachoda Jntche alam onder den "
+   ],
+   "place_id": "PLACE:AIR_HAJI",
+   "x": 122,
+   "y": 85,
+   "year": 1685,
+   "z": 4
+  },
+  {
+   "ids": [
     "H:RA_JA_MINANGKELANG_AIR_HAJI_1724"
    ],
    "n": 1,
@@ -28996,12 +29011,14 @@
   },
   {
    "ids": [
-    "H:RADJA_NANSATI_BAYANG_1690"
+    "H:RADJA_NANSATI_BAYANG_1690",
+    "H:SOETAN_BAYANG_OUD_1690"
    ],
-   "n": 1,
-   "n_unique": 1,
+   "n": 2,
+   "n_unique": 2,
    "names": [
-    "Radja Nansati (een soon van de"
+    "Radja Nansati (een soon van de",
+    "den ouden soetan van bajang (1"
    ],
    "place_id": "PLACE:BAYANG",
    "x": 68,
@@ -31871,17 +31888,19 @@
   {
    "ids": [
     "H:MAHARADJA_INDRA_PADANG_1702",
+    "H:PANGLIMA_SULTHAN_ABDUL_CACQUIR_1702",
     "H:RADJA_EBRAHIM_PADANG_1702",
     "H:RADJA_NANGSATT_PADANG_1702",
     "H:TOUAN_KALI_MAHAMEDSA_PADANG_GANTING_1702"
    ],
-   "n": 4,
-   "n_unique": 4,
+   "n": 5,
+   "n_unique": 5,
    "names": [
     "Maharadja Indra",
+    "den ouden panglima sulthan abd",
     "Radja Ebrahim ofte panglima Ti",
     "radja Nangsatt (cammanackan va",
-    "Touan kali machamedsa ende pon"
+    "Touan Kali Machamedsa, Padang "
    ],
    "place_id": "PLACE:PADANG",
    "x": 38,
@@ -32036,10 +32055,11 @@
     "H:RADJA_INDRABOUMY_PADANG_1711",
     "H:RADJA_JAMBY_PADANG_1711",
     "H:RADJA_MANNINGTAN_PADANG_1711",
-    "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711"
+    "H:RADJA_PASSISIR_BARAT_ANAK_SAUDARA_1711",
+    "H:SOUTAN_AMAS_PADANG_1711"
    ],
-   "n": 12,
-   "n_unique": 12,
+   "n": 13,
+   "n_unique": 13,
    "names": [
     "Abdul Carim",
     "Datou Maharadja",
@@ -32190,12 +32210,14 @@
   },
   {
    "ids": [
+    "H:DOCHTER_PANGLIMA_PADANG_1718",
     "H:RADJA_PASISSIR_PADANG_1718",
     "H:SULTHAN_ABDUL_JALIEL_PADANG_1718"
    ],
-   "n": 2,
-   "n_unique": 2,
+   "n": 3,
+   "n_unique": 3,
    "names": [
+    "de dochter van den panglima te",
     "Radja Pasissir",
     "Sulthan Abdul Jaliel"
    ],
@@ -32294,6 +32316,21 @@
    "x": 38,
    "y": 125,
    "year": 1725,
+   "z": 4
+  },
+  {
+   "ids": [
+    "H:RADJA_PARAMPOAN_PADANG_1726"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Radja Parampoan, weduwe van de"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 38,
+   "y": 126,
+   "year": 1726,
    "z": 4
   },
   {
@@ -32419,6 +32456,177 @@
    "y": 167,
    "year": 1767,
    "z": 4
+  },
+  {
+   "ids": [
+    "H:PANGLIMA_RADJA_DJALIL_PADANG_1781_1782",
+    "H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781"
+   ],
+   "n": 2,
+   "n_unique": 2,
+   "names": [
+    "Panglima of Koning van Padang,",
+    "hoofd-Panghoeloe of Regent Rad"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 38,
+   "y": 181,
+   "year": 1781,
+   "z": 4
+  },
+  {
+   "ids": [
+    "H:PANGLIMA_RADJA_DI_ILIR_PADANG_1793"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "panglima (hoofdregent) Radja d"
+   ],
+   "place_id": "PLACE:PADANG",
+   "x": 38,
+   "y": 193,
+   "year": 1793,
+   "z": 4
+  },
+  {
+   "ids": [
+    "H:SOLTAN_PAGAROYONGH_1641"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Soltan Pagaroyongh (Coninck de"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 41,
+   "year": 1641,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "de 4 hoofdbandhares of rijxrad"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 75,
+   "year": 1675,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:JDP_SULTHAN_INDRAMACHA_1702",
+    "H:SULTHAN_ACHMETCHA_AYAH_1702"
+   ],
+   "n": 2,
+   "n_unique": 2,
+   "names": [
+    "jang de pertuan paducca sirij ",
+    "sulthan achmetcha jouan berdou"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 102,
+   "year": 1702,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Zulthan Abdul Dzjalil, neev va"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 104,
+   "year": 1704,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713",
+    "H:SULTHAN_GAGAR_ALAM_PAGARUYUNG_1713"
+   ],
+   "n": 2,
+   "n_unique": 2,
+   "names": [
+    "Princesse Jamillan / Portrie D",
+    "Sulthan Radja Gagar Alam Pagar"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 113,
+   "year": 1713,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Prins Bagenda Radja Alam als a"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 126,
+   "year": 1726,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Abdul Jalliel (zoons zoon van "
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 140,
+   "year": 1740,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "de vorsten van Paggeroeijong, "
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 149,
+   "year": 1749,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:OUDEN_ZULTHAN_MAHARADJA_ALPHA_MEMORI_1752"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "den ouden zulthan Maharadja Al"
+   ],
+   "place_id": "PLACE:PAGARUYUNG",
+   "x": 58,
+   "y": 152,
+   "year": 1752,
+   "z": -8
   },
   {
    "ids": [
@@ -32567,6 +32775,21 @@
    "x": 74,
    "y": 87,
    "year": 1687,
+   "z": 4
+  },
+  {
+   "ids": [
+    "H:SOUTAN_TJAJA_LADING_PAINAN_1712"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "soutantjajalading hooft regent"
+   ],
+   "place_id": "PLACE:PAINAN",
+   "x": 74,
+   "y": 112,
+   "year": 1712,
    "z": 4
   },
   {
@@ -33424,6 +33647,21 @@
   },
   {
    "ids": [
+    "H:DATO_BENDAHARA_PATAPAHAN_1683"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "den dato bhandara tot patapaha"
+   ],
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "x": 22,
+   "y": 83,
+   "year": 1683,
+   "z": -18
+  },
+  {
+   "ids": [
     "H:RADJA_NANGSATTI_SEGOENTOR_1688"
    ],
    "n": 1,
@@ -33439,11 +33677,13 @@
   },
   {
    "ids": [
+    "H:BANDARA_SEGOENTOR_1690",
     "H:RADJA_NANSATTIJ_SEGOENTOR_1690"
    ],
-   "n": 1,
-   "n_unique": 1,
+   "n": 2,
+   "n_unique": 2,
    "names": [
+    "gemelte Bandara (Segoentor / S",
     "Radja nangsattij tot segoenter"
    ],
    "place_id": "PLACE:SIGUNTUR",
@@ -33529,11 +33769,13 @@
   },
   {
    "ids": [
+    "H:GOENONG_AMAR_SIGOENTOR_1737",
     "H:RADJA_NANGSATTI_SIGOENTOR_1737"
    ],
-   "n": 1,
-   "n_unique": 1,
+   "n": 2,
+   "n_unique": 2,
    "names": [
+    "Goenong amar (oom radja Nangsa",
     "hooft ponglou van deese kleijn"
    ],
    "place_id": "PLACE:SIGUNTUR",
@@ -33544,11 +33786,13 @@
   },
   {
    "ids": [
+    "H:RADJA_KIETJEL_SIGOENTOR_1742_1743",
     "H:RADJA_NANGSATTI_SIGOENTOR_1742_1743"
    ],
-   "n": 1,
-   "n_unique": 1,
+   "n": 2,
+   "n_unique": 2,
    "names": [
+    "radja kietjel (broeder van Rad",
     "hooft regent Radja Nangsatti ("
    ],
    "place_id": "PLACE:SIGUNTUR",
@@ -33920,15 +34164,16 @@
     "R7-111",
     "R7-119",
     "R7-126",
+    "H:MAMMA_SIRY_NARA_SILLIDA_1673",
     "H:ZIRIBIEJE_DE_RADJA_SILLIDA_TUTURAN_1673"
    ],
-   "n": 6,
+   "n": 7,
    "n_unique": 4,
    "names": [
+    "Mamma Siry Narra (geslaghte as",
     "Ziribieje de Radja",
     "Ziry Nara",
-    "Sindiwa",
-    "Mamma Siry Narra"
+    "Sindiwa"
    ],
    "place_id": "PLACE:SILLIDA",
    "x": 86,
@@ -34204,6 +34449,21 @@
   },
   {
    "ids": [
+    "H:RADJA_ADIEL_RADJA_KITJIK_SALIDO_1752"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "radja Adiel en radja Kitjik (v"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 86,
+   "y": 152,
+   "year": 1752,
+   "z": 4
+  },
+  {
+   "ids": [
     "H:RADJA_NANGSATTIJ_SILLIDA_1755"
    ],
    "n": 1,
@@ -34215,6 +34475,21 @@
    "x": 86,
    "y": 154,
    "year": 1754,
+   "z": 4
+  },
+  {
+   "ids": [
+    "H:PANGLIMA_SIRI_NARA_SALIDO_1759"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Panglima siri Nara en de agt P"
+   ],
+   "place_id": "PLACE:SILLIDA",
+   "x": 86,
+   "y": 159,
+   "year": 1759,
    "z": 4
   },
   {
@@ -34385,12 +34660,13 @@
   },
   {
    "ids": [
-    "R7-128"
+    "R7-128",
+    "H:RADJA_ZONGIPAGO_1673"
    ],
-   "n": 1,
+   "n": 2,
    "n_unique": 1,
    "names": [
-    "Radja Zongipago"
+    "Radja Zongipago (Sungai Pagu, "
    ],
    "place_id": "PLACE:SUNGAI_PAGU",
    "x": 94,
@@ -34460,6 +34736,21 @@
   },
   {
    "ids": [
+    "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Datoe Moeda, Bandahara Hitam e"
+   ],
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "x": 94,
+   "y": 159,
+   "year": 1759,
+   "z": -8
+  },
+  {
+   "ids": [
     "H:DATO_NANSATIE_SUNGAI_PAGU_1779"
    ],
    "n": 1,
@@ -34490,6 +34781,67 @@
   },
   {
    "ids": [
+    "H:DATOU_BANDHARA_POUTIJ_SUNGAI_TARAP_1683"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "datou bandhara poutij in Songi"
+   ],
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "x": 34,
+   "y": 83,
+   "year": 1683,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Dato Bandhara Mang Poeti van S"
+   ],
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "x": 34,
+   "y": 113,
+   "year": 1713,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:ANAK_RADJA_BANDHARE_SUNGAI_TARAP_1714",
+    "H:RADJA_BANDHARE_SUNGAI_TARAP_1714"
+   ],
+   "n": 2,
+   "n_unique": 1,
+   "names": [
+    "een soon van Radja Bandhare va"
+   ],
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "x": 34,
+   "y": 114,
+   "year": 1714,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:DATO_BANDHARA_PUTHIJ_SUNGAI_TARAP_1754"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Dato Bandhara Puthij van Songi"
+   ],
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "x": 34,
+   "y": 154,
+   "year": 1754,
+   "z": -8
+  },
+  {
+   "ids": [
     "H:DATO_BANDHARA_POUTI_NANG_SATTIJ_SUNGAI_TARAB_1757"
    ],
    "n": 1,
@@ -34501,6 +34853,21 @@
    "x": 34,
    "y": 157,
    "year": 1757,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:SULTHAN_INDERMA_SIRURASSA_1683"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "den priesterlijcken coning sul"
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 50,
+   "y": 83,
+   "year": 1683,
    "z": -8
   },
   {
@@ -34531,6 +34898,21 @@
    "x": 50,
    "y": 107,
    "year": 1707,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:PUTRI_DJAMILAN_GM7_1714"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Putri Djamilan (moeder van de "
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 50,
+   "y": 114,
+   "year": 1714,
    "z": -8
   },
   {
@@ -34610,6 +34992,36 @@
    "x": 50,
    "y": 121,
    "year": 1721,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:JDP_SULTHAN_INDRAMA_SOUROUASSA_1722"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Jang Dipertuan Padoeca Srij Zu"
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 50,
+   "y": 122,
+   "year": 1722,
+   "z": -8
+  },
+  {
+   "ids": [
+    "H:SULTHAN_ALAM_MARABUT_TOUA_1752"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Sulthan di Paggerroeijong (di "
+   ],
+   "place_id": "PLACE:SURUASO",
+   "x": 50,
+   "y": 152,
+   "year": 1752,
    "z": -8
   },
   {
@@ -34726,6 +35138,21 @@
    "x": 56,
    "y": 107,
    "year": 1707,
+   "z": 4
+  },
+  {
+   "ids": [
+    "H:RADJA_ITAM_TARUSAN_1712"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Radja Itam, hoofdregent van Ta"
+   ],
+   "place_id": "PLACE:TARUSAN",
+   "x": 56,
+   "y": 112,
+   "year": 1712,
    "z": 4
   },
   {
@@ -35238,6 +35665,21 @@
   },
   {
    "ids": [
+    "H:RADJA_JONHAN_OULACCAN_1713"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "Radja Jonhan op Oulaccan (anak"
+   ],
+   "place_id": "PLACE:ULAKAN",
+   "x": 20,
+   "y": 113,
+   "year": 1713,
+   "z": 4
+  },
+  {
+   "ids": [
     "H:KOLEKTIF_REGENT_VLAKAN_1714",
     "H:RADJA_DJOUHAN_PAHALAWAN_ALAM_OULACKA_1714"
    ],
@@ -35705,6 +36147,21 @@
   },
   {
    "ids": [
+    "H:RADJA_MACOUTA_TOEDJOU_COTTAS_1712"
+   ],
+   "n": 1,
+   "n_unique": 1,
+   "names": [
+    "radjamacouta, hooft der tondjo"
+   ],
+   "place_id": "PLACE:VII_KOTO",
+   "x": 20,
+   "y": 112,
+   "year": 1712,
+   "z": -2
+  },
+  {
+   "ids": [
     "H:RADJA_MANGHOUSY_TANNA_MERA_1710"
    ],
    "n": 1,
@@ -36099,6 +36556,16 @@
      "polity": "MINANGKABAU"
     },
     {
+     "id": "H:PANGLIMA_RADJA_DI_ILIR_PADANG_1793",
+     "label": "panglima (hoofdregent) Radja di Ilir & panghoeloe's der XIII Kota's (1793)",
+     "period": [
+      1793,
+      1793
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
      "id": "H:REGENTEN_AGAM_1714",
      "label": "gesamentl: Regenten van Agam (1714)",
      "period": [
@@ -36107,10 +36574,30 @@
      ],
      "place_id": "PLACE:AGAM",
      "polity": "MINANGKABAU"
+    },
+    {
+     "id": "H:SOUTAN_TJAJA_LADING_PAINAN_1712",
+     "label": "soutantjajalading hooft regent in de pijnang (1712)",
+     "period": [
+      1712,
+      1712
+     ],
+     "place_id": "PLACE:PAINAN",
+     "polity": "MINANGKABAU"
+    },
+    {
+     "id": "H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781",
+     "label": "hoofd-Panghoeloe of Regent Radja Djohan (Padang & Pauh, 1781-1785)",
+     "period": [
+      1781,
+      1785
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
     }
    ],
    "label": "Regent / Hoofdregent / Mederegent (istilah VOC)",
-   "n_places": 15,
+   "n_places": 16,
    "place_ids": [
     "PLACE:AGAM",
     "PLACE:AIR_BANGIS",
@@ -36120,6 +36607,7 @@
     "PLACE:COTTATENGA",
     "PLACE:NATAL",
     "PLACE:PADANG",
+    "PLACE:PAINAN",
     "PLACE:PAUH",
     "PLACE:PRIAMAN",
     "PLACE:SILLIDA",
@@ -36994,6 +37482,16 @@
      "polity": "PADANG"
     },
     {
+     "id": "H:DATO_BENDAHARA_PATAPAHAN_1683",
+     "label": "den dato bhandara tot patapahan (1683)",
+     "period": [
+      1683,
+      1683
+     ],
+     "place_id": "PLACE:SIAK_KUANTAN",
+     "polity": "MINANGKABAU"
+    },
+    {
      "id": "H:KOLEKTIF_BENDAHARA_PADANG_1714",
      "label": "1 datu bendahara Padang (kolektif)",
      "period": [
@@ -37035,12 +37533,13 @@
     }
    ],
    "label": "Bendahara / Bandara / Bandahara / Dato Bandhara",
-   "n_places": 5,
+   "n_places": 6,
    "place_ids": [
     "PLACE:BAROS",
     "PLACE:INDRAPURA",
     "PLACE:LUAR",
-    "PLACE:PADANG"
+    "PLACE:PADANG",
+    "PLACE:SIAK_KUANTAN"
    ],
    "title_line_id": "TITLE:BENDAHARA"
   },
@@ -37197,6 +37696,16 @@
      "period": [
       1705,
       1705
+     ],
+     "place_id": "PLACE:PADANG",
+     "polity": "PADANG"
+    },
+    {
+     "id": "H:RADJA_PARAMPOAN_PADANG_1726",
+     "label": "Radja Parampoan, weduwe van den vorige Padangse panglima (1726)",
+     "period": [
+      1726,
+      1726
      ],
      "place_id": "PLACE:PADANG",
      "polity": "PADANG"
@@ -37616,6 +38125,16 @@
      "period": [
       1687,
       1687
+     ],
+     "place_id": "PLACE:SILLIDA",
+     "polity": "BANDAR_X"
+    },
+    {
+     "id": "H:PANGLIMA_SIRI_NARA_SALIDO_1759",
+     "label": "Panglima siri Nara en de agt Panghoeloe tot Salida (1759)",
+     "period": [
+      1759,
+      1759
      ],
      "place_id": "PLACE:SILLIDA",
      "polity": "BANDAR_X"
@@ -38567,6 +39086,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "Istilah Belanda 'soon' (L1) tidak membedakan anak biologis atau kemenakan dalam adat Minangkabau.",
+   "confidence": "HIGH",
+   "from": "H:RADJA_BANDHARE_SUNGAI_TARAP_1714",
+   "id": "K:ANAK_RADJA_BANDHARE_SUNGAI_TARAP_1714",
+   "kin_term": "soon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_7.md",
+    "line_end": 4798,
+    "line_start": 4796,
+    "volume": "GM07"
+   },
+   "quote": "Onder d'afgckomene regenten ook is geweest een soon van Radja Bandhare, hooflre-",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:ANAK_RADJA_BANDHARE_SUNGAI_TARAP_1714",
+   "type": "KIN"
+  },
+  {
    "caveat": "Istilah kerabat Belanda; tidak menentukan saudara kandung atau sepersusuan, dan tidak menentukan garis matrilineal/patrilineal.",
    "confidence": "MEDIUM",
    "from": "H:RADJA_BESAER_1673",
@@ -38675,6 +39212,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "Peralihan kursi penghulu 12 Padang dalam satu kaum ('van mijn stamme') dari Datou Tommagon ke Radja Sittia Indra (NA8501_0211).",
+   "confidence": "MEDIUM",
+   "from": "H:DATOU_TOMMAGON_KAKEK_1710",
+   "id": "K:DATOU_TOMMAGON_OOM_SITTIA_INDRA_1710",
+   "kin_term": "grootvader ... nawelkers overlijden mijn oom",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8501_0211.txt",
+    "line_end": 29,
+    "line_start": 24,
+    "volume": "NA8501"
+   },
+   "quote": "waar onder mijn groot „vader datou tommagon (van mijn stamme) mede een van de 12 pougl: is geweest, nawelkers overlijden mijn oom radja Sittia indra tot diewaardigheijt opgetreden is",
+   "relation_type": "SUCCESSION_WITHIN_KIN",
+   "to": "H:RADJA_SITTIA_INDRA_PAMAN_1710",
+   "type": "KIN"
+  },
+  {
    "caveat": "Istilah Belanda (L1): nenek; sisi ayah/ibu tidak dinyatakan.",
    "confidence": "MEDIUM",
    "from": "H:DEWI_GROOTMOEDER_1673",
@@ -38690,6 +39245,42 @@
    "quote": "van Atchin, in dese quartieren van de West, willende trouwen met de grootmoedervanSulthan Mahometsia, Dewigenaemt,enhyquam opBatangcapas",
    "relation_type": "OTHER",
    "to": "H:SULTHAN_MAHOMETSIA_1673",
+   "type": "KIN"
+  },
+  {
+   "caveat": "[HTR_UNCHECKED] Pengangkatan anak angkat ('als haar eijgen soon') oleh Putri Jamilan atas Radja Jonhan di Ulakan (jembatan Darek <-> Pariaman–Tiku, 1713); istilah 'soon' adalah adopsi politik-adat, bukan biologis.",
+   "confidence": "MEDIUM",
+   "from": "H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713",
+   "id": "K:DJAMILANG_AANGENOMEN_SOON_RADJA_JONHAN_1713",
+   "kin_term": "als haar Eijgen soon, heeft aangenomen",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0349.txt",
+    "line_end": 18,
+    "line_start": 15,
+    "volume": "NA8504"
+   },
+   "quote": "neemt radja Jon han wederom op oulaccan / dewijl portrie djamilang hem als haar Eijgen soon, heeft aangenomen)",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_JONHAN_OULACCAN_1713",
+   "type": "KIN"
+  },
+  {
+   "caveat": "[HTR_UNCHECKED] Istilah 'soon' (L1) dalam pembuka surat 18 Sep 1702 (NA8368_0445); belum cek citra scan NA.",
+   "confidence": "MEDIUM",
+   "from": "H:SULTHAN_ACHMETCHA_AYAH_1702",
+   "id": "K:INDRAMACHA_SOON_ACHMETCHA_1702",
+   "kin_term": "soon",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0445.txt",
+    "line_end": 28,
+    "line_start": 26,
+    "volume": "NA8368"
+   },
+   "quote": "jang de pertuan paducca sirij sulthan jndramacha, soon van sulthan achmetcha jouan berdoulat",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:JDP_SULTHAN_INDRAMACHA_1702",
    "type": "KIN"
   },
   {
@@ -38726,6 +39317,24 @@
    "quote": "mede seecker origineel Maleyts Lriellie van den Radja Jamby, soon des Ludrapourisen",
    "relation_type": "PARENT_CHILD",
    "to": "H:RADJA_JAMBY_1680",
+   "type": "KIN"
+  },
+  {
+   "caveat": "[HTR_UNCHECKED] Relasi ibu mertua ('schoon moeder') Putri Jamilan terhadap Sultan Radja Gagar Alam pada laporan Padang 28 Nov 1713; belum cek citra scan NA.",
+   "confidence": "MEDIUM",
+   "from": "H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713",
+   "id": "K:JAMILLAN_SCHOONMOEDER_GAGAR_ALAM_1713",
+   "kin_term": "schoon moeder",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0281.txt",
+    "line_end": 28,
+    "line_start": 25,
+    "volume": "NA8504"
+   },
+   "quote": "de princesse Ja„ „millan, schoon moeder van den regeerenden minangcabousen sulthan radja gagar aham pagaroeijong,",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:SULTHAN_GAGAR_ALAM_PAGARUYUNG_1713",
    "type": "KIN"
   },
   {
@@ -38891,6 +39500,24 @@
    "type": "KIN"
   },
   {
+   "caveat": "Relasi ayah tiri ('stiefvader') menurut catatan editor GM VI; menghubungkan poros Manjuto dan Anak Sungai.",
+   "confidence": "MEDIUM",
+   "from": "H:KADJA_MAHKUTA_INDRAPURA_1711",
+   "id": "K:MAHKUTA_STIEFVADER_GULEMAT_1711",
+   "kin_term": "stiefvader",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_6.md",
+    "line_end": 33084,
+    "line_start": 33082,
+    "volume": "GM06"
+   },
+   "quote": "hij wau tevens de stiefvader van Sultan Gulemat.",
+   "relation_type": "OTHER",
+   "to": "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
+   "type": "KIN"
+  },
+  {
    "caveat": "Istilah kerabat Belanda dalam tuturan yang dikutip; belum tentu sama dengan Radja Panjang 1663.",
    "confidence": "MEDIUM",
    "from": "H:RADJA_MALAFARCHA_1673",
@@ -38942,6 +39569,24 @@
    "quote": "gekeert synde, is den ouden Radja van Indrapoura, Malaphar, waer van wy hier vooren mede gewaecht hebben, nevens syn schoonsoon, Radja Silleman, om welken",
    "relation_type": "MARRIAGE_ALLIANCE",
    "to": "H:RADJA_MALAPHAR_1663",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Pernyataan asal-usul kaum (geslacht) dan relasi patronase dari surat lokal DR1673 L8420-8438 (dienaer van Radja Zongipago); bukan silsilah biologis ayah-anak, melainkan jembatan asal-usul Salido <-> Sungai Pagu.",
+   "confidence": "HIGH",
+   "from": "H:RADJA_ZONGIPAGO_1673",
+   "id": "K:MAMMA_SIRY_NARA_SUNGAI_PAGU_1673",
+   "kin_term": "geslaghte ... oorspronckelyck van de luyden uyt het geberghte aen de revier Pago; dienaer van Radja Zongipago",
+   "locator": {
+    "corpus": "DR",
+    "file": "docs/DR/DR1673.md",
+    "line_end": 8421,
+    "line_start": 8420,
+    "volume": "DR1673"
+   },
+   "quote": "het geslaghte van Mamma Siry Narra is oorspronckelyck van de luyden uyt hetgeberghteaende revierPago,dieopSillidasyngekomen;",
+   "relation_type": "OTHER",
+   "to": "H:MAMMA_SIRY_NARA_SILLIDA_1673",
    "type": "KIN"
   },
   {
@@ -39410,6 +40055,258 @@
    "quote": "en daernaer is Radja Besaer komentestervenensyn broederRadja Poety, Konincq van Indrapoera is in syn plaetse geworden",
    "relation_type": "SUCCESSION_WITHIN_KIN",
    "to": "TITLE:KONINCQ_VAN_INDRAPOERA",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Relasi saudara ('broeder') antara Radja Batipoe dan kepala VII Koto pada 1712 (NA8503_0357).",
+   "confidence": "MEDIUM",
+   "from": "H:RADJA_MACOUTA_TOEDJOU_COTTAS_1712",
+   "id": "K:RADJA_BATIPOE_BROEDER_MACOUTA_1712",
+   "kin_term": "broeder",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8503_0357.txt",
+    "line_end": 28,
+    "line_start": 27,
+    "volume": "NA8503"
+   },
+   "quote": "quam radja batipoe, broeder van radjamacouta hooft der tondjou Cottas,",
+   "relation_type": "SIBLING",
+   "to": "H:RADJA_BATIPOE_BROEDER_MACOUTA_1712",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Aliansi ipar ('zwager') lintas wilayah Tarusan (Salido–Painan) <-> Padang menurut GM VI (1712).",
+   "confidence": "HIGH",
+   "from": "H:RADJA_ITAM_TARUSAN_1712",
+   "id": "K:RADJA_ITAM_ZWAGER_PANGLIMA_PADANG_1712",
+   "kin_term": "zwager",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_6.md",
+    "line_end": 36620,
+    "line_start": 36619,
+    "volume": "GM06"
+   },
+   "quote": "de lastige hoofdregent van Tarusan, Radja Itam, zet zijn zwager, den panglima van Padang, tegen de V.O.C, op;",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:KOLEKTIF_PANGLIMA_PADANG_1712",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Relasi menantu-mertua ('schoonzoon') di Padang 1711 menurut GM VI; 'schoonzoon' adalah istilah Belanda L1.",
+   "confidence": "HIGH",
+   "from": "H:SOUTAN_AMAS_PADANG_1711",
+   "id": "K:RADJA_JAMBY_SCHOONZOON_SOUTAN_AMAS_1711",
+   "kin_term": "schoonzoon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_6.md",
+    "line_end": 32104,
+    "line_start": 32102,
+    "volume": "GM06"
+   },
+   "quote": "om den besoUicitoerden Radja Jamby, schoonzoon van Soutan Amas, tot die bedieninge in te dringen.",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:RADJA_JAMBY_PADANG_1711",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Relasi paman-keponakan ('oom' / 'oudste broeders-soon') dinyatakan eksplisit pada GM VI hlm. 37669 & 38737.",
+   "confidence": "HIGH",
+   "from": "H:RADJA_BONGSOU_BAROS_1712",
+   "id": "K:RADJA_MINUASSA_BROEDERSSOON_MAGAT_1712",
+   "kin_term": "oom / oudste broeders-soon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_6.md",
+    "line_end": 38741,
+    "line_start": 38737,
+    "volume": "GM06"
+   },
+   "quote": "uyt een zedigo eerbiedigheyt van Radja Manuassa jogen zijn oom Radja Bongsou (alias Magat Souccat) , denwelken hij gaarne zoude cederen sijn eerste poungoulouschap,",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_MINUASSA_BAROS_1712",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Istilah ipar ('zwager') dari catatan editor/kontrak CD4 untuk relasi Radja Minuassa dan Radja Baros pada 1707.",
+   "confidence": "HIGH",
+   "from": "H:RADJA_MINUASSA_BAROS_1707",
+   "id": "K:RADJA_MINUASSA_ZWAGER_RADJA_BAROS_1707",
+   "kin_term": "zwager",
+   "locator": {
+    "corpus": "CD",
+    "file": "docs/cd/CD4.md",
+    "line_end": 11919,
+    "line_start": 11917,
+    "volume": "CD4"
+   },
+   "quote": "Zekereradja Minuassa, schoonzoon vandenafgezettenradjad’Hoeloe en zwager van radja-Baros,",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:RADJA_BAROS_BAROS_1707",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Relasi saudara ('broeder') kepala Siguntur 1742-1743 (NA8545_0096).",
+   "confidence": "MEDIUM",
+   "from": "H:RADJA_NANGSATTI_SIGOENTOR_1742_1743",
+   "id": "K:RADJA_NANGSATTI_BROEDER_RADJA_KIETJEL_1742",
+   "kin_term": "broeder",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8545_0096.txt",
+    "line_end": 37,
+    "line_start": 35,
+    "volume": "NA8545"
+   },
+   "quote": "dat sij met haar mede hadden gebrat eenen radja kietjel sijnde de broeder",
+   "relation_type": "SIBLING",
+   "to": "H:RADJA_KIETJEL_SIGOENTOR_1742_1743",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Penggantian hoofdponglou Siguntur 1737 oleh pamannya ('zijn oom') Goenong Amar (NA8533_0080).",
+   "confidence": "MEDIUM",
+   "from": "H:GOENONG_AMAR_SIGOENTOR_1737",
+   "id": "K:RADJA_NANGSATTI_OOM_GOENONG_AMAR_1737",
+   "kin_term": "zijn oom",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8533_0080.txt",
+    "line_end": 33,
+    "line_start": 30,
+    "volume": "NA8533"
+   },
+   "quote": "in desselfs plaats als de wettigste aangesteld zijn oom Goenong amar,",
+   "relation_type": "SUCCESSION_WITHIN_KIN",
+   "to": "H:RADJA_NANGSATTI_SIGOENTOR_1737",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Istilah kemenakan ('cammanackans') dari sumber HTR Padang 1702; tidak diasumsikan garis pewarisan tunggal.",
+   "confidence": "MEDIUM",
+   "from": "H:PANGLIMA_SULTHAN_ABDUL_CACQUIR_1702",
+   "id": "K:RADJA_NANGSATT_CAMMANACKAN_ABDUL_CACQUIR_1702",
+   "kin_term": "cammanackans",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0436.txt",
+    "line_end": 25,
+    "line_start": 23,
+    "volume": "NA8368"
+   },
+   "quote": "sijnde de cammanackans vanden ouden panglima sulthan abdul Cacquir en radja Nangsatt",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_NANGSATT_PADANG_1702",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Istilah Belanda 'soon' (L1) dalam surat 1690 (NA8494_0160); bukan bukti patrilineal otomatis.",
+   "confidence": "MEDIUM",
+   "from": "H:SOETAN_BAYANG_OUD_1690",
+   "id": "K:RADJA_NANSATI_SOON_SOETAN_BAYANG_1690",
+   "kin_term": "soon",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0160.txt",
+    "line_end": 10,
+    "line_start": 8,
+    "volume": "NA8494"
+   },
+   "quote": "dat Radja Nansati een soon van den ouden soetan van bajang koninck wert",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_NANSATI_BAYANG_1690",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Suksesi antar-saudara ('broeder') di Siguntur pada 1690-1691 (NA8494_0292).",
+   "confidence": "MEDIUM",
+   "from": "H:BANDARA_SEGOENTOR_1690",
+   "id": "K:RADJA_NANSATTIJ_BROEDER_BANDARA_SEGOENTOR_1690",
+   "kin_term": "broeder",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0292.txt",
+    "line_end": 29,
+    "line_start": 27,
+    "volume": "NA8494"
+   },
+   "quote": "en na gemelte Bandara is gesuccedeert desselfs broeder Radja nansattij",
+   "relation_type": "SIBLING",
+   "to": "H:RADJA_NANSATTIJ_SEGOENTOR_1690",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Relasi ibu-anak perempuan ('moeder en dogter') pada surat bersama 1705 (NA8498_0118); tetap terpisah sebagai dua individu berbeda (Cannot-Link aman).",
+   "confidence": "HIGH",
+   "from": "H:RADJA_PARAMPOAN_OUDE_PADANG_1705",
+   "id": "K:RADJA_PARAMPOAN_OUDE_JONGE_PADANG_1705",
+   "kin_term": "moeder en dogter",
+   "locator": {
+    "corpus": "NA",
+    "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8498_0118.txt",
+    "line_end": 17,
+    "line_start": 11,
+    "volume": "NA8498"
+   },
+   "quote": "gesz: door de oude ende jegenwoordige radja parampolang moeder en dogter",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_PARAMPOAN_JONGE_PADANG_1705",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Istilah Belanda 'neef' (L1) dapat berarti kemenakan atau sepupu; menyatakan pertalian kerabat dengan Raja Suruaso pada 1718.",
+   "confidence": "HIGH",
+   "from": "H:RADJA_SOUROUASSA_MINANGKABAU_1718",
+   "id": "K:RADJA_PASISIR_SURUASO_NEEF_1718",
+   "kin_term": "neef van Suruaso",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_7.md",
+    "line_end": 15569,
+    "line_start": 15567,
+    "volume": "GM07"
+   },
+   "quote": "een andere Radja Pasisir, neef van Suruaso, trouwde te Padang met de dochter van den panglima:",
+   "relation_type": "OTHER",
+   "to": "H:RADJA_PASISIR_SURUASO_1718",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Aliansi pernikahan langsung antara neef Raja Suruaso dan putri Panglima Padang pada 1718 (GM VII); istilah 'dochter' adalah lapisan terjemahan Belanda.",
+   "confidence": "HIGH",
+   "from": "H:RADJA_PASISIR_SURUASO_1718",
+   "id": "K:RADJA_PASISIR_SURUASO_PADANG_MARRIAGE_1718",
+   "kin_term": "trouwde te Padang met de dochter van den panglima",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_7.md",
+    "line_end": 15569,
+    "line_start": 15567,
+    "volume": "GM07"
+   },
+   "quote": "een andere Radja Pasisir, neef van Suruaso, trouwde te Padang met de dochter van den panglima:",
+   "relation_type": "MARRIAGE_ALLIANCE",
+   "to": "H:DOCHTER_PANGLIMA_PADANG_1718",
+   "type": "KIN"
+  },
+  {
+   "caveat": "Catatan editor GM VI; istilah 'zoon' (L1) dicatat apa adanya tanpa asumsi garis matrilineal/patrilineal.",
+   "confidence": "MEDIUM",
+   "from": "H:KADJA_MAHKUTA_INDRAPURA_1711",
+   "id": "K:RADJA_SULAIMAN_ZOON_MAHKOTA_1712",
+   "kin_term": "zoon",
+   "locator": {
+    "corpus": "GM",
+    "file": "docs/GM/GeneraleMissiven_6.md",
+    "line_end": 38765,
+    "line_start": 38765,
+    "volume": "GM06"
+   },
+   "quote": "1) Radja Sulaiman, de zoon van Radja Mahkota.",
+   "relation_type": "PARENT_CHILD",
+   "to": "H:RADJA_SULAIMAN_INDRAPURA_1712",
    "type": "KIN"
   },
   {
@@ -39930,7 +40827,15 @@
   },
   {
    "from": "H:BENDAHARA_PADANG_1683",
-   "id": "TC:H:BENDAHARA_PADANG_1683->H:BENDAHARA_JOHOR_1689",
+   "id": "TC:H:BENDAHARA_PADANG_1683->H:DATO_BENDAHARA_PATAPAHAN_1683",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:BENDAHARA",
+   "to": "H:DATO_BENDAHARA_PATAPAHAN_1683",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:DATO_BENDAHARA_PATAPAHAN_1683",
+   "id": "TC:H:DATO_BENDAHARA_PATAPAHAN_1683->H:BENDAHARA_JOHOR_1689",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "title_line_id": "TITLE:BENDAHARA",
    "to": "H:BENDAHARA_JOHOR_1689",
@@ -40422,6 +41327,14 @@
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
    "to": "H:KOLEKTIF_PANGLIMA_PADANG_1763",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:KOLEKTIF_PANGLIMA_PADANG_1763",
+   "id": "TC:H:KOLEKTIF_PANGLIMA_PADANG_1763->H:PANGLIMA_RADJA_DJALIL_PADANG_1781_1782",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "to": "H:PANGLIMA_RADJA_DJALIL_PADANG_1781_1782",
    "type": "TITLE_CHAIN"
   },
   {
@@ -41011,6 +41924,14 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:RADJA_PARAMPOETAN_PADANG_1717",
+   "id": "TC:H:RADJA_PARAMPOETAN_PADANG_1717->H:RADJA_PARAMPOAN_PADANG_1726",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "to": "H:RADJA_PARAMPOAN_PADANG_1726",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:MAHOROM_REGENT_AGAM_1694",
    "id": "TC:H:MAHOROM_REGENT_AGAM_1694->H:AGAMSE_GOUDMIJN_REGENTEN_1697",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -41124,7 +42045,15 @@
   },
   {
    "from": "H:KOLEKTIF_REGENT_TIKU_1712",
-   "id": "TC:H:KOLEKTIF_REGENT_TIKU_1712->H:KOLEKTIF_REGENT_PAUH_1713",
+   "id": "TC:H:KOLEKTIF_REGENT_TIKU_1712->H:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "id": "TC:H:SOUTAN_TJAJA_LADING_PAINAN_1712->H:KOLEKTIF_REGENT_PAUH_1713",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "title_line_id": "TITLE:REGENT",
    "to": "H:KOLEKTIF_REGENT_PAUH_1713",
@@ -41339,6 +42268,22 @@
    "type": "TITLE_CHAIN"
   },
   {
+   "from": "H:KOLEKTIF_REGENT_NATAL_1760",
+   "id": "TC:H:KOLEKTIF_REGENT_NATAL_1760->H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781",
+   "id": "TC:H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781->H:PANGLIMA_RADJA_DI_ILIR_PADANG_1793",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:REGENT",
+   "to": "H:PANGLIMA_RADJA_DI_ILIR_PADANG_1793",
+   "type": "TITLE_CHAIN"
+  },
+  {
    "from": "H:SOUTAN_SAMPORNA_1661",
    "id": "TC:H:SOUTAN_SAMPORNA_1661->H:SULTAN_SAMPORNA_1663",
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
@@ -41432,6 +42377,14 @@
    "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
    "title_line_id": "TITLE:SIRY_NARA",
    "to": "H:DATON_SIRI_NARA_SILLIDA_1687",
+   "type": "TITLE_CHAIN"
+  },
+  {
+   "from": "H:DATON_SIRI_NARA_SILLIDA_1687",
+   "id": "TC:H:DATON_SIRI_NARA_SILLIDA_1687->H:PANGLIMA_SIRI_NARA_SALIDO_1759",
+   "note": "Urutan tahun pada garis gelar yang sama; bukan suksesi dan bukan pernyataan identitas.",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "to": "H:PANGLIMA_SIRI_NARA_SALIDO_1759",
    "type": "TITLE_CHAIN"
   },
   {
@@ -41547,6 +42500,14 @@
    "type": "PLACE_LINK"
   },
   {
+   "from": "H:NACHODA_INTCHE_ALAM_AIR_HAJI_1685",
+   "id": "PL:H:NACHODA_INTCHE_ALAM_AIR_HAJI_1685->H:RA_JA_MINANGKELANG_AIR_HAJI_1724",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:AIR_HAJI",
+   "to": "H:RA_JA_MINANGKELANG_AIR_HAJI_1724",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:PONGELOU_DATTO_SATTY_LAKITHAN_1663",
    "id": "PL:H:PONGELOU_DATTO_SATTY_LAKITHAN_1663->H:PONGELOU_RADJA_INDRA_MOEDA_1663",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
@@ -41628,23 +42589,7 @@
   },
   {
    "from": "H:RADZJA_MANNUARSSA_BAROS_1706",
-   "id": "PL:H:RADZJA_MANNUARSSA_BAROS_1706->H:RADJA_BAROS_BAROS_1707",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:BAROS",
-   "to": "H:RADJA_BAROS_BAROS_1707",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_BAROS_BAROS_1707",
-   "id": "PL:H:RADJA_BAROS_BAROS_1707->H:RADJA_MINUASSA_BAROS_1707",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:BAROS",
-   "to": "H:RADJA_MINUASSA_BAROS_1707",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_MINUASSA_BAROS_1707",
-   "id": "PL:H:RADJA_MINUASSA_BAROS_1707->H:RADJA_MINUASSA_BAROS_1707_CD4",
+   "id": "PL:H:RADZJA_MANNUARSSA_BAROS_1706->H:RADJA_MINUASSA_BAROS_1707_CD4",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:BAROS",
    "to": "H:RADJA_MINUASSA_BAROS_1707_CD4",
@@ -41676,15 +42621,7 @@
   },
   {
    "from": "H:MEGAT_SUKA_BAROS_1712",
-   "id": "PL:H:MEGAT_SUKA_BAROS_1712->H:RADJA_BONGSOU_BAROS_1712",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:BAROS",
-   "to": "H:RADJA_BONGSOU_BAROS_1712",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_BONGSOU_BAROS_1712",
-   "id": "PL:H:RADJA_BONGSOU_BAROS_1712->H:RADJA_MINUASA_BAROS_1712",
+   "id": "PL:H:MEGAT_SUKA_BAROS_1712->H:RADJA_MINUASA_BAROS_1712",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:BAROS",
    "to": "H:RADJA_MINUASA_BAROS_1712",
@@ -41692,15 +42629,7 @@
   },
   {
    "from": "H:RADJA_MINUASA_BAROS_1712",
-   "id": "PL:H:RADJA_MINUASA_BAROS_1712->H:RADJA_MINUASSA_BAROS_1712",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:BAROS",
-   "to": "H:RADJA_MINUASSA_BAROS_1712",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_MINUASSA_BAROS_1712",
-   "id": "PL:H:RADJA_MINUASSA_BAROS_1712->H:RADJA_MANUASSA_VAN_BAROS_BAROS_1713",
+   "id": "PL:H:RADJA_MINUASA_BAROS_1712->H:RADJA_MANUASSA_VAN_BAROS_BAROS_1713",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:BAROS",
    "to": "H:RADJA_MANUASSA_VAN_BAROS_BAROS_1713",
@@ -41811,14 +42740,6 @@
    "type": "PLACE_LINK"
   },
   {
-   "from": "H:BATIPOE_14_REGENTEN_1712",
-   "id": "PL:H:BATIPOE_14_REGENTEN_1712->H:RADJA_BATIPOE_BROEDER_MACOUTA_1712",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:BATIPUAH",
-   "to": "H:RADJA_BATIPOE_BROEDER_MACOUTA_1712",
-   "type": "PLACE_LINK"
-  },
-  {
    "from": "H:BANDARA_PUTIH_KOTA_TENGAH_1703",
    "id": "PL:H:BANDARA_PUTIH_KOTA_TENGAH_1703->H:OULARGADAN_TIGABLAS_COTTA_1740",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
@@ -41908,23 +42829,7 @@
   },
   {
    "from": "H:ZULTHAN_MAMETCHIA_WAFAT_1706",
-   "id": "PL:H:ZULTHAN_MAMETCHIA_WAFAT_1706->H:KADJA_MAHKUTA_INDRAPURA_1711",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:INDRAPURA",
-   "to": "H:KADJA_MAHKUTA_INDRAPURA_1711",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:KADJA_MAHKUTA_INDRAPURA_1711",
-   "id": "PL:H:KADJA_MAHKUTA_INDRAPURA_1711->H:RADJA_SULAIMAN_INDRAPURA_1712",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:INDRAPURA",
-   "to": "H:RADJA_SULAIMAN_INDRAPURA_1712",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_SULAIMAN_INDRAPURA_1712",
-   "id": "PL:H:RADJA_SULAIMAN_INDRAPURA_1712->H:RADJA_PASSISSIR_BARAI_INDRAPURA_1713",
+   "id": "PL:H:ZULTHAN_MAMETCHIA_WAFAT_1706->H:RADJA_PASSISSIR_BARAI_INDRAPURA_1713",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:INDRAPURA",
    "to": "H:RADJA_PASSISSIR_BARAI_INDRAPURA_1713",
@@ -42236,23 +43141,7 @@
   },
   {
    "from": "H:RADJA_BESAAR_PADANG_1706",
-   "id": "PL:H:RADJA_BESAAR_PADANG_1706->H:DATOU_TOMMAGON_KAKEK_1710",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:PADANG",
-   "to": "H:DATOU_TOMMAGON_KAKEK_1710",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:DATOU_TOMMAGON_KAKEK_1710",
-   "id": "PL:H:DATOU_TOMMAGON_KAKEK_1710->H:RADJA_SITTIA_INDRA_PAMAN_1710",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:PADANG",
-   "to": "H:RADJA_SITTIA_INDRA_PAMAN_1710",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_SITTIA_INDRA_PAMAN_1710",
-   "id": "PL:H:RADJA_SITTIA_INDRA_PAMAN_1710->H:ABDUL_CARIM_PADANG_1711",
+   "id": "PL:H:RADJA_BESAAR_PADANG_1706->H:ABDUL_CARIM_PADANG_1711",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PADANG",
    "to": "H:ABDUL_CARIM_PADANG_1711",
@@ -42300,15 +43189,7 @@
   },
   {
    "from": "H:RADJA_INDRABOUMY_PADANG_1711",
-   "id": "PL:H:RADJA_INDRABOUMY_PADANG_1711->H:RADJA_JAMBY_PADANG_1711",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:PADANG",
-   "to": "H:RADJA_JAMBY_PADANG_1711",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_JAMBY_PADANG_1711",
-   "id": "PL:H:RADJA_JAMBY_PADANG_1711->H:RADJA_MANNINGTAN_PADANG_1711",
+   "id": "PL:H:RADJA_INDRABOUMY_PADANG_1711->H:RADJA_MANNINGTAN_PADANG_1711",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:PADANG",
    "to": "H:RADJA_MANNINGTAN_PADANG_1711",
@@ -42451,6 +43332,54 @@
    "type": "PLACE_LINK"
   },
   {
+   "from": "H:SOLTAN_PAGAROYONGH_1641",
+   "id": "PL:H:SOLTAN_PAGAROYONGH_1641->H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675",
+   "id": "PL:H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675->H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704",
+   "id": "PL:H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704->H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "id": "PL:H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726->H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740",
+   "id": "PL:H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740->H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
+   "id": "PL:H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749->H:OUDEN_ZULTHAN_MAHARADJA_ALPHA_MEMORI_1752",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:PAGARUYUNG",
+   "to": "H:OUDEN_ZULTHAN_MAHARADJA_ALPHA_MEMORI_1752",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:REGENTEN_PASSAMAN_CONTRACT_1693",
    "id": "PL:H:REGENTEN_PASSAMAN_CONTRACT_1693->H:KONINGEN_PASSAMANG_KINALI_1760S",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
@@ -42587,6 +43516,14 @@
    "type": "PLACE_LINK"
   },
   {
+   "from": "H:SRI_NARA_SALIDA_1721",
+   "id": "PL:H:SRI_NARA_SALIDA_1721->H:RADJA_ADIEL_RADJA_KITJIK_SALIDO_1752",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SILLIDA",
+   "to": "H:RADJA_ADIEL_RADJA_KITJIK_SALIDO_1752",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:RADJA_MINUASSA_SINCKEL_1693",
    "id": "PL:H:RADJA_MINUASSA_SINCKEL_1693->H:RADJA_SITTIA_PANGSOR_CHINCOL_1710",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
@@ -42611,8 +43548,48 @@
    "type": "PLACE_LINK"
   },
   {
+   "from": "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
+   "id": "PL:H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713->H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "to": "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:DATOU_BANDHARA_POUTIJ_SUNGAI_TARAP_1683",
+   "id": "PL:H:DATOU_BANDHARA_POUTIJ_SUNGAI_TARAP_1683->H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "to": "H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713",
+   "id": "PL:H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713->H:DATO_BANDHARA_PUTHIJ_SUNGAI_TARAP_1754",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "to": "H:DATO_BANDHARA_PUTHIJ_SUNGAI_TARAP_1754",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:SULTHAN_INDERMA_SIRURASSA_1683",
+   "id": "PL:H:SULTHAN_INDERMA_SIRURASSA_1683->H:AFGESANTEN_SOUROUASSA_SONGITARAP_1707",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SURUASO",
+   "to": "H:AFGESANTEN_SOUROUASSA_SONGITARAP_1707",
+   "type": "PLACE_LINK"
+  },
+  {
    "from": "H:AFGESANTEN_SOUROUASSA_SONGITARAP_1707",
-   "id": "PL:H:AFGESANTEN_SOUROUASSA_SONGITARAP_1707->H:DATO_BHANDARA_PRIANGAN_1715",
+   "id": "PL:H:AFGESANTEN_SOUROUASSA_SONGITARAP_1707->H:PUTRI_DJAMILAN_GM7_1714",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SURUASO",
+   "to": "H:PUTRI_DJAMILAN_GM7_1714",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:PUTRI_DJAMILAN_GM7_1714",
+   "id": "PL:H:PUTRI_DJAMILAN_GM7_1714->H:DATO_BHANDARA_PRIANGAN_1715",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SURUASO",
    "to": "H:DATO_BHANDARA_PRIANGAN_1715",
@@ -42628,15 +43605,7 @@
   },
   {
    "from": "H:SULTAN_GAGARALAM_RADJA_SEEROEASSA_1715",
-   "id": "PL:H:SULTAN_GAGARALAM_RADJA_SEEROEASSA_1715->H:RADJA_PASISIR_SURUASO_1718",
-   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
-   "place_id": "PLACE:SURUASO",
-   "to": "H:RADJA_PASISIR_SURUASO_1718",
-   "type": "PLACE_LINK"
-  },
-  {
-   "from": "H:RADJA_PASISIR_SURUASO_1718",
-   "id": "PL:H:RADJA_PASISIR_SURUASO_1718->H:RADJA_SURUASSO_SURUASSO_1720",
+   "id": "PL:H:SULTAN_GAGARALAM_RADJA_SEEROEASSA_1715->H:RADJA_SURUASSO_SURUASSO_1720",
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SURUASO",
    "to": "H:RADJA_SURUASSO_SURUASSO_1720",
@@ -42648,6 +43617,22 @@
    "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
    "place_id": "PLACE:SURUASO",
    "to": "H:RADJA_SURUASO_SURUASO_1721",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:RADJA_SURUASO_SURUASO_1721",
+   "id": "PL:H:RADJA_SURUASO_SURUASO_1721->H:JDP_SULTHAN_INDRAMA_SOUROUASSA_1722",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SURUASO",
+   "to": "H:JDP_SULTHAN_INDRAMA_SOUROUASSA_1722",
+   "type": "PLACE_LINK"
+  },
+  {
+   "from": "H:JDP_SULTHAN_INDRAMA_SOUROUASSA_1722",
+   "id": "PL:H:JDP_SULTHAN_INDRAMA_SOUROUASSA_1722->H:SULTHAN_ALAM_MARABUT_TOUA_1752",
+   "note": "Disebut di tempat yang sama, urutan tahun; bukan kerabat, bukan identitas, bukan suksesi.",
+   "place_id": "PLACE:SURUASO",
+   "to": "H:SULTHAN_ALAM_MARABUT_TOUA_1752",
    "type": "PLACE_LINK"
   },
   {
@@ -42752,10 +43737,10 @@
    "type": "SAME_PASSAGE"
   },
   {
-   "from": "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
-   "id": "SP:H:RAC_A_PASISIR_BARAT_NOPLACE_1718->H:RADJA_PASISIR_SURUASO_1718",
+   "from": "H:DOCHTER_PANGLIMA_PADANG_1718",
+   "id": "SP:H:DOCHTER_PANGLIMA_PADANG_1718->H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
-   "to": "H:RADJA_PASISIR_SURUASO_1718",
+   "to": "H:RAC_A_PASISIR_BARAT_NOPLACE_1718",
    "type": "SAME_PASSAGE"
   },
   {
@@ -42798,20 +43783,6 @@
    "id": "SP:H:RADJA_CARBOU_1682->H:SULTAN_LANGIT_1682",
    "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
    "to": "H:SULTAN_LANGIT_1682",
-   "type": "SAME_PASSAGE"
-  },
-  {
-   "from": "H:KOLEKTIF_PENGHULU_PRIAMAN_1724",
-   "id": "SP:H:KOLEKTIF_PENGHULU_PRIAMAN_1724->H:RA_JA_MINANGKELANG_AIR_HAJI_1724",
-   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
-   "to": "H:RA_JA_MINANGKELANG_AIR_HAJI_1724",
-   "type": "SAME_PASSAGE"
-  },
-  {
-   "from": "H:RADJA_MANGSOR_MAJUTTA_1717",
-   "id": "SP:H:RADJA_MANGSOR_MAJUTTA_1717->H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
-   "note": "Disebut pada kutipan sumber yang sama (berkas yang sama, baris berdekatan); bukan kerabat, bukan identitas, bukan suksesi.",
-   "to": "H:SULTAN_GLOMAT_ANAK_SONGIJE_1717",
    "type": "SAME_PASSAGE"
   },
   {
@@ -43205,7 +44176,7 @@
  ],
  "generated_from": {
   "seed": "data/research/adat_tree/adat_tree_seed.json",
-  "seed_sha256": "c4dde2c4cfd387cb66a1f3cdfab77053f166d0129c487e1d5115fcadd1b68a6e"
+  "seed_sha256": "7958c13cc741e0f30d81c5735434168a0e08c00b5dcafc0bd0bbc0ec8accf144"
  },
  "generic_forms": [
   {
@@ -57985,7 +58956,7 @@
   {
    "id": "TANPA_GARIS",
    "label": "Nama tanpa garis gelar (tidak tertambat)",
-   "x_end": 402.4,
+   "x_end": 437.2,
    "x_start": 124.0
   }
  ],
@@ -58062,6 +59033,53 @@
    "voc": null,
    "x": 125.2,
    "y": 111.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 140,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8540_0037.txt",
+      "line_end": 14,
+      "line_start": 13,
+      "volume": "NA8540"
+     },
+     "quote": "d’ komst van zekeren abdul Jalliel wanende te zijn een zoons zoon van radja"
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8540_0037.txt",
+      "line_end": 17,
+      "line_start": 16,
+      "volume": "NA8540"
+     },
+     "quote": "pagger oejong uit het huijs van manicabi"
+    }
+   ],
+   "id": "H:ABDUL_JALLIEL_CUCU_PAGARUYUNG_1740",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Abdul Jalliel (zoons zoon van radja pagger oejong, 1740)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Penuntut yang mengaku cucu laki-laki (zoons zoon) Raja Pagaruyung, turun dari pegunungan ke Indrapura dan Sungai Tunu pada 1740 (NA8540_0037). Status HTR mesin belum cek citra scan.",
+   "period": [
+    1740,
+    1740
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 126.4,
+   "y": 140.0,
    "z": 1.5
   },
   {
@@ -58215,7 +59233,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 126.4,
+   "x": 127.6,
    "y": 107.0,
    "z": 1.5
   },
@@ -58252,7 +59270,7 @@
    "polity": "INDRAGIRI",
    "title_line_id": null,
    "voc": null,
-   "x": 127.6,
+   "x": 128.8,
    "y": 64.0,
    "z": 1.5
   },
@@ -58437,6 +59455,43 @@
    "z": 0.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 34.0,
+    "y": 114,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4798,
+      "line_start": 4796,
+      "volume": "GM07"
+     },
+     "quote": "Onder d'afgckomene regenten ook is geweest een soon van Radja Bandhare, hooflre-"
+    }
+   ],
+   "id": "H:ANAK_RADJA_BANDHARE_SUNGAI_TARAP_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "UNNAMED_RELATIVE",
+   "label": "een soon van Radja Bandhare van Soungy Trap (1714)",
+   "note": "[kin_enrichment_paket_a] Putra Radja Bandhare (Sungai Tarap) yang turun bersama regent pedalaman ke Padang pada 1714 (GM VII hlm. 103).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Sungai Tarap",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 130.0,
+   "y": 114.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 39.038,
     "y": 80,
@@ -58552,7 +59607,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 128.8,
+   "x": 131.2,
    "y": 160.0,
    "z": 1.5
   },
@@ -58599,7 +59654,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 130.0,
+   "x": 132.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -58636,8 +59691,45 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 131.2,
+   "x": 133.6,
    "y": 103.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:RADJA_NANSATTIJ_SEGOENTOR_1690",
+   "cluster": {
+    "x": 62.0,
+    "y": 90,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0292.txt",
+      "line_end": 29,
+      "line_start": 27,
+      "volume": "NA8494"
+     },
+     "quote": "onderhouden heeft, en na gemelte Bandara is gesuccedeert desselfs broeder Radja nansattij welke mede alvoren geregeert"
+    }
+   ],
+   "id": "H:BANDARA_SEGOENTOR_1690",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "gemelte Bandara (Segoentor / Siguntur, 1690)",
+   "note": "[kin_enrichment_paket_a] Pemegang jabatan Bandara di Siguntur yang digantikan oleh saudaranya Radja Nansattij (NA8494_0292).",
+   "period": [
+    1690,
+    1691
+   ],
+   "place_hint": "Segoentor",
+   "place_id": "PLACE:SIGUNTUR",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 71.2,
+   "y": 90.5,
    "z": 1.5
   },
   {
@@ -58673,7 +59765,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 132.4,
+   "x": 134.8,
    "y": 130.0,
    "z": 1.5
   },
@@ -58746,7 +59838,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 133.6,
+   "x": 136.0,
    "y": 112.0,
    "z": 1.5
   },
@@ -59137,7 +60229,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 134.8,
+   "x": 137.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -59304,7 +60396,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 136.0,
+   "x": 138.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -59388,7 +60480,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 137.2,
+   "x": 139.6,
    "y": 115.0,
    "z": 1.5
   },
@@ -59425,8 +60517,45 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 138.4,
+   "x": 140.8,
    "y": 114.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 94.0,
+    "y": 159,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8564_0133.txt",
+      "line_end": 29,
+      "line_start": 27,
+      "volume": "NA8564"
+     },
+     "quote": "dat Datoe Moeda en den Bandahara Hitam mitsg=s de Huijstrouw van Radja Alam weederom tot salida mogen te rug gesonden"
+    }
+   ],
+   "id": "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "Datoe Moeda, Bandahara Hitam en de Huijstrouw van Radja Alam in Soengi Pagoe (1759)",
+   "note": "[regen_penghulu_sync_1683_1799] Elite Salido dan lingkaran keluarga Radja Alam yang menetap di pengasingan Sungai Pagu pada 1759 menurut permohonan Panglima Siri Nara dan 8 penghulu Salido.",
+   "period": [
+    1759,
+    1759
+   ],
+   "place_hint": "Sungai Pagu",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "polity": "SUNGAI_PAGU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 142.0,
+   "y": 159.0,
    "z": 1.5
   },
   {
@@ -59518,7 +60647,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 139.6,
+   "x": 143.2,
    "y": 111.0,
    "z": 1.5
   },
@@ -59594,7 +60723,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 140.8,
+   "x": 144.4,
    "y": 86.0,
    "z": 1.5
   },
@@ -59637,6 +60766,43 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 34.0,
+    "y": 83,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8589_0139.txt",
+      "line_end": 31,
+      "line_start": 29,
+      "volume": "NA8589"
+     },
+     "quote": "Copia translaat brief door den voorn: E: Jaan van Leene en raadt aan datou bandhara poutij in hongij trap"
+    }
+   ],
+   "id": "H:DATOU_BANDHARA_POUTIJ_SUNGAI_TARAP_1683",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "datou bandhara poutij in Songij Trap (Sungai Tarap, 1683)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Atestasi dini (8 Maret 1683) korespondensi Commandeur Joan van Leene dengan Dato Bandhara Putih di Sungai Tarap. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1683,
+    1683
+   ],
+   "place_hint": "Sungai Tarap",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 145.6,
+   "y": 83.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 17.594,
     "y": 114,
     "z": -7.628
@@ -59667,7 +60833,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 142.0,
+   "x": 146.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -59704,7 +60870,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 143.2,
+   "x": 148.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -59741,7 +60907,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 144.4,
+   "x": 149.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -59778,7 +60944,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 145.6,
+   "x": 150.4,
    "y": 114.0,
    "z": 1.5
   },
@@ -59851,7 +61017,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 146.8,
+   "x": 151.6,
    "y": 111.0,
    "z": 1.5
   },
@@ -59924,7 +61090,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 148.0,
+   "x": 152.8,
    "y": 111.0,
    "z": 1.5
   },
@@ -59961,8 +61127,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 149.2,
+   "x": 154.0,
    "y": 110.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 34.0,
+    "y": 113,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0349.txt",
+      "line_end": 13,
+      "line_start": 10,
+      "volume": "NA8504"
+     },
+     "quote": "dato bandhara mang poeti van songij kap, nevens de om her leggende negorijen onder minang „cobou sorteerende"
+    }
+   ],
+   "id": "H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Dato Bandhara Mang Poeti van Songij Tarap (volmagt Pagaruyung, 1713)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Bandaharo Sungai Tarap yang menyatakan diri sebagai kuasa (volmagt) Raja Pagaruyung pada 14 Maret 1713 (NA8504_0349). Status HTR mesin belum cek citra scan.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Sungai Tarap",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 155.2,
+   "y": 113.0,
    "z": 1.5
   },
   {
@@ -59998,7 +61201,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 150.4,
+   "x": 156.4,
    "y": 113.0,
    "z": 1.5
   },
@@ -60042,6 +61245,79 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 34.0,
+    "y": 154,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8556_0243.txt",
+      "line_end": 7,
+      "line_start": 4,
+      "volume": "NA8556"
+     },
+     "quote": "Dato Bandhara Puthij van Songitrap ook niet dat van Jan dee pertuang Radja Paggeroeijong"
+    }
+   ],
+   "id": "H:DATO_BANDHARA_PUTHIJ_SUNGAI_TARAP_1754",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Dato Bandhara Puthij van Songitrap (bersama Radja Paggeroeijong, 1754)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Korespondensi 5 Maret 1754 yang memuji kepemimpinan Dato Bandhara Putih di Sungai Tarap berdampingan dengan Yang Dipertuan Raja Pagaruyung. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1754,
+    1754
+   ],
+   "place_hint": "Sungai Tarap",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 157.6,
+   "y": 154.0,
+   "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 22.0,
+    "y": 83,
+    "z": -18.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8589_0076.txt",
+      "line_end": 14,
+      "line_start": 11,
+      "volume": "NA8589"
+     },
+     "quote": "te brengen met den dato bhandara als gebieder aldaer onder en van hoger afkomst dan paducca Radja magt hebbende"
+    }
+   ],
+   "id": "H:DATO_BENDAHARA_PATAPAHAN_1683",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "den dato bhandara tot patapahan (1683)",
+   "note": "[regen_penghulu_sync_1683_1799] Penguasa Patapahan pada jalur Rantau Timur (1683) yang menolak surat Johor dan hanya melapor kepada penguasa Pagaruyung.",
+   "period": [
+    1683,
+    1683
+   ],
+   "place_hint": "Patapahan (Siak-Kampar)",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": "TITLE:BENDAHARA",
+   "voc": null,
+   "x": 26.0,
+   "y": 83.0,
+   "z": 0.6
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 50.0,
     "y": 115,
     "z": -8.0
@@ -60072,7 +61348,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 151.6,
+   "x": 158.8,
    "y": 115.0,
    "z": 1.5
   },
@@ -60181,7 +61457,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 152.8,
+   "x": 160.0,
    "y": 63.0,
    "z": 1.5
   },
@@ -60218,7 +61494,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 154.0,
+   "x": 161.2,
    "y": 94.0,
    "z": 1.5
   },
@@ -60299,6 +61575,43 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 38.0,
+    "y": 118,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 15569,
+      "line_start": 15567,
+      "volume": "GM07"
+     },
+     "quote": "een andere Radja Pasisir, neef van Suruaso, trouwde te Padang met de dochter van den panglima:"
+    }
+   ],
+   "id": "H:DOCHTER_PANGLIMA_PADANG_1718",
+   "identity_status": "UNRESOLVED",
+   "kind": "UNNAMED_RELATIVE",
+   "label": "de dochter van den panglima te Padang (1718)",
+   "note": "[kin_enrichment_paket_a] Putri Panglima Padang yang dinikahi Radja Pasisir (kemenakan/neef Raja Suruaso) di Padang pada 1718 (GM VII).",
+   "period": [
+    1718,
+    1718
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "voc": null,
+   "x": 162.4,
+   "y": 118.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 109.594,
     "y": 68,
     "z": -7.628
@@ -60340,8 +61653,45 @@
    "raw_label": "de 12 depaus off outsten van Corincien",
    "title_line_id": null,
    "voc": null,
-   "x": 155.2,
+   "x": 163.6,
    "y": 68.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 75,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_4.md",
+      "line_end": 3227,
+      "line_start": 3224,
+      "volume": "GM04"
+     },
+     "quote": "Waren de 4 hoofdbandhares ^) of rijxraden nogh oneens in 't verkiesen van een"
+    }
+   ],
+   "id": "H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de 4 hoofdbandhares of rijxraden (Minangkabau, 1675)",
+   "note": "[kin_enrichment_paket_a] Dewan empat hoofdbandhares (rijxraden) Minangkabau yang pada Nov 1675 belum sepakat memilih Kaisar Minangkabau baru (GM IV hlm. 66; catatan editor Coolhaas mengaitkannya dengan Basar Ampat Balai).",
+   "period": [
+    1675,
+    1675
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 164.8,
+   "y": 75.0,
    "z": 1.5
   },
   {
@@ -60407,7 +61757,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 156.4,
+   "x": 166.0,
    "y": 155.0,
    "z": 1.5
   },
@@ -60444,7 +61794,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 157.6,
+   "x": 167.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -60481,7 +61831,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 158.8,
+   "x": 168.4,
    "y": 113.0,
    "z": 1.5
   },
@@ -60523,6 +61873,43 @@
    "z": -6.5
   },
   {
+   "anchor": "H:RADJA_NANGSATTI_SIGOENTOR_1737",
+   "cluster": {
+    "x": 62.0,
+    "y": 136,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8533_0080.txt",
+      "line_end": 33,
+      "line_start": 30,
+      "volume": "NA8533"
+     },
+     "quote": "in desselfs plaats als de wettigste aangesteld zijn oom Goenong amar,"
+    }
+   ],
+   "id": "H:GOENONG_AMAR_SIGOENTOR_1737",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Goenong amar (oom radja Nangsatti, Sigoentor, 1737)",
+   "note": "[kin_enrichment_paket_a] Paman (oom) dari Radja Nangsatti yang diangkat sebagai pengganti sah di Siguntur pada 6 Agustus 1737 (NA8533_0080).",
+   "period": [
+    1736,
+    1737
+   ],
+   "place_hint": "Sigoentor",
+   "place_id": "PLACE:SIGUNTUR",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 71.2,
+   "y": 136.5,
+   "z": 1.5
+  },
+  {
    "anchor": null,
    "cluster": {
     "x": 156.0,
@@ -60556,7 +61943,7 @@
    "raw_label": "Iman Maharadja Sulthan I.awi Apy Gampong Alam Sinaro Soetan-moedo",
    "title_line_id": null,
    "voc": null,
-   "x": 160.0,
+   "x": 169.6,
    "y": 167.0,
    "z": 1.5
   },
@@ -60666,7 +62053,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 161.2,
+   "x": 170.8,
    "y": 116.0,
    "z": 1.5
   },
@@ -60703,7 +62090,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 162.4,
+   "x": 172.0,
    "y": 155.0,
    "z": 1.5
   },
@@ -60740,7 +62127,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 163.6,
+   "x": 173.2,
    "y": 167.0,
    "z": 1.5
   },
@@ -61077,6 +62464,80 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 58.0,
+    "y": 102,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0445.txt",
+      "line_end": 28,
+      "line_start": 26,
+      "volume": "NA8368"
+     },
+     "quote": "desen bevel-brieff van jang de pertuan paducca sirij sulthan jndramacha, soon van sulthan achmetcha jouan berdoulat"
+    }
+   ],
+   "id": "H:JDP_SULTHAN_INDRAMACHA_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "jang de pertuan paducca sirij sulthan jndramacha (1702)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Surat resmi Kaisar Minangkabau (18 Sep 1702) menyangkal utusan palsu perang Pauh dan memerintahkan Padang memborgol pembawa surat tanpa mandat. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 174.4,
+   "y": 102.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 50.0,
+    "y": 122,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8511_0302.txt",
+      "line_end": 26,
+      "line_start": 21,
+      "volume": "NA8511"
+     },
+     "quote": "Translaat Maleijtse brieff, door Tang Deper„ tuaan padoeca Srij Zulthan Indrama Ri ajadja philialam uijt Sourouassa,"
+    }
+   ],
+   "id": "H:JDP_SULTHAN_INDRAMA_SOUROUASSA_1722",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Jang Dipertuan Padoeca Srij Zulthan Indrama uijt Sourouassa (1722)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Surat Melayu Yang Dipertuan Sultan Indrama dari Suruaso kepada Gezaghebber Padang pada 1722 (NA8511_0302). Status HTR mesin belum cek citra scan.",
+   "period": [
+    1722,
+    1722
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:SURUASO",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 175.6,
+   "y": 122.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 128.0,
     "y": 111,
     "z": 4.0
@@ -61107,7 +62568,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 164.8,
+   "x": 176.8,
    "y": 111.0,
    "z": 1.5
   },
@@ -61390,7 +62851,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 166.0,
+   "x": 178.0,
    "y": 121.0,
    "z": 1.5
   },
@@ -62797,7 +64258,7 @@
    "polity": "SUNGAI_PAGU",
    "title_line_id": null,
    "voc": null,
-   "x": 167.2,
+   "x": 179.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -62952,7 +64413,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 168.4,
+   "x": 180.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -62999,7 +64460,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 169.6,
+   "x": 181.6,
    "y": 156.0,
    "z": 1.5
   },
@@ -64248,7 +65709,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 170.8,
+   "x": 182.8,
    "y": 165.0,
    "z": 1.5
   },
@@ -64396,7 +65857,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 172.0,
+   "x": 184.0,
    "y": 125.0,
    "z": 1.5
   },
@@ -64433,7 +65894,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 173.2,
+   "x": 185.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -64470,7 +65931,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 174.4,
+   "x": 186.4,
    "y": 100.0,
    "z": 1.5
   },
@@ -64507,7 +65968,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 175.6,
+   "x": 187.6,
    "y": 66.0,
    "z": 1.5
   },
@@ -64544,7 +66005,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 176.8,
+   "x": 188.8,
    "y": 111.0,
    "z": 1.5
   },
@@ -64581,7 +66042,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 178.0,
+   "x": 190.0,
    "y": 119.0,
    "z": 1.5
   },
@@ -64619,7 +66080,7 @@
    "raw_label": "Maharadja Hesar",
    "title_line_id": null,
    "voc": null,
-   "x": 179.2,
+   "x": 191.2,
    "y": 106.0,
    "z": 1.5
   },
@@ -64656,7 +66117,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 180.4,
+   "x": 192.4,
    "y": 102.0,
    "z": 1.5
   },
@@ -64693,7 +66154,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 181.6,
+   "x": 193.6,
    "y": 103.0,
    "z": 1.5
   },
@@ -64767,7 +66228,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 182.8,
+   "x": 194.8,
    "y": 111.0,
    "z": 1.5
   },
@@ -64804,7 +66265,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 184.0,
+   "x": 196.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -64841,7 +66302,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 185.2,
+   "x": 197.2,
    "y": 57.0,
    "z": 1.5
   },
@@ -64879,7 +66340,7 @@
    "raw_label": "Maharadja LeUi",
    "title_line_id": null,
    "voc": null,
-   "x": 186.4,
+   "x": 198.4,
    "y": 105.0,
    "z": 1.5
   },
@@ -64998,7 +66459,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 187.6,
+   "x": 199.6,
    "y": 105.0,
    "z": 1.5
   },
@@ -65233,6 +66694,53 @@
    "z": -8.0
   },
   {
+   "anchor": null,
+   "cluster": {
+    "x": 87.038,
+    "y": 73,
+    "z": 3.34
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8421,
+      "line_start": 8420,
+      "volume": "DR1673"
+     },
+     "quote": "verders het geslaghte van Mamma Siry Narra is oorspronckelyck van de luyden uyt hetgeberghteaende revierPago,dieopSillidasyngekomen;"
+    },
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8437,
+      "line_start": 8436,
+      "volume": "DR1673"
+     },
+     "quote": "daer is niemant,die aen Siry Narra een goet herte toe draeght, omdat hy, een dienaervanRadja"
+    }
+   ],
+   "id": "H:MAMMA_SIRY_NARA_SILLIDA_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Mamma Siry Narra (geslaghte asal revier Pago / Sungai Pagu, 1673)",
+   "note": "[kin_enrichment_paket_a] Atestasi asal-usul kaum (geslacht) Mamma Siry Narra di Salido dari pegunungan Sungai Pagu (revier Pago) serta posisinya semula sebagai dienaer van Radja Zongipago (DR1673 L8420-8438). Tidak disamakan dengan satu individu tunggal lintas dekade.",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 200.8,
+   "y": 73.0,
+   "z": 1.5
+  },
+  {
    "cluster": {
     "x": 128.0,
     "y": 40,
@@ -65301,7 +66809,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 188.8,
+   "x": 202.0,
    "y": 109.0,
    "z": 1.5
   },
@@ -65338,7 +66846,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 190.0,
+   "x": 203.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -65411,7 +66919,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 191.2,
+   "x": 204.4,
    "y": 156.0,
    "z": 1.5
   },
@@ -65566,7 +67074,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 192.4,
+   "x": 205.6,
    "y": 112.0,
    "z": 1.5
   },
@@ -65603,7 +67111,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 193.6,
+   "x": 206.8,
    "y": 143.0,
    "z": 1.5
   },
@@ -65752,8 +67260,45 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 194.8,
+   "x": 208.0,
    "y": 104.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 122.0,
+    "y": 85,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8490_0346.txt",
+      "line_end": 8,
+      "line_start": 6,
+      "volume": "NA8490"
+     },
+     "quote": "daar als radia overtestellen, nachoda Jntche alam onder denaam. van radia aijerhadje, en hem 4. mantrijs toegevoeght"
+    }
+   ],
+   "id": "H:NACHODA_INTCHE_ALAM_AIR_HAJI_1685",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "nachoda Jntche alam onder den naam van radia aijerhadje + 4 mantrijs (1685)",
+   "note": "[regen_penghulu_sync_1683_1799] Diangkat atas usul Banda Sapuluah dan Sultan Indrapura dengan persetujuan Komisaris Laurens Pit pada 1685 sebagai Radja Air Haji bersama empat mantri.",
+   "period": [
+    1685,
+    1685
+   ],
+   "place_hint": "Air Haji",
+   "place_id": "PLACE:AIR_HAJI",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 209.2,
+   "y": 85.0,
    "z": 1.5
   },
   {
@@ -65789,7 +67334,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 196.0,
+   "x": 210.4,
    "y": 105.0,
    "z": 1.5
   },
@@ -65909,7 +67454,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 197.2,
+   "x": 211.6,
    "y": 86.0,
    "z": 1.5
   },
@@ -65946,7 +67491,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 198.4,
+   "x": 212.8,
    "y": 117.0,
    "z": 1.5
   },
@@ -65983,8 +67528,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 199.6,
+   "x": 214.0,
    "y": 66.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 152,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8555_0141.txt",
+      "line_end": 39,
+      "line_start": 32,
+      "volume": "NA8555"
+     },
+     "quote": "na ’t afsterven van den ouden zulthan, Maharadja Alpha„ in drien gesplist heeft moeten werden door de jammerlijke scheuring die dies tyds onder zijn hoog naageslagt ontstaan is, en de 3. thans bysondere Rijken van Sourouassa Paggerroeijong en Songitrap verooirsaakt hebben"
+    }
+   ],
+   "id": "H:OUDEN_ZULTHAN_MAHARADJA_ALPHA_MEMORI_1752",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den ouden zulthan Maharadja Alpha (memori 3 Rijken: Suruaso, Pagaruyung, Sungai Tarap, 1752)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Temuan kunci 1752 (32 tahun sebelum Marsden 1784): surat resmi Commandeur Padang menyebut perpecahan keturunan mendiang 'Maharadja Alpha' (Alif) melahirkan 3 kerajaan terpisah: Suruaso, Pagaruyung, dan Sungai Tarap. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1752,
+    1752
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 215.2,
+   "y": 152.0,
    "z": 1.5
   },
   {
@@ -66020,7 +67602,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 200.8,
+   "x": 216.4,
    "y": 140.0,
    "z": 1.5
   },
@@ -66093,7 +67675,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 202.0,
+   "x": 217.6,
    "y": 125.0,
    "z": 1.5
   },
@@ -66133,6 +67715,78 @@
    "x": 46.8,
    "y": 110.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 38.0,
+    "y": 193,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "LIT",
+      "file": "docs/Padang in het laatst der XVIIIe.md",
+      "line_end": 3579,
+      "line_start": 3574,
+      "volume": "LIT-NETSCHER1881"
+     },
+     "quote": "panglima (hoofdregent) Radja di llir, in den avond van 6 December een briefje had"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_DI_ILIR_PADANG_1793",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "panglima (hoofdregent) Radja di Ilir & panghoeloe's der XIII Kota's (1793)",
+   "note": "[regen_penghulu_sync_1683_1799] Panglima/hoofdregent Padang pada Desember 1793 ketika Padang diduduki Prancis, disertai sengketa dengan para penghulu XIII Kota menurut Netscher (1881).",
+   "period": [
+    1793,
+    1793
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:REGENT",
+   "voc": null,
+   "x": 110.0,
+   "y": 193.0,
+   "z": -8.0
+  },
+  {
+   "cluster": {
+    "x": 38.0,
+    "y": 181,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "LIT",
+      "file": "docs/Padang in het laatst der XVIIIe.md",
+      "line_end": 1002,
+      "line_start": 1000,
+      "volume": "LIT-NETSCHER1881"
+     },
+     "quote": "verscheen de Panglima of Koning van Padang, Ra- //dja Djalil"
+    }
+   ],
+   "id": "H:PANGLIMA_RADJA_DJALIL_PADANG_1781_1782",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Panglima of Koning van Padang, Radja Djalil (1781-1782)",
+   "note": "[regen_penghulu_sync_1683_1799] Panglima atau raja pribumi Padang pada masa penyerahan Padang kepada Inggris (1781) menurut rekaman Netscher (1881).",
+   "period": [
+    1781,
+    1782
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:PANGLIMA_RADJA_PADANG",
+   "voc": null,
+   "x": 84.0,
+   "y": 181.5,
+   "z": 0.0
   },
   {
    "cluster": {
@@ -66395,6 +68049,79 @@
    "voc": null,
    "x": 49.2,
    "y": 92.0,
+   "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 159,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8564_0133.txt",
+      "line_end": 10,
+      "line_start": 8,
+      "volume": "NA8564"
+     },
+     "quote": "gesz: door, den Langlima siri Nara en de agt Panghoeloe tot Salida aan"
+    }
+   ],
+   "id": "H:PANGLIMA_SIRI_NARA_SALIDO_1759",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Panglima siri Nara en de agt Panghoeloe tot Salida (1759)",
+   "note": "[regen_penghulu_sync_1683_1799] Panglima Siri Nara bersama delapan penghulu Salido menulis surat ke Batavia pada 10 Mei 1759 memohon pemulangan elite Salido dari Sungai Pagu.",
+   "period": [
+    1759,
+    1759
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": "TITLE:SIRY_NARA",
+   "voc": null,
+   "x": 66.0,
+   "y": 159.0,
+   "z": 0.0
+  },
+  {
+   "anchor": "H:RADJA_NANGSATT_PADANG_1702",
+   "cluster": {
+    "x": 37.594,
+    "y": 102,
+    "z": 4.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0436.txt",
+      "line_end": 25,
+      "line_start": 23,
+      "volume": "NA8368"
+     },
+     "quote": "sijnde de cammanackans vanden ouden panglima sulthan abdul Cacquir en radja Nangsatt"
+    }
+   ],
+   "id": "H:PANGLIMA_SULTHAN_ABDUL_CACQUIR_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den ouden panglima sulthan abdul Cacquir (Padang, 1702)",
+   "note": "[kin_enrichment_paket_a] Panglima tua Padang (Sulthan Abdul Cacquir) yang kemenakannya (cammanackans) disebut bersama Radja Nangsatt pada 1702 (NA8368_0436).",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "voc": null,
+   "x": 71.2,
+   "y": 102.0,
    "z": 1.5
   },
   {
@@ -66677,7 +68404,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 203.2,
+   "x": 218.8,
    "y": 63.0,
    "z": 1.5
   },
@@ -66724,7 +68451,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 204.4,
+   "x": 220.0,
    "y": 86.0,
    "z": 1.5
   },
@@ -66781,7 +68508,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 205.6,
+   "x": 221.2,
    "y": 63.0,
    "z": 1.5
   },
@@ -66838,7 +68565,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 206.8,
+   "x": 222.4,
    "y": 63.0,
    "z": 1.5
   },
@@ -66895,7 +68622,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 208.0,
+   "x": 223.6,
    "y": 63.0,
    "z": 1.5
   },
@@ -67004,7 +68731,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 209.2,
+   "x": 224.8,
    "y": 140.0,
    "z": 1.5
   },
@@ -67041,8 +68768,119 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 210.4,
+   "x": 226.0,
    "y": 105.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 113,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0281.txt",
+      "line_end": 28,
+      "line_start": 25,
+      "volume": "NA8504"
+     },
+     "quote": "de princesse Ja„ „millan, schoon moeder van den regeerenden minangcabousen sulthan radja gagar aham pagaroeijong,"
+    }
+   ],
+   "id": "H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Princesse Jamillan / Portrie Djamilang (Pagaruyung, 1713)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Putri Jamilan, ibu mertua (schoon moeder) Sultan Radja Gagar Alam Pagaruyung yang bersurat damai ke VOC dan mengangkat Radja Jonhan di Ulakan sebagai anak angkat (Nov 1713). Status HTR mesin belum cek citra scan.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 227.2,
+   "y": 113.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 126,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8526_0080.txt",
+      "line_end": 21,
+      "line_start": 18,
+      "volume": "NA8526"
+     },
+     "quote": "minang cabosen vol den Prins Bagenda Radja Alam als affgezant van den minang Cabosen vorst Jang Depertuam"
+    }
+   ],
+   "id": "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Prins Bagenda Radja Alam als affgezant van Jang Depertuan Pagaruyung (1726)",
+   "note": "[regen_penghulu_sync_1683_1799] Utusan resmi Jang Depertuan Pagaruyung ke Benteng Padang pada 25 November 1726; berbeda tempat dan jabatan dari Panglima Balaimansiang Padang.",
+   "period": [
+    1726,
+    1726
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 228.4,
+   "y": 126.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 50.0,
+    "y": 114,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4516,
+      "line_start": 4515,
+      "volume": "GM07"
+     },
+     "quote": "1) Pulri Djamilan was de gebruikelijke tilel voor de moeder van de Vorsten van Pagarujung en Suruaso; ze hadden groie Invloed en het recht met het buitenland te corresponderen"
+    }
+   ],
+   "id": "H:PUTRI_DJAMILAN_GM7_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Putri Djamilan (moeder van de Vorsten van Pagarujung en Suruaso, GM VII)",
+   "note": "[kin_enrichment_paket_a] Catatan editor GM VII (hlm. 4515-4516) mengenai gelar Putri Djamilan sebagai ibu para penguasa Pagaruyung dan Suruaso dengan kewenangan korespondensi diplomatik.",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:SURUASO",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 229.6,
+   "y": 114.0,
    "z": 1.5
   },
   {
@@ -67078,7 +68916,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 211.6,
+   "x": 230.8,
    "y": 107.0,
    "z": 1.5
   },
@@ -67116,7 +68954,7 @@
    "raw_label": "Ra4ia Gelumat",
    "title_line_id": null,
    "voc": null,
-   "x": 212.8,
+   "x": 232.0,
    "y": 119.0,
    "z": 1.5
   },
@@ -67154,7 +68992,7 @@
    "raw_label": "Rac^a Pasisir Barat",
    "title_line_id": null,
    "voc": null,
-   "x": 214.0,
+   "x": 233.2,
    "y": 118.0,
    "z": 1.5
   },
@@ -67258,7 +69096,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 215.2,
+   "x": 234.4,
    "y": 117.0,
    "z": 1.5
   },
@@ -67305,8 +69143,45 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 216.4,
+   "x": 235.6,
    "y": 107.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 86.0,
+    "y": 152,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8553_0174.txt",
+      "line_end": 12,
+      "line_start": 8,
+      "volume": "NA8553"
+     },
+     "quote": "van radja Adiel en radja Kitjik vacant ge= raakte Ponghouls plaatsen in’t rijk van Sillida"
+    }
+   ],
+   "id": "H:RADJA_ADIEL_RADJA_KITJIK_SALIDO_1752",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "radja Adiel en radja Kitjik (vacante Ponghouls plaatsen in't rijk van Sillida, 1751-1752)",
+   "note": "[regen_penghulu_sync_1683_1799] Dua kursi penghulu Salido yang lowong karena wafatnya Radja Adiel dan Radja Kitjik; dewan mencari dua pengganti yang dinilai bequame subjecten.",
+   "period": [
+    1752,
+    1752
+   ],
+   "place_hint": "Sillida",
+   "place_id": "PLACE:SILLIDA",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 236.8,
+   "y": 152.0,
    "z": 1.5
   },
   {
@@ -67352,7 +69227,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 217.6,
+   "x": 238.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -67399,7 +69274,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 218.8,
+   "x": 239.2,
    "y": 89.0,
    "z": 1.5
   },
@@ -67436,7 +69311,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 220.0,
+   "x": 240.4,
    "y": 116.0,
    "z": 1.5
   },
@@ -67474,7 +69349,7 @@
    "raw_label": "den hooftregent tot Oury Radja Agmeicha",
    "title_line_id": null,
    "voc": null,
-   "x": 221.2,
+   "x": 241.6,
    "y": 117.0,
    "z": 1.5
   },
@@ -67511,7 +69386,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 222.4,
+   "x": 242.8,
    "y": 106.0,
    "z": 1.5
   },
@@ -67558,7 +69433,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 223.6,
+   "x": 244.0,
    "y": 157.0,
    "z": 1.5
   },
@@ -67595,7 +69470,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 224.8,
+   "x": 245.2,
    "y": 145.0,
    "z": 1.5
   },
@@ -67636,7 +69511,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 226.0,
+   "x": 246.4,
    "y": 121.0,
    "z": 1.5
   },
@@ -67837,7 +69712,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 227.2,
+   "x": 247.6,
    "y": 117.0,
    "z": 1.5
   },
@@ -67874,7 +69749,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 228.4,
+   "x": 248.8,
    "y": 133.0,
    "z": 1.5
   },
@@ -67911,7 +69786,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 229.6,
+   "x": 250.0,
    "y": 155.0,
    "z": 1.5
   },
@@ -67948,7 +69823,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 230.8,
+   "x": 251.2,
    "y": 112.0,
    "z": 1.5
   },
@@ -67985,7 +69860,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 232.0,
+   "x": 252.4,
    "y": 66.5,
    "z": 1.5
   },
@@ -68024,6 +69899,53 @@
    "x": 26.0,
    "y": 73.0,
    "z": 1.2
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 33.594,
+    "y": 114,
+    "z": -7.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4797,
+      "line_start": 4796,
+      "volume": "GM07"
+     },
+     "quote": "Onder d'afgckomene regenten ook is geweest een soon van Radja Bandhare, hooflre-"
+    },
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_7.md",
+      "line_end": 4800,
+      "line_start": 4799,
+      "volume": "GM07"
+     },
+     "quote": "Bedoeld wordt de Bandaharo of Tuanku Tilah van Sungai Tarap"
+    }
+   ],
+   "id": "H:RADJA_BANDHARE_SUNGAI_TARAP_1714",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Bandhare, hoofdregent van Soungy Trap (Sungai Tarap, 1714)",
+   "note": "[kin_enrichment_paket_a] Pemimpin Sungai Tarap (satu dari empat pembesar Minangkabau) yang putranya turun berunding ke Padang pada 1714 (GM VII hlm. 103).",
+   "period": [
+    1714,
+    1714
+   ],
+   "place_hint": "Sungai Tarap",
+   "place_id": "PLACE:SUNGAI_TARAP",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 253.6,
+   "y": 114.0,
+   "z": 1.5
   },
   {
    "anchor": null,
@@ -68068,7 +69990,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 233.2,
+   "x": 254.8,
    "y": 107.0,
    "z": 1.5
   },
@@ -68105,7 +70027,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 234.4,
+   "x": 256.0,
    "y": 119.0,
    "z": 1.5
   },
@@ -68142,7 +70064,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 235.6,
+   "x": 257.2,
    "y": 120.0,
    "z": 1.5
   },
@@ -68179,7 +70101,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 236.8,
+   "x": 258.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -68216,7 +70138,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 238.0,
+   "x": 259.6,
    "y": 106.0,
    "z": 1.5
   },
@@ -68309,7 +70231,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 239.2,
+   "x": 260.8,
    "y": 112.0,
    "z": 1.5
   },
@@ -68346,7 +70268,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 240.4,
+   "x": 262.0,
    "y": 111.0,
    "z": 1.5
   },
@@ -68383,7 +70305,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 241.6,
+   "x": 263.2,
    "y": 105.0,
    "z": 1.5
   },
@@ -68420,7 +70342,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 242.8,
+   "x": 264.4,
    "y": 63.0,
    "z": 1.5
   },
@@ -68457,7 +70379,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 244.0,
+   "x": 265.6,
    "y": 67.0,
    "z": 1.5
   },
@@ -68504,7 +70426,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 245.2,
+   "x": 266.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -68577,7 +70499,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 246.4,
+   "x": 268.0,
    "y": 82.0,
    "z": 1.5
   },
@@ -68752,7 +70674,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 247.6,
+   "x": 269.2,
    "y": 87.0,
    "z": 1.5
   },
@@ -68861,7 +70783,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 248.8,
+   "x": 270.4,
    "y": 160.0,
    "z": 1.5
   },
@@ -68908,7 +70830,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 250.0,
+   "x": 271.6,
    "y": 105.0,
    "z": 1.5
   },
@@ -68945,7 +70867,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 251.2,
+   "x": 272.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -69019,7 +70941,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 252.4,
+   "x": 274.0,
    "y": 113.0,
    "z": 1.5
   },
@@ -69056,7 +70978,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 253.6,
+   "x": 275.2,
    "y": 112.0,
    "z": 1.5
   },
@@ -69103,7 +71025,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 254.8,
+   "x": 276.4,
    "y": 114.0,
    "z": 1.5
   },
@@ -69140,16 +71062,16 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 256.0,
+   "x": 277.6,
    "y": 114.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 37.594,
+    "x": 38.068,
     "y": 102,
-    "z": 4.372
+    "z": 3.225
    },
    "evidence": [
     {
@@ -69177,7 +71099,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 257.2,
+   "x": 278.8,
    "y": 102.0,
    "z": 1.5
   },
@@ -69298,7 +71220,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 258.4,
+   "x": 280.0,
    "y": 113.0,
    "z": 1.5
   },
@@ -69335,7 +71257,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 259.6,
+   "x": 281.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -69382,7 +71304,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 260.8,
+   "x": 282.4,
    "y": 114.0,
    "z": 1.5
   },
@@ -69420,7 +71342,7 @@
    "raw_label": "Radja Gagar Alam, ook Ra^ja Surasoan geheten",
    "title_line_id": null,
    "voc": null,
-   "x": 262.0,
+   "x": 283.6,
    "y": 115.0,
    "z": 1.5
   },
@@ -69457,7 +71379,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 263.2,
+   "x": 284.8,
    "y": 118.0,
    "z": 1.5
   },
@@ -69494,7 +71416,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 264.4,
+   "x": 286.0,
    "y": 101.0,
    "z": 1.5
   },
@@ -69531,7 +71453,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 265.6,
+   "x": 287.2,
    "y": 111.0,
    "z": 1.5
   },
@@ -69568,7 +71490,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 266.8,
+   "x": 288.4,
    "y": 112.0,
    "z": 1.5
   },
@@ -69605,7 +71527,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 268.0,
+   "x": 289.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -69642,7 +71564,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 269.2,
+   "x": 290.8,
    "y": 76.0,
    "z": 1.5
   },
@@ -69679,8 +71601,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 270.4,
+   "x": 292.0,
    "y": 111.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:KOLEKTIF_PANGLIMA_PADANG_1712",
+   "cluster": {
+    "x": 56.0,
+    "y": 112,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 36620,
+      "line_start": 36619,
+      "volume": "GM06"
+     },
+     "quote": "de lastige hoofdregent van Tarusan, Radja Itam, zet zijn zwager, den panglima van Padang, tegen de V.O.C, op;"
+    }
+   ],
+   "id": "H:RADJA_ITAM_TARUSAN_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Itam, hoofdregent van Tarusan (zwager Panglima Padang, 1712)",
+   "note": "[kin_enrichment_paket_a] Hoofdregent Tarusan yang tercatat sebagai saudara ipar (zwager) Panglima Padang pada 1712 (GM VI).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Tarusan",
+   "place_id": "PLACE:TARUSAN",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 85.2,
+   "y": 112.0,
    "z": 1.5
   },
   {
@@ -69726,7 +71685,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 271.6,
+   "x": 293.2,
    "y": 107.0,
    "z": 1.5
   },
@@ -69773,7 +71732,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 272.8,
+   "x": 294.4,
    "y": 116.0,
    "z": 1.5
   },
@@ -69847,7 +71806,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 274.0,
+   "x": 295.6,
    "y": 111.0,
    "z": 1.5
   },
@@ -69884,8 +71843,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 275.2,
+   "x": 296.8,
    "y": 125.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.0,
+    "y": 113,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0349.txt",
+      "line_end": 18,
+      "line_start": 15,
+      "volume": "NA8504"
+     },
+     "quote": "neemt radja Jon han wederom op oulaccan / dewijl portrie djamilang hem als haar Eijgen soon, heeft aangenomen)"
+    }
+   ],
+   "id": "H:RADJA_JONHAN_OULACCAN_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Jonhan op Oulaccan (anak angkat Putri Jamilan, 1713)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Penguasa Ulakan yang dilaporkan Bandaharo Sungai Tarap telah diangkat Putri Jamilan sebagai anak angkat (als haar eijgen soon) agar dagang Ulakan-Pariaman-Tiku-Padang pulih (1713). Status HTR mesin belum cek citra scan.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Ulakan",
+   "place_id": "PLACE:ULAKAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 298.0,
+   "y": 113.0,
    "z": 1.5
   },
   {
@@ -69921,7 +71917,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 276.4,
+   "x": 299.2,
    "y": 130.0,
    "z": 1.5
   },
@@ -69960,6 +71956,43 @@
    "voc": null,
    "x": 85.2,
    "y": 88.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:RADJA_NANGSATTI_SIGOENTOR_1742_1743",
+   "cluster": {
+    "x": 62.0,
+    "y": 142,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8545_0096.txt",
+      "line_end": 37,
+      "line_start": 35,
+      "volume": "NA8545"
+     },
+     "quote": "dat sij met haar mede hadden gebrat eenen radja kietjel sijnde de broeder"
+    }
+   ],
+   "id": "H:RADJA_KIETJEL_SIGOENTOR_1742_1743",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radja kietjel (broeder van Radja Nangsatti, Sigoentor, 1742-1743)",
+   "note": "[kin_enrichment_paket_a] Saudara laki-laki (broeder) dari hoofdregent Radja Nangsatti di Siguntur 1742-1743 (NA8545_0096).",
+   "period": [
+    1742,
+    1743
+   ],
+   "place_hint": "Sigoentor",
+   "place_id": "PLACE:SIGUNTUR",
+   "polity": "BANDAR_X",
+   "title_line_id": null,
+   "voc": null,
+   "x": 71.2,
+   "y": 142.5,
    "z": 1.5
   },
   {
@@ -70042,7 +72075,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 277.6,
+   "x": 300.4,
    "y": 63.0,
    "z": 1.5
   },
@@ -70159,7 +72192,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 278.8,
+   "x": 301.6,
    "y": 155.0,
    "z": 1.5
   },
@@ -70232,7 +72265,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 280.0,
+   "x": 302.8,
    "y": 83.0,
    "z": 1.5
   },
@@ -70269,8 +72302,45 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 281.2,
+   "x": 304.0,
    "y": 73.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 20.0,
+    "y": 112,
+    "z": -2.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8503_0357.txt",
+      "line_end": 28,
+      "line_start": 27,
+      "volume": "NA8503"
+     },
+     "quote": "quam radja batipoe, broeder van radjamacouta hooft der tondjou Cottas,"
+    }
+   ],
+   "id": "H:RADJA_MACOUTA_TOEDJOU_COTTAS_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "radjamacouta, hooft der tondjou Cottas (VII Koto, 1712)",
+   "note": "[kin_enrichment_paket_a] Kepala VII Koto (Toedjou Cottas) yang saudaranya bernama Radja Batipoe pada 1712 (NA8503_0357).",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Toedjou Cottas",
+   "place_id": "PLACE:VII_KOTO",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 305.2,
+   "y": 112.0,
    "z": 1.5
   },
   {
@@ -70306,7 +72376,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 282.4,
+   "x": 306.4,
    "y": 117.0,
    "z": 1.5
   },
@@ -70435,7 +72505,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 283.6,
+   "x": 307.6,
    "y": 112.0,
    "z": 1.5
   },
@@ -70519,7 +72589,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 284.8,
+   "x": 308.8,
    "y": 63.0,
    "z": 1.5
   },
@@ -70639,7 +72709,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 286.0,
+   "x": 310.0,
    "y": 110.0,
    "z": 1.5
   },
@@ -70713,7 +72783,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 287.2,
+   "x": 311.2,
    "y": 117.0,
    "z": 1.5
   },
@@ -70750,7 +72820,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 288.4,
+   "x": 312.4,
    "y": 156.0,
    "z": 1.5
   },
@@ -70787,7 +72857,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 289.6,
+   "x": 313.6,
    "y": 111.0,
    "z": 1.5
   },
@@ -70825,7 +72895,7 @@
    "raw_label": "Radja Manorssa",
    "title_line_id": null,
    "voc": null,
-   "x": 290.8,
+   "x": 314.8,
    "y": 105.0,
    "z": 1.5
   },
@@ -70935,7 +73005,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 292.0,
+   "x": 316.0,
    "y": 105.0,
    "z": 1.5
   },
@@ -70972,7 +73042,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 293.2,
+   "x": 317.2,
    "y": 115.0,
    "z": 1.5
   },
@@ -71009,7 +73079,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 294.4,
+   "x": 318.4,
    "y": 113.0,
    "z": 1.5
   },
@@ -71046,7 +73116,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 295.6,
+   "x": 319.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -71083,7 +73153,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 296.8,
+   "x": 320.8,
    "y": 120.0,
    "z": 1.5
   },
@@ -71120,7 +73190,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 298.0,
+   "x": 322.0,
    "y": 112.0,
    "z": 1.5
   },
@@ -71157,7 +73227,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 299.2,
+   "x": 323.2,
    "y": 107.0,
    "z": 1.5
   },
@@ -71204,7 +73274,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 300.4,
+   "x": 324.4,
    "y": 107.0,
    "z": 1.5
   },
@@ -71241,7 +73311,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 301.6,
+   "x": 325.6,
    "y": 112.0,
    "z": 1.5
   },
@@ -71278,7 +73348,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 302.8,
+   "x": 326.8,
    "y": 93.0,
    "z": 1.5
   },
@@ -71941,9 +74011,9 @@
   },
   {
    "cluster": {
-    "x": 62.0,
+    "x": 61.594,
     "y": 136,
-    "z": 4.0
+    "z": 4.372
    },
    "evidence": [
     {
@@ -71987,9 +74057,9 @@
   },
   {
    "cluster": {
-    "x": 62.0,
+    "x": 61.594,
     "y": 142,
-    "z": 4.0
+    "z": 4.372
    },
    "evidence": [
     {
@@ -72378,9 +74448,9 @@
   },
   {
    "cluster": {
-    "x": 38.068,
+    "x": 38.58,
     "y": 102,
-    "z": 3.225
+    "z": 4.756
    },
    "evidence": [
     {
@@ -72583,7 +74653,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 304.0,
+   "x": 328.0,
    "y": 116.0,
    "z": 1.5
   },
@@ -72625,9 +74695,9 @@
   },
   {
    "cluster": {
-    "x": 62.0,
+    "x": 61.594,
     "y": 90,
-    "z": 4.0
+    "z": 4.372
    },
    "evidence": [
     {
@@ -72804,7 +74874,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 305.2,
+   "x": 329.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -72841,7 +74911,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 306.4,
+   "x": 330.4,
    "y": 167.0,
    "z": 1.5
   },
@@ -73182,6 +75252,42 @@
   },
   {
    "cluster": {
+    "x": 38.0,
+    "y": 126,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GLOBALISE/GM_8.txt",
+      "line_end": 2201,
+      "line_start": 2197,
+      "volume": "GM08"
+     },
+     "quote": "Radja Parampoan, weduwe van den vorige Padangse panglima, den gesaghebber"
+    }
+   ],
+   "id": "H:RADJA_PARAMPOAN_PADANG_1726",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "Radja Parampoan, weduwe van den vorige Padangse panglima (1726)",
+   "note": "[regen_penghulu_sync_1683_1799] Atestasi korpus cetak GM VIII hlm. 50 (sejajar catatan harian Padang 22 Jan 1726, NA 8515_0379): melapor secara rahasia kepada Gezaghebber Buyk mengenai rapat malam Panglima Diradja dan Dathu Bandhara di tengah mobilisasi penghulu Pauh (uytgewekene Pauwse pongoulous). Gelar multi-pemegang; tidak disamakan dengan pemegang 1710-1711 maupun Indrapura.",
+   "period": [
+    1726,
+    1726
+   ],
+   "place_hint": "Padang (terkait koalisi penghulu Pauh)",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:RADJA_PARAMPOWAN",
+   "voc": null,
+   "x": 48.0,
+   "y": 126.0,
+   "z": 0.0
+  },
+  {
+   "cluster": {
     "x": 44.0,
     "y": 110,
     "z": 4.0
@@ -73459,7 +75565,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 307.6,
+   "x": 331.6,
    "y": 111.0,
    "z": 1.5
   },
@@ -73496,7 +75602,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 308.8,
+   "x": 332.8,
    "y": 104.0,
    "z": 1.5
   },
@@ -73533,7 +75639,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 310.0,
+   "x": 334.0,
    "y": 121.0,
    "z": 1.5
   },
@@ -73570,7 +75676,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 311.2,
+   "x": 335.2,
    "y": 118.0,
    "z": 1.5
   },
@@ -73607,7 +75713,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 312.4,
+   "x": 336.4,
    "y": 119.0,
    "z": 1.5
   },
@@ -73654,16 +75760,16 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 313.6,
+   "x": 337.6,
    "y": 117.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 38.0,
+    "x": 37.594,
     "y": 118,
-    "z": 4.0
+    "z": 4.372
    },
    "evidence": [
     {
@@ -73691,7 +75797,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 314.8,
+   "x": 338.8,
    "y": 118.0,
    "z": 1.5
   },
@@ -73765,7 +75871,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 316.0,
+   "x": 340.0,
    "y": 116.0,
    "z": 1.5
   },
@@ -73862,7 +75968,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 317.2,
+   "x": 341.2,
    "y": 104.0,
    "z": 1.5
   },
@@ -73899,7 +76005,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 318.4,
+   "x": 342.4,
    "y": 113.0,
    "z": 1.5
   },
@@ -73936,7 +76042,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 319.6,
+   "x": 343.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -74010,7 +76116,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 320.8,
+   "x": 344.8,
    "y": 113.0,
    "z": 1.5
   },
@@ -74051,7 +76157,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 322.0,
+   "x": 346.0,
    "y": 121.0,
    "z": 1.5
   },
@@ -74098,7 +76204,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 323.2,
+   "x": 347.2,
    "y": 86.0,
    "z": 1.5
   },
@@ -74145,7 +76251,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 324.4,
+   "x": 348.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -74192,7 +76298,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 325.6,
+   "x": 349.6,
    "y": 107.0,
    "z": 1.5
   },
@@ -74229,7 +76335,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 326.8,
+   "x": 350.8,
    "y": 113.0,
    "z": 1.5
   },
@@ -74303,7 +76409,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 328.0,
+   "x": 352.0,
    "y": 117.0,
    "z": 1.5
   },
@@ -74340,7 +76446,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 329.2,
+   "x": 353.2,
    "y": 114.0,
    "z": 1.5
   },
@@ -74414,7 +76520,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 330.4,
+   "x": 354.4,
    "y": 110.0,
    "z": 1.5
   },
@@ -74451,7 +76557,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 331.6,
+   "x": 355.6,
    "y": 110.0,
    "z": 1.5
   },
@@ -74488,7 +76594,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 332.8,
+   "x": 356.8,
    "y": 117.0,
    "z": 1.5
   },
@@ -74525,7 +76631,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 334.0,
+   "x": 358.0,
    "y": 121.0,
    "z": 1.5
   },
@@ -74562,7 +76668,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 335.2,
+   "x": 359.2,
    "y": 113.0,
    "z": 1.5
   },
@@ -74599,7 +76705,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 336.4,
+   "x": 360.4,
    "y": 102.0,
    "z": 1.5
   },
@@ -74646,7 +76752,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 337.6,
+   "x": 361.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -74683,7 +76789,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 338.8,
+   "x": 362.8,
    "y": 116.0,
    "z": 1.5
   },
@@ -74720,7 +76826,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 340.0,
+   "x": 364.0,
    "y": 118.0,
    "z": 1.5
   },
@@ -74757,7 +76863,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 341.2,
+   "x": 365.2,
    "y": 112.0,
    "z": 1.5
   },
@@ -74794,7 +76900,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 342.4,
+   "x": 366.4,
    "y": 117.0,
    "z": 1.5
   },
@@ -74868,7 +76974,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 343.6,
+   "x": 367.6,
    "y": 119.0,
    "z": 1.5
   },
@@ -74905,7 +77011,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 344.8,
+   "x": 368.8,
    "y": 121.0,
    "z": 1.5
   },
@@ -74942,7 +77048,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 346.0,
+   "x": 370.0,
    "y": 120.0,
    "z": 1.5
   },
@@ -74979,7 +77085,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 347.2,
+   "x": 371.2,
    "y": 67.0,
    "z": 1.5
   },
@@ -75016,7 +77122,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 348.4,
+   "x": 372.4,
    "y": 118.0,
    "z": 1.5
   },
@@ -75059,6 +77165,53 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 93.594,
+    "y": 73,
+    "z": -7.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8438,
+      "line_start": 8437,
+      "volume": "DR1673"
+     },
+     "quote": "een dienaervanRadja"
+    },
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1673.md",
+      "line_end": 8438,
+      "line_start": 8438,
+      "volume": "DR1673"
+     },
+     "quote": "Zongipago"
+    }
+   ],
+   "id": "H:RADJA_ZONGIPAGO_1673",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Radja Zongipago (Sungai Pagu, 1673)",
+   "note": "[kin_enrichment_paket_a] Penguasa Sungai Pagu (Radja Zongipago) yang disebut langsung dalam surat lokal DR1673 L8437-8438 sebagai tuan asal dari Siry Narra di Salido.",
+   "period": [
+    1673,
+    1673
+   ],
+   "place_hint": "Sungai Pagu",
+   "place_id": "PLACE:SUNGAI_PAGU",
+   "polity": "SUNGAI_PAGU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 373.6,
+   "y": 73.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": -10.0,
     "y": 106,
     "z": 4.0
@@ -75089,7 +77242,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 349.6,
+   "x": 374.8,
    "y": 106.0,
    "z": 1.5
   },
@@ -75126,7 +77279,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 350.8,
+   "x": 376.0,
    "y": 106.0,
    "z": 1.5
   },
@@ -75164,7 +77317,7 @@
    "raw_label": "Ra^ja ïbrahim",
    "title_line_id": null,
    "voc": null,
-   "x": 352.0,
+   "x": 377.2,
    "y": 124.0,
    "z": 1.5
   },
@@ -75202,7 +77355,7 @@
    "raw_label": "Ra^ja Minangkelang",
    "title_line_id": null,
    "voc": null,
-   "x": 353.2,
+   "x": 378.4,
    "y": 124.0,
    "z": 1.5
   },
@@ -75275,7 +77428,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 354.4,
+   "x": 379.6,
    "y": 93.0,
    "z": 1.5
   },
@@ -75312,7 +77465,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 355.6,
+   "x": 380.8,
    "y": 125.0,
    "z": 1.5
   },
@@ -75349,7 +77502,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 356.8,
+   "x": 382.0,
    "y": 93.0,
    "z": 1.5
   },
@@ -75458,7 +77611,7 @@
    "polity": null,
    "title_line_id": null,
    "voc": null,
-   "x": 358.0,
+   "x": 383.2,
    "y": 66.5,
    "z": 1.5
   },
@@ -75495,7 +77648,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 359.2,
+   "x": 384.4,
    "y": 114.0,
    "z": 1.5
   },
@@ -75532,7 +77685,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 360.4,
+   "x": 385.6,
    "y": 63.0,
    "z": 1.5
   },
@@ -75723,7 +77876,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 361.6,
+   "x": 386.8,
    "y": 114.0,
    "z": 1.5
   },
@@ -75760,7 +77913,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 362.8,
+   "x": 388.0,
    "y": 87.0,
    "z": 1.5
   },
@@ -75951,7 +78104,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 364.0,
+   "x": 389.2,
    "y": 109.0,
    "z": 1.5
   },
@@ -76116,7 +78269,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 365.2,
+   "x": 390.4,
    "y": 87.0,
    "z": 1.5
   },
@@ -76153,7 +78306,7 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 366.4,
+   "x": 391.6,
    "y": 167.0,
    "z": 1.5
   },
@@ -76236,8 +78389,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 367.6,
+   "x": 392.8,
    "y": 162.0,
+   "z": 1.5
+  },
+  {
+   "anchor": "H:RADJA_NANSATI_BAYANG_1690",
+   "cluster": {
+    "x": 67.594,
+    "y": 90,
+    "z": 4.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8494_0160.txt",
+      "line_end": 10,
+      "line_start": 8,
+      "volume": "NA8494"
+     },
+     "quote": "dat Radja Nansati een soon van den ouden soetan van bajang koninck wert, vermits hij een bajangnees van geboorte is"
+    }
+   ],
+   "id": "H:SOETAN_BAYANG_OUD_1690",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den ouden soetan van bajang (1690)",
+   "note": "[kin_enrichment_paket_a] Sultan tua Bayang, ayah dari Radja Nansati dalam perdebatan suksesi Bayang 1690 (NA8494_0160).",
+   "period": [
+    1690,
+    1690
+   ],
+   "place_hint": "Bayang",
+   "place_id": "PLACE:BAYANG",
+   "polity": "BAYANG",
+   "title_line_id": null,
+   "voc": null,
+   "x": 71.2,
+   "y": 90.0,
    "z": 1.5
   },
   {
@@ -76275,6 +78465,53 @@
    "x": 70.0,
    "y": 126.0,
    "z": 0.0
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 58.0,
+    "y": 41,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1640-1641.md",
+      "line_end": 15100,
+      "line_start": 15100,
+      "volume": "DR1640-1641"
+     },
+     "quote": "Desen brieff sende ick, Soltan Pagaroyongh, aenden Capiteyn Gouverneur"
+    },
+    {
+     "locator": {
+      "corpus": "DR",
+      "file": "docs/DR/DR1640-1641.md",
+      "line_end": 15108,
+      "line_start": 15108,
+      "volume": "DR1640-1641"
+     },
+     "quote": "Pagaroyongh ende Pagaroyongh is Batavia"
+    }
+   ],
+   "id": "H:SOLTAN_PAGAROYONGH_1641",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Soltan Pagaroyongh (Coninck der Manicabersen in Andragirj, 1641)",
+   "note": "[kin_enrichment_paket_a] Surat resmi tertua korpus cetak (10 Mei 1641) atas nama Soltan Pagaroyongh yang dikirim ke Batavia lewat koridor Inderagiri.",
+   "period": [
+    1641,
+    1641
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 394.0,
+   "y": 41.0,
+   "z": 1.5
   },
   {
    "anchor": "H:GEADOPTEERDE_SOON_1679",
@@ -76347,8 +78584,45 @@
    "raw_label": "Souian AbduI Jahl",
    "title_line_id": null,
    "voc": null,
-   "x": 368.8,
+   "x": 395.2,
    "y": 117.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 36.352,
+    "y": 111,
+    "z": 3.045
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "GM",
+      "file": "docs/GM/GeneraleMissiven_6.md",
+      "line_end": 32104,
+      "line_start": 32102,
+      "volume": "GM06"
+     },
+     "quote": "dat sulx alleen geschied was door kuyporijen om den besoUicitoerden Radja Jamby, schoonzoon van Soutan Amas, tot die bedieninge in te dringen."
+    }
+   ],
+   "id": "H:SOUTAN_AMAS_PADANG_1711",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Soutan Amas (mertua Radja Jamby, Padang, 1711)",
+   "note": "[kin_enrichment_paket_a] Tokoh berpengaruh Padang (mertua Radja Jamby) dalam persaingan jabatan Padang 1711 (GM VI).",
+   "period": [
+    1711,
+    1711
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": null,
+   "voc": null,
+   "x": 396.4,
+   "y": 111.0,
    "z": 1.5
   },
   {
@@ -76384,7 +78658,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 370.0,
+   "x": 397.6,
    "y": 114.0,
    "z": 1.5
   },
@@ -76425,6 +78699,42 @@
    "z": 0.0
   },
   {
+   "cluster": {
+    "x": 74.0,
+    "y": 112,
+    "z": 4.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8503_0020.txt",
+      "line_end": 44,
+      "line_start": 37,
+      "volume": "NA8503"
+     },
+     "quote": "soutantjajaladingwesen hooft regent in de pijnang genaamd"
+    }
+   ],
+   "id": "H:SOUTAN_TJAJA_LADING_PAINAN_1712",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "soutantjajalading hooft regent in de pijnang (1712)",
+   "note": "[regen_penghulu_sync_1683_1799] Diangkat pada 1712 sebagai hoofdregent di Painan dengan alasan kerabat terdekat (uijt hoofde de naaste) almarhum Sultan Samporna.",
+   "period": [
+    1712,
+    1712
+   ],
+   "place_hint": "Painan",
+   "place_id": "PLACE:PAINAN",
+   "polity": "MINANGKABAU",
+   "title_line_id": "TITLE:REGENT",
+   "voc": null,
+   "x": 110.0,
+   "y": 112.0,
+   "z": -6.8
+  },
+  {
    "anchor": null,
    "cluster": {
     "x": 86.0,
@@ -76461,7 +78771,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 371.2,
+   "x": 398.8,
    "y": 118.0,
    "z": 1.5
   },
@@ -76498,7 +78808,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 372.4,
+   "x": 400.0,
    "y": 121.0,
    "z": 1.5
   },
@@ -76535,7 +78845,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 373.6,
+   "x": 401.2,
    "y": 115.0,
    "z": 1.5
   },
@@ -76572,7 +78882,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 374.8,
+   "x": 402.4,
    "y": 117.0,
    "z": 1.5
   },
@@ -76609,7 +78919,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 376.0,
+   "x": 403.6,
    "y": 117.0,
    "z": 1.5
   },
@@ -76646,7 +78956,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 377.2,
+   "x": 404.8,
    "y": 82.0,
    "z": 1.5
   },
@@ -76849,7 +79159,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 378.4,
+   "x": 406.0,
    "y": 95.0,
    "z": 1.5
   },
@@ -76886,7 +79196,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 379.6,
+   "x": 407.2,
    "y": 95.0,
    "z": 1.5
   },
@@ -76933,7 +79243,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 380.8,
+   "x": 408.4,
    "y": 106.0,
    "z": 1.5
   },
@@ -76970,7 +79280,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 382.0,
+   "x": 409.6,
    "y": 82.0,
    "z": 1.5
   },
@@ -77049,9 +79359,9 @@
   {
    "anchor": null,
    "cluster": {
-    "x": 37.594,
+    "x": 38.068,
     "y": 118,
-    "z": 4.372
+    "z": 3.225
    },
    "evidence": [
     {
@@ -77079,8 +79389,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 383.2,
+   "x": 410.8,
    "y": 118.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 57.594,
+    "y": 102,
+    "z": -7.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0445.txt",
+      "line_end": 18,
+      "line_start": 16,
+      "volume": "NA8368"
+     },
+     "quote": "jang de perman, paducca sirij sulthan jndramacha, soon van den sulthan achmetcha jouan berdoulat,"
+    }
+   ],
+   "id": "H:SULTHAN_ACHMETCHA_AYAH_1702",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "sulthan achmetcha jouan berdoulat (disebut ayah Indramacha, 1702)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Penguasa pendahulu yang dirujuk dalam silsilah pembuka surat Sultan Indramacha 18 Sep 1702. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1702,
+    1702
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 412.0,
+   "y": 102.0,
    "z": 1.5
   },
   {
@@ -77116,8 +79463,55 @@
    "polity": "BAYANG",
    "title_line_id": null,
    "voc": null,
-   "x": 384.4,
+   "x": 413.2,
    "y": 67.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 50.0,
+    "y": 152,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8555_0134.txt",
+      "line_end": 5,
+      "line_start": 3,
+      "volume": "NA8555"
+     },
+     "quote": "Sulthan di Paggerroeijong die geseten is op den Troon van Heerschappije in de Negorie Sourouassa."
+    },
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8555_0134.txt",
+      "line_end": 13,
+      "line_start": 10,
+      "volume": "NA8555"
+     },
+     "quote": "vergeselschapt van Jang die Sertuwang sulthan Alam en radja Marabut Toua"
+    }
+   ],
+   "id": "H:SULTHAN_ALAM_MARABUT_TOUA_1752",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sulthan di Paggerroeijong (di Suruaso), Jang di Pertuan Sulthan Alam & Radja Marabut Toua (1752)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Surat resmi istana kepada Commandeur Meiert Johan van Idzinga (1752; HTR salah baca tajuk 1702) menyebut Sultan di Pagaruyung bertakhta di Suruaso bersama Yang Dipertuan Sultan Alam dan Radja Marabut Toua. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1752,
+    1752
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:SURUASO",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 414.4,
+   "y": 152.0,
    "z": 1.5
   },
   {
@@ -77153,7 +79547,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 385.6,
+   "x": 415.6,
    "y": 87.0,
    "z": 1.5
   },
@@ -77190,7 +79584,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 386.8,
+   "x": 416.8,
    "y": 83.0,
    "z": 1.5
   },
@@ -77239,6 +79633,80 @@
    "x": 14.0,
    "y": 81.0,
    "z": 0.6
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 57.594,
+    "y": 113,
+    "z": -7.628
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8504_0281.txt",
+      "line_end": 28,
+      "line_start": 26,
+      "volume": "NA8504"
+     },
+     "quote": "schoon moeder van den regeerenden minangcabousen sulthan radja gagar aham pagaroeijong,"
+    }
+   ],
+   "id": "H:SULTHAN_GAGAR_ALAM_PAGARUYUNG_1713",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Sulthan Radja Gagar Alam Pagaroeijong (1713)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Penguasa Pagaruyung yang memerintah pada 1713 (menantu Putri Jamilan) dalam laporan Dewan Padang 28 Nov 1713. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1713,
+    1713
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 418.0,
+   "y": 113.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
+    "x": 50.0,
+    "y": 83,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8589_0139.txt",
+      "line_end": 15,
+      "line_start": 13,
+      "volume": "NA8589"
+     },
+     "quote": "translaat missive door den priesterlijcken coning sulthan Inderma van manincabou uijt turti Sirurassa."
+    }
+   ],
+   "id": "H:SULTHAN_INDERMA_SIRURASSA_1683",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "den priesterlijcken coning sulthan Inderma uijt Sirurassa (1683)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Rekaman dini (3 Maret 1683) Sultan Inderma di Suruaso yang disebut VOC sebagai 'priesterlijcken coning' (raja keagamaan/rohani). Status HTR mesin belum cek citra scan.",
+   "period": [
+    1683,
+    1683
+   ],
+   "place_hint": "Suruaso",
+   "place_id": "PLACE:SURUASO",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 419.2,
+   "y": 83.0,
+   "z": 1.5
   },
   {
    "cluster": {
@@ -77319,7 +79787,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 388.0,
+   "x": 420.4,
    "y": 82.0,
    "z": 1.5
   },
@@ -77393,7 +79861,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 389.2,
+   "x": 421.6,
    "y": 167.0,
    "z": 1.5
   },
@@ -77467,7 +79935,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 390.4,
+   "x": 422.8,
    "y": 67.0,
    "z": 1.5
   },
@@ -77560,7 +80028,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 391.6,
+   "x": 424.0,
    "y": 155.0,
    "z": 1.5
   },
@@ -77717,7 +80185,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 392.8,
+   "x": 425.2,
    "y": 107.0,
    "z": 1.5
   },
@@ -77754,7 +80222,7 @@
    "polity": "OTHER",
    "title_line_id": null,
    "voc": null,
-   "x": 394.0,
+   "x": 426.4,
    "y": 155.0,
    "z": 1.5
   },
@@ -77827,9 +80295,45 @@
    "polity": "PADANG",
    "title_line_id": null,
    "voc": null,
-   "x": 395.2,
+   "x": 427.6,
    "y": 142.0,
    "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 37.594,
+    "y": 181,
+    "z": 4.372
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "LIT",
+      "file": "docs/Padang in het laatst der XVIIIe.md",
+      "line_end": 1520,
+      "line_start": 1518,
+      "volume": "LIT-NETSCHER1881"
+     },
+     "quote": "door het Engelsche bestuur aan- gestelden panglima of hoofdregent van Padang, Radja Djohan"
+    }
+   ],
+   "id": "H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781",
+   "identity_status": "UNRESOLVED",
+   "kind": "TITLED_AT_TIME",
+   "label": "hoofd-Panghoeloe of Regent Radja Djohan (Padang & Pauh, 1781-1785)",
+   "note": "[regen_penghulu_sync_1683_1799] Hoofd-panghoeloe Pauh yang pada masa pendudukan Inggris diangkat menjadi panglima/hoofdregent Padang sebelum ditangkap ke Batavia pada November 1785.",
+   "period": [
+    1781,
+    1785
+   ],
+   "place_hint": "Padang",
+   "place_id": "PLACE:PADANG",
+   "polity": "PADANG",
+   "title_line_id": "TITLE:REGENT",
+   "voc": null,
+   "x": 110.0,
+   "y": 183.0,
+   "z": -8.0
   },
   {
    "anchor": null,
@@ -77874,7 +80378,7 @@
    "polity": "BANDAR_X",
    "title_line_id": null,
    "voc": null,
-   "x": 396.4,
+   "x": 428.8,
    "y": 63.0,
    "z": 1.5
   },
@@ -77911,7 +80415,7 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 397.6,
+   "x": 430.0,
    "y": 68.0,
    "z": 1.5
   },
@@ -77984,34 +80488,34 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 398.8,
+   "x": 431.2,
    "y": 114.0,
    "z": 1.5
   },
   {
    "anchor": null,
    "cluster": {
-    "x": 38.58,
+    "x": 36.917,
     "y": 102,
-    "z": 4.756
+    "z": 3.808
    },
    "evidence": [
     {
      "locator": {
       "corpus": "NA",
-      "file": "data/research/htr_extracts/8368_0448.txt",
-      "line_end": 22,
-      "line_start": 18,
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8368_0448.txt",
+      "line_end": 13,
+      "line_start": 11,
       "volume": "NA8368"
      },
-     "quote": "desen brieff van Touan kali machamedsa ende ponglous lima jangs in de negorije padang ganting,"
+     "quote": "negorije padang ganting, aan den orangcaija"
     }
    ],
    "id": "H:TOUAN_KALI_MAHAMEDSA_PADANG_GANTING_1702",
    "identity_status": "UNRESOLVED",
    "kind": "NAMED_UNBOUND",
-   "label": "Touan kali machamedsa ende ponglous lima jangs in de negorije padang ganting (1702)",
-   "note": "[darek_core_1670_1780] [HTR_UNCHECKED] Pemimpin keagamaan & penghulu Padang Ganting (26 Jul 1702) yang merumuskan kesetaraan kuasa (een gelijck gesag) antara raja darat dan Panglima pesisir.",
+   "label": "Touan Kali Machamedsa, Padang Ganting ('t ligt van jang de pertuan, 1702)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Tuan Kadi Padang Ganting (26 Jul 1702) merumuskan kesetaraan kuasa darat-pantai (een gelijck gesag) dan membongkar pemalsuan surat Radja Pagaroejong di Pauh. Status HTR mesin belum cek citra scan.",
    "period": [
     1702,
     1702
@@ -78021,15 +80525,52 @@
    "polity": "MINANGKABAU",
    "title_line_id": null,
    "voc": null,
-   "x": 400.0,
+   "x": 432.4,
    "y": 102.0,
    "z": 1.5
   },
   {
+   "anchor": null,
    "cluster": {
-    "x": 87.038,
+    "x": 58.0,
+    "y": 149,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8587_0384.txt",
+      "line_end": 7,
+      "line_start": 4,
+      "volume": "NA8587"
+     },
+     "quote": "dat den teegenswoor „digen rust onder de vorsten van Paggeroeijong Songitrop en Sourouassa zoo volkoomen bestendig"
+    }
+   ],
+   "id": "H:VORSTEN_DRIE_RIJKEN_PAGARUYUNG_1749",
+   "identity_status": "UNRESOLVED",
+   "kind": "COLLECTIVE_SPEAKER",
+   "label": "de vorsten van Paggeroeijong, Songitrop en Sourouassa (1749)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Rekaman langsung tiga poros istana pedalaman (Pagaruyung, Sungai Tarap, Suruaso) pada 1749 pasca pergolakan Pariaman. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1749,
+    1749
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 433.6,
+   "y": 149.0,
+   "z": 1.5
+  },
+  {
+   "cluster": {
+    "x": 85.65,
     "y": 73,
-    "z": 3.34
+    "z": 5.301
    },
    "evidence": [
     {
@@ -78094,7 +80635,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 401.2,
+   "x": 434.8,
    "y": 73.0,
    "z": 1.5
   },
@@ -78137,6 +80678,43 @@
   {
    "anchor": null,
    "cluster": {
+    "x": 58.0,
+    "y": 104,
+    "z": -8.0
+   },
+   "evidence": [
+    {
+     "locator": {
+      "corpus": "NA",
+      "file": "data/research/htr_extracts/NL-HaNA_1.04.02_8497_0215.txt",
+      "line_end": 13,
+      "line_start": 13,
+      "volume": "NA8497"
+     },
+     "quote": "Ook zulthan abdul dzjalil neev van radja menangcabou„"
+    }
+   ],
+   "id": "H:ZULTHAN_ABDUL_DZJALIL_NEEV_1704",
+   "identity_status": "UNRESOLVED",
+   "kind": "NAMED_UNBOUND",
+   "label": "Zulthan Abdul Dzjalil, neev van radja menangcabou (1704)",
+   "note": "[pagaruyung_htr_paket_b] [HTR_UNCHECKED] Tercatat dalam daftar hadir Padang (18 Nov 1704) secara terpisah dari utusan Radja Pagaruyung sebagai kemenakan/neef Raja Minangkabau. Status HTR mesin belum cek citra scan.",
+   "period": [
+    1704,
+    1704
+   ],
+   "place_hint": "Pagaruyung",
+   "place_id": "PLACE:PAGARUYUNG",
+   "polity": "MINANGKABAU",
+   "title_line_id": null,
+   "voc": null,
+   "x": 436.0,
+   "y": 104.0,
+   "z": 1.5
+  },
+  {
+   "anchor": null,
+   "cluster": {
     "x": 128.58,
     "y": 106,
     "z": 4.756
@@ -78167,7 +80745,7 @@
    "polity": "INDRAPURA",
    "title_line_id": null,
    "voc": null,
-   "x": 402.4,
+   "x": 437.2,
    "y": 106.0,
    "z": 1.5
   }
@@ -78177,6 +80755,71 @@
   "z_attest": 3.0,
   "z_exonym": -8.0,
   "z_local": 0.0
+ },
+ "math_engine": {
+  "available": true,
+  "pack_file": "data/math_pack.json",
+  "params": {
+   "dedup": {
+    "engine": "fellegi_sunter_em_cannot_link",
+    "max_track_span": 25
+   },
+   "isolate_lod": {
+    "max_year_span": 10,
+    "method": "scipy_complete_linkage"
+   },
+   "layout_3d": {
+    "lam_anchor": 1.5,
+    "place_scale": 1.0,
+    "r_min": 2.4
+   },
+   "time_warp": {
+    "alpha": 0.55,
+    "bw": 0.15
+   },
+   "tree_2d": {
+    "card_h": 72.0,
+    "card_w": 220.0,
+    "engine": "igraph_sugiyama_dummy_vpsc_shelf_16_9",
+    "gap_x": 26.0,
+    "gap_y": 34.0
+   }
+  },
+  "quality_metrics": {
+   "candidates_pruned": 22,
+   "cannot_link_pairs": 107,
+   "cannot_link_violations": 0,
+   "collisions_3d": 0,
+   "iters": 53,
+   "mean_anchor_drift": 1.174,
+   "min_pair_dist": 2.4,
+   "p95_anchor_drift": 2.773,
+   "sumatra_active_holders": 542,
+   "sumatra_bridges": 22,
+   "sumatra_map_collisions_3d": 0,
+   "sumatra_quarantined_holders": 8,
+   "sumatra_regions": 9,
+   "trees_2d_crossings": {
+    "ALL_CONNECTED": 23,
+    "KIN": 0,
+    "PLACE:INDRAPURA": 0,
+    "PLACE:PADANG": 0,
+    "PLACE:PAINAN": 0,
+    "PLACE:SIAK_KUANTAN": 0,
+    "PLACE:SILLIDA": 0,
+    "REGION:AGAM_BATIPUAH": 0,
+    "REGION:BARUS_UTARA": 0,
+    "REGION:DAREK_INTI": 6,
+    "REGION:INDRAPURA_SELATAN": 1,
+    "REGION:PADANG_PAUH": 59,
+    "REGION:PARIAMAN_TIKU": 3,
+    "REGION:RANTAU_TIMUR": 0,
+    "REGION:SALIDO_PAINAN": 40,
+    "REGION:SUNGAI_PAGU_KERINCI": 0,
+    "ZONE:DAREK": 4,
+    "ZONE:PASISIA_UTARA": 0
+   }
+  }
  },
  "multiclaim_keyser": {
   "arenas": [
@@ -78541,13 +81184,241 @@
  },
  "network_metrics": {
   "caution": "Metrik E-I dan Shannon H(t) adalah ukuran deskriptif atas korpus VOC yang dibaca, bergantung pada kepadatan inventaris yang diekstrak, dan bukan bukti hubungan kausal ataupun penyatuan identitas biologis.",
+  "centrality": {
+   "available": true,
+   "caution": "Sentralitas perantara (betweenness) dan modularitas mencerminkan kepadatan atestasi serta garis gelar yang tercatat dalam arsip VOC, bukan peringkat kekuasaan absolut.",
+   "communities": {
+    "groups": [
+     {
+      "community_id": 1,
+      "places": [
+       "Agam",
+       "Barus (Baros)",
+       "Batipuah",
+       "Cottatenga",
+       "Kubuang Tigo Baleh",
+       "Natal",
+       "Pagaruyung",
+       "Priaman / Pariaman",
+       "Singkil",
+       "Tiku",
+       "Ulakan",
+       "VII Koto (Toedjoe Cottas)"
+      ],
+      "size": 12
+     },
+     {
+      "community_id": 2,
+      "places": [
+       "Air Bangis",
+       "Bandar X",
+       "Bayang",
+       "Bonga Passan",
+       "Limo Kaum (limo kouwen / Limacaon)",
+       "Lubuk Alung (Loubou-Alang)",
+       "Painan",
+       "Siguntur (Segoentor)",
+       "Sillida / Salida",
+       "Sungai Pagu",
+       "Sungai Tarap",
+       "Tarusan"
+      ],
+      "size": 12
+     },
+     {
+      "community_id": 3,
+      "places": [
+       "Batangcapas",
+       "Indrapura",
+       "Di luar pesisir barat (Indragiri, Aceh, Jambi)",
+       "Menjuta / Majuta",
+       "Minangkabau (pedalaman)",
+       "Padang",
+       "Pauw / Pauh",
+       "Siak, Patapahan & Kampar",
+       "Suruaso / Saruaso"
+      ],
+      "size": 9
+     }
+    ],
+    "modularity_q": 0.197,
+    "n_communities": 3
+   },
+   "edges_holders": 472,
+   "edges_places": 222,
+   "engine": "networkx 3.7",
+   "nodes_holders": 550,
+   "nodes_places": 33,
+   "top_bridging_holders": [
+    {
+     "betweenness": 0.0041,
+     "degree": 3,
+     "id": "H:PANGLIMA_RADJA_PADANG_1695",
+     "label": "panglima radja",
+     "period": [
+      1695,
+      1695
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.004,
+     "degree": 3,
+     "id": "H:MAHARA_LAUWT_PADANG_1705",
+     "label": "Marah Laut / Mara Laout / Mahara Lauwt",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.004,
+     "degree": 3,
+     "id": "H:PANGLIMA_RADJA_PADANG_1691",
+     "label": "panglima radja",
+     "period": [
+      1691,
+      1691
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.004,
+     "degree": 2,
+     "id": "H:PANGLIMA_RADJA_PADANG_1700",
+     "label": "panglima radja",
+     "period": [
+      1700,
+      1700
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.004,
+     "degree": 2,
+     "id": "H:RADJA_ALAM_PADANG_1700",
+     "label": "Radja Alam",
+     "period": [
+      1700,
+      1700
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.004,
+     "degree": 2,
+     "id": "H:KOLEKTIF_PANGLIMA_PADANG_1704",
+     "label": "1 panglima Padang (kolektif)",
+     "period": [
+      1704,
+      1704
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.0039,
+     "degree": 2,
+     "id": "H:KOLEKTIF_PANGLIMA_PADANG_1705",
+     "label": "1 panglima Padang (kolektif)",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.0039,
+     "degree": 3,
+     "id": "H:PANGLIMA_RADJA_PADANG_1688",
+     "label": "panglima radja",
+     "period": [
+      1688,
+      1688
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.0038,
+     "degree": 2,
+     "id": "H:RADJA_ALAM_PADANG_1705",
+     "label": "Radja Alam",
+     "period": [
+      1705,
+      1705
+     ],
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.0037,
+     "degree": 3,
+     "id": "H:PANGLIMA_RADJA_PADANG_1684",
+     "label": "Panglima Radja van Padang",
+     "period": [
+      1684,
+      1684
+     ],
+     "place_id": "PLACE:PADANG"
+    }
+   ],
+   "top_bridging_places": [
+    {
+     "betweenness": 0.1374,
+     "degree": 25,
+     "label": "Sillida / Salida",
+     "place_id": "PLACE:SILLIDA"
+    },
+    {
+     "betweenness": 0.1019,
+     "degree": 27,
+     "label": "Padang",
+     "place_id": "PLACE:PADANG"
+    },
+    {
+     "betweenness": 0.0862,
+     "degree": 21,
+     "label": "Painan",
+     "place_id": "PLACE:PAINAN"
+    },
+    {
+     "betweenness": 0.0751,
+     "degree": 26,
+     "label": "Bayang",
+     "place_id": "PLACE:BAYANG"
+    },
+    {
+     "betweenness": 0.0635,
+     "degree": 17,
+     "label": "Ulakan",
+     "place_id": "PLACE:ULAKAN"
+    },
+    {
+     "betweenness": 0.0625,
+     "degree": 16,
+     "label": "Batipuah",
+     "place_id": "PLACE:BATIPUAH"
+    },
+    {
+     "betweenness": 0.031,
+     "degree": 22,
+     "label": "Priaman / Pariaman",
+     "place_id": "PLACE:PRIAMAN"
+    },
+    {
+     "betweenness": 0.0279,
+     "degree": 16,
+     "label": "Indrapura",
+     "place_id": "PLACE:INDRAPURA"
+    }
+   ]
+  },
   "cross_model_note": "Metrik jaringan deskriptif ini mendampingi halaman /riset/pemodelan/ (Model 2 Rantai Markov dalam audit denominator dan Model 3 jalur temporal deskriptif bebas-jitter; jalur Hawkes waktu-titik terdahulu berstatus arsip eksploratif).",
   "ei_index": {
    "kin_by_place": {
-    "ei_index": -0.061,
-    "external_ties": 23,
-    "internal_ties": 26,
-    "total_ties": 49
+    "ei_index": -0.159,
+    "external_ties": 29,
+    "internal_ties": 40,
+    "total_ties": 69
    },
    "political_by_period": [
     {
@@ -78590,6 +81461,18 @@
    "ei_index": "EI = (E - I) / (E + I), rentang [-1, +1]; -1 = seluruh ikatan di dalam blok sendiri, +1 = seluruh ikatan lintas blok.",
    "shannon_entropy": "H(t) = -sum(p_i * log2(p_i)) dalam bit; J(t) = H(t) / log2(K) kemerataan [0, 1] (0 = terpusat pada 1 simpul, 1 = terbagi merata lintas K simpul)."
   },
+  "scipy_checks": {
+   "available": true,
+   "odds_ratio": 0.565,
+   "p_value": 0.185434,
+   "table": {
+    "post_external": 85,
+    "post_internal": 24,
+    "pre_external": 69,
+    "pre_internal": 11
+   },
+   "test": "Fisher exact (ikatan politik eksternal vs internal: 1664+ vs <=1663)"
+  },
   "shannon_entropy": {
    "geo_by_decade": [
     {
@@ -78609,11 +81492,11 @@
      "start_year": 1630
     },
     {
-     "active_places": 7,
+     "active_places": 8,
      "decade": "1640-an",
-     "evenness_j": 0.817,
-     "n_records": 74,
-     "shannon_entropy_bits": 2.294,
+     "evenness_j": 0.788,
+     "n_records": 75,
+     "shannon_entropy_bits": 2.365,
      "start_year": 1640
     },
     {
@@ -78633,75 +81516,75 @@
      "start_year": 1660
     },
     {
-     "active_places": 18,
+     "active_places": 19,
      "decade": "1670-an",
-     "evenness_j": 0.795,
-     "n_records": 185,
-     "shannon_entropy_bits": 3.316,
+     "evenness_j": 0.792,
+     "n_records": 188,
+     "shannon_entropy_bits": 3.364,
      "start_year": 1670
     },
     {
-     "active_places": 24,
+     "active_places": 26,
      "decade": "1680-an",
-     "evenness_j": 0.886,
-     "n_records": 118,
-     "shannon_entropy_bits": 4.061,
+     "evenness_j": 0.887,
+     "n_records": 122,
+     "shannon_entropy_bits": 4.169,
      "start_year": 1680
     },
     {
      "active_places": 12,
      "decade": "1690-an",
-     "evenness_j": 0.895,
-     "n_records": 25,
-     "shannon_entropy_bits": 3.209,
+     "evenness_j": 0.907,
+     "n_records": 27,
+     "shannon_entropy_bits": 3.25,
      "start_year": 1690
     },
     {
-     "active_places": 15,
+     "active_places": 16,
      "decade": "1700-an",
-     "evenness_j": 0.658,
-     "n_records": 72,
-     "shannon_entropy_bits": 2.571,
+     "evenness_j": 0.672,
+     "n_records": 76,
+     "shannon_entropy_bits": 2.688,
      "start_year": 1700
     },
     {
-     "active_places": 21,
+     "active_places": 25,
      "decade": "1710-an",
-     "evenness_j": 0.808,
-     "n_records": 135,
-     "shannon_entropy_bits": 3.549,
+     "evenness_j": 0.807,
+     "n_records": 147,
+     "shannon_entropy_bits": 3.75,
      "start_year": 1710
     },
     {
-     "active_places": 14,
+     "active_places": 15,
      "decade": "1720-an",
-     "evenness_j": 0.861,
-     "n_records": 33,
-     "shannon_entropy_bits": 3.277,
+     "evenness_j": 0.854,
+     "n_records": 36,
+     "shannon_entropy_bits": 3.336,
      "start_year": 1720
     },
     {
      "active_places": 7,
      "decade": "1730-an",
-     "evenness_j": 0.971,
-     "n_records": 9,
-     "shannon_entropy_bits": 2.725,
+     "evenness_j": 0.943,
+     "n_records": 10,
+     "shannon_entropy_bits": 2.646,
      "start_year": 1730
     },
     {
-     "active_places": 6,
+     "active_places": 7,
      "decade": "1740-an",
-     "evenness_j": 0.976,
-     "n_records": 10,
-     "shannon_entropy_bits": 2.522,
+     "evenness_j": 0.969,
+     "n_records": 13,
+     "shannon_entropy_bits": 2.719,
      "start_year": 1740
     },
     {
-     "active_places": 14,
+     "active_places": 17,
      "decade": "1750-an",
-     "evenness_j": 0.969,
-     "n_records": 21,
-     "shannon_entropy_bits": 3.69,
+     "evenness_j": 0.957,
+     "n_records": 27,
+     "shannon_entropy_bits": 3.912,
      "start_year": 1750
     },
     {
@@ -78719,6 +81602,22 @@
      "n_records": 1,
      "shannon_entropy_bits": -0.0,
      "start_year": 1770
+    },
+    {
+     "active_places": 1,
+     "decade": "1780-an",
+     "evenness_j": 0.0,
+     "n_records": 2,
+     "shannon_entropy_bits": -0.0,
+     "start_year": 1780
+    },
+    {
+     "active_places": 1,
+     "decade": "1790-an",
+     "evenness_j": 0.0,
+     "n_records": 1,
+     "shannon_entropy_bits": -0.0,
+     "start_year": 1790
     }
    ],
    "multiclaim_keyser_1680_1692": {
@@ -78759,61 +81658,6 @@
     }
    ]
   }
- },
- "northern_and_east_rantau_1683_1764": {
-  "label": "Koridor Utara (Pariaman–Tiku–Barus–Agam) & Rantau Timur (Lima Puluh Kota–Patapahan–Siak)",
-  "note": "Integrasi HTR SWK (8491–8569), HTR Malaka–Siak (8064, 8589–8651), GM V:227, Westenenk (1918), Marsden (1811), dan kerangka antropologis Zainal Arifin (2017).",
-  "rows": [
-   {
-    "actor": "Dato Bendahara Patapahan",
-    "locator": "NA 8589_0076, 0103",
-    "polity": "Patapahan–Siak–Malaka",
-    "role": "Menolak surat Laksamana Johor; hanya melapor ke Pagaruyung",
-    "year": "1683"
-   },
-   {
-    "actor": "Sultan Bongsoe & Panglima Radja",
-    "locator": "NA 8064_0178",
-    "polity": "Siak–Malaka",
-    "role": "Tuntutan atas Siak & kesaksian misi Thomas Dias ke Kuantan",
-    "year": "1685"
-   },
-   {
-    "actor": "Panglima Radja Ebrahim",
-    "locator": "NA 8491_0019; CD6 L3221",
-    "polity": "Tiku",
-    "role": "Eerste regent representerende d'E. Comp. tot Ticouw + 6 Penghulu",
-    "year": "1686"
-   },
-   {
-    "actor": "Hoofdnegeri Lima Puluh Kota",
-    "locator": "GM V:227 (L10761-10780)",
-    "polity": "Lima Puluh Kota & Ulakan–Agam",
-    "role": "Tawaran pasokan emas di tengah konflik tol Ulakan–Agam",
-    "year": "1688"
-   },
-   {
-    "actor": "Radja Baros (putra Radja Lelewangsa) & Radja Ibrahim van Batoe",
-    "locator": "NA 8503_0062; NA 8510_0060",
-    "polity": "Barus & Pariaman",
-    "role": "Daur-ulang dinasti buangan Barus; pemakzulan & pardon Pariaman",
-    "year": "1712"
-   },
-   {
-    "actor": "Orang Kaya Balee vs Radja Baros",
-    "locator": "NA 8524_0218, 0395",
-    "polity": "Barus",
-    "role": "Dilema wel de bequaamste vs penghormatan sekutu lama",
-    "year": "1731"
-   },
-   {
-    "actor": "VOC Padang vs jalur timur",
-    "locator": "NA 8552_0360; NA 8569_0087",
-    "polity": "Patapahan–Kampar–Siak",
-    "role": "Desakan menutup jalan Patapahan agar emas tidak mengalir ke timur",
-    "year": "1752"
-   }
-  ]
  },
  "notice": "Pohon adat kandidat dari sumber VOC. Garis gelar bukan orang; pemegang adalah atestasi pada satu waktu. Tautan 'mungkin sama' dan alias bukan identitas; tidak ada identitas yang dikonfirmasi. Istilah kerabat Belanda adalah lapisan sumber, bukan silsilah adat terkonfirmasi.",
  "office_statements": [
@@ -82868,7 +85712,7 @@
    "label": "Tarusan & Siguntur",
    "last_year": 1767,
    "n_attestations": 8,
-   "n_holders": 22,
+   "n_holders": 26,
    "order": 1,
    "place_ids": [
     "PLACE:TARUSAN",
@@ -82884,7 +85728,7 @@
    "label": "Bayang & Lumpo",
    "last_year": 1726,
    "n_attestations": 27,
-   "n_holders": 8,
+   "n_holders": 9,
    "order": 2,
    "place_ids": [
     "PLACE:BAYANG"
@@ -82897,9 +85741,9 @@
    "focus_id": "PLACE:SILLIDA",
    "id": "PAKSI_3_SALIDO",
    "label": "Enklave Salido & Pulau Cingkuk",
-   "last_year": 1755,
+   "last_year": 1759,
    "n_attestations": 70,
-   "n_holders": 30,
+   "n_holders": 33,
    "order": 3,
    "place_ids": [
     "PLACE:SILLIDA"
@@ -82914,7 +85758,7 @@
    "label": "Painan & Bungo Pasang",
    "last_year": 1762,
    "n_attestations": 32,
-   "n_holders": 12,
+   "n_holders": 13,
    "order": 4,
    "place_ids": [
     "PLACE:PAINAN",
@@ -82946,7 +85790,7 @@
    "label": "Air Haji (Zona Penyangga VOC)",
    "last_year": 1712,
    "n_attestations": 4,
-   "n_holders": 5,
+   "n_holders": 6,
    "order": 6,
    "place_ids": [
     "PLACE:BANDAR_X"
@@ -88974,10 +91818,10 @@
    "id": "PLACE:SILLIDA",
    "label": "Sillida / Salida",
    "lane_z": 4,
-   "last_year": 1755,
+   "last_year": 1759,
    "n_attestations": 70,
    "n_graf_v2": 0,
-   "n_holders": 30,
+   "n_holders": 33,
    "pattern": "[sz]ill?[ie]da|selida|sileda|salida|salido|cillida",
    "researcher_glosses": [
     {
@@ -89123,7 +91967,7 @@
    "last_year": 1762,
    "n_attestations": 30,
    "n_graf_v2": 0,
-   "n_holders": 10,
+   "n_holders": 11,
    "pattern": "pa[iy]n[ae]n|pienen|pynang|pynen|peynang|paijnang|pajenan|payenang|pajnan|4\\s*kwartier",
    "researcher_glosses": [],
    "slot_x": 74,
@@ -89160,10 +92004,10 @@
    "id": "PLACE:PADANG",
    "label": "Padang",
    "lane_z": 4,
-   "last_year": 1767,
+   "last_year": 1793,
    "n_attestations": 95,
    "n_graf_v2": 0,
-   "n_holders": 126,
+   "n_holders": 133,
    "pattern": "padang|padaug|padatig",
    "researcher_glosses": [],
    "slot_x": 38,
@@ -89256,16 +92100,16 @@
    "zone": "PASISIA_UTARA"
   },
   {
-   "first_year": 1687,
+   "first_year": 1683,
    "gloss": "Suruaso (Saruaso), pusat salah satu cabang keluarga penguasa Minangkabau (bergantian dengan Pagarujung sekitar 1680); Putri Djamilan = gelar ibu para penguasa kedua tempat (catatan editor GM VII, baris 859 dan 4516); 'Surasoan' tidak termasuk (gelar kehormatan Banten)",
    "graf_v2_place_id": "PL-SURUASO",
    "id": "PLACE:SURUASO",
    "label": "Suruaso / Saruaso",
    "lane_z": -8,
-   "last_year": 1721,
+   "last_year": 1752,
    "n_attestations": 0,
    "n_graf_v2": 0,
-   "n_holders": 9,
+   "n_holders": 13,
    "pattern": "suruas+o|saruas+o|soeroeas+o",
    "researcher_glosses": [],
    "slot_x": 50,
@@ -89327,7 +92171,7 @@
    "last_year": 1757,
    "n_attestations": 1,
    "n_graf_v2": 0,
-   "n_holders": 1,
+   "n_holders": 6,
    "pattern": "(?:sungai|sungei|songy|songey|soungy|soengai)\\s*tara[pb]|(?:songy|soungy|songij|iongij)\\s*tr?o?a[pb]",
    "researcher_glosses": [],
    "slot_x": 34,
@@ -89348,7 +92192,7 @@
    "last_year": 1779,
    "n_attestations": 17,
    "n_graf_v2": 0,
-   "n_holders": 5,
+   "n_holders": 7,
    "pattern": "songy|songey|sungai\\s*pagu|pagou|zongipago",
    "researcher_glosses": [
     {
@@ -89398,7 +92242,7 @@
    "last_year": 1767,
    "n_attestations": 0,
    "n_graf_v2": 0,
-   "n_holders": 12,
+   "n_holders": 15,
    "pattern": "s[ei]go[eu]nt[eo]u?r|siguntur|pegoeintour|sagounter|regontor|higontor",
    "researcher_glosses": [
     {
@@ -89427,7 +92271,7 @@
    "last_year": 1767,
    "n_attestations": 8,
    "n_graf_v2": 0,
-   "n_holders": 10,
+   "n_holders": 11,
    "pattern": "tarus|troes+an|trous+an|troessang|trusan|trou?sh?an",
    "researcher_glosses": [
     {
@@ -89472,7 +92316,7 @@
    "last_year": 1726,
    "n_attestations": 27,
    "n_graf_v2": 0,
-   "n_holders": 8,
+   "n_holders": 9,
    "pattern": "b[aq][yj]ang",
    "researcher_glosses": [],
    "slot_x": 68,
@@ -89624,7 +92468,7 @@
    "last_year": 1737,
    "n_attestations": 0,
    "n_graf_v2": 17,
-   "n_holders": 1,
+   "n_holders": 2,
    "pattern": "air\\s*haji|airha\\(\\^i|aijerhadja",
    "researcher_glosses": [],
    "slot_x": 122,
@@ -89722,7 +92566,7 @@
    "last_year": 1757,
    "n_attestations": 0,
    "n_graf_v2": 11,
-   "n_holders": 0,
+   "n_holders": 1,
    "pattern": "toedj[ou]e?\\s*[ck]ott?a|toesjoe\\s*cotta|tousjou\\s*cotta|toije\\s*kotta|\\bvii\\s*koto\\b",
    "researcher_glosses": [],
    "slot_x": 20,
@@ -89764,6 +92608,25 @@
    "pattern": "\\bdann?auw(?:ers)?\\b|danau\\s*maninjau",
    "researcher_glosses": [],
    "slot_x": 10,
+   "source_forms": [],
+   "status": "SUMBER",
+   "variants": [],
+   "zone": "DAREK"
+  },
+  {
+   "first_year": 1600,
+   "gloss": "Pagaruyung (pusat Darek; atestasi utusan resmi & korespondensi)",
+   "graf_v2_place_id": "PL-PAGARUYUNG",
+   "id": "PLACE:PAGARUYUNG",
+   "label": "Pagaruyung",
+   "lane_z": -8,
+   "last_year": 1785,
+   "n_attestations": 0,
+   "n_graf_v2": 108,
+   "n_holders": 11,
+   "pattern": "\\bpagaruyung\\b",
+   "researcher_glosses": [],
+   "slot_x": 58,
    "source_forms": [],
    "status": "SUMBER",
    "variants": [],
@@ -90109,7 +92972,7 @@
    "last_year": 1755,
    "n_attestations": 1,
    "n_graf_v2": 0,
-   "n_holders": 5,
+   "n_holders": 6,
    "pattern": "ulakan|olakan|ou?lacc?[ak]n?|ulaka\\b|vlakan",
    "researcher_glosses": [],
    "slot_x": 20,
@@ -90145,6 +93008,25 @@
     "Corintijs gebergte"
    ],
    "zone": "DAREK"
+  },
+  {
+   "first_year": 1663,
+   "gloss": "Koridor Rantau Timur (Lima Puluh Kota–Patapahan–Kampar–Siak–Kuantan)",
+   "graf_v2_place_id": "PL-SIAK_KUANTAN",
+   "id": "PLACE:SIAK_KUANTAN",
+   "label": "Siak, Patapahan & Kampar",
+   "lane_z": -18,
+   "last_year": 1785,
+   "n_attestations": 0,
+   "n_graf_v2": 12,
+   "n_holders": 1,
+   "pattern": "patapahan|petapahan|\\bsiak\\b|\\bsijak\\b|\\bkampar\\b|\\bkuantan\\b|lima\\s*puluh",
+   "researcher_glosses": [],
+   "slot_x": 22,
+   "source_forms": [],
+   "status": "SUMBER",
+   "variants": [],
+   "zone": "RANTAU_LUAR"
   },
   {
    "first_year": 1637,
@@ -90318,25 +93200,6 @@
    "zone": "ENKLAVE_SELATAN"
   },
   {
-   "first_year": 1600,
-   "gloss": "Pagaruyung (muncul 1641–1685 di Rantau Timur, episodik 1686–1687 di Barat)",
-   "graf_v2_place_id": "PL-PAGARUYUNG",
-   "id": "PLACE:PAGARUYUNG",
-   "label": "Pagaruyung",
-   "lane_z": -8,
-   "last_year": 1785,
-   "n_attestations": 0,
-   "n_graf_v2": 108,
-   "n_holders": 0,
-   "pattern": "",
-   "researcher_glosses": [],
-   "slot_x": 58,
-   "source_forms": [],
-   "status": "KORPUS_CETAK",
-   "variants": [],
-   "zone": "DAREK"
-  },
-  {
    "first_year": 1687,
    "gloss": "Padang Ganting (Tuan Kadi & doktrin kesetaraan kuasa 'een gelijck gesag' 1702)",
    "graf_v2_place_id": "PL-PADANG_GANTING",
@@ -90407,25 +93270,6 @@
    "pattern": "",
    "researcher_glosses": [],
    "slot_x": 68,
-   "source_forms": [],
-   "status": "KORPUS_CETAK",
-   "variants": [],
-   "zone": "RANTAU_LUAR"
-  },
-  {
-   "first_year": 1663,
-   "gloss": "Siak–Petapahan–Kuantan (jalur Thomas Dias 1684 & Siak 1683–1685)",
-   "graf_v2_place_id": "PL-SIAK_KUANTAN",
-   "id": "PLACE:SIAK_KUANTAN",
-   "label": "Siak & Kuantan",
-   "lane_z": -18,
-   "last_year": 1785,
-   "n_attestations": 0,
-   "n_graf_v2": 12,
-   "n_holders": 0,
-   "pattern": "",
-   "researcher_glosses": [],
-   "slot_x": 22,
    "source_forms": [],
    "status": "KORPUS_CETAK",
    "variants": [],
@@ -96780,6 +99624,10 @@
     {
      "basis": "TUMPANG_LOKATOR",
      "holder_id": "H:RADJA_JAMBY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:SOUTAN_AMAS_PADANG_1711"
     }
    ],
    "id": "PO053",
@@ -96806,6 +99654,10 @@
     {
      "basis": "TUMPANG_LOKATOR",
      "holder_id": "H:RADJA_JAMBY_PADANG_1711"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:SOUTAN_AMAS_PADANG_1711"
     }
    ],
    "id": "PO054",
@@ -97260,6 +100112,10 @@
     {
      "basis": "TUMPANG_LOKATOR",
      "holder_id": "H:KOLEKTIF_PANGLIMA_PADANG_1712"
+    },
+    {
+     "basis": "TUMPANG_LOKATOR",
+     "holder_id": "H:RADJA_ITAM_TARUSAN_1712"
     }
    ],
    "id": "PO065",
@@ -97632,6 +100488,8 @@
     "event_rupture": true,
     "id": "TLF-02",
     "locator": "GM VI L5770, L27364; NL-HaNA 1.04.02 inv. 8498_0015-0017; 8505_0029",
+    "matched_holder_id": "H:PANGLIMA_RADJA_PADANG_1688",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Panglima Radja Alam I (Padang)",
     "outcome": "DIMAKZULKAN_AFGESET",
     "outcome_label": "Dimakzulkan VOC (1705; wafat 15 Feb 1709)",
@@ -97645,6 +100503,8 @@
     "event_rupture": true,
     "id": "TLF-03",
     "locator": "GM VI L16259; CD4 DCXXXII; NL-HaNA 1.04.02 inv. 8504_0180-0186",
+    "matched_holder_id": "H:MAHARA_LAUWT_PADANG_1705",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Marah Laut / Mahara Lauwt (Padang)",
     "outcome": "DIBUANG_POLITIK",
     "outcome_label": "Gugatan 10 penghulu & pembuangan ke Banda (1713)",
@@ -97659,6 +100519,8 @@
     "event_rupture": false,
     "id": "TLF-04",
     "locator": "NL-HaNA 1.04.02 inv. 8492_0275; 8564_0133",
+    "matched_holder_id": "H:SIRY_NARA_SILLIDA_1672",
+    "matched_place_id": "PLACE:SILLIDA",
     "name": "Gouverneur / Panglima Dato Siri Nara (Salido)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Gelar Gouverneur/Panglima Salido bertahan hingga 1759",
@@ -97672,6 +100534,8 @@
     "event_rupture": false,
     "id": "TLF-05",
     "locator": "Vogel L13914; NL-HaNA 1.04.02 inv. 8521_0082",
+    "matched_holder_id": "H:RADJA_NANGSATTI_SILLIDA_1728",
+    "matched_place_id": "PLACE:SILLIDA",
     "name": "Radja Nangsattij (Muaro Tambang Salido)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Wafat di jabatan (diganti pemuda Padang 1729)",
@@ -97686,6 +100550,8 @@
     "event_rupture": true,
     "id": "TLF-06",
     "locator": "NL-HaNA 1.04.02 inv. 8564_0133",
+    "matched_holder_id": "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+    "matched_place_id": "PLACE:SUNGAI_PAGU",
     "name": "Datoe Moeda & Bandahara Hitam (Salido)",
     "outcome": "MENGUNGSI_ATAU_HILANG",
     "outcome_label": "Menetap di Sungai Pagu (dimohonkan pulang 1759)",
@@ -97699,6 +100565,8 @@
     "event_rupture": false,
     "id": "TLF-07",
     "locator": "DR 1663 L4479; CD3 L11805; inv. 8492_0275",
+    "matched_holder_id": "H:SULTHAN_SAMPOURNA_RADJA_CARBOU_1681",
+    "matched_place_id": "PLACE:PAINAN",
     "name": "Sultan Samporna / Radja Carbouw I (Painan)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Wafat sebelum 1712",
@@ -97712,6 +100580,8 @@
     "event_rupture": false,
     "id": "TLF-08",
     "locator": "NL-HaNA 1.04.02 inv. 8503_0020 & 0240",
+    "matched_holder_id": "H:SOUTAN_AMAS_PADANG_1711",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Soutan Tjaja Lading (Painan)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Menjabat pasca-1712",
@@ -97725,6 +100595,8 @@
     "event_rupture": true,
     "id": "TLF-09",
     "locator": "NL-HaNA 1.04.02 inv. 8543_0152; 8544_0162",
+    "matched_holder_id": "H:RADJA_ALAM_II_PADANG_1745",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Radja Carbouw II (Painan)",
     "outcome": "DIBUANG_POLITIK",
     "outcome_label": "Dibuang ke Batavia via Pulau Cingkuk (1743)",
@@ -97738,6 +100610,8 @@
     "event_rupture": false,
     "id": "TLF-10",
     "locator": "GM V L33267; inv. 8495_0107; 8496_0054",
+    "matched_holder_id": "H:SULTAN_MANGSORSA_INDRAPURA_1692",
+    "matched_place_id": "PLACE:INDRAPURA",
     "name": "Sultan Mansur Sjah (Indrapura)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Diperiksa di Padang lalu kembali ke Indrapura",
@@ -97751,6 +100625,8 @@
     "event_rupture": false,
     "id": "TLF-11",
     "locator": "GM VI L13728; inv. 8549_0374; CD6 L2591",
+    "matched_holder_id": "H:RADJA_PASISIR_INDRAPURA_1704",
+    "matched_place_id": "PLACE:INDRAPURA",
     "name": "Radja Pasisir / Sultan Muhammad Sjah II (Indrapura)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Memerintah lintas perwalian regent hingga kontrak 1756",
@@ -97764,6 +100640,8 @@
     "event_rupture": false,
     "id": "TLF-12",
     "locator": "NL-HaNA 1.04.02 inv. 8498_0006; 8501_0254",
+    "matched_holder_id": "H:SRI_NARA_NOPLACE_1718",
+    "matched_place_id": "PLACE:SILLIDA",
     "name": "Siri Amar (Pariaman)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Tercatat berkorespondensi dengan Padang",
@@ -97777,6 +100655,8 @@
     "event_rupture": true,
     "id": "TLF-13",
     "locator": "NL-HaNA 1.04.02 inv. 8509_0188; 8510_0060",
+    "matched_holder_id": "H:RADJA_IBRAHIM_PRIAMAN_1711",
+    "matched_place_id": "PLACE:PRIAMAN",
     "name": "Radja Ibrahim van Batoe (Pariaman)",
     "outcome": "DIMAKZULKAN_AFGESET",
     "outcome_label": "Dimakzulkan 1712 (pardon bersyarat 1721)",
@@ -97790,6 +100670,8 @@
     "event_rupture": false,
     "id": "TLF-14",
     "locator": "NL-HaNA 1.04.02 inv. 8491_0019",
+    "matched_holder_id": "H:RADJA_EBRAHIM_TIKU_1695",
+    "matched_place_id": "PLACE:TIKU",
     "name": "Panglima Radja Ebrahim (Tiku)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Menjabat hingga kontrak baru Tiku 1712",
@@ -97803,6 +100685,8 @@
     "event_rupture": true,
     "id": "TLF-15",
     "locator": "NL-HaNA 1.04.02 inv. 8503_0100; 8504_0281",
+    "matched_holder_id": "H:RADJA_ADIL_MAJULTE_1716",
+    "matched_place_id": "PLACE:MENJUTA",
     "name": "Radja Malaspa / Mappappa (Tiku)",
     "outcome": "MENGUNGSI_ATAU_HILANG",
     "outcome_label": "Berlayar sembunyi-sembunyi & hilang di Pagai (1713)",
@@ -97816,6 +100700,8 @@
     "event_rupture": false,
     "id": "TLF-16",
     "locator": "NL-HaNA 1.04.02 inv. 8503_0062; 8524_0218",
+    "matched_holder_id": "H:RADJA_BAROS_BAROS_1707",
+    "matched_place_id": "PLACE:BAROS",
     "name": "Radja Baros / Mage de Radin (Barus)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Sekutu lama VOC hingga suksesi 1731",
@@ -97829,6 +100715,8 @@
     "event_rupture": true,
     "id": "TLF-17",
     "locator": "NL-HaNA 1.04.02 inv. 8501_0012; 8503_0064",
+    "matched_holder_id": "H:MANGAT_SOUCA_BAROS_1709",
+    "matched_place_id": "PLACE:BAROS",
     "name": "Magat Souka (Barus -> Singkil)",
     "outcome": "DIBUANG_POLITIK",
     "outcome_label": "Dibuang dari Barus, bersekutu dengan Batak Dairi di Singkil",
@@ -97842,6 +100730,8 @@
     "event_rupture": false,
     "id": "TLF-18",
     "locator": "NL-HaNA 1.04.02 inv. 8589_0076; 8591_0084; 8602_0078",
+    "matched_holder_id": "H:DATO_BENDAHARA_PATAPAHAN_1683",
+    "matched_place_id": "PLACE:SIAK_KUANTAN",
     "name": "Dato Bendahara Patapahan (Rantau Timur)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Otonom dari VOC Padang; melapor ke Pagaruyung & berdagang ke Malaka",
@@ -97855,6 +100745,8 @@
     "event_rupture": false,
     "id": "TLF-19",
     "locator": "NL-HaNA 1.04.02 inv. 8377_0171; inv. 8505_0029",
+    "matched_holder_id": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Radja Darat (Padang)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Menjabat sejak 1714 setelah sebelumnya Datu Bandhara (1705)",
@@ -97868,6 +100760,8 @@
     "event_rupture": true,
     "id": "TLF-20",
     "locator": "GM VIII 27 Mar 1726 L2179-2180",
+    "matched_holder_id": "H:PANGLIMA_DIRADJA_PADANG_1725",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Panglima Diradja (Padang)",
     "outcome": "DIBUANG_POLITIK",
     "outcome_label": "Dikirim ke Batavia atas kesaksian 10 penghulu Padang (1726)",
@@ -97881,6 +100775,8 @@
     "event_rupture": false,
     "id": "TLF-21",
     "locator": "GM XI L12427; GM XII L26268",
+    "matched_holder_id": "H:RADJA_ALAM_II_PADANG_1745",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Radja Alam II (Padang)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Mengundurkan diri karena usia lanjut (17 Mar 1755)",
@@ -97894,6 +100790,8 @@
     "event_rupture": false,
     "id": "TLF-22",
     "locator": "GM XII L26268-26269; NL-HaNA 1.04.02 inv. 8557_0293",
+    "matched_holder_id": "H:RADJA_LINGANG_PADANG_1755",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Radja Lingang (Padang)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Wafat di jabatan (15 Nov 1756)",
@@ -97907,6 +100805,8 @@
     "event_rupture": false,
     "id": "TLF-23",
     "locator": "GM XIII L7270-7271; NL-HaNA 1.04.02 inv. 8559_0016-0017",
+    "matched_holder_id": "H:RADJA_MANGSOR_PADANG_1756",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Radja Mangsor (Padang)",
     "outcome": "WAFAT_ATAU_SELESAI",
     "outcome_label": "Diangkat Nov 1756 bersama wackiel bandhara Marah Indo",
@@ -97920,6 +100820,8 @@
     "event_rupture": false,
     "id": "TLF-24",
     "locator": "NL-HaNA 1.04.02 inv. 8569_0184",
+    "matched_holder_id": "H:SOETAN_BASAR_PADANG_1762",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Soetan Basar (Padang)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Menjabat sejak 15 Mar 1762 (bekwaam tot Comp. dienst)",
@@ -97934,6 +100836,8 @@
     "event_rupture": false,
     "id": "TLF-25",
     "locator": "NL-HaNA 1.04.02 inv. 8491_0099; 8492_0045; GM V L10803; GM VI L36619",
+    "matched_holder_id": "H:RADJA_ITAM_TROUSSANG_1716",
+    "matched_place_id": "PLACE:TARUSAN",
     "name": "Radja Tarusan / Radja Itam & Panglima Bayang",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Terpisah dari Panglima Padang (1688) hingga konflik 1712",
@@ -97947,6 +100851,8 @@
     "event_rupture": false,
     "id": "TLF-26",
     "locator": "NL-HaNA 1.04.02 inv. 8490_0346; inv. 8491_0097",
+    "matched_holder_id": "H:RADJA_ALAM_NOPLACE_1721",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Radja Air Haji / Nachoda Intche Alam",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Diangkat Komisaris Laurens Pit (1685)",
@@ -97961,6 +100867,8 @@
     "event_rupture": false,
     "id": "TLF-27",
     "locator": "NL-HaNA 1.04.02 inv. 8502_0214; inv. 8503_0266",
+    "matched_holder_id": "H:EMPAT_HOOFTREGENTEN_SONGY_PAGY_1713",
+    "matched_place_id": "PLACE:SUNGAI_PAGU",
     "name": "4 Hoofdregenten Sungai Pagu (4 Suku)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Empat hoofdregenten suku Kampai, Melayu, Panai, Tigo Lareh",
@@ -97974,6 +100882,8 @@
     "event_rupture": true,
     "id": "TLF-28",
     "locator": "CD2 L22164; DR 1679; NL-HaNA 1.04.02 inv. 8503_0062",
+    "matched_holder_id": "H:PANGLIMA_RADJA_PADANG_1683",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Panglima Radja Lelewangsa (Barus)",
     "outcome": "DIBUANG_POLITIK",
     "outcome_label": "Dibuang VOC sebelum digantikan putranya Mage de Radin",
@@ -97988,6 +100898,8 @@
     "event_rupture": false,
     "id": "TLF-29",
     "locator": "CD2 L20322-20337; CD3 CDLXXIV",
+    "matched_holder_id": "H:RADJA_EBRAHIM_TIKU_1695",
+    "matched_place_id": "PLACE:TIKU",
     "name": "Maradja Nenda & Radja Ebrahim (Pariaman)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Pemimpin awal 12 Landregenten Pariaman",
@@ -98002,6 +100914,8 @@
     "event_rupture": true,
     "id": "TLF-30",
     "locator": "GM V L6469; CD3 CDXCVII; NL-HaNA 1.04.02 inv. 8492_0078-0081",
+    "matched_holder_id": "H:RADJAS_DUACHELAS_LIMO_KAUM_1686_1687",
+    "matched_place_id": "PLACE:LIMO_KAUM",
     "name": "Rajo Duo Selo / Radjas Duachelas (Limo Kaum)",
     "outcome": "DIBUANG_POLITIK",
     "outcome_label": "Disergap VOC di rumah Panglima Siri Nara Salido (27 Jan 1687)",
@@ -98029,6 +100943,8 @@
     "event_rupture": false,
     "id": "TLF-32",
     "locator": "CD4 L21379; GM VII L825, L2494; inv. 8504_0165-0332",
+    "matched_holder_id": "H:RADJA_GAGAR_ALAM_MINANGKABAU_1714",
+    "matched_place_id": "PLACE:MINANGKABAU",
     "name": "Radja Gagar Alam & Puteri Jamilan (Pagaruyung)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Mengirim surat damai & mengukuhkan bevelbrief ke pesisir (1714)",
@@ -98042,6 +100958,8 @@
     "event_rupture": false,
     "id": "TLF-33",
     "locator": "GM VII L825, L17404, L24394; inv. 8504_0285",
+    "matched_holder_id": "H:RADJA_SURUASO_SURUASO_1719",
+    "matched_place_id": "PLACE:SURUASO",
     "name": "Radja Suruaso (Suruaso-Sungai Tarap)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Sejajar dengan Radja Gagar Alam; berselisih dengan Limo Kaum (1721)",
@@ -98055,6 +100973,8 @@
     "event_rupture": true,
     "id": "TLF-34",
     "locator": "E. Netscher 1881; Kathirithamby 1965 hlm. 318",
+    "matched_holder_id": "H:PANGLIMA_RADJA_DJALIL_PADANG_1781_1782",
+    "matched_place_id": "PLACE:PADANG",
     "name": "Panglima Radja Djalil / Jelel (Padang)",
     "outcome": "DIMAKZULKAN_AFGESET",
     "outcome_label": "Digulingkan penduduk Pauh & Koto Tangah pasca-evakuasi EIC (Mar 1782)",
@@ -98069,6 +100989,8 @@
     "event_rupture": false,
     "id": "TLF-35",
     "locator": "NL-HaNA 1.04.02 inv. 8577_0063",
+    "matched_holder_id": "H:DATO_NANSATIE_SUNGAI_PAGU_1779",
+    "matched_place_id": "PLACE:SUNGAI_PAGU",
     "name": "Dato Nansatie & 4 Regent Sungai Pagu (1779)",
     "outcome": "MENJABAT_ATAU_OTONOM",
     "outcome_label": "Menandatangani kesaksian bersumpah di hadapan F. van Kempen (1779)",
@@ -98174,6 +101096,144 @@
     "english_natal_bengkulu": 100
    },
    "sig": "***"
+  },
+  "spelling_reconciliation": {
+   "available": true,
+   "caution": "Pencocokan ejaan membantu navigasi lintas korpus; kemiripan fonetik/ortografi bukan penyatuan identitas historis.",
+   "engine": "rapidfuzz.fuzz.token_set_ratio",
+   "matched_count": 40,
+   "total_elites": 44,
+   "unmatched_count": 4,
+   "variant_pairs": [
+    {
+     "elite_id": "EL-02",
+     "holder_id": "H:PANGLIMA_RADJA_PADANG_1688",
+     "holder_label": "panglima radja",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Panglima Radja Alam I (Padang · 1700-1705)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-03",
+     "holder_id": "H:MAHARADJA_INDRA_PADANG_1702",
+     "holder_label": "Maharadja Indra",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Maharadja Indra & Marah Laut (Padang · 1705-1713)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-04",
+     "holder_id": "H:RADJA_ALAM_NOPLACE_1721",
+     "holder_label": "Radja Alam",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Pongloe Radja Alam (Padang · 1716)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-05",
+     "holder_id": "H:PANGLIMA_RADJA_ALAM_ALMARHUM_1710",
+     "holder_label": "gew: panglima radja alam",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Radja Alam (Salido / Sungai Pagu · 1719-1731)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-06",
+     "holder_id": "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+     "holder_label": "Prins Bagenda Radja Alam als affgezant van Jang Depertuan Pagaruyung (1726)",
+     "place_id": "PLACE:PAGARUYUNG",
+     "regen_name": "Prins Bagenda Radja Alam (Utusan Pagaruyung)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-07",
+     "holder_id": "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759",
+     "holder_label": "Datoe Moeda, Bandahara Hitam en de Huijstrouw van Radja Alam in Soengi Pagoe (1759)",
+     "place_id": "PLACE:SUNGAI_PAGU",
+     "regen_name": "Radja Alam (Siak · Putra Raja Kecil)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-11",
+     "holder_id": "H:RADJA_NANGSATTI_SILLIDA_1728",
+     "holder_label": "radja nangsattij (g'accrediteerste der pongoulos; hoofdpongoulos deser negorije)",
+     "place_id": "PLACE:SILLIDA",
+     "regen_name": "Radja Nangsattij (Muaro Tambang Salido)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-15",
+     "holder_id": "H:RADJA_ADIL_INDRAPURA_1689",
+     "holder_label": "Radja Adil (regeringe op Indrapoura)",
+     "place_id": "PLACE:INDRAPURA",
+     "regen_name": "Radja Adil (Indrapura)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-16",
+     "holder_id": "H:RADJA_PASISIR_INDRAPURA_1704",
+     "holder_label": "Radja Pasisir",
+     "place_id": "PLACE:INDRAPURA",
+     "regen_name": "Radja Pasisir (Sultan Muhammad Sjah II)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-18",
+     "holder_id": "H:RADJA_IBRAHIM_PRIAMAN_1711",
+     "holder_label": "Radja Ibrahim",
+     "place_id": "PLACE:PRIAMAN",
+     "regen_name": "Radja Ibrahim van Batoe (Pariaman · Dimakzulkan 1712)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-19",
+     "holder_id": "H:RADJA_EBRAHIM_TIKU_1695",
+     "holder_label": "Radja Ebrahim",
+     "place_id": "PLACE:TIKU",
+     "regen_name": "Panglima Radja Ebrahim (Tiku · 1686)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-21",
+     "holder_id": "H:RADJA_BAROS_BAROS_1707",
+     "holder_label": "Radja-Baros",
+     "place_id": "PLACE:BAROS",
+     "regen_name": "Radja Baros / Mage de Radin (Putra Radja Lelewangsa)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-26",
+     "holder_id": "H:RADJA_DARAT_BENDAHARA_PADANG_1705",
+     "holder_label": "Radja Darat (datou bandhara van Padang)",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Radja Darat (Eks Datu Bandhara -> Panglima Radja Padang)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-27",
+     "holder_id": "H:PANGLIMA_DIRADJA_PADANG_1725",
+     "holder_label": "Panglima Diradja",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Panglima Diradja (Padang · 1725-1726)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-28",
+     "holder_id": "H:RADJA_ALAM_II_PADANG_1745",
+     "holder_label": "Radja Alam II (Panglima Padang 1744-1755)",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Radja Alam II (Padang · 1744-1755)",
+     "similarity": 100.0
+    },
+    {
+     "elite_id": "EL-29",
+     "holder_id": "H:RADJA_LINGANG_PADANG_1755",
+     "holder_label": "Radja Lingang",
+     "place_id": "PLACE:PADANG",
+     "regen_name": "Radja Lingang (Padang · 1755-1756)",
+     "similarity": 100.0
+    }
+   ]
   },
   "summary": {
    "corridor_summary": {
@@ -98845,73 +101905,6 @@
     "year": 1976
    }
   }
- },
- "southern_regen_successions_1712_1759": {
-  "keizer_audit": {
-   "indrapura_scans": 96,
-   "pagaruyung_scans": 31,
-   "simultaneous_scan": "NL-HaNA_1.04.02_8497_0031"
-  },
-  "label": "Suksesi & Kriteria Regen Salido, Painan, hingga Indrapura (1696–1759)",
-  "note": "Data perluasan dari korpus HTR NA 1.04.02 (8496–8564) & audit Keizer Indrapura (96 scan) vs Pagaruyung (31 scan).",
-  "rows": [
-   {
-    "actor": "Sultan Mansur Sjah & Radja Pasisir",
-    "locator": "NA 8496_0054; 8497_0031; 8499_0279",
-    "polity": "Indrapura",
-    "role": "Keyser van Indrapoera + 20 Mantri",
-    "year": "1696"
-   },
-   {
-    "actor": "Soutan Tjaja Lading",
-    "locator": "NA 8503_0020; 0240",
-    "polity": "Painan",
-    "role": "Hooft Regent in de Pijnang (naaste)",
-    "year": "1712"
-   },
-   {
-    "actor": "Panglima Siri Nara & Penghulu",
-    "locator": "NA 8508_0185; 8510_0030",
-    "polity": "Salido–Padang",
-    "role": "Penerima Recognitie & Tambang 80 Rds",
-    "year": "1719"
-   },
-   {
-    "actor": "Prins Bagenda Radja Alam",
-    "locator": "NA 8526_0080",
-    "polity": "Pagaruyung–Padang",
-    "role": "Utusan Jang Depertuan (≠ Balaimansiang Padang)",
-    "year": "1726"
-   },
-   {
-    "actor": "Radja Carbouw (Painan)",
-    "locator": "NA 8543_0152; 8544_0162",
-    "polity": "Painan",
-    "role": "Dibuang ke Batavia (tersisa 2 penghulu)",
-    "year": "1743"
-   },
-   {
-    "actor": "Regenten van Sillida",
-    "locator": "NA 8546_0159",
-    "polity": "Salido",
-    "role": "Kriteria de Naaste en Bequaamste",
-    "year": "1745"
-   },
-   {
-    "actor": "Radja Adiel & Radja Kitjik",
-    "locator": "NA 8553_0174",
-    "polity": "Salido",
-    "role": "Kursi lowong diisi 2 bequame subjecten",
-    "year": "1752"
-   },
-   {
-    "actor": "Datoe Moeda, Bandahara Hitam, istri Radja Alam",
-    "locator": "NA 8564_0133",
-    "polity": "Salido–Sungai Pagu",
-    "role": "Permohonan pulang oleh Panglima Siri Nara & 8 Penghulu",
-    "year": "1759"
-   }
-  ]
  },
  "structure": {
   "edges": [
@@ -104480,6 +107473,21 @@
     "CD3"
    ]
   },
+  "H:ANAK_RADJA_BANDHARE_SUNGAI_TARAP_1714": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-328",
+    "LM-329",
+    "LM-330",
+    "LM-331"
+   ],
+   "source_documents": [
+    "GM7"
+   ],
+   "volumes": [
+    "GM07"
+   ]
+  },
   "H:AYAH_RADJA_PARAMPOAN_PANGLIMA_1710": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -104520,6 +107528,21 @@
    ],
    "volumes": [
     "NA8488"
+   ]
+  },
+  "H:BANDARA_SEGOENTOR_1690": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-254",
+    "LM-296",
+    "LM-306",
+    "LM-319"
+   ],
+   "source_documents": [
+    "8494"
+   ],
+   "volumes": [
+    "NA8494"
    ]
   },
   "H:BANDHARA_MOEDA_SINTOE_LOUBOUALONG_1730": {
@@ -104769,6 +107792,19 @@
     "NA8377"
    ]
   },
+  "H:DATOE_MOEDA_BANDAHARA_HITAM_SUNGAI_PAGU_1759": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-391",
+    "LM-431"
+   ],
+   "source_documents": [
+    "8564"
+   ],
+   "volumes": [
+    "NA8564"
+   ]
+  },
   "H:DATON_SIRI_NARA_SILLIDA_1687": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -104857,6 +107893,19 @@
    ],
    "volumes": [
     "NA8502"
+   ]
+  },
+  "H:DATOU_BANDHARA_POUTIJ_SUNGAI_TARAP_1683": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-335",
+    "LM-432"
+   ],
+   "source_documents": [
+    "8589"
+   ],
+   "volumes": [
+    "NA8589"
    ]
   },
   "H:DATOU_BONGSOE_GOEGOE_1714": {
@@ -104995,6 +108044,23 @@
     "NA8501"
    ]
   },
+  "H:DATO_BANDHARA_MANG_POETI_SUNGAI_TARAP_1713": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-260",
+    "LM-264",
+    "LM-343",
+    "LM-383",
+    "LM-398",
+    "LM-418"
+   ],
+   "source_documents": [
+    "8504"
+   ],
+   "volumes": [
+    "NA8504"
+   ]
+  },
   "H:DATO_BANDHARA_PANJANG_AGAM_1713": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -105022,6 +108088,31 @@
    ],
    "volumes": [
     "NA8580"
+   ]
+  },
+  "H:DATO_BANDHARA_PUTHIJ_SUNGAI_TARAP_1754": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-390"
+   ],
+   "source_documents": [
+    "8556"
+   ],
+   "volumes": [
+    "NA8556"
+   ]
+  },
+  "H:DATO_BENDAHARA_PATAPAHAN_1683": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-335",
+    "LM-432"
+   ],
+   "source_documents": [
+    "8589"
+   ],
+   "volumes": [
+    "NA8589"
    ]
   },
   "H:DATO_BHANDARA_PRIANGAN_1715": {
@@ -105121,6 +108212,18 @@
     "DR1673"
    ]
   },
+  "H:DOCHTER_PANGLIMA_PADANG_1718": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-332"
+   ],
+   "source_documents": [
+    "GM7"
+   ],
+   "volumes": [
+    "GM07"
+   ]
+  },
   "H:DUA_BELAS_DEPATI_CORINCIEN_1668": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -105135,6 +108238,18 @@
    ],
    "volumes": [
     "CD2"
+   ]
+  },
+  "H:EMPAT_HOOFDBANDHARES_MINANGKABAU_1675": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-121"
+   ],
+   "source_documents": [
+    "gm-vol04-05"
+   ],
+   "volumes": [
+    "GM04"
    ]
   },
   "H:EMPAT_HOOFDPONGHOULOUS_BATANG_KAPAS_1755": {
@@ -105176,6 +108291,18 @@
    ],
    "volumes": [
     "GM06"
+   ]
+  },
+  "H:GOENONG_AMAR_SIGOENTOR_1737": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-309"
+   ],
+   "source_documents": [
+    "8533"
+   ],
+   "volumes": [
+    "NA8533"
    ]
   },
   "H:IMAN_MAHARADJA_SULTHAN_I_AWI_APY_GAMPONG_ALAM_SINARO_SOETAN_MOEDO_NOPLACE_1767": {
@@ -105336,6 +108463,26 @@
    ],
    "volumes": [
     "GM05"
+   ]
+  },
+  "H:JDP_SULTHAN_INDRAMACHA_1702": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-216",
+    "LM-217",
+    "LM-218",
+    "LM-219",
+    "LM-220",
+    "LM-297",
+    "LM-316",
+    "LM-341",
+    "LM-380"
+   ],
+   "source_documents": [
+    "8368"
+   ],
+   "volumes": [
+    "NA8368"
    ]
   },
   "H:KADJA_MAHKUTA_INDRAPURA_1711": {
@@ -106639,6 +109786,18 @@
     "NA1557"
    ]
   },
+  "H:MAMMA_SIRY_NARA_SILLIDA_1673": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-206"
+   ],
+   "source_documents": [
+    "1673"
+   ],
+   "volumes": [
+    "DR1673"
+   ]
+  },
   "H:MAMOLIA_ACEH_1640": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -106800,6 +109959,18 @@
    ],
    "volumes": [
     "GM06"
+   ]
+  },
+  "H:NACHODA_INTCHE_ALAM_AIR_HAJI_1685": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-317"
+   ],
+   "source_documents": [
+    "8490"
+   ],
+   "volumes": [
+    "NA8490"
    ]
   },
   "H:NACHODA_LELA_PADANG_1705": {
@@ -107014,6 +110185,39 @@
     "NA8496"
    ]
   },
+  "H:PANGLIMA_SIRI_NARA_SALIDO_1759": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-391",
+    "LM-431"
+   ],
+   "source_documents": [
+    "8564"
+   ],
+   "volumes": [
+    "NA8564"
+   ]
+  },
+  "H:PANGLIMA_SULTHAN_ABDUL_CACQUIR_1702": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-216",
+    "LM-217",
+    "LM-218",
+    "LM-219",
+    "LM-220",
+    "LM-297",
+    "LM-316",
+    "LM-341",
+    "LM-380"
+   ],
+   "source_documents": [
+    "8368"
+   ],
+   "volumes": [
+    "NA8368"
+   ]
+  },
   "H:PANGLIMA_TICOU_SAUDARA_1711": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -107203,6 +110407,50 @@
     "GM06"
    ]
   },
+  "H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-260",
+    "LM-264",
+    "LM-343",
+    "LM-383",
+    "LM-398",
+    "LM-418"
+   ],
+   "source_documents": [
+    "8504"
+   ],
+   "volumes": [
+    "NA8504"
+   ]
+  },
+  "H:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-428"
+   ],
+   "source_documents": [
+    "8526"
+   ],
+   "volumes": [
+    "NA8526"
+   ]
+  },
+  "H:PUTRI_DJAMILAN_GM7_1714": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-328",
+    "LM-329",
+    "LM-330",
+    "LM-331"
+   ],
+   "source_documents": [
+    "GM7"
+   ],
+   "volumes": [
+    "GM07"
+   ]
+  },
   "H:QAMPON_MALANGIT_TARUSAN_1707": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -107280,6 +110528,18 @@
    ],
    "volumes": [
     "NA8499"
+   ]
+  },
+  "H:RADJA_ADIEL_RADJA_KITJIK_SALIDO_1752": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-313"
+   ],
+   "source_documents": [
+    "8553"
+   ],
+   "volumes": [
+    "NA8553"
    ]
   },
   "H:RADJA_ADIL_1682": {
@@ -107506,6 +110766,21 @@
    ],
    "volumes": [
     "CD2"
+   ]
+  },
+  "H:RADJA_BANDHARE_SUNGAI_TARAP_1714": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-328",
+    "LM-329",
+    "LM-330",
+    "LM-331"
+   ],
+   "source_documents": [
+    "GM7"
+   ],
+   "volumes": [
+    "GM07"
    ]
   },
   "H:RADJA_BAROS_BAROS_1707": {
@@ -108070,6 +111345,20 @@
     "GM06"
    ]
   },
+  "H:RADJA_ITAM_TARUSAN_1712": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-292",
+    "LM-326",
+    "LM-327"
+   ],
+   "source_documents": [
+    "GM6"
+   ],
+   "volumes": [
+    "GM06"
+   ]
+  },
   "H:RADJA_ITAM_TROUSSANG_1707": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -108130,6 +111419,23 @@
     "GM08"
    ]
   },
+  "H:RADJA_JONHAN_OULACCAN_1713": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-260",
+    "LM-264",
+    "LM-343",
+    "LM-383",
+    "LM-398",
+    "LM-418"
+   ],
+   "source_documents": [
+    "8504"
+   ],
+   "volumes": [
+    "NA8504"
+   ]
+  },
   "H:RADJA_JOUHAN_PHALOUWAN_ALAM_1730": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -108153,6 +111459,19 @@
    ],
    "volumes": [
     "GM05"
+   ]
+  },
+  "H:RADJA_KIETJEL_SIGOENTOR_1742_1743": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-311",
+    "LM-406"
+   ],
+   "source_documents": [
+    "8545"
+   ],
+   "volumes": [
+    "NA8545"
    ]
   },
   "H:RADJA_LILLA_SITTIA_SILLIDA_1663": {
@@ -108209,6 +111528,24 @@
    ],
    "volumes": [
     "DR1673"
+   ]
+  },
+  "H:RADJA_MACOUTA_TOEDJOU_COTTAS_1712": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-262",
+    "LM-263",
+    "LM-290",
+    "LM-382",
+    "LM-397",
+    "LM-426",
+    "LM-435"
+   ],
+   "source_documents": [
+    "8503"
+   ],
+   "volumes": [
+    "NA8503"
    ]
   },
   "H:RADJA_MAHKOTA_NOPLACE_1717": {
@@ -109160,6 +112497,19 @@
     "NA8498"
    ]
   },
+  "H:RADJA_PARAMPOAN_PADANG_1726": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-386",
+    "LM-421"
+   ],
+   "source_documents": [
+    "GM8"
+   ],
+   "volumes": [
+    "GM08"
+   ]
+  },
   "H:RADJA_PARAMPOAN_PAUH_1710_1711": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -109751,6 +113101,18 @@
     "GM07"
    ]
   },
+  "H:RADJA_ZONGIPAGO_1673": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-206"
+   ],
+   "source_documents": [
+    "1673"
+   ],
+   "volumes": [
+    "DR1673"
+   ]
+  },
   "H:RADZJA_MANNUARSSA_BAROS_1706": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -110154,6 +113516,21 @@
     "NA8490"
    ]
   },
+  "H:SOETAN_BAYANG_OUD_1690": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-254",
+    "LM-296",
+    "LM-306",
+    "LM-319"
+   ],
+   "source_documents": [
+    "8494"
+   ],
+   "volumes": [
+    "NA8494"
+   ]
+  },
   "H:SOETTA_NANGSATTIJ_BAYANG_1726": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -110166,6 +113543,19 @@
    ],
    "volumes": [
     "NA8515"
+   ]
+  },
+  "H:SOLTAN_PAGAROYONGH_1641": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-202",
+    "LM-203"
+   ],
+   "source_documents": [
+    "1640-1641"
+   ],
+   "volumes": [
+    "DR1640-1641"
    ]
   },
   "H:SOON_KEYSER_1676": {
@@ -110192,6 +113582,20 @@
     "GM07"
    ]
   },
+  "H:SOUTAN_AMAS_PADANG_1711": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-292",
+    "LM-326",
+    "LM-327"
+   ],
+   "source_documents": [
+    "GM6"
+   ],
+   "volumes": [
+    "GM06"
+   ]
+  },
   "H:SOUTAN_JBRAHIM_LIMA_COTTA_1714": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -110204,6 +113608,24 @@
    ],
    "volumes": [
     "NA8377"
+   ]
+  },
+  "H:SOUTAN_TJAJA_LADING_PAINAN_1712": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-262",
+    "LM-263",
+    "LM-290",
+    "LM-382",
+    "LM-397",
+    "LM-426",
+    "LM-435"
+   ],
+   "source_documents": [
+    "8503"
+   ],
+   "volumes": [
+    "NA8503"
    ]
   },
   "H:SRI_NARA_NOPLACE_1718": {
@@ -110440,6 +113862,26 @@
     "GM07"
    ]
   },
+  "H:SULTHAN_ACHMETCHA_AYAH_1702": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-216",
+    "LM-217",
+    "LM-218",
+    "LM-219",
+    "LM-220",
+    "LM-297",
+    "LM-316",
+    "LM-341",
+    "LM-380"
+   ],
+   "source_documents": [
+    "8368"
+   ],
+   "volumes": [
+    "NA8368"
+   ]
+  },
   "H:SULTHAN_ACHMET_CHIA_BAYANG_1667": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
@@ -110506,6 +113948,36 @@
    ],
    "volumes": [
     "CD3"
+   ]
+  },
+  "H:SULTHAN_GAGAR_ALAM_PAGARUYUNG_1713": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-260",
+    "LM-264",
+    "LM-343",
+    "LM-383",
+    "LM-398",
+    "LM-418"
+   ],
+   "source_documents": [
+    "8504"
+   ],
+   "volumes": [
+    "NA8504"
+   ]
+  },
+  "H:SULTHAN_INDERMA_SIRURASSA_1683": {
+   "basis": "KECOCOKAN_PERIODE",
+   "event_ids": [
+    "LM-335",
+    "LM-432"
+   ],
+   "source_documents": [
+    "8589"
+   ],
+   "volumes": [
+    "NA8589"
    ]
   },
   "H:SULTHAN_INDRAPOURA_1682": {
@@ -110845,7 +114317,13 @@
   "GM03",
   "GM11",
   "GM13",
-  "NA6855"
+  "LIT-NETSCHER1881",
+  "NA6855",
+  "NA8497",
+  "NA8511",
+  "NA8540",
+  "NA8555",
+  "NA8587"
  ],
  "title_lines": [
   {
@@ -111479,9 +114957,9 @@
   }
  ],
  "years": {
-  "attested_max": 1779,
+  "attested_max": 1793,
   "attested_min": 1640,
-  "max": 1790,
+  "max": 1799,
   "min": 1600
  },
  "zones": [
