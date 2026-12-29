@@ -1,0 +1,668 @@
+{
+  "schema": "crosstest_gallop2015_drakard1999_voc_v1",
+  "printed_decades_and_signatures": {
+    "decades": {
+      "1620s": {
+        "total": 1,
+        "east_ctx": 1,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1630s": {
+        "total": 25,
+        "east_ctx": 11,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1640s": {
+        "total": 45,
+        "east_ctx": 12,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 3
+      },
+      "1650s": {
+        "total": 1,
+        "east_ctx": 1,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1660s": {
+        "total": 65,
+        "east_ctx": 19,
+        "west_ctx": 11,
+        "both_ctx": 0,
+        "cap_zegel": 1
+      },
+      "1670s": {
+        "total": 26,
+        "east_ctx": 15,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1680s": {
+        "total": 15,
+        "east_ctx": 0,
+        "west_ctx": 4,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1690s": {
+        "total": 3,
+        "east_ctx": 1,
+        "west_ctx": 1,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1700s": {
+        "total": 2,
+        "east_ctx": 1,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1710s": {
+        "total": 3,
+        "east_ctx": 1,
+        "west_ctx": 1,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1720s": {
+        "total": 15,
+        "east_ctx": 8,
+        "west_ctx": 2,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1730s": {
+        "total": 5,
+        "east_ctx": 1,
+        "west_ctx": 2,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1740s": {
+        "total": 4,
+        "east_ctx": 0,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1750s": {
+        "total": 4,
+        "east_ctx": 3,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      },
+      "1790s": {
+        "total": 1,
+        "east_ctx": 0,
+        "west_ctx": 0,
+        "both_ctx": 0,
+        "cap_zegel": 0
+      }
+    },
+    "gallop_printed_hits": {
+      "REMBAU_NANING": {
+        "count_capped15": 12,
+        "samples": [
+          {
+            "corpus": "DR",
+            "file": "DR1640-1641.md",
+            "line": 27161,
+            "year_est": 1641,
+            "excerpt": "Naning, 40, 68, 223, 567, 428, 430, Neira, 16, 505."
+          },
+          {
+            "corpus": "DR",
+            "file": "DR1641-1642.md",
+            "line": 16336,
+            "year_est": 1642,
+            "excerpt": "Mindanao, 31, 42. Naning, 78, 82, 94, 112—115, 48,"
+          },
+          {
+            "corpus": "DR",
+            "file": "DR1641-1642.md",
+            "line": 33295,
+            "year_est": 1644,
+            "excerpt": "Middelburg (kamer), 15. Naning, 53, 78, 123, 126, 433."
+          },
+          {
+            "corpus": "DR",
+            "file": "DR1643-1644.md",
+            "line": 14409,
+            "year_est": 1644,
+            "excerpt": "Middelburg (kamer), 15. Naning, 53, 78, 123, 126, 133."
+          },
+          {
+            "corpus": "DR",
+            "file": "DR1644-1645.md",
+            "line": 16980,
+            "year_est": 1645,
+            "excerpt": "Naning, 61, 68, 71, 73, 92, 94. Oloffsen (Hans), 140, 159, 166, 173."
+          },
+          {
+            "corpus": "DR",
+            "file": "DR1644-1645.md",
+            "line": 17036,
+            "year_est": 1645,
+            "excerpt": "| Pankalang | Naning, | 68. | | | Pessart | | (Jan), | 322. | | |"
+          }
+        ]
+      },
+      "MANGUNJAYA_PRINGGABAYA": {
+        "count_capped15": 1,
+        "samples": [
+          {
+            "corpus": "DR",
+            "file": "DR1673.md",
+            "line": 1549,
+            "year_est": 1673,
+            "excerpt": "Bantam ende Keey Aria Mangonjaja; ende wien daerom oock ten hoogsten"
+          }
+        ]
+      },
+      "PUTRI_JAMILAN": {
+        "count_capped15": 1,
+        "samples": [
+          {
+            "corpus": "GM",
+            "file": "GM_8.txt",
+            "line": 2067,
+            "year_est": 1726,
+            "excerpt": "8 47:17 de Maningcabose Vorstin Poetri Smelan de aldaar remoreerende goudgravers in hun"
+          }
+        ]
+      }
+    }
+  },
+  "surat_corpus_decades": {
+    "total_letters": 198,
+    "by_decade": {
+      "1610s": {
+        "total": 1,
+        "PASISIA": 1,
+        "DAREK": 0,
+        "RANTAU": 0,
+        "pagaruyung_sender": 0
+      },
+      "1630s": {
+        "total": 2,
+        "PASISIA": 2,
+        "DAREK": 0,
+        "RANTAU": 0,
+        "pagaruyung_sender": 0
+      },
+      "1640s": {
+        "total": 7,
+        "PASISIA": 2,
+        "DAREK": 0,
+        "RANTAU": 5,
+        "pagaruyung_sender": 0
+      },
+      "1650s": {
+        "total": 2,
+        "PASISIA": 0,
+        "DAREK": 0,
+        "RANTAU": 2,
+        "pagaruyung_sender": 0
+      },
+      "1660s": {
+        "total": 33,
+        "PASISIA": 21,
+        "DAREK": 4,
+        "RANTAU": 8,
+        "pagaruyung_sender": 3
+      },
+      "1670s": {
+        "total": 22,
+        "PASISIA": 15,
+        "DAREK": 0,
+        "RANTAU": 7,
+        "pagaruyung_sender": 0
+      },
+      "1680s": {
+        "total": 36,
+        "PASISIA": 16,
+        "DAREK": 3,
+        "RANTAU": 17,
+        "pagaruyung_sender": 2
+      },
+      "1690s": {
+        "total": 21,
+        "PASISIA": 20,
+        "DAREK": 0,
+        "RANTAU": 1,
+        "pagaruyung_sender": 0
+      },
+      "1700s": {
+        "total": 6,
+        "PASISIA": 3,
+        "DAREK": 1,
+        "RANTAU": 2,
+        "pagaruyung_sender": 0
+      },
+      "1710s": {
+        "total": 17,
+        "PASISIA": 2,
+        "DAREK": 9,
+        "RANTAU": 6,
+        "pagaruyung_sender": 5
+      },
+      "1720s": {
+        "total": 2,
+        "PASISIA": 0,
+        "DAREK": 1,
+        "RANTAU": 1,
+        "pagaruyung_sender": 0
+      },
+      "1730s": {
+        "total": 2,
+        "PASISIA": 2,
+        "DAREK": 0,
+        "RANTAU": 0,
+        "pagaruyung_sender": 0
+      },
+      "1740s": {
+        "total": 4,
+        "PASISIA": 1,
+        "DAREK": 1,
+        "RANTAU": 2,
+        "pagaruyung_sender": 0
+      },
+      "1750s": {
+        "total": 23,
+        "PASISIA": 14,
+        "DAREK": 0,
+        "RANTAU": 9,
+        "pagaruyung_sender": 0
+      },
+      "1760s": {
+        "total": 10,
+        "PASISIA": 3,
+        "DAREK": 1,
+        "RANTAU": 6,
+        "pagaruyung_sender": 0
+      },
+      "1770s": {
+        "total": 4,
+        "PASISIA": 1,
+        "DAREK": 0,
+        "RANTAU": 3,
+        "pagaruyung_sender": 0
+      },
+      "1780s": {
+        "total": 5,
+        "PASISIA": 0,
+        "DAREK": 0,
+        "RANTAU": 5,
+        "pagaruyung_sender": 0
+      },
+      "1790s": {
+        "total": 1,
+        "PASISIA": 0,
+        "DAREK": 0,
+        "RANTAU": 1,
+        "pagaruyung_sender": 0
+      }
+    }
+  },
+  "sumatra_htr_gallop_signatures": {
+    "sumatra_zips_scanned": 343,
+    "sumatra_pages_scanned": 124290,
+    "counts_by_signature_and_residency": {
+      "RAJA_KECIL": {
+        "PADANG_WESTKUST": 2,
+        "MALAKA_SIAK_INDRAGIRI": 3
+      },
+      "MANGUNJAYA_PRINGGABAYA": {
+        "JAMBI": 7,
+        "PALEMBANG": 3,
+        "MALAKA_SIAK_INDRAGIRI": 5
+      },
+      "CAP_ZEGEL_BEVELBRIEF": {
+        "PADANG_WESTKUST": 8,
+        "MALAKA_SIAK_INDRAGIRI": 19,
+        "JAMBI": 4
+      },
+      "ABDUL_JALIL": {
+        "MALAKA_SIAK_INDRAGIRI": 4,
+        "JAMBI": 1,
+        "PADANG_WESTKUST": 6
+      },
+      "REMBAU_NANING": {
+        "MALAKA_SIAK_INDRAGIRI": 5,
+        "PADANG_WESTKUST": 1
+      },
+      "BRANDENDE_BERGEN": {
+        "JAMBI": 1
+      },
+      "KERINCI_CORINTJE": {
+        "PADANG_WESTKUST": 1
+      }
+    },
+    "samples": {
+      "RAJA_KECIL": [
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "7627",
+          "scan": "NL-HaNA_1.04.02_7627_0618",
+          "year_hint": "1728",
+          "excerpt": "den raadja kitjil op de gedane enhet voornemen klagten . over de Zeroverijen der manicabers om aan radja kitjel — geen buspader op Een stontmoedige, en diene wijse geantwoort meer te verstrecken is om redenen goed haddel"
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8534",
+          "scan": "NL-HaNA_1.04.02_8534_0342",
+          "year_hint": "1737",
+          "excerpt": "van dit Eijland omtrent ba„ toe bara zoude begeeven hebben, om zig te vervoegen bij seekere bekende Radja kitjel meede een uijtgeweeken prins van Maningcabo veel ligt niet jntentie om hunne magt samen te voegen en dus hu"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8604",
+          "scan": "NL-HaNA_1.04.02_8604_0036",
+          "year_hint": "1718",
+          "excerpt": "ina boeijong verselt met eenen rompan in't naemende van wegens den opgewurvene ma nncabersen Coning radja kitjel bij hein, met bekendmaking dat waes afgesonden om den Coning enden relatand te verstendigen dat niet gekome"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8604",
+          "scan": "NL-HaNA_1.04.02_8604_0076",
+          "year_hint": "1718",
+          "excerpt": "erigt en op 10:' daeraen af„ gevaerdigt. p: Copia translaet maleijtse brieven door 18. vier baginda radja kitjel, dato machodon en zatia radja aen dese reger: mitsgaders den sabandaer ges: en soo per den malax bor„ ger H"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "9417",
+          "scan": "NL-HaNA_1.04.02_9417_0836",
+          "year_hint": null,
+          "excerpt": "722 Radja Kitjel dan wel sijn soon Radja Boean die het rijk tans bestiert, hadde aan Munro belooft, dat Mahomet Mira Lebe op siaca de goederen soude verkope"
+        }
+      ],
+      "MANGUNJAYA_PRINGGABAYA": [
+        {
+          "residency": "JAMBI",
+          "inv": "8078",
+          "scan": "NL-HaNA_1.04.02_8078_0140",
+          "year_hint": "1709",
+          "excerpt": "even aan den sulthan tiaij gedee en pang„ Soeta widjaja, den laasten onder den titul van Coning tot mangondjaja, waar by voorn: Iangde pertuan in seer onbeleefde en drijgende termen afvorderde van den sulthan kiaij gedee"
+        },
+        {
+          "residency": "PALEMBANG",
+          "inv": "8370",
+          "scan": "NL-HaNA_1.04.02_8370_0325",
+          "year_hint": "1706",
+          "excerpt": "jthetmondelingh verhaal van den briev brenger tingamangala dat de laastgen natie, off manicabors de mangondjaja doorgaans sterck bevaren, ten eijnde vandaar zout en Cattoen, aff te haelen, in trocquering van 'twelke zij "
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8372",
+          "scan": "NL-HaNA_1.04.02_8372_0088",
+          "year_hint": "1708",
+          "excerpt": "80: Van Sambij, den 5„en april A„o 1708: hunne tot mangondjaja afbrengende wharen met ondragelijk: tollen belast, ende mangondjajers (van — wiesij Eenige Catties goud souden moeten hebben sonder deminst"
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8372",
+          "scan": "NL-HaNA_1.04.02_8372_0089",
+          "year_hint": "1708",
+          "excerpt": "eren waar bij sijn hoogh„t gelieft tevoegen het misnoegen der gesamentlijk: ondersaten van pangiran pringabaja (sijne gunstelingen tenepattij en rango naming alleen uijtgesondert) soo groot te zijn dat hij niet en twijff"
+        },
+        {
+          "residency": "PALEMBANG",
+          "inv": "8375",
+          "scan": "NL-HaNA_1.04.02_8375_0133",
+          "year_hint": null,
+          "excerpt": "t schap, met namen dato poetij soo wel als die ratae derwegen verklaard. van sijn gevolg direct van mangondjaja met brieven door de Nebellige aldaar op gesteld herw=ts sijn gekomen, ook heeft sultan ratoe voornoemd syn h"
+        },
+        {
+          "residency": "PALEMBANG",
+          "inv": "8376",
+          "scan": "NL-HaNA_1.04.02_8376_0029",
+          "year_hint": "1712",
+          "excerpt": "ardeerder soo mede het ten Eenemaal vernielen van de Rsebelligen bovenlandse Jambiesen, en het nest mangondjaja, over welk gants gedesi„ dereerd goed succes van ’s EComp:s wapenen en uhoog Ed:e gestr: wijse raadslagen, w"
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8444",
+          "scan": "NL-HaNA_1.04.02_8444_0337",
+          "year_hint": "1711",
+          "excerpt": "rat, om reden soo sij hebben overgebrieft, den brenger soude getragt hebben op Een stille wijse tot mangondjaja te geraken, aangehouden, welke pang: op mijn aangeschrevene, namentlijk, dat sij maar voorsz geschenk, gelij"
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8444",
+          "scan": "NL-HaNA_1.04.02_8444_0360",
+          "year_hint": "1711",
+          "excerpt": "lkeren bevrijt te wesen einde van Radja Jbrahim, manicaber, en soo genaamde hooft der rebellige tot mangondjaja ontfangen, per en ten dage voorsz. Desen brief van suijvere en opregte vrundschap, nevens Een meenigte van g"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8445",
+          "scan": "NL-HaNA_1.04.02_8445_0023",
+          "year_hint": "1712",
+          "excerpt": "oning Jang dipertuan, met namen orangkaija bassar, benevens twee d„os van de rebellige hoofden, tot mangondjaja genaamd Cartanale, en jntje panda, medebrengende sodanige twee maleijtse brieven, als hier. nevens Origineel"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8445",
+          "scan": "NL-HaNA_1.04.02_8445_0072",
+          "year_hint": "1712",
+          "excerpt": "ng, daar niets van heeft geweten, maar dat hij radja gehoord heeft dat sij brieven, en gesanten van mangondjaja gesonden hebben, nae Jambij en palembang en dat uijt name van den manicaboesen Coning, ook seijde die radja,"
+        }
+      ],
+      "CAP_ZEGEL_BEVELBRIEF": [
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8377",
+          "scan": "NL-HaNA_1.04.02_8377_0128",
+          "year_hint": "1714",
+          "excerpt": "n gehouden berg miet een brieff wierd van denngeland grooten vaart tekomen, om dat ’t gewoone rijx= segel daar niet opgedrukt stond en niet anders"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8430",
+          "scan": "NL-HaNA_1.04.02_8430_0136",
+          "year_hint": null,
+          "excerpt": "aanen en 5 Catjes buskruijt „ 13„ 478 mochamath Deijer dpp=r maijang en 8 Coppen na banca munto 479 Cap: Jko: Ch=s en dpp Jan Jaijjap en 20 Coppen nabanca tampe„ lang om thin „„ 480 nachoda balie maleijer en Juw: te sama"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8435",
+          "scan": "NL-HaNA_1.04.02_8435_1060",
+          "year_hint": null,
+          "excerpt": "„ 24 „ den 27. Decmmb: _„o 30. „ Decemb: 1. d„o 2. 5. _.o 6 Walter Watson, Cap: van het Particuliere Engelsche schip De Roijal- Charlot te Groot 600: tonnen Gemonteerd met 12. Canons en bemant met 100: Coppen, den 25."
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8444",
+          "scan": "NL-HaNA_1.04.02_8444_0360",
+          "year_hint": "1711",
+          "excerpt": "9 Van Jambij onder dato 10: Julij A„o 1711. En noopende dies betalinge, gelieve den Cap:n niet on„ „gerust tewesen, Jntussen versoekt kiaij loera markanda om een tverjap of geleijde brief, van den Cap:n om alsoo van alle"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8445",
+          "scan": "NL-HaNA_1.04.02_8445_0521",
+          "year_hint": "1713",
+          "excerpt": "heijt al van Langerhand misbruijkt was, door de Johoorse en somtijts vreemde vaartuijgen, onder het zegel van den dato bhandara, op de naam van den Coning, en rijcx grooten ovier „komende, om den gewoonelijken thol te."
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8448",
+          "scan": "NL-HaNA_1.04.02_8448_0047",
+          "year_hint": "1721",
+          "excerpt": "s daar van ten Eersten kundschap: doen: (getekent:) Harmanus van Suchtelen /ter syde stond/ EComp:s zegel in rode Lacke gedrukt, onderstont, accord:t (was getekent) F: J:s V: D:n Keuvel. S: Cerq: „ Register Der Papieren "
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8449",
+          "scan": "NL-HaNA_1.04.02_8449_0017",
+          "year_hint": null,
+          "excerpt": "mConing en sEEComp: voorsien, al vercoocker uaEd hoog Edelhedens dat ick tot het vercomen van sComp Zegel geeneclued hebbe, nademael tentijde pangerang Sojitra na de bovenlanden bertrockonis, van den gawesen resident van"
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8449",
+          "scan": "NL-HaNA_1.04.02_8449_0018",
+          "year_hint": "1722",
+          "excerpt": "rt 1722 die saek aantesien, voort aan sorge sullen dragen, dat oodanige brieven ooijt met 'scComp:s Zegel als oft daar inter nederstaande sEComp wil en begeerte was bekragtigd werden. nevensgaande Copia nog gaat hierneve"
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8450",
+          "scan": "NL-HaNA_1.04.02_8450_0087",
+          "year_hint": "1723",
+          "excerpt": "augdiper„ toewan van pagger roijang met en benevens sijn roogh:t toean moeh ramet gagah soodat het segel van sijn hoogh:t ton mochhamer D Even als Een en tselve zegel is niet dat van sijn hoogh:t bagindara„ toede drie bo"
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8491",
+          "scan": "NL-HaNA_1.04.02_8491_0281",
+          "year_hint": "1686",
+          "excerpt": "wedertijds gaende aen den H=r commandeur Jacobus Conper Coninglijcke stad zouder, die mijn eenigste volmagt is, ende aen tnimagon radja met de heerlaxa„ manas veelvoudige gelukwensinge aen den h=r com„ mandeur jacobus Co"
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8492",
+          "scan": "NL-HaNA_1.04.02_8492_0175",
+          "year_hint": null,
+          "excerpt": "recht hinorad. de koning van groot crittamnen. gegeven onder onse handen, ende recht honoras Comp:s zegel in onse dgie tot jndrapoura desen 16:' novemb. 1686. en was geteeckend hamon, gibbon, Joan gield, en thomas stubs "
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8508",
+          "scan": "NL-HaNA_1.04.02_8508_0220",
+          "year_hint": "1719",
+          "excerpt": "nnen sComp:s vesting tot Padang op Sumatras westCust den 16:' octob:r 1719 boven aanstond ’s Comp:s zegel inroden Lacque gedrukt en was get:t Abrah„n Patras (onderstond:) accord:t W: M: bruijninkp: Sec: Aan."
+        }
+      ],
+      "ABDUL_JALIL": [
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8448",
+          "scan": "NL-HaNA_1.04.02_8448_0106",
+          "year_hint": "1721",
+          "excerpt": "s verselt van Een translaat malijtsen brieff, door radja kittjil die nu den titul voerd van Sulthan abdul Jalil ramatsa van rouw aen den heer gouverneur, en raad gesz: en per desselvs afgesondene thon"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8448",
+          "scan": "NL-HaNA_1.04.02_8448_0108",
+          "year_hint": "1721",
+          "excerpt": "„ d:o d:o van Een translaat malijtsen brieff, door radja kittjil die nu den titul voerd van sulthan abdul Jalil ramatsa van rouw aen den heer gouverneur, en raad gesz: en per desselvs afgesondene thon"
+        },
+        {
+          "residency": "JAMBI",
+          "inv": "8450",
+          "scan": "NL-HaNA_1.04.02_8450_0005",
+          "year_hint": "1723",
+          "excerpt": "en 8 octob:r 1722. Copia malaijs brievje gesz: doorden Jambisen Coning aftraj ngalaga aenden zultan abdul Jalil tot — Johoor - — Copia van Een malaijs geschrift door voorm: koning Jngalaga aen den manicabor radja mola — "
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8505",
+          "scan": "NL-HaNA_1.04.02_8505_0164",
+          "year_hint": "1717",
+          "excerpt": "gcaboesen wanneer soutan abuh gelil sourenassa met den gemeemen vorst radja Soeroeasa, gen=t Soutan abdul jalil, op den 6=e 9b=r onder broeder van jongstleeden jaare verbelt van den gewoonen Laxamana ma„ hapammma tot vol"
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8505",
+          "scan": "NL-HaNA_1.04.02_8505_0166",
+          "year_hint": "1717",
+          "excerpt": "erckinge vande gevolgen, die men billijk ’t appretendeeren had, wanneer ged=te zijne hoogh=t Sontan abduljalil, onvoldaan van hier vertrok, is 1 van wegen aan de waardigh=t zijner Persoon en d’opregtigh=t zijner zaake ni"
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8506",
+          "scan": "NL-HaNA_1.04.02_8506_0019",
+          "year_hint": "1717",
+          "excerpt": "gesamentlijk ponglous dier landstre om kennisse tegeven vande wederom komst van sijn hoogh:t soutan abdul Jalil, tot soekoeassa dies verrigtinge hier wij uw hoog Ed:s bij ons jongsteer„ biedige missive vanden 26.' Janu: "
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8506",
+          "scan": "NL-HaNA_1.04.02_8506_0157",
+          "year_hint": "1717",
+          "excerpt": "en alhier is geweest, namentlijk radja adil dit a.o pass alhier is ge„ dog Eijgentlijk gen:t soutan abdul jalil„ wele. onder broeder van den radja tot son„ ronassa, denwelcken Een briev heeft Een briev met denselven ontp"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8618",
+          "scan": "NL-HaNA_1.04.02_8618_0046",
+          "year_hint": "1732",
+          "excerpt": "ent 50000 lb na voldaan is Ook heeft radja kitsjl zig noemende sirij gewisselde brieven met sulthan Abdul Jalil Rahametsa uijt bolantang radja kitsjl herwaarts gesonden een gesantschap met een n gouverneur Cavonnes met z"
+        }
+      ],
+      "REMBAU_NANING": [
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8448",
+          "scan": "NL-HaNA_1.04.02_8448_0219",
+          "year_hint": "1741",
+          "excerpt": "dagen alhier goestaen. 694 lb thin aan d’ Ecomp: geleverd Iitje Macotta manicaber en aoo onder tot naning perEen „ 28 „ praauw en 5 coppen van daar alhier aangekomen aangebragt 634. lb thin aand Ecomp: Gelvoerd Steenguio"
+        },
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8589",
+          "scan": "NL-HaNA_1.04.02_8589_0056",
+          "year_hint": "1683",
+          "excerpt": "is ook aen die van Rombouw uijt een goede genegentheijt aen Radja, inhera geschreven Opperhooft van Naning nevens sijn Agtbaren Raad die godt beware Met desen briev laat jck u E:s weten als dat u E.s aen alle die in Noni"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8593",
+          "scan": "NL-HaNA_1.04.02_8593_0011",
+          "year_hint": "1702",
+          "excerpt": "twee 330. aparte brieven twee translaat briefjes, door orangcaija sirij radja marah 331. hoofd tot Naning aande E=n gouvern:r tot Malacca. „. D=os d=o door den datho bauohara tot patapahan aan 332. als voren ges=t tweed="
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8594",
+          "scan": "NL-HaNA_1.04.02_8594_0156",
+          "year_hint": null,
+          "excerpt": "n den gouverneur alhier. 9. drie _:o D.o van den heer gouverneur en Raad aan ’s Comp:s vassalen tot naning _:o d:o van die van nanning herwaarts gesonden 10. drie 11: secretariale verbandschrift van den 14.' Julij a.o 17"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8603",
+          "scan": "NL-HaNA_1.04.02_8603_0224",
+          "year_hint": "1718",
+          "excerpt": "dagen alhier, geeft aan 1033: lb: thin, on aan de Comp: te leveren soeta Padoeka maleijts inw: tot naning per een praeuw, en 3: koppen van daar alhier aangeko„ men, geeft aen voor reecq: van Jntje samsoeding. 1150: lb: t"
+        },
+        {
+          "residency": "MALAKA_SIAK_INDRAGIRI",
+          "inv": "8609",
+          "scan": "NL-HaNA_1.04.02_8609_0071",
+          "year_hint": "1724",
+          "excerpt": "dagen hier aengekomen geeft aen 2 Coij: Padie radja Zesa toengang manicabor Jn„ _o 10. woonder tot naning met Een praen t en 3. koppen vandaer hier aenged heeft aen ged.t 319. lb. thin aendEComp: gelevert P:anthonij goes"
+        }
+      ],
+      "BRANDENDE_BERGEN": [
+        {
+          "residency": "JAMBI",
+          "inv": "8450",
+          "scan": "NL-HaNA_1.04.02_8450_0087",
+          "year_hint": "1723",
+          "excerpt": "eipertoewan van pagger roijang aende drie boven landse regenden gegeven is strekt van de voeten der brandende bergen tot aen salagoende neder en op waerts ende dat het gebieden her„ schappije van tandjeng tot op Jambij t"
+        }
+      ],
+      "KERINCI_CORINTJE": [
+        {
+          "residency": "PADANG_WESTKUST",
+          "inv": "8503",
+          "scan": "NL-HaNA_1.04.02_8503_0103",
+          "year_hint": "1712",
+          "excerpt": "n te gaan, Jnsgelijcx staan volgens toesegginge ten Z handel tot ons af te komen, de regenten van’t Corintische gebergte, dan alsoo dese laatste te verre om de zuijdleggen, en gaarne van nabij voorslag, bekleed wilden ge"
+        }
+      ]
+    }
+  }
+}
