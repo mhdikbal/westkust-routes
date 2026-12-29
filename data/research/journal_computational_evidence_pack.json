@@ -1,0 +1,796 @@
+{
+  "meta": {
+    "script": "tools/research/computational_evidence_models.py",
+    "manuscript_title": "From Colonial Recordkeeping to Computational Evidence: Provenance, Parallel Witnesses, and Archival Silences in the VOC Records of West Sumatra"
+  },
+  "model1_archival_optics_asymmetry": {
+    "n_padang_pages": 61604,
+    "n_east_pages": 95545,
+    "bootstrap_replicates": 2000,
+    "rows": [
+      {
+        "entity": "JAMBU_LIPO",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 0,
+        "east_pages": 0,
+        "padang_per_10k": 0.0,
+        "east_per_10k": 0.0,
+        "asymmetry_A": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "odds_ratio_east_vs_padang": null,
+        "fisher_p": 1.0,
+        "regime": "ARCHIVAL_SILENCE"
+      },
+      {
+        "entity": "JAMBU_MINANG_CONTEXT",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 14,
+        "east_pages": 2,
+        "padang_per_10k": 2.273,
+        "east_per_10k": 0.209,
+        "asymmetry_A": -0.8313,
+        "ci95_low": -1.0,
+        "ci95_high": -0.5545,
+        "odds_ratio_east_vs_padang": 0.111,
+        "fisher_p": 9.773e-05,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "LUBUK_TAROK",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 0,
+        "east_pages": 0,
+        "padang_per_10k": 0.0,
+        "east_per_10k": 0.0,
+        "asymmetry_A": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "odds_ratio_east_vs_padang": null,
+        "fisher_p": 1.0,
+        "regime": "ARCHIVAL_SILENCE"
+      },
+      {
+        "entity": "BAGINDO_TAN_AMEH_KALAMBU",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 0,
+        "east_pages": 0,
+        "padang_per_10k": 0.0,
+        "east_per_10k": 0.0,
+        "asymmetry_A": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "odds_ratio_east_vs_padang": null,
+        "fisher_p": 1.0,
+        "regime": "ARCHIVAL_SILENCE"
+      },
+      {
+        "entity": "SIJUNJUNG",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 6,
+        "east_pages": 5,
+        "padang_per_10k": 0.974,
+        "east_per_10k": 0.523,
+        "asymmetry_A": -0.301,
+        "ci95_low": -0.7905,
+        "ci95_high": 0.3184,
+        "odds_ratio_east_vs_padang": 0.546,
+        "fisher_p": 0.3591,
+        "regime": "BICOASTAL_BRIDGE"
+      },
+      {
+        "entity": "KOTO_VII",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 36,
+        "east_pages": 1,
+        "padang_per_10k": 5.844,
+        "east_per_10k": 0.105,
+        "asymmetry_A": -0.9648,
+        "ci95_low": -1.0,
+        "ci95_high": -0.8824,
+        "odds_ratio_east_vs_padang": 0.026,
+        "fisher_p": 5.196e-14,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "SUMPUR_KUDUS",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 0,
+        "east_pages": 0,
+        "padang_per_10k": 0.0,
+        "east_per_10k": 0.0,
+        "asymmetry_A": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "odds_ratio_east_vs_padang": null,
+        "fisher_p": 1.0,
+        "regime": "ARCHIVAL_SILENCE"
+      },
+      {
+        "entity": "BUO_LINTAU",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 1,
+        "east_pages": 2,
+        "padang_per_10k": 0.162,
+        "east_per_10k": 0.209,
+        "asymmetry_A": 0.1265,
+        "ci95_low": -1.0,
+        "ci95_high": 1.0,
+        "odds_ratio_east_vs_padang": 1.075,
+        "fisher_p": 1.0,
+        "regime": "BICOASTAL_BRIDGE"
+      },
+      {
+        "entity": "PULAU_PUNJUNG_DHARMASRAYA",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 0,
+        "east_pages": 2,
+        "padang_per_10k": 0.0,
+        "east_per_10k": 0.209,
+        "asymmetry_A": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "odds_ratio_east_vs_padang": 3.224,
+        "fisher_p": 0.5233,
+        "regime": "EAST_COAST_DOMINANT"
+      },
+      {
+        "entity": "SIGUNTUR",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 17,
+        "east_pages": 5,
+        "padang_per_10k": 2.76,
+        "east_per_10k": 0.523,
+        "asymmetry_A": -0.6812,
+        "ci95_low": -0.9176,
+        "ci95_high": -0.3577,
+        "odds_ratio_east_vs_padang": 0.203,
+        "fisher_p": 0.0005885,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "MAKHUDUM_SUMANIK",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 1,
+        "east_pages": 1,
+        "padang_per_10k": 0.162,
+        "east_per_10k": 0.105,
+        "asymmetry_A": -0.216,
+        "ci95_low": -1.0,
+        "ci95_high": 1.0,
+        "odds_ratio_east_vs_padang": 0.645,
+        "fisher_p": 1.0,
+        "regime": "BICOASTAL_BRIDGE"
+      },
+      {
+        "entity": "BATANG_HARI",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 1,
+        "east_pages": 29,
+        "padang_per_10k": 0.162,
+        "east_per_10k": 3.035,
+        "asymmetry_A": 0.8985,
+        "ci95_low": 0.6752,
+        "ci95_high": 1.0,
+        "odds_ratio_east_vs_padang": 12.684,
+        "fisher_p": 1.278e-05,
+        "regime": "EAST_COAST_DOMINANT"
+      },
+      {
+        "entity": "KUANTAN_INDRAGIRI",
+        "group": "EASTERN_DAREK_TARGET",
+        "padang_pages": 160,
+        "east_pages": 300,
+        "padang_per_10k": 25.972,
+        "east_per_10k": 31.399,
+        "asymmetry_A": 0.0946,
+        "ci95_low": 0.0087,
+        "ci95_high": 0.1879,
+        "odds_ratio_east_vs_padang": 1.208,
+        "fisher_p": 0.05566,
+        "regime": "BICOASTAL_BRIDGE"
+      },
+      {
+        "entity": "LIMA_PULUH_KOTA_PATAPAHAN",
+        "group": "RANTAU_TIMUR_UTARA",
+        "padang_pages": 17,
+        "east_pages": 235,
+        "padang_per_10k": 2.76,
+        "east_per_10k": 24.596,
+        "asymmetry_A": 0.7982,
+        "ci95_low": 0.7104,
+        "ci95_high": 0.8851,
+        "odds_ratio_east_vs_padang": 8.696,
+        "fisher_p": 2.905e-32,
+        "regime": "EAST_COAST_DOMINANT"
+      },
+      {
+        "entity": "KAMPAR_SIAK_ROKAN",
+        "group": "RANTAU_TIMUR_UTARA",
+        "padang_pages": 15,
+        "east_pages": 2408,
+        "padang_per_10k": 2.435,
+        "east_per_10k": 252.028,
+        "asymmetry_A": 0.9809,
+        "ci95_low": 0.9708,
+        "ci95_high": 0.9897,
+        "odds_ratio_east_vs_padang": 102.754,
+        "fisher_p": 0.0,
+        "regime": "EAST_COAST_DOMINANT"
+      },
+      {
+        "entity": "RAO_PASAMAN",
+        "group": "RANTAU_TIMUR_UTARA",
+        "padang_pages": 125,
+        "east_pages": 3,
+        "padang_per_10k": 20.291,
+        "east_per_10k": 0.314,
+        "asymmetry_A": -0.9695,
+        "ci95_low": -1.0,
+        "ci95_high": -0.9321,
+        "odds_ratio_east_vs_padang": 0.018,
+        "fisher_p": 1.051e-46,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "SUNGAI_PAGU_KERINCI",
+        "group": "RANTAU_TIMUR_UTARA",
+        "padang_pages": 25,
+        "east_pages": 1,
+        "padang_per_10k": 4.058,
+        "east_per_10k": 0.105,
+        "asymmetry_A": -0.9497,
+        "ci95_low": -1.0,
+        "ci95_high": -0.8256,
+        "odds_ratio_east_vs_padang": 0.038,
+        "fisher_p": 1.098e-09,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "PAGARUYUNG_MINANGKABAU",
+        "group": "CONTROL_CORE_DAREK",
+        "padang_pages": 26,
+        "east_pages": 1,
+        "padang_per_10k": 4.221,
+        "east_per_10k": 0.105,
+        "asymmetry_A": -0.9516,
+        "ci95_low": -1.0,
+        "ci95_high": -0.8195,
+        "odds_ratio_east_vs_padang": 0.036,
+        "fisher_p": 4.466e-10,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "SURUASO",
+        "group": "CONTROL_CORE_DAREK",
+        "padang_pages": 111,
+        "east_pages": 5,
+        "padang_per_10k": 18.018,
+        "east_per_10k": 0.523,
+        "asymmetry_A": -0.9436,
+        "ci95_low": -0.9881,
+        "ci95_high": -0.8913,
+        "odds_ratio_east_vs_padang": 0.032,
+        "fisher_p": 9.302e-39,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "SUNGAI_TARAP",
+        "group": "CONTROL_CORE_DAREK",
+        "padang_pages": 43,
+        "east_pages": 1,
+        "padang_per_10k": 6.98,
+        "east_per_10k": 0.105,
+        "asymmetry_A": -0.9705,
+        "ci95_low": -1.0,
+        "ci95_high": -0.9031,
+        "odds_ratio_east_vs_padang": 0.022,
+        "fisher_p": 8.744e-17,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "PADANG_GANTING_BATIPUAH",
+        "group": "CONTROL_CORE_DAREK",
+        "padang_pages": 95,
+        "east_pages": 6,
+        "padang_per_10k": 15.421,
+        "east_per_10k": 0.628,
+        "asymmetry_A": -0.9217,
+        "ci95_low": -0.975,
+        "ci95_high": -0.8508,
+        "odds_ratio_east_vs_padang": 0.044,
+        "fisher_p": 1.478e-31,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      },
+      {
+        "entity": "RAJO_ADAT_IBADAT_BASA",
+        "group": "CONTROL_CORE_DAREK",
+        "padang_pages": 27,
+        "east_pages": 4,
+        "padang_per_10k": 4.383,
+        "east_per_10k": 0.419,
+        "asymmetry_A": -0.8256,
+        "ci95_low": -0.9617,
+        "ci95_high": -0.6318,
+        "odds_ratio_east_vs_padang": 0.105,
+        "fisher_p": 4.921e-08,
+        "regime": "PADANG_WESTKUST_DOMINANT"
+      }
+    ]
+  },
+  "model2_capture_recapture": {
+    "observed_polities_count": 14,
+    "silent_tambo_targets_count": 2,
+    "stream_counts": {
+      "voc_printed_n1": 11,
+      "voc_htr_n2": 14,
+      "eic_parallel_n3": 9,
+      "overlap_printed_htr_m12": 11
+    },
+    "chapman_lincoln_petersen": {
+      "N_hat": 14.0,
+      "SE": 0.0,
+      "ci95_low": 14.0,
+      "ci95_high": 14.0,
+      "estimated_unobserved": 0.0
+    },
+    "chao1_lower_bound": {
+      "f1_single_stream": 3,
+      "f2_two_streams": 2,
+      "S_chao1": 15.0,
+      "estimated_unobserved_min": 1.0
+    },
+    "polity_presence_matrix": [
+      {
+        "polity": "Pagaruyung / Minangkabau",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Suruaso",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Sungai Tarap",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Padang Ganting / Batipuah",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Sungai Pagu & Kerinci",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Rao / Pasaman / Air Bangis",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Kampar / Patapahan / Siak",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Kuantan & Indragiri",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Batang Hari / Tambesi / Limun",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 1
+      },
+      {
+        "polity": "Siguntur Dharmasraya & Sitiung",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 0
+      },
+      {
+        "polity": "Sumpur Kudus (Sompoe) & Buo (Boeo)",
+        "voc_printed": 0,
+        "voc_htr": 1,
+        "eic_parallel": 0
+      },
+      {
+        "polity": "Padang Sibusuk & Sumanik",
+        "voc_printed": 0,
+        "voc_htr": 1,
+        "eic_parallel": 0
+      },
+      {
+        "polity": "Muara Jujuhan & Tabir",
+        "voc_printed": 0,
+        "voc_htr": 1,
+        "eic_parallel": 0
+      },
+      {
+        "polity": "Lima Puluh Kota",
+        "voc_printed": 1,
+        "voc_htr": 1,
+        "eic_parallel": 0
+      },
+      {
+        "polity": "Jambu Lipo / Lubuk Tarok (Tambo target)",
+        "voc_printed": 0,
+        "voc_htr": 0,
+        "eic_parallel": 0
+      },
+      {
+        "polity": "Pulau Punjung (Tambo target)",
+        "voc_printed": 0,
+        "voc_htr": 0,
+        "eic_parallel": 0
+      }
+    ]
+  },
+  "model3_htr_noise_calibration": {
+    "total_pagexml_files_local": 4735,
+    "pagexml_matched_to_local_zips": 4721,
+    "pages_evaluated": 74,
+    "proper_noun_bigrams_evaluated": 835,
+    "mean_page_similarity": 0.6589,
+    "median_page_similarity": 0.655,
+    "estimated_cer_proxy": 0.3411,
+    "single_mention_detection_prob_at_fuzzy78": 0.9557,
+    "false_negative_prob_zero_hits_given_k_mentions": {
+      "1": 0.044311,
+      "2": 0.001963,
+      "3": 8.7e-05,
+      "5": 0.0,
+      "10": 0.0
+    },
+    "interpretation": "Dengan probabilitas deteksi per kemunculan tunggal p_det=0.956 (dikalibrasi langsung pada 74 halaman PAGE-XML Ground Truth vs Zenodo HTR, median kemiripan=0.655), peluang kegagalan deteksi (0 hit) bila sebuah toponim muncul >=3 kali hanyalah 0.00009 dan bila >=5 kali hanyalah 0.000000."
+  },
+  "model4_trade_diplomacy_network": {
+    "nodes_count": 23,
+    "edges_count": 60,
+    "communities_count": 4,
+    "modularity_Q": 0.3016,
+    "nodes": [
+      {
+        "node_id": "POL:JAMBI_BATANG_HARI",
+        "label": "Jambi, Limun & Tambesi",
+        "group": "RANTAU_TIMUR",
+        "degree": 9,
+        "weighted_degree": 38,
+        "betweenness": 0.2079,
+        "pagerank": 0.0724,
+        "community_id": 1
+      },
+      {
+        "node_id": "COM:EMAS",
+        "label": "Emas (Goud / Limoens Goud)",
+        "group": "COMMODITY",
+        "degree": 9,
+        "weighted_degree": 39,
+        "betweenness": 0.1605,
+        "pagerank": 0.0722,
+        "community_id": 1
+      },
+      {
+        "node_id": "POL:PATAPAHAN_KAMPAR",
+        "label": "Patapahan & Kampar",
+        "group": "RANTAU_TIMUR",
+        "degree": 8,
+        "weighted_degree": 34,
+        "betweenness": 0.1219,
+        "pagerank": 0.0636,
+        "community_id": 2
+      },
+      {
+        "node_id": "COM:KAIN_GARAM",
+        "label": "Kain & Garam (Cleeden/Zout)",
+        "group": "COMMODITY",
+        "degree": 6,
+        "weighted_degree": 25,
+        "betweenness": 0.1057,
+        "pagerank": 0.0496,
+        "community_id": 2
+      },
+      {
+        "node_id": "POL:PAGARUYUNG_SURUASO",
+        "label": "Pagaruyung & Suruaso",
+        "group": "DAREK_INTI",
+        "degree": 8,
+        "weighted_degree": 33,
+        "betweenness": 0.0999,
+        "pagerank": 0.063,
+        "community_id": 1
+      },
+      {
+        "node_id": "POL:PADANG",
+        "label": "Padang (Benteng VOC)",
+        "group": "PESISIR_BARAT",
+        "degree": 6,
+        "weighted_degree": 24,
+        "betweenness": 0.096,
+        "pagerank": 0.0492,
+        "community_id": 3
+      },
+      {
+        "node_id": "COM:LADA",
+        "label": "Lada (Peper)",
+        "group": "COMMODITY",
+        "degree": 4,
+        "weighted_degree": 17,
+        "betweenness": 0.0869,
+        "pagerank": 0.0401,
+        "community_id": 3
+      },
+      {
+        "node_id": "MECH:RECOGNITIE_EXILE",
+        "label": "Recognitie Kas VOC & Pembuangan",
+        "group": "MECHANISM",
+        "degree": 5,
+        "weighted_degree": 19,
+        "betweenness": 0.0703,
+        "pagerank": 0.0448,
+        "community_id": 3
+      },
+      {
+        "node_id": "MECH:SLUIKHANDEL",
+        "label": "Sluikhandel / Pengalihan Timur",
+        "group": "MECHANISM",
+        "degree": 8,
+        "weighted_degree": 30,
+        "betweenness": 0.0696,
+        "pagerank": 0.0592,
+        "community_id": 4
+      },
+      {
+        "node_id": "POL:SIGUNTUR_DHARMASRAYA",
+        "label": "Siguntur Dharmasraya & Sitiung",
+        "group": "RANTAU_TIMUR",
+        "degree": 5,
+        "weighted_degree": 22,
+        "betweenness": 0.0527,
+        "pagerank": 0.0431,
+        "community_id": 1
+      },
+      {
+        "node_id": "POL:SIAK_MALAKA",
+        "label": "Siak & Malaka",
+        "group": "RANTAU_TIMUR",
+        "degree": 5,
+        "weighted_degree": 22,
+        "betweenness": 0.0398,
+        "pagerank": 0.0435,
+        "community_id": 2
+      },
+      {
+        "node_id": "MECH:KAIN_HADIAH_KONTRAK",
+        "label": "Hadiah Kain & Kontrak Otonom",
+        "group": "MECHANISM",
+        "degree": 6,
+        "weighted_degree": 24,
+        "betweenness": 0.0361,
+        "pagerank": 0.0481,
+        "community_id": 2
+      },
+      {
+        "node_id": "POL:SALIDO",
+        "label": "Salido & Tambang",
+        "group": "PESISIR_BARAT",
+        "degree": 4,
+        "weighted_degree": 15,
+        "betweenness": 0.026,
+        "pagerank": 0.0327,
+        "community_id": 4
+      },
+      {
+        "node_id": "COM:TIMAH_LILIN_KAMPER",
+        "label": "Timah, Lilin, Lak & Kamper",
+        "group": "COMMODITY",
+        "degree": 4,
+        "weighted_degree": 17,
+        "betweenness": 0.0242,
+        "pagerank": 0.0362,
+        "community_id": 2
+      },
+      {
+        "node_id": "POL:KUANTAN_INDRAGIRI",
+        "label": "Kuantan & Indragiri",
+        "group": "RANTAU_TIMUR",
+        "degree": 7,
+        "weighted_degree": 27,
+        "betweenness": 0.0171,
+        "pagerank": 0.0518,
+        "community_id": 2
+      },
+      {
+        "node_id": "POL:BARUS",
+        "label": "Barus",
+        "group": "PESISIR_BARAT",
+        "degree": 3,
+        "weighted_degree": 12,
+        "betweenness": 0.0137,
+        "pagerank": 0.0283,
+        "community_id": 2
+      },
+      {
+        "node_id": "MECH:CAP_BEVELBRIEF",
+        "label": "Cap Kerajaan & Bevelbrief",
+        "group": "MECHANISM",
+        "degree": 4,
+        "weighted_degree": 18,
+        "betweenness": 0.0087,
+        "pagerank": 0.0377,
+        "community_id": 1
+      },
+      {
+        "node_id": "POL:SOMPOE_BOEO",
+        "label": "Sumpur Kudus (Sompoe) & Buo",
+        "group": "DAREK_TIMUR",
+        "degree": 4,
+        "weighted_degree": 18,
+        "betweenness": 0.0043,
+        "pagerank": 0.0362,
+        "community_id": 1
+      },
+      {
+        "node_id": "POL:INDRAPURA",
+        "label": "Indrapura",
+        "group": "PESISIR_BARAT",
+        "degree": 2,
+        "weighted_degree": 9,
+        "betweenness": 0.0043,
+        "pagerank": 0.0234,
+        "community_id": 3
+      },
+      {
+        "node_id": "POL:SUNGAI_PAGU",
+        "label": "Sungai Pagu & Kerinci",
+        "group": "DAREK_SELATAN",
+        "degree": 5,
+        "weighted_degree": 18,
+        "betweenness": 0.0022,
+        "pagerank": 0.0366,
+        "community_id": 4
+      },
+      {
+        "node_id": "POL:PARIAMAN_TIKU",
+        "label": "Pariaman & Tiku",
+        "group": "PESISIR_BARAT",
+        "degree": 3,
+        "weighted_degree": 10,
+        "betweenness": 0.0,
+        "pagerank": 0.0243,
+        "community_id": 4
+      },
+      {
+        "node_id": "POL:SUNGAI_TARAP_PG",
+        "label": "Sungai Tarap & Padang Ganting",
+        "group": "DAREK_INTI",
+        "degree": 3,
+        "weighted_degree": 10,
+        "betweenness": 0.0,
+        "pagerank": 0.0234,
+        "community_id": 1
+      },
+      {
+        "node_id": "POL:PAINAN",
+        "label": "Painan (de Pijnang)",
+        "group": "PESISIR_BARAT",
+        "degree": 2,
+        "weighted_degree": 7,
+        "betweenness": 0.0,
+        "pagerank": 0.0206,
+        "community_id": 3
+      }
+    ]
+  },
+  "model5_canonical_crosswalk": {
+    "schema_version": "canonical_crosswalk/1.0",
+    "apps_checked": {
+      "ranji_3d_holders": 574,
+      "ranji_3d_kin_edges": 86,
+      "graf_v2_nodes": 1190,
+      "graf_v2_edges": 2892,
+      "regen_nodes": 22,
+      "regen_transitions": 81,
+      "regen_elites": 51
+    },
+    "integrity": {
+      "missing_cross_app_refs": [],
+      "missing_count": 0,
+      "ranji_confirmed_identity_leaks": 0,
+      "all_checks_passed": true
+    },
+    "anchors": [
+      {
+        "canonical_id": "CANON:SIGUNTUR_DHARMASRAYA",
+        "label": "Kerajaan Siguntur (Dharmasraya, Hulu Batang Hari — Baginda Ratoe)",
+        "homonym_guard": "STRICTLY_DISJOINT_FROM:CANON:SIGUNTUR_PESISIR (Tarusan/Bayang — Radja Nangsatti)",
+        "epistemic_status": "KORPUS_CETAK + HTR_UNCHECKED (GM VIII hlm. 47; NA 8372/8450/8485/8459)",
+        "ranji_3d_ids": [
+          "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1708",
+          "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1723",
+          "H:BAGINDA_RATHOE_SIGUNTUR_DHARMASRAYA_1729",
+          "H:BAGINDA_RATHOE_SIGUNTUR_DHARMASRAYA_1732"
+        ],
+        "graf_v2_ids": [
+          "PGY:TRIAD_BATANG_HARI_1708_1732"
+        ],
+        "regen_node_ids": [
+          "SIGUNTUR_DHARMASRAYA"
+        ],
+        "regen_elite_ids": [
+          "EL-45",
+          "EL-46",
+          "EL-47"
+        ]
+      },
+      {
+        "canonical_id": "CANON:RAJO_TIGO_SELO_JAMBI_1740",
+        "label": "Rajo Tigo Selo di OBP Jambi 1740 (PaggerCoejong – Sompoe – Boeo)",
+        "homonym_guard": "CONTRAST_WITH:OBP_PADANG_1752 (Suruaso – Pagaruyung – Sungai Tarap, NA 8555_0141)",
+        "epistemic_status": "HTR_UNCHECKED (NA 8466_0176-0177, 44 thn sebelum Marsden 1784)",
+        "ranji_3d_ids": [
+          "H:KEIZER_PAGARUYUNG_JAMBI_1740",
+          "H:JDP_BEGINDE_DULJAWAL_SOMPOE_1740",
+          "H:JDP_BOEO_MINANGKABAU_1740",
+          "H:DATO_MELOKANG_JAMBI_1740"
+        ],
+        "graf_v2_ids": [
+          "PGY:JDP_SOMPOE_BOEO_JAMBI_1739_1742"
+        ],
+        "regen_node_ids": [
+          "JAMBI_BATANG_HARI"
+        ],
+        "regen_elite_ids": [
+          "EL-48"
+        ]
+      },
+      {
+        "canonical_id": "CANON:JAMBU_LIPO_SILENCE",
+        "label": "Kerajaan Jambu Lipo (Lubuk Tarok, Sijunjung) — Tambo sebagai Gejala",
+        "homonym_guard": "STRICTLY_DISJOINT_FROM:H:SUTAN_DJAMBU_BAROS_1707 (behuwden broeder Radja Baros, NA 8499_0288)",
+        "epistemic_status": "TAMBO_SEBAGAI_GEJALA (0 hit di 7 korpus VOC & EIC, ~2,83 juta unit teks)",
+        "ranji_3d_ids": [
+          "H:SUTAN_DJAMBU_BAROS_1707"
+        ],
+        "graf_v2_ids": [
+          "EVD:BATANG_HARI_OPTICS_SILENCE_1708_1764"
+        ],
+        "regen_node_ids": [
+          "JAMBI_BATANG_HARI",
+          "SIGUNTUR_DHARMASRAYA"
+        ],
+        "regen_elite_ids": []
+      },
+      {
+        "canonical_id": "CANON:KUANTAN_INDRAGIRI_AXIS",
+        "label": "Poros Sungai Kuantan–Indragiri (1 Etmaal ke Darek)",
+        "homonym_guard": "DISTINGUISHED_FROM:PATAPAHAN_KAMPAR (Sungai Kampar–Siak)",
+        "epistemic_status": "KORPUS_CETAK + HTR_UNCHECKED (DR1640-1641; NA 8064_0176; NA 8591; NA 8685_0012)",
+        "ranji_3d_ids": [],
+        "graf_v2_ids": [
+          "PGY:SOLTAN_PAGAROYONGH_1641",
+          "PGY:INDRAGIRI_KUANTAN_CORRIDOR_1684_1709"
+        ],
+        "regen_node_ids": [
+          "KUANTAN_INDRAGIRI"
+        ],
+        "regen_elite_ids": [
+          "EL-51"
+        ]
+      }
+    ]
+  }
+}
