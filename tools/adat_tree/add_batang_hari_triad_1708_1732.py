@@ -99,7 +99,7 @@ NEW_HOLDERS: list[dict] = [
                 "komt van radja Jbrahim, die de beveelen van Radja dibalik goe„ „nonghidjoe naarkomt",
             )
         ],
-        "Otoritas pedalaman Minangkabau hulu Batang Hari (pendiri Mangondjaja) yang perintahnya dijalankan utusan Radja Jbrahim kepada Residen VOC Jambi Abraham Patras (1711).",
+        "Otoritas pedalaman Minangkabau hulu Batang Hari (pendiri Mangondjaja) yang perintahnya dijalankan utusan Radja Jbrahim kepada Residen VOC Jambi Abraham Patras (scan IIIF NA fol. 94: tarikh asli '14: Julij Ao 1711', koreksi HTR '10 Julij' & 'goenong hidjoe' bukan 'Bidjoe').",
     ),
     H(
         "H:RADJA_JBRAHIM_BATANG_HARI_1711",
@@ -115,7 +115,7 @@ NEW_HOLDERS: list[dict] = [
                 "van Radja Jbrahim, manicaber",
             )
         ],
-        "Utusan Minangkabau yang menyurati Kapten Abraham Patras (VOC Jambi, 1711) atas nama seluruh penduduk hulu Batang Hari (bovenlandse volkeren) demi kelancaran perdagangan.",
+        "Utusan Minangkabau yang menyurati Kapten Abraham Patras (VOC Jambi, 14 Jul 1711 fol. 94, scan IIIF NA) atas nama seluruh penduduk hulu Batang Hari (bovenlandse volkeren) demi kelancaran perdagangan.",
     ),
     # 2. Poetri Renno Boulakan 1727 (NA 8452_0013)
     H(
@@ -173,7 +173,7 @@ NEW_HOLDERS: list[dict] = [
                 "geschreeven aan d’ Manong„ cabosse onderconingen radja Stam zulthan machomat, en Baginda Rathoe",
             ),
         ],
-        "Penguasa Siguntur Dharmasraya dalam Triad Hulu Batang Hari 1729 (drie Manongcabosse onderconingen) yang disurati VOC & Sultan Jambi terkait penahanan Dato Poetij dan dagang di muara Sungai Tabir.",
+        "Penguasa Siguntur Dharmasraya dalam Triad Hulu Batang Hari 1729 (drie Manongcabosse onderconingen) yang disurati VOC & Sultan Jambi terkait penahanan Dato Poetij (9 Jun 1729 fol. 183; scan IIIF NA menyelesaikan teka-teki HTR 'radja Stam'→'radja Itam').",
     ),
     H(
         "H:ZULTHAN_MACHOMET_BATANG_HARI_1729",
@@ -245,7 +245,7 @@ NEW_HOLDERS: list[dict] = [
                 "regenten van manong Cabo namendlijk Baginda Rathoe zulthan machometh radja Itam",
             )
         ],
-        "Kesinambungan 24 tahun Triad Hulu Batang Hari (1708–1732): Baginda Rathoe bersama Zulthan Machometh dan Radja Itam aktif di poros Tanah Pilih (Tannapiele), Jambi.",
+        "Kesinambungan 24 tahun Triad Hulu Batang Hari (1708–1732/1733): Baginda Rathoe bersama Zulthan Machometh dan Radja Itam aktif di poros Sungai Tambesi–Limun (scan IIIF NA fol. 165, 2 Mar 1733 / Nov 1732; koreksi HTR 'Pourba nagara en natta mancoe nagara').",
     ),
     H(
         "H:ZULTHAN_MACHOMETH_BATANG_HARI_1732",

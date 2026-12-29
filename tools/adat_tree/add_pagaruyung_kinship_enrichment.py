@@ -744,7 +744,7 @@ NEW_HOLDERS: list[dict] = [
                 "na ’t afsterven van den ouden zulthan, Maharadja Alpha„ in drien gesplist heeft moeten werden door de jammerlijke scheuring die dies tyds onder zijn hoog naageslagt ontstaan is, en de 3. thans bysondere Rijken van Sourouassa Paggerroeijong en Songitrap verooirsaakt hebben",
             )
         ],
-        "Temuan kunci 1752 (32 tahun sebelum Marsden 1784): surat resmi Commandeur Padang menyebut perpecahan keturunan mendiang 'Maharadja Alpha' (Alif) melahirkan 3 kerajaan terpisah: Suruaso, Pagaruyung, dan Sungai Tarap. Status HTR mesin belum cek citra scan.",
+        "Temuan kunci 10 Des 1752 (fol. 127, 32 tahun sebelum Marsden 1784; audit scan IIIF NA meluruskan HTR '4: ar: 1732'→'10=en decemr 1752'): surat resmi Commandeur Padang menyebut perpecahan keturunan mendiang 'Maharadja Alpha' (Alif) melahirkan 3 kerajaan terpisah: Suruaso, Pagaruyung, dan Sungai Tarap.",
         mark=MARK_B,
     ),
     H(

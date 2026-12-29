@@ -53,7 +53,7 @@
         "total_edge_len_px": 19632.8,
         "canvas_w": 952.0,
         "canvas_h": 4258.0,
-        "runtime_ms": 0.12
+        "runtime_ms": 0.11
       },
       "scipy_barycenter_vpsc": {
         "n_nodes": 94,
@@ -64,7 +64,7 @@
         "total_edge_len_px": 26278.0,
         "canvas_w": 2504.2,
         "canvas_h": 3850.0,
-        "runtime_ms": 4.3
+        "runtime_ms": 4.2
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 94,
@@ -75,7 +75,7 @@
         "total_edge_len_px": 53932.0,
         "canvas_w": 11627.0,
         "canvas_h": 3850.0,
-        "runtime_ms": 1.66
+        "runtime_ms": 1.82
       },
       "igraph_component_sugiyama": {
         "n_nodes": 94,
@@ -86,7 +86,7 @@
         "total_edge_len_px": 11143.3,
         "canvas_w": 9828.2,
         "canvas_h": 2116.0,
-        "runtime_ms": 1.87
+        "runtime_ms": 1.69
       }
     },
     "kin_forest_94": {
@@ -99,7 +99,7 @@
         "total_edge_len_px": 127487.9,
         "canvas_w": 1196.0,
         "canvas_h": 10378.0,
-        "runtime_ms": 0.21
+        "runtime_ms": 0.22
       },
       "scipy_barycenter_vpsc": {
         "n_nodes": 148,
@@ -110,7 +110,7 @@
         "total_edge_len_px": 47007.2,
         "canvas_w": 2720.1,
         "canvas_h": 4258.0,
-        "runtime_ms": 4.38
+        "runtime_ms": 4.13
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 148,
@@ -121,7 +121,7 @@
         "total_edge_len_px": 48871.9,
         "canvas_w": 24620.0,
         "canvas_h": 4258.0,
-        "runtime_ms": 1.33
+        "runtime_ms": 1.35
       },
       "igraph_component_sugiyama": {
         "n_nodes": 148,
@@ -132,7 +132,7 @@
         "total_edge_len_px": 22794.1,
         "canvas_w": 42237.2,
         "canvas_h": 280.0,
-        "runtime_ms": 2.02
+        "runtime_ms": 1.95
       }
     },
     "salido_all": {
@@ -145,7 +145,7 @@
         "total_edge_len_px": 6026.9,
         "canvas_w": 952.0,
         "canvas_h": 1912.0,
-        "runtime_ms": 0.08
+        "runtime_ms": 0.06
       },
       "scipy_barycenter_vpsc": {
         "n_nodes": 33,
@@ -156,7 +156,7 @@
         "total_edge_len_px": 4584.6,
         "canvas_w": 1440.0,
         "canvas_h": 2422.0,
-        "runtime_ms": 1.84
+        "runtime_ms": 1.62
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 33,
@@ -167,7 +167,7 @@
         "total_edge_len_px": 4781.4,
         "canvas_w": 1440.0,
         "canvas_h": 2422.0,
-        "runtime_ms": 0.3
+        "runtime_ms": 0.26
       },
       "igraph_component_sugiyama": {
         "n_nodes": 33,
@@ -178,7 +178,7 @@
         "total_edge_len_px": 3145.7,
         "canvas_w": 1574.6,
         "canvas_h": 1606.0,
-        "runtime_ms": 0.27
+        "runtime_ms": 0.23
       }
     },
     "full_non_isolates_301": {
@@ -191,7 +191,7 @@
         "total_edge_len_px": 470087.9,
         "canvas_w": 1196.0,
         "canvas_h": 16498.0,
-        "runtime_ms": 0.41
+        "runtime_ms": 0.44
       },
       "scipy_barycenter_vpsc": {
         "n_nodes": 348,
@@ -202,7 +202,7 @@
         "total_edge_len_px": 227726.0,
         "canvas_w": 4808.0,
         "canvas_h": 8746.0,
-        "runtime_ms": 14.15
+        "runtime_ms": 13.66
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 348,
@@ -213,7 +213,7 @@
         "total_edge_len_px": 716587.1,
         "canvas_w": 36959.4,
         "canvas_h": 8746.0,
-        "runtime_ms": 9.01
+        "runtime_ms": 8.98
       },
       "igraph_component_sugiyama": {
         "n_nodes": 348,
@@ -224,7 +224,7 @@
         "total_edge_len_px": 89243.6,
         "canvas_w": 36901.0,
         "canvas_h": 2728.0,
-        "runtime_ms": 6.95
+        "runtime_ms": 6.24
       }
     }
   },
@@ -242,7 +242,7 @@
       "min_pair_dist_3d": 2.401,
       "mean_kin_edge_3d_len": 6.36,
       "mean_anchor_drift": 8.85,
-      "runtime_ms": 72.3
+      "runtime_ms": 71.23
     }
   },
   "exp4_decomposition": {

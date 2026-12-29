@@ -108,12 +108,12 @@ NEW_HOLDERS: list[dict] = [
                 "het manocabise rijk, in 3. vorstendommen bestond, in Name paggerCoejong, sompoe, en boeo: waar van het Eerst gem: den manacabosen keijser",
             )
         ],
-        "Kesaksian Dato Melokang di Loji VOC Jambi (2 Feb 1740): raja pertama dari tiga kerajaan Minangkabau (Pagaruyung–Sumpur Kudus–Buo), 44 tahun sebelum Marsden (1784).",
+        "Kesaksian Dato Melokang di Loji VOC Jambi (2 Feb 1740, fol. 152; verifikasi scan IIIF NA): raja pertama dari tiga kerajaan Minangkabau (Pagaruyung–Sumpur Kudus–Buo; jarak 'van hier veertig ... van elkander 2. dag reijsens', koreksi HTR 'stingen'→'stonden'), 44 tahun sebelum Marsden (1784).",
     ),
     H(
         "H:JDP_BEGINDE_DULJAWAL_SOMPOE_1740",
         "NAMED_UNBOUND",
-        "Jan dipertuan beginde duljawal (vorstendom Sompoe)",
+        "Jan dipertuan begindo duljawal (vorstendom Sompoe)",
         "Sumpur Kudus (Sompoe) / Pagaruyung",
         "1740",
         "MINANGKABAU",
@@ -133,7 +133,7 @@ NEW_HOLDERS: list[dict] = [
                 "paggerCoejong, sompoe, en boeo: waar van het Eerst gem: den manacabosen keijser, het 2=de den hier zijnde",
             ),
         ],
-        "Pangeran kedua ('het 2=de den hier zijnde', Sompoe = Sumpur Kudus) yang berkunjung langsung ke Loji VOC Jambi 21 Jan 1740 sebelum pulang via Limun. Mengonfirmasi Rajo Tigo Selo lewat OBP Pantai Timur.",
+        "Pangeran kedua ('het 2=de den hier zijnde', Sompoe = Sumpur Kudus) yang berkunjung langsung ke Loji VOC Jambi 21 Jan 1740 sebelum pulang via Limun (scan IIIF NA: 'binnen dese Loge jan dipertuan begindo duljawal', koreksi HTR 'beginde'; barter 'ruijlden ... 31. thailen' emas).",
     ),
     H(
         "H:JDP_BOEO_MINANGKABAU_1740",
@@ -188,7 +188,7 @@ NEW_HOLDERS: list[dict] = [
                 "baginda ratoe, hooft van sigontor",
             ),
         ],
-        "Penguasa Kerajaan Siguntur di hulu Batang Hari (Dharmasraya; gelar dinasti lokal Tuanku Bagindo Ratu) pada 1708 bersama Sitiung (Sation) & Batoedjingi. BUKAN Siguntur Pesisir (Tarusan/Bayang).",
+        "Penguasa Kerajaan Siguntur di hulu Batang Hari (Dharmasraya; gelar dinasti lokal Tuanku Bagindo Ratu) pada 5 Apr 1708 (fol. 83, scan IIIF NA: daftar 3 baris menjorok 'Baginda ratoe, hooft van sigontor' bersama Sitiung & Batoedjingi). BUKAN Siguntur Pesisir (Tarusan/Bayang).",
     ),
     H(
         "H:BAGINDA_RATOE_SIGUNTUR_DHARMASRAYA_1723",
@@ -206,7 +206,7 @@ NEW_HOLDERS: list[dict] = [
                 "bagindaratoe besitter van den Coningl throon in de negorije sigoentor",
             ),
         ],
-        "Penguasa Kerajaan Siguntur di hulu Batang Hari (Dharmasraya) pada 1723 di bawah mandat Yang Dipertuan Pagaruyung (drie bovenlandse regenten). Atestasi terpisah dari 1708 demi disiplin identitas.",
+        "Penguasa Kerajaan Siguntur di hulu Batang Hari (Dharmasraya) pada 23 Mar / 28 Jun 1723 (fol. 75, scan IIIF NA) di bawah mandat Yang Dipertuan Pagaruyung (drie bovenlandse regenten unaniem; koreksi kritis HTR 'niet'→'met' pada cap bersama). Atestasi terpisah dari 1708 demi disiplin identitas.",
     ),
     H(
         "H:TOEAN_MOEHAMET_GAGAH_SIGUNTUR_1723",
@@ -224,7 +224,7 @@ NEW_HOLDERS: list[dict] = [
                 "van sijn hoogh:t tou mahamet gagah",
             )
         ],
-        "Rekan penguasa/pemegang cap bersama Baginda Ratoe di Siguntur (Dharmasraya) dalam surat 1723 ke Pangeran Nattaningrat Jambi tentang batas wilayah tiga regent pedalaman Pagaruyung.",
+        "Rekan penguasa/pemegang cap bersama Baginda Ratoe di Siguntur (Dharmasraya) dalam surat 23 Mar / 28 Jun 1723 ke Pangeran Nattaningrat Jambi (scan IIIF NA fol. 75: 'Even als Een en tselve zegel is met [koreksi HTR: niet] dat van sijn hooght: bagindaratoe ... unaniem geworden sijnde').",
     ),
     H(
         "H:RADJA_MAHOMETH_BATOEDJINGI_SATION_1708",
