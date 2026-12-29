@@ -67,6 +67,11 @@ const { items } = Astro.props as { items: any[] };
   .fi-date { font-size: 0.7rem; color: var(--muted); }
   .folio-reader {
     background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 14px;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .folio-reader.folio-flash {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(27, 94, 74, 0.22);
   }
   .reader-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
   .reader-code { font-size: 0.73rem; color: var(--emerald); font-weight: 700; }
@@ -112,7 +117,16 @@ const { items } = Astro.props as { items: any[] };
       btns.forEach((b) => b.addEventListener('click', () => openDoc(b.getAttribute('data-doc-id'))));
       window.addEventListener('regen:open-scan', (ev) => {
         const docId = ev && ev.detail && ev.detail.docId;
-        if (docId) openDoc(docId);
+        if (docId) {
+          openDoc(docId);
+          const activeBtn = btns.find((b) => b.getAttribute('data-doc-id') === docId);
+          if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+          const reader = document.querySelector('#regen-transcription-section .folio-reader');
+          if (reader) {
+            reader.classList.add('folio-flash');
+            setTimeout(() => reader.classList.remove('folio-flash'), 1600);
+          }
+        }
       });
       if (items[0]) openDoc(items[0].doc_id);
     }

@@ -1,0 +1,551 @@
+---
+import RegenIcon from './RegenIcon.astro';
+
+const {
+  transitions = [],
+  elites = [],
+  councils = [],
+  tenureLifelines = { records: [] },
+  transcriptions = [],
+} = Astro.props as {
+  transitions?: any[];
+  elites?: any[];
+  councils?: any[];
+  tenureLifelines?: any;
+  transcriptions?: any[];
+};
+
+const ZONE_TO_LANE: Record<string, string> = {
+  BARUS: 'BARUS',
+  TIKU: 'TIKU',
+  PARIAMAN: 'PARIAMAN',
+  PADANG: 'PADANG',
+  TARUSAN_BAYANG: 'TARUSAN_BAYANG',
+  SALIDO: 'SALIDO',
+  PAINAN: 'PAINAN',
+  BANDA_AIR_HAJI: 'BANDA_AIR_HAJI',
+  SUNGAI_PAGU: 'SUNGAI_PAGU',
+  INDRAPURA: 'INDRAPURA',
+  LIMA_PULUH_KOTA: 'RANTAU_TIMUR',
+  PATAPAHAN_KAMPAR: 'RANTAU_TIMUR',
+  SIAK_MALAKA: 'RANTAU_TIMUR',
+};
+
+const COUNCIL_ID_TO_LANE: Record<string, string> = {
+  'POL-PADANG': 'PADANG',
+  'POL-SALIDO': 'SALIDO',
+  'POL-PAINAN': 'PAINAN',
+  'POL-INDRAPURA': 'INDRAPURA',
+  'POL-PARIAMAN': 'PARIAMAN',
+  'POL-TIKU': 'TIKU',
+  'POL-BARUS': 'BARUS',
+  'POL-PATAPAHAN': 'RANTAU_TIMUR',
+  'POL-TARUSAN-BAYANG': 'TARUSAN_BAYANG',
+  'POL-BANDA-AIRHAJI': 'BANDA_AIR_HAJI',
+  'POL-SUNGAI-PAGU': 'SUNGAI_PAGU',
+};
+
+const councilByLane: Record<string, any> = {};
+for (const c of councils || []) {
+  const lk = COUNCIL_ID_TO_LANE[c.polity_id] || ZONE_TO_LANE[c.node_id] || 'PADANG';
+  if (!councilByLane[lk]) councilByLane[lk] = c;
+}
+
+const REGEN_ELITE_IDS = new Set([
+  'EL-01', 'EL-02', 'EL-03', 'EL-06', 'EL-07', 'EL-08', 'EL-09', 'EL-10',
+  'EL-14', 'EL-16', 'EL-17', 'EL-18', 'EL-19', 'EL-20', 'EL-21', 'EL-25',
+]);
+
+function parsePeriodRange(periodLabel: string): [number, number] {
+  const matches = String(periodLabel || '').match(/\d{4}/g);
+  if (!matches || !matches.length) return [1660, 1764];
+  const nums = matches.map((m) => parseInt(m, 10));
+  return [nums[0], nums[nums.length - 1]];
+}
+
+const ADAT_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start: number; end: number; locator: string }>> = {
+  PADANG: [
+    { name: 'Dewan 8 Penghulu Awal -> 12 Penghulu Padang + Datu Bandhara', role: 'Dewan Penghulu Lintas Suku (Balaimansiang, Jamba, dll.)', start: 1665, end: 1764, locator: 'NL-HaNA 1.04.02 inv. 8505_0028-0029' },
+    { name: 'Radja Adil (Suku Balaimansiang)', role: 'Penghulu / Tokoh Garis Silsilah Padang', start: 1690, end: 1716, locator: 'NL-HaNA 1.04.02 inv. 8505_0030' },
+    { name: 'Marah Laut & 10 dari 12 Penghulu Padang', role: 'Dewan Penghulu Penggugat Pemakzulan ke Banda', start: 1713, end: 1714, locator: 'NL-HaNA 1.04.02 inv. 8504_0180-0186; GM VII:15' },
+  ],
+  SALIDO: [
+    { name: 'Dewan 8 Penghulu Salido (4 Salido + 4 Ampek Suku: Maleyo, Tigalares, Panny, Campey)', role: 'Hooge Raad & Dewan Penghulu Adat Salido', start: 1687, end: 1759, locator: 'NL-HaNA 1.04.02 inv. 8492_0260-0262; inv. 8564_0133' },
+    { name: 'Ponghoulou Caweb', role: 'Penghulu Kawal Tambang Salido Bergaji 4 Rd/Bln', start: 1729, end: 1730, locator: 'NL-HaNA 1.04.02 inv. 8521_0082' },
+  ],
+  PAINAN: [
+    { name: '4 Penghulu Painan -> Menyusut menjadi 2 Penghulu Painan (pasca-1743)', role: 'Dewan Penghulu Lokal Painan (di bawah Hooft Regent)', start: 1681, end: 1757, locator: 'CD3 L11805; inv. 8543_0152; inv. 8544_0162' },
+  ],
+  INDRAPURA: [
+    { name: 'Dewan 20 Mantri Indrapura (twintig raadsheeren) & 18 Mantri Manjuta', role: 'Dewan Adat Mantri Kesultanan Indrapura', start: 1663, end: 1764, locator: 'GM V L33276; inv. 8495_0107; inv. 8550_0057' },
+  ],
+  PARIAMAN: [
+    { name: '12 Landregenten / Regenten Pariaman (berfluktuasi 10–12 penandatangan)', role: 'Dewan Kolegial Negeri Sekitar Pariaman', start: 1671, end: 1740, locator: 'CD2 CCCXXXIII; CD3 CDLXXIV; GM V L4200' },
+  ],
+  TIKU: [
+    { name: 'Dewan 6 Penghulu Tiku', role: 'Dewan Adat Pendamping Eerste Regent Tiku', start: 1686, end: 1715, locator: 'NL-HaNA 1.04.02 inv. 8491_0019; CD6 L3221' },
+  ],
+  BARUS: [
+    { name: 'Radja Hulu & Penghulu Pasar Barus + Jejaring Batak Dairi', role: 'Struktur Dualistik Hulu–Hilir & Dewan Barus (9->5->4 Regenten)', start: 1673, end: 1735, locator: 'CD2 CCCXLII; CD4 DLXII; inv. 8524_0218' },
+  ],
+  TARUSAN_BAYANG: [
+    { name: 'Radja Tarusan / Radja Nemoeda, Panglima Bayang, & 8 Penghulu Bayang', role: 'Dewan Penghulu Bayang & Penguasa Tarusan', start: 1686, end: 1755, locator: 'NL-HaNA 1.04.02 inv. 8491_0099; inv. 8492_0045; GM V L10803' },
+  ],
+  BANDA_AIR_HAJI: [
+    { name: '4 Mantri Air Haji, 4 Hoofdponghoulous Batang Kapas, & Ampatsoekous 10 Bandar', role: 'Dewan Mantri & Penghulu Ampek Suku Banda Sapuluah', start: 1685, end: 1755, locator: 'NL-HaNA 1.04.02 inv. 8490_0346; inv. 8491_0097, 0171' },
+  ],
+  SUNGAI_PAGU: [
+    { name: 'Baginda Radja Boekit (Kampai), Orangcaija Maradja Lela (Melayu), Datou Bandhara (Panai), & Suku Tigo Lareh', role: '4 Basa Andiko / 4 Hoofdregenten Sungai Pagu + Mindere Regenten', start: 1663, end: 1759, locator: 'NL-HaNA 1.04.02 inv. 8502_0214; inv. 8503_0266' },
+  ],
+  RANTAU_TIMUR: [
+    { name: 'Dato Bendahara Patapahan, Orang Besar Binje, & Penghulu Ka-Ampèk Soekoe (V/VI/XII Koto)', role: 'Otoritas Penghulu Adat Rantau Timur & Lima Puluh Kota', start: 1683, end: 1761, locator: 'NL-HaNA 1.04.02 inv. 8589_0076; inv. 8552_0360; Westenenk 1918' },
+  ],
+};
+
+const REGEN_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start: number; end: number; locator: string }>> = {
+  BANDA_AIR_HAJI: [
+    { name: 'Nachoda Intche Alam (Radja Air Haji)', role: 'Radja Air Haji Diangkat Komisaris Laurens Pit (1685)', start: 1685, end: 1715, locator: 'NL-HaNA 1.04.02 inv. 8490_0346' },
+  ],
+  TARUSAN_BAYANG: [
+    { name: 'Radja Tarusan & Regenten Bayang', role: 'Pemegang Kursi Regent Pesisir Tengah (Terpisah dari Padang 1688)', start: 1686, end: 1755, locator: 'GM V L10803-10810; inv. 8492_0045' },
+  ],
+  SUNGAI_PAGU: [
+    { name: 'De Vier Hooft Regenten van Songi Pagoe', role: 'Empat Hoofdregenten Kolegial Sungai Pagu', start: 1691, end: 1759, locator: 'NL-HaNA 1.04.02 inv. 8502_0214; inv. 8503_0266' },
+  ],
+};
+
+const rosterItems: any[] = [];
+for (const e of elites || []) {
+  const laneKey = ZONE_TO_LANE[e.polity_zone] || 'PADANG';
+  const [start, end] = parsePeriodRange(e.period_label);
+  rosterItems.push({
+    laneKey,
+    group: REGEN_ELITE_IDS.has(e.elite_id) ? 'REGEN' : 'ADAT',
+    name: e.display_name,
+    role: `${e.title_or_role}${e.lineage_or_suku ? ` · ${e.lineage_or_suku}` : ''}`,
+    start,
+    end,
+    locator: e.locator,
+    sourceKind: 'elite',
+  });
+}
+
+for (const r of tenureLifelines?.records || []) {
+  const laneKey = ZONE_TO_LANE[r.polity] || 'PADANG';
+  const roleLow = String(r.role || '').toLowerCase();
+  const isRegen = /panglima|regent|hoofdregent|eerste regent|radja baros|keizer|sultan|vrijheer/.test(roleLow);
+  rosterItems.push({
+    laneKey,
+    group: isRegen ? 'REGEN' : 'ADAT',
+    name: r.name,
+    role: `${r.role} (${r.outcome_label})`,
+    start: Number(r.start_year) || 1660,
+    end: Number(r.end_year) || 1764,
+    locator: r.locator,
+    sourceKind: 'lifeline',
+  });
+}
+
+for (const [lk, arr] of Object.entries(ADAT_SUPPLEMENT)) {
+  for (const it of arr) rosterItems.push({ laneKey: lk, group: 'ADAT', ...it, sourceKind: 'council' });
+}
+for (const [lk, arr] of Object.entries(REGEN_SUPPLEMENT)) {
+  for (const it of arr) rosterItems.push({ laneKey: lk, group: 'REGEN', ...it, sourceKind: 'council' });
+}
+
+const timelineIndex = (transitions || [])
+  .map((t: any) => ({
+    id: t.event_id,
+    year: parseInt(t.year || '1700', 10),
+    date_label: t.date_label,
+    laneKey: ZONE_TO_LANE[t.polity_zone] || 'PADANG',
+    category: t.category,
+    title: t.title,
+    summary: t.summary,
+    locator: t.locator,
+  }))
+  .sort((a: any, b: any) => a.year - b.year);
+
+const htrList = (transcriptions || []).map((t: any) => ({
+  doc_id: t.doc_id,
+  inv: String(t.inv || ''),
+  scan: String(t.scan || ''),
+  laneKey: ZONE_TO_LANE[t.polity_zone] || 'PADANG',
+  year: parseInt((String(t.date_label || '').match(/\d{4}/) || ['1700'])[0], 10),
+  date_label: t.date_label,
+  title: t.title,
+  na_url: t.na_url || '#',
+  excerpt_lines: (t.htr_lines || []).slice(0, 4),
+  translation_id: t.translation_id || '',
+  archival_note: t.archival_note || '',
+}));
+---
+
+<div id="regen-miniblog-modal" class="mb-backdrop" role="dialog" aria-modal="true" aria-labelledby="mb-title" hidden>
+  <div class="mb-dialog">
+    <header class="mb-header">
+      <div class="mb-head-text">
+        <div class="mono mb-meta" id="mb-meta">ARSIP MINI-BLOG</div>
+        <h3 id="mb-title">Memuat catatan sejarah...</h3>
+      </div>
+      <button type="button" class="btn mb-close-btn" id="mb-close-top" aria-label="Tutup jendela bacaan">✕ Tutup</button>
+    </header>
+
+    <div class="mb-body">
+      <article class="mb-essay-box">
+        <div class="mono mb-kicker">
+          <RegenIcon name="scroll" size={14} /> CATATAN MINI-BLOG ARSIP &amp; KONTEKS KELEMBAGAAN
+        </div>
+        <div id="mb-essay" class="mb-essay"></div>
+        <div class="mono mb-loc-line" id="mb-locator"></div>
+      </article>
+
+      <div class="mb-roster-grid">
+        <section class="mb-roster-col mb-adat-col">
+          <div class="mono mb-kicker" style="color:var(--emerald);">
+            <RegenIcon name="council" size={14} /> DATUK / PENGHULU / PENGUASA LOKAL ADAT
+          </div>
+          <ul id="mb-adat-list" class="mb-list"></ul>
+        </section>
+
+        <section class="mb-roster-col mb-regen-col">
+          <div class="mono mb-kicker" style="color:var(--crimson);">
+            <RegenIcon name="crown" size={14} /> PANGLIMA / REGENT / HOOFDREGENT PADA TAHUN TERKAIT
+          </div>
+          <ul id="mb-regen-list" class="mb-list"></ul>
+        </section>
+      </div>
+
+      <section class="mb-htr-card" id="mb-htr-card">
+        <div class="mb-htr-head">
+          <div>
+            <div class="mono mb-kicker" style="color:var(--brass);" id="mb-htr-kicker">BACAAN PENUH HTR TERKAIT (BAGIAN 6)</div>
+            <strong id="mb-htr-title"></strong>
+          </div>
+          <div class="mb-htr-actions">
+            <button type="button" class="btn mb-btn-primary" id="mb-jump-htr">
+              Buka Bacaan Penuh HTR di Bagian 6 ↓
+            </button>
+            <a id="mb-na-link" href="#" target="_blank" rel="noopener" class="btn">Nationaal Archief ↗</a>
+          </div>
+        </div>
+        <pre id="mb-htr-excerpt" class="mb-htr-pre mono"></pre>
+        <p id="mb-htr-trans" class="mb-htr-trans"></p>
+      </section>
+    </div>
+
+    <footer class="mb-footer">
+      <div class="mb-nav-group">
+        <button type="button" class="btn" id="mb-prev">← Tonggak Sebelumnya</button>
+        <button type="button" class="btn" id="mb-next">Tonggak Berikutnya →</button>
+      </div>
+      <button type="button" class="btn mb-close-btn" id="mb-close-foot">Tutup</button>
+    </footer>
+  </div>
+</div>
+
+<style>
+  .mb-backdrop[hidden] { display: none; }
+  .mb-backdrop {
+    position: fixed; inset: 0; z-index: 1200;
+    background: rgba(20, 18, 14, 0.66);
+    backdrop-filter: blur(2px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .mb-dialog {
+    width: min(920px, 100%);
+    max-height: 90vh;
+    background: var(--paper);
+    border: 1px solid #9d8b6f;
+    border-top: 5px solid var(--crimson);
+    border-radius: 8px;
+    box-shadow: 0 22px 54px rgba(15, 13, 10, 0.42);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .mb-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    padding: 14px 18px;
+    background: #f2ece0;
+    border-bottom: 1px solid var(--line);
+  }
+  .mb-meta { font-size: 0.71rem; font-weight: 700; color: var(--emerald); letter-spacing: 0.04em; }
+  .mb-header h3 { margin: 3px 0 0; font-size: 1.15rem; color: #162420; line-height: 1.3; }
+  .mb-close-btn {
+    background: #fffdf8; border-color: #9e2629; color: #9e2629; font-weight: 700; white-space: nowrap;
+  }
+  .mb-close-btn:hover { background: #9e2629; color: #fffdf8; }
+  .mb-body {
+    padding: 16px 18px; overflow-y: auto; display: grid; gap: 14px;
+  }
+  .mb-essay-box {
+    background: var(--paper-bright); border: 1px solid var(--line); border-left: 4px solid var(--emerald);
+    border-radius: 6px; padding: 12px 14px;
+  }
+  .mb-kicker {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.71rem; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.03em;
+  }
+  .mb-essay p { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.6; color: #221d17; }
+  .mb-essay p:last-child { margin-bottom: 0; }
+  .mb-loc-line { margin-top: 8px; font-size: 0.73rem; color: var(--muted); }
+  .mb-roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .mb-roster-grid { grid-template-columns: 1fr; } }
+  .mb-roster-col {
+    background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+  }
+  .mb-adat-col { border-top: 3px solid var(--emerald); }
+  .mb-regen-col { border-top: 3px solid var(--crimson); }
+  .mb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .mb-list li {
+    background: #fbf8f0; border: 1px solid var(--line-soft); border-radius: 5px; padding: 8px 10px;
+    font-size: 0.81rem; line-height: 1.42;
+  }
+  .mb-list .mb-item-top { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+  .mb-list .mb-item-name { font-weight: 700; color: #162420; }
+  .mb-list .mb-item-tag {
+    font-size: 0.66rem; padding: 1px 5px; border-radius: 3px; white-space: nowrap;
+    background: #e9e2d2; color: #433a30;
+  }
+  .mb-list .mb-item-tag.is-match { background: #dcebe3; color: #144939; font-weight: 700; }
+  .mb-list .mb-item-role { color: var(--ink-soft); margin-top: 2px; }
+  .mb-list .mb-item-loc { font-size: 0.69rem; color: var(--muted); margin-top: 3px; }
+  .mb-htr-card {
+    background: #f6f2e8; border: 1px solid #c9b99c; border-left: 4px solid var(--brass);
+    border-radius: 6px; padding: 12px 14px;
+  }
+  .mb-htr-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px;
+  }
+  .mb-htr-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mb-btn-primary {
+    background: var(--emerald); border-color: var(--emerald); color: #fffdf8; font-weight: 600;
+  }
+  .mb-btn-primary:hover { background: #144838; }
+  .mb-htr-pre {
+    margin: 0 0 8px; padding: 8px 10px; background: var(--paper-bright); border: 1px solid var(--line-soft);
+    border-radius: 4px; font-size: 0.74rem; line-height: 1.45; white-space: pre-wrap; color: #2b241c;
+  }
+  .mb-htr-trans { margin: 0; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+  .mb-footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 11px 18px; background: #f2ece0; border-top: 1px solid var(--line);
+  }
+  .mb-nav-group { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
+
+<script is:inline define:vars={{ rosterItems, councilByLane, timelineIndex, htrList }}>
+  (function initRegenMiniBlogModal() {
+    function setup() {
+      const modal = document.getElementById('regen-miniblog-modal');
+      if (!modal) return;
+      const metaEl = document.getElementById('mb-meta');
+      const titleEl = document.getElementById('mb-title');
+      const essayEl = document.getElementById('mb-essay');
+      const locEl = document.getElementById('mb-locator');
+      const adatEl = document.getElementById('mb-adat-list');
+      const regenEl = document.getElementById('mb-regen-list');
+      const htrKickerEl = document.getElementById('mb-htr-kicker');
+      const htrTitleEl = document.getElementById('mb-htr-title');
+      const htrExcerptEl = document.getElementById('mb-htr-excerpt');
+      const htrTransEl = document.getElementById('mb-htr-trans');
+      const jumpBtn = document.getElementById('mb-jump-htr');
+      const naLink = document.getElementById('mb-na-link');
+      const closeTop = document.getElementById('mb-close-top');
+      const closeFoot = document.getElementById('mb-close-foot');
+      const prevBtn = document.getElementById('mb-prev');
+      const nextBtn = document.getElementById('mb-next');
+
+      let currentDocId = '';
+      let currentLaneEvents = [];
+      let currentLanePos = -1;
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function matchHtr(locator, laneKey, year) {
+        const loc = String(locator || '');
+        const invMatches = loc.match(/\b(8\d{3}|7\d{3})\b/g) || [];
+        let exact = null;
+        let byInv = null;
+        for (const h of htrList) {
+          if (h.inv && loc.includes(h.inv)) {
+            if (!byInv) byInv = h;
+            if (h.scan && loc.includes(h.scan)) {
+              exact = h;
+              break;
+            }
+          }
+        }
+        if (exact) return { item: exact, relation: 'BERKAS HTR UTAMA PERISTIWA INI' };
+        if (byInv) return { item: byInv, relation: `BERKAS HTR INV. ${byInv.inv} TERKAIT` };
+        const sameLane = htrList.filter((h) => h.laneKey === laneKey);
+        const pool = sameLane.length ? sameLane : htrList;
+        let nearest = pool[0];
+        let bestDiff = 9999;
+        for (const h of pool) {
+          const d = Math.abs((h.year || 1700) - (year || 1700));
+          if (d < bestDiff) { bestDiff = d; nearest = h; }
+        }
+        return {
+          item: nearest,
+          relation: sameLane.length
+            ? `BERKAS HTR TERDEKAT WILAYAH INI (${nearest.date_label})`
+            : `BERKAS HTR PEMBANDING (${nearest.date_label})`,
+        };
+      }
+
+      function pickRoster(laneKey, year, group) {
+        const y = Number(year) || 1700;
+        const pool = rosterItems.filter((r) => r.laneKey === laneKey && r.group === group);
+        const seen = new Set();
+        const deduped = [];
+        for (const it of pool) {
+          const key = `${it.name}__${it.start}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const matched = y >= (it.start - 3) && y <= (it.end + 3);
+          const dist = matched ? 0 : Math.min(Math.abs(y - it.start), Math.abs(y - it.end));
+          deduped.push({ ...it, matched, dist });
+        }
+        deduped.sort((a, b) => (a.matched === b.matched ? a.dist - b.dist : a.matched ? -1 : 1));
+        const active = deduped.filter((x) => x.matched);
+        return active.length ? deduped.slice(0, Math.max(active.length, 4)) : deduped.slice(0, 4);
+      }
+
+      function renderRosterList(ul, list, emptyMsg) {
+        if (!ul) return;
+        if (!list.length) {
+          ul.innerHTML = `<li><em>${esc(emptyMsg)}</em></li>`;
+          return;
+        }
+        ul.innerHTML = list.map((it) => `
+          <li>
+            <div class="mb-item-top">
+              <span class="mb-item-name">${esc(it.name)}</span>
+              <span class="mono mb-item-tag ${it.matched ? 'is-match' : ''}">
+                ${it.matched ? `Tercatat ~${it.start === it.end ? it.start : `${it.start}–${it.end}`}` : `Konteks ${it.start}–${it.end}`}
+              </span>
+            </div>
+            <div class="mb-item-role">${esc(it.role)}</div>
+            <div class="mono mb-item-loc">${esc(it.locator)}</div>
+          </li>
+        `).join('');
+      }
+
+      function openModal(payload) {
+        const laneKey = payload.laneKey || 'PADANG';
+        const year = parseInt(payload.year || '1700', 10);
+        const council = councilByLane[laneKey];
+        const htrMatch = matchHtr(payload.locator, laneKey, year);
+        const htr = htrMatch.item;
+
+        if (metaEl) {
+          metaEl.textContent = `${payload.date_label || year} · ${(payload.zoneLabel || laneKey).toUpperCase()} · ${payload.category || payload.kind || 'TONGGAK'}`;
+        }
+        if (titleEl) titleEl.textContent = payload.title || 'Catatan Arsip';
+
+        if (essayEl) {
+          const paras = [];
+          if (payload.summary) paras.push(`<p>${esc(payload.summary)}</p>`);
+          if (council) {
+            paras.push(
+              `<p><strong>Kerangka Kelembagaan ${esc(council.polity_name)}:</strong> Sebelum dominasi VOC, kepemimpinan adat berada pada <em>${esc(council.leader_title_pre_voc)}</em> dan di bawah Kompeni bergeser ke <em>${esc(council.leader_title_voc)}</em> (${esc(council.council_size)}). Komposisi dewan meliputi ${esc(council.council_composition)}, dengan mekanisme pengawasan: ${esc(council.voc_oversight_mechanism)}.</p>`
+            );
+          }
+          if (htr && htr.archival_note && htrMatch.relation.includes('UTAMA')) {
+            paras.push(`<p><strong>Catatan Kritis Arsip:</strong> ${esc(htr.archival_note)}</p>`);
+          }
+          essayEl.innerHTML = paras.join('');
+        }
+        if (locEl) locEl.textContent = `Lokator Sumber: ${payload.locator || '-'}`;
+
+        renderRosterList(
+          adatEl,
+          pickRoster(laneKey, year, 'ADAT'),
+          'Pada tahun ini catatan VOC hanya menyebut dewan penghulu secara kolektif.'
+        );
+        renderRosterList(
+          regenEl,
+          pickRoster(laneKey, year, 'REGEN'),
+          'Belum ada kursi Regent tunggal VOC; kepemimpinan berjalan melalui dewan atau otoritas otonom.'
+        );
+
+        if (htr) {
+          currentDocId = htr.doc_id;
+          if (htrKickerEl) htrKickerEl.textContent = `${htrMatch.relation} · INV. ${htr.inv}_${htr.scan}`;
+          if (htrTitleEl) htrTitleEl.textContent = htr.title;
+          if (htrExcerptEl) {
+            htrExcerptEl.textContent = (htr.excerpt_lines || [])
+              .map((ln, idx) => `${String(idx + 1).padStart(2, '0')}: ${ln}`)
+              .join('\n');
+          }
+          if (htrTransEl) htrTransEl.textContent = htr.translation_id || '';
+          if (naLink) naLink.setAttribute('href', htr.na_url || '#');
+          if (jumpBtn) jumpBtn.disabled = false;
+        } else {
+          currentDocId = '';
+          if (jumpBtn) jumpBtn.disabled = true;
+        }
+
+        currentLaneEvents = timelineIndex.filter((t) => t.laneKey === laneKey);
+        currentLanePos = currentLaneEvents.findIndex((t) => t.id === payload.id || (t.year === year && t.title === payload.title));
+        if (currentLanePos < 0 && currentLaneEvents.length) {
+          let best = 0;
+          let minD = 9999;
+          currentLaneEvents.forEach((t, i) => {
+            const d = Math.abs(t.year - year);
+            if (d < minD) { minD = d; best = i; }
+          });
+          currentLanePos = best;
+        }
+        if (prevBtn) prevBtn.disabled = currentLanePos <= 0;
+        if (nextBtn) nextBtn.disabled = currentLanePos < 0 || currentLanePos >= currentLaneEvents.length - 1;
+
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      if (closeTop) closeTop.addEventListener('click', closeModal);
+      if (closeFoot) closeFoot.addEventListener('click', closeModal);
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      if (jumpBtn) {
+        jumpBtn.addEventListener('click', () => {
+          const docId = currentDocId;
+          closeModal();
+          if (docId) {
+            window.dispatchEvent(new CustomEvent('regen:open-scan', { detail: { docId } }));
+          }
+          const target = document.getElementById('regen-transcription-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      function openByLaneOffset(delta) {
+        const nextEv = currentLaneEvents[currentLanePos + delta];
+        if (!nextEv) return;
+        openModal({ ...nextEv, kind: 'REGEN', zoneLabel: nextEv.laneKey });
+      }
+      if (prevBtn) prevBtn.addEventListener('click', () => openByLaneOffset(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => openByLaneOffset(1));
+
+      window.addEventListener('regen:open-miniblog', (ev) => {
+        if (ev && ev.detail) openModal(ev.detail);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

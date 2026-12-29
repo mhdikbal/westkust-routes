@@ -63,11 +63,11 @@ const COUNCIL_TIMELINE_POINTS = [
 ];
 
 const chartW = 980;
-const chartH = 720;
+const chartH = 810;
 const padL = 216;
 const padR = 36;
 const padT = 18;
-const padB = 40;
+const padB = 42;
 const plotW = chartW - padL - padR;
 const plotH = chartH - padT - padB;
 const laneH = plotH / ZONES.length;
@@ -81,24 +81,24 @@ function xForYear(y: number): number {
 
 const lanes = ZONES.map((z, idx) => {
   const y0 = padT + idx * laneH;
-  return { ...z, idx, y0, cy: y0 + laneH / 2 + 4, laneH };
+  return { ...z, idx, y0, cy: y0 + laneH / 2, laneH };
 });
 
-const laneMap: Record<string, { cy: number; color: string; label: string }> = {};
+const laneMap: Record<string, { y0: number; cy: number; color: string; label: string }> = {};
 lanes.forEach((l) => {
-  laneMap[l.key] = { cy: l.cy, color: l.color, label: l.label };
+  laneMap[l.key] = { y0: l.y0, cy: l.cy, color: l.color, label: l.label };
 });
 
 const sorted = [...transitions].sort((a, b) => Number(a.year) - Number(b.year));
 const spotCount: Record<string, number> = {};
-const bubbles = sorted.map((t, idx) => {
+const bubblesRaw = sorted.map((t, idx) => {
   const yr = parseInt(t.year || '1700', 10);
   const laneKey = ZONE_TO_LANE[t.polity_zone] || 'PADANG';
   const lm = laneMap[laneKey] || laneMap.PADANG;
-  const sk = `${laneKey}_${Math.round(yr / 3)}`;
+  const sk = `${laneKey}_${Math.round(yr / 2)}`;
   const seq = spotCount[sk] || 0;
   spotCount[sk] = seq + 1;
-  const jitter = seq === 0 ? 0 : (seq % 2 === 1 ? 4 : -4) * Math.min(2, seq);
+  const jitter = seq === 0 ? 0 : seq % 2 === 1 ? -3.2 : 3.2;
   return {
     idx,
     kind: 'REGEN',
@@ -114,10 +114,56 @@ const bubbles = sorted.map((t, idx) => {
     summary: t.summary,
     locator: t.locator,
     x: Number(xForYear(yr).toFixed(1)),
-    y: Number((lm.cy + 10 + jitter).toFixed(1)),
-    r: ['TR-33', 'TR-07', 'TR-37', 'TR-05', 'TR-12', 'TR-18', 'TR-40', 'TR-44', 'TR-20', 'TR-22', 'TR-27', 'TR-29'].includes(t.event_id) ? 7.6 : 5.6,
+    y: Number((lm.y0 + 42.5 + jitter).toFixed(1)),
+    r: ['TR-33', 'TR-07', 'TR-37', 'TR-05', 'TR-12', 'TR-18', 'TR-40', 'TR-44', 'TR-20', 'TR-22', 'TR-27', 'TR-29'].includes(t.event_id) ? 7.2 : 5.4,
+    showYearLabel: true,
+    lx: Number(xForYear(yr).toFixed(1)),
+    ly: Number((lm.y0 + 56.5).toFixed(1)),
+    needsLeader: false,
   };
 });
+
+// Deterministic per-lane 2-row year-label collision solver (zero overlapping labels)
+const byLane: Record<string, typeof bubblesRaw> = {};
+for (const b of bubblesRaw) {
+  byLane[b.zone] = byLane[b.zone] || [];
+  byLane[b.zone].push(b);
+}
+for (const [lk, arr] of Object.entries(byLane)) {
+  const lm = laneMap[lk] || laneMap.PADANG;
+  const rowAY = Number((lm.y0 + 56.5).toFixed(1));
+  const rowBY = Number((lm.y0 + 64.5).toFixed(1));
+  let lastLxA = -999;
+  let lastLxB = -999;
+  let prevYear = -1;
+  const minSep = 25.0;
+  for (const b of arr) {
+    if (b.year === prevYear) {
+      b.showYearLabel = false;
+      continue;
+    }
+    prevYear = b.year;
+    if (b.x - lastLxA >= minSep) {
+      b.lx = b.x;
+      b.ly = rowAY;
+      lastLxA = b.lx;
+    } else if (b.x - lastLxB >= minSep) {
+      b.lx = b.x;
+      b.ly = rowBY;
+      lastLxB = b.lx;
+    } else if (lastLxA <= lastLxB) {
+      b.lx = Number(Math.min(chartW - padR - 12, Math.max(b.x, lastLxA + minSep)).toFixed(1));
+      b.ly = rowAY;
+      lastLxA = b.lx;
+    } else {
+      b.lx = Number(Math.min(chartW - padR - 12, Math.max(b.x, lastLxB + minSep)).toFixed(1));
+      b.ly = rowBY;
+      lastLxB = b.lx;
+    }
+    b.needsLeader = Math.abs(b.lx - b.x) > 4.5 || b.ly > rowAY + 2;
+  }
+}
+const bubbles = bubblesRaw;
 
 const trendColor: Record<string, string> = {
   MEKAR: '#1b5e4a',
@@ -132,13 +178,13 @@ const trendColor: Record<string, string> = {
 
 const councilPills = COUNCIL_TIMELINE_POINTS.map((cp, idx) => {
   const lm = laneMap[cp.lane] || laneMap.PADANG;
-  const w = Math.max(62, cp.badge.length * 5.4 + 12);
+  const w = Math.max(62, cp.badge.length * 5.3 + 12);
   return {
     ...cp,
     cidx: idx,
     zoneLabel: lm.label,
     x: Number(xForYear(cp.year).toFixed(1)),
-    y: Number((lm.cy - 16).toFixed(1)),
+    y: Number((lm.y0 + 13).toFixed(1)),
     w: Number(w.toFixed(1)),
     color: trendColor[cp.trend] || '#444',
   };
@@ -175,7 +221,7 @@ const tlRows = lfRecords.map((r: any, idx: number) => {
   const lm = laneMap[laneKey] || laneMap.PADANG;
   const slot = lfLaneSlot[laneKey] || 0;
   lfLaneSlot[laneKey] = slot + 1;
-  const dy = slot % 2 === 0 ? 1 : -3;
+  const barY = slot % 2 === 0 ? lm.y0 + 26.5 : lm.y0 + 31.5;
   const bx1 = Number(xForYear(r.start_year).toFixed(1));
   const bx2 = Number(Math.max(bx1 + 7, xForYear(r.end_year)).toFixed(1));
   return {
@@ -185,7 +231,7 @@ const tlRows = lfRecords.map((r: any, idx: number) => {
     zoneLabel: lm.label,
     bx1,
     bx2,
-    by: Number((lm.cy + dy).toFixed(1)),
+    by: Number(barY.toFixed(1)),
     x1: Number(xYearLf(r.start_year).toFixed(1)),
     x2: Number(xYearLf(r.end_year).toFixed(1)),
     cy: Number((tlPadT + idx * tlRowH + tlRowH / 2).toFixed(1)),
@@ -239,7 +285,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       <RegenIcon name="scroll" size={20} />
       2. Linimasa Terpadu: Pergeseran Regen, Jumlah Penghulu/Mantri, &amp; Masa Jabatan Elite (1661–1764)
     </h2>
-    <span class="meta">Bulatan = tonggak <em>Panglima/Regent</em> · batang mendatar = rentang masa jabatan · pil = jumlah penghulu/mantri</span>
+    <span class="meta">Arahkan kursor untuk pratinjau · <strong>klik titik, pil, atau batang</strong> untuk membuka Mini-Blog Arsip &amp; daftar Datuk/Regen</span>
   </div>
 
   <div class="tl-controls-row">
@@ -273,7 +319,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         {yearTicks.map((t) => (
           <g>
             <line x1={t.x} y1={padT} x2={t.x} y2={padT + plotH} stroke="#ebe3d4" stroke-width="0.9" />
-            <text x={t.x} y={chartH - 14} text-anchor="middle" font-size="11" fill="#4b433a" font-family="monospace">{t.y}</text>
+            <text x={t.x} y={chartH - 15} text-anchor="middle" font-size="11" fill="#4b433a" font-family="monospace">{t.y}</text>
           </g>
         ))}
 
@@ -289,7 +335,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
                 y2={r.by}
                 stroke={r.color}
                 stroke-width="3.2"
-                stroke-opacity="0.72"
+                stroke-opacity="0.74"
                 stroke-linecap="round"
                 class="tb-line"
               />
@@ -309,16 +355,16 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
             <g class="tl-council-pill" data-council-idx={cp.cidx} data-lane-key={cp.lane} tabindex="0">
               <rect
                 x={cp.x - cp.w / 2}
-                y={cp.y - 8.5}
+                y={cp.y - 7.5}
                 width={cp.w}
-                height="17"
+                height="15"
                 rx="4"
                 fill="#fffdf8"
                 stroke={cp.color}
-                stroke-width="1.4"
+                stroke-width="1.3"
                 class="cp-box"
               />
-              <text x={cp.x} y={cp.y + 3.2} text-anchor="middle" font-size="8.4" font-weight="700" fill={cp.color}>
+              <text x={cp.x} y={cp.y + 2.8} text-anchor="middle" font-size="8.1" font-weight="700" fill={cp.color}>
                 {cp.badge}
               </text>
             </g>
@@ -333,9 +379,25 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
               data-lane-key={b.zone}
               tabindex="0"
             >
-              <circle cx={b.x} cy={b.y} r={b.r + 4} fill={b.color} fill-opacity="0.14" class="tl-halo" />
-              <circle cx={b.x} cy={b.y} r={b.r} fill={b.color} stroke="#fffdf8" stroke-width="1.5" class="tl-core" />
-              <text x={b.x} y={b.y + b.r + 8.5} text-anchor="middle" font-size="7.9" font-family="monospace" fill="#4b433a">{b.year}</text>
+              {b.showYearLabel && b.needsLeader && (
+                <line x1={b.x} y1={b.y + b.r} x2={b.lx} y2={b.ly - 6} stroke="#c5b89e" stroke-width="0.9" />
+              )}
+              <circle cx={b.x} cy={b.y} r={b.r + 3.6} fill={b.color} fill-opacity="0.14" class="tl-halo" />
+              <circle cx={b.x} cy={b.y} r={b.r} fill={b.color} stroke="#fffdf8" stroke-width="1.4" class="tl-core" />
+              {b.showYearLabel && (
+                <text
+                  x={b.lx}
+                  y={b.ly}
+                  text-anchor="middle"
+                  font-size="7.3"
+                  font-family="monospace"
+                  fill="#4b433a"
+                  class="tl-yr-lbl"
+                  data-lane-key={b.zone}
+                >
+                  {b.year}
+                </text>
+              )}
             </g>
           ))}
         </g>
@@ -344,7 +406,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
 
     <div id="tl-lifelines-view" hidden>
       <p class="lf-lead">
-        Setiap batang memperlihatkan rentang masa jabatan tokoh di arsip. Simbol penutup membedakan akhir jabatan wajar dari pemakzulan (✕), pembuangan politik (▸), atau pelarian/otonom (●). Klik salah satu baris untuk membaca catatan dan lokator arsipnya.
+        Setiap batang memperlihatkan rentang masa jabatan tokoh di arsip. Simbol penutup membedakan akhir jabatan wajar dari pemakzulan (✕), pembuangan politik (▸), atau pelarian/otonom (●). Klik salah satu baris untuk membaca Mini-Blog dan daftar tokohnya.
       </p>
       <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label="Rincian masa jabatan 18 tokoh pesisir">
         {tlTicks.map((t) => (
@@ -423,7 +485,12 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
     </div>
 
     <div class="tl-detail-box">
-      <div class="tl-detail-head mono" id="regen-tl-head">TONGGAK TRANSISI TERPILIH</div>
+      <div class="tl-detail-top">
+        <div class="tl-detail-head mono" id="regen-tl-head">TONGGAK TRANSISI TERPILIH</div>
+        <button type="button" class="btn tl-miniblog-btn" id="btn-open-miniblog-preview">
+          Buka Mini-Blog, Daftar Datuk/Regen &amp; HTR →
+        </button>
+      </div>
       <div id="regen-tl-body" class="tl-detail-body"></div>
     </div>
 
@@ -469,7 +536,12 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
     margin-top: 10px; background: #f6f2e8; border: 1px solid var(--line);
     border-left: 4px solid var(--crimson); border-radius: 4px; padding: 10px 12px; font-size: 0.83rem;
   }
-  .tl-detail-head { font-size: 0.72rem; font-weight: 700; color: var(--crimson); margin-bottom: 4px; }
+  .tl-detail-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .tl-detail-head { font-size: 0.72rem; font-weight: 700; color: var(--crimson); }
+  .tl-miniblog-btn {
+    padding: 4px 10px; font-size: 0.73rem; background: var(--emerald); border-color: var(--emerald); color: #fffdf8; font-weight: 600;
+  }
+  .tl-miniblog-btn:hover { background: #144838; }
   .tl-detail-body p { margin: 4px 0 0; color: var(--ink-soft); }
   .tl-companion { margin-top: 8px; font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
 </style>
@@ -492,9 +564,11 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       const tenureLayers = Array.from(sec.querySelectorAll('.tl-tenure-layer'));
       const head = document.getElementById('regen-tl-head');
       const body = document.getElementById('regen-tl-body');
+      const openBtn = document.getElementById('btn-open-miniblog-preview');
       if (!bubbleEls.length || !head || !body) return;
 
       let activeMode = 'BOTH';
+      let currentPayload = null;
 
       function esc(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -507,11 +581,28 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         lfRowEls.forEach((el) => el.classList.remove('active'));
       }
 
+      function openCurrentMiniBlog() {
+        if (!currentPayload) return;
+        window.dispatchEvent(new CustomEvent('regen:open-miniblog', { detail: currentPayload }));
+      }
+
       function showBubble(idx) {
         const b = bubbles.find((it) => it.idx === idx);
         if (!b) return;
         clearAllActive();
         bubbleEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-bubble-idx') || '-1', 10) === idx));
+        currentPayload = {
+          kind: 'REGEN',
+          id: b.id,
+          year: b.year,
+          date_label: b.date_label,
+          laneKey: b.zone,
+          zoneLabel: b.zoneLabel,
+          category: b.category,
+          title: b.title,
+          summary: b.summary,
+          locator: b.locator,
+        };
         head.textContent = `${b.date_label} · ${b.zoneLabel.toUpperCase()} · ${b.category}`;
         body.innerHTML =
           `<strong>${esc(b.title)}</strong>` +
@@ -524,6 +615,18 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         if (!cp) return;
         clearAllActive();
         pillEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-council-idx') || '-1', 10) === cidx));
+        currentPayload = {
+          kind: 'COUNCIL',
+          id: cp.id,
+          year: cp.year,
+          date_label: String(cp.year),
+          laneKey: cp.lane,
+          zoneLabel: cp.zoneLabel,
+          category: `DEWAN (${cp.badge})`,
+          title: cp.title,
+          summary: cp.detail,
+          locator: cp.locator,
+        };
         head.textContent = `${cp.year} · JUMLAH PENGHULU / MANTRI (${cp.badge.toUpperCase()}) · ${cp.zoneLabel.toUpperCase()}`;
         body.innerHTML =
           `<strong>${esc(cp.title)}</strong>` +
@@ -537,6 +640,18 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         clearAllActive();
         tenureBarEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-lf-idx') || '-1', 10) === lfIdx));
         lfRowEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-lf-idx') || '-1', 10) === lfIdx));
+        currentPayload = {
+          kind: 'LIFELINE',
+          id: r.id,
+          year: r.start_year,
+          date_label: `${r.start_year}–${r.end_year}`,
+          laneKey: r.laneKey,
+          zoneLabel: r.zoneLabel,
+          category: `MASA JABATAN (${r.duration_years} THN)`,
+          title: `${r.name} — ${r.role}`,
+          summary: `${r.name} menjabat sebagai ${r.role} pada ${r.start_year}–${r.end_year} (${r.duration_years} tahun) dengan akhir jabatan: ${r.outcome_label}.`,
+          locator: r.locator,
+        };
         head.textContent = `${r.start_year}–${r.end_year} (${r.duration_years} THN) · MASA JABATAN ELITE · ${r.zoneLabel.toUpperCase()}`;
         body.innerHTML =
           `<strong>${esc(r.name)}</strong>` +
@@ -544,32 +659,34 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
           `<div class="mono" style="margin-top:4px;font-size:0.72rem;color:#5a5146;">Sumber: ${esc(r.locator)}</div>`;
       }
 
+      if (openBtn) openBtn.addEventListener('click', openCurrentMiniBlog);
+
       bubbleEls.forEach((el) => {
         const idx = parseInt(el.getAttribute('data-bubble-idx') || '0', 10);
         el.addEventListener('mouseenter', () => showBubble(idx));
-        el.addEventListener('click', () => showBubble(idx));
         el.addEventListener('focus', () => showBubble(idx));
+        el.addEventListener('click', () => { showBubble(idx); openCurrentMiniBlog(); });
       });
 
       pillEls.forEach((el) => {
         const cidx = parseInt(el.getAttribute('data-council-idx') || '0', 10);
         el.addEventListener('mouseenter', () => showCouncilPill(cidx));
-        el.addEventListener('click', () => showCouncilPill(cidx));
         el.addEventListener('focus', () => showCouncilPill(cidx));
+        el.addEventListener('click', () => { showCouncilPill(cidx); openCurrentMiniBlog(); });
       });
 
       tenureBarEls.forEach((el) => {
         const lfIdx = parseInt(el.getAttribute('data-lf-idx') || '0', 10);
         el.addEventListener('mouseenter', () => showLifeline(lfIdx));
-        el.addEventListener('click', () => showLifeline(lfIdx));
         el.addEventListener('focus', () => showLifeline(lfIdx));
+        el.addEventListener('click', () => { showLifeline(lfIdx); openCurrentMiniBlog(); });
       });
 
       lfRowEls.forEach((el) => {
         const lfIdx = parseInt(el.getAttribute('data-lf-idx') || '0', 10);
         el.addEventListener('mouseenter', () => showLifeline(lfIdx));
-        el.addEventListener('click', () => showLifeline(lfIdx));
         el.addEventListener('focus', () => showLifeline(lfIdx));
+        el.addEventListener('click', () => { showLifeline(lfIdx); openCurrentMiniBlog(); });
       });
 
       filterBtns.forEach((btn) => {

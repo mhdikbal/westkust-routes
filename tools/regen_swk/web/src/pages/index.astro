@@ -10,6 +10,7 @@ import RegenModelsPanel from '../components/RegenModelsPanel.astro';
 import RegenDossierGrid from '../components/RegenDossierGrid.astro';
 import RegenFolioReader from '../components/RegenFolioReader.astro';
 import RegenGlossaryAndSweep from '../components/RegenGlossaryAndSweep.astro';
+import RegenMiniBlogModal from '../components/RegenMiniBlogModal.astro';
 
 const bundlePath = path.resolve(process.cwd(), '../out/regen_bundle.json');
 const geojsonPath = path.resolve(process.cwd(), '../out/regen_map.geojson');
@@ -83,6 +84,13 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
   />
   <RegenFolioReader items={bundle.transcriptions.items} />
   <RegenGlossaryAndSweep glossary={bundle.glossary} sweep={bundle.sweep} transCount={bundle.transcriptions.total_scans} />
+  <RegenMiniBlogModal
+    transitions={bundle.transitions}
+    elites={bundle.elites}
+    councils={bundle.councils}
+    tenureLifelines={bundle.models?.tenure_lifelines || {}}
+    transcriptions={bundle.transcriptions.items}
+  />
 </BaseLayout>
 
 <style>

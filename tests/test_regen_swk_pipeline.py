@@ -89,6 +89,30 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertNotIn('stroke-dasharray="4 3"', html)
         self.assertIn("escapeHtml(p.name)", html)
         self.assertNotIn("HTR_UNCHECKED", html)
+        self.assertIn("regen-miniblog-modal", html)
+        self.assertIn("mb-close-top", html)
+        self.assertIn("mb-jump-htr", html)
+        self.assertIn("Buka Bacaan Penuh HTR", html)
+        self.assertIn("DATUK / PENGHULU", html)
+
+        yr_tags = re.findall(r'<text\b([^>]*class="[^"]*tl-yr-lbl[^"]*"[^>]*)>\s*(\d{4})\s*</text>', html)
+        self.assertGreater(len(yr_tags), 30)
+        by_lane = {}
+        for attrs, yr_s in yr_tags:
+            xm = re.search(r'\bx="([0-9.]+)"', attrs)
+            ym = re.search(r'\by="([0-9.]+)"', attrs)
+            lm = re.search(r'\bdata-lane-key="([^"]+)"', attrs)
+            self.assertTrue(xm and ym and lm, attrs)
+            by_lane.setdefault(lm.group(1), []).append((float(xm.group(1)), float(ym.group(1)), yr_s))
+        for lane_k, pts in by_lane.items():
+            for i in range(len(pts)):
+                for j in range(i + 1, len(pts)):
+                    x1, y1, yr1 = pts[i]
+                    x2, y2, yr2 = pts[j]
+                    self.assertFalse(
+                        abs(x1 - x2) < 21.0 and abs(y1 - y2) < 7.0,
+                        f"Overlapping year labels in {lane_k}: {yr1}@({x1},{y1}) vs {yr2}@({x2},{y2})",
+                    )
 
 
 if __name__ == "__main__":
