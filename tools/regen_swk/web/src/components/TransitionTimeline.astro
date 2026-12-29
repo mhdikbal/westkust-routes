@@ -12,17 +12,17 @@ const {
 };
 
 const ZONES = [
-  { key: 'BARUS', label: 'Barus · 9→4 Regenten', color: '#5b3f82', tint: '#f6f3fa' },
-  { key: 'TIKU', label: 'Tiku · Eerste Regent & 6', color: '#8f6415', tint: '#faf7ee' },
-  { key: 'PARIAMAN', label: 'Pariaman · 12 Regenten', color: '#a34717', tint: '#fcf5ef' },
+  { key: 'BARUS', label: 'Barus · Radja Baros & 9→4 Regenten', color: '#5b3f82', tint: '#f6f3fa' },
+  { key: 'TIKU', label: 'Tiku · Eerste Regent & 6 Penghulu', color: '#8f6415', tint: '#faf7ee' },
+  { key: 'PARIAMAN', label: 'Pariaman · Hoofdregent & 12 Regenten', color: '#a34717', tint: '#fcf5ef' },
   { key: 'PADANG', label: 'Padang · Panglima→Regent & 12 Penghulu', color: '#8f2326', tint: '#fbf4f2' },
-  { key: 'TARUSAN_BAYANG', label: 'Tarusan & Bayang · 8 Penghulu', color: '#6b4f2d', tint: '#f9f5ee' },
-  { key: 'SALIDO', label: 'Salido · 8 Penghulu (4+4)', color: '#1b5e4a', tint: '#f3f8f5' },
-  { key: 'PAINAN', label: 'Painan · 4→2 Penghulu', color: '#8c5a12', tint: '#fcf7ec' },
-  { key: 'BANDA_AIR_HAJI', label: 'Banda X & Air Haji · 4 Mantri', color: '#2b6a6c', tint: '#f1f8f8' },
-  { key: 'SUNGAI_PAGU', label: 'Sungai Pagu · 4 Hoofdregenten', color: '#7a4988', tint: '#f8f3fa' },
-  { key: 'INDRAPURA', label: 'Indrapura · 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
-  { key: 'RANTAU_TIMUR', label: 'Lima Puluh–Patapahan–Siak', color: '#1f6f5b', tint: '#eef6f3' },
+  { key: 'TARUSAN_BAYANG', label: 'Tarusan & Bayang · Radja & 8 Penghulu', color: '#6b4f2d', tint: '#f9f5ee' },
+  { key: 'SALIDO', label: 'Salido · Gouverneur Siri Nara & 8 Penghulu', color: '#1b5e4a', tint: '#f3f8f5' },
+  { key: 'PAINAN', label: 'Painan · Vrijheer→Hooft Regent & 4→2', color: '#8c5a12', tint: '#fcf7ec' },
+  { key: 'BANDA_AIR_HAJI', label: 'Banda X & Air Haji · Radja & 4 Mantri', color: '#2b6a6c', tint: '#f1f8f8' },
+  { key: 'SUNGAI_PAGU', label: 'Sungai Pagu · 4 Hoofdregenten (4 Suku)', color: '#7a4988', tint: '#f8f3fa' },
+  { key: 'INDRAPURA', label: 'Indrapura · Sultan/Keizer & 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
+  { key: 'RANTAU_TIMUR', label: 'Lima Puluh–Patapahan–Siak · Dato Bendahara', color: '#1f6f5b', tint: '#eef6f3' },
 ];
 
 const ZONE_TO_LANE: Record<string, string> = {
@@ -52,20 +52,52 @@ const COUNCIL_TIMELINE_POINTS = [
   { id: 'CP-PDG-1705', lane: 'PADANG', year: 1705, badge: 'Panglima→Regent', trend: 'HIBRIDA', title: 'Pemakzulan Radja Alam I & Pergeseran ke Kursi Regent Padang (1705–1726)', detail: 'Pasca-pemakzulan Radja Alam I (1705), jabatan Panglima/Hoofdregent bergeser ke Maharadja Indra, Marah Laut (dibuang ke Banda atas gugatan 10 dari 12 penghulu 1713), Radja Darat (1714), dan Panglima Diradja (1725).', locator: 'NL-HaNA 1.04.02 inv. 8498_0015; inv. 8504_0180; inv. 8377_0171; GM VIII' },
   { id: 'CP-PDG-1755', lane: 'PADANG', year: 1755, badge: 'Regent Bekwaam + 12', trend: 'STABIL', title: 'Suksesi Regent Padang Abad ke-18: Radja Alam II → Radja Lingang → Radja Mangsor → Soetan Basar', detail: 'Di tengah 12 penghulu Padang, VOC memilih Regent berdasarkan kriteria bekwaam vs naaste: Radja Alam II (1744–1755), Radja Lingang (1755–1756), Radja Mangsor (1756–1761), dan Soetan Basar (1762).', locator: 'GM XI–XIII; NL-HaNA 1.04.02 inv. 8557_0293; inv. 8569_0184' },
   { id: 'CP-TRS-1686', lane: 'TARUSAN_BAYANG', year: 1686, badge: '8 Penghulu Bayang', trend: 'AWAL', title: 'Radja Tarusan, Panglima Bayang, & 8 Penghulu Bayang', detail: 'Sidang Pulau Cingkuk 1686 dan pemisahan Tarusan dari pengawasan Panglima Padang pada 1688.', locator: 'inv. 8491_0099; 8492_0045; GM V L10803' },
-  { id: 'CP-SLD-1687', lane: 'SALIDO', year: 1687, badge: '8 Penghulu (4+4)', trend: 'STABIL', title: 'Hooge Raad Salido dengan 8 Penghulu (4 Salido + 4 Ampek Suku)', detail: 'Pasal 4–5 Akta Submissie melembagakan 8 penghulu berdampingan dengan Panglima Siri Nara.', locator: 'NL-HaNA 1.04.02 inv. 8492_0260-0262; CD3' },
-  { id: 'CP-SLD-1759', lane: 'SALIDO', year: 1759, badge: '8 Penghulu', trend: 'STABIL', title: 'Panglima Siri Nara & 8 Penghulu Salido tetap utuh hingga 1759', detail: 'Struktur 8 penghulu masih mengajukan permohonan pemulangan elite dari Sungai Pagu.', locator: 'NL-HaNA 1.04.02 inv. 8564_0133' },
-  { id: 'CP-PNN-1681', lane: 'PAINAN', year: 1681, badge: '4 Penghulu', trend: 'AWAL', title: 'Vrijheer Sultan Samporna & 4 Penghulu Painan', detail: 'Struktur awal dewan penghulu Painan sebelum beralih ke Hooft Regent.', locator: 'CD3 L11805; inv. 8503_0020' },
-  { id: 'CP-PNN-1744', lane: 'PAINAN', year: 1744, badge: '4→2 Penghulu', trend: 'MENYUSUT', title: 'Dewan Painan menyusut tinggal 2 Penghulu pasca-pembuangan', detail: 'Setelah Radja Carbouw dibuang ke Batavia (1743), hanya 2 penghulu Painan yang melapor ke Pulau Cingkuk.', locator: 'NL-HaNA 1.04.02 inv. 8543_0152; 8544_0162' },
+  { id: 'CP-SLD-1687', lane: 'SALIDO', year: 1687, badge: 'Gouverneur Siri Nara + 8 Penghulu (4+4)', trend: 'STABIL', title: 'Hooge Raad Salido: Gouverneur Dato Siri Nara & 8 Penghulu (4+4)', detail: 'Pasal 4–5 Akta Submissie melembagakan Gouverneur/Panglima Dato Siri Nara (vicepreses Hooge Raad) berdampingan dengan 8 penghulu (4 Salido + 4 Ampek Suku).', locator: 'NL-HaNA 1.04.02 inv. 8492_0260-0262; inv. 8492_0275; CD3' },
+  { id: 'CP-SLD-1759', lane: 'SALIDO', year: 1759, badge: 'Siri Nara + 8 Penghulu', trend: 'STABIL', title: 'Panglima Siri Nara & 8 Penghulu Salido tetap utuh hingga 1759', detail: 'Struktur 8 penghulu bersama Panglima Siri Nara masih mengajukan permohonan pemulangan elite dari Sungai Pagu.', locator: 'NL-HaNA 1.04.02 inv. 8564_0133' },
+  { id: 'CP-PNN-1681', lane: 'PAINAN', year: 1681, badge: 'Vrijheer + 4 Penghulu', trend: 'AWAL', title: 'Vrijheer Sultan Samporna & 4 Penghulu Painan', detail: 'Struktur awal dewan penghulu Painan sebelum beralih ke Hooft Regent (Soutan Tjaja Lading 1712).', locator: 'CD3 L11805; inv. 8503_0020' },
+  { id: 'CP-PNN-1744', lane: 'PAINAN', year: 1744, badge: '4→2 Penghulu', trend: 'MENYUSUT', title: 'Dewan Painan menyusut tinggal 2 Penghulu pasca-pembuangan', detail: 'Setelah Radja Carbouw II dibuang ke Batavia (1743), hanya 2 penghulu Painan yang melapor ke Pulau Cingkuk.', locator: 'NL-HaNA 1.04.02 inv. 8543_0152; 8544_0162' },
   { id: 'CP-BAH-1685', lane: 'BANDA_AIR_HAJI', year: 1685, badge: '1+4 Mantri', trend: 'HIBRIDA', title: 'Radja Air Haji + 4 Mantri & 4 Ampek Suku 10 Bandar', detail: 'Komisaris Laurens Pit menetapkan Nachoda Intche Alam sebagai Radja Air Haji bersama 4 Mantri (1685), disusul sumpah 10 Bandar (1686).', locator: 'inv. 8490_0346; inv. 8491_0097, 0171' },
   { id: 'CP-SGP-1712', lane: 'SUNGAI_PAGU', year: 1712, badge: '4 Hoofdregenten', trend: 'HIBRIDA', title: '4 Hoofdregenten Sungai Pagu (Kampai, Melayu, Panai, Tigo Lareh)', detail: 'Pertemuan Pulau Cingkuk mencatat 4 hoofdregenten beserta mindere regenten Sungai Pagu selaras ampek suku.', locator: 'inv. 8502_0214; inv. 8503_0266' },
-  { id: 'CP-IND-1695', lane: 'INDRAPURA', year: 1695, badge: '20 Mantri', trend: 'STABIL', title: 'Sultan Mansur Sjah & 20 Mantri Indrapura', detail: 'Dewan 20 mantri (18 di Manjuta) mendampingi Sultan di luar skema gaji recognitie.', locator: 'GM V L33276; inv. 8495_0107' },
-  { id: 'CP-IND-1756', lane: 'INDRAPURA', year: 1756, badge: '20 Mantri', trend: 'STABIL', title: 'Keizer Indrapura & 20 Mantri dalam Kontrak 1756', detail: 'Dewan 20 mantri tetap bertahan dalam pembaruan kontrak VOC.', locator: 'NL-HaNA 1.04.02 inv. 8550_0057; CD6 L2591' },
+  { id: 'CP-IND-1695', lane: 'INDRAPURA', year: 1695, badge: 'Sultan + 20 Mantri', trend: 'STABIL', title: 'Sultan Mansur Sjah & 20 Mantri Indrapura', detail: 'Dewan 20 mantri (18 di Manjuta) mendampingi Sultan di luar skema gaji recognitie.', locator: 'GM V L33276; inv. 8495_0107' },
+  { id: 'CP-IND-1756', lane: 'INDRAPURA', year: 1756, badge: 'Keizer + 20 Mantri', trend: 'STABIL', title: 'Keizer Indrapura & 20 Mantri dalam Kontrak 1756', detail: 'Dewan 20 mantri tetap bertahan dalam pembaruan kontrak VOC.', locator: 'NL-HaNA 1.04.02 inv. 8550_0057; CD6 L2591' },
   { id: 'CP-RTM-1683', lane: 'RANTAU_TIMUR', year: 1683, badge: 'Dato + 4/nagari', trend: 'OTONOM', title: 'Dato Bendahara Patapahan & Penghulu Ka-Ampèk Soekoe', detail: 'Di luar kendali Benteng Padang; berkoordinasi dengan Pagaruyung & berdagang ke Malaka–Siak.', locator: 'NL-HaNA 1.04.02 inv. 8589_0076; Westenenk 1918' },
 ];
 
+const SHORT_BAR_LABELS: Record<string, string> = {
+  'TLF-01': 'Orang Kaya Kecil',
+  'TLF-02': 'Radja Alam I',
+  'TLF-03': 'Marah Laut',
+  'TLF-04': 'Gouverneur Siri Nara',
+  'TLF-05': 'Radja Nangsattij',
+  'TLF-06': 'Datoe Moeda',
+  'TLF-07': 'Sultan Samporna',
+  'TLF-08': 'Soutan Tjaja Lading',
+  'TLF-09': 'Radja Carbouw II',
+  'TLF-10': 'Sultan Mansur Sjah',
+  'TLF-11': 'Keizer Radja Pasisir',
+  'TLF-12': 'Siri Amar',
+  'TLF-13': 'Ibrahim v. Batoe',
+  'TLF-14': 'Eerste Regent Ebrahim',
+  'TLF-15': 'Radja Malaspa',
+  'TLF-16': 'Radja Baros',
+  'TLF-17': 'Magat Souka',
+  'TLF-18': 'Dato Bendahara',
+  'TLF-19': 'Radja Darat',
+  'TLF-20': 'Panglima Diradja',
+  'TLF-21': 'Radja Alam II',
+  'TLF-22': 'Radja Lingang',
+  'TLF-23': 'Radja Mangsor',
+  'TLF-24': 'Soetan Basar',
+  'TLF-25': 'Radja Tarusan / Bayang',
+  'TLF-26': 'Radja Air Haji',
+  'TLF-27': '4 Hoofdregenten',
+  'TLF-28': 'Radja Lelewangsa',
+  'TLF-29': 'Maradja Nenda',
+};
+
 const chartW = 980;
-const chartH = 810;
-const padL = 216;
+const chartH = 930;
+const padL = 228;
 const padR = 36;
 const padT = 18;
 const padB = 42;
@@ -99,7 +131,7 @@ const bubblesRaw = sorted.map((t, idx) => {
   const sk = `${laneKey}_${Math.round(yr / 2)}`;
   const seq = spotCount[sk] || 0;
   spotCount[sk] = seq + 1;
-  const jitter = seq === 0 ? 0 : seq % 2 === 1 ? -3.2 : 3.2;
+  const jitter = seq === 0 ? 0 : seq % 2 === 1 ? -3.0 : 3.0;
   return {
     idx,
     kind: 'REGEN',
@@ -115,11 +147,11 @@ const bubblesRaw = sorted.map((t, idx) => {
     summary: t.summary,
     locator: t.locator,
     x: Number(xForYear(yr).toFixed(1)),
-    y: Number((lm.y0 + 42.5 + jitter).toFixed(1)),
-    r: ['TR-33', 'TR-07', 'TR-37', 'TR-05', 'TR-12', 'TR-18', 'TR-40', 'TR-44', 'TR-20', 'TR-22', 'TR-27', 'TR-29'].includes(t.event_id) ? 7.2 : 5.4,
+    y: Number((lm.y0 + 53.5 + jitter).toFixed(1)),
+    r: ['TR-33', 'TR-07', 'TR-37', 'TR-05', 'TR-12', 'TR-18', 'TR-40', 'TR-44', 'TR-20', 'TR-22', 'TR-27', 'TR-29'].includes(t.event_id) ? 6.8 : 5.2,
     showYearLabel: true,
     lx: Number(xForYear(yr).toFixed(1)),
-    ly: Number((lm.y0 + 56.5).toFixed(1)),
+    ly: Number((lm.y0 + 67.0).toFixed(1)),
     needsLeader: false,
   };
 });
@@ -132,8 +164,8 @@ for (const b of bubblesRaw) {
 }
 for (const [lk, arr] of Object.entries(byLane)) {
   const lm = laneMap[lk] || laneMap.PADANG;
-  const rowAY = Number((lm.y0 + 56.5).toFixed(1));
-  const rowBY = Number((lm.y0 + 64.5).toFixed(1));
+  const rowAY = Number((lm.y0 + 67.0).toFixed(1));
+  const rowBY = Number((lm.y0 + 75.0).toFixed(1));
   let lastLxA = -999;
   let lastLxB = -999;
   let prevYear = -1;
@@ -179,19 +211,19 @@ const trendColor: Record<string, string> = {
 
 const councilPills = COUNCIL_TIMELINE_POINTS.map((cp, idx) => {
   const lm = laneMap[cp.lane] || laneMap.PADANG;
-  const w = Math.max(62, cp.badge.length * 5.3 + 12);
+  const w = Math.max(62, cp.badge.length * 4.8 + 12);
   return {
     ...cp,
     cidx: idx,
     zoneLabel: lm.label,
     x: Number(xForYear(cp.year).toFixed(1)),
-    y: Number((lm.y0 + 13).toFixed(1)),
+    y: Number((lm.y0 + 11.5).toFixed(1)),
     w: Number(w.toFixed(1)),
     color: trendColor[cp.trend] || '#444',
   };
 });
 
-// --- Tenure Lifelines (shared between 11-lane bars and 18-row Kaplan-Meier view) ---
+// --- Tenure Lifelines (shared between 11-lane named bars and full-row Kaplan-Meier view) ---
 const outcomeColor: Record<string, string> = {
   WAFAT_ATAU_SELESAI: '#2d5c4e',
   DIMAKZULKAN_AFGESET: '#9e2629',
@@ -205,10 +237,10 @@ const eraCmp = tenureLifelines?.survival_summary?.era_comparison || {};
 const survivalSummary = tenureLifelines?.survival_summary || {};
 
 const tlW = 960;
-const tlPadL = 240;
+const tlPadL = 250;
 const tlPadR = 28;
 const tlPadT = 26;
-const tlRowH = 24;
+const tlRowH = 23;
 const tlPadB = 34;
 const tlH = tlPadT + lfRecords.length * tlRowH + tlPadB;
 const tlPlotW = tlW - tlPadL - tlPadR;
@@ -216,29 +248,60 @@ const lfMinY = tenureLifelines?.min_year || 1660;
 const lfMaxY = tenureLifelines?.max_year || 1764;
 const xYearLf = (yr: number) => tlPadL + ((Math.max(lfMinY, Math.min(lfMaxY, yr)) - lfMinY) / (lfMaxY - lfMinY)) * tlPlotW;
 
-const lfLaneSlot: Record<string, number> = {};
-const tlRows = lfRecords.map((r: any, idx: number) => {
+const occRight0: Record<string, number> = {};
+const occRight1: Record<string, number> = {};
+const tlRowsRaw = lfRecords.map((r: any, idx: number) => {
   const laneKey = ZONE_TO_LANE[r.polity] || 'PADANG';
   const lm = laneMap[laneKey] || laneMap.PADANG;
-  const slot = lfLaneSlot[laneKey] || 0;
-  lfLaneSlot[laneKey] = slot + 1;
-  const barY = slot % 2 === 0 ? lm.y0 + 26.5 : lm.y0 + 31.5;
   const bx1 = Number(xForYear(r.start_year).toFixed(1));
-  const bx2 = Number(Math.max(bx1 + 7, xForYear(r.end_year)).toFixed(1));
+  const bx2 = Number(Math.max(bx1 + 12, xForYear(r.end_year)).toFixed(1));
+  const shortLabel = SHORT_BAR_LABELS[r.id] || r.name.split('(')[0].trim();
   return {
     ...r,
     idx,
     laneKey,
     zoneLabel: lm.label,
+    shortLabel,
     bx1,
     bx2,
-    by: Number(barY.toFixed(1)),
+    by: Number((lm.y0 + 25.0).toFixed(1)),
     x1: Number(xYearLf(r.start_year).toFixed(1)),
     x2: Number(xYearLf(r.end_year).toFixed(1)),
     cy: Number((tlPadT + idx * tlRowH + tlRowH / 2).toFixed(1)),
     color: outcomeColor[r.outcome] || '#444',
   };
 });
+
+// Assign 2-row slots per lane for named tenure bars so labels never overlap
+const byLaneLf: Record<string, typeof tlRowsRaw> = {};
+for (const r of tlRowsRaw) {
+  byLaneLf[r.laneKey] = byLaneLf[r.laneKey] || [];
+  byLaneLf[r.laneKey].push(r);
+}
+for (const [lk, arr] of Object.entries(byLaneLf)) {
+  const lm = laneMap[lk] || laneMap.PADANG;
+  arr.sort((a, b) => a.start_year - b.start_year);
+  occRight0[lk] = -999;
+  occRight1[lk] = -999;
+  for (const r of arr) {
+    const lblW = r.shortLabel.length * 4.1 + 8;
+    const rightNeed = Math.max(r.bx2 + 4, r.bx1 + lblW);
+    if (r.bx1 >= occRight0[lk] + 4) {
+      r.by = Number((lm.y0 + 25.0).toFixed(1));
+      occRight0[lk] = rightNeed;
+    } else if (r.bx1 >= occRight1[lk] + 4) {
+      r.by = Number((lm.y0 + 38.0).toFixed(1));
+      occRight1[lk] = rightNeed;
+    } else if (occRight0[lk] <= occRight1[lk]) {
+      r.by = Number((lm.y0 + 25.0).toFixed(1));
+      occRight0[lk] = Math.max(occRight0[lk], rightNeed);
+    } else {
+      r.by = Number((lm.y0 + 38.0).toFixed(1));
+      occRight1[lk] = Math.max(occRight1[lk], rightNeed);
+    }
+  }
+}
+const tlRows = tlRowsRaw;
 
 const tlTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755].map((y) => ({ y, x: Number(xYearLf(y).toFixed(1)) }));
 
@@ -286,7 +349,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       <RegenIcon name="scroll" size={20} />
       2. Linimasa Terpadu: Pergeseran Regen, Jumlah Penghulu/Mantri, &amp; Masa Jabatan Elite (1661–1764)
     </h2>
-    <span class="meta">Arahkan kursor untuk pratinjau · <strong>klik titik, pil, atau batang</strong> untuk membuka Mini-Blog Arsip &amp; daftar Datuk/Regen</span>
+    <span class="meta">Arahkan kursor untuk pratinjau · <strong>klik titik, pil, atau batang nama</strong> untuk membuka Mini-Blog Arsip &amp; daftar Datuk/Regen</span>
   </div>
 
   <div class="tl-controls-row">
@@ -301,7 +364,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
     <div class="tl-layer-mode" role="group" aria-label="Pilih lapisan tampilan linimasa">
       <button type="button" class="btn active" data-tl-mode="BOTH">Gabungan (Regen + Penghulu + Batang Masa Jabatan)</button>
       <button type="button" class="btn" data-tl-mode="LIFELINES">Rincian Masa Jabatan ({tlRows.length} Tokoh + Kaplan–Meier)</button>
-      <button type="button" class="btn" data-tl-mode="REGEN">Hanya Tonggak Regen</button>
+      <button type="button" class="btn" data-tl-mode="REGEN">Hanya Tonggak &amp; Masa Jabatan Regen</button>
       <button type="button" class="btn" data-tl-mode="COUNCIL">Hanya Jumlah Penghulu/Mantri</button>
     </div>
   </div>
@@ -312,8 +375,8 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         {lanes.map((l) => (
           <g>
             <rect x={padL} y={l.y0} width={plotW} height={l.laneH} fill={l.tint} stroke="#e7dfd0" stroke-width="0.8" />
-            <circle cx="14" cy={l.cy} r="5" fill={l.color} />
-            <text x="26" y={l.cy + 4} font-size="10.8" font-weight="600" fill="#2c2620">{l.label}</text>
+            <circle cx="12" cy={l.cy} r="4.8" fill={l.color} />
+            <text x="22" y={l.cy + 3.5} font-size="10.0" font-weight="600" fill="#2c2620">{l.label}</text>
           </g>
         ))}
 
@@ -330,24 +393,28 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
           {tlRows.map((r: any) => (
             <g class="tl-tenure-bar" data-lf-idx={r.idx} data-lane-key={r.laneKey} tabindex="0">
               <title>{`${r.name} (${r.start_year}–${r.end_year}) · ${r.role}`}</title>
-              <line
-                x1={r.bx1}
-                y1={r.by}
-                x2={r.bx2}
-                y2={r.by}
+              <rect
+                x={r.bx1}
+                y={r.by - 5.5}
+                width={Math.max(12, r.bx2 - r.bx1)}
+                height="11"
+                rx="3"
+                fill={r.color}
+                fill-opacity="0.18"
                 stroke={r.color}
-                stroke-width="3.2"
-                stroke-opacity="0.74"
-                stroke-linecap="round"
-                class="tb-line"
+                stroke-width="1.2"
+                class="tb-rect"
               />
               {r.outcome === 'DIMAKZULKAN_AFGESET' ? (
-                <path d={`M${r.bx2 - 2.5},${r.by - 2.5} L${r.bx2 + 2.5},${r.by + 2.5} M${r.bx2 + 2.5},${r.by - 2.5} L${r.bx2 - 2.5},${r.by + 2.5}`} stroke={r.color} stroke-width="1.6" />
+                <path d={`M${r.bx2 - 2.3},${r.by - 2.3} L${r.bx2 + 2.3},${r.by + 2.3} M${r.bx2 + 2.3},${r.by - 2.3} L${r.bx2 - 2.3},${r.by + 2.3}`} stroke={r.color} stroke-width="1.5" />
               ) : r.outcome === 'DIBUANG_POLITIK' ? (
-                <polygon points={`${r.bx2 - 3},${r.by - 3.5} ${r.bx2 + 4},${r.by} ${r.bx2 - 3},${r.by + 3.5}`} fill={r.color} />
+                <polygon points={`${r.bx2 - 2.5},${r.by - 3} ${r.bx2 + 3.5},${r.by} ${r.bx2 - 2.5},${r.by + 3}`} fill={r.color} />
               ) : (
-                <circle cx={r.bx2} cy={r.by} r="2.7" fill={r.color} />
+                <circle cx={r.bx2} cy={r.by} r="2.4" fill={r.color} />
               )}
+              <text x={r.bx1 + 3.5} y={r.by + 2.5} font-size="7.1" font-weight="700" fill="#1b1712" class="tl-tb-lbl">
+                {r.shortLabel}
+              </text>
             </g>
           ))}
         </g>
@@ -357,16 +424,16 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
             <g class="tl-council-pill" data-council-idx={cp.cidx} data-lane-key={cp.lane} tabindex="0">
               <rect
                 x={cp.x - cp.w / 2}
-                y={cp.y - 7.5}
+                y={cp.y - 7.2}
                 width={cp.w}
-                height="15"
+                height="14.4"
                 rx="4"
                 fill="#fffdf8"
                 stroke={cp.color}
-                stroke-width="1.3"
+                stroke-width="1.25"
                 class="cp-box"
               />
-              <text x={cp.x} y={cp.y + 2.8} text-anchor="middle" font-size="8.1" font-weight="700" fill={cp.color}>
+              <text x={cp.x} y={cp.y + 2.6} text-anchor="middle" font-size="7.7" font-weight="700" fill={cp.color}>
                 {cp.badge}
               </text>
             </g>
@@ -384,14 +451,14 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
               {b.showYearLabel && b.needsLeader && (
                 <line x1={b.x} y1={b.y + b.r} x2={b.lx} y2={b.ly - 6} stroke="#c5b89e" stroke-width="0.9" />
               )}
-              <circle cx={b.x} cy={b.y} r={b.r + 3.6} fill={b.color} fill-opacity="0.14" class="tl-halo" />
+              <circle cx={b.x} cy={b.y} r={b.r + 3.4} fill={b.color} fill-opacity="0.14" class="tl-halo" />
               <circle cx={b.x} cy={b.y} r={b.r} fill={b.color} stroke="#fffdf8" stroke-width="1.4" class="tl-core" />
               {b.showYearLabel && (
                 <text
                   x={b.lx}
                   y={b.ly}
                   text-anchor="middle"
-                  font-size="7.3"
+                  font-size="7.2"
                   font-family="monospace"
                   fill="#4b433a"
                   class="tl-yr-lbl"
@@ -410,7 +477,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       <p class="lf-lead">
         Setiap batang memperlihatkan rentang masa jabatan tokoh di arsip. Simbol penutup membedakan akhir jabatan wajar dari pemakzulan (✕), pembuangan politik (▸), atau pelarian/otonom (●). Klik salah satu baris untuk membaca Mini-Blog dan daftar tokohnya.
       </p>
-      <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label="Rincian masa jabatan 18 tokoh pesisir">
+      <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label="Rincian masa jabatan 29 tokoh pesisir">
         {tlTicks.map((t) => (
           <g>
             <line x1={t.x} y1={tlPadT - 6} x2={t.x} y2={tlH - tlPadB} stroke="#e7dfd0" stroke-width="0.9" />
@@ -420,7 +487,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         {tlRows.map((r: any) => (
           <g class={`lf-row ${r.idx === 1 ? 'active' : ''}`} data-lf-idx={r.idx} data-lane-key={r.laneKey} tabindex="0">
             <rect x="0" y={r.cy - tlRowH / 2} width={tlW} height={tlRowH} fill={r.idx % 2 === 0 ? '#faf6ec' : '#fffdf8'} class="lf-bg" />
-            <text x="10" y={r.cy + 4} font-size="10.3" font-weight="600" fill="#231e17">{r.name}</text>
+            <text x="10" y={r.cy + 4} font-size="10.0" font-weight="600" fill="#231e17">{r.name}</text>
             <line
               x1={r.x1}
               y1={r.cy}
@@ -522,7 +589,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
   .tl-bubble:hover .tl-core, .tl-bubble.active .tl-core { stroke: #162420; stroke-width: 2.3; }
   .tl-bubble:hover .tl-halo, .tl-bubble.active .tl-halo { fill-opacity: 0.34; }
   .tl-council-pill:hover .cp-box, .tl-council-pill.active .cp-box { fill: #f4ebd8; stroke-width: 2.2; }
-  .tl-tenure-bar:hover .tb-line, .tl-tenure-bar.active .tb-line { stroke-width: 4.8; stroke-opacity: 1; }
+  .tl-tenure-bar:hover .tb-rect, .tl-tenure-bar.active .tb-rect { fill-opacity: 0.34; stroke-width: 2.0; }
   .lf-row:hover .lf-bg, .lf-row.active .lf-bg { fill: #eee5d2; }
   .lf-lead { margin: 0 0 8px; font-size: 0.82rem; color: var(--ink-soft); }
   .km-box { margin-top: 12px; background: #fbf8f0; border: 1px solid var(--line); border-radius: 5px; padding: 10px 13px; }
@@ -730,7 +797,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
           if (lifelinesView) lifelinesView.hidden = activeMode !== 'LIFELINES';
           regenLayers.forEach((g) => { g.style.display = (activeMode === 'BOTH' || activeMode === 'REGEN') ? '' : 'none'; });
           councilLayers.forEach((g) => { g.style.display = (activeMode === 'BOTH' || activeMode === 'COUNCIL') ? '' : 'none'; });
-          tenureLayers.forEach((g) => { g.style.display = activeMode === 'BOTH' ? '' : 'none'; });
+          tenureLayers.forEach((g) => { g.style.display = (activeMode === 'BOTH' || activeMode === 'REGEN') ? '' : 'none'; });
           if (activeMode === 'COUNCIL' && councilPills.length) showCouncilPill(0);
           else if (activeMode === 'LIFELINES' && tlRows.length) showLifeline(1);
           else showBubble(defaultIdx);

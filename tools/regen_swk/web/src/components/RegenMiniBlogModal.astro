@@ -55,6 +55,7 @@ const REGEN_ELITE_IDS = new Set([
   'EL-01', 'EL-02', 'EL-03', 'EL-08', 'EL-09', 'EL-10',
   'EL-14', 'EL-16', 'EL-17', 'EL-18', 'EL-19', 'EL-20', 'EL-21', 'EL-25',
   'EL-26', 'EL-27', 'EL-28', 'EL-29', 'EL-30', 'EL-31',
+  'EL-32', 'EL-33', 'EL-34', 'EL-35', 'EL-36',
 ]);
 
 function parsePeriodRange(periodLabel: string): [number, number] {
@@ -83,13 +84,13 @@ const ADAT_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start:
     { name: 'Dewan 20 Mantri Indrapura (twintig raadsheeren) & 18 Mantri Manjuta', role: 'Dewan Adat Mantri Kesultanan Indrapura', start: 1663, end: 1764, locator: 'GM V L33276; inv. 8495_0107; inv. 8550_0057' },
   ],
   PARIAMAN: [
-    { name: '12 Landregenten / Regenten Pariaman (berfluktuasi 10–12 penandatangan)', role: 'Dewan Kolegial Negeri Sekitar Pariaman', start: 1671, end: 1740, locator: 'CD2 CCCXXXIII; CD3 CDLXXIV; GM V L4200' },
+    { name: '12 Landregenten Pariaman 1671 (Orancaya Maradja Nenda, Radja d\'Ilheer, Orangcaya Touwa, Data Besaar / Radja Lilla Wangsa, Siry Narra Maradja, Radja Indra Wangsa, Maradja Sittia, Radja Ebrahim, Radja Amat, Radja Indra Poeta, Radja Sittia Phaloan, Tumenggung Katib Muda)', role: 'Dewan Kolegial 12 Regenten & Penghulu Negeri Pariaman (1671–1740)', start: 1671, end: 1740, locator: 'CD2 CCCXXXIII (L20322-20337); CD3 CDLXXIV; GM V L4200' },
   ],
   TIKU: [
     { name: 'Dewan 6 Penghulu Tiku', role: 'Dewan Adat Pendamping Eerste Regent Tiku', start: 1686, end: 1715, locator: 'NL-HaNA 1.04.02 inv. 8491_0019; CD6 L3221' },
   ],
   BARUS: [
-    { name: 'Radja Hulu & Penghulu Pasar Barus + Jejaring Batak Dairi', role: 'Struktur Dualistik Hulu–Hilir & Dewan Barus (9->5->4 Regenten)', start: 1673, end: 1735, locator: 'CD2 CCCXLII; CD4 DLXII; inv. 8524_0218' },
+    { name: 'Radja d\'Oulou, Radja d\'Ilheer, Bandhara Moeda, Maradja Moeda, Radja Sittia Lilla, Orangcaya Balee, & Tommagon Barus', role: 'Struktur Dualistik Hulu–Hilir & Dewan Barus (9→5→4 Regenten) + Jejaring Batak Dairi', start: 1668, end: 1735, locator: 'CD2 CCCXIX, CCCXLII; DR 1679; CD4 DLXII; inv. 8524_0218' },
   ],
   TARUSAN_BAYANG: [
     { name: 'Radja Tarusan / Radja Nemoeda, Panglima Bayang, & 8 Penghulu Bayang', role: 'Dewan Penghulu Bayang & Penguasa Tarusan', start: 1686, end: 1755, locator: 'NL-HaNA 1.04.02 inv. 8491_0099; inv. 8492_0045; GM V L10803' },
@@ -136,7 +137,7 @@ for (const e of elites || []) {
 for (const r of tenureLifelines?.records || []) {
   const laneKey = ZONE_TO_LANE[r.polity] || 'PADANG';
   const roleLow = String(r.role || '').toLowerCase();
-  const isRegen = /panglima|regent|hoofdregent|eerste regent|radja baros|keizer|sultan|vrijheer/.test(roleLow);
+  const isRegen = /panglima|gouverneur|regent|hoofdregent|eerste regent|radja baros|radja air haji|radja tarusan|radja lelewangsa|keizer|sultan|vrijheer|hoofd pariaman/.test(roleLow);
   rosterItems.push({
     laneKey,
     group: isRegen ? 'REGEN' : 'ADAT',
@@ -213,7 +214,7 @@ const htrList = (transcriptions || []).map((t: any) => ({
 
         <section class="mb-roster-col mb-regen-col">
           <div class="mono mb-kicker" style="color:var(--crimson);">
-            <RegenIcon name="crown" size={14} /> PANGLIMA / REGENT / HOOFDREGENT PADA TAHUN TERKAIT
+            <RegenIcon name="crown" size={14} /> PANGLIMA / GOUVERNEUR / REGENT / RADJA PADA TAHUN TERKAIT
           </div>
           <ul id="mb-regen-list" class="mb-list"></ul>
         </section>

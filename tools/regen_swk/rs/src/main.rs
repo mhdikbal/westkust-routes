@@ -326,7 +326,7 @@ mod tests {
         let (_, _, n, t, e, c, m) = res.unwrap();
         assert_eq!(n, 18);
         assert_eq!(t, 55);
-        assert_eq!(e, 31);
+        assert_eq!(e, 36);
         assert_eq!(c, 11);
         assert_eq!(m, 15);
     }
