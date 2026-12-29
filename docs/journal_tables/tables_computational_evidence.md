@@ -33,7 +33,7 @@
 
 - **Entitas/Polity Teramati ($S_{\text{obs}}$):** `14` (VOC Cetak $n_1=11$, VOC HTR $n_2=14$, EIC $n_3=9$, irisan cetak∩HTR $m_{12}=11$)
 - **Estimasi Chapman–Lincoln–Petersen:** $\hat{N} = 14.0$ ($\text{SE} = 0.0$, 95% CI `[14.0, 14.0]`)
-- **Batas Bawah Chao1:** $S_{\text{Chao1}} = 15.0$ ($f_1=3, f_2=2$)
+- **Batas Bawah Chao1:** $S_{\text{Chao1}} = 14.0$ ($f_1=1, f_2=3$)
 
 ## Tabel 3. Kalibrasi Galat HTR Berbasis *PAGE-XML Ground Truth* & Batas *False-Negative*
 

@@ -319,13 +319,22 @@
     ]
   },
   "model2_capture_recapture": {
+    "streams_count": 4,
     "observed_polities_count": 14,
     "silent_tambo_targets_count": 2,
     "stream_counts": {
       "voc_printed_n1": 11,
       "voc_htr_n2": 14,
       "eic_parallel_n3": 9,
+      "malay_seals_letters_n4": 12,
+      "surat_corpus_total_letters": 198,
       "overlap_printed_htr_m12": 11
+    },
+    "four_stream_distribution": {
+      "f1_one_stream": 1,
+      "f2_two_streams": 3,
+      "f3_three_streams": 1,
+      "f4_all_four_streams": 9
     },
     "chapman_lincoln_petersen": {
       "N_hat": 14.0,
@@ -335,107 +344,139 @@
       "estimated_unobserved": 0.0
     },
     "chao1_lower_bound": {
-      "f1_single_stream": 3,
-      "f2_two_streams": 2,
-      "S_chao1": 15.0,
-      "estimated_unobserved_min": 1.0
+      "f1_single_stream": 1,
+      "f2_two_streams": 3,
+      "S_chao1": 14.0,
+      "estimated_unobserved_min": 0.0
     },
     "polity_presence_matrix": [
       {
         "polity": "Pagaruyung / Minangkabau",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Suruaso",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Sungai Tarap",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Padang Ganting / Batipuah",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Sungai Pagu & Kerinci",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Rao / Pasaman / Air Bangis",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Kampar / Patapahan / Siak",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Kuantan & Indragiri",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Batang Hari / Tambesi / Limun",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 1
+        "eic_parallel": 1,
+        "malay_seals_letters": 1,
+        "streams_detected": 4
       },
       {
         "polity": "Siguntur Dharmasraya & Sitiung",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 1,
+        "streams_detected": 3
       },
       {
         "polity": "Sumpur Kudus (Sompoe) & Buo (Boeo)",
         "voc_printed": 0,
         "voc_htr": 1,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 1,
+        "streams_detected": 2
       },
       {
         "polity": "Padang Sibusuk & Sumanik",
         "voc_printed": 0,
         "voc_htr": 1,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 1,
+        "streams_detected": 2
       },
       {
         "polity": "Muara Jujuhan & Tabir",
         "voc_printed": 0,
         "voc_htr": 1,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 0,
+        "streams_detected": 1
       },
       {
         "polity": "Lima Puluh Kota",
         "voc_printed": 1,
         "voc_htr": 1,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 0,
+        "streams_detected": 2
       },
       {
         "polity": "Jambu Lipo / Lubuk Tarok (Tambo target)",
         "voc_printed": 0,
         "voc_htr": 0,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 0,
+        "streams_detected": 0
       },
       {
         "polity": "Pulau Punjung (Tambo target)",
         "voc_printed": 0,
         "voc_htr": 0,
-        "eic_parallel": 0
+        "eic_parallel": 0,
+        "malay_seals_letters": 0,
+        "streams_detected": 0
       }
     ]
   },

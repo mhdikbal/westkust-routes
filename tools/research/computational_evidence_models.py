@@ -145,45 +145,57 @@ def compute_model1_asymmetry_ci(scan_2012: dict[str, Any], seed: int = 2026) -> 
 def compute_model2_capture_recapture(
     scan_2012: dict[str, Any], paket2: dict[str, Any]
 ) -> dict[str, Any]:
-    """Evaluate polity visibility across 3 independent archival streams:
+    """Evaluate polity visibility across 4 independent archival streams:
     Stream 1: VOC Printed (DR + GM + CD + Plakaatboek)
     Stream 2: VOC HTR 2,012 ZIPs (Padang + Jambi + Palembang + Malaka)
     Stream 3: EIC Parallel Witnesses (Marsden, British West Sumatra, BL IOR, Fort Marlborough)
+    Stream 4: Malay Diplomatic Letters & Seals (tools/surat_swk/out/surat_data.json 198 letters + NA 8450_0087 joint seal)
     """
-    # Map unified polities/corridors for cross-stream detection audit
     htr_by_ent = {
         r["entity"]: r["total_pages"]
         for r in scan_2012["asymmetry_analysis"]["summary_rows"]
     }
     p2_counts = paket2["counts_by_corpus"]
 
+    surat_path = ROOT / "tools/surat_swk/out/surat_data.json"
+    surat_letters = json.loads(surat_path.read_text(encoding="utf-8")).get("letters", []) if surat_path.exists() else []
+    surat_places = {l.get("sender_place_id") for l in surat_letters}
+    surat_blobs = " ".join(
+        f"{l.get('sender_label', '')} {l.get('summary_id', '')}" for l in surat_letters
+    ).lower()
+
     def _printed_sum(key: str) -> int:
         return sum(p2_counts.get(c, {}).get(key, 0) for c in ("VOC_DR", "VOC_GM", "VOC_CD", "VOC_PLAKAATBOEK"))
 
-    # Audited polities/entities with manual FP cleaning applied
+    # Audited polities/entities with manual FP cleaning applied:
+    # (polity, voc_printed, voc_htr, eic_parallel, malay_seals_letters)
     polity_matrix = [
-        ("Pagaruyung / Minangkabau", 1, 1, 1),
-        ("Suruaso", 1, 1, 1),
-        ("Sungai Tarap", 1, 1, 1),
-        ("Padang Ganting / Batipuah", 1, 1, 1),
-        ("Sungai Pagu & Kerinci", 1, 1, 1),
-        ("Rao / Pasaman / Air Bangis", 1, 1, 1),
-        ("Kampar / Patapahan / Siak", 1 if _printed_sum("KAMPAR_PATAPAHAN_SIAK") > 0 else 0, 1 if htr_by_ent.get("KAMPAR_SIAK_ROKAN", 0) > 0 else 0, 1 if p2_counts.get("EIC_PARALLEL", {}).get("KAMPAR_PATAPAHAN_SIAK", 0) > 0 else 0),
-        ("Kuantan & Indragiri", 1 if _printed_sum("KUANTAN_INDRAGIRI") > 0 else 0, 1 if htr_by_ent.get("KUANTAN_INDRAGIRI", 0) > 0 else 0, 1 if p2_counts.get("EIC_PARALLEL", {}).get("KUANTAN_INDRAGIRI", 0) > 0 else 0),
-        ("Batang Hari / Tambesi / Limun", 1 if _printed_sum("BATANG_HARI_TAMBESI_LIMUN") > 0 else 0, 1 if htr_by_ent.get("BATANG_HARI", 0) > 0 else 0, 1 if p2_counts.get("EIC_PARALLEL", {}).get("BATANG_HARI_TAMBESI_LIMUN", 0) > 0 else 0),
-        ("Siguntur Dharmasraya & Sitiung", 1 if _printed_sum("SIGUNTUR_DHARMASRAYA_SITIUNG") > 0 else 0, 1, 0),
-        ("Sumpur Kudus (Sompoe) & Buo (Boeo)", 0, 1, 0),
-        ("Padang Sibusuk & Sumanik", 0, 1, 0),
-        ("Muara Jujuhan & Tabir", 0, 1, 0),
-        ("Lima Puluh Kota", 1, 1, 0),
-        ("Jambu Lipo / Lubuk Tarok (Tambo target)", 0, 0, 0),
-        ("Pulau Punjung (Tambo target)", 0, 0, 0),
+        ("Pagaruyung / Minangkabau", 1, 1, 1, 1 if "PL-PAGARUYUNG" in surat_places else 0),
+        ("Suruaso", 1, 1, 1, 1 if "PL-SURUASO" in surat_places else 0),
+        ("Sungai Tarap", 1, 1, 1, 1 if "sungai tarab" in surat_blobs or "sungai tarap" in surat_blobs else 0),
+        ("Padang Ganting / Batipuah", 1, 1, 1, 1 if ("PL-PADANG_GANTING" in surat_places or "PL-BATIPUAH" in surat_places) else 0),
+        ("Sungai Pagu & Kerinci", 1, 1, 1, 1 if ("PL-SUNGAI_PAGU" in surat_places or "PL-KERINCI" in surat_places) else 0),
+        ("Rao / Pasaman / Air Bangis", 1, 1, 1, 1 if ("PL-PASAMAN" in surat_places or "PL-AIR_BANGIS" in surat_places) else 0),
+        ("Kampar / Patapahan / Siak", 1 if _printed_sum("KAMPAR_PATAPAHAN_SIAK") > 0 else 0, 1 if htr_by_ent.get("KAMPAR_SIAK_ROKAN", 0) > 0 else 0, 1 if p2_counts.get("EIC_PARALLEL", {}).get("KAMPAR_PATAPAHAN_SIAK", 0) > 0 else 0, 1 if ("PL-SIAK_KUANTAN" in surat_places or "PL-BENGKALIS_KAMPAR" in surat_places) else 0),
+        ("Kuantan & Indragiri", 1 if _printed_sum("KUANTAN_INDRAGIRI") > 0 else 0, 1 if htr_by_ent.get("KUANTAN_INDRAGIRI", 0) > 0 else 0, 1 if p2_counts.get("EIC_PARALLEL", {}).get("KUANTAN_INDRAGIRI", 0) > 0 else 0, 1 if "PL-INDERAGIRI" in surat_places else 0),
+        ("Batang Hari / Tambesi / Limun", 1 if _printed_sum("BATANG_HARI_TAMBESI_LIMUN") > 0 else 0, 1 if htr_by_ent.get("BATANG_HARI", 0) > 0 else 0, 1 if p2_counts.get("EIC_PARALLEL", {}).get("BATANG_HARI_TAMBESI_LIMUN", 0) > 0 else 0, 1 if "PL-JAMBI" in surat_places else 0),
+        # NA 8450_0087 (23 Mar / 28 Jun 1723) is a translated Malay royal joint-seal letter of Baginda Ratoe (Siguntur) & Toean Moehamet Gagah
+        ("Siguntur Dharmasraya & Sitiung", 1 if _printed_sum("SIGUNTUR_DHARMASRAYA_SITIUNG") > 0 else 0, 1, 0, 1),
+        # Gallop (2015, IMW 43:126, pp. 283-284) documents two extant Minangkabau patronage seal matrices held by the heirs of Raja Adat Buo
+        ("Sumpur Kudus (Sompoe) & Buo (Boeo)", 0, 1, 0, 1),
+        ("Padang Sibusuk & Sumanik", 0, 1, 0, 1 if "sumanik" in surat_blobs else 0),
+        ("Muara Jujuhan & Tabir", 0, 1, 0, 0),
+        ("Lima Puluh Kota", 1, 1, 0, 0),
+        ("Jambu Lipo / Lubuk Tarok (Tambo target)", 0, 0, 0, 0),
+        ("Pulau Punjung (Tambo target)", 0, 0, 0, 0),
     ]
 
     # Dual-system Chapman-Lincoln-Petersen on Observed Polities (VOC Printed vs VOC HTR)
-    obs = [p for p in polity_matrix if (p[1] + p[2] + p[3]) > 0]
+    obs = [p for p in polity_matrix if (p[1] + p[2] + p[3] + p[4]) > 0]
     n1 = sum(p[1] for p in obs)  # VOC Printed
     n2 = sum(p[2] for p in obs)  # VOC HTR
+    n3 = sum(p[3] for p in obs)  # EIC Parallel
+    n4 = sum(p[4] for p in obs)  # Malay Diplomatic Letters & Seals
     m12 = sum(1 for p in obs if p[1] == 1 and p[2] == 1)
 
     n_chapman = ((n1 + 1) * (n2 + 1)) / (m12 + 1) - 1.0
@@ -192,21 +204,32 @@ def compute_model2_capture_recapture(
     )
     se_chapman = math.sqrt(max(0.0, var_chapman))
 
-    # Chao1 richness lower bound based on stream-detection frequencies f1, f2
-    freqs = [p[1] + p[2] + p[3] for p in obs]
+    # Chao1 richness lower bound based on 4-stream detection frequencies f1, f2
+    freqs = [p[1] + p[2] + p[3] + p[4] for p in obs]
     f1 = sum(1 for f in freqs if f == 1)
     f2 = sum(1 for f in freqs if f == 2)
+    f3 = sum(1 for f in freqs if f == 3)
+    f4 = sum(1 for f in freqs if f == 4)
     s_obs = len(obs)
     chao1 = s_obs + (f1 * (f1 - 1)) / (2.0 * (f2 + 1))
 
     return {
+        "streams_count": 4,
         "observed_polities_count": s_obs,
-        "silent_tambo_targets_count": sum(1 for p in polity_matrix if (p[1] + p[2] + p[3]) == 0),
+        "silent_tambo_targets_count": sum(1 for p in polity_matrix if (p[1] + p[2] + p[3] + p[4]) == 0),
         "stream_counts": {
             "voc_printed_n1": n1,
             "voc_htr_n2": n2,
-            "eic_parallel_n3": sum(p[3] for p in obs),
+            "eic_parallel_n3": n3,
+            "malay_seals_letters_n4": n4,
+            "surat_corpus_total_letters": len(surat_letters),
             "overlap_printed_htr_m12": m12,
+        },
+        "four_stream_distribution": {
+            "f1_one_stream": f1,
+            "f2_two_streams": f2,
+            "f3_three_streams": f3,
+            "f4_all_four_streams": f4,
         },
         "chapman_lincoln_petersen": {
             "N_hat": round(n_chapman, 2),
@@ -222,7 +245,14 @@ def compute_model2_capture_recapture(
             "estimated_unobserved_min": round(max(0.0, chao1 - s_obs), 2),
         },
         "polity_presence_matrix": [
-            {"polity": p[0], "voc_printed": p[1], "voc_htr": p[2], "eic_parallel": p[3]}
+            {
+                "polity": p[0],
+                "voc_printed": p[1],
+                "voc_htr": p[2],
+                "eic_parallel": p[3],
+                "malay_seals_letters": p[4],
+                "streams_detected": p[1] + p[2] + p[3] + p[4],
+            }
             for p in polity_matrix
         ],
     }
