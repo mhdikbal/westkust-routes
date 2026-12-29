@@ -1,0 +1,74 @@
+---
+interface Props {
+  name: 'crown' | 'council' | 'coin' | 'exile' | 'scroll' | 'map' | 'scale';
+  size?: number;
+  class?: string;
+}
+const { name, size = 18, class: cls = '' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={`regen-icon ${cls}`}
+  aria-hidden="true"
+>
+  {name === 'crown' && (
+    <>
+      <path d="M3 18h18" />
+      <path d="M4 15l2-9 6 5 6-5 2 9H4z" />
+    </>
+  )}
+  {name === 'council' && (
+    <>
+      <circle cx="12" cy="7" r="3" />
+      <circle cx="5.5" cy="10" r="2.2" />
+      <circle cx="18.5" cy="10" r="2.2" />
+      <path d="M7 20c0-3 2.2-5 5-5s5 2 5 5" />
+      <path d="M2 20c0-2.2 1.5-3.8 3.5-4" />
+      <path d="M22 20c0-2.2-1.5-3.8-3.5-4" />
+    </>
+  )}
+  {name === 'coin' && (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v8" />
+      <path d="M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.6-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7" />
+    </>
+  )}
+  {name === 'exile' && (
+    <>
+      <path d="M3 17l2 3h14l2-3H3z" />
+      <path d="M12 4v11" />
+      <path d="M12 5l6 4-6 3" />
+    </>
+  )}
+  {name === 'scroll' && (
+    <>
+      <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+      <path d="M8 9h8M8 13h8M8 17h5" />
+    </>
+  )}
+  {name === 'map' && (
+    <>
+      <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" />
+      <path d="M9 4v14M15 6v14" />
+    </>
+  )}
+  {name === 'scale' && (
+    <>
+      <path d="M12 3v18M6 21h12M4 8h16" />
+      <path d="M6 8l-2 5h4l-2-5zM18 8l-2 5h4l-2-5z" />
+    </>
+  )}
+</svg>
+
+<style>
+  .regen-icon { display: inline-block; vertical-align: -0.18em; flex-shrink: 0; }
+</style>

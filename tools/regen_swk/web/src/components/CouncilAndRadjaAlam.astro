@@ -1,0 +1,143 @@
+---
+import RegenIcon from './RegenIcon.astro';
+
+const { councils } = Astro.props as { councils: any[] };
+
+const radjaAlamHolders = [
+  {
+    name: 'Panglima Radja Alam (Padang · w. 15 Feb 1708)',
+    lineage: 'Putra Orang Kaya Kecil · Suku Balaimansiang (geslagte belij messian)',
+    relation: 'Bukan pangeran Pagaruyung; jabatan Panglima Padang diwarisi dari ayahnya lalu dimakzulkan VOC pada 1705.',
+    locator: 'inv. 8498_0015-0017; inv. 8505_0029; GM VI L27364',
+  },
+  {
+    name: 'Pongloe Radja Alam (Padang · 1716)',
+    lineage: 'Kemenakan Radja Adil · Suku Balaimansiang',
+    relation: 'Penghulu Padang satu suku dengan Panglima Radja Alam, berbeda generasi.',
+    locator: 'inv. 8505_0030',
+  },
+  {
+    name: 'Radja Alam (Salido / Sungai Pagu · 1719–1731)',
+    lineage: 'Kemenakan Panglima Siri Nara Salido · Suku Melayu',
+    relation: 'Elite Salido dan Sungai Pagu; tidak sama dengan garis Balaimansiang Padang.',
+    locator: 'inv. 8519_0030, 0145, 0148; inv. 8524_0029',
+  },
+  {
+    name: 'Prins Bagenda Radja Alam (Utusan Pagaruyung · 1726)',
+    lineage: 'Utusan Resmi Jang Depertuan Minangkabau',
+    relation: 'Memang berasal dari lingkaran istana Pagaruyung dan hadir sebagai duta resmi ke Benteng Padang.',
+    locator: 'inv. 8526_0080',
+  },
+  {
+    name: 'Radja Alam (Siak · 1740–1755)',
+    lineage: 'Putra Raja Kecil (Wangsa Siak)',
+    relation: 'Homonim gelar di kawasan Selat Malaka/Siak.',
+    locator: 'inv. 8405_0158; inv. 8422_0024-0025',
+  },
+];
+---
+
+<section class="card" id="council-and-radja-alam">
+  <div class="section-head">
+    <h2>
+      <RegenIcon name="council" size={20} />
+      2B. Perbandingan Struktur Dewan Adat &amp; Soal Gelar <em>Radja Alam</em> di Padang
+    </h2>
+    <span class="meta">Padang (12 Penghulu) · Salido (8 Penghulu 4+4) · Painan (Hooft Regent) · Indrapura (20 Mantri)</span>
+  </div>
+
+  <div class="cr-two-col">
+    <div class="cr-panel">
+      <div class="cr-kicker mono">PERBANDINGAN KELEMBAGAAN LINTAS WILAYAH</div>
+      <h3>Satu Mekanisme VOC, Empat Bentuk Dewan Lokal</h3>
+      <div class="council-grid">
+        {councils.map((c) => (
+          <article class="council-card">
+            <div class="cc-top">
+              <span class={`badge zone-${c.node_id}`}>{c.polity_name}</span>
+              <span class="mono cc-size">{c.council_size}</span>
+            </div>
+            <div class="cc-row"><strong>Pra-VOC:</strong> {c.leader_title_pre_voc}</div>
+            <div class="cc-row"><strong>Masa VOC:</strong> {c.leader_title_voc}</div>
+            <p>{c.council_composition}</p>
+            <div class="cc-mech">{c.voc_oversight_mechanism}</div>
+            <div class="cc-loc mono">{c.locator}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="cr-panel ra-panel">
+      <div class="cr-kicker mono">AUDIT SILSILAH · INV. 8505_0029–0030 VS INV. 8526_0080</div>
+      <h3>Apakah Gelar <em>Radja Alam</em> di Padang Bertalian dengan Pagaruyung / Yang Dipertuan?</h3>
+      <p class="ra-lead">
+        Dalam berkas silsilah Padang (<code>inv. 8505_0029–0030</code>), <strong>Panglima Radja Alam</strong> Padang
+        tercatat sebagai putra <em>Orang Kaya Kecil (Panglima Radja)</em> dari suku <strong>Balaimansiang
+        (<em>geslagte belij messian</em>)</strong> — bukan pangeran dan bukan garis darah langsung Yang Dipertuan Pagaruyung.
+        Gelar <em>Radja Alam</em> adalah gelar kehormatan yang dipakai oleh beberapa tokoh terpisah:
+      </p>
+      <div class="ra-list">
+        {radjaAlamHolders.map((h) => (
+          <div class="ra-item">
+            <div class="ra-name">{h.name}</div>
+            <div class="ra-lin">{h.lineage}</div>
+            <div class="ra-rel">{h.relation}</div>
+            <div class="ra-loc mono">{h.locator}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="keizer-box">
+        <div class="cr-kicker mono">AUDIT GELAR KEIZER / KEYSER (HTR INV. 8490–8565)</div>
+        <h4>Indrapura (96 Scan HTR) vs Pagaruyung (31 Scan HTR)</h4>
+        <p>
+          Dalam korpus HTR Pantai Barat Sumatra, gelar <em>Keizer</em> / <em>Keijser</em> paling sering merujuk kepada
+          <strong>Kesultanan Indrapura</strong> (<code>96</code> berkas: <em>Sultan Mansur Sjah</em> sebagai
+          <em>keyser van Indrapoera</em> pada <code>inv. 8496_0054</code>, <em>Radja Passisier</em> pada
+          <code>inv. 8499_0279</code> &amp; <code>8552_0798</code>), sementara <strong>Pagaruyung / Minangkabau</strong>
+          tercatat dalam <code>31</code> berkas sebagai <em>keijser van Minangkabau</em> (<code>inv. 8491_0269</code>,
+          <code>8491_0323</code>). Pada <code>inv. 8497_0031</code>, surat dari <em>keijser van Minangkabau</em> dan
+          ahli waris Indrapura <em>Radja Passissier</em> hadir bersamaan dalam satu berkas.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cr-two-col { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .cr-two-col { grid-template-columns: 1fr; } }
+  .cr-panel { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .ra-panel { border-left: 4px solid var(--crimson); }
+  .cr-kicker { font-size: 0.69rem; font-weight: 700; color: var(--emerald); letter-spacing: 0.04em; }
+  .ra-panel .cr-kicker { color: var(--crimson); }
+  .cr-panel h3 { margin: 3px 0 10px; font-size: 1rem; color: #162420; }
+  .council-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .council-card {
+    background: #fbf8f0; border: 1px solid var(--line); border-radius: 5px;
+    padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem;
+  }
+  .cc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .cc-size { font-size: 0.72rem; font-weight: 700; color: #162420; }
+  .cc-row { color: var(--ink); font-size: 0.78rem; }
+  .council-card p { margin: 3px 0; color: var(--ink-soft); font-size: 0.78rem; }
+  .cc-mech { font-size: 0.77rem; color: var(--emerald); background: #eef5f1; padding: 5px 7px; border-radius: 4px; }
+  .cc-loc { margin-top: auto; font-size: 0.69rem; color: var(--muted); padding-top: 3px; }
+  .ra-lead { margin: 0 0 10px; font-size: 0.83rem; color: var(--ink-soft); }
+  .ra-list { display: grid; gap: 8px; }
+  .ra-item { background: #fbf8f0; border: 1px solid var(--line-soft); border-radius: 5px; padding: 8px 10px; }
+  .ra-name { font-weight: 700; font-size: 0.84rem; color: #162420; }
+  .ra-lin { font-size: 0.77rem; color: var(--brass); font-weight: 600; }
+  .ra-rel { font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px; }
+  .ra-loc { font-size: 0.69rem; color: var(--muted); margin-top: 3px; }
+  .keizer-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #eef4f7;
+    border: 1px solid #b5cad6;
+    border-left: 4px solid var(--navy);
+    border-radius: 5px;
+  }
+  .keizer-box h4 { margin: 3px 0 5px; font-size: 0.92rem; color: #162420; }
+  .keizer-box p { margin: 0; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.48; }
+</style>

@@ -1,0 +1,99 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RegenIcon from '../components/RegenIcon.astro';
+import RegenMap from '../components/RegenMap.astro';
+import TransitionTimeline from '../components/TransitionTimeline.astro';
+import CouncilAndRadjaAlam from '../components/CouncilAndRadjaAlam.astro';
+import RegenDossierGrid from '../components/RegenDossierGrid.astro';
+import RegenFolioReader from '../components/RegenFolioReader.astro';
+import RegenGlossaryAndSweep from '../components/RegenGlossaryAndSweep.astro';
+
+const bundlePath = path.resolve(process.cwd(), '../out/regen_bundle.json');
+const geojsonPath = path.resolve(process.cwd(), '../out/regen_map.geojson');
+const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf-8'));
+const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
+---
+
+<BaseLayout
+  title="Dari Panglima ke Regen: Padang, Salido, Painan, hingga Indrapura (1665–1759)"
+  subtitle="Pergeseran Puncak Kepemimpinan Pribumi, 12 &amp; 8 Penghulu, 20 Mantri, Recognitie VOC, serta Audit Gelar Radja Alam"
+>
+  <section class="card bundel-cover" aria-label="Sampul Register Pemerintahan">
+    <div class="bundel-top">
+      <div>
+        <div class="bundel-code mono">KORPUS PROSOPOGRAFI &amp; REKOGNISI · NL-HaNA 1.04.02 · GM · DR · CD</div>
+        <h2>Transformasi Kepemimpinan Pribumi: Padang, Salido, Painan, &amp; Indrapura</h2>
+        <p class="bundel-desc">
+          Menelaah bagaimana jabatan <em>Panglima</em> yang diwarisi VOC pasca-pengusiran Aceh (1665) bergeser menjadi
+          kursi kolonial <em>Regent</em> / <em>Hoofdregent</em> lewat uang <em>recognitie</em>, kriteria
+          <em>de naaste en bequaamste</em>, pembuangan ke Batavia/Banda/Sungai Pagu, serta perbedaan kelembagaan
+          antara 12 Penghulu Padang, 8 Penghulu Salido (4+4), <em>Hooft Regent</em> Painan, dan 20 Mantri Indrapura.
+        </p>
+      </div>
+      <div class="bundel-metrics">
+        <div class="m-chip">
+          <RegenIcon name="crown" size={18} />
+          <strong>{bundle.summary.elites_count}</strong>
+          <span>Tokoh Kunci</span>
+        </div>
+        <div class="m-chip">
+          <RegenIcon name="scroll" size={18} />
+          <strong>{bundle.summary.transitions_count}</strong>
+          <span>Tonggak Transisi</span>
+        </div>
+        <div class="m-chip">
+          <RegenIcon name="council" size={18} />
+          <strong>{bundle.summary.councils_count}</strong>
+          <span>Model Dewan</span>
+        </div>
+        <div class="m-chip">
+          <RegenIcon name="coin" size={18} />
+          <strong>{bundle.summary.mechanisms_count}</strong>
+          <span>Mekanisme VOC</span>
+        </div>
+        <div class="m-chip">
+          <RegenIcon name="map" size={18} />
+          <strong>{bundle.summary.nodes_count}</strong>
+          <span>Simpul Wilayah</span>
+        </div>
+        <div class="m-chip">
+          <RegenIcon name="scale" size={18} />
+          <strong>{bundle.transcriptions.total_scans}</strong>
+          <span>Berkas Mahkota</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RegenMap summary={bundle.summary} mapGeoJson={mapGeoJson} transitions={bundle.transitions} />
+  <TransitionTimeline transitions={bundle.transitions} />
+  <CouncilAndRadjaAlam councils={bundle.councils} />
+  <RegenDossierGrid
+    elites={bundle.elites}
+    transitions={bundle.transitions}
+    mechanisms={bundle.mechanisms}
+    transcriptions={bundle.transcriptions.items}
+  />
+  <RegenFolioReader items={bundle.transcriptions.items} />
+  <RegenGlossaryAndSweep glossary={bundle.glossary} sweep={bundle.sweep} transCount={bundle.transcriptions.total_scans} />
+</BaseLayout>
+
+<style>
+  .bundel-cover {
+    background: linear-gradient(135deg, #f3efe6 0%, #fcfaf3 55%, #e4ece6 100%);
+    border: 1px solid #aebaa8; border-left: 6px solid var(--emerald);
+  }
+  .bundel-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start; }
+  .bundel-code { font-size: 0.72rem; font-weight: 700; color: var(--emerald); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .bundel-top h2 { margin: 0 0 6px; font-size: 1.32rem; color: #162420; }
+  .bundel-desc { margin: 0; max-width: 700px; font-size: 0.87rem; color: var(--ink-soft); }
+  .bundel-metrics { display: grid; grid-template-columns: repeat(3, minmax(96px, 1fr)); gap: 8px; min-width: 300px; }
+  .m-chip {
+    background: var(--paper-bright); border: 1px solid var(--line); border-radius: 5px;
+    padding: 8px 9px; text-align: center; color: var(--emerald);
+  }
+  .m-chip strong { display: block; font-family: var(--serif); font-size: 1.12rem; color: #162420; line-height: 1.15; margin-top: 2px; }
+  .m-chip span { font-size: 0.7rem; color: var(--muted); }
+</style>

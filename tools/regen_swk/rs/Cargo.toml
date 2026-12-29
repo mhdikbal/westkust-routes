@@ -1,0 +1,7 @@
+[package]
+name = "regen_bundler"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic Rust bundler for Panglima -> Regen SWK (1665-1759) standalone web atlas."
+
+[dependencies]

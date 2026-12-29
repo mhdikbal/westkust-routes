@@ -1,0 +1,230 @@
+---
+import RegenIcon from './RegenIcon.astro';
+
+const { transitions } = Astro.props as { transitions: any[] };
+
+const ZONES = [
+  { key: 'PADANG', label: 'Padang (12 Penghulu)', color: '#8f2326', tint: '#fbf4f2' },
+  { key: 'SALIDO', label: 'Salido (8 Penghulu 4+4)', color: '#1b5e4a', tint: '#f3f8f5' },
+  { key: 'PAINAN', label: 'Painan (Hooft Regent)', color: '#8c5a12', tint: '#fcf7ec' },
+  { key: 'INDRAPURA', label: 'Indrapura (20 Mantri)', color: '#1d4e68', tint: '#f2f7fa' },
+];
+
+const chartW = 960;
+const chartH = 325;
+const padL = 176;
+const padR = 26;
+const padT = 46;
+const padB = 42;
+const plotW = chartW - padL - padR;
+const plotH = chartH - padT - padB;
+const laneH = plotH / ZONES.length;
+const minYear = 1662;
+const maxYear = 1762;
+
+function xForYear(y: number): number {
+  const clamped = Math.max(minYear, Math.min(maxYear, y));
+  return padL + ((clamped - minYear) / (maxYear - minYear)) * plotW;
+}
+
+const lanes = ZONES.map((z, idx) => {
+  const y0 = padT + idx * laneH;
+  return { ...z, idx, y0, cy: y0 + laneH / 2, laneH };
+});
+
+const laneMap: Record<string, { cy: number; color: string; label: string }> = {};
+lanes.forEach((l) => {
+  laneMap[l.key] = { cy: l.cy, color: l.color, label: l.label };
+});
+
+const sorted = [...transitions].sort((a, b) => Number(a.year) - Number(b.year));
+const spotCount: Record<string, number> = {};
+const bubbles = sorted.map((t, idx) => {
+  const yr = parseInt(t.year || '1700', 10);
+  const lm = laneMap[t.polity_zone] || laneMap.PADANG;
+  const sk = `${t.polity_zone}_${Math.round(yr / 3)}`;
+  const seq = spotCount[sk] || 0;
+  spotCount[sk] = seq + 1;
+  const jitter = seq === 0 ? 0 : (seq % 2 === 1 ? -1 : 1) * Math.min(12, 6 + seq * 3);
+  return {
+    idx,
+    id: t.event_id,
+    year: yr,
+    date_label: t.date_label,
+    zone: t.polity_zone,
+    zoneLabel: lm.label,
+    color: lm.color,
+    category: t.category,
+    title: t.title,
+    summary: t.summary,
+    locator: t.locator,
+    x: Number(xForYear(yr).toFixed(1)),
+    y: Number((lm.cy + jitter).toFixed(1)),
+    r: ['TR-05', 'TR-07', 'TR-09', 'TR-12', 'TR-14', 'TR-18'].includes(t.event_id) ? 9.2 : 7.0,
+  };
+});
+
+const yearTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755].map((y) => ({
+  y,
+  x: Number(xForYear(y).toFixed(1)),
+}));
+
+const calloutSpecs = [
+  { id: 'TR-05', label: '1687: Submissie 8 Penghulu', bx: 410, by: 10 },
+  { id: 'TR-07', label: '1705: Krisis Radja Alam Padang', bx: 550, by: 24 },
+  { id: 'TR-12', label: '1729: Gaji 4 Rd/Bln Tambang', bx: 705, by: 10 },
+  { id: 'TR-18', label: '1759: 8 Penghulu & Sungai Pagu', bx: 840, by: 24 },
+];
+
+const calloutNodes = calloutSpecs
+  .map((c) => {
+    const b = bubbles.find((it) => it.id === c.id);
+    if (!b) return null;
+    const ax = Math.min(chartW - padR - 80, Math.max(padL + 80, c.bx));
+    const cx = ((ax + b.x) / 2).toFixed(1);
+    const cy = (c.by + 28).toFixed(1);
+    const d = `M ${ax.toFixed(1)},${(c.by + 19).toFixed(1)} Q ${cx},${cy} ${b.x},${(b.y - b.r - 2).toFixed(1)}`;
+    return { ...c, ax, d };
+  })
+  .filter(Boolean);
+
+const defaultIdx = (bubbles.find((b) => b.id === 'TR-07') || bubbles[0]).idx;
+---
+
+<section class="card" id="regen-timeline-section">
+  <div class="section-head">
+    <h2>
+      <RegenIcon name="scroll" size={20} />
+      2. Linimasa Pergeseran Jabatan: Panglima ke Regen (1664–1759)
+    </h2>
+    <span class="meta">Setiap titik menandai tonggak arsip di Padang, Salido, Painan, dan Indrapura; klik/sorot untuk membaca rincian</span>
+  </div>
+
+  <div class="tl-filters" role="group" aria-label="Saring jalur wilayah">
+    <button type="button" class="btn active" data-lane-filter="ALL">Semua Wilayah ({bubbles.length})</button>
+    {ZONES.map((z) => (
+      <button type="button" class="btn" data-lane-filter={z.key}>
+        <i class="dot-sw" style={`background:${z.color}`}></i> {z.key}
+      </button>
+    ))}
+  </div>
+
+  <div class="tl-wrap">
+    <svg viewBox={`0 0 ${chartW} ${chartH}`} class="tl-svg" role="img" aria-label="Linimasa pergeseran jabatan Panglima ke Regen">
+      {lanes.map((l) => (
+        <g>
+          <rect x={padL} y={l.y0} width={plotW} height={l.laneH} fill={l.tint} stroke="#e7dfd0" stroke-width="0.8" />
+          <line x1={padL} y1={l.cy} x2={chartW - padR} y2={l.cy} stroke="#dfd4bf" stroke-dasharray="3 4" />
+          <circle cx="14" cy={l.cy} r="5" fill={l.color} />
+          <text x="26" y={l.cy + 4} font-size="11" font-weight="600" fill="#2c2620">{l.label}</text>
+        </g>
+      ))}
+
+      {yearTicks.map((t) => (
+        <g>
+          <line x1={t.x} y1={padT} x2={t.x} y2={padT + plotH} stroke="#dfd4bf" stroke-dasharray="2 3" />
+          <text x={t.x} y={chartH - 14} text-anchor="middle" font-size="11" fill="#4b433a" font-family="monospace">{t.y}</text>
+        </g>
+      ))}
+
+      <line x1={padL} y1={padT + plotH} x2={chartW - padR} y2={padT + plotH} stroke="#9c8d74" stroke-width="1.3" />
+
+      {calloutNodes.map((co: any) => (
+        <g pointer-events="none">
+          <path d={co.d} fill="none" stroke="#8f2326" stroke-width="1.15" stroke-dasharray="3 2" />
+          <rect x={co.ax - 80} y={co.by} width="160" height="19" rx="9" fill="#fdf2f2" stroke="#d19393" />
+          <text x={co.ax} y={co.by + 12.5} text-anchor="middle" font-size="9.2" font-weight="700" fill="#7b1e1f">{co.label}</text>
+        </g>
+      ))}
+
+      {bubbles.map((b) => (
+        <g
+          class={`tl-bubble ${b.idx === defaultIdx ? 'active' : ''}`}
+          data-bubble-idx={b.idx}
+          data-lane-key={b.zone}
+          tabindex="0"
+        >
+          <circle cx={b.x} cy={b.y} r={b.r + 5.5} fill={b.color} fill-opacity="0.14" class="tl-halo" />
+          <circle cx={b.x} cy={b.y} r={b.r} fill={b.color} stroke="#fffdf8" stroke-width="1.7" class="tl-core" />
+          <text x={b.x} y={b.y + b.r + 10.5} text-anchor="middle" font-size="8.7" font-family="monospace" fill="#4b433a">{b.year}</text>
+        </g>
+      ))}
+    </svg>
+
+    <div class="tl-detail-box">
+      <div class="tl-detail-head mono" id="regen-tl-head">TONGGAK TRANSISI TERPILIH</div>
+      <div id="regen-tl-body" class="tl-detail-body"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tl-filters .btn { padding: 4px 9px; font-size: 0.75rem; }
+  .dot-sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .tl-wrap { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .tl-svg { width: 100%; height: auto; display: block; }
+  .tl-bubble { cursor: pointer; transition: opacity 0.2s ease; }
+  .tl-bubble.is-dimmed { opacity: 0.16; pointer-events: none; }
+  .tl-bubble:hover .tl-core, .tl-bubble.active .tl-core { stroke: #162420; stroke-width: 2.3; }
+  .tl-bubble:hover .tl-halo, .tl-bubble.active .tl-halo { fill-opacity: 0.34; }
+  .tl-detail-box {
+    margin-top: 10px; background: #f6f2e8; border: 1px solid var(--line);
+    border-left: 4px solid var(--crimson); border-radius: 4px; padding: 10px 12px; font-size: 0.83rem;
+  }
+  .tl-detail-head { font-size: 0.72rem; font-weight: 700; color: var(--crimson); margin-bottom: 4px; }
+  .tl-detail-body p { margin: 4px 0 0; color: var(--ink-soft); }
+</style>
+
+<script is:inline define:vars={{ bubbles, defaultIdx }}>
+  (function initRegenTimeline() {
+    function setup() {
+      const bubbleEls = Array.from(document.querySelectorAll('#regen-timeline-section .tl-bubble'));
+      const filterBtns = Array.from(document.querySelectorAll('#regen-timeline-section [data-lane-filter]'));
+      const head = document.getElementById('regen-tl-head');
+      const body = document.getElementById('regen-tl-body');
+      if (!bubbleEls.length || !head || !body) return;
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function showBubble(idx) {
+        const b = bubbles.find((it) => it.idx === idx);
+        if (!b) return;
+        bubbleEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-bubble-idx') || '-1', 10) === idx));
+        head.textContent = `${b.date_label} · ${b.zoneLabel.toUpperCase()} · ${b.category}`;
+        body.innerHTML =
+          `<strong>${esc(b.title)}</strong>` +
+          `<p>${esc(b.summary)}</p>` +
+          `<div class="mono" style="margin-top:4px;font-size:0.72rem;color:#5a5146;">Sumber: ${esc(b.locator)}</div>`;
+      }
+
+      bubbleEls.forEach((el) => {
+        const idx = parseInt(el.getAttribute('data-bubble-idx') || '0', 10);
+        el.addEventListener('mouseenter', () => showBubble(idx));
+        el.addEventListener('click', () => showBubble(idx));
+        el.addEventListener('focus', () => showBubble(idx));
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const zone = btn.getAttribute('data-lane-filter') || 'ALL';
+          let first = null;
+          bubbleEls.forEach((el) => {
+            const ok = zone === 'ALL' || el.getAttribute('data-lane-key') === zone;
+            el.classList.toggle('is-dimmed', !ok);
+            if (ok && first === null) first = parseInt(el.getAttribute('data-bubble-idx') || '0', 10);
+          });
+          if (first !== null) showBubble(first);
+        });
+      });
+
+      showBubble(defaultIdx);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

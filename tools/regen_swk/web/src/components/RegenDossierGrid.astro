@@ -1,0 +1,265 @@
+---
+import RegenIcon from './RegenIcon.astro';
+
+const { elites, transitions, mechanisms, transcriptions = [] } = Astro.props as {
+  elites: any[];
+  transitions: any[];
+  mechanisms: any[];
+  transcriptions?: any[];
+};
+
+function findScan(locator: string) {
+  const loc = locator || '';
+  return transcriptions.find((t) => t.inv && loc.includes(t.inv));
+}
+---
+
+<section class="card" id="regen-dossiers-section">
+  <div class="section-head">
+    <h2>
+      <RegenIcon name="crown" size={20} />
+      3. Dossier Prosopografi Tokoh, Tonggak Transisi, &amp; Mekanisme <em>Recognitie</em>
+    </h2>
+    <div class="bio-head-actions">
+      <span class="meta">{elites.length} tokoh · {transitions.length} transisi · {mechanisms.length} perangkat kolonial</span>
+      <button type="button" class="btn" id="btn-open-all-regen">Buka Semua Dossier</button>
+      <button type="button" class="btn" id="btn-close-all-regen">Tutup Semua</button>
+    </div>
+  </div>
+
+  <div class="regen-tabs" role="tablist" aria-label="Pilih klaster dossier">
+    <button type="button" class="btn active" data-regen-tab="elites" aria-selected="true">
+      <RegenIcon name="crown" size={16} /> Tokoh Prosopografi ({elites.length})
+    </button>
+    <button type="button" class="btn" data-regen-tab="transitions" aria-selected="false">
+      <RegenIcon name="scroll" size={16} /> Tonggak Transisi ({transitions.length})
+    </button>
+    <button type="button" class="btn" data-regen-tab="mechanisms" aria-selected="false">
+      <RegenIcon name="coin" size={16} /> Recognitie, Kriteria, &amp; Ritual ({mechanisms.length})
+    </button>
+  </div>
+
+  <div id="regen-filter-banner" class="bio-filter-banner" hidden>
+    <span id="regen-filter-banner-text">Filter peta aktif.</span>
+    <button type="button" class="btn" id="btn-reset-regen-filter">Tampilkan Semua</button>
+  </div>
+
+  <div class="dossier-grid" id="panel-elites">
+    {elites.map((el, idx) => {
+      const scan = findScan(el.locator);
+      const isFirst = idx === 0;
+      return (
+        <article class="dossier-folder" data-open={isFirst ? 'true' : 'false'} data-zone={el.polity_zone} data-year="1700">
+          <div class="dossier-tab">
+            <RegenIcon name="crown" size={14} />
+            <span>{el.elite_id} · {el.period_label}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge zone-${el.polity_zone}`}>{el.polity_zone}</span>
+                <span class={`badge tier-${el.source_tier}`}>{el.source_tier}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{el.display_name}</h3>
+            <div class="flap-sub">{el.title_or_role} · {el.lineage_or_suku}</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">{el.note}</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{el.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-regen-scan" data-scan-id={scan.doc_id}>
+                    <RegenIcon name="scroll" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="dossier-grid" id="panel-transitions" hidden>
+    {transitions.map((tr, idx) => {
+      const scan = findScan(tr.locator);
+      const isFirst = idx === 0;
+      return (
+        <article class="dossier-folder" data-open={isFirst ? 'true' : 'false'} data-zone={tr.polity_zone} data-year={tr.year}>
+          <div class="dossier-tab">
+            <RegenIcon name="scroll" size={14} />
+            <span>{tr.event_id} · {tr.date_label}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge zone-${tr.polity_zone}`}>{tr.polity_zone}</span>
+                <span class={`badge tier-${tr.source_tier}`}>{tr.source_tier}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{tr.title}</h3>
+            <div class="flap-sub">{tr.category} · {tr.node_id}</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">{tr.summary}</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{tr.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-regen-scan" data-scan-id={scan.doc_id}>
+                    <RegenIcon name="scroll" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="dossier-grid" id="panel-mechanisms" hidden>
+    {mechanisms.map((mc, idx) => {
+      const scan = findScan(mc.locator);
+      const isFirst = idx === 0;
+      return (
+        <article class="dossier-folder" data-open={isFirst ? 'true' : 'false'} data-zone={mc.polity_zone} data-year="1700">
+          <div class="dossier-tab">
+            <RegenIcon name="coin" size={14} />
+            <span>{mc.mech_id} · {mc.year_label}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge zone-${mc.polity_zone}`}>{mc.polity_zone}</span>
+                <span class="badge tier-HTR_CHECKED">{mc.mechanism_type}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{mc.title}</h3>
+            <div class="flap-sub">Simpul: {mc.node_id}</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">{mc.detail}</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{mc.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-regen-scan" data-scan-id={scan.doc_id}>
+                    <RegenIcon name="scroll" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .bio-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .regen-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .bio-filter-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fbf3e2; border: 1px solid #d1a971; border-left: 4px solid var(--crimson);
+    border-radius: 5px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.83rem;
+  }
+  .bio-filter-banner[hidden] { display: none; }
+  .dossier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; align-items: start; }
+  .dossier-grid[hidden] { display: none; }
+  @media (max-width: 640px) { .dossier-grid { grid-template-columns: 1fr; } }
+  .dossier-folder.is-hidden { display: none; }
+  .flap-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; }
+  .flap-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .flap-toggle-label { font-size: 0.72rem; color: var(--emerald); font-weight: 700; white-space: nowrap; }
+  .flap-title { margin: 2px 0 0; font-size: 1.02rem; color: #162420; }
+  .flap-sub { font-size: 0.8rem; color: var(--muted); }
+  .bio-fate { margin: 0; font-size: 0.85rem; color: var(--ink); }
+  .bio-loc { font-size: 0.76rem; color: var(--muted); }
+  .btn-open-regen-scan { font-size: 0.77rem; background: #e4ece6; border-color: #88a898; color: #163b2f; align-self: flex-start; }
+</style>
+
+<script is:inline>
+  (function initRegenDossiers() {
+    function setup() {
+      const sec = document.getElementById('regen-dossiers-section');
+      if (!sec) return;
+      const tabs = Array.from(sec.querySelectorAll('[data-regen-tab]'));
+      const panels = {
+        elites: document.getElementById('panel-elites'),
+        transitions: document.getElementById('panel-transitions'),
+        mechanisms: document.getElementById('panel-mechanisms'),
+      };
+      const folders = Array.from(sec.querySelectorAll('.dossier-folder'));
+      const banner = document.getElementById('regen-filter-banner');
+      const bannerText = document.getElementById('regen-filter-banner-text');
+      const resetBtn = document.getElementById('btn-reset-regen-filter');
+      const openAllBtn = document.getElementById('btn-open-all-regen');
+      const closeAllBtn = document.getElementById('btn-close-all-regen');
+
+      function setOpen(folder, open) {
+        folder.setAttribute('data-open', open ? 'true' : 'false');
+        const flap = folder.querySelector('.dossier-flap');
+        const lbl = folder.querySelector('.flap-toggle-label');
+        if (flap) flap.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (lbl) lbl.textContent = open ? 'Tutup ▴' : 'Buka ▾';
+      }
+
+      function switchTab(name) {
+        tabs.forEach((t) => {
+          const ok = t.getAttribute('data-regen-tab') === name;
+          t.classList.toggle('active', ok);
+          t.setAttribute('aria-selected', ok ? 'true' : 'false');
+        });
+        Object.entries(panels).forEach(([k, el]) => { if (el) el.hidden = k !== name; });
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.getAttribute('data-regen-tab'))));
+      folders.forEach((f) => {
+        const flap = f.querySelector('.dossier-flap');
+        if (flap) flap.addEventListener('click', () => setOpen(f, f.getAttribute('data-open') !== 'true'));
+      });
+      if (openAllBtn) openAllBtn.addEventListener('click', () => folders.forEach((f) => !f.classList.contains('is-hidden') && setOpen(f, true)));
+      if (closeAllBtn) closeAllBtn.addEventListener('click', () => folders.forEach((f) => setOpen(f, false)));
+
+      sec.querySelectorAll('.btn-open-regen-scan').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-scan-id');
+          if (!docId) return;
+          window.dispatchEvent(new CustomEvent('regen:open-scan', { detail: { docId } }));
+          const reader = document.getElementById('regen-transcription-section');
+          if (reader) reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      window.addEventListener('regen:filter', (ev) => {
+        const detail = (ev && ev.detail) || {};
+        const zone = detail.zone || 'ALL';
+        const maxYear = parseInt(detail.maxYear || '1759', 10);
+        let hiddenCnt = 0;
+        folders.forEach((f) => {
+          const z = f.getAttribute('data-zone') || '';
+          const yr = parseInt(f.getAttribute('data-year') || '1700', 10);
+          const vis = (zone === 'ALL' || z === zone) && yr <= maxYear;
+          f.classList.toggle('is-hidden', !vis);
+          if (!vis) hiddenCnt += 1;
+        });
+        if (banner && bannerText) {
+          const filtered = zone !== 'ALL' || maxYear < 1759;
+          banner.hidden = !filtered;
+          if (filtered) bannerText.textContent = `Filter wilayah (${zone}, maks. ${maxYear}) menyembunyikan ${hiddenCnt} entri.`;
+        }
+      });
+
+      if (resetBtn) resetBtn.addEventListener('click', () => window.dispatchEvent(new CustomEvent('regen:reset-filter')));
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

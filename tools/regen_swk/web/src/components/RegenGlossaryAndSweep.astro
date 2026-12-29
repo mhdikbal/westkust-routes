@@ -1,0 +1,112 @@
+---
+import RegenIcon from './RegenIcon.astro';
+
+const { glossary, sweep, transCount } = Astro.props as {
+  glossary: { title: string; terms: any[] };
+  sweep: { scanned_zips: number; total_scans: number; distinct_inventories: number; items: any[] };
+  transCount: number;
+};
+---
+
+<section class="card" id="regen-glossary-section">
+  <div class="section-head">
+    <h2>
+      <RegenIcon name="scale" size={20} />
+      5. Glosarium Jabatan VOC–WNT &amp; Indeks Pencarian HTR ({sweep.total_scans} Hit)
+    </h2>
+    <span class="meta">{glossary.terms.length} istilah · {transCount} berkas paralel · {sweep.scanned_zips} bundel zip SWK</span>
+  </div>
+
+  <div class="sweep-panel">
+    <div class="sweep-head">
+      <div>
+        <div class="panel-kicker mono">INDEKS SAPUAN HTR PEMERINTAHAN PESISIR (inv. 8490–8568)</div>
+        <h3>Cari Istilah Jabatan, Kriteria, &amp; Recognitie</h3>
+      </div>
+      <div class="sweep-controls">
+        <input id="regen-sweep-search" type="search" placeholder="Cari inv, kategori, atau kata (mis. 8503, 8564, recognitie, naaste, mantri)..." />
+        <span class="mono sweep-count" id="regen-sweep-count">Menampilkan {sweep.total_scans} baris</span>
+      </div>
+    </div>
+    <div class="sweep-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Inventaris &amp; Scan</th>
+            <th>Kategori</th>
+            <th>Baris</th>
+            <th>Cuplikan Konteks HTR</th>
+            <th>Arsip</th>
+          </tr>
+        </thead>
+        <tbody id="regen-sweep-tbody">
+          {sweep.items.map((it) => (
+            <tr data-search={`${it.inv} ${it.scan} ${it.category} ${it.excerpt}`.toLowerCase()}>
+              <td class="mono"><strong>inv. {it.inv}</strong> · {it.scan}</td>
+              <td><span class="badge tier-HTR_CHECKED">{it.category}</span></td>
+              <td class="mono">L{it.line_no}</td>
+              <td>{it.excerpt}</td>
+              <td><a href={it.na_url} target="_blank" rel="noopener">NA 1.04.02 ↗</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="glossary-grid">
+    {glossary.terms.map((t) => (
+      <div class="gl-card">
+        <div class="gl-term">{t.term} <small>({t.language})</small></div>
+        <div class="gl-mean">{t.meaning}</div>
+        <div class="gl-ctx">{t.archival_context}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .sweep-panel {
+    background: var(--paper-bright); border: 1px solid var(--line); border-left: 4px solid var(--emerald);
+    border-radius: 6px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .panel-kicker { font-size: 0.7rem; font-weight: 700; color: var(--emerald); margin-bottom: 3px; }
+  .sweep-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 10px; }
+  .sweep-head h3 { margin: 0; font-size: 1rem; }
+  .sweep-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 320px; justify-content: flex-end; }
+  .sweep-controls input { padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.82rem; min-width: 260px; flex: 1 1 260px; max-width: 420px; }
+  .sweep-count { font-size: 0.74rem; color: var(--muted); }
+  .sweep-table-wrap { max-height: 320px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 4px; }
+  .sweep-table-wrap table { font-size: 0.8rem; }
+  .sweep-table-wrap td a { color: var(--emerald); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .gl-card { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; }
+  .gl-term { font-family: var(--serif); font-weight: 700; font-size: 0.94rem; color: var(--emerald); }
+  .gl-term small { font-family: var(--sans); color: var(--muted); font-weight: 400; }
+  .gl-mean { font-size: 0.83rem; margin: 4px 0; }
+  .gl-ctx { font-size: 0.77rem; color: var(--muted); }
+</style>
+
+<script is:inline>
+  (function initRegenSweepFilter() {
+    function setup() {
+      const inp = document.getElementById('regen-sweep-search');
+      const tbody = document.getElementById('regen-sweep-tbody');
+      const pill = document.getElementById('regen-sweep-count');
+      if (!inp || !tbody) return;
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      inp.addEventListener('input', () => {
+        const q = (inp.value || '').trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((tr) => {
+          const ok = !q || (tr.getAttribute('data-search') || '').includes(q);
+          tr.style.display = ok ? '' : 'none';
+          if (ok) shown += 1;
+        });
+        if (pill) pill.textContent = `Menampilkan ${shown} dari ${rows.length} baris`;
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

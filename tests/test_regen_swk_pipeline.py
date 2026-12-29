@@ -1,0 +1,72 @@
+"""Kontrak integrasi modul mandiri Panglima -> Regen SWK (Python ETL -> Rust Bundler -> AstroJS).
+Jalankan: python3 -B -m unittest tests.test_regen_swk_pipeline -v
+"""
+import json
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data/research/regen_swk"
+OUT_DIR = ROOT / "tools/regen_swk/out"
+WEB_DIR = ROOT / "tools/regen_swk/web"
+DIST_DIR = ROOT / "tools/graph_v2/web/regen"
+
+BANNED_RE = re.compile(
+    r"\b(terbukti|dikonfirmasi|terkonfirmasi|mengonfirmasi|membuktikan|identik|pasti|mutlak|tuntas)\b",
+    re.IGNORECASE,
+)
+
+
+class RegenSwkPipelineTests(unittest.TestCase):
+    def test_python_etl_transcriptions_and_sweep(self):
+        trans = json.loads((DATA_DIR / "regen_transcriptions.json").read_text(encoding="utf-8"))
+        self.assertEqual(trans["total_scans"], 14)
+        self.assertEqual(trans["translated_scans_count"], 14)
+        doc_ids = {it["doc_id"] for it in trans["items"]}
+        self.assertIn("NL-HaNA_1.04.02_8505_0029", doc_ids)
+        self.assertIn("NL-HaNA_1.04.02_8526_0080", doc_ids)
+        self.assertIn("NL-HaNA_1.04.02_8564_0133", doc_ids)
+
+        sweep = json.loads((DATA_DIR / "regen_htr_sweep.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(sweep["total_scans"], 200)
+        self.assertGreaterEqual(sweep["distinct_inventories"], 5)
+
+    def test_rust_bundler_passes_and_produces_deterministic_outputs(self):
+        res = subprocess.run(
+            ["cargo", "test", "--manifest-path", str(ROOT / "tools/regen_swk/rs/Cargo.toml")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+        bundle = json.loads((OUT_DIR / "regen_bundle.json").read_text(encoding="utf-8"))
+        self.assertEqual(bundle["summary"]["nodes_count"], 9)
+        self.assertEqual(bundle["summary"]["transitions_count"], 18)
+        self.assertEqual(bundle["summary"]["elites_count"], 16)
+        self.assertEqual(bundle["summary"]["councils_count"], 4)
+        self.assertEqual(bundle["summary"]["mechanisms_count"], 10)
+
+        for tr in bundle["transitions"]:
+            self.assertIsNone(BANNED_RE.search(tr["title"] + " " + tr["summary"]), tr["event_id"])
+
+        geo = json.loads((OUT_DIR / "regen_map.geojson").read_text(encoding="utf-8"))
+        self.assertEqual(geo["type"], "FeatureCollection")
+        self.assertEqual(len(geo["features"]), 9)
+
+    def test_astro_dist_built_with_bundle_and_geojson(self):
+        self.assertTrue((DIST_DIR / "index.html").is_file(), "Astro dist/index.html missing")
+        self.assertTrue((DIST_DIR / "data/regen_bundle.json").is_file(), "Astro dist data/regen_bundle.json missing")
+        self.assertTrue((DIST_DIR / "data/regen_map.geojson").is_file(), "Astro dist data/regen_map.geojson missing")
+        html = (DIST_DIR / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Balaimansiang", html)
+        self.assertIn("Soutan Tjaja Lading", html)
+        self.assertIn("20 Mantri", html)
+        self.assertIn("escapeHtml(p.name)", html)
+        self.assertNotIn("HTR_UNCHECKED", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

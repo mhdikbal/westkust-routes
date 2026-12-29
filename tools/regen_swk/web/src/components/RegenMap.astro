@@ -1,0 +1,258 @@
+---
+import RegenIcon from './RegenIcon.astro';
+
+const { summary, mapGeoJson, transitions } = Astro.props as {
+  summary: { nodes_count: number; transitions_count: number; elites_count: number };
+  mapGeoJson: any;
+  transitions: any[];
+};
+---
+
+<section class="card" id="regen-map-section">
+  <div class="section-head">
+    <h2>
+      <RegenIcon name="map" size={20} />
+      1. Peta Wilayah Kekuasaan: Padang, Salido, Painan, Indrapura, Pagaruyung, &amp; Sungai Pagu (1664–1759)
+    </h2>
+    <div class="map-head-meta">
+      <span class="meta" id="regen-count-pill">
+        {summary.nodes_count} simpul · {summary.transitions_count} tonggak transisi · {summary.elites_count} tokoh
+      </span>
+      <span class="basemap-chip mono" id="regen-basemap-chip">Basemap: Memuat…</span>
+    </div>
+  </div>
+
+  <div class="map-controls">
+    <div class="filter-group" role="group" aria-label="Penyaring wilayah pemerintahan">
+      <button type="button" class="btn active" data-zone-filter="ALL" aria-pressed="true">Semua ({transitions.length})</button>
+      <button type="button" class="btn" data-zone-filter="PADANG" aria-pressed="false">Padang (12 Penghulu)</button>
+      <button type="button" class="btn" data-zone-filter="SALIDO" aria-pressed="false">Salido (8 Penghulu)</button>
+      <button type="button" class="btn" data-zone-filter="PAINAN" aria-pressed="false">Painan (Hooft Regent)</button>
+      <button type="button" class="btn" data-zone-filter="INDRAPURA" aria-pressed="false">Indrapura (20 Mantri)</button>
+    </div>
+    <label class="year-ctl">
+      Tahun maksimal: <strong id="regen-year-val">1759</strong>
+      <input id="regen-year-slider" type="range" min="1664" max="1759" value="1759" step="1" />
+    </label>
+  </div>
+
+  <div id="regen-map" class="map-canvas"></div>
+  <div class="map-legend">
+    <span><i class="dot" style="background:#8f2326"></i> Pusat Benteng &amp; Regent (Padang / Salido / Painan / Indrapura)</span>
+    <span><i class="dot" style="background:#1b5e4a"></i> Pos VOC (Pulau Cingkuk)</span>
+    <span><i class="dot" style="background:#8c5a12"></i> Darek / Rantau (Pagaruyung &amp; Sungai Pagu)</span>
+    <span><i class="dot" style="background:#1d4e68"></i> Pembuangan / Pusat Kompeni (Batavia &amp; Banda)</span>
+  </div>
+</section>
+
+<style>
+  .map-head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .basemap-chip {
+    font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;
+    background: #e4ece6; border: 1px solid #9ab4a7; color: #19382e;
+  }
+  .map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-ctl { font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .map-canvas { height: 410px; border-radius: 6px; border: 1px solid var(--line); background: #e5dfd2; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.79rem; color: var(--muted); margin-top: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+  :global(.voc-sea-icon) { background: transparent; border: none; }
+  :global(.voc-sea-wrap) { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  :global(.voc-sea-lbl) {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; color: #162420;
+    background: rgba(255, 253, 248, 0.92); border: 1px solid #8c5a12; border-radius: 3px;
+    padding: 1px 5px; white-space: nowrap;
+  }
+</style>
+
+<script is:inline define:vars={{ mapGeoJson, transitions }}>
+  (function bootRegenMap() {
+    function setup() {
+      const geo = mapGeoJson || { type: 'FeatureCollection', features: [] };
+      let activeZone = 'ALL';
+      let maxYear = 1759;
+      let map = null;
+      let layerGroup = null;
+
+      const countPill = document.getElementById('regen-count-pill');
+      const basemapChip = document.getElementById('regen-basemap-chip');
+      const filterBtns = Array.from(document.querySelectorAll('#regen-map-section [data-zone-filter]'));
+      const slider = document.getElementById('regen-year-slider');
+      const yearVal = document.getElementById('regen-year-val');
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function nodeColor(p) {
+        if (p.id === 'PULAU_CINGKUK') return '#1b5e4a';
+        if (p.region_group === 'DAREK_RANTAU') return '#8c5a12';
+        if (p.region_group === 'JAWA' || p.region_group === 'MALUKU') return '#1d4e68';
+        return '#8f2326';
+      }
+
+      function nodeMatches(nodeId) {
+        if (activeZone === 'ALL') return true;
+        const trs = transitions.filter((t) => t.polity_zone === activeZone && parseInt(t.year || '0', 10) <= maxYear);
+        if (nodeId === activeZone || nodeId === 'PULAU_CINGKUK' || nodeId === 'BATAVIA') return true;
+        return trs.some((t) => t.node_id === nodeId);
+      }
+
+      function renderLayers() {
+        let shown = 0;
+        for (const feat of geo.features || []) {
+          const p = feat.properties || {};
+          if (nodeMatches(p.id)) shown += 1;
+        }
+        if (countPill) {
+          countPill.textContent = `Menampilkan ${shown} dari ${(geo.features || []).length} simpul (zona: ${activeZone}, maks. tahun ${maxYear})`;
+        }
+        if (!map || !layerGroup || typeof L === 'undefined') return;
+        layerGroup.clearLayers();
+
+        for (const feat of geo.features || []) {
+          const p = feat.properties || {};
+          if (!nodeMatches(p.id)) continue;
+          const [lon, lat] = feat.geometry.coordinates;
+          const col = nodeColor(p);
+          L.circleMarker([lat, lon], {
+            radius: Math.min(12, 6 + (p.transitions_count || 0) * 0.7),
+            color: '#162420',
+            weight: 1.5,
+            fillColor: col,
+            fillOpacity: 0.9,
+          })
+            .bindPopup(
+              `<strong>${escapeHtml(p.name)}</strong><br><small>Model: ${escapeHtml(p.council_model)} · Peristiwa: ${escapeHtml(p.transitions_count)} · Tokoh: ${escapeHtml(p.elites_count)}</small><br>${escapeHtml(p.historical_note || '')}`
+            )
+            .addTo(layerGroup);
+        }
+      }
+
+      function broadcastFilter() {
+        renderLayers();
+        window.dispatchEvent(new CustomEvent('regen:filter', { detail: { zone: activeZone, maxYear } }));
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeZone = btn.getAttribute('data-zone-filter') || 'ALL';
+          broadcastFilter();
+        });
+      });
+
+      if (slider && yearVal) {
+        slider.addEventListener('input', () => {
+          maxYear = parseInt(slider.value, 10) || 1759;
+          yearVal.textContent = String(maxYear);
+          broadcastFilter();
+        });
+      }
+
+      window.addEventListener('regen:reset-filter', () => {
+        activeZone = 'ALL';
+        maxYear = 1759;
+        filterBtns.forEach((b) => {
+          const ok = b.getAttribute('data-zone-filter') === 'ALL';
+          b.classList.toggle('active', ok);
+          b.setAttribute('aria-pressed', ok ? 'true' : 'false');
+        });
+        if (slider && yearVal) { slider.value = '1759'; yearVal.textContent = '1759'; }
+        broadcastFilter();
+      });
+
+      const mapEl = document.getElementById('regen-map');
+      if (!mapEl || typeof L === 'undefined') {
+        if (basemapChip) basemapChip.textContent = 'Basemap: Peta tidak termuat';
+        broadcastFilter();
+        return;
+      }
+
+      map = L.map(mapEl, { worldCopyJump: true }).setView([-1.25, 100.1], 7);
+      layerGroup = L.layerGroup().addTo(map);
+
+      // Highlight polygon of Padang -> Salido -> Painan -> Indrapura corridor
+      const westCoastPoly = [
+        [-0.4, 100.1],
+        [-0.95, 100.25],
+        [-1.4, 100.42],
+        [-2.2, 100.75],
+        [-2.1, 101.18],
+        [-1.4, 100.85],
+        [-0.85, 100.65],
+        [-0.35, 100.75],
+      ];
+      L.polygon(westCoastPoly, {
+        color: '#1b5e4a', weight: 1.4, dashArray: '4 4', fillColor: '#1b5e4a', fillOpacity: 0.13,
+      })
+        .bindPopup('<strong>Koridor Utama: Padang – Salido – Painan – Indrapura</strong><br>Wilayah transisi jabatan Panglima ke Regen (1665–1759).')
+        .addTo(map);
+
+      // VOC Emblem in Indian Ocean representing Batavia authority & recognitie dispatches
+      const vocPos = [-1.85, 99.15];
+      const vocHtml = `
+        <div class="voc-sea-wrap">
+          <svg width="44" height="44" viewBox="0 0 64 64" aria-label="Simbol VOC">
+            <circle cx="32" cy="32" r="29" fill="#fffdf8" fill-opacity="0.94" stroke="#8c5a12" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#162420" stroke-width="1" stroke-dasharray="2 2"/>
+            <path d="M20 20 L32 45 L44 20" fill="none" stroke="#162420" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21" cy="33" r="6.5" fill="none" stroke="#8c5a12" stroke-width="2.6"/>
+            <path d="M48 27 A6.5 6.5 0 1 0 48 39" fill="none" stroke="#8c5a12" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span class="voc-sea-lbl">VOC · Dari Batavia</span>
+        </div>
+      `;
+      L.marker(vocPos, {
+        icon: L.divIcon({ className: 'voc-sea-icon', html: vocHtml, iconSize: [96, 64], iconAnchor: [48, 32] }),
+      })
+        .bindPopup('<strong>Otoritas VOC dari Batavia</strong><br>Penerbitan akta pengangkatan Regent, penetapan <em>recognitie</em>, serta jalur pembuangan politik ke Batavia dan Banda.')
+        .addTo(map);
+
+      [[-0.9471, 100.4172], [-1.3519, 100.5567], [-2.0672, 100.9278]].forEach((dest) => {
+        L.polyline([vocPos, dest], { color: '#1b5e4a', weight: 1.5, dashArray: '5 5', opacity: 0.65 }).addTo(map);
+      });
+
+      broadcastFilter();
+
+      (async function resolveBasemap() {
+        let cartoKey = '';
+        for (const cfgUrl of ['../api/config', '/atlas/riset/graf/api/config', './api/config', '/api/config']) {
+          try {
+            const resp = await fetch(cfgUrl, { cache: 'no-store' });
+            if (resp.ok) {
+              const cfg = await resp.json();
+              if (cfg && cfg.carto_basemap_key) { cartoKey = String(cfg.carto_basemap_key).trim(); break; }
+            }
+          } catch (_) {}
+        }
+        const isLocal = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+        const osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+        if (!cartoKey && isLocal) {
+          L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
+          if (basemapChip) basemapChip.textContent = 'Basemap: OSM Lokal';
+          return;
+        }
+        const cartoUrl = cartoKey
+          ? `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`
+          : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+        const layer = L.tileLayer(cartoUrl, { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 });
+        layer.on('tileerror', () => {
+          if (!map._osmFallback) {
+            map._osmFallback = true;
+            L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
+            if (basemapChip) basemapChip.textContent = 'Basemap: OSM (Fallback)';
+          }
+        });
+        layer.addTo(map);
+        if (basemapChip) basemapChip.textContent = cartoKey ? 'Basemap: CARTO (API Key)' : 'Basemap: CARTO Publik';
+      })();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>
