@@ -5545,6 +5545,17 @@
           "events": 1
         }
       ],
+      "era_comparison": {
+        "early_n": 7,
+        "early_median": 30.0,
+        "early_ruptures": 0,
+        "late_n": 10,
+        "late_median": 8.5,
+        "late_ruptures": 7,
+        "mann_whitney_u": 62.0,
+        "p_duration": 0.0096,
+        "p_rupture": 0.0098
+      },
       "method_note": "Estimasi langkah Kaplan-Meier atas 17 pemegang jabatan individual (di luar gelar kolektif Dato Siri Nara): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
     }
   },
@@ -5745,6 +5756,94 @@
   },
   "semantic_cooccurrence": {
     "window_lines": 3,
+    "anchor_labels": {
+      "PANGLIMA": "Panglima",
+      "REGENT": "Regent / Hoofdregent",
+      "PONGLOU": "Penghulu (Ponglou)",
+      "DATUK_BANDHARA": "Datuk / Bandhara",
+      "MANTRI": "Mantri",
+      "ORANG_KAYA": "Orang Kaya"
+    },
+    "prevalence_stats": [
+      {
+        "anchor_key": "PANGLIMA",
+        "label": "Panglima",
+        "p1_count": 700,
+        "p1_per_1k": 121.2,
+        "p2_count": 1791,
+        "p2_per_1k": 56.8,
+        "odds_ratio": 0.44,
+        "ci_low": 0.4,
+        "ci_high": 0.48,
+        "p_value_str": "3.09e-62",
+        "sig": "***"
+      },
+      {
+        "anchor_key": "REGENT",
+        "label": "Regent / Hoofdregent",
+        "p1_count": 370,
+        "p1_per_1k": 64.1,
+        "p2_count": 3245,
+        "p2_per_1k": 103.0,
+        "odds_ratio": 1.68,
+        "ci_low": 1.5,
+        "ci_high": 1.88,
+        "p_value_str": "7.19e-22",
+        "sig": "***"
+      },
+      {
+        "anchor_key": "PONGLOU",
+        "label": "Penghulu (Ponglou)",
+        "p1_count": 184,
+        "p1_per_1k": 31.9,
+        "p2_count": 1095,
+        "p2_per_1k": 34.8,
+        "odds_ratio": 1.09,
+        "ci_low": 0.93,
+        "ci_high": 1.28,
+        "p_value_str": "0.288",
+        "sig": "ns"
+      },
+      {
+        "anchor_key": "DATUK_BANDHARA",
+        "label": "Datuk / Bandhara",
+        "p1_count": 262,
+        "p1_per_1k": 45.4,
+        "p2_count": 661,
+        "p2_per_1k": 21.0,
+        "odds_ratio": 0.45,
+        "ci_low": 0.39,
+        "ci_high": 0.52,
+        "p_value_str": "8.31e-24",
+        "sig": "***"
+      },
+      {
+        "anchor_key": "MANTRI",
+        "label": "Mantri",
+        "p1_count": 78,
+        "p1_per_1k": 13.5,
+        "p2_count": 48,
+        "p2_per_1k": 1.5,
+        "odds_ratio": 0.11,
+        "ci_low": 0.08,
+        "ci_high": 0.16,
+        "p_value_str": "2.80e-32",
+        "sig": "***"
+      },
+      {
+        "anchor_key": "ORANG_KAYA",
+        "label": "Orang Kaya",
+        "p1_count": 172,
+        "p1_per_1k": 29.8,
+        "p2_count": 332,
+        "p2_per_1k": 10.5,
+        "odds_ratio": 0.35,
+        "ci_low": 0.29,
+        "ci_high": 0.42,
+        "p_value_str": "3.16e-25",
+        "sig": "***"
+      }
+    ],
     "phases": [
       {
         "phase_id": "PHASE_1",
@@ -5797,7 +5896,7 @@
               },
               {
                 "concept_id": "OORLOG",
-                "label": "Oorlog / Vijand (Perang)",
+                "label": "Oorlog / Vijand",
                 "co_count": 40,
                 "pct_of_anchor": 5.7,
                 "samples": [
@@ -5857,7 +5956,7 @@
               },
               {
                 "concept_id": "RECOGNITIE",
-                "label": "Recognitie / Geregtigheijt",
+                "label": "Recognitie / Gaji",
                 "co_count": 13,
                 "pct_of_anchor": 1.9,
                 "samples": [
@@ -5897,7 +5996,7 @@
               },
               {
                 "concept_id": "AANSTELLING",
-                "label": "Approbatie / Aanstelling",
+                "label": "Approbatie / Suksesi",
                 "co_count": 9,
                 "pct_of_anchor": 1.3,
                 "samples": [
@@ -5917,7 +6016,7 @@
               },
               {
                 "concept_id": "PEDALAMAN",
-                "label": "Agam / Patapahan / Pedalaman",
+                "label": "Agam / Patapahan",
                 "co_count": 8,
                 "pct_of_anchor": 1.1,
                 "samples": [
@@ -5954,6 +6053,13 @@
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0214"
                   }
                 ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
               }
             ]
           },
@@ -6022,7 +6128,7 @@
               },
               {
                 "concept_id": "OORLOG",
-                "label": "Oorlog / Vijand (Perang)",
+                "label": "Oorlog / Vijand",
                 "co_count": 17,
                 "pct_of_anchor": 4.6,
                 "samples": [
@@ -6042,7 +6148,7 @@
               },
               {
                 "concept_id": "RECOGNITIE",
-                "label": "Recognitie / Geregtigheijt",
+                "label": "Recognitie / Gaji",
                 "co_count": 12,
                 "pct_of_anchor": 3.2,
                 "samples": [
@@ -6122,7 +6228,7 @@
               },
               {
                 "concept_id": "AANSTELLING",
-                "label": "Approbatie / Aanstelling",
+                "label": "Approbatie / Suksesi",
                 "co_count": 5,
                 "pct_of_anchor": 1.4,
                 "samples": [
@@ -6142,7 +6248,7 @@
               },
               {
                 "concept_id": "PEDALAMAN",
-                "label": "Agam / Patapahan / Pedalaman",
+                "label": "Agam / Patapahan",
                 "co_count": 1,
                 "pct_of_anchor": 0.3,
                 "samples": [
@@ -6153,6 +6259,756 @@
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0254"
                   }
                 ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              }
+            ]
+          },
+          "PONGLOU": {
+            "anchor_scans": 184,
+            "links": [
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 184,
+                "pct_of_anchor": 100.0,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0298",
+                    "excerpt": "teboven raakte, als wanneer wij oordeelden ’t te sijn om een nader, en volcomen contract met haar aantegaan ende ’t mancquerende tevolbrengen, gelijck wij dan ook met de ponglous hier tot padangh voor ons ontbo",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0298"
+                  },
+                  {
+                    "inv": "8490",
+                    "scan": "0299",
+                    "excerpt": "vertrocken, ende ik uijt padang hillida, en verder stont tegaan, soo hebbe bij resolutie van 29:e maart deses Iaars tot meerder gerustheijt, en versekering van priaman, op ’t ernstig versoek der ponglous, doord",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0299"
+                  }
+                ]
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 19,
+                "pct_of_anchor": 10.3,
+                "samples": [
+                  {
+                    "inv": "8492",
+                    "scan": "0008",
+                    "excerpt": "gedateert 4.' mart translaat brieffie door den Zultan van Jndrapoura aen den E. bouden d=o door de ponglous tot zillida aen haer EEd=s. gemelt tot batavia. P„r Chinees Vaertuijg 28 meij. register",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8492/file/NL-HaNA_1.04.02_8492_0008"
+                  },
+                  {
+                    "inv": "8492",
+                    "scan": "0178",
+                    "excerpt": "hoog Ed:s tot batavia in dato 4:' mart 1687 2 transl=t brieful door den zulkan tot jndrapoura aen den E boudens en raad tot padang gesz. eEen maleijts briefie vande ponglous tot Zillido 4. copie briefie door de",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8492/file/NL-HaNA_1.04.02_8492_0178"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 7,
+                "pct_of_anchor": 3.8,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0298",
+                    "excerpt": "teboven raakte, als wanneer wij oordeelden ’t te sijn om een nader, en volcomen contract met haar aantegaan ende ’t mancquerende tevolbrengen, gelijck wij dan ook met de ponglous hier tot padangh voor ons ontbo",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0298"
+                  },
+                  {
+                    "inv": "8491",
+                    "scan": "0117",
+                    "excerpt": "naer gedaane verdemoeding voor ons, wegens de neder„ Landse compagiie den eet van getrouwigheijt aen de hoog gemelte EComp:s ten overstaan, van de Sillidase Panglima en ponglous als radja ajerhadje, soo op Sill",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8491/file/NL-HaNA_1.04.02_8491_0117"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 5,
+                "pct_of_anchor": 2.7,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0306",
+                    "excerpt": "beriesten, en sal ik in ’t vervolg off op ’t Eynde deses vant Transport, ende overdraght aan uE te doen, nader spreken, hier nog aanhalende hoe dat panglima radia ende de ponglous van padang op haare gemeene re",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0306"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0304",
+                    "excerpt": "ten belangen der contracten met de heeren abraham verspreet en Iacob pits nae raets pleginge tot p:lo chinco mitsgrs: het senden door den orangkaija maharadia nanda, en de 12 ponglous aan de Edele heer generael",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0304"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 4,
+                "pct_of_anchor": 2.2,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0215",
+                    "excerpt": "gesamentlijk is geschiet, alwaar ten Eersten den radja van troussan, denradja nangsattij uijt de bovenlanden synde hebben eerst op nieuw weder begonnen te examineeren, het ge„ schrift dat door de ponglous was o",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0215"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0217",
+                    "excerpt": "geene derselve gelooff stellen, soo dat het ons onmogelijk was agter de waarheijt inveele deelen te geraken Ondertusschen dat wij nu hier al eenige dagen over verscheyde saeken gehandelt hadden, en de ponglous ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0217"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 3,
+                "pct_of_anchor": 1.6,
+                "samples": [
+                  {
+                    "inv": "8492",
+                    "scan": "0094",
+                    "excerpt": "menschen weg tevoeren, daer en boven nog 7 stx. omt leven gebragt, oock hebben eenige van 'scomp.s vijanden haer niet ontsien een halffmijl van priaman secreete samen komste tehouden, ontbiedende de ponglous va",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8492/file/NL-HaNA_1.04.02_8492_0094"
+                  },
+                  {
+                    "inv": "8497",
+                    "scan": "0162",
+                    "excerpt": "tot twee mael met de bacanesen en eenige van zijn familie door den vijand is bezet geweest, en ijder reijs vigoureuslijk daer door heeft geslagen den radja en ponglous zijn te onvreden over den voorw: nachoda d",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8497/file/NL-HaNA_1.04.02_8497_0162"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 3,
+                "pct_of_anchor": 1.6,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0304",
+                    "excerpt": "ten belangen der contracten met de heeren abraham verspreet en Iacob pits nae raets pleginge tot p:lo chinco mitsgrs: het senden door den orangkaija maharadia nanda, en de 12 ponglous aan de Edele heer generael",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0304"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0312",
+                    "excerpt": "Van Sumatras est Cust onder dato 13 Januari A:o 1691. beslotene wegens de geregtigheden vant gout en peper mitsgaders het salamon hebben vertoont ende naverloop van daar alhier verscheynende, hebjk alde12 pongl",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0312"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 1,
+                "pct_of_anchor": 0.5,
+                "samples": [
+                  {
+                    "inv": "8493",
+                    "scan": "0202",
+                    "excerpt": "Commandeur en raaden tot het opsoecken en achter„ halen der atchinse kuijckhandelaers en goederen gequali„ ficeert te zijn van zijn pligt had geoordeelt, mij te cimmminiceeren de ficonse ponglous, zig grootelij",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0202"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 1,
+                "pct_of_anchor": 0.5,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0245",
+                    "excerpt": "antwoord schrijvens tot nag toe gekomen staat aangesproken, nogte ons kennisse gegeven van de dood van haren hooft ponglou Maharadja nanda, ende wie de naaste en wettigste mogt zijn, om in desselfs plaatse te s",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0245"
+                  }
+                ]
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 1,
+                "pct_of_anchor": 0.5,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0180",
+                    "excerpt": "aanstellinge van soutan selad in hebben door den commandeur op syn voorgaande verscheyninge alhier gedient hun ponglous had afgevraagt waarom soutan seladin van sin vorige bediening in baijang (dat is bij den k",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0180"
+                  }
+                ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              }
+            ]
+          },
+          "DATUK_BANDHARA": {
+            "anchor_scans": 262,
+            "links": [
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 18,
+                "pct_of_anchor": 6.9,
+                "samples": [
+                  {
+                    "inv": "8064",
+                    "scan": "0213",
+                    "excerpt": "gekomen zijnde soud van vliet de voors Edirk bleek van der zee die hij continueel voortols gebruijkt, en daar reede ruijm een maare hadde geweest na den koning en dato bandara met versoek der thin aant voorn„ o",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0213"
+                  },
+                  {
+                    "inv": "8064",
+                    "scan": "0221",
+                    "excerpt": "Van Malakka onder dato 25:' 7b 1685. wanneer de voorsz: van Vilt gewesen opperh=d en volck gemassacreerd zijn geworden, heest het volck vanden dato bandara een slaaf palmergn genoemd mede genomen met de waarde ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0221"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 12,
+                "pct_of_anchor": 4.6,
+                "samples": [
+                  {
+                    "inv": "8064",
+                    "scan": "0292",
+                    "excerpt": "is het de gewoonte in pera off andere maleijsse rijcken geweest, dat men die boodschappen met selcken groot getal gewapen de mannen verrigt, en dat nog uijt last van den dato bandara, sonder kennisse Ees arttba",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0292"
+                  },
+                  {
+                    "inv": "8491",
+                    "scan": "0292",
+                    "excerpt": "wenschende aen maharadja lelatotcotaluwel dewelke oprecht, en in alle zaecken voorsigtig is, verders diend desen dat ons ter oorenis gecomen, hoe daton masradja lela baginda moulana en datou bandara priangan ov",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8491/file/NL-HaNA_1.04.02_8491_0292"
+                  }
+                ]
+              },
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 12,
+                "pct_of_anchor": 4.6,
+                "samples": [
+                  {
+                    "inv": "8493",
+                    "scan": "0124",
+                    "excerpt": "Desen brieff komt uijt een zuijvere herte van den Commandeur salomon lesage tot padang dewelcke laat weten als dat hij de groetenisse van orangcaija dato bandara maharadja hindra en datou magradja uijt de Negor",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0124"
+                  },
+                  {
+                    "inv": "8493",
+                    "scan": "0125",
+                    "excerpt": "vreemdelingen oock boschluijden zijn, dit is dan ons ootmoedige aendiening en versoeck hebben de niets dan een jonge bosch hier tot een present, en eer bewijsinge alsoo jnt wildernnsse woonen, brenger deses dat",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0125"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 10,
+                "pct_of_anchor": 3.8,
+                "samples": [
+                  {
+                    "inv": "8064",
+                    "scan": "0138",
+                    "excerpt": "haar Commissie onderteeckend, met 't signet vanden Zadandaar voorsz: bij mancquem=t van 'sComp„s dito gesteld tussen beijde de chiappen van dato padukka radja, en dato bandara jnt welck gezorteerd zijnde rijkte",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0138"
+                  },
+                  {
+                    "inv": "8064",
+                    "scan": "0243",
+                    "excerpt": "Van Malakka onder dato 25:' 7b:r 1685. sulject mede had behooren geschied te zijn, als seer wel wetende van Vliet de maleijtse taale niet verstond en hem dato Bandara mede niet onbewint zijnde deoude verbonden ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0243"
+                  }
+                ]
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 10,
+                "pct_of_anchor": 3.8,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0140",
+                    "excerpt": "Sanglima Radja tesamen met groenewegen naar batavia affgevaardigt gehad hebben, om voor sijn Ed:t te verscheijnen waren het mijne groot vader en out oom net, hier op voegde den datoe Bendahara wagt nog wat, gae",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0140"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0306",
+                    "excerpt": "Van Sumatras West Cust onder dato 13 Januari 1691 Panglima doenmaels genoten 2 p:s chinese stoffen, en een kipersol en even soo veel mede den dato bandara, dit is de reden waaronijk op bantam aangeweest ende va",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0306"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 5,
+                "pct_of_anchor": 1.9,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0160",
+                    "excerpt": "kunnen slapen, omte beletten dat de negorij door het vier verslanden wierd, te dier tijt soo besloten den orangkaija panglima maharadzja laut, dat ok bendahara moeda, en de 12. pangh:s, om na den Commandeur abr",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0160"
+                  },
+                  {
+                    "inv": "8591",
+                    "scan": "0084",
+                    "excerpt": "aug=o a„o 1690 Desen brieff komt uijt een goede gene„ gentheijt en suijver hert met veele groetenisse van den dato Bandhara oranCaija Catip maradia lella en alle de grooten tot patapahan, en Orangcaija Laxamana",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8591/file/NL-HaNA_1.04.02_8591_0084"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 2,
+                "pct_of_anchor": 0.8,
+                "samples": [
+                  {
+                    "inv": "8493",
+                    "scan": "0198",
+                    "excerpt": "donderdag 1:' Julij des smorgens voor dag ging ick met een eer wel bemande schuijt naer de rivier van aijer Bangij alwaer het vaertuijg van Pangeina radja gevoerd door den orancaij Datou tommagon aenden welcken",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0198"
+                  },
+                  {
+                    "inv": "8594",
+                    "scan": "0443",
+                    "excerpt": "met een Conting en 13: Coppen, van assahan in 12: dagen alhier geeft aan 5: Coijangs padij „Nachoda Topala bouginees dienaar van den datou ban 27„e 8 dhara tot johoor, met een lamboe en 25: Coppenden, 25=e tept",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8594/file/NL-HaNA_1.04.02_8594_0443"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 2,
+                "pct_of_anchor": 0.8,
+                "samples": [
+                  {
+                    "inv": "8589",
+                    "scan": "0239",
+                    "excerpt": "schulden van d’ E: Comp:e niet mancqueren, maar hoe de Reeckening van panglima Radja nu staan zal zullen bij de te doene afreeckening op ult:o Julij passato comen te verneemen, zijnde die van daton bandhara Rad",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8589/file/NL-HaNA_1.04.02_8589_0239"
+                  },
+                  {
+                    "inv": "8591",
+                    "scan": "0160",
+                    "excerpt": "soo loffelijk syn gemaekte accoorden met d’EComp:e had onder„ houden, en ons nog verder hebben verheugt soo niet door onsen chirurgijn Chiistiaen kannius tot groote verwvondering anders waren berigt geworden, a",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8591/file/NL-HaNA_1.04.02_8591_0160"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 1,
+                "pct_of_anchor": 0.4,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0285",
+                    "excerpt": "indien zij niet al te verre buijten haren pligt gegaan zijn, ende zigh met de vereijschte onderwerpinge over geven aan haar Hoog Ed=s decisie. de plaats van datou bandara sal open gelaten ende aan haar hoog Ed=",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0285"
+                  }
+                ]
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 1,
+                "pct_of_anchor": 0.4,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0285",
+                    "excerpt": "gemaakte veranderinge in de regeringe van Cambang ende ook Elucidatie over het gedoente van die van pauw en Cottatenga omtrent de aanstellinge bij haarlijk op eijge authoriteijt gedaan van datou bandhara poetij",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0285"
+                  }
+                ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 1,
+                "pct_of_anchor": 0.4,
+                "samples": [
+                  {
+                    "inv": "8496",
+                    "scan": "0166",
+                    "excerpt": "deser custe daarvan jk nog jongst soo absurt bejegent ben dat Niet ondienstig agte 'tselve als een van syne legendejes hier ter neder testellen Denradja bandhara hooft poenglou tot oulaccan een brieffie aan mij",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8496/file/NL-HaNA_1.04.02_8496_0166"
+                  }
+                ]
+              }
+            ]
+          },
+          "MANTRI": {
+            "anchor_scans": 78,
+            "links": [
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 75,
+                "pct_of_anchor": 96.2,
+                "samples": [
+                  {
+                    "inv": "8064",
+                    "scan": "0124",
+                    "excerpt": "accepteeren, door den datopadricca radja wierden tegestierd en versogt de gezondene schenckagie Goederen voor zijn vier zoonen lapamana tomagon, Zirij pardana mantrij, en Zirij Bidji de bradja, tegelijk bij den",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0124"
+                  },
+                  {
+                    "inv": "8490",
+                    "scan": "0319",
+                    "excerpt": "1685. Translaat Brief van mahamat sa sultan van Indrapoera, Radja boedjang ende 20. mantrijs, aan d’ Ed=le heer gouverneur generaal, ende E.E. Heeren Raden, van India gesh=te en ontfangen P.r 'T schip hellevoet",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0319"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 5,
+                "pct_of_anchor": 6.4,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0360",
+                    "excerpt": "verval vande jncosten van degoutinijne nog om de negotie van gout Jn Indcapoura te doen toenemen, denmette„ hulpe gecontribueert. naderchand hebbe ick een van de 20. mantrijs naden commandeur tot ver=s Chinco g",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0360"
+                  },
+                  {
+                    "inv": "8491",
+                    "scan": "0305",
+                    "excerpt": "Commandeur en raad dat uE hun herten indestand„ vastige getrouwigh=t tot d’ Comp=e niet en laat verslauwen maer e selven hoe cangs hoe meer sterck maecken, en oock rodja adil met de 18 mantrijs van majutta tot ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8491/file/NL-HaNA_1.04.02_8491_0305"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 3,
+                "pct_of_anchor": 3.8,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0323",
+                    "excerpt": "Jn die ses maanden, dat ik tegens die van majoeta soo in gem: negrij, als indie bovenlanden oortoogden, sijn, de engelise in mijn absentie, in indrapoura gekomen, en sijn doende mantries, mijn tegemoet gekomen,",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0323"
+                  },
+                  {
+                    "inv": "8495",
+                    "scan": "0250",
+                    "excerpt": "voorts versoeljk aen d’EComp:e geholpen temogen werden, met raad om de Engelsen van hier weg te helpen, sy syn mij geheel en al vyandig geworden Ik bende hier nevens tegenwoordig een mantrij met name krij deeuw",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8495/file/NL-HaNA_1.04.02_8495_0250"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 2,
+                "pct_of_anchor": 2.6,
+                "samples": [
+                  {
+                    "inv": "8493",
+                    "scan": "0144",
+                    "excerpt": "aengesteld, die op voorige contracten de vrindschap met d’ Comp. is blijven ultiveren, tot den jare 1680 wanneer het gansche rijck met bewilliging van zijn voorn: stede houder, ende de 20. mantrijs van d’ een E",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0144"
+                  },
+                  {
+                    "inv": "8594",
+                    "scan": "0239",
+                    "excerpt": "daar omtrent iets te veranderen, ofte af te wijken, werdende den brief g’opend, ende van regel tot regel gelesen inde tegenwoordigheijt van alle de groote mantris, die den inhout des briefs van woord tot woord ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8594/file/NL-HaNA_1.04.02_8594_0239"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 1,
+                "pct_of_anchor": 1.3,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0322",
+                    "excerpt": "tot verval van de oncosten vande goutmijn, noghom de negotie van goudt in indrapoura tedoen toenemen demneste hulpe gecontribueert; naderhant heb ik een vande 20. mantrijs na den Commandeur tot ver=s chinko ges",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0322"
+                  }
+                ]
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 1,
+                "pct_of_anchor": 1.3,
+                "samples": [
+                  {
+                    "inv": "8594",
+                    "scan": "0456",
+                    "excerpt": "weder na bencalis vervoert niets d„o Joseph de Silva inwoonder alhier inplaats 31=en van intje mantrij maleijer mede inwoonder alhier met een Conting en 12: Coppen toebehorende den moors Coopman Zedelebe, daar ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8594/file/NL-HaNA_1.04.02_8594_0456"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 1,
+                "pct_of_anchor": 1.3,
+                "samples": [
+                  {
+                    "inv": "8490",
+                    "scan": "0323",
+                    "excerpt": "Jn die ses maanden, dat ik tegens die van majoeta soo in gem: negrij, als indie bovenlanden oortoogden, sijn, de engelise in mijn absentie, in indrapoura gekomen, en sijn doende mantries, mijn tegemoet gekomen,",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8490/file/NL-HaNA_1.04.02_8490_0323"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              }
+            ]
+          },
+          "ORANG_KAYA": {
+            "anchor_scans": 172,
+            "links": [
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 18,
+                "pct_of_anchor": 10.5,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0015",
+                    "excerpt": "12 april 1690: P:r inlants vaart: schreven, en op den 12: april a:o 1690:, tot batavia ontfangen p:r orangkaija kitzil en Magat dewangsaer. dese brief komt uijt Een eerbiedige onderdanigheijt en respect met een",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0015"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0140",
+                    "excerpt": "heeft sig eerder bij inde negorije van padang by dEComp:e vervoegt als mijn groot vader den Makaradja auanda, ende oud mijn „oom den orangkaija maharadja ananda, en weten de heeren niet, wie de genewaren die te",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0140"
+                  }
+                ]
+              },
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 15,
+                "pct_of_anchor": 8.7,
+                "samples": [
+                  {
+                    "inv": "8493",
+                    "scan": "0124",
+                    "excerpt": "van Cotta Lawas Desen brieff komt uijt een zuijvere herte van den Commandeur salomon lesage tot padang dewelcke laat weten als dat hij de groetenisse van orangcaija dato bandara maharadja hindra en datou magrad",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0124"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0303",
+                    "excerpt": "heden en saliemoet inplaets van roeba roeba die d’EComp:e met de oude en vorige regenten heeft gecontracteert, omme alle 6 maanden gesamentlijke present synde 't ontfangen en onsen oom den ouden Orangkaija maha",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0303"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 12,
+                "pct_of_anchor": 7.0,
+                "samples": [
+                  {
+                    "inv": "8064",
+                    "scan": "0221",
+                    "excerpt": "door van Vult tot Negotie van pera genomen t welk versoeke mede te willen afzenden, nevens nog 2. andere slaapen die den voorsz. van V Ulf van orangcaija paducca macca gecogt, en niet ge„ maakt goud werck betaa",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0221"
+                  },
+                  {
+                    "inv": "8064",
+                    "scan": "0244",
+                    "excerpt": "accordeerden Jntche moeda wijders door des koninx broeder geraaden wierd sig oock te vervegen, bij den dato bandara En orangcaija besaak, om deselve t spreeken over den agterstaande thin aan d’ EComp„e ten tijd",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8064/file/NL-HaNA_1.04.02_8064_0244"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 7,
+                "pct_of_anchor": 4.1,
+                "samples": [
+                  {
+                    "inv": "8495",
+                    "scan": "0120",
+                    "excerpt": "oversyne vijanden) door den commandeur Salomon lesage panglima chaja radja, wienuwe maij:t laetweten, dat uw maij:t aangename brieff met den ord:e afgesant den orangcaija maharadja laxamana aan ons gesonden, al",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8495/file/NL-HaNA_1.04.02_8495_0120"
+                  },
+                  {
+                    "inv": "8498",
+                    "scan": "0076",
+                    "excerpt": "radzja radijn, radzja Pattia wangsa, en de 10: pangh:s tot kotatengah, om te maken dat de w:t cust niet weder in onrust, en verwerringe mogte geraken 'twelk den orangcaija panglima maharadzja. lant, met dat ok ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0076"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 6,
+                "pct_of_anchor": 3.5,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0304",
+                    "excerpt": "Wat aangaet 't seggen van de heer Panglima in syn geschrift ten belangen der contracten met de heeren abraham verspreet en Iacob pits nae raets pleginge tot p:lo chinco mitsgrs: het senden door den orangkaija m",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0304"
+                  },
+                  {
+                    "inv": "8495",
+                    "scan": "0120",
+                    "excerpt": "bij ons verstaen synde en 't believen en recommandatie van uwe maij: daar by gesien hebbende, als hoe in vorige tyden door uwe maij:t onvergelijke goetheijt, ende door de hulpe van den orangkaija panghina radja",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8495/file/NL-HaNA_1.04.02_8495_0120"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 6,
+                "pct_of_anchor": 3.5,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0072",
+                    "excerpt": "2. maanden stilhield. na welke tijt hij weder af, en na Padang quam met hem brengende honderden van bergvolkeren inde negorij padang, inwelke tijt den orangcaija panglima maharadzja laut datok bendara moeda, ne",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0072"
+                  },
+                  {
+                    "inv": "8498",
+                    "scan": "0073",
+                    "excerpt": "de Van Sumatras WCust onder dato 22:' 9ber 1705 na het huijs van haar tesenden, als de bergvolkeren sager dat den orangkaija panglima maharadzja lauwt door de Comp versterkt wierd, soo wierden sij lieden bevree",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0073"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 2,
+                "pct_of_anchor": 1.2,
+                "samples": [
+                  {
+                    "inv": "8494",
+                    "scan": "0304",
+                    "excerpt": "Wat aangaet 't seggen van de heer Panglima in syn geschrift ten belangen der contracten met de heeren abraham verspreet en Iacob pits nae raets pleginge tot p:lo chinco mitsgrs: het senden door den orangkaija m",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0304"
+                  },
+                  {
+                    "inv": "8494",
+                    "scan": "0309",
+                    "excerpt": "by de regenten alhier jets ondernomen ende uijtgevoert is konnen werden, ende uijtwelken hoofden mij met verwonderinge te voren komt, het seggen van de heer Panglima namentii, dat mijn broeder orangkaija mahara",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8494/file/NL-HaNA_1.04.02_8494_0309"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 1,
+                "pct_of_anchor": 0.6,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0389",
+                    "excerpt": "panghoelos en versien met een volmagt briev van alle de panghoelas die tot priaman waren, den Commandeur schepmoes en Capitain maleijer maakte met den orangkaija sirij amar, radzja Jbrahim en radzja bagompa een",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0389"
+                  }
+                ]
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 1,
+                "pct_of_anchor": 0.6,
+                "samples": [
+                  {
+                    "inv": "8594",
+                    "scan": "0167",
+                    "excerpt": "weijnig tijd daar na is aldaar overleden het voorn:t nanings hooft sirij Maharadraja tot vervullinge van die plaats hadden wy eerst aengestelt, een der ontste nanningse raden, genaamd orang Caija bazaar, dog al",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8594/file/NL-HaNA_1.04.02_8594_0167"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
               }
             ]
           }
@@ -6161,7 +7017,7 @@
       {
         "phase_id": "PHASE_2",
         "label": "Fase II (1706–1764): Konsolidasi Regent & Kriteria Jabatan",
-        "scans_scanned": 31942,
+        "scans_scanned": 31507,
         "inventories_count": 74,
         "anchors": {
           "PANGLIMA": {
@@ -6229,7 +7085,7 @@
               },
               {
                 "concept_id": "OORLOG",
-                "label": "Oorlog / Vijand (Perang)",
+                "label": "Oorlog / Vijand",
                 "co_count": 60,
                 "pct_of_anchor": 3.4,
                 "samples": [
@@ -6269,7 +7125,7 @@
               },
               {
                 "concept_id": "AANSTELLING",
-                "label": "Approbatie / Aanstelling",
+                "label": "Approbatie / Suksesi",
                 "co_count": 20,
                 "pct_of_anchor": 1.1,
                 "samples": [
@@ -6309,7 +7165,7 @@
               },
               {
                 "concept_id": "RECOGNITIE",
-                "label": "Recognitie / Geregtigheijt",
+                "label": "Recognitie / Gaji",
                 "co_count": 14,
                 "pct_of_anchor": 0.8,
                 "samples": [
@@ -6329,7 +7185,7 @@
               },
               {
                 "concept_id": "PEDALAMAN",
-                "label": "Agam / Patapahan / Pedalaman",
+                "label": "Agam / Patapahan",
                 "co_count": 9,
                 "pct_of_anchor": 0.5,
                 "samples": [
@@ -6366,15 +7222,22 @@
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8503/file/NL-HaNA_1.04.02_8503_0151"
                   }
                 ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
               }
             ]
           },
           "REGENT": {
-            "anchor_scans": 3263,
+            "anchor_scans": 3245,
             "links": [
               {
                 "concept_id": "OORLOG",
-                "label": "Oorlog / Vijand (Perang)",
+                "label": "Oorlog / Vijand",
                 "co_count": 153,
                 "pct_of_anchor": 4.7,
                 "samples": [
@@ -6396,7 +7259,7 @@
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 151,
-                "pct_of_anchor": 4.6,
+                "pct_of_anchor": 4.7,
                 "samples": [
                   {
                     "inv": "8499",
@@ -6474,7 +7337,7 @@
               },
               {
                 "concept_id": "AANSTELLING",
-                "label": "Approbatie / Aanstelling",
+                "label": "Approbatie / Suksesi",
                 "co_count": 78,
                 "pct_of_anchor": 2.4,
                 "samples": [
@@ -6495,7 +7358,7 @@
               {
                 "concept_id": "BEQUAAM_NAASTE",
                 "label": "Bequaam / Naaste",
-                "co_count": 65,
+                "co_count": 64,
                 "pct_of_anchor": 2.0,
                 "samples": [
                   {
@@ -6514,7 +7377,7 @@
               },
               {
                 "concept_id": "RECOGNITIE",
-                "label": "Recognitie / Geregtigheijt",
+                "label": "Recognitie / Gaji",
                 "co_count": 31,
                 "pct_of_anchor": 1.0,
                 "samples": [
@@ -6534,7 +7397,7 @@
               },
               {
                 "concept_id": "PEDALAMAN",
-                "label": "Agam / Patapahan / Pedalaman",
+                "label": "Agam / Patapahan",
                 "co_count": 28,
                 "pct_of_anchor": 0.9,
                 "samples": [
@@ -6571,12 +7434,1028 @@
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8503/file/NL-HaNA_1.04.02_8503_0327"
                   }
                 ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 11,
+                "pct_of_anchor": 0.3,
+                "samples": [
+                  {
+                    "inv": "8504",
+                    "scan": "0339",
+                    "excerpt": "her op de sluikvaarders te kruijssen, en 's Comp vrienden tegen alle overlast van andere te beschermen, de gesamentlijke regenten behoeven ook gants niet te vreesen dat den gesagh:d door valsche tougen sig soud",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0339"
+                  },
+                  {
+                    "inv": "8506",
+                    "scan": "0197",
+                    "excerpt": "ten dien Comptoire geende minster blijk van particuliere handel of gepleegde morserije te vooren was gekomen ookdat de regenten verklaert hadden geen reden te hebben om over diergelijk of andere verkeerde hande",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8506/file/NL-HaNA_1.04.02_8506_0197"
+                  }
+                ]
+              }
+            ]
+          },
+          "PONGLOU": {
+            "anchor_scans": 1095,
+            "links": [
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 1095,
+                "pct_of_anchor": 100.0,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0006",
+                    "excerpt": "82: „saghebber en raad tot padang geschreven. „ 8:o d.o door radja baros ende ponglous aan als vooren.„ 85: 86 D.o d:o door radja paroemp aan van padang aan haar Ed: gesr„",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0006"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0015",
+                    "excerpt": "streeke te ondertasten, en sooveel mogelijk te stijven, en aan te moedigen al die geene, die het nog wel mogten meenen, en tot vreede genegen sijn, ook de ponglous van de Sapoeloboabandh:s die onse missive soo ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0015"
+                  }
+                ]
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 48,
+                "pct_of_anchor": 4.4,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0215",
+                    "excerpt": "volarmoeden ons levens onderhouden in de negerij kota ten gah moeten soeken, dat wij door VE: gunste van batavia, mogen ondersteund werden. Eijndelijk hebbende 10: ponglous van kota tengah niets aan VE: te offe",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0215"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0240",
+                    "excerpt": "tot batavia 20: Eenmaleijtse briev gesz:, door radia parampouan aan haar hoog Ed=s 21: Een d„o geschreven door den Panglima ende Ponglous — van padang aan als voren —",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0240"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 28,
+                "pct_of_anchor": 2.6,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0255",
+                    "excerpt": "der bovenlanden sijn met malkanderen inquestie geraakt en tot een oorlog getreden; dog sijn naderh„t op baros gekomen, alwaar sijlieden door den radja mitsgad:s den resident en alle de ponglous in sComp:s Pagge",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0255"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0263",
+                    "excerpt": "„gen zijnde om aldaar oproer te verwecken; vervolg: heeft panglima Laut bij 't aff wesen van den orang cap radia poeti (doende heer gesaghebber hem net eenige der twaalff padangse ponglous naar pria„ „mangesond",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0263"
+                  }
+                ]
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 26,
+                "pct_of_anchor": 2.4,
+                "samples": [
+                  {
+                    "inv": "8501",
+                    "scan": "0254",
+                    "excerpt": "den oppercoopman Coenraad fred„k hofman wien haar ho: Ed„s de hoge reg: tot batavia hebben gelieven aan te stellen tot gesaghebber overdest strandlanden, aan sijne oude goede vrienden, den hooft ponglou siriama",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0254"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0365",
+                    "excerpt": "Testana Tusschen Radja baros en d’ Songlous van baros ter Eenere met magat souka ende battase ponglous van het dirise, gebergte, ter andere zijde den 26=en aug: 1710: op approbatie van den E: agtb: heer gesaghe",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0365"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 17,
+                "pct_of_anchor": 1.6,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0255",
+                    "excerpt": "der bovenlanden sijn met malkanderen inquestie geraakt en tot een oorlog getreden; dog sijn naderh„t op baros gekomen, alwaar sijlieden door den radja mitsgad:s den resident en alle de ponglous in sComp:s Pagge",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0255"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0028",
+                    "excerpt": "ten hoogsten benodigt is, wijle de ponglous nu eenige : dagen herw„ts ondernomen hadden een stilstand van wapen met magot souka en de ponglous pant dirise. gebergte voor een jaar aan tegaan, sulx geen effect he",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0028"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 14,
+                "pct_of_anchor": 1.3,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0154",
+                    "excerpt": "daar de J:o sComps pagger heeft gestaan, ge: liefde tegaan om aldaar de resterende regenten „ of ponglous af te wagten, 't geen ik dan deede alsoo het de naaste plaatse was dewijl haare negorije van strand verr",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0154"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0047",
+                    "excerpt": "om eenen radja jambij in desselfs plaats tot ander van den bloede, en die er ten sijnen respecte de ponglou te assumeeren naaste toewesen soude tot pougoulou te affumeeren daar toe Eenen radja jambij getrouwt m",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0047"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 13,
+                "pct_of_anchor": 1.2,
+                "samples": [
+                  {
+                    "inv": "8506",
+                    "scan": "0025",
+                    "excerpt": "drie overgaende Een vanden panglima radja en de brieven nevens ponglous van padang verselt met schenckagieder een versegelt bondeltje met goud jnlandse grooten.",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8506/file/NL-HaNA_1.04.02_8506_0025"
+                  },
+                  {
+                    "inv": "8509",
+                    "scan": "0053",
+                    "excerpt": "Toteenteecken van Zuijvere en opregte vrundschap her„ voort komende uijt een reijn gemoet dat nagt en dag volhordende blijft, werd nevens desen vanwegens den orang kaija panglima radjadarat, ende pangoeloes van",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8509/file/NL-HaNA_1.04.02_8509_0053"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 5,
+                "pct_of_anchor": 0.5,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0255",
+                    "excerpt": "der bovenlanden sijn met malkanderen inquestie geraakt en tot een oorlog getreden; dog sijn naderh„t op baros gekomen, alwaar sijlieden door den radja mitsgad:s den resident en alle de ponglous in sComp:s Pagge",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0255"
+                  },
+                  {
+                    "inv": "8503",
+                    "scan": "0363",
+                    "excerpt": "ter selver tijd Comen over den Landweg van padanghier meede aen 9 persoonen, affgesonden van den ponglon radja dupadang om kennis te geeven, dat een groot getal bergvolkeren tot paauw waren affgecomen, welke pr",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8503/file/NL-HaNA_1.04.02_8503_0363"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 4,
+                "pct_of_anchor": 0.4,
+                "samples": [
+                  {
+                    "inv": "8524",
+                    "scan": "0124",
+                    "excerpt": "nissen zij tegen den panglima in te brengen hadden welke alle waren uijtgekomen, of het formeeren van Eenige Chimerique pretensien des Dathon bandhares en der vier Ponghoulous willende den Eerstgenoemde zig Een",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8524/file/NL-HaNA_1.04.02_8524_0124"
+                  },
+                  {
+                    "inv": "8530",
+                    "scan": "0757",
+                    "excerpt": "Aan Alsvooren. E E Achtb make meede deese oosmoedigt bekent, als dat voor Eenige dagen den hooft Ponghoulou alhier radja Nando en orang kaijd Constrou van kanssang, voor vast berigt hebben als dat den atchinees",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8530/file/NL-HaNA_1.04.02_8530_0757"
+                  }
+                ]
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 3,
+                "pct_of_anchor": 0.3,
+                "samples": [
+                  {
+                    "inv": "8510",
+                    "scan": "0392",
+                    "excerpt": "en troemoen kan ik VE: E: agtb: verseekeren, dat ik geen de minste gerugten van Engelse vaer„ tuyjgen als andere morshandelaers om dien oirt hebben gehoort te meer is den hooft ponglou van Chincol allhier voor ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8510/file/NL-HaNA_1.04.02_8510_0392"
+                  },
+                  {
+                    "inv": "8513",
+                    "scan": "0018",
+                    "excerpt": "men, egter haer slegte Conduiten Laeten uytblinken en misgripen, van aen den sluykhandel schuldig te maeken, waaromtrent den Rezident een sur „camse Ponglou. aangaende zodanige sluykeryen in zyn negorije geplee",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8513/file/NL-HaNA_1.04.02_8513_0018"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 2,
+                "pct_of_anchor": 0.2,
+                "samples": [
+                  {
+                    "inv": "8501",
+                    "scan": "0363",
+                    "excerpt": "soude komen handelen en de geregtigheijt en prophij „ten dat haar toekomt, ontnemen; maar soo hij souton parassa handelen wil, dat hij met haar ponglous soude handelen, en daar op thieurd„ aan Contanten van rad",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0363"
+                  },
+                  {
+                    "inv": "8524",
+                    "scan": "0211",
+                    "excerpt": "En ormfeit bij onse resolutie van 17=e 8ber: bekend staad/ na voorgaande afkorting nogthans van 60 rd:s tot vrikooping van twee vrije niassers waar onder een Ponghoulous Zoon van dat eijland die door de moorden",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8524/file/NL-HaNA_1.04.02_8524_0211"
+                  }
+                ]
+              }
+            ]
+          },
+          "DATUK_BANDHARA": {
+            "anchor_scans": 661,
+            "links": [
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 76,
+                "pct_of_anchor": 11.5,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0253",
+                    "excerpt": "Van Sumat:s w„t Cust den 11=en Ianu: 1707: datou sulthan namoeda, nevens de agt ponglous tot sillida, dient dese totbekentmaking dat met de aankomst van den Capitain der maleijers tot het bevreedigen van alle o",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0253"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0257",
+                    "excerpt": "Van Sumat:s w„t Cust onder dato 11=e Ianu: 1707: per dathou bandhara nevens den schrijver en ponglous tot pouw aan ons gesonden ontfangen en den inhoud van dien wel verstaan, sijnde daar inne aangehaalt dat den",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0257"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 26,
+                "pct_of_anchor": 3.9,
+                "samples": [
+                  {
+                    "inv": "8501",
+                    "scan": "0191",
+                    "excerpt": "voegen, sulx werd ten Eenemaal door mij niet gedaan, maar in tegendeel werd, sulke kwade gedoentens en oproer tot baijangh uijtgeregt daar orangkaija basaar baginda batou radja mangsor, en datou gadang willende",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0191"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0197",
+                    "excerpt": "en oorlogs wapenen versamelt, gelijk sij ook daarop Loubou anour bestreden hebben, en sodanig tot Een oorlog sijn geraakt, waar in Eenige gesneuvelt en gestorven sijn, streckende dit op dat den datou ban„ dhara",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0197"
+                  }
+                ]
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 23,
+                "pct_of_anchor": 3.5,
+                "samples": [
+                  {
+                    "inv": "8528",
+                    "scan": "0161",
+                    "excerpt": "di mangis deeden die dan ook op de g’eerde approbatie van haar hoog Ed„s tot die waardigheijt aan„ gesteld wierd; vervolgens deed voornaemde dat ho bandhara rapport, van sijne commissie naar ticou hier op uijtk",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8528/file/NL-HaNA_1.04.02_8528_0161"
+                  },
+                  {
+                    "inv": "8530",
+                    "scan": "0204",
+                    "excerpt": "worden dewelke neevens zyn E: alle meenden dat de bloed vrienden /: dewyl daar niet op te zeggen viel dienden voor te gaan, weshalven dan ook in steede van voorm: Datho Copia, op approbatie van haar Ed: hoog ag",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8530/file/NL-HaNA_1.04.02_8530_0204"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 16,
+                "pct_of_anchor": 2.4,
+                "samples": [
+                  {
+                    "inv": "8500",
+                    "scan": "0626",
+                    "excerpt": "menschen die gampon malangit overwonnen heeft en door de hoeloebalangs sijn voorvegters gerooft sijn, is door mij aan haarlieden belast wederom te geven, en bij aldien sijli: sulx mogten weygeren sal ick datou ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8500/file/NL-HaNA_1.04.02_8500_0626"
+                  },
+                  {
+                    "inv": "8502",
+                    "scan": "0179",
+                    "excerpt": "„hang van bergvolkeren reets in aftogt ware, om priaman, en nare, weder te occuperen, derw.s heer gecommitteert hadden, onsen sabandhaar hendrick vlasvat, nevens den datou bandhara en Eenige ponglous van paauw,",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8502/file/NL-HaNA_1.04.02_8502_0179"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 14,
+                "pct_of_anchor": 2.1,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0643",
+                    "excerpt": "gaarne het Effect van sijne beloften tot diespoedige besorginge sondensien; al „waar ’t dat maar voor Eerst 50 a 60. noten van dathout te senden quam, en heeft den „selven wederom betuijgd voor als nog dat net ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0643"
+                  },
+                  {
+                    "inv": "8504",
+                    "scan": "0192",
+                    "excerpt": "moeten verkregen, en bewaard werden dies nae dese stellinge daar toe de naaste sonden sijn, den presenten daton bandhara, om tot panguimia op te treden voordrag der personen van en den eersten ponglou datou mar",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0192"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 12,
+                "pct_of_anchor": 1.8,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0308",
+                    "excerpt": "overledeproome voogd hem altoos gegeven heeft ende dat hij sig aan d E: Comp: moethouden ende de onde Contracten, net breeken, indien hij sijn Eijgenwel varen wil bevorderen, wij geven aan datou bandara hiernev",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0308"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0189",
+                    "excerpt": "sintoe louboualang geantwoort dat sulx waar was sodanig als radja moeda gesegt heeft, en dat sij ook haren Eed. van verbond daar op gedaan heeft, daar bijvoegende dat sij geen genegenth„t hebben voor bandhara p",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0189"
+                  }
+                ]
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 12,
+                "pct_of_anchor": 1.8,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0041",
+                    "excerpt": "„ Van Sum:s W:t Cust, onder dato 13:' april A„o 1706. settia, datoe radja bintangh, en soetan Chiralah aanden gouverneur generaal, en raden van Jndia tot batavia, dewelke R:a wijders maken wi den heer gouverneu",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0041"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0348",
+                    "excerpt": "deses vermelt gebragt heeft, sijne voorn: naghoda soo mij berigt wierd, een inwoonder en inboorling van Padang soo mede een dienaar van gem: datou bandhara a„o pass„o van hier na batavia vertrocken en nu weder ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0348"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 11,
+                "pct_of_anchor": 1.7,
+                "samples": [
+                  {
+                    "inv": "8501",
+                    "scan": "0082",
+                    "excerpt": "Wij maken aan den orangkaija bekent dat 't bedrijff van sultan amaes thans gerigt is, om in denegorije batipoe iets uijttewercken, hebbende ten dien eijnde 't bedragen van 150: aan gout, en een hout, Aan orangk",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0082"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0127",
+                    "excerpt": "- - aftevorderen Copia Resolutie als voren in dato 20„e der gem: maand omseker inlander genaamt dato maharadja nae aijer bangij tesenden, om den peper aldaar voor de - - - - - - - „.",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0127"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 1,
+                "pct_of_anchor": 0.2,
+                "samples": [
+                  {
+                    "inv": "8524",
+                    "scan": "0124",
+                    "excerpt": "nissen zij tegen den panglima in te brengen hadden welke alle waren uijtgekomen, of het formeeren van Eenige Chimerique pretensien des Dathon bandhares en der vier Ponghoulous willende den Eerstgenoemde zig Een",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8524/file/NL-HaNA_1.04.02_8524_0124"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              }
+            ]
+          },
+          "MANTRI": {
+            "anchor_scans": 48,
+            "links": [
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 48,
+                "pct_of_anchor": 100.0,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0059",
+                    "excerpt": "onder’t sluijten van desen brief quam met den dag —. mamkam satij bekend maken, dat drie mentrijs gesterkt met dentig snaphanen tot Tonsouara zijn aangekomen, en staat nog tevolgen dibala mantrijsen radja kitsi",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0059"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0250",
+                    "excerpt": "wat hij siet en hoord d E: Comp:s sulx bekentmaakte soo dient dese om bovengen: haar EE=s gesamentlijk bekent temaken, dat wij benevens den sergeant gehoord hebben datter drie mantries van majutta met namen sij",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0250"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 3,
+                "pct_of_anchor": 6.2,
+                "samples": [
+                  {
+                    "inv": "8502",
+                    "scan": "0287",
+                    "excerpt": "om'tgesagte voeren, en op sigt tehouden over de landstreeken van aijerhadja, dinende tot bekendmakinge, datter twee afgesondene van radja passisir, gen:t mantrij alam, en pongl: maara, met een ring tot een teek",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8502/file/NL-HaNA_1.04.02_8502_0287"
+                  },
+                  {
+                    "inv": "8502",
+                    "scan": "0307",
+                    "excerpt": "dog dewijl de Engelse magt de onse testerk waren, hebben sij de anak sangis inge„ „nomen, en haar daar in versterkt, waar door sij den radja ende 14. mantrijs van majutta onder haar bescherminge gekreegen hebbe",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8502/file/NL-HaNA_1.04.02_8502_0307"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 2,
+                "pct_of_anchor": 4.2,
+                "samples": [
+                  {
+                    "inv": "8531",
+                    "scan": "0749",
+                    "excerpt": "umatras W„t Cust onder dato 1:' Jan: 1736. die in Eijgendom heeft de werp spies eensteel van seggar:, den besitter van't dang mantri dat gegroeyt is als een ge k, den Eijgenaar van de s toel pantjoran ste vinde",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8531/file/NL-HaNA_1.04.02_8531_0749"
+                  },
+                  {
+                    "inv": "8531",
+                    "scan": "0751",
+                    "excerpt": "Van Sumatras W„t Cust onder dato dien Zultaan die in Eijgendom heeft de werp spies Camboeara met een steel van seggar:, den besitter van't goud toemandang mantri dat gegroeyt is als een ge„ „weeve in alle rok, ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8531/file/NL-HaNA_1.04.02_8531_0751"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 1,
+                "pct_of_anchor": 2.1,
+                "samples": [
+                  {
+                    "inv": "8505",
+                    "scan": "0125",
+                    "excerpt": "volckeren der auak songijs in oorlog zijn geraakt en dat gem=t volckeren hunne noorder buuren E Comp=e bondgenoten om onderstand aansoecken hebben wij nodig geegt zijne hoogh ciende 20. mantrijs onverwijlt door",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8505/file/NL-HaNA_1.04.02_8505_0125"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              }
+            ]
+          },
+          "ORANG_KAYA": {
+            "anchor_scans": 332,
+            "links": [
+              {
+                "concept_id": "DEWAN_ADAT",
+                "label": "Ponglou / Mantri",
+                "co_count": 21,
+                "pct_of_anchor": 6.3,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0158",
+                    "excerpt": "tot priaman Met een opregte en suyvere genegentheijt, verselt met veel groetenisse vande secunde deser Custe tot padang, doe god gewerden aanden orangkaija Siriamar berbangsa lella diradja, ende 12: ponglous di",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0158"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0235",
+                    "excerpt": "_„o door den panglima en de ponglous van padang _„o aan wel gem: haar Ed„s gecarteert _„o door den orangkaija panglima marnahlaat aan _„o sijn Edelh„t den heere gouvern generaal gesz: _„o _„o door radzja boedja",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0235"
+                  }
+                ]
+              },
+              {
+                "concept_id": "EXILE_DEPOSE",
+                "label": "Afgeset / Gebannen",
+                "co_count": 20,
+                "pct_of_anchor": 6.0,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0095",
+                    "excerpt": "ordinaris raad van Jndia, ontfangen tot batavia den Junij a„o 1706. Desen brief verseld met een meenigte van groetenisse en heijlwenschinge, komt van den orang kaija pangli„ „mae marrah Lawoet; aan den heer Chr",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0095"
+                  },
+                  {
+                    "inv": "8499",
+                    "scan": "0096",
+                    "excerpt": "van riebeek, ontfangen tot batavia den Junij A:o 1706: desen brief verseld met een meenigte van groetenisse en heijl wenschinge, komt van den orangcaija pang„ „lima marrah Lawoet, aanden heer directeur — — gene",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0096"
+                  }
+                ]
+              },
+              {
+                "concept_id": "OORLOG",
+                "label": "Oorlog / Vijand",
+                "co_count": 13,
+                "pct_of_anchor": 3.9,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0219",
+                    "excerpt": "behulpsaam tewesen in aan den orang kaija Command„r van padang te ordonneren van ons tehelpen den resident Cornelis Snoek heeft ons geringe ge„ „ordonneert, om bij den orangkaija Commandeur en raad van Padang t",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0219"
+                  },
+                  {
+                    "inv": "8500",
+                    "scan": "0635",
+                    "excerpt": "oorlog soude kunnen spruijten, en versoekt voor jegen „woordig met eenig kruijt en iets anders tot onser behoud g’assisteert te mogen werden, alsoo den orangcaija Siriamar berbangsa diradja met den Orangcaija s",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8500/file/NL-HaNA_1.04.02_8500_0635"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 6,
+                "pct_of_anchor": 1.8,
+                "samples": [
+                  {
+                    "inv": "8501",
+                    "scan": "0204",
+                    "excerpt": "van baijang den Eed van verbond hebben doen afleg „gen, om alles quaats af te leggen, en een gewenste stilstand te bekomen, daar nae heeft radja d’ilheer orangkaija tenga tot Coubon gambir in Een boete geslagen",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0204"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0214",
+                    "excerpt": "grooten op batavia te overhandigen het Contract en ver„ „volgens te agtervolgen het bevel, en den Eed van verbond, van mijn grootvader, gelijk hetselve ook door den heere generaal, den orang kaija kitsjil, bene",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0214"
+                  }
+                ]
+              },
+              {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 4,
+                "pct_of_anchor": 1.2,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0317",
+                    "excerpt": "geleend, om dat na verloop vande moesim, in hoog goud te betalen, zullende soo meenigmaal als ik het geleend off genomen hebbe, telkens weder voldoen. het gebeente van den orangkaija maha radja indra door VEd„l",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0317"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0082",
+                    "excerpt": "oulaccan gesz: ontfangen den 19=en febr: 1710: Naar gewone Compliments woorden, Luijd den Inhout als volgt. — Wij maken aan den orangkaija bekent dat 't bedrijff van sultan amaes thans gerigt is, om in denegori",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0082"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 3,
+                "pct_of_anchor": 0.9,
+                "samples": [
+                  {
+                    "inv": "8504",
+                    "scan": "0195",
+                    "excerpt": "der naaste vermaagschappen te ge„ „lijk 't ampt van regeerders fungeren soo als gebleken is ten tijde vanden ouden panglima Orangkaija kitehel wiens broeder toen bekleede 'tampt 6 ges",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0195"
+                  },
+                  {
+                    "inv": "8509",
+                    "scan": "0015",
+                    "excerpt": "een met sijn opgegeven monse Iongst Submisenbrief aan uwe hoog Ed gestr: nader En op gegeven dewettigste en bekwaamste tewesen om den aldaar overledene poungoeloe Orangkaija balei te sunederen, hem soude siyn b",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8509/file/NL-HaNA_1.04.02_8509_0015"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 3,
+                "pct_of_anchor": 0.9,
+                "samples": [
+                  {
+                    "inv": "8504",
+                    "scan": "0146",
+                    "excerpt": "en dewijl de hoofden van batipoe, en sambilang Cottas, tot aan saloebon — agam hoe genegen sijn, den E: h:r gesagh:t en den orangcaija panglima, nu te ontmoeten, versoeken sij getamentlijk bij",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0146"
+                  },
+                  {
+                    "inv": "8504",
+                    "scan": "0147",
+                    "excerpt": "daar niet weder inkomen soude, nitog: dat radja Jouhan, onder de aardeleijt, ende sambilang Cottas, als gestorven, waren, sulx van Orangcaija bandhara en Orangcaija Maradja bazaar verstaan, hebbende de Hoofden ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0147"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 2,
+                "pct_of_anchor": 0.6,
+                "samples": [
+                  {
+                    "inv": "8503",
+                    "scan": "0151",
+                    "excerpt": "dat sij welweten dat maradja lela voors het verbont van radja minangkabou, met den radja„ van atchin, en Jare begeerte omtrent de Comp: bekent is, na dato heeft den orangkaija panglima als gemagtigde van radja ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8503/file/NL-HaNA_1.04.02_8503_0151"
+                  },
+                  {
+                    "inv": "8554",
+                    "scan": "0130",
+                    "excerpt": "zijndelijk door den Heer Commandeur geproduceert zijnde een ontfangen Briefje vanden hoofd Regent, van Aijer Bangis, OrangCaija Betouten eene ter communicatie dat een Party geboefte van Atchinders onderanderen ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8554/file/NL-HaNA_1.04.02_8554_0130"
+                  }
+                ]
+              },
+              {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 2,
+                "pct_of_anchor": 0.6,
+                "samples": [
+                  {
+                    "inv": "8512",
+                    "scan": "0151",
+                    "excerpt": "met de beroving van hun ampt en aanstelling van andere weder in hunne plaatsen dat hij daap ook van de drie hooft regenten als radja alam van tobo radja batana van bintongan tingi, en orangkaija van pauw Cambal",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8512/file/NL-HaNA_1.04.02_8512_0151"
+                  },
+                  {
+                    "inv": "8555",
+                    "scan": "0338",
+                    "excerpt": "en maha Radja Jndra zoo hebben Een paarglijk goedgevonden of nader approbatie van haar hoog Edelhed„ weder dies plaatsen te vervullen met d’ volgende persoonen t weeten, orang Kaija Tengal, als op volger van ra",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8555/file/NL-HaNA_1.04.02_8555_0338"
+                  }
+                ]
+              },
+              {
+                "concept_id": "RECOGNITIE",
+                "label": "Recognitie / Gaji",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
+              },
+              {
+                "concept_id": "SLUYKERIJ",
+                "label": "Sluykerij / Morshandel",
+                "co_count": 0,
+                "pct_of_anchor": 0.0,
+                "samples": []
               }
             ]
           }
         }
       }
     ]
+  },
+  "local_roles_and_resistance": {
+    "council_counts": [
+      {
+        "polity": "Barus",
+        "zone_group": "Utara",
+        "initial_count": 9,
+        "voc_count": 4,
+        "initial_label": "8–9 penandatangan & Hulu–Hilir (1673–1681)",
+        "voc_label": "5 -> 4 Regenten (restrukturisasi 1694)",
+        "trend": "MENYUSUT",
+        "role_pattern": "Dualisme Hulu–Hilir ditata ulang VOC",
+        "locator": "CD2/CD3/CD4 DLXII; priaman_baros_regent_lists.csv"
+      },
+      {
+        "polity": "Pasaman",
+        "zone_group": "Utara",
+        "initial_count": 14,
+        "voc_count": 14,
+        "initial_label": "2 kerajaan × 14 penghulu",
+        "voc_label": "2 raja + 14 penghulu per bagian",
+        "trend": "DUALISME",
+        "role_pattern": "Terbelah dua otoritas lokal",
+        "locator": "Marsden 1811 L15734-15735"
+      },
+      {
+        "polity": "Tiku",
+        "zone_group": "Utara",
+        "initial_count": 6,
+        "voc_count": 6,
+        "initial_label": "Panglima Aceh + 6 penghulu",
+        "voc_label": "1 Eerste Regent + 6 Penghulu",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Hibrida wakil Kompeni + 6 penghulu",
+        "locator": "NL-HaNA 1.04.02 inv. 8491_0019; CD6 L3221"
+      },
+      {
+        "polity": "Pariaman",
+        "zone_group": "Utara",
+        "initial_count": 12,
+        "voc_count": 12,
+        "initial_label": "12 Landregenten (1671) / 10 (1684)",
+        "voc_label": "12 Regenten + 2 Hoofd-Ponglous",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Dewan 12 dengan 2 hoofd-ponglous rentan membelot",
+        "locator": "CD2 CCCXXXIII; CD3 CDLXXIV; GM V; inv. 8509_0188"
+      },
+      {
+        "polity": "Koto Tangah",
+        "zone_group": "Tengah",
+        "initial_count": 10,
+        "voc_count": 10,
+        "initial_label": "10 Utusan Penghulu (1682)",
+        "voc_label": "10 Penghulu Koto Tangah",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Koalisi gerilya bersama Pauh",
+        "locator": "CD3 p.309 (1682)"
+      },
+      {
+        "polity": "Pauh",
+        "zone_group": "Tengah",
+        "initial_count": 14,
+        "voc_count": 14,
+        "initial_label": "Kolektivitas 14 Penghulu",
+        "voc_label": "14 Penghulu + Radja Pera (1716)",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Oposisi darat terhadap Benteng Padang",
+        "locator": "CD4 p.487 (1716)"
+      },
+      {
+        "polity": "Padang",
+        "zone_group": "Tengah",
+        "initial_count": 8,
+        "voc_count": 12,
+        "initial_label": "8 Penghulu setara (pra-1666)",
+        "voc_label": "12 Penghulu + 1 Panglima + Datu Bandhara",
+        "trend": "MEKAR",
+        "role_pattern": "Dimekarkan VOC, lalu jadi penyeimbang & penggugat aktif (1713, 1726)",
+        "locator": "NL-HaNA 1.04.02 inv. 8505_0028-0029; 8504_0180; GM VIII:16"
+      },
+      {
+        "polity": "Salido & Banda X",
+        "zone_group": "Selatan",
+        "initial_count": 8,
+        "voc_count": 8,
+        "initial_label": "Panglima + penghulu lokal",
+        "voc_label": "1 Panglima Siri Nara + 8 Penghulu (4+4)",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Hooge Raad hibrida; penghulu tambang digaji 4 rd/bln (1729)",
+        "locator": "NL-HaNA 1.04.02 inv. 8492_0262; 8521_0082; 8564_0133"
+      },
+      {
+        "polity": "Painan",
+        "zone_group": "Selatan",
+        "initial_count": 4,
+        "voc_count": 2,
+        "initial_label": "Vrijheer + 4 Penghulu",
+        "voc_label": "Hooft Regent + 2 Penghulu (pasca-1743)",
+        "trend": "MENYUSUT",
+        "role_pattern": "Dewan menyusut pasca-pembuangan Radja Carbouw",
+        "locator": "NL-HaNA 1.04.02 inv. 8503_0020; 8543_0152; 8544_0162"
+      },
+      {
+        "polity": "Batang Kapas",
+        "zone_group": "Selatan",
+        "initial_count": 4,
+        "voc_count": 4,
+        "initial_label": "Ampek Suku lokal",
+        "voc_label": "4 Hoofdponghoulous (1755)",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Empat penghulu suku dalam kontrak selatan",
+        "locator": "CD6 (1755)"
+      },
+      {
+        "polity": "Indrapura & Manjuta",
+        "zone_group": "Selatan",
+        "initial_count": 20,
+        "voc_count": 20,
+        "initial_label": "Sultan + 20 Mantri (18 di Manjuta)",
+        "voc_label": "Keizer + 20 Mantri (0% recognitie Fase II)",
+        "trend": "STABIL_HIBRIDA",
+        "role_pattern": "Badan kolektif kesultanan terpisah dari skema recognitie",
+        "locator": "GM V L33276; inv. 8495_0107; 8550_0057; CD6 L2591"
+      },
+      {
+        "polity": "Patapahan–Kampar–50 Kota",
+        "zone_group": "Rantau Timur",
+        "initial_count": 4,
+        "voc_count": 4,
+        "initial_label": "Dato Bendahara + 4 suku per nagari",
+        "voc_label": "Otonom (V/VI/XII Koto & Kapur IX)",
+        "trend": "OTONOM",
+        "role_pattern": "Otoritas rantau timur & gerbang dagang ke Malaka–Siak",
+        "locator": "inv. 8589_0076; 8591_0084; Westenenk 1918 L1028, L5028"
+      }
+    ],
+    "role_typology": [
+      {
+        "id": "ROLE-01",
+        "title": "Penyeimbang & Penggugat Aktif",
+        "polities": "Padang (12 Penghulu & Datu Bandhara)",
+        "summary": "Para penghulu tidak lenyap di bawah Regent: keberatan mereka menjatuhkan Panglima Radja Alam (1705), 10 penghulu menggugat Marah Laut hingga dibuang ke Banda (1713), dan 10 penghulu bersama Radja Parampoan menggugat Panglima Diradja ke Batavia (1726). Secara statistik HTR, fraksi protes (clagt/questie) tetap stabil (16,3% -> 12,1%, p=0,121).",
+        "locator": "inv. 8498_0015; 8504_0180; GM VIII:16"
+      },
+      {
+        "id": "ROLE-02",
+        "title": "Ko-Pemerintahan Hibrida & Gaji Birokrasi",
+        "polities": "Salido (8 Penghulu 4+4), Pariaman (12+2), Tiku (6), Painan (4 -> 2)",
+        "summary": "Penghulu ditarik ke orbit Regent VOC (4,1x lebih sering dibanding Mantri di Fase II, OR=4,10, p=0,0368). Di Salido, Panglima Siri Nara + 8 penghulu bertahan hingga 1759 sementara penghulu Muaro Tambang digaji 4 rd/bln (1729); di Painan dewan menyusut menjadi 2 penghulu (1744).",
+        "locator": "inv. 8492_0262; 8521_0082; 8544_0162; 8564_0133"
+      },
+      {
+        "id": "ROLE-03",
+        "title": "Dualisme Horizontal & Badan Kolektif Kesultanan",
+        "polities": "Barus (Hulu–Hilir, 9 -> 4) & Indrapura (20 Mantri)",
+        "summary": "Barus beroperasi dalam dualisme Radja Hulu vs Radja Hilir dan restrukturisasi 1694; sedangkan 20 Mantri Indrapura bertahan sebagai badan kolektif kesultanan (0% recognitie dan 0% kriteria naaste/bequaam pada Fase II HTR) yang menandatangani kontrak 1756.",
+        "locator": "CD4 DLXII; inv. 8503_0062; 8550_0057; CD6 L2591"
+      },
+      {
+        "id": "ROLE-04",
+        "title": "Otonom Rantau Timur & Jalur Pelarian Dagang",
+        "polities": "Patapahan–Kampar–Lima Puluh Kota",
+        "summary": "Dato Bendahara Patapahan dan penghulu ka-ampèk soekoe di Kampar beroperasi di luar kendali Benteng Padang, sekaligus menjadi tujuan pengalihan emas dan lada (overland lewat Kampar Kiri–Kampar Kanan) saat harga kain VOC di Padang kalah bersaing.",
+        "locator": "inv. 8589_0076; 8523_0031; 8551_0511; Westenenk 1918"
+      }
+    ],
+    "smuggling_resistance": {
+      "stats": {
+        "p1_scans": 5776,
+        "p1_count": 18,
+        "p1_per_1k": 3.1,
+        "p2_scans": 31507,
+        "p2_count": 280,
+        "p2_per_1k": 8.9,
+        "odds_ratio": 2.87,
+        "ci_low": 1.78,
+        "ci_high": 4.62,
+        "p_value_str": "7.23e-07",
+        "sig": "***",
+        "routes_total": {
+          "english_natal_bengkulu": 67,
+          "aceh_north": 51,
+          "east_patapahan_siak": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "SMG-01",
+          "inv": "8512",
+          "scan": "0139",
+          "polity": "Barus",
+          "actor": "Sibaginda (Kemenakan Regent Kedua Radja Ibrahim)",
+          "summary": "Kemenakan dari tweeden regent tot Baros Radja Ibrahim bersama Sipanangong menjalankan morshandel dengan pedagang Inggris dan Aceh.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8512/file/NL-HaNA_1.04.02_8512_0139"
+        },
+        {
+          "id": "SMG-02",
+          "inv": "8513",
+          "scan": "0018",
+          "polity": "Utara (Sorkam–Barus)",
+          "actor": "Ponglou (Penghulu Lokal)",
+          "summary": "Penghulu setempat dilaporkan melanggar kewajiban kontrak dengan terlibat langsung dalam sluykhandel.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8513/file/NL-HaNA_1.04.02_8513_0018"
+        },
+        {
+          "id": "SMG-03",
+          "inv": "8523",
+          "scan": "0264",
+          "polity": "Salido",
+          "actor": "Radja Saleman (di hadapan Regenten Salido)",
+          "summary": "Diperiksa dan ditegur di hadapan para Zillidaese regenten karena membiarkan praktik morshandel di nagarinya.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8523/file/NL-HaNA_1.04.02_8523_0264"
+        },
+        {
+          "id": "SMG-04",
+          "inv": "8528",
+          "scan": "0388",
+          "polity": "Barus",
+          "actor": "Radja Baros & Inlandse Regenten",
+          "summary": "Residen VOC menegur praktik morserijen jangka panjang antara elite lokal Barus dengan pedagang Singkil dan Aceh.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8528/file/NL-HaNA_1.04.02_8528_0388"
+        },
+        {
+          "id": "SMG-05",
+          "inv": "8523",
+          "scan": "0031",
+          "polity": "Kampar Kiri–Kampar Kanan → Patapahan",
+          "actor": "Pedagang Gunung (Bergman)",
+          "summary": "VOC berupaya menutup jalan menuju Patapahan di antara negeri Kampar Kiri dan Kampar Kanan agar pedagang gunung terpaksa turun ke Padang.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8523/file/NL-HaNA_1.04.02_8523_0031"
+        },
+        {
+          "id": "SMG-06",
+          "inv": "8501",
+          "scan": "0379",
+          "polity": "Sungai Pagu → Patapahan",
+          "actor": "Penduduk Sungai Pagu & Melayu",
+          "summary": "Penduduk hingga Sungai Pagu pergi ter sluijk off overland ke Patapahan karena keuntungan jual beli di sana jauh lebih besar.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0379"
+        },
+        {
+          "id": "SMG-07",
+          "inv": "8551",
+          "scan": "0511",
+          "polity": "Patapahan, Natal, Indragiri",
+          "actor": "Bergman (Pemasok Emas Pedalaman)",
+          "summary": "VOC mengakui tidak ada pedagang gunung yang mau membawa emas ke Padang karena kain umum berlimpah dan lebih murah di Patapahan, Natal, dan Indragiri.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8551/file/NL-HaNA_1.04.02_8551_0511"
+        }
+      ]
+    }
   }
 }
 }

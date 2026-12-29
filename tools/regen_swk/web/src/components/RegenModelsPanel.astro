@@ -3,8 +3,10 @@ import RegenIcon from './RegenIcon.astro';
 
 const { models } = Astro.props as { models: any };
 const lifelines = models?.tenure_lifelines || { min_year: 1660, max_year: 1764, records: [], survival_summary: {} };
+const eraCmp = lifelines.survival_summary?.era_comparison || {};
 const alluvial = models?.alluvial_flows || { nodes: [], links: [] };
-const semantic = models?.semantic_cooccurrence || { window_lines: 3, phases: [] };
+const semantic = models?.semantic_cooccurrence || { window_lines: 3, anchor_labels: {}, prevalence_stats: [], phases: [] };
+const localRoles = models?.local_roles_and_resistance || { council_counts: [], role_typology: [], smuggling_resistance: { stats: {}, cases: [] } };
 
 // --- 1. Tenure Lifelines geometry ---
 const tlW = 960;
@@ -38,7 +40,6 @@ const tlRows = lifelines.records.map((r: any, idx: number) => ({
 
 const tlTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755].map((y) => ({ y, x: Number(xYear(y).toFixed(1)) }));
 
-// Kaplan-Meier step SVG geometry
 const kmW = 420;
 const kmH = 155;
 const kmPadL = 36;
@@ -122,15 +123,15 @@ const alRibbons = alluvial.links.map((lk: any, idx: number) => {
   };
 });
 
-// --- 3. Semantic Co-occurrence Radial Geometry ---
-const radW = 440;
-const radH = 340;
+// --- 3. Semantic Co-occurrence Radial Geometry (11 concepts) ---
+const radW = 450;
+const radH = 355;
 const cx = radW / 2;
 const cy = radH / 2 + 6;
-const radR = 114;
+const radR = 116;
 const conceptsOrder = [
   'ATCHIN', 'OORLOG', 'CONTRACT', 'RECOGNITIE', 'BEQUAAM_NAASTE',
-  'AANSTELLING', 'EXILE_DEPOSE', 'DEWAN_ADAT', 'KOMODITAS', 'PEDALAMAN',
+  'AANSTELLING', 'EXILE_DEPOSE', 'DEWAN_ADAT', 'KOMODITAS', 'PEDALAMAN', 'SLUYKERIJ',
 ];
 const conceptCoords: Record<string, { x: number; y: number; anchor: string }> = {};
 conceptsOrder.forEach((cid, idx) => {
@@ -140,6 +141,37 @@ conceptsOrder.forEach((cid, idx) => {
   const anchor = Math.cos(ang) > 0.25 ? 'start' : Math.cos(ang) < -0.25 ? 'end' : 'middle';
   conceptCoords[cid] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), anchor };
 });
+
+// --- 4. Council Dumbbell SVG Geometry ---
+const dbW = 960;
+const dbPadL = 235;
+const dbPadR = 44;
+const dbPadT = 26;
+const dbRowH = 26;
+const dbPadB = 34;
+const councilsList = localRoles.council_counts || [];
+const dbH = dbPadT + councilsList.length * dbRowH + dbPadB;
+const dbPlotW = dbW - dbPadL - dbPadR;
+const dbMax = 22;
+const xCount = (n: number) => dbPadL + (Math.min(dbMax, n) / dbMax) * dbPlotW;
+const trendColor: Record<string, string> = {
+  MEKAR: '#1b5e4a',
+  MENYUSUT: '#9e2629',
+  STABIL_HIBRIDA: '#1d4e68',
+  DUALISME: '#8c5a12',
+  OTONOM: '#5b3f82',
+};
+const dbRows = councilsList.map((c: any, idx: number) => ({
+  ...c,
+  idx,
+  x1: Number(xCount(c.initial_count).toFixed(1)),
+  x2: Number(xCount(c.voc_count).toFixed(1)),
+  cy: Number((dbPadT + idx * dbRowH + dbRowH / 2).toFixed(1)),
+  color: trendColor[c.trend] || '#444',
+}));
+const dbTicks = [0, 4, 8, 12, 16, 20].map((v) => ({ v, x: Number(xCount(v).toFixed(1)) }));
+const smugStats = localRoles.smuggling_resistance?.stats || {};
+const smugCases = localRoles.smuggling_resistance?.cases || [];
 ---
 
 <section class="card" id="regen-models-section">
@@ -149,7 +181,7 @@ conceptsOrder.forEach((cid, idx) => {
       3. Pemodelan Sejarah: Garis Masa Jabatan, Aliran Kelembagaan, &amp; Konteks Kata HTR
     </h2>
     <span class="meta">
-      18 pemegang jabatan · 8 wilayah kelembagaan · {semantic.phases.reduce((s: number, p: any) => s + p.scans_scanned, 0).toLocaleString('id-ID')} scan HTR dihitung langsung
+      18 pemegang jabatan · {councilsList.length} dewan wilayah · {semantic.phases.reduce((s: number, p: any) => s + p.scans_scanned, 0).toLocaleString('id-ID')} scan HTR dihitung langsung
     </span>
   </div>
 
@@ -161,7 +193,10 @@ conceptsOrder.forEach((cid, idx) => {
       <RegenIcon name="council" size={16} /> Aliran Kelembagaan (Alluvial)
     </button>
     <button type="button" class="btn" data-model-tab="semantic" aria-selected="false">
-      <RegenIcon name="map" size={16} /> Konteks Kata HTR (Abad XVII vs XVIII)
+      <RegenIcon name="map" size={16} /> Konteks Kata HTR (6 Jabatan)
+    </button>
+    <button type="button" class="btn" data-model-tab="localroles" aria-selected="false">
+      <RegenIcon name="crown" size={16} /> Jumlah Penghulu, Peran Lokal, &amp; Penyelundupan
     </button>
   </div>
 
@@ -241,6 +276,12 @@ conceptsOrder.forEach((cid, idx) => {
                 <span class="mono km-pill">{yr} thn: {pct}%</span>
               ))}
             </div>
+            <div class="era-cmp-box">
+              <strong>Uji Mann–Whitney &amp; Fisher Exact (Mulai ≤ 1695 vs &gt; 1695):</strong><br />
+              Mulai ≤ 1695 (n={eraCmp.early_n}): median {eraCmp.early_median} thn, {eraCmp.early_ruptures}/{eraCmp.early_n} putus krisis.<br />
+              Mulai &gt; 1695 (n={eraCmp.late_n}): median {eraCmp.late_median} thn, {eraCmp.late_ruptures}/{eraCmp.late_n} putus krisis.<br />
+              <span class="mono">Mann–Whitney U = {eraCmp.mann_whitney_u} (p = {eraCmp.p_duration}) · Fisher p = {eraCmp.p_rupture}</span>
+            </div>
             <p class="km-note">{lifelines.survival_summary.method_note}</p>
           </div>
         </div>
@@ -284,15 +325,18 @@ conceptsOrder.forEach((cid, idx) => {
     </div>
   </div>
 
-  <!-- TAB 3: SEMANTIC CO-OCCURRENCE -->
+  <!-- TAB 3: SEMANTIC CO-OCCURRENCE (6 JABATAN) -->
   <div id="model-panel-semantic" class="model-panel" hidden>
     <div class="sem-top">
       <div class="mp-lead" style="margin:0">
-        Jejaring di bawah dihitung langsung dari <strong>{semantic.phases.reduce((s: number, p: any) => s + p.scans_scanned, 0).toLocaleString('id-ID')} scan HTR</strong> (jendela <code>±{semantic.window_lines} baris</code>). Ketebalan garis menunjukkan seberapa sering kata pusat muncul bersama istilah konteks. Klik salah satu simpul kata untuk membaca kutipan arsip aslinya.
+        Dihitung langsung dari <strong>{semantic.phases.reduce((s: number, p: any) => s + p.scans_scanned, 0).toLocaleString('id-ID')} scan HTR</strong> (jendela <code>±{semantic.window_lines} baris</code>). Kategori <em>Datuk / Bandhara</em> sudah dibersihkan dari kata tanggal Belanda (<code>onder dato</code>) dan <em>Dato Bendahara Johor</em>. Klik simpul kata untuk membaca kutipan arsip aslinya.
       </div>
-      <div class="sem-anchor-btns" role="group" aria-label="Pilih kata pusat">
-        <button type="button" class="btn active" data-sem-anchor="PANGLIMA">Fokus: Panglima</button>
-        <button type="button" class="btn" data-sem-anchor="REGENT">Fokus: Regent / Hoofdregent</button>
+      <div class="sem-anchor-btns" role="group" aria-label="Pilih jabatan pusat">
+        {Object.entries(semantic.anchor_labels || {}).map(([key, label], idx) => (
+          <button type="button" class={`btn ${idx === 0 ? 'active' : ''}`} data-sem-anchor={key}>
+            {label}
+          </button>
+        ))}
       </div>
     </div>
 
@@ -301,13 +345,13 @@ conceptsOrder.forEach((cid, idx) => {
         <div class="sem-card" data-phase-id={ph.phase_id}>
           <div class="mono sem-ph-title">{ph.label}</div>
           <div class="sem-ph-sub" id={`sem-sub-${ph.phase_id}`}>
-            {ph.scans_scanned.toLocaleString('id-ID')} scan dipindai · kemunculan kata pusat: <strong>{ph.anchors.PANGLIMA.anchor_scans}</strong> scan
+            {ph.scans_scanned.toLocaleString('id-ID')} scan dipindai
           </div>
           <svg viewBox={`0 0 ${radW} ${radH}`} class="sem-svg" id={`sem-svg-${ph.phase_id}`} role="img" aria-label={ph.label}>
             <g class="sem-edges"></g>
             <g class="sem-nodes"></g>
-            <circle cx={cx} cy={cy} r="36" fill="#1b5e4a" stroke="#fffdf8" stroke-width="2" />
-            <text x={cx} y={cy + 4} text-anchor="middle" font-size="11.5" font-weight="700" fill="#fffdf8" class="sem-center-lbl">Panglima</text>
+            <circle cx={cx} cy={cy} r="38" fill="#1b5e4a" stroke="#fffdf8" stroke-width="2" />
+            <text x={cx} y={cy + 4} text-anchor="middle" font-size="10.5" font-weight="700" fill="#fffdf8" class="sem-center-lbl">Panglima</text>
           </svg>
         </div>
       ))}
@@ -317,6 +361,100 @@ conceptsOrder.forEach((cid, idx) => {
       <div class="mono lf-kicker" id="sem-quote-head">KUTIPAN ARSIP HTR KONTEKS KATA</div>
       <div id="sem-quote-body">Klik salah satu simpul kata konteks pada diagram di atas untuk menampilkan kutipan HTR asli dan tautan Nationaal Archief.</div>
     </div>
+
+    <div class="prev-table-wrap">
+      <div class="mono lf-kicker" style="color:#1b5e4a;">UJI PREVALENSI LINTAS FASE (PER 1.000 SCAN · FISHER EXACT)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Jabatan</th>
+            <th>Fase I (1683–1705)</th>
+            <th>Fase II (1706–1764)</th>
+            <th>Odds Ratio [95% CI]</th>
+            <th>Nilai p</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(semantic.prevalence_stats || []).map((ps: any) => (
+            <tr>
+              <td><strong>{ps.label}</strong></td>
+              <td class="mono">{ps.p1_count} ({ps.p1_per_1k}/1k)</td>
+              <td class="mono">{ps.p2_count} ({ps.p2_per_1k}/1k)</td>
+              <td class="mono">{ps.odds_ratio} [{ps.ci_low}–{ps.ci_high}]</td>
+              <td class="mono">{ps.p_value_str} ({ps.sig})</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: JUMLAH PENGHULU, PERAN LOKAL, & PENYELUNDUPAN -->
+  <div id="model-panel-localroles" class="model-panel" hidden>
+    <div class="mp-lead">
+      Perbandingan jumlah penghulu/mantri di <strong>12 wilayah</strong> memperlihatkan bahwa jabatan lokal tidak hilang saat <em>Regent</em> diberlakukan: ada yang dimekarkan (Padang), ada yang menyusut (Barus, Painan), ada yang hibrida (Salido, Pariaman, Tiku), dan ada yang terpisah dari skema <em>recognitie</em> (Indrapura, Patapahan–Kampar).
+    </div>
+
+    <div class="tl-svg-wrap">
+      <svg viewBox={`0 0 ${dbW} ${dbH}`} class="full-svg" role="img" aria-label="Perbandingan jumlah penghulu dan mantri awal vs masa VOC">
+        {dbTicks.map((t) => (
+          <g>
+            <line x1={t.x} y1={dbPadT - 6} x2={t.x} y2={dbH - dbPadB} stroke="#dfd4bf" stroke-dasharray="2 3" />
+            <text x={t.x} y={dbH - 12} text-anchor="middle" font-size="10.5" font-family="monospace" fill="#52483d">{t.v}</text>
+          </g>
+        ))}
+        {dbRows.map((r: any) => (
+          <g class={`db-row ${r.idx === 6 ? 'active' : ''}`} data-db-idx={r.idx} tabindex="0">
+            <rect x="0" y={r.cy - dbRowH / 2} width={dbW} height={dbRowH} fill={r.idx % 2 === 0 ? '#faf6ec' : '#fffdf8'} class="db-bg" />
+            <text x="10" y={r.cy + 4} font-size="10.3" font-weight="600" fill="#231e17">{r.polity} ({r.zone_group})</text>
+            <line x1={r.x1} y1={r.cy} x2={r.x2} y2={r.cy} stroke={r.color} stroke-width="4" stroke-linecap="round" />
+            <circle cx={r.x1} cy={r.cy} r="5.5" fill="#fffdf8" stroke={r.color} stroke-width="2" />
+            <circle cx={r.x2} cy={r.cy} r="6" fill={r.color} stroke="#fffdf8" stroke-width="1.4" />
+            <text x={Math.max(r.x1, r.x2) + 12} y={r.cy + 3.5} font-size="9.5" font-family="monospace" fill="#433b31">
+              {r.initial_count === r.voc_count ? `${r.voc_count}` : `${r.initial_count} → ${r.voc_count}`} ({r.trend.replace('_', ' ')})
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+
+    <div class="lf-detail" style="margin-top:10px;" id="db-detail-box">
+      <div class="mono lf-kicker">RINCIAN JUMLAH PENGHULU / MANTRI TERPILIH</div>
+      <div id="db-detail-body"></div>
+    </div>
+
+    <div class="role-grid">
+      {(localRoles.role_typology || []).map((rt: any) => (
+        <article class="role-card">
+          <div class="mono role-kicker">{rt.polities}</div>
+          <h4>{rt.title}</h4>
+          <p>{rt.summary}</p>
+          <div class="mono role-loc">{rt.locator}</div>
+        </article>
+      ))}
+    </div>
+
+    <div class="smug-panel">
+      <div class="mono lf-kicker" style="color:#9e2629;">
+        PENYELUNDUPAN (SLUJKERIJ / MORSHANDEL) &amp; PENGALIHAN DAGANG KE PANTAI TIMUR
+      </div>
+      <p class="smug-lead">
+        Pelaporan penyelundupan melonjak dari <strong>{smugStats.p1_count} scan ({smugStats.p1_per_1k}/1k)</strong> pada Fase I menjadi <strong>{smugStats.p2_count} scan ({smugStats.p2_per_1k}/1k)</strong> pada Fase II
+        (<code>OR = {smugStats.odds_ratio} [{smugStats.ci_low}–{smugStats.ci_high}]</code>, <code>p = {smugStats.p_value_str}</code>).
+        Jalur pelarian laut mengarah ke pos Inggris/Natal/Bengkulu (<code>{smugStats.routes_total?.english_natal_bengkulu}</code> scan) dan Aceh/Singkil (<code>{smugStats.routes_total?.aceh_north}</code> scan), sedangkan jalur darat (<em>ter sluijk off overland</em>) mengalirkan emas ke <strong>Kampar Kiri–Kampar Kanan–Patapahan</strong>.
+      </p>
+      <div class="smug-list">
+        {smugCases.map((sc: any) => (
+          <div class="smug-item">
+            <div class="smug-head">
+              <strong>{sc.polity} · {sc.actor}</strong>
+              <a class="mono" href={sc.na_url} target="_blank" rel="noopener">inv. {sc.inv}_{sc.scan} ↗</a>
+            </div>
+            <p>{sc.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -325,8 +463,8 @@ conceptsOrder.forEach((cid, idx) => {
   .mp-lead { font-size: 0.83rem; color: var(--ink-soft); margin-bottom: 10px; }
   .tl-svg-wrap { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; }
   .full-svg { width: 100%; min-width: 720px; height: auto; display: block; }
-  .lf-row { cursor: pointer; }
-  .lf-row:hover .lf-bg, .lf-row.active .lf-bg { fill: #eee5d2; }
+  .lf-row, .db-row { cursor: pointer; }
+  .lf-row:hover .lf-bg, .lf-row.active .lf-bg, .db-row:hover .db-bg, .db-row.active .db-bg { fill: #eee5d2; }
   .lf-bottom { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; margin-top: 12px; align-items: start; }
   @media (max-width: 920px) { .lf-bottom { grid-template-columns: 1fr; } }
   .lf-detail {
@@ -340,21 +478,37 @@ conceptsOrder.forEach((cid, idx) => {
   .km-stats { flex: 1 1 200px; font-size: 0.8rem; color: var(--ink-soft); display: grid; gap: 5px; }
   .km-pills { display: flex; flex-wrap: wrap; gap: 5px; }
   .km-pill { font-size: 0.71rem; background: #f2ece0; border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; color: #162420; }
+  .era-cmp-box { background: #fbf8f0; border: 1px solid var(--line-soft); border-radius: 4px; padding: 6px 8px; font-size: 0.75rem; line-height: 1.42; }
   .km-note { margin: 2px 0 0; font-size: 0.74rem; color: var(--muted); }
   .al-ribbon { cursor: pointer; transition: stroke-opacity 0.15s ease; }
   .al-ribbon:hover, .al-ribbon.active { stroke-opacity: 0.85; }
-  .sem-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .sem-top { display: grid; gap: 10px; margin-bottom: 12px; }
   .sem-anchor-btns { display: flex; flex-wrap: wrap; gap: 6px; }
   .sem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 12px; }
   .sem-card { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
   .sem-ph-title { font-size: 0.73rem; font-weight: 700; color: var(--emerald); }
   .sem-ph-sub { font-size: 0.78rem; color: var(--muted); margin: 2px 0 6px; }
   .sem-svg { width: 100%; height: auto; display: block; }
+  .prev-table-wrap { margin-top: 12px; background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; }
+  .prev-table-wrap table { font-size: 0.79rem; }
+  .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
+  .role-card { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
+  .role-kicker { font-size: 0.68rem; font-weight: 700; color: var(--emerald); }
+  .role-card h4 { margin: 0; font-size: 0.93rem; color: #162420; }
+  .role-card p { margin: 0; font-size: 0.79rem; color: var(--ink-soft); line-height: 1.45; }
+  .role-loc { margin-top: auto; padding-top: 4px; font-size: 0.69rem; color: var(--muted); }
+  .smug-panel { margin-top: 14px; background: #fbf4f2; border: 1px solid #d8b5b2; border-left: 5px solid var(--crimson); border-radius: 6px; padding: 12px 14px; }
+  .smug-lead { margin: 0 0 10px; font-size: 0.82rem; color: var(--ink); }
+  .smug-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 8px; }
+  .smug-item { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; }
+  .smug-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: #162420; }
+  .smug-head a { color: var(--emerald); text-decoration: none; font-size: 0.72rem; white-space: nowrap; }
+  .smug-item p { margin: 4px 0 0; font-size: 0.77rem; color: var(--ink-soft); }
   :global(.sem-node-g) { cursor: pointer; }
   :global(.sem-node-g:hover circle), :global(.sem-node-g.active circle) { stroke: #162420; stroke-width: 2.3; }
 </style>
 
-<script is:inline define:vars={{ tlRows, alRibbons, semantic, conceptCoords, cx, cy }}>
+<script is:inline define:vars={{ tlRows, alRibbons, semantic, conceptCoords, cx, cy, dbRows }}>
   (function initRegenModels() {
     function setup() {
       const sec = document.getElementById('regen-models-section');
@@ -370,6 +524,7 @@ conceptsOrder.forEach((cid, idx) => {
         lifelines: document.getElementById('model-panel-lifelines'),
         alluvial: document.getElementById('model-panel-alluvial'),
         semantic: document.getElementById('model-panel-semantic'),
+        localroles: document.getElementById('model-panel-localroles'),
       };
       tabs.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -417,15 +572,17 @@ conceptsOrder.forEach((cid, idx) => {
         el.addEventListener('mouseenter', () => showAl(idx));
       });
 
-      // 3. Semantic Co-occurrence
+      // 3. Semantic Co-occurrence (6 anchors)
       let activeAnchor = 'PANGLIMA';
       const anchorBtns = Array.from(sec.querySelectorAll('[data-sem-anchor]'));
       const qHead = document.getElementById('sem-quote-head');
       const qBody = document.getElementById('sem-quote-body');
+      const anchorLabels = semantic.anchor_labels || {};
 
       function showConceptQuotes(phaseLabel, anchorKey, linkObj) {
         if (!qHead || !qBody || !linkObj) return;
-        qHead.textContent = `${phaseLabel} · ${anchorKey} + ${linkObj.label} (${linkObj.co_count} scan · ${linkObj.pct_of_anchor}%)`;
+        const aLbl = anchorLabels[anchorKey] || anchorKey;
+        qHead.textContent = `${phaseLabel} · ${aLbl} + ${linkObj.label} (${linkObj.co_count} scan · ${linkObj.pct_of_anchor}%)`;
         const smp = linkObj.samples || [];
         if (!smp.length) {
           qBody.textContent = 'Tidak ada kutipan sampel untuk pasangan kata ini pada fase terpilih.';
@@ -441,16 +598,17 @@ conceptsOrder.forEach((cid, idx) => {
 
       function renderSemantic() {
         const ns = 'http://www.w3.org/2000/svg';
+        const aLbl = anchorLabels[activeAnchor] || activeAnchor;
         (semantic.phases || []).forEach((ph) => {
           const svg = document.getElementById(`sem-svg-${ph.phase_id}`);
           const sub = document.getElementById(`sem-sub-${ph.phase_id}`);
           if (!svg) return;
           const anchorData = (ph.anchors && ph.anchors[activeAnchor]) || { anchor_scans: 0, links: [] };
           if (sub) {
-            sub.innerHTML = `${ph.scans_scanned.toLocaleString('id-ID')} scan dipindai · kemunculan <strong>${esc(activeAnchor)}</strong>: <strong>${anchorData.anchor_scans}</strong> scan`;
+            sub.innerHTML = `${ph.scans_scanned.toLocaleString('id-ID')} scan dipindai · kemunculan <strong>${esc(aLbl)}</strong>: <strong>${anchorData.anchor_scans}</strong> scan`;
           }
           const centerLbl = svg.querySelector('.sem-center-lbl');
-          if (centerLbl) centerLbl.textContent = activeAnchor === 'PANGLIMA' ? 'Panglima' : 'Regent';
+          if (centerLbl) centerLbl.textContent = aLbl.split(' ')[0];
 
           const edgeG = svg.querySelector('.sem-edges');
           const nodeG = svg.querySelector('.sem-nodes');
@@ -478,7 +636,7 @@ conceptsOrder.forEach((cid, idx) => {
             const c = document.createElementNS(ns, 'circle');
             c.setAttribute('cx', String(pt.x));
             c.setAttribute('cy', String(pt.y));
-            c.setAttribute('r', String(Math.max(8, 7 + (lk.pct_of_anchor / maxPct) * 7).toFixed(1)));
+            c.setAttribute('r', String(Math.max(7.5, 6.5 + (lk.pct_of_anchor / maxPct) * 6.5).toFixed(1)));
             c.setAttribute('fill', '#fffdf8');
             c.setAttribute('stroke', activeAnchor === 'PANGLIMA' ? '#8c5a12' : '#1b5e4a');
             c.setAttribute('stroke-width', '1.8');
@@ -490,7 +648,7 @@ conceptsOrder.forEach((cid, idx) => {
             lbl.setAttribute('x', String(pt.x + dx));
             lbl.setAttribute('y', String(pt.y + (Math.abs(pt.x - cx) < 35 ? dy : 3)));
             lbl.setAttribute('text-anchor', pt.anchor);
-            lbl.setAttribute('font-size', '9.5');
+            lbl.setAttribute('font-size', '9.2');
             lbl.setAttribute('font-weight', '600');
             lbl.setAttribute('fill', '#221d17');
             lbl.textContent = `${lk.label} (${lk.pct_of_anchor}%)`;
@@ -519,6 +677,25 @@ conceptsOrder.forEach((cid, idx) => {
         });
       });
       renderSemantic();
+
+      // 4. Dumbbell council counts click
+      const dbEls = Array.from(sec.querySelectorAll('.db-row'));
+      const dbBody = document.getElementById('db-detail-body');
+      function showDb(idx) {
+        const r = dbRows.find((it) => it.idx === idx);
+        if (!r || !dbBody) return;
+        dbEls.forEach((el) => el.classList.toggle('active', parseInt(el.getAttribute('data-db-idx') || '-1', 10) === idx));
+        dbBody.innerHTML =
+          `<strong>${esc(r.polity)}</strong> (${esc(r.zone_group)}) — Awal: <em>${esc(r.initial_label)}</em> → Masa VOC: <em>${esc(r.voc_label)}</em><br>` +
+          `<span>Pola peran: ${esc(r.role_pattern)}</span>` +
+          `<div class="mono" style="margin-top:4px;font-size:0.72rem;color:#5a5146;">Sumber: ${esc(r.locator)}</div>`;
+      }
+      dbEls.forEach((el) => {
+        const idx = parseInt(el.getAttribute('data-db-idx') || '0', 10);
+        el.addEventListener('click', () => showDb(idx));
+        el.addEventListener('mouseenter', () => showDb(idx));
+      });
+      showDb(6);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
     else setup();

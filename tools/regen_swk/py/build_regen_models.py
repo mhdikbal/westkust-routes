@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Build historian-friendly analytical models for /atlas/riset/graf/regen/:
-1. tenure_lifelines: Event-history / tenure duration & Kaplan-Meier step survival.
+1. tenure_lifelines: Event-history / tenure duration, Kaplan-Meier survival, & Mann-Whitney/Fisher tests.
 2. alluvial_flows: 3-layer institutional transformation (Pre-VOC -> VOC -> Control).
-3. semantic_cooccurrence: Empirical +-3 line HTR co-occurrence around Panglima & Regent
-   across Phase I (1683-1705) vs Phase II (1706-1764), with verbatim HTR quotes.
+3. semantic_cooccurrence: Empirical +-3 line HTR co-occurrence around 6 offices
+   (Panglima, Regent, Penghulu, Datuk/Bandhara, Mantri, Orang Kaya) across Phase I vs Phase II,
+   with prevalence per 1,000 scans, Odds Ratio, 95% CI, and Fisher exact p-value.
+4. local_roles_and_resistance: Council sizes across 12 polities, 4 role typologies,
+   and empirical smuggling / East Coast trade diversion resistance.
 """
 from __future__ import annotations
 
 import json
-import os
+import math
 import re
 import zipfile
 from pathlib import Path
+
+import numpy as np
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "data/research/regen_swk"
@@ -272,33 +278,110 @@ ALLUVIAL_LINKS = [
     {"from": "L2_OTONOM", "to": "L3_TIMUR", "weight": 1, "polities": "Patapahan–Kampar–Siak", "note": "Arus emas & kain murah menghadap timur lewat Sungai Siak–Malaka."},
 ]
 
+JOHOR_NOISE_RE = re.compile(r"\b(?:johoor|gohoor|johoriet|johor)\b", re.I)
+JAVA_EAST_NOISE_RE = re.compile(r"Java.?s\s*Oost\s*Cust", re.I)
+
 ANCHOR_PATTERNS = {
     "PANGLIMA": re.compile(r"\bpanglima\b|\bpanglijma\b", re.I),
     "REGENT": re.compile(r"\b(?:hooft\s*regent|hoofd\s*regent|eerste\s*regent|regent|regenten)\b", re.I),
+    "PONGLOU": re.compile(r"\b(?:ponglou|ponghoulou|pengoeloe|pangoeloe|penghulu|ponglous|ponghoulous)\w*", re.I),
+    "DATUK_BANDHARA": re.compile(
+        r"(?:\bdatou\w*|\bdatoe\w*|\bdatho\w*|\bdatuk\w*|\bbandhara\w*|\bbhandhara\w*|\bbendahara\w*|"
+        r"(?<!onder\s)(?<!van\s)\bdato\s+(?:band|bhand|siri|siry|maha|radj|moed|besa|ketj|bagin)\w*)",
+        re.I,
+    ),
+    "MANTRI": re.compile(r"\b(?:mantri|mantry|mantrij|mantrijs|mantries)\w*", re.I),
+    "ORANG_KAYA": re.compile(r"\b(?:orang\s*caija|orang\s*kaija|orangcaija|orangkaija|orangkaya)\w*", re.I),
+}
+
+ANCHOR_LABELS = {
+    "PANGLIMA": "Panglima",
+    "REGENT": "Regent / Hoofdregent",
+    "PONGLOU": "Penghulu (Ponglou)",
+    "DATUK_BANDHARA": "Datuk / Bandhara",
+    "MANTRI": "Mantri",
+    "ORANG_KAYA": "Orang Kaya",
 }
 
 CONCEPT_PATTERNS = [
     ("ATCHIN", "Atchin / Aceh", re.compile(r"\b(?:atchin|atjeh|aetchin|achin|atchyn)\w*", re.I)),
-    ("OORLOG", "Oorlog / Vijand (Perang)", re.compile(r"\b(?:oorlog|vijand|vyand|rebel|oproer|wederspannig)\w*", re.I)),
+    ("OORLOG", "Oorlog / Vijand", re.compile(r"\b(?:oorlog|vijand|vyand|rebel|oproer|wederspannig)\w*", re.I)),
     ("CONTRACT", "Contract / Accoord", re.compile(r"\b(?:contract|accoord|verbond|submissie|articul)\w*", re.I)),
-    ("RECOGNITIE", "Recognitie / Geregtigheijt", re.compile(r"\b(?:recogniti|geregtigheijt|geregtigheid|tractement)\w*", re.I)),
+    ("RECOGNITIE", "Recognitie / Gaji", re.compile(r"\b(?:recogniti|geregtigheijt|geregtigheid|tractement)\w*", re.I)),
     ("BEQUAAM_NAASTE", "Bequaam / Naaste", re.compile(r"\b(?:bequaam|bekwaam|naaste)\w*", re.I)),
-    ("AANSTELLING", "Approbatie / Aanstelling", re.compile(r"\b(?:approbatie|aanstelling|aengestelt|verkoosen|gekoosen)\w*", re.I)),
+    ("AANSTELLING", "Approbatie / Suksesi", re.compile(r"\b(?:approbatie|aanstelling|aengestelt|verkoosen|gekoosen)\w*", re.I)),
     ("EXILE_DEPOSE", "Afgeset / Gebannen", re.compile(r"\b(?:afgeset|gebannen|bannissement|dimoveer|vervoert|batavia)\w*", re.I)),
     ("DEWAN_ADAT", "Ponglou / Mantri", re.compile(r"\b(?:ponglou|ponghoulou|pengoeloe|pangoeloe|mantri)\w*", re.I)),
     ("KOMODITAS", "Goud / Peper / Timah", re.compile(r"\b(?:goud|gout|peper|thin)\b", re.I)),
-    ("PEDALAMAN", "Agam / Patapahan / Pedalaman", re.compile(r"\b(?:patapahan|agam|agammers|bergvolk|bovenland)\w*", re.I)),
+    ("PEDALAMAN", "Agam / Patapahan", re.compile(r"\b(?:patapahan|agam|agammers|bergvolk|bovenland)\w*", re.I)),
+    ("SLUYKERIJ", "Sluykerij / Morshandel", re.compile(r"(?:ter\s*slu[ijy]k|slu[ijy]k\w*|morshandel|morss?er[ijy]\w*|lorrendra\w*|verboden\s*handel)", re.I)),
+]
+
+SMUG_STRICT_RE = re.compile(
+    r"(?:ter\s*slu[ijy]k|slu[ijy]k\w*|morshandel|morss?er[ijy]\w*|lorrendra\w*|verboden\s*handel)",
+    re.I,
+)
+ROUTE_PATS = {
+    "ENGLISH_NATAL_BENGKULU": re.compile(r"\b(?:engels\w*|natter|natal|bencool|bencoel|sillebaer|silebar|manjout|marlborough)\w*", re.I),
+    "ACEH_NORTH": re.compile(r"\b(?:atchin|atjeh|aetchin|achin|singkil|chincol|baros)\w*", re.I),
+    "EAST_PATAPAHAN_SIAK": re.compile(r"\b(?:patapahan|petapahan|siak|siack|siaca|campar|kampar|andragir|indragir)\w*", re.I),
+}
+
+COUNCIL_COUNTS = [
+    {"polity": "Barus", "zone_group": "Utara", "initial_count": 9, "voc_count": 4, "initial_label": "8–9 penandatangan & Hulu–Hilir (1673–1681)", "voc_label": "5 -> 4 Regenten (restrukturisasi 1694)", "trend": "MENYUSUT", "role_pattern": "Dualisme Hulu–Hilir ditata ulang VOC", "locator": "CD2/CD3/CD4 DLXII; priaman_baros_regent_lists.csv"},
+    {"polity": "Pasaman", "zone_group": "Utara", "initial_count": 14, "voc_count": 14, "initial_label": "2 kerajaan × 14 penghulu", "voc_label": "2 raja + 14 penghulu per bagian", "trend": "DUALISME", "role_pattern": "Terbelah dua otoritas lokal", "locator": "Marsden 1811 L15734-15735"},
+    {"polity": "Tiku", "zone_group": "Utara", "initial_count": 6, "voc_count": 6, "initial_label": "Panglima Aceh + 6 penghulu", "voc_label": "1 Eerste Regent + 6 Penghulu", "trend": "STABIL_HIBRIDA", "role_pattern": "Hibrida wakil Kompeni + 6 penghulu", "locator": "NL-HaNA 1.04.02 inv. 8491_0019; CD6 L3221"},
+    {"polity": "Pariaman", "zone_group": "Utara", "initial_count": 12, "voc_count": 12, "initial_label": "12 Landregenten (1671) / 10 (1684)", "voc_label": "12 Regenten + 2 Hoofd-Ponglous", "trend": "STABIL_HIBRIDA", "role_pattern": "Dewan 12 dengan 2 hoofd-ponglous rentan membelot", "locator": "CD2 CCCXXXIII; CD3 CDLXXIV; GM V; inv. 8509_0188"},
+    {"polity": "Koto Tangah", "zone_group": "Tengah", "initial_count": 10, "voc_count": 10, "initial_label": "10 Utusan Penghulu (1682)", "voc_label": "10 Penghulu Koto Tangah", "trend": "STABIL_HIBRIDA", "role_pattern": "Koalisi gerilya bersama Pauh", "locator": "CD3 p.309 (1682)"},
+    {"polity": "Pauh", "zone_group": "Tengah", "initial_count": 14, "voc_count": 14, "initial_label": "Kolektivitas 14 Penghulu", "voc_label": "14 Penghulu + Radja Pera (1716)", "trend": "STABIL_HIBRIDA", "role_pattern": "Oposisi darat terhadap Benteng Padang", "locator": "CD4 p.487 (1716)"},
+    {"polity": "Padang", "zone_group": "Tengah", "initial_count": 8, "voc_count": 12, "initial_label": "8 Penghulu setara (pra-1666)", "voc_label": "12 Penghulu + 1 Panglima + Datu Bandhara", "trend": "MEKAR", "role_pattern": "Dimekarkan VOC, lalu jadi penyeimbang & penggugat aktif (1713, 1726)", "locator": "NL-HaNA 1.04.02 inv. 8505_0028-0029; 8504_0180; GM VIII:16"},
+    {"polity": "Salido & Banda X", "zone_group": "Selatan", "initial_count": 8, "voc_count": 8, "initial_label": "Panglima + penghulu lokal", "voc_label": "1 Panglima Siri Nara + 8 Penghulu (4+4)", "trend": "STABIL_HIBRIDA", "role_pattern": "Hooge Raad hibrida; penghulu tambang digaji 4 rd/bln (1729)", "locator": "NL-HaNA 1.04.02 inv. 8492_0262; 8521_0082; 8564_0133"},
+    {"polity": "Painan", "zone_group": "Selatan", "initial_count": 4, "voc_count": 2, "initial_label": "Vrijheer + 4 Penghulu", "voc_label": "Hooft Regent + 2 Penghulu (pasca-1743)", "trend": "MENYUSUT", "role_pattern": "Dewan menyusut pasca-pembuangan Radja Carbouw", "locator": "NL-HaNA 1.04.02 inv. 8503_0020; 8543_0152; 8544_0162"},
+    {"polity": "Batang Kapas", "zone_group": "Selatan", "initial_count": 4, "voc_count": 4, "initial_label": "Ampek Suku lokal", "voc_label": "4 Hoofdponghoulous (1755)", "trend": "STABIL_HIBRIDA", "role_pattern": "Empat penghulu suku dalam kontrak selatan", "locator": "CD6 (1755)"},
+    {"polity": "Indrapura & Manjuta", "zone_group": "Selatan", "initial_count": 20, "voc_count": 20, "initial_label": "Sultan + 20 Mantri (18 di Manjuta)", "voc_label": "Keizer + 20 Mantri (0% recognitie Fase II)", "trend": "STABIL_HIBRIDA", "role_pattern": "Badan kolektif kesultanan terpisah dari skema recognitie", "locator": "GM V L33276; inv. 8495_0107; 8550_0057; CD6 L2591"},
+    {"polity": "Patapahan–Kampar–50 Kota", "zone_group": "Rantau Timur", "initial_count": 4, "voc_count": 4, "initial_label": "Dato Bendahara + 4 suku per nagari", "voc_label": "Otonom (V/VI/XII Koto & Kapur IX)", "trend": "OTONOM", "role_pattern": "Otoritas rantau timur & gerbang dagang ke Malaka–Siak", "locator": "inv. 8589_0076; 8591_0084; Westenenk 1918 L1028, L5028"},
+]
+
+ROLE_TYPOLOGY = [
+    {"id": "ROLE-01", "title": "Penyeimbang & Penggugat Aktif", "polities": "Padang (12 Penghulu & Datu Bandhara)", "summary": "Para penghulu tidak lenyap di bawah Regent: keberatan mereka menjatuhkan Panglima Radja Alam (1705), 10 penghulu menggugat Marah Laut hingga dibuang ke Banda (1713), dan 10 penghulu bersama Radja Parampoan menggugat Panglima Diradja ke Batavia (1726). Secara statistik HTR, fraksi protes (clagt/questie) tetap stabil (16,3% -> 12,1%, p=0,121).", "locator": "inv. 8498_0015; 8504_0180; GM VIII:16"},
+    {"id": "ROLE-02", "title": "Ko-Pemerintahan Hibrida & Gaji Birokrasi", "polities": "Salido (8 Penghulu 4+4), Pariaman (12+2), Tiku (6), Painan (4 -> 2)", "summary": "Penghulu ditarik ke orbit Regent VOC (4,1x lebih sering dibanding Mantri di Fase II, OR=4,10, p=0,0368). Di Salido, Panglima Siri Nara + 8 penghulu bertahan hingga 1759 sementara penghulu Muaro Tambang digaji 4 rd/bln (1729); di Painan dewan menyusut menjadi 2 penghulu (1744).", "locator": "inv. 8492_0262; 8521_0082; 8544_0162; 8564_0133"},
+    {"id": "ROLE-03", "title": "Dualisme Horizontal & Badan Kolektif Kesultanan", "polities": "Barus (Hulu–Hilir, 9 -> 4) & Indrapura (20 Mantri)", "summary": "Barus beroperasi dalam dualisme Radja Hulu vs Radja Hilir dan restrukturisasi 1694; sedangkan 20 Mantri Indrapura bertahan sebagai badan kolektif kesultanan (0% recognitie dan 0% kriteria naaste/bequaam pada Fase II HTR) yang menandatangani kontrak 1756.", "locator": "CD4 DLXII; inv. 8503_0062; 8550_0057; CD6 L2591"},
+    {"id": "ROLE-04", "title": "Otonom Rantau Timur & Jalur Pelarian Dagang", "polities": "Patapahan–Kampar–Lima Puluh Kota", "summary": "Dato Bendahara Patapahan dan penghulu ka-ampèk soekoe di Kampar beroperasi di luar kendali Benteng Padang, sekaligus menjadi tujuan pengalihan emas dan lada (overland lewat Kampar Kiri–Kampar Kanan) saat harga kain VOC di Padang kalah bersaing.", "locator": "inv. 8589_0076; 8523_0031; 8551_0511; Westenenk 1918"},
+]
+
+SMUGGLING_CASES = [
+    {"id": "SMG-01", "inv": "8512", "scan": "0139", "polity": "Barus", "actor": "Sibaginda (Kemenakan Regent Kedua Radja Ibrahim)", "summary": "Kemenakan dari tweeden regent tot Baros Radja Ibrahim bersama Sipanangong menjalankan morshandel dengan pedagang Inggris dan Aceh.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8512/file/NL-HaNA_1.04.02_8512_0139"},
+    {"id": "SMG-02", "inv": "8513", "scan": "0018", "polity": "Utara (Sorkam–Barus)", "actor": "Ponglou (Penghulu Lokal)", "summary": "Penghulu setempat dilaporkan melanggar kewajiban kontrak dengan terlibat langsung dalam sluykhandel.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8513/file/NL-HaNA_1.04.02_8513_0018"},
+    {"id": "SMG-03", "inv": "8523", "scan": "0264", "polity": "Salido", "actor": "Radja Saleman (di hadapan Regenten Salido)", "summary": "Diperiksa dan ditegur di hadapan para Zillidaese regenten karena membiarkan praktik morshandel di nagarinya.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8523/file/NL-HaNA_1.04.02_8523_0264"},
+    {"id": "SMG-04", "inv": "8528", "scan": "0388", "polity": "Barus", "actor": "Radja Baros & Inlandse Regenten", "summary": "Residen VOC menegur praktik morserijen jangka panjang antara elite lokal Barus dengan pedagang Singkil dan Aceh.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8528/file/NL-HaNA_1.04.02_8528_0388"},
+    {"id": "SMG-05", "inv": "8523", "scan": "0031", "polity": "Kampar Kiri–Kampar Kanan → Patapahan", "actor": "Pedagang Gunung (Bergman)", "summary": "VOC berupaya menutup jalan menuju Patapahan di antara negeri Kampar Kiri dan Kampar Kanan agar pedagang gunung terpaksa turun ke Padang.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8523/file/NL-HaNA_1.04.02_8523_0031"},
+    {"id": "SMG-06", "inv": "8501", "scan": "0379", "polity": "Sungai Pagu → Patapahan", "actor": "Penduduk Sungai Pagu & Melayu", "summary": "Penduduk hingga Sungai Pagu pergi ter sluijk off overland ke Patapahan karena keuntungan jual beli di sana jauh lebih besar.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0379"},
+    {"id": "SMG-07", "inv": "8551", "scan": "0511", "polity": "Patapahan, Natal, Indragiri", "actor": "Bergman (Pemasok Emas Pedalaman)", "summary": "VOC mengakui tidak ada pedagang gunung yang mau membawa emas ke Padang karena kain umum berlimpah dan lebih murah di Patapahan, Natal, dan Indragiri.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8551/file/NL-HaNA_1.04.02_8551_0511"},
 ]
 
 
-def build_tenure_lifelines() -> dict:
-    records = []
-    for r in TENURE_RECORDS:
-        dur = max(1, r["end_year"] - r["start_year"])
-        records.append({**r, "duration_years": dur})
+def _odds_ratio_ci(a: int, b: int, c: int, d: int) -> tuple[float, float, float, float]:
+    aa, bb, cc, dd = (a + 0.5, b + 0.5, c + 0.5, d + 0.5) if min(a, b, c, d) == 0 else (a, b, c, d)
+    or_val = (aa * dd) / (bb * cc)
+    se = math.sqrt(1 / aa + 1 / bb + 1 / cc + 1 / dd)
+    lo = math.exp(math.log(or_val) - 1.96 * se)
+    hi = math.exp(math.log(or_val) + 1.96 * se)
+    _, p_fisher = stats.fisher_exact([[a, b], [c, d]])
+    return round(or_val, 2), round(lo, 2), round(hi, 2), float(p_fisher)
 
-    # Compute Kaplan-Meier survival probabilities on individual non-collective tenures
-    # Event = 1 if event_rupture (dimakzulkan / dibuang / mengungsi-hilang), else 0 (wafat / selesai / otonom)
+
+def _sig_label(p: float) -> str:
+    if p < 0.001:
+        return "***"
+    if p < 0.01:
+        return "**"
+    if p < 0.05:
+        return "*"
+    return "ns"
+
+
+def build_tenure_lifelines() -> dict:
+    records = [{**r, "duration_years": max(1, r["end_year"] - r["start_year"])} for r in TENURE_RECORDS]
     indiv = [r for r in records if not r.get("collective_title")]
     n_total = len(indiv)
     event_times = sorted({r["duration_years"] for r in indiv if r["event_rupture"]})
@@ -309,14 +392,8 @@ def build_tenure_lifelines() -> dict:
         d_t = sum(1 for r in indiv if r["duration_years"] == t and r["event_rupture"])
         if at_risk > 0 and d_t > 0:
             surv *= (at_risk - d_t) / at_risk
-        km_steps.append({
-            "year": t,
-            "survival_pct": round(surv * 100.0, 1),
-            "at_risk": at_risk,
-            "events": d_t,
-        })
+        km_steps.append({"year": t, "survival_pct": round(surv * 100.0, 1), "at_risk": at_risk, "events": d_t})
 
-    # Checkpoints at 5, 10, 15, 20, 30 years
     checkpoints = {}
     for cp in (5, 10, 15, 20, 30):
         val = 100.0
@@ -325,17 +402,36 @@ def build_tenure_lifelines() -> dict:
                 val = st["survival_pct"]
         checkpoints[str(cp)] = val
 
-    ruptures = sum(1 for r in indiv if r["event_rupture"])
+    early = [r for r in indiv if r["start_year"] <= 1695]
+    late = [r for r in indiv if r["start_year"] > 1695]
+    e_dur = [r["duration_years"] for r in early]
+    l_dur = [r["duration_years"] for r in late]
+    e_rup = sum(1 for r in early if r["event_rupture"])
+    l_rup = sum(1 for r in late if r["event_rupture"])
+    u_stat, p_u = stats.mannwhitneyu(e_dur, l_dur, alternative="two-sided")
+    _, p_rup = stats.fisher_exact([[l_rup, len(late) - l_rup], [e_rup, len(early) - e_rup]])
+
     return {
         "min_year": 1660,
         "max_year": 1764,
         "records": records,
         "survival_summary": {
             "individual_count": n_total,
-            "rupture_count": ruptures,
+            "rupture_count": sum(1 for r in indiv if r["event_rupture"]),
             "median_duration_years": sorted(r["duration_years"] for r in indiv)[n_total // 2],
             "checkpoints_pct": checkpoints,
             "km_steps": km_steps,
+            "era_comparison": {
+                "early_n": len(early),
+                "early_median": round(float(np.median(e_dur)), 1),
+                "early_ruptures": e_rup,
+                "late_n": len(late),
+                "late_median": round(float(np.median(l_dur)), 1),
+                "late_ruptures": l_rup,
+                "mann_whitney_u": round(float(u_stat), 1),
+                "p_duration": round(float(p_u), 4),
+                "p_rupture": round(float(p_rup), 4),
+            },
             "method_note": "Estimasi langkah Kaplan-Meier atas 17 pemegang jabatan individual (di luar gelar kolektif Dato Siri Nara): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian.",
         },
     }
@@ -346,48 +442,70 @@ def _clean_excerpt(text: str) -> str:
     return " ".join(txt.split())[:210]
 
 
-def build_semantic_cooccurrence() -> dict:
-    phase1_invs = set(range(8490, 8499)) | {8064, 8589, 8591, 8594}
-    phase2_invs = set(range(8499, 8569)) | {8601, 8602, 8628, 8651}
+def build_semantic_and_smuggling() -> tuple[dict, dict]:
+    east_invs = {8064, 8589, 8591, 8594, 8601, 8602, 8628, 8651}
+    phase1_invs = sorted(set(range(8490, 8499)) | {8064, 8589, 8591, 8594})
+    phase2_invs = sorted(set(range(8499, 8569)) | {8601, 8602, 8628, 8651})
     phases = [
-        ("PHASE_1", "Fase I (1683–1705): Warisan Panglima & Awal Penataan", sorted(phase1_invs)),
-        ("PHASE_2", "Fase II (1706–1764): Konsolidasi Regent & Kriteria Jabatan", sorted(phase2_invs)),
+        ("PHASE_1", "Fase I (1683–1705): Warisan Panglima & Awal Penataan", phase1_invs),
+        ("PHASE_2", "Fase II (1706–1764): Konsolidasi Regent & Kriteria Jabatan", phase2_invs),
     ]
 
     result_phases = []
+    phase_totals: dict[str, dict] = {}
+    smug_stats: dict[str, dict] = {}
+
     for phase_id, label, invs in phases:
         scans_read = 0
-        anchor_totals = {"PANGLIMA": 0, "REGENT": 0}
-        co_counts = {
-            "PANGLIMA": {cid: 0 for cid, _, _ in CONCEPT_PATTERNS},
-            "REGENT": {cid: 0 for cid, _, _ in CONCEPT_PATTERNS},
-        }
-        samples = {
-            "PANGLIMA": {cid: [] for cid, _, _ in CONCEPT_PATTERNS},
-            "REGENT": {cid: [] for cid, _, _ in CONCEPT_PATTERNS},
-        }
+        anchor_totals = {k: 0 for k in ANCHOR_PATTERNS}
+        co_counts = {k: {cid: 0 for cid, _, _ in CONCEPT_PATTERNS} for k in ANCHOR_PATTERNS}
+        samples = {k: {cid: [] for cid, _, _ in CONCEPT_PATTERNS} for k in ANCHOR_PATTERNS}
+        smug_scans = 0
+        smug_routes = {rk: 0 for rk in ROUTE_PATS}
 
         for inv in invs:
             zp = HTR_ZIP_DIR / f"{inv}.zip"
             if not zp.is_file():
                 continue
+            is_malaka = inv in east_invs
             with zipfile.ZipFile(zp) as zf:
                 for member in sorted(zf.namelist()):
                     if not member.endswith(".txt"):
                         continue
-                    scans_read += 1
                     raw = zf.read(member).decode("utf-8", errors="ignore")
+                    if not is_malaka and JAVA_EAST_NOISE_RE.search(raw[:400]):
+                        continue
+                    scans_read += 1
                     lines = raw.splitlines()
                     scan_m = re.search(r"_(\d{4})\.txt$", member)
                     scan = scan_m.group(1) if scan_m else "0000"
 
+                    # Smuggling count (SWK + East Coast)
+                    s_idxs = [i for i, ln in enumerate(lines) if SMUG_STRICT_RE.search(ln)]
+                    if s_idxs:
+                        smug_scans += 1
+                        hit_r = set()
+                        for i in s_idxs:
+                            win = "\n".join(lines[max(0, i - 4) : min(len(lines), i + 5)])
+                            for rk, rp in ROUTE_PATS.items():
+                                if rk not in hit_r and rp.search(win):
+                                    hit_r.add(rk)
+                        for rk in hit_r:
+                            smug_routes[rk] += 1
+
+                    # 6 office anchors
                     for anchor_key, a_pat in ANCHOR_PATTERNS.items():
-                        anchor_lines = [i for i, ln in enumerate(lines) if a_pat.search(ln)]
+                        if anchor_key == "DATUK_BANDHARA" and is_malaka:
+                            anchor_lines = [
+                                i for i, ln in enumerate(lines)
+                                if a_pat.search(ln) and not JOHOR_NOISE_RE.search(ln)
+                            ]
+                        else:
+                            anchor_lines = [i for i, ln in enumerate(lines) if a_pat.search(ln)]
                         if not anchor_lines:
                             continue
                         anchor_totals[anchor_key] += 1
 
-                        # Collect unique concept hits within +-3 lines of any anchor line in this scan
                         hit_concepts: dict[str, str] = {}
                         for i in anchor_lines:
                             win = "\n".join(lines[max(0, i - 3) : min(len(lines), i + 4)])
@@ -406,7 +524,7 @@ def build_semantic_cooccurrence() -> dict:
                                 })
 
         anchors_out = {}
-        for anchor_key in ("PANGLIMA", "REGENT"):
+        for anchor_key in ANCHOR_PATTERNS:
             tot = max(1, anchor_totals[anchor_key])
             links = []
             for cid, clabel, _ in CONCEPT_PATTERNS:
@@ -419,11 +537,10 @@ def build_semantic_cooccurrence() -> dict:
                     "samples": samples[anchor_key][cid],
                 })
             links.sort(key=lambda x: x["co_count"], reverse=True)
-            anchors_out[anchor_key] = {
-                "anchor_scans": anchor_totals[anchor_key],
-                "links": links,
-            }
+            anchors_out[anchor_key] = {"anchor_scans": anchor_totals[anchor_key], "links": links}
 
+        phase_totals[phase_id] = {"scans": scans_read, "anchors": anchor_totals}
+        smug_stats[phase_id] = {"scans": scans_read, "smug": smug_scans, "routes": smug_routes}
         result_phases.append({
             "phase_id": phase_id,
             "label": label,
@@ -432,30 +549,78 @@ def build_semantic_cooccurrence() -> dict:
             "anchors": anchors_out,
         })
 
-    return {
+    # Prevalence stats (Phase I vs Phase II per 1,000 scans)
+    n1, n2 = phase_totals["PHASE_1"]["scans"], phase_totals["PHASE_2"]["scans"]
+    prevalence_stats = []
+    for ak in ANCHOR_PATTERNS:
+        c1 = phase_totals["PHASE_1"]["anchors"][ak]
+        c2 = phase_totals["PHASE_2"]["anchors"][ak]
+        or_v, lo, hi, p = _odds_ratio_ci(c2, n2 - c2, c1, n1 - c1)
+        prevalence_stats.append({
+            "anchor_key": ak,
+            "label": ANCHOR_LABELS[ak],
+            "p1_count": c1,
+            "p1_per_1k": round(c1 * 1000 / max(1, n1), 1),
+            "p2_count": c2,
+            "p2_per_1k": round(c2 * 1000 / max(1, n2), 1),
+            "odds_ratio": or_v,
+            "ci_low": lo,
+            "ci_high": hi,
+            "p_value_str": f"{p:.2e}" if p < 0.001 else f"{p:.3f}",
+            "sig": _sig_label(p),
+        })
+
+    s1, s2 = smug_stats["PHASE_1"]["smug"], smug_stats["PHASE_2"]["smug"]
+    s_or, s_lo, s_hi, s_p = _odds_ratio_ci(s2, n2 - s2, s1, n1 - s1)
+    smuggling_resistance = {
+        "stats": {
+            "p1_scans": n1,
+            "p1_count": s1,
+            "p1_per_1k": round(s1 * 1000 / max(1, n1), 1),
+            "p2_scans": n2,
+            "p2_count": s2,
+            "p2_per_1k": round(s2 * 1000 / max(1, n2), 1),
+            "odds_ratio": s_or,
+            "ci_low": s_lo,
+            "ci_high": s_hi,
+            "p_value_str": f"{s_p:.2e}",
+            "sig": _sig_label(s_p),
+            "routes_total": {
+                "english_natal_bengkulu": smug_stats["PHASE_1"]["routes"]["ENGLISH_NATAL_BENGKULU"] + smug_stats["PHASE_2"]["routes"]["ENGLISH_NATAL_BENGKULU"],
+                "aceh_north": smug_stats["PHASE_1"]["routes"]["ACEH_NORTH"] + smug_stats["PHASE_2"]["routes"]["ACEH_NORTH"],
+                "east_patapahan_siak": smug_stats["PHASE_1"]["routes"]["EAST_PATAPAHAN_SIAK"] + smug_stats["PHASE_2"]["routes"]["EAST_PATAPAHAN_SIAK"],
+            },
+        },
+        "cases": SMUGGLING_CASES,
+    }
+
+    semantic_out = {
         "window_lines": 3,
+        "anchor_labels": ANCHOR_LABELS,
+        "prevalence_stats": prevalence_stats,
         "phases": result_phases,
     }
+    return semantic_out, smuggling_resistance
 
 
 def main() -> None:
+    sem_out, smug_out = build_semantic_and_smuggling()
     out = {
         "tenure_lifelines": build_tenure_lifelines(),
-        "alluvial_flows": {
-            "nodes": ALLUVIAL_NODES,
-            "links": ALLUVIAL_LINKS,
+        "alluvial_flows": {"nodes": ALLUVIAL_NODES, "links": ALLUVIAL_LINKS},
+        "semantic_cooccurrence": sem_out,
+        "local_roles_and_resistance": {
+            "council_counts": COUNCIL_COUNTS,
+            "role_typology": ROLE_TYPOLOGY,
+            "smuggling_resistance": smug_out,
         },
-        "semantic_cooccurrence": build_semantic_cooccurrence(),
     }
     out_path = DATA_DIR / "regen_models.json"
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    p1 = out["semantic_cooccurrence"]["phases"][0]
-    p2 = out["semantic_cooccurrence"]["phases"][1]
+    sm = smug_out["stats"]
     print(
-        f"WROTE regen_models.json | lifelines={len(out['tenure_lifelines']['records'])} "
-        f"| alluvial_links={len(ALLUVIAL_LINKS)} "
-        f"| P1 scans={p1['scans_scanned']} (Panglima={p1['anchors']['PANGLIMA']['anchor_scans']}, Regent={p1['anchors']['REGENT']['anchor_scans']}) "
-        f"| P2 scans={p2['scans_scanned']} (Panglima={p2['anchors']['PANGLIMA']['anchor_scans']}, Regent={p2['anchors']['REGENT']['anchor_scans']})"
+        f"WROTE regen_models.json | anchors={len(sem_out['prevalence_stats'])} "
+        f"| councils={len(COUNCIL_COUNTS)} | smug={sm['p1_count']}->{sm['p2_count']} (OR={sm['odds_ratio']}, p={sm['p_value_str']})"
     )
 
 
