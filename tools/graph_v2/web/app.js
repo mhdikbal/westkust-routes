@@ -1901,7 +1901,7 @@
       const svgBtn = t.svgSrc ? `<a class="btn-mini" href="${esc(t.svgSrc)}" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>` : '';
       return `
         <div class="visual-stage-box is-entering">
-          <iframe class="${esc(cls)}" src="${esc(t.src)}" title="${esc(t.label)}" loading="lazy" sandbox="allow-scripts"></iframe>
+          <iframe class="${esc(cls)}" src="${esc(t.src)}" title="${esc(t.label)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
           <div class="visual-caption-bar">
             <p class="muted-note" style="margin:0;flex:1 1 320px">${esc(t.caption)}</p>
             <div class="visual-caption-actions">
@@ -3083,7 +3083,7 @@
       return `
         <div class="visual-stage-box is-entering">
           <div class="dhlab-kpi-row">${kpisHtml}</div>
-          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225z" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts"></iframe>
+          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225z" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
           ${spotHtml}
           <div class="dhlab-caution-box"><strong>Pagar Historiografis:</strong> ${esc(m.caution || '')}</div>
           <div class="visual-caption-bar">
@@ -3211,7 +3211,7 @@
         <div class="visual-tab-bar" role="tablist" aria-label="Pilih Grafik Beranotasi Python">
           ${vizTabs.map((v) => `<button type="button" class="visual-tab-btn" aria-selected="${v.id === activeViz.id ? 'true' : 'false'}" data-col-viz="${v.id}">${v.label}</button>`).join('')}
         </div>
-        <iframe class="${activeViz.frameCls}" src="${esc(activeViz.src)}" title="${esc(activeViz.label)}" loading="lazy" sandbox="allow-scripts"></iframe>
+        <iframe class="${activeViz.frameCls}" src="${esc(activeViz.src)}" title="${esc(activeViz.label)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
         <p class="muted-note" style="margin:8px 0 6px;font-size:0.8rem">${esc(activeViz.note)}</p>
         <div class="visual-caption-bar">
           <span class="muted-note">Dibangun dengan Python (<code>pandas</code> + <code>plotly</code> + <code>matplotlib</code> 300 DPI) dari korpus terstruktur lokal.</span>
