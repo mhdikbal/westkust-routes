@@ -43508,9 +43508,9 @@
     "PLACE:V_KOTO": "PL-V_KOTO"
    },
    "schema": "westkust_graph_v2/2.1",
-   "total_edges": 2691,
-   "total_nodes": 1117,
-   "total_places": 55
+   "total_edges": 2695,
+   "total_nodes": 1119,
+   "total_places": 56
   },
   "passage": [
    {
@@ -54254,6 +54254,40 @@
    "source_locator": "CD2–CD4; linimasa_events.csv (Baros)",
    "year": 1668,
    "year_end": 1700
+  },
+  {
+   "cluster": {
+    "x": 22.0,
+    "y": 88,
+    "z": -18.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:SIAK_KUANTAN:POL:LIMA_PULUH_KOTA_1688",
+   "kind": "ACTOR",
+   "label": "Hoofdnegeri Lima Puluh Kota & Poros Patapahan (1688–1764)",
+   "note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampa",
+   "place_id": "PLACE:SIAK_KUANTAN",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "year": 1688,
+   "year_end": 1764
+  },
+  {
+   "cluster": {
+    "x": 36.0,
+    "y": 88,
+    "z": -18.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "KORPUS_CETAK",
+   "id": "GV2:PLACE:MALAKA:POL:LIMA_PULUH_KOTA_1688",
+   "kind": "ACTOR",
+   "label": "Hoofdnegeri Lima Puluh Kota & Poros Patapahan (1688–1764)",
+   "note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampa",
+   "place_id": "PLACE:MALAKA",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "year": 1688,
+   "year_end": 1764
   },
   {
    "cluster": {
@@ -78726,6 +78760,61 @@
    ]
   }
  },
+ "northern_and_east_rantau_1683_1764": {
+  "label": "Koridor Utara (Pariaman–Tiku–Barus–Agam) & Rantau Timur (Lima Puluh Kota–Patapahan–Siak)",
+  "note": "Integrasi HTR SWK (8491–8569), HTR Malaka–Siak (8064, 8589–8651), GM V:227, Westenenk (1918), Marsden (1811), dan kerangka antropologis Zainal Arifin (2017).",
+  "rows": [
+   {
+    "actor": "Dato Bendahara Patapahan",
+    "locator": "NA 8589_0076, 0103",
+    "polity": "Patapahan–Siak–Malaka",
+    "role": "Menolak surat Laksamana Johor; hanya melapor ke Pagaruyung",
+    "year": "1683"
+   },
+   {
+    "actor": "Sultan Bongsoe & Panglima Radja",
+    "locator": "NA 8064_0178",
+    "polity": "Siak–Malaka",
+    "role": "Tuntutan atas Siak & kesaksian misi Thomas Dias ke Kuantan",
+    "year": "1685"
+   },
+   {
+    "actor": "Panglima Radja Ebrahim",
+    "locator": "NA 8491_0019; CD6 L3221",
+    "polity": "Tiku",
+    "role": "Eerste regent representerende d'E. Comp. tot Ticouw + 6 Penghulu",
+    "year": "1686"
+   },
+   {
+    "actor": "Hoofdnegeri Lima Puluh Kota",
+    "locator": "GM V:227 (L10761-10780)",
+    "polity": "Lima Puluh Kota & Ulakan–Agam",
+    "role": "Tawaran pasokan emas di tengah konflik tol Ulakan–Agam",
+    "year": "1688"
+   },
+   {
+    "actor": "Radja Baros (putra Radja Lelewangsa) & Radja Ibrahim van Batoe",
+    "locator": "NA 8503_0062; NA 8510_0060",
+    "polity": "Barus & Pariaman",
+    "role": "Daur-ulang dinasti buangan Barus; pemakzulan & pardon Pariaman",
+    "year": "1712"
+   },
+   {
+    "actor": "Orang Kaya Balee vs Radja Baros",
+    "locator": "NA 8524_0218, 0395",
+    "polity": "Barus",
+    "role": "Dilema wel de bequaamste vs penghormatan sekutu lama",
+    "year": "1731"
+   },
+   {
+    "actor": "VOC Padang vs jalur timur",
+    "locator": "NA 8552_0360; NA 8569_0087",
+    "polity": "Patapahan–Kampar–Siak",
+    "role": "Desakan menutup jalan Patapahan agar emas tidak mengalir ke timur",
+    "year": "1752"
+   }
+  ]
+ },
  "notice": "Pohon adat kandidat dari sumber VOC. Garis gelar bukan orang; pemegang adalah atestasi pada satu waktu. Tautan 'mungkin sama' dan alias bukan identitas; tidak ada identitas yang dikonfirmasi. Istilah kerabat Belanda adalah lapisan sumber, bukan silsilah adat terkonfirmasi.",
  "office_statements": [
   {
@@ -90332,7 +90421,7 @@
    "lane_z": -18,
    "last_year": 1785,
    "n_attestations": 0,
-   "n_graf_v2": 11,
+   "n_graf_v2": 12,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -90351,7 +90440,7 @@
    "lane_z": -18,
    "last_year": 1785,
    "n_attestations": 0,
-   "n_graf_v2": 13,
+   "n_graf_v2": 14,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -100685,6 +100774,14 @@
     "source_page": "L24822-24824",
     "title": "Pembaruan persahabatan Agam-IX Koto, bantuan terselubung Agam ke Tiku/VII Koto, & pelarian Sisanti",
     "year": 1683
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-432",
+    "source_document": "8589",
+    "source_page": "0076;0103",
+    "title": "Dato Bendahara Patapahan menolak surat Laksamana Johor dan melapor ke Pagaruyung",
+    "year": 1683
    }
   ],
   "1684": [
@@ -100899,6 +100996,14 @@
     "source_page": "0288;0290;0292",
     "title": "Surat Commandeur Couper ke Datou Bandara Panjang (gouverneur Batipuah) dan sumpah penghulu Batipuah di Pariaman",
     "year": 1686
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-433",
+    "source_document": "8491",
+    "source_page": "0019",
+    "title": "Panglima Radja Ebrahim dirumuskan sebagai eerste regent representerende d'E. Comp. di Tiku",
+    "year": 1686
    }
   ],
   "1687": [
@@ -101070,6 +101175,14 @@
     "source_document": "7531",
     "source_page": "0444",
     "title": "Pelemahan garnisun pos selatan termasuk Kambang dan rencana pasokan pekerja Nias untuk Tambang Salido",
+    "year": 1688
+   },
+   {
+    "event_type": "ekonomi",
+    "id": "LM-434",
+    "source_document": "GM5",
+    "source_page": "L10761-10780",
+    "title": "Tawaran pasokan emas hoofdnegeri Lima Puluh Kota di tengah konflik tol Ulakan-Agam",
     "year": 1688
    }
   ],
@@ -102001,6 +102114,14 @@
     "source_page": "0020;0240",
     "title": "Pengangkatan Soutan Tjaja Lading sebagai Hooft Regent in de Pijnang (uijt hoofde de naaste)",
     "year": 1712
+   },
+   {
+    "event_type": "suksesi",
+    "id": "LM-435",
+    "source_document": "8503",
+    "source_page": "0062",
+    "title": "Daur-ulang dinasti buangan: putra Radja Lelewangsa diangkat menjadi Radja d'Ilier dan Radja Baros",
+    "year": 1712
    }
   ],
   "1713": [
@@ -102267,6 +102388,14 @@
     "source_page": "0114",
     "title": "Januari 1721: penyebutan awal Pos Kroonenburg di Salido dan larangan utang serdadu pribumi usai desersi 2 serdadu Bugis",
     "year": 1721
+   },
+   {
+    "event_type": "hukum",
+    "id": "LM-436",
+    "source_document": "8510",
+    "source_page": "0060;8509_0188",
+    "title": "Pemakzulan dan pengampunan bersyarat Radja Ibrahim van Batoe di Pariaman",
+    "year": 1721
    }
   ],
   "1722": [
@@ -102394,6 +102523,14 @@
     "source_document": "CD5",
     "source_page": "108",
     "title": "Pasariboe & Baros berdamai usai sengketa perangkap ranjau",
+    "year": 1731
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-437",
+    "source_document": "8524",
+    "source_page": "0218;0395",
+    "title": "Dilema bequaamste Orang Kaya Balee vs penghormatan sekutu lama Radja Baros",
     "year": 1731
    }
   ],
@@ -103635,7 +103772,8 @@
     "LM-290",
     "LM-382",
     "LM-397",
-    "LM-426"
+    "LM-426",
+    "LM-435"
    ],
    "source_documents": [
     "8503"
@@ -103913,7 +104051,8 @@
     "LM-318",
     "LM-337",
     "LM-338",
-    "LM-393"
+    "LM-393",
+    "LM-433"
    ],
    "source_documents": [
     "8491"
@@ -104002,7 +104141,8 @@
     "LM-290",
     "LM-382",
     "LM-397",
-    "LM-426"
+    "LM-426",
+    "LM-435"
    ],
    "source_documents": [
     "8503"
@@ -105027,7 +105167,8 @@
     "LM-338",
     "LM-339",
     "LM-375",
-    "LM-393"
+    "LM-393",
+    "LM-433"
    ],
    "source_documents": [
     "8491",
@@ -105925,7 +106066,8 @@
     "LM-318",
     "LM-337",
     "LM-338",
-    "LM-393"
+    "LM-393",
+    "LM-433"
    ],
    "source_documents": [
     "8491"
@@ -106616,7 +106758,8 @@
     "LM-290",
     "LM-382",
     "LM-397",
-    "LM-426"
+    "LM-426",
+    "LM-435"
    ],
    "source_documents": [
     "8503"
@@ -107667,7 +107810,8 @@
     "LM-318",
     "LM-337",
     "LM-338",
-    "LM-393"
+    "LM-393",
+    "LM-433"
    ],
    "source_documents": [
     "8491"
@@ -109551,7 +109695,8 @@
   "H:SULTHAN_BECOPIA_DUABLAS_COTAS_1683": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
-    "LM-335"
+    "LM-335",
+    "LM-432"
    ],
    "source_documents": [
     "8589"

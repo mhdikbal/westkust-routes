@@ -12,7 +12,7 @@ const { summary, mapGeoJson, transitions } = Astro.props as {
   <div class="section-head">
     <h2>
       <RegenIcon name="map" size={20} />
-      1. Peta Wilayah Kekuasaan: Padang, Salido, Painan, Indrapura, Pagaruyung, &amp; Sungai Pagu (1664–1759)
+      1. Peta Wilayah Kekuasaan Lintas Koridor: Pesisir Barat (Barus–Indrapura) &amp; Rantau Timur (1663–1764)
     </h2>
     <div class="map-head-meta">
       <span class="meta" id="regen-count-pill">
@@ -25,22 +25,29 @@ const { summary, mapGeoJson, transitions } = Astro.props as {
   <div class="map-controls">
     <div class="filter-group" role="group" aria-label="Penyaring wilayah pemerintahan">
       <button type="button" class="btn active" data-zone-filter="ALL" aria-pressed="true">Semua ({transitions.length})</button>
-      <button type="button" class="btn" data-zone-filter="PADANG" aria-pressed="false">Padang (12 Penghulu)</button>
-      <button type="button" class="btn" data-zone-filter="SALIDO" aria-pressed="false">Salido (8 Penghulu)</button>
-      <button type="button" class="btn" data-zone-filter="PAINAN" aria-pressed="false">Painan (Hooft Regent)</button>
-      <button type="button" class="btn" data-zone-filter="INDRAPURA" aria-pressed="false">Indrapura (20 Mantri)</button>
+      <button type="button" class="btn" data-zone-filter="PADANG" aria-pressed="false">Padang (12)</button>
+      <button type="button" class="btn" data-zone-filter="SALIDO" aria-pressed="false">Salido (8)</button>
+      <button type="button" class="btn" data-zone-filter="PAINAN" aria-pressed="false">Painan</button>
+      <button type="button" class="btn" data-zone-filter="INDRAPURA" aria-pressed="false">Indrapura (20)</button>
+      <button type="button" class="btn" data-zone-filter="PARIAMAN" aria-pressed="false">Pariaman (12)</button>
+      <button type="button" class="btn" data-zone-filter="TIKU" aria-pressed="false">Tiku (6)</button>
+      <button type="button" class="btn" data-zone-filter="BARUS" aria-pressed="false">Barus</button>
+      <button type="button" class="btn" data-zone-filter="PATAPAHAN_KAMPAR" aria-pressed="false">Patapahan–Kampar</button>
+      <button type="button" class="btn" data-zone-filter="LIMA_PULUH_KOTA" aria-pressed="false">Lima Puluh Kota</button>
+      <button type="button" class="btn" data-zone-filter="SIAK_MALAKA" aria-pressed="false">Siak–Malaka</button>
     </div>
     <label class="year-ctl">
-      Tahun maksimal: <strong id="regen-year-val">1759</strong>
-      <input id="regen-year-slider" type="range" min="1664" max="1759" value="1759" step="1" />
+      Tahun maksimal: <strong id="regen-year-val">1764</strong>
+      <input id="regen-year-slider" type="range" min="1663" max="1764" value="1764" step="1" />
     </label>
   </div>
 
   <div id="regen-map" class="map-canvas"></div>
   <div class="map-legend">
-    <span><i class="dot" style="background:#8f2326"></i> Pusat Benteng &amp; Regent (Padang / Salido / Painan / Indrapura)</span>
+    <span><i class="dot" style="background:#8f2326"></i> Pusat Tengah–Selatan (Padang / Salido / Painan / Indrapura)</span>
+    <span><i class="dot" style="background:#a34717"></i> Koridor Utara (Pariaman / Tiku / Barus)</span>
     <span><i class="dot" style="background:#1b5e4a"></i> Pos VOC (Pulau Cingkuk)</span>
-    <span><i class="dot" style="background:#8c5a12"></i> Darek / Rantau (Pagaruyung &amp; Sungai Pagu)</span>
+    <span><i class="dot" style="background:#8c5a12"></i> Darek &amp; Rantau Timur (Agam / Lima Puluh Kota / Patapahan / Siak)</span>
     <span><i class="dot" style="background:#1d4e68"></i> Pembuangan / Pusat Kompeni (Batavia &amp; Banda)</span>
   </div>
 </section>
@@ -71,7 +78,7 @@ const { summary, mapGeoJson, transitions } = Astro.props as {
     function setup() {
       const geo = mapGeoJson || { type: 'FeatureCollection', features: [] };
       let activeZone = 'ALL';
-      let maxYear = 1759;
+      let maxYear = 1764;
       let map = null;
       let layerGroup = null;
 
@@ -88,7 +95,8 @@ const { summary, mapGeoJson, transitions } = Astro.props as {
 
       function nodeColor(p) {
         if (p.id === 'PULAU_CINGKUK') return '#1b5e4a';
-        if (p.region_group === 'DAREK_RANTAU') return '#8c5a12';
+        if (p.region_group === 'PASISIA_UTARA') return '#a34717';
+        if (p.region_group === 'DAREK_RANTAU' || p.region_group === 'RANTAU_TIMUR') return '#8c5a12';
         if (p.region_group === 'JAWA' || p.region_group === 'MALUKU') return '#1d4e68';
         return '#8f2326';
       }

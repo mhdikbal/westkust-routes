@@ -39,15 +39,22 @@ CROWN_SCANS = [
     ("8553", "0174"),
     ("8557", "0293"),
     ("8564", "0133"),
+    ("8491", "0019"),
+    ("8503", "0062"),
+    ("8510", "0060"),
+    ("8524", "0218"),
+    ("8589", "0076"),
+    ("8552", "0360"),
 ]
 
 SWEEP_PATTERNS = [
     ("REGENT_CRITERIA", re.compile(r"(naaste\s+en\s+bequa\w*|bequa\w*\s+subject|uijt\s+hoofde\s+de\s+naaste|bekwaam|bequaam)", re.I)),
     ("RECOGNITIE_FISCAL", re.compile(r"(recogniti\w*|geregtigheijt|ponghoulou\s+caweb|tractement)", re.I)),
     ("COUNCIL_STRUCTURE", re.compile(r"(agt\s+p[eo]ng\w*|8\.?\s+p[eo]ng\w*|12\.?\s+p[eo]ng\w*|twintig\s+mantr\w*|20\s+mantr\w*|hooft\s+regent)", re.I)),
-    ("PANGLIMA_REGENT", re.compile(r"(panglima\s+radja|panglima\s+siri\s*nara|sillidase\s+regent\w*|hooft\s+regent)", re.I)),
-    ("DEPOSITION_EXILE", re.compile(r"(radja\s+carbouw.*batavia|sungai\s+pagu|banda\b|dimoveeren|afgeset)", re.I)),
+    ("PANGLIMA_REGENT", re.compile(r"(panglima\s+radja|panglima\s+siri\s*nara|sillidase\s+regent\w*|hooft\s+regent|eerste\s+regent|radja\s+baros)", re.I)),
+    ("DEPOSITION_EXILE", re.compile(r"(radja\s+carbouw.*batavia|sungai\s+pagu|banda\b|dimoveeren|afgeset|bannissement|gebannen)", re.I)),
     ("PAGARUYUNG_LINK", re.compile(r"(bagenda\s+radja\s+alam|belij\s+messian|jang\s+depertu\w*)", re.I)),
+    ("NORTH_EAST_CORRIDOR", re.compile(r"(patapahan|petapahan|dato\s+b[eh]ndahara|lima\s*poeloe|sultan\s+bongsoe|radja\s+ketsjil|eerste\s+regent)", re.I)),
 ]
 
 
@@ -107,14 +114,17 @@ def build_transcriptions() -> dict:
     return out
 
 
-def build_htr_sweep(max_items: int = 400) -> dict:
-    zips = sorted(glob.glob(str(HTR_ZIP_DIR / "*8[45][0-9][0-9]*.zip")))
-    # Restrict to SWK corridor bundles 8490..8568
+def build_htr_sweep(max_items: int = 500) -> dict:
+    zips = sorted(glob.glob(str(HTR_ZIP_DIR / "*.zip")))
+    # Restrict to SWK corridor bundles 8490..8568 + key East Coast Malaka/Siak bundles
+    east_invs = {8064, 8589, 8591, 8594, 8601, 8602, 8628, 8651}
     swk_zips = []
     for zp in zips:
         m = re.search(r"(\d{4})\.zip$", os.path.basename(zp))
-        if m and 8490 <= int(m.group(1)) <= 8568:
-            swk_zips.append((m.group(1), zp))
+        if m:
+            inv_num = int(m.group(1))
+            if (8490 <= inv_num <= 8568) or (inv_num in east_invs):
+                swk_zips.append((m.group(1), zp))
 
     items = []
     inv_set = set()

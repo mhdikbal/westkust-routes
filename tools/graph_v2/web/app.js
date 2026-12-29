@@ -3023,15 +3023,22 @@
           'PL-SALIDO': 'Salido: Panglima Siri Nara + 8 Penghulu (4 Salido + 4 ampek suku), gaji kawal 4 rd/bln, & pengasingan Sungai Pagu.',
           'PL-PAINAN': 'Painan (de Pijnang): Sultan Samporna → Hooft Regent Soutan Tjaja Lading (1712) & pembuangan Radja Carbouw (1743).',
           'PL-INDRAPURA': 'Indrapura: Kesultanan/Keizerrijk + 20 Mantri, perwalian regent, sumpah Al-Qur’an 1731, & kontrak 1755–1756.',
+          'PL-PARIAMAN': 'Pariaman: 12 Regenten + 2 Hoofd-Ponglous; pemakzulan & pardon Radja Ibrahim van Batoe (1712), kriteria de naaste, & poros Agam.',
+          'PL-TIKU': 'Tiku: Panglima Radja Ebrahim sebagai eerste regent representerende d’E. Comp. (NA 8491_0019) + dewan 6 penghulu.',
+          'PL-BAROS': 'Barus: Dualisme Radja Hulu–Hilir → Radja Baros (daur-ulang putra Radja Lelewangsa, NA 8503_0062) & dilema bequaamste 1731.',
+          'PL-AGAM': 'Luhak Agam: Mitra sekaligus tekanan pedalaman paling intens bagi Pariaman, Ulakan, & Tiku (tol 1688, VII Koto, 1740-an).',
+          'PL-LIMA_PULUH_KOTA': 'Lima Puluh Kota (Luhak nan Bungsu): Hanya sekali disebut di GM V:227 (1688); rantau adat & emasnya mengalir ke timur lewat Kampar–Patapahan–Siak.',
+          'PL-SIAK_KUANTAN': 'Patapahan – Kampar – Siak: Dato Bendahara Patapahan (NA 8589_0076), misi Casper Temmer 1685, & desakan VOC Padang menutup jalur emas timur.',
+          'PL-MALAKA': 'Malaka: Gerbang niaga timur bagi kain–timah–emas Patapahan & Siak (inv. 8589, 8064, 8591, 8628).',
         };
         const targetPid = regenCouncils[n.key] ? n.key : (n.place_ids || []).find((p) => regenCouncils[p]);
         if (!targetPid) return '';
         return `<div class="detail-section" style="background:#f6f1e4;border-left:4px solid #8f2326;padding:8px 10px;border-radius:4px">
-          <h3 style="margin-top:0;color:#8f2326">Panel Panglima → Regen (1665–1759)</h3>
+          <h3 style="margin-top:0;color:#8f2326">Panel Panglima → Regen &amp; Rantau Timur (1663–1775)</h3>
           <p style="margin:4px 0 8px;font-size:0.82rem">${esc(regenCouncils[targetPid])}</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             <button type="button" id="btn-filter-regen-domain" class="btn-mini">Saring Subgraf Panglima → Regen</button>
-            <a class="btn-link" href="./regen/">Buka Folio &amp; Prosopografi (14 Berkas) →</a>
+            <a class="btn-link" href="./regen/">Buka Folio &amp; Prosopografi (20 Berkas) →</a>
           </div>
         </div>`;
       })()}

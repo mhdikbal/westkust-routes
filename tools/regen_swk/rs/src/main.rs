@@ -154,6 +154,8 @@ fn build_bundle(root: &Path) -> Result<(String, String, usize, usize, usize, usi
         .map_err(|e| format!("Failed reading regen_transcriptions.json: {}", e))?;
     let sweep_raw = fs::read_to_string(data_dir.join("regen_htr_sweep.json"))
         .map_err(|e| format!("Failed reading regen_htr_sweep.json: {}", e))?;
+    let east_raw = fs::read_to_string(data_dir.join("east_coast_htr_extracts.json"))
+        .map_err(|e| format!("Failed reading east_coast_htr_extracts.json: {}", e))?;
 
     let mut nodes_json = Vec::new();
     let mut features_json = Vec::new();
@@ -215,13 +217,26 @@ fn build_bundle(root: &Path) -> Result<(String, String, usize, usize, usize, usi
         })
         .collect();
 
+    let central_south_nodes = nodes
+        .iter()
+        .filter(|r| matches!(r[2].as_str(), "PASISIA" | "DAREK_RANTAU" | "JAWA" | "MALUKU") && r[0] != "AGAM")
+        .count();
+    let north_swk_nodes = nodes
+        .iter()
+        .filter(|r| r[2] == "PASISIA_UTARA" || r[0] == "AGAM")
+        .count();
+    let east_rantau_nodes = nodes.iter().filter(|r| r[2] == "RANTAU_TIMUR").count();
+
     let bundle = format!(
-        "{{\n  \"summary\": {{\"nodes_count\": {}, \"transitions_count\": {}, \"elites_count\": {}, \"councils_count\": {}, \"mechanisms_count\": {}}},\n  \"nodes\": [{}],\n  \"transitions\": [{}],\n  \"elites\": [{}],\n  \"councils\": [{}],\n  \"mechanisms\": [{}],\n  \"glossary\": {},\n  \"transcriptions\": {},\n  \"sweep\": {}\n}}\n",
+        "{{\n  \"summary\": {{\"nodes_count\": {}, \"transitions_count\": {}, \"elites_count\": {}, \"councils_count\": {}, \"mechanisms_count\": {}, \"corridor_summary\": {{\"central_south\": {}, \"north_swk\": {}, \"east_rantau\": {}}}}},\n  \"nodes\": [{}],\n  \"transitions\": [{}],\n  \"elites\": [{}],\n  \"councils\": [{}],\n  \"mechanisms\": [{}],\n  \"glossary\": {},\n  \"transcriptions\": {},\n  \"sweep\": {},\n  \"east_coast_extracts\": {}\n}}\n",
         nodes.len(),
         transitions.len(),
         elites.len(),
         councils.len(),
         mechanisms.len(),
+        central_south_nodes,
+        north_swk_nodes,
+        east_rantau_nodes,
         nodes_json.join(","),
         transitions_json.join(","),
         elites_json.join(","),
@@ -230,7 +245,12 @@ fn build_bundle(root: &Path) -> Result<(String, String, usize, usize, usize, usi
         glossary_raw.trim(),
         trans_raw.trim(),
         sweep_raw.trim(),
+        east_raw.trim(),
     );
+
+    if bundle.contains("HTR_UNCHECKED") {
+        return Err("HTR_UNCHECKED leaked into regen_bundle.json".to_string());
+    }
 
     let geojson = format!(
         "{{\"type\":\"FeatureCollection\",\"features\":[{}]}}\n",
@@ -301,10 +321,10 @@ mod tests {
         let res = build_bundle(&root);
         assert!(res.is_ok(), "build_bundle failed: {:?}", res.err());
         let (_, _, n, t, e, c, m) = res.unwrap();
-        assert_eq!(n, 9);
-        assert_eq!(t, 18);
-        assert_eq!(e, 16);
-        assert_eq!(c, 4);
-        assert_eq!(m, 10);
+        assert_eq!(n, 16);
+        assert_eq!(t, 31);
+        assert_eq!(e, 25);
+        assert_eq!(c, 8);
+        assert_eq!(m, 15);
     }
 }

@@ -3,8 +3,8 @@
  "source_hashes": {
   "person_place_graph_source": "0917d8edad72f5d5",
   "researcher_decisions_g6": "e72e2d373c2678fd",
-  "westkust_places_v2": "166aaeb177afd606",
-  "viz_data": "43f9271175ed9135",
+  "westkust_places_v2": "9399cd29562ebbea",
+  "viz_data": "b32e31a79f188644",
   "enclosure_data": "1b208454febc84d1"
  },
  "metadata": {
@@ -192,7 +192,9 @@
    "PL-BANDA": "PL-BANDA",
    "BANDA": "PL-BANDA",
    "PL-KAAP": "PL-KAAP",
-   "KAAP": "PL-KAAP"
+   "KAAP": "PL-KAAP",
+   "PL-LIMA_PULUH_KOTA": "PL-LIMA_PULUH_KOTA",
+   "LIMA_PULUH_KOTA": "PL-LIMA_PULUH_KOTA"
   },
   "domains": [
    {
@@ -202,8 +204,8 @@
    },
    {
     "id": "PANGLIMA_REGEN",
-    "label": "Transformasi Panglima → Regen (Padang–Salido–Painan–Indrapura, 1665–1759)",
-    "description": "Perbandingan 12 Penghulu Padang, 8 Penghulu Salido (4+4), Hooft Regent Painan, 20 Mantri Indrapura, recognitie VOC, serta pemisahan 5 homonim Radja Alam."
+    "label": "Transformasi Panglima → Regen (Barus–Indrapura & Rantau Timur, 1665–1775)",
+    "description": "Koridor Tengah–Selatan (12/8 Penghulu & 20 Mantri), Koridor Utara (Pariaman 12 Regenten, Tiku 6 Penghulu, Barus Hulu–Hilir, poros Agam), serta Rantau Timur Lima Puluh Kota–Patapahan–Kampar–Siak."
    },
    {
     "id": "PAINAN_PASISIA",
@@ -316,7 +318,7 @@
    "license": "CC-BY-4.0",
    "citation": "Ikbal, M. (2026). Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra (Graf v2). Silida.org.",
    "persistent_project_url": "https://silida.org/atlas/riset/graf/",
-   "external_uri_status": "INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_15_OF_55",
+   "external_uri_status": "INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_15_OF_56",
    "care_principles": {
     "collective_benefit": "Membuka jejak aktor lokal, perempuan adat, dan komunitas nagari tanpa memusatkan sejarah pada narasi kolonial tunggal.",
     "authority_to_control": "Memisahkan istilah administratif VOC dari gelar adat Minangkabau melalui atribut term_origin dan menjaga batas ranah studi.",
@@ -325,7 +327,7 @@
    },
    "epistemic_audit_counts": {
     "nodes_by_tier": {
-     "KORPUS_CETAK": 636,
+     "KORPUS_CETAK": 638,
      "KANDIDAT_G6": 45,
      "REVIEWED_G6": 11,
      "HTR_UNCHECKED": 219,
@@ -337,7 +339,7 @@
     "edges_by_tier": {
      "KANDIDAT_G6": 246,
      "REVIEWED_G6": 40,
-     "KORPUS_CETAK": 1314,
+     "KORPUS_CETAK": 1318,
      "HTR_UNCHECKED": 560,
      "HTR_DIVERIFIKASI_PENELITI": 338,
      "TRANSKRIPSI_PENELITI_DOCX": 130,
@@ -602,8 +604,8 @@
     "esta_location_id": "ESTA_292"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 369,
-   "connected_edge_count": 540
+   "connected_node_count": 370,
+   "connected_edge_count": 541
   },
   {
    "place_id": "PL-BAROS",
@@ -1469,8 +1471,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 11,
-   "connected_edge_count": 14
+   "connected_node_count": 12,
+   "connected_edge_count": 15
   },
   {
    "place_id": "PL-MALAKA",
@@ -1492,8 +1494,8 @@
     "esta_location_id": "ESTA_225"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 13,
-   "connected_edge_count": 19
+   "connected_node_count": 14,
+   "connected_edge_count": 20
   },
   {
    "place_id": "PL-SILEBAR",
@@ -1827,6 +1829,33 @@
    "external_authority_status": "UNLINKED_COLONIAL_EXILE",
    "connected_node_count": 2,
    "connected_edge_count": 3
+  },
+  {
+   "place_id": "PL-LIMA_PULUH_KOTA",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Lima Puluh Kota (Luhak nan Bungsu)",
+   "source_variants": [
+    "Lima Puluh Kota",
+    "Lima Poeloe Koto",
+    "Vijftig Cottas",
+    "Taram",
+    "Payakumbuh",
+    "Suliki"
+   ],
+   "zone": "DAREK",
+   "lat": -0.22,
+   "lon": 100.63,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Luhak nan Bungsu yang hampir tidak tampak di HTR VOC Padang (hanya GM V:227 tahun 1688) karena arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak (Westenenk 1918).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMA_PULUH_KOTA",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
   }
  ],
  "nodes": [
@@ -2253,8 +2282,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 369,
-   "connected_edge_count": 540
+   "connected_node_count": 370,
+   "connected_edge_count": 541
   },
   {
    "key": "PL-BAROS",
@@ -3842,8 +3871,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 11,
-   "connected_edge_count": 14
+   "connected_node_count": 12,
+   "connected_edge_count": 15
   },
   {
    "key": "PL-MALAKA",
@@ -3887,8 +3916,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 13,
-   "connected_edge_count": 19
+   "connected_node_count": 14,
+   "connected_edge_count": 20
   },
   {
    "key": "PL-SILEBAR",
@@ -4496,6 +4525,54 @@
    "term_origin": "TOPONYM",
    "connected_node_count": 2,
    "connected_edge_count": 3
+  },
+  {
+   "key": "PL-LIMA_PULUH_KOTA",
+   "kind": "PLACE",
+   "label": "Lima Puluh Kota (Luhak nan Bungsu)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "DAREK",
+   "lat": -0.22,
+   "lon": 100.63,
+   "place_id": "PL-LIMA_PULUH_KOTA",
+   "place_ids": [
+    "PL-LIMA_PULUH_KOTA"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMA_PULUH_KOTA",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Lima Puluh Kota",
+    "Lima Poeloe Koto",
+    "Vijftig Cottas",
+    "Taram",
+    "Payakumbuh",
+    "Suliki"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Luhak nan Bungsu yang hampir tidak tampak di HTR VOC Padang (hanya GM V:227 tahun 1688) karena arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak (Westenenk 1918).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Lima Puluh Kota (Luhak nan Bungsu)",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
   },
   {
    "key": "ACT-CAND-000001",
@@ -31634,6 +31711,37 @@
    "gender": "UNSPECIFIED",
    "role_category": "ADAT_RULER_OR_TITLEHOLDER",
    "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:LIMA_PULUH_KOTA_1688",
+   "kind": "ACTOR",
+   "label": "Hoofdnegeri Lima Puluh Kota & Poros Patapahan (1688–1764)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-LIMA_PULUH_KOTA",
+   "place_ids": [
+    "PL-LIMA_PULUH_KOTA",
+    "PL-SIAK_KUANTAN",
+    "PL-PADANG",
+    "PL-MALAKA"
+   ],
+   "year_start": 1688,
+   "year_end": 1764,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "anti_conflation_note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Hoofdnegeri Lima Puluh Kota & Poros Patapahan (1688–1764)",
+   "gender": "UNSPECIFIED",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "UNCLASSIFIED"
   },
   {
    "key": "POL:AIR_HAJI_SOEKOE_1710",
@@ -90191,6 +90299,114 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "PNORTH-POL:LIMA_PULUH_KOTA_1688-PL-LIMA_PULUH_KOTA",
+   "source": "POL:LIMA_PULUH_KOTA_1688",
+   "target": "PL-LIMA_PULUH_KOTA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1688–1764)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-LIMA_PULUH_KOTA"
+   ],
+   "year_start": 1688,
+   "year_end": 1764,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "quote": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "anti_conflation_note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "PNORTH-POL:LIMA_PULUH_KOTA_1688-PL-SIAK_KUANTAN",
+   "source": "POL:LIMA_PULUH_KOTA_1688",
+   "target": "PL-SIAK_KUANTAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1688–1764)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SIAK_KUANTAN"
+   ],
+   "year_start": 1688,
+   "year_end": 1764,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "quote": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "anti_conflation_note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "PNORTH-POL:LIMA_PULUH_KOTA_1688-PL-PADANG",
+   "source": "POL:LIMA_PULUH_KOTA_1688",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1688–1764)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1688,
+   "year_end": 1764,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "quote": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "anti_conflation_note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "PNORTH-POL:LIMA_PULUH_KOTA_1688-PL-MALAKA",
+   "source": "POL:LIMA_PULUH_KOTA_1688",
+   "target": "PL-MALAKA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Pasisia Tengah–Utara (1688–1764)",
+   "domain": "PANGLIMA_REGEN",
+   "domains": [
+    "PANGLIMA_REGEN",
+    "PAINAN_PASISIA",
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-MALAKA"
+   ],
+   "year_start": 1688,
+   "year_end": 1764,
+   "source_corpus": "PASISIA_UTARA_CURATED",
+   "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
+   "quote": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "anti_conflation_note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "SPR-POL:AIR_HAJI_SOEKOE_1710-PL-AIR_HAJI",
    "source": "POL:AIR_HAJI_SOEKOE_1710",
    "target": "PL-AIR_HAJI",
@@ -107287,6 +107503,89 @@
     "PL-SUNGAI_PAGU"
    ],
    "locator": "NA 8564_0133"
+  },
+  {
+   "id": "TL-1683-PATAPAHAN-DATO-BENDAHARA",
+   "year": 1683,
+   "date_label": "1 Mei – 8 Sep 1683",
+   "title": "Dato Bendahara Patapahan menolak surat Laksamana Johor, melapor ke Pagaruyung, dan menerima surat Gubernur Malaka",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-SIAK_KUANTAN",
+    "PL-MALAKA",
+    "PL-PAGARUYUNG"
+   ],
+   "locator": "NA 8589_0076, 0103"
+  },
+  {
+   "id": "TL-1686-TIKU-EERSTE-REGENT",
+   "year": 1686,
+   "date_label": "12 Apr 1686",
+   "title": "Panglima Radja Ebrahim dirumuskan sebagai 'eerste regent representerende d'E. Comp.' di Tiku bersama dewan 6 penghulu",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-TIKU",
+    "PL-PARIAMAN"
+   ],
+   "locator": "NA 8491_0019; CD6 L3221"
+  },
+  {
+   "id": "TL-1688-LIMA-PULUH-KOTA-EMAS",
+   "year": 1688,
+   "date_label": "27 Des 1688",
+   "title": "Di tengah konflik tol Ulakan–Agam, hoofdnegeri van de Lima Puluh Kota tercatat berkeinginan memasok emas ke Padang",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "KORPUS_CETAK",
+   "place_ids": [
+    "PL-LIMA_PULUH_KOTA",
+    "PL-ULAKAN",
+    "PL-AGAM",
+    "PL-PADANG"
+   ],
+   "locator": "GM V:227 (L10761–10780)"
+  },
+  {
+   "id": "TL-1712-BARUS-PARIAMAN-TIKU",
+   "year": 1712,
+   "date_label": "1712–1721",
+   "title": "Daur-ulang putra Radja Lelewangsa sebagai Radja Baros; pemakzulan & pardon Radja Ibrahim van Batoe di Pariaman; kontrak Radja Malaspa di Tiku",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-BAROS",
+    "PL-PARIAMAN",
+    "PL-TIKU"
+   ],
+   "locator": "NA 8503_0062, 0100; NA 8510_0060"
+  },
+  {
+   "id": "TL-1731-BARUS-BEQUAAMSTE",
+   "year": 1731,
+   "date_label": "1731",
+   "title": "Residen Barus menilai Orang Kaya Balee paling cakap (bequaamste) tetapi menunda pengangkatan penuh demi sekutu lama Radja Baros",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-BAROS"
+   ],
+   "locator": "NA 8524_0218, 0395"
+  },
+  {
+   "id": "TL-1752-PATAPAHAN-BLOKADE",
+   "year": 1752,
+   "date_label": "1750–1764",
+   "title": "VOC Padang mendesak penutupan jalur Patapahan agar emas gunung tidak mengalir ke Siak–Malaka, sementara Radja Alam Siak berperang di Kampar (1761)",
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "place_ids": [
+    "PL-LIMA_PULUH_KOTA",
+    "PL-SIAK_KUANTAN",
+    "PL-MALAKA",
+    "PL-PADANG"
+   ],
+   "locator": "NA 8552_0360; NA 8569_0087; NA 8651_0039"
   }
  ],
  "colonial_malfeasance_cases": [
@@ -108706,24 +109005,25 @@
     {
      "decade": "1680-an",
      "start_year": 1680,
-     "n_edges": 419,
-     "active_places": 45,
-     "unique_locators": 159,
-     "shannon_entropy_bits": 4.636,
-     "effective_places_n1": 24.87,
-     "evenness_j": 0.844,
-     "jsd_from_prev_bits": 0.182,
+     "n_edges": 423,
+     "active_places": 46,
+     "unique_locators": 160,
+     "shannon_entropy_bits": 4.652,
+     "effective_places_n1": 25.14,
+     "evenness_j": 0.842,
+     "jsd_from_prev_bits": 0.183,
      "by_domain": {
       "ENCLOSURE_SALIDO": 166,
       "PAGARUYUNG_RANTAU": 127,
-      "PAINAN_PASISIA": 126
+      "PAINAN_PASISIA": 126,
+      "PANGLIMA_REGEN": 4
      },
      "by_tier": {
       "GT_PAGEXML_NA": 6,
       "HTR_DIVERIFIKASI_PENELITI": 61,
       "HTR_UNCHECKED": 130,
       "KANDIDAT_G6": 20,
-      "KORPUS_CETAK": 190,
+      "KORPUS_CETAK": 194,
       "TRANSKRIPSI_PENELITI_DOCX": 12
      }
     },
@@ -108736,7 +109036,7 @@
      "shannon_entropy_bits": 4.263,
      "effective_places_n1": 19.21,
      "evenness_j": 0.831,
-     "jsd_from_prev_bits": 0.154,
+     "jsd_from_prev_bits": 0.156,
      "by_domain": {
       "ENCLOSURE_SALIDO": 77,
       "PAGARUYUNG_RANTAU": 34,
@@ -108954,10 +109254,10 @@
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 38,
-    "n_events_in_window": 2666,
-    "mean_per_bin": 70.1579,
-    "variance": 5439.4488,
-    "fano_factor": 77.5315
+    "n_events_in_window": 2670,
+    "mean_per_bin": 70.2632,
+    "variance": 5468.036,
+    "fano_factor": 77.8222
    },
    "archival_density_proxy": {
     "n_active_decades": 19,
@@ -108965,17 +109265,17 @@
     "spearman_rho_edges_vs_unique_locators": 0.9921
    },
    "ei_by_zone": {
-    "external_ties": 283,
+    "external_ties": 288,
     "internal_ties": 142,
-    "total_ties": 425,
-    "ei_index": 0.332
+    "total_ties": 430,
+    "ei_index": 0.34
    },
    "peak_entropy_decade": {
     "decade": "1680-an",
-    "shannon_entropy_bits": 4.636,
-    "effective_places_n1": 24.87,
-    "active_places": 45,
-    "n_edges": 419
+    "shannon_entropy_bits": 4.652,
+    "effective_places_n1": 25.14,
+    "active_places": 46,
+    "n_edges": 423
    },
    "formulas": {
     "hill_n1": "N1(t) = 2^H(t) menyatakan jumlah wilayah efektif setara pada dekade t.",
@@ -109028,6 +109328,20 @@
      "verified_or_print_ratio": 0.667,
      "absence_risk_score": 0.619,
      "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-LIMA_PULUH_KOTA",
+     "canonical_label": "Lima Puluh Kota (Luhak nan Bungsu)",
+     "zone": "DAREK",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 0,
+     "htr_unchecked_ratio": 0.0,
+     "verified_or_print_ratio": 1.0,
+     "absence_risk_score": 0.578,
+     "risk_band": "MODERATE"
     },
     {
      "place_id": "PL-KROONENBURG",
@@ -109198,20 +109512,6 @@
      "risk_band": "LOW"
     },
     {
-     "place_id": "PL-SIAK_KUANTAN",
-     "canonical_label": "Siak – Patapahan – Kuantan",
-     "zone": "RANTAU_TIMUR",
-     "actor_count": 6,
-     "female_actor_count": 1,
-     "edge_count": 14,
-     "unique_locators": 14,
-     "htr_unchecked_edges": 2,
-     "htr_unchecked_ratio": 0.143,
-     "verified_or_print_ratio": 0.857,
-     "absence_risk_score": 0.19,
-     "risk_band": "LOW"
-    },
-    {
      "place_id": "PL-AGAM",
      "canonical_label": "Agam",
      "zone": "DAREK",
@@ -109293,6 +109593,20 @@
      "htr_unchecked_ratio": 0.452,
      "verified_or_print_ratio": 0.333,
      "absence_risk_score": 0.158,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-SIAK_KUANTAN",
+     "canonical_label": "Siak – Patapahan – Kuantan",
+     "zone": "RANTAU_TIMUR",
+     "actor_count": 7,
+     "female_actor_count": 1,
+     "edge_count": 15,
+     "unique_locators": 15,
+     "htr_unchecked_edges": 2,
+     "htr_unchecked_ratio": 0.133,
+     "verified_or_print_ratio": 0.867,
+     "absence_risk_score": 0.152,
      "risk_band": "LOW"
     },
     {
@@ -109509,13 +109823,13 @@
      "place_id": "PL-PADANG",
      "canonical_label": "Padang",
      "zone": "PASISIA_TENGAH",
-     "actor_count": 213,
+     "actor_count": 214,
      "female_actor_count": 12,
-     "edge_count": 540,
-     "unique_locators": 356,
+     "edge_count": 541,
+     "unique_locators": 357,
      "htr_unchecked_edges": 110,
-     "htr_unchecked_ratio": 0.204,
-     "verified_or_print_ratio": 0.759,
+     "htr_unchecked_ratio": 0.203,
+     "verified_or_print_ratio": 0.76,
      "absence_risk_score": 0.071,
      "risk_band": "LOW"
     },
@@ -109674,20 +109988,6 @@
      "risk_band": "LOW"
     },
     {
-     "place_id": "PL-MALAKA",
-     "canonical_label": "Malaka",
-     "zone": "KOLONIAL_LUAR",
-     "actor_count": 10,
-     "female_actor_count": 1,
-     "edge_count": 19,
-     "unique_locators": 18,
-     "htr_unchecked_edges": 2,
-     "htr_unchecked_ratio": 0.105,
-     "verified_or_print_ratio": 0.842,
-     "absence_risk_score": 0.037,
-     "risk_band": "LOW"
-    },
-    {
      "place_id": "PL-ACEH",
      "canonical_label": "Aceh",
      "zone": "PASISIA_UTARA",
@@ -109699,6 +109999,20 @@
      "htr_unchecked_ratio": 0.106,
      "verified_or_print_ratio": 0.682,
      "absence_risk_score": 0.037,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-MALAKA",
+     "canonical_label": "Malaka",
+     "zone": "KOLONIAL_LUAR",
+     "actor_count": 11,
+     "female_actor_count": 1,
+     "edge_count": 20,
+     "unique_locators": 19,
+     "htr_unchecked_edges": 2,
+     "htr_unchecked_ratio": 0.1,
+     "verified_or_print_ratio": 0.85,
+     "absence_risk_score": 0.035,
      "risk_band": "LOW"
     },
     {
@@ -109759,9 +110073,9 @@
     }
    ],
    "summary": {
-    "total_places": 55,
+    "total_places": 56,
     "high_risk_places": 3,
-    "moderate_risk_places": 5,
+    "moderate_risk_places": 6,
     "low_risk_places": 47,
     "formula": "0.35*(1 - min(actor_count,10)/10) + 0.35*htr_unchecked_ratio + 0.30*(1 - min(unique_locators,8)/8)",
     "caution": "Skor tinggi menandakan silensi arsip VOC atau ketergantungan pada HTR_UNCHECKED, bukan ketiadaan kehidupan politik lokal."
@@ -109901,18 +110215,19 @@
    "by_place": {
     "PL-PAINAN": {
      "markov": {
-      "n_events_total": 12,
-      "n_coded_status": 12,
+      "n_events_total": 14,
+      "n_coded_status": 14,
       "status_counts": {
-       "voc_alliance": 11,
-       "independence": 1
+       "voc_alliance": 12,
+       "independence": 1,
+       "internal_conflict": 1
       },
-      "n_transitions": 11,
+      "n_transitions": 13,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 9
+        "count": 10
        },
        {
         "from": "independence",
@@ -109922,6 +110237,11 @@
        {
         "from": "voc_alliance",
         "to": "independence",
+        "count": 1
+       },
+       {
+        "from": "voc_alliance",
+        "to": "internal_conflict",
         "count": 1
        }
       ],
@@ -110076,18 +110396,23 @@
     },
     "PL-TIKU": {
      "markov": {
-      "n_events_total": 13,
-      "n_coded_status": 12,
+      "n_events_total": 14,
+      "n_coded_status": 13,
       "status_counts": {
        "aceh_dominion": 4,
-       "voc_alliance": 5,
+       "voc_alliance": 6,
        "internal_conflict": 3
       },
-      "n_transitions": 11,
+      "n_transitions": 12,
       "transitions": [
        {
         "from": "aceh_dominion",
         "to": "aceh_dominion",
+        "count": 3
+       },
+       {
+        "from": "voc_alliance",
+        "to": "voc_alliance",
         "count": 3
        },
        {
@@ -110098,11 +110423,6 @@
        {
         "from": "voc_alliance",
         "to": "internal_conflict",
-        "count": 2
-       },
-       {
-        "from": "voc_alliance",
-        "to": "voc_alliance",
         "count": 2
        },
        {
@@ -110154,16 +110474,16 @@
         "title": "Tiku ditundukkan usai pemberontakan terbuka dipicu faksi Aceh"
        },
        {
+        "year": 1686,
+        "status": "voc_alliance",
+        "source": "8491",
+        "title": "Panglima Radja Ebrahim dirumuskan sebagai eerste regent representerende d'E. Comp. di Tiku"
+       },
+       {
         "year": 1694,
         "status": "internal_conflict",
         "source": "gm-vol04-05",
         "title": "Vaandrig Joannes Sas, tokoh ekspedisi Nias 1693, dibunuh di Tiku"
-       },
-       {
-        "year": 1712,
-        "status": "voc_alliance",
-        "source": "8503",
-        "title": "Surat Melayu Panglima Padang dan Radja Parampoean kepada para penguasa Tiku: pemberitahuan"
        }
       ]
      },
@@ -110299,20 +110619,20 @@
     },
     "PL-PARIAMAN": {
      "markov": {
-      "n_events_total": 40,
-      "n_coded_status": 36,
+      "n_events_total": 41,
+      "n_coded_status": 37,
       "status_counts": {
        "aceh_dominion": 4,
-       "voc_alliance": 21,
+       "voc_alliance": 22,
        "internal_conflict": 10,
        "foreign_orbit": 1
       },
-      "n_transitions": 35,
+      "n_transitions": 36,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 14
+        "count": 15
        },
        {
         "from": "voc_alliance",
@@ -110495,20 +110815,20 @@
     },
     "PL-INDRAPURA": {
      "markov": {
-      "n_events_total": 36,
-      "n_coded_status": 33,
+      "n_events_total": 37,
+      "n_coded_status": 34,
       "status_counts": {
        "aceh_dominion": 2,
-       "voc_alliance": 16,
+       "voc_alliance": 17,
        "foreign_orbit": 9,
        "internal_conflict": 6
       },
-      "n_transitions": 32,
+      "n_transitions": 33,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 10
+        "count": 11
        },
        {
         "from": "voc_alliance",
@@ -110608,22 +110928,22 @@
       ]
      },
      "hawkes": {
-      "n_rows": 10,
+      "n_rows": 11,
       "by_evidence_tier": {
        "E3_METADATA_ONLY_OR_INSUFFICIENT": 2,
-       "E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED": 7,
+       "E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED": 8,
        "E0_CONFIRMED_DEFECT": 1
       },
       "by_precision": {
        "UNRESOLVED_BLANK": 1,
-       "exact_day": 4,
+       "exact_day": 5,
        "year": 2,
        "month": 2,
        "unknown": 1
       },
       "by_provenance": {
        "PROVENANCE_AMBIGUOUS": 2,
-       "CD_PRIMARY": 4,
+       "CD_PRIMARY": 5,
        "CD_INDEPENDENT": 4
       },
       "sample_events": [
@@ -110709,21 +111029,21 @@
     },
     "PL-SALIDO": {
      "markov": {
-      "n_events_total": 37,
-      "n_coded_status": 33,
+      "n_events_total": 40,
+      "n_coded_status": 36,
       "status_counts": {
-       "voc_alliance": 27,
+       "voc_alliance": 30,
        "voc_withdrawal": 2,
        "aceh_dominion": 1,
        "independence": 1,
        "internal_conflict": 2
       },
-      "n_transitions": 32,
+      "n_transitions": 35,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 21
+        "count": 24
        },
        {
         "from": "internal_conflict",
@@ -110949,19 +111269,19 @@
     },
     "PL-PADANG": {
      "markov": {
-      "n_events_total": 91,
-      "n_coded_status": 74,
+      "n_events_total": 93,
+      "n_coded_status": 76,
       "status_counts": {
        "internal_conflict": 22,
-       "voc_alliance": 50,
+       "voc_alliance": 52,
        "foreign_orbit": 2
       },
-      "n_transitions": 73,
+      "n_transitions": 75,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 34
+        "count": 36
        },
        {
         "from": "internal_conflict",
@@ -111124,17 +111444,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 532,
+      "n_dated_edges": 533,
       "year_span": [
        1600,
        1782
       ],
-      "unique_locators": 356,
-      "fano_5y": 23.41,
+      "unique_locators": 357,
+      "fano_5y": 23.4,
       "by_tier": {
        "KANDIDAT_G6": 18,
        "REVIEWED_G6": 8,
-       "KORPUS_CETAK": 332,
+       "KORPUS_CETAK": 333,
        "HTR_UNCHECKED": 110,
        "TRANSKRIPSI_PENELITI_DOCX": 5,
        "HTR_DIVERIFIKASI_PENELITI": 61,
@@ -111145,20 +111465,20 @@
     },
     "PL-BAROS": {
      "markov": {
-      "n_events_total": 19,
-      "n_coded_status": 19,
+      "n_events_total": 21,
+      "n_coded_status": 21,
       "status_counts": {
        "independence": 1,
        "internal_conflict": 5,
-       "voc_alliance": 12,
+       "voc_alliance": 14,
        "voc_withdrawal": 1
       },
-      "n_transitions": 18,
+      "n_transitions": 20,
       "transitions": [
        {
         "from": "voc_alliance",
         "to": "voc_alliance",
-        "count": 8
+        "count": 10
        },
        {
         "from": "internal_conflict",
@@ -111238,17 +111558,17 @@
       ]
      },
      "hawkes": {
-      "n_rows": 15,
+      "n_rows": 14,
       "by_evidence_tier": {
-       "E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED": 14,
+       "E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED": 13,
        "E0_CONFIRMED_DEFECT": 1
       },
       "by_precision": {
-       "exact_day": 12,
+       "exact_day": 11,
        "range": 3
       },
       "by_provenance": {
-       "CD_PRIMARY": 13,
+       "CD_PRIMARY": 12,
        "CD_INDEPENDENT": 1,
        "CD_PARTIAL": 1
       },
@@ -111278,18 +111598,6 @@
         "provenance_status": "CD_PRIMARY"
        },
        {
-        "event_id": "EVT-1679-CD3-208-e635",
-        "location": "Barus",
-        "event_date_raw": "20 November 1679",
-        "title": "Baros perbarui traktat 1668, 1670, 1673",
-        "action_source_term": "Baros perbarui traktat 1668, 1670, 1673",
-        "event_type": "perjanjian",
-        "source_document": "CD3",
-        "evidence_tier": "E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED",
-        "precision_status": "exact_day",
-        "provenance_status": "CD_PRIMARY"
-       },
-       {
         "event_id": "EVT-1681-1681-971-dae1",
         "location": "Barus",
         "event_date_raw": "10 Juni 1681",
@@ -111311,6 +111619,18 @@
         "source_document": "CD3",
         "evidence_tier": "E0_CONFIRMED_DEFECT",
         "precision_status": "exact_day",
+        "provenance_status": "CD_PRIMARY"
+       },
+       {
+        "event_id": "EVT-1681-CD3-244-1165",
+        "location": "Barus",
+        "event_date_raw": "27 Januari - 31 Maret 1681",
+        "title": "Ampliatie: radja Ilir ketahuan sembunyikan agen Aceh, ditahan, wafat",
+        "action_source_term": "Ampliatie: radja Ilir ketahuan sembunyikan agen Aceh, ditahan, w",
+        "event_type": "konflik",
+        "source_document": "CD3",
+        "evidence_tier": "E2_PROVENANCE_AUDITED_NOT_SOURCE_REVERIFIED",
+        "precision_status": "range",
         "provenance_status": "CD_PRIMARY"
        }
       ]
@@ -113018,16 +113338,16 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 14,
+      "n_dated_edges": 15,
       "year_span": [
        1663,
        1758
       ],
-      "unique_locators": 14,
-      "fano_5y": 1.63,
+      "unique_locators": 15,
+      "fano_5y": 1.81,
       "by_tier": {
        "HTR_UNCHECKED": 2,
-       "KORPUS_CETAK": 11,
+       "KORPUS_CETAK": 12,
        "HTR_DIVERIFIKASI_PENELITI": 1
       }
      }
@@ -113049,16 +113369,16 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 19,
+      "n_dated_edges": 20,
       "year_span": [
        1663,
        1779
       ],
-      "unique_locators": 18,
-      "fano_5y": 2.29,
+      "unique_locators": 19,
+      "fano_5y": 2.27,
       "by_tier": {
        "KANDIDAT_G6": 1,
-       "KORPUS_CETAK": 16,
+       "KORPUS_CETAK": 17,
        "HTR_UNCHECKED": 2
       }
      }
@@ -113775,19 +114095,48 @@
        "HTR_UNCHECKED": 1
       }
      }
+    },
+    "PL-LIMA_PULUH_KOTA": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1688,
+       1688
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "KORPUS_CETAK": 1
+      }
+     }
     }
    }
   },
   "dh_typology_summary": {
    "gender_breakdown": {
     "MAN": 159,
-    "UNSPECIFIED": 795,
+    "UNSPECIFIED": 796,
     "COLLECTIVE": 85,
     "WOMAN": 23
    },
    "role_category_breakdown": {
     "ADAT_RULER_OR_TITLEHOLDER": 437,
-    "UNSPECIFIED": 175,
+    "UNSPECIFIED": 176,
     "ADAT_COUNCIL_OR_SUKU": 65,
     "VOC_OFFICIAL_OR_STAFF": 14,
     "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 21,
@@ -113797,17 +114146,17 @@
    },
    "term_origin_breakdown": {
     "ADAT_LOCAL_TITLE": 500,
-    "UNCLASSIFIED": 415,
+    "UNCLASSIFIED": 416,
     "VOC_COLONIAL_TERM": 108,
     "MIXED": 39
    },
-   "directed_edges_count": 1772,
+   "directed_edges_count": 1776,
    "undirected_edges_count": 919,
    "direction_basis_breakdown": {
     "candidate_hypothesis_undirected": 127,
     "co_occurrence_undirected": 353,
     "structural_separation_undirected": 11,
-    "actor_or_evidence_to_locus": 1327,
+    "actor_or_evidence_to_locus": 1331,
     "kinship_anchor_to_relative": 55,
     "temporal_title_sequence": 199,
     "descent_claim_direction": 1,
@@ -113913,7 +114262,7 @@
    "HTR-P1-05": "8488_0403",
    "HTR-P1-16C": "8490_0270"
   },
-  "place_registry_v2_count": 55,
+  "place_registry_v2_count": 56,
   "gt_pagexml_count": 17,
   "voc_misconduct_count": 23,
   "colonial_foreign_malfeasance_count": 20,
@@ -113992,28 +114341,28 @@
   ]
  },
  "summary": {
-  "total_places": 55,
-  "total_nodes": 1117,
-  "actor_and_event_nodes": 1062,
-  "total_active_edges": 2691,
+  "total_places": 56,
+  "total_nodes": 1119,
+  "actor_and_event_nodes": 1063,
+  "total_active_edges": 2695,
   "total_audit_edges": 5,
   "domains_breakdown": {
    "PAINAN_PASISIA": 547,
    "ENCLOSURE_SALIDO": 289,
-   "PAGARUYUNG_RANTAU": 217,
+   "PAGARUYUNG_RANTAU": 218,
    "G6_BASELINE": 56,
-   "PANGLIMA_REGEN": 8
+   "PANGLIMA_REGEN": 9
   },
   "epistemic_breakdown": {
    "KANDIDAT_G6": 246,
    "REVIEWED_G6": 40,
-   "KORPUS_CETAK": 1314,
+   "KORPUS_CETAK": 1318,
    "HTR_UNCHECKED": 560,
    "HTR_DIVERIFIKASI_PENELITI": 338,
    "TRANSKRIPSI_PENELITI_DOCX": 130,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 17
   },
-  "timeline_events": 85
+  "timeline_events": 91
  }
 }

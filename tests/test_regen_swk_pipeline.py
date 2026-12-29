@@ -22,8 +22,8 @@ BANNED_RE = re.compile(
 class RegenSwkPipelineTests(unittest.TestCase):
     def test_python_etl_transcriptions_and_sweep(self):
         trans = json.loads((DATA_DIR / "regen_transcriptions.json").read_text(encoding="utf-8"))
-        self.assertEqual(trans["total_scans"], 14)
-        self.assertEqual(trans["translated_scans_count"], 14)
+        self.assertEqual(trans["total_scans"], 20)
+        self.assertEqual(trans["translated_scans_count"], 20)
         doc_ids = {it["doc_id"] for it in trans["items"]}
         self.assertIn("NL-HaNA_1.04.02_8505_0029", doc_ids)
         self.assertIn("NL-HaNA_1.04.02_8526_0080", doc_ids)
@@ -43,18 +43,18 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
         bundle = json.loads((OUT_DIR / "regen_bundle.json").read_text(encoding="utf-8"))
-        self.assertEqual(bundle["summary"]["nodes_count"], 9)
-        self.assertEqual(bundle["summary"]["transitions_count"], 18)
-        self.assertEqual(bundle["summary"]["elites_count"], 16)
-        self.assertEqual(bundle["summary"]["councils_count"], 4)
-        self.assertEqual(bundle["summary"]["mechanisms_count"], 10)
+        self.assertEqual(bundle["summary"]["nodes_count"], 16)
+        self.assertEqual(bundle["summary"]["transitions_count"], 31)
+        self.assertEqual(bundle["summary"]["elites_count"], 25)
+        self.assertEqual(bundle["summary"]["councils_count"], 8)
+        self.assertEqual(bundle["summary"]["mechanisms_count"], 15)
 
         for tr in bundle["transitions"]:
             self.assertIsNone(BANNED_RE.search(tr["title"] + " " + tr["summary"]), tr["event_id"])
 
         geo = json.loads((OUT_DIR / "regen_map.geojson").read_text(encoding="utf-8"))
         self.assertEqual(geo["type"], "FeatureCollection")
-        self.assertEqual(len(geo["features"]), 9)
+        self.assertEqual(len(geo["features"]), 16)
 
     def test_astro_dist_built_with_bundle_and_geojson(self):
         self.assertTrue((DIST_DIR / "index.html").is_file(), "Astro dist/index.html missing")
