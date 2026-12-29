@@ -1,7 +1,7 @@
 {
   "corpus": {
-    "holders": 575,
-    "edges": 510,
+    "holders": 584,
+    "edges": 516,
     "places": 55
   },
   "exp1_time_warping": [
@@ -12,34 +12,34 @@
       "share_1705_1717_pct": 6.03,
       "share_1765_1799_pct": 17.09,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 21.45
+      "p95_holders_per_unit_y": 21.35
     },
     {
       "alpha": 0.5,
       "strictly_monotone": true,
       "min_dy_per_year": 0.4523,
-      "share_1705_1717_pct": 16.59,
-      "share_1765_1799_pct": 9.46,
+      "share_1705_1717_pct": 16.56,
+      "share_1765_1799_pct": 9.53,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 20.25
+      "p95_holders_per_unit_y": 20.15
     },
     {
       "alpha": 0.65,
       "strictly_monotone": true,
       "min_dy_per_year": 0.3166,
-      "share_1705_1717_pct": 19.76,
-      "share_1765_1799_pct": 7.17,
+      "share_1705_1717_pct": 19.72,
+      "share_1765_1799_pct": 7.27,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 20.5
+      "p95_holders_per_unit_y": 20.25
     },
     {
       "alpha": 0.75,
       "strictly_monotone": true,
       "min_dy_per_year": 0.2261,
-      "share_1705_1717_pct": 21.87,
-      "share_1765_1799_pct": 5.64,
+      "share_1705_1717_pct": 21.83,
+      "share_1765_1799_pct": 5.76,
       "max_holders_per_unit_y": 33,
-      "p95_holders_per_unit_y": 20.3
+      "p95_holders_per_unit_y": 20.15
     }
   ],
   "exp2_2d_layouts": {
@@ -64,7 +64,7 @@
         "total_edge_len_px": 26278.0,
         "canvas_w": 2504.2,
         "canvas_h": 3850.0,
-        "runtime_ms": 4.2
+        "runtime_ms": 4.21
       },
       "igraph_sugiyama_vpsc": {
         "n_nodes": 94,
@@ -75,7 +75,7 @@
         "total_edge_len_px": 53932.0,
         "canvas_w": 11627.0,
         "canvas_h": 3850.0,
-        "runtime_ms": 1.82
+        "runtime_ms": 1.73
       },
       "igraph_component_sugiyama": {
         "n_nodes": 94,
@@ -86,53 +86,53 @@
         "total_edge_len_px": 11143.3,
         "canvas_w": 9828.2,
         "canvas_h": 2116.0,
-        "runtime_ms": 1.69
+        "runtime_ms": 1.56
       }
     },
     "kin_forest_94": {
       "baseline_role_grid": {
-        "n_nodes": 148,
-        "n_edges": 86,
-        "edge_crossings": 88,
+        "n_nodes": 152,
+        "n_edges": 88,
+        "edge_crossings": 93,
         "card_overlaps": 0,
-        "mean_edge_len_px": 1482.4,
-        "total_edge_len_px": 127487.9,
+        "mean_edge_len_px": 1476.1,
+        "total_edge_len_px": 129897.1,
         "canvas_w": 1196.0,
-        "canvas_h": 10378.0,
-        "runtime_ms": 0.22
+        "canvas_h": 10480.0,
+        "runtime_ms": 0.17
       },
       "scipy_barycenter_vpsc": {
-        "n_nodes": 148,
-        "n_edges": 86,
-        "edge_crossings": 23,
+        "n_nodes": 152,
+        "n_edges": 88,
+        "edge_crossings": 32,
         "card_overlaps": 0,
-        "mean_edge_len_px": 546.6,
-        "total_edge_len_px": 47007.2,
-        "canvas_w": 2720.1,
-        "canvas_h": 4258.0,
-        "runtime_ms": 4.13
+        "mean_edge_len_px": 546.4,
+        "total_edge_len_px": 48080.5,
+        "canvas_w": 2763.0,
+        "canvas_h": 4462.0,
+        "runtime_ms": 4.29
       },
       "igraph_sugiyama_vpsc": {
-        "n_nodes": 148,
-        "n_edges": 86,
-        "edge_crossings": 3,
+        "n_nodes": 152,
+        "n_edges": 88,
+        "edge_crossings": 2,
         "card_overlaps": 0,
-        "mean_edge_len_px": 568.3,
-        "total_edge_len_px": 48871.9,
-        "canvas_w": 24620.0,
-        "canvas_h": 4258.0,
-        "runtime_ms": 1.35
+        "mean_edge_len_px": 626.6,
+        "total_edge_len_px": 55138.0,
+        "canvas_w": 24864.0,
+        "canvas_h": 4462.0,
+        "runtime_ms": 1.32
       },
       "igraph_component_sugiyama": {
-        "n_nodes": 148,
-        "n_edges": 86,
+        "n_nodes": 152,
+        "n_edges": 88,
         "edge_crossings": 0,
         "card_overlaps": 0,
-        "mean_edge_len_px": 265.0,
-        "total_edge_len_px": 22794.1,
-        "canvas_w": 42237.2,
+        "mean_edge_len_px": 263.0,
+        "total_edge_len_px": 23140.1,
+        "canvas_w": 43238.4,
         "canvas_h": 280.0,
-        "runtime_ms": 1.95
+        "runtime_ms": 1.96
       }
     },
     "salido_all": {
@@ -145,7 +145,7 @@
         "total_edge_len_px": 6026.9,
         "canvas_w": 952.0,
         "canvas_h": 1912.0,
-        "runtime_ms": 0.06
+        "runtime_ms": 0.04
       },
       "scipy_barycenter_vpsc": {
         "n_nodes": 33,
@@ -183,46 +183,46 @@
     },
     "full_non_isolates_301": {
       "baseline_role_grid": {
-        "n_nodes": 348,
-        "n_edges": 314,
-        "edge_crossings": 674,
+        "n_nodes": 352,
+        "n_edges": 316,
+        "edge_crossings": 676,
         "card_overlaps": 0,
-        "mean_edge_len_px": 1497.1,
-        "total_edge_len_px": 470087.9,
+        "mean_edge_len_px": 1499.3,
+        "total_edge_len_px": 473790.7,
         "canvas_w": 1196.0,
-        "canvas_h": 16498.0,
-        "runtime_ms": 0.44
+        "canvas_h": 16600.0,
+        "runtime_ms": 0.38
       },
       "scipy_barycenter_vpsc": {
-        "n_nodes": 348,
-        "n_edges": 314,
-        "edge_crossings": 845,
+        "n_nodes": 352,
+        "n_edges": 316,
+        "edge_crossings": 866,
         "card_overlaps": 0,
-        "mean_edge_len_px": 725.2,
-        "total_edge_len_px": 227726.0,
-        "canvas_w": 4808.0,
-        "canvas_h": 8746.0,
-        "runtime_ms": 13.66
+        "mean_edge_len_px": 734.9,
+        "total_edge_len_px": 232235.6,
+        "canvas_w": 4808.5,
+        "canvas_h": 8950.0,
+        "runtime_ms": 13.97
       },
       "igraph_sugiyama_vpsc": {
-        "n_nodes": 348,
-        "n_edges": 314,
-        "edge_crossings": 407,
+        "n_nodes": 352,
+        "n_edges": 316,
+        "edge_crossings": 413,
         "card_overlaps": 0,
-        "mean_edge_len_px": 2282.1,
-        "total_edge_len_px": 716587.1,
-        "canvas_w": 36959.4,
-        "canvas_h": 8746.0,
-        "runtime_ms": 8.98
+        "mean_edge_len_px": 2379.1,
+        "total_edge_len_px": 751806.1,
+        "canvas_w": 37665.3,
+        "canvas_h": 8950.0,
+        "runtime_ms": 9.25
       },
       "igraph_component_sugiyama": {
-        "n_nodes": 348,
-        "n_edges": 314,
+        "n_nodes": 352,
+        "n_edges": 316,
         "edge_crossings": 52,
         "card_overlaps": 0,
-        "mean_edge_len_px": 284.2,
-        "total_edge_len_px": 89243.6,
-        "canvas_w": 36901.0,
+        "mean_edge_len_px": 283.5,
+        "total_edge_len_px": 89589.6,
+        "canvas_w": 37902.2,
         "canvas_h": 2728.0,
         "runtime_ms": 6.24
       }
@@ -231,28 +231,28 @@
   "exp3_3d_layout": {
     "r_min_3d": 2.4,
     "v1_linear_spiral": {
-      "collisions_3d": 1367,
+      "collisions_3d": 1389,
       "min_pair_dist_3d": 0.551,
-      "mean_kin_edge_3d_len": 17.08,
-      "mean_anchor_drift": 0.54,
+      "mean_kin_edge_3d_len": 17.93,
+      "mean_anchor_drift": 0.53,
       "runtime_ms": 0.0
     },
     "v2_warped_stress_kdtree": {
       "collisions_3d": 0,
-      "min_pair_dist_3d": 2.401,
-      "mean_kin_edge_3d_len": 6.36,
-      "mean_anchor_drift": 8.85,
-      "runtime_ms": 71.23
+      "min_pair_dist_3d": 2.402,
+      "mean_kin_edge_3d_len": 6.99,
+      "mean_anchor_drift": 8.78,
+      "runtime_ms": 71.64
     }
   },
   "exp4_decomposition": {
-    "total_holders": 575,
-    "stratum_a_kin_nodes": 148,
+    "total_holders": 584,
+    "stratum_a_kin_nodes": 152,
     "stratum_b_chain_non_kin": 200,
-    "stratum_c_isolates_raw": 227,
-    "stratum_c_super_nodes": 66,
-    "initial_nodes_after_folding": 414,
-    "visual_load_reduction_pct": 28.0,
+    "stratum_c_isolates_raw": 232,
+    "stratum_c_super_nodes": 67,
+    "initial_nodes_after_folding": 419,
+    "visual_load_reduction_pct": 28.3,
     "top_super_nodes": [
       {
         "place_id": "PLACE:PADANG",
@@ -285,12 +285,12 @@
         "n_isolates": 9
       },
       {
-        "place_id": "PLACE:SURUASO",
+        "place_id": "PLACE:INDRAPURA",
         "era": "1705-1764",
-        "n_isolates": 8
+        "n_isolates": 9
       },
       {
-        "place_id": "PLACE:PRIAMAN",
+        "place_id": "PLACE:SURUASO",
         "era": "1705-1764",
         "n_isolates": 8
       }

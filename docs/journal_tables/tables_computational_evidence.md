@@ -62,4 +62,4 @@
 ## Audit Integritas Lintas-Aplikasi (`Canonical Crosswalk`)
 
 - **Status:** `all_checks_passed = True` (`missing_refs = 0`, `ranji_confirmed_leaks = 0`)
-- **Cakupan:** Ranji 3D (`578` pemegang, `87` kin_edges) × Graf 2.1 (`1195` simpul, `2907` tepi) × `/regen/` (`22` wilayah, `84` transisi, `51` elite).
+- **Cakupan:** Ranji 3D (`587` pemegang, `89` kin_edges) × Graf 2.1 (`1209` simpul, `2952` tepi) × `/regen/` (`22` wilayah, `88` transisi, `51` elite).
