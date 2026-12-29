@@ -12,15 +12,15 @@ const { glossary, sweep, transCount } = Astro.props as {
   <div class="section-head">
     <h2>
       <RegenIcon name="scale" size={20} />
-      5. Glosarium Jabatan VOC–WNT &amp; Indeks Pencarian HTR ({sweep.total_scans} Hit)
+      6. Glosarium Jabatan VOC–WNT &amp; Indeks Pencarian HTR ({sweep.total_scans} Hit)
     </h2>
-    <span class="meta">{glossary.terms.length} istilah · {transCount} berkas paralel · {sweep.scanned_zips} bundel zip SWK</span>
+    <span class="meta">{glossary.terms.length} istilah · {transCount} berkas paralel · {sweep.distinct_inventories} bundel arsip</span>
   </div>
 
   <div class="sweep-panel">
     <div class="sweep-head">
       <div>
-        <div class="panel-kicker mono">INDEKS SAPUAN HTR PEMERINTAHAN PESISIR (inv. 8490–8568)</div>
+        <div class="panel-kicker mono">INDEKS SAPUAN HTR (SWK 8490–8568 &amp; MALAKA–SIAK 8064, 8589–8651)</div>
         <h3>Cari Istilah Jabatan, Kriteria, &amp; Recognitie</h3>
       </div>
       <div class="sweep-controls">

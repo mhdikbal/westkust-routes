@@ -1,11 +1,12 @@
 ---
 import RegenIcon from './RegenIcon.astro';
 
-const { elites, transitions, mechanisms, transcriptions = [] } = Astro.props as {
+const { elites, transitions, mechanisms, transcriptions = [], eastCoastExtracts = [] } = Astro.props as {
   elites: any[];
   transitions: any[];
   mechanisms: any[];
   transcriptions?: any[];
+  eastCoastExtracts?: any[];
 };
 
 function findScan(locator: string) {
@@ -18,10 +19,10 @@ function findScan(locator: string) {
   <div class="section-head">
     <h2>
       <RegenIcon name="crown" size={20} />
-      3. Dossier Prosopografi Tokoh, Tonggak Transisi, &amp; Mekanisme <em>Recognitie</em>
+      4. Dossier Tokoh, Tonggak Transisi, Mekanisme VOC, &amp; Arsip Pantai Timur
     </h2>
     <div class="bio-head-actions">
-      <span class="meta">{elites.length} tokoh · {transitions.length} transisi · {mechanisms.length} perangkat kolonial</span>
+      <span class="meta">{elites.length} tokoh · {transitions.length} transisi · {mechanisms.length} perangkat · {eastCoastExtracts.length} arsip timur</span>
       <button type="button" class="btn" id="btn-open-all-regen">Buka Semua Dossier</button>
       <button type="button" class="btn" id="btn-close-all-regen">Tutup Semua</button>
     </div>
@@ -36,6 +37,9 @@ function findScan(locator: string) {
     </button>
     <button type="button" class="btn" data-regen-tab="mechanisms" aria-selected="false">
       <RegenIcon name="coin" size={16} /> Recognitie, Kriteria, &amp; Ritual ({mechanisms.length})
+    </button>
+    <button type="button" class="btn" data-regen-tab="eastcoast" aria-selected="false">
+      <RegenIcon name="map" size={16} /> Arsip Pantai Timur ({eastCoastExtracts.length})
     </button>
   </div>
 
@@ -160,6 +164,44 @@ function findScan(locator: string) {
       );
     })}
   </div>
+  <div class="dossier-grid" id="panel-eastcoast" hidden>
+    {eastCoastExtracts.map((ec, idx) => {
+      const scan = findScan(ec.locator);
+      const isFirst = idx === 0;
+      return (
+        <article class="dossier-folder" data-open={isFirst ? 'true' : 'false'} data-zone={ec.polity_zone} data-year="1700">
+          <div class="dossier-tab">
+            <RegenIcon name="map" size={14} />
+            <span>{ec.extract_id} · {ec.date_label}</span>
+          </div>
+          <button type="button" class="dossier-flap" aria-expanded={isFirst ? 'true' : 'false'}>
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge zone-${ec.polity_zone}`}>{ec.polity_zone}</span>
+                <span class="badge tier-HTR_CHECKED">HTR_CHECKED</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup ▴' : 'Buka ▾'}</span>
+            </div>
+            <h3 class="flap-title">{ec.title}</h3>
+            <div class="flap-sub">Koridor Rantau Timur (Malaka–Siak–Patapahan–Kampar)</div>
+          </button>
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <p class="bio-fate">“{ec.excerpt}”</p>
+                <div class="bio-loc"><strong>Locator:</strong> <span class="mono">{ec.locator}</span></div>
+                {scan && (
+                  <button type="button" class="btn btn-open-regen-scan" data-scan-id={scan.doc_id}>
+                    <RegenIcon name="scroll" size={14} /> Buka Pindaian HTR ({scan.inv} · {scan.scan}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
 </section>
 
 <style>
@@ -195,6 +237,7 @@ function findScan(locator: string) {
         elites: document.getElementById('panel-elites'),
         transitions: document.getElementById('panel-transitions'),
         mechanisms: document.getElementById('panel-mechanisms'),
+        eastcoast: document.getElementById('panel-eastcoast'),
       };
       const folders = Array.from(sec.querySelectorAll('.dossier-folder'));
       const banner = document.getElementById('regen-filter-banner');
@@ -241,7 +284,7 @@ function findScan(locator: string) {
       window.addEventListener('regen:filter', (ev) => {
         const detail = (ev && ev.detail) || {};
         const zone = detail.zone || 'ALL';
-        const maxYear = parseInt(detail.maxYear || '1759', 10);
+        const maxYear = parseInt(detail.maxYear || '1764', 10);
         let hiddenCnt = 0;
         folders.forEach((f) => {
           const z = f.getAttribute('data-zone') || '';
@@ -251,7 +294,7 @@ function findScan(locator: string) {
           if (!vis) hiddenCnt += 1;
         });
         if (banner && bannerText) {
-          const filtered = zone !== 'ALL' || maxYear < 1759;
+          const filtered = zone !== 'ALL' || maxYear < 1764;
           banner.hidden = !filtered;
           if (filtered) bannerText.textContent = `Filter wilayah (${zone}, maks. ${maxYear}) menyembunyikan ${hiddenCnt} entri.`;
         }

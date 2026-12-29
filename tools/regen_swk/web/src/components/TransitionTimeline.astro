@@ -4,23 +4,40 @@ import RegenIcon from './RegenIcon.astro';
 const { transitions } = Astro.props as { transitions: any[] };
 
 const ZONES = [
-  { key: 'PADANG', label: 'Padang (12 Penghulu)', color: '#8f2326', tint: '#fbf4f2' },
-  { key: 'SALIDO', label: 'Salido (8 Penghulu 4+4)', color: '#1b5e4a', tint: '#f3f8f5' },
-  { key: 'PAINAN', label: 'Painan (Hooft Regent)', color: '#8c5a12', tint: '#fcf7ec' },
-  { key: 'INDRAPURA', label: 'Indrapura (20 Mantri)', color: '#1d4e68', tint: '#f2f7fa' },
+  { key: 'PADANG', label: 'Padang · 12 Penghulu', color: '#8f2326', tint: '#fbf4f2' },
+  { key: 'SALIDO', label: 'Salido · 8 Penghulu', color: '#1b5e4a', tint: '#f3f8f5' },
+  { key: 'PAINAN', label: 'Painan · Hooft Regent', color: '#8c5a12', tint: '#fcf7ec' },
+  { key: 'INDRAPURA', label: 'Indrapura · 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
+  { key: 'PARIAMAN', label: 'Pariaman · 12 Regenten', color: '#a34717', tint: '#fcf5ef' },
+  { key: 'TIKU', label: 'Tiku · Eerste Regent & 6', color: '#8f6415', tint: '#faf7ee' },
+  { key: 'BARUS', label: 'Barus · Hulu–Hilir', color: '#5b3f82', tint: '#f6f3fa' },
+  { key: 'RANTAU_TIMUR', label: 'Lima Puluh–Patapahan–Siak', color: '#1f6f5b', tint: '#eef6f3' },
 ];
 
+const ZONE_TO_LANE: Record<string, string> = {
+  PADANG: 'PADANG',
+  SALIDO: 'SALIDO',
+  PAINAN: 'PAINAN',
+  INDRAPURA: 'INDRAPURA',
+  PARIAMAN: 'PARIAMAN',
+  TIKU: 'TIKU',
+  BARUS: 'BARUS',
+  LIMA_PULUH_KOTA: 'RANTAU_TIMUR',
+  PATAPAHAN_KAMPAR: 'RANTAU_TIMUR',
+  SIAK_MALAKA: 'RANTAU_TIMUR',
+};
+
 const chartW = 960;
-const chartH = 325;
-const padL = 176;
+const chartH = 510;
+const padL = 198;
 const padR = 26;
-const padT = 46;
+const padT = 52;
 const padB = 42;
 const plotW = chartW - padL - padR;
 const plotH = chartH - padT - padB;
 const laneH = plotH / ZONES.length;
 const minYear = 1662;
-const maxYear = 1762;
+const maxYear = 1766;
 
 function xForYear(y: number): number {
   const clamped = Math.max(minYear, Math.min(maxYear, y));
@@ -41,8 +58,9 @@ const sorted = [...transitions].sort((a, b) => Number(a.year) - Number(b.year));
 const spotCount: Record<string, number> = {};
 const bubbles = sorted.map((t, idx) => {
   const yr = parseInt(t.year || '1700', 10);
-  const lm = laneMap[t.polity_zone] || laneMap.PADANG;
-  const sk = `${t.polity_zone}_${Math.round(yr / 3)}`;
+  const laneKey = ZONE_TO_LANE[t.polity_zone] || 'PADANG';
+  const lm = laneMap[laneKey] || laneMap.PADANG;
+  const sk = `${laneKey}_${Math.round(yr / 3)}`;
   const seq = spotCount[sk] || 0;
   spotCount[sk] = seq + 1;
   const jitter = seq === 0 ? 0 : (seq % 2 === 1 ? -1 : 1) * Math.min(12, 6 + seq * 3);
@@ -51,7 +69,8 @@ const bubbles = sorted.map((t, idx) => {
     id: t.event_id,
     year: yr,
     date_label: t.date_label,
-    zone: t.polity_zone,
+    zone: laneKey,
+    rawZone: t.polity_zone,
     zoneLabel: lm.label,
     color: lm.color,
     category: t.category,
@@ -60,20 +79,21 @@ const bubbles = sorted.map((t, idx) => {
     locator: t.locator,
     x: Number(xForYear(yr).toFixed(1)),
     y: Number((lm.cy + jitter).toFixed(1)),
-    r: ['TR-05', 'TR-07', 'TR-09', 'TR-12', 'TR-14', 'TR-18'].includes(t.event_id) ? 9.2 : 7.0,
+    r: ['TR-05', 'TR-07', 'TR-12', 'TR-18', 'TR-20', 'TR-22', 'TR-27', 'TR-29'].includes(t.event_id) ? 8.8 : 6.6,
   };
 });
 
-const yearTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755].map((y) => ({
+const yearTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755, 1765].map((y) => ({
   y,
   x: Number(xForYear(y).toFixed(1)),
 }));
 
 const calloutSpecs = [
-  { id: 'TR-05', label: '1687: Submissie 8 Penghulu', bx: 410, by: 10 },
-  { id: 'TR-07', label: '1705: Krisis Radja Alam Padang', bx: 550, by: 24 },
-  { id: 'TR-12', label: '1729: Gaji 4 Rd/Bln Tambang', bx: 705, by: 10 },
-  { id: 'TR-18', label: '1759: 8 Penghulu & Sungai Pagu', bx: 840, by: 24 },
+  { id: 'TR-20', label: '1683: Patapahan', bx: 330, by: 10 },
+  { id: 'TR-22', label: '1686: Eerste Regent Tiku', bx: 470, by: 26 },
+  { id: 'TR-07', label: '1705: Krisis Padang', bx: 590, by: 10 },
+  { id: 'TR-29', label: '1731: Barus (Bequaamste)', bx: 735, by: 26 },
+  { id: 'TR-18', label: '1759: Salido & Sungai Pagu', bx: 865, by: 10 },
 ];
 
 const calloutNodes = calloutSpecs
@@ -95,9 +115,9 @@ const defaultIdx = (bubbles.find((b) => b.id === 'TR-07') || bubbles[0]).idx;
   <div class="section-head">
     <h2>
       <RegenIcon name="scroll" size={20} />
-      2. Linimasa Pergeseran Jabatan: Panglima ke Regen (1664–1759)
+      2. Linimasa Pergeseran Jabatan &amp; Relasi Wilayah (1663–1764)
     </h2>
-    <span class="meta">Setiap titik menandai tonggak arsip di Padang, Salido, Painan, dan Indrapura; klik/sorot untuk membaca rincian</span>
+    <span class="meta">Padang, Salido, Painan, Indrapura, Pariaman, Tiku, Barus, serta poros Lima Puluh Kota–Patapahan–Siak</span>
   </div>
 
   <div class="tl-filters" role="group" aria-label="Saring jalur wilayah">

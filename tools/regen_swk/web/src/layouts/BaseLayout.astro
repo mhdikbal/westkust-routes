@@ -29,7 +29,7 @@ const { title, subtitle = '' } = Astro.props;
     <header class="site-header">
       <div class="header-inner">
         <div>
-          <div class="eyebrow mono">PROSOPOGRAFI PEMERINTAHAN PESISIR · SUMATRAS WESTKUST (1665–1759)</div>
+          <div class="eyebrow mono">ARSIP PEMERINTAHAN PESISIR &amp; RANTAU · SUMATRA (1663–1764)</div>
           <h1>{title}</h1>
           {subtitle && <p class="subtitle">{subtitle}</p>}
         </div>
@@ -51,8 +51,8 @@ const { title, subtitle = '' } = Astro.props;
 
     <footer class="site-footer">
       <div class="footer-inner mono">
-        <span>Korpus Primer: NL-HaNA 1.04.02 (inv. 8490–8564) · Generale Missiven · Dagh-Register · Corpus Diplomaticum</span>
-        <span>Semua 14 berkas mahkota pada aplikasi ini berstatus HTR_CHECKED.</span>
+        <span>Korpus Primer: NL-HaNA 1.04.02 (SWK 8490–8569; Malaka–Siak 8064, 8589–8651) · Generale Missiven · Dagh-Register · Corpus Diplomaticum</span>
+        <span>Seluruh 20 berkas transkripsi pada halaman ini berstatus HTR_CHECKED.</span>
       </div>
     </footer>
   </body>
@@ -208,6 +208,12 @@ const { title, subtitle = '' } = Astro.props;
   .zone-SALIDO { background: #e3efe9; color: #164838; border-color: #9ec4b4; }
   .zone-PAINAN { background: #f3ead7; color: #6c460c; border-color: #d6ba86; }
   .zone-INDRAPURA { background: #e2edf4; color: #19445c; border-color: #9cbcd0; }
+  .zone-PARIAMAN { background: #f6e7de; color: #7a3214; border-color: #d9ac96; }
+  .zone-TIKU { background: #f4ebe0; color: #6c460c; border-color: #d6ba86; }
+  .zone-BARUS { background: #ebe6f4; color: #472e70; border-color: #bfb2d9; }
+  .zone-LIMA_PULUH_KOTA, .zone-PATAPAHAN_KAMPAR, .zone-SIAK_MALAKA, .zone-JAMBI_RANTAU_TIMUR {
+    background: #e4efe9; color: #164838; border-color: #9ec4b4;
+  }
 
   .dossier-folder {
     background: var(--paper-bright);

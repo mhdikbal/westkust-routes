@@ -17,22 +17,21 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
 ---
 
 <BaseLayout
-  title="Dari Panglima ke Regen: Pantai Barat & Rantau Timur (1665–1775)"
-  subtitle="Padang, Salido, Painan, Indrapura, Pariaman, Tiku, Barus–Agam, serta Rantau Timur Lima Puluh Kota–Patapahan–Kampar–Siak"
+  title="Dari Panglima ke Regen: Pantai Barat Sumatra & Rantau Timur (1663–1764)"
+  subtitle="Padang, Salido, Painan, Indrapura, Pariaman, Tiku, Barus, Agam, Lima Puluh Kota, dan Patapahan–Kampar–Siak"
 >
   <section class="card bundel-cover" aria-label="Sampul Register Pemerintahan">
     <div class="bundel-top">
       <div>
         <div class="bundel-code mono">KORPUS PROSOPOGRAFI &amp; REKOGNISI · NL-HaNA 1.04.02 · GM · DR · CD</div>
-        <h2>Transformasi Kepemimpinan Pribumi Lintas Koridor (1665–1775)</h2>
+        <h2>Transformasi Kepemimpinan Pribumi: Pesisir Barat &amp; Rantau Timur (1663–1764)</h2>
         <p class="bundel-desc">
-          Menelaah bagaimana jabatan <em>Panglima</em> warisan Aceh bergeser menjadi <em>Regent</em>,
-          <em>Hoofdregent</em>, atau <em>Eerste Regent</em> lewat uang <em>recognitie</em>, kriteria
-          <em>de naaste en bequaamste</em>, dan pembuangan politik di <strong>Koridor Tengah–Selatan</strong>
-          (Padang 12 Penghulu, Salido 8 Penghulu, Painan, Indrapura 20 Mantri), <strong>Koridor Utara</strong>
-          (Pariaman 12 Regenten, Tiku 6 Penghulu, Barus Hulu–Hilir, poros Agam), serta menjelaskan mengapa
-          <strong>Lima Puluh Kota</strong> nyaris sunyi dalam arsip pesisir barat karena gravitasi rantau
-          timurnya mengalir lewat <strong>Kampar–Patapahan–Siak–Malaka</strong>.
+          Menelaah bagaimana jabatan <em>Panglima</em> warisan Aceh bergeser menjadi kursi <em>Regent</em>,
+          <em>Hoofdregent</em>, atau <em>Eerste Regent</em> melalui uang <em>recognitie</em>, kriteria
+          <em>de naaste en bequaamste</em>, dan pembuangan politik di Padang (12 Penghulu), Salido (8 Penghulu 4+4),
+          Painan (<em>Hooft Regent</em>), Indrapura (20 Mantri), Pariaman (12 Regenten &amp; 2 <em>Hoofd-Ponglous</em>),
+          Tiku (<em>Eerste Regent</em> &amp; 6 Penghulu), dan Barus (<em>Radja Hulu–Hilir</em>), serta hubungannya
+          dengan pedalaman Agam dan jalur timur Lima Puluh Kota–Patapahan–Kampar–Siak.
         </p>
       </div>
       <div class="bundel-metrics">
@@ -64,74 +63,10 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
         <div class="m-chip">
           <RegenIcon name="scale" size={18} />
           <strong>{bundle.transcriptions.total_scans}</strong>
-          <span>Berkas Mahkota</span>
+          <span>Berkas HTR</span>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="card corridor-optics" aria-label="Perbandingan Tiga Koridor dan Bias Optik Arsip">
-    <div class="section-head">
-      <h2>
-        <RegenIcon name="scale" size={20} />
-        1B. Perbandingan Tiga Koridor &amp; Mengapa Lima Puluh Kota Nyaris Sunyi di Arsip Padang
-      </h2>
-      <span class="meta">
-        Tengah–Selatan: {bundle.summary.corridor_summary?.central_south ?? 7} simpul ·
-        Utara: {bundle.summary.corridor_summary?.north_swk ?? 4} simpul ·
-        Rantau Timur: {bundle.summary.corridor_summary?.east_rantau ?? 3} simpul
-      </span>
-    </div>
-    <div class="optics-grid">
-      <article class="optics-card">
-        <div class="oc-kicker mono">KORIDOR TENGAH–SELATAN (PADANG–INDRAPURA)</div>
-        <h3>Benteng, Kontrak, &amp; Gaji <em>Recognitie</em></h3>
-        <p>
-          Padang (12 Penghulu), Salido (8 Penghulu 4+4), Painan (<em>Hooft Regent</em>), dan Indrapura (20 Mantri)
-          berada dalam jangkauan langsung Benteng Padang dan Pulau Cingkuk melalui kontrak berkala serta pembuangan ke
-          Batavia/Sungai Pagu.
-        </p>
-      </article>
-      <article class="optics-card">
-        <div class="oc-kicker mono">KORIDOR UTARA (PARIAMAN–TIKU–BARUS–AGAM)</div>
-        <h3>Dewan Kolegial, Dualisme Hulu–Hilir, &amp; Poros Agam</h3>
-        <p>
-          Pariaman bertumpu pada 12 regenten + 2 <em>hoofd-ponglous</em>; Tiku merumuskan Panglima sebagai
-          <em>eerste regent representerende d'E. Comp.</em>; Barus menavigasi dualisme <em>Radja Hulu–Hilir</em>.
-          Ketiganya berhadapan langsung dengan tekanan pedalaman <strong>Luhak Agam</strong> dan VII/IX Koto.
-        </p>
-      </article>
-      <article class="optics-card oc-east">
-        <div class="oc-kicker mono">KORIDOR RANTAU TIMUR (LIMA PULUH KOTA–PATAPAHAN–SIAK)</div>
-        <h3>Bias Optik Arsip Pesisir Barat vs Arus Sungai Timur</h3>
-        <p>
-          Di HTR Padang (<code>inv. 8490–8575</code>), <strong>Lima Puluh Kota</strong> nyaris sunyi dan hanya muncul
-          sekali dalam <code>GM V:227</code> (1688) ketika hendak memasok emas ke Padang. Sebaliknya,
-          <em>Westenenk (1918)</em>, <em>Marsden (1811)</em>, serta bundel Malaka–Siak (<code>inv. 8589</code>,
-          <code>8064</code>, <code>8591</code>) menunjukkan arus emas dan rantau adatnya menghadap timur lewat
-          <strong>Kampar–Patapahan (Dato Bendahara)–Siak</strong>.
-        </p>
-      </article>
-    </div>
-
-    {bundle.east_coast_extracts?.items && (
-      <details class="east-details">
-        <summary>
-          Ekstrak Arsip Pantai Timur &amp; Malaka–Siak–Patapahan ({bundle.east_coast_extracts.items.length} temuan · {bundle.east_coast_extracts.source_tier})
-        </summary>
-        <div class="east-list">
-          {bundle.east_coast_extracts.items.map((ec: any) => (
-            <div class="east-item">
-              <div class="ei-head">
-                <strong>{ec.title}</strong>
-                <span class="mono ei-loc">{ec.date_label} · {ec.locator}</span>
-              </div>
-              <p class="ei-quote">“{ec.excerpt}”</p>
-            </div>
-          ))}
-        </div>
-      </details>
-    )}
   </section>
 
   <RegenMap summary={bundle.summary} mapGeoJson={mapGeoJson} transitions={bundle.transitions} />
@@ -142,6 +77,7 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
     transitions={bundle.transitions}
     mechanisms={bundle.mechanisms}
     transcriptions={bundle.transcriptions.items}
+    eastCoastExtracts={bundle.east_coast_extracts?.items || []}
   />
   <RegenFolioReader items={bundle.transcriptions.items} />
   <RegenGlossaryAndSweep glossary={bundle.glossary} sweep={bundle.sweep} transCount={bundle.transcriptions.total_scans} />
@@ -163,21 +99,4 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
   }
   .m-chip strong { display: block; font-family: var(--serif); font-size: 1.12rem; color: #162420; line-height: 1.15; margin-top: 2px; }
   .m-chip span { font-size: 0.7rem; color: var(--muted); }
-  .corridor-optics { background: #fbf8f0; border-left: 5px solid var(--brass); }
-  .optics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-  .optics-card {
-    background: var(--paper-bright); border: 1px solid var(--line); border-radius: 5px;
-    padding: 11px 13px;
-  }
-  .optics-card.oc-east { border-left: 4px solid var(--emerald); background: #f4f8f5; }
-  .oc-kicker { font-size: 0.68rem; font-weight: 700; color: var(--brass); letter-spacing: 0.04em; }
-  .optics-card h3 { margin: 4px 0 6px; font-size: 0.94rem; color: #162420; }
-  .optics-card p { margin: 0; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.48; }
-  .east-details { margin-top: 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-bright); padding: 8px 12px; }
-  .east-details summary { cursor: pointer; font-weight: 700; font-size: 0.84rem; color: var(--emerald); }
-  .east-list { display: grid; gap: 8px; margin-top: 10px; }
-  .east-item { border-top: 1px solid var(--line-soft); padding-top: 7px; }
-  .ei-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.82rem; color: #162420; }
-  .ei-loc { font-size: 0.72rem; color: var(--muted); }
-  .ei-quote { margin: 4px 0 0; font-size: 0.77rem; color: var(--ink-soft); font-style: italic; }
 </style>
