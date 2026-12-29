@@ -1823,6 +1823,38 @@ def build(seed_path=SEED):
                                                                        "line_start": e["locator"]["line_start"], "line_end": e["locator"]["line_end"]}}
                                       for e in p.get("evidence", [])]}
                         for p in sorted(seed["place_notes"], key=lambda p: p["place_note_id"])],
+        "regen_penghulu_model": _load_regen_penghulu_model(),
+    }
+
+
+def _load_regen_penghulu_model():
+    bp = ROOT / "tools/regen_swk/out/regen_bundle.json"
+    if not bp.exists():
+        return {}
+    b = json.loads(bp.read_text(encoding="utf-8"))
+    models = b.get("models", {})
+    tl = models.get("tenure_lifelines", {})
+    sem = models.get("semantic_cooccurrence", {})
+    lr = models.get("local_roles_and_resistance", {})
+    return {
+        "summary": b.get("summary", {}),
+        "survival_summary": tl.get("survival_summary", {}),
+        "prevalence_stats": sem.get("prevalence_stats", []),
+        "smuggling_stats": lr.get("smuggling_resistance", {}).get("stats", {}),
+        "councils": [
+            {
+                "polity_id": c.get("polity_id"),
+                "polity_name": c.get("polity_name"),
+                "node_id": c.get("node_id"),
+                "leader_title_pre_voc": c.get("leader_title_pre_voc"),
+                "leader_title_voc": c.get("leader_title_voc"),
+                "council_size": c.get("council_size"),
+                "voc_oversight_mechanism": c.get("voc_oversight_mechanism"),
+                "locator": c.get("locator"),
+            }
+            for c in b.get("councils", [])
+        ],
+        "lifelines": tl.get("records", []),
     }
 
 

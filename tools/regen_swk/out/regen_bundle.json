@@ -5488,6 +5488,7 @@
         "outcome": "MENGUNGSI_ATAU_HILANG",
         "outcome_label": "Menetap di Sungai Pagu (dimohonkan pulang 1759)",
         "event_rupture": true,
+        "collective_title": true,
         "locator": "NL-HaNA 1.04.02 inv. 8564_0133",
         "duration_years": 9
       },
@@ -5830,6 +5831,7 @@
         "outcome": "MENJABAT_ATAU_OTONOM",
         "outcome_label": "Mengirim surat damai & mengukuhkan bevelbrief ke pesisir (1714)",
         "event_rupture": false,
+        "collective_title": true,
         "locator": "CD4 L21379; GM VII L825, L2494; inv. 8504_0165-0332",
         "duration_years": 8
       },
@@ -5875,68 +5877,62 @@
       }
     ],
     "survival_summary": {
-      "individual_count": 29,
-      "rupture_count": 10,
-      "median_duration_years": 11,
+      "individual_count": 27,
+      "rupture_count": 9,
+      "median_duration_years": 11.0,
       "checkpoints_pct": {
-        "5": 85.8,
-        "10": 68.9,
-        "15": 63.6,
-        "20": 57.3,
-        "30": 57.3
+        "5": 84.7,
+        "10": 71.3,
+        "15": 65.8,
+        "20": 59.3,
+        "30": 59.3
       },
       "km_steps": [
         {
           "year": 0,
           "survival_pct": 100.0,
-          "at_risk": 29,
+          "at_risk": 27,
           "events": 0
         },
         {
           "year": 1,
-          "survival_pct": 93.1,
-          "at_risk": 29,
+          "survival_pct": 92.6,
+          "at_risk": 27,
           "events": 2
         },
         {
           "year": 2,
-          "survival_pct": 89.5,
-          "at_risk": 26,
-          "events": 1
-        },
-        {
-          "year": 5,
-          "survival_pct": 85.8,
+          "survival_pct": 88.7,
           "at_risk": 24,
           "events": 1
         },
         {
+          "year": 5,
+          "survival_pct": 84.7,
+          "at_risk": 22,
+          "events": 1
+        },
+        {
           "year": 7,
-          "survival_pct": 77.6,
-          "at_risk": 21,
+          "survival_pct": 75.8,
+          "at_risk": 19,
           "events": 2
         },
         {
           "year": 8,
-          "survival_pct": 73.5,
-          "at_risk": 19,
-          "events": 1
-        },
-        {
-          "year": 9,
-          "survival_pct": 68.9,
-          "at_risk": 16,
+          "survival_pct": 71.3,
+          "at_risk": 17,
           "events": 1
         },
         {
           "year": 13,
-          "survival_pct": 63.6,
+          "survival_pct": 65.8,
           "at_risk": 13,
           "events": 1
         },
         {
           "year": 16,
-          "survival_pct": 57.3,
+          "survival_pct": 59.3,
           "at_risk": 10,
           "events": 1
         }
@@ -5945,14 +5941,14 @@
         "early_n": 10,
         "early_median": 29.5,
         "early_ruptures": 1,
-        "late_n": 19,
+        "late_n": 17,
         "late_median": 7.0,
-        "late_ruptures": 9,
-        "mann_whitney_u": 177.0,
-        "p_duration": 0.0002,
-        "p_rupture": 0.0976
+        "late_ruptures": 8,
+        "mann_whitney_u": 157.0,
+        "p_duration": 0.0003,
+        "p_rupture": 0.0912
       },
-      "method_note": "Estimasi langkah Kaplan-Meier atas 17 pemegang jabatan individual (di luar gelar kolektif Dato Siri Nara): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
+      "method_note": "Estimasi langkah Kaplan-Meier atas 27 pemegang jabatan individual (di luar 8 entri gelar/dewan kolektif): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
     }
   },
   "alluvial_flows": {
@@ -5967,13 +5963,19 @@
         "id": "L1_LOKAL",
         "layer": 0,
         "label": "Vrijheer & Kesultanan",
-        "sub": "Painan & Indrapura"
+        "sub": "Painan, Tarusan, Banda X, Indrapura"
       },
       {
         "id": "L1_DUAL",
         "layer": 0,
         "label": "Dualisme Hulu–Hilir",
         "sub": "Barus (Radja d'Houlou & d'Ilier)"
+      },
+      {
+        "id": "L1_DAREK",
+        "layer": 0,
+        "label": "Yang Dipertuan & Rajo Duo Selo",
+        "sub": "Pagaruyung–Suruaso & Limo Kaum"
       },
       {
         "id": "L1_RANTAU",
@@ -5991,13 +5993,13 @@
         "id": "L2_HIBRIDA8",
         "layer": 1,
         "label": "Panglima + 8 Penghulu",
-        "sub": "Salido (4 Salido + 4 Ampek Suku)"
+        "sub": "Salido (4+4) & Bayang (8)"
       },
       {
         "id": "L2_REGENT_T",
         "layer": 1,
         "label": "Hooft / Eerste Regent",
-        "sub": "Painan & Tiku (+ 6 Penghulu)"
+        "sub": "Painan, Tiku (+6), & Air Haji (+4)"
       },
       {
         "id": "L2_KEIZER20",
@@ -6010,6 +6012,12 @@
         "layer": 1,
         "label": "Radja Baros & Regenten",
         "sub": "Konsolidasi pasca-1694"
+      },
+      {
+        "id": "L2_DAREK_SGP",
+        "layer": 1,
+        "label": "Bevelbrief & 4 Hoofdregenten",
+        "sub": "Pagaruyung, Limo Kaum, Sungai Pagu"
       },
       {
         "id": "L2_OTONOM",
@@ -6033,7 +6041,13 @@
         "id": "L3_SUMPAH",
         "layer": 2,
         "label": "Kontrak & Sumpah Al-Qur'an",
-        "sub": "Indrapura"
+        "sub": "Indrapura & Banda X"
+      },
+      {
+        "id": "L3_DAREK_EIC",
+        "layer": 2,
+        "label": "Bevelbrief, Penyergapan, & EIC",
+        "sub": "Pagaruyung, Limo Kaum, 4 Hoofdregenten"
       },
       {
         "id": "L3_TIMUR",
@@ -6054,8 +6068,8 @@
         "from": "L1_ACEH",
         "to": "L2_HIBRIDA8",
         "weight": 1,
-        "polities": "Salido",
-        "note": "Panglima Siri Nara bertahan bersama 8 penghulu (4+4)."
+        "polities": "Salido & Bayang",
+        "note": "Panglima Siri Nara bertahan bersama 8 penghulu (4+4); Bayang dengan 8 penghulu."
       },
       {
         "from": "L1_ACEH",
@@ -6067,9 +6081,9 @@
       {
         "from": "L1_LOKAL",
         "to": "L2_REGENT_T",
-        "weight": 1,
-        "polities": "Painan",
-        "note": "Vrijheer Sultan Samporna beralih menjadi Hooft Regent in de Pijnang (1712)."
+        "weight": 2,
+        "polities": "Painan & Air Haji",
+        "note": "Vrijheer Sultan Samporna beralih menjadi Hooft Regent (1712); Nachoda Intche Alam diangkat sebagai Radja Air Haji + 4 Mantri (1685)."
       },
       {
         "from": "L1_LOKAL",
@@ -6086,6 +6100,13 @@
         "note": "Dualisme Hulu–Hilir ditata ulang menjadi regenten & Radja Baros."
       },
       {
+        "from": "L1_DAREK",
+        "to": "L2_DAREK_SGP",
+        "weight": 2,
+        "polities": "Pagaruyung, Limo Kaum, & Sungai Pagu",
+        "note": "Yang Dipertuan (Suruaso), Rajo Duo Selo (Limo Kaum), dan 4 Hoofdregenten Sungai Pagu berinteraksi di luar gaji recognitie."
+      },
+      {
         "from": "L1_RANTAU",
         "to": "L2_OTONOM",
         "weight": 1,
@@ -6097,7 +6118,7 @@
         "to": "L3_RECOG",
         "weight": 1,
         "polities": "Padang",
-        "note": "Recognitie kas Kompeni & dilema bekwaam vs naaste (1755)."
+        "note": "Recognitie kas Kompeni & dilema bekwaam vs naaste (1755) hingga pendudukan EIC/Prancis (1781–1799)."
       },
       {
         "from": "L2_DEWAN12",
@@ -6110,7 +6131,7 @@
         "from": "L2_HIBRIDA8",
         "to": "L3_RECOG",
         "weight": 1,
-        "polities": "Salido",
+        "polities": "Salido & Bayang",
         "note": "Gaji kawal 4 rd/bulan (1729) & kriteria de Naaste en Bequaamste (1745)."
       },
       {
@@ -6132,14 +6153,28 @@
         "to": "L3_EXILE",
         "weight": 1,
         "polities": "Barus",
-        "note": "Pengangkatan putra tokoh buangan & negosiasi bequaamste (1731)."
+        "note": "Pengangkatan putra tokoh buangan, negosiasi bequaamste (1731), hingga penutupan loge 1775."
       },
       {
         "from": "L2_KEIZER20",
         "to": "L3_SUMPAH",
         "weight": 1,
-        "polities": "Indrapura",
-        "note": "Sumpah Al-Qur'an 1731 & pembaruan kontrak 1755–1756."
+        "polities": "Indrapura & Banda X",
+        "note": "Sumpah Al-Qur'an 1731, sumpah 10 Bandar (1686), & pembaruan kontrak 1755–1756."
+      },
+      {
+        "from": "L2_DAREK_SGP",
+        "to": "L3_DAREK_EIC",
+        "weight": 2,
+        "polities": "Pagaruyung, Limo Kaum, & Sungai Pagu",
+        "note": "Penyergapan Rajo Duo Selo di Salido (1687), bevelbrief Gagar Alam (1714), overture ke EIC (1767–1773), & kesaksian 4 Regent Sungai Pagu (1779)."
+      },
+      {
+        "from": "L2_DAREK_SGP",
+        "to": "L3_SUMPAH",
+        "weight": 1,
+        "polities": "Sungai Pagu",
+        "note": "Pertemuan 4 Hoofdregenten di Pulau Cingkuk (1711–1712) & suaka elite Salido (1759)."
       },
       {
         "from": "L2_OTONOM",
@@ -8781,9 +8816,9 @@
         "p_value_str": "7.23e-07",
         "sig": "***",
         "routes_total": {
-          "english_natal_bengkulu": 67,
-          "aceh_north": 51,
-          "east_patapahan_siak": 0
+          "english_natal_bengkulu": 100,
+          "aceh_north": 87,
+          "east_patapahan_siak": 4
         }
       },
       "cases": [

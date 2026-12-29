@@ -318,7 +318,7 @@ const smugCases = localRoles.smuggling_resistance?.cases || [];
       <p class="smug-lead">
         Pelaporan penyelundupan melonjak dari <strong>{smugStats.p1_count} scan ({smugStats.p1_per_1k}/1k)</strong> pada Fase I menjadi <strong>{smugStats.p2_count} scan ({smugStats.p2_per_1k}/1k)</strong> pada Fase II
         (<code>OR = {smugStats.odds_ratio} [{smugStats.ci_low}–{smugStats.ci_high}]</code>, <code>p = {smugStats.p_value_str}</code>).
-        Jalur pelarian laut mengarah ke pos Inggris/Natal/Bengkulu (<code>{smugStats.routes_total?.english_natal_bengkulu}</code> scan) dan Aceh/Singkil (<code>{smugStats.routes_total?.aceh_north}</code> scan), sedangkan jalur darat (<em>ter sluijk off overland</em>) mengalirkan emas ke <strong>Kampar Kiri–Kampar Kanan–Patapahan</strong>.
+        Jalur pelarian laut mengarah ke pos Inggris/Natal/Bengkulu (<code>{smugStats.routes_total?.english_natal_bengkulu}</code> scan) dan Aceh/Singkil (<code>{smugStats.routes_total?.aceh_north}</code> scan), sedangkan jalur darat ke pantai timur (<em>overland / Patapahan–Kampar–Siak</em>) tercatat pada <code>{smugStats.routes_total?.east_patapahan_siak}</code> scan HTR.
       </p>
       <div class="smug-list">
         {smugCases.map((sc: any) => (

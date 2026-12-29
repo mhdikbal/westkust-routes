@@ -590,6 +590,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       </div>
     )}
   </div>
+  <div id="tl-floating-tip" class="tl-floating-tip" role="tooltip" hidden></div>
 </section>
 
 <style>
@@ -628,6 +629,20 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
   .tl-miniblog-btn:hover { background: #144838; }
   .tl-detail-body p { margin: 4px 0 0; color: var(--ink-soft); }
   .tl-companion { margin-top: 8px; font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+  .tl-floating-tip[hidden] { display: none; }
+  .tl-floating-tip {
+    position: fixed; z-index: 950; pointer-events: none;
+    max-width: 340px; min-width: 220px;
+    background: #fffdf8; border: 1px solid #9d8b6f; border-left: 4px solid var(--crimson);
+    border-radius: 6px; padding: 9px 11px;
+    box-shadow: 0 10px 26px rgba(20, 18, 14, 0.22);
+    font-size: 0.78rem; line-height: 1.42; color: #221d17;
+  }
+  .tl-floating-tip .ft-kicker { font-size: 0.67rem; font-weight: 700; color: var(--crimson); margin-bottom: 3px; }
+  .tl-floating-tip .ft-title { font-weight: 700; color: #162420; margin-bottom: 3px; font-size: 0.82rem; }
+  .tl-floating-tip .ft-sum { color: var(--ink-soft); margin: 0 0 4px; }
+  .tl-floating-tip .ft-loc { font-size: 0.67rem; color: var(--muted); }
+  .tl-floating-tip .ft-hint { margin-top: 5px; font-size: 0.69rem; font-weight: 700; color: var(--emerald); }
 </style>
 
 <script is:inline define:vars={{ bubbles, councilPills, tlRows, defaultIdx }}>
@@ -649,6 +664,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       const head = document.getElementById('regen-tl-head');
       const body = document.getElementById('regen-tl-body');
       const openBtn = document.getElementById('btn-open-miniblog-preview');
+      const floatTip = document.getElementById('tl-floating-tip');
       if (!bubbleEls.length || !head || !body) return;
 
       let activeMode = 'BOTH';
@@ -656,6 +672,39 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
 
       function esc(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function positionTip(ev) {
+        if (!floatTip || floatTip.hidden || !ev) return;
+        const pad = 14;
+        const rect = floatTip.getBoundingClientRect();
+        const w = rect.width || 300;
+        const h = rect.height || 130;
+        let left = ev.clientX + 16;
+        let top = ev.clientY + 16;
+        if (left + w + pad > window.innerWidth) left = Math.max(pad, ev.clientX - w - 16);
+        if (top + h + pad > window.innerHeight) top = Math.max(pad, ev.clientY - h - 16);
+        floatTip.style.left = `${left}px`;
+        floatTip.style.top = `${top}px`;
+      }
+
+      function showFloatingTip(ev, payload) {
+        if (!floatTip || !payload) return;
+        const shortSum = String(payload.summary || '').length > 165
+          ? `${String(payload.summary).slice(0, 162)}...`
+          : String(payload.summary || '');
+        floatTip.innerHTML =
+          `<div class="ft-kicker mono">${esc(payload.date_label || payload.year)} · ${esc((payload.zoneLabel || payload.laneKey || '').toUpperCase())}</div>` +
+          `<div class="ft-title">${esc(payload.title)}</div>` +
+          `<p class="ft-sum">${esc(shortSum)}</p>` +
+          `<div class="ft-loc mono">${esc(payload.locator || '')}</div>` +
+          `<div class="ft-hint mono">Klik untuk buka Mini-Blog &amp; HTR →</div>`;
+        floatTip.hidden = false;
+        positionTip(ev);
+      }
+
+      function hideFloatingTip() {
+        if (floatTip) floatTip.hidden = true;
       }
 
       function clearAllActive() {
@@ -666,6 +715,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       }
 
       function openCurrentMiniBlog() {
+        hideFloatingTip();
         if (!currentPayload) return;
         window.dispatchEvent(new CustomEvent('regen:open-miniblog', { detail: currentPayload }));
       }
@@ -747,28 +797,36 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
 
       bubbleEls.forEach((el) => {
         const idx = parseInt(el.getAttribute('data-bubble-idx') || '0', 10);
-        el.addEventListener('mouseenter', () => showBubble(idx));
+        el.addEventListener('mouseenter', (ev) => { showBubble(idx); showFloatingTip(ev, currentPayload); });
+        el.addEventListener('mousemove', positionTip);
+        el.addEventListener('mouseleave', hideFloatingTip);
         el.addEventListener('focus', () => showBubble(idx));
         el.addEventListener('click', () => { showBubble(idx); openCurrentMiniBlog(); });
       });
 
       pillEls.forEach((el) => {
         const cidx = parseInt(el.getAttribute('data-council-idx') || '0', 10);
-        el.addEventListener('mouseenter', () => showCouncilPill(cidx));
+        el.addEventListener('mouseenter', (ev) => { showCouncilPill(cidx); showFloatingTip(ev, currentPayload); });
+        el.addEventListener('mousemove', positionTip);
+        el.addEventListener('mouseleave', hideFloatingTip);
         el.addEventListener('focus', () => showCouncilPill(cidx));
         el.addEventListener('click', () => { showCouncilPill(cidx); openCurrentMiniBlog(); });
       });
 
       tenureBarEls.forEach((el) => {
         const lfIdx = parseInt(el.getAttribute('data-lf-idx') || '0', 10);
-        el.addEventListener('mouseenter', () => showLifeline(lfIdx));
+        el.addEventListener('mouseenter', (ev) => { showLifeline(lfIdx); showFloatingTip(ev, currentPayload); });
+        el.addEventListener('mousemove', positionTip);
+        el.addEventListener('mouseleave', hideFloatingTip);
         el.addEventListener('focus', () => showLifeline(lfIdx));
         el.addEventListener('click', () => { showLifeline(lfIdx); openCurrentMiniBlog(); });
       });
 
       lfRowEls.forEach((el) => {
         const lfIdx = parseInt(el.getAttribute('data-lf-idx') || '0', 10);
-        el.addEventListener('mouseenter', () => showLifeline(lfIdx));
+        el.addEventListener('mouseenter', (ev) => { showLifeline(lfIdx); showFloatingTip(ev, currentPayload); });
+        el.addEventListener('mousemove', positionTip);
+        el.addEventListener('mouseleave', hideFloatingTip);
         el.addEventListener('focus', () => showLifeline(lfIdx));
         el.addEventListener('click', () => { showLifeline(lfIdx); openCurrentMiniBlog(); });
       });

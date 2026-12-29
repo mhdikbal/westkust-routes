@@ -95,6 +95,7 @@ TENURE_RECORDS = [
         "outcome": "MENGUNGSI_ATAU_HILANG",
         "outcome_label": "Menetap di Sungai Pagu (dimohonkan pulang 1759)",
         "event_rupture": True,
+        "collective_title": True,
         "locator": "NL-HaNA 1.04.02 inv. 8564_0133",
     },
     {
@@ -411,6 +412,7 @@ TENURE_RECORDS = [
         "outcome": "MENJABAT_ATAU_OTONOM",
         "outcome_label": "Mengirim surat damai & mengukuhkan bevelbrief ke pesisir (1714)",
         "event_rupture": False,
+        "collective_title": True,
         "locator": "CD4 L21379; GM VII L825, L2494; inv. 8504_0165-0332",
     },
     {
@@ -454,36 +456,42 @@ TENURE_RECORDS = [
 
 ALLUVIAL_NODES = [
     {"id": "L1_ACEH", "layer": 0, "label": "Panglima Masa Aceh", "sub": "Padang, Salido, Pariaman, Tiku"},
-    {"id": "L1_LOKAL", "layer": 0, "label": "Vrijheer & Kesultanan", "sub": "Painan & Indrapura"},
+    {"id": "L1_LOKAL", "layer": 0, "label": "Vrijheer & Kesultanan", "sub": "Painan, Tarusan, Banda X, Indrapura"},
     {"id": "L1_DUAL", "layer": 0, "label": "Dualisme Hulu–Hilir", "sub": "Barus (Radja d'Houlou & d'Ilier)"},
+    {"id": "L1_DAREK", "layer": 0, "label": "Yang Dipertuan & Rajo Duo Selo", "sub": "Pagaruyung–Suruaso & Limo Kaum"},
     {"id": "L1_RANTAU", "layer": 0, "label": "Dato Bendahara & Rantau", "sub": "Patapahan–Kampar–Lima Puluh"},
     {"id": "L2_DEWAN12", "layer": 1, "label": "Hoofd Regent / Dewan 12", "sub": "Padang (12) & Pariaman (12+2)"},
-    {"id": "L2_HIBRIDA8", "layer": 1, "label": "Panglima + 8 Penghulu", "sub": "Salido (4 Salido + 4 Ampek Suku)"},
-    {"id": "L2_REGENT_T", "layer": 1, "label": "Hooft / Eerste Regent", "sub": "Painan & Tiku (+ 6 Penghulu)"},
+    {"id": "L2_HIBRIDA8", "layer": 1, "label": "Panglima + 8 Penghulu", "sub": "Salido (4+4) & Bayang (8)"},
+    {"id": "L2_REGENT_T", "layer": 1, "label": "Hooft / Eerste Regent", "sub": "Painan, Tiku (+6), & Air Haji (+4)"},
     {"id": "L2_KEIZER20", "layer": 1, "label": "Keizer + 20 Mantri", "sub": "Indrapura"},
     {"id": "L2_BAROS", "layer": 1, "label": "Radja Baros & Regenten", "sub": "Konsolidasi pasca-1694"},
+    {"id": "L2_DAREK_SGP", "layer": 1, "label": "Bevelbrief & 4 Hoofdregenten", "sub": "Pagaruyung, Limo Kaum, Sungai Pagu"},
     {"id": "L2_OTONOM", "layer": 1, "label": "Otonom Luar Padang", "sub": "Patapahan–Kampar–Siak"},
     {"id": "L3_RECOG", "layer": 2, "label": "Recognitie & Kriteria Naaste/Bequaam", "sub": "Padang, Salido, Painan"},
     {"id": "L3_EXILE", "layer": 2, "label": "Pemakzulan, Pardon, & Bannissement", "sub": "Pariaman, Tiku, Barus"},
-    {"id": "L3_SUMPAH", "layer": 2, "label": "Kontrak & Sumpah Al-Qur'an", "sub": "Indrapura"},
+    {"id": "L3_SUMPAH", "layer": 2, "label": "Kontrak & Sumpah Al-Qur'an", "sub": "Indrapura & Banda X"},
+    {"id": "L3_DAREK_EIC", "layer": 2, "label": "Bevelbrief, Penyergapan, & EIC", "sub": "Pagaruyung, Limo Kaum, 4 Hoofdregenten"},
     {"id": "L3_TIMUR", "layer": 2, "label": "Jalur Dagang Malaka–Siak", "sub": "Di luar kendali Benteng Padang"},
 ]
 
 ALLUVIAL_LINKS = [
     {"from": "L1_ACEH", "to": "L2_DEWAN12", "weight": 2, "polities": "Padang & Pariaman", "note": "Panglima Aceh digantikan Hoofd Regent / 12 Regenten."},
-    {"from": "L1_ACEH", "to": "L2_HIBRIDA8", "weight": 1, "polities": "Salido", "note": "Panglima Siri Nara bertahan bersama 8 penghulu (4+4)."},
+    {"from": "L1_ACEH", "to": "L2_HIBRIDA8", "weight": 1, "polities": "Salido & Bayang", "note": "Panglima Siri Nara bertahan bersama 8 penghulu (4+4); Bayang dengan 8 penghulu."},
     {"from": "L1_ACEH", "to": "L2_REGENT_T", "weight": 1, "polities": "Tiku", "note": "Panglima Tiku dirumuskan sebagai eerste regent representerende d'E. Comp."},
-    {"from": "L1_LOKAL", "to": "L2_REGENT_T", "weight": 1, "polities": "Painan", "note": "Vrijheer Sultan Samporna beralih menjadi Hooft Regent in de Pijnang (1712)."},
+    {"from": "L1_LOKAL", "to": "L2_REGENT_T", "weight": 2, "polities": "Painan & Air Haji", "note": "Vrijheer Sultan Samporna beralih menjadi Hooft Regent (1712); Nachoda Intche Alam diangkat sebagai Radja Air Haji + 4 Mantri (1685)."},
     {"from": "L1_LOKAL", "to": "L2_KEIZER20", "weight": 1, "polities": "Indrapura", "note": "Kesultanan tetap memakai sebutan Keizer bersama 20 Mantri."},
     {"from": "L1_DUAL", "to": "L2_BAROS", "weight": 1, "polities": "Barus", "note": "Dualisme Hulu–Hilir ditata ulang menjadi regenten & Radja Baros."},
+    {"from": "L1_DAREK", "to": "L2_DAREK_SGP", "weight": 2, "polities": "Pagaruyung, Limo Kaum, & Sungai Pagu", "note": "Yang Dipertuan (Suruaso), Rajo Duo Selo (Limo Kaum), dan 4 Hoofdregenten Sungai Pagu berinteraksi di luar gaji recognitie."},
     {"from": "L1_RANTAU", "to": "L2_OTONOM", "weight": 1, "polities": "Patapahan–Kampar–Lima Puluh", "note": "Dato Bendahara menjaga otoritas rantau timur."},
-    {"from": "L2_DEWAN12", "to": "L3_RECOG", "weight": 1, "polities": "Padang", "note": "Recognitie kas Kompeni & dilema bekwaam vs naaste (1755)."},
+    {"from": "L2_DEWAN12", "to": "L3_RECOG", "weight": 1, "polities": "Padang", "note": "Recognitie kas Kompeni & dilema bekwaam vs naaste (1755) hingga pendudukan EIC/Prancis (1781–1799)."},
     {"from": "L2_DEWAN12", "to": "L3_EXILE", "weight": 1, "polities": "Pariaman", "note": "Pemakzulan & pardon bersyarat (1712) serta bannissement (1731)."},
-    {"from": "L2_HIBRIDA8", "to": "L3_RECOG", "weight": 1, "polities": "Salido", "note": "Gaji kawal 4 rd/bulan (1729) & kriteria de Naaste en Bequaamste (1745)."},
+    {"from": "L2_HIBRIDA8", "to": "L3_RECOG", "weight": 1, "polities": "Salido & Bayang", "note": "Gaji kawal 4 rd/bulan (1729) & kriteria de Naaste en Bequaamste (1745)."},
     {"from": "L2_REGENT_T", "to": "L3_RECOG", "weight": 1, "polities": "Painan", "note": "Kriteria naaste (1712) dan pembuangan Radja Carbouw ke Batavia (1743)."},
     {"from": "L2_REGENT_T", "to": "L3_EXILE", "weight": 1, "polities": "Tiku", "note": "Kontrak berulang (1712) & pengawasan pelarian laut (1713)."},
-    {"from": "L2_BAROS", "to": "L3_EXILE", "weight": 1, "polities": "Barus", "note": "Pengangkatan putra tokoh buangan & negosiasi bequaamste (1731)."},
-    {"from": "L2_KEIZER20", "to": "L3_SUMPAH", "weight": 1, "polities": "Indrapura", "note": "Sumpah Al-Qur'an 1731 & pembaruan kontrak 1755–1756."},
+    {"from": "L2_BAROS", "to": "L3_EXILE", "weight": 1, "polities": "Barus", "note": "Pengangkatan putra tokoh buangan, negosiasi bequaamste (1731), hingga penutupan loge 1775."},
+    {"from": "L2_KEIZER20", "to": "L3_SUMPAH", "weight": 1, "polities": "Indrapura & Banda X", "note": "Sumpah Al-Qur'an 1731, sumpah 10 Bandar (1686), & pembaruan kontrak 1755–1756."},
+    {"from": "L2_DAREK_SGP", "to": "L3_DAREK_EIC", "weight": 2, "polities": "Pagaruyung, Limo Kaum, & Sungai Pagu", "note": "Penyergapan Rajo Duo Selo di Salido (1687), bevelbrief Gagar Alam (1714), overture ke EIC (1767–1773), & kesaksian 4 Regent Sungai Pagu (1779)."},
+    {"from": "L2_DAREK_SGP", "to": "L3_SUMPAH", "weight": 1, "polities": "Sungai Pagu", "note": "Pertemuan 4 Hoofdregenten di Pulau Cingkuk (1711–1712) & suaka elite Salido (1759)."},
     {"from": "L2_OTONOM", "to": "L3_TIMUR", "weight": 1, "polities": "Patapahan–Kampar–Siak", "note": "Arus emas & kain murah menghadap timur lewat Sungai Siak–Malaka."},
 ]
 
@@ -533,7 +541,7 @@ SMUG_STRICT_RE = re.compile(
 ROUTE_PATS = {
     "ENGLISH_NATAL_BENGKULU": re.compile(r"\b(?:engels\w*|natter|natal|bencool|bencoel|sillebaer|silebar|manjout|marlborough)\w*", re.I),
     "ACEH_NORTH": re.compile(r"\b(?:atchin|atjeh|aetchin|achin|singkil|chincol|baros)\w*", re.I),
-    "EAST_PATAPAHAN_SIAK": re.compile(r"\b(?:patapahan|petapahan|siak|siack|siaca|campar|kampar|andragir|indragir)\w*", re.I),
+    "EAST_PATAPAHAN_SIAK": re.compile(r"\b(?:patt?apah\w*|patapang|siac\w*|siaak|campar|kampar|andragir\w*|indragir\w*|overland|oostcust|oostkust)\b", re.I),
 }
 
 COUNCIL_COUNTS = [
@@ -627,7 +635,7 @@ def build_tenure_lifelines() -> dict:
         "survival_summary": {
             "individual_count": n_total,
             "rupture_count": sum(1 for r in indiv if r["event_rupture"]),
-            "median_duration_years": sorted(r["duration_years"] for r in indiv)[n_total // 2],
+            "median_duration_years": round(float(np.median([r["duration_years"] for r in indiv])), 1),
             "checkpoints_pct": checkpoints,
             "km_steps": km_steps,
             "era_comparison": {
@@ -641,7 +649,7 @@ def build_tenure_lifelines() -> dict:
                 "p_duration": round(float(p_u), 4),
                 "p_rupture": round(float(p_rup), 4),
             },
-            "method_note": "Estimasi langkah Kaplan-Meier atas 17 pemegang jabatan individual (di luar gelar kolektif Dato Siri Nara): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian.",
+            "method_note": f"Estimasi langkah Kaplan-Meier atas {n_total} pemegang jabatan individual (di luar {len(records) - n_total} entri gelar/dewan kolektif): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian.",
         },
     }
 
@@ -695,7 +703,7 @@ def build_semantic_and_smuggling() -> tuple[dict, dict]:
                         smug_scans += 1
                         hit_r = set()
                         for i in s_idxs:
-                            win = "\n".join(lines[max(0, i - 4) : min(len(lines), i + 5)])
+                            win = "\n".join(lines[max(0, i - 12) : min(len(lines), i + 13)])
                             for rk, rp in ROUTE_PATS.items():
                                 if rk not in hit_r and rp.search(win):
                                     hit_r.add(rk)

@@ -1617,7 +1617,53 @@ function showHelp(on) {
   $('help').hidden = !on;
   if (on) $('btn-help-close').focus(); else { try { localStorage.setItem('adatviz-help-seen', '1'); } catch { /* abaikan */ } }
 }
-const PANEL_TAB_IDS = ['btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-multiclaim', 'btn-metrics', 'btn-analysis'];
+const PANEL_TAB_IDS = ['btn-regen-model', 'btn-findings', 'btn-crosstest', 'btn-patterns', 'btn-jabatan', 'btn-crossread', 'btn-multiclaim', 'btn-metrics', 'btn-analysis'];
+function renderRegenModelPanel() {
+  const m = state.data?.regen_penghulu_model;
+  if (!m || !m.councils) return '<p class="muted">Data model Regen × Penghulu belum tersedia.</p>';
+  const ss = m.survival_summary || {};
+  const era = ss.era_comparison || {};
+  const smug = m.smuggling_stats || {};
+  const prev = m.prevalence_stats || [];
+  const pang = prev.find((x) => x.anchor_key === 'PANGLIMA');
+  const reg = prev.find((x) => x.anchor_key === 'REGENT');
+  const pong = prev.find((x) => x.anchor_key === 'PONGLOU');
+  const jumpYearMap = {
+    'POL-PADANG': 1705, 'POL-SALIDO': 1687, 'POL-PAINAN': 1712, 'POL-INDRAPURA': 1731,
+    'POL-PARIAMAN': 1712, 'POL-TIKU': 1686, 'POL-BARUS': 1712, 'POL-PATAPAHAN': 1683,
+    'POL-TARUSAN-BAYANG': 1686, 'POL-BANDA-AIRHAJI': 1685, 'POL-SUNGAI-PAGU': 1712,
+    'POL-LIMO-KAUM': 1687, 'POL-PAGARUYUNG': 1702,
+  };
+  const councilRows = (m.councils || []).map((c) => {
+    const jy = jumpYearMap[c.polity_id] || 1705;
+    return `<div class="rp-card">
+      <div class="rp-card-head">
+        <strong>${esc(c.polity_name)}</strong>
+        <button type="button" class="rp-jump" data-jump-year="${jy}" title="Lompat kamera 3D ke tahun ${jy}">Lompat ${jy} ↗</button>
+      </div>
+      <div class="rp-meta">${esc(c.leader_title_pre_voc)} → <strong>${esc(c.leader_title_voc)}</strong> · <em>${esc(c.council_size)}</em></div>
+      <div class="rp-note">${esc(c.voc_oversight_mechanism)}</div>
+    </div>`;
+  }).join('');
+  const lifelineRows = (m.lifelines || []).map((r) => `
+    <div class="rp-lf-row">
+      <span class="rp-lf-yr">${r.start_year}–${r.end_year}</span>
+      <span><strong>${esc(r.name)}</strong> · ${esc(r.role)} <em>(${esc(r.outcome_label)})</em></span>
+    </div>`).join('');
+  return `
+    <h2>Model Gabungan: Panglima → Regen × Penghulu (1661–1799)</h2>
+    <p class="muted">Integrasi langsung dari korpus <a href="../graf/regen/">Panglima → Regen</a> (${m.summary?.elites_count || 44} tokoh, ${m.summary?.transitions_count || 73} transisi, ${m.summary?.councils_count || 13} dewan wilayah).</p>
+    <div class="rp-kpis">
+      <div class="rp-kpi"><span>Ketahanan Jabatan (KM)</span><strong>Median ${ss.median_duration_years || 11} thn</strong><small>≤1695: ${era.early_median} thn vs >1695: ${era.late_median} thn (U=${era.mann_whitney_u}, p=${era.p_duration})</small></div>
+      <div class="rp-kpi"><span>Pergeseran Leksikal HTR</span><strong>Regent OR=${reg?.odds_ratio || '-'}</strong><small>Panglima OR=${pang?.odds_ratio || '-'} · Penghulu OR=${pong?.odds_ratio || '-'} (stabil)</small></div>
+      <div class="rp-kpi"><span>Penyelundupan / Jalur Timur</span><strong>OR=${smug.odds_ratio || '-'} (p=${smug.p_value_str || '-'})</strong><small>Inggris/Natal: ${smug.routes_total?.english_natal_bengkulu || 0} · Aceh: ${smug.routes_total?.aceh_north || 0} · Timur: ${smug.routes_total?.east_patapahan_siak || 0} scan</small></div>
+    </div>
+    <h3>13 Dewan Wilayah &amp; Lompat Tahun Ranji 3D</h3>
+    <div class="rp-grid">${councilRows}</div>
+    <h3>35 Masa Jabatan Elite (1661–1799)</h3>
+    <div class="rp-lf-list">${lifelineRows}</div>
+  `;
+}
 function setActivePanelTab(activeId) {
   for (const tid of PANEL_TAB_IDS) {
     const el = $(tid); if (!el) continue;
@@ -1635,6 +1681,10 @@ function openRightPanel(activeId, html, wireLinks = false) {
   setActivePanelTab(activeId);
   $('panel-body').innerHTML = html;
   if (wireLinks) wirePanelLinks();
+  $('panel-body').querySelectorAll('[data-jump-year]').forEach((b) => b.addEventListener('click', () => {
+    const y = parseInt(b.dataset.jumpYear || '1705', 10);
+    if (!Number.isNaN(y)) setYear(y, true, true);
+  }));
   if (window.innerWidth <= 900) document.querySelector('.panel')?.scrollIntoView({ behavior: 'auto', block: 'start' });
 }
 function applyTheme(theme) {
@@ -1653,6 +1703,7 @@ function applyTheme(theme) {
 function wireUi() {
   $('year').addEventListener('input', (ev) => setYear(+ev.target.value, true, true));
   $('btn-prev').addEventListener('click', () => setYear(state.year - 1, true, true));
+  $('btn-regen-model')?.addEventListener('click', () => { const m = $('analysis-menu'); if (m) m.open = false; openRightPanel('btn-regen-model', renderRegenModelPanel(), true); });
   $('btn-analysis').addEventListener('click', () => { const m = $('analysis-menu'); if (m) m.open = false; openRightPanel('btn-analysis', renderAnalysis(), true); });
   $('btn-metrics')?.addEventListener('click', () => { const m = $('analysis-menu'); if (m) m.open = false; openRightPanel('btn-metrics', renderMetricsPanel(), true); });
   $('btn-multiclaim')?.addEventListener('click', () => { const m = $('analysis-menu'); if (m) m.open = false; openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true); });

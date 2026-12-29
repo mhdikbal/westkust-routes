@@ -51,7 +51,12 @@ class RegenSwkPipelineTests(unittest.TestCase):
 
         self.assertIn("models", bundle)
         self.assertEqual(len(bundle["models"]["tenure_lifelines"]["records"]), 35)
-        self.assertEqual(len(bundle["models"]["alluvial_flows"]["links"]), 15)
+        self.assertEqual(bundle["models"]["tenure_lifelines"]["survival_summary"]["individual_count"], 27)
+        self.assertEqual(len(bundle["models"]["alluvial_flows"]["links"]), 18)
+        self.assertGreater(
+            bundle["models"]["local_roles_and_resistance"]["smuggling_resistance"]["stats"]["routes_total"]["east_patapahan_siak"],
+            0,
+        )
         self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["phases"]), 2)
         self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["prevalence_stats"]), 6)
         self.assertEqual(len(bundle["models"]["local_roles_and_resistance"]["council_counts"]), 12)
@@ -124,6 +129,9 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertIn("Dato Nansatie", html)
         self.assertIn("1775", html)
         self.assertIn("sankey-grad-", html)
+        self.assertIn("tl-floating-tip", html)
+        self.assertIn("Klik untuk buka Mini-Blog", html)
+        self.assertIn("SUMATRA (1663–1799)", html)
 
         yr_tags = re.findall(r'<text\b([^>]*class="[^"]*tl-yr-lbl[^"]*"[^>]*)>\s*(\d{4})\s*</text>', html)
         self.assertGreater(len(yr_tags), 30)
