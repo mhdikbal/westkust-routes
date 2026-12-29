@@ -22,8 +22,8 @@ BANNED_RE = re.compile(
 class RegenSwkPipelineTests(unittest.TestCase):
     def test_python_etl_transcriptions_and_sweep(self):
         trans = json.loads((DATA_DIR / "regen_transcriptions.json").read_text(encoding="utf-8"))
-        self.assertEqual(trans["total_scans"], 20)
-        self.assertEqual(trans["translated_scans_count"], 20)
+        self.assertEqual(trans["total_scans"], 23)
+        self.assertEqual(trans["translated_scans_count"], 23)
         doc_ids = {it["doc_id"] for it in trans["items"]}
         self.assertIn("NL-HaNA_1.04.02_8505_0029", doc_ids)
         self.assertIn("NL-HaNA_1.04.02_8526_0080", doc_ids)
@@ -43,10 +43,10 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
         bundle = json.loads((OUT_DIR / "regen_bundle.json").read_text(encoding="utf-8"))
-        self.assertEqual(bundle["summary"]["nodes_count"], 16)
-        self.assertEqual(bundle["summary"]["transitions_count"], 31)
+        self.assertEqual(bundle["summary"]["nodes_count"], 18)
+        self.assertEqual(bundle["summary"]["transitions_count"], 49)
         self.assertEqual(bundle["summary"]["elites_count"], 25)
-        self.assertEqual(bundle["summary"]["councils_count"], 8)
+        self.assertEqual(bundle["summary"]["councils_count"], 11)
         self.assertEqual(bundle["summary"]["mechanisms_count"], 15)
 
         self.assertIn("models", bundle)
@@ -62,7 +62,7 @@ class RegenSwkPipelineTests(unittest.TestCase):
 
         geo = json.loads((OUT_DIR / "regen_map.geojson").read_text(encoding="utf-8"))
         self.assertEqual(geo["type"], "FeatureCollection")
-        self.assertEqual(len(geo["features"]), 16)
+        self.assertEqual(len(geo["features"]), 18)
 
     def test_astro_dist_built_with_bundle_and_geojson(self):
         self.assertTrue((DIST_DIR / "index.html").is_file(), "Astro dist/index.html missing")
@@ -78,7 +78,12 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertIn("Peran Lokal", html)
         self.assertIn("8→12 Penghulu", html)
         self.assertIn("9→5→4 Regenten", html)
+        self.assertIn("4 Hoofdregenten", html)
+        self.assertIn("Tarusan", html)
+        self.assertIn("Air Haji", html)
         self.assertIn("Kampar Kiri", html)
+        self.assertNotIn("10 menggugat", html)
+        self.assertNotIn('stroke-dasharray="4 3"', html)
         self.assertIn("escapeHtml(p.name)", html)
         self.assertNotIn("HTR_UNCHECKED", html)
 
