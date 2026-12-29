@@ -1,0 +1,1639 @@
+{
+  "meta": {
+    "script": "tools/research/scan_printed_eic_plakaat_testamenten.py",
+    "elapsed_seconds": 47.28,
+    "corpus_stats": {
+      "VOC_DR": {
+        "files": 29,
+        "lines": 790176
+      },
+      "VOC_GM": {
+        "files": 14,
+        "lines": 566498
+      },
+      "VOC_CD": {
+        "files": 5,
+        "lines": 155879
+      },
+      "VOC_PLAKAATBOEK": {
+        "files": 6,
+        "lines": 178193
+      },
+      "EIC_PARALLEL": {
+        "files": 4,
+        "lines": 33487
+      },
+      "VOC_TESTAMENTEN": {
+        "zips": 51,
+        "pages": 53370
+      }
+    }
+  },
+  "counts_by_corpus": {
+    "VOC_DR": {
+      "KAMPAR_PATAPAHAN_SIAK": 15,
+      "JAMBI_MINANGKABAU_LINK": 12,
+      "KUANTAN_INDRAGIRI": 159,
+      "BATANG_HARI_TAMBESI_LIMUN": 11,
+      "SMUGGLING_EXILE_SUMATRA_LAW": 3
+    },
+    "VOC_GM": {
+      "SMUGGLING_EXILE_SUMATRA_LAW": 15,
+      "KUANTAN_INDRAGIRI": 48,
+      "BATANG_HARI_TAMBESI_LIMUN": 22,
+      "KAMPAR_PATAPAHAN_SIAK": 49,
+      "SIGUNTUR_DHARMASRAYA_SITIUNG": 1,
+      "JAMBI_MINANGKABAU_LINK": 8
+    },
+    "VOC_CD": {
+      "KUANTAN_INDRAGIRI": 4,
+      "KAMPAR_PATAPAHAN_SIAK": 38,
+      "BATANG_HARI_TAMBESI_LIMUN": 6
+    },
+    "VOC_PLAKAATBOEK": {
+      "KAMPAR_PATAPAHAN_SIAK": 12,
+      "KUANTAN_INDRAGIRI": 9,
+      "BATANG_HARI_TAMBESI_LIMUN": 2,
+      "SMUGGLING_EXILE_SUMATRA_LAW": 1
+    },
+    "EIC_PARALLEL": {
+      "KAMPAR_PATAPAHAN_SIAK": 11,
+      "BATANG_HARI_TAMBESI_LIMUN": 7,
+      "KUANTAN_INDRAGIRI": 2,
+      "JAMBI_MINANGKABAU_LINK": 1
+    },
+    "VOC_TESTAMENTEN": {
+      "SUMATRA_TESTAMENT_HIT": 533
+    }
+  },
+  "samples_by_corpus": {
+    "VOC_DR": {
+      "KAMPAR_PATAPAHAN_SIAK": [
+        {
+          "file": "docs/DR/DR1624-1629.md",
+          "line": 21573,
+          "matched": "Kampar",
+          "snippet": "Borneo, 124, 246, 256, 317, (noot 1) Cambaya (Bocht van), 187. 324, 340. Camfer, zie: Kampar. Botelho (Domingo Alvarez de), 160. Camps (Leonard), 11—13, 20. Bouraxa, zie: Bauraxa. Cananor, 126.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1624-1629.md",
+          "line": 21824,
+          "matched": "Kampar",
+          "snippet": "Kamenasa, 317. 131—134, 136, 147, 150—156, 163, Kampar, 284. 166, 169, 177, 188, 213, 249, 251, Karimata, 124. 290, 309. Karimon eilanden, 69. Lamho (Lamo) 165, 338.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1640-1641.md",
+          "line": 26907,
+          "matched": "Kampar",
+          "snippet": "Kamono-kami, 145. ° (riv.), 226. Kampar, 506, 566. Kendal, 65, 86, 506, 545, 348, 473. » (riv.), 226. Kenokoeni, 157. _Kampe, 118. Kerckringh (H.), 18, 54, 35, 280, 281,",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1641-1642.md",
+          "line": 16236,
+          "matched": "Kampar",
+          "snippet": "153. Laomite, 7, 10, 26. Kampar, 79, 113, 140, 170, 177. Lanoearoe, 20. Kandahar, 181, 183, 193, 194, 197, Larike, 4, 6, 7, 15, 24, 29. 200, 202, 203. Latoe Halat, 5, 6.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1663.md",
+          "line": 31659,
+          "matched": "Campar",
+          "snippet": "wederomme vernieuwt syn, met waerschouwing aen een iegelyck, dat zy nae Andragiry ofte Campar niet meer en sullen hebben te vaeren, maer alleen nae andere, gepermitteerde plaatsen, met bepaling der persoonen ende goederen. Wy gaen over tot de plaatsen, beoosten Malacca gelegen. H",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1663.md",
+          "line": 36598,
+          "matched": "Kampar",
+          "snippet": "| Kamp (H. | op | de), 556. | | | Katahon, | | 137. | | | | | | Kampar, | 655. | | | | Katapa | (Kraëng), | | 231, | 458. | | | | Kananoer, | 126, | 129, | 150, 151, | 178-181, | Katip | Mara, | 288. | | | | | | 188, | 234, | 317, 321-327, | | 329, 359, | Kaudal, | | 543–545. | |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1665.md",
+          "line": 5536,
+          "matched": "Siac",
+          "snippet": "schoon genomen, dat dit geordonneert wiert, soo sou het de Malackse ingesetenen aen geen gelegentheyt ontbreeken om de kleeden nae Bencalis, Siac ende Campar te voeren en 'tgout van Andragiri aldaer tot haer te locken, behalven dat die van Johor ende de Mooren van Cormandel daer ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1665.md",
+          "line": 21487,
+          "matched": "Kampar",
+          "snippet": "| | | | | | | 106, | 115-118, | | 193, 291, 386, | 388, | | Kampar, | 112. | | | | | | | | | | | Kanakoel, | 224. | | | | | 389, | 411, 412. | | | | Kananore, 143, 260-262, 265, 359, 372. Kelck (C.), 4, 156, 208, 341.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1666-1667.md",
+          "line": 20812,
+          "matched": "Kampar",
+          "snippet": "| 315, | 392. | | | | Koromandel, | | 32, | 33, | 37, 42, | 43, 47, | 55— | | Kampar, | 322. | | | | | 57, 65, | 67, | 71, 87, | 88, | 90, 118, | 121, | | Kangean, | 380. | | | | | 122, 129, | 150, | 158, | 166. | 178, | 180- | | Kanjang, | 99. | | | | | 182, 185, | | 186, 249, |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1666-1667.md",
+          "line": 47021,
+          "matched": "Kampar",
+          "snippet": "| --------- | ---- | --------- | --- | --- | --- | ---- | --------- | --------- | ---- | --------- | | Kampar, | 245. | | | | | 187, | 188, | 190, 199, | 202, | 217, 248, | | Kananoor, | 188. | | | | | 272, | 286, 301, | 304, | 308, | 316, 328- | Kanara, 127-129, 414, 416, 417. 3",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1668-1669.md",
+          "line": 25985,
+          "matched": "Kampar",
+          "snippet": "| --------- | ---- | --------- | --- | --- | ---- | --------- | --------- | ---- | ---- | ---- | | Kampar, | 245. | | | | 187, | 188, | 190, 199, | 202, | 217, | 248, | | Kananoor, | 188. | | | | | | | | | | | | | | | | 272, | 286, 301, | 304, | 308, | 316, | 528- |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1676.md",
+          "line": 18438,
+          "matched": "Siak",
+          "snippet": "gouverneur, Balthasar Bort, en raat tot Malacca aen haar Ed* van 27 November, niet bysonder nieuws vermeldende, als dat de afsendinge naer Siak ten genougen was afgeloopen en 56 bharen thin met den lieut Themmen, van enan t,",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "JAMBI_MINANGKABAU_LINK": [
+        {
+          "file": "docs/DR/DR1631-1634.md",
+          "line": 15027,
+          "matched": "Jambij sich haer met het achterblijven der Manicab",
+          "snippet": "vordere uijtsettinge meende te staecken alsoo den coninck ende andere grooten van Jambij sich haer met het achterblijven der Manicabers grootelijex in hunne tollen ende gerechticheden vercort, voorgenomen ende aen onse gecommitteerde coopluijden belooft hadden nae het verloop van",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1631-1634.md",
+          "line": 18141,
+          "matched": "Manicabo in Jambi",
+          "snippet": "maent September ende October aenstaende goede parthije peper uijthetgeberchte van Manicabo in Jambij verwacht. 11 SEPTEMBER. 389",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1631-1634.md",
+          "line": 19628,
+          "matched": "Manicabo als in Jambi",
+          "snippet": "De quantiteijt die de onse onder de Chijnesen in het geberchte van Manicabo als in Jambij hadden uijtstaen was ten ruijchsten overgerekent wel 10413 picol bedragende waer van met het wassende waeter groote partije stont af te comen.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1636.md",
+          "line": 2591,
+          "matched": "Jambisen coninck de Manicab",
+          "snippet": "Engelse Comp* respectivelijck aen voorseijde Manicabers noch hadden uiijtstaen, onder belofte dat den Jambisen coninck de Manicabers daer en tegens soude doen ontfangen, haere gepretendeerde achterwesen aende ingesetenen van Jambij. D'Engelsen die voor desen in Jambij hadden uijt",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1640-1641.md",
+          "line": 6492,
+          "matched": "Jamby      ende     d’ander    onder      den    Manicab",
+          "snippet": "voren hervat hadden; d’eene der voors. parthyen soorteert onder de gehoorsaemheyt van Jamby ende d’ander onder den Manicaber, beyde niet verre vanden anderen gelegen op de riviere Sousounan; ende ontstaet hun verschil, dat den een van den ander niet gedoogen wil eenigen peper aff",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1641-1642.md",
+          "line": 17777,
+          "matched": "paggeren des riviers gedaen, hetwele bij continuatie Jambi",
+          "snippet": "ders 6 ten hondert op de afkomende peper gescth, tot vervangh van de oncosten, tot het toepaggeren des riviers gedaen, hetwele bij continuatie Jambijs verderf soude werden, sullende de inwoonders in plaets vaa peper hare landen tot rijsvelden maken, ofte wel den peperteelt over l",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1643-1644.md",
+          "line": 948,
+          "matched": "paggeren des riviers gedaen, hetwele bij continuatie Jambi",
+          "snippet": "ders 6 ten hondert op de afkomendepepergeseth, totvervanghvandeoncosten, tot het toepaggeren des riviers gedaen, hetwele bij continuatie Jambijsverderfsoude werden, sullende de inwoonders in plaets van peper hare landen tot rijsvelden maken, ofte wel den peperteelt over lant na P",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1663.md",
+          "line": 7128,
+          "matched": "Manicabers, die tegen Jamby",
+          "snippet": "waernae op den 25en January in Jamby gekomenis eenafgesandvandenoppergebieder uyt die Manicabers, die tegen Jamby gerebelleert hadde,9genaemt Laxamana, die sich de croon Jamby onderworpen heeft, ende weshalven een gesant van Jamby weder derwaerts sal gaen.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1663.md",
+          "line": 34198,
+          "matched": "Jamby ende de Manicab",
+          "snippet": "syn dochter, die hy getrout had en op Jamby gebleven was, te haelen. De questie tusschen die van Jamby ende de Manicabers ofte berchs volckeren syn, voor soo veel men can bemercken, by geleyt, soo dat wy tot die interpositie apparent nietversocht en sullen worden. Hier door is in",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1664.md",
+          "line": 13072,
+          "matched": "Jamby met de Manicab",
+          "snippet": "te practiseren zoude zyn, maer dat het selve althans ongeradenis, om van Jamby met de Manicabers boven noch geen goed verstant enhebben; datevenwel dit misverstant van de Manicabers een oorsaek conde zyn, waerom haer peper en Andragiry wat rykelyker soude afvloeyen en d'Engelsen ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1664.md",
+          "line": 26550,
+          "matched": "Jamby met de Manicab",
+          "snippet": "boven quartieren soo niet en kan vloeyen, en wel ten principalen door de differenten van die van Jamby met de Manicabers, blyvende die saecken nog in d'oude termen, sonder eenige apparentie van beterschap; dog, soo de besending nae Andragiry een goede uytslag krygt, laten ons wey",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1674.md",
+          "line": 5269,
+          "matched": "Manikabo tegen de Jambi",
+          "snippet": "om adsistentie van leef-togt in hunne belegeringe met hulpe ook van den Keyser van Manikabo tegen de Jambinesen, etc., waerop de Palimbangers verclaert hadden, | | | | 24 EN | 25 APRIL. | |",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "KUANTAN_INDRAGIRI": [
+        {
+          "file": "docs/DR/DR1640-1641.md",
+          "line": 9534,
+          "matched": "Andragiry",
+          "snippet": "gelicentieert wierd alomme te mogen varen, daer ’t hem soude goetduncken, welcke geschriften gelesen synde, wierden bevonden niet als passen van Jamby op Andragiry, Cantar, Johor ende Palinghoangh, maer niet op Amboina te wesen, dat van Gent denselven aenseyde,",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1641-1642.md",
+          "line": 16926,
+          "matched": "Indragiri",
+          "snippet": "Brief van den pangeran van Djambi aan den Gouverneur Generaal, biz. 50. Brief en biljet van den pangeran van Indragiri aan den Gouverneur- Generaal, blz. 63. Brief van den koning van Djohor aan den Gouverneur-Generaal, blz. 67.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1641-1642.md",
+          "line": 20260,
+          "matched": "Andragiri",
+          "snippet": "Mataram Batavia te comen belegeren. De chalonp Jambij was 24 ditto van Andragiri weder terugge gecomen, met een briefken van den pangeran aldaer, waerbij adviseert seer gaerne sach de Hollanders dacr quamen negotieren, hebbende over de duijsent bhaer peper",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1641-1642.md",
+          "line": 20777,
+          "matched": "Andragiri",
+          "snippet": "&*. Ende vertrecken een gillion na Malacca ende voort na Atchin met duijsent realen Chinese waren, ende een solongh na Andragiri met 700 realen cleden, twee kisten goutdraet, ende 6 r* Chinese waren 8. Comen een balouw van Succadana ophebbende 12 man, brengende",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1643-1644.md",
+          "line": 230,
+          "matched": "Indragiri",
+          "snippet": "Brief van den pangeran van Djambi aandenGouverneurGeneraal, blz. 50. Brief en biljet van den pangeran van Indragiri aan den Gouverneur- Generaal, blz. 63. Brief van den koning van Djohor aan den Gouverneur-Generaal, blz. 67.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1643-1644.md",
+          "line": 3085,
+          "matched": "Andragiri",
+          "snippet": "Mataram Batavia te comen belegeren. De chaloup Jambij was 24 ditto van Andragiri weder terugge gecomen, met een briefken van den pangeran aldaer, waerbij adviseert seer gaerne sach de Hollanders daer quamen negotieren, hebbende over de duijsent bhaer peper",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1643-1644.md",
+          "line": 3526,
+          "matched": "Andragiri",
+          "snippet": "&*. Ende vertrecken een gillion na Malacca ende voort na Atchin met duijsent realen Chinese waren, ende een solongh na Andragiri met 700 realen cleden, twee kisten goutdraet, ende 6 rª Chinese waren 8. Comen een balouw van Succadana ophebbende 12 man, brengende",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1644-1645.md",
+          "line": 2189,
+          "matched": "quanten",
+          "snippet": "de behoorlijcke additie te differeren quam, van welcke abuijsen 'sComp traffic- quanten op de Westcust cuntschap gedaen hadt, om deselve met de panglimas | nae eijsch | te effenen. | | | | | | | ---------- | ----------- | --- | --- | --- | --- | --- |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR166.md",
+          "line": 219,
+          "matched": "Andragiry",
+          "snippet": "Jamby niet gangbaer gemaekt worden. de Goyer hadde den Chinees, Chiligonting, voor de derde mael nae Andragiry gesonden om goud; ook noch een ander nae 1 'tgebergte. Ende is d'heer generael met eenige heeren raden nae Nordwykgereden,",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR166.md",
+          "line": 1429,
+          "matched": "Andragiry",
+          "snippet": "Beddradim, in cassa doen tellen, is tot Malacca afgeslagen; ende daer is van eenige zyner goederen, uyt Andragiry tot Mallacca gekomen, tol genomen. Voorleden jaeren zyn geen Moorse schepen van de cust tot Malacca geweest. De pretensievanMiersia Melbeek in Bengale werdt by den go",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR166.md",
+          "line": 5160,
+          "matched": "Indragiry",
+          "snippet": "1 van Jamby, met 10 man, 182 picol, 25 catty peper en 400 cadjang; 1 van Indragiry, met 8 man, 216 picol, 20 catty peper, 350 clappus en44duyzend pinang; oude",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR166.md",
+          "line": 13019,
+          "matched": "kanten",
+          "snippet": "| | | | | Wongsuinagara, | | hebbende | | al te samen lang | hayr | en gekleedt zynde met roode perpetuane rocken, met valsche goude kanten geboort. De Engelsen, uyt den naem en van wegen den Sultan gevraegt zynde, of zywel 100 canonschoten uyt hare schepen zoudenwillendoen, wann",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "BATANG_HARI_TAMBESI_LIMUN": [
+        {
+          "file": "docs/DR/DR166.md",
+          "line": 11417,
+          "matched": "limoen",
+          "snippet": "852 wynstokken, 1005 orange-appel, pompelmoes en limoen-boomen, 402 allerhande Hollandse vruchtboomen. De commandeur heeft met dit schip 3 struys-vogels overgesonden, maerdezelve",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR166.md",
+          "line": 18645,
+          "matched": "limoen",
+          "snippet": "Riebeek, gelegen aen den bosch-heuvel, voor de Compe aengenomen en tot eengroote orange ende limoen-plantagie geapproprieert was, etc. Ende gaet den boekhouder, David Luton, met een chaloup nae zyneresidentie plaets tot Bantam, nevens een memorie tot zyner naerichting.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1665.md",
+          "line": 2431,
+          "matched": "Limoen",
+          "snippet": "| --- | --- | ---- | --------- | --- | Met die van Songy Limoen ende Nares heeft den coopman, Groenewegen, een contract gemaeckt om den panglima van boven gemelte Tico, als mede die van verdelgen en te verdryven. De grooten van gemelte Nares geven",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1674.md",
+          "line": 10908,
+          "matched": "limoen",
+          "snippet": "Keerende te gelyk met dese vloot ook van Bantam te rugge 'tjagtje, Cochin, inhebbende 5300 stucx kadjangs, nevens 1 aem limoen-sap, ter kostevan /624: 15, neffens een briefje van onsen resident, Willem Caeff, eergisteren gedateert, van | volgende | advertentie: | | | | |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1679.md",
+          "line": 35664,
+          "matched": "Batang Hari",
+          "snippet": "317, 519, 329, 342, 575, 577, Batang Alai, 186. 424, 442, 492, 495, 496, B29, Batang Hari, 35. 544, 549, 566, 581, 606, 633, Batavia, passim. 643. Baticaloa, 159.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1679.md",
+          "line": 35670,
+          "matched": "Battingh Karry",
+          "snippet": "285, 292, 588, 390, 406, 434, 435, Batoekaron, 195. 464, 465, 475, 487, 489, 514, 551. Battingh Karry zie: Batang Hari. Bandaneezen, 533, 534, 341, 505, 508, Bauckes (N.), 69, 76, 541, 600, 616, 515, 556. 619621.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 40185,
+          "matched": "Tambessy",
+          "snippet": "gesanten, dat de voorsz. 10 dorpen in questie waren gelegen in ’t lantschap van Tambessy en dat dat lantschap sorteerde en lagh onder let gebiet van *tryck van Jamby, maar dat de volckeren daarin woonende van outs geweest waaren onderdanen en ingesetenen van Palembangh, ende welc",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 42140,
+          "matched": "Tambessi",
+          "snippet": "welcke volekeren van Palembangl vaar Jamby hebben gebragt, om aan de revier Tambessi, gelegen boven Jamby, te woonen, alwaar haar langsamerhant gerust hebben terneder gestelt en erneert, Daarnae is Kiay Dipatty, de man van Watou Maes Palembangh, comen te overlyden, ende lange naa",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 42148,
+          "matched": "Tambessi",
+          "snippet": "Gede Jamby zeydo: Aangaande de Palembangse volekeren der bovenlanden, die alle op ‘tlandt Tambessi haar woonplaatse hadden genoowen, syn d'uwe en die boven op Palembangh woonen, syn d'myne, Zoo is dan Pangeran Gade comen te overleyden, en zynen oudsten zoone, genaamt Pangeran Dip",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 42182,
+          "matched": "Tambessi",
+          "snippet": "haar hooft Depatty Wiera Mangala gestorven was, syn de volckeren der ses dorpen uyt eygen wille wederou op Tambessi yder in haar dorpen gecoomet Dit zyn nu de volckeren die den Conineq van Palembangh versoeckt, maar den Sultan Hengalaga is niet genegen deselve wederom te geven; d",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 44497,
+          "matched": "Limon",
+          "snippet": "Limlakko, 238. 370, 379, 585, 596, 598, 599, 409, Limon, 469. All, 415, 417, 421, 424, 428, 445, Limpiacan, 747. 450, 451, 461, 490, 501, 507, 508, Limsiam, 237, 238. 517, 518, 529, 545, 551, 552,",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "SMUGGLING_EXILE_SUMATRA_LAW": [
+        {
+          "file": "docs/DR/DR1678.md",
+          "line": 14738,
+          "matched": "Westcust gebannen",
+          "snippet": "gegeesselt, Hans bovendien met een gloyent swaert cruyswys over zyn ruch geslagen, mitsgaders nae de Westcust gebannen, Hans vyffentwintich ende (*) David 10 jaeren. (*) Lees: voorts. (7) Er staat: en.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 3460,
+          "matched": "Westcust gebannen",
+          "snippet": "Prenten van Hoorn driemael gekielbaelt en beyde in de ketting nae de Westcust gebannen over ’t weghvlughten nae Bantam en dat den laasten cen ander gequetst heeft; Jan van Boegys en Coridon van Mallabaar, slaven van Gerrit Blanckelaer, en",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/DR/DR1681.md",
+          "line": 11406,
+          "matched": "Westcust gebannen",
+          "snippet": "gewelt en dat ymant gequetst heeft, met een mes boven zyn hooft gegeesselt, gebrantmerckt en voor 6 jaeren in de kettingh nao de Westcust gebannen; Jan Segewalt van Calcar, kuyper, Meyndert Dirckz Bos van Amsterdam, ootsmansmaet, Joseph Joseplise van Rotterdam, Gerrit Marinuse va",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ]
+    },
+    "VOC_GM": {
+      "SMUGGLING_EXILE_SUMATRA_LAW": [
+        {
+          "file": "docs/GM/GLOBALISE/GM_10.txt",
+          "line": 23028,
+          "matched": "sluykvaartuygen van de Natteresen aangehaald en successive op Baros",
+          "snippet": "10 472:16 gerelateerd hadden aldaar geene derzelve ontmoet te hebben, zijnde egter uyt diverse 10 472:17 sluykvaartuygen van de Natteresen aangehaald en successive op Baros gebragt 2 maaten 10 472:18 zout, 15 pees blaauw Engels lijwaat, 9 Chincose kleetjes, 40 bossen aarde potten",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_10.txt",
+          "line": 23049,
+          "matched": "Barosse regenten zoo wel als hij vermeende de sluykhandelaars",
+          "snippet": "10 472:37 met de bij haare brief van november meergeciteerd gevorderde stroo pantjallangs 10 472:38 waarmede de Barosse regenten zoo wel als hij vermeende de sluykhandelaars best te zullen 10 472:39 kunnen teegengaan en waarop wij dan ook bij de te houdene besoigne in julij futur",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_11.txt",
+          "line": 42061,
+          "matched": "sluyk hebben gedaan, mogende niets op Padang",
+          "snippet": "11 872:6 instantiën daarvan zijnde zulks bewijsen, maar dat ook selfs de Engelsche hare negotie 11 872:7 op die plaatsen altoos als tersluyk hebben gedaan, mogende niets op Padang of ons 11 872:8 hoofdcomptoir als water en brandhout genieten en genoodsaakt werdende ten eersten 11",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 8983,
+          "matched": "sluykcanalen zoude voorbij sien, waarvan Palembang",
+          "snippet": "12 191:7 omdat men gewend is wel eens van de ware in een zijweg geweesen te werden opdat 12 191:8 men de groote sluykcanalen zoude voorbij sien, waarvan Palembang niet vrij te kennen 12 191:9 is. 12 191:10 Het gevordert berigt wegens de voordeelen welke de togten tusschen China e",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_13.txt",
+          "line": 30180,
+          "matched": "Padang gevonnisden moor in een bannissement",
+          "snippet": "13 615:6 onkundig. Om welke reeden ook bij besluyt van den 21e februarij 1738 het doodvonnis 13 615:7 van een gedeserteerden en op Padang gevonnisden moor in een bannissement naar 13 615:8 Edam veranderd wierd. 13 615:9",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 31165,
+          "matched": "bannissement voor vier jaren in de ketting op Sumatra's Westcust",
+          "snippet": "contineronde deportement van ampt, qualiteyt en gagie, geesseling op het schavot, bannissement voor vier jaren in de ketting op Sumatra's Westcust en vergoeding vant gcstolene. • , Fol. 129*.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_5.md",
+          "line": 2161,
+          "matched": "sluykcrijen begint Jamby",
+          "snippet": "logie te sullen laten verbranden. Benevens dcsc sluykcrijen begint Jamby meer en meer tot een roofnest te werden. Fol. 135^-136'.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_5.md",
+          "line": 3618,
+          "matched": "sluykhandel van peper door de straat van Banca na Palembang",
+          "snippet": "misnoegt weder uyt dcser rhede vertrocken, dog niet volgens zijn voorgeven na Siam, maar op den sluykhandel van peper door de straat van Banca na Palembang en Jamby, Fol. 442'-^.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_5.md",
+          "line": 21154,
+          "matched": "sluykhandel, waartoe den Palembang",
+          "snippet": "door den Palembangers geprest en in den laasten optogt gebruykt geweest sijn, den sluykhandel, waartoe den Palembangcr door de menigvuldige kreecken en rivieren seer goede occagie heeft, voor een van de voornaamste cankers in onsen handel aldaar aansiende.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_6.md",
+          "line": 19457,
+          "matched": "Baros soude stijven in haare quaadwiUigheyt en sluykhandel",
+          "snippet": "dat hij die van Chincol tegena de goede debvoiren en aangewende vlijt van Radzja Baros soude stijven in haare quaadwiUigheyt en sluykhandel met die van Aatchin en andere, ook dat hij in de praosente onlusten te deser custe woeder soude tragten te geraken tot de waardigheyt van si",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_6.md",
+          "line": 19478,
+          "matched": "Padang als de voornaamsten in de voorsz. morshandel",
+          "snippet": "lieden Joan Heemskerk van Beest ^), fiscaal en Comelis Snoek *), zabandhaar tot Padang als de voornaamsten in de voorsz. morshandel. Fol. 180'. (Enkele scheepsqfficieren zijn TnedeplicïUig, een van hen is door de Baad van",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_7.md",
+          "line": 6466,
+          "matched": "Palembangers bedugt, dat den gebannen",
+          "snippet": "van Sultan Raioe aangenomen en 't Koningshof in possessie genomen hadde. so waren eg- Ier de Palembangers bedugt, dat den gebannen Pangerang Depatty sig bij eenige rovers, haer ontrent 't eyland Banca onthoudende, soude vervoegen en hare vaart ontveyligen. Fol. 1490^-1492'.",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "KUANTAN_INDRAGIRI": [
+        {
+          "file": "docs/GM/GLOBALISE/GM_10.txt",
+          "line": 32148,
+          "matched": "kanten",
+          "snippet": "10 656:4 4 kleene stukjes vandaar meedegebragt had, verders dat zij tot Padang al zeedert 8 a 10 656:5 10 dagen van alle kanten omcingeld en dag en nagt in beweeging gehouden waren, 10 656:6 waardoor zij sustineerden zulx niet lang met hun geringe magt te zullen kunnen 10 656:7 g",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_10.txt",
+          "line": 32151,
+          "matched": "kanten",
+          "snippet": "10 656:7 gaande houden, alzoo het scheen dat den inlander zig toeleide om de Compagnie vandaar 10 656:8 te doen delogeeren, dewijl zij van alle kanten niet dan vijanden vernamen, ja dat 10 656:9 zelfs om de zuyd de Songipagoneesen en Tampoeniërs met Radja Cambang geconjungeerd 10",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_11.txt",
+          "line": 24871,
+          "matched": "kanten",
+          "snippet": "11 519:13 11 519:14 om in den aenstaende zig zoo kragtig niet aen te kanten tegens de besoeken 11 519:15 van het Jambijs koningje, die nu twee jaren agter den anderen op Palembang ter visite 11 519:16 bij dien koning is geweest, nadien het scheynd dat den vorst daerop gesteld is,",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_13.txt",
+          "line": 12459,
+          "matched": "kanten",
+          "snippet": "13 255:47 De vijanden, die volgens onsen voorjarigen eyndelijk genoodsaakt geweest waaren 13 255:48 de wijk naar Lingij te neemen, sijn aldaar vervolgens van de onse van alle kanten ingeslooten 13 255:49 en insonderheit door het leggen van kruyssers voor de mond van de rivier van",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_1.md",
+          "line": 5993,
+          "matched": "Indragiri",
+          "snippet": "Het rijk van Johoro bleef, hoewel zeer verzwakt, bestaan. 2) Indragiri, Kampar. 3) Dozo verklaring is in, het Corptis niet to vinden.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_1.md",
+          "line": 16009,
+          "matched": "Andragiri",
+          "snippet": "2) Do Wüliam, een Kngels schip. 3) Andrahiry on Andragiri zijn hior en elders Indragiri. 4) Jan Pietors/.. de Gratie word in februari 1031 van ondorlioopman koopman te Djambi, waar hij angustna 1634 stierf.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_2.md",
+          "line": 14794,
+          "matched": "Indragiri",
+          "snippet": "uitgegeven f 210866.13.1, ontvangen f. 172901.1.11; verdere berichten over Malakka en Indragiri, ajgedr. Bouwstoffen /// 346-347; zending van schepen naarde Westkust, ibid. p. 347-348; naar Djambi is voor fl. 168794.10.4 aan cargasoen gezonden; be richten van daar, ibid. p. 348-3",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_2.md",
+          "line": 24289,
+          "matched": "Andragiri",
+          "snippet": "geen contanten hebben; deze prijzen zijn ook voor Malakka bepaald). . . . den toevoer van peper uyt de quartieren van Johor, Andragiri, Jambi, Palimban ende andere plaetsen naer Malacca mede van tijt tot tijt meer was toe nemende, derwelcker Coningen alsoock die van Rombou ende v",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_3.md",
+          "line": 1282,
+          "matched": "Indragiri",
+          "snippet": "(Er is een gezant van Johore te Bantam). De oude Vorstitme van Indragiri heeft tot Malacca dit jaor mede prct-entie laten inbrengen van eenige goederen, voor desen door den coopman Johan Truyt- man voor Perah van eenen nachoda Crangh aengeslagen ten bedragen van 787 J",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_3.md",
+          "line": 2535,
+          "matched": "Indragiri",
+          "snippet": "Atjeh, 1657 te Malakka zeker tot in 1663, 1665 koopman en opperhoofd te Palembang, 1666 visitator van dat l^antour, Djambi en Indragiri, aug. 1666 commandeur ter Westkust van Stunatra, tot hij 1677 gouvomeur van Malakka werd, 1678 raad-oxtra-ord., 1680 directeur van Coromandoi, 1",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_3.md",
+          "line": 4063,
+          "matched": "Indragiri",
+          "snippet": "man, 1649 te Djambl, 1652 te Pipeli, 1655 te Makassar, 1657 commandeur voor Bantam, 1058 vrijburger, 1659 schepen, 1664 commisaaris naar Indragiri en Palembang, datirop licent- meester, 1665 gezant naai- Makassur, 1666 als commissaris voor de vrede tussen Temate en Tidore naar de",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_3.md",
+          "line": 15430,
+          "matched": "Andragiry",
+          "snippet": "nochal in onse handen comt te vallen, behalven wij betrouwen, de Jambinesen mitsgaders oock die van Andragiry ende andere voicken in do Patanise bocht ende daer elders woonachtich, die bevorens gewent waren haren peper mede al tot Malacca te brengen, buyten allen twyffel oock een",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "BATANG_HARI_TAMBESI_LIMUN": [
+        {
+          "file": "docs/GM/GLOBALISE/GM_11.txt",
+          "line": 24965,
+          "matched": "limoen",
+          "snippet": "11 521:10 4750 kannen clappusolij 11 521:11 100 potten atchiar limoen 11 521:12 1 00 potten atchiar bamboes 11 521:13 50 potten rode pinangkalk",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_11.txt",
+          "line": 27059,
+          "matched": "limoen",
+          "snippet": "11 562:41 aen de ministers, die wij ook geordonneerd hebben ’s jaerlijx 20. 000 lb. tamerinde met 11 562:42 de retourscheepen te versenden, mitsgaders ditmael 20 potten limoen atjaer ter preuve. 11 562:43 11 562:44",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 4985,
+          "matched": "Limoen",
+          "snippet": "12 107:17 Van Jambij berigt ingekomen zijnde dat den Palembangsen vorst alle moeyte aanwende 12 107:18 om het district van Limoen, gelegen onder het Jambijse gebied, aan zijn land te 12 107:19 hegten en zig dus meester van het aldaar vallende goud te maken, als hebbende ten dien ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 4988,
+          "matched": "Limoen",
+          "snippet": "12 107:20 eynde selfs aan de vier hoofden op Tanadatar eenen brief geschreven, en de inwoonders 12 107:21 van Limoen aangeraden hun nae Palembang te begeeven om daar haren handel te drijven, 12 107:22 zo hebben wij tot voorkoming van alle moeyelijkheden en gevolgen die daaruyt so",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 5041,
+          "matched": "Limoen",
+          "snippet": "12 108:25 vorst over dese materie aan den hoofdcoopman van Tannadatat geschreven) die 12 108:26 majesteyt alles quam aan te wenden om het district van Limoen, onder Jambij ressorterende, 12 108:27 aan zijn land te hegten en sig dus meester van het goud daar vallende te maken, 12 ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_8.txt",
+          "line": 1594,
+          "matched": "Limon",
+          "snippet": "8 37:8 uytgehaald wierd, mitsgaders - een der tacken van de Tambessis^ rivier, genaamd 8 37:9 Limon, het beste gout uytleverde. 8 37:10 8 37:11",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_3.md",
+          "line": 46371,
+          "matched": "Limoen",
+          "snippet": "Licentmeester 79. 421, 518, 685 668, 742, 763, 825, 850, 895, 927 | Limoen 375 | | Mark 672 | | | -------------------------------------------------- | --- | ------------------------------------------------ | --- | | Lingoa 316 | | Mas 67, 125, 235, 468, 469, 533, 534. 564, 626, |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 3038,
+          "matched": "Batang Hari",
+          "snippet": "Banca overrompelt en de menschen op 7 naer vermoort hebben, die tot Jamby 1) Tandjung, plaats aan de middenloop van de Batang Hari op 1''4' Z.B. en 101°48' O.L. 2) Tuan Mohammad (of Mahmud) Ketjil. 3) Ken persoon vun do naam Raden Hitam, misechien dezelfde, werd in 1682 in Siak",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 3087,
+          "matched": "Batang Hari",
+          "snippet": "(Hoewel daarop verloren wordt, ter wille van ) 1) De Batang Tembeei is een rechterzij rivier van de Batang Hari, waarin ze, ontspron gen op 2\\° Z.B. en I01°50' O.L., op VW Z.B. en 103°8' O.L. uitmondt. 2) Dit bericht was inderdaad waarachijnlijk onjuist.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 9028,
+          "matched": "Batang Hari",
+          "snippet": "3) Udjung Djabung, do hoek (maleis udjung), die ondanks het zich sterk verleggen van de monden van de Batang Hari ook thans nog de eerste hoek beoosten de hoofdmond, thana de Sungai Herbak, is, op ruim 1° Z.B. en 104°27' O.L. Welke van de waterlopen in deze delta met het Muakiete",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 23656,
+          "matched": "Batang Hari",
+          "snippet": "Fol. 203'-v. 1) Tembesi, landschap aan de gelijknamige rivier, die in de Batang Hari valt; het cen trum ligt ongeveer op 2^ Z.I3. en 103\" O.L. 2) De Koning van Djambi.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 30357,
+          "matched": "Batang Hari",
+          "snippet": "2} Mogelijk is hier bedoeld Simpang, dat hier aftakking betekent; een dorp Simpang ligt aan het boveneinde van de delta van de Batang Hari. 3) Sybrant Swart was april 1684 onderkoopman te Djambi, mei 1686 secunde te Palem- bang, oct. 1687 koopman en resident, sept. 1690 opperhoof",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "KAMPAR_PATAPAHAN_SIAK": [
+        {
+          "file": "docs/GM/GLOBALISE/GM_11.txt",
+          "line": 37982,
+          "matched": "Pattapahan",
+          "snippet": "11 789:18 door ’t ontmoeten van diverse swarigheeden bij Radja Mahomet en de kooplieden had 11 789:19 deselve de reyse hogerop na Pattapahan moeten onderneemen, ofschoon door de sterke 11 789:20 vaart geen favorabel negotie te voorsien was, en was hem door de ministers naderhand ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 984,
+          "matched": "Pattapahan",
+          "snippet": "12 22:16 ieder in zijn district de kooplieden af te lokken en de weegen off vaarten naar Palembang, 12 22:17 Pattapahan en Bancahoeloe te sluyten, maar ook om die besending te hervatten, toen men 12 22:18 vernam dat deselve ten principaalen door het slegt gedrag van de uytgezonde",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 20239,
+          "matched": "Siac",
+          "snippet": "12 423:46 behandelingen omtrent den Jurragon Lindoe, over het violeeren zijner pasce, als dewelke 12 423:47 in stede van naar Siac te gaan tot Banca was aangeweest en door de kruyssers genoodsaakt 12 423:48 Palembangwaarts te keeren, also denselven was gecondemneert in de uytkeer",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 25325,
+          "matched": "Siac",
+          "snippet": "12 529:32 En om welk oogmerk te sekerder te bereyken, heeft men de Palembangse residenten 12 529:33 gelast naar Andragirij en Siac, mitsgaders zodanige verdere plaatsen vanwaar men handel 12 529:34 op Jambij drijft, de nodige ordre te stellen dat zulx absolut werde gestaakt, tene",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 26100,
+          "matched": "Siac",
+          "snippet": "12 545:32 2520 realen van dat metaal was ingezameld maar of er jongst wel zoveel zal wezen ingekogt, 12 545:33 valt grotelijx te twijffelen, gemerkt er geen handel op de rivier van Siac heeft kunnen 12 545:34 werden gedreven, om redenen nader te melden, en dat ons ook onbekend is",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 26150,
+          "matched": "Siac",
+          "snippet": "12 546:33 die stoutheyt quam om een ’s Compagnies schip aan te tasten, nademaal denzelven 12 546:34 onlangs tot die extremiteit heeft durven komen om de negotierijke rivier Siac en de landen 12 546:35 daarom en bijgelegen te invaderen en te overmeesteren, waardoor deeze laatste z",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 26161,
+          "matched": "Siac",
+          "snippet": "12 546:44 gesteld door ten spoedigsten met het schip de Herstelder, dat naar Malacca gedestineerd 12 546:45 was en dus met weinig verlet de rivier van Siac konde aandoen, derwaarts te zenden 12 546:46 60 militairen bij provisie tot versterking onzer posthouding aldaar ten eylande",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_12.txt",
+          "line": 26174,
+          "matched": "Siac",
+          "snippet": "12 547:7 laatste onderneming tot dusverre den uytslag tot onze kennisse niet is gekomen, maar wel 12 547:8 van de onderneming op de rivier van Siac die al het succes gehad heeft dat men zig daarvan 12 547:9 heeft kunnen beloven, want Radja Alam op den 13e augustus passato door ’s",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_13.txt",
+          "line": 2291,
+          "matched": "Siac",
+          "snippet": "13 48:41 ongeagt onlangs nog so een gevoelige neep heeft gekreegen, in magt sodanig was g’accresseert 13 48:42 dat hij sig reets voor ’t grooste gedeelte van een plaats om en bij Siac, 13 48:43 genaamt Coeboe 13 48:44 meester gemaakt en alles g’approprieert hadde ter bemagtiging ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_13.txt",
+          "line": 2294,
+          "matched": "Siac",
+          "snippet": "13 48:44 meester gemaakt en alles g’approprieert hadde ter bemagtiging van 13 48:45 de rivier Siac en onse bezetting op Poulo Gontong, waarin hij bij absentie van onse 13 48:46 vloot ongetwijfeld soude hebben gereusseert. Hierbij quam nog dat door het verjaagen 13 48:47 van desen",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_13.txt",
+          "line": 6984,
+          "matched": "Siac",
+          "snippet": "13 145:42 trecken en ons te disponeeren om haaren opstand teegens denzelven, mitsgaders haare 13 145:43 invasiën in de rivier Siac en haare zeeroverijen in Straat Malacca, met een onverschillig 13 145:44 oog te beschouwen. En, ziende dat wij onsen bondgenoot niet abandonneeren wi",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GLOBALISE/GM_13.txt",
+          "line": 7019,
+          "matched": "Siac",
+          "snippet": "13 146:26 den wettigen koning van Johoor, Radja Saleman onsen vriend en bondgenoot, 13 146:27 opgestaan zijn en de rivier Siac met moord en roof vervult, en vervolgens, wanneer 13 146:28 wij ingevolge de onderlinge verbonden met deesen vorst ter zijner hulpe ons gereed 13 146:29 ",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "SIGUNTUR_DHARMASRAYA_SITIUNG": [
+        {
+          "file": "docs/GM/GLOBALISE/GM_8.txt",
+          "line": 2062,
+          "matched": "Baginda Ratoe",
+          "snippet": "8 47:11 te dragen, als op sijne versending soude komen te lopen. Ondertusschen was 8 47:12 den Maningcabosen Vorst Baginda Ratoe met sijn confrater Radja Itam in oorlog geraakt, 8 47:13 om redenen denselven niet had willen overleveren of van sijn land dimoveeren 8 47:14 de 4 jong",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "JAMBI_MINANGKABAU_LINK": [
+        {
+          "file": "docs/GM/GeneraleMissiven_1.md",
+          "line": 7201,
+          "matched": "Jambij getrout is) 4000 man tot assistentie seinden ende de Manicab",
+          "snippet": "sterck. Hiertoe soude den Valimbander (met wiens dochter den jongen Coningh van Jambij getrout is) 4000 man tot assistentie seinden ende de Manicabers souden noch met drie duysent mannen daerbij coomen. Niettegenstaendc dese haere uutwendighe animcusheyt is te duchten, soo den At",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_1.md",
+          "line": 25247,
+          "matched": "Manicabers, die hunnen peper selver plegen aff te brengen ende in Jambi",
+          "snippet": "(Waren van Martapura ontvangen; gegevens over Djambi). De Manicabers, die hunnen peper selver plegen aff te brengen ende in Jambij te vercopen, sijn nu soo verwent, doordien de Chijnesen hun in haere vlecken, binnen 's lands gelegen, de goederen toebrengen, jae oock op peperlever",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_2.md",
+          "line": 11085,
+          "matched": "Jambynesen ende de Manicab",
+          "snippet": "d'Advijsen communiceren ons egeene veranderingh, eenlijck door onderlinge questie tusschen de Jambynesen ende de Manicabers, mitsgaders nieuwen thol van 6 per cento, die den Pangoran op den van boven comende peper hadde gestelt, den peper opgehouden wirt, ingevolge seer sober afq",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_4.md",
+          "line": 33658,
+          "matched": "Jamby over Manicab",
+          "snippet": "dogh om sijn te grooten aanhangh suspect gehouden en door den Coningh 't landt verboden zijnde, door de revier van Jamby over Manicabo naar Andrigiry ver- trocken was) met vijff praauwen en tweehondert coppen nae Billiton vertrocken soude sijn en dat hij de Saletters aan de coale",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_5.md",
+          "line": 2714,
+          "matched": "Manicabo boven Jamby",
+          "snippet": "van eenig het minste gebied in de benedenlanden gequalificcert, alleen hadden se verloff gekregen om aan de oostzijde van Manicabo boven Jamby haare vrxmden te gaan besoeken, zulx wegens die usurpatie rekenschap aan haren Heer zullen moeten geven, ten welken eynde door een expres",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_5.md",
+          "line": 8040,
+          "matched": "Manicaborso volkeren of ook van de Jambi",
+          "snippet": "gedepeschoert onder schijn van aan dat hoff bekent te maken, ingevalle aldaar nog eenige van de Manicaborso volkeren of ook van de Jambinosen, die den ouden Koning naarvolgen, aan de mond van de revier Tonkal komen aan te landen, dat dien Vorst deselve wilde aanhouden, maer offec",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_6.md",
+          "line": 3149,
+          "matched": "Jamby  langs de zee tot Manicab",
+          "snippet": "reeds door den soo genoemde Keyser van Manicabo onder een groote eeretitul voor Coning van Jamby langs de zee tot Manicabo verklaard en aange steld soude sijn. Fol. 1288V.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/GM/GeneraleMissiven_7.md",
+          "line": 4478,
+          "matched": "Manicaboërs. had twee gesanien na Jamby",
+          "snippet": "96 Van Swoll. Douglas, De Haan, Castelijn, Tolling, enz. IV, 26 november 1714 Poeirie Jammelang'), Koninginne der Manicaboërs. had twee gesanien na Jamby met een brieOe aan Zulthan Kiay Gedee gesonden, waarbij sij vee! betuyginge tot onderhouding van vriendschap dede, met versoek",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ]
+    },
+    "VOC_CD": {
+      "KUANTAN_INDRAGIRI": [
+        {
+          "file": "docs/cd/CD2.md",
+          "line": 25810,
+          "matched": "Indragiry",
+          "snippet": "mogen handelen ende de lieden van benedenswints als die van Johor, Pattany, Indragiry, Jamby, China, Java, Siam, Cambodia ende Mac- casar hare coopluijden en sullen niet vermogen op de voornoemde plaetsen te gaen handelen maer eenelijck ook op Aetchin.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 221,
+          "matched": "Indragiri",
+          "snippet": "CDLXIX. „ 11 Augustus 1683 . . . . 324—328 CDLXX. Indragiri. 29 Augustus 1683 . . . . 328—329 CDLXXI. Djambi—Palembang. 7—10 September 1683 330—333",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 17041,
+          "matched": "Andragiry",
+          "snippet": "Ook beloven, en nemen gedeputeerde rijxgroten aan, alle geschillen en contentiën by occagie tusschen die van Andragiry, Jamby en Palembang voorvallende, door hunne bemiddeling, aan welkers ontsag en vrundschap gemelte natie haar veel ge­",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD4.md",
+          "line": 11248,
+          "matched": "Andragiry",
+          "snippet": "Banjermassing; in het Westen tot Bantam en Lampon, en voorts ook na Palembang, Jamby, Andragiry, Johoor en 1) CorpusIII,blz.77. Thiscontentdownload ed from14 6.5 0.98.28onWed,12Oct201618:05:34UTC",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "KAMPAR_PATAPAHAN_SIAK": [
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 233,
+          "matched": "Siak",
+          "snippet": "CDLXXX. „ „ 13 Maart 1685 . . 377—380 CDLXXXI. Malakka—Djohor—Siak. 6 April 1685 380—387 CDLXXXII. Kaap de Goede Hoop. 14 October 1685 387 CDLXXXIII. Sumatra’s Westkust. 30 November 1685 388—392",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 28416,
+          "matched": "Siak",
+          "snippet": "| Setile: 293. | 7, 8, 136—142, 267—273, 275— | | | | Siak: 7—9, 380—387, 492—497. | 283. | | | | Siak Sri Indrapoera: 495. | Sumatra (Westkust): 65—68, 160 | | | | Siam: 473—479. | —165, 177—181, 196—198, 218 | | |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 28417,
+          "matched": "Siak",
+          "snippet": "| Siak: 7—9, 380—387, 492—497. | 283. | | | | Siak Sri Indrapoera: 495. | Sumatra (Westkust): 65—68, 160 | | | | Siam: 473—479. | —165, 177—181, 196—198, 218 | | | | Siauw of Siaoe: 83, 90—98, 105, | —223, 227—232, 243—261, 290 | | |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD5.md",
+          "line": 18047,
+          "matched": "Siac",
+          "snippet": "om aan de Ed. Comp'* ter kennisse te doen komen dat de negory Siac in ’t geheel en voor altoos aan de Ed. Comp,e geschonken wordt door den sultan Saleman, met bede om hulp van d’Ed. Comp'* zoo wanneer hy, Saleman, te eeniger tijd in ongemakke­",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 151,
+          "matched": "Siak",
+          "snippet": "| MXXXI. | Sumatra’s Westkust, 6 October 1760 | 211—215 | | MXXXII. | Malakka—Siak, 16 Januari 1761 . . | 215—218 | | MXXXIII. | Makassar, 3 Augustus 1761 . . . . | 219 | | MXXXIV. | Bengalen, 10 Augustus 1762 . . . . | 220—221 |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 154,
+          "matched": "Siak",
+          "snippet": "| MXXXIV. | Bengalen, 10 Augustus 1762 . . . . | 220—221 | | MXXXV. | Malakka—Siak, 12 Maart 1763 . . . | 221—222 | | MXXXVI. | Palembang, 26 Mei—15 Juni 1763 . . | 222—227 | | MXXXVII. | Sumatra’s Westkust, 5 Juni 1763 . . | 227—232 |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 1433,
+          "matched": "Siak",
+          "snippet": "blz. 380 e.v., 492 e.v.; IV, 440 e.v. — geheel van vijanden gezuiverd zou kunnen aanbieden. Inderdaad had ’s Compagnies handel in Siak een zware slag gekregen toen radja Alam, fel tegenstander van de Compagnie, zich van dit gewest had meester gemaakt, en het Ministerie op Malakka",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 1440,
+          "matched": "Siak",
+          "snippet": "1754 onderstaande overeenkomst met hem afsloten. (Netscher, De Neder­ landers in Djohor en Siak, blz. 80 en volgende.) Contract tusschen de Ed. Comp1' ter eenre en Sulthan Solehman Loeni, Sultan Abdul Jalal, koning van",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 3651,
+          "matched": "Siak",
+          "snippet": "zetting op het eilandje Gontong in de mond der Siak-rivier, en rustten een vloot uit tot assistentie van Soleiman tegen Siak. Deze vloot, op zichzelf agerende — dus zonder de Djohorezen — versloeg een scheepsmacht van radja Alam, en nauwelijks had Soleiman dit vernomen of hij spo",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 3718,
+          "matched": "Siac",
+          "snippet": "natiën. 7. Dat de Comp18 in de rivier Siac alleen thol- en lastvry zal zijn van alle in- en uytvoerende koopmanschappen, geensints van voor­ nemen zijnde te participeeren in de geregtigheeden, die den koning",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 6637,
+          "matched": "Siak",
+          "snippet": "van staatjes op het Maleise Schiereiland groote invloed hadden weten te ver­ krijgen. De Maleise pretendent Radja Alam van Siak, aldaar verslagen, begaf zich naar Linggi, ongeveer 30 KM ten Noorden van Malakka, en sloot zich daar aan bij zijn zwager, den Buginees Daeng Kambodja, ",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 6640,
+          "matched": "Siak",
+          "snippet": "daar aan bij zijn zwager, den Buginees Daeng Kambodja, een der felste tegenstanders van den sultan van Djohor. De nieuwe regent van Siak, Radja Mohamed, een broeder van Radja Alam, stond slechts in schijn aan de zijde van Djohor en de Compagnie. Weldra kwam het tot vijandelijkhed",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "BATANG_HARI_TAMBESI_LIMUN": [
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 14719,
+          "matched": "Batang-Hari",
+          "snippet": "Jamby, genaamt sultan Ingalaga, mitsgaders die by overlyden 1) Dicht bij den mond van de Batang-Hari vindt men nog de doesoens Thiscontentdownloa ded from14 6. 50.98.28onWed,12Oct201618:02:48UTC Allusesubjecttohttp://about.jstor.org/terms",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD3.md",
+          "line": 26637,
+          "matched": "Batang-Hari",
+          "snippet": "| Arisery: 530. | Bataks: 227, 230, 246, 247. | | | | Arne, zie Arane. | Batang-Hari: 327. | | | Batang-Kapas: 388, 426. Arosbaja: 70.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 10132,
+          "matched": "Batanghari",
+          "snippet": "no. CMXCVI. 38S) De rivier Kompeh, een van de delta-mondingen van de Batanghari beneden de stad Djambi. 3\") Zie de inleiding op het contract van 1756, no. CMXCVI.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 10218,
+          "matched": "Limun",
+          "snippet": "verdere rijksgrooten om alle de bevoorens geruyneerde peper- 402) De bewoners van het stroomgebied van de Limun, een zijrivier van de Tem- besi, zuidelijk van Sarolangun. (Cs.)",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 30783,
+          "matched": "Batanghari",
+          "snippet": "| Alas, Straat: 269. | Bassein: 74. | | | Alfoeren: 284, 287, 406—409, 447, | Batanghari: 233. | | | 497—500, 653. | Batang Kapas: 37—38, 40. | | | Amboina: 14, 71, 132, 142, 172, 265— | Batikalao: 259, 262. | |",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/cd/CD6.md",
+          "line": 31016,
+          "matched": "Limun",
+          "snippet": "398—401, 466, 474, 503—507, 586. Manar: 259, 280, 281, 570, 615, 616. | Limun: 235. | | Mandar, -ezen: 69, 111, 164, 166, 167, | | | ----------- | --- | --------------------------------------- | --- | Linggi: 22, 79, 148, 149, 149—152, 171, 265, 266, 285, 446, 474, 497,",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ]
+    },
+    "VOC_PLAKAATBOEK": {
+      "KAMPAR_PATAPAHAN_SIAK": [
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 11650,
+          "matched": "Siac",
+          "snippet": "hel dertiende en van de by arlicul 6 verboden vaarl van de Wcsl van Indie naar Siac het 14'll! arlicul te maaken; 6° voorts de nieuwe uittreksels nog te amplieeren mei hel",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 11661,
+          "matched": "Siac",
+          "snippet": "horende, mogen op dereise naar China aanlopen alle plaatsen langs de Maleidschc kust, Siac eenelyk uilgeznnderl, ter inkoop van tin en andere, in China gewilde wharen, dog niet op Blilon, Lingy, Palembang of Banka.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 11870,
+          "matched": "Siac",
+          "snippet": "312 1778. R. DE KLERK. van de vaart van Batavia, Java en Cheribon op Siac; en by het verlenen van passen door de Palembangsche residenten, op verzoek van den Koning, zolange naar den",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 18019,
+          "matched": "Siac",
+          "snippet": "van dien naam gelegen, mitsgaders vice versa en van Malacea Daar Siac, Camper, Andragiry, Jamby en andere plaatsen daar omstreeks weder Ie stellen in dien staat,als dezelveis geweest voor liet emaneeron van hel biljet van den eersten May 1778;",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 18023,
+          "matched": "Siac",
+          "snippet": "en dus, mei openlating van de vaart van Malacea naar Camper, Andragiry, Jamby, Siac en de plaatsen daar omlrend, op nieuw te stalueeren, zoo als geslalueerd word l>y desen. dat van Samarang, Soerabaya, Grissee en Cheribon metbehoorlyke",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21529,
+          "matched": "Siac",
+          "snippet": "hooge regeering worden gezonden. Art. 14. Van de West van India mag niet naar Siac gestevend worden als met vaartuigen, aan bekende burgers van Malacca toebehorende, die daar eerst tol betaald hebben.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21538,
+          "matched": "Siac",
+          "snippet": "horende, mogen op hunne reise naar China aanlopen alle plaalzen langs de Maleysche kust (Siac eeuiglyk uitgezonderd) ter inkoop van thin en andere, in China gewilde wharen, dog niet Bliton, Lingen, Palembang of Banca.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21721,
+          "matched": "Siac",
+          "snippet": "vaartuygen zal voor de Compagnie geconfisqueert worden; lerwyl voorts van de West van Indie niet naar Siac mag gestevend worden. Art. 9. Die van Peramogen naar Malacca en daar benoorden",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21725,
+          "matched": "Siac",
+          "snippet": "vaaren op de pas van de resident. Art. 10. Van Malacca mag men vaaren op Siac, Camper, Andragiry, Jamby en andere, daar omlrend gelegene plaatsen. Art. 11. Maar die van Malacca, Andragery, Siac, Camper,",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21727,
+          "matched": "Siac",
+          "snippet": "Andragiry, Jamby en andere, daar omlrend gelegene plaatsen. Art. 11. Maar die van Malacca, Andragery, Siac, Camper, Palembang, Jamby of andere, hier by leggende plaatsen mogen niet naar Banjermassing, Passier, Coely, Sasanga, Pontiana.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 38158,
+          "matched": "Kampar",
+          "snippet": "» Javanen, 157, 167, 289, 294. Kampar, 508, 476, 571. 318, 478, 479, 542, 645. Kampong-bahroe, 4, 117,142, 821, 925, 926, 948. 143.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-3-1678-1709.md",
+          "line": 348,
+          "matched": "Kampar",
+          "snippet": "en Ie handelen op eenige andere plaatsen dan Batavia, Djohor, Pahang Asahan, Kampar, Siali, Riouw, Formosa, Moax Kêlang, Kédah, Pérak, Oedjoeng- (?),",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "KUANTAN_INDRAGIRI": [
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 11753,
+          "matched": "Andragiry",
+          "snippet": "Coely; dog omtrent de vaarlvan Malacca opSiac, Camper, Andragiry, Jamby, enz. de dispositie Ie reserveeren, tot 1778. R. DE KLERK. 309",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 18019,
+          "matched": "Andragiry",
+          "snippet": "van dien naam gelegen, mitsgaders vice versa en van Malacea Daar Siac, Camper, Andragiry, Jamby en andere plaatsen daar omstreeks weder Ie stellen in dien staat,als dezelveis geweest voor liet emaneeron van hel biljet van den eersten May 1778;",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 18023,
+          "matched": "Andragiry",
+          "snippet": "en dus, mei openlating van de vaart van Malacea naar Camper, Andragiry, Jamby, Siac en de plaatsen daar omlrend, op nieuw te stalueeren, zoo als geslalueerd word l>y desen. dat van Samarang, Soerabaya, Grissee en Cheribon metbehoorlyke",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21726,
+          "matched": "Andragiry",
+          "snippet": "Art. 10. Van Malacca mag men vaaren op Siac, Camper, Andragiry, Jamby en andere, daar omlrend gelegene plaatsen. Art. 11. Maar die van Malacca, Andragery, Siac, Camper, Palembang, Jamby of andere, hier by leggende plaatsen mogen",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-10-1776-1787.md",
+          "line": 21853,
+          "matched": "Andragiry",
+          "snippet": "en naar de plaatsen, in straal Malacca gelegen, gelyk ook die op deOost-kust van Sumalra, als Palembang, Jamby,Andragiry en verdere plaatsen word verboden, op poene van confiscatie van vaartuig en lading.",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-2-1642-1677.md",
+          "line": 20841,
+          "matched": "Indragiri",
+          "snippet": "een kapitein, de sjahbandar, een üskaal, een equipage-meester, het opperhoofd van Indragiri, »als hy tot Malacca is\", de garnizoen's boekhouder, een secretaris. Heeren XVIInen voegden aan hunnen last toe, «dat by ver-",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-3-1678-1709.md",
+          "line": 233,
+          "matched": "Indragiri",
+          "snippet": "Hipart comploir\" gesteld. Sedert 1669 was het kantoor te Indragiri «subaltern onder »'l gouvernement van Malacca.\" «Om de negotie aldaer, soo in den vertier der kleden, als",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-3-1678-1709.md",
+          "line": 355,
+          "matched": "Indragiri",
+          "snippet": "12 Augustus. Verbod tegen particuliere vaarten handel op Indragiri. De Resident aldaar moest van den Sultan trachten te ver- (') Op den sd«\" Julij 1<ï7B had de Regering besloten -deborgerye[teBatavia]",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-3-1678-1709.md",
+          "line": 19948,
+          "matched": "Andragiry",
+          "snippet": "• »liel aangieren van Bencalis, Andragiry, Johoor, Jamby, etc. •en zelff Palimbang, onder gelyke voorsorge <les amphioens en cleeden, als liet vervoeren derpeper, danalleen naBatavia",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "BATANG_HARI_TAMBESI_LIMUN": [
+        {
+          "file": "docs/Plakaatboek/PB-3-1678-1709.md",
+          "line": 3765,
+          "matched": "Limoen",
+          "snippet": "andersinls, ruyra uyt te komen. Een quart Aem Limoen-sap van 52 mingelen voor yder hondert man. 2 Pypen of 2000 Ronde Pruymen, voor yder hondert",
+          "epistemic_tier": "KORPUS_CETAK"
+        },
+        {
+          "file": "docs/Plakaatboek/PB-3-1678-1709.md",
+          "line": 24913,
+          "matched": "Limoen",
+          "snippet": "Legaten. 313. 318. 432. 571, 580. Limiet-scheiding, 52. 56. 423. 598. 022. Limoen-sap, 100. Legger, 251. 390. 515. Linie (adscendente), 385, 380, 571. Leggers (halve), 99.100. 598,",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ],
+      "SMUGGLING_EXILE_SUMATRA_LAW": [
+        {
+          "file": "docs/Plakaatboek/PB-4-1709-1743.md",
+          "line": 19235,
+          "matched": "Palembang, moest dienen tot wering van «morshandel",
+          "snippet": "Dit verbod, uitgevaardigd op verzoek van den Sultan van Palembang, moest dienen tot wering van «morshandelaars\" in tin, welke «bergstoffe\" aan dien Sultan toekwam. Speciaal aan de ministers te Malaka en te Samarang, als-",
+          "epistemic_tier": "KORPUS_CETAK"
+        }
+      ]
+    },
+    "EIC_PARALLEL": {
+      "KAMPAR_PATAPAHAN_SIAK": [
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 868,
+          "matched": "Siak",
+          "snippet": "of level country, in the broader part of the island, through which run the great rivers of Siak, Indra-giri, Jambi, and Palembang, cannot be less than an hundred and fifty. The height of these mountains, though very great, is not sufficient to occasion their being covered with",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 989,
+          "matched": "Siak",
+          "snippet": "Tabuyong, and Sinkel, have a claim to that title, although inferior in size to Palembang , Jambi, Indrag iri, and Siak. The latter derive also a material advantage from the shelter given to them by the penin- sula of Malacca, andBorneo, Banca, and the other islands of the Archi-",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 7170,
+          "matched": "Siak",
+          "snippet": "phius.* See also “ Observations on the Nauclea Gambir,” by Mr. W. Hunter, in the Linnaean Trans. Vol. IX. p. 218. At Siak, Kampar, and Indragiri, on the eastern side of Sumatra, it is an important article of commerce.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 14516,
+          "matched": "Campar",
+          "snippet": "Lingga and Bintan, together with Johor, Patani, Kedah, and Perak, on the coasts of the peninsula, and Campar and Aru in Sumatra; all of which acquired the appellative of Malayo, although it was now more especially",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 14655,
+          "matched": "Siak",
+          "snippet": "what circumstances theywere led to collect their vessels for embarkation at Palembang rather than at Indra-giri or Siak, so much more conveni- ent in point of local position, cannot now be ascertained. Having proposed some queries upon this subject to the late Mr.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 15744,
+          "matched": "Patapahan",
+          "snippet": "and the baju or garment also party-coloured. The greater part of the gold they collect finds its way to Patapahan on the river of Siak and , from thence to the eastern side of the island and straits of Malacca.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 15750,
+          "matched": "Siak",
+          "snippet": "by datus. The great river of Siak has its source in themountains ofthe Menang- Siak. kabau country, and empties itself nearly opposite to Malacca, with which place it formerly carried on a considerable trade. From the",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 15831,
+          "matched": "Kampar",
+          "snippet": "peculiar swell known in the Ganges and elsewhere by the appellation of the bore. That of Kampar, to the southward, is said by the natives to Kampar. labour under the same inconvenience, and Mr. Lynch was informed that the tides there rise from eighteen to twenty-four feet. If the",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 15837,
+          "matched": "Siak",
+          "snippet": "Portuguese conquest of Malacca, and repeatedly the scene of naval actions with the fleets of Achin whilst Siak, which possesses many , natural advantages, is rarely mentioned. In modern times it has been",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 18154,
+          "matched": "Kampar",
+          "snippet": "island, and sent out a fleet of seventy armed boats to block up the port of Kampar. By the valour of a small Portuguese armament, this force was overcome in the river of that name, and the king conducted in tri- umph to Malacca, where he was invested in form with the importantpos",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 21315,
+          "matched": "Kampar",
+          "snippet": "Iang de per-tuan, title of sovereignty, 337, 440. Kampar, river of, 357. King of, negotiates Ibrahim (otherwise, Saleh eddin shah) king of withAlboquerque, 409. Achin, his origin, 418. Enmity to the Por- Kampongs or fortified villages, 379.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        }
+      ],
+      "BATANG_HARI_TAMBESI_LIMUN": [
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 2407,
+          "matched": "Limun",
+          "snippet": "vigour, to the more frequent use of opium among the Malays, which is supposed to debilitate the frame but I have noted that the Limun ; and Batang Asei gold traders, who are a colony of that race settled in",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 7376,
+          "matched": "Limun",
+          "snippet": "provisions, withwhich they supply those who search for the metal. Such at least appears to be the case in Limun, Batang Asei and Pakalang , jambu where a considerable gold-trade is carried on.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 12314,
+          "matched": "Limun",
+          "snippet": "; The Limun and Batang Asset gold-traders, on the contrary, who are an active, laborious class ofmen, but yet indulge as freely in opium as any others whatever, are, notwithstanding, the most healthy and vigorous",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 15554,
+          "matched": "Limun",
+          "snippet": "living upon familiar terms, and are only restrained from open war by the authority of the English. Limun likewise, and the neighbouring places of Batang-asei and Pakalong-jambu, near the sources of Jambi river, where gold is collected, and carried chiefly to Bencoolen and the set",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 15860,
+          "matched": "Limun",
+          "snippet": "| --- | ----- | ----- | ------ | ---- | --- | ------- | ---- | -------- | ------- | --- | --- | | | Jambi | | | | | | | Limun | | | | Jambi. river has its principal source in the country. Although | | | | | | | | | and | | At | an |",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 21304,
+          "matched": "Limun",
+          "snippet": "Hollanders, their first visit to Sumatra, 435. branches of it, for collecting gold, 165. Holloway, (Mr. Giles), 369, 393. Has its source in the Limun country, 358. Horse-racingpractised bythe Battas, 382. Town of, 358. Horses, small breed of, 115. Occasionally Jambu fruit, 99.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 21374,
+          "matched": "Limun",
+          "snippet": "Lignum-aloes or kalambac, 160. Festivals, 266. Consummation of, 269. Limun, district of, 165. Gold-traders of, 278, Marsden (Mr. John), 161, 230. 358. Measures, of capacity and length, 192. Literature, 346. Measurement, of time, 193.",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        }
+      ],
+      "KUANTAN_INDRAGIRI": [
+        {
+          "file": "docs/TheHistoryofSumatra.md",
+          "line": 7171,
+          "matched": "Indragiri",
+          "snippet": "Hunter, in the Linnaean Trans. Vol. IX. p. 218. At Siak, Kampar, and Indragiri, on the eastern side of Sumatra, it is an important article of commerce. Lignumaloes. The agallochin, agila-wood, or lignum aloes, called by the natives",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        },
+        {
+          "file": "docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md",
+          "line": 1204,
+          "matched": "Inderagiri",
+          "snippet": "43 with Palembang in 1662 and Inderagiri in 1664.1 In 1665 trade with Bandjarmasin was also relinquished because of Dutch opposition and, following the destruction of the",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        }
+      ],
+      "JAMBI_MINANGKABAU_LINK": [
+        {
+          "file": "docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md",
+          "line": 752,
+          "matched": "Jambi.^ The Minangkab",
+          "snippet": "Minangkabau Malays together with immigrants from the hinter­ land, Palembang and Jambi.^ The Minangkabau Malays were characterised by matrilineal ties, in contrast to the other groups, but since inter-marriage was common no strict dis-",
+          "epistemic_tier": "EIC_PARALLEL_WITNESS"
+        }
+      ]
+    }
+  },
+  "testamenten_place_breakdown": {
+    "padang": 373,
+    "palembang": 96,
+    "baros": 34,
+    "sumatras westcust": 10,
+    "padangh": 6,
+    "sumatras\nwestcust": 5,
+    "sumatras westkust": 3,
+    "pijnang": 2,
+    "manicabo": 1,
+    "painan": 1,
+    "jambi": 1,
+    "sumatras\nwestkust": 1
+  },
+  "testamenten_samples": [
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0947.txt",
+      "matched": "Palembang",
+      "snippet": "dienste der kinderen tot dat dezelve vertrekken zullen syn Begeerende tessent dat voormelde Vrijtegevene seeven Raroo valie en Fortuyn van Palembang zynde beyde koelstrs, mijne van Kinderen Zullen ryden tot hin vertrek na nederland waar voor ten — Zenalffden aan gemelde voger als hy Zih wvel van zo plagt kr",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0874.txt",
+      "matched": "Palembang",
+      "snippet": "ereformeerde kerken alhier zullen werden ingelyft voorts begeerde dentessateir dat de slavinnen Rasia, Manar, Patjar, en Poetjoek, alle van Palembang onverkogt sullen blyven, de Twee eerste ter ofpassing van zyn oudste dogter ende Twee andere van de Iongste welke slavinnen hij dus aan Gemelde Erfgenaamen mit",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0829.txt",
+      "matched": "Padang",
+      "snippet": "de Een koetsier D: Slaaff Robo van bolg Zynde een Timmerman En De Slaaff Nephhino van mallabaar Lijf Jonge en zyn wyf De Slavinne Diana van Padang benevens haar lieden drie kinderen Namens Jacob, Binsamin, en Cesar, alle van Batavia mitsg alle de kinderen de welken zij ondiertyds nog mogte komen te verwek",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0834.txt",
+      "matched": "palembang",
+      "snippet": "e Batavia resideerende ende voor d’ naar genoemde getuigen d’ heer Willem Carpenter van Westerbeek koopm: en oud Eerste resident ten Compt: palembang ten dienste der Ed:e oostendesche Comp„e en me Jn H=m Maria Paulina Smith gen:d Schippers Egtelieden woo„ nende buiten dese stad mij bekend, zynde der heer en",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0045.txt",
+      "matched": "palembang",
+      "snippet": "a gesideerende Jboedink de naergenoemde Gekuijgen Hb:s Joemnai eter Kelken Koopman Ingeniem tendienste der E' Comp: Taande t zyn vertoek na palembang thans in Loco mij bekend de welke verklaarde te Comstitueeren ende magtig te maken den wel Eerw: Heer Iosan„ nes Pudodicus Keller predikant in de portigeese ge",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0748.txt",
+      "matched": "Padang",
+      "snippet": "eer-Cornelis Griese be„ „dienaar des goelijks waardk in de nedertuijsche gemeente alhier en taande thiens met ’s Comps schip Pinkensburg na Padang ter weslcust, Surmatra te vertrekken mij bekend selfs welke zijn eerwaarde bij de volkomen verstand ijnde mij met duijvelijk uitspraake te kennen gaf geneegen",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0284.txt",
+      "matched": "Manicabo",
+      "snippet": "rt van Pamlijn poetsiek Novembek Ianuarij „ Boegies p=t kok fabiua: „ Mandlaat „ de Cust Roselijn vrouw vande vrije Ionga Isaack Candasa „ Manicabo en zijn wijft Clarinda van Bergale Ontong Mets 1",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_1123.txt",
+      "matched": "Padang",
+      "snippet": "u 1D Compareerde vonr mij Iacob Samuel 2e aptbaeken heer der en secunde ten Eijlande Poulo Chinco door den Wel Edele gesaghebber en raad te Padang tot het passeeren alhier publique actens alhier behoorlijk gequalificeert, En voor den natenoemene getuijgen Johannes ten Vreeningoor onder chirurgin alhier, e",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6847.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6847_0155.txt",
+      "matched": "Palembang",
+      "snippet": "ofte alle de maand gelden die hij testat=r bij zijn overlijden bij den E: Comp. te goed zal hebben Aan de vrije onchristen vrouw Flora van Palembang, Eerstelijk twee slaven als een Jonge genaamd Trissever van Jambij, en Een meijd Sophia van Sumbauwa, item alle de huijsmeubelen die bij zijn ovorlijden in zij",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6848.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6848_0728.txt",
+      "matched": "Palembang",
+      "snippet": "ert waren geweest en dan bi desen op nieuwE disponeerende so verklaarde den testateur Eerstelyk verlegateer maken en bespreken aen Sima van Palembang vrije vrouw bij den testateur Woonagtig sulx voor hare getrouwe die die sy aen de testateur gedaan en beveesen heeft Een somma van Een duisend rijxd=r van 48 s",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6848.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6848_0913.txt",
+      "matched": "palembang",
+      "snippet": "en de stad Batavia resideerende en de voor de naargenoemde getuijgen t eer Abraham Roos Coopman ten dienste der E: Comp: en gesaghebber van palembang en Iuff=r Catharina fiers egtelieden wonende op de tijgersgragt binnen dese stad mij bekeed beijde gesond van Lichaamen Gaande enstaande hun verstand Wel hebbe",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6849.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6849_0363.txt",
+      "matched": "padang",
+      "snippet": "en waar van hij onderregt is uijt slaverneije in vreijheijt testellin zijne voegende lijfijgenen Namentlijk augustus en zijn wijs adoms wij padang en Jasen zijn wijf malatie alle van Bogces benevens het hun waar vandese laaste thans bevrugt is Batjoen zijn wijf Capia, saptoe en zijn wijf Cananga meede all",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6849.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6849_0724.txt",
+      "matched": "Padang",
+      "snippet": "testamenten en codicillen, en speciael het Testament door hem inden Jaare 1751, voor den Secretaris ta francois de valber en getuijgen tot Padang gepasseerd, en zulx na alvoorens betuijgde te hebben dat zijn boedel geen tweeduijsend rijxd=rs bedragt, des op neuns disponneerende, zoo verklaerde den tes„ „",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6849.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6849_0803.txt",
+      "matched": "padang",
+      "snippet": "n zal werden agter volgt op de beste — wijs als zulx naregten zal kunnen geschieden. is gedaen en getesseerd ten nederlands hooft Compatoir padang Ald op Sumatras westCust dato voors:z ter presentie van Jacobus Hendrik Parmgnault Clercq: ter deser secretaris en francoit van daele Lootgieter in dienst der",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6849.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6849_0601.txt",
+      "matched": "Padang",
+      "snippet": "nde als nu ter dispositie soo verkelaarde den tes„ tateur te cageteeren aan de moeder van den onder temel„ dene Erfgenaam genaamt Leijs van Padang Een zom „ma van Vyftigh Rijxd=s Ca 48: sr: stver=s zijder voorts ter finale dispositie tereedende verklaarde den testateur tot zijn Eenige en universeele Erfge",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6849.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6849_0838.txt",
+      "matched": "Palembang",
+      "snippet": "iem Rasa indra, off Ringing, alle mondig, Ismael Raja indrae, Elff Jaeren oud, en Arfand raja Jndra, zeegeant der Boegeneesen woonagtig tot Palembang, voor en in voldoening van de Legetime portre„ uijttekeeren aan de drie Eerste met hun drien Een somma van Een hondert en vijftig rijd=s, en den laaste Thien r",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6849.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6849_0015.txt",
+      "matched": "palembang",
+      "snippet": "stad batavia resideerende ende voor de naargenoemde getuijgen D’ heer Abraham Roos coopman ten dienste der: E: compagnie En gesaghebber van palembang en Juff=r Catharina fiers egtelieden woonende op de tijgersgragt binnen dese stad mij bekend beijde gesond van lichaamen gaende en staende hun verstand wel heb",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0037.txt",
+      "matched": "Sumatras\nwestCust",
+      "snippet": "en sorteeren Begeerende de Constituant hier van gemaakt en afgege„ ven te werden twee grossen. aldus gedaan en gepasseert tot adjerhadja op Sumatras westCust dato voorsch: ter presentie van fredrik Lodewijk van Hugo Zergeant, en abraham Ernst Christiaan bruchnets onder Chirurgijn alhier bescheijden. d'minute deses i",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0317.txt",
+      "matched": "Padang",
+      "snippet": "„e en Juff=r Maria rebicca Biddelo Echte Lieden, woonende binnen dese stad mij notaris bekend, staande den Eerste Comp=t op zijn vertrek na Padang ter weest Cust Sumatras, beyde gezond van Lichaem en hunne redenen memorien in de verstand wel magtig ende met volkomen uijtspraake gebruijkende, zoo ons uyter",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0383.txt",
+      "matched": "Palembang",
+      "snippet": "e dat mijne boeken en andere goederen die alhier niet dan met groote schaaden zoude kunnen verkogt werden na batavia wer„ „den overgezonden Palembang den 4:' Junij A:o 1767: /was getekend I: Berckhout zijnde het voorsz: Codicie, na dat deeze daar tegen gecollationeerd en accordeerende bovenden was, aan de mi",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0146.txt",
+      "matched": "Palembang",
+      "snippet": "ten werden Zijn slavinne Lea van bengale met haar soon Moses van Batavia en dogtertie Regina van Batavia, mitsgades sijn slavinne diana Van Palembang, en slaaff Mingo van Boegies. Wijders verklaarde de testateur te maken en bespreeken de volgende legaten, als; Aan de diaconij Armen der Christelijke gereforme",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0038.txt",
+      "matched": "padang",
+      "snippet": "nder Chirurgijn :/ nog lager:/ accordeert, geteekend:/ M=s alderkerk. ter zijde stond d’ bovenstaande goederen door den Curator adlites tot padang matt:s alder„ kerk, tot gelde gemaakt zijnde soo heeft den onderget: het provenu vandien behoorlijk ontfangen :/onderstond/ batavia den 1:' meij 1761.:/was get",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0207.txt",
+      "matched": "Palembang",
+      "snippet": "bende:) tot sijn Eenige algeheele ende universeele Erfgenaame te nominieren en institueeren de vrye Christen vrouwe Anna Catharina Baum van Palembang en dat in alle syne natelatene Looroerende als onroerende goederen actiew en Crediten niets uijtgesondert Mits dat de hier ondertenoemene Executeur zal moeten",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0264.txt",
+      "matched": "padang",
+      "snippet": "n zal werden, ’t sij als tesament Cadicil of soo t selve soude kunnen ba„ staen. Aldus gedaan en getefteerd, ten nederlands hooft Comptoire padang op sumotaas w:t jeeft dato voorsz: ter presentie van Jacobus Camus en Christoffel aren„ hout beijde Clercquen ter secretarije als getuijgen De minute deeses is",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0105.txt",
+      "matched": "Padang",
+      "snippet": "rts begeert den Testateur dat indien het Mogte ge„ beuren dat zijn voorm: kint mogte komen te overleijden dat sijn lijf Eygen Ionge genaamt Padang van Palembang vrijen Lieberdsal gelaten werden om te gaan waar het kust of belieft versoekende den testateur seer Eerbiedig tot Exficteurs over sijne te goed h",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6850.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6850_0382.txt",
+      "matched": "Palembang",
+      "snippet": "beerde een onderhandsCodicil van den nu onlangs binnen boord van de tans alhier ter rEeede Leggende Chi„ „aloup De Batavier op de reise van Palembang na herwaarts, overleden geweesen tweede Risident van die plaatse D'E Johannes Berchout voor „zien met vijf zeques van Twee rd:s ider en welkers omslag beschree",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6852.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6852_0146.txt",
+      "matched": "Sumatras Westcust",
+      "snippet": "hun beijde gedaene affragie Ing bij het Reglement op het gezegult sen boedel geen Twee duijsent rd:s uijter Aldus gedaan en gepasseert tor Sumatras Westcust dato 30 e van Ian Boudewijnsz en W. 1 P Lier beijde Clerquen ter secretarij als ge deses is beehoorlijk geteekent /onderstond/ qu Falbert Secretaris 514",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6852.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6852_0142.txt",
+      "matched": "Sumatras Westcust",
+      "snippet": "levier.— In Den Namen des Heeren Amen Heeden den 9: april A„o 1751. Compareerde Paor dorij Francois de fald ondercoopman en Secretaris Van Sumatras Westcust Ter hoofd Comptoir Padang Present de natenoemende getuijgen DEe",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6852.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6852_0144.txt",
+      "matched": "Padang",
+      "snippet": "het Peglement op het gezegult Pappier hunnen. 9 „sen boedel geen Twee duijsent rd:s uijterlijk quam te bede Aldus gedaan en gepasseert tot Padang op Sumatras Westcust dato Voorgez: Ter Present van Ian Boudewijnsz en Willem Vat Lier beijde Clerquen ter secretarij als getuijgen de minut deses is beehoorlij",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6852.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6852_0499.txt",
+      "matched": "Palembang",
+      "snippet": "en lieraad behoorende, daar onder ook te verstaan sijn ringkraag voorts prelegateerd hij aan de vrije christene vrouw Johanna Akendroek van Palembang, Een Huijs met dies Erve, staande ende gelegen ter voorschreeven plaatse, en door den testateur thans selvs be=„ woond werdende gaande hier meede ter generaale",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6852.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6852_0500.txt",
+      "matched": "Palembang",
+      "snippet": "oemde sijne vier natuurlijke kinderen, mitsgaders tot Executrice deser testa mente en sijnen nalatenschap, meermelte Johanna Aken droek van Palembang maar tot begravenis bezorger Em toediende voogd overgeciteerde sijne natuurlijke kinderen, versoekt en Commit„ teerd hij D'E: Rudolph Fredrik Diderik Reemcke,",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6852.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6852_0913.txt",
+      "matched": "Padang",
+      "snippet": "hoog Edelens ten opsigte van temancipeeren van Lijffeijgenen genoemen, Wijders de geerden den heer Testateur dat zijn slaaff gen Batjoe van Padang meede ten kosten van zijn boedel zal moeten werden vrijgegeeven gelijk ook zijn Hlarnne Roselijn dog beijde niet eerder als na de dord van zijn geadopteerde do",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6854.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6854_0765.txt",
+      "matched": "Padang",
+      "snippet": "e van vijff rijxd=s Ten Tweeden Legateert der testateur dat na zijn overleijden in vrijdom zal worden gesteld, de slavinne genaamt Dina van Padang, zullende de kosten der Emancipatie brieff door de hier natenoemene Executeuren, uijt den nalatenschap moeten werden voldaan. — Den Derden legateerat nog aan g",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_0447.txt",
+      "matched": "padang",
+      "snippet": "’ ordonnantie op het gezegelde papier, dat hrun Ed„s boedel geen twee duyzend rijxd„s 1 quame te Exccedeeren Aldus gedaan en Getesteerd tot padang op„ Sumatras west Cust dato voorsz: ter presentie van Samuel Constantijn saffijn &amp;amp; Bartholomeus fracois forcade beijde Clercquen ter secretarije daar t",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_0988.txt",
+      "matched": "Padang",
+      "snippet": "dt, versoekende ten dien Eijnde, het nobile officium, van alle s' heeren regt en regteren; ALdus Gedaan, en Getesteert ten Hoofft Comptoire Padang op Sumatras west Cust, Dag, maandterj voorsz: ter presentie van Petrus van velsen, en Jan Bouw de wijnsz C Lerquen ter deser secretarije als getuijge hier toe",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_0809.txt",
+      "matched": "Baros",
+      "snippet": "tateuraar de luijterse diatobij armen der stad amsterdam een somma van thien R:s 48 spt Jder: ƒ Aldus Gedaan Gepasseerden en Gotesteerd tot Baros op Sumat:s west Cust dag maand en Jare voorsz: ter presentie van Ian willem kever. en Jan Bresselaar bij de in ’s Comp:s dienst alhier bescheijden als Getuijge",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_1063.txt",
+      "matched": "padang",
+      "snippet": "Eeb in dienst der Edele ik Johannes Aalders Provisioneel Eerste dog zijn volkomen Gesw: Clercq van Sumatras west Cust ter hoofd Comp „tone padang mij med de onder te noemene getuijgen oore scriba te kennin verwoegt ten woon uijse den mandadoir van het mentair te disponeeren Plaewen quartier Fredrik Meers",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_0487.txt",
+      "matched": "Padang",
+      "snippet": "Heeden den 17:' October 1744 vervoegde: skp anij m:r Bruno Heijlman secretaris van Sumatras west Cust ten hoofd comptoire Padang present de nagenoemde getuijgen bij En En voor het sieke bedde van den boorsman Iurgen Cornelissen van abeurade in de nemarken, alhier ten comptoire be„ „schei",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_0770.txt",
+      "matched": "padang",
+      "snippet": "stateur houd voor g’insereert versoekende ten dien Einde het nobilen officium van alle s' heeren regt en ra„ Aldus gedaan en getesteert tot padang op Sumatras west dag maanden en Jaare voorsz ter presentie van petri„ van velsen en Jacobus heijblom Clerg als getuijgen hier toe versogt d'minute deeses s beh",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    },
+    {
+      "zip": "6855.zip",
+      "page": "txt\\NL-HaNA_1.04.02_6855_1041.txt",
+      "matched": "Padang",
+      "snippet": "goederen dewelke d’ oppersuurm: Jan Willem Mulder den ondergetekende te same hebbe meede genomen van d’ H„e Arnoldus Boonen van Batavia Na Padang op Bodemerij op Bodevaa: (onderstond was getekent seven.. H: V: Petten 6:— ser „7:— 19 5„— e s zal Cies twee teekende welke openbaar te welijk t pas Ee den de",
+      "epistemic_tier": "HTR_TESTAMENTEN_UNCHECKED"
+    }
+  ]
+}
