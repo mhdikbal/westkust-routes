@@ -58,6 +58,7 @@ SWEEP_PATTERNS = [
     ("DEPOSITION_EXILE", re.compile(r"(radja\s+carbouw.*batavia|sungai\s+pagu|banda\b|dimoveeren|afgeset|bannissement|gebannen)", re.I)),
     ("PAGARUYUNG_LINK", re.compile(r"(bagenda\s+radja\s+alam|belij\s+messian|jang\s+depertu\w*)", re.I)),
     ("NORTH_EAST_CORRIDOR", re.compile(r"(patapahan|petapahan|dato\s+b[eh]ndahara|lima\s*poeloe|sultan\s+bongsoe|radja\s+ketsjil|eerste\s+regent)", re.I)),
+    ("JAMBI_BATANG_HARI_EAST", re.compile(r"(bagind[aoe]\s+rat[ouh]e|sig[ou]e?nt[ou]e?r|batang\s*har|sompoe.*boeo|djoedjoehan|limoens.*goud|andragir|quantam)", re.I)),
 ]
 
 
@@ -117,10 +118,14 @@ def build_transcriptions() -> dict:
     return out
 
 
-def build_htr_sweep(max_items: int = 500) -> dict:
+def build_htr_sweep(max_items: int = 900, per_inv_cap: int = 8) -> dict:
     zips = sorted(glob.glob(str(HTR_ZIP_DIR / "*.zip")))
-    # Restrict to SWK corridor bundles 8490..8568 + key East Coast Malaka/Siak bundles
-    east_invs = {8064, 8589, 8591, 8594, 8601, 8602, 8628, 8651}
+    # SWK corridor bundles 8490..8568 + Malaka/Siak/Indragiri + Jambi/Batang Hari OBP bundles
+    east_invs = {
+        8064, 8360, 8372, 8409, 8443, 8444, 8449, 8450, 8452, 8455, 8456, 8458, 8459,
+        8466, 8468, 8480, 8481, 8484, 8485, 8486, 8589, 8590, 8591, 8594, 8598, 8601,
+        8602, 8628, 8651, 8685,
+    }
     swk_zips = []
     for zp in zips:
         m = re.search(r"(\d{4})\.zip$", os.path.basename(zp))
@@ -132,6 +137,7 @@ def build_htr_sweep(max_items: int = 500) -> dict:
     items = []
     inv_set = set()
     for inv, zp in swk_zips:
+        inv_hits = 0
         with zipfile.ZipFile(zp) as zf:
             for member in sorted(zf.namelist()):
                 if not member.endswith(".txt"):
@@ -157,11 +163,12 @@ def build_htr_sweep(max_items: int = 500) -> dict:
                                 }
                             )
                             inv_set.add(inv)
+                            inv_hits += 1
                             matched = True
                             break
                     if matched:
                         break
-                if len(items) >= max_items:
+                if inv_hits >= per_inv_cap or len(items) >= max_items:
                     break
         if len(items) >= max_items:
             break

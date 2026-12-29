@@ -465,66 +465,132 @@
         "collective_title": true,
         "locator": "NL-HaNA 1.04.02 inv. 8577_0063",
         "duration_years": 5
+      },
+      {
+        "id": "TLF-36",
+        "name": "Baginda Ratoe (Siguntur Dharmasraya · Batang Hari)",
+        "polity": "SIGUNTUR_DHARMASRAYA",
+        "role": "Penguasa Siguntur Dharmasraya (Triad Onderconingen)",
+        "start_year": 1708,
+        "end_year": 1732,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Otonom di hulu Batang Hari bersama Zulthan Machometh & Radja Itam (24 thn)",
+        "event_rupture": false,
+        "locator": "NL-HaNA 1.04.02 inv. 8372_0091; 8450_0087; 8485_0191; 8459_0179",
+        "duration_years": 24
+      },
+      {
+        "id": "TLF-37",
+        "name": "Radja Hitam / Bagindo Radjo Ietaen (Sitiung)",
+        "polity": "SIGUNTUR_DHARMASRAYA",
+        "role": "Penguasa Sitiung / Sation (Triad Hulu Batang Hari)",
+        "start_year": 1708,
+        "end_year": 1732,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Pengendali jalur tambang emas & muara Sungai Tabir–Tambesi",
+        "event_rupture": false,
+        "locator": "NL-HaNA 1.04.02 inv. 8372_0091; 8449_0039; 8486_0061; 8459_0179",
+        "duration_years": 24
+      },
+      {
+        "id": "TLF-38",
+        "name": "Jan Dipertuan Begindo Duljamal (Sompoe di Jambi)",
+        "polity": "JAMBI_BATANG_HARI",
+        "role": "Pangeran Kedua Rajo Tigo Selo (Vorstendom Sompoe)",
+        "start_year": 1739,
+        "end_year": 1742,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Berdagang emas di Loji Jambi (1740), melintasi Limun–Rawas–Palembang",
+        "event_rupture": false,
+        "locator": "NL-HaNA 1.04.02 inv. 8466_0176-0177; inv. 8468_0037, 0041; inv. 7753_0104",
+        "duration_years": 3
+      },
+      {
+        "id": "TLF-39",
+        "name": "Dato Poetij (Hulu Batang Hari → Loji Jambi)",
+        "polity": "JAMBI_BATANG_HARI",
+        "role": "Aktor Pedalaman Minangkabau di Tambesi–Jambi",
+        "start_year": 1728,
+        "end_year": 1730,
+        "outcome": "DIBUANG_POLITIK",
+        "outcome_label": "Ditahan di Loji VOC Jambi (1729), memicu sengketa lada Sungai Tambesi (1730)",
+        "event_rupture": true,
+        "locator": "NL-HaNA 1.04.02 inv. 8485_0165, 0191; inv. 8456_0111",
+        "duration_years": 2
+      },
+      {
+        "id": "TLF-40",
+        "name": "Jang di Pertuan Indragiri & Sulthan Kuantan",
+        "polity": "KUANTAN_INDRAGIRI",
+        "role": "Penguasa Poros Sungai Indragiri–Kuantan",
+        "start_year": 1690,
+        "end_year": 1709,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Korespondensi sejajar dengan Patapahan & Malaka (1 etmaal ke Darek)",
+        "event_rupture": false,
+        "collective_title": true,
+        "locator": "NL-HaNA 1.04.02 inv. 8064_0176; 8591_0037, 0093; 8685_0012; 8598_0238",
+        "duration_years": 19
       }
     ],
     "survival_summary": {
-      "individual_count": 27,
-      "rupture_count": 9,
+      "individual_count": 31,
+      "rupture_count": 10,
       "median_duration_years": 11.0,
       "checkpoints_pct": {
-        "5": 84.7,
-        "10": 71.3,
-        "15": 65.8,
-        "20": 59.3,
-        "30": 59.3
+        "5": 83.2,
+        "10": 71.4,
+        "15": 66.6,
+        "20": 61.0,
+        "30": 61.0
       },
       "km_steps": [
         {
           "year": 0,
           "survival_pct": 100.0,
-          "at_risk": 27,
+          "at_risk": 31,
           "events": 0
         },
         {
           "year": 1,
-          "survival_pct": 92.6,
-          "at_risk": 27,
+          "survival_pct": 93.5,
+          "at_risk": 31,
           "events": 2
         },
         {
           "year": 2,
-          "survival_pct": 88.7,
+          "survival_pct": 86.9,
+          "at_risk": 28,
+          "events": 2
+        },
+        {
+          "year": 5,
+          "survival_pct": 83.2,
           "at_risk": 24,
           "events": 1
         },
         {
-          "year": 5,
-          "survival_pct": 84.7,
-          "at_risk": 22,
-          "events": 1
-        },
-        {
           "year": 7,
-          "survival_pct": 75.8,
-          "at_risk": 19,
+          "survival_pct": 75.3,
+          "at_risk": 21,
           "events": 2
         },
         {
           "year": 8,
-          "survival_pct": 71.3,
-          "at_risk": 17,
+          "survival_pct": 71.4,
+          "at_risk": 19,
           "events": 1
         },
         {
           "year": 13,
-          "survival_pct": 65.8,
-          "at_risk": 13,
+          "survival_pct": 66.6,
+          "at_risk": 15,
           "events": 1
         },
         {
           "year": 16,
-          "survival_pct": 59.3,
-          "at_risk": 10,
+          "survival_pct": 61.0,
+          "at_risk": 12,
           "events": 1
         }
       ],
@@ -532,14 +598,14 @@
         "early_n": 10,
         "early_median": 29.5,
         "early_ruptures": 1,
-        "late_n": 17,
+        "late_n": 21,
         "late_median": 7.0,
-        "late_ruptures": 8,
-        "mann_whitney_u": 157.0,
+        "late_ruptures": 9,
+        "mann_whitney_u": 191.0,
         "p_duration": 0.0003,
-        "p_rupture": 0.0912
+        "p_rupture": 0.1064
       },
-      "method_note": "Estimasi langkah Kaplan-Meier atas 27 pemegang jabatan individual (di luar 8 entri gelar/dewan kolektif): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
+      "method_note": "Estimasi langkah Kaplan-Meier atas 31 pemegang jabatan individual (di luar 9 entri gelar/dewan kolektif): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
     }
   },
   "alluvial_flows": {
@@ -571,8 +637,8 @@
       {
         "id": "L1_RANTAU",
         "layer": 0,
-        "label": "Dato Bendahara & Rantau",
-        "sub": "Patapahan–Kampar–Lima Puluh"
+        "label": "Rantau Tiga Sungai Timur",
+        "sub": "Patapahan, Kuantan–Indragiri, & Hulu Batang Hari"
       },
       {
         "id": "L2_DEWAN12",
@@ -614,7 +680,7 @@
         "id": "L2_OTONOM",
         "layer": 1,
         "label": "Otonom Luar Padang",
-        "sub": "Patapahan–Kampar–Siak"
+        "sub": "Patapahan, Indragiri, & Triad Siguntur Dharmasraya"
       },
       {
         "id": "L3_RECOG",
@@ -643,8 +709,8 @@
       {
         "id": "L3_TIMUR",
         "layer": 2,
-        "label": "Jalur Dagang Malaka–Siak",
-        "sub": "Di luar kendali Benteng Padang"
+        "label": "Jalur Dagang Malaka–Siak–Jambi",
+        "sub": "Emas Limun, lada Tambesi, & diplomasi kain hadiah"
       }
     ],
     "links": [
@@ -700,9 +766,9 @@
       {
         "from": "L1_RANTAU",
         "to": "L2_OTONOM",
-        "weight": 1,
-        "polities": "Patapahan–Kampar–Lima Puluh",
-        "note": "Dato Bendahara menjaga otoritas rantau timur."
+        "weight": 2,
+        "polities": "Patapahan, Indragiri–Kuantan, & Siguntur Dharmasraya",
+        "note": "Dato Bendahara, Jang di Pertuan Indragiri, dan Triad Hulu Batang Hari menjaga otoritas di luar Benteng Padang."
       },
       {
         "from": "L2_DEWAN12",
@@ -770,9 +836,9 @@
       {
         "from": "L2_OTONOM",
         "to": "L3_TIMUR",
-        "weight": 1,
-        "polities": "Patapahan–Kampar–Siak",
-        "note": "Arus emas & kain murah menghadap timur lewat Sungai Siak–Malaka."
+        "weight": 2,
+        "polities": "Patapahan–Siak–Kuantan–Jambi",
+        "note": "Arus emas (31–150 thail), lada Tambesi, dan kain murah menghadap timur lewat Siak–Malaka, Indragiri, dan Batang Hari–Jambi."
       }
     ]
   },
@@ -790,79 +856,79 @@
       {
         "anchor_key": "PANGLIMA",
         "label": "Panglima",
-        "p1_count": 700,
-        "p1_per_1k": 121.2,
-        "p2_count": 1791,
-        "p2_per_1k": 56.8,
-        "odds_ratio": 0.44,
-        "ci_low": 0.4,
-        "ci_high": 0.48,
-        "p_value_str": "3.09e-62",
+        "p1_count": 712,
+        "p1_per_1k": 99.2,
+        "p2_count": 1801,
+        "p2_per_1k": 50.6,
+        "odds_ratio": 0.48,
+        "ci_low": 0.44,
+        "ci_high": 0.53,
+        "p_value_str": "1.56e-50",
         "sig": "***"
       },
       {
         "anchor_key": "REGENT",
         "label": "Regent / Hoofdregent",
-        "p1_count": 370,
-        "p1_per_1k": 64.1,
-        "p2_count": 3245,
-        "p2_per_1k": 103.0,
-        "odds_ratio": 1.68,
-        "ci_low": 1.5,
-        "ci_high": 1.88,
-        "p_value_str": "7.19e-22",
+        "p1_count": 403,
+        "p1_per_1k": 56.2,
+        "p2_count": 3290,
+        "p2_per_1k": 92.4,
+        "odds_ratio": 1.71,
+        "ci_low": 1.54,
+        "ci_high": 1.9,
+        "p_value_str": "1.79e-25",
         "sig": "***"
       },
       {
         "anchor_key": "PONGLOU",
         "label": "Penghulu (Ponglou)",
         "p1_count": 184,
-        "p1_per_1k": 31.9,
-        "p2_count": 1095,
-        "p2_per_1k": 34.8,
-        "odds_ratio": 1.09,
-        "ci_low": 0.93,
-        "ci_high": 1.28,
-        "p_value_str": "0.288",
-        "sig": "ns"
+        "p1_per_1k": 25.6,
+        "p2_count": 1099,
+        "p2_per_1k": 30.8,
+        "odds_ratio": 1.21,
+        "ci_low": 1.03,
+        "ci_high": 1.42,
+        "p_value_str": "0.019",
+        "sig": "*"
       },
       {
         "anchor_key": "DATUK_BANDHARA",
         "label": "Datuk / Bandhara",
-        "p1_count": 262,
-        "p1_per_1k": 45.4,
-        "p2_count": 661,
-        "p2_per_1k": 21.0,
-        "odds_ratio": 0.45,
-        "ci_low": 0.39,
-        "ci_high": 0.52,
-        "p_value_str": "8.31e-24",
+        "p1_count": 268,
+        "p1_per_1k": 37.3,
+        "p2_count": 758,
+        "p2_per_1k": 21.3,
+        "odds_ratio": 0.56,
+        "ci_low": 0.49,
+        "ci_high": 0.65,
+        "p_value_str": "1.79e-14",
         "sig": "***"
       },
       {
         "anchor_key": "MANTRI",
         "label": "Mantri",
         "p1_count": 78,
-        "p1_per_1k": 13.5,
-        "p2_count": 48,
-        "p2_per_1k": 1.5,
-        "odds_ratio": 0.11,
-        "ci_low": 0.08,
-        "ci_high": 0.16,
-        "p_value_str": "2.80e-32",
+        "p1_per_1k": 10.9,
+        "p2_count": 50,
+        "p2_per_1k": 1.4,
+        "odds_ratio": 0.13,
+        "ci_low": 0.09,
+        "ci_high": 0.18,
+        "p_value_str": "3.26e-29",
         "sig": "***"
       },
       {
         "anchor_key": "ORANG_KAYA",
         "label": "Orang Kaya",
-        "p1_count": 172,
-        "p1_per_1k": 29.8,
-        "p2_count": 332,
-        "p2_per_1k": 10.5,
-        "odds_ratio": 0.35,
-        "ci_low": 0.29,
-        "ci_high": 0.42,
-        "p_value_str": "3.16e-25",
+        "p1_count": 184,
+        "p1_per_1k": 25.6,
+        "p2_count": 344,
+        "p2_per_1k": 9.7,
+        "odds_ratio": 0.37,
+        "ci_low": 0.31,
+        "ci_high": 0.44,
+        "p_value_str": "4.55e-24",
         "sig": "***"
       }
     ],
@@ -870,17 +936,17 @@
       {
         "phase_id": "PHASE_1",
         "label": "Fase I (1683–1705): Warisan Panglima & Awal Penataan",
-        "scans_scanned": 5776,
-        "inventories_count": 13,
+        "scans_scanned": 7176,
+        "inventories_count": 16,
         "anchors": {
           "PANGLIMA": {
-            "anchor_scans": 700,
+            "anchor_scans": 712,
             "links": [
               {
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 59,
-                "pct_of_anchor": 8.4,
+                "pct_of_anchor": 8.3,
                 "samples": [
                   {
                     "inv": "8490",
@@ -900,7 +966,7 @@
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
                 "co_count": 55,
-                "pct_of_anchor": 7.9,
+                "pct_of_anchor": 7.7,
                 "samples": [
                   {
                     "inv": "8490",
@@ -920,7 +986,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 40,
-                "pct_of_anchor": 5.7,
+                "pct_of_anchor": 5.6,
                 "samples": [
                   {
                     "inv": "8490",
@@ -939,8 +1005,8 @@
               {
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
-                "co_count": 38,
-                "pct_of_anchor": 5.4,
+                "co_count": 39,
+                "pct_of_anchor": 5.5,
                 "samples": [
                   {
                     "inv": "8490",
@@ -979,8 +1045,8 @@
               {
                 "concept_id": "RECOGNITIE",
                 "label": "Recognitie / Gaji",
-                "co_count": 13,
-                "pct_of_anchor": 1.9,
+                "co_count": 14,
+                "pct_of_anchor": 2.0,
                 "samples": [
                   {
                     "inv": "8490",
@@ -1060,7 +1126,7 @@
                 "concept_id": "BEQUAAM_NAASTE",
                 "label": "Bequaam / Naaste",
                 "co_count": 6,
-                "pct_of_anchor": 0.9,
+                "pct_of_anchor": 0.8,
                 "samples": [
                   {
                     "inv": "8494",
@@ -1086,13 +1152,13 @@
             ]
           },
           "REGENT": {
-            "anchor_scans": 370,
+            "anchor_scans": 403,
             "links": [
               {
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
                 "co_count": 39,
-                "pct_of_anchor": 10.5,
+                "pct_of_anchor": 9.7,
                 "samples": [
                   {
                     "inv": "8490",
@@ -1111,20 +1177,20 @@
               {
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
-                "co_count": 25,
-                "pct_of_anchor": 6.8,
+                "co_count": 26,
+                "pct_of_anchor": 6.5,
                 "samples": [
+                  {
+                    "inv": "8443",
+                    "scan": "0063",
+                    "excerpt": "dat hij sonder reden gedaan heeft, de selve Sabandaar is een Balijer, en zijn vrouw mede van die caste, en voor dese Sabandaar hebben daar nog twee geweest, die met haar vrouwen mede van dieelatie zijn, de welc",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8443/file/NL-HaNA_1.04.02_8443_0063"
+                  },
                   {
                     "inv": "8491",
                     "scan": "0323",
                     "excerpt": "dipatnans mahamatsia en ascander sulcarim jntduijts gesegt den groten alexander aen den prince en gesa„ mentlijke regenten van majutta gesz: en den alhier tot batavia ontfangen Poulorum",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8491/file/NL-HaNA_1.04.02_8491_0323"
-                  },
-                  {
-                    "inv": "8493",
-                    "scan": "0007",
-                    "excerpt": "vande heer commissaris Loos tot p=lo chinco aen haer Hoog Ed.s tot batavia 2:e septb a.o 1688. Translaat brieffje, van radja adil en zijne regenten tot majutte aen gende H:r Commissaris Lobs Antwoord brieffje v",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8493/file/NL-HaNA_1.04.02_8493_0007"
                   }
                 ]
               },
@@ -1132,7 +1198,7 @@
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 20,
-                "pct_of_anchor": 5.4,
+                "pct_of_anchor": 5.0,
                 "samples": [
                   {
                     "inv": "8492",
@@ -1151,8 +1217,8 @@
               {
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
-                "co_count": 17,
-                "pct_of_anchor": 4.6,
+                "co_count": 19,
+                "pct_of_anchor": 4.7,
                 "samples": [
                   {
                     "inv": "8490",
@@ -1172,7 +1238,7 @@
                 "concept_id": "RECOGNITIE",
                 "label": "Recognitie / Gaji",
                 "co_count": 12,
-                "pct_of_anchor": 3.2,
+                "pct_of_anchor": 3.0,
                 "samples": [
                   {
                     "inv": "8492",
@@ -1191,8 +1257,8 @@
               {
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
-                "co_count": 8,
-                "pct_of_anchor": 2.2,
+                "co_count": 10,
+                "pct_of_anchor": 2.5,
                 "samples": [
                   {
                     "inv": "8491",
@@ -1209,30 +1275,10 @@
                 ]
               },
               {
-                "concept_id": "ATCHIN",
-                "label": "Atchin / Aceh",
-                "co_count": 6,
-                "pct_of_anchor": 1.6,
-                "samples": [
-                  {
-                    "inv": "8491",
-                    "scan": "0158",
-                    "excerpt": "sal Comen teblijcken, en bij gedagte residents laeste brieffie datter opticou met de atchins vaertuijgen tegens ’t Contract strijdig handel gedreven wierd, waer over den panglima off eerst regent radja Abrahim ",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8491/file/NL-HaNA_1.04.02_8491_0158"
-                  },
-                  {
-                    "inv": "8492",
-                    "scan": "0269",
-                    "excerpt": "en zoo doende zoude de atchinders daer niet ten handel komen Aijer bangij is de eerste camphur plaats van padang 30. mijsen noodwaarts op nabaros gereeckent, gelegen de luijden aldaer, zoo regenten als mindere ",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8492/file/NL-HaNA_1.04.02_8492_0269"
-                  }
-                ]
-              },
-              {
                 "concept_id": "BEQUAAM_NAASTE",
                 "label": "Bequaam / Naaste",
-                "co_count": 6,
-                "pct_of_anchor": 1.6,
+                "co_count": 7,
+                "pct_of_anchor": 1.7,
                 "samples": [
                   {
                     "inv": "8494",
@@ -1249,10 +1295,30 @@
                 ]
               },
               {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 6,
+                "pct_of_anchor": 1.5,
+                "samples": [
+                  {
+                    "inv": "8491",
+                    "scan": "0158",
+                    "excerpt": "sal Comen teblijcken, en bij gedagte residents laeste brieffie datter opticou met de atchins vaertuijgen tegens ’t Contract strijdig handel gedreven wierd, waer over den panglima off eerst regent radja Abrahim ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8491/file/NL-HaNA_1.04.02_8491_0158"
+                  },
+                  {
+                    "inv": "8492",
+                    "scan": "0269",
+                    "excerpt": "en zoo doende zoude de atchinders daer niet ten handel komen Aijer bangij is de eerste camphur plaats van padang 30. mijsen noodwaarts op nabaros gereeckent, gelegen de luijden aldaer, zoo regenten als mindere ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8492/file/NL-HaNA_1.04.02_8492_0269"
+                  }
+                ]
+              },
+              {
                 "concept_id": "AANSTELLING",
                 "label": "Approbatie / Suksesi",
-                "co_count": 5,
-                "pct_of_anchor": 1.4,
+                "co_count": 6,
+                "pct_of_anchor": 1.5,
                 "samples": [
                   {
                     "inv": "8493",
@@ -1272,7 +1338,7 @@
                 "concept_id": "PEDALAMAN",
                 "label": "Agam / Patapahan",
                 "co_count": 1,
-                "pct_of_anchor": 0.3,
+                "pct_of_anchor": 0.2,
                 "samples": [
                   {
                     "inv": "8493",
@@ -1486,13 +1552,13 @@
             ]
           },
           "DATUK_BANDHARA": {
-            "anchor_scans": 262,
+            "anchor_scans": 268,
             "links": [
               {
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
                 "co_count": 18,
-                "pct_of_anchor": 6.9,
+                "pct_of_anchor": 6.7,
                 "samples": [
                   {
                     "inv": "8064",
@@ -1512,7 +1578,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 12,
-                "pct_of_anchor": 4.6,
+                "pct_of_anchor": 4.5,
                 "samples": [
                   {
                     "inv": "8064",
@@ -1532,7 +1598,7 @@
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 12,
-                "pct_of_anchor": 4.6,
+                "pct_of_anchor": 4.5,
                 "samples": [
                   {
                     "inv": "8493",
@@ -1552,7 +1618,7 @@
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
                 "co_count": 10,
-                "pct_of_anchor": 3.8,
+                "pct_of_anchor": 3.7,
                 "samples": [
                   {
                     "inv": "8064",
@@ -1572,7 +1638,7 @@
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
                 "co_count": 10,
-                "pct_of_anchor": 3.8,
+                "pct_of_anchor": 3.7,
                 "samples": [
                   {
                     "inv": "8494",
@@ -1612,7 +1678,7 @@
                 "concept_id": "ATCHIN",
                 "label": "Atchin / Aceh",
                 "co_count": 2,
-                "pct_of_anchor": 0.8,
+                "pct_of_anchor": 0.7,
                 "samples": [
                   {
                     "inv": "8493",
@@ -1632,7 +1698,7 @@
                 "concept_id": "RECOGNITIE",
                 "label": "Recognitie / Gaji",
                 "co_count": 2,
-                "pct_of_anchor": 0.8,
+                "pct_of_anchor": 0.7,
                 "samples": [
                   {
                     "inv": "8589",
@@ -1649,6 +1715,26 @@
                 ]
               },
               {
+                "concept_id": "AANSTELLING",
+                "label": "Approbatie / Suksesi",
+                "co_count": 2,
+                "pct_of_anchor": 0.7,
+                "samples": [
+                  {
+                    "inv": "8498",
+                    "scan": "0285",
+                    "excerpt": "gemaakte veranderinge in de regeringe van Cambang ende ook Elucidatie over het gedoente van die van pauw en Cottatenga omtrent de aanstellinge bij haarlijk op eijge authoriteijt gedaan van datou bandhara poetij",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0285"
+                  },
+                  {
+                    "inv": "8590",
+                    "scan": "0254",
+                    "excerpt": "welckers plaets, en bedieningh, bij dat geval, geen ander pesoon sal mogen werden verkoren nog aengestelt voordat dierwegen onsgoetvinden ende tegevene ordre sij versogt, ende verkregen gelijk mede de vacante b",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8590/file/NL-HaNA_1.04.02_8590_0254"
+                  }
+                ]
+              },
+              {
                 "concept_id": "BEQUAAM_NAASTE",
                 "label": "Bequaam / Naaste",
                 "co_count": 1,
@@ -1658,20 +1744,6 @@
                     "inv": "8498",
                     "scan": "0285",
                     "excerpt": "indien zij niet al te verre buijten haren pligt gegaan zijn, ende zigh met de vereijschte onderwerpinge over geven aan haar Hoog Ed=s decisie. de plaats van datou bandara sal open gelaten ende aan haar hoog Ed=",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0285"
-                  }
-                ]
-              },
-              {
-                "concept_id": "AANSTELLING",
-                "label": "Approbatie / Suksesi",
-                "co_count": 1,
-                "pct_of_anchor": 0.4,
-                "samples": [
-                  {
-                    "inv": "8498",
-                    "scan": "0285",
-                    "excerpt": "gemaakte veranderinge in de regeringe van Cambang ende ook Elucidatie over het gedoente van die van pauw en Cottatenga omtrent de aanstellinge bij haarlijk op eijge authoriteijt gedaan van datou bandhara poetij",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8498/file/NL-HaNA_1.04.02_8498_0285"
                   }
                 ]
@@ -1848,13 +1920,13 @@
             ]
           },
           "ORANG_KAYA": {
-            "anchor_scans": 172,
+            "anchor_scans": 184,
             "links": [
               {
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
                 "co_count": 18,
-                "pct_of_anchor": 10.5,
+                "pct_of_anchor": 9.8,
                 "samples": [
                   {
                     "inv": "8494",
@@ -1874,7 +1946,7 @@
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 15,
-                "pct_of_anchor": 8.7,
+                "pct_of_anchor": 8.2,
                 "samples": [
                   {
                     "inv": "8493",
@@ -1893,8 +1965,8 @@
               {
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
-                "co_count": 12,
-                "pct_of_anchor": 7.0,
+                "co_count": 13,
+                "pct_of_anchor": 7.1,
                 "samples": [
                   {
                     "inv": "8064",
@@ -1914,7 +1986,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 7,
-                "pct_of_anchor": 4.1,
+                "pct_of_anchor": 3.8,
                 "samples": [
                   {
                     "inv": "8495",
@@ -1934,7 +2006,7 @@
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
                 "co_count": 6,
-                "pct_of_anchor": 3.5,
+                "pct_of_anchor": 3.3,
                 "samples": [
                   {
                     "inv": "8494",
@@ -1954,7 +2026,7 @@
                 "concept_id": "PEDALAMAN",
                 "label": "Agam / Patapahan",
                 "co_count": 6,
-                "pct_of_anchor": 3.5,
+                "pct_of_anchor": 3.3,
                 "samples": [
                   {
                     "inv": "8498",
@@ -1974,7 +2046,7 @@
                 "concept_id": "RECOGNITIE",
                 "label": "Recognitie / Gaji",
                 "co_count": 2,
-                "pct_of_anchor": 1.2,
+                "pct_of_anchor": 1.1,
                 "samples": [
                   {
                     "inv": "8494",
@@ -1994,7 +2066,7 @@
                 "concept_id": "ATCHIN",
                 "label": "Atchin / Aceh",
                 "co_count": 1,
-                "pct_of_anchor": 0.6,
+                "pct_of_anchor": 0.5,
                 "samples": [
                   {
                     "inv": "8498",
@@ -2008,7 +2080,7 @@
                 "concept_id": "AANSTELLING",
                 "label": "Approbatie / Suksesi",
                 "co_count": 1,
-                "pct_of_anchor": 0.6,
+                "pct_of_anchor": 0.5,
                 "samples": [
                   {
                     "inv": "8594",
@@ -2039,11 +2111,11 @@
       {
         "phase_id": "PHASE_2",
         "label": "Fase II (1706–1764): Konsolidasi Regent & Kriteria Jabatan",
-        "scans_scanned": 31507,
-        "inventories_count": 74,
+        "scans_scanned": 35625,
+        "inventories_count": 92,
         "anchors": {
           "PANGLIMA": {
-            "anchor_scans": 1791,
+            "anchor_scans": 1801,
             "links": [
               {
                 "concept_id": "DEWAN_ADAT",
@@ -2088,8 +2160,8 @@
               {
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
-                "co_count": 94,
-                "pct_of_anchor": 5.2,
+                "co_count": 96,
+                "pct_of_anchor": 5.3,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2109,7 +2181,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 60,
-                "pct_of_anchor": 3.4,
+                "pct_of_anchor": 3.3,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2129,7 +2201,7 @@
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
                 "co_count": 35,
-                "pct_of_anchor": 2.0,
+                "pct_of_anchor": 1.9,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2255,25 +2327,25 @@
             ]
           },
           "REGENT": {
-            "anchor_scans": 3245,
+            "anchor_scans": 3290,
             "links": [
               {
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
-                "co_count": 153,
+                "co_count": 156,
                 "pct_of_anchor": 4.7,
                 "samples": [
                   {
-                    "inv": "8499",
-                    "scan": "0212",
-                    "excerpt": "laeten beijken te hebben, nog al teveel daar op willen dringen, maar wagten als nog op deparesse van sirij amar van priamar en radja poeti van pauw alhier, dewelcke beijde regenten tegenwoordig eene line trecke",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0212"
+                    "inv": "8444",
+                    "scan": "0124",
+                    "excerpt": "de vijf scheepen, onder de vlagge van gem: gouverneur ginder verscheenen, met eenige packen, Liwaten, haar depeches te rug naar Madraspatnam gegeven, en wijders, den oorlogh zussen die natie, ende regenten, van",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8444/file/NL-HaNA_1.04.02_8444_0124"
                   },
                   {
-                    "inv": "8500",
-                    "scan": "0163",
-                    "excerpt": "„ningrat, en Eenendpattij balemboangan maar of die onse oude vijanden en balem„ „boangse vlugtelingen of deserteurs dan of den balemboangs opper Regent ende de verdere mindere alle met derebellen of onse vijand",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8500/file/NL-HaNA_1.04.02_8500_0163"
+                    "inv": "8456",
+                    "scan": "0101",
+                    "excerpt": "hem Sirij Pada diradja In besitting geeft delanden van Moesawa, mits dat bij Sirij Pada diradja daar voor gehouden sal wesen met de 24:' negorije regenten (:als op degrens scheijding sijnde:) de onderhoorige la",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8456/file/NL-HaNA_1.04.02_8456_0101"
                   }
                 ]
               },
@@ -2281,7 +2353,7 @@
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 151,
-                "pct_of_anchor": 4.7,
+                "pct_of_anchor": 4.6,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2300,60 +2372,60 @@
               {
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
-                "co_count": 93,
+                "co_count": 97,
                 "pct_of_anchor": 2.9,
                 "samples": [
                   {
-                    "inv": "8499",
-                    "scan": "0151",
-                    "excerpt": "daar op by de E: heer gesaghebber op padang brengen om door syn E. onder meer andere ’sComp: papieren na batavia versonden te werden, en na dat ik met de voorn regenten nog eenige dis„ Coersen over en weder had",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0151"
+                    "inv": "8372",
+                    "scan": "0005",
+                    "excerpt": "en Ed„s de hoije regering tot batavia ged„t 3„' maart.„ drie translaat maleijtse brieven door dunpangerangh pring abaija regent der jambijse boven landen, aan voormelte resident patras. gesz: rapport door den C",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0005"
                   },
                   {
-                    "inv": "8499",
-                    "scan": "0155",
-                    "excerpt": "of senden om door syn E. onder meer andere ’sComp.s papieren na batavia versonden te werden, soo Lange onse by eenkomst duurde hebbe aan de gem: regenten in’t minste niet kunnen bespeuren datse eenige genegenth",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0155"
+                    "inv": "8444",
+                    "scan": "0415",
+                    "excerpt": "ten dien aansien, in desen ter nederstellen, dat de Lang geduurt hebbende verdeeling uE. bekend met de versending van pang pringabaija ge„ wesene regent en ursurpateur der bovenlanden in decemb: a.o Jongstleden",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8444/file/NL-HaNA_1.04.02_8444_0415"
                   }
                 ]
               },
               {
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
-                "co_count": 93,
+                "co_count": 95,
                 "pct_of_anchor": 2.9,
                 "samples": [
                   {
-                    "inv": "8499",
-                    "scan": "0099",
-                    "excerpt": "5: Copia resoluties genomen furade tot padang, 't sedert 13.' april tot 26: octob. deses jaars. 6. translaat brieven door den E. pieter backer, gesz: aande regenten van priaman, en’t antwoord daar op. „ 7. Copi",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0099"
+                    "inv": "8372",
+                    "scan": "0019",
+                    "excerpt": "In pangiran Pringabaija souden mede, bij aldien 't geene van hem gesegt werd waar is (gelijk voor het naaste is te geloven) weijnige hoedanigheden ieen regent vereijst, gevonden werden, en den hebbigt ruijm soo",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0019"
                   },
                   {
-                    "inv": "8499",
-                    "scan": "0161",
-                    "excerpt": "noodsaken desen handel voor een tijt te staken ofte dien aangaande andere ombare middelen teberamen, ten sy de panglima ende verdere gesamentlijke regenten van padang, en Sillida welk de bandaars syn, daar de h",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0161"
+                    "inv": "8468",
+                    "scan": "0144",
+                    "excerpt": "zaaken die bij haar hoog Edelheedens aangenaam zij, en aangemerkt 't geene daar toe vereijst wierd, reets uijtgevord is geworden, soo heeft hij zig benedenwaarts tot den Siri zulthaan vervoegd, en met hem afge„",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8468/file/NL-HaNA_1.04.02_8468_0144"
                   }
                 ]
               },
               {
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
-                "co_count": 88,
+                "co_count": 89,
                 "pct_of_anchor": 2.7,
                 "samples": [
+                  {
+                    "inv": "8372",
+                    "scan": "0166",
+                    "excerpt": "scheepen boven te brengen soude sijn, dewijl mij is versekert dat 20: â 25: Coppen dat werk, binnen 10. â 12: dagen souden konnen verrigten. beverdeeltheden onder de inlandse regenten, nemen nog geen eijnde, on",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0166"
+                  },
                   {
                     "inv": "8499",
                     "scan": "0099",
                     "excerpt": "5: Copia resoluties genomen furade tot padang, 't sedert 13.' april tot 26: octob. deses jaars. 6. translaat brieven door den E. pieter backer, gesz: aande regenten van priaman, en’t antwoord daar op. „ 7. Copi",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0099"
-                  },
-                  {
-                    "inv": "8499",
-                    "scan": "0128",
-                    "excerpt": "122 Van Sumat:s Wt Cust den 8:' 9ber: A.o 1706. met de jnlandse regenten subdato 19:' Junij 1698: alhier in Landrade gemaakt te sijn ge„ „schiet, van welk Contract wij een Copia sub N:o 7. oversenden; dit abaij",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0128"
                   }
                 ]
               },
@@ -2380,20 +2452,40 @@
               {
                 "concept_id": "BEQUAAM_NAASTE",
                 "label": "Bequaam / Naaste",
-                "co_count": 64,
+                "co_count": 66,
                 "pct_of_anchor": 2.0,
                 "samples": [
                   {
-                    "inv": "8499",
-                    "scan": "0149",
-                    "excerpt": "radja pouti, tegens mij, als het woord uijt haar aller naam doende w' hebben den Jnhoud ten naasten by verstaan, en sullen deselve op morgen met de resteerende regenten nader overlesen en als dan soo drae ons d",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0149"
+                    "inv": "8372",
+                    "scan": "0019",
+                    "excerpt": "In pangiran Pringabaija souden mede, bij aldien 't geene van hem gesegt werd waar is (gelijk voor het naaste is te geloven) weijnige hoedanigheden ieen regent vereijst, gevonden werden, en den hebbigt ruijm soo",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0019"
                   },
                   {
-                    "inv": "8499",
-                    "scan": "0151",
-                    "excerpt": "een groot gedeelte hunner gemeente, onder welke Lesing si gesamentlijk nauw toeluijsterden, en na dat voorsz: missive gelesen was, soo seyden sy regenten datse den Jnhoud ter naasten bij hadden verstaan, en dat",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0151"
+                    "inv": "8372",
+                    "scan": "0092",
+                    "excerpt": "de herstelling van dit rijk te bereijken, en dienthalven bestdiende tewerden ingewilligt en g’effectueerd, dogh tot mijn leetwesen twee voorwerpen hebbende, ontblood van veele hoedanigheden, aan een bequaam reg",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0092"
+                  }
+                ]
+              },
+              {
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 38,
+                "pct_of_anchor": 1.2,
+                "samples": [
+                  {
+                    "inv": "8372",
+                    "scan": "0005",
+                    "excerpt": "en Ed„s de hoije regering tot batavia ged„t 3„' maart.„ drie translaat maleijtse brieven door dunpangerangh pring abaija regent der jambijse boven landen, aan voormelte resident patras. gesz: rapport door den C",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0005"
+                  },
+                  {
+                    "inv": "8372",
+                    "scan": "0009",
+                    "excerpt": "enraat tot palembang aan gem: ondercoop man gesz: de dato 5„en xber 1707: 6: drie origineele brieven in demaleijtse tale door sijn hoogheijt pangeran pringabaija regent der jambijse bovenlanden, aan voornoemde ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8372/file/NL-HaNA_1.04.02_8372_0009"
                   }
                 ]
               },
@@ -2401,7 +2493,7 @@
                 "concept_id": "RECOGNITIE",
                 "label": "Recognitie / Gaji",
                 "co_count": 31,
-                "pct_of_anchor": 1.0,
+                "pct_of_anchor": 0.9,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2414,26 +2506,6 @@
                     "scan": "0193",
                     "excerpt": "dat vaartuijgen van batavia aankomende, en met zout beladen, daar voor moeten afgevordert werden voor de geregtigheijt ten behoeve ged„te of meergen regenten van yjder vadem scheeps ruijmte een thail goud, ofte",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0193"
-                  }
-                ]
-              },
-              {
-                "concept_id": "PEDALAMAN",
-                "label": "Agam / Patapahan",
-                "co_count": 28,
-                "pct_of_anchor": 0.9,
-                "samples": [
-                  {
-                    "inv": "8501",
-                    "scan": "0255",
-                    "excerpt": "dato 3=en 7ber: 1710: Naar voorgaande gewoone Complimenten. den gesaghebber en den raat hebben tot hare groote verwonderinge gesien, en de regenten tot baijangh dat sij wegens de afkonst van Eenige bergvolkeren",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0255"
-                  },
-                  {
-                    "inv": "8504",
-                    "scan": "0040",
-                    "excerpt": "„boese bergvolkeren op hunne landpalen mede ijets wilden ondernemen. soo Jnsgelijcx is daar tegen voorsien ge„ „worden, door de vierhooft regenten van Songij pagoe door vermaninge van trouwe resistentie, en bel",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0040"
                   }
                 ]
               },
@@ -2480,12 +2552,12 @@
             ]
           },
           "PONGLOU": {
-            "anchor_scans": 1095,
+            "anchor_scans": 1099,
             "links": [
               {
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
-                "co_count": 1095,
+                "co_count": 1099,
                 "pct_of_anchor": 100.0,
                 "samples": [
                   {
@@ -2526,7 +2598,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 28,
-                "pct_of_anchor": 2.6,
+                "pct_of_anchor": 2.5,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2566,7 +2638,7 @@
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
                 "co_count": 17,
-                "pct_of_anchor": 1.6,
+                "pct_of_anchor": 1.5,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2705,13 +2777,13 @@
             ]
           },
           "DATUK_BANDHARA": {
-            "anchor_scans": 661,
+            "anchor_scans": 758,
             "links": [
               {
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
-                "co_count": 76,
-                "pct_of_anchor": 11.5,
+                "co_count": 77,
+                "pct_of_anchor": 10.2,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2728,10 +2800,30 @@
                 ]
               },
               {
+                "concept_id": "KOMODITAS",
+                "label": "Goud / Peper / Timah",
+                "co_count": 35,
+                "pct_of_anchor": 4.6,
+                "samples": [
+                  {
+                    "inv": "8455",
+                    "scan": "0226",
+                    "excerpt": "— ’s EComp:s logie afbrengen, soo moet den resident desenthalven desselvs leetweesen be„ „tuijgen, wijl ier voor als nog, onaangesien datoe soeteh al Een geruijmen tijd na de bovenlanden is gezonden, geen volke",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8455/file/NL-HaNA_1.04.02_8455_0226"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0082",
+                    "excerpt": "Wij maken aan den orangkaija bekent dat 't bedrijff van sultan amaes thans gerigt is, om in denegorije batipoe iets uijttewercken, hebbende ten dien eijnde 't bedragen van 150: aan gout, en een hout, Aan orangk",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0082"
+                  }
+                ]
+              },
+              {
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
-                "co_count": 26,
-                "pct_of_anchor": 3.9,
+                "co_count": 27,
+                "pct_of_anchor": 3.6,
                 "samples": [
                   {
                     "inv": "8501",
@@ -2751,7 +2843,7 @@
                 "concept_id": "AANSTELLING",
                 "label": "Approbatie / Suksesi",
                 "co_count": 23,
-                "pct_of_anchor": 3.5,
+                "pct_of_anchor": 3.0,
                 "samples": [
                   {
                     "inv": "8528",
@@ -2768,70 +2860,10 @@
                 ]
               },
               {
-                "concept_id": "PEDALAMAN",
-                "label": "Agam / Patapahan",
-                "co_count": 16,
-                "pct_of_anchor": 2.4,
-                "samples": [
-                  {
-                    "inv": "8500",
-                    "scan": "0626",
-                    "excerpt": "menschen die gampon malangit overwonnen heeft en door de hoeloebalangs sijn voorvegters gerooft sijn, is door mij aan haarlieden belast wederom te geven, en bij aldien sijli: sulx mogten weygeren sal ick datou ",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8500/file/NL-HaNA_1.04.02_8500_0626"
-                  },
-                  {
-                    "inv": "8502",
-                    "scan": "0179",
-                    "excerpt": "„hang van bergvolkeren reets in aftogt ware, om priaman, en nare, weder te occuperen, derw.s heer gecommitteert hadden, onsen sabandhaar hendrick vlasvat, nevens den datou bandhara en Eenige ponglous van paauw,",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8502/file/NL-HaNA_1.04.02_8502_0179"
-                  }
-                ]
-              },
-              {
-                "concept_id": "BEQUAAM_NAASTE",
-                "label": "Bequaam / Naaste",
-                "co_count": 14,
-                "pct_of_anchor": 2.1,
-                "samples": [
-                  {
-                    "inv": "8499",
-                    "scan": "0643",
-                    "excerpt": "gaarne het Effect van sijne beloften tot diespoedige besorginge sondensien; al „waar ’t dat maar voor Eerst 50 a 60. noten van dathout te senden quam, en heeft den „selven wederom betuijgd voor als nog dat net ",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0643"
-                  },
-                  {
-                    "inv": "8504",
-                    "scan": "0192",
-                    "excerpt": "moeten verkregen, en bewaard werden dies nae dese stellinge daar toe de naaste sonden sijn, den presenten daton bandhara, om tot panguimia op te treden voordrag der personen van en den eersten ponglou datou mar",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0192"
-                  }
-                ]
-              },
-              {
-                "concept_id": "CONTRACT",
-                "label": "Contract / Accoord",
-                "co_count": 12,
-                "pct_of_anchor": 1.8,
-                "samples": [
-                  {
-                    "inv": "8499",
-                    "scan": "0308",
-                    "excerpt": "overledeproome voogd hem altoos gegeven heeft ende dat hij sig aan d E: Comp: moethouden ende de onde Contracten, net breeken, indien hij sijn Eijgenwel varen wil bevorderen, wij geven aan datou bandara hiernev",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0308"
-                  },
-                  {
-                    "inv": "8501",
-                    "scan": "0189",
-                    "excerpt": "sintoe louboualang geantwoort dat sulx waar was sodanig als radja moeda gesegt heeft, en dat sij ook haren Eed. van verbond daar op gedaan heeft, daar bijvoegende dat sij geen genegenth„t hebben voor bandhara p",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0189"
-                  }
-                ]
-              },
-              {
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
-                "co_count": 12,
-                "pct_of_anchor": 1.8,
+                "co_count": 21,
+                "pct_of_anchor": 2.8,
                 "samples": [
                   {
                     "inv": "8499",
@@ -2848,36 +2880,82 @@
                 ]
               },
               {
-                "concept_id": "KOMODITAS",
-                "label": "Goud / Peper / Timah",
-                "co_count": 11,
-                "pct_of_anchor": 1.7,
+                "concept_id": "PEDALAMAN",
+                "label": "Agam / Patapahan",
+                "co_count": 19,
+                "pct_of_anchor": 2.5,
                 "samples": [
                   {
-                    "inv": "8501",
-                    "scan": "0082",
-                    "excerpt": "Wij maken aan den orangkaija bekent dat 't bedrijff van sultan amaes thans gerigt is, om in denegorije batipoe iets uijttewercken, hebbende ten dien eijnde 't bedragen van 150: aan gout, en een hout, Aan orangk",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0082"
+                    "inv": "8455",
+                    "scan": "0107",
+                    "excerpt": "de Tambijse reviere gelegen gehugten zijn geruineert hebbende den zelven een Complot quaadaardige bovenlanderen vergadert en met deselve zodanig te werk gegaan dat door die gedoentens van datoe Poeteh vande aan",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8455/file/NL-HaNA_1.04.02_8455_0107"
                   },
                   {
-                    "inv": "8501",
-                    "scan": "0127",
-                    "excerpt": "- - aftevorderen Copia Resolutie als voren in dato 20„e der gem: maand omseker inlander genaamt dato maharadja nae aijer bangij tesenden, om den peper aldaar voor de - - - - - - - „.",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0127"
+                    "inv": "8455",
+                    "scan": "0226",
+                    "excerpt": "— ’s EComp:s logie afbrengen, soo moet den resident desenthalven desselvs leetweesen be„ „tuijgen, wijl ier voor als nog, onaangesien datoe soeteh al Een geruijmen tijd na de bovenlanden is gezonden, geen volke",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8455/file/NL-HaNA_1.04.02_8455_0226"
+                  }
+                ]
+              },
+              {
+                "concept_id": "BEQUAAM_NAASTE",
+                "label": "Bequaam / Naaste",
+                "co_count": 14,
+                "pct_of_anchor": 1.8,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0643",
+                    "excerpt": "gaarne het Effect van sijne beloften tot diespoedige besorginge sondensien; al „waar ’t dat maar voor Eerst 50 a 60. noten van dathout te senden quam, en heeft den „selven wederom betuijgd voor als nog dat net ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0643"
+                  },
+                  {
+                    "inv": "8504",
+                    "scan": "0192",
+                    "excerpt": "moeten verkregen, en bewaard werden dies nae dese stellinge daar toe de naaste sonden sijn, den presenten daton bandhara, om tot panguimia op te treden voordrag der personen van en den eersten ponglou datou mar",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0192"
                   }
                 ]
               },
               {
                 "concept_id": "ATCHIN",
                 "label": "Atchin / Aceh",
-                "co_count": 1,
-                "pct_of_anchor": 0.2,
+                "co_count": 12,
+                "pct_of_anchor": 1.6,
                 "samples": [
                   {
                     "inv": "8524",
                     "scan": "0124",
                     "excerpt": "nissen zij tegen den panglima in te brengen hadden welke alle waren uijtgekomen, of het formeeren van Eenige Chimerique pretensien des Dathon bandhares en der vier Ponghoulous willende den Eerstgenoemde zig Een",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8524/file/NL-HaNA_1.04.02_8524_0124"
+                  },
+                  {
+                    "inv": "8685",
+                    "scan": "0109",
+                    "excerpt": "2 Coijangs, rijs 2 d.os zout 5 potten olij nachoda Sepala bougijs dienaer van den datho bandhara tot Iohor met een conting en 20 loppen van Iohor in 7 dagen hier met een brief van zijn m=r aenden Saband.r alhie",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8685/file/NL-HaNA_1.04.02_8685_0109"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 12,
+                "pct_of_anchor": 1.6,
+                "samples": [
+                  {
+                    "inv": "8499",
+                    "scan": "0308",
+                    "excerpt": "overledeproome voogd hem altoos gegeven heeft ende dat hij sig aan d E: Comp: moethouden ende de onde Contracten, net breeken, indien hij sijn Eijgenwel varen wil bevorderen, wij geven aan datou bandara hiernev",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8499/file/NL-HaNA_1.04.02_8499_0308"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0189",
+                    "excerpt": "sintoe louboualang geantwoort dat sulx waar was sodanig als radja moeda gesegt heeft, en dat sij ook haren Eed. van verbond daar op gedaan heeft, daar bijvoegende dat sij geen genegenth„t hebben voor bandhara p",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0189"
                   }
                 ]
               },
@@ -2898,12 +2976,12 @@
             ]
           },
           "MANTRI": {
-            "anchor_scans": 48,
+            "anchor_scans": 50,
             "links": [
               {
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
-                "co_count": 48,
+                "co_count": 50,
                 "pct_of_anchor": 100.0,
                 "samples": [
                   {
@@ -2924,7 +3002,7 @@
                 "concept_id": "CONTRACT",
                 "label": "Contract / Accoord",
                 "co_count": 3,
-                "pct_of_anchor": 6.2,
+                "pct_of_anchor": 6.0,
                 "samples": [
                   {
                     "inv": "8502",
@@ -2944,7 +3022,7 @@
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
                 "co_count": 2,
-                "pct_of_anchor": 4.2,
+                "pct_of_anchor": 4.0,
                 "samples": [
                   {
                     "inv": "8531",
@@ -2964,7 +3042,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 1,
-                "pct_of_anchor": 2.1,
+                "pct_of_anchor": 2.0,
                 "samples": [
                   {
                     "inv": "8505",
@@ -3026,13 +3104,13 @@
             ]
           },
           "ORANG_KAYA": {
-            "anchor_scans": 332,
+            "anchor_scans": 344,
             "links": [
               {
                 "concept_id": "DEWAN_ADAT",
                 "label": "Ponglou / Mantri",
                 "co_count": 21,
-                "pct_of_anchor": 6.3,
+                "pct_of_anchor": 6.1,
                 "samples": [
                   {
                     "inv": "8499",
@@ -3052,7 +3130,7 @@
                 "concept_id": "EXILE_DEPOSE",
                 "label": "Afgeset / Gebannen",
                 "co_count": 20,
-                "pct_of_anchor": 6.0,
+                "pct_of_anchor": 5.8,
                 "samples": [
                   {
                     "inv": "8499",
@@ -3072,7 +3150,7 @@
                 "concept_id": "OORLOG",
                 "label": "Oorlog / Vijand",
                 "co_count": 13,
-                "pct_of_anchor": 3.9,
+                "pct_of_anchor": 3.8,
                 "samples": [
                   {
                     "inv": "8499",
@@ -3089,30 +3167,10 @@
                 ]
               },
               {
-                "concept_id": "CONTRACT",
-                "label": "Contract / Accoord",
-                "co_count": 6,
-                "pct_of_anchor": 1.8,
-                "samples": [
-                  {
-                    "inv": "8501",
-                    "scan": "0204",
-                    "excerpt": "van baijang den Eed van verbond hebben doen afleg „gen, om alles quaats af te leggen, en een gewenste stilstand te bekomen, daar nae heeft radja d’ilheer orangkaija tenga tot Coubon gambir in Een boete geslagen",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0204"
-                  },
-                  {
-                    "inv": "8501",
-                    "scan": "0214",
-                    "excerpt": "grooten op batavia te overhandigen het Contract en ver„ „volgens te agtervolgen het bevel, en den Eed van verbond, van mijn grootvader, gelijk hetselve ook door den heere generaal, den orang kaija kitsjil, bene",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0214"
-                  }
-                ]
-              },
-              {
                 "concept_id": "KOMODITAS",
                 "label": "Goud / Peper / Timah",
-                "co_count": 4,
-                "pct_of_anchor": 1.2,
+                "co_count": 7,
+                "pct_of_anchor": 2.0,
                 "samples": [
                   {
                     "inv": "8499",
@@ -3125,6 +3183,46 @@
                     "scan": "0082",
                     "excerpt": "oulaccan gesz: ontfangen den 19=en febr: 1710: Naar gewone Compliments woorden, Luijd den Inhout als volgt. — Wij maken aan den orangkaija bekent dat 't bedrijff van sultan amaes thans gerigt is, om in denegori",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0082"
+                  }
+                ]
+              },
+              {
+                "concept_id": "ATCHIN",
+                "label": "Atchin / Aceh",
+                "co_count": 6,
+                "pct_of_anchor": 1.7,
+                "samples": [
+                  {
+                    "inv": "8503",
+                    "scan": "0151",
+                    "excerpt": "dat sij welweten dat maradja lela voors het verbont van radja minangkabou, met den radja„ van atchin, en Jare begeerte omtrent de Comp: bekent is, na dato heeft den orangkaija panglima als gemagtigde van radja ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8503/file/NL-HaNA_1.04.02_8503_0151"
+                  },
+                  {
+                    "inv": "8554",
+                    "scan": "0130",
+                    "excerpt": "zijndelijk door den Heer Commandeur geproduceert zijnde een ontfangen Briefje vanden hoofd Regent, van Aijer Bangis, OrangCaija Betouten eene ter communicatie dat een Party geboefte van Atchinders onderanderen ",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8554/file/NL-HaNA_1.04.02_8554_0130"
+                  }
+                ]
+              },
+              {
+                "concept_id": "CONTRACT",
+                "label": "Contract / Accoord",
+                "co_count": 6,
+                "pct_of_anchor": 1.7,
+                "samples": [
+                  {
+                    "inv": "8501",
+                    "scan": "0204",
+                    "excerpt": "van baijang den Eed van verbond hebben doen afleg „gen, om alles quaats af te leggen, en een gewenste stilstand te bekomen, daar nae heeft radja d’ilheer orangkaija tenga tot Coubon gambir in Een boete geslagen",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0204"
+                  },
+                  {
+                    "inv": "8501",
+                    "scan": "0214",
+                    "excerpt": "grooten op batavia te overhandigen het Contract en ver„ „volgens te agtervolgen het bevel, en den Eed van verbond, van mijn grootvader, gelijk hetselve ook door den heere generaal, den orang kaija kitsjil, bene",
+                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0214"
                   }
                 ]
               },
@@ -3165,26 +3263,6 @@
                     "scan": "0147",
                     "excerpt": "daar niet weder inkomen soude, nitog: dat radja Jouhan, onder de aardeleijt, ende sambilang Cottas, als gestorven, waren, sulx van Orangcaija bandhara en Orangcaija Maradja bazaar verstaan, hebbende de Hoofden ",
                     "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8504/file/NL-HaNA_1.04.02_8504_0147"
-                  }
-                ]
-              },
-              {
-                "concept_id": "ATCHIN",
-                "label": "Atchin / Aceh",
-                "co_count": 2,
-                "pct_of_anchor": 0.6,
-                "samples": [
-                  {
-                    "inv": "8503",
-                    "scan": "0151",
-                    "excerpt": "dat sij welweten dat maradja lela voors het verbont van radja minangkabou, met den radja„ van atchin, en Jare begeerte omtrent de Comp: bekent is, na dato heeft den orangkaija panglima als gemagtigde van radja ",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8503/file/NL-HaNA_1.04.02_8503_0151"
-                  },
-                  {
-                    "inv": "8554",
-                    "scan": "0130",
-                    "excerpt": "zijndelijk door den Heer Commandeur geproduceert zijnde een ontfangen Briefje vanden hoofd Regent, van Aijer Bangis, OrangCaija Betouten eene ter communicatie dat een Party geboefte van Atchinders onderanderen ",
-                    "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8554/file/NL-HaNA_1.04.02_8554_0130"
                   }
                 ]
               },
@@ -3361,6 +3439,28 @@
         "trend": "OTONOM",
         "role_pattern": "Otoritas rantau timur & gerbang dagang ke Malaka–Siak",
         "locator": "inv. 8589_0076; 8591_0084; Westenenk 1918 L1028, L5028"
+      },
+      {
+        "polity": "Siguntur Dharmasraya · Sitiung",
+        "zone_group": "Rantau Timur",
+        "initial_count": 3,
+        "voc_count": 3,
+        "initial_label": "Triad 3 Onderconingen Hulu Batang Hari (1708)",
+        "voc_label": "3 Bovenlandse Regenten (cap bersama, 1708–1732)",
+        "trend": "OTONOM",
+        "role_pattern": "Triad Siguntur–Batoedjingi–Sitiung di bawah mandat Pagaruyung; bebas gaji recognitie Padang",
+        "locator": "inv. 8372_0091; 8450_0087; 8485_0191; 8459_0179"
+      },
+      {
+        "polity": "Jambi & Hulu Batang Hari",
+        "zone_group": "Rantau Timur",
+        "initial_count": 9,
+        "voc_count": 9,
+        "initial_label": "Sultan + 2 Rivierregenten Tambesi + VII/IX Koto Hulu",
+        "voc_label": "Jaringan dagang emas Limun & lada Tambesi (1711–1764)",
+        "trend": "OTONOM",
+        "role_pattern": "Diplomasi kontrak lada/emas & pengawasan sluijkerijen tanpa struktur penghulu bergaji",
+        "locator": "inv. 8444_0303; 8456_0099, 0106; 8466_0176-0177; 8481_0022"
       }
     ],
     "role_typology": [
@@ -3395,21 +3495,21 @@
     ],
     "smuggling_resistance": {
       "stats": {
-        "p1_scans": 5776,
-        "p1_count": 18,
-        "p1_per_1k": 3.1,
-        "p2_scans": 31507,
-        "p2_count": 280,
-        "p2_per_1k": 8.9,
-        "odds_ratio": 2.87,
-        "ci_low": 1.78,
-        "ci_high": 4.62,
-        "p_value_str": "7.23e-07",
+        "p1_scans": 7176,
+        "p1_count": 23,
+        "p1_per_1k": 3.2,
+        "p2_scans": 35625,
+        "p2_count": 290,
+        "p2_per_1k": 8.1,
+        "odds_ratio": 2.55,
+        "ci_low": 1.67,
+        "ci_high": 3.91,
+        "p_value_str": "1.37e-06",
         "sig": "***",
         "routes_total": {
-          "english_natal_bengkulu": 100,
+          "english_natal_bengkulu": 105,
           "aceh_north": 87,
-          "east_patapahan_siak": 4
+          "east_patapahan_siak": 5
         }
       },
       "cases": [
@@ -3475,6 +3575,33 @@
           "actor": "Bergman (Pemasok Emas Pedalaman)",
           "summary": "VOC mengakui tidak ada pedagang gunung yang mau membawa emas ke Padang karena kain umum berlimpah dan lebih murah di Patapahan, Natal, dan Indragiri.",
           "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8551/file/NL-HaNA_1.04.02_8551_0511"
+        },
+        {
+          "id": "SMG-08",
+          "inv": "8409",
+          "scan": "0053",
+          "polity": "Jambi – Hulu Batang Hari",
+          "actor": "Pedagang Pedalaman (Bovenlanders)",
+          "summary": "OBP Jambi 1743 mencatat 150 thail emas (f 9.000) dan 276 pikul lada serta desakan penutupan sluijkerijen inde bovenlanden.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8409/file/NL-HaNA_1.04.02_8409_0053"
+        },
+        {
+          "id": "SMG-09",
+          "inv": "8481",
+          "scan": "0022",
+          "polity": "Limun – Jambi",
+          "actor": "Jalur Emas Limun & Perdagangan Ter Sluijk",
+          "summary": "Residen Jambi 1764 melaporkan pembelian 10 thail Limoens fijn/stof Goud (22 rd/thail) sekaligus pengawasan arus dagang ter sluijk tanpa pas Kompeni.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8481/file/NL-HaNA_1.04.02_8481_0022"
+        },
+        {
+          "id": "SMG-10",
+          "inv": "8456",
+          "scan": "0111",
+          "polity": "Sungai Tambesi – Jambi",
+          "actor": "Datoh Poeteh (Aktor Minangkabau Hulu)",
+          "summary": "Pascadetensi di Loji Jambi (1729), Datoh Poeteh memblokade pedagang pedalaman di Sungai Tambesi (1730) sehingga arus lada putih dan niaga hulu tersendat.",
+          "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8456/file/NL-HaNA_1.04.02_8456_0111"
         }
       ]
     }

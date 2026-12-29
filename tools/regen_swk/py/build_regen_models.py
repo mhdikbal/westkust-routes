@@ -452,6 +452,67 @@ TENURE_RECORDS = [
         "collective_title": True,
         "locator": "NL-HaNA 1.04.02 inv. 8577_0063",
     },
+    {
+        "id": "TLF-36",
+        "name": "Baginda Ratoe (Siguntur Dharmasraya · Batang Hari)",
+        "polity": "SIGUNTUR_DHARMASRAYA",
+        "role": "Penguasa Siguntur Dharmasraya (Triad Onderconingen)",
+        "start_year": 1708,
+        "end_year": 1732,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Otonom di hulu Batang Hari bersama Zulthan Machometh & Radja Itam (24 thn)",
+        "event_rupture": False,
+        "locator": "NL-HaNA 1.04.02 inv. 8372_0091; 8450_0087; 8485_0191; 8459_0179",
+    },
+    {
+        "id": "TLF-37",
+        "name": "Radja Hitam / Bagindo Radjo Ietaen (Sitiung)",
+        "polity": "SIGUNTUR_DHARMASRAYA",
+        "role": "Penguasa Sitiung / Sation (Triad Hulu Batang Hari)",
+        "start_year": 1708,
+        "end_year": 1732,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Pengendali jalur tambang emas & muara Sungai Tabir–Tambesi",
+        "event_rupture": False,
+        "locator": "NL-HaNA 1.04.02 inv. 8372_0091; 8449_0039; 8486_0061; 8459_0179",
+    },
+    {
+        "id": "TLF-38",
+        "name": "Jan Dipertuan Begindo Duljamal (Sompoe di Jambi)",
+        "polity": "JAMBI_BATANG_HARI",
+        "role": "Pangeran Kedua Rajo Tigo Selo (Vorstendom Sompoe)",
+        "start_year": 1739,
+        "end_year": 1742,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Berdagang emas di Loji Jambi (1740), melintasi Limun–Rawas–Palembang",
+        "event_rupture": False,
+        "locator": "NL-HaNA 1.04.02 inv. 8466_0176-0177; inv. 8468_0037, 0041; inv. 7753_0104",
+    },
+    {
+        "id": "TLF-39",
+        "name": "Dato Poetij (Hulu Batang Hari → Loji Jambi)",
+        "polity": "JAMBI_BATANG_HARI",
+        "role": "Aktor Pedalaman Minangkabau di Tambesi–Jambi",
+        "start_year": 1728,
+        "end_year": 1730,
+        "outcome": "DIBUANG_POLITIK",
+        "outcome_label": "Ditahan di Loji VOC Jambi (1729), memicu sengketa lada Sungai Tambesi (1730)",
+        "event_rupture": True,
+        "locator": "NL-HaNA 1.04.02 inv. 8485_0165, 0191; inv. 8456_0111",
+    },
+    {
+        "id": "TLF-40",
+        "name": "Jang di Pertuan Indragiri & Sulthan Kuantan",
+        "polity": "KUANTAN_INDRAGIRI",
+        "role": "Penguasa Poros Sungai Indragiri–Kuantan",
+        "start_year": 1690,
+        "end_year": 1709,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Korespondensi sejajar dengan Patapahan & Malaka (1 etmaal ke Darek)",
+        "event_rupture": False,
+        "collective_title": True,
+        "locator": "NL-HaNA 1.04.02 inv. 8064_0176; 8591_0037, 0093; 8685_0012; 8598_0238",
+    },
 ]
 
 ALLUVIAL_NODES = [
@@ -459,19 +520,19 @@ ALLUVIAL_NODES = [
     {"id": "L1_LOKAL", "layer": 0, "label": "Vrijheer & Kesultanan", "sub": "Painan, Tarusan, Banda X, Indrapura"},
     {"id": "L1_DUAL", "layer": 0, "label": "Dualisme Hulu–Hilir", "sub": "Barus (Radja d'Houlou & d'Ilier)"},
     {"id": "L1_DAREK", "layer": 0, "label": "Yang Dipertuan & Rajo Duo Selo", "sub": "Pagaruyung–Suruaso & Limo Kaum"},
-    {"id": "L1_RANTAU", "layer": 0, "label": "Dato Bendahara & Rantau", "sub": "Patapahan–Kampar–Lima Puluh"},
+    {"id": "L1_RANTAU", "layer": 0, "label": "Rantau Tiga Sungai Timur", "sub": "Patapahan, Kuantan–Indragiri, & Hulu Batang Hari"},
     {"id": "L2_DEWAN12", "layer": 1, "label": "Hoofd Regent / Dewan 12", "sub": "Padang (12) & Pariaman (12+2)"},
     {"id": "L2_HIBRIDA8", "layer": 1, "label": "Panglima + 8 Penghulu", "sub": "Salido (4+4) & Bayang (8)"},
     {"id": "L2_REGENT_T", "layer": 1, "label": "Hooft / Eerste Regent", "sub": "Painan, Tiku (+6), & Air Haji (+4)"},
     {"id": "L2_KEIZER20", "layer": 1, "label": "Keizer + 20 Mantri", "sub": "Indrapura"},
     {"id": "L2_BAROS", "layer": 1, "label": "Radja Baros & Regenten", "sub": "Konsolidasi pasca-1694"},
     {"id": "L2_DAREK_SGP", "layer": 1, "label": "Bevelbrief & 4 Hoofdregenten", "sub": "Pagaruyung, Limo Kaum, Sungai Pagu"},
-    {"id": "L2_OTONOM", "layer": 1, "label": "Otonom Luar Padang", "sub": "Patapahan–Kampar–Siak"},
+    {"id": "L2_OTONOM", "layer": 1, "label": "Otonom Luar Padang", "sub": "Patapahan, Indragiri, & Triad Siguntur Dharmasraya"},
     {"id": "L3_RECOG", "layer": 2, "label": "Recognitie & Kriteria Naaste/Bequaam", "sub": "Padang, Salido, Painan"},
     {"id": "L3_EXILE", "layer": 2, "label": "Pemakzulan, Pardon, & Bannissement", "sub": "Pariaman, Tiku, Barus"},
     {"id": "L3_SUMPAH", "layer": 2, "label": "Kontrak & Sumpah Al-Qur'an", "sub": "Indrapura & Banda X"},
     {"id": "L3_DAREK_EIC", "layer": 2, "label": "Bevelbrief, Penyergapan, & EIC", "sub": "Pagaruyung, Limo Kaum, 4 Hoofdregenten"},
-    {"id": "L3_TIMUR", "layer": 2, "label": "Jalur Dagang Malaka–Siak", "sub": "Di luar kendali Benteng Padang"},
+    {"id": "L3_TIMUR", "layer": 2, "label": "Jalur Dagang Malaka–Siak–Jambi", "sub": "Emas Limun, lada Tambesi, & diplomasi kain hadiah"},
 ]
 
 ALLUVIAL_LINKS = [
@@ -482,7 +543,7 @@ ALLUVIAL_LINKS = [
     {"from": "L1_LOKAL", "to": "L2_KEIZER20", "weight": 1, "polities": "Indrapura", "note": "Kesultanan tetap memakai sebutan Keizer bersama 20 Mantri."},
     {"from": "L1_DUAL", "to": "L2_BAROS", "weight": 1, "polities": "Barus", "note": "Dualisme Hulu–Hilir ditata ulang menjadi regenten & Radja Baros."},
     {"from": "L1_DAREK", "to": "L2_DAREK_SGP", "weight": 2, "polities": "Pagaruyung, Limo Kaum, & Sungai Pagu", "note": "Yang Dipertuan (Suruaso), Rajo Duo Selo (Limo Kaum), dan 4 Hoofdregenten Sungai Pagu berinteraksi di luar gaji recognitie."},
-    {"from": "L1_RANTAU", "to": "L2_OTONOM", "weight": 1, "polities": "Patapahan–Kampar–Lima Puluh", "note": "Dato Bendahara menjaga otoritas rantau timur."},
+    {"from": "L1_RANTAU", "to": "L2_OTONOM", "weight": 2, "polities": "Patapahan, Indragiri–Kuantan, & Siguntur Dharmasraya", "note": "Dato Bendahara, Jang di Pertuan Indragiri, dan Triad Hulu Batang Hari menjaga otoritas di luar Benteng Padang."},
     {"from": "L2_DEWAN12", "to": "L3_RECOG", "weight": 1, "polities": "Padang", "note": "Recognitie kas Kompeni & dilema bekwaam vs naaste (1755) hingga pendudukan EIC/Prancis (1781–1799)."},
     {"from": "L2_DEWAN12", "to": "L3_EXILE", "weight": 1, "polities": "Pariaman", "note": "Pemakzulan & pardon bersyarat (1712) serta bannissement (1731)."},
     {"from": "L2_HIBRIDA8", "to": "L3_RECOG", "weight": 1, "polities": "Salido & Bayang", "note": "Gaji kawal 4 rd/bulan (1729) & kriteria de Naaste en Bequaamste (1745)."},
@@ -492,7 +553,7 @@ ALLUVIAL_LINKS = [
     {"from": "L2_KEIZER20", "to": "L3_SUMPAH", "weight": 1, "polities": "Indrapura & Banda X", "note": "Sumpah Al-Qur'an 1731, sumpah 10 Bandar (1686), & pembaruan kontrak 1755–1756."},
     {"from": "L2_DAREK_SGP", "to": "L3_DAREK_EIC", "weight": 2, "polities": "Pagaruyung, Limo Kaum, & Sungai Pagu", "note": "Penyergapan Rajo Duo Selo di Salido (1687), bevelbrief Gagar Alam (1714), overture ke EIC (1767–1773), & kesaksian 4 Regent Sungai Pagu (1779)."},
     {"from": "L2_DAREK_SGP", "to": "L3_SUMPAH", "weight": 1, "polities": "Sungai Pagu", "note": "Pertemuan 4 Hoofdregenten di Pulau Cingkuk (1711–1712) & suaka elite Salido (1759)."},
-    {"from": "L2_OTONOM", "to": "L3_TIMUR", "weight": 1, "polities": "Patapahan–Kampar–Siak", "note": "Arus emas & kain murah menghadap timur lewat Sungai Siak–Malaka."},
+    {"from": "L2_OTONOM", "to": "L3_TIMUR", "weight": 2, "polities": "Patapahan–Siak–Kuantan–Jambi", "note": "Arus emas (31–150 thail), lada Tambesi, dan kain murah menghadap timur lewat Siak–Malaka, Indragiri, dan Batang Hari–Jambi."},
 ]
 
 JOHOR_NOISE_RE = re.compile(r"\b(?:johoor|gohoor|johoriet|johor)\b", re.I)
@@ -541,7 +602,7 @@ SMUG_STRICT_RE = re.compile(
 ROUTE_PATS = {
     "ENGLISH_NATAL_BENGKULU": re.compile(r"\b(?:engels\w*|natter|natal|bencool|bencoel|sillebaer|silebar|manjout|marlborough)\w*", re.I),
     "ACEH_NORTH": re.compile(r"\b(?:atchin|atjeh|aetchin|achin|singkil|chincol|baros)\w*", re.I),
-    "EAST_PATAPAHAN_SIAK": re.compile(r"\b(?:patt?apah\w*|patapang|siac\w*|siaak|campar|kampar|andragir\w*|indragir\w*|overland|oostcust|oostkust)\b", re.I),
+    "EAST_PATAPAHAN_SIAK": re.compile(r"\b(?:patt?apah\w*|patapang|siac\w*|siaak|campar|kampar|andragir\w*|indragir\w*|quantam|kuantan|jamb[iy]\w*|batang\s*har\w*|tambess\w*|lim[ou]e?n\w*|overland|oostcust|oostkust)\b", re.I),
 }
 
 COUNCIL_COUNTS = [
@@ -557,6 +618,8 @@ COUNCIL_COUNTS = [
     {"polity": "Batang Kapas", "zone_group": "Selatan", "initial_count": 4, "voc_count": 4, "initial_label": "Ampek Suku lokal", "voc_label": "4 Hoofdponghoulous (1755)", "trend": "STABIL_HIBRIDA", "role_pattern": "Empat penghulu suku dalam kontrak selatan", "locator": "CD6 (1755)"},
     {"polity": "Indrapura & Manjuta", "zone_group": "Selatan", "initial_count": 20, "voc_count": 20, "initial_label": "Sultan + 20 Mantri (18 di Manjuta)", "voc_label": "Keizer + 20 Mantri (0% recognitie Fase II)", "trend": "STABIL_HIBRIDA", "role_pattern": "Badan kolektif kesultanan terpisah dari skema recognitie", "locator": "GM V L33276; inv. 8495_0107; 8550_0057; CD6 L2591"},
     {"polity": "Patapahan–Kampar–50 Kota", "zone_group": "Rantau Timur", "initial_count": 4, "voc_count": 4, "initial_label": "Dato Bendahara + 4 suku per nagari", "voc_label": "Otonom (V/VI/XII Koto & Kapur IX)", "trend": "OTONOM", "role_pattern": "Otoritas rantau timur & gerbang dagang ke Malaka–Siak", "locator": "inv. 8589_0076; 8591_0084; Westenenk 1918 L1028, L5028"},
+    {"polity": "Siguntur Dharmasraya · Sitiung", "zone_group": "Rantau Timur", "initial_count": 3, "voc_count": 3, "initial_label": "Triad 3 Onderconingen Hulu Batang Hari (1708)", "voc_label": "3 Bovenlandse Regenten (cap bersama, 1708–1732)", "trend": "OTONOM", "role_pattern": "Triad Siguntur–Batoedjingi–Sitiung di bawah mandat Pagaruyung; bebas gaji recognitie Padang", "locator": "inv. 8372_0091; 8450_0087; 8485_0191; 8459_0179"},
+    {"polity": "Jambi & Hulu Batang Hari", "zone_group": "Rantau Timur", "initial_count": 9, "voc_count": 9, "initial_label": "Sultan + 2 Rivierregenten Tambesi + VII/IX Koto Hulu", "voc_label": "Jaringan dagang emas Limun & lada Tambesi (1711–1764)", "trend": "OTONOM", "role_pattern": "Diplomasi kontrak lada/emas & pengawasan sluijkerijen tanpa struktur penghulu bergaji", "locator": "inv. 8444_0303; 8456_0099, 0106; 8466_0176-0177; 8481_0022"},
 ]
 
 ROLE_TYPOLOGY = [
@@ -574,6 +637,9 @@ SMUGGLING_CASES = [
     {"id": "SMG-05", "inv": "8523", "scan": "0031", "polity": "Kampar Kiri–Kampar Kanan → Patapahan", "actor": "Pedagang Gunung (Bergman)", "summary": "VOC berupaya menutup jalan menuju Patapahan di antara negeri Kampar Kiri dan Kampar Kanan agar pedagang gunung terpaksa turun ke Padang.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8523/file/NL-HaNA_1.04.02_8523_0031"},
     {"id": "SMG-06", "inv": "8501", "scan": "0379", "polity": "Sungai Pagu → Patapahan", "actor": "Penduduk Sungai Pagu & Melayu", "summary": "Penduduk hingga Sungai Pagu pergi ter sluijk off overland ke Patapahan karena keuntungan jual beli di sana jauh lebih besar.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8501/file/NL-HaNA_1.04.02_8501_0379"},
     {"id": "SMG-07", "inv": "8551", "scan": "0511", "polity": "Patapahan, Natal, Indragiri", "actor": "Bergman (Pemasok Emas Pedalaman)", "summary": "VOC mengakui tidak ada pedagang gunung yang mau membawa emas ke Padang karena kain umum berlimpah dan lebih murah di Patapahan, Natal, dan Indragiri.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8551/file/NL-HaNA_1.04.02_8551_0511"},
+    {"id": "SMG-08", "inv": "8409", "scan": "0053", "polity": "Jambi – Hulu Batang Hari", "actor": "Pedagang Pedalaman (Bovenlanders)", "summary": "OBP Jambi 1743 mencatat 150 thail emas (f 9.000) dan 276 pikul lada serta desakan penutupan sluijkerijen inde bovenlanden.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8409/file/NL-HaNA_1.04.02_8409_0053"},
+    {"id": "SMG-09", "inv": "8481", "scan": "0022", "polity": "Limun – Jambi", "actor": "Jalur Emas Limun & Perdagangan Ter Sluijk", "summary": "Residen Jambi 1764 melaporkan pembelian 10 thail Limoens fijn/stof Goud (22 rd/thail) sekaligus pengawasan arus dagang ter sluijk tanpa pas Kompeni.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8481/file/NL-HaNA_1.04.02_8481_0022"},
+    {"id": "SMG-10", "inv": "8456", "scan": "0111", "polity": "Sungai Tambesi – Jambi", "actor": "Datoh Poeteh (Aktor Minangkabau Hulu)", "summary": "Pascadetensi di Loji Jambi (1729), Datoh Poeteh memblokade pedagang pedalaman di Sungai Tambesi (1730) sehingga arus lada putih dan niaga hulu tersendat.", "na_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8456/file/NL-HaNA_1.04.02_8456_0111"},
 ]
 
 
@@ -660,9 +726,16 @@ def _clean_excerpt(text: str) -> str:
 
 
 def build_semantic_and_smuggling() -> tuple[dict, dict]:
-    east_invs = {8064, 8589, 8591, 8594, 8601, 8602, 8628, 8651}
-    phase1_invs = sorted(set(range(8490, 8499)) | {8064, 8589, 8591, 8594})
-    phase2_invs = sorted(set(range(8499, 8569)) | {8601, 8602, 8628, 8651})
+    east_invs = {
+        8064, 8360, 8372, 8409, 8443, 8444, 8449, 8450, 8452, 8455, 8456, 8459,
+        8466, 8468, 8480, 8481, 8484, 8485, 8486, 8589, 8590, 8591, 8594, 8598,
+        8601, 8602, 8628, 8651, 8685,
+    }
+    phase1_invs = sorted(set(range(8490, 8499)) | {8064, 8360, 8443, 8589, 8590, 8591, 8594})
+    phase2_invs = sorted(
+        set(range(8499, 8569))
+        | {8372, 8409, 8444, 8449, 8450, 8452, 8455, 8456, 8459, 8466, 8468, 8480, 8481, 8484, 8485, 8486, 8598, 8601, 8602, 8628, 8651, 8685}
+    )
     phases = [
         ("PHASE_1", "Fase I (1683–1705): Warisan Panglima & Awal Penataan", phase1_invs),
         ("PHASE_2", "Fase II (1706–1764): Konsolidasi Regent & Kriteria Jabatan", phase2_invs),

@@ -24,7 +24,7 @@ const ZONES = [
   { key: 'INDRAPURA', title: 'Indrapura', sub: 'Sultan/Keizer & 20 Mantri', label: 'Indrapura · Sultan/Keizer & 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
   { key: 'LIMO_KAUM', title: 'Limo Kaum', sub: 'Rajo Duo Selo', label: 'Limo Kaum · Rajo Duo Selo', color: '#7b3e19', tint: '#faf3ec' },
   { key: 'PAGARUYUNG', title: 'Pagaruyung–Suruaso', sub: 'Yang Dipertuan', label: 'Pagaruyung–Suruaso · Yang Dipertuan', color: '#9a6b12', tint: '#fbf8ed' },
-  { key: 'RANTAU_TIMUR', title: 'Lima Puluh–Patapahan–Siak', sub: 'Dato Bendahara & Penghulu', label: 'Lima Puluh–Patapahan–Siak · Dato Bendahara', color: '#1f6f5b', tint: '#eef6f3' },
+  { key: 'RANTAU_TIMUR', title: 'Rantau Timur (Siak · Kuantan · Jambi)', sub: 'Dato Bendahara & Triad Batang Hari', label: 'Rantau Timur · Patapahan–Siak–Kuantan–Jambi', color: '#1f6f5b', tint: '#eef6f3' },
 ];
 
 const ZONE_TO_LANE: Record<string, string> = {
@@ -43,6 +43,9 @@ const ZONE_TO_LANE: Record<string, string> = {
   LIMA_PULUH_KOTA: 'RANTAU_TIMUR',
   PATAPAHAN_KAMPAR: 'RANTAU_TIMUR',
   SIAK_MALAKA: 'RANTAU_TIMUR',
+  KUANTAN_INDRAGIRI: 'RANTAU_TIMUR',
+  SIGUNTUR_DHARMASRAYA: 'RANTAU_TIMUR',
+  JAMBI_BATANG_HARI: 'RANTAU_TIMUR',
 };
 
 const COUNCIL_TIMELINE_POINTS = [
@@ -65,6 +68,9 @@ const COUNCIL_TIMELINE_POINTS = [
   { id: 'CP-IND-1695', lane: 'INDRAPURA', year: 1695, badge: 'Sultan + 20 Mantri', trend: 'STABIL', title: 'Sultan Mansur Sjah & 20 Mantri Indrapura', detail: 'Dewan 20 mantri (18 di Manjuta) mendampingi Sultan di luar skema gaji recognitie.', locator: 'GM V L33276; inv. 8495_0107' },
   { id: 'CP-IND-1756', lane: 'INDRAPURA', year: 1756, badge: 'Keizer + 20 Mantri', trend: 'STABIL', title: 'Keizer Indrapura & 20 Mantri dalam Kontrak 1756', detail: 'Dewan 20 mantri tetap bertahan dalam pembaruan kontrak VOC.', locator: 'NL-HaNA 1.04.02 inv. 8550_0057; CD6 L2591' },
   { id: 'CP-RTM-1683', lane: 'RANTAU_TIMUR', year: 1683, badge: 'Dato + 4/nagari', trend: 'OTONOM', title: 'Dato Bendahara Patapahan & Penghulu Ka-Ampèk Soekoe', detail: 'Di luar kendali Benteng Padang; berkoordinasi dengan Pagaruyung & berdagang ke Malaka–Siak.', locator: 'NL-HaNA 1.04.02 inv. 8589_0076; Westenenk 1918' },
+  { id: 'CP-RTM-1708', lane: 'RANTAU_TIMUR', year: 1708, badge: 'Triad 3 Onderconingen', trend: 'OTONOM', title: 'Triad Hulu Batang Hari: Siguntur Dharmasraya, Batoedjingi, & Sitiung (1708–1732)', detail: 'Baginda Ratoe (Siguntur), Toean Moehamet Gagah / Zulthan Machometh (Batoedjingi), dan Radja Hitam / Itam (Sitiung) beroperasi di bawah mandat Pagaruyung di koridor Jambi–Batang Hari.', locator: 'NL-HaNA 1.04.02 inv. 8372_0091; inv. 8450_0087; inv. 8485_0191; inv. 8459_0179' },
+  { id: 'CP-RTM-1740', lane: 'RANTAU_TIMUR', year: 1740, badge: 'Rajo Tigo Selo (Jambi)', trend: 'OTONOM', title: 'Jan Dipertuan Sompoe & Kesaksian 3 Vorstendommen (Pagaruyung–Sompoe–Boeo) di Jambi', detail: 'Jan Dipertuan Begindo Duljamal menukar 31 thail emas di Loji Jambi; Dato Melokang menjelaskan 3 kerajaan Minangkabau (PaggerCoejong, Sompoe, Boeo) 44 tahun sebelum Marsden.', locator: 'NL-HaNA 1.04.02 inv. 8466_0176-0177; inv. 8468_0037' },
+  { id: 'CP-RTM-1761', lane: 'RANTAU_TIMUR', year: 1761, badge: 'Gunung Hijau + Emas Limun', trend: 'OTONOM', title: 'Baginda Radja Zulthan (Putra Yang Dipertuan Sakti) & Arus Emas Limun–Jambi (1743–1764)', detail: 'Pangeran Gunung Hijau hadir di Tungkal–Jambi bersama Nachoda Soedin; catatan etnografis VOC menyebut semua orang pedalaman disebut Manicabers di tengah aliran Limoens stof Goud.', locator: 'NL-HaNA 1.04.02 inv. 8409_0053; inv. 8480_0022; inv. 8481_0022' },
   { id: 'CP-LKM-1687', lane: 'LIMO_KAUM', year: 1687, badge: 'Rajo Duo Selo (Limo Kaum)', trend: 'HIBRIDA', title: 'Rajo Duo Selo (Radjas Duachelas) dari Limo Kaum di Batang Kapas & Salido', detail: 'Pasangan penguasa Limo Kaum (cegam gam & celikan / ampatnan doachelas) berkoalisi dengan EIC di Batang Kapas (1686) lalu disergap VOC di rumah Panglima Siri Nara Salido (27 Jan 1687).', locator: 'GM V L2706, L6469; CD3 CDXCVII; inv. 8492_0078-0081, 0166' },
   { id: 'CP-LKM-1745', lane: 'LIMO_KAUM', year: 1745, badge: 'Wackiel Batipuh & Limo Kaum', trend: 'OTONOM', title: 'Mentrie Cadsa sebagai Wackiel Batipuh & Limo Kaum (1745)', detail: 'Utusan adat Batipuh & Limo Kaum membawa surat resmi ke Padang di luar struktur gaji recognitie.', locator: 'NL-HaNA 1.04.02 inv. 8545_0131' },
   { id: 'CP-PGR-1702', lane: 'PAGARUYUNG', year: 1702, badge: 'Yang Dipertuan + Touan Kali', trend: 'OTONOM', title: 'Jang Dipertuan Sultan Indermasyah & Touan Kali Padang Ganting (1687–1702)', detail: 'Istana Suruaso-Pagaruyung menolak keabsahan Rajo Duo Selo (1687), dan Touan Kali Padang Ganting merumuskan kesetaraan kuasa darat-pantai (een gelijck gesag) pada 1702.', locator: 'inv. 8492_0068, 0218; inv. 8368_0445-0449' },

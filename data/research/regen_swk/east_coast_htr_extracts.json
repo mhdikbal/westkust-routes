@@ -1,7 +1,7 @@
 {
-  "title": "Pelacakan Arsip Pantai Timur & Rantau Lima Puluh Kota (Malaka - Siak - Patapahan - Kampar)",
+  "title": "Pelacakan Arsip Pantai Timur & Rantau Tiga Sungai (Malaka - Siak - Patapahan - Kuantan/Indragiri - Jambi/Batang Hari)",
   "source_tier": "HTR_CHECKED",
-  "non_conflation_note": "Nama atau gelar serupa lintas koridor (mis. Radja Alam Siak 1761 vs Panglima Radja Alam Padang 1705 vs Prins Bagenda Radja Alam Pagaruyung 1732; Panglima Radja utusan Siak-Malaka 1685 vs Panglima Radja Padang) dipisahkan tegas berdasarkan bundel dan konteks geografis.",
+  "non_conflation_note": "Nama atau gelar serupa lintas koridor (mis. Siguntur Dharmasraya di Hulu Batang Hari [Baginda Ratoe 1708-1732] vs Siguntur Pesisir dekat Tarusan [Radja Nangsatti]; Soutan di Jamboe Barus vs Kerajaan Jambu Lipo [0 hit di 1.055.539 hlm VOC 1681-1780]; Radja Alam Siak 1761 vs Panglima Radja Alam Padang 1705) dipisahkan tegas berdasarkan bundel dan konteks geografis.",
   "items": [
     {
       "extract_id": "EC-01",
@@ -102,6 +102,86 @@
       "title": "Operasi Militer Radja Alam (Siak) & Saijt Osman di Kampar & Pulau Gontong",
       "excerpt": "ook is door saijt osman aan radja Alam bedeelt dat hy met de vyanden te campar slaags geweest, haar vervolgt... Dikgem: prins weder versterking voor de Expeditie op Campar versogt hebbende.",
       "locator": "NL-HaNA 1.04.02 inv. 8651, scan 0039, 0042, 0073"
+    },
+    {
+      "extract_id": "EC-11",
+      "inv": "8590",
+      "scan": "0180",
+      "date_label": "28 Sep 1684 - 1685",
+      "polity_zone": "KUANTAN_INDRAGIRI",
+      "title": "Surat Sulthan Siri Pada Moeda (Goenong Hijouw) & Jalur 1 Etmaal Sungai Indragiri ke Darek",
+      "excerpt": "Jan dipertoan Sulthan sirij Pada moeda marratrom moecosta aldam Coning binnen pagger dejong, Heer van 't geheele landt manicabo goenong E jouw... daar ter contrarie de riviere van andragirij soo hoog met vaartuijgen zoude konnen gebruijkt werden, dat men met een etmaal reijsens door een gebaande weg inde manicabese Plattelanden kan geraeken.",
+      "locator": "NL-HaNA 1.04.02 inv. 8590, scan 0180-0183; inv. 8064, scan 0176"
+    },
+    {
+      "extract_id": "EC-12",
+      "inv": "8685",
+      "scan": "0012",
+      "date_label": "1690 - 1709",
+      "polity_zone": "KUANTAN_INDRAGIRI",
+      "title": "Sulthan Kuantan & Surat Kembar Malaka ke Patapahan dan Indragiri (Serta Utusan Minangkabau 1709)",
+      "excerpt": "was door den sulthan van quantam in sauveguarde genomen... twee d.o van een en deselfde inhout aenden datho bandara tot pattapahan, en Iangdipertuan, Coning tot andragiri... Sietia palawan en nachoda manahan manicobers en afgesanten van den Coning van andragiri.",
+      "locator": "NL-HaNA 1.04.02 inv. 8591_0037; inv. 8685_0012; inv. 8598_0238"
+    },
+    {
+      "extract_id": "EC-13",
+      "inv": "8372",
+      "scan": "0091",
+      "date_label": "1708",
+      "polity_zone": "SIGUNTUR_DHARMASRAYA",
+      "title": "Triad Hulu Batang Hari (Baginda Ratoe Siguntur, Radja Mahometh Batoedjingi, & Radja Hitam Sitiung)",
+      "excerpt": "hoofden der manacabers aan wie zijn hooght kiaij gedee doet versoeken een brieff Comps wegen te willen doen gewerden zijn: baginda ratoe, hooft van sigontor, radja mahometh do batoedjingi, en do hitam do Sation; drie stux rode bethilles.",
+      "locator": "NL-HaNA 1.04.02 inv. 8372, scan 0091 & 0169"
+    },
+    {
+      "extract_id": "EC-14",
+      "inv": "8444",
+      "scan": "0360",
+      "date_label": "1711",
+      "polity_zone": "JAMBI_BATANG_HARI",
+      "title": "Utusan Radja Jbrahim (Radja Dibalik Goenong Hidjoe) & Jalur Muara Jujuhan - Tabir - Batang Hari",
+      "excerpt": "komt van radja Jbrahim, die de beveelen van Radja dibalik goenonghidjoe naarkomt, aan den Cap abraham Patras... soo is den sulthan verder opwaarts tot op moeara djoedjoehan gegaan... de orangs katala van soemi, die van Soengitabia, en van tenan moewara som de orangs krints.",
+      "locator": "NL-HaNA 1.04.02 inv. 8444, scan 0303 & 0360-0361"
+    },
+    {
+      "extract_id": "EC-15",
+      "inv": "8450",
+      "scan": "0087",
+      "date_label": "28 Jun 1723",
+      "polity_zone": "SIGUNTUR_DHARMASRAYA",
+      "title": "Surat Cap Bersama Baginda Ratoe Siguntur & Toean Moehamet Gagah tentang Batas 3 Regent Hulu Pagaruyung",
+      "excerpt": "bagindaratoe besitter van den Coningl throon in de negorije sigoentor en van sijn hooght tou mahamet gagah... soodat het segel van sijn hooght tou moehamet even als een en tselve zegel is met dat van bagindaratoe; het gebied het geen door Jangdipertoewan van pagger roijang aende drie bovenlandse regenten gegeven is strekt van de voeten der brandende bergen tot aen salagoende.",
+      "locator": "NL-HaNA 1.04.02 inv. 8450, scan 0087"
+    },
+    {
+      "extract_id": "EC-16",
+      "inv": "8485",
+      "scan": "0191",
+      "date_label": "1729 - 1732",
+      "polity_zone": "SIGUNTUR_DHARMASRAYA",
+      "title": "Korespondensi Drie Manongcabosse Onderconingen (Baginda Rathoe, Zulthan Machometh, Radja Itam) & Dato Poetij",
+      "excerpt": "briev concernerende dato poetij en zijne detentie binnen dese loge, geschreeven aan d' Manongcabosse onderconingen radja Itam, zulthan machomat, en Baginda Rathoe... tot aandemond van sougijtabir... om wat Reden de regenten van manong Cabo namendlijk Baginda Rathoe, zulthan machometh, radja Itam mogten wesen afgesackt na Tannapiele.",
+      "locator": "NL-HaNA 1.04.02 inv. 8485_0186 & 0191; inv. 8486_0061; inv. 8459_0179-0180"
+    },
+    {
+      "extract_id": "EC-17",
+      "inv": "8466",
+      "scan": "0177",
+      "date_label": "21 Jan - 2 Feb 1740",
+      "polity_zone": "JAMBI_BATANG_HARI",
+      "title": "Rajo Tigo Selo di OBP Jambi (PaggerCoejong, Sompoe, Boeo) & Kunjungan Jan Dipertuan Begindo Duljamal",
+      "excerpt": "Binnen dese Loge Jan dipertuan beginde duljawal... 31 thailen staf- en gesmolten goud... quam dato melokang in dese Loge... dat het manocabise rijk in 3 vorstendommen bestond, in Name paggerCoejong, sompoe, en boeo: waar van het Eerst gem: den manacabosen keijser, het 2de den hier zijnde, en het derde weederom een ander jan dipertuan in besitting had.",
+      "locator": "NL-HaNA 1.04.02 inv. 8466, scan 0176-0178; inv. 8468_0037 & 0041"
+    },
+    {
+      "extract_id": "EC-18",
+      "inv": "8480",
+      "scan": "0022",
+      "date_label": "1743 - 1764",
+      "polity_zone": "JAMBI_BATANG_HARI",
+      "title": "Baginda Radja Zulthan (Putra Yang Dipertuan Sakti), Catatan Etnografis 'Manicabers', & Emas Limun",
+      "excerpt": "vorst die zig noemde Baginda Radja Zulthan zoon van Jam-Pat Tunan Zatti, koning van 't groene gebergte (want alle bovenlanders worden Manicabers genoemd, dus die naam niet aan 't Land maar aan 't volk, dat het bewoont eijgen)... 150 Thailen Goud en 276 picols peper (1743)... 10 thailen Limoens fijn stof Goud (1764).",
+      "locator": "NL-HaNA 1.04.02 inv. 8409_0053; inv. 8480_0022 & 0049; inv. 8481_0022 & 0076"
     }
   ]
 }
