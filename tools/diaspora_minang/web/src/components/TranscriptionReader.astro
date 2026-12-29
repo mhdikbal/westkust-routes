@@ -1,0 +1,549 @@
+---
+interface Line {
+  line: string;
+  text: string;
+}
+interface TranslationId {
+  title: string;
+  genre: string;
+  sender: string;
+  recipient: string;
+  translation_status: string;
+  paragraphs: string[];
+  philological_notes: string[];
+}
+interface TranscriptionItem {
+  doc_id: string;
+  section: string;
+  inv: string;
+  scan: string;
+  date_label: string;
+  summary: string;
+  source_tier: string;
+  na_url: string;
+  line_count: number;
+  lines: Line[];
+  translation_id?: TranslationId | null;
+}
+
+const { items } = Astro.props as { items: TranscriptionItem[] };
+const translatedCount = items.filter((it) => Boolean(it.translation_id)).length;
+---
+
+<section class="card" id="transcription-section">
+  <div class="section-head">
+    <h2>4. Buku Folio Transkripsi HTR &amp; Terjemahan Paralel (Banda &amp; Pembanding Kaap)</h2>
+    <span class="meta">{items.length} pindaian · {translatedCount} memiliki terjemahan kerja Indonesia [HTR_CHECKED]</span>
+  </div>
+
+  <div class="reader-controls">
+    <select id="scan-select" aria-label="Pilih berkas scan HTR">
+      {items.map((it, idx) => (
+        <option value={it.doc_id} selected={idx === 0}>
+          [{it.section}]{it.translation_id ? ' [ID]' : ''} inv. {it.inv} scan {it.scan} — {it.date_label} ({it.line_count} baris)
+        </option>
+      ))}
+    </select>
+    <input
+      id="scan-search"
+      type="search"
+      placeholder="Cari token (mis. Vader, vrijen uijtgang, Radja Johan, 181, Tambora)..."
+    />
+    <button type="button" class="btn" id="btn-copy-scan">Salin HTR</button>
+    <button type="button" class="btn" id="btn-copy-id">Salin Terjemahan</button>
+  </div>
+
+  <div class="folio-spread">
+    <aside class="folio-page-left" aria-label="Metadata dan antrean verifikasi pindaian">
+      <div class="folio-running-head mono">HALAMAN KIRI · PROVENANSI &amp; VERIFIKASI</div>
+      <div id="scan-meta" class="scan-meta-panel"></div>
+
+      <div class="scan-verify-box">
+        <strong>Status Paleografi &amp; Terjemahan:</strong>
+        <p>
+          Teks Belanda berasal dari transkripsi HTR Nationaal Archief berstatus <code>HTR_CHECKED</code>.
+          Terjemahan bahasa Indonesia berstatus <code>TERJEMAHAN_KERJA_HTR_CHECKED</code> dan tetap menyertakan catatan
+          filologis atas ejaan atau bacaan arsip abad XVIII.
+        </p>
+        <div class="verify-links">
+          <a id="scan-na-link" href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02" target="_blank" rel="noopener">
+            Portal Nationaal Archief (1.04.02) ↗
+          </a>
+          <a href="https://transcriptions.globalise.huygens.knaw.nl/" target="_blank" rel="noopener">
+            GLOBALISE Huygens Viewer ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="scan-quick-list-wrap">
+        <div class="mono quick-list-title">Daftar Cepat Pindaian ({items.length}) · [ID] = Terjemahan Tersedia</div>
+        <div class="scan-quick-list" id="scan-quick-list">
+          {items.map((it, idx) => (
+            <button
+              type="button"
+              class={`quick-scan-btn ${idx === 0 ? 'active' : ''}`}
+              data-doc-id={it.doc_id}
+            >
+              <span class="mono">
+                inv. {it.inv} · {it.scan}
+                {it.translation_id && <em class="tag-id">ID</em>}
+              </span>
+              <small>{it.date_label} ({it.line_count} brs)</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </aside>
+
+    <div class="folio-page-right" aria-label="Isi transkripsi dan terjemahan paralel">
+      <div class="folio-right-head">
+        <span class="folio-running-head mono">HALAMAN KANAN · ALIH AKSARA &amp; TERJEMAHAN INDONESIA</span>
+        <div class="mode-switch" role="group" aria-label="Mode tampilan folio">
+          <button type="button" class="btn mode-btn active" data-view-mode="parallel">Paralel (Asli ↔ ID)</button>
+          <button type="button" class="btn mode-btn" data-view-mode="htr">Asli HTR</button>
+          <button type="button" class="btn mode-btn" data-view-mode="id">Terjemahan ID</button>
+        </div>
+      </div>
+
+      <div class="mono match-pill" id="scan-match-pill"></div>
+
+      <div class="parallel-grid" id="folio-view-grid" data-mode="parallel">
+        <div class="pane-htr">
+          <div class="pane-label mono">TEKS ASLI HTR (BELANDA VOC · HTR_CHECKED)</div>
+          <div id="scan-body" class="scan-body"></div>
+        </div>
+        <div class="pane-id" id="pane-id">
+          <div class="pane-label mono">TERJEMAHAN KERJA BAHASA INDONESIA</div>
+          <div id="scan-translation-body" class="translation-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reader-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .reader-controls select,
+  .reader-controls input {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: var(--paper-bright);
+    color: var(--ink);
+  }
+  .reader-controls select { flex: 2 1 320px; }
+  .reader-controls input { flex: 1 1 220px; }
+
+  .folio-running-head {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 5px;
+  }
+  .folio-right-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 7px;
+  }
+  .folio-right-head .folio-running-head {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .mode-btn {
+    padding: 4px 9px;
+    font-size: 0.75rem;
+  }
+  .match-pill {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .parallel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .parallel-grid[data-mode="htr"] {
+    grid-template-columns: 1fr;
+  }
+  .parallel-grid[data-mode="htr"] .pane-id {
+    display: none;
+  }
+  .parallel-grid[data-mode="id"] {
+    grid-template-columns: 1fr;
+  }
+  .parallel-grid[data-mode="id"] .pane-htr {
+    display: none;
+  }
+  @media (max-width: 1080px) {
+    .parallel-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pane-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .scan-meta-panel {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .scan-verify-box {
+    background: #fbf3e2;
+    border: 1px dashed #c9995a;
+    border-radius: 5px;
+    padding: 10px 11px;
+    font-size: 0.79rem;
+    color: #523618;
+  }
+  .scan-verify-box p {
+    margin: 4px 0 8px;
+  }
+  .verify-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .verify-links a {
+    color: var(--accent-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .verify-links a:hover {
+    text-decoration: underline;
+  }
+
+  .quick-list-title {
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .scan-quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .quick-scan-btn {
+    text-align: left;
+    cursor: pointer;
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+  .quick-scan-btn small {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+  .tag-id {
+    display: inline-block;
+    font-style: normal;
+    font-size: 0.64rem;
+    font-weight: 700;
+    background: #e1efe6;
+    color: #185130;
+    border: 1px solid #6fa985;
+    border-radius: 3px;
+    padding: 0 4px;
+    margin-left: 5px;
+  }
+  .quick-scan-btn.active {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: #fff;
+  }
+  .quick-scan-btn.active small {
+    color: #dcebf3;
+  }
+
+  .scan-body {
+    background: #fffef9;
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 0.77rem;
+    line-height: 1.54;
+    height: 490px;
+    overflow: auto;
+    color: #211c16;
+  }
+  .translation-body {
+    background: #fcf8ee;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    height: 490px;
+    overflow: auto;
+    color: #231e18;
+  }
+  .translation-body :global(.tr-title) {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 4px 0 6px;
+    color: #1f1912;
+  }
+  .translation-body :global(.tr-route) {
+    font-size: 0.78rem;
+    color: var(--accent-2);
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .translation-body :global(.tr-para) {
+    margin: 0 0 10px;
+    text-align: left;
+  }
+  .translation-body :global(.tr-notes) {
+    margin-top: 12px;
+    background: #f5ebd7;
+    border-left: 3px solid var(--accent);
+    padding: 9px 11px;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    color: #4b3925;
+  }
+  .translation-body :global(.tr-notes ul) {
+    margin: 5px 0 0;
+    padding-left: 16px;
+  }
+  .scan-body :global(.scan-line) {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    padding: 2px 4px;
+    border-bottom: 1px dotted #ebe1ce;
+  }
+  .scan-body :global(.scan-ln) {
+    color: #8f3d17;
+    font-weight: 700;
+    user-select: none;
+  }
+  .scan-body :global(mark),
+  .translation-body :global(mark) {
+    background: #f7dc6f;
+    color: #1f1912;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+</style>
+
+<script is:inline define:vars={{ items }}>
+  (function initReader() {
+    function setup() {
+      const sel = document.getElementById('scan-select');
+      const inp = document.getElementById('scan-search');
+      const meta = document.getElementById('scan-meta');
+      const body = document.getElementById('scan-body');
+      const trBody = document.getElementById('scan-translation-body');
+      const viewGrid = document.getElementById('folio-view-grid');
+      const matchPill = document.getElementById('scan-match-pill');
+      const naLink = document.getElementById('scan-na-link');
+      const copyBtn = document.getElementById('btn-copy-scan');
+      const copyIdBtn = document.getElementById('btn-copy-id');
+      const quickBtns = Array.from(document.querySelectorAll('#scan-quick-list .quick-scan-btn'));
+      const modeBtns = Array.from(document.querySelectorAll('#transcription-section .mode-btn'));
+      if (!sel || !inp || !meta || !body || !trBody || !viewGrid) return;
+
+      let preferredMode = 'parallel';
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function highlightText(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const escQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp(`(${escQ})`, 'gi'), '<mark>$1</mark>');
+      }
+
+      let currentTextForCopy = '';
+      let currentTranslationForCopy = '';
+
+      function applyViewMode(doc) {
+        const hasTr = Boolean(doc && doc.translation_id);
+        const effectiveMode = !hasTr && preferredMode === 'id' ? 'htr' : preferredMode;
+        viewGrid.setAttribute('data-mode', effectiveMode);
+        modeBtns.forEach((b) => {
+          const m = b.getAttribute('data-view-mode');
+          b.classList.toggle('active', m === effectiveMode);
+        });
+      }
+
+      function renderDoc() {
+        const id = sel.value;
+        const q = (inp.value || '').trim();
+        const qLower = q.toLowerCase();
+        const doc = items.find((d) => d.doc_id === id) || items[0];
+        if (!doc) return;
+
+        applyViewMode(doc);
+
+        quickBtns.forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-doc-id') === doc.doc_id);
+        });
+
+        meta.innerHTML =
+          `<div style="margin-bottom:4px;"><span class="badge tier-${escapeHtml(doc.source_tier)}">${escapeHtml(doc.source_tier)}</span></div>` +
+          `<div class="mono" style="font-weight:700;color:#1f1912;">${escapeHtml(doc.doc_id)}</div>` +
+          `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">${escapeHtml(doc.section)} · ${escapeHtml(doc.date_label)} · ${doc.line_count} baris</div>` +
+          `<div>${escapeHtml(doc.summary)}</div>`;
+
+        if (naLink) {
+          naLink.href = doc.na_url || 'https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02';
+        }
+
+        const filtered = qLower
+          ? doc.lines.filter((l) => l.text.toLowerCase().includes(qLower) || l.line.toLowerCase().includes(qLower))
+          : doc.lines;
+
+        if (matchPill) {
+          matchPill.textContent = q
+            ? `${filtered.length} dari ${doc.lines.length} baris HTR cocok`
+            : `${doc.lines.length} baris HTR · ${doc.translation_id ? 'Terjemahan ID tersedia' : 'Belum ada terjemahan utuh (baru ringkasan)'}`;
+        }
+
+        currentTextForCopy = filtered.map((l) => `${l.line.padEnd(4, ' ')} ${l.text}`).join('\n');
+
+        if (!filtered.length) {
+          body.innerHTML = '<div style="color:var(--muted);padding:8px;">(Tidak ada baris HTR yang cocok dengan kata kunci)</div>';
+        } else {
+          body.innerHTML = filtered
+            .map(
+              (l) =>
+                `<div class="scan-line"><span class="scan-ln">${escapeHtml(l.line)}</span><span>${highlightText(l.text, q)}</span></div>`
+            )
+            .join('');
+        }
+
+        const tr = doc.translation_id;
+        if (!tr) {
+          currentTranslationForCopy = '';
+          trBody.innerHTML =
+            `<div class="badge tier-HTR_CHECKED">RINGKASAN SAJA</div>` +
+            `<div class="tr-title">${escapeHtml(doc.summary)}</div>` +
+            `<p class="tr-para" style="color:var(--muted);">Berkas ini berfokus pada daftar/laporan administratif internal (belum disertai terjemahan paragraf utuh). Gunakan panel kiri untuk melihat ringkasan atau alih aksara Belanda VOC di samping.</p>`;
+        } else {
+          currentTranslationForCopy = [
+            tr.title,
+            `${tr.sender} -> ${tr.recipient} (${doc.date_label})`,
+            '',
+            ...tr.paragraphs,
+          ].join('\n\n');
+
+          const parasHtml = (tr.paragraphs || [])
+            .map((p) => `<p class="tr-para">${highlightText(p, q)}</p>`)
+            .join('');
+          const notesHtml = (tr.philological_notes || []).length
+            ? `<div class="tr-notes"><strong>Catatan Filologis &amp; Kehati-hatian HTR:</strong><ul>${tr.philological_notes
+                .map((n) => `<li>${highlightText(n, q)}</li>`)
+                .join('')}</ul></div>`
+            : '';
+
+          trBody.innerHTML =
+            `<div><span class="badge tier-HTR_CHECKED">${escapeHtml(tr.translation_status)}</span> <span class="badge tier-KORPUS_CETAK">${escapeHtml(tr.genre)}</span></div>` +
+            `<div class="tr-title">${highlightText(tr.title, q)}</div>` +
+            `<div class="tr-route"><strong>Pengirim:</strong> ${escapeHtml(tr.sender)}<br><strong>Penerima:</strong> ${escapeHtml(tr.recipient)}</div>` +
+            parasHtml +
+            notesHtml;
+        }
+      }
+
+      sel.addEventListener('change', renderDoc);
+      inp.addEventListener('input', renderDoc);
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          preferredMode = btn.getAttribute('data-view-mode') || 'parallel';
+          renderDoc();
+        });
+      });
+
+      quickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-doc-id');
+          if (docId) {
+            sel.value = docId;
+            renderDoc();
+          }
+        });
+      });
+
+      function bindCopy(btn, getter, defaultLabel) {
+        if (!btn) return;
+        btn.addEventListener('click', async () => {
+          const txt = getter();
+          if (!txt) return;
+          try {
+            await navigator.clipboard.writeText(txt);
+            btn.textContent = 'Tersalin ✓';
+            setTimeout(() => {
+              btn.textContent = defaultLabel;
+            }, 1400);
+          } catch (_) {}
+        });
+      }
+
+      bindCopy(copyBtn, () => currentTextForCopy, 'Salin HTR');
+      bindCopy(copyIdBtn, () => currentTranslationForCopy, 'Salin Terjemahan');
+
+      window.addEventListener('diaspora:open-scan', (ev) => {
+        const docId = ev && ev.detail && ev.detail.docId;
+        if (docId) {
+          sel.value = docId;
+          renderDoc();
+        }
+      });
+
+      renderDoc();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setup);
+    } else {
+      setup();
+    }
+  })();
+</script>

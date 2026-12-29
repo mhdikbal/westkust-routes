@@ -1,0 +1,131 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OceanMap from '../components/OceanMap.astro';
+import BiographyGrid from '../components/BiographyGrid.astro';
+import ExileLedger from '../components/ExileLedger.astro';
+import TranscriptionReader from '../components/TranscriptionReader.astro';
+import GlossarySection from '../components/GlossarySection.astro';
+
+const bundlePath = path.resolve(process.cwd(), '../out/diaspora_bundle.json');
+const geojsonPath = path.resolve(process.cwd(), '../out/voyages.geojson');
+const sweepPath = path.resolve(process.cwd(), '../../../data/research/diaspora_minang/htr_exile_sweep_191.json');
+const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf-8'));
+const voyagesGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
+const htrSweep = JSON.parse(fs.readFileSync(sweepPath, 'utf-8'));
+---
+
+<BaseLayout
+  title="Diaspora Minangkabau Abad XVII–XVIII"
+  subtitle="Bundel Dossier Pembuangan Kolonial (Batavia · Banda · Tanjung Harapan) & Koridor Rantau Timur (1641–1754)"
+>
+  <section class="card bundel-cover" aria-label="Sampul Bundel Arsip">
+    <div class="bundel-top">
+      <div>
+        <div class="bundel-code mono">REGISTER ARSIP · NL-HaNA 1.04.02 · KORPUS CETAK &amp; HTR</div>
+        <h2>Bundel Dossier Pembuangan &amp; Rantau Minangkabau (1641–1754)</h2>
+        <p class="bundel-desc">
+          Kompilasi prosopografi mikro elite pantai barat Sumatra yang dibuang Kompeni (Batavia, Pulau Edam,
+          Banda Neira, dan Tanjung Harapan) dibandingkan dengan arus rantau diplomatik dan niaga ke pedalaman timur
+          (Siak, Patapahan, Indragiri, Jambi, dan Melaka).
+        </p>
+      </div>
+      <div class="bundel-metrics">
+        <div class="m-chip"><strong>{bundle.summary.nodes_count}</strong><span>Simpul</span></div>
+        <div class="m-chip"><strong>{bundle.summary.persons_count}</strong><span>Dossier Tokoh</span></div>
+        <div class="m-chip"><strong>{bundle.summary.voyages_count}</strong><span>Lintasan</span></div>
+        <div class="m-chip"><strong>{bundle.summary.ledger_count}</strong><span>Kuitansi Kas</span></div>
+        <div class="m-chip"><strong>{bundle.summary.transcription_scans_count}</strong><span>Scan HTR ({bundle.transcriptions.translated_scans_count || 15} Terjemahan ID)</span></div>
+        <div class="m-chip"><strong>{bundle.summary.rantau_letters_count}</strong><span>Surat Rantau</span></div>
+      </div>
+    </div>
+    <div class="bundel-tiers">
+      <span class="badge tier-KORPUS_CETAK">KORPUS_CETAK</span>
+      <span>Rujukan terbitan kritis (<em>Generale Missiven</em>, <em>Dagh-Register</em>, <em>Corpus Diplomaticum</em>) &amp; TANAP.</span>
+      <span class="badge tier-HTR_CHECKED">HTR_CHECKED</span>
+      <span>Transkripsi HTR Nationaal Archief Den Haag yang telah diperiksa peneliti untuk bacaan awal &amp; rujukan silang folio.</span>
+    </div>
+  </section>
+
+  <OceanMap summary={bundle.summary} voyagesGeoJson={voyagesGeoJson} />
+  <BiographyGrid persons={bundle.persons} transcriptions={bundle.transcriptions.items} />
+  <ExileLedger ledger={bundle.ledger} />
+  <TranscriptionReader items={bundle.transcriptions.items} />
+  <GlossarySection
+    glossary={bundle.glossary}
+    kaapGapNote={bundle.summary.kaap_archive_gap_note}
+    rantauTotal={bundle.rantau_letters.total}
+    htrCount={bundle.summary.transcription_scans_count}
+    htrLinesCount={bundle.summary.transcription_lines_count}
+    htrSweep={htrSweep}
+  />
+</BaseLayout>
+
+<style>
+  .bundel-cover {
+    background: linear-gradient(135deg, #f6eedf 0%, #fcf8ef 55%, #efe2ca 100%);
+    border: 1px solid #bfa984;
+    border-left: 6px solid var(--accent);
+  }
+  .bundel-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .bundel-code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .bundel-top h2 {
+    margin: 0 0 6px;
+    font-size: 1.32rem;
+    color: #1f1912;
+  }
+  .bundel-desc {
+    margin: 0;
+    max-width: 720px;
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+  }
+  .bundel-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(84px, 1fr));
+    gap: 8px;
+    min-width: 270px;
+  }
+  .m-chip {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .m-chip strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--accent);
+    line-height: 1.15;
+  }
+  .m-chip span {
+    font-size: 0.71rem;
+    color: var(--muted);
+  }
+  .bundel-tiers {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+</style>

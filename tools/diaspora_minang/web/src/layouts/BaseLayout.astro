@@ -1,0 +1,455 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      is:inline
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <style is:global>
+      :root {
+        --bg: #efe6d5;
+        --bg-grain: #f4ede0;
+        --bg-panel: #faf5ea;
+        --paper-bright: #fffdf8;
+        --paper-manila: #e9dcc2;
+        --paper-manila-dark: #dccab0;
+        --ink: #231e18;
+        --ink-soft: #4e453b;
+        --muted: #6c6154;
+        --line: #c8b89a;
+        --line-soft: #dfd3bd;
+        --accent: #8f3d17;
+        --accent-2: #1d4e68;
+        --accent-soft: #eadbc3;
+        --exile: #9e2a2b;
+        --rantau: #1d4e68;
+        --comp: #9c6615;
+        --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.58;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(rgba(110, 82, 48, 0.06) 1px, transparent 0),
+          repeating-linear-gradient(
+            0deg,
+            rgba(166, 138, 99, 0.03) 0px,
+            rgba(166, 138, 99, 0.03) 1px,
+            transparent 1px,
+            transparent 28px
+          );
+        background-size: 22px 22px, 100% 28px;
+      }
+
+      h1, h2, h3, .serif {
+        font-family: var(--serif);
+      }
+
+      code, .mono {
+        font-family: var(--mono);
+      }
+
+      .topbar {
+        background: linear-gradient(180deg, #1b221e 0%, #242b26 100%);
+        color: #f4efe4;
+        padding: 14px 24px;
+        border-bottom: 4px double var(--accent);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 3px 12px rgba(20, 16, 10, 0.25);
+      }
+      .topbar h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #fbf5e8;
+      }
+      .topbar .sub {
+        font-size: 0.82rem;
+        color: #d2c7b4;
+        margin-top: 2px;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .nav-links a {
+        color: #e8dfd0;
+        text-decoration: none;
+        font-size: 0.81rem;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 245, 224, 0.22);
+        border-radius: 4px;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 245, 224, 0.12);
+        border-color: rgba(255, 245, 224, 0.45);
+      }
+      .nav-links a.active {
+        background: var(--accent);
+        border-color: #c56f40;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .epistemic-bar {
+        background: linear-gradient(90deg, #eadbc3 0%, #f1e5d1 50%, #eadbc3 100%);
+        border-bottom: 1px solid var(--line);
+        padding: 9px 24px;
+        font-size: 0.82rem;
+        color: #462d18;
+      }
+      .epistemic-bar code {
+        background: rgba(143, 61, 23, 0.1);
+        padding: 1px 5px;
+        border-radius: 3px;
+        font-size: 0.78rem;
+      }
+
+      .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 22px 24px 56px;
+        display: grid;
+        gap: 28px;
+      }
+
+      .card {
+        background: var(--bg-panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 20px 22px;
+        box-shadow:
+          0 2px 6px rgba(45, 32, 16, 0.07),
+          inset 0 0 28px rgba(190, 164, 124, 0.12);
+        position: relative;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 16px;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 9px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: 1.18rem;
+        color: #1f1a14;
+        letter-spacing: 0.01em;
+      }
+      .section-head .meta {
+        font-size: 0.82rem;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+
+      /* Badges & Stempel Arsip */
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 3px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        font-family: var(--mono);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .tier-HTR_CHECKED {
+        background: #dcebf5;
+        color: #174667;
+        border: 1px solid #6aa1c7;
+      }
+      .tier-HTR_UNCHECKED {
+        background: #fdf0db;
+        color: #8b3a08;
+        border: 1px dashed #c97d3c;
+      }
+      .tier-KORPUS_CETAK {
+        background: #e1efe6;
+        color: #185130;
+        border: 1px solid #6fa985;
+      }
+      .tier-HTR_DIVERIFIKASI_PENELITI {
+        background: #dcebf5;
+        color: #174667;
+        border: 1px solid #6aa1c7;
+      }
+      .tier-TANAP_TRANSKRIPSI {
+        background: #ebe2f1;
+        color: #4a235a;
+        border: 1px solid #a986bd;
+      }
+
+      .stream-EXILE_FORCED {
+        background: #f7dede;
+        color: #7b1e1f;
+        border: 1px solid #d19393;
+      }
+      .stream-RANTAU_DIPLOMATIC, .stream-RANTAU_TRADE {
+        background: #dcebf3;
+        color: #15435b;
+        border: 1px solid #88b1c8;
+      }
+      .stream-COMPARATIVE_EXILE {
+        background: #f6e7cf;
+        color: #72490d;
+        border: 1px solid #c9a163;
+      }
+
+      /* Tabel Arsip */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        background: var(--paper-bright);
+        border: 1px solid var(--line);
+      }
+      th, td {
+        padding: 9px 11px;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #e7dac3;
+        color: #2f251b;
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 2px solid var(--line);
+      }
+      tbody tr:hover {
+        background: #faf4e8;
+      }
+
+      .btn {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--paper-bright);
+        color: var(--ink);
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: all 0.16s ease;
+      }
+      .btn:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+      .btn.active {
+        background: var(--accent-2);
+        border-color: #14394d;
+        color: #fff;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ==========================================================
+         KOMPONEN DOSSIER ARSIP 3D (Tactile Opening Archival Folder)
+         ========================================================== */
+      .dossier-folder {
+        position: relative;
+        margin-top: 16px;
+        perspective: 1100px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      .dossier-folder.is-hidden {
+        display: none;
+      }
+      .dossier-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--paper-manila-dark);
+        border: 1px solid var(--line);
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
+        padding: 3px 12px 2px;
+        font-family: var(--mono);
+        font-size: 0.71rem;
+        font-weight: 700;
+        color: #4b3b29;
+        letter-spacing: 0.04em;
+        margin-left: 10px;
+      }
+      .wax-seal {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+      }
+      .wax-exile { background: var(--exile); }
+      .wax-rantau { background: var(--rantau); }
+      .wax-comp { background: var(--comp); }
+
+      .dossier-flap {
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        background: linear-gradient(180deg, var(--paper-manila) 0%, #e1d1b3 100%);
+        border: 1px solid var(--line);
+        border-radius: 0 6px 6px 6px;
+        padding: 13px 16px;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transform-origin: top center;
+        transition:
+          transform 0.42s cubic-bezier(0.22, 0.9, 0.32, 1),
+          box-shadow 0.3s ease,
+          border-radius 0.25s ease,
+          background 0.25s ease;
+        box-shadow: 0 2px 5px rgba(40, 28, 12, 0.1);
+        position: relative;
+        z-index: 2;
+      }
+      .dossier-flap:hover {
+        background: linear-gradient(180deg, #eee1c8 0%, #e5d5b7 100%);
+        box-shadow: 0 4px 10px rgba(40, 28, 12, 0.14);
+      }
+      .dossier-folder[data-open="true"] .dossier-flap {
+        transform: rotateX(-8deg) translateY(-1px);
+        border-radius: 0 6px 2px 2px;
+        background: linear-gradient(180deg, #dfd0b2 0%, #d4c19e 100%);
+        box-shadow: 0 6px 14px rgba(40, 28, 12, 0.16);
+      }
+
+      .dossier-sheet {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+          grid-template-rows 0.38s cubic-bezier(0.22, 0.9, 0.32, 1),
+          opacity 0.28s ease;
+      }
+      .dossier-folder[data-open="true"] .dossier-sheet {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      .dossier-sheet-inner {
+        overflow: hidden;
+      }
+      .dossier-paper {
+        background: var(--paper-bright);
+        border: 1px solid var(--line);
+        border-top: none;
+        border-radius: 0 0 6px 6px;
+        padding: 15px 17px 16px;
+        margin: 0 4px;
+        box-shadow:
+          inset 0 8px 12px -10px rgba(55, 38, 18, 0.35),
+          0 4px 10px rgba(45, 32, 16, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* ==========================================================
+         BUKU FOLIO TERBUKA 2 HALAMAN (Open Two-Page Archival Folio)
+         ========================================================== */
+      .folio-spread {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        border: 1px solid #b5a17f;
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--paper-bright);
+        box-shadow: 0 6px 18px rgba(38, 28, 14, 0.12);
+      }
+      .folio-page-left {
+        background: linear-gradient(90deg, #f8f2e4 0%, #f5edd9 93%, #e5d8bd 100%);
+        border-right: 1px solid #cbb998;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .folio-page-right {
+        background: linear-gradient(90deg, #eee4ce 0%, #fffdf8 4%, #fffdf8 100%);
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      @media (max-width: 900px) {
+        .folio-spread {
+          grid-template-columns: 1fr;
+        }
+        .folio-page-left {
+          border-right: none;
+          border-bottom: 2px solid #cbb998;
+          background: #f5edd9;
+        }
+        .folio-page-right {
+          background: #fffdf8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>{title}</h1>
+        {subtitle && <div class="sub">{subtitle}</div>}
+      </div>
+      <nav class="nav-links" aria-label="Navigasi lintas modul">
+        <a href="/atlas/">← Dashboard</a>
+        <a href="/atlas/riset/graf/">Graf v2</a>
+        <a href="/atlas/riset/ranji-3d/">Ranji 3D</a>
+        <a href="/atlas/riset/etnografi/">Etnografi</a>
+        <a href="/atlas/riset/surat/">Surat</a>
+        <a href="/atlas/riset/enclosure/">Enclosure</a>
+        <a href="/atlas/riset/diaspora/" class="active">Diaspora</a>
+      </nav>
+    </header>
+    <div class="epistemic-bar">
+      <strong>Disiplin Epistemik &amp; Pembacaan Berkas:</strong> Modul mandiri terpisah dari Graf v2.
+      Teks HTR Den Haag berlabel <code>HTR_CHECKED</code> telah melewati tahap pemeriksaan awal pembacaan arsip;
+      kesamaan gelar (mis. <em>Radja Johan</em>, <em>Radja Alam</em>, <em>Radja Boekiet</em>) dipisahkan per periode agar tidak menyamakan individu berbeda.
+    </div>
+    <main class="container">
+      <slot />
+    </main>
+  </body>
+</html>

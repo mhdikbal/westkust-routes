@@ -1,0 +1,313 @@
+---
+interface Summary {
+  nodes_count: number;
+  persons_count: number;
+  voyages_count: number;
+}
+const { summary, voyagesGeoJson } = Astro.props as {
+  summary: Summary;
+  voyagesGeoJson: any;
+};
+---
+
+<section class="card" id="ocean-map-section">
+  <div class="section-head">
+    <h2>1. Peta Arus Diaspora Samudra Hindia–Nusantara (1641–1754)</h2>
+    <div class="map-head-meta">
+      <span class="meta" id="voyage-count-pill">
+        Menampilkan {summary.voyages_count} dari {summary.voyages_count} lintasan · {summary.nodes_count} simpul
+      </span>
+      <span class="basemap-chip mono" id="diaspora-basemap-chip">Basemap: Memuat…</span>
+    </div>
+  </div>
+
+  <div class="map-controls">
+    <div class="filter-group" role="group" aria-label="Penyaring arus">
+      <button type="button" class="btn active" data-stream="ALL" aria-pressed="true">Semua Arus</button>
+      <button type="button" class="btn" data-stream="EXILE_FORCED" aria-pressed="false">Pembuangan Paksa</button>
+      <button type="button" class="btn" data-stream="RANTAU" aria-pressed="false">Rantau &amp; Diplomasi</button>
+      <button type="button" class="btn" data-stream="COMPARATIVE_EXILE" aria-pressed="false">Pembanding Kaap</button>
+    </div>
+    <label class="year-ctl">
+      Tahun maksimal: <strong id="year-val">1760</strong>
+      <input id="year-slider" type="range" min="1640" max="1760" value="1760" step="1" />
+    </label>
+  </div>
+
+  <div id="diaspora-map" class="map-canvas"></div>
+  <div class="map-legend">
+    <span><i class="dot" style="background:var(--exile)"></i> Pembuangan Paksa (Batavia / Edam / Banda / Kaap)</span>
+    <span><i class="dot" style="background:var(--rantau)"></i> Rantau Timur &amp; Diplomasi (Indragiri / Jambi / Patapahan / Melaka)</span>
+    <span><i class="dot" style="background:var(--comp)"></i> Pembanding Arsip Kaap (Radja Tambora, 1705)</span>
+  </div>
+</section>
+
+<style>
+  .map-head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .basemap-chip {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #ede3cf;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .year-ctl {
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .map-canvas {
+    height: 430px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #e6dfd1;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+</style>
+
+<script is:inline define:vars={{ voyagesGeoJson }}>
+  (function bootDiasporaMapSection() {
+    function setup() {
+      const geo = voyagesGeoJson || { type: 'FeatureCollection', features: [] };
+      const allLines = (geo.features || []).filter((f) => f.geometry && f.geometry.type === 'LineString');
+      const totalVoyages = allLines.length;
+
+      let activeStream = 'ALL';
+      let maxYear = 1760;
+      let map = null;
+      let layerGroup = null;
+
+      const countPill = document.getElementById('voyage-count-pill');
+      const basemapChip = document.getElementById('diaspora-basemap-chip');
+      const filterBtns = Array.from(document.querySelectorAll('#ocean-map-section [data-stream]'));
+      const slider = document.getElementById('year-slider');
+      const yearVal = document.getElementById('year-val');
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function matchesStream(streamType) {
+        const st = String(streamType || '');
+        if (activeStream === 'ALL') return true;
+        if (activeStream === 'EXILE_FORCED') return st === 'EXILE_FORCED';
+        if (activeStream === 'COMPARATIVE_EXILE') return st === 'COMPARATIVE_EXILE';
+        if (activeStream === 'RANTAU') return st.startsWith('RANTAU');
+        return true;
+      }
+
+      function colorForStream(st) {
+        if (st === 'EXILE_FORCED') return '#9e2a2b';
+        if (st === 'COMPARATIVE_EXILE') return '#9c6615';
+        return '#1d4e68';
+      }
+
+      function updateCountPill(shownLines) {
+        if (!countPill) return;
+        const nodesCount = (geo.features || []).filter((f) => f.geometry && f.geometry.type === 'Point').length;
+        countPill.textContent = `Menampilkan ${shownLines} dari ${totalVoyages} lintasan · ${nodesCount} simpul`;
+      }
+
+      function renderMapLayers() {
+        let shownLines = 0;
+        for (const feat of allLines) {
+          const p = feat.properties || {};
+          const yr = parseInt(p.year || '0', 10);
+          if (yr <= maxYear && matchesStream(p.stream_type)) shownLines += 1;
+        }
+        updateCountPill(shownLines);
+
+        if (!map || !layerGroup || typeof L === 'undefined') return;
+        layerGroup.clearLayers();
+
+        for (const feat of geo.features || []) {
+          const p = feat.properties || {};
+          if (feat.geometry.type === 'Point') {
+            const [lon, lat] = feat.geometry.coordinates;
+            const isExileDest = p.role_type === 'EXILE_DESTINATION';
+            L.circleMarker([lat, lon], {
+              radius: isExileDest ? 7 : 5,
+              color: isExileDest ? '#9e2a2b' : '#231e18',
+              weight: 1.5,
+              fillColor: isExileDest ? '#d9534f' : '#d4ac0d',
+              fillOpacity: 0.88,
+            })
+              .bindPopup(
+                `<strong>${escapeHtml(p.name)}</strong><br><small>${escapeHtml(p.region_group)} · ${escapeHtml(p.role_type)}</small><br>${escapeHtml(p.historical_note || '')}`
+              )
+              .addTo(layerGroup);
+          } else if (feat.geometry.type === 'LineString') {
+            const yr = parseInt(p.year || '0', 10);
+            if (yr > maxYear || !matchesStream(p.stream_type)) continue;
+
+            const latlngs = feat.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+            const col = colorForStream(p.stream_type);
+            L.polyline(latlngs, {
+              color: col,
+              weight: 2.8,
+              opacity: 0.86,
+              dashArray: p.stream_type === 'COMPARATIVE_EXILE' ? '6 6' : undefined,
+            })
+              .bindPopup(
+                `<strong>${escapeHtml(p.voyage_id)} (${escapeHtml(p.year)})</strong><br>${escapeHtml(p.from_node_id)} → ${p.via_node_id ? escapeHtml(p.via_node_id) + ' → ' : ''}${escapeHtml(p.to_node_id)}<br><em>${escapeHtml(p.summary_id)}</em><br><small>Sumber [${escapeHtml(p.source_tier)}]: ${escapeHtml(p.locator)}</small>`
+              )
+              .addTo(layerGroup);
+          }
+        }
+      }
+
+      function broadcastFilter() {
+        renderMapLayers();
+        window.dispatchEvent(
+          new CustomEvent('diaspora:filter', {
+            detail: { stream: activeStream, maxYear },
+          })
+        );
+      }
+
+      // 1) Ikat listener filter & slider SECARA SINKRON sebelum operasi jaringan/peta apa pun
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeStream = btn.getAttribute('data-stream') || 'ALL';
+          broadcastFilter();
+        });
+      });
+
+      if (slider && yearVal) {
+        slider.addEventListener('input', () => {
+          maxYear = parseInt(slider.value, 10) || 1760;
+          yearVal.textContent = String(maxYear);
+          broadcastFilter();
+        });
+      }
+
+      window.addEventListener('diaspora:reset-filter', () => {
+        activeStream = 'ALL';
+        maxYear = 1760;
+        filterBtns.forEach((b) => {
+          const isAll = b.getAttribute('data-stream') === 'ALL';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        if (slider && yearVal) {
+          slider.value = '1760';
+          yearVal.textContent = '1760';
+        }
+        broadcastFilter();
+      });
+
+      // 2) Inisialisasi peta Leaflet & resolusi basemap CARTO / OSM Lokal (sama dengan etnografi.js)
+      const mapEl = document.getElementById('diaspora-map');
+      if (!mapEl || typeof L === 'undefined') {
+        if (basemapChip) basemapChip.textContent = 'Basemap: Peta tidak termuat';
+        broadcastFilter();
+        return;
+      }
+
+      map = L.map(mapEl, { worldCopyJump: true }).setView([-10.5, 82.0], 3);
+      layerGroup = L.layerGroup().addTo(map);
+      broadcastFilter();
+
+      (async function resolveBasemap() {
+        let cartoKey = '';
+        for (const cfgUrl of ['./api/config', '/api/config', '/atlas/riset/graf/api/config', '/atlas/riset/etnografi/api/config']) {
+          try {
+            const resp = await fetch(cfgUrl, { cache: 'no-store' });
+            if (resp.ok) {
+              const cfg = await resp.json();
+              if (cfg && cfg.carto_basemap_key) {
+                cartoKey = String(cfg.carto_basemap_key).trim();
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+
+        const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+        const osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+        if (!cartoKey && isLocalHost) {
+          L.tileLayer(osmUrl, {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+          }).addTo(map);
+          if (basemapChip) basemapChip.textContent = 'Basemap: OSM Lokal (tanpa CARTO key)';
+          return;
+        }
+
+        const cartoUrl = cartoKey
+          ? `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`
+          : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+
+        const primaryLayer = L.tileLayer(cartoUrl, {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          maxZoom: 18,
+        });
+        primaryLayer.on('tileerror', () => {
+          if (!map._osmFallbackAdded) {
+            map._osmFallbackAdded = true;
+            L.tileLayer(osmUrl, {
+              attribution: '&copy; OpenStreetMap contributors',
+              maxZoom: 18,
+            }).addTo(map);
+            if (basemapChip) basemapChip.textContent = 'Basemap: OSM (Fallback)';
+          }
+        });
+        primaryLayer.addTo(map);
+        if (basemapChip) {
+          basemapChip.textContent = cartoKey ? 'Basemap: CARTO (API Key)' : 'Basemap: CARTO Publik';
+        }
+      })();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setup);
+    } else {
+      setup();
+    }
+  })();
+</script>

@@ -1,0 +1,394 @@
+---
+interface Person {
+  person_id: string;
+  display_name: string;
+  title_or_office: string;
+  origin_node_id: string;
+  destination_node_id: string;
+  stream_type: string;
+  year_start: string;
+  year_end: string;
+  fate_status: string;
+  source_tier: string;
+  primary_locators: string;
+  biography_id: string;
+  disambiguation_note: string;
+}
+
+interface TranscriptionRef {
+  doc_id: string;
+  inv: string;
+  scan: string;
+}
+
+const { persons, transcriptions = [] } = Astro.props as {
+  persons: Person[];
+  transcriptions?: TranscriptionRef[];
+};
+
+function waxClass(streamType: string): string {
+  if (streamType === 'EXILE_FORCED') return 'wax-exile';
+  if (streamType === 'COMPARATIVE_EXILE') return 'wax-comp';
+  return 'wax-rantau';
+}
+
+function findMatchingScan(locators: string): TranscriptionRef | undefined {
+  const loc = locators || '';
+  return transcriptions.find((t) => t.inv && loc.includes(t.inv));
+}
+
+function sectorForOrigin(origin: string): { code: string; label: string } {
+  const o = (origin || '').toUpperCase();
+  if (['BAROS', 'SINGKEL', 'NATAL_TAPANULI', 'SORKAM', 'TIKU', 'GASAN', 'LIMA_KOTO', 'PARIAMAN'].includes(o)) {
+    return { code: 'UTARA', label: 'Utara: Singkel–Barus–Pariaman' };
+  }
+  if (o === 'PADANG') {
+    return { code: 'PADANG', label: 'Tengah: Padang' };
+  }
+  if (['TARUSAN', 'SALIDO', 'PAINAN', 'LAKITAN', 'AMPING_PARAK', 'KAMBANG', 'AIR_HAJI', 'INDRAPURA'].includes(o)) {
+    return { code: 'SELATAN', label: 'Selatan: Tarusan–Indrapura' };
+  }
+  if (['BENGKULU', 'SILEBAR'].includes(o)) {
+    return { code: 'SILEBAR', label: 'Ujung Selatan: Bengkulu–Silebar' };
+  }
+  return { code: 'RANTAU', label: 'Darek, Rantau Timur & Pembanding' };
+}
+---
+
+<section class="card" id="biography-section">
+  <div class="section-head">
+    <h2>2. Dossier Biografi Mikro &amp; Kisah di Pembuangan / Rantau (Barus–Silebar)</h2>
+    <div class="bio-head-actions">
+      <span class="meta" id="bio-count-pill">{persons.length} dossier tokoh terdisambiguasi</span>
+      <button type="button" class="btn" id="btn-open-all-dossiers">Buka Semua Dossier</button>
+      <button type="button" class="btn" id="btn-close-all-dossiers">Tutup Semua</button>
+    </div>
+  </div>
+
+  <p class="bio-hint">
+    Klik sampul map arsip di bawah untuk membuka lipatan dossier. Saring berdasarkan koridor pesisir dari <strong>Barus sampai Silebar</strong> atau dari <strong>Darek &amp; Rantau Timur</strong>:
+  </p>
+
+  <div class="sector-filter-bar" role="group" aria-label="Penyaring wilayah asal">
+    <button type="button" class="btn active" data-sector="ALL">Semua Wilayah ({persons.length})</button>
+    <button type="button" class="btn" data-sector="UTARA">Utara: Barus–Tiku–Pariaman</button>
+    <button type="button" class="btn" data-sector="PADANG">Tengah: Padang</button>
+    <button type="button" class="btn" data-sector="SELATAN">Selatan: Tarusan–Indrapura</button>
+    <button type="button" class="btn" data-sector="SILEBAR">Ujung Selatan: Bengkulu–Silebar</button>
+    <button type="button" class="btn" data-sector="RANTAU">Darek, Rantau &amp; Pembanding</button>
+  </div>
+
+  <div id="bio-filter-banner" class="bio-filter-banner" hidden>
+    <span id="bio-filter-banner-text">Filter aktif: menampilkan sebagian dossier.</span>
+    <button type="button" class="btn" id="btn-reset-bio-filter">Tampilkan Semua {persons.length} Dossier</button>
+  </div>
+
+  <div class="bio-grid" id="bio-dossier-grid">
+    {persons.map((p, idx) => {
+      const matchedScan = findMatchingScan(p.primary_locators);
+      const sec = sectorForOrigin(p.origin_node_id);
+      const isFirst = idx === 0;
+      return (
+        <article
+          class="dossier-folder"
+          data-open={isFirst ? 'true' : 'false'}
+          data-stream={p.stream_type}
+          data-year={p.year_start}
+          data-sector={sec.code}
+        >
+          <div class="dossier-tab">
+            <i class={`wax-seal ${waxClass(p.stream_type)}`} aria-hidden="true"></i>
+            <span>FOLIO BIO-{String(idx + 1).padStart(2, '0')}</span>
+            <span class="tab-sector">· {sec.label}</span>
+          </div>
+
+          <button
+            type="button"
+            class="dossier-flap"
+            aria-expanded={isFirst ? 'true' : 'false'}
+          >
+            <div class="flap-top">
+              <div class="flap-badges">
+                <span class={`badge stream-${p.stream_type}`}>{p.stream_type}</span>
+                <span class={`badge tier-${p.source_tier}`}>{p.source_tier}</span>
+              </div>
+              <span class="flap-toggle-label mono">{isFirst ? 'Tutup Dossier ▴' : 'Buka Dossier ▾'}</span>
+            </div>
+            <h3 class="flap-title">{p.display_name}</h3>
+            <div class="flap-sub">
+              <span>{p.title_or_office}</span> · <span class="mono">{p.year_start}–{p.year_end}</span>
+            </div>
+            <div class="flap-route">
+              {p.origin_node_id} → <strong>{p.destination_node_id}</strong>
+            </div>
+          </button>
+
+          <div class="dossier-sheet">
+            <div class="dossier-sheet-inner">
+              <div class="dossier-paper">
+                <div class="sheet-stamp mono">BERKAS KETERANGAN ARSIP · {p.person_id}</div>
+                <p class="bio-fate">{p.fate_status}</p>
+                <div class="bio-disamb">
+                  <strong>Catatan Disambiguasi:</strong> {p.disambiguation_note}
+                </div>
+                <div class="bio-loc">
+                  <strong>Locator Primer:</strong> <span class="mono">{p.primary_locators}</span>
+                </div>
+                {matchedScan && (
+                  <div class="bio-actions">
+                    <button
+                      type="button"
+                      class="btn btn-open-scan"
+                      data-scan-id={matchedScan.doc_id}
+                    >
+                      Buka Pindaian HTR (inv. {matchedScan.inv} · {matchedScan.scan}) →
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .bio-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .bio-hint {
+    margin: 0 0 10px;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .sector-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tab-sector {
+    font-weight: 400;
+    color: #6b5842;
+  }
+  .bio-filter-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fbf3e2;
+    border: 1px solid #d1a971;
+    border-left: 4px solid var(--accent);
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.83rem;
+    color: #4b311d;
+  }
+  .bio-filter-banner[hidden] {
+    display: none;
+  }
+  .bio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 640px) {
+    .bio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .flap-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+  .flap-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .flap-toggle-label {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .flap-title {
+    margin: 2px 0 0;
+    font-size: 1.04rem;
+    color: #1f1912;
+  }
+  .flap-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .flap-route {
+    font-size: 0.82rem;
+    color: var(--accent-2);
+  }
+  .sheet-stamp {
+    font-size: 0.69rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 4px;
+  }
+  .bio-fate {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+  .bio-disamb {
+    font-size: 0.79rem;
+    color: #463a2c;
+    background: #f6efe2;
+    border-left: 3px solid var(--accent);
+    padding: 7px 9px;
+    border-radius: 3px;
+  }
+  .bio-loc {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .bio-actions {
+    padding-top: 4px;
+  }
+  .btn-open-scan {
+    font-size: 0.77rem;
+    background: #f4ebd8;
+    border-color: #bfa57b;
+    color: #4c2a0d;
+  }
+</style>
+
+<script is:inline>
+  (function initBiographyDossiers() {
+    function setup() {
+      const grid = document.getElementById('bio-dossier-grid');
+      const countPill = document.getElementById('bio-count-pill');
+      const filterBanner = document.getElementById('bio-filter-banner');
+      const filterBannerText = document.getElementById('bio-filter-banner-text');
+      const resetFilterBtn = document.getElementById('btn-reset-bio-filter');
+      const btnOpenAll = document.getElementById('btn-open-all-dossiers');
+      const btnCloseAll = document.getElementById('btn-close-all-dossiers');
+      const sectorBtns = Array.from(document.querySelectorAll('#biography-section [data-sector]'));
+      if (!grid) return;
+
+      const folders = Array.from(grid.querySelectorAll('.dossier-folder'));
+      let mapStream = 'ALL';
+      let mapMaxYear = 1760;
+      let activeSector = 'ALL';
+
+      function applyAllFilters() {
+        let shown = 0;
+        folders.forEach((folder) => {
+          const st = folder.getAttribute('data-stream') || '';
+          const yr = parseInt(folder.getAttribute('data-year') || '0', 10);
+          const sec = folder.getAttribute('data-sector') || '';
+
+          let okStream = true;
+          if (mapStream === 'EXILE_FORCED') okStream = st === 'EXILE_FORCED';
+          else if (mapStream === 'COMPARATIVE_EXILE') okStream = st === 'COMPARATIVE_EXILE';
+          else if (mapStream === 'RANTAU') okStream = st.startsWith('RANTAU');
+
+          const okSector = activeSector === 'ALL' || sec === activeSector;
+          const visible = okStream && okSector && yr <= mapMaxYear;
+          folder.classList.toggle('is-hidden', !visible);
+          if (visible) shown += 1;
+        });
+
+        if (countPill) {
+          countPill.textContent = `Menampilkan ${shown} dari ${folders.length} dossier tokoh`;
+        }
+        if (filterBanner && filterBannerText) {
+          const isFiltered = shown < folders.length;
+          filterBanner.hidden = !isFiltered;
+          if (isFiltered) {
+            filterBannerText.textContent = `Penyaring aktif (arus: ${mapStream}, wilayah: ${activeSector}, maks. tahun: ${mapMaxYear}): menampilkan ${shown} dari ${folders.length} dossier tokoh.`;
+          }
+        }
+      }
+
+      function setFolderOpen(folder, open) {
+        folder.setAttribute('data-open', open ? 'true' : 'false');
+        const flap = folder.querySelector('.dossier-flap');
+        const lbl = folder.querySelector('.flap-toggle-label');
+        if (flap) flap.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (lbl) lbl.textContent = open ? 'Tutup Dossier ▴' : 'Buka Dossier ▾';
+      }
+
+      folders.forEach((folder) => {
+        const flap = folder.querySelector('.dossier-flap');
+        if (!flap) return;
+        flap.addEventListener('click', () => {
+          const isOpen = folder.getAttribute('data-open') === 'true';
+          setFolderOpen(folder, !isOpen);
+        });
+      });
+
+      sectorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sectorBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSector = btn.getAttribute('data-sector') || 'ALL';
+          applyAllFilters();
+        });
+      });
+
+      if (btnOpenAll) {
+        btnOpenAll.addEventListener('click', () => {
+          folders.forEach((f) => {
+            if (!f.classList.contains('is-hidden')) setFolderOpen(f, true);
+          });
+        });
+      }
+
+      if (btnCloseAll) {
+        btnCloseAll.addEventListener('click', () => {
+          folders.forEach((f) => setFolderOpen(f, false));
+        });
+      }
+
+      grid.querySelectorAll('.btn-open-scan').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-scan-id');
+          if (!docId) return;
+          window.dispatchEvent(new CustomEvent('diaspora:open-scan', { detail: { docId } }));
+          const readerSec = document.getElementById('transcription-section');
+          if (readerSec) readerSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      window.addEventListener('diaspora:filter', (ev) => {
+        const detail = (ev && ev.detail) || {};
+        mapStream = detail.stream || 'ALL';
+        mapMaxYear = parseInt(detail.maxYear || '1760', 10);
+        applyAllFilters();
+      });
+
+      if (resetFilterBtn) {
+        resetFilterBtn.addEventListener('click', () => {
+          activeSector = 'ALL';
+          sectorBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-sector') === 'ALL'));
+          window.dispatchEvent(new CustomEvent('diaspora:reset-filter'));
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setup);
+    } else {
+      setup();
+    }
+  })();
+</script>

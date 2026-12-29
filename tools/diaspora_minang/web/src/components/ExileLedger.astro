@@ -1,0 +1,131 @@
+---
+interface LedgerRow {
+  ledger_id: string;
+  year: string;
+  date_label: string;
+  location_node_id: string;
+  person_ids: string;
+  category: string;
+  amount_raw: string;
+  currency: string;
+  items_detail: string;
+  source_tier: string;
+  locator: string;
+  note_id: string;
+}
+
+const { ledger } = Astro.props as { ledger: LedgerRow[] };
+---
+
+<section class="card" id="ledger-section">
+  <div class="section-head">
+    <h2>3. Buku Kas &amp; Kuitansi Pembuangan (<em>Negotieboek</em> Banda, 1714–1754)</h2>
+    <span class="meta">Jatah hidup bulanan, lelang boedel, &amp; kenduri 3–7–9–40–100 hari ({ledger.length} entri)</span>
+  </div>
+
+  <div class="ledger-highlights">
+    <div class="stat-box">
+      <div class="stat-num">24 rds + natura</div>
+      <div class="stat-lbl">Jatah bulanan 14 orang Padang (Jan 1714, inv. 7623_0210)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">919:28 rds</div>
+      <div class="stat-lbl">Lelang boedel Berbangsa Diradja (7 Agu 1736, inv. 7994_0400)</div>
+    </div>
+    <div class="stat-box stat-featured">
+      <div class="stat-num">181:5 rds</div>
+      <div class="stat-lbl">Kuitansi kematian Radja Johan: kenduri 3–7–9–40–100 hari &amp; 11 budak (1737)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">101:3 rds</div>
+      <div class="stat-lbl">Lelang gadai emas pedagang Seram (GM X hlm. 811)</div>
+    </div>
+  </div>
+
+  <div class="ledger-sheet">
+    <div class="ledger-sheet-head mono">
+      REGISTER PENGELUARAN &amp; LEILANG BOEDEL · KANTOR BANDA NEIRA
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID &amp; Tanggal</th>
+            <th>Kategori Kas</th>
+            <th>Nominal</th>
+            <th>Rincian Arsip &amp; Catatan</th>
+            <th>Sumber &amp; Locator</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ledger.map((row) => (
+            <tr>
+              <td>
+                <strong class="mono">{row.ledger_id}</strong><br />
+                <small>{row.date_label}</small>
+              </td>
+              <td><code>{row.category}</code></td>
+              <td class="mono"><strong>{row.amount_raw}</strong> <small>{row.currency}</small></td>
+              <td>
+                {row.items_detail}<br />
+                <small style="color:var(--muted)">{row.note_id}</small>
+              </td>
+              <td>
+                <span class={`badge tier-${row.source_tier}`}>{row.source_tier}</span><br />
+                <small class="mono">{row.locator}</small>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ledger-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 5px;
+    padding: 10px 13px;
+  }
+  .stat-featured {
+    background: #fdf6e9;
+    border-left-color: var(--exile);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .ledger-sheet {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--paper-bright);
+  }
+  .ledger-sheet-head {
+    background: #e5d7be;
+    border-bottom: 1px solid var(--line);
+    padding: 7px 12px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #4b3925;
+  }
+  .ledger-sheet table {
+    border: none;
+  }
+</style>
