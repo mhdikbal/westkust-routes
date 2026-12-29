@@ -71,7 +71,7 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
   </section>
 
   <RegenMap summary={bundle.summary} mapGeoJson={mapGeoJson} transitions={bundle.transitions} />
-  <TransitionTimeline transitions={bundle.transitions} councilCounts={bundle.models?.local_roles_and_resistance?.council_counts || []} />
+  <TransitionTimeline transitions={bundle.transitions} councilCounts={bundle.models?.local_roles_and_resistance?.council_counts || []} tenureLifelines={bundle.models?.tenure_lifelines || {}} />
   <RegenModelsPanel models={bundle.models} />
   <CouncilAndRadjaAlam councils={bundle.councils} />
   <RegenDossierGrid
