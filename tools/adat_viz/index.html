@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pohon Adat Pantai Barat</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=20261227a">
+<link rel="stylesheet" href="style.css?v=20261229a">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.js",
@@ -31,7 +31,8 @@
       </div>
       <div class="top-utils">
         <a id="link-dashboard" class="util-btn" href="../" hidden>← Dashboard</a>
-        <a id="link-graf" class="util-btn" href="../graf/" hidden>Graf v2</a>
+        <a id="link-graf" class="util-btn" href="../graf/" hidden>Graf v2.1</a>
+        <a id="link-regen" class="util-btn" href="../graf/regen/">Panglima → Regen</a>
         <a id="link-enclosure" class="util-btn" href="../enclosure/" hidden>Enclosure</a>
         <a id="link-etnografi" class="util-btn" href="../etnografi/" hidden>Etnografi</a>
         <a id="link-signout" class="util-btn" href="/atlas/accounts/signout/" hidden>Keluar</a>
@@ -104,8 +105,8 @@
       <label><input type="checkbox" data-edge="EXONYM" checked> Tautan eksonim</label>
       <label><input type="checkbox" data-edge="POLITICAL" checked> Relasi politik (mode klaster)</label>
     </details>
-    <div class="legend" aria-label="Keterangan">
-      <h2>Keterangan</h2>
+    <details class="legend legend-details" aria-label="Keterangan">
+      <summary>Keterangan Simbol ▾</summary>
       <span><i class="sw sw-local"></i>gelar lokal</span><span><i class="sw sw-l1"></i>eksonim VOC</span>
       <span><i class="sw sw-pc"></i>orang tua–anak</span><span><i class="sw sw-sib"></i>saudara</span>
       <span><i class="sw sw-mar"></i>aliansi pernikahan</span><span><i class="sw sw-suc"></i>suksesi</span><span><i class="sw sw-oth"></i>lain</span>
@@ -115,10 +116,19 @@
       <span>klaster: garis ke ◆ Aceh/VOC = relasi politik tahun aktif (merah = bermusuhan, jingga = tunduk/dikuasai, hijau = bersekutu)</span>
       <span>klaster: lengkung berlabel tahun antarpolity = struktur aliansi (garis penuh primer, putus sekunder); klik label untuk kutipan</span>
       <span>garis putus = kepercayaan rendah / alias · titik-titik = "mungkin sama"</span>
-    </div>
+    </details>
   </aside>
 
   <section id="stage" class="stage" aria-label="Pohon adat 3D: waktu sebagai sumbu tegak">
+    <div id="quick-focus-bar" class="quick-focus-bar" role="group" aria-label="Fokus Cepat Wilayah Utama">
+      <span class="qf-label">Fokus Cepat:</span>
+      <button type="button" class="qf-btn active" data-qf-place="ALL">Semua Wilayah</button>
+      <button type="button" class="qf-btn" data-qf-place="PL-PADANG">Padang · 12 Penghulu</button>
+      <button type="button" class="qf-btn" data-qf-place="PL-SALIDO">Salido · 8 Penghulu</button>
+      <button type="button" class="qf-btn" data-qf-place="PL-PAINAN">Painan · Hooft Regent</button>
+      <button type="button" class="qf-btn" data-qf-place="PL-INDRAPURA">Indrapura · Keizer &amp; 20 Mantri</button>
+      <button type="button" class="qf-btn" data-qf-place="PL-PAGARUYUNG">Pagaruyung · Keizer Darek</button>
+    </div>
     <div id="canvas-host" class="canvas-host"></div>
     <div id="place-ruler" class="place-ruler" aria-label="Penggaris nama wilayah"></div>
     <div id="awam-bar" class="awam-bar" role="region" aria-label="Panduan cerita &amp; 7 Paksi Pesisir Selatan" hidden></div>
@@ -191,6 +201,6 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=20261227a"></script>
+<script type="module" src="app.js?v=20261229a"></script>
 </body>
 </html>

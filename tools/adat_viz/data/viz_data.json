@@ -43507,9 +43507,9 @@
     "PLACE:VII_KOTO": "PL-VII_KOTO",
     "PLACE:V_KOTO": "PL-V_KOTO"
    },
-   "schema": "westkust_graph_v2/1.2",
-   "total_edges": 2672,
-   "total_nodes": 1109,
+   "schema": "westkust_graph_v2/2.1",
+   "total_edges": 2691,
+   "total_nodes": 1117,
    "total_places": 55
   },
   "passage": [
@@ -57824,6 +57824,91 @@
    "source_locator": "GM13 hlm. 151–152, 261",
    "year": 1757,
    "year_end": 1758
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 143,
+    "z": 9.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+   "kind": "ACTOR",
+   "label": "Radja Carbouw Painan (Dibuang ke Batavia, 1743–1744)",
+   "note": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/R",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 8543_0152; NA 8544_0162",
+   "year": 1743,
+   "year_end": 1744
+  },
+  {
+   "cluster": {
+    "x": 84.0,
+    "y": 143,
+    "z": -18.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:BATAVIA:POL:RADJA_CARBOUW_PAINAN_BATAVIA_1743",
+   "kind": "ACTOR",
+   "label": "Radja Carbouw Painan (Dibuang ke Batavia, 1743–1744)",
+   "note": "Penghulu Painan yang dikirim ke Batavia atas pelanggaran berulang hingga menyisakan dua penghulu di Painan; dibedakan dari Sultan Samporna/R",
+   "place_id": "PLACE:BATAVIA",
+   "source_locator": "NA 8543_0152; NA 8544_0162",
+   "year": 1743,
+   "year_end": 1744
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 152,
+    "z": 9.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:POL:RADJA_ADIEL_KITJIK_SALIDO_1752",
+   "kind": "ACTOR",
+   "label": "Radja Adiel & Radja Kitjik (Kursi Penghulu Salido, 1752)",
+   "note": "Dua penghulu Salido yang kursinya lowong pada 1752 sehingga diisi dua calon cakap (bequame subjecten) di bawah pengawasan Pulau Cingkuk.",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 8553_0174",
+   "year": 1752,
+   "year_end": 1752
+  },
+  {
+   "cluster": {
+    "x": 58.0,
+    "y": 126,
+    "z": -8.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PAGARUYUNG:POL:PRINS_BAGENDA_RADJA_ALAM_PAGARUYUNG_1726",
+   "kind": "ACTOR",
+   "label": "Prins Bagenda Radja Alam (Utusan Resmi Yang Dipertuan Pagaruyung, 1726)",
+   "note": "Utusan resmi Jang Depertuan Minangkabau di Benteng Padang; menjadi pembanding langsung untuk memisahkan garis Pagaruyung dari suku Balaimans",
+   "place_id": "PLACE:PAGARUYUNG",
+   "source_locator": "NA 8526_0080",
+   "year": 1726,
+   "year_end": 1726
+  },
+  {
+   "cluster": {
+    "x": 86.0,
+    "y": 119,
+    "z": 9.0
+   },
+   "domain": "PANGLIMA_REGEN",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "id": "GV2:PLACE:PULAU_CINGKUK:EVD:SALIDO_RECOGNITIE_NASTE_BEQUAAM_1719_1752",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Recognitie Padang–Salido (1719), Tambang 80 Rds (1720), & Kriteria Naaste en Bequaamste (1745–1752)",
+   "note": "Penerimaan uang recognitie oleh panglima dan penghulu Padang–Salido (1719), kontrak tambang 80 rds (1720), serta pernyataan kriteria ganda p",
+   "place_id": "PLACE:PULAU_CINGKUK",
+   "source_locator": "NA 8508_0185; NA 8510_0030; NA 8546_0159; NA 8553_0174",
+   "year": 1719,
+   "year_end": 1752
   }
  ],
  "groups": [
@@ -90057,7 +90142,7 @@
    "lane_z": 9,
    "last_year": 1780,
    "n_attestations": 0,
-   "n_graf_v2": 89,
+   "n_graf_v2": 92,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -90152,7 +90237,7 @@
    "lane_z": -8,
    "last_year": 1785,
    "n_attestations": 0,
-   "n_graf_v2": 107,
+   "n_graf_v2": 108,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -90285,7 +90370,7 @@
    "lane_z": -18,
    "last_year": 1784,
    "n_attestations": 0,
-   "n_graf_v2": 68,
+   "n_graf_v2": 69,
    "n_holders": 0,
    "pattern": "",
    "researcher_glosses": [],
@@ -97889,6 +97974,73 @@
    }
   }
  },
+ "southern_regen_successions_1712_1759": {
+  "keizer_audit": {
+   "indrapura_scans": 96,
+   "pagaruyung_scans": 31,
+   "simultaneous_scan": "NL-HaNA_1.04.02_8497_0031"
+  },
+  "label": "Suksesi & Kriteria Regen Salido, Painan, hingga Indrapura (1696–1759)",
+  "note": "Data perluasan dari korpus HTR NA 1.04.02 (8496–8564) & audit Keizer Indrapura (96 scan) vs Pagaruyung (31 scan).",
+  "rows": [
+   {
+    "actor": "Sultan Mansur Sjah & Radja Pasisir",
+    "locator": "NA 8496_0054; 8497_0031; 8499_0279",
+    "polity": "Indrapura",
+    "role": "Keyser van Indrapoera + 20 Mantri",
+    "year": "1696"
+   },
+   {
+    "actor": "Soutan Tjaja Lading",
+    "locator": "NA 8503_0020; 0240",
+    "polity": "Painan",
+    "role": "Hooft Regent in de Pijnang (naaste)",
+    "year": "1712"
+   },
+   {
+    "actor": "Panglima Siri Nara & Penghulu",
+    "locator": "NA 8508_0185; 8510_0030",
+    "polity": "Salido–Padang",
+    "role": "Penerima Recognitie & Tambang 80 Rds",
+    "year": "1719"
+   },
+   {
+    "actor": "Prins Bagenda Radja Alam",
+    "locator": "NA 8526_0080",
+    "polity": "Pagaruyung–Padang",
+    "role": "Utusan Jang Depertuan (≠ Balaimansiang Padang)",
+    "year": "1726"
+   },
+   {
+    "actor": "Radja Carbouw (Painan)",
+    "locator": "NA 8543_0152; 8544_0162",
+    "polity": "Painan",
+    "role": "Dibuang ke Batavia (tersisa 2 penghulu)",
+    "year": "1743"
+   },
+   {
+    "actor": "Regenten van Sillida",
+    "locator": "NA 8546_0159",
+    "polity": "Salido",
+    "role": "Kriteria de Naaste en Bequaamste",
+    "year": "1745"
+   },
+   {
+    "actor": "Radja Adiel & Radja Kitjik",
+    "locator": "NA 8553_0174",
+    "polity": "Salido",
+    "role": "Kursi lowong diisi 2 bequame subjecten",
+    "year": "1752"
+   },
+   {
+    "actor": "Datoe Moeda, Bandahara Hitam, istri Radja Alam",
+    "locator": "NA 8564_0133",
+    "polity": "Salido–Sungai Pagu",
+    "role": "Permohonan pulang oleh Panglima Siri Nara & 8 Penghulu",
+    "year": "1759"
+   }
+  ]
+ },
  "structure": {
   "edges": [
    {
@@ -101271,6 +101423,16 @@
     "year": 1695
    }
   ],
+  "1696": [
+   {
+    "event_type": "diplomasi",
+    "id": "LM-425",
+    "source_document": "8496",
+    "source_page": "0054;8497_0031",
+    "title": "Penobatan Sultan Mansur Sjah sebagai Keyser van Indrapoera & surat simultan Keijser van Minangkabau",
+    "year": 1696
+   }
+  ],
   "1697": [
    {
     "event_type": "administratif",
@@ -101831,6 +101993,14 @@
     "source_page": "0339;0357;0376",
     "title": "Surat 14 Regent Batipuah (7 Bawah + 7 Atas) ke Padang dan kunjungan Radja Batipoe (saudara Radja Macouta VII Koto)",
     "year": 1712
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-426",
+    "source_document": "8503",
+    "source_page": "0020;0240",
+    "title": "Pengangkatan Soutan Tjaja Lading sebagai Hooft Regent in de Pijnang (uijt hoofde de naaste)",
+    "year": 1712
    }
   ],
   "1713": [
@@ -102045,6 +102215,14 @@
     "source_page": "0050;0085-0090",
     "title": "Laporan audit buku besar Recognitie oleh Abraham Patras: pendapatan regent Padang merosot dari f 11.656 (1671/72) menjadi f 684-2.085 (1717/18)",
     "year": 1719
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-427",
+    "source_document": "8508",
+    "source_page": "0185;8510_0030",
+    "title": "Penerimaan uang recognitie Padang-Salido & perpanjangan kontrak tambang Salido 80 rds",
+    "year": 1719
    }
   ],
   "1720": [
@@ -102150,6 +102328,14 @@
     "source_document": "GM8",
     "source_page": "16;49-50",
     "title": "Pengungkapan konspirasi & pengiriman Panglima Diradja, Datu Bandhara, dan Radja Joan ke Batavia",
+    "year": 1726
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-428",
+    "source_document": "8526",
+    "source_page": "0080",
+    "title": "Kedatangan Prins Bagenda Radja Alam utusan resmi Jang Depertuan Minangkabau di Benteng Padang",
     "year": 1726
    }
   ],
@@ -102455,6 +102641,14 @@
     "source_page": "0131",
     "title": "Utusan gabungan Batipuah & Limo Kaum ('mentrie cadsa') ke Padang meminta Prins Radja Alam naik ke pegunungan",
     "year": 1743
+   },
+   {
+    "event_type": "konflik",
+    "id": "LM-429",
+    "source_document": "8543",
+    "source_page": "0152;8544_0162",
+    "title": "Pembuangan Radja Carbouw (penghulu Painan) ke Batavia hingga tersisa 2 penghulu",
+    "year": 1743
    }
   ],
   "1745": [
@@ -102464,6 +102658,14 @@
     "source_document": "GM11",
     "source_page": "260",
     "title": "Penerapan kriteria 'de naaste en bequaamste' & pengangkatan Radja Alam II menjadi Panglima Padang",
+    "year": 1745
+   },
+   {
+    "event_type": "administratif",
+    "id": "LM-430",
+    "source_document": "8546",
+    "source_page": "0159;8553_0174",
+    "title": "Pernyataan Regenten Salido atas kriteria 'de Naaste en Bequaamste' & pengisian kursi Radja Adiel-Radja Kitjik",
     "year": 1745
    }
   ],
@@ -102690,6 +102892,14 @@
     "source_document": "8564",
     "source_page": "0113",
     "title": "Serangan Bandhara Radja bersama orang Danau & Agam ke pos Tiku dihadapi 20 serdadu Bugis",
+    "year": 1759
+   },
+   {
+    "event_type": "diplomasi",
+    "id": "LM-431",
+    "source_document": "8564",
+    "source_page": "0133",
+    "title": "Permohonan Panglima Siri Nara & 8 penghulu Salido untuk pemulangan Datoe Moeda dan Bandahara Hitam dari Sungai Pagu",
     "year": 1759
    }
   ],
@@ -103407,7 +103617,8 @@
   "H:BANDHARA_RADJA_DANAU_AGAM_1759": {
    "basis": "KECOCOKAN_PERIODE",
    "event_ids": [
-    "LM-391"
+    "LM-391",
+    "LM-431"
    ],
    "source_documents": [
     "8564"
@@ -103423,7 +103634,8 @@
     "LM-263",
     "LM-290",
     "LM-382",
-    "LM-397"
+    "LM-397",
+    "LM-426"
    ],
    "source_documents": [
     "8503"
@@ -103789,7 +104001,8 @@
     "LM-263",
     "LM-290",
     "LM-382",
-    "LM-397"
+    "LM-397",
+    "LM-426"
    ],
    "source_documents": [
     "8503"
@@ -106402,7 +106615,8 @@
     "LM-263",
     "LM-290",
     "LM-382",
-    "LM-397"
+    "LM-397",
+    "LM-426"
    ],
    "source_documents": [
     "8503"
@@ -107603,7 +107817,8 @@
    "event_ids": [
     "LM-310",
     "LM-311",
-    "LM-406"
+    "LM-406",
+    "LM-429"
    ],
    "source_documents": [
     "8543",

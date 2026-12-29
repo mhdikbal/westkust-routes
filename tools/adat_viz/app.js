@@ -1937,4 +1937,28 @@ function buildRibbon() {
   });
 }
 
-main().catch((err) => { console.error(err); $('panel-body').innerHTML = `<p class="warn">Gagal memuat data: ${esc(err.message)}</p>`; });
+function initQuickFocusBar() {
+  const bar = $('quick-focus-bar');
+  if (!bar) return;
+  const btns = Array.from(bar.querySelectorAll('[data-qf-place]'));
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const pid = btn.dataset.qfPlace || 'ALL';
+      if (pid === 'ALL') {
+        state.place = null;
+        state.focus = null;
+        setMode('title', true);
+        return;
+      }
+      if (state.mode !== 'cluster') setMode('cluster', false);
+      const pl = state.data?.places?.find((x) => x.id === pid);
+      if (pl) focus(pl.id, true);
+    });
+  });
+}
+
+main()
+  .then(() => initQuickFocusBar())
+  .catch((err) => { console.error(err); $('panel-body').innerHTML = `<p class="warn">Gagal memuat data: ${esc(err.message)}</p>`; });

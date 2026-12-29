@@ -43,8 +43,8 @@ class DiasporaMinangPipelineTests(unittest.TestCase):
 
         bundle = json.loads((OUT_DIR / "diaspora_bundle.json").read_text(encoding="utf-8"))
         self.assertEqual(bundle["summary"]["nodes_count"], 33)
-        self.assertEqual(bundle["summary"]["persons_count"], 41)
-        self.assertEqual(bundle["summary"]["voyages_count"], 35)
+        self.assertEqual(bundle["summary"]["persons_count"], 43)
+        self.assertEqual(bundle["summary"]["voyages_count"], 37)
         self.assertEqual(bundle["summary"]["ledger_count"], 10)
 
         for p in bundle["persons"]:
@@ -52,7 +52,7 @@ class DiasporaMinangPipelineTests(unittest.TestCase):
 
         geo = json.loads((OUT_DIR / "voyages.geojson").read_text(encoding="utf-8"))
         self.assertEqual(geo["type"], "FeatureCollection")
-        self.assertEqual(len(geo["features"]), 68)
+        self.assertEqual(len(geo["features"]), 70)
 
     def test_astro_dist_built_with_bundle_and_geojson(self):
         self.assertTrue((DIST_DIR / "index.html").is_file(), "Astro dist/index.html missing")
