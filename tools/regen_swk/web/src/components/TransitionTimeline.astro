@@ -15,7 +15,7 @@ const ZONES = [
   { key: 'BARUS', label: 'Barus · 9→4 Regenten', color: '#5b3f82', tint: '#f6f3fa' },
   { key: 'TIKU', label: 'Tiku · Eerste Regent & 6', color: '#8f6415', tint: '#faf7ee' },
   { key: 'PARIAMAN', label: 'Pariaman · 12 Regenten', color: '#a34717', tint: '#fcf5ef' },
-  { key: 'PADANG', label: 'Padang · 8→12 Penghulu', color: '#8f2326', tint: '#fbf4f2' },
+  { key: 'PADANG', label: 'Padang · Panglima→Regent & 12 Penghulu', color: '#8f2326', tint: '#fbf4f2' },
   { key: 'TARUSAN_BAYANG', label: 'Tarusan & Bayang · 8 Penghulu', color: '#6b4f2d', tint: '#f9f5ee' },
   { key: 'SALIDO', label: 'Salido · 8 Penghulu (4+4)', color: '#1b5e4a', tint: '#f3f8f5' },
   { key: 'PAINAN', label: 'Painan · 4→2 Penghulu', color: '#8c5a12', tint: '#fcf7ec' },
@@ -48,8 +48,9 @@ const COUNCIL_TIMELINE_POINTS = [
   { id: 'CP-PRM-1671', lane: 'PARIAMAN', year: 1671, badge: '12 Regenten', trend: 'AWAL', title: 'Daftar 12 Landregenten Pariaman', detail: 'Kontrak awal mencatat struktur kolegial 12 regenten di Pariaman.', locator: 'CD2 CCCXXXIII (6 Des 1671)' },
   { id: 'CP-PRM-1684', lane: 'PARIAMAN', year: 1684, badge: '10 Regenten', trend: 'FLUKTUASI', title: '10 Regenten Pariaman dalam Traktat 1684', detail: 'Jumlah penandatangan berfluktuasi di tengah ketegangan dengan Aceh.', locator: 'CD3 CDLXXIV (19 Jun 1684)' },
   { id: 'CP-PRM-1712', lane: 'PARIAMAN', year: 1712, badge: '12 + 2 Hoofd', trend: 'HIBRIDA', title: '12 Regenten & 2 Hoofd-Ponglous Pariaman', detail: 'Struktur 12 regenten dengan 2 hoofd-ponglous (termasuk Radja Ibrahim van Batoe yang dimakzulkan 1712).', locator: 'GM V L4200; inv. 8509_0188; 8510_0060' },
-  { id: 'CP-PDG-1666', lane: 'PADANG', year: 1666, badge: '8→12 Penghulu', trend: 'MEKAR', title: 'Padang dimekarkan dari 8 menjadi 12 Penghulu + 1 Panglima', detail: 'Rekayasa konstitusi VOC menggantikan 8 penghulu setara menjadi 1 Panglima Radja + 12 penghulu + Datu Bandhara.', locator: 'NL-HaNA 1.04.02 inv. 8505_0028-0029' },
-  { id: 'CP-PDG-1713', lane: 'PADANG', year: 1713, badge: '12 Penghulu', trend: 'STABIL', title: '10 dari 12 Penghulu Padang Menggugat Marah Laut', detail: 'Dewan 12 penghulu tetap berperan sebagai penyeimbang hingga memakzulkan Marah Laut ke Banda.', locator: 'NL-HaNA 1.04.02 inv. 8504_0180-0186' },
+  { id: 'CP-PDG-1666', lane: 'PADANG', year: 1666, badge: '1 Panglima + 12 Penghulu', trend: 'MEKAR', title: 'Padang dimekarkan dari 8→12 Penghulu + 1 Panglima Radja', detail: 'Rekayasa konstitusi VOC menggantikan 8 penghulu setara menjadi 1 Panglima Radja (Orang Kaya Kecil) + 12 penghulu + Datu Bandhara.', locator: 'NL-HaNA 1.04.02 inv. 8505_0028-0029' },
+  { id: 'CP-PDG-1705', lane: 'PADANG', year: 1705, badge: 'Panglima→Regent', trend: 'HIBRIDA', title: 'Pemakzulan Radja Alam I & Pergeseran ke Kursi Regent Padang (1705–1726)', detail: 'Pasca-pemakzulan Radja Alam I (1705), jabatan Panglima/Hoofdregent bergeser ke Maharadja Indra, Marah Laut (dibuang ke Banda atas gugatan 10 dari 12 penghulu 1713), Radja Darat (1714), dan Panglima Diradja (1725).', locator: 'NL-HaNA 1.04.02 inv. 8498_0015; inv. 8504_0180; inv. 8377_0171; GM VIII' },
+  { id: 'CP-PDG-1755', lane: 'PADANG', year: 1755, badge: 'Regent Bekwaam + 12', trend: 'STABIL', title: 'Suksesi Regent Padang Abad ke-18: Radja Alam II → Radja Lingang → Radja Mangsor → Soetan Basar', detail: 'Di tengah 12 penghulu Padang, VOC memilih Regent berdasarkan kriteria bekwaam vs naaste: Radja Alam II (1744–1755), Radja Lingang (1755–1756), Radja Mangsor (1756–1761), dan Soetan Basar (1762).', locator: 'GM XI–XIII; NL-HaNA 1.04.02 inv. 8557_0293; inv. 8569_0184' },
   { id: 'CP-TRS-1686', lane: 'TARUSAN_BAYANG', year: 1686, badge: '8 Penghulu Bayang', trend: 'AWAL', title: 'Radja Tarusan, Panglima Bayang, & 8 Penghulu Bayang', detail: 'Sidang Pulau Cingkuk 1686 dan pemisahan Tarusan dari pengawasan Panglima Padang pada 1688.', locator: 'inv. 8491_0099; 8492_0045; GM V L10803' },
   { id: 'CP-SLD-1687', lane: 'SALIDO', year: 1687, badge: '8 Penghulu (4+4)', trend: 'STABIL', title: 'Hooge Raad Salido dengan 8 Penghulu (4 Salido + 4 Ampek Suku)', detail: 'Pasal 4–5 Akta Submissie melembagakan 8 penghulu berdampingan dengan Panglima Siri Nara.', locator: 'NL-HaNA 1.04.02 inv. 8492_0260-0262; CD3' },
   { id: 'CP-SLD-1759', lane: 'SALIDO', year: 1759, badge: '8 Penghulu', trend: 'STABIL', title: 'Panglima Siri Nara & 8 Penghulu Salido tetap utuh hingga 1759', detail: 'Struktur 8 penghulu masih mengajukan permohonan pemulangan elite dari Sungai Pagu.', locator: 'NL-HaNA 1.04.02 inv. 8564_0133' },
@@ -328,6 +329,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         <g class="tl-tenure-layer">
           {tlRows.map((r: any) => (
             <g class="tl-tenure-bar" data-lf-idx={r.idx} data-lane-key={r.laneKey} tabindex="0">
+              <title>{`${r.name} (${r.start_year}–${r.end_year}) · ${r.role}`}</title>
               <line
                 x1={r.bx1}
                 y1={r.by}

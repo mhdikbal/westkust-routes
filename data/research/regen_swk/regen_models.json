@@ -9,29 +9,29 @@
         "polity": "PADANG",
         "role": "Panglima Radja Padang (Balaimansiang)",
         "start_year": 1666,
-        "end_year": 1696,
+        "end_year": 1700,
         "outcome": "WAFAT_ATAU_SELESAI",
-        "outcome_label": "Wafat di jabatan",
+        "outcome_label": "Wafat di jabatan (2 Juni 1700)",
         "event_rupture": false,
-        "locator": "NL-HaNA 1.04.02 inv. 8505_0029",
-        "duration_years": 30
+        "locator": "DR 1666-1667 L8753; GM VI L5765; NL-HaNA 1.04.02 inv. 8505_0029",
+        "duration_years": 34
       },
       {
         "id": "TLF-02",
-        "name": "Panglima Radja Alam (Padang)",
+        "name": "Panglima Radja Alam I (Padang)",
         "polity": "PADANG",
         "role": "Panglima Radja Padang",
-        "start_year": 1696,
+        "start_year": 1700,
         "end_year": 1705,
         "outcome": "DIMAKZULKAN_AFGESET",
-        "outcome_label": "Dimakzulkan VOC (1705; wafat 1708)",
+        "outcome_label": "Dimakzulkan VOC (1705; wafat 15 Feb 1709)",
         "event_rupture": true,
-        "locator": "NL-HaNA 1.04.02 inv. 8498_0015-0017; 8505_0029",
-        "duration_years": 9
+        "locator": "GM VI L5770, L27364; NL-HaNA 1.04.02 inv. 8498_0015-0017; 8505_0029",
+        "duration_years": 5
       },
       {
         "id": "TLF-03",
-        "name": "Maharadja Indra / Marah Laut (Padang)",
+        "name": "Marah Laut / Mahara Lauwt (Padang)",
         "polity": "PADANG",
         "role": "Panglima/Hoofdregent Pengganti",
         "start_year": 1705,
@@ -39,7 +39,7 @@
         "outcome": "DIBUANG_POLITIK",
         "outcome_label": "Gugatan 10 penghulu & pembuangan ke Banda (1713)",
         "event_rupture": true,
-        "locator": "NL-HaNA 1.04.02 inv. 8498_0017; 8504_0180-0186",
+        "locator": "GM VI L16259; CD4 DCXXXII; NL-HaNA 1.04.02 inv. 8504_0180-0186",
         "duration_years": 8
       },
       {
@@ -237,67 +237,151 @@
         "event_rupture": false,
         "locator": "NL-HaNA 1.04.02 inv. 8589_0076; 8591_0084; 8602_0078",
         "duration_years": 29
+      },
+      {
+        "id": "TLF-19",
+        "name": "Radja Darat (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima Radja Padang (Eks Datu Bandhara)",
+        "start_year": 1714,
+        "end_year": 1725,
+        "outcome": "WAFAT_ATAU_SELESAI",
+        "outcome_label": "Menjabat sejak 1714 setelah sebelumnya Datu Bandhara (1705)",
+        "event_rupture": false,
+        "locator": "NL-HaNA 1.04.02 inv. 8377_0171; inv. 8505_0029",
+        "duration_years": 11
+      },
+      {
+        "id": "TLF-20",
+        "name": "Panglima Diradja (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima / Regent Padang",
+        "start_year": 1725,
+        "end_year": 1726,
+        "outcome": "DIBUANG_POLITIK",
+        "outcome_label": "Dikirim ke Batavia atas kesaksian 10 penghulu Padang (1726)",
+        "event_rupture": true,
+        "locator": "GM VIII 27 Mar 1726 L2179-2180",
+        "duration_years": 1
+      },
+      {
+        "id": "TLF-21",
+        "name": "Radja Alam II (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima / Hoofdregent Padang (Eks Penghulu Balaimansiang)",
+        "start_year": 1744,
+        "end_year": 1755,
+        "outcome": "WAFAT_ATAU_SELESAI",
+        "outcome_label": "Mengundurkan diri karena usia lanjut (17 Mar 1755)",
+        "event_rupture": false,
+        "locator": "GM XI L12427; GM XII L26268",
+        "duration_years": 11
+      },
+      {
+        "id": "TLF-22",
+        "name": "Radja Lingang (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima / Regent Padang (Bequaamste, Eks Mede-Regent)",
+        "start_year": 1755,
+        "end_year": 1756,
+        "outcome": "WAFAT_ATAU_SELESAI",
+        "outcome_label": "Wafat di jabatan (15 Nov 1756)",
+        "event_rupture": false,
+        "locator": "GM XII L26268-26269; NL-HaNA 1.04.02 inv. 8557_0293",
+        "duration_years": 1
+      },
+      {
+        "id": "TLF-23",
+        "name": "Radja Mangsor (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima / Regent Padang (In Directe Linie)",
+        "start_year": 1756,
+        "end_year": 1761,
+        "outcome": "WAFAT_ATAU_SELESAI",
+        "outcome_label": "Diangkat Nov 1756 bersama wackiel bandhara Marah Indo",
+        "event_rupture": false,
+        "locator": "GM XIII L7270-7271; NL-HaNA 1.04.02 inv. 8559_0016-0017",
+        "duration_years": 5
+      },
+      {
+        "id": "TLF-24",
+        "name": "Soetan Basar (Padang)",
+        "polity": "PADANG",
+        "role": "Panglima / Oudste Regent Padang (Eks Bandhara)",
+        "start_year": 1762,
+        "end_year": 1764,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Menjabat sejak 15 Mar 1762 (bekwaam tot Comp. dienst)",
+        "event_rupture": false,
+        "locator": "NL-HaNA 1.04.02 inv. 8569_0184",
+        "duration_years": 2
       }
     ],
     "survival_summary": {
-      "individual_count": 17,
-      "rupture_count": 7,
-      "median_duration_years": 14,
+      "individual_count": 23,
+      "rupture_count": 8,
+      "median_duration_years": 11,
       "checkpoints_pct": {
-        "5": 94.1,
-        "10": 62.7,
-        "15": 56.5,
-        "20": 56.5,
-        "30": 56.5
+        "5": 86.5,
+        "10": 64.9,
+        "15": 58.4,
+        "20": 58.4,
+        "30": 58.4
       },
       "km_steps": [
         {
           "year": 0,
           "survival_pct": 100.0,
-          "at_risk": 17,
+          "at_risk": 23,
           "events": 0
         },
         {
           "year": 1,
-          "survival_pct": 94.1,
-          "at_risk": 17,
+          "survival_pct": 91.3,
+          "at_risk": 23,
+          "events": 2
+        },
+        {
+          "year": 5,
+          "survival_pct": 86.5,
+          "at_risk": 19,
           "events": 1
         },
         {
           "year": 7,
-          "survival_pct": 81.6,
-          "at_risk": 15,
+          "survival_pct": 75.7,
+          "at_risk": 16,
           "events": 2
         },
         {
           "year": 8,
-          "survival_pct": 75.3,
-          "at_risk": 13,
+          "survival_pct": 70.3,
+          "at_risk": 14,
           "events": 1
         },
         {
           "year": 9,
-          "survival_pct": 62.7,
-          "at_risk": 12,
-          "events": 2
+          "survival_pct": 64.9,
+          "at_risk": 13,
+          "events": 1
         },
         {
           "year": 13,
-          "survival_pct": 56.5,
+          "survival_pct": 58.4,
           "at_risk": 10,
           "events": 1
         }
       ],
       "era_comparison": {
         "early_n": 7,
-        "early_median": 30.0,
+        "early_median": 34.0,
         "early_ruptures": 0,
-        "late_n": 10,
-        "late_median": 8.5,
-        "late_ruptures": 7,
-        "mann_whitney_u": 62.0,
-        "p_duration": 0.0096,
-        "p_rupture": 0.0098
+        "late_n": 16,
+        "late_median": 7.0,
+        "late_ruptures": 8,
+        "mann_whitney_u": 104.0,
+        "p_duration": 0.0015,
+        "p_rupture": 0.052
       },
       "method_note": "Estimasi langkah Kaplan-Meier atas 17 pemegang jabatan individual (di luar gelar kolektif Dato Siri Nara): risiko putus jabatan akibat pemakzulan, pembuangan, atau pelarian."
     }
