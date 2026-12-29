@@ -4,6 +4,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { classifyGeniRole, GENI_ROLES, geniAvatarSvg, makeGeniSpriteTexture, createGeniTreeView } from './geni_tree.js';
+import { createMathCluster3D } from './cluster_3d_math.js';
+import { createSumatraMapLibre3D } from './sumatra_maplibre.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,10 +33,10 @@ const TIER_COLORS = {
   REVIEWED_G6: '#1d6f5f',
   KANDIDAT_G6: '#b07d1c',
 };
-const state = { data: null, year: null, focus: null, place: null, zone: 'ALL', mode: 'title', audience: 'peneliti', view: '3d', preset: 'depan', webgl: false, allNames: false, showAllianceLabels: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
+const state = { data: null, mathPack: null, year: null, focus: null, place: null, zone: 'ALL', mode: 'cluster', audience: 'peneliti', lens: 'archive', awamChapter: 0, view: '3d', preset: 'depan', webgl: false, allNames: false, showAllianceLabels: false, layers: new Set(['LOCAL_GELAR', 'L1_VOC_EXONYM', 'ATTEST']),
   edgeTypes: new Set(['KIN', 'ALIAS', 'CANDIDATE_SAME_HOLDER', 'TITLE_CHAIN', 'PLACE_LINK', 'SAME_PASSAGE', 'EXONYM', 'POLITICAL']) };
 let renderer, labelRenderer, scene, camera, controls, raycaster, pointer;
-const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let cAtt = null; let cHold = null; let cGv2 = null; const cardObjs = []; const allianceObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = []; let leaderSvg = null;
+const nodeObj = new Map(); const edgeObj = []; const colObj = new Map(); let yearPlane; let attMesh = null; const attLabels = []; let clusterGroup = null; let mathCluster = null; let mapView = null; let popGeniView = null; let eraBandsGroup = null; let cAtt = null; let cHold = null; let cHoldSprites = null; const spriteObj = new Map(); let cGv2 = null; const cardObjs = []; const allianceObjs = []; const clusterEdges = []; const treeObjs = []; const polLines = []; const polAnchorObjs = []; let leaderSvg = null; let geniView = null; let baseZoomDist = 110; let flyAnim = null; let hoverRaf = 0; let pendingMoveEv = null;
 const pickables = [];
 let needsRender = true;
 function requestRender() { needsRender = true; }
@@ -78,8 +81,12 @@ function configureProdNav() {
 
 async function main() {
   configureProdNav();
-  const data = await (await fetch('data/viz_data.json?v=20261227a')).json();
+  const [data, mathPack] = await Promise.all([
+    fetch('data/viz_data.json?v=20261229g').then((r) => r.json()),
+    fetch('data/math_pack.json?v=20261229g').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
   state.data = data;
+  state.mathPack = mathPack;
   data.hById = new Map(data.holders.map((h) => [h.id, h]));
   data.tById = new Map(data.title_lines.map((t) => [t.id, t]));
   data.pById = new Map((data.place_notes || []).map((p) => [p.id, p]));
@@ -102,6 +109,17 @@ async function main() {
     patBtn.textContent = `Gejala lintas dua tempat (${patRows.length})`;
     patBtn.title = 'Sorot 5 baris kelompok gejala lintas dua tempat (gejala, belum uji) pada pita waktu';
   }
+  data.centralityByHolder = new Map();
+  data.centralityByPlace = new Map();
+  const cen = data.network_metrics?.centrality || {};
+  (cen.top_bridging_holders || []).forEach((x) => data.centralityByHolder.set(x.id, x.betweenness || 0));
+  (cen.top_bridging_places || []).forEach((x) => data.centralityByPlace.set(x.place_id, x.betweenness || 0));
+  const deg = new Map();
+  data.edges.forEach((e) => {
+    deg.set(e.from, (deg.get(e.from) || 0) + 1);
+    deg.set(e.to, (deg.get(e.to) || 0) + 1);
+  });
+  data.degreeByHolder = deg;
   const ay = data.attestations.map((a) => a.year); data.span = { min: Math.min(data.years.attested_min, ...ay), max: Math.max(data.years.attested_max, ...ay) };
   const kin = data.edges.filter((e) => e.type === 'KIN').length;
   $('stats').textContent = `${data.title_lines.length} garis gelar · ${data.holders.length} pemegang · ${kin} sisi kerabat · ${data.attestations.length} atestasi nama · ${data.secondary?.claims?.length || 0} klaim sekunder · ${data.span.min}–${data.span.max}`;
@@ -117,10 +135,13 @@ async function main() {
   if (params.get('fokus')) focus(params.get('fokus'), false);
   if (params.get('tampilan') === 'tabel') setView('table');
   else if (params.get('tampilan') === 'jabatan') setView('offices');
-  if (params.get('mode') === 'klaster' && state.webgl) setMode('cluster', false);
+  const mParam = params.get('mode');
+  if (mParam === 'geni') setMode('geni', false);
+  else if (mParam === 'gelar' && state.webgl) setMode('title', false);
+  else if (state.webgl) setMode('cluster', false);
   if (params.get('audiens') === 'awam') setAudience('awam', false);
   else document.body.dataset.audience = 'peneliti';
-  if (!params.get('fokus')) {
+  if (!params.get('fokus') && params.get('audiens') !== 'awam') {
     $('panel-body').innerHTML = renderYearList(state.year);
     wirePanelLinks();
   }
@@ -132,6 +153,75 @@ function hasWebGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
 function holderLayer(h) { return h.title_line_id ? state.data.tById.get(h.title_line_id).layer : 'LOCAL_GELAR'; }
+const ROLE_COLOR = {
+  PANGLIMA: '#e07a16',
+  REGENT: '#2563eb',
+  PENGHULU: '#16a34a',
+  DAREK: '#7c3aed',
+  RANTAU_TIMUR: '#0d9488',
+  LAIN: '#64748b',
+};
+const ERA_BANDS = [
+  { year: 1665, label: '1665 · Usir Aceh → Panglima', color: '#e07a16' },
+  { year: 1705, label: '1705 · Radja Alam → Regen VOC', color: '#2563eb' },
+  { year: 1759, label: '1759 · 8 Penghulu & Pengasingan', color: '#16a34a' },
+  { year: 1781, label: '1781 · Senja VOC Padang', color: '#7c3aed' },
+];
+function roleOfHolder(h) {
+  const tid = h.title_line_id || '';
+  const pid = h.place_id || '';
+  const lbl = (h.label || '').toLowerCase();
+  if (['PLACE:SIAK_KUANTAN', 'PLACE:MALAKA', 'PLACE:INDERAGIRI', 'PLACE:JAMBI', 'PLACE:BATAVIA', 'PLACE:LUAR'].includes(pid) || /patapahan/.test(lbl)) return 'RANTAU_TIMUR';
+  if (['PLACE:PAGARUYUNG', 'PLACE:SURUASO', 'PLACE:LIMO_KAUM', 'PLACE:SUNGAI_TARAP', 'PLACE:MINANGKABAU', 'PLACE:BATIPUAH', 'PLACE:AGAM'].includes(pid)
+    || ['TITLE:JANG_DE_PERTUAN', 'TITLE:KEYSER_MINANCABO', 'TITLE:CONINCK_MINANCABO'].includes(tid)) return 'DAREK';
+  if (['TITLE:PANGLIMA_RADJA_PADANG', 'TITLE:PANGLIMA_TSIAYA_RADJA', 'TITLE:PANGLIMA_ACEH_PESISIR', 'TITLE:SIRY_NARA', 'TITLE:SIRI_NARA_PESISIR_UTARA'].includes(tid)
+    || /panglima|siri\s*nara|sirij\s*narra|sri\s*nara/.test(lbl)) return 'PANGLIMA';
+  if (tid === 'TITLE:REGENT' || /regent|hooft\s*regent|hoofd\s*regent/.test(lbl)) return 'REGENT';
+  if (['TITLE:PENGHULU_PONGLOU', 'TITLE:MANTRI', 'TITLE:BENDAHARA'].includes(tid)
+    || /ponglou|ponghoul|penghulu|panghoeloe|mantri|bandhara|bendahara/.test(lbl)) return 'PENGHULU';
+  return 'LAIN';
+}
+function holderCentralityScore(h) {
+  const d = state.data;
+  const hb = d.centralityByHolder?.get(h.id) || 0;
+  const pb = d.centralityByPlace?.get(h.place_id) || 0;
+  const deg = d.degreeByHolder?.get(h.id) || 0;
+  if (hb > 0) return Math.min(1, 0.55 + hb * 100);
+  if (pb > 0) return Math.min(0.85, 0.25 + pb * 4.0 + Math.min(0.25, deg * 0.04));
+  return Math.min(0.45, 0.08 + deg * 0.05);
+}
+function holderLensColor(h, active) {
+  if (state.lens === 'centrality') {
+    const s = holderCentralityScore(h);
+    const c = s >= 0.7 ? new THREE.Color('#dc2626') : s >= 0.45 ? new THREE.Color('#f59e0b') : new THREE.Color('#64748b');
+    return active ? c : c.lerp(new THREE.Color(css('--bg')), 0.45);
+  }
+  if (state.lens === 'role') {
+    const c = new THREE.Color(ROLE_COLOR[roleOfHolder(h)] || ROLE_COLOR.LAIN);
+    return active ? c : c.lerp(new THREE.Color(css('--bg')), 0.55);
+  }
+  const c = new THREE.Color(holderLayer(h) === 'LOCAL_GELAR' ? css('--local') : css('--l1'));
+  return active ? c : c.lerp(new THREE.Color(css('--bg')), 0.4);
+}
+function setLens(lens) {
+  state.lens = ['role', 'centrality', 'archive'].includes(lens) ? lens : 'archive';
+  document.querySelectorAll('[data-lens]').forEach((b) => {
+    const on = b.dataset.lens === state.lens;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const leg = $('awam-lens-legend');
+  if (leg) {
+    if (state.lens === 'role') {
+      leg.innerHTML = '<span class="lens-dot" style="--c:#e07a16">Panglima</span><span class="lens-dot" style="--c:#2563eb">Regen VOC</span><span class="lens-dot" style="--c:#16a34a">Penghulu/Mantri</span><span class="lens-dot" style="--c:#7c3aed">Darek</span><span class="lens-dot" style="--c:#0d9488">Rantau Timur</span>';
+    } else if (state.lens === 'centrality') {
+      leg.innerHTML = '<span class="lens-dot" style="--c:#dc2626">Hub Perantara Tinggi (networkx)</span><span class="lens-dot" style="--c:#f59e0b">Jembatan Menengah</span><span class="lens-dot" style="--c:#64748b">Pinggiran</span>';
+    } else {
+      leg.innerHTML = '<span class="lens-dot" style="--c:var(--local)">Gelar Lokal</span><span class="lens-dot" style="--c:var(--l1)">Eksonim VOC</span>';
+    }
+  }
+  highlight();
+}
 function yearHasLocalSource(y) {
   const d = state.data;
   if (!d) return true;
@@ -141,20 +231,39 @@ function yearHasLocalSource(y) {
 // ---------------- adegan 3D ----------------
 function buildScene() {
   const host = $('canvas-host'); const d = state.data;
-  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(host.clientWidth, host.clientHeight);
+  if ('toneMapping' in renderer && THREE.ACESFilmicToneMapping) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+  }
+  if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
   leaderSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   leaderSvg.setAttribute('class', 'label-leaders'); leaderSvg.setAttribute('aria-hidden', 'true');
   host.appendChild(leaderSvg);
   labelRenderer = new CSS2DRenderer(); labelRenderer.setSize(host.clientWidth, host.clientHeight);
   Object.assign(labelRenderer.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '2' });
+  labelRenderer.domElement.addEventListener('click', (ev) => {
+    const rb = ev.target.closest?.('[data-region-click]');
+    if (rb) { ev.stopPropagation(); focusRegion(rb.dataset.regionClick); return; }
+    const bb = ev.target.closest?.('[data-bridge-click]');
+    if (bb) { ev.stopPropagation(); focusBridge(bb.dataset.bridgeClick); }
+  });
   host.appendChild(labelRenderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg'));
-  camera = new THREE.PerspectiveCamera(45, host.clientWidth / host.clientHeight, 0.1, 2000);
-  controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scene.fog = new THREE.FogExp2(new THREE.Color(css('--bg')), 0.0014);
+  camera = new THREE.PerspectiveCamera(44, host.clientWidth / host.clientHeight, 1.0, 1400);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.dampingFactor = 0.06;
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.minDistance = 20;
+  controls.maxDistance = 260;
   controls.addEventListener('change', requestRender);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.8)); const dl = new THREE.DirectionalLight(0xffffff, 0.8); dl.position.set(20, 60, 40); scene.add(dl);
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x9fb5c9, 0.96));
+  const dl = new THREE.DirectionalLight(0xfff6e5, 0.72); dl.position.set(45, 95, 60); scene.add(dl);
+  const rim = new THREE.DirectionalLight(0xdbeafe, 0.34); rim.position.set(-60, 50, -55); scene.add(rim);
   raycaster = new THREE.Raycaster(); raycaster.params.Line.threshold = 0.25; pointer = new THREE.Vector2();
   const xs = d.holders.map((h) => h.x); const xmin = Math.min(...xs) - 3; const xmax = Math.max(...xs) + 3;
   state.bounds = { xmin, xmax };
@@ -238,20 +347,60 @@ function buildScene() {
   }
   scene.children.forEach((o) => { if (!o.isLight && o !== yearPlane) treeObjs.push(o); });
   buildCluster();
+  if (state.mathPack?.available) {
+    mathCluster = createMathCluster3D(THREE, CSS2DObject, d, state.mathPack, css);
+    scene.add(mathCluster.root);
+  }
   preset('depan');
   addEventListener('resize', onResize);
-  renderer.domElement.addEventListener('pointermove', onMove);
+  renderer.domElement.addEventListener('pointermove', onMoveThrottled);
   renderer.domElement.addEventListener('click', onClick);
   renderer.setAnimationLoop(() => {
+    let animating = false;
+    if (flyAnim) {
+      const now = performance.now();
+      const t = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      camera.position.lerpVectors(flyAnim.fromPos, flyAnim.toPos, ease);
+      controls.target.lerpVectors(flyAnim.fromTgt, flyAnim.toTgt, ease);
+      if (t >= 1) flyAnim = null;
+      else animating = true;
+      needsRender = true;
+    }
     const moved = controls.update();
-    if (!needsRender && !moved) return;
+    if (!needsRender && !moved && !animating) return;
     needsRender = false;
+    if (state.mode === 'cluster' && mathCluster) {
+      const blooming = mathCluster.orientBillboardsAndLod(camera, controls.target);
+      if (blooming) needsRender = true;
+    }
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
     updateRuler();
-    layoutClusterLabels();
+    if (!(state.mode === 'cluster' && mathCluster)) layoutClusterLabels();
     declutterColumnLabels();
+    updateZoomReadout();
   });
+}
+function flyTo(targetVec, camPosVec, dur = 420) {
+  if (!camera || !controls) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || dur <= 0) {
+    flyAnim = null;
+    controls.target.copy(targetVec);
+    camera.position.copy(camPosVec);
+    controls.update();
+    requestRender();
+    return;
+  }
+  flyAnim = {
+    t0: performance.now(),
+    dur,
+    fromPos: camera.position.clone(),
+    toPos: camPosVec.clone(),
+    fromTgt: controls.target.clone(),
+    toTgt: targetVec.clone(),
+  };
+  requestRender();
 }
 // Penggaris nama wilayah 1 baris (5 Zona di Klaster tempat; atau garis gelar di mode pohon).
 let rulerItems = []; let rulerKey = '';
@@ -278,10 +427,8 @@ function focusZone(zoneId) {
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
       const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
       const span = Math.max(48, Math.max(...xs) - Math.min(...xs) + 18);
-      const cy = (d.span.min + d.span.max) / 2 - d.years.min;
-      camera.position.set(cx, cy + 4, span * 0.95 + 16);
-      controls.target.set(cx, cy, cz);
-      controls.update();
+      const cy = mathCluster ? mathCluster.yearToY(state.year ?? 1705) : ((d.span.min + d.span.max) / 2 - d.years.min);
+      flyTo(new THREE.Vector3(cx, cy, cz), new THREE.Vector3(cx, cy + 8, span * 0.92 + 22));
       syncPanSlider();
     }
   }
@@ -293,7 +440,7 @@ function focusZone(zoneId) {
  * sudah ditempatkan (celah 3 px) diredupkan (kelas `dim`, tetap ada di DOM); label itu muncul lagi saat kamera diperbesar sampai tidak menabrak,
  * atau saat dipilih. Hanya mode pohon 3D; mode klaster memakai `layoutClusterLabels`.
  */
-let declutterKey = ''; const labelSize = new Map();
+let declutterKey = ''; const labelSize = new WeakMap();
 function declutterColumnLabels() {
   if (!camera || !state.data || state.mode === 'cluster' || state.view !== '3d') return;
   const host = $('canvas-host'); if (!host) return;
@@ -636,9 +783,45 @@ function buildCluster() {
   cAtt = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.28), new THREE.MeshStandardMaterial({ color: 0xffffff }), Math.max(1, d.attestations.length));
   d.attestations.forEach((a, i) => { m.makeTranslation(a.cluster.x, a.cluster.y, a.cluster.z); cAtt.setMatrixAt(i, m); cAtt.setColorAt(i, new THREE.Color(attColor(a, false))); });
   cAtt.userData = { kind: 'c-att' }; clusterGroup.add(cAtt); pickables.push(cAtt);
-  cHold = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }), Math.max(1, d.holders.length));
+  cHold = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 }), Math.max(1, d.holders.length));
   d.holders.forEach((h, i) => { m.makeTranslation(h.cluster.x, h.cluster.y, h.cluster.z); cHold.setMatrixAt(i, m); cHold.setColorAt(i, new THREE.Color(holderLayer(h) === 'LOCAL_GELAR' ? css('--local') : css('--l1'))); });
-  cHold.userData = { kind: 'c-hold' }; clusterGroup.add(cHold); pickables.push(cHold);
+  cHold.userData = { kind: 'c-hold' }; cHold.visible = false; clusterGroup.add(cHold);
+  cHoldSprites = new THREE.Group();
+  const cellIdx = new Map();
+  d.holders.forEach((h) => {
+    const ckey = `${h.place_id}|${h.period[0]}`;
+    const k = cellIdx.get(ckey) || 0;
+    cellIdx.set(ckey, k + 1);
+    const pl = d.plById.get(h.place_id);
+    const bx = pl ? pl.slot_x : h.cluster.x;
+    const bz = pl ? pl.lane_z : h.cluster.z;
+    const rad = k === 0 ? 0 : Math.min(4.2, 1.15 * Math.sqrt(k));
+    const ang = k * 2.39996;
+    const sx = bx + rad * Math.cos(ang);
+    const sz = bz + rad * Math.sin(ang);
+    const role = classifyGeniRole(h);
+    const mat = new THREE.SpriteMaterial({ map: makeGeniSpriteTexture(THREE, role), transparent: true, opacity: 0.92, depthTest: true });
+    const sp = new THREE.Sprite(mat);
+    sp.position.set(sx, h.cluster.y, sz);
+    sp.scale.setScalar(2.0);
+    sp.userData = { kind: 'holder', id: h.id, role, sx, sz };
+    cHoldSprites.add(sp);
+    pickables.push(sp);
+    spriteObj.set(h.id, sp);
+  });
+  clusterGroup.add(cHoldSprites);
+  eraBandsGroup = new THREE.Group();
+  for (const eb of ERA_BANDS) {
+    const ey = eb.year - d.years.min;
+    const pts = [new THREE.Vector3(-24, ey, 4), new THREE.Vector3(154, ey, 4)];
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: eb.color, dashSize: 2.2, gapSize: 1.4, transparent: true, opacity: 0.55 }));
+    ln.computeLineDistances();
+    eraBandsGroup.add(ln);
+    const lb = label(eb.label, 'era-band', new THREE.Vector3(-25, ey + 0.6, 4));
+    lb.element.style.borderLeft = `3px solid ${eb.color}`;
+    eraBandsGroup.add(lb);
+  }
+  clusterGroup.add(eraBandsGroup);
   const gv2List = d.graph_v2_cluster_nodes || [];
   if (gv2List.length) {
     cGv2 = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.38), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.88 }), gv2List.length);
@@ -659,14 +842,154 @@ function buildCluster() {
     const line = new THREE.Line(geo, mat); line.computeLineDistances(); line.userData = { kind: 'edge', id: e.id }; clusterGroup.add(line); pickables.push(line); clusterEdges.push({ line, e });
   }
 }
+function closeMapRanjiPopover() {
+  const pop = $('map-ranji-popover');
+  if (pop) pop.hidden = true;
+}
+function openMapRanjiPopover(regionId, highlightHid = null) {
+  const pop = $('map-ranji-popover');
+  if (!pop || !state.data) return;
+  if (!popGeniView) {
+    popGeniView = createGeniTreeView(pop, state.data, {
+      onSelectHolder: (hid) => focus(hid, true),
+      onClose: () => closeMapRanjiPopover(),
+      onExpandFull: (rid) => {
+        closeMapRanjiPopover();
+        setMode('geni', true);
+        if (rid) geniView?.selectRegion(rid);
+      },
+      onCrossRegionJump: (fromReg, toReg, targetHid, bridgeId) => {
+        // Sorot busur penghubung di Peta Sumatera 3D di latar, lalu buka wilayah tujuan di popover!
+        const b = mapView?.highlightRegionPair(fromReg, toReg) || (bridgeId ? mapView?.bridgeById.get(bridgeId) : null);
+        if (b) {
+          openRightPanel(null, renderBridgePanel(b), true);
+          wirePanelLinks();
+          $('panel-body').querySelectorAll('[data-open-region]').forEach((btn) => btn.addEventListener('click', () => openMapRanjiPopover(btn.dataset.openRegion)));
+        }
+        openMapRanjiPopover(toReg, targetHid || null);
+        if (targetHid) focus(targetHid, true);
+      },
+      onSelectTamboInst: (inst) => { openRightPanel(null, renderTamboInstPanel(inst), true); wirePanelLinks(); },
+      onSelectTamboLink: (lk) => { openRightPanel(null, renderTamboLinkPanel(lk), true); wirePanelLinks(); },
+    }, state.mathPack, { embedded: true });
+  }
+  pop.hidden = false;
+  requestAnimationFrame(() => {
+    popGeniView.selectRegion(regionId, highlightHid);
+    if (state.year != null) popGeniView.setYear(state.year);
+  });
+}
+function ensureMapView() {
+  if (mapView || !state.data || !state.mathPack?.sumatra_map) return;
+  const mh = $('map-libre-mount') || $('map-host');
+  if (!mh) return;
+  mapView = createSumatraMapLibre3D(mh, state.data, state.mathPack, {
+    onSelectRegion: (reg) => {
+      // Tetap di atas Peta Sumatera 3D -> buka Floating Ranji Popover besar + ringkasan wilayah di panel kanan
+      openMapRanjiPopover(reg.id);
+      openRightPanel(null, renderRegionPanel(reg), true);
+      wirePanelLinks();
+      $('btn-open-region-tree')?.addEventListener('click', () => { closeMapRanjiPopover(); setMode('geni', true); geniView?.selectRegion(reg.id); });
+      $('btn-reset-region')?.addEventListener('click', () => { closeMapRanjiPopover(); mapView?.fitAll(); });
+      $('panel-body').querySelectorAll('[data-open-bridge]').forEach((b) => b.addEventListener('click', () => focusBridge(b.dataset.openBridge)));
+    },
+    onSelectBridge: (b) => {
+      if (!b) return;
+      openRightPanel(null, renderBridgePanel(b), true);
+      wirePanelLinks();
+      $('panel-body').querySelectorAll('[data-open-region]').forEach((btn) => btn.addEventListener('click', () => {
+        mapView?.focusRegion(btn.dataset.openRegion);
+        openMapRanjiPopover(btn.dataset.openRegion);
+      }));
+    },
+    onSelectTamboInst: (inst) => { openRightPanel(null, renderTamboInstPanel(inst), true); wirePanelLinks(); },
+    onSelectTamboLink: (lk) => { openRightPanel(null, renderTamboLinkPanel(lk), true); wirePanelLinks(); },
+    onBackgroundClick: () => closeMapRanjiPopover(),
+    onZoomChange: (pct) => { const zp = $('zoom-pct'); if (zp && state.mode === 'cluster') zp.textContent = `${pct}%`; },
+  });
+}
+function ensureGeniView() {
+  if (geniView || !state.data) return;
+  const gh = $('geni-host');
+  if (!gh) return;
+  geniView = createGeniTreeView(gh, state.data, {
+    onSelectHolder: (hid) => focus(hid, true),
+    onSelectTamboInst: (inst) => { openRightPanel(null, renderTamboInstPanel(inst), true); wirePanelLinks(); },
+    onSelectTamboLink: (lk) => { openRightPanel(null, renderTamboLinkPanel(lk), true); wirePanelLinks(); },
+    onZoomChange: (pct) => { const zp = $('zoom-pct'); if (zp && state.mode === 'geni') zp.textContent = `${pct}%`; },
+    onBackToMap: () => setMode('cluster', true),
+    onCrossRegionJump: (_fromReg, toReg, targetHid) => {
+      geniView?.selectRegion(toReg, targetHid || null);
+      if (targetHid) focus(targetHid, true);
+    },
+  }, state.mathPack);
+  if (state.year != null) geniView.setYear(state.year);
+}
+function updateZoomReadout() {
+  const zp = $('zoom-pct');
+  if (!zp) return;
+  if (state.mode === 'geni' && geniView) {
+    zp.textContent = `${geniView.getZoomPct()}%`;
+  } else if (state.mode === 'cluster' && mapView) {
+    zp.textContent = `${mapView.getZoomPct()}%`;
+  } else if (camera && controls) {
+    const dist = Math.max(1, camera.position.distanceTo(controls.target));
+    zp.textContent = `${Math.round((baseZoomDist / dist) * 100)}%`;
+  }
+}
 function setMode(mode, push = true) {
-  state.mode = mode; document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
-  document.querySelector('.sidebar')?.classList.toggle('cluster-first', mode === 'cluster');
-  if (state.view !== '3d' && state.webgl) setView('3d', false);
-  rulerKey = '';
-  syncPanBounds();
-  if (camera) preset(state.preset || 'depan');
-  highlight(); if (push) syncUrl();
+  const isGeni = mode === 'geni';
+  const isMap = mode === 'cluster';
+  state.mode = isGeni ? 'geni' : isMap ? 'cluster' : 'title';
+  document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === state.mode));
+  document.querySelector('.sidebar')?.classList.toggle('cluster-first', state.mode === 'cluster');
+  if (!isGeni && state.view !== '3d' && state.webgl) setView('3d', false);
+  if (isGeni && state.view !== '3d') {
+    $('table-host').hidden = true;
+    $('offices-host').hidden = true;
+    state.view = '3d';
+  }
+  const useMapLibre = isMap && !!window.maplibregl && !!state.mathPack?.sumatra_map;
+  if (useMapLibre) ensureMapView();
+  const gh = $('geni-host');
+  const mh = $('map-host');
+  const ch = $('canvas-host');
+  const ruler = $('place-ruler');
+  const pan = document.querySelector('.pan-bar');
+  const presets = $('seg-cam-presets');
+  const hint = $('hint');
+  if (gh) gh.hidden = !isGeni;
+  if (mh) mh.hidden = !useMapLibre;
+  if (ch) ch.hidden = isGeni || useMapLibre;
+  if (ruler) ruler.hidden = isGeni || useMapLibre;
+  if (pan) pan.hidden = isGeni || useMapLibre;
+  if (presets) presets.hidden = isGeni;
+  if (hint) hint.hidden = isGeni || useMapLibre;
+  const qf = $('quick-focus-bar');
+  if (qf) qf.hidden = isGeni;
+  const mc = $('math-ctrl-bar');
+  if (mc) mc.hidden = !isMap;
+  const ab = $('awam-bar');
+  if (ab) ab.hidden = isGeni || state.audience !== 'awam';
+  const cam = document.querySelector('.cam-bar');
+  if (cam) cam.hidden = false;
+  if (isGeni) {
+    ensureGeniView();
+    requestAnimationFrame(() => { geniView?.fit(); updateZoomReadout(); });
+  } else if (useMapLibre) {
+    requestAnimationFrame(() => { mapView?.resize(); updateZoomReadout(); });
+    highlight();
+  } else {
+    rulerKey = '';
+    syncPanBounds();
+    if (camera) {
+      preset(state.preset || 'depan');
+      baseZoomDist = Math.max(20, camera.position.distanceTo(controls.target));
+    }
+    highlight();
+    updateZoomReadout();
+  }
+  if (push) syncUrl();
 }
 function attColor(a, active) {
   const base = a.layer === 'L1_VOC_TERM' ? css('--l1') : a.layer === 'LOCAL_FORMULA' ? css('--local') : css('--oth');
@@ -711,15 +1034,33 @@ function titleFrameForYear(y) {
 }
 function preset(name) {
   state.preset = name;
+  if (state.mode === 'cluster' && mapView) {
+    mapView.setPreset(name);
+    document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active', b.dataset.preset === name));
+    return;
+  }
   if (!camera) return; const d = state.data;
   if (state.mode === 'cluster') {
-    const { xmin, xmax } = { xmin: -18, xmax: 156 };
-    const cx = (xmin + xmax) / 2;
-    const cy = (d.span.min + d.span.max) / 2 - d.years.min;
-    const cz = -4; const span = xmax - xmin;
-    const pos = { depan: [cx, cy + 4, span * 0.95 + 12], samping: [xmax + span * 0.75, cy + 6, cz + 6], miring: [cx + span * 0.55, cy + span * 0.45, span * 0.75] }[name] || [cx, cy, 60];
-    camera.position.set(...pos); controls.target.set(cx, cy, cz); controls.update();
-    syncPanSlider(); declutterKey = '';
+    if (mathCluster && state.mathPack?.sumatra_map) {
+      const anyOpen = mathCluster.expandedRegions?.size > 0;
+      const cy = anyOpen ? 22 : 4;
+      const presets = {
+        depan: { tgt: [0, cy, -6], pos: [0, anyOpen ? 76 : 92, anyOpen ? 124 : 118] },
+        samping: { tgt: [0, cy + 10, -4], pos: [128, 44, 26] },
+        miring: { tgt: [0, 4, -6], pos: [-10, 148, 48] },
+      };
+      const pr = presets[name] || presets.depan;
+      flyTo(new THREE.Vector3(...pr.tgt), new THREE.Vector3(...pr.pos), 420);
+      syncPanSlider(); declutterKey = '';
+    } else {
+      const { xmin, xmax } = { xmin: -18, xmax: 156 };
+      const cx = (xmin + xmax) / 2;
+      const cy = mathCluster ? mathCluster.yearToY(1705) : ((d.span.min + d.span.max) / 2 - d.years.min);
+      const cz = -4; const span = xmax - xmin;
+      const pos = { depan: [cx, cy + 6, span * 0.88 + 14], samping: [xmax + span * 0.65, cy + 8, cz + 6], miring: [cx + span * 0.45, cy + span * 0.35, span * 0.68] }[name] || [cx, cy, 60];
+      flyTo(new THREE.Vector3(cx, cy, cz), new THREE.Vector3(...pos), 340);
+      syncPanSlider(); declutterKey = '';
+    }
   } else {
     const { xmin, xmax, cy } = titleFrameForYear(state.year ?? 1663);
     const cx = (xmin + xmax) / 2; const cz = (d.layout.z_local + d.layout.z_exonym) / 2;
@@ -735,8 +1076,30 @@ function preset(name) {
   }
   document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active', b.dataset.preset === name));
 }
-function zoom(f) { if (!camera) return; const v = camera.position.clone().sub(controls.target).multiplyScalar(f); camera.position.copy(controls.target.clone().add(v)); controls.update(); }
+function zoom(f) {
+  if (state.mode === 'geni' && geniView) {
+    if (f < 1) geniView.zoomIn();
+    else geniView.zoomOut();
+    updateZoomReadout();
+    return;
+  }
+  if (state.mode === 'cluster' && mapView) {
+    if (f < 1) mapView.zoomIn();
+    else mapView.zoomOut();
+    updateZoomReadout();
+    return;
+  }
+  if (!camera) return;
+  const v = camera.position.clone().sub(controls.target).multiplyScalar(f);
+  const len = Math.max(10, Math.min(280, v.length()));
+  v.setLength(len);
+  camera.position.copy(controls.target.clone().add(v));
+  controls.update();
+  updateZoomReadout();
+  requestRender();
+}
 function onResize() {
+  if (mapView && state.mode === 'cluster') mapView.resize();
   const host = $('canvas-host'); if (!camera || !host.clientWidth) return;
   camera.aspect = host.clientWidth / host.clientHeight; camera.updateProjectionMatrix();
   renderer.setSize(host.clientWidth, host.clientHeight); labelRenderer.setSize(host.clientWidth, host.clientHeight);
@@ -747,22 +1110,254 @@ function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible && (o.userData.kind !== 'c-att' && o.userData.kind !== 'c-hold' && o.userData.kind !== 'c-gv2' || state.mode === 'cluster') && (state.mode === 'cluster' ? (o.userData.kind === 'c-att' || o.userData.kind === 'c-hold' || o.userData.kind === 'c-gv2' || o.userData.kind === 'edge') : o.userData.kind !== 'c-att' && o.userData.kind !== 'c-hold' && o.userData.kind !== 'c-gv2')), false).find((i) => i.object.userData.id || i.object.userData.kind === 'attest' || i.object.userData.kind === 'c-att' || i.object.userData.kind === 'c-hold' || i.object.userData.kind === 'c-gv2');
+  if (state.mode === 'cluster' && mathCluster) {
+    return mathCluster.pick(raycaster);
+  }
+  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible && (o.userData.kind !== 'c-att' && o.userData.kind !== 'c-gv2' || state.mode === 'cluster') && (state.mode === 'cluster' ? (o.userData.kind === 'c-att' || o.userData.kind === 'c-gv2' || o.userData.kind === 'edge' || o.userData.kind === 'holder') : o.userData.kind !== 'c-att' && o.userData.kind !== 'c-gv2')), false).find((i) => i.object.userData.id || i.object.userData.kind === 'attest' || i.object.userData.kind === 'c-att' || i.object.userData.kind === 'c-gv2');
   if (!hit) return null;
   if (hit.object.userData.kind === 'attest') return { kind: 'attest', id: state.data.attestations[hit.instanceId].id };
   if (hit.object.userData.kind === 'c-att') return { kind: 'attest', id: state.data.attestations[hit.instanceId].id };
-  if (hit.object.userData.kind === 'c-hold') return { kind: 'holder', id: state.data.holders[hit.instanceId].id };
   if (hit.object.userData.kind === 'c-gv2') return { kind: 'gv2', id: state.data.graph_v2_cluster_nodes[hit.instanceId].id };
   return hit.object.userData;
 }
+function onMoveThrottled(ev) {
+  pendingMoveEv = ev;
+  if (hoverRaf) return;
+  hoverRaf = requestAnimationFrame(() => {
+    hoverRaf = 0;
+    if (pendingMoveEv) onMove(pendingMoveEv);
+  });
+}
 function onMove(ev) {
   const u = pick(ev); const tip = $('hover');
+  if (state.mode === 'cluster' && mathCluster) {
+    mathCluster.setHoverEgo(u?.kind === 'holder' ? u.id : null);
+    requestRender();
+  }
   if (!u) { tip.hidden = true; renderer.domElement.style.cursor = ''; return; }
   renderer.domElement.style.cursor = 'pointer'; const d = state.data; const r = $('canvas-host').getBoundingClientRect();
-  tip.textContent = u.kind === 'attest' ? `${d.aById.get(u.id).actor} · ${d.aById.get(u.id).year} · ${d.aById.get(u.id).place}` : u.kind === 'holder' ? `${d.hById.get(u.id).label} (${periodText(d.hById.get(u.id).period)})` : u.kind === 'gv2' ? `${d.gv2ById.get(u.id).label} (${d.gv2ById.get(u.id).year} · ${d.gv2ById.get(u.id).epistemic_tier})` : u.kind === 'title' ? d.tById.get(u.id).label + ' (garis gelar)' : (EDGE_LABEL[d.edges.find((e) => e.id === u.id).type] || u.id);
-  tip.style.left = ev.clientX - r.left + 12 + 'px'; tip.style.top = ev.clientY - r.top + 12 + 'px'; tip.hidden = false;
+  if (u.kind === 'region') {
+    const reg = u.region;
+    tip.innerHTML = `<div class="geni-hover"><div><strong>${esc(reg.label)}</strong><br><small style="color:${reg.color}">${reg.n_holders} pemegang · ${reg.year_min}–${reg.year_max} · klik untuk fokus wilayah</small></div></div>`;
+  } else if (u.kind === 'bridge') {
+    const b = u.bridge;
+    const ra = mathCluster?.regionById?.get(b.from_region)?.short || b.from_region;
+    const rb = mathCluster?.regionById?.get(b.to_region)?.short || b.to_region;
+    tip.innerHTML = `<div class="geni-hover"><div><strong>Jembatan ${esc(ra)} ↔ ${esc(rb)}</strong><br><small style="color:#db2777">${b.kin_count} kerabat · ${b.mobility_count} kandidat · klik untuk kutipan</small></div></div>`;
+  } else if (u.kind === 'supernode') {
+    const cl = u.cluster;
+    const pl = d.plById.get(cl.place_id)?.label || cl.place_id;
+    tip.innerHTML = `<div class="geni-hover"><div><strong>Klaster Isolat · ${esc(pl)}</strong><br><small style="color:#0d9488">${cl.n} pemegang · ${cl.year_min}–${cl.year_max} · klik untuk membuka daftar</small></div></div>`;
+  } else if (u.kind === 'holder') {
+    const h = d.hById.get(u.id);
+    const roleId = classifyGeniRole(h);
+    const role = GENI_ROLES[roleId];
+    const m = state.mathPack?.holders_math3d?.[h.id];
+    const trkTxt = m?.track_id ? ` · ${m.track_id}` : '';
+    tip.innerHTML = `<div class="geni-hover">${geniAvatarSvg(roleId, 28)}<div><strong>${esc(h.label)}</strong><br><small style="color:${role.color}">${esc(role.label)} · ${esc(periodText(h.period))}${esc(trkTxt)}</small></div></div>`;
+  } else {
+    tip.textContent = u.kind === 'attest' ? `${d.aById.get(u.id).actor} · ${d.aById.get(u.id).year} · ${d.aById.get(u.id).place}` : u.kind === 'gv2' ? `${d.gv2ById.get(u.id).label} (${d.gv2ById.get(u.id).year} · ${d.gv2ById.get(u.id).epistemic_tier})` : u.kind === 'title' ? d.tById.get(u.id).label + ' (garis gelar)' : (EDGE_LABEL[d.edges.find((e) => e.id === u.id).type] || u.id);
+  }
+  tip.style.left = Math.min($('stage').clientWidth - 260, ev.clientX - r.left + 12) + 'px';
+  tip.style.top = ev.clientY - r.top + 12 + 'px';
+  tip.hidden = false;
 }
-function onClick(ev) { const u = pick(ev); if (u) focus(u.id); }
+function renderSupernodePanel(cl) {
+  const d = state.data;
+  const pl = d.plById.get(cl.place_id)?.label || cl.place_id;
+  const items = (cl.holder_ids || []).map((hid) => {
+    const h = d.hById.get(hid);
+    return h ? `<li><a href="#" data-focus="${esc(h.id)}">${periodText(h.period)} · ${esc(h.label)}</a></li>` : '';
+  }).join('');
+  return `<h2>Super-Node Isolat · ${esc(pl)}</h2>
+    <p class="muted">Pengelompokan <i>Complete-Linkage</i> (rentang ≤ 10 thn) untuk mengurangi kepadatan visual 3D secara non-destruktif; setiap atestasi tetap terpisah.</p>
+    <dl class="kv"><dt>ID Klaster</dt><dd>${esc(cl.id)}</dd><dt>Anggota</dt><dd>${cl.n} pemegang</dd><dt>Rentang</dt><dd>${cl.year_min}–${cl.year_max}</dd><dt>Jabatan/Kelompok</dt><dd>${esc(cl.role_key)}</dd></dl>
+    <h3>Daftar Atestasi (${cl.n})</h3><ul>${items}</ul>`;
+}
+function renderRegionPanel(reg) {
+  const d = state.data;
+  const relBridges = (mathCluster?.bridges || []).filter(
+    (b) => (b.from_region === reg.id || b.to_region === reg.id) && (b.kin_count + b.mobility_count > 0),
+  );
+  const bridgeHtml = relBridges.length
+    ? relBridges.map((b) => {
+        const oid = b.from_region === reg.id ? b.to_region : b.from_region;
+        const other = mathCluster.regionById.get(oid);
+        return `<button type="button" class="bridge-card-btn" data-open-bridge="${esc(b.id)}">
+          <span><b>↔ ${esc(other?.short || oid)}</b></span>
+          <span class="muted">${b.kin_count} kerabat · ${b.mobility_count} kandidat</span>
+        </button>`;
+      }).join('')
+    : '<p class="muted">Belum ada sisi kerabat atau kandidat mobilitas lintas-wilayah dari gugus ini.</p>';
+  const hItems = (reg.holder_ids || []).slice(0, 60).map((hid) => {
+    const h = d.hById.get(hid);
+    return h ? `<li><a href="#" data-focus="${esc(h.id)}">${periodText(h.period)} · ${esc(h.label)}</a></li>` : '';
+  }).join('');
+  return `<h2>Wilayah · ${esc(reg.label)}</h2>
+    <dl class="kv"><dt>Koordinat Geografis</dt><dd>${reg.lat.toFixed(2)}°, ${reg.lon.toFixed(2)}°</dd>
+    <dt>Pemegang Terpetakan</dt><dd>${reg.n_holders} pemegang (${reg.year_min}–${reg.year_max})</dd></dl>
+    <p><button type="button" class="rp-jump" id="btn-open-region-tree">Buka Pohon Ranji ${esc(reg.short)} (Bebas Tumpukan)</button>
+    <button type="button" class="rp-jump" id="btn-reset-region">← Seluruh Peta Sumatera</button></p>
+    <h3>Jembatan Keterhubungan Lintas Wilayah (${relBridges.length})</h3>
+    <div>${bridgeHtml}</div>
+    <h3>Tokoh di Wilayah Ini (${reg.n_holders}${reg.n_holders > 60 ? ', menampilkan 60 pertama' : ''})</h3>
+    <ul>${hItems}</ul>`;
+}
+function renderBridgePanel(b) {
+  const d = state.data;
+  const ra = mathCluster?.regionById?.get(b.from_region);
+  const rb = mathCluster?.regionById?.get(b.to_region);
+  const kinHtml = (b.kin_edges || []).map((k) => {
+    const ha = d.hById.get(k.from);
+    const hb = d.hById.get(k.to);
+    const edgeObjFull = d.edges.find((x) => x.id === k.id);
+    return `<div class="bridge-card">
+      <div><b>${esc(REL_LABEL[k.rel] || k.rel)}</b>${k.term ? ` <span class="muted">(${esc(k.term)})</span>` : ''}</div>
+      <div><a href="#" data-focus="${esc(k.from)}">${ha ? `${periodText(ha.period)} · ${esc(ha.label)}` : esc(k.from)}</a> ↔ <a href="#" data-focus="${esc(k.to)}">${hb ? `${periodText(hb.period)} · ${esc(hb.label)}` : esc(k.to)}</a></div>
+      ${edgeObjFull?.quote ? `<blockquote lang="nl" style="margin:5px 0 0">“${esc(edgeObjFull.quote.slice(0, 220))}${edgeObjFull.quote.length > 220 ? '…' : ''}”<span class="loc">${esc(locText(edgeObjFull.locator))}</span></blockquote>` : ''}
+    </div>`;
+  }).join('');
+  const mobHtml = (b.mobility_pairs || []).map((m) => {
+    const ha = d.hById.get(m.holder_a);
+    const hb = d.hById.get(m.holder_b);
+    return `<li><a href="#" data-focus="${esc(m.holder_a)}">${ha ? `${periodText(ha.period)} · ${esc(ha.label)}` : esc(m.holder_a)}</a> ↔ <a href="#" data-focus="${esc(m.holder_b)}">${hb ? `${periodText(hb.period)} · ${esc(hb.label)}` : esc(m.holder_b)}</a> <span class="muted">(kandidat P=${Number(m.prob || 0).toFixed(2)})</span></li>`;
+  }).join('');
+  return `<h2>Jembatan ${esc(ra?.short || b.from_region)} ↔ ${esc(rb?.short || b.to_region)}</h2>
+    <p class="muted">Menampilkan keterhubungan yang benar-benar tercatat antar kedua wilayah pada Peta Sumatera 3D.</p>
+    <p><button type="button" class="rp-jump" data-open-region="${esc(b.from_region)}">Fokus ${esc(ra?.short || b.from_region)}</button>
+    <button type="button" class="rp-jump" data-open-region="${esc(b.to_region)}">Fokus ${esc(rb?.short || b.to_region)}</button></p>
+    <h3>Keterhubungan Kerabat (${b.kin_count})</h3>${kinHtml || '<p class="muted">Tidak ada sisi kerabat langsung antar kedua wilayah.</p>'}
+    <h3>Kandidat Mobilitas / Pemegang Sama (${b.mobility_count})</h3>${mobHtml ? `<ul>${mobHtml}</ul>` : '<p class="muted">Tidak ada kandidat mobilitas tercatat.</p>'}`;
+}
+function renderTamboInstPanel(inst) {
+  if (!inst) return '';
+  const ep = inst.epistemic_layer === 'TAMBO_DAN_ARSIP' ? 'Tambo + Atestasi VOC' : 'Hanya Tambo / Tradisi Adat';
+  return `<h2>◆ ${esc(inst.label)}</h2>
+    <p class="warn">Lapis Pembanding Tambo / Adat (${esc(ep)}) — dipisahkan ketat dari simpul arsip sezaman VOC.</p>
+    <dl>
+      <dt>Kelompok</dt><dd>${esc(inst.group.replace(/_/g, ' '))}</dd>
+      <dt>Peran adat</dt><dd>${esc(inst.role)}</dd>
+      <dt>Uraian Tambo / Historiografi</dt><dd>${esc(inst.tambo_note)}</dd>
+      <dt>Uji Silang Arsip VOC (Abad XVII–XVIII)</dt><dd>${esc(inst.voc_contrast)}</dd>
+      <dt>Rujukan</dt><dd>${(inst.sources || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(' ')}</dd>
+    </dl>`;
+}
+function renderTamboLinkPanel(lk) {
+  if (!lk) return '';
+  return `<h2>⇢ ${esc(lk.label)}</h2>
+    <p class="warn">Lapis Pembanding Tambo / Adat (${esc(lk.status_badge.replace(/_/g, ' '))}) — bukan sisi kekerabatan biologis arsip VOC.</p>
+    <dl>
+      <dt>Klaim Tambo / Historiografi</dt><dd>${esc(lk.tambo_claim)}</dd>
+      <dt>Uji Silang Arsip VOC</dt><dd>${esc(lk.voc_evidence)}</dd>
+      <dt>Rujukan</dt><dd>${(lk.sources || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(' ')}</dd>
+    </dl>`;
+}
+function renderTamboOverviewPanel() {
+  const tl = state.mathPack?.tambo_adat_layer;
+  if (!tl) return '<h2>Lapis Tambo / Adat</h2><p class="muted">Belum tersedia.</p>';
+  const iRows = (tl.institutions || []).map((x) => `<li><b>◆ ${esc(x.label)}</b> <small class="muted">(${esc(x.epistemic_layer.replace(/_/g, ' '))})</small><br><small>${esc(x.voc_contrast)}</small></li>`).join('');
+  const lRows = (tl.doctrine_links || []).map((x) => `<li><b>⇢ ${esc(x.label)}</b> <span class="badge">${esc(x.status_badge.replace(/_/g, ' '))}</span><br><small>${esc(x.tambo_claim)}</small></li>`).join('');
+  return `<h2>Lapis Pembanding Tambo / Adat</h2>
+    <p class="warn">${esc(tl.epistemic_notice)}</p>
+    <h3>1. Rajo Tigo Selo &amp; Basa Ampek Balai (${tl.institutions.length})</h3><ul>${iRows}</ul>
+    <h3>2. Sapiah Balahan, Kuduang Karatan &amp; Rantau (${tl.doctrine_links.length})</h3><ul>${lRows}</ul>`;
+}
+function renderCleaningAuditPanel() {
+  const cc = state.mathPack?.category_cleaning;
+  const er = state.mathPack?.entity_resolution;
+  const cl = er?.candidate_cleaning;
+  if (!cc) return '<h2>Audit Pembersihan Kategori</h2><p class="muted">Data pemodelan matematis belum termuat.</p>';
+  const cnt = cc.counts || {};
+  const qRows = (cc.quarantined_holders || []).map((q) => {
+    const tag = q.status === 'QUARANTINE_EXTERNAL' ? 'Luar Sumbar' : 'Tak Tentu';
+    return `<li><a href="#" data-focus="${esc(q.holder_id)}">${periodText(q.period)} · ${esc(q.label)}</a> <span class="badge">${tag}</span><br><small class="muted">${esc(q.orig_place_id)} · P=${q.posterior} · H=${q.entropy_bits} bit — ${esc(q.reason)}</small></li>`;
+  }).join('');
+  const rRows = (cc.recovered_holders || []).slice(0, 18).map((r) =>
+    `<li><a href="#" data-focus="${esc(r.holder_id)}">${periodText(r.period)} · ${esc(r.label)}</a> → <b>${esc(r.region_id)}</b> <small class="muted">(P=${r.posterior}, H=${r.entropy_bits}b)</small></li>`,
+  ).join('');
+  const pCounts = cl?.pruned_counts || {};
+  const pSummary = Object.entries(pCounts).map(([k, v]) => `<li><code>${esc(k)}</code>: <b>${v}</b> pasangan</li>`).join('');
+  const pRows = (cl?.pruned_candidates || []).slice(0, 14).map((p) =>
+    `<li><a href="#" data-focus="${esc(p.holder_a)}">${esc(p.label_a)} (${esc(p.period_a)})</a> ↔ <a href="#" data-focus="${esc(p.holder_b)}">${esc(p.label_b)} (${esc(p.period_b)})</a><br><small class="muted">${esc(p.prune_reason)} — ${esc(p.reason)}</small></li>`,
+  ).join('');
+  return `<h2>Audit Pembersihan Matematis</h2>
+    <p class="muted">Non-destruktif: korpus arsip tetap utuh (${cnt.total_holders} pemegang), namun simpul di luar kategori &amp; kandidat homonim gelar dibersihkan dari Peta Sumatera 3D.</p>
+    <dl>
+      <dt>Wilayah aktif</dt><dd><b>${cnt.active_regions}</b> wilayah geografis murni (pin samudera <em>Pesisir Umum</em> dihapus)</dd>
+      <dt>Tokoh terpetakan</dt><dd><b>${cnt.active_total}</b> (${cnt.active_canon} kanonik + ${cnt.active_recovered} dipulihkan oleh Model 1 Bayesian, P ≥ 0,85 &amp; H ≤ 0,80 bit)</dd>
+      <dt>Karantina non-peta</dt><dd><b>${cnt.quarantined_total}</b> (${cnt.quarantine_external} entitas luar Aceh/Perak/Johor/Jambi/Palembang + ${cnt.quarantine_unlocalized} tak tentu)</dd>
+      <dt>Kandidat lintas-wilayah disaring</dt><dd><b>${cl?.pruned_total ?? 0}</b> pasangan semu dibersihkan (Model 2: Entropi Spasial H<sub>adj</sub> &amp; Kernel Spasio-Temporal K); tersisa <b>${(er?.tier3_cross_place_mobility || []).length}</b> kandidat mobilitas terukur</dd>
+    </dl>
+    <h3>1. Entri Karantina Luar Kategori (${cnt.quarantined_total})</h3>
+    <ul>${qRows || '<li class="muted">Tidak ada</li>'}</ul>
+    <h3>2. Kandidat Lintas-Wilayah yang Dibersihkan (${cl?.pruned_total ?? 0})</h3>
+    <ul>${pSummary}</ul>
+    <details><summary>Daftar pasangan kandidat yang dibersihkan (${Math.min(14, (cl?.pruned_candidates || []).length)} dari ${cl?.pruned_total ?? 0})</summary><ul>${pRows}</ul></details>
+    <details><summary>Sampel tokoh yang dipulihkan dari PLACE:UMUM / PLACE:LUAR (${Math.min(18, (cc.recovered_holders || []).length)} dari ${cnt.active_recovered})</summary><ul>${rRows}</ul></details>`;
+}
+function focusRegion(regionId, forceOpen = null) {
+  if (!mathCluster) return;
+  if (!regionId || regionId === 'ALL') {
+    mathCluster.collapseAllRegions();
+    state.place = null;
+    state.focus = null;
+    preset('depan');
+    highlight();
+    return;
+  }
+  const reg = mathCluster.regionById.get(regionId);
+  if (!reg) return;
+  const nowOpen = mathCluster.toggleRegion(regionId, forceOpen);
+  state.focus = null;
+  state.place = null;
+  if (nowOpen) {
+    flyTo(new THREE.Vector3(reg.x, 18, reg.z), new THREE.Vector3(reg.x, 44, reg.z + 52), 460);
+    openRightPanel(null, renderRegionPanel(reg), true);
+    wirePanelLinks();
+    $('btn-reset-region')?.addEventListener('click', () => focusRegion('ALL'));
+    $('panel-body').querySelectorAll('[data-open-bridge]').forEach((b) => b.addEventListener('click', () => focusBridge(b.dataset.openBridge)));
+  } else if (mathCluster.expandedRegions.size === 0) {
+    preset('depan');
+  }
+  highlight();
+}
+function focusBridge(bridgeId) {
+  const src = mapView || mathCluster;
+  if (!src) return;
+  const b = src.bridgeById.get(bridgeId);
+  if (!b) return;
+  if (!mapView && mathCluster) {
+    mathCluster.toggleRegion(b.from_region, true);
+    mathCluster.toggleRegion(b.to_region, true);
+    const ra = mathCluster.regionById.get(b.from_region);
+    const rb = mathCluster.regionById.get(b.to_region);
+    if (ra && rb) {
+      const mx = (ra.x + rb.x) / 2;
+      const mz = (ra.z + rb.z) / 2;
+      const span = Math.max(52, Math.hypot(ra.x - rb.x, ra.z - rb.z) + 32);
+      flyTo(new THREE.Vector3(mx, 18, mz), new THREE.Vector3(mx, 48, mz + span * 0.88), 460);
+    }
+  }
+  openRightPanel(null, renderBridgePanel(b), true);
+  wirePanelLinks();
+  $('panel-body').querySelectorAll('[data-open-region]').forEach((btn) => btn.addEventListener('click', () => {
+    if (mapView) { setMode('geni', false); geniView?.selectRegion(btn.dataset.openRegion); }
+    else focusRegion(btn.dataset.openRegion, true);
+  }));
+  highlight();
+}
+function onClick(ev) {
+  const u = pick(ev);
+  if (!u) return;
+  if (u.kind === 'region') { focusRegion(u.id); return; }
+  if (u.kind === 'bridge') { focusBridge(u.id); return; }
+  if (u.kind === 'supernode') {
+    openRightPanel(null, renderSupernodePanel(u.cluster), true);
+    wirePanelLinks();
+    return;
+  }
+  focus(u.id);
+}
 
 // ---------------- panel bukti ----------------
 function evidenceHtml(list) { return (list || []).map((e) => `<blockquote lang="nl">“${esc(e.quote)}”<span class="loc">${esc(locText(e.locator))}</span></blockquote>`).join(''); }
@@ -940,8 +1535,26 @@ function renderHolder(h) {
     ${holderMulticlaimHtml(h.id)}
     ${grafKandidatHtml('holder', h)}
     ${holderTimelineHtml(h)}
+    ${holderMathProfileHtml(h)}
     ${crossreadSectionHtml(h.id)}
     ${secondaryHtml(h.id)}${linkList(d.edges.filter((e) => e.from === h.id || e.to === h.id), h.id)}`;
+}
+function holderMathProfileHtml(h) {
+  const mp = state.mathPack;
+  const m = mp?.holders_math3d?.[h.id];
+  if (!m) return '';
+  const er = mp.entity_resolution || {};
+  const trk = m.track_id ? (er.tier2_candidate_tracks || []).find((x) => x.track_id === m.track_id) : null;
+  const mob = (er.tier3_cross_place_mobility || []).filter((x) => x.holder_a === h.id || x.holder_b === h.id);
+  const trkHtml = trk
+    ? `<p><b>Jalur Tokoh Kandidat (${esc(trk.track_id)} · ${trk.year_min}–${trk.year_max}):</b> <span class="muted">kandidat Fellegi–Sunter, bukan penyatuan identitas</span></p><ul>${trk.holder_ids.filter((id) => id !== h.id).map((id) => { const x = state.data.hById.get(id); return x ? `<li><a href="#" data-focus="${esc(x.id)}">${periodText(x.period)} · ${esc(x.label)}</a></li>` : ''; }).join('')}</ul>`
+    : '';
+  const mobHtml = mob.length
+    ? `<p><b>Kandidat Lintas Tempat (Tier 3):</b></p><ul>${mob.slice(0, 6).map((r) => { const oid = r.holder_a === h.id ? r.holder_b : r.holder_a; const x = state.data.hById.get(oid); return x ? `<li><a href="#" data-focus="${esc(x.id)}">${periodText(x.period)} · ${esc(x.label)}</a> <span class="muted">(P=${r.fs_prob.toFixed(2)}, Δt=${r.dt} thn)</span></li>` : ''; }).join('')}</ul>`
+    : '';
+  return `<div class="math-profile-box"><h3>Profil Jejaring &amp; Deduplikasi</h3>
+    <div class="math-kv"><span>LOD L${m.lod_tier} (${m.lod_score})</span><span>k-core ${m.k_core}</span><span>PageRank ${m.pagerank}</span>${m.leiden_comm >= 0 ? `<span>Leiden #${m.leiden_comm}</span>` : ''}${m.participation > 0 ? `<span>Broker P=${m.participation}</span>` : ''}</div>
+    ${trkHtml}${mobHtml}</div>`;
 }
 function renderTitle(t) {
   const d = state.data; const hs = d.holders.filter((h) => h.title_line_id === t.id).sort((a, b) => a.period[0] - b.period[0]);
@@ -1047,42 +1660,125 @@ function renderMulticlaimPanel() {
     <p class="warn">Pemetaan ini memisahkan arena klaim gelar (Painan 1687, Rajo Duo Selo Limo Kaum–Suruaso, dan Indrapura–Menjuta) dari eksonim VOC 1674–1679 tanpa menyatukan individu biologis tanpa bukti tertulis.</p>
     ${multiclaimKeyserHtml({ showAuditTable: true })}`;
 }
-const AWAM_STORIES = [
-  { label: '1663 · Kontrak Painan', year: 1663, focus: 'PLACE:PAINAN', note: 'Belasan penguasa lokal pantai barat menjajaki perjanjian VOC melawan dominasi Aceh.' },
-  { label: '1679 · Surat Baros–Silebar', year: 1679, focus: 'PLACE:INDRAPURA', note: 'Klaim surat Zulthan Califatoela di Jakarta & batas yurisdiksi pesisir selatan.' },
-  { label: '1686 · 3 Klaim Keyser', year: 1686, panel: 'btn-multiclaim', note: 'Tiga klaim gelar raja bertemu: Painan, Rajo Duo Selo (Limo Kaum/Suruaso), dan Indrapura.' },
-  { label: '1703 · Enklave Salido', year: 1703, focus: 'PLACE:SILLIDA', note: 'Tambang emas Salido & Pulau Cingkuk dalam jaringan Sri Nara beserta sengketa dagang.' },
+const AWAM_TOUR = [
+  {
+    num: 1, era: '1663–1665', title: 'Kontrak Painan & Patahnya Kuasa Aceh',
+    year: 1663, focus: 'PLACE:PAINAN', lens: 'role',
+    summary: 'Sebelum kedatangan VOC, para panglima pesisir barat berada di bawah pengaruh Aceh. Melalui Perjanjian Painan (1663) dan pengusiran garnisun Aceh (1665), VOC mewarisi struktur Panglima di pesisir sambil berhadapan dengan dewan penghulu lokal.',
+    highlights: [
+      { id: 'PLACE:PAINAN', text: 'Painan & Banda Sapuluah: poros awal perjanjian pesisir selatan (1663).' },
+      { id: 'PLACE:SILLIDA', text: 'Salido: panglima Dato Siri Nara berdampingan dengan dewan 8 penghulu.' },
+    ],
+  },
+  {
+    num: 2, era: '1683–1687', title: 'Tiga Klaim Keyser, Limo Kaum, & Rantau Timur',
+    year: 1685, focus: 'PLACE:SIAK_KUANTAN', lens: 'role',
+    summary: 'Pada dekade 1680-an, Klaim gelar raja (Keyser / Jang de Pertuan) muncul serentak di beberapa arena (Painan, Indrapura, Suruaso, Limo Kaum). Sementara di Rantau Timur, Dato Bendahara Patapahan menjaga gerbang niaga Kampar–Siak dan melapor ke Pagaruyung.',
+    highlights: [
+      { id: 'H:DATO_BENDAHARA_PATAPAHAN_1683', text: 'Dato Bendahara Patapahan (1683): menolak surat Johor dan melapor ke Pagaruyung.' },
+      { id: 'PLACE:LIMO_KAUM', text: 'Limo Kaum (1687): Rajo Duo Selo menjaga perimbangan kuasa (het tegen wigt) di Darek.' },
+      { id: 'H:NACHODA_INTCHE_ALAM_AIR_HAJI_1685', text: 'Air Haji (1685): Nachoda Intche Alam ditetapkan sebagai Radja Air Haji bersama 4 mantri.' },
+    ],
+  },
+  {
+    num: 3, era: '1705–1759', title: 'Dari Panglima ke Regen Bergaji & Dewan Penghulu',
+    year: 1705, focus: 'PLACE:PADANG', lens: 'role',
+    summary: 'Setelah kejatuhan dan pembuangan Radja Alam (1705), VOC menggeser puncak kepemimpinan pribumi dari Panglima menjadi Regen yang menerima tunjangan recognitie dengan kriteria "paling cakap dan paling dekat" (bequaamste & naaste). Para penghulu terjepit di antara legitimasi nagari dan restu Kompeni.',
+    highlights: [
+      { id: 'H:RADJA_DARAT_BENDAHARA_PADANG_1705', text: 'Padang (1705): Radja Darat beralih dari Datu Bandhara menjadi Panglima/Regent pasca-Radja Alam.' },
+      { id: 'H:SOUTAN_TJAJA_LADING_PAINAN_1712', text: 'Painan (1712): Soutan Tjaja Lading diangkat sebagai Hooft Regent (naaste).' },
+      { id: 'H:PANGLIMA_SIRI_NARA_SALIDO_1759', text: 'Salido–Sungai Pagu (1759): Panglima Siri Nara & 8 penghulu memohon kepulangan Datoe Moeda & Bandahara Hitam.' },
+    ],
+  },
+  {
+    num: 4, era: '1712–1759', title: 'Simpul Perantara Salido–Painan & Koridor Utara',
+    year: 1712, focus: 'PLACE:SILLIDA', lens: 'centrality',
+    summary: 'Model graf networkx memperlihatkan Salido, Painan, dan Padang sebagai simpul perantara (betweenness) tertinggi yang menghubungkan pesisir selatan, tambang emas, dan koridor utara (Pariaman–Tiku–Barus) hingga jalur penyelundupan ke timur dan Inggris.',
+    highlights: [
+      { id: 'PLACE:SILLIDA', text: 'Salido (betweenness tertinggi): penghubung tambang, Banda Sapuluah, dan Padang.' },
+      { id: 'PLACE:PRIAMAN', text: 'Pariaman (1712): pemakzulan & pengampunan pada koridor penyangga ke Agam.' },
+      { id: 'PLACE:BAROS', text: 'Barus (1731): dilema pengangkatan antara Orang Kaya Balee dan dinasti lama.' },
+    ],
+  },
+  {
+    num: 5, era: '1781–1793', title: 'Senja VOC Padang & Akhir Abad ke-18',
+    year: 1781, focus: 'PLACE:PADANG', lens: 'role',
+    summary: 'Pada akhir abad ke-18, perebutan kursi Panglima/Regent Padang terus berlangsung di tengah peralihan kuasa ke Inggris (1781) dan Prancis (1793), melibatkan Panglima Radja Djalil, Radja Djohan (Pauh), serta Panglima Radja di Ilir bersama para penghulu XIII Kota.',
+    highlights: [
+      { id: 'H:PANGLIMA_RADJA_DJALIL_PADANG_1781_1782', text: 'Panglima Radja Djalil (1781–1782): Panglima Padang saat penyerahan ke Inggris.' },
+      { id: 'H:TENGKU_BENDAHARA_RADJA_DJOHAN_PADANG_1781', text: 'Radja Djohan (1781–1785): hoofd-panghoeloe Pauh yang menjadi hoofdregent Padang lalu ditahan ke Batavia.' },
+      { id: 'H:PANGLIMA_RADJA_DI_ILIR_PADANG_1793', text: 'Panglima Radja di Ilir (1793): perseteruan dengan penghulu XIII Kota pada masa pendudukan Prancis.' },
+    ],
+  },
 ];
 const AWAM_TECHNICAL_EDGES = ['TITLE_CHAIN', 'PLACE_LINK', 'SAME_PASSAGE', 'EXONYM'];
 function renderAwamBar() {
   const bar = $('awam-bar'); if (!bar) return;
   const paksi = state.data?.paksi_corridor || [];
-  bar.innerHTML = `<div class="awam-row">
-    <span class="awam-kicker">Alur cerita:</span>
-    <div class="awam-chips">${AWAM_STORIES.map((s) => `<button type="button" class="awam-chip" data-story-year="${s.year}"${s.focus ? ` data-story-focus="${esc(s.focus)}"` : ''}${s.panel ? ` data-story-panel="${esc(s.panel)}"` : ''} title="${esc(s.note)}">${esc(s.label)}</button>`).join('')}
-      <button type="button" class="awam-chip awam-chip-metrics" data-story-panel="btn-metrics" title="Lihat ringkasan Indeks E-I, Entropi Shannon, dan 7 Paksi">Metrik jaringan</button>
+  bar.innerHTML = `<div class="awam-slim">
+    <span class="awam-kicker">Lensa 3D:</span>
+    <div class="seg seg-lens" role="group" aria-label="Lensa visual 3D">
+      <button type="button" data-lens="role" class="${state.lens === 'role' ? 'active' : ''}" aria-pressed="${state.lens === 'role'}">Peran Regen × Penghulu</button>
+      <button type="button" data-lens="centrality" class="${state.lens === 'centrality' ? 'active' : ''}" aria-pressed="${state.lens === 'centrality'}">Sentralitas (networkx)</button>
+      <button type="button" data-lens="archive" class="${state.lens === 'archive' ? 'active' : ''}" aria-pressed="${state.lens === 'archive'}">Lapisan Arsip</button>
     </div>
-  </div>
-  <div class="awam-row">
-    <span class="awam-kicker">7 Paksi (Utara → Selatan):</span>
-    <div class="awam-chips">${paksi.map((p) => `<button type="button" class="awam-pill" data-paksi-id="${esc(p.id)}" data-paksi-focus="${esc(p.focus_id)}" data-paksi-year="${Math.max(1663, Math.min(p.last_year, Math.round((p.first_year + p.last_year) / 2)))}" title="${esc(p.summary)}"><b>${p.order}.</b> ${esc(p.label.split('(')[0].trim())} <small>(${p.n_holders}p)</small></button>`).join('')}</div>
+    <div id="awam-lens-legend" class="awam-lens-legend"></div>
+    <details class="awam-paksi-fold">
+      <summary class="awam-chip">7 Paksi ▾</summary>
+      <div class="awam-paksi-pop">${paksi.map((p) => `<button type="button" class="awam-pill" data-paksi-id="${esc(p.id)}" data-paksi-focus="${esc(p.focus_id)}" data-paksi-year="${Math.max(1663, Math.min(p.last_year, Math.round((p.first_year + p.last_year) / 2)))}" title="${esc(p.summary)}"><b>${p.order}.</b> ${esc(p.label.split('(')[0].trim())} <small>(${p.n_holders}p)</small></button>`).join('')}</div>
+    </details>
   </div>`;
-  bar.querySelectorAll('[data-story-year]').forEach((b) => b.addEventListener('click', () => {
-    setYear(+b.dataset.storyYear, true, true);
-    if (b.dataset.storyFocus) focus(b.dataset.storyFocus, true);
-    if (b.dataset.storyPanel === 'btn-multiclaim') openRightPanel('btn-multiclaim', renderMulticlaimPanel(), true);
-  }));
-  bar.querySelectorAll('[data-story-panel="btn-metrics"]').forEach((b) => b.addEventListener('click', () => openRightPanel('btn-metrics', renderMetricsPanel(), true)));
+  bar.querySelectorAll('[data-lens]').forEach((b) => b.addEventListener('click', () => setLens(b.dataset.lens)));
   bar.querySelectorAll('[data-paksi-focus]').forEach((b) => b.addEventListener('click', () => {
+    const fold = bar.querySelector('.awam-paksi-fold'); if (fold) fold.open = false;
     const y = +b.dataset.paksiYear;
     if (!Number.isNaN(y)) setYear(y, false, true);
     focus(b.dataset.paksiFocus, true);
   }));
+  setLens(state.lens);
+}
+function renderAwamTourPanel(idx) {
+  const ch = AWAM_TOUR[Math.max(0, Math.min(AWAM_TOUR.length - 1, idx))];
+  const pills = AWAM_TOUR.map((c, i) => `<button type="button" class="tour-pill ${i === idx ? 'active' : ''}" data-tour-idx="${i}" title="${esc(c.title)}">${c.num}</button>`).join('');
+  return `<div class="tour-card">
+    <div class="tour-kicker">Tur Cerita · Babak ${ch.num}/${AWAM_TOUR.length} (${esc(ch.era)})</div>
+    <h2>${esc(ch.title)}</h2>
+    <div class="tour-pills" role="group" aria-label="Pilih babak cerita">${pills}</div>
+    <p class="tour-summary">${esc(ch.summary)}</p>
+    <ul class="tour-highlights">${ch.highlights.map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${esc(h.text)}</a></li>`).join('')}</ul>
+    <div class="tour-nav">
+      <button type="button" class="qf-btn" data-tour-idx="${idx - 1}" ${idx <= 0 ? 'disabled' : ''}>← Sebelumnya</button>
+      <button type="button" class="qf-btn active" data-tour-idx="${idx + 1}" ${idx >= AWAM_TOUR.length - 1 ? 'disabled' : ''}>Berikutnya →</button>
+    </div>
+    <div class="tour-actions">
+      <button type="button" class="rp-jump" id="tour-open-regen">Buka Model Regen × Penghulu</button>
+      <button type="button" class="rp-jump" id="tour-open-yearlist">Daftar Sumber ${ch.year}</button>
+    </div>
+  </div>`;
+}
+function goAwamChapter(idx) {
+  const safe = Math.max(0, Math.min(AWAM_TOUR.length - 1, idx));
+  state.awamChapter = safe;
+  const ch = AWAM_TOUR[safe];
+  if (ch.lens && state.lens !== ch.lens) setLens(ch.lens);
+  setYear(ch.year, true, false);
+  if (ch.focus) {
+    if (state.mode === 'geni' && geniView) geniView.selectPlace(ch.focus);
+    else focus(ch.focus, false);
+  }
+  openRightPanel(null, renderAwamTourPanel(safe), true);
+  $('panel-body').querySelectorAll('[data-tour-idx]').forEach((b) => b.addEventListener('click', () => {
+    if (!b.disabled) goAwamChapter(parseInt(b.dataset.tourIdx || '0', 10));
+  }));
+  $('tour-open-regen')?.addEventListener('click', () => openRightPanel('btn-regen-model', renderRegenModelPanel(), true));
+  $('tour-open-yearlist')?.addEventListener('click', () => openRightPanel(null, renderYearList(state.year), true));
 }
 function setAudience(aud, push = true) {
   const next = aud === 'awam' ? 'awam' : 'peneliti';
   state.audience = next;
   document.body.dataset.audience = next;
+  document.body.classList.toggle('hide-left', next === 'awam');
+  $('btn-toggle-left')?.setAttribute('aria-pressed', String(next === 'awam'));
   document.querySelectorAll('[data-audience]').forEach((b) => {
     const on = b.dataset.audience === next;
     b.classList.toggle('active', on);
@@ -1095,12 +1791,16 @@ function setAudience(aud, push = true) {
   }
   const bar = $('awam-bar');
   if (next === 'awam') {
-    if (state.webgl && state.mode !== 'cluster') setMode('cluster', false);
+    state.lens = 'role';
+    if (state.mode === 'title') setMode('geni', false);
     if (bar) { renderAwamBar(); bar.hidden = false; }
-  } else if (bar) {
-    bar.hidden = true;
+    if (!state.focus) goAwamChapter(state.awamChapter || 0);
+  } else {
+    state.lens = 'archive';
+    if (bar) bar.hidden = true;
+    highlight();
   }
-  highlight();
+  requestAnimationFrame(onResize);
   if (push) syncUrl();
 }
 function renderShannonSvg(rows) {
@@ -1165,6 +1865,19 @@ function renderMetricsPanel() {
     <h3>Sinergi Lintas Model (Markov × Hawkes × Ranji 3D)</h3>
     <p class="muted">${esc(nm.cross_model_note)}</p>
     <p>${hawkesLink}</p>
+    ${nm.centrality && nm.centrality.available ? `
+    <h3>Sentralitas Perantara (<code>networkx</code>) &amp; Komunitas Tempat</h3>
+    <p class="muted">${esc(nm.centrality.caution)} Komunitas tempat: <b>${nm.centrality.communities.n_communities}</b> kelompok · modularitas <b>Q = ${nm.centrality.communities.modularity_q.toFixed(3)}</b>${nm.scipy_checks && nm.scipy_checks.available ? ` · Fisher exact 1664+ vs ≤1663: OR=${nm.scipy_checks.odds_ratio} (p=${nm.scipy_checks.p_value})` : ''}.</p>
+    <div class="nx-grid">
+      <div class="nx-card">
+        <b>Top Aktor Perantara (Betweenness)</b>
+        <ul>${(nm.centrality.top_bridging_holders || []).slice(0, 6).map((h) => `<li><a href="#" data-focus="${esc(h.id)}">${esc(h.label)}</a> <small>(B=${h.betweenness.toFixed(4)}, deg=${h.degree})</small></li>`).join('')}</ul>
+      </div>
+      <div class="nx-card">
+        <b>Top Tempat Perantara</b>
+        <ul>${(nm.centrality.top_bridging_places || []).slice(0, 6).map((p) => `<li><a href="#" data-focus="${esc(p.place_id)}">${esc(p.label)}</a> <small>(B=${p.betweenness.toFixed(4)}, deg=${p.degree})</small></li>`).join('')}</ul>
+      </div>
+    </div>` : ''}
     <h3>Koridor 7 Paksi Pesisir Selatan (${pc.length} paksi, Utara → Selatan)</h3>
     <p class="muted">Klik salah satu paksi untuk memfokuskan sumbu tempat pada pohon 3D dan memeriksa pemegang gelarnya:</p>
     <div class="paksi-list">${pc.map((p) => `<article class="paksi-card"><div class="paksi-head"><a href="#" data-focus="${esc(p.focus_id)}"><b>${p.order}. ${esc(p.label)}</b></a> <span class="badge">${p.first_year || '—'}–${p.last_year || '—'}</span></div><div class="paksi-meta">${p.n_holders} pemegang · ${p.n_attestations} atestasi nama</div><p class="small">${esc(p.summary)}</p></article>`).join('')}</div>`;
@@ -1432,19 +2145,27 @@ function focus(id, push = true) {
   document.querySelectorAll('#place-nav button').forEach((b) => b.classList.toggle('active', b.dataset.id === state.place));
   document.querySelectorAll('#offices-host .office-entry').forEach((b) => b.classList.toggle('active', b.dataset.officeId === id));
   if (camera && (h || t)) {
-    const target = h ? new THREE.Vector3(h.x, h.y, h.z) : new THREE.Vector3(t.x, (colObj.get(t.id)?.top + colObj.get(t.id)?.bottom) / 2 || 0, t.z);
-    const off = camera.position.clone().sub(controls.target); controls.target.copy(target); camera.position.copy(target.clone().add(off.setLength(Math.min(off.length(), 40)))); controls.update();
+    if (h && state.mode === 'cluster' && mathCluster) mathCluster.ensureHolderRegionExpanded(h.id);
+    const target = (h && state.mode === 'cluster' && mathCluster && mathCluster.getHolderPos(h.id))
+      ? mathCluster.getHolderPos(h.id).clone()
+      : (h ? new THREE.Vector3(h.x, h.y, h.z) : new THREE.Vector3(t.x, (colObj.get(t.id)?.top + colObj.get(t.id)?.bottom) / 2 || 0, t.z));
+    const off = camera.position.clone().sub(controls.target);
+    const desiredDist = Math.max(18, Math.min(off.length(), 36));
+    flyTo(target, target.clone().add(off.setLength(desiredDist)), 420);
     syncPanSlider(); declutterKey = '';
   }
   if (camera && a) { const tg = new THREE.Vector3(a.x, a.y, a.z); const off = camera.position.clone().sub(controls.target); controls.target.copy(tg); camera.position.copy(tg.clone().add(off.setLength(Math.min(off.length(), 30)))); controls.update(); syncPanSlider(); declutterKey = ''; }
   if (gv2) setYear(gv2.year, false, false);
   else if (h) setYear(h.period[0], false, false); else if (a) setYear(a.year, false, false); else highlight();
+  if (pl && state.mode === 'geni' && geniView) geniView.selectPlace(pl.id);
+  else if (h && state.mode === 'geni' && geniView) geniView.highlightHolder(h.id);
   if (pl && camera) {
     if (state.mode === 'cluster') {
-      const cy = (pl.first_year && pl.last_year ? ((pl.first_year + pl.last_year) / 2 - d.years.min) : (state.year - d.years.min));
-      controls.target.set(pl.slot_x, cy, pl.lane_z);
-      camera.position.set(pl.slot_x, cy + 4, pl.lane_z + 34);
-      controls.update(); syncPanSlider(); declutterKey = '';
+      const cy = mathCluster
+        ? mathCluster.yearToY(pl.first_year && pl.last_year ? Math.round((pl.first_year + pl.last_year) / 2) : (state.year ?? 1705))
+        : (pl.first_year && pl.last_year ? ((pl.first_year + pl.last_year) / 2 - d.years.min) : (state.year - d.years.min));
+      flyTo(new THREE.Vector3(pl.slot_x, cy, pl.lane_z), new THREE.Vector3(pl.slot_x, cy + 5, pl.lane_z + 32), 380);
+      syncPanSlider(); declutterKey = '';
     } else {
       const g = d.attestations.filter((x) => x.place_id === pl.id); if (g.length) { const cx = g.reduce((s0, x) => s0 + x.x, 0) / g.length; const cy = g.reduce((s0, x) => s0 + x.y, 0) / g.length; controls.target.set(cx, cy, d.layout.z_attest); controls.update(); syncPanSlider(); declutterKey = ''; }
     }
@@ -1472,11 +2193,19 @@ function setYear(y, push = true, reframe = false) {
     : `0 pemegang · 0 atestasi nama pada ${y}`;
   const nsEl = $('year-nosource');
   if (nsEl) { nsEl.hidden = hasLocal; nsEl.textContent = hasLocal ? '' : NO_LOCAL_SOURCE_TEXT; }
-  if (yearPlane) yearPlane.position.y = y - d.years.min;
+  if (yearPlane) yearPlane.position.y = (state.mode === 'cluster' && mathCluster) ? mathCluster.yearToY(y) : (y - d.years.min);
+  if (geniView) geniView.setYear(y);
+  if (popGeniView) popGeniView.setYear(y);
   document.querySelectorAll('#ribbon .yearline').forEach((l) => { const x = ribbonX(y); l.setAttribute('x1', x); l.setAttribute('x2', x); });
   if (reframe && camera) {
     if (state.mode === 'title') preset(state.preset || 'depan');
-    else if (state.mode === 'cluster' && ((y > 1720) || (prevY != null && prevY > 1720))) {
+    else if (state.mode === 'cluster' && mathCluster) {
+      const targetY = mathCluster.yearToY(y);
+      const dy = targetY - controls.target.y;
+      if (Math.abs(dy) > 12) {
+        flyTo(new THREE.Vector3(controls.target.x, targetY, controls.target.z), new THREE.Vector3(camera.position.x, camera.position.y + dy, camera.position.z), 300);
+      }
+    } else if (state.mode === 'cluster' && ((y > 1720) || (prevY != null && prevY > 1720))) {
       const targetY = y > 1720 ? (y - d.years.min) : ((d.span.min + d.span.max) / 2 - d.years.min);
       const dy = targetY - controls.target.y;
       camera.position.y += dy; controls.target.y = targetY; controls.update();
@@ -1488,8 +2217,30 @@ function highlight() {
   const d = state.data; const y = state.year; const T = state.mode === 'title'; const Cm = state.mode === 'cluster';
   const pf = state.focus && d.plById.has(state.focus) ? state.focus : null;
   declutterKey = '';
-  if (clusterGroup) clusterGroup.visible = Cm;
-  const showAlLabels = Cm && (state.showAllianceLabels || !!pf);
+  const useMathCluster = Cm && !!mathCluster;
+  if (clusterGroup) clusterGroup.visible = Cm && !useMathCluster;
+  if (mathCluster) {
+    mathCluster.root.visible = useMathCluster;
+    syncCss2dVisibility(mathCluster.root, useMathCluster);
+    if (useMathCluster) {
+      mathCluster.opts.activeYear = y;
+      mathCluster.opts.focusId = state.focus && d.hById.has(state.focus) ? state.focus : null;
+      mathCluster.opts.focusPlace = pf;
+      mathCluster.opts.focusZone = state.zone || 'ALL';
+      mathCluster.opts.lens = state.lens;
+      mathCluster.updateVisuals(camera?.quaternion);
+      const st = mathCluster.getStats();
+      const elSt = $('math-ctrl-stats');
+      if (elSt) {
+        elSt.textContent = st.expandedCount === 0
+          ? 'Peta bersih · klik salah satu dari 9 wilayah untuk membuka menara Ranji 3D'
+          : `Terbuka: ${st.expandedCount}/${st.nRegions} wilayah · ${st.visibleHolders} tokoh${st.visibleSupernodes ? ` + ${st.visibleSupernodes} klaster` : ''} · 0 tabrakan`;
+      }
+      if (yearPlane) yearPlane.visible = st.expandedCount > 0;
+    }
+  }
+  if (yearPlane && !useMathCluster) yearPlane.visible = true;
+  const showAlLabels = Cm && !useMathCluster && (state.showAllianceLabels || !!pf);
   for (const o of allianceObjs) { o.visible = showAlLabels; if (o.element) o.element.style.display = showAlLabels ? '' : 'none'; }
   for (const o of treeObjs) { o.visible = T; syncCss2dVisibility(o, T); }
   for (const [id, o] of nodeObj) {
@@ -1497,8 +2248,10 @@ function highlight() {
     const vis = state.layers.has(o.layer) && T;
     o.mesh.visible = vis; if (o.mesh.userData.bar) o.mesh.userData.bar.visible = vis;
     const pfh = state.focus && d.plById.has(state.focus) ? state.focus : null;
-    o.mesh.material.opacity = id === state.focus ? 0.95 : pfh ? (h.place_id === pfh ? 0.85 : 0.15) : active ? 0.7 : 0.3;
-    o.mesh.scale.setScalar(id === state.focus ? 1.6 : active ? 1.2 : 1);
+    o.mesh.material.color.copy(holderLensColor(h, active || id === state.focus || (pfh && h.place_id === pfh)));
+    o.mesh.material.opacity = id === state.focus ? 0.95 : pfh ? (h.place_id === pfh ? 0.88 : 0.15) : active ? 0.85 : 0.35;
+    const cenBoost = state.lens === 'centrality' ? (0.75 + holderCentralityScore(h) * 1.4) : 1;
+    o.mesh.scale.setScalar((id === state.focus ? 1.6 : active ? 1.25 : 0.95) * cenBoost);
     o.label.visible = vis && (state.allNames || id === state.focus || near);
     o.label.element.classList.toggle('focus', id === state.focus);
   }
@@ -1508,7 +2261,7 @@ function highlight() {
     const endVis = [e.from, e.to].every((id) => (nodeObj.get(id)?.mesh.visible ?? colObj.get(id)?.mesh.visible ?? true));
     line.visible = state.edgeTypes.has(group) && endVis && T;
   }
-  if (cAtt) updateCluster();
+  if (cAtt && !useMathCluster) updateCluster();
   if (attMesh) {
     attMesh.visible = state.layers.has('ATTEST') && T;
     const pf = state.focus && d.plById.has(state.focus) ? state.focus : null;
@@ -1523,17 +2276,45 @@ function highlight() {
   }
   document.querySelectorAll('#ribbon .dot').forEach((c) => c.setAttribute('r', c.dataset.id === state.focus ? 6 : 4));
   document.querySelectorAll('#table-host tr[data-id]').forEach((r) => r.setAttribute('aria-selected', String(r.dataset.id === state.focus)));
-  syncCss2dVisibility(clusterGroup, Cm);
+  syncCss2dVisibility(clusterGroup, Cm && !useMathCluster);
+  if (mathCluster) syncCss2dVisibility(mathCluster.root, useMathCluster);
   if (!showAlLabels) for (const o of allianceObjs) { o.visible = false; if (o.element) o.element.style.display = 'none'; }
   requestRender();
 }
 function updateCluster() {
   const d = state.data; const y = state.year; const pf = state.focus && d.plById.has(state.focus) ? state.focus : null;
+  if (eraBandsGroup) {
+    const showEra = state.mode === 'cluster' && (state.lens === 'role' || state.audience === 'awam');
+    eraBandsGroup.visible = showEra;
+    syncCss2dVisibility(eraBandsGroup, showEra);
+  }
+  if (cHold) {
+    cHold.visible = false;
+  }
+  if (cHoldSprites) {
+    cHoldSprites.visible = state.mode === 'cluster';
+    for (const h of d.holders) {
+      const sp = spriteObj.get(h.id);
+      if (!sp) continue;
+      const inWin = pf ? h.place_id === pf : (h.period[0] - 12 <= y && y <= h.period[1] + 12);
+      const isFoc = h.id === state.focus;
+      let k = isFoc ? 3.5 : inWin ? 2.4 : 1.15;
+      if (state.lens === 'centrality') k = (0.95 + holderCentralityScore(h) * 2.5) * (isFoc ? 1.4 : 1.0);
+      sp.scale.setScalar(k);
+      sp.material.opacity = (isFoc || inWin) ? 0.96 : 0.24;
+      sp.renderOrder = isFoc ? 10 : inWin ? 5 : 1;
+    }
+  }
   d.attestations.forEach((a, i) => cAtt.setColorAt(i, new THREE.Color(attColor(a, pf ? a.place_id === pf : (a.year === y || a.id === state.focus)))));
   if (cAtt.instanceColor) cAtt.instanceColor.needsUpdate = true;
   cAtt.visible = state.layers.has('ATTEST');
   for (const { line, e } of clusterEdges) line.visible = state.edgeTypes.has(e.type);
-  for (const l of polLines) clusterGroup.remove(l); polLines.length = 0;
+  for (const l of polLines) {
+    clusterGroup.remove(l);
+    if (l.geometry) l.geometry.dispose();
+    if (l.material) l.material.dispose();
+  }
+  polLines.length = 0;
   if (state.mode === 'cluster' && state.edgeTypes.has('POLITICAL')) {
     const anc = new Map(d.polity_anchors.map((x) => [x.polity, x]));
     const ps = d.attestations.filter((a) => a.pol?.political && a.pol.polity !== 'NONE' && (pf ? a.place_id === pf : a.year === y));
@@ -1568,32 +2349,18 @@ function updateCluster() {
     if (cGv2.instanceColor) cGv2.instanceColor.needsUpdate = true;
     cGv2.visible = state.mode === 'cluster';
   }
-  const cards = d.cluster_cards.filter((c) => pf ? c.place_id === pf : c.year === y);
-  for (const c of cards) {
-    const pl = d.plById.get(c.place_id); const el = document.createElement('div'); el.className = 'label card';
-    el.classList.add('mini'); if (pf) el.classList.add('place-year');
-    const short = pl.label.split(/[\/(]/)[0].trim();
-    const u = c.n_unique ?? c.n;
-    el.innerHTML = pf ? `<b>${c.year}</b> · ${u} · ${esc(c.names.slice(0, 3).map((x) => x.split(/[,(]/)[0].trim()).join('; '))}` : `<b>${esc(short)}</b> ${u}`;
-    const countNote = u !== c.n ? `${u} nama unik (${c.n} catatan)` : `${c.n} nama`;
-    el.title = `${pl.label} ${c.year}: ${countNote}\n${c.names.join('\n')}${u > 6 ? '\n…' : ''}`;
-    const o = new CSS2DObject(el); o.position.set(c.x, c.y, c.z); o.userData = { anchor: new THREE.Vector3(c.x, c.y, c.z), pf: !!pf }; clusterGroup.add(o); cardObjs.push(o);
-  }
-  // Kartu ringkas untuk 20 wilayah Graf v2 baru di mode Klaster tempat saat tahun cocok atau difokuskan
-  const gv2Seen = new Set();
-  for (const g of (d.graph_v2_cluster_nodes || [])) {
-    if (pf ? g.place_id !== pf : !(g.year <= y && y <= g.year_end)) continue;
-    const key = `${g.place_id}|${g.year}`;
-    if (gv2Seen.has(key)) continue;
-    gv2Seen.add(key);
-    const pl = d.plById.get(g.place_id); if (!pl) continue;
-    const nSame = (d.graph_v2_cluster_nodes || []).filter((x) => x.place_id === g.place_id && x.year === g.year).length;
+  // Hapus tembok kartu CSS2D bertumpuk; hanya tampilkan 1 label jika satu pemegang dipilih
+  const selH = state.focus ? d.hById.get(state.focus) : null;
+  if (selH) {
+    const sp = spriteObj.get(selH.id);
+    const sx = sp ? sp.userData.sx : selH.cluster.x;
+    const sz = sp ? sp.userData.sz : selH.cluster.z;
     const el = document.createElement('div'); el.className = 'label card mini';
-    if (pf) el.classList.add('place-year');
-    const short = pl.label.split(/[\/(]/)[0].trim();
-    el.innerHTML = pf ? `<b>${g.year}</b> · ${nSame} Graf v2 · ${esc(g.label.slice(0, 28))}` : `<b>${esc(short)}</b> ${nSame}`;
-    el.title = `${pl.label} (${g.year}) · ${nSame} simpul Graf v2`;
-    const o = new CSS2DObject(el); o.position.set(pl.slot_x, g.year - d.years.min, pl.lane_z); o.userData = { anchor: new THREE.Vector3(pl.slot_x, g.year - d.years.min, pl.lane_z), pf: !!pf }; clusterGroup.add(o); cardObjs.push(o);
+    el.innerHTML = `<b>${esc(selH.period[0])}</b> · ${esc(selH.label.slice(0, 42))}`;
+    const o = new CSS2DObject(el);
+    o.position.set(sx, selH.cluster.y + 1.4, sz);
+    o.userData = { anchor: o.position.clone(), pf: true };
+    clusterGroup.add(o); cardObjs.push(o);
   }
 }
 function syncUrl() {
@@ -1604,7 +2371,11 @@ function syncUrl() {
 function setView(v, push = true) {
   if (!state.webgl && v === '3d') v = 'table';
   state.view = v; const table = v === 'table'; const offices = v === 'offices'; const is3d = v === '3d';
-  $('table-host').hidden = !table; $('offices-host').hidden = !offices; $('canvas-host').hidden = !is3d; $('hint').hidden = !is3d;
+  const useMl = is3d && state.mode === 'cluster' && !!mapView;
+  $('table-host').hidden = !table; $('offices-host').hidden = !offices;
+  if ($('map-host')) $('map-host').hidden = !useMl;
+  $('canvas-host').hidden = !is3d || useMl || state.mode === 'geni';
+  $('hint').hidden = !is3d || useMl || state.mode === 'geni';
   const ruler = $('place-ruler'); if (ruler) ruler.hidden = !is3d;
   const pan = document.querySelector('.pan-bar'); if (pan) pan.hidden = !is3d;
   const cam = document.querySelector('.cam-bar'); if (cam) cam.hidden = !is3d;
@@ -1632,24 +2403,56 @@ function renderRegenModelPanel() {
     'POL-PADANG': 1705, 'POL-SALIDO': 1687, 'POL-PAINAN': 1712, 'POL-INDRAPURA': 1731,
     'POL-PARIAMAN': 1712, 'POL-TIKU': 1686, 'POL-BARUS': 1712, 'POL-PATAPAHAN': 1683,
     'POL-TARUSAN-BAYANG': 1686, 'POL-BANDA-AIRHAJI': 1685, 'POL-SUNGAI-PAGU': 1712,
-    'POL-LIMO-KAUM': 1687, 'POL-PAGARUYUNG': 1702,
+    'POL-LIMO-KAUM': 1687, 'POL-PAGARUYUNG': 1726,
+  };
+  const polityPlaceMap = {
+    'POL-PADANG': 'PLACE:PADANG', 'POL-SALIDO': 'PLACE:SILLIDA', 'POL-PAINAN': 'PLACE:PAINAN',
+    'POL-INDRAPURA': 'PLACE:INDRAPURA', 'POL-PARIAMAN': 'PLACE:PRIAMAN', 'POL-TIKU': 'PLACE:TIKU',
+    'POL-BARUS': 'PLACE:BAROS', 'POL-PATAPAHAN': 'PLACE:SIAK_KUANTAN', 'POL-TARUSAN-BAYANG': 'PLACE:TARUSAN',
+    'POL-BANDA-AIRHAJI': 'PLACE:AIR_HAJI', 'POL-SUNGAI-PAGU': 'PLACE:SUNGAI_PAGU',
+    'POL-LIMO-KAUM': 'PLACE:LIMO_KAUM', 'POL-PAGARUYUNG': 'PLACE:PAGARUYUNG',
   };
   const councilRows = (m.councils || []).map((c) => {
     const jy = jumpYearMap[c.polity_id] || 1705;
+    const jp = polityPlaceMap[c.polity_id] || 'PLACE:PADANG';
     return `<div class="rp-card">
       <div class="rp-card-head">
         <strong>${esc(c.polity_name)}</strong>
-        <button type="button" class="rp-jump" data-jump-year="${jy}" title="Lompat kamera 3D ke tahun ${jy}">Lompat ${jy} ↗</button>
+        <button type="button" class="rp-jump" data-jump-year="${jy}" data-jump-place="${esc(jp)}" title="Lompat kamera 3D ke ${esc(c.polity_name)} (${jy})">Lompat ${jy} ↗</button>
       </div>
       <div class="rp-meta">${esc(c.leader_title_pre_voc)} → <strong>${esc(c.leader_title_voc)}</strong> · <em>${esc(c.council_size)}</em></div>
       <div class="rp-note">${esc(c.voc_oversight_mechanism)}</div>
     </div>`;
   }).join('');
-  const lifelineRows = (m.lifelines || []).map((r) => `
-    <div class="rp-lf-row">
+  const corridorOf = (pol) => {
+    const p = String(pol || '').toUpperCase();
+    if (p === 'PADANG') return 'padang';
+    if (['SALIDO', 'PAINAN', 'INDRAPURA', 'TARUSAN_BAYANG', 'BANDA_AIR_HAJI'].includes(p)) return 'selatan';
+    if (['PARIAMAN', 'TIKU', 'BARUS'].includes(p)) return 'utara';
+    return 'darek';
+  };
+  const nodePlaceFallback = {
+    PADANG: 'PLACE:PADANG', SALIDO: 'PLACE:SILLIDA', PAINAN: 'PLACE:PAINAN', INDRAPURA: 'PLACE:INDRAPURA',
+    PARIAMAN: 'PLACE:PRIAMAN', TIKU: 'PLACE:TIKU', BARUS: 'PLACE:BAROS', PATAPAHAN_KAMPAR: 'PLACE:SIAK_KUANTAN',
+    SIAK_MALAKA: 'PLACE:SIAK_KUANTAN', TARUSAN_BAYANG: 'PLACE:TARUSAN', BANDA_AIR_HAJI: 'PLACE:AIR_HAJI',
+    SUNGAI_PAGU: 'PLACE:SUNGAI_PAGU', LIMO_KAUM: 'PLACE:LIMO_KAUM', PAGARUYUNG: 'PLACE:PAGARUYUNG', BATAVIA: 'PLACE:BATAVIA',
+  };
+  const lifelineRows = (m.lifelines || []).map((r) => {
+    const cor = corridorOf(r.polity);
+    const jh = r.matched_holder_id ? ` data-jump-holder="${esc(r.matched_holder_id)}"` : '';
+    const jp = r.matched_place_id || nodePlaceFallback[r.polity] || 'PLACE:PADANG';
+    return `<button type="button" class="rp-lf-row rp-lf-btn" data-corridor="${cor}" data-jump-year="${r.start_year}" data-jump-place="${esc(jp)}"${jh} title="Klik untuk lompat ke tahun ${r.start_year} di adegan 3D">
       <span class="rp-lf-yr">${r.start_year}–${r.end_year}</span>
       <span><strong>${esc(r.name)}</strong> · ${esc(r.role)} <em>(${esc(r.outcome_label)})</em></span>
-    </div>`).join('');
+    </button>`;
+  }).join('');
+  const sr = m.spelling_reconciliation || {};
+  const srHtml = sr.available ? `
+    <details class="rp-recon">
+      <summary>Rekonsiliasi Ejaan <code>rapidfuzz</code>: <b>${sr.matched_count}/${sr.total_elites}</b> tokoh terpetakan ke simpul 3D</summary>
+      <p class="muted small">${esc(sr.caution)}</p>
+      <ul>${(sr.variant_pairs || []).slice(0, 12).map((v) => `<li><a href="#" data-focus="${esc(v.holder_id)}">${esc(v.regen_name)}</a> ↔ <em>${esc(v.holder_label)}</em> <small>(skor ${v.similarity})</small></li>`).join('')}</ul>
+    </details>` : '';
   return `
     <h2>Model Gabungan: Panglima → Regen × Penghulu (1661–1799)</h2>
     <p class="muted">Integrasi langsung dari korpus <a href="../graf/regen/">Panglima → Regen</a> (${m.summary?.elites_count || 44} tokoh, ${m.summary?.transitions_count || 73} transisi, ${m.summary?.councils_count || 13} dewan wilayah).</p>
@@ -1658,9 +2461,17 @@ function renderRegenModelPanel() {
       <div class="rp-kpi"><span>Pergeseran Leksikal HTR</span><strong>Regent OR=${reg?.odds_ratio || '-'}</strong><small>Panglima OR=${pang?.odds_ratio || '-'} · Penghulu OR=${pong?.odds_ratio || '-'} (stabil)</small></div>
       <div class="rp-kpi"><span>Penyelundupan / Jalur Timur</span><strong>OR=${smug.odds_ratio || '-'} (p=${smug.p_value_str || '-'})</strong><small>Inggris/Natal: ${smug.routes_total?.english_natal_bengkulu || 0} · Aceh: ${smug.routes_total?.aceh_north || 0} · Timur: ${smug.routes_total?.east_patapahan_siak || 0} scan</small></div>
     </div>
-    <h3>13 Dewan Wilayah &amp; Lompat Tahun Ranji 3D</h3>
+    ${srHtml}
+    <h3>13 Dewan Wilayah &amp; Lompat 3D</h3>
     <div class="rp-grid">${councilRows}</div>
     <h3>35 Masa Jabatan Elite (1661–1799)</h3>
+    <div class="rp-filters" role="group" aria-label="Filter koridor">
+      <button type="button" class="qf-btn active" data-lf-filter="all">Semua</button>
+      <button type="button" class="qf-btn" data-lf-filter="padang">Padang</button>
+      <button type="button" class="qf-btn" data-lf-filter="selatan">Selatan</button>
+      <button type="button" class="qf-btn" data-lf-filter="utara">Utara</button>
+      <button type="button" class="qf-btn" data-lf-filter="darek">Darek &amp; Timur</button>
+    </div>
     <div class="rp-lf-list">${lifelineRows}</div>
   `;
 }
@@ -1684,6 +2495,15 @@ function openRightPanel(activeId, html, wireLinks = false) {
   $('panel-body').querySelectorAll('[data-jump-year]').forEach((b) => b.addEventListener('click', () => {
     const y = parseInt(b.dataset.jumpYear || '1705', 10);
     if (!Number.isNaN(y)) setYear(y, true, true);
+    if (b.dataset.jumpHolder) focus(b.dataset.jumpHolder, true);
+    else if (b.dataset.jumpPlace) focus(b.dataset.jumpPlace, true);
+  }));
+  $('panel-body').querySelectorAll('[data-lf-filter]').forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.lfFilter || 'all';
+    $('panel-body').querySelectorAll('[data-lf-filter]').forEach((x) => x.classList.toggle('active', x === btn));
+    $('panel-body').querySelectorAll('.rp-lf-row[data-corridor]').forEach((row) => {
+      row.hidden = f !== 'all' && row.dataset.corridor !== f;
+    });
   }));
   if (window.innerWidth <= 900) document.querySelector('.panel')?.scrollIntoView({ behavior: 'auto', block: 'start' });
 }
@@ -1691,7 +2511,11 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const btn = $('btn-theme');
   if (btn) btn.textContent = theme === 'dark' ? 'Terang' : 'Gelap';
-  if (scene) scene.background = new THREE.Color(css('--bg'));
+  if (mapView) mapView.setTheme();
+  if (scene) {
+    scene.background = new THREE.Color(css('--bg'));
+    if (scene.fog) scene.fog.color.set(css('--bg'));
+  }
   if (state.data) {
     buildRibbon();
     if (state.year != null) {
@@ -1749,9 +2573,65 @@ function wireUi() {
   $('pan-slider').addEventListener('input', (ev) => { const dx = Number(ev.target.value) - controls.target.x; camera.position.x += dx; controls.target.x += dx; controls.update(); });
   $('stage').addEventListener('wheel', (ev) => { if (ev.shiftKey) { ev.preventDefault(); panX(Math.sign(ev.deltaY || ev.deltaX) * 6); } }, { passive: false });
   $('btn-zoom-in').addEventListener('click', () => zoom(0.8)); $('btn-zoom-out').addEventListener('click', () => zoom(1.25));
+  $('btn-zoom-fit')?.addEventListener('click', () => {
+    if (state.mode === 'geni' && geniView) { geniView.fit(); updateZoomReadout(); }
+    else if (state.mode === 'cluster' && mapView) { mapView.fitAll(); updateZoomReadout(); }
+    else { preset(state.preset || 'depan'); baseZoomDist = Math.max(20, camera.position.distanceTo(controls.target)); updateZoomReadout(); }
+  });
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => preset(b.dataset.preset)));
   document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('[data-audience]').forEach((b) => b.addEventListener('click', () => setAudience(b.dataset.audience)));
+  const bindMathToggle = (id, key) => {
+    const btn = $(id);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (!mathCluster) return;
+      mathCluster.opts[key] = !mathCluster.opts[key];
+      const on = !!mathCluster.opts[key];
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+      highlight();
+    });
+  };
+  $('btn-math-collapse-all')?.addEventListener('click', () => {
+    closeMapRanjiPopover();
+    if (mapView && state.mode === 'cluster') mapView.fitAll();
+    else focusRegion('ALL');
+  });
+  $('btn-math-bridges')?.addEventListener('click', () => {
+    const btn = $('btn-math-bridges');
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (mapView) mapView.setShowBridges(on);
+    if (mathCluster) { mathCluster.opts.showBridges = on; highlight(); }
+  });
+  $('btn-math-chains')?.addEventListener('click', () => {
+    const btn = $('btn-math-chains');
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (mapView) mapView.setShowChainBridges(on);
+    if (mathCluster) { mathCluster.opts.showChainBridges = on; highlight(); }
+  });
+  $('btn-math-tambo')?.addEventListener('click', () => {
+    const btn = $('btn-math-tambo');
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (mapView) mapView.setShowTamboLayer(on);
+    if (on) { openRightPanel(null, renderTamboOverviewPanel(), true); wirePanelLinks(); }
+  });
+  $('btn-math-audit')?.addEventListener('click', () => {
+    openRightPanel(null, renderCleaningAuditPanel(), true);
+    wirePanelLinks();
+  });
+  const _cc = state.mathPack?.category_cleaning?.counts;
+  const _pr = state.mathPack?.entity_resolution?.candidate_cleaning?.pruned_total;
+  const _stEl = $('math-ctrl-stats');
+  if (_stEl && _cc) {
+    _stEl.textContent = `${_cc.active_regions} wilayah bersih · ${_cc.active_total} tokoh · ${_cc.quarantined_total} luar/tak tentu & ${_pr ?? 0} kandidat semu disaring`;
+  }
   $('btn-help').addEventListener('click', () => showHelp(true)); $('btn-help-close').addEventListener('click', () => showHelp(false));
   $('help').addEventListener('click', (ev) => { if (ev.target.id === 'help') showHelp(false); });
   document.querySelectorAll('[data-layer]').forEach((c) => c.addEventListener('change', () => { c.checked ? state.layers.add(c.dataset.layer) : state.layers.delete(c.dataset.layer); highlight(); }));
@@ -1759,7 +2639,7 @@ function wireUi() {
   wireSearch();
   addEventListener('keydown', (ev) => {
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'checkbox' && document.activeElement.type !== 'range';
-    if (ev.key === 'Escape') { if (!$('help').hidden) showHelp(false); else { $('search-results').hidden = true; document.activeElement?.blur(); } return; }
+    if (ev.key === 'Escape') { if (!$('help').hidden) showHelp(false); else if ($('map-ranji-popover') && !$('map-ranji-popover').hidden) closeMapRanjiPopover(); else { $('search-results').hidden = true; document.activeElement?.blur(); } return; }
     if (typing) return;
     const k = ev.key;
     if (k === '/') { ev.preventDefault(); $('search').focus(); }
@@ -1770,7 +2650,9 @@ function wireUi() {
     else if (k.toLowerCase() === 'a') panX(-12); else if (k.toLowerCase() === 'd') panX(12);
     else if (k === 'ArrowLeft') setYear(state.year - 1, true, true);
     else if (k === 'ArrowRight') setYear(state.year + 1, true, true);
+    else if (k.toLowerCase() === 'g') setMode('geni');
     else if (k.toLowerCase() === 'k') setMode(state.mode === 'cluster' ? 'title' : 'cluster');
+    else if (k === '0') $('btn-zoom-fit')?.click();
     else if (k === '1') preset('depan'); else if (k === '2') preset('samping'); else if (k === '3') preset('miring');
     else if (k === '+' || k === '=') zoom(0.8); else if (k === '-') zoom(1.25);
     else if (k.toLowerCase() === 'n') $('btn-names').click();
@@ -2000,11 +2882,50 @@ function initQuickFocusBar() {
       if (pid === 'ALL') {
         state.place = null;
         state.focus = null;
-        setMode('title', true);
+        if (state.mode === 'geni' && geniView) { geniView.selectPlace('KIN_ONLY'); return; }
+        if (state.mode === 'cluster' && mapView) { mapView.fitAll(); return; }
+        if (state.mode === 'cluster' && mathCluster) { focusRegion('ALL'); return; }
+        if (state.mode === 'cluster') focusZone('ALL');
+        else setMode('title', true);
+        return;
+      }
+      if (state.mode === 'geni' && geniView) {
+        if (pid === 'ZONE:PASISIA_UTARA') { geniView.selectPlace('PLACE:PRIAMAN'); return; }
+        if (pid === 'ZONE:DAREK') { geniView.selectPlace('PLACE:PAGARUYUNG'); return; }
+        const pl = state.data?.places?.find((x) => x.id === pid || x.graf_v2_place_id === pid);
+        if (pl) { geniView.selectPlace(pl.id); focus(pl.id, true); }
         return;
       }
       if (state.mode !== 'cluster') setMode('cluster', false);
-      const pl = state.data?.places?.find((x) => x.id === pid);
+      const regMap = {
+        'PLACE:PADANG': 'PADANG_PAUH',
+        'PLACE:SILLIDA': 'SALIDO_PAINAN',
+        'PLACE:PAINAN': 'SALIDO_PAINAN',
+        'PLACE:INDRAPURA': 'INDRAPURA_SELATAN',
+        'ZONE:PASISIA_UTARA': 'PARIAMAN_TIKU',
+        'ZONE:DAREK': 'DAREK_INTI',
+        'PLACE:SIAK_KUANTAN': 'RANTAU_TIMUR',
+      };
+      if (mapView && regMap[pid]) {
+        const reg = mapView.regionById.get(regMap[pid]);
+        if (reg) {
+          mapView.focusRegion(reg.id);
+          openMapRanjiPopover(reg.id);
+          openRightPanel(null, renderRegionPanel(reg), true);
+          wirePanelLinks();
+          $('btn-open-region-tree')?.addEventListener('click', () => { closeMapRanjiPopover(); setMode('geni', true); geniView?.selectRegion(reg.id); });
+          $('btn-reset-region')?.addEventListener('click', () => { closeMapRanjiPopover(); mapView?.fitAll(); });
+          $('panel-body').querySelectorAll('[data-open-bridge]').forEach((b) => b.addEventListener('click', () => focusBridge(b.dataset.openBridge)));
+          return;
+        }
+      }
+      if (mathCluster && regMap[pid]) { focusRegion(regMap[pid], true); return; }
+      if (pid.startsWith('ZONE:')) {
+        state.focus = null;
+        focusZone(pid.slice(5));
+        return;
+      }
+      const pl = state.data?.places?.find((x) => x.id === pid || x.graf_v2_place_id === pid);
       if (pl) focus(pl.id, true);
     });
   });

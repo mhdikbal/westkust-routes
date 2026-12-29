@@ -547,6 +547,8 @@ body.hide-right .panel { display: none; }
 /* ---------------- Kanvas 3D & kontrol mengambang ---------------- */
 .stage {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: var(--bg);
 }
@@ -622,11 +624,12 @@ body.hide-right .panel { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  z-index: 3;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  padding: 2px 5px;
+  z-index: 15;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  padding: 4px 7px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .cam-bar[hidden] { display: none; }
 .seg-cam button,
@@ -662,11 +665,12 @@ body.hide-right .panel { display: none; }
   display: flex;
   align-items: center;
   gap: 4px;
-  z-index: 3;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  padding: 2px 5px;
+  z-index: 15;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  padding: 4px 7px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .pan-bar[hidden] { display: none; }
 .pan-bar button {
@@ -1638,25 +1642,66 @@ body[data-audience="awam"] #btn-crosstest,
 body[data-audience="awam"] #btn-patterns,
 body[data-audience="awam"] #btn-jabatan,
 body[data-audience="awam"] #btn-crossread,
+body[data-audience="awam"] #btn-names,
+body[data-audience="awam"] #btn-offices,
+body[data-audience="awam"] #btn-alliance-labels,
+body[data-audience="awam"] .ev-legend,
 body[data-audience="awam"] .sidebar .filters { display: none; }
 
 .awam-bar {
-  position: absolute;
-  top: 44px;
-  left: 10px;
-  right: 10px;
+  position: relative;
+  margin: 5px 8px 0;
   z-index: 12;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 7px 10px;
+  padding: 4px 10px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(6px);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 10%, transparent);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 8%, transparent);
   pointer-events: auto;
 }
+.awam-slim { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg-lens button {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 500 11.5px/1.2 var(--font-ui);
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.seg-lens button:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.seg-lens button:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.seg-lens button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.awam-lens-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink); }
+.lens-dot { display: inline-flex; align-items: center; gap: 4px; }
+.lens-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; }
+.awam-paksi-fold { position: relative; margin-left: auto; }
+.awam-paksi-fold > summary { list-style: none; }
+.awam-paksi-fold > summary::-webkit-details-marker { display: none; }
+.awam-paksi-pop {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 25;
+  width: min(560px, 85vw); display: flex; flex-wrap: wrap; gap: 4px; padding: 8px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.canvas-host .label.era-band {
+  font-size: 10.5px; font-weight: 700; padding: 1px 6px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 3px; white-space: nowrap;
+}
+.tour-card { display: grid; gap: 8px; }
+.tour-kicker { font: 700 11px/1.2 var(--font-ui); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+.tour-pills { display: flex; gap: 5px; }
+.tour-pill {
+  width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--ink); font-weight: 700; cursor: pointer;
+}
+.tour-pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tour-summary { font-size: 13.5px; line-height: 1.55; margin: 2px 0; }
+.tour-highlights { margin: 0 0 4px 16px; padding: 0; display: grid; gap: 6px; font-size: 12.5px; }
+.tour-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.tour-nav button:disabled { opacity: 0.45; cursor: not-allowed; }
+.tour-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 .analysis-menu {
   position: relative;
   display: inline-block;
@@ -1788,16 +1833,14 @@ body[data-audience="awam"] .sidebar .filters { display: none; }
 }
 
 .quick-focus-bar {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
+  position: relative;
+  margin: 6px 8px 0;
   z-index: 12;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 4px;
+  padding: 5px 8px;
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   border: 1px solid var(--line);
@@ -1856,3 +1899,384 @@ body[data-audience="awam"] .sidebar .filters { display: none; }
   padding: 5px 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px;
 }
 .rp-lf-yr { font-family: monospace; font-weight: 700; color: var(--accent); }
+.tab-btn-regen { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.tab-btn-regen.active { background: var(--accent); color: var(--accent-ink); }
+.rp-filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 10px; }
+.rp-lf-btn { width: 100%; text-align: left; cursor: pointer; color: var(--ink); font-family: inherit; }
+.rp-lf-btn[hidden] { display: none; }
+.rp-lf-btn:hover { border-color: var(--accent); background: var(--surface); }
+.rp-recon { margin: 8px 0 12px; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 12px; }
+.rp-recon summary { cursor: pointer; }
+.rp-recon ul { margin: 6px 0 0 16px; padding: 0; display: grid; gap: 3px; }
+.nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0 14px; }
+.nx-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; }
+.nx-card ul { margin: 6px 0 0 16px; padding: 0; display: grid; gap: 3px; }
+
+/* ---- Kontrol Zoom & Kanvas Pohon Geni.com ---- */
+.zoom-pct {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; padding: 0 6px; font: 700 11px/1 monospace;
+  color: var(--muted); background: var(--surface); border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+}
+.seg-zoom[hidden], .seg-cam[hidden] { display: none; }
+.geni-hover { display: flex; align-items: center; gap: 8px; min-width: 200px; max-width: 300px; }
+.quick-focus-bar[hidden] { display: none; }
+.geni-host {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--bg); z-index: 6; overflow: hidden;
+}
+.geni-host[hidden] { display: none; }
+.geni-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 2;
+}
+.geni-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.geni-tab {
+  border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink);
+  font: 500 11.5px/1.2 var(--font-ui); padding: 4px 8px; border-radius: 999px; cursor: pointer;
+}
+.geni-tab:hover { border-color: var(--accent); }
+.geni-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.geni-tab small { opacity: 0.78; font-weight: 400; }
+.geni-summary { font-size: 11.5px; color: var(--muted); }
+.geni-viewport {
+  position: relative; flex: 1; overflow: hidden; cursor: grab;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.geni-viewport.grabbing { cursor: grabbing; }
+.geni-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.geni-svg { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.geni-edge { fill: none; stroke-width: 1.7; transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+.geni-edge.kin { stroke: #db2777; stroke-opacity: 0.72; }
+.geni-edge.chain { stroke: var(--muted); stroke-dasharray: 5 4; stroke-opacity: 0.42; }
+.geni-edge.cand { stroke: #d97706; stroke-dasharray: 2 3; stroke-opacity: 0.65; }
+.geni-edge.active { stroke-width: 3; stroke-opacity: 1 !important; }
+.geni-edge.dimmed { opacity: 0.14; }
+.geni-lanes, .geni-cards { position: absolute; inset: 0; }
+.geni-lane-col {
+  position: absolute; top: 8px; border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  border: 1px dashed var(--line); pointer-events: none;
+}
+.geni-lane-head {
+  padding: 8px 10px; font: 700 11.5px/1.2 var(--font-ui);
+  color: var(--ink); border-bottom: 1px solid var(--line);
+}
+.geni-lane-head span { color: var(--muted); font-weight: 500; }
+.geni-card {
+  position: absolute; display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line-strong);
+  border-left-width: 4px; border-radius: 9px; cursor: pointer;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 7%, transparent);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+}
+.geni-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 14%, transparent); z-index: 4; }
+.geni-card.in-year { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.geni-card.selected { box-shadow: 0 0 0 2.5px var(--accent); background: color-mix(in srgb, var(--surface) 92%, var(--accent) 8%); z-index: 5; }
+.geni-card.dimmed { opacity: 0.25; }
+.geni-card-meta { min-width: 0; display: grid; gap: 3px; }
+.geni-card-name { font: 600 12px/1.25 var(--font-ui); color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.geni-card-sub { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 10.5px; }
+.geni-badge { font-weight: 700; padding: 1px 6px; border-radius: 999px; font-size: 10px; }
+.geni-yr { font-family: monospace; font-weight: 700; color: var(--muted); }
+.geni-deg { font-size: 10px; color: var(--accent); font-weight: 600; }
+.geni-track-pill {
+  font: 700 9.5px/1 monospace; padding: 1px 5px; border-radius: 999px;
+  background: color-mix(in srgb, #d97706 16%, transparent); color: #b45309; border: 1px solid color-mix(in srgb, #d97706 38%, transparent);
+}
+.geni-hub-dot { color: #d97706; margin-right: 3px; font-size: 11px; }
+.math-pill {
+  display: inline-block; font: 700 10.5px/1.2 var(--font-ui); padding: 2px 7px; margin-right: 5px;
+  border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+}
+
+/* ---- Bilah Kontrol Matematis & Deduplikasi 3D ---- */
+.math-ctrl-bar {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  padding: 5px 10px; background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-bottom: 1px solid var(--line); z-index: 9;
+}
+.math-ctrl-bar[hidden] { display: none; }
+.mc-label { font: 700 10.5px/1.2 var(--font-ui); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.mc-btn, .mc-era {
+  font: 600 11px/1.2 var(--font-ui); padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); cursor: pointer;
+}
+.mc-btn:hover, .mc-era:hover { border-color: var(--accent); color: var(--accent); }
+.mc-btn.active, .mc-btn[aria-pressed="true"] {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+}
+.mc-era { font-family: monospace; background: var(--surface); }
+.mc-sep { width: 1px; height: 14px; background: var(--line-strong); margin: 0 3px; }
+.mc-stats { margin-left: auto; font: 600 10.5px/1.2 monospace; color: var(--muted); }
+.math-lod-lbl {
+  font: 600 10.5px/1.2 var(--font-ui); padding: 2px 6px; border-radius: 5px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line-strong); color: var(--ink);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 10%, transparent);
+  white-space: nowrap;
+}
+.math-focus-lbl {
+  font-weight: 700 !important; border: 1.5px solid var(--accent) !important;
+  background: var(--surface) !important; color: var(--ink) !important;
+  padding: 3px 8px !important; z-index: 20;
+}
+.math-profile-box {
+  margin: 10px 0; padding: 9px 11px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--line); font-size: 12px;
+}
+.math-profile-box h3 { margin: 0 0 6px; font-size: 12.5px; }
+.math-kv { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.math-kv span {
+  font: 600 11px/1.2 var(--font-ui); padding: 2px 7px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.math-profile-box ul { margin: 4px 0 0 16px; padding: 0; display: grid; gap: 3px; }
+
+/* ---- Peta Relief Sumatera 3D: Papan Wilayah, Jembatan, & Kartografi ---- */
+.map-region-lbl {
+  pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--line-strong) 85%, transparent); border-left-width: 3px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--ink); font: 600 11.5px/1.2 var(--font-ui);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 12%, transparent);
+  white-space: nowrap; transition: transform 0.16s ease, opacity 0.18s ease, box-shadow 0.16s ease;
+}
+.map-region-lbl .mr-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.map-region-lbl:hover { transform: translateY(-1px) scale(1.04); border-color: var(--accent); box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 18%, transparent); }
+.map-region-lbl.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.map-region-lbl.active .mr-dot { background: #ffffff !important; }
+.map-region-lbl.dimmed { opacity: 0.28; }
+.map-region-lbl .mr-cnt {
+  font: 700 10px/1 monospace; padding: 2px 5px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.map-region-lbl.active .mr-cnt { background: rgba(255,255,255,0.22); }
+.map-bridge-lbl {
+  pointer-events: auto; cursor: pointer;
+  padding: 2px 7px; border-radius: 999px; border: 1px solid transparent;
+  font: 700 10px/1.2 var(--font-ui); white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+}
+.map-bridge-lbl.is-kin { background: #fdf2f8; color: #be185d; border-color: #f472b6; }
+.map-bridge-lbl.is-mob { background: #fffbeb; color: #b45309; border-color: #fbbf24; }
+[data-theme="dark"] .map-bridge-lbl.is-kin { background: #500724; color: #fbcfe8; border-color: #db2777; }
+[data-theme="dark"] .map-bridge-lbl.is-mob { background: #451a03; color: #fde68a; border-color: #d97706; }
+.map-bridge-lbl:hover { transform: scale(1.08); }
+.map-island-lbl {
+  font: 600 10px/1.1 var(--font-serif); font-style: italic; color: var(--muted);
+  background: transparent !important; border: 0 !important; box-shadow: none !important; opacity: 0.8;
+}
+.map-landmark-lbl, .map-compass-lbl {
+  font: 600 10.5px/1.2 var(--font-ui); color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  padding: 2px 6px; border-radius: 4px; border: 1px dashed var(--line);
+}
+.bridge-card {
+  margin: 8px 0; padding: 8px 10px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--line); font-size: 12px;
+}
+.bridge-card-btn {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  text-align: left; padding: 6px 8px; margin-bottom: 5px; border-radius: 6px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.bridge-card-btn:hover { border-color: var(--accent); }
+
+/* ---- Peta Asli Sumatera 3D (MapLibre GL JS) ---- */
+.map-host {
+  position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; z-index: 5;
+  background: var(--bg);
+}
+.map-host[hidden] { display: none; }
+.ml-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ml-hud {
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.ml-hud-title {
+  pointer-events: auto;
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 11px; border-radius: 9px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+.ml-hud-title strong { font: 700 12.5px/1.2 var(--font-serif); color: var(--ink); }
+.ml-hud-title span { font: 500 10.5px/1.2 var(--font-ui); color: var(--muted); }
+.ml-hud-actions {
+  pointer-events: auto; display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  padding: 4px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+}
+.ml-region-pin {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px;
+  border: 2px solid var(--rc, #0f766e);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  color: var(--ink); font: 700 11.5px/1.15 var(--font-ui);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.24);
+  cursor: pointer; white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.ml-region-pin:hover { transform: scale(1.08); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.32); z-index: 10; }
+.ml-region-pin.active { background: var(--rc, #0f766e); color: #ffffff; }
+.ml-pin-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rc, #0f766e); flex-shrink: 0; }
+.ml-region-pin.active .ml-pin-dot { background: #ffffff; }
+.ml-pin-cnt {
+  font: 700 10px/1 monospace; padding: 2px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ml-region-pin.active .ml-pin-cnt { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
+.ml-bridge-pill {
+  padding: 2px 7px; border-radius: 999px; border: 1px solid transparent;
+  font: 700 10px/1.15 var(--font-ui); cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+  transition: transform 0.14s ease;
+}
+.ml-bridge-pill.is-kin { background: #fdf2f8; color: #be185d; border-color: #f472b6; }
+.ml-bridge-pill.is-mob { background: #fffbeb; color: #b45309; border-color: #fbbf24; }
+.ml-bridge-pill:hover { transform: scale(1.1); }
+.geni-back-btn {
+  font: 700 11.5px/1.2 var(--font-ui); padding: 4px 10px; border-radius: 999px;
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  cursor: pointer; margin-right: 4px;
+}
+.geni-back-btn:hover { opacity: 0.9; }
+.map-libre-mount { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ml-rot-group { display: inline-flex; align-items: center; gap: 3px; }
+.ml-compass-btn #ml-compass-arrow { display: inline-block; transition: transform 0.08s linear; color: #dc2626; font-size: 10px; }
+.ml-gesture-hint {
+  position: absolute; bottom: 10px; left: 12px; z-index: 4;
+  padding: 4px 10px; border-radius: 999px; font: 500 11px/1.2 var(--font-ui);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px); border: 1px solid var(--line); color: var(--muted);
+  pointer-events: none;
+}
+.ml-bridge-pill.is-active { box-shadow: 0 0 0 2.5px #e11d48, 0 4px 14px rgba(225, 29, 72, 0.35); transform: scale(1.08); }
+
+/* ---- Floating Ranji Popover di Atas Peta Sumatera 3D (seukuran layar peta) ---- */
+.map-ranji-popover {
+  position: absolute; inset: 6px; z-index: 12;
+  width: auto; height: auto;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 97%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--line-strong); border-radius: 11px;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.30);
+}
+.map-ranji-popover[hidden] { display: none; }
+.geni-pop-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.geni-pop-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.geni-pop-title strong { font: 700 13.5px/1.2 var(--font-serif); color: var(--ink); }
+.geni-pop-ctrls { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.geni-pop-close { font-weight: 700; color: #b91c1c; border-color: color-mix(in srgb, #b91c1c 35%, var(--line)); }
+.geni-pop-close:hover { background: #fef2f2; color: #991b1b; }
+.geni-cross-bar {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 11px;
+}
+.geni-cross-bar[hidden] { display: none; }
+.gc-lbl { font: 700 10.5px/1.2 var(--font-ui); color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.gc-chip {
+  font: 600 11px/1.2 var(--font-ui); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.gc-chip.is-kin { border-color: #f472b6; color: #be185d; background: #fdf2f8; }
+.gc-chip.is-mob { border-color: #fbbf24; color: #b45309; background: #fffbeb; }
+.gc-chip.is-chain { border-color: #7dd3fc; color: #0369a1; background: #f0f9ff; }
+[data-theme="dark"] .gc-chip.is-kin { background: #500724; color: #fbcfe8; }
+[data-theme="dark"] .gc-chip.is-mob { background: #451a03; color: #fde68a; }
+[data-theme="dark"] .gc-chip.is-chain { background: #0c4a6e; color: #bae6fd; }
+.gc-chip:hover { transform: translateY(-1px); border-color: var(--accent); }
+.geni-kin-pill {
+  font: 700 9.5px/1 var(--font-ui); padding: 2px 5px; border-radius: 999px;
+  background: color-mix(in srgb, #db2777 14%, transparent); color: #be185d;
+}
+.geni-link-pill {
+  font: 600 9.5px/1 var(--font-ui); padding: 2px 5px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted);
+}
+.geni-cross-pill {
+  font: 700 9.5px/1 var(--font-ui); padding: 2px 6px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer;
+}
+.geni-cross-pill.is-kin { background: #fdf2f8; color: #be185d; border-color: #f472b6; }
+.geni-cross-pill.is-mob { background: #fffbeb; color: #b45309; border-color: #fbbf24; }
+.geni-cross-pill.is-chain { background: #f0f9ff; color: #0369a1; border-color: #7dd3fc; }
+.geni-cross-pill:hover { transform: scale(1.06); }
+
+/* ---- Lencana Epistemik Ketat (Arsip Cetak vs HTR vs Literatur vs Tambo/Adat) ---- */
+.geni-ep-bar {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  padding: 5px 12px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 11px;
+}
+.ep-fbtn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 600 11px/1.2 var(--font-ui); padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); cursor: pointer;
+}
+.ep-fbtn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+.ep-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.ep-dot.is-cetak { background: #15803d; }
+.ep-dot.is-htr { background: #d97706; }
+.ep-dot.is-tambo { background: #7e22ce; }
+.ep-pill {
+  font: 700 9px/1 var(--font-ui); padding: 2px 5px; border-radius: 4px; letter-spacing: 0.02em;
+}
+.ep-pill.is-cetak { background: #dcfce7; color: #166534; }
+.ep-pill.is-htr { background: #fef3c7; color: #92400e; }
+.ep-pill.is-lit { background: #e0f2fe; color: #075985; }
+.ep-pill.is-tambo { background: #f3e8ff; color: #6b21a8; }
+[data-theme="dark"] .ep-pill.is-cetak { background: #14532d; color: #bbf7d0; }
+[data-theme="dark"] .ep-pill.is-htr { background: #78350f; color: #fde68a; }
+[data-theme="dark"] .ep-pill.is-lit { background: #0c4a6e; color: #bae6fd; }
+[data-theme="dark"] .ep-pill.is-tambo { background: #581c87; color: #e9d5ff; }
+.geni-shelf-head {
+  position: absolute; padding: 5px 10px; border-radius: 7px;
+  font: 700 11.5px/1.2 var(--font-ui); color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--line-strong);
+}
+.geni-shelf-head.is-tambo { background: #faf5ff; border-color: #c084fc; color: #6b21a8; }
+[data-theme="dark"] .geni-shelf-head.is-tambo { background: #3b0764; border-color: #9333ea; color: #e9d5ff; }
+.tambo-card {
+  position: absolute; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  background: var(--surface); border: 1.5px solid #c084fc; border-left: 4px solid #7e22ce;
+  box-shadow: 0 3px 10px rgba(88, 28, 135, 0.10); font-size: 11px; line-height: 1.35;
+}
+.tambo-card:hover { transform: translateY(-1px); border-color: #7e22ce; }
+.tambo-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+.tambo-card-role { font: 600 10.5px/1.2 var(--font-ui); color: #7e22ce; margin-bottom: 5px; }
+.tambo-card-note, .tambo-card-voc { margin: 3px 0; color: var(--ink); }
+.ml-tambo-pin {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+  font: 700 10.5px/1.2 var(--font-ui); color: #581c87; background: rgba(250, 245, 255, 0.94);
+  border: 1.5px solid #9333ea; box-shadow: 0 3px 10px rgba(88, 28, 135, 0.25); cursor: pointer; white-space: nowrap;
+}
+.ml-tambo-pin.is-rajo { background: #7e22ce; color: #ffffff; border-color: #f3e8ff; }
+.ml-tambo-dia { font-size: 10px; }
+
+/* ---- Gaya 4 lapis garis tautan Sugiyama di Popover ---- */
+.geni-edge.co {
+  stroke: #0d9488;
+  stroke-width: 1.65;
+  stroke-dasharray: 2 3.5;
+  opacity: 0.72;
+}
+.el-sw { display: inline-block; width: 14px; height: 0; border-top: 2.5px solid currentColor; vertical-align: middle; }
+.el-sw.is-kin { color: #db2777; }
+.el-sw.is-cand { color: #d97706; border-top-style: dashed; }
+.el-sw.is-chain { color: #0284c7; border-top-width: 2px; }
+.el-sw.is-co { color: #0d9488; border-top-style: dotted; }
