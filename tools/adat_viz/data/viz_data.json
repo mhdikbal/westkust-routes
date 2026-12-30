@@ -45054,9 +45054,9 @@
     "PLACE:V_KOTO": "PL-V_KOTO"
    },
    "schema": "westkust_graph_v2/2.1",
-   "total_edges": 2952,
-   "total_nodes": 1209,
-   "total_places": 56
+   "total_edges": 2969,
+   "total_nodes": 1214,
+   "total_places": 61
   },
   "passage": [
    {
@@ -60928,12 +60928,12 @@
    "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
    "id": "GV2:PLACE:BATIPUAH:EVD:DAREK_SUMANIK_PARIANGAN_ARCHIVE_SCOPE",
    "kind": "EVENT_EVIDENCE",
-   "label": "Batas Arsip VOC atas Sumanik & Pariangan (Hadir sebagai Nagari 1715, 0 Hit Gelar Machoedoem)",
-   "note": "Sumanik ('sol manik'/'soemanik') dan Pariangan ('priangan') tercatat sebagai peserta kesepakatan Darek 1715, namun gelar Machoedoem mencatat",
+   "label": "Batas Arsip VOC atas Sumanik, Sijunjung/Padang Sibusuk, Payakumbuh, & Pariangan (1715–1716)",
+   "note": "Sumanik ('sol manik'/'soemanik'), Padang Sibusuk ('padang Siboessoe'), Payakumbuh ('Paija Comboe'), dan Pariangan ('priangan') tercatat seba",
    "place_id": "PLACE:BATIPUAH",
    "source_locator": "NA 8083_0487; NA 8505_0025; soekoe_darek_htr_index.json",
    "year": 1715,
-   "year_end": 1715
+   "year_end": 1716
   },
   {
    "cluster": {
@@ -85056,11 +85056,11 @@
    "mean_anchor_drift": 1.196,
    "min_pair_dist": 2.4,
    "p95_anchor_drift": 2.769,
-   "sumatra_active_holders": 575,
-   "sumatra_bridges": 23,
+   "sumatra_active_holders": 577,
+   "sumatra_bridges": 25,
    "sumatra_map_collisions_3d": 0,
-   "sumatra_quarantined_holders": 9,
-   "sumatra_regions": 9,
+   "sumatra_quarantined_holders": 7,
+   "sumatra_regions": 11,
    "trees_2d_crossings": {
     "ALL_CONNECTED": 23,
     "KIN": 0,
@@ -85071,8 +85071,10 @@
     "PLACE:SILLIDA": 0,
     "REGION:AGAM_BATIPUAH": 0,
     "REGION:BARUS_UTARA": 1,
-    "REGION:DAREK_INTI": 6,
+    "REGION:DAREK_INTI": 5,
+    "REGION:DAREK_TIMUR_SIJUNJUNG": 0,
     "REGION:INDRAPURA_SELATAN": 8,
+    "REGION:JAMBI_BATANG_HARI": 0,
     "REGION:PADANG_PAUH": 59,
     "REGION:PARIAMAN_TIKU": 3,
     "REGION:RANTAU_TIMUR": 0,

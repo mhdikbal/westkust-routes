@@ -1,0 +1,7 @@
+[package]
+name = "ranji_3d_compiler"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic Rust compiler, 3D stratified layout engine, and epistemic gate for Ranji 3D v2."
+
+[dependencies]

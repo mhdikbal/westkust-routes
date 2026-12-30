@@ -6,11 +6,11 @@
   "kpis": [
     {
       "label": "Episode Status Tercatat",
-      "value": "119 (22 pelabuhan)"
+      "value": "137 (20 pelabuhan) + 4 koridor Darek/Timur"
     },
     {
       "label": "Median Durasi Aliansi VOC",
-      "value": "8 tahun"
+      "value": "6 tahun"
     },
     {
       "label": "Seri Inderapura Utuh",
@@ -18,17 +18,18 @@
     },
     {
       "label": "Keluar Aliansi → Konflik / Asing",
-      "value": "29 / 10"
+      "value": "38 / 9"
     }
   ],
   "dyad_spotlight": {
-    "title": "Klaim Kedaulatan 1615 vs Kendali Efektif & Penyatuan Seri Inderapura (1633–1783)",
+    "title": "Klaim 1615, Seri Inderapura, & Perbandingan 4 Koridor Darek–Rantau Timur (1631–1789)",
     "points": [
-      "Surat Emas Sultan Iskandar Muda ke Raja James I (1024 H / 1615 M, MS. Laud Or. b. I (R); Shellabear 1898, docs/biostor-176520.md L1215–1240, L1271) mencantumkan Barus, Pasaman, Tiku, Priaman, Salida (tambang emas), Indrapura, Bengkulu, dan Silebar sebagai wilayah taklukan pihak maghrib.",
-      "Namun isi surat yang sama menolak izin dagang Inggris di Tiku–Priaman karena 'negri itu negri dusun, lagi jauh deri-pada kita' (L1236–1240). Denys Lombard (hlm. 132 cat. 5, L6815–6823) menegaskan daftar itu merupakan klaim kedaulatan resmi, sehingga pada Panel B hanya ditandai sebagai lapisan ◇ non-operasional (tidak dihitung sebagai durasi Semi-Markov).",
+      "Panel B kini menyandingkan 12 pelabuhan Pesisir Barat dengan 4 koridor otonom Darek & Rantau Timur: Pagaruyung–Suruaso (1632–1789), Jambi · Hulu Batang Hari (1631–1764), Siguntur Dharmasraya · Sitiung (1645–1733), dan Patapahan · Kuantan–Siak (1683–1761).",
+      "Rangkaian saksi awal Eropa pra-VOC (1515–1621): Tomé Pires (1515, docs/tome_pires_1515_sumatra_extract.txt L1487–1747) mencatat Tiga Raja Menangkabau serta kerajaan otonom Baros–Tiku–Pariaman; Parmentier (1529, L3198–3856) merekam 0 penyebutan Aceh di Tiku (Chabandaire de Ticou), Pariaman, & Indrapura; Henrique Dias (1561, docs/kisah_kapal_karam_sumatra.txt L1990–2079) mendokumentasikan struktur Xabandar + Bendara + Baleus berafiliasi Menencabo–Campar; Lancaster (1602) & Middleton/Best (1612–1613) menyaksikan kontrol Aceh di Pariaman–Tiku; Peyton (1616) & Beaulieu (1621) memverifikasi Barus–Padang di bawah Aceh sementara Jambi & Indrapura tetap otonom (menyangkal 2/7 klaim Surat Emas 1615).",
+      "Surat Emas Sultan Iskandar Muda ke Raja James I (1024 H / 1615 M, MS. Laud Or. b. I (R); Shellabear 1898, docs/biostor-176520.md L1215–1240, L1271) mencantumkan Barus, Pasaman, Tiku, Priaman, Salida (tambang emas), Indrapura, dan Jambi sebagai wilayah klaim kedaulatan diplomatik (lapisan ◇ non-operasional).",
       "Penyatuan ejaan Indrapura → Inderapura memulihkan seri utuh Inderapura (1633–1783; 36 entri, termasuk surat dinasti Indrapura–Aceh 20 Jun 1673 dalam DR1673 hlm. 158–164) yang sebelumnya terpecah menjadi satu batang terisolasi 1673–1673.",
       "Kesaksian Johann Wilhelm Vogel (1 Jan 1682, docs/bsb10468472.txt L9875–9932) merekam Sultan Mametchia Indrapura datang ke Pulau Cingkuak menerima pembayaran tahunan VOC atas kebebasan dagang lada sebelum retaknya aliansi 1685–1686."
     ]
   },
-  "caution": "Panel A menyelaraskan tiap pelabuhan ke t=0 (tahun awal Aliansi VOC masing-masing); Panel B menampilkan tahun kalender aslinya (1600–1785) dan memisahkan penanda ◇ Klaim Surat Emas 1615 dari perhitungan dwell time agar klaim diplomatik tidak bercampur dengan kendali operasional."
+  "caution": "Panel A menyelaraskan tiap pelabuhan VOC ke t=0 (tahun awal Aliansi VOC masing-masing); Panel B menampilkan tahun kalender aslinya (1600–1799) dengan memisahkan Aliansi VOC (kontrak/pos langsung) dari Diplomasi & Niaga VOC (surat/loji), Konflik Internal, Orbit Asing (EIC), dan Otonomi Lokal."
 }

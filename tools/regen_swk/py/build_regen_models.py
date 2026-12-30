@@ -513,6 +513,32 @@ TENURE_RECORDS = [
         "collective_title": True,
         "locator": "NL-HaNA 1.04.02 inv. 8064_0176; 8591_0037, 0093; 8685_0012; 8598_0238",
     },
+    {
+        "id": "TLF-41",
+        "name": "Soltan Pagaroyongh / Radia Pagger Oedjongh (Rantau Timur)",
+        "polity": "PAGARUYUNG",
+        "role": "Kemunculan Perdana Toponim Pagaruyung (via Indragiri & Jambi)",
+        "start_year": 1641,
+        "end_year": 1645,
+        "outcome": "MENJABAT_ATAU_OTONOM",
+        "outcome_label": "Kemunculan perdana toponim Pagaruyung via Indragiri (1641) & Jambi (1645)",
+        "event_rupture": False,
+        "collective_title": True,
+        "locator": "DR1640-1641 L15092-15115; GLOBALISE v2 inv. 1155 L3253-3267",
+    },
+    {
+        "id": "TLF-42",
+        "name": "Sulthan Achmet Chia (Kaisar Minangkabau · Pesisir Barat)",
+        "polity": "PAGARUYUNG",
+        "role": "Kaisar Minangkabau (Diplomasi Cap Pertama ke Pesisir Barat)",
+        "start_year": 1667,
+        "end_year": 1674,
+        "outcome": "WAFAT_ATAU_SELESAI",
+        "outcome_label": "Wafat 1674; memicu intrik suksesi Suruaso–Batipuah–Sungai Tarap (1675–1680)",
+        "event_rupture": False,
+        "collective_title": True,
+        "locator": "CD2 CCCXVI (1667); GM IV (1674-1675); DR1680 L41435-41728",
+    },
 ]
 
 ALLUVIAL_NODES = [
@@ -695,7 +721,7 @@ def build_tenure_lifelines() -> dict:
     _, p_rup = stats.fisher_exact([[l_rup, len(late) - l_rup], [e_rup, len(early) - e_rup]])
 
     return {
-        "min_year": 1660,
+        "min_year": 1630,
         "max_year": 1799,
         "records": records,
         "survival_summary": {

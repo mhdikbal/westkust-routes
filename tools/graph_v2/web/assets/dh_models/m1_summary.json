@@ -6,26 +6,26 @@
   "kpis": [
     {
       "label": "Wilayah Terekam VOC",
-      "value": "48 / 48"
+      "value": "61 / 61"
     },
     {
       "label": "Wilayah dengan Saksi Non-VOC",
-      "value": "36 (irisan 36)"
+      "value": "43 (irisan 43)"
     },
     {
       "label": "Estimasi Chapman (N)",
-      "value": "48.0 wilayah"
+      "value": "61.0 wilayah"
     },
     {
       "label": "Zona Monopoli Saksi VOC",
-      "value": "12 wilayah"
+      "value": "18 wilayah"
     }
   ],
   "dyad_spotlight": {
     "title": "Triangulasi Lintas-Korpus: Menutup Celah Monopoli Saksi VOC",
     "points": [
-      "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 36 dari 48 wilayah.",
-      "Zona monopoli murni saksi VOC kini terisolasi menjadi 12 wilayah (Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batavia, Manjuto, Inderagiri, Siguntur, Jambi & Hulu Batang Hari, Kambang, Kerinci...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
+      "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 43 dari 61 wilayah.",
+      "Zona monopoli murni saksi VOC kini terisolasi menjadi 18 wilayah (Batavia, Agam, Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batipuah, Siguntur, Manjuto, VII Koto (Toedjoe Cottas), VIII–IX Koto (Salappan & Sambilang Cottas)...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
       "Pemisahan 5 keluarga saksi juga menampilkan kontribusi korpus korupsi EIC (BL IOR SFR) dan jaringan pelayaran/harga budak IISH–DataverseNL sebagai penyeimbang narasi VOC."
     ]
   },

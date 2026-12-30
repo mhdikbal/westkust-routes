@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Graf Jejaring Wilayah–Aktor–Bukti v2.1 · Westkust 1600–1785</title>
+  <title>Graf Jejaring Wilayah–Aktor–Bukti v2.1.1 · Westkust, Pagaruyung &amp; Rantau Timur 1600–1799</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=20261229b">
+  <link rel="stylesheet" href="./styles.css?v=20261230b">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script defer src="./d3.min.js"></script>
-  <script defer src="./app.js?v=20261229c"></script>
+  <script defer src="./app.js?v=20261230b"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-wrap">
-      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2.1</span></a>
-      <span class="brand-sub">Evolusi Het Painan Contract &amp; Panglima → Regen (1600–1785) · Berpagar Epistemik</span>
+      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2.1.1</span></a>
+      <span class="brand-sub">Evolusi Het Painan Contract &amp; Panglima → Regen (1600–1799) · Berpagar Epistemik</span>
     </div>
     <nav class="top-nav" aria-label="Tautan riset terhubung">
       <button type="button" id="btn-open-narrative" class="nav-pill nav-essay">Esai Uji Literatur</button>
@@ -39,7 +39,7 @@
   </header>
 
   <div class="guardrail-banner" id="domain-guardrail" role="note">
-    <strong>Pratinjau Penelitian Terautentikasi (1600–1785):</strong> Identitas kandidat, relasi yang ditinjau peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta jalur Pagaruyung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.
+    <strong>Pratinjau Penelitian Terautentikasi (1600–1799):</strong> Identitas kandidat, relasi yang ditinjau peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta jalur Pagaruyung–Jambi–Sijunjung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.
   </div>
 
   <section class="hero-banner" aria-label="Ringkasan dan orientasi riset">
@@ -47,7 +47,7 @@
       <div>
         <div class="hero-eyebrow">
           <span>Arsip Terstruktur Pantai Barat Sumatra</span>
-          <span class="hero-context-chip" id="hero-context-chip">Semua Wilayah · 1600–1785</span>
+          <span class="hero-context-chip" id="hero-context-chip">Semua Wilayah · 1600–1799</span>
         </div>
         <h2 class="hero-title">Jejaring Politik, Bifurkasi L1–L6, dan Audit Model Kausal</h2>
         <p class="hero-lead">Telusuri keterhubungan aktor adat dan VOC per pelabuhan beserta rantai bifurkasi, matriks Markov, serta uji identifikasi Hawkes tanpa penyatuan identitas diam-diam.</p>
@@ -55,7 +55,7 @@
           <button class="hero-btn hero-btn-accent" type="button" data-hero-view="time">Waktu &amp; Entropi</button>
           <button class="hero-btn" type="button" data-hero-view="network">Graf Jaringan</button>
           <button class="hero-btn" type="button" data-hero-view="map">Peta Spasial</button>
-          <button class="hero-btn" type="button" data-hero-view="dhlab">Lab DH (6 Model)</button>
+          <button class="hero-btn" type="button" data-hero-view="dhlab">Lab DH (7 Model)</button>
           <button class="hero-btn" type="button" data-hero-view="colonial">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
           <a class="hero-btn" href="./regen/" style="text-decoration:none;border-color:#d9983e;color:#f7dfb6">Panglima → Regen (Padang–Indrapura) ↗</a>
           <button class="hero-btn" type="button" id="btn-hero-essay">Esai &amp; Uji Literatur</button>
@@ -109,11 +109,11 @@
       <div class="year-row">
         <div>
           <label for="year-min">Dari Tahun</label>
-          <input id="year-min" type="number" min="1600" max="1785" value="1600">
+          <input id="year-min" type="number" min="1600" max="1799" value="1600">
         </div>
         <div>
           <label for="year-max">Sampai Tahun</label>
-          <input id="year-max" type="number" min="1600" max="1785" value="1785">
+          <input id="year-max" type="number" min="1600" max="1799" value="1799">
         </div>
       </div>
 
@@ -165,7 +165,7 @@
         <button type="button" role="tab" data-view="time" aria-selected="false">Waktu &amp; Entropi</button>
         <button type="button" role="tab" data-view="matrix" aria-selected="false">Matriks</button>
         <button type="button" role="tab" data-view="map" aria-selected="false">Peta Spasial</button>
-        <button type="button" role="tab" data-view="dhlab" aria-selected="false">Lab DH (6 Model)</button>
+        <button type="button" role="tab" data-view="dhlab" aria-selected="false">Lab DH (7 Model)</button>
         <button type="button" role="tab" data-view="colonial" aria-selected="false">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
         <button type="button" role="tab" data-view="adjudication" aria-selected="false">Audit &amp; Adjudikasi</button>
       </div>

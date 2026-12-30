@@ -6,7 +6,7 @@
   "kpis": [
     {
       "label": "Frasa Kunci Dilacak",
-      "value": "12 frasa"
+      "value": "13 frasa"
     },
     {
       "label": "Korpus Diakronik",
@@ -14,7 +14,7 @@
     },
     {
       "label": "Total Kemunculan Terdeteksi",
-      "value": "2523 kali"
+      "value": "3067 kali"
     },
     {
       "label": "Tahap Legal Boomerang",
@@ -22,7 +22,7 @@
     }
   ],
   "dyad_spotlight": {
-    "title": "Kronologi 3 Tahap Legal Boomerang (1663 → 1667 → 1687 → 1713)",
+    "title": "Kronologi 4 Tahap Legal Boomerang (1663 → 1667 → 1687 → 1713)",
     "points": [
       "1. Traktat Painan 1663 (CD II hlm. 251, L11785–11950): pada masa Jan van Groenewegen, gelar Stadhouder Baros–Silebar belum ada; perjanjian masih berupa koalisi pelabuhan-pelabuhan pesisir anti-Aceh.",
       "2. Perakitan 1667 & Proyeksi Retroaktif 1687 (GM III L34021–34022; CD II CCCXVI L16840–16913; CD III CDXCVII): payung hukum tunggal Stadhouder (Bintara radja / Panglima Tsjaja Radja atas nama Coning der Westerstranden) baru dirakit pada 1667 era Jacob Pits, lalu pada 1687 diproyeksikan mundur oleh VOC seolah-olah sudah ada sejak Groenewegen 1663.",
@@ -31,5 +31,5 @@
       "5. Leksikon Korupsi Kolonial VOC × EIC (Normalisasi 100rb Kata): memetakan penyebaran istilah morshandel/particuliere handel/knoeierij/knevelarij di sisi VOC & Plakaatboek sejajar dengan private trade/debt-slavery/fraud di korpus EIC Fort Marlborough."
     ]
   },
-  "caution": "Laju frekuensi telah dinormalisasi per 100.000 token kata agar perbandingan antar-blok korpus tidak terdistorsi panjang dokumen; setiap kecocokan frasa wajib dibaca konteks kalimatnya."
+  "caution": "Catatan riset sekunder dikecualikan sehingga keenam kolom hanya mengukur korpus primer/dokumenter yang dinormalisasi per 100.000 token kata; setiap kecocokan frasa wajib dibaca konteks kalimatnya."
 }

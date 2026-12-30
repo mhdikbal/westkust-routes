@@ -1,0 +1,13 @@
+{
+  "name": "ranji-3d-v2-web",
+  "type": "module",
+  "version": "0.2.0",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --port 4325",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.18"
+  }
+}

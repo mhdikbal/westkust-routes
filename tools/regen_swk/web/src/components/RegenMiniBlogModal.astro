@@ -66,7 +66,7 @@ const REGEN_ELITE_IDS = new Set([
   'EL-14', 'EL-16', 'EL-17', 'EL-18', 'EL-19', 'EL-20', 'EL-21', 'EL-25',
   'EL-26', 'EL-27', 'EL-28', 'EL-29', 'EL-30', 'EL-31',
   'EL-32', 'EL-33', 'EL-34', 'EL-35', 'EL-36',
-  'EL-37', 'EL-39', 'EL-40', 'EL-41', 'EL-42', 'EL-44',
+  'EL-37', 'EL-39', 'EL-40', 'EL-41', 'EL-42', 'EL-44', 'EL-52', 'EL-53',
 ]);
 
 function parsePeriodRange(periodLabel: string): [number, number] {
@@ -121,6 +121,8 @@ const ADAT_SUPPLEMENT: Record<string, Array<{ name: string; role: string; start:
     { name: 'Mentrie Cadsa (Wackiel Batipuh & Limo Kaum)', role: 'Perwakilan Adat Batipuh & Limo Kaum ke Padang (1745)', start: 1745, end: 1746, locator: 'NL-HaNA 1.04.02 inv. 8545_0131' },
   ],
   PAGARUYUNG: [
+    { name: 'Coninck der Manicabers (1632–1636), Soltan Pagaroyongh & Utusan Nachoda Poete (1641), serta Radia Pagger Oedjongh (1645)', role: 'Kemunculan Awal via Rantau Timur (Indragiri & Jambi) Pra-1663', start: 1632, end: 1646, locator: 'DR1631–1634; DR1636; DR1640–1641 L15092–15115; GLOBALISE v2 inv. 1155' },
+    { name: '4 Hoofdbandhares (1675), Batipuah, & Penghulu Sungai Tarap–Suruaso (1674–1680)', role: 'Dewan Basa & Intrik Suksesi Pasca-Wafat Sulthan Achmet Chia (1674)', start: 1667, end: 1681, locator: 'CD2 CCCXVI; GM IV hlm. 66 (1675); DR1680 L41183–41830' },
     { name: '4 Subalterne Regenten Pagaruyung (1663) & Maharadja Laxamana (1687)', role: 'Perangkat Kerajaan & Duta Istana Minangkabau', start: 1663, end: 1687, locator: 'NL-HaNA 1.04.02 inv. 7612_0404-0405; inv. 8491_0299; inv. 8492_0068' },
     { name: 'Touan Kali Mahamedsa (Padang Ganting), Ponglous Lima Jango, Datoe Bandhara Sungai Tarap, & Datoe Bandhara Priangan', role: 'Basa Ampek Balai & Penghulu Lima Jango Pendamping Yang Dipertuan', start: 1702, end: 1726, locator: 'NL-HaNA 1.04.02 inv. 8368_0445-0449; inv. 8083_0415' },
   ],

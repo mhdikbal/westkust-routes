@@ -1,5 +1,5 @@
 (() => {
-  const DATA_URL = './data/graph_v2_data.json?v=20261227a';
+  const DATA_URL = './data/graph_v2_data.json?v=20261230a';
   const CLUTTER_LIMIT = 60;
 
   const ZONE_LABELS = {
@@ -21,7 +21,7 @@
     actorQuery: '',
     dhLens: 'ALL',
     yearMin: 1600,
-    yearMax: 1785,
+    yearMax: 1799,
     activeTiers: new Set(),
     selectedKey: '',
     selectedEdgeId: '',
@@ -368,7 +368,12 @@
     'PL-SALIDO': 'Paksi III sekaligus simpul Tambang Emas Salido; Dewan Salido beranggotakan 4 penghulu Sungai Pagu + 4 XIII Koto (Vogel L23660), selaras dengan 4 Soucos (Maleyo, Tigalares, Panny, Campey) pada CD III CDXCVIII (1687).',
     'PL-SILEBAR': 'Ujung selatan formula VOC Baros–Silebar. Seperti dicatat Veevers (2020, BL IOR G/35/1–2), pada Des 1685–Jan 1686 VOC justru memakai jenang dan surat Raja Banten untuk menekan EIC di Bengkulu–Silebar ("Twin Cloaks of Suzerainty").',
     'PL-NIAS': 'Pulau pemasok budak utama ke Pantai Barat. Pada 1693 (CD IV DIL–DLVI L2024–2031), 7 kontrak Vaandrig Joannes Sas memaksa penundukan pada stadhouder Minangkabau meski mengakui Nias belum pernah menjadi vasal raja mana pun.',
-    'PL-PAGARUYUNG': 'Toponim ini muncul lebih dulu dalam korpus VOC melalui Rantau Timur (Inderagiri 1641, Jambi 1663, Siak–Kuantan 1683–1685) sebelum hadir episodik 7 kali di Pantai Barat saat krisis EIC 1686–1687.',
+    'PL-PAGARUYUNG': 'Toponim ini muncul lebih dulu dalam korpus VOC melalui Rantau Timur (Inderagiri 1641, Sitiung 1645, Jambi 1663, Siak–Kuantan 1683–1685) sebelum hadir episodik 7 kali di Pantai Barat saat krisis EIC 1686–1687 dan bersaksi kontrak Al-Qur’an di Padang 1779–1789.',
+    'PL-SIGUNTUR_DHARMASRAYA': 'Kerajaan Siguntur Dharmasraya di Hulu Batang Hari (terpisah ketat dari homonim Siguntur Pesisir PL-SIGUNTUR): pusat Triad Hulu Batang Hari di bawah Baginda Ratoe (NA 8372/8450/8485/8459; GM VIII:47, 1708–1732) dan formula batas kaki Gunung Berapi (Gallop 2015 Fig. 5).',
+    'PL-SITIUNG': 'Simpul kunci Hulu Batang Hari: 1645 (dorp sitijongh) mencegat surat Jambi ke Pagger Oedjongh & mengalihkan lada ke Indragiri (GLOBALISE v2 inv. 1155); 1708–1732 basis Radja Itam dalam Triad Batang Hari.',
+    'PL-SIJUNJUNG': 'Koridor Darek Timur penghubung Tanah Datar ke Batang Hari & Kuantan: tercatat dalam memorandum kelarasan 1716 (padang Siboessoe, Soemanik, NA 8505_0025) serta dinamika Radja Sijoenjang 1714.',
+    'PL-BUO_SUMPUR_KUDUS': 'Dua takhta timur Rajo Tigo Selo (paggerCoejong, sompoe, boeo) yang direkam saksi Jambi Dato Melokang pada 2 Feb 1740 (NA 8466_0177, 44 tahun sebelum Marsden) serta 2 matriks cap Raja Adat Buo (Gallop 2015).',
+    'PL-LIMUN_TAMBESI': 'Distrik tambang emas pedalaman Minangkabau di hulu Jambi–Palembang: sasaran surat palsu Poetri Smelan 1726 (GM VIII:47), pergerakan Triad 1732, & surat Palembang ke 4 Kepala Tanah Datar 1751 (GM XII:107–108).',
     'PL-LIMO_KAUM': 'Kelarasan Bodi Caniago di Darek yang secara adat menolak kekuasaan raja tunggal, namun dua utusannya (Radjas Duachelas) dijemput ke Batang Kapas oleh koalisi Banda Sapuluah–EIC pada 1686 (NA 8492_0068, HTR_DIVERIFIKASI_PENELITI).',
     'PL-BAROS': 'Ujung utara formula Baros–Silebar dan bekas pos Aceh; memiliki dualisme kepemimpinan lokal Radia d\'Ilhier (Mage Radia) dan Radia d\'Houlou (CD III DXXXII, 1690) serta catatan perpindahan Suku Magek (NA 8504_0223, HTR_UNCHECKED).',
   };
@@ -509,14 +514,14 @@
     const vw = p.get('view');
     if (['network', 'flow', 'time', 'matrix', 'map', 'dhlab', 'colonial', 'adjudication'].includes(vw)) state.view = vw;
     const md = p.get('model');
-    if (['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].includes(md)) state.activeDhModel = md;
+    if (['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm8'].includes(md)) state.activeDhModel = md;
     if (p.get('q')) {
       state.actorQuery = p.get('q');
       const aq = document.getElementById('actor-search');
       if (aq) aq.value = state.actorQuery;
     }
     if (p.get('y0')) state.yearMin = Math.max(1600, Number(p.get('y0')) || 1600);
-    if (p.get('y1')) state.yearMax = Math.min(1785, Number(p.get('y1')) || 1785);
+    if (p.get('y1')) state.yearMax = Math.min(1799, Number(p.get('y1')) || 1799);
     if (state.place) state.selectedKey = state.place;
   };
 
@@ -529,7 +534,7 @@
     if (state.view === 'dhlab' && state.activeDhModel) p.set('model', state.activeDhModel);
     if (state.actorQuery.trim()) p.set('q', state.actorQuery.trim());
     if (state.yearMin > 1600) p.set('y0', String(state.yearMin));
-    if (state.yearMax < 1785) p.set('y1', String(state.yearMax));
+    if (state.yearMax < 1799) p.set('y1', String(state.yearMax));
     const q = p.toString();
     history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
   };
@@ -807,7 +812,7 @@
       });
     });
 
-    const isFiltered = state.domain !== 'ALL' || state.yearMin > 1600 || state.yearMax < 1785 || state.dhLens !== 'ALL' || Boolean(state.actorQuery.trim());
+    const isFiltered = state.domain !== 'ALL' || state.yearMin > 1600 || state.yearMax < 1799 || state.dhLens !== 'ALL' || Boolean(state.actorQuery.trim());
     const q = state.search.trim().toLowerCase();
     const filtered = state.data.places.filter((p) => {
       if (!q) return true;
@@ -824,7 +829,7 @@
     const filterBanner = isFiltered
       ? `<div class="place-filter-banner">
           <span>Saring aktif (${state.yearMin}–${state.yearMax}${state.domain !== 'ALL' ? ` · ${esc(state.domain)}` : ''}): angka kiri = tersaring / kanan = total korpus.</span>
-          <button type="button" id="btn-clear-place-filters" class="btn-mini">Buka Semua (1600–1785)</button>
+          <button type="button" id="btn-clear-place-filters" class="btn-mini">Buka Semua (1600–1799)</button>
         </div>`
       : '';
 
@@ -854,7 +859,7 @@
     const clearFiltersToFullRange = () => {
       state.domain = 'ALL';
       state.yearMin = 1600;
-      state.yearMax = 1785;
+      state.yearMax = 1799;
       state.dhLens = 'ALL';
       state.actorQuery = '';
       state.activeBifurcationId = '';
@@ -863,7 +868,7 @@
       const y0El = document.getElementById('year-min');
       if (y0El) y0El.value = '1600';
       const y1El = document.getElementById('year-max');
-      if (y1El) y1El.value = '1785';
+      if (y1El) y1El.value = '1799';
       const dhEl = document.getElementById('select-dh-lens');
       if (dhEl) dhEl.value = 'ALL';
       const aqEl = document.getElementById('actor-search');
@@ -1460,7 +1465,7 @@
     });
 
     const wStart = Math.max(1600, Math.floor(state.yearMin / 5) * 5);
-    const wEnd = Math.max(wStart + 5, Math.min(1785, Math.ceil((state.yearMax + 1) / 5) * 5));
+    const wEnd = Math.max(wStart + 5, Math.min(1799, Math.ceil((state.yearMax + 1) / 5) * 5));
     const nBins = Math.max(1, Math.floor((wEnd - wStart) / 5));
     const bins = new Array(nBins).fill(0);
     datedEdges.forEach((e) => {
@@ -1740,7 +1745,7 @@
     const evenPct = Math.round((dyn.avgEvenness || 0) * 100);
     const rhoStr = dyn.spearmanRho !== null ? dyn.spearmanRho.toFixed(2) : '—';
     const rhoWarn = dyn.spearmanRho !== null && dyn.spearmanRho >= 0.7 ? 'sejalan kuat ketebalan arsip' : 'variasi relatif sebaran bukti';
-    const isNarrowed = state.yearMin > 1600 || state.yearMax < 1785;
+    const isNarrowed = state.yearMin > 1600 || state.yearMax < 1799;
     const placeObj = state.place ? state.data.places.find((p) => p.place_id === state.place) : null;
     const placeLabel = placeObj ? placeObj.canonical_label : 'Semua Wilayah (Korpus Penuh)';
     const matchingBifs = state.place
@@ -1894,7 +1899,7 @@
         src: './assets/visuals/ports_small_multiples_interactive.html?v=20261225z',
         svgSrc: './assets/visuals/fig4_ports_small_multiples.svg?v=20261225z',
         frameClass: 'tall',
-        caption: 'Arahkan kursor ke tiap titik dekade untuk melihat jumlah sisi aktif per wilayah (1600–1785). Kurva ini menggantikan pembacaan angka entropi mentah untuk melihat kapan arsip menumpuk di sedikit pelabuhan dan kapan menyebar.',
+        caption: 'Arahkan kursor ke tiap titik dekade untuk melihat jumlah sisi aktif per wilayah (1600–1799). Kurva ini menggantikan pembacaan angka entropi mentah untuk melihat kapan arsip menumpuk di sedikit pelabuhan dan kapan menyebar.',
       },
     ];
     const renderVisualStageInner = (tabId) => {
@@ -1958,7 +1963,7 @@
             <span class="muted-note">Klik batang dekade untuk menyaring linimasa &amp; tahun aktif (${dyn.datedCount} sisi bertahun).</span>
           </div>
           <div class="seg-group">
-            ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1785</button>' : ''}
+            ${isNarrowed ? '<button type="button" id="btn-time-reset-years" class="seg-btn">Reset 1600–1799</button>' : ''}
             <span class="seg-label">Skala:</span>
             <button type="button" class="seg-btn ${state.timeScaleMode === 'place' ? 'active' : ''}" data-time-scale="place">${state.data.summary.total_places} Wilayah</button>
             <button type="button" class="seg-btn ${state.timeScaleMode === 'zone' ? 'active' : ''}" data-time-scale="zone">6 Zona Makro</button>
@@ -2110,7 +2115,7 @@
         if (state.activeBifurcationId === c.id) {
           state.activeBifurcationId = '';
           state.yearMin = 1600;
-          state.yearMax = 1785;
+          state.yearMax = 1799;
         } else {
           state.activeBifurcationId = c.id;
           state.yearMin = c.yearStart;
@@ -2127,9 +2132,9 @@
       resetYearBtn.addEventListener('click', () => {
         state.activeBifurcationId = '';
         state.yearMin = 1600;
-        state.yearMax = 1785;
+        state.yearMax = 1799;
         document.getElementById('year-min').value = '1600';
-        document.getElementById('year-max').value = '1785';
+        document.getElementById('year-max').value = '1799';
         syncUrl();
         renderAll();
       });
@@ -2139,7 +2144,7 @@
         const y0 = Number(g.dataset.decadeYear);
         state.activeBifurcationId = '';
         state.yearMin = Math.max(1600, y0);
-        state.yearMax = Math.min(1785, y0 + 9);
+        state.yearMax = Math.min(1799, y0 + 9);
         document.getElementById('year-min').value = String(state.yearMin);
         document.getElementById('year-max').value = String(state.yearMax);
         syncUrl();
@@ -2673,7 +2678,7 @@
     state.place = preset.place || '';
     state.comparePlace = preset.comparePlace || '';
     state.yearMin = preset.yearMin || 1600;
-    state.yearMax = preset.yearMax || 1785;
+    state.yearMax = preset.yearMax || 1799;
     state.dhLens = preset.dhLens || 'ALL';
     state.showEvidenceNodes = Boolean(preset.showEvidenceNodes);
     state.selectedKey = state.place || '';
@@ -2728,7 +2733,7 @@
 
     stage.innerHTML = `<div class="narrative-shell">
       <div class="narrative-intro">
-        <h2>Pembacaan Terpandu: Dari Arsip Kolonial ke Bukti Komputasional (1600–1785)</h2>
+        <h2>Pembacaan Terpandu: Dari Arsip Kolonial ke Bukti Komputasional (1600–1799)</h2>
         <p><strong>Catatan Cakupan:</strong> Lima babak di bawah ini adalah <strong>studi kasus tematik terpilih</strong> atas subgraf tertentu (Pagaruyung–Rantau Timur, <em>Legal Boomerang</em> 1663–1693, Sungai Pagu–Salido–Limo Kaum, dan 18 simpul <em>Raja Perempuan</em>)—bukan uraian otomatis untuk seluruh ${esc(state.data.summary.total_nodes)} simpul. Klik tombol pada tiap babak untuk menguji subgrafnya langsung di kanvas.</p>
       </div>
       ${chaptersHtml}
@@ -3102,7 +3107,7 @@
   const renderDhLabView = (stage) => {
     const models = state.dhModels?.models || [];
     if (!models.length) {
-      stage.innerHTML = `<div class="data-card"><h3>Lab DH (6 Model Matematis Sejarah)</h3><p class="muted-note">Ringkasan model DH belum dimuat. Jalankan <code>tools/dh_models/run_all_dh_models.py</code> terlebih dahulu.</p></div>`;
+      stage.innerHTML = `<div class="data-card"><h3>Lab DH (7 Model Matematis Sejarah)</h3><p class="muted-note">Ringkasan model DH belum dimuat. Jalankan <code>tools/dh_models/run_all_dh_models.py</code> terlebih dahulu.</p></div>`;
       return;
     }
     const active = models.find((m) => m.id === state.activeDhModel) || models[0];
@@ -3124,14 +3129,14 @@
       return `
         <div class="visual-stage-box is-entering">
           <div class="dhlab-kpi-row">${kpisHtml}</div>
-          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261225z" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
+          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261230a" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
           ${spotHtml}
           <div class="dhlab-caution-box"><strong>Pagar Historiografis:</strong> ${esc(m.caution || '')}</div>
           <div class="visual-caption-bar">
             <span class="muted-note">Seluruh metrik bersumber langsung dari korpus lokal tanpa pemaksaan hukum universal.</span>
             <div class="visual-caption-actions">
-              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261225z" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
-              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261225z" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
+              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261230a" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
+              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261230a" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
             </div>
           </div>
         </div>`;
@@ -3140,7 +3145,7 @@
     stage.innerHTML = `
       <div class="paradox-banner" role="note">
         <strong>Lab Pemodelan Digital Humanities (Epistemically Gated Historical Modeling):</strong>
-        Enam model matematis di bawah ini dihitung langsung dari data nyata proyek (1600–1785) sebagai alat audit negatif, pelacak silensi arsip, dan kompas menuju <em>close reading</em>—bukan hukum deterministik atas sejarah.
+        Tujuh model matematis di bawah ini dihitung langsung dari data nyata proyek (1600–1799) sebagai alat audit negatif, pelacak silensi arsip, penguji dyadic anti-overclaim, dan kompas menuju <em>close reading</em>—bukan hukum deterministik atas sejarah.
       </div>
       <div class="data-card">
         <div class="visual-tab-bar" role="tablist" aria-label="Pilih Model Digital Humanities">
@@ -3411,7 +3416,7 @@
       state.actorQuery = '';
       state.dhLens = 'ALL';
       state.yearMin = 1600;
-      state.yearMax = 1785;
+      state.yearMax = 1799;
       state.selectedKey = '';
       state.selectedEdgeId = '';
       state.selectedMapPair = null;
@@ -3424,7 +3429,7 @@
       const dhEl = document.getElementById('select-dh-lens');
       if (dhEl) dhEl.value = 'ALL';
       document.getElementById('year-min').value = '1600';
-      document.getElementById('year-max').value = '1785';
+      document.getElementById('year-max').value = '1799';
       const evCb = document.getElementById('toggle-evidence-nodes');
       if (evCb) evCb.checked = false;
       syncUrl();
@@ -3502,7 +3507,7 @@
       .catch(() => ({})),
     fetch('./data/paksi_pesisir_selatan_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/banda_sapuluah_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/dh_models_summary.json?v=20261225z', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/dh_models_summary.json?v=20261230a', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ])
     .then(([data, cfg, paksiGeo, bandaGeo, dhModels]) => {
       state.data = data;

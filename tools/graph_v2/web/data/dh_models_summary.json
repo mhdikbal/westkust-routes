@@ -1,13 +1,14 @@
 {
   "schema_version": "dh_models_summary_v1",
-  "total_duration_sec": 29.12,
+  "total_duration_sec": 33.97,
   "timings_sec": {
-    "m5": 0.56,
-    "m4": 1.05,
-    "m1": 1.16,
-    "m3": 1.23,
-    "m2": 1.66,
-    "m6": 28.51
+    "m5": 0.75,
+    "m4": 1.42,
+    "m8": 1.41,
+    "m1": 1.57,
+    "m3": 1.73,
+    "m2": 3.61,
+    "m6": 33.11
   },
   "models": [
     {
@@ -18,26 +19,26 @@
       "kpis": [
         {
           "label": "Wilayah Terekam VOC",
-          "value": "48 / 48"
+          "value": "61 / 61"
         },
         {
           "label": "Wilayah dengan Saksi Non-VOC",
-          "value": "36 (irisan 36)"
+          "value": "43 (irisan 43)"
         },
         {
           "label": "Estimasi Chapman (N)",
-          "value": "48.0 wilayah"
+          "value": "61.0 wilayah"
         },
         {
           "label": "Zona Monopoli Saksi VOC",
-          "value": "12 wilayah"
+          "value": "18 wilayah"
         }
       ],
       "dyad_spotlight": {
         "title": "Triangulasi Lintas-Korpus: Menutup Celah Monopoli Saksi VOC",
         "points": [
-          "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 36 dari 48 wilayah.",
-          "Zona monopoli murni saksi VOC kini terisolasi menjadi 12 wilayah (Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batavia, Manjuto, Inderagiri, Siguntur, Jambi & Hulu Batang Hari, Kambang, Kerinci...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
+          "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 43 dari 61 wilayah.",
+          "Zona monopoli murni saksi VOC kini terisolasi menjadi 18 wilayah (Batavia, Agam, Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batipuah, Siguntur, Manjuto, VII Koto (Toedjoe Cottas), VIII–IX Koto (Salappan & Sambilang Cottas)...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
           "Pemisahan 5 keluarga saksi juga menampilkan kontribusi korpus korupsi EIC (BL IOR SFR) dan jaringan pelayaran/harga budak IISH–DataverseNL sebagai penyeimbang narasi VOC."
         ]
       },
@@ -51,31 +52,36 @@
       "kpis": [
         {
           "label": "Simpul / Sisi Aktif",
-          "value": "823 / 1848"
+          "value": "1214 / 2969"
         },
         {
           "label": "Komposisi Blok (Lokal/VOC/Asing)",
-          "value": "639 / 122 / 14"
+          "value": "721 / 89 / 3"
         },
         {
           "label": "Broker Teratas",
-          "value": "Naskah Tambo Inderapura (Salinan"
+          "value": "Touan Kali Machamedsa, Padang Ga"
         },
         {
           "label": "Dyad Indrapura ↔ Pagaruyung",
-          "value": "4 sisi · 8 simpul bersama"
+          "value": "7 sisi · 13 simpul bersama"
         }
       ],
       "dyad_spotlight": {
         "title": "Uji Relasi Indrapura ↔ Pagaruyung (Adat, Kekerabatan, atau Ketaklukan?)",
-        "direct_edges_count": 4,
-        "shared_nodes_count": 8,
+        "direct_edges_count": 7,
+        "shared_nodes_count": 13,
         "shared_node_labels": [
           "Surat Emas Iskandar Muda ke Raja James I: Klaim Barus–Silebar Tanpa Pagaruyung (1615)",
           "Paducca Siery Sulthan Agha Metcha (1667)",
           "titulairen Konink van Manicabo, genaamt Jang de Pertuan (1686)",
+          "Oulargadan van tigablas Cotta (1740) (1740)",
+          "Ponghouls van de 13 Cottas (korespondensi kapuk Indrapura–Batang Kapas) (1740)",
           "Radja Malasharsa (1667)",
+          "Radja Pasisser (1717)",
+          "Radja Passisir Barat (1716)",
           "Radja Suleman (1667)",
+          "Sultan Gulemat & volkeren van Anak Songije (Anak Sungai, 1716) (1716)",
           "Jang de Pertuan Sultan Mamet-chia, keyser van Indrapoura (1681)",
           "Sulthan Monghametsa (1667)",
           "Naskah Tambo Inderapura (Salinan Abad ke-20 / Sisipan Halaman 139)"
@@ -85,8 +91,8 @@
           "Tambo Inderapura (2023, hlm. 139 & 233): menolak status 'sapiah balahan' dan menyatakan Inderapura setara / satu sumber dengan Pagaruyung (tidak bertakluk), meski bagian lain naskah tetap memakai sumpah daulat Pagaruyung.",
           "1687–1705 (NA 8492_0194 & 8498_0114): Indrapura bernegosiasi otonom dengan Inggris/VOC; ketika muncul seruan perang atas nama Pagaruyung (Nov 1705) yang menyapa 'mijn vader', Sultan Indrapura justru menyerahkannya ke sersan VOC.",
           "1713 (NA 8504_0166–0167): Kaisar Achmetchia menunjuk Sulthan Pasisir Barat [Indrapura] sebagai 'tjaedjoe / kindskind' (cucu)—menunjukkan hubungan kekerabatan-diplomatik yang lentur, bukan komando administratif tunggal.",
-          "Temporal Brokerage per Era — 1600–1674: Songy Pangouwers and other (6.3), Sulthan Mahomelcha of Indr (4.5) | 1675–1713: [VOC-HTR-01] Koopman Joann (8.8), Radja Ebrahim ofte panglim (7.9) | 1714–1785: de regenten van Padang en  (4.8), der Padangse regenten (172 (4.5).",
-          "Perbandingan Blok Aktor (Non-Tempat): 639 Aktor Lokal/Adat vs 122 Aparat VOC vs 14 EIC/Perantara Asing (menjawab ketimpangan analisis dengan memasukkan perkara korupsi/morshandel pejabat kolonial)."
+          "Temporal Brokerage per Era — 1600–1674: Songy Pangouwers and other… (5.8), Dato Siere Nare (1663) (3.8) | 1675–1713: regenten of eygenaars van… (8.7), Baginda Ratoe (hooft van… (4.5) | 1714–1799: de afgezanten van de… (9.2), Sulthan di Paggerroeijong… (3.2).",
+          "Perbandingan Blok Aktor (Non-Tempat): 721 Aktor Lokal/Adat vs 89 Aparat VOC vs 3 EIC/Perantara Asing (menjawab ketimpangan analisis dengan memasukkan perkara korupsi/morshandel pejabat kolonial)."
         ]
       },
       "caution": "Skor perantara (betweenness) mengukur posisi struktural di dalam arsip tercatat—gelar adat yang sama di dua pelabuhan (mis. Sri Nara lintas periode) tetap dipisah oleh pagar anti-konflasi."
@@ -99,11 +105,11 @@
       "kpis": [
         {
           "label": "Episode Status Tercatat",
-          "value": "119 (22 pelabuhan)"
+          "value": "137 (20 pelabuhan) + 4 koridor Darek/Timur"
         },
         {
           "label": "Median Durasi Aliansi VOC",
-          "value": "8 tahun"
+          "value": "6 tahun"
         },
         {
           "label": "Seri Inderapura Utuh",
@@ -111,19 +117,20 @@
         },
         {
           "label": "Keluar Aliansi → Konflik / Asing",
-          "value": "29 / 10"
+          "value": "38 / 9"
         }
       ],
       "dyad_spotlight": {
-        "title": "Klaim Kedaulatan 1615 vs Kendali Efektif & Penyatuan Seri Inderapura (1633–1783)",
+        "title": "Klaim 1615, Seri Inderapura, & Perbandingan 4 Koridor Darek–Rantau Timur (1631–1789)",
         "points": [
-          "Surat Emas Sultan Iskandar Muda ke Raja James I (1024 H / 1615 M, MS. Laud Or. b. I (R); Shellabear 1898, docs/biostor-176520.md L1215–1240, L1271) mencantumkan Barus, Pasaman, Tiku, Priaman, Salida (tambang emas), Indrapura, Bengkulu, dan Silebar sebagai wilayah taklukan pihak maghrib.",
-          "Namun isi surat yang sama menolak izin dagang Inggris di Tiku–Priaman karena 'negri itu negri dusun, lagi jauh deri-pada kita' (L1236–1240). Denys Lombard (hlm. 132 cat. 5, L6815–6823) menegaskan daftar itu merupakan klaim kedaulatan resmi, sehingga pada Panel B hanya ditandai sebagai lapisan ◇ non-operasional (tidak dihitung sebagai durasi Semi-Markov).",
+          "Panel B kini menyandingkan 12 pelabuhan Pesisir Barat dengan 4 koridor otonom Darek & Rantau Timur: Pagaruyung–Suruaso (1632–1789), Jambi · Hulu Batang Hari (1631–1764), Siguntur Dharmasraya · Sitiung (1645–1733), dan Patapahan · Kuantan–Siak (1683–1761).",
+          "Rangkaian saksi awal Eropa pra-VOC (1515–1621): Tomé Pires (1515, docs/tome_pires_1515_sumatra_extract.txt L1487–1747) mencatat Tiga Raja Menangkabau serta kerajaan otonom Baros–Tiku–Pariaman; Parmentier (1529, L3198–3856) merekam 0 penyebutan Aceh di Tiku (Chabandaire de Ticou), Pariaman, & Indrapura; Henrique Dias (1561, docs/kisah_kapal_karam_sumatra.txt L1990–2079) mendokumentasikan struktur Xabandar + Bendara + Baleus berafiliasi Menencabo–Campar; Lancaster (1602) & Middleton/Best (1612–1613) menyaksikan kontrol Aceh di Pariaman–Tiku; Peyton (1616) & Beaulieu (1621) memverifikasi Barus–Padang di bawah Aceh sementara Jambi & Indrapura tetap otonom (menyangkal 2/7 klaim Surat Emas 1615).",
+          "Surat Emas Sultan Iskandar Muda ke Raja James I (1024 H / 1615 M, MS. Laud Or. b. I (R); Shellabear 1898, docs/biostor-176520.md L1215–1240, L1271) mencantumkan Barus, Pasaman, Tiku, Priaman, Salida (tambang emas), Indrapura, dan Jambi sebagai wilayah klaim kedaulatan diplomatik (lapisan ◇ non-operasional).",
           "Penyatuan ejaan Indrapura → Inderapura memulihkan seri utuh Inderapura (1633–1783; 36 entri, termasuk surat dinasti Indrapura–Aceh 20 Jun 1673 dalam DR1673 hlm. 158–164) yang sebelumnya terpecah menjadi satu batang terisolasi 1673–1673.",
           "Kesaksian Johann Wilhelm Vogel (1 Jan 1682, docs/bsb10468472.txt L9875–9932) merekam Sultan Mametchia Indrapura datang ke Pulau Cingkuak menerima pembayaran tahunan VOC atas kebebasan dagang lada sebelum retaknya aliansi 1685–1686."
         ]
       },
-      "caution": "Panel A menyelaraskan tiap pelabuhan ke t=0 (tahun awal Aliansi VOC masing-masing); Panel B menampilkan tahun kalender aslinya (1600–1785) dan memisahkan penanda ◇ Klaim Surat Emas 1615 dari perhitungan dwell time agar klaim diplomatik tidak bercampur dengan kendali operasional."
+      "caution": "Panel A menyelaraskan tiap pelabuhan VOC ke t=0 (tahun awal Aliansi VOC masing-masing); Panel B menampilkan tahun kalender aslinya (1600–1799) dengan memisahkan Aliansi VOC (kontrak/pos langsung) dari Diplomasi & Niaga VOC (surat/loji), Konflik Internal, Orbit Asing (EIC), dan Otonomi Lokal."
     },
     {
       "id": "m4",
@@ -185,8 +192,9 @@
         "title": "Skema Pengadaan Budak Nias, Korupsi Aparat, & Pembanding IISH–ESTA",
         "points": [
           "Rantai Nias–Padang–Salido: pada 1675 VOC memberi lisensi resmi kepada 3 warga Tionghoa Padang berdagang budak ke Nias (GM IV L495–497); pada 1687–1688 pegawai VOC Baros Peperman diseret ke pengadilan karena mark-up 31 budak Nias tak layak seharga 49 rsd/orang (patokan 45 rsd, GM V L10742–10756); dan pada Jan–Mei 1693 Vaandrig Joannes Sas meneken serangkaian kontrak politik-dagang di Air Bangis, Baros, dan Nias (GM V L27568–27569).",
-          "Temuan HTR (HTR_UNCHECKED): NA 7647_0413 mencatat pengiriman Pantjallang Padang membawa kargo barang dagangan untuk ditukar langsung (trocqueren) dengan budak Nias, sementara Oost-Indische Testamenten (NA 6849 & 6855) merekam individu bernama asal Nias (April, Fortuijn, Delima ca. 13 thn).",
-          "Pembanding DataverseNL / IISH–ESTA (salido_iish_dataverse_comparative.json): memuat 95 baris seri harga budak & 13 baris BGB Westkust sebagai tolok ukur eksternal atas biaya konsumsi dan penyusutan tubuh pekerja tambang."
+          "Temuan HTR (HTR_UNCHECKED / PENDING_MANUAL_ADJUDICATION): NA 7647_0413 mencatat pengiriman Pantjallang Padang membawa kargo barang dagangan untuk ditukar langsung (trocqueren) dengan budak Nias; sementara ekstraktor Tahap B Oost-Indische Testamenten (51 ZIP, 53.370 hlm.) mengekstrak 576 halaman terhubung Sumatra, 31 klausul manumisi, dan 42 individu Sumatra merdeka maupun terperbudak (termasuk NA 6849 & 6855: April, Fortuijn, Delima ca. 13 thn) yang berstatus PENDING_MANUAL_ADJUDICATION.",
+          "Pembanding DataverseNL / IISH–ESTA (salido_iish_dataverse_comparative.json): memuat 95 baris seri harga budak & 13 baris BGB Westkust sebagai tolok ukur eksternal atas biaya konsumsi dan penyusutan tubuh pekerja tambang.",
+          "Jalur Hulu–Hilir Salido ↔ Sungai Pagu (17 Jun–13 Sep 1681, docs/delima_1681_sungai_pagu_extract.md [LOCAL_TRANSLATION]): ekspedisi Thomas de Lima merekam 120 saham tambang milik Gubernur Sri Narra Salido di Sungai Pagu yang dijual ke VOC (P047), sengketa hak pendapatan Salido (P037–P038, P092), kondisi tambang emas yang rusak, serta boikot kuli & intrik lintas-politi (Parempan, Bunga Pasang, Bayang, Indrapura)."
         ]
       },
       "caution": "Angka pada Sankey menggabungkan catatan pelayaran/inventaris berlainan tahun sebagai alur struktural fase I–II—bukan stok populasi tunggal pada satu hari yang sama."
@@ -199,7 +207,7 @@
       "kpis": [
         {
           "label": "Frasa Kunci Dilacak",
-          "value": "12 frasa"
+          "value": "13 frasa"
         },
         {
           "label": "Korpus Diakronik",
@@ -207,7 +215,7 @@
         },
         {
           "label": "Total Kemunculan Terdeteksi",
-          "value": "2523 kali"
+          "value": "3067 kali"
         },
         {
           "label": "Tahap Legal Boomerang",
@@ -215,7 +223,7 @@
         }
       ],
       "dyad_spotlight": {
-        "title": "Kronologi 3 Tahap Legal Boomerang (1663 → 1667 → 1687 → 1713)",
+        "title": "Kronologi 4 Tahap Legal Boomerang (1663 → 1667 → 1687 → 1713)",
         "points": [
           "1. Traktat Painan 1663 (CD II hlm. 251, L11785–11950): pada masa Jan van Groenewegen, gelar Stadhouder Baros–Silebar belum ada; perjanjian masih berupa koalisi pelabuhan-pelabuhan pesisir anti-Aceh.",
           "2. Perakitan 1667 & Proyeksi Retroaktif 1687 (GM III L34021–34022; CD II CCCXVI L16840–16913; CD III CDXCVII): payung hukum tunggal Stadhouder (Bintara radja / Panglima Tsjaja Radja atas nama Coning der Westerstranden) baru dirakit pada 1667 era Jacob Pits, lalu pada 1687 diproyeksikan mundur oleh VOC seolah-olah sudah ada sejak Groenewegen 1663.",
@@ -224,7 +232,41 @@
           "5. Leksikon Korupsi Kolonial VOC × EIC (Normalisasi 100rb Kata): memetakan penyebaran istilah morshandel/particuliere handel/knoeierij/knevelarij di sisi VOC & Plakaatboek sejajar dengan private trade/debt-slavery/fraud di korpus EIC Fort Marlborough."
         ]
       },
-      "caution": "Laju frekuensi telah dinormalisasi per 100.000 token kata agar perbandingan antar-blok korpus tidak terdistorsi panjang dokumen; setiap kecocokan frasa wajib dibaca konteks kalimatnya."
+      "caution": "Catatan riset sekunder dikecualikan sehingga keenam kolom hanya mengukur korpus primer/dokumenter yang dinormalisasi per 100.000 token kata; setiap kecocokan frasa wajib dibaca konteks kalimatnya."
+    },
+    {
+      "id": "m8",
+      "title": "Model 8 · Uji Dyadic & Kausalitas Pagaruyung",
+      "interactive_html": "./assets/dh_models/m8_dyadic_causality_interactive.html",
+      "svg_path": "./assets/dh_models/m8_dyadic_causality.svg",
+      "kpis": [
+        {
+          "label": "Kekerabatan Bio Vertikal",
+          "value": "1/8 (12.5%)"
+        },
+        {
+          "label": "Kekerabatan Bio Horizontal",
+          "value": "29/34 (85.3%)"
+        },
+        {
+          "label": "Spatial DiD (Barat vs Timur)",
+          "value": "+51.2 pp (p=4.7e-5)"
+        },
+        {
+          "label": "Kontrol Negatif (Di Luar Matriks)",
+          "value": "Jambu Lipo: 0 hit / 5 sumbu nihil"
+        }
+      ],
+      "dyad_spotlight": {
+        "title": "Cara Membaca Model 8: Menguji Jenis Hubungan Pagaruyung ke Daerah Lain (Tanpa Overclaim)",
+        "points": [
+          "Apa yang diuji? Model 8 memisahkan 5 jenis hubungan (biologis, adopsi/patronase, adat, cap/lembaga, dan koridor dagang) agar surat penghormatan ('mengaku anak' atau cap patronase) tidak disalahartikan sebagai garis keturunan darah atau perintah langsung VOC.",
+          "Panel A (Atas — Kekerabatan): Dari n=42 relasi lintas-wilayah, perkawinan/darah mendominasi hubungan horizontal antar-pesisir/kaki bukit (29/34 = 85.3%, mis. Padang–Indrapura, Salido–Sungai Pagu), sedangkan hubungan vertikal Pagaruyung↔Luar didominasi adopsi/patronase/politik (7/8 = 87.5%; Fisher p=0.00020).",
+          "Panel B (Bawah — Peta Simbol 5 Sumbu): Tiap baris adalah pasangan Pagaruyung ↔ satu wilayah; ● biru besar ('Primer') berarti bukti langsung di arsip primer, ● hijau sedang ('Mediasi') lewat perantara, ◆ kuning ('Simbolik') sebatas sapaan diplomatik, ○ lingkaran kosong ('Nihil') tidak tercatat, dan ▲ ungu ('Gejala') khusus lapisan tambo.",
+          "Uji Dampak & Waktu: Spatial DiD mencatat selisih +51.2 pp kendali kontrak VOC di pesisir barat pasca-1705 dibanding koridor timur, sedangkan uji Granger tahunan (1660–1789) menghasilkan NULL (p=0.349) sehingga lonjakan surat tidak bisa diklaim sebagai kausalitas satu arah."
+        ]
+      },
+      "caution": "Hasil DiD dan uji Fisher bersifat observasional dan tetap dipengaruhi kepadatan pencatatan Benteng Padang; Sumbu Tambo (S5) dipertahankan terpisah sebagai gejala sejarah, bukan dasar silsilah maupun klaim kausalitas langsung. Kontrol negatif metodologis (Jambu Lipo = 0 hit di 5 sumbu arsip) dipisahkan ke catatan metodologi dan tidak ditampilkan sebagai variabel matriks agar seluruh 8 baris merepresentasikan koridor teratestasi."
     }
   ]
 }

@@ -1,0 +1,382 @@
+---
+import '../styles/ranji.css';
+---
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ranji 3D v2 · Pohon Adat, Panglima → Regen, &amp; Pembuangan (1600–1799)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23f59e0b'/></svg>" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/controls/OrbitControls.js": "./vendor/three/controls/OrbitControls.js",
+      "three/addons/renderers/CSS2DRenderer.js": "./vendor/three/renderers/CSS2DRenderer.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="stage-root">
+    <div id="canvas-host" aria-label="Panggung 3D Ranji Adat &amp; Regen"></div>
+
+    <header class="hud-top">
+      <div class="hud-pill">
+        <span class="brand-title">Ranji 3D v2</span>
+        <span class="brand-sub" id="hud-stats">Memuat korpus…</span>
+        <div class="btn-seg" role="group" aria-label="Lensa 3D">
+          <button type="button" data-lens="role" class="active">Peran</button>
+          <button type="button" data-lens="centrality">Sentralitas</button>
+          <button type="button" data-lens="exile">Pembuangan</button>
+          <button type="button" data-lens="archive">Arsip Penuh</button>
+        </div>
+        <button type="button" class="hud-btn active" id="btn-tour">Tur 5 Babak</button>
+        <button type="button" class="hud-btn" id="btn-analytics">Analitik</button>
+      </div>
+
+      <div class="hud-pill">
+        <input id="hud-search" class="hud-search" type="search" placeholder="Cari tokoh/wilayah… (/)" autocomplete="off" />
+        <button type="button" class="hud-btn" id="btn-theme">Terang</button>
+        <a class="hud-btn" href="../graf/regen/">Panglima → Regen</a>
+        <a class="hud-btn" href="../diaspora/">Diaspora</a>
+      </div>
+    </header>
+
+    <div class="legend-strip" id="legend-strip">
+      <span class="lg-item"><i class="lg-dot" style="background:#f59e0b"></i>Panglima (Oktahedron)</span>
+      <span class="lg-item"><i class="lg-dot" style="background:#3b82f6"></i>Regen VOC (Pilar)</span>
+      <span class="lg-item"><i class="lg-dot" style="background:#22c55e"></i>Penghulu/Mantri (Cincin)</span>
+      <span class="lg-item"><i class="lg-dot" style="background:#a855f7"></i>Darek (Prisma)</span>
+      <span class="lg-item"><i class="lg-dot" style="background:#14b8a6"></i>Rantau Timur (Dodekahedron)</span>
+      <span class="lg-item"><i class="lg-dot" style="background:#fb7185"></i>Busur Pembuangan</span>
+    </div>
+
+    <aside class="drawer" id="dossier-drawer" aria-label="Dossier Bukti &amp; Tur">
+      <div class="drawer-head">
+        <strong id="drawer-title">Tur Cerita 5 Babak</strong>
+        <button type="button" class="hud-btn" id="btn-drawer-close" aria-label="Tutup panel">×</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <div class="hover-card" id="hover-card" hidden></div>
+
+    <footer class="dock-bottom" aria-label="Kendali waktu dan strata era">
+      <div class="dock-row">
+        <button type="button" class="hud-btn" id="btn-play">▶ Putar</button>
+        <span class="yr-readout" id="yr-out">1665</span>
+        <input type="range" id="yr-slider" min="1600" max="1799" value="1665" step="1" aria-label="Tahun" />
+        <div class="btn-seg" role="group" aria-label="Detail simpul">
+          <button type="button" data-lod="0">Inti</button>
+          <button type="button" data-lod="1">Dewan</button>
+          <button type="button" data-lod="2" class="active">Semua</button>
+        </div>
+      </div>
+      <div class="dock-row">
+        <div class="btn-seg" role="group" aria-label="Lompat Strata Era">
+          <button type="button" data-era-yr="1663">I. Aceh (1663)</button>
+          <button type="button" data-era-yr="1685">II. Panglima &amp; Timur (1685)</button>
+          <button type="button" data-era-yr="1705">III. Regen × Penghulu (1705)</button>
+          <button type="button" data-era-yr="1781">IV. Senja VOC (1781)</button>
+        </div>
+        <button type="button" class="hud-btn" id="btn-reset-cam">Reset Kamera</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    import { SceneEngine } from '../lib/SceneEngine';
+    import { loadPolityShard } from '../lib/ShardLoader';
+    import type { HolderNode, LensMode, PolityNode, SceneCore, ThemeMode } from '../lib/types';
+
+    const esc = (s: unknown) =>
+      String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+    let engine: SceneEngine;
+    let core: SceneCore;
+    let currentYear = 1665;
+    let currentLens: LensMode = 'role';
+    let currentLod = 2;
+    let currentTheme: ThemeMode = 'dark';
+    let tourIdx = 0;
+    let playTimer: number | null = null;
+
+    function openDrawer(title: string, html: string) {
+      const dr = $('dossier-drawer');
+      const tt = $('drawer-title');
+      const bd = $('drawer-body');
+      if (tt) tt.textContent = title;
+      if (bd) bd.innerHTML = html;
+      if (dr) dr.hidden = false;
+    }
+
+    function setYear(y: number) {
+      currentYear = Math.max(1600, Math.min(1799, y));
+      const sl = $<HTMLInputElement>('yr-slider');
+      const out = $('yr-out');
+      if (sl) sl.value = String(currentYear);
+      if (out) out.textContent = String(currentYear);
+      engine?.setState({ year: currentYear });
+    }
+
+    function setLens(lens: LensMode) {
+      currentLens = lens;
+      document.querySelectorAll('[data-lens]').forEach((b) => b.classList.toggle('active', (b as HTMLElement).dataset.lens === lens));
+      engine?.setState({ lens });
+    }
+
+    function showTourChapter(idx: number) {
+      const chs = core.tour_chapters || [];
+      if (!chs.length) return;
+      tourIdx = Math.max(0, Math.min(chs.length - 1, idx));
+      const ch = chs[tourIdx];
+      setLens(ch.lens);
+      setYear(ch.year);
+      engine.setState({ focusPolity: ch.focus_polity, focusHolder: null });
+      engine.flyTo(ch.camera, ch.target);
+      const pills = chs
+        .map((c, i) => `<button type="button" class="hud-btn ${i === tourIdx ? 'active' : ''}" data-tour-i="${i}">${c.num}</button>`)
+        .join('');
+      const html = `
+        <div class="drawer-card">
+          <div class="drawer-badge">Babak ${ch.num}/${chs.length} · ${esc(ch.era)}</div>
+          <h3 style="margin:6px 0">${esc(ch.title)}</h3>
+          <div style="display:flex;gap:5px;margin-bottom:8px">${pills}</div>
+          <p style="margin:0">${esc(ch.summary)}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px">
+          <button type="button" class="hud-btn" id="tour-prev" ${tourIdx <= 0 ? 'disabled' : ''}>← Sebelumnya</button>
+          <button type="button" class="hud-btn active" id="tour-next" ${tourIdx >= chs.length - 1 ? 'disabled' : ''}>Berikutnya →</button>
+        </div>
+        <div class="drawer-card">
+          <small style="color:var(--muted)">${esc(core.meta.epistemic_notice)}</small>
+        </div>
+      `;
+      openDrawer('Tur Cerita 5 Babak', html);
+      document.querySelectorAll('[data-tour-i]').forEach((b) =>
+        b.addEventListener('click', () => showTourChapter(Number((b as HTMLElement).dataset.tourI || 0))),
+      );
+      $('tour-prev')?.addEventListener('click', () => showTourChapter(tourIdx - 1));
+      $('tour-next')?.addEventListener('click', () => showTourChapter(tourIdx + 1));
+    }
+
+    async function showPolityDossier(polity: PolityNode, highlightHolder?: HolderNode) {
+      engine.setState({ focusPolity: polity.polity_id, focusHolder: highlightHolder?.id || null });
+      engine.flyToPolity(polity.polity_id);
+      openDrawer(`${polity.label}`, '<p style="color:var(--muted)">Memuat berkas wilayah…</p>');
+      try {
+        const shard = await loadPolityShard(polity.shard_slug);
+        const councilsHtml = (shard.councils || [])
+          .map(
+            (c) => `<div class="drawer-card">
+              <div class="drawer-badge">${esc(c.council_size)}</div>
+              <div><strong>${esc(c.leader_title_pre_voc)} → ${esc(c.leader_title_voc)}</strong></div>
+              <small>${esc(c.voc_oversight_mechanism)}</small>
+            </div>`,
+          )
+          .join('');
+        const exilesHtml = (shard.exiles || [])
+          .map(
+            (ex) => `<div class="drawer-card">
+              <div class="drawer-badge">Pembuangan ${esc(ex.year)} → ${esc(ex.to_node_id)}</div>
+              <div>${esc(ex.summary_id)}</div>
+              ${ex.verbatim_quote ? `<q>${esc(ex.verbatim_quote)}</q>` : ''}
+              <small style="color:var(--muted)">${esc(ex.locator)}</small>
+            </div>`,
+          )
+          .join('');
+        const holdersList = (highlightHolder
+          ? [
+              ...shard.holders.filter((x) => x.id === highlightHolder.id),
+              ...shard.holders.filter((x) => x.id !== highlightHolder.id),
+            ]
+          : shard.holders
+        ).slice(0, 12);
+        const holdersHtml = holdersList
+          .map((h) => {
+            const ev = h.evidence?.[0];
+            return `<div class="drawer-card" style="${highlightHolder?.id === h.id ? 'border-color:var(--accent)' : ''}">
+              <div style="display:flex;justify-content:space-between;gap:6px">
+                <strong>${esc(h.label)}</strong>
+                <span class="drawer-badge">${esc(h.period)}</span>
+              </div>
+              <small style="color:var(--muted)">${esc(h.role_class)} · status: ${esc(h.identity_status)}</small>
+              ${ev ? `<q>${esc(ev.quote)}</q><small style="color:var(--muted)">${esc(ev.locator.volume)} · ${esc(ev.locator.file)}:${ev.locator.line_start}</small>` : ''}
+            </div>`;
+          })
+          .join('');
+        openDrawer(
+          `${polity.label}`,
+          `<div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="drawer-badge">${polity.n_holders} pemegang</span>
+            <span class="drawer-badge">Betweenness ${polity.betweenness_nx.toFixed(4)}</span>
+            <button type="button" class="hud-btn" id="btn-unfocus">Semua Wilayah</button>
+          </div>
+          ${councilsHtml}
+          ${exilesHtml}
+          <div><strong>Atestasi Pemegang (${shard.holders.length} tercatat)</strong></div>
+          ${holdersHtml}`,
+        );
+        $('btn-unfocus')?.addEventListener('click', () => {
+          engine.setState({ focusPolity: null, focusHolder: null });
+        });
+      } catch (err) {
+        openDrawer(polity.label, `<p>${esc((err as Error).message)}</p>`);
+      }
+    }
+
+    function showAnalyticsPanel() {
+      const a = core.analytics;
+      const sr = a.spelling_reconciliation;
+      const topP = (a.top_bridging_places || [])
+        .slice(0, 6)
+        .map((p) => `<li><a href="#" data-jump-pol="${esc(p.polity_id)}" style="color:var(--accent)">${esc(p.label)}</a> (B=${p.betweenness.toFixed(4)}, deg=${p.degree})</li>`)
+        .join('');
+      const topH = (a.top_bridging_holders || [])
+        .slice(0, 6)
+        .map((h) => `<li><a href="#" data-jump-h="${esc(h.id)}" style="color:var(--accent)">${esc(h.label)}</a> (B=${h.betweenness.toFixed(4)})</li>`)
+        .join('');
+      openDrawer(
+        'Analitik Jaringan & Rekonsiliasi',
+        `<div class="drawer-card">
+          <div class="drawer-badge">${esc(a.engine_nx)}</div>
+          <div>Modularitas komunitas: <strong>Q = ${a.modularity_q.toFixed(3)}</strong> (${a.n_communities} kelompok)</div>
+          <div>${esc(a.scipy_role_shift.test)}: <strong>OR = ${a.scipy_role_shift.odds_ratio}</strong> (p = ${a.scipy_role_shift.p_value})</div>
+          ${sr ? `<div>Rekonsiliasi ejaan rapidfuzz: <strong>${sr.matched_count}/${sr.total_elites}</strong> tokoh terpetakan</div>` : ''}
+        </div>
+        <div class="drawer-card"><strong>Top Tempat Perantara</strong><ul style="margin:6px 0 0 16px;padding:0">${topP}</ul></div>
+        <div class="drawer-card"><strong>Top Aktor Perantara</strong><ul style="margin:6px 0 0 16px;padding:0">${topH}</ul></div>
+        <small style="color:var(--muted)">${esc(a.caution)}</small>`,
+      );
+      document.querySelectorAll('[data-jump-pol]').forEach((el) =>
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          const pid = (el as HTMLElement).dataset.jumpPol!;
+          const p = core.polities.find((x) => x.polity_id === pid);
+          if (p) showPolityDossier(p);
+        }),
+      );
+      document.querySelectorAll('[data-jump-h]').forEach((el) =>
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          const hid = (el as HTMLElement).dataset.jumpH!;
+          const h = core.holders.find((x) => x.id === hid);
+          const p = h ? core.polities.find((x) => x.polity_id === h.p) : undefined;
+          if (h && p) {
+            setYear(h.y0);
+            showPolityDossier(p, h);
+          }
+        }),
+      );
+    }
+
+    async function boot() {
+      const res = await fetch('./data/scene_core.json');
+      core = (await res.json()) as SceneCore;
+      const stats = $('hud-stats');
+      if (stats) stats.textContent = `${core.holders.length} pemegang · ${core.polities.length} wilayah · ${core.edges.length} busur (1600–1799)`;
+
+      const host = $('canvas-host')!;
+      const hover = $('hover-card')!;
+      engine = new SceneEngine(host, core, {
+        onHoverHolder: (h, cx, cy) => {
+          if (!h) {
+            hover.hidden = true;
+            return;
+          }
+          hover.innerHTML = `<strong>${esc(h.l)}</strong><br/><span style="color:var(--accent)">${esc(h.r)}</span> · ${h.y0 === h.y1 ? h.y0 : `${h.y0}–${h.y1}`}<br/><small style="color:var(--muted)">Klik untuk dossier &amp; kutipan verbatim</small>`;
+          hover.style.left = `${Math.min(window.innerWidth - 295, cx + 14)}px`;
+          hover.style.top = `${Math.min(window.innerHeight - 90, cy + 14)}px`;
+          hover.hidden = false;
+        },
+        onSelectHolder: (h) => {
+          const p = core.polities.find((x) => x.polity_id === h.p);
+          setYear(h.y0);
+          if (p) showPolityDossier(p, h);
+        },
+        onSelectPolity: (p) => showPolityDossier(p),
+      });
+
+      document.querySelectorAll('[data-lens]').forEach((b) =>
+        b.addEventListener('click', () => setLens((b as HTMLElement).dataset.lens as LensMode)),
+      );
+      document.querySelectorAll('[data-lod]').forEach((b) =>
+        b.addEventListener('click', () => {
+          currentLod = Number((b as HTMLElement).dataset.lod || 2);
+          document.querySelectorAll('[data-lod]').forEach((x) => x.classList.toggle('active', x === b));
+          engine.setState({ lod: currentLod });
+        }),
+      );
+      document.querySelectorAll('[data-era-yr]').forEach((b) =>
+        b.addEventListener('click', () => setYear(Number((b as HTMLElement).dataset.eraYr || 1705))),
+      );
+      $('yr-slider')?.addEventListener('input', (ev) => setYear(Number((ev.target as HTMLInputElement).value)));
+      $('btn-play')?.addEventListener('click', () => {
+        const btn = $('btn-play')!;
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          btn.textContent = '▶ Putar';
+        } else {
+          btn.textContent = '⏸ Jeda';
+          playTimer = window.setInterval(() => setYear(currentYear >= 1799 ? 1628 : currentYear + 1), 160);
+        }
+      });
+      $('btn-reset-cam')?.addEventListener('click', () => {
+        engine.setState({ focusPolity: null, focusHolder: null });
+        engine.flyTo([16, 98, 128], [14, 58, 2]);
+      });
+      $('btn-drawer-close')?.addEventListener('click', () => {
+        const dr = $('dossier-drawer');
+        if (dr) dr.hidden = true;
+      });
+      $('btn-tour')?.addEventListener('click', () => showTourChapter(tourIdx));
+      $('btn-analytics')?.addEventListener('click', showAnalyticsPanel);
+      $('btn-theme')?.addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = currentTheme;
+        $('btn-theme')!.textContent = currentTheme === 'dark' ? 'Terang' : 'Gelap';
+        engine.setState({ theme: currentTheme });
+      });
+      $('hud-search')?.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter') return;
+        const q = ($<HTMLInputElement>('hud-search')?.value || '').trim().toLowerCase();
+        if (!q) return;
+        const hp = core.polities.find((p) => p.label.toLowerCase().includes(q));
+        if (hp) {
+          showPolityDossier(hp);
+          return;
+        }
+        const hh = core.holders.find((h) => h.l.toLowerCase().includes(q));
+        if (hh) {
+          const p = core.polities.find((x) => x.polity_id === hh.p);
+          setYear(hh.y0);
+          if (p) showPolityDossier(p, hh);
+        }
+      });
+      window.addEventListener('keydown', (ev) => {
+        if (ev.key === '/' && document.activeElement !== $('hud-search')) {
+          ev.preventDefault();
+          $('hud-search')?.focus();
+        } else if (ev.key === 'Escape') {
+          const dr = $('dossier-drawer');
+          if (dr) dr.hidden = true;
+        }
+      });
+
+      showTourChapter(0);
+      (window as unknown as Record<string, unknown>).ranjiV2 = { engine: () => engine, core: () => core, setLens, setYear, showTourChapter };
+      document.body.dataset.ready = '1';
+    }
+
+    boot().catch((err) => {
+      console.error(err);
+      openDrawer('Gagal Memuat', `<p>${esc(err.message)}</p>`);
+    });
+  </script>
+</body>
+</html>

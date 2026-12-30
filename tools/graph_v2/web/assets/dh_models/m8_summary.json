@@ -1,0 +1,34 @@
+{
+  "id": "m8",
+  "title": "Model 8 · Uji Dyadic & Kausalitas Pagaruyung",
+  "interactive_html": "./assets/dh_models/m8_dyadic_causality_interactive.html",
+  "svg_path": "./assets/dh_models/m8_dyadic_causality.svg",
+  "kpis": [
+    {
+      "label": "Kekerabatan Bio Vertikal",
+      "value": "1/8 (12.5%)"
+    },
+    {
+      "label": "Kekerabatan Bio Horizontal",
+      "value": "29/34 (85.3%)"
+    },
+    {
+      "label": "Spatial DiD (Barat vs Timur)",
+      "value": "+51.2 pp (p=4.7e-5)"
+    },
+    {
+      "label": "Kontrol Negatif (Di Luar Matriks)",
+      "value": "Jambu Lipo: 0 hit / 5 sumbu nihil"
+    }
+  ],
+  "dyad_spotlight": {
+    "title": "Cara Membaca Model 8: Menguji Jenis Hubungan Pagaruyung ke Daerah Lain (Tanpa Overclaim)",
+    "points": [
+      "Apa yang diuji? Model 8 memisahkan 5 jenis hubungan (biologis, adopsi/patronase, adat, cap/lembaga, dan koridor dagang) agar surat penghormatan ('mengaku anak' atau cap patronase) tidak disalahartikan sebagai garis keturunan darah atau perintah langsung VOC.",
+      "Panel A (Atas — Kekerabatan): Dari n=42 relasi lintas-wilayah, perkawinan/darah mendominasi hubungan horizontal antar-pesisir/kaki bukit (29/34 = 85.3%, mis. Padang–Indrapura, Salido–Sungai Pagu), sedangkan hubungan vertikal Pagaruyung↔Luar didominasi adopsi/patronase/politik (7/8 = 87.5%; Fisher p=0.00020).",
+      "Panel B (Bawah — Peta Simbol 5 Sumbu): Tiap baris adalah pasangan Pagaruyung ↔ satu wilayah; ● biru besar ('Primer') berarti bukti langsung di arsip primer, ● hijau sedang ('Mediasi') lewat perantara, ◆ kuning ('Simbolik') sebatas sapaan diplomatik, ○ lingkaran kosong ('Nihil') tidak tercatat, dan ▲ ungu ('Gejala') khusus lapisan tambo.",
+      "Uji Dampak & Waktu: Spatial DiD mencatat selisih +51.2 pp kendali kontrak VOC di pesisir barat pasca-1705 dibanding koridor timur, sedangkan uji Granger tahunan (1660–1789) menghasilkan NULL (p=0.349) sehingga lonjakan surat tidak bisa diklaim sebagai kausalitas satu arah."
+    ]
+  },
+  "caution": "Hasil DiD dan uji Fisher bersifat observasional dan tetap dipengaruhi kepadatan pencatatan Benteng Padang; Sumbu Tambo (S5) dipertahankan terpisah sebagai gejala sejarah, bukan dasar silsilah maupun klaim kausalitas langsung. Kontrol negatif metodologis (Jambu Lipo = 0 hit di 5 sumbu arsip) dipisahkan ke catatan metodologi dan tidak ditampilkan sebagai variabel matriks agar seluruh 8 baris merepresentasikan koridor teratestasi."
+}

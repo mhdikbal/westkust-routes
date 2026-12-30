@@ -118,6 +118,26 @@ ACTIVE_REGION_DEFS: list[dict[str, Any]] = [
         "places": ["PLACE:SUNGAI_PAGU", "PLACE:KERINCI"],
     },
     {
+        "id": "DAREK_TIMUR_SIJUNJUNG",
+        "label": "Sijunjung · Buo · Sumpur Kudus · Padang Sibusuk",
+        "short": "Sijunjung–Buo",
+        "zone": "DAREK",
+        "color": "#8b5cf6",
+        "lat": -0.68,
+        "lon": 101.02,
+        "places": ["PLACE:SIJUNJUNG", "PLACE:BUO", "PLACE:SUMPUR_KUDUS", "PLACE:PADANG_SIBUSUK"],
+    },
+    {
+        "id": "JAMBI_BATANG_HARI",
+        "label": "Jambi · Siguntur Dharmasraya · Sitiung · Limun",
+        "short": "Jambi–Batang Hari",
+        "zone": "RANTAU_LUAR",
+        "color": "#059669",
+        "lat": -1.45,
+        "lon": 102.35,
+        "places": ["PLACE:JAMBI", "PLACE:SIGUNTUR_DHARMASRAYA", "PLACE:SITIUNG", "PLACE:LIMUN"],
+    },
+    {
         "id": "RANTAU_TIMUR",
         "label": "Rantau Timur · Patapahan · Siak · Indragiri",
         "short": "Rantau Timur",
@@ -125,7 +145,7 @@ ACTIVE_REGION_DEFS: list[dict[str, Any]] = [
         "color": "#0d9488",
         "lat": 0.15,
         "lon": 101.85,
-        "places": ["PLACE:SIAK_KUANTAN"],
+        "places": ["PLACE:SIAK_KUANTAN", "PLACE:INDERAGIRI"],
     },
 ]
 
@@ -165,9 +185,21 @@ ARCHIVAL_GAZETTEER_RULES: list[tuple[str, str]] = [
         "INDRAPURA_SELATAN",
         r"anak\s+s(?:u|o)ng|\boury\b|\burai\b|gulema[it]|radja\s+achmatsjah|radja\s+ag-?\s*meicha",
     ),
+    ("DAREK_TIMUR_SIJUNJUNG", r"\bsijunjung\b|\bsijoenj[ao]ng\b|padang\s*sibo?es+o?e|padang\s*sibusuk|\bboeo\b|\bbuo\b|\bsompoe\b(?!\s*malala)|sumpur\s*kudus|\bsoemanik\b|\bsumanik\b"),
+    ("JAMBI_BATANG_HARI", r"\bjamb[iy]\b|\bdharmasraya\b|\bsitiung\b|\bsitij?ongh?\b|\bsation\b|\bbatoedjingi\b|\bbatudjingi\b|\blim[ou]e?n\b|\btambes+ie\b|\bdjoedjoehan\b|\bjujuhan\b|batang\s*hari|baginda\s*rat[oe]+|mangondjaja"),
     ("RANTAU_TIMUR", r"\bandragiry\b|\bindragiri\b|\bsiak\b|\bpatapahan\b|\bkampar\b|\bkuantan\b"),
-    ("EXTERNAL_POLITY", r"\bjohor\b|\batjeh\b|\baceh\b|\batchin\b|\bperak\b|\bjamby\b|\bjambi\b|\bpalembang\b"),
+    ("EXTERNAL_POLITY", r"\bjohor\b|\batjeh\b|\baceh\b|\batchin\b|\bperak\b|\bpalembang\b"),
 ]
+
+_JAMBI_CORRIDOR_RE = re.compile(
+    r"\bdharmasraya\b|batang\s*hari|\bsitiung\b|\bsitij?ongh?\b|\bsation\b|\bbatoedjingi\b|\bbatudjingi\b|\bmangondjaja\b|\bjamb[iy]\b|\blim[ou]e?n\b",
+    re.I,
+)
+_SIJUNJUNG_BUO_RE = re.compile(
+    r"\bsijunjung\b|\bsijoenj[ao]ng\b|padang\s*sibo?es+o?e|padang\s*sibusuk|\bboeo\b|\bsompoe\b(?!\s*malala)|sumpur\s*kudus",
+    re.I,
+)
+_COASTAL_SIGUNTUR_RE = re.compile(r"boven\s+troussan|tarusan", re.I)
 
 _ALL_MODEL_CATS = [rd["id"] for rd in ACTIVE_REGION_DEFS] + ["EXTERNAL_POLITY"]
 
@@ -241,19 +273,25 @@ def classify_holder_categories(
             logits = {c: 0.0 for c in _ALL_MODEL_CATS}
             signals: list[str] = []
 
-            if pid in CANON_PLACE_TO_REGION:
+            hint = str(s.get("place_hint") or h.get("place_hint") or "").lower()
+            note_lbl = f"{h.get('label') or ''} {s.get('note') or h.get('note') or ''}".lower()
+            ev_quotes = " ".join((ev.get("quote") or "") for ev in (s.get("evidence") or []))
+            text_blob = f"{note_lbl} {ev_quotes}".lower()
+
+            jambi_sub = bool(_JAMBI_CORRIDOR_RE.search(hint)) and not _COASTAL_SIGUNTUR_RE.search(hint)
+            sij_sub = bool(_SIJUNJUNG_BUO_RE.search(hint)) or bool(_SIJUNJUNG_BUO_RE.search(str(h.get("label") or "")))
+
+            if jambi_sub and pid != "PLACE:PADANG":
+                logits["JAMBI_BATANG_HARI"] += W_CANON + 1.0
+                signals.append("corridor_split:JAMBI_BATANG_HARI")
+            elif sij_sub and pid not in {"PLACE:AGAM", "PLACE:BATIPUAH"}:
+                logits["DAREK_TIMUR_SIJUNJUNG"] += W_CANON + 1.0
+                signals.append("corridor_split:DAREK_TIMUR_SIJUNJUNG")
+            elif pid in CANON_PLACE_TO_REGION:
                 r_canon = CANON_PLACE_TO_REGION[pid]
                 logits[r_canon] += W_CANON
                 signals.append(f"canon:{pid}")
             else:
-                hint = str(s.get("place_hint") or h.get("place_hint") or "").lower()
-                ev_quotes = " ".join((ev.get("quote") or "") for ev in (s.get("evidence") or []))
-                text_blob = " ".join([
-                    str(h.get("label") or ""),
-                    str(s.get("note") or h.get("note") or ""),
-                    ev_quotes,
-                ]).lower()
-
                 hint_matched: set[str] = set()
                 for cat, pat in ARCHIVAL_GAZETTEER_RULES:
                     if hint and re.search(pat, hint):
@@ -301,7 +339,7 @@ def classify_holder_categories(
             if best_cat == "EXTERNAL_POLITY" and best_p >= MIN_POSTERIOR_EXTERNAL:
                 status = "QUARANTINE_EXTERNAL"
                 region_id = None
-                reason = "Entitas luar koridor Sumatera Barat–Darek–Rantau Timur (Aceh/Perak/Johor/Jambi/Palembang)"
+                reason = "Entitas luar koridor Sumatera Barat–Darek–Rantau Timur (Aceh/Perak/Johor/Palembang)"
             elif best_cat in ACTIVE_REGION_IDS and best_p >= MIN_POSTERIOR_ACTIVE and ent <= MAX_ENTROPY_ACTIVE:
                 status = "ACTIVE_CANON" if pid in CANON_PLACE_TO_REGION else "ACTIVE_RECOVERED"
                 region_id = best_cat

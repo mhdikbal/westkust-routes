@@ -24,7 +24,7 @@ const ZONES = [
   { key: 'INDRAPURA', title: 'Indrapura', sub: 'Sultan/Keizer & 20 Mantri', label: 'Indrapura · Sultan/Keizer & 20 Mantri', color: '#1d4e68', tint: '#f2f7fa' },
   { key: 'LIMO_KAUM', title: 'Limo Kaum', sub: 'Rajo Duo Selo', label: 'Limo Kaum · Rajo Duo Selo', color: '#7b3e19', tint: '#faf3ec' },
   { key: 'PAGARUYUNG', title: 'Pagaruyung–Suruaso', sub: 'Yang Dipertuan', label: 'Pagaruyung–Suruaso · Yang Dipertuan', color: '#9a6b12', tint: '#fbf8ed' },
-  { key: 'RANTAU_TIMUR', title: 'Rantau Timur (Siak · Kuantan · Jambi)', sub: 'Dato Bendahara & Triad Batang Hari', label: 'Rantau Timur · Patapahan–Siak–Kuantan–Jambi', color: '#1f6f5b', tint: '#eef6f3' },
+  { key: 'RANTAU_TIMUR', title: 'Rantau Timur', sub: 'Siak · Kuantan · Jambi', label: 'Rantau Timur · Patapahan–Siak–Kuantan–Jambi', color: '#1f6f5b', tint: '#eef6f3' },
 ];
 
 const ZONE_TO_LANE: Record<string, string> = {
@@ -73,6 +73,8 @@ const COUNCIL_TIMELINE_POINTS = [
   { id: 'CP-RTM-1761', lane: 'RANTAU_TIMUR', year: 1761, badge: 'Gunung Hijau + Emas Limun', trend: 'OTONOM', title: 'Baginda Radja Zulthan (Putra Yang Dipertuan Sakti) & Arus Emas Limun–Jambi (1743–1764)', detail: 'Pangeran Gunung Hijau hadir di Tungkal–Jambi bersama Nachoda Soedin; catatan etnografis VOC menyebut semua orang pedalaman disebut Manicabers di tengah aliran Limoens stof Goud.', locator: 'NL-HaNA 1.04.02 inv. 8409_0053; inv. 8480_0022; inv. 8481_0022' },
   { id: 'CP-LKM-1687', lane: 'LIMO_KAUM', year: 1687, badge: 'Rajo Duo Selo (Limo Kaum)', trend: 'HIBRIDA', title: 'Rajo Duo Selo (Radjas Duachelas) dari Limo Kaum di Batang Kapas & Salido', detail: 'Pasangan penguasa Limo Kaum (cegam gam & celikan / ampatnan doachelas) berkoalisi dengan EIC di Batang Kapas (1686) lalu disergap VOC di rumah Panglima Siri Nara Salido (27 Jan 1687).', locator: 'GM V L2706, L6469; CD3 CDXCVII; inv. 8492_0078-0081, 0166' },
   { id: 'CP-LKM-1745', lane: 'LIMO_KAUM', year: 1745, badge: 'Wackiel Batipuh & Limo Kaum', trend: 'OTONOM', title: 'Mentrie Cadsa sebagai Wackiel Batipuh & Limo Kaum (1745)', detail: 'Utusan adat Batipuh & Limo Kaum membawa surat resmi ke Padang di luar struktur gaji recognitie.', locator: 'NL-HaNA 1.04.02 inv. 8545_0131' },
+  { id: 'CP-PGR-1641', lane: 'PAGARUYUNG', year: 1641, badge: 'Soltan Pagaroyongh (1641)', trend: 'OTONOM', title: 'Kemunculan Perdana Toponim Pagaruyung lewat Rantau Timur (1641–1645)', detail: 'Sebelum hadir di arsip Padang pasca-1663, toponim Pagaruyung muncul pertama kali melalui Indragiri (Soltan Pagaroyongh, 10 Mei 1641) dan jalur Jambi–Sitiung (radia pagger Oedjongh, 1645).', locator: 'DR1640–1641 L15092–15115; GLOBALISE v2 inv. 1155 L3253–3267' },
+  { id: 'CP-PGR-1675', lane: 'PAGARUYUNG', year: 1675, badge: 'Achmet Chia & 4 Bandhara', trend: 'OTONOM', title: 'Era Sulthan Achmet Chia (1667–1674), 4 Hoofdbandhares (1675), & Intrik Suksesi 1680', detail: 'Diplomasi cap Pagaruyung masuk ke Pesisir Barat sejak 1667; setelah Kaisar wafat (1674), GM IV (1675) mencatat 4 hoofdbandhares dan DR1680 merekam sengketa suksesi Suruaso vs Batipuah–Sungai Tarap.', locator: 'CD2 CCCXVI (1667); GM IV hlm. 66 (1675); DR1680 L41183–41830' },
   { id: 'CP-PGR-1702', lane: 'PAGARUYUNG', year: 1702, badge: 'Yang Dipertuan + Touan Kali', trend: 'OTONOM', title: 'Jang Dipertuan Sultan Indermasyah & Touan Kali Padang Ganting (1687–1702)', detail: 'Istana Suruaso-Pagaruyung menolak keabsahan Rajo Duo Selo (1687), dan Touan Kali Padang Ganting merumuskan kesetaraan kuasa darat-pantai (een gelijck gesag) pada 1702.', locator: 'inv. 8492_0068, 0218; inv. 8368_0445-0449' },
   { id: 'CP-PGR-1714', lane: 'PAGARUYUNG', year: 1714, badge: 'Gagar Alam & Puteri Jamilan', trend: 'OTONOM', title: 'Radja Gagar Alam, Puteri Jamilan, & Radja Suruaso (1713–1726)', detail: 'Mengirim surat damai & mengukuhkan bevelbrief ke pesisir (1714), disusul duta resmi Prins Bagenda Radja Alam ke Padang (1726).', locator: 'CD4 L21379; GM VII L825; inv. 8504_0165-0332; inv. 8526_0080' },
 ];
@@ -113,18 +115,22 @@ const SHORT_BAR_LABELS: Record<string, string> = {
   'TLF-33': 'Radja Suruaso',
   'TLF-34': 'Panglima Radja Djalil',
   'TLF-35': 'Dato Nansatie (4 Regent)',
+  'TLF-36': 'Baginda Ratoe (Siguntur)',
+  'TLF-37': 'Radja Itam (Sitiung)',
+  'TLF-38': 'JDP Sompoe (Jambi)',
+  'TLF-39': 'Dato Poetij',
+  'TLF-40': 'JDP Indragiri & Kuantan',
+  'TLF-41': 'Soltan Pagaroyongh (1641–45)',
+  'TLF-42': 'Sulthan Achmet Chia',
 };
 
-const chartW = 980;
-const chartH = 1090;
-const padL = 176;
-const padR = 30;
+const chartW = 1120;
+const padL = 192;
+const padR = 32;
 const padT = 18;
 const padB = 42;
 const plotW = chartW - padL - padR;
-const plotH = chartH - padT - padB;
-const laneH = plotH / ZONES.length;
-const minYear = 1660;
+const minYear = 1628;
 const maxYear = 1802;
 
 function xForYear(y: number): number {
@@ -132,14 +138,68 @@ function xForYear(y: number): number {
   return padL + ((clamped - minYear) / (maxYear - minYear)) * plotW;
 }
 
-const lanes = ZONES.map((z, idx) => {
-  const y0 = padT + idx * laneH;
-  return { ...z, idx, y0, cy: y0 + laneH / 2, laneH };
-});
+// 1. Greedy interval packing per lane for tenure bars -> dynamic lane height (zero overlap)
+const lfRecords = tenureLifelines?.records || [];
+const laneTenureSlots: Record<string, Record<string, number>> = {};
+const laneTenureRowCounts: Record<string, number> = {};
+{
+  const byLaneRaw: Record<string, any[]> = {};
+  for (const r of lfRecords) {
+    const lk = ZONE_TO_LANE[r.polity] || 'PADANG';
+    (byLaneRaw[lk] = byLaneRaw[lk] || []).push(r);
+  }
+  for (const z of ZONES) {
+    const arr = (byLaneRaw[z.key] || []).slice().sort((a, b) => a.start_year - b.start_year);
+    const rowEnds: number[] = [];
+    const slotMap: Record<string, number> = {};
+    for (const r of arr) {
+      const bx1 = Number(xForYear(r.start_year).toFixed(1));
+      const bx2 = Number(Math.max(bx1 + 12, xForYear(r.end_year)).toFixed(1));
+      const shortLabel = SHORT_BAR_LABELS[r.id] || r.name.split('(')[0].trim();
+      const lblW = shortLabel.length * 4.7 + 10;
+      const rightNeed = Math.max(bx2 + 4, bx1 + lblW);
+      let assigned = -1;
+      for (let s = 0; s < rowEnds.length; s++) {
+        if (bx1 >= rowEnds[s] + 6) {
+          assigned = s;
+          rowEnds[s] = rightNeed;
+          break;
+        }
+      }
+      if (assigned === -1) {
+        assigned = rowEnds.length;
+        rowEnds.push(rightNeed);
+      }
+      slotMap[r.id] = assigned;
+    }
+    laneTenureSlots[z.key] = slotMap;
+    laneTenureRowCounts[z.key] = Math.max(1, rowEnds.length);
+  }
+}
 
-const laneMap: Record<string, { y0: number; cy: number; color: string; label: string }> = {};
+let accY = padT;
+const lanes = ZONES.map((z, idx) => {
+  const tenureRows = laneTenureRowCounts[z.key] || 1;
+  const y0 = accY;
+  const pillY = Number((y0 + 13.0).toFixed(1));
+  const tenureStartY = Number((y0 + 28.5).toFixed(1));
+  const bubbleY = Number((tenureStartY + tenureRows * 13.5 + 9.0).toFixed(1));
+  const rowAY = Number((bubbleY + 13.5).toFixed(1));
+  const rowBY = Number((bubbleY + 22.0).toFixed(1));
+  const laneH = Number(((rowBY - y0) + 9.5).toFixed(1));
+  accY += laneH;
+  return { ...z, idx, y0, cy: y0 + laneH / 2, laneH, pillY, tenureStartY, bubbleY, rowAY, rowBY };
+});
+const plotH = accY - padT;
+const chartH = Math.ceil(accY + padB);
+
+const laneMap: Record<string, { y0: number; cy: number; laneH: number; pillY: number; tenureStartY: number; bubbleY: number; rowAY: number; rowBY: number; color: string; label: string }> = {};
 lanes.forEach((l) => {
-  laneMap[l.key] = { y0: l.y0, cy: l.cy, color: l.color, label: l.label };
+  laneMap[l.key] = {
+    y0: l.y0, cy: l.cy, laneH: l.laneH, pillY: l.pillY,
+    tenureStartY: l.tenureStartY, bubbleY: l.bubbleY, rowAY: l.rowAY, rowBY: l.rowBY,
+    color: l.color, label: l.label,
+  };
 });
 
 const sorted = [...transitions].sort((a, b) => Number(a.year) - Number(b.year));
@@ -167,11 +227,11 @@ const bubblesRaw = sorted.map((t, idx) => {
     summary: t.summary,
     locator: t.locator,
     x: Number(xForYear(yr).toFixed(1)),
-    y: Number((lm.y0 + 53.5 + jitter).toFixed(1)),
+    y: Number((lm.bubbleY + jitter).toFixed(1)),
     r: ['TR-33', 'TR-07', 'TR-37', 'TR-05', 'TR-12', 'TR-18', 'TR-40', 'TR-44', 'TR-20', 'TR-22', 'TR-27', 'TR-29'].includes(t.event_id) ? 6.8 : 5.2,
     showYearLabel: true,
     lx: Number(xForYear(yr).toFixed(1)),
-    ly: Number((lm.y0 + 67.0).toFixed(1)),
+    ly: lm.rowAY,
     needsLeader: false,
   };
 });
@@ -184,8 +244,8 @@ for (const b of bubblesRaw) {
 }
 for (const [lk, arr] of Object.entries(byLane)) {
   const lm = laneMap[lk] || laneMap.PADANG;
-  const rowAY = Number((lm.y0 + 67.0).toFixed(1));
-  const rowBY = Number((lm.y0 + 75.0).toFixed(1));
+  const rowAY = lm.rowAY;
+  const rowBY = lm.rowBY;
   let lastLxA = -999;
   let lastLxB = -999;
   let prevYear = -1;
@@ -229,21 +289,58 @@ const trendColor: Record<string, string> = {
   OTONOM: '#1f6f5b',
 };
 
-const councilPills = COUNCIL_TIMELINE_POINTS.map((cp, idx) => {
+// Deterministic per-lane horizontal collision & edge-clamping solver for councilPills
+const pillsByLane: Record<string, any[]> = {};
+COUNCIL_TIMELINE_POINTS.forEach((cp, idx) => {
   const lm = laneMap[cp.lane] || laneMap.PADANG;
-  const w = Math.max(62, cp.badge.length * 4.8 + 12);
-  return {
+  const w = Number(Math.max(60, cp.badge.length * 4.8 + 14).toFixed(1));
+  const rawX = Number(xForYear(cp.year).toFixed(1));
+  const item = {
     ...cp,
     cidx: idx,
     zoneLabel: lm.label,
-    x: Number(xForYear(cp.year).toFixed(1)),
-    y: Number((lm.y0 + 11.5).toFixed(1)),
-    w: Number(w.toFixed(1)),
+    rawX,
+    x: rawX,
+    y: lm.pillY,
+    w,
+    shifted: false,
     color: trendColor[cp.trend] || '#444',
   };
+  (pillsByLane[cp.lane] = pillsByLane[cp.lane] || []).push(item);
+});
+for (const arr of Object.values(pillsByLane)) {
+  arr.sort((a, b) => a.year - b.year);
+  const minLeft = padL + 4;
+  const maxRight = chartW - padR - 4;
+  const minGap = 6;
+  let prevRight = minLeft - minGap;
+  for (const p of arr) {
+    let left = Math.max(minLeft, p.rawX - p.w / 2);
+    if (left < prevRight + minGap) left = prevRight + minGap;
+    p._left = left;
+    prevRight = left + p.w;
+  }
+  if (arr.length && arr[arr.length - 1]._left + arr[arr.length - 1].w > maxRight) {
+    arr[arr.length - 1]._left = Math.max(minLeft, maxRight - arr[arr.length - 1].w);
+    for (let i = arr.length - 2; i >= 0; i--) {
+      const maxAllowedRight = arr[i + 1]._left - minGap;
+      if (arr[i]._left + arr[i].w > maxAllowedRight) {
+        arr[i]._left = Math.max(minLeft, maxAllowedRight - arr[i].w);
+      }
+    }
+  }
+  for (const p of arr) {
+    p.x = Number((p._left + p.w / 2).toFixed(1));
+    p.shifted = Math.abs(p.x - p.rawX) > 6;
+    delete p._left;
+  }
+}
+const councilPills = COUNCIL_TIMELINE_POINTS.map((cp) => {
+  const found = (pillsByLane[cp.lane] || []).find((it) => it.id === cp.id);
+  return found!;
 });
 
-// --- Tenure Lifelines (shared between 11-lane named bars and full-row Kaplan-Meier view) ---
+// --- Tenure Lifelines (shared between 13-lane named bars and full-row Kaplan-Meier view) ---
 const outcomeColor: Record<string, string> = {
   WAFAT_ATAU_SELESAI: '#2d5c4e',
   DIMAKZULKAN_AFGESET: '#9e2629',
@@ -252,12 +349,11 @@ const outcomeColor: Record<string, string> = {
   MENJABAT_ATAU_OTONOM: '#4d6b53',
 };
 
-const lfRecords = tenureLifelines?.records || [];
 const eraCmp = tenureLifelines?.survival_summary?.era_comparison || {};
 const survivalSummary = tenureLifelines?.survival_summary || {};
 
-const tlW = 960;
-const tlPadL = 250;
+const tlW = 1100;
+const tlPadL = 350;
 const tlPadR = 28;
 const tlPadT = 26;
 const tlRowH = 23;
@@ -268,14 +364,13 @@ const lfMinY = tenureLifelines?.min_year || 1660;
 const lfMaxY = tenureLifelines?.max_year || 1799;
 const xYearLf = (yr: number) => tlPadL + ((Math.max(lfMinY, Math.min(lfMaxY, yr)) - lfMinY) / (lfMaxY - lfMinY)) * tlPlotW;
 
-const occRight0: Record<string, number> = {};
-const occRight1: Record<string, number> = {};
-const tlRowsRaw = lfRecords.map((r: any, idx: number) => {
+const tlRows = lfRecords.map((r: any, idx: number) => {
   const laneKey = ZONE_TO_LANE[r.polity] || 'PADANG';
   const lm = laneMap[laneKey] || laneMap.PADANG;
   const bx1 = Number(xForYear(r.start_year).toFixed(1));
   const bx2 = Number(Math.max(bx1 + 12, xForYear(r.end_year)).toFixed(1));
   const shortLabel = SHORT_BAR_LABELS[r.id] || r.name.split('(')[0].trim();
+  const slot = (laneTenureSlots[laneKey] || {})[r.id] ?? 0;
   return {
     ...r,
     idx,
@@ -284,7 +379,7 @@ const tlRowsRaw = lfRecords.map((r: any, idx: number) => {
     shortLabel,
     bx1,
     bx2,
-    by: Number((lm.y0 + 25.0).toFixed(1)),
+    by: Number((lm.tenureStartY + slot * 13.5).toFixed(1)),
     x1: Number(xYearLf(r.start_year).toFixed(1)),
     x2: Number(xYearLf(r.end_year).toFixed(1)),
     cy: Number((tlPadT + idx * tlRowH + tlRowH / 2).toFixed(1)),
@@ -292,38 +387,7 @@ const tlRowsRaw = lfRecords.map((r: any, idx: number) => {
   };
 });
 
-// Assign 2-row slots per lane for named tenure bars so labels never overlap
-const byLaneLf: Record<string, typeof tlRowsRaw> = {};
-for (const r of tlRowsRaw) {
-  byLaneLf[r.laneKey] = byLaneLf[r.laneKey] || [];
-  byLaneLf[r.laneKey].push(r);
-}
-for (const [lk, arr] of Object.entries(byLaneLf)) {
-  const lm = laneMap[lk] || laneMap.PADANG;
-  arr.sort((a, b) => a.start_year - b.start_year);
-  occRight0[lk] = -999;
-  occRight1[lk] = -999;
-  for (const r of arr) {
-    const lblW = r.shortLabel.length * 4.1 + 8;
-    const rightNeed = Math.max(r.bx2 + 4, r.bx1 + lblW);
-    if (r.bx1 >= occRight0[lk] + 4) {
-      r.by = Number((lm.y0 + 25.0).toFixed(1));
-      occRight0[lk] = rightNeed;
-    } else if (r.bx1 >= occRight1[lk] + 4) {
-      r.by = Number((lm.y0 + 38.0).toFixed(1));
-      occRight1[lk] = rightNeed;
-    } else if (occRight0[lk] <= occRight1[lk]) {
-      r.by = Number((lm.y0 + 25.0).toFixed(1));
-      occRight0[lk] = Math.max(occRight0[lk], rightNeed);
-    } else {
-      r.by = Number((lm.y0 + 38.0).toFixed(1));
-      occRight1[lk] = Math.max(occRight1[lk], rightNeed);
-    }
-  }
-}
-const tlRows = tlRowsRaw;
-
-const tlTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755, 1770, 1785, 1799].map((y) => ({ y, x: Number(xYearLf(y).toFixed(1)) }));
+const tlTicks = [1630, 1650, 1670, 1690, 1710, 1730, 1750, 1770, 1790, 1799].map((y) => ({ y, x: Number(xYearLf(y).toFixed(1)) }));
 
 const kmW = 420;
 const kmH = 155;
@@ -352,7 +416,7 @@ if (kmSteps.length) {
   kmPath += ` L ${kmX(kmMaxX).toFixed(1)},${prevY.toFixed(1)}`;
 }
 
-const yearTicks = [1665, 1680, 1695, 1710, 1725, 1740, 1755, 1770, 1785, 1799].map((y) => ({
+const yearTicks = [1630, 1650, 1670, 1690, 1710, 1730, 1750, 1770, 1790, 1800].map((y) => ({
   y,
   x: Number(xForYear(y).toFixed(1)),
 }));
@@ -367,7 +431,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
   <div class="section-head">
     <h2>
       <RegenIcon name="scroll" size={20} />
-      2. Linimasa Terpadu: Pergeseran Regen, Jumlah Penghulu/Mantri, &amp; Masa Jabatan Elite (1661–1799)
+      2. Linimasa Terpadu: Pergeseran Regen, Jumlah Penghulu/Mantri, &amp; Masa Jabatan Elite (1631–1799)
     </h2>
     <span class="meta">Arahkan kursor untuk pratinjau · <strong>klik titik, pil, atau batang nama</strong> untuk membuka Mini-Blog Arsip &amp; daftar Datuk/Regen</span>
   </div>
@@ -377,7 +441,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       <button type="button" class="btn active" data-lane-filter="ALL">Semua Wilayah ({bubbles.length})</button>
       {ZONES.map((z) => (
         <button type="button" class="btn" data-lane-filter={z.key}>
-          <i class="dot-sw" style={`background:${z.color}`}></i> {z.key.replace('_', ' ')}
+          <i class="dot-sw" style={`background:${z.color}`}></i> {z.title}
         </button>
       ))}
     </div>
@@ -443,6 +507,12 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
         <g class="tl-council-layer">
           {councilPills.map((cp) => (
             <g class="tl-council-pill" data-council-idx={cp.cidx} data-lane-key={cp.lane} tabindex="0">
+              {cp.shifted && (
+                <g>
+                  <line x1={cp.rawX} y1={cp.y + 8.5} x2={cp.x} y2={cp.y + 7.2} stroke={cp.color} stroke-width="0.9" stroke-dasharray="2 2" opacity="0.6" />
+                  <circle cx={cp.rawX} cy={cp.y + 9.2} r="1.7" fill={cp.color} opacity="0.7" />
+                </g>
+              )}
               <rect
                 x={cp.x - cp.w / 2}
                 y={cp.y - 7.2}
@@ -498,7 +568,7 @@ const companionCouncils = (councilCounts || []).filter((c: any) =>
       <p class="lf-lead">
         Setiap batang memperlihatkan rentang masa jabatan tokoh di arsip. Simbol penutup membedakan akhir jabatan wajar dari pemakzulan (✕), pembuangan politik (▸), atau pelarian/otonom (●). Klik salah satu baris untuk membaca Mini-Blog dan daftar tokohnya.
       </p>
-      <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label="Rincian masa jabatan 33 tokoh pesisir dan darek">
+      <svg viewBox={`0 0 ${tlW} ${tlH}`} class="tl-svg" role="img" aria-label={`Rincian masa jabatan ${tlRows.length} tokoh pesisir dan darek`}>
         {tlTicks.map((t) => (
           <g>
             <line x1={t.x} y1={tlPadT - 6} x2={t.x} y2={tlH - tlPadB} stroke="#e7dfd0" stroke-width="0.9" />
