@@ -72,10 +72,12 @@ class MathEngineIntegrationTests(unittest.TestCase):
         sm = self.pack["sumatra_map"]
         cc = self.pack["category_cleaning"]
         self.assertEqual(sm["map_collisions_3d"], 0)
-        self.assertEqual(len(sm["regions"]), 9)
+        self.assertEqual(len(sm["regions"]), 11)
         reg_ids = {r["id"] for r in sm["regions"]}
         self.assertNotIn("PESISIR_UMUM", reg_ids)
         self.assertIn("RANTAU_TIMUR", reg_ids)
+        self.assertIn("JAMBI_BATANG_HARI", reg_ids)
+        self.assertIn("DAREK_TIMUR_SIJUNJUNG", reg_ids)
         self.assertGreaterEqual(len(sm["coast_poly"]), 40)
         self.assertGreaterEqual(len(sm["islands"]), 5)
         # Konservasi non-destruktif: aktif + karantina == seluruh pemegang viz
@@ -85,7 +87,7 @@ class MathEngineIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(len(sm["holders_map3d"]), sm["active_holders_count"])
         self.assertGreaterEqual(cc["counts"]["active_recovered"], 30)
-        self.assertGreaterEqual(cc["counts"]["quarantine_external"], 6)
+        self.assertGreaterEqual(cc["counts"]["quarantine_external"], 5)
         self.assertLessEqual(cc["counts"]["quarantine_unlocalized"], 3)
         kin_bridges = [b for b in sm["bridges"] if b["kin_count"] > 0]
         self.assertGreaterEqual(len(kin_bridges), 5)

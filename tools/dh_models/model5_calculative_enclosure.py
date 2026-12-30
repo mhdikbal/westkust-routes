@@ -90,40 +90,88 @@ def run() -> dict:
         (6, 7, 239, "Pembubaran tambang dipicu defisit kumulatif f 171.441 (1733) & lastpost f 40.635 (1738)."),
     ]
 
-    # Plotly Sankey Interaktif
-    fig = go.Figure(data=[go.Sankey(
-        arrangement="snap",
-        node=dict(
-            pad=16, thickness=18,
-            line=dict(color=PALETTE["ink"], width=0.6),
-            label=sankey_nodes, color=sankey_colors,
-            hovertemplate="%{label}<br>Total arus: %{value}<extra></extra>",
+    # Plotly 2-Panel Interaktif: Sankey (Panel A) + Seri Fiskal (Panel B)
+    fig = make_subplots(
+        rows=2,
+        cols=1,
+        row_heights=[0.56, 0.44],
+        vertical_spacing=0.18,
+        specs=[[{"type": "sankey"}], [{"type": "xy"}]],
+        subplot_titles=(
+            "A. Alur Demografis–Akuntansi Calculative Enclosure (1681–1738)",
+            "B. Penerimaan vs. Beban Fiskal Tambang & Westkust (Ribuan Gulden)",
         ),
-        link=dict(
-            source=[l[0] for l in links],
-            target=[l[1] for l in links],
-            value=[l[2] for l in links],
-            color=[hex_to_rgba(sankey_colors[l[0]], 0.35) for l in links],
-            customdata=[f"<b>{sankey_nodes[l[0]]} → {sankey_nodes[l[1]]}</b><br>Jumlah: <b>{l[2]}</b><br>{l[3]}" for l in links],
-            hovertemplate="%{customdata}<extra></extra>",
+    )
+    fig.add_trace(
+        go.Sankey(
+            arrangement="snap",
+            node=dict(
+                pad=16, thickness=18,
+                line=dict(color=PALETTE["ink"], width=0.6),
+                label=sankey_nodes, color=sankey_colors,
+                hovertemplate="%{label}<br>Total arus: %{value}<extra></extra>",
+            ),
+            link=dict(
+                source=[l[0] for l in links],
+                target=[l[1] for l in links],
+                value=[l[2] for l in links],
+                color=[hex_to_rgba(sankey_colors[l[0]], 0.35) for l in links],
+                customdata=[f"<b>{sankey_nodes[l[0]]} → {sankey_nodes[l[1]]}</b><br>Jumlah: <b>{l[2]}</b><br>{l[3]}" for l in links],
+                hovertemplate="%{customdata}<extra></extra>",
+            ),
         ),
-    )])
+        row=1, col=1,
+    )
+    if fiscal_rows:
+        yrs = [r["year"] for r in fiscal_rows]
+        fig.add_trace(
+            go.Bar(
+                x=yrs,
+                y=[r["rev"] / 1000.0 for r in fiscal_rows],
+                name="Penerimaan (ribuan gulden)",
+                marker_color=PALETTE["blue"],
+                customdata=[
+                    f"<b>{r['year']}</b> ({r['scope']})<br>Penerimaan: <b>{r['rev_raw'] or '-'}</b><br>Netto: {r['net_raw'] or '-'}"
+                    for r in fiscal_rows
+                ],
+                hovertemplate="%{customdata}<extra></extra>",
+            ),
+            row=2, col=1,
+        )
+        fig.add_trace(
+            go.Bar(
+                x=yrs,
+                y=[r["cost"] / 1000.0 for r in fiscal_rows],
+                name="Beban / Lasten (ribuan gulden)",
+                marker_color=PALETTE["terracotta"],
+                customdata=[
+                    f"<b>{r['year']}</b> ({r['scope']})<br>Beban: <b>{r['cost_raw'] or '-'}</b><br>Netto: {r['net_raw'] or '-'}"
+                    for r in fiscal_rows
+                ],
+                hovertemplate="%{customdata}<extra></extra>",
+            ),
+            row=2, col=1,
+        )
     fig.update_layout(
+        barmode="group",
         title=dict(
-            text="<b>Model 5 DH: Alur Demografis–Akuntansi Calculative Enclosure (1681–1738)</b><br>"
-                 "<span style='font-size:11.5px;color:#5a6670'>Menghubungkan mobilitas & mortalitas manusia diperbudak dengan neraca penyusutan (afschrijving) hingga likuidasi 1738</span>",
-            x=0.02, y=0.98, yanchor="top", font=dict(size=14, color=PALETTE["ink"], family="Georgia, serif"),
+            text="<b>Model 5 DH: Alur Demografis–Akuntansi &amp; Neraca Fiskal Calculative Enclosure (1681–1738)</b><br>"
+                 "<span style='font-size:11.5px;color:#5a6670'>Menghubungkan mobilitas &amp; mortalitas manusia diperbudak dengan neraca penyusutan (afschrijving) hingga likuidasi 1738</span>",
+            x=0.02, y=0.985, yanchor="top", font=dict(size=14, color=PALETTE["ink"], family="Georgia, serif"),
         ),
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
-        margin=dict(l=20, r=20, t=105, b=62),
-        height=520,
-        annotations=[dict(
-            x=0.0, y=-0.11, xref="paper", yref="paper", showarrow=False,
-            text=f"Sumber: enclosure_data.json ({len(ed.get('assets_consumptie', []))} aset, {len(ed.get('care_named_individuals', []))} individu bernama, {len(ed.get('raad_justitie', []))} vonis Raad van Justitie).",
-            font=dict(size=10, color=PALETTE["muted"]),
-        )],
+        legend=dict(orientation="h", yanchor="top", y=-0.12, x=0.0, font=dict(size=10)),
+        margin=dict(l=30, r=20, t=112, b=95),
+        height=760,
     )
+    fig.add_annotation(
+        x=0.0, y=-0.175, xref="paper", yref="paper", showarrow=False,
+        text=f"Sumber: enclosure_data.json ({len(ed.get('assets_consumptie', []))} aset, {len(ed.get('care_named_individuals', []))} individu bernama, {len(ed.get('raad_justitie', []))} vonis Raad van Justitie).",
+        font=dict(size=10, color=PALETTE["muted"]),
+    )
+    fig.update_yaxes(title_text="Ribuan Gulden (f.)", gridcolor=PALETTE["grid"], row=2, col=1)
+    fig.update_xaxes(tickangle=-25, row=2, col=1)
     write_plotly_web(fig, "m5_calculative_enclosure_interactive.html")
 
     # Matplotlib cetak 300 DPI: Seri Fiskal (Penerimaan vs Beban)
@@ -166,8 +214,9 @@ def run() -> dict:
             "title": "Skema Pengadaan Budak Nias, Korupsi Aparat, & Pembanding IISH–ESTA",
             "points": [
                 "Rantai Nias–Padang–Salido: pada 1675 VOC memberi lisensi resmi kepada 3 warga Tionghoa Padang berdagang budak ke Nias (GM IV L495–497); pada 1687–1688 pegawai VOC Baros Peperman diseret ke pengadilan karena mark-up 31 budak Nias tak layak seharga 49 rsd/orang (patokan 45 rsd, GM V L10742–10756); dan pada Jan–Mei 1693 Vaandrig Joannes Sas meneken serangkaian kontrak politik-dagang di Air Bangis, Baros, dan Nias (GM V L27568–27569).",
-                "Temuan HTR (HTR_UNCHECKED): NA 7647_0413 mencatat pengiriman Pantjallang Padang membawa kargo barang dagangan untuk ditukar langsung (trocqueren) dengan budak Nias, sementara Oost-Indische Testamenten (NA 6849 & 6855) merekam individu bernama asal Nias (April, Fortuijn, Delima ca. 13 thn).",
+                "Temuan HTR (HTR_UNCHECKED / PENDING_MANUAL_ADJUDICATION): NA 7647_0413 mencatat pengiriman Pantjallang Padang membawa kargo barang dagangan untuk ditukar langsung (trocqueren) dengan budak Nias; sementara ekstraktor Tahap B Oost-Indische Testamenten (51 ZIP, 53.370 hlm.) mengekstrak 576 halaman terhubung Sumatra, 31 klausul manumisi, dan 42 individu Sumatra merdeka maupun terperbudak (termasuk NA 6849 & 6855: April, Fortuijn, Delima ca. 13 thn) yang berstatus PENDING_MANUAL_ADJUDICATION.",
                 f"Pembanding DataverseNL / IISH–ESTA (salido_iish_dataverse_comparative.json): memuat {n_iish_prices} baris seri harga budak & {n_iish_bgb} baris BGB Westkust sebagai tolok ukur eksternal atas biaya konsumsi dan penyusutan tubuh pekerja tambang.",
+                "Jalur Hulu–Hilir Salido ↔ Sungai Pagu (17 Jun–13 Sep 1681, docs/delima_1681_sungai_pagu_extract.md [LOCAL_TRANSLATION]): ekspedisi Thomas de Lima merekam 120 saham tambang milik Gubernur Sri Narra Salido di Sungai Pagu yang dijual ke VOC (P047), sengketa hak pendapatan Salido (P037–P038, P092), kondisi tambang emas yang rusak, serta boikot kuli & intrik lintas-politi (Parempan, Bunga Pasang, Bayang, Indrapura).",
             ],
         },
         "caution": "Angka pada Sankey menggabungkan catatan pelayaran/inventaris berlainan tahun sebagai alur struktural fase I–II—bukan stok populasi tunggal pada satu hari yang sama.",

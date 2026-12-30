@@ -103,7 +103,12 @@ class GraphV2ContractTests(unittest.TestCase):
 
     def test_graph_integrity_and_expanded_corpora(self):
         adj = self.data["adjudication_summary"]
-        self.assertEqual(self.data["summary"]["total_places"], 55)
+        self.assertEqual(self.data["summary"]["total_places"], 61)
+        self.assertIn("PL-SIGUNTUR_DHARMASRAYA", self.places)
+        self.assertIn("PL-SITIUNG", self.places)
+        self.assertIn("PL-SIJUNJUNG", self.places)
+        self.assertIn("PL-BUO_SUMPUR_KUDUS", self.places)
+        self.assertIn("PL-LIMUN_TAMBESI", self.places)
         self.assertIn("PL-AGAM", self.places)
         self.assertIn("PL-BANDA", self.places)
         self.assertIn("PL-KAAP", self.places)
@@ -284,7 +289,7 @@ class GraphV2ContractTests(unittest.TestCase):
                 self.assertEqual(disconnected, [], f"{pid} in {dom} has disconnected actors: {disconnected[:5]}")
 
     def test_v2_1_panglima_regen_integration_and_radja_alam_guards(self):
-        self.assertEqual(self.data["schema"], "westkust_graph_v2/2.1")
+        self.assertEqual(self.data["schema"], "westkust_graph_v2/2.1.1")
         dom_ids = {d["id"] for d in self.data["metadata"]["domains"]}
         self.assertIn("PANGLIMA_REGEN", dom_ids)
 

@@ -60,6 +60,16 @@ def _brandes_betweenness(adj: dict[str, set[str]], nodes: list[str]) -> dict[str
     return {k: v * norm for k, v in cb.items()}
 
 
+def _short_label(s: str, max_len: int = 34) -> str:
+    txt = " ".join((s or "").split())
+    if len(txt) <= max_len:
+        return txt
+    cut = txt[: max_len - 1].rsplit(" ", 1)[0]
+    if len(cut) < max_len // 2:
+        cut = txt[: max_len - 1]
+    return cut + "…"
+
+
 def _classify_actor_bloc(node: dict) -> str:
     src = (node.get("source_corpus") or "").upper()
     role = (node.get("role_category") or "").upper()
@@ -82,7 +92,7 @@ def run() -> dict:
     eras = [
         ("1600–1674", 1600, 1674),
         ("1675–1713", 1675, 1713),
-        ("1714–1785", 1714, 1785),
+        ("1714–1799", 1714, 1799),
     ]
 
     # Hitung betweenness pada graf penuh dan per era
@@ -110,11 +120,11 @@ def run() -> dict:
 
     cb_all = _brandes_betweenness(adj_all, list(nodes.keys()))
     top_brokers = sorted(
-        [(k, cb_all[k], len(node_domains[k]), cross_zone_cnt[k]) for k in nodes if nodes[k].get("kind") != "PLACE"],
+        [(k, cb_all[k], len(node_domains[k]), cross_zone_cnt[k]) for k in nodes if nodes[k].get("kind") == "ACTOR"],
         key=lambda x: (-x[1], -x[3]),
     )[:12]
 
-    # Temporal brokerage per jendela era (menutup celah agregat statis 1600-1785)
+    # Temporal brokerage per jendela era (menutup celah agregat statis 1600-1799)
     era_top_brokers: list[str] = []
     for lbl, lo, hi in eras:
         adj_e: dict[str, set[str]] = defaultdict(set)
@@ -132,13 +142,13 @@ def run() -> dict:
                 active_e.add(t)
         cb_e = _brandes_betweenness(adj_e, list(active_e)) if active_e else {}
         cand_e = sorted(
-            [(k, cb_e.get(k, 0.0)) for k in active_e if nodes[k].get("kind") != "PLACE"],
+            [(k, cb_e.get(k, 0.0)) for k in active_e if nodes[k].get("kind") == "ACTOR"],
             key=lambda x: -x[1],
         )
-        top_names = ", ".join(f"{nodes[k]['label'][:26]} ({val*100:.1f})" for k, val in cand_e[:2]) if cand_e else "—"
+        top_names = ", ".join(f"{_short_label(nodes[k]['label'], 28)} ({val*100:.1f})" for k, val in cand_e[:2]) if cand_e else "—"
         era_top_brokers.append(f"{lbl}: {top_names}")
 
-    bloc_counts = Counter(_classify_actor_bloc(n) for n in nodes.values() if n.get("kind") != "PLACE")
+    bloc_counts = Counter(_classify_actor_bloc(n) for n in nodes.values() if n.get("kind") == "ACTOR")
 
     # Pergeseran kepadatan antar-domain per era
     era_domain_counts: dict[str, Counter] = {lbl: Counter() for lbl, _, _ in eras}
@@ -151,17 +161,19 @@ def run() -> dict:
                 era_domain_counts[lbl][e.get("domain") or "LAINNYA"] += 1
                 break
 
-    domains = ["PAINAN_PASISIA", "PAGARUYUNG_RANTAU", "ENCLOSURE_SALIDO", "G6_BASELINE"]
+    domains = ["PAINAN_PASISIA", "PAGARUYUNG_RANTAU", "ENCLOSURE_SALIDO", "PANGLIMA_REGEN", "G6_BASELINE"]
     dom_labels = {
         "PAINAN_PASISIA": "Pasisia & Kontrak",
         "PAGARUYUNG_RANTAU": "Pagaruyung & Rantau",
         "ENCLOSURE_SALIDO": "Enclosure Salido",
+        "PANGLIMA_REGEN": "Panglima → Regen",
         "G6_BASELINE": "Dasar G6",
     }
     dom_colors = {
         "PAINAN_PASISIA": PALETTE["blue"],
         "PAGARUYUNG_RANTAU": PALETTE["terracotta"],
         "ENCLOSURE_SALIDO": PALETTE["ochre"],
+        "PANGLIMA_REGEN": PALETTE["plum"],
         "G6_BASELINE": PALETTE["sage"],
     }
 
@@ -175,7 +187,7 @@ def run() -> dict:
     )
 
     rev_b = top_brokers[::-1]
-    b_labels = [nodes[k]["label"][:34] for k, _, _, _ in rev_b]
+    b_labels = [_short_label(nodes[k]["label"], 34) for k, _, _, _ in rev_b]
     b_vals = [val * 100.0 for _, val, _, _ in rev_b]
     b_layers = [lay for _, _, lay, _ in rev_b]
     b_blocs = [_classify_actor_bloc(nodes[k]) for k, _, _, _ in rev_b]
@@ -219,7 +231,7 @@ def run() -> dict:
             row=1, col=2,
         )
 
-    multi_layer_actors = sum(1 for k, n in nodes.items() if n.get("kind") != "PLACE" and len(node_domains[k]) >= 2)
+    multi_layer_actors = sum(1 for k, n in nodes.items() if n.get("kind") == "ACTOR" and len(node_domains[k]) >= 2)
     fig.update_layout(
         barmode="stack",
         title=dict(
@@ -230,11 +242,12 @@ def run() -> dict:
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
         legend=dict(orientation="h", yanchor="top", y=-0.17, x=0.0, font=dict(size=10.5)),
-        margin=dict(l=20, r=20, t=115, b=95),
+        margin=dict(l=200, r=20, t=115, b=95),
         height=540,
     )
     fig.update_annotations(font_size=11.5)
     fig.update_xaxes(title_text="Skor Perantara Terarah (×100)", gridcolor=PALETTE["grid"], row=1, col=1)
+    fig.update_yaxes(automargin=True, row=1, col=1)
     fig.update_yaxes(title_text="Jumlah Sisi Bertahun", gridcolor=PALETTE["grid"], row=1, col=2)
     write_plotly_web(fig, "m2_multilayer_brokerage_interactive.html")
 
@@ -245,7 +258,7 @@ def run() -> dict:
     ax1.set_yticks(y)
     ax1.set_yticklabels(b_labels, fontsize=8.2, fontweight="bold")
     ax1.set_xlabel("Skor Perantara Terarah (×100)")
-    ax1.set_title("A. 12 Aktor Perantara (Jingga = ≥2 Lapisan)", loc="left", fontweight="bold")
+    ax1.set_title("A. 12 Aktor Perantara (Terakota=Lokal · Biru=VOC · Kuning=Asing)", loc="left", fontweight="bold")
     ax1.grid(axis="x", linestyle="--", lw=0.6, color=PALETTE["grid"])
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)

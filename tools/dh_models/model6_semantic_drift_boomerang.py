@@ -29,7 +29,8 @@ from common import (  # noqa: E402
 PHRASES = [
     ("Stadhouder / Wali", re.compile(r"\bstadhouder\b|\bstedehouder\b", re.I)),
     ("Keyser / Kaisar Minangkabau", re.compile(r"\bke[ijy]{1,2}ser\b|\bkaisar\b", re.I)),
-    ("Pagaruyung / Pagger Oedjong", re.compile(r"pag[ae]r\s*o[eu]dj[ou]ng|pag[ae]r\s*roe[ijy]+ang|pagaruyung", re.I)),
+    ("Pagaruyung / Pagger Oedjong", re.compile(r"\bpag[ae]r\s*o[eu]dj[aou]ng\w*|\bpagg?[ae]r\s*r?(?:oe[ijy]+|u[ijy]+|oy)[oau]ngh?\b|\bpagaruyung\w*", re.I)),
+    ("Manicabo / Manicabers (Kategori Pedalaman)", re.compile(r"\bmanicab[eo]r?s?\b|\bminangkabau\w*", re.I)),
     ("Panglima Radja / Tsjaja Radja", re.compile(r"panglima\s*radja|ts?jaja\s*radja|panglijma", re.I)),
     ("Radja Parampoan", re.compile(r"radja\s*p[ae]rampo[ae]n|radia\s*parampoan", re.I)),
     ("Valsche Brieven / Surat Palsu", re.compile(r"valsche\s*(bevel)?brieven|surat\s*palsu|valsche\s*bedrijven", re.I)),
@@ -42,19 +43,27 @@ PHRASES = [
 ]
 
 
+def _dr_start_year(path: Path) -> int:
+    if path.name == "DR166.md":
+        return 1661
+    m = re.search(r"(16\d{2})", path.name)
+    return int(m.group(1)) if m else 9999
+
+
 def _collect_corpora() -> list[tuple[str, list[Path]]]:
     dr_all = sorted(Path(p) for p in glob.glob(str(ROOT / "docs/DR/*.md")) + glob.glob(str(ROOT / "docs/DR*.md")))
-    dr_early = [p for p in dr_all if any(y in p.name for y in ("1653", "1659", "1661", "1663"))]
-    dr_mid = [p for p in dr_all if p not in dr_early]
+    dr_early = [p for p in dr_all if _dr_start_year(p) <= 1663]
+    dr_mid = [p for p in dr_all if _dr_start_year(p) >= 1664]
+    cd_all = sorted(Path(p) for p in glob.glob(str(ROOT / "docs/CD/*.md")))
     gm_all = sorted(Path(p) for p in glob.glob(str(ROOT / "docs/GM/*.md")))
     pb_all = sorted(Path(p) for p in glob.glob(str(ROOT / "docs/Plakaatboek/*.md")))
     return [
-        ("1. DR Awal & Kontrak (1653–1663)", dr_early + [ROOT / "docs/HetPainanschContract.md"]),
-        ("2. DR Konsolidasi (1664–1682)", dr_mid),
-        ("3. Generale Missiven (GM I–XIII)", gm_all),
-        ("4. Jembatan EIC × VOC (1686–1687)", [ROOT / "docs/BL_IOR_G_35_198.txt", ROOT / "docs/bab4-1-2-jembatan-eic-voc-batang-kapas-silebar-1686-1687.md"]),
-        ("5. HTR Pagaruyung (1702–1713)", [ROOT / "docs/penggalian-htr-pagaruyung-1663-1713-tambo-inderapura-dan-wells1976.md"]),
-        ("6. EIC Bencoolen & Plakaatboek", [ROOT / "docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md"] + pb_all),
+        ("1. DR Pra-Painan (1624–1663)", dr_early + [ROOT / "docs/HetPainanschContract.md"]),
+        ("2. DR Konsolidasi (1664–1681)", dr_mid),
+        ("3. Corpus Diplomaticum (CD I–VI)", cd_all),
+        ("4. Generale Missiven (GM I–XIII)", gm_all),
+        ("5. Plakaatboek (Hukum Kolonial)", pb_all),
+        ("6. Korpus EIC (Bencoolen & BL IOR)", [ROOT / "docs/BRITISHWESTSUMATRADURINGTHEPRESIDENCYPERIOD.md", ROOT / "docs/BL_IOR_G_35_198.txt"]),
     ]
 
 
@@ -175,7 +184,7 @@ def run() -> dict:
             {"label": "Tahap Legal Boomerang", "value": "1663 → 1667 → 1687 → 1713"},
         ],
         "dyad_spotlight": {
-            "title": "Kronologi 3 Tahap Legal Boomerang (1663 → 1667 → 1687 → 1713)",
+            "title": "Kronologi 4 Tahap Legal Boomerang (1663 → 1667 → 1687 → 1713)",
             "points": [
                 "1. Traktat Painan 1663 (CD II hlm. 251, L11785–11950): pada masa Jan van Groenewegen, gelar Stadhouder Baros–Silebar belum ada; perjanjian masih berupa koalisi pelabuhan-pelabuhan pesisir anti-Aceh.",
                 "2. Perakitan 1667 & Proyeksi Retroaktif 1687 (GM III L34021–34022; CD II CCCXVI L16840–16913; CD III CDXCVII): payung hukum tunggal Stadhouder (Bintara radja / Panglima Tsjaja Radja atas nama Coning der Westerstranden) baru dirakit pada 1667 era Jacob Pits, lalu pada 1687 diproyeksikan mundur oleh VOC seolah-olah sudah ada sejak Groenewegen 1663.",
@@ -184,7 +193,7 @@ def run() -> dict:
                 "5. Leksikon Korupsi Kolonial VOC × EIC (Normalisasi 100rb Kata): memetakan penyebaran istilah morshandel/particuliere handel/knoeierij/knevelarij di sisi VOC & Plakaatboek sejajar dengan private trade/debt-slavery/fraud di korpus EIC Fort Marlborough.",
             ],
         },
-        "caution": "Laju frekuensi telah dinormalisasi per 100.000 token kata agar perbandingan antar-blok korpus tidak terdistorsi panjang dokumen; setiap kecocokan frasa wajib dibaca konteks kalimatnya.",
+        "caution": "Catatan riset sekunder dikecualikan sehingga keenam kolom hanya mengukur korpus primer/dokumenter yang dinormalisasi per 100.000 token kata; setiap kecocokan frasa wajib dibaca konteks kalimatnya.",
     }
     (OUT_WEB_DIR / "m6_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary

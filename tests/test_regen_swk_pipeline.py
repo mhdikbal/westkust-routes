@@ -43,15 +43,15 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
         bundle = json.loads((OUT_DIR / "regen_bundle.json").read_text(encoding="utf-8"))
-        self.assertEqual(bundle["summary"]["nodes_count"], 19)
-        self.assertEqual(bundle["summary"]["transitions_count"], 73)
-        self.assertEqual(bundle["summary"]["elites_count"], 44)
-        self.assertEqual(bundle["summary"]["councils_count"], 13)
-        self.assertEqual(bundle["summary"]["mechanisms_count"], 15)
+        self.assertEqual(bundle["summary"]["nodes_count"], 22)
+        self.assertEqual(bundle["summary"]["transitions_count"], 93)
+        self.assertEqual(bundle["summary"]["elites_count"], 53)
+        self.assertEqual(bundle["summary"]["councils_count"], 16)
+        self.assertEqual(bundle["summary"]["mechanisms_count"], 18)
 
         self.assertIn("models", bundle)
-        self.assertEqual(len(bundle["models"]["tenure_lifelines"]["records"]), 35)
-        self.assertEqual(bundle["models"]["tenure_lifelines"]["survival_summary"]["individual_count"], 27)
+        self.assertEqual(len(bundle["models"]["tenure_lifelines"]["records"]), 42)
+        self.assertEqual(bundle["models"]["tenure_lifelines"]["survival_summary"]["individual_count"], 31)
         self.assertEqual(len(bundle["models"]["alluvial_flows"]["links"]), 18)
         self.assertGreater(
             bundle["models"]["local_roles_and_resistance"]["smuggling_resistance"]["stats"]["routes_total"]["east_patapahan_siak"],
@@ -59,15 +59,15 @@ class RegenSwkPipelineTests(unittest.TestCase):
         )
         self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["phases"]), 2)
         self.assertEqual(len(bundle["models"]["semantic_cooccurrence"]["prevalence_stats"]), 6)
-        self.assertEqual(len(bundle["models"]["local_roles_and_resistance"]["council_counts"]), 12)
-        self.assertEqual(len(bundle["models"]["local_roles_and_resistance"]["smuggling_resistance"]["cases"]), 7)
+        self.assertEqual(len(bundle["models"]["local_roles_and_resistance"]["council_counts"]), 14)
+        self.assertEqual(len(bundle["models"]["local_roles_and_resistance"]["smuggling_resistance"]["cases"]), 10)
 
         for tr in bundle["transitions"]:
             self.assertIsNone(BANNED_RE.search(tr["title"] + " " + tr["summary"]), tr["event_id"])
 
         geo = json.loads((OUT_DIR / "regen_map.geojson").read_text(encoding="utf-8"))
         self.assertEqual(geo["type"], "FeatureCollection")
-        self.assertEqual(len(geo["features"]), 19)
+        self.assertEqual(len(geo["features"]), 22)
 
     def test_astro_dist_built_with_bundle_and_geojson(self):
         self.assertTrue((DIST_DIR / "index.html").is_file(), "Astro dist/index.html missing")
@@ -131,7 +131,7 @@ class RegenSwkPipelineTests(unittest.TestCase):
         self.assertIn("sankey-grad-", html)
         self.assertIn("tl-floating-tip", html)
         self.assertIn("Klik untuk buka Mini-Blog", html)
-        self.assertIn("SUMATRA (1663–1799)", html)
+        self.assertIn("SUMATRA (1631–1799)", html)
 
         yr_tags = re.findall(r'<text\b([^>]*class="[^"]*tl-yr-lbl[^"]*"[^>]*)>\s*(\d{4})\s*</text>', html)
         self.assertGreater(len(yr_tags), 30)

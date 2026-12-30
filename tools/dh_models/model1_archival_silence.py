@@ -135,9 +135,19 @@ def run() -> dict:
     m2 = both_seen
     chapman_N = ((n1 + 1) * (n2 + 1) / (m2 + 1)) - 1.0 if (n1 and n2) else float(len(places))
 
-    # Top 14 wilayah untuk grafik komposisi saksi
+    # Top 14 wilayah untuk grafik komposisi saksi (pastikan PL-PAGARUYUNG & PL-JAMBI hadir)
     place_rows.sort(key=lambda r: (-r["total_edges"], r["label"]))
-    top14 = place_rows[:14][::-1]
+    top14_list = list(place_rows[:14])
+    existing_pids = {r["place_id"] for r in top14_list}
+    for must_pid in ("PL-PAGARUYUNG", "PL-JAMBI"):
+        if must_pid not in existing_pids:
+            match = next((r for r in place_rows if r["place_id"] == must_pid), None)
+            if match:
+                top14_list.pop()
+                top14_list.append(match)
+                existing_pids.add(must_pid)
+    top14_list.sort(key=lambda r: (-r["total_edges"], r["label"]))
+    top14 = top14_list[::-1]
 
     # Plotly Interaktif
     fig = make_subplots(
@@ -181,7 +191,7 @@ def run() -> dict:
             x=[r["unique_locators"] for r in place_rows],
             y=[r["total_edges"] for r in place_rows],
             mode="markers",
-            name="Wilayah (48 simpul)",
+            name=f"Wilayah ({len(places)} simpul)",
             marker=dict(
                 size=9,
                 color=[risk_colors.get(r["risk_level"], PALETTE["blue"]) for r in place_rows],
@@ -210,11 +220,12 @@ def run() -> dict:
         paper_bgcolor=PALETTE["paper"],
         plot_bgcolor=PALETTE["paper"],
         legend=dict(orientation="h", yanchor="top", y=-0.17, x=0.0, font=dict(size=10.5)),
-        margin=dict(l=20, r=20, t=115, b=95),
+        margin=dict(l=160, r=20, t=115, b=95),
         height=540,
     )
     fig.update_annotations(font_size=11.5)
     fig.update_xaxes(title_text="Jumlah Sisi Bukti", gridcolor=PALETTE["grid"], row=1, col=1)
+    fig.update_yaxes(automargin=True, row=1, col=1)
     fig.update_xaxes(title_text="Jumlah Lokator Arsip Unik", gridcolor=PALETTE["grid"], row=1, col=2)
     fig.update_yaxes(title_text="Total Sisi", gridcolor=PALETTE["grid"], row=1, col=2)
     write_plotly_web(fig, "m1_archival_silence_interactive.html")
@@ -242,7 +253,14 @@ def run() -> dict:
         c=[risk_colors.get(r["risk_level"], PALETTE["blue"]) for r in place_rows],
         edgecolors=PALETTE["ink"], linewidths=0.6, s=42, alpha=0.88,
     )
-    for r in place_rows[:5]:
+    ann_rows = list(place_rows[:5])
+    ann_pids = {r["place_id"] for r in ann_rows}
+    for must_pid in ("PL-PAGARUYUNG", "PL-JAMBI"):
+        if must_pid not in ann_pids:
+            m_row = next((r for r in place_rows if r["place_id"] == must_pid), None)
+            if m_row:
+                ann_rows.append(m_row)
+    for r in ann_rows:
         ax2.annotate(r["label"], (r["unique_locators"], r["total_edges"]), xytext=(4, 2), textcoords="offset points", fontsize=7.4)
     ax2.set_xlabel("Lokator Arsip Unik")
     ax2.set_ylabel("Total Sisi Aktif")

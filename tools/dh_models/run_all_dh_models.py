@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Orchestrator paralel untuk menjalankan Model 1 s.d. Model 6 Digital Humanities."""
+"""Orchestrator paralel untuk menjalankan Model 1 s.d. Model 8 Digital Humanities."""
 from __future__ import annotations
 
 import json
@@ -19,6 +19,7 @@ import model3_semimarkov_survival as m3  # noqa: E402
 import model4_signed_hawkes_audit as m4  # noqa: E402
 import model5_calculative_enclosure as m5  # noqa: E402
 import model6_semantic_drift_boomerang as m6  # noqa: E402
+import model8_dyadic_causality_pagaruyung as m8  # noqa: E402
 
 WORKERS = {
     "m1": m1.run,
@@ -27,6 +28,7 @@ WORKERS = {
     "m4": m4.run,
     "m5": m5.run,
     "m6": m6.run,
+    "m8": m8.run,
 }
 
 
@@ -42,7 +44,7 @@ def main() -> None:
     results: dict[str, dict] = {}
     timings: dict[str, float] = {}
 
-    with ProcessPoolExecutor(max_workers=6) as pool:
+    with ProcessPoolExecutor(max_workers=7) as pool:
         futs = {pool.submit(_run_one, k): k for k in WORKERS}
         for fut in as_completed(futs):
             key, res, dt = fut.result()
@@ -50,7 +52,7 @@ def main() -> None:
             timings[key] = dt
             print(f"[OK] {key}: {res['title']} ({dt:.2f}s)")
 
-    ordered = [results[k] for k in ("m1", "m2", "m3", "m4", "m5", "m6")]
+    ordered = [results[k] for k in ("m1", "m2", "m3", "m4", "m5", "m6", "m8")]
     payload = {
         "schema_version": "dh_models_summary_v1",
         "total_duration_sec": round(time.perf_counter() - t_start, 2),

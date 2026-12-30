@@ -1,0 +1,76 @@
+{
+  "schema": "aceh_westkust_causality_v1",
+  "n_ports": 6,
+  "baseline_pre_aceh_1529": {
+    "source": "docs/lediscoursdelana00parm.md (Parmentier & Crignon 1529)",
+    "ports_attested_autonomous": [
+      "Tiku",
+      "Pariaman",
+      "Indrapura"
+    ],
+    "aceh_mentions_in_primary_1529_narrative": 0,
+    "local_offices_attested": [
+      "Chabandaire de Ticou (L3276)",
+      "Tue Biquier raza / Seigneurie de Ticou (L3199-3200)"
+    ]
+  },
+  "test1_north_to_south_diffusion": {
+    "first_presence_spearman_rho": -0.087,
+    "first_presence_exact_perm_p_onesided": 0.5806,
+    "operational_control_spearman_rho": 0.7143,
+    "operational_control_exact_perm_p_onesided": 0.0681,
+    "total_permutations": 720,
+    "verdict": "POSITIVE_DIRECTION_UNDERPOWERED_SMALL_N",
+    "caution": "Uji ini bersifat observasional dengan n=6 pelabuhan dan kepadatan arsip yang sangat jarang pada 1530-1599."
+  },
+  "test2_claim_vs_operational_control_gap": {
+    "surat_emas_1615_claimed_ports_count": 5,
+    "operational_control_attested_by_1615": [
+      "Tiku",
+      "Pariaman"
+    ],
+    "operational_control_attested_by_1625": [
+      "Barus",
+      "Tiku",
+      "Pariaman"
+    ],
+    "operational_control_post_1625_or_contested": [
+      "Salido",
+      "Indrapura"
+    ],
+    "claim_to_operational_share_by_1615": 0.4,
+    "claim_to_operational_share_by_1625": 0.6,
+    "verdict": "CLAIM_PRECEDES_SOUTHERN_OPERATIONAL_CONTROL"
+  },
+  "test3_institutional_layering": {
+    "pre_aceh_1529_office": "Chabandaire (Syahbandar) & Seigneurie lokal (Tiku 1529)",
+    "panglima_transitions_in_regen": 29,
+    "explicit_aceh_expulsion_or_decoupling_transitions": [
+      {
+        "event_id": "TR-01",
+        "year": "1665",
+        "zone": "SALIDO",
+        "title": "Pengusiran Panglima Aceh di Padang & Salido"
+      },
+      {
+        "event_id": "TR-19",
+        "year": "1667",
+        "zone": "PARIAMAN",
+        "title": "Penghapusan Panglima Aceh di Pariaman & Tiku"
+      },
+      {
+        "event_id": "TR-32",
+        "year": "1665",
+        "zone": "PADANG",
+        "title": "Pengusiran Aceh di Padang & Awal Jabatan Orang Kaya Kecil"
+      },
+      {
+        "event_id": "TR-46",
+        "year": "1663",
+        "zone": "INDRAPURA",
+        "title": "Pelepasan Indrapura dari Aceh & Kontrak Awal Kesultanan"
+      }
+    ],
+    "verdict": "SUPERIMPOSED_PANGLIMA_STRATUM_CONVERTED_TO_REGENT"
+  }
+}

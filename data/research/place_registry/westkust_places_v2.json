@@ -983,7 +983,9 @@
       "source_variants": [
         "Andragirj",
         "Andragiry",
-        "Inderagiri"
+        "Inderagiri",
+        "Indragiri",
+        "Kuantan"
       ],
       "zone": "RANTAU_TIMUR",
       "lat": -0.4,
@@ -1390,6 +1392,138 @@
       "registry_status": "CANONICAL_PLACE",
       "note": "Luhak nan Bungsu yang hampir tidak tampak di HTR VOC Padang (hanya GM V:227 tahun 1688) karena arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak (Westenenk 1918).",
       "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMA_PULUH_KOTA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SIGUNTUR_DHARMASRAYA",
+      "legacy_toponym_keys": [
+        "PLACE:SIGUNTUR_DHARMASRAYA"
+      ],
+      "canonical_label": "Siguntur Dharmasraya (Hulu Batang Hari)",
+      "source_variants": [
+        "Sigontor",
+        "Sigoentor (Jambi)",
+        "Siguntur Dharmasraya",
+        "Baginda Ratoe Sigoentor"
+      ],
+      "zone": "RANTAU_TIMUR",
+      "lat": -1.015,
+      "lon": 101.555,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Kerajaan Siguntur Dharmasraya di Hulu Batang Hari (dipisahkan ketat dari homonim Siguntur Pesisir PL-SIGUNTUR): pusat Triad Hulu Batang Hari di bawah Baginda Ratoe (NA 8372_0091, 8450_0087, 8485_0191, 8459_0179; GM VIII:47, 1708–1732).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SIGUNTUR_DHARMASRAYA",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "HOMONYM_SEPARATED_FROM_PL_SIGUNTUR"
+    },
+    {
+      "place_id": "PL-SITIUNG",
+      "legacy_toponym_keys": [
+        "PLACE:SITIUNG"
+      ],
+      "canonical_label": "Sitiung (Sation / Sitijongh)",
+      "source_variants": [
+        "dorp sitijongh",
+        "Sation",
+        "Sitiung",
+        "Radja Itam Sation"
+      ],
+      "zone": "RANTAU_TIMUR",
+      "lat": -1.018,
+      "lon": 101.595,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Simpul hulu Batang Hari: 1645 'dorp sitijongh' mencegat surat Jambi ke 'radia pagger Oedjongh' dan mengalihkan lada ke Indragiri (GLOBALISE v2 inv. 1155); 1708–1732 basis Radja Itam dalam Triad Batang Hari (NA 8372/8485/8459; GM VIII:47).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SITIUNG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SIJUNJUNG",
+      "legacy_toponym_keys": [
+        "PLACE:SIJUNJUNG",
+        "PLACE:PADANG_SIBUSUK"
+      ],
+      "canonical_label": "Sijunjung & Padang Sibusuk",
+      "source_variants": [
+        "Sijunjung",
+        "Sijoenjong",
+        "Sijoenjang",
+        "padang Siboessoe",
+        "Padang Sibusuk",
+        "Soemanik"
+      ],
+      "zone": "DAREK",
+      "lat": -0.688,
+      "lon": 100.955,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Koridor Darek Timur penghubung Tanah Datar ke Batang Hari & Kuantan: tercatat dalam memorandum adat 1716 ('padang Siboessoe', 'Soemanik', NA 8505_0025) dan dinamika Radja Sijoenjang 1714 (NA 8377_0018).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SIJUNJUNG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BUO_SUMPUR_KUDUS",
+      "legacy_toponym_keys": [
+        "PLACE:BUO",
+        "PLACE:SUMPUR_KUDUS"
+      ],
+      "canonical_label": "Buo & Sumpur Kudus (Rajo Adat/Ibadat)",
+      "source_variants": [
+        "boeo",
+        "Buo",
+        "sompoe",
+        "Sumpur Kudus",
+        "Rajo Tigo Selo"
+      ],
+      "zone": "DAREK",
+      "lat": -0.515,
+      "lon": 100.845,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Dua takhta timur Rajo Tigo Selo ('paggerCoejong, sompoe, en boeo') yang dicatat saksi Jambi Dato Melokang pada 2 Feb 1740 (NA 8466_0177, 44 tahun sebelum Marsden) serta 2 matriks cap Raja Adat Buo (Gallop 2015).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BUO_SUMPUR_KUDUS",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-LIMUN_TAMBESI",
+      "legacy_toponym_keys": [
+        "PLACE:LIMUN",
+        "PLACE:TAMBESI"
+      ],
+      "canonical_label": "Limun & Tambesi (Emas Hulu Jambi)",
+      "source_variants": [
+        "Limon",
+        "Limoen",
+        "Limun",
+        "Tambessie",
+        "Batang Asei"
+      ],
+      "zone": "RANTAU_TIMUR",
+      "lat": -2.22,
+      "lon": 102.52,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Distrik tambang emas pedalaman Minangkabau di hulu Jambi–Palembang: surat palsu Poetri Smelan 1726 (GM VIII:47), pergerakan Triad 1732 (NA 8459_0179), surat Sultan Palembang ke Empat Kepala Tanah Datar 1751 (GM XII:107–108), dan konfirmasi Marsden.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMUN_TAMBESI",
       "external_ids": {
         "geonames": null,
         "wikidata": null,

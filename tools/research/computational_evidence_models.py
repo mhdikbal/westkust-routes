@@ -518,12 +518,14 @@ def build_canonical_crosswalk() -> dict[str, Any]:
         {
             "canonical_id": "CANON:JAMBU_LIPO_SILENCE",
             "label": "Kerajaan Jambu Lipo (Lubuk Tarok, Sijunjung) — Tambo sebagai Gejala",
-            "homonym_guard": "STRICTLY_DISJOINT_FROM:H:SUTAN_DJAMBU_BAROS_1707 (behuwden broeder Radja Baros, NA 8499_0288)",
+            "homonym_guard": "STRICTLY_DISJOINT_FROM:H:SUTAN_DJAMBU_BAROS_1707 (behuwden broeder Radja Baros, NA 8499_0288) & NOT_IDENTICAL_TO:MANICABERS_IN_JAMBI (NA 8480_0022)",
             "epistemic_status": "TAMBO_SEBAGAI_GEJALA (0 hit di 7 korpus VOC & EIC, ~2,83 juta unit teks)",
-            "ranji_3d_ids": ["H:SUTAN_DJAMBU_BAROS_1707"],
+            "ranji_3d_ids": [],
             "graf_v2_ids": ["EVD:BATANG_HARI_OPTICS_SILENCE_1708_1764"],
-            "regen_node_ids": ["JAMBI_BATANG_HARI", "SIGUNTUR_DHARMASRAYA"],
+            "regen_node_ids": [],
             "regen_elite_ids": [],
+            "disjoint_homonym_ids": ["H:SUTAN_DJAMBU_BAROS_1707"],
+            "non_conflation_note": "Sebutan 'Manicabers'/'bovenlanders' pada OBP Jambi (NA 8480_0022) dan entitas Jambi/Siguntur Dharmasraya TIDAK boleh disamakan dengan atau dimasukkan sebagai bagian dari Kerajaan Jambu Lipo (0 hit terverifikasi).",
         },
         {
             "canonical_id": "CANON:KUANTAN_INDRAGIRI_AXIS",
@@ -654,7 +656,7 @@ def export_journal_tables(pack: dict[str, Any]) -> None:
         "## Audit Integritas Lintas-Aplikasi (`Canonical Crosswalk`)",
         "",
         f"- **Status:** `all_checks_passed = {cw['integrity']['all_checks_passed']}` (`missing_refs = {cw['integrity']['missing_count']}`, `ranji_confirmed_leaks = {cw['integrity']['ranji_confirmed_identity_leaks']}`)",
-        f"- **Cakupan:** Ranji 3D (`{cw['apps_checked']['ranji_3d_holders']}` pemegang, `{cw['apps_checked']['ranji_3d_kin_edges']}` kin_edges) × Graf 2.1 (`{cw['apps_checked']['graf_v2_nodes']}` simpul, `{cw['apps_checked']['graf_v2_edges']}` tepi) × `/regen/` (`{cw['apps_checked']['regen_nodes']}` wilayah, `{cw['apps_checked']['regen_transitions']}` transisi, `{cw['apps_checked']['regen_elites']}` elite).",
+        f"- **Cakupan:** Ranji 3D (`{cw['apps_checked']['ranji_3d_holders']}` pemegang, `{cw['apps_checked']['ranji_3d_kin_edges']}` kin_edges) × Graf 2.1.1 (`{cw['apps_checked']['graf_v2_nodes']}` simpul, `{cw['apps_checked']['graf_v2_edges']}` tepi) × `/regen/` (`{cw['apps_checked']['regen_nodes']}` wilayah, `{cw['apps_checked']['regen_transitions']}` transisi, `{cw['apps_checked']['regen_elites']}` elite).",
     ])
     (OUT_TABLES_DIR / "tables_computational_evidence.md").write_text(
         "\n".join(md_lines) + "\n", encoding="utf-8"

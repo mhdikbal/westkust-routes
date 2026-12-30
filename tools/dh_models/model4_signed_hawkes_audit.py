@@ -61,6 +61,18 @@ def run() -> dict:
             "verdict": h["verdict_label"],
         })
 
+    # Offset tipis x_plot untuk tahun yang memiliki >1 hipotesis (mis. 1705: +1 vs -1)
+    yr_counts = Counter(r["year"] for r in signed_rows)
+    yr_seen: Counter[int] = Counter()
+    for r in signed_rows:
+        y = r["year"]
+        if yr_counts[y] > 1:
+            idx = yr_seen[y]
+            yr_seen[y] += 1
+            r["x_plot"] = y + (-0.8 if idx % 2 == 0 else 0.8)
+        else:
+            r["x_plot"] = float(y)
+
     # 2. Peta jalan E1 x Hari Tepat dari 141 baris Hawkes
     dec_ready: dict[int, Counter] = defaultdict(Counter)
     total_rows, e1_exact = 0, 0
@@ -101,9 +113,9 @@ def run() -> dict:
         sub = [r for r in signed_rows if r["grp"] == grp_name]
         fig.add_trace(
             go.Bar(
-                x=[r["year"] for r in sub],
+                x=[r["x_plot"] for r in sub],
                 y=[r["score"] if r["score"] != 0 else 0.18 for r in sub],
-                width=2.6,
+                width=2.2,
                 name=grp_name,
                 marker_color=col,
                 customdata=[
@@ -116,9 +128,14 @@ def run() -> dict:
             row=1, col=1,
         )
 
-    for ex_yr, ex_lbl in [(1659, "1659: Traktat Aceh"), (1685, "1685: EIC Bengkulu"), (1740, "1740: Perang Jawa/Padang")]:
+    for ex_yr, ex_lbl, ex_y in [
+        (1659, "1659: Traktat Aceh", 1.22),
+        (1663, "1663: Traktat Painan", 1.04),
+        (1685, "1685: EIC Bengkulu", 1.22),
+        (1740, "1740: Perang Jawa/Padang", 1.22),
+    ]:
         fig.add_vline(x=ex_yr, line_dash="dot", line_color=PALETTE["ink"], line_width=1.1, row=1, col=1)
-        fig.add_annotation(x=ex_yr, y=1.15, text=ex_lbl, showarrow=False, font=dict(size=9.5, color=PALETTE["ink"]), row=1, col=1)
+        fig.add_annotation(x=ex_yr, y=ex_y, text=ex_lbl, showarrow=False, font=dict(size=9.5, color=PALETTE["ink"]), row=1, col=1)
 
     backlog_cats = [
         ("E1 + Hari Tepat (Siap Fit)", PALETTE["sage"]),
@@ -160,12 +177,17 @@ def run() -> dict:
     fig_m, (ax1, ax2) = plt.subplots(2, 1, figsize=(10.8, 6.2), gridspec_kw={"height_ratios": [1.1, 1.0], "hspace": 0.42})
     for r in signed_rows:
         val = r["score"] if r["score"] != 0 else 0.18
-        ax1.bar(r["year"], val, width=2.4, color=r["col"], edgecolor=PALETTE["paper"])
+        ax1.bar(r["x_plot"], val, width=2.0, color=r["col"], edgecolor=PALETTE["paper"])
     ax1.axhline(0, color=PALETTE["ink"], lw=0.9)
-    for ex_yr, ex_lbl in [(1659, "1659"), (1685, "1685 EIC"), (1740, "1740")]:
+    for ex_yr, ex_lbl, ex_y in [
+        (1659, "1659 Aceh", 1.18),
+        (1663, "1663 Painan", 0.98),
+        (1685, "1685 EIC", 1.18),
+        (1740, "1740", 1.18),
+    ]:
         ax1.axvline(ex_yr, color=PALETTE["muted"], linestyle=":", lw=1.0)
-        ax1.text(ex_yr + 1, 1.1, ex_lbl, fontsize=7.8, color=PALETTE["ink"])
-    ax1.set_ylim(-1.25, 1.3)
+        ax1.text(ex_yr + 0.8, ex_y, ex_lbl, fontsize=7.6, color=PALETTE["ink"])
+    ax1.set_ylim(-1.25, 1.35)
     ax1.set_ylabel("Arah (+1 / -1)")
     ax1.set_title("A. Orientasi 16 Rantai (Jingga = Eskalasi, Biru = Inhibisi Preventif, Kuning = Teredam)", loc="left", fontweight="bold")
     ax1.spines["top"].set_visible(False)

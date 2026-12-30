@@ -1,0 +1,252 @@
+{
+  "schema": "early_westkust_5sources_model_v2",
+  "sources_verified": {
+    "tome_pires_1515": {
+      "file": "docs/tome_pires_1515_sumatra_extract.txt",
+      "counts": {
+        "menangkabau": 36,
+        "baros_panchur": 33,
+        "priaman": 18,
+        "tico": 13,
+        "jambi": 17,
+        "achin": 17
+      },
+      "three_kings_menangkabau": true,
+      "jambi_under_demak": true
+    },
+    "parmentier_1529": {
+      "file": "docs/lediscoursdelana00parm.md",
+      "primary_lines": "3130-3965",
+      "aceh_mentions_in_primary_1529": 0,
+      "ticou_mentions": 19,
+      "indapour_mentions": 9
+    },
+    "henrique_dias_1561": {
+      "file": "docs/kisah_kapal_karam_sumatra.txt",
+      "counts": {
+        "samatra": 19,
+        "menencabo_monancabo": 3,
+        "campar": 1,
+        "xabandar_bendara_baleus": 3,
+        "achem": 1
+      },
+      "xabandar_bendara_baleus_attested": true,
+      "overland_10days_to_malacca": true
+    },
+    "lancaster_middleton_best_1602_1613": {
+      "file": "docs/voyagesofsirjame00markrich.md",
+      "counts": {
+        "achin": 44,
+        "priaman": 26,
+        "tiku_tecoo": 33,
+        "passaman": 5,
+        "indrapura_zero": 0,
+        "padang_zero": 0,
+        "salido_zero": 0,
+        "barus_zero": 0
+      }
+    },
+    "kerr_vol9_1613_1619": {
+      "file": "docs/gutenberg_13055_chapter3_11_extract.md",
+      "swept_paragraphs_count": 56
+    },
+    "beaulieu_1621": {
+      "file": "docs/beaulieu_1619_1622_harris_extract.txt",
+      "counts": {
+        "achen": 144,
+        "priaman": 5,
+        "padang": 3,
+        "andripoura": 1,
+        "manimcabo": 5,
+        "jambi": 4
+      },
+      "padang_southernmost_conquest": true,
+      "indrapura_jambi_manimcabo_autonomous": true,
+      "iskandar_muda_1621_letter_3ports": [
+        "Priaman",
+        "Ticow",
+        "Passaman"
+      ]
+    }
+  },
+  "claim_vs_eyewitness_concordance_1615_1616": {
+    "surat_emas_1615_claimed_count": 7,
+    "corroborated_operational_by_1616": [
+      "Barus",
+      "Pasaman",
+      "Tiku (Ticou/Tecoo)",
+      "Pariaman (Priaman)"
+    ],
+    "unattested_operational_by_1616": [
+      "Salido (Salida)",
+      "Indrapura (Andripour)"
+    ],
+    "directly_falsified_by_1616_eyewitness": [
+      "Jambi (Jambo)"
+    ],
+    "corroboration_rate": 0.5714,
+    "binomial_p_gt_half": 0.5
+  },
+  "claim_vs_eyewitness_concordance_1615_1621": {
+    "surat_emas_1615_claimed_count": 7,
+    "corroborated_operational_by_1621": [
+      "Barus",
+      "Pasaman",
+      "Tiku (Ticou/Tecoo)",
+      "Pariaman (Priaman)"
+    ],
+    "unattested_operational_by_1621": [
+      "Salido (Salida)"
+    ],
+    "directly_falsified_by_1616_1621_eyewitness": [
+      "Indrapura (Andripour)",
+      "Jambi (Jambo)"
+    ],
+    "corroboration_rate": 0.5714,
+    "falsification_rate": 0.2857
+  },
+  "paired_1515_1529_to_1621_transition": {
+    "ports_observed_autonomous_pre_aceh": [
+      "Barus",
+      "Tiku (Ticou/Tecoo)",
+      "Pariaman (Priaman)",
+      "Indrapura (Andripour)"
+    ],
+    "transitioned_to_aceh_operational_by_1621": [
+      "Barus",
+      "Tiku (Ticou/Tecoo)",
+      "Pariaman (Priaman)"
+    ],
+    "remained_outside_aceh_by_1621": [
+      "Indrapura (Andripour)"
+    ]
+  },
+  "north_south_operational_diffusion": {
+    "n_ports": 6,
+    "spearman_rho": 0.7143,
+    "exact_perm_p_onesided": 0.0681,
+    "total_permutations": 720,
+    "verdict": "POSITIVE_DIRECTION_UNDERPOWERED_SMALL_N"
+  },
+  "institutional_layering": {
+    "stratum_0_1515": "Three Kings of Menangkabau & Baros-Tico-Priaman autonomous kingdoms (Tomé Pires 1515)",
+    "stratum_1_1529": "Chabandaire de Ticou & Seigneurie lokal (Parmentier 1529)",
+    "stratum_1b_1561": "Xabandar + Xeque + Bendara + Baleus d'El Rei + 10-day overland corridor to Malaka (Henrique Dias 1561)",
+    "stratum_2_1612_1621": "Governor + Council of 16 Chiefs + Aceh Chop/Barter & Padang conquest limit (Middleton 1612, Best 1613, Peyton 1616, Beaulieu 1621)",
+    "stratum_3_1663_1667": "Pengusiran Panglima Aceh & konversi ke Regent VOC (29 transisi terkait Panglima di /regen/)"
+  },
+  "panel_rows": [
+    {
+      "polity": "Barus",
+      "place_id": "PL-BAROS",
+      "1515_Pires": "AUTONOMOUS_LOCAL",
+      "1529_Parmentier": "NON_ATTESTED",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "NON_ATTESTED",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "ACEH_OPERATIONAL_DOMINION",
+      "1621_Beaulieu": "ACEH_OPERATIONAL_DOMINION",
+      "concordance_1615_vs_1616": "CORROBORATED_OPERATIONAL",
+      "concordance_1615_vs_1621": "CORROBORATED_OPERATIONAL",
+      "locator": "docs/tome_pires_1515_sumatra_extract.txt L1549; docs/gutenberg_13055_chapter3_11_extract.md L5763; docs/beaulieu_1619_1622_harris_extract.txt L4220"
+    },
+    {
+      "polity": "Pasaman",
+      "place_id": "PL-PASAMAN",
+      "1515_Pires": "NON_ATTESTED",
+      "1529_Parmentier": "NON_ATTESTED",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "ACEH_OPERATIONAL_DOMINION",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "ACEH_OPERATIONAL_DOMINION",
+      "1621_Beaulieu": "ACEH_OPERATIONAL_DOMINION",
+      "concordance_1615_vs_1616": "CORROBORATED_OPERATIONAL",
+      "concordance_1615_vs_1621": "CORROBORATED_OPERATIONAL",
+      "locator": "docs/voyagesofsirjame00markrich.md L8829; docs/gutenberg_13055_chapter3_11_extract.md L5765; docs/beaulieu_1619_1622_harris_extract.txt L4220"
+    },
+    {
+      "polity": "Tiku (Ticou/Tecoo)",
+      "place_id": "PL-TIKU",
+      "1515_Pires": "AUTONOMOUS_LOCAL",
+      "1529_Parmentier": "AUTONOMOUS_LOCAL",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "ACEH_OPERATIONAL_DOMINION",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "ACEH_OPERATIONAL_DOMINION",
+      "1621_Beaulieu": "ACEH_OPERATIONAL_DOMINION",
+      "concordance_1615_vs_1616": "CORROBORATED_OPERATIONAL",
+      "concordance_1615_vs_1621": "CORROBORATED_OPERATIONAL",
+      "locator": "docs/tome_pires_1515_sumatra_extract.txt L1503; docs/lediscoursdelana00parm.md L3200; docs/voyagesofsirjame00markrich.md L8821; docs/beaulieu_1619_1622_harris_extract.txt L4220"
+    },
+    {
+      "polity": "Pariaman (Priaman)",
+      "place_id": "PL-PARIAMAN",
+      "1515_Pires": "AUTONOMOUS_LOCAL",
+      "1529_Parmentier": "AUTONOMOUS_LOCAL",
+      "1602_Lancaster": "ACEH_COMMERCIAL_LINK",
+      "1612_1613_Middleton_Best": "ACEH_OPERATIONAL_DOMINION",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "ACEH_OPERATIONAL_DOMINION",
+      "1621_Beaulieu": "ACEH_OPERATIONAL_DOMINION",
+      "concordance_1615_vs_1616": "CORROBORATED_OPERATIONAL",
+      "concordance_1615_vs_1621": "CORROBORATED_OPERATIONAL",
+      "locator": "docs/tome_pires_1515_sumatra_extract.txt L1487; docs/lediscoursdelana00parm.md L3799; docs/voyagesofsirjame00markrich.md L4092 & L10792; docs/beaulieu_1619_1622_harris_extract.txt L4221"
+    },
+    {
+      "polity": "Padang / Cottatinga",
+      "place_id": "PL-PADANG",
+      "1515_Pires": "NON_ATTESTED",
+      "1529_Parmentier": "NON_ATTESTED",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "NON_ATTESTED",
+      "1615_Surat_Emas_Claim": "NON_ATTESTED",
+      "1616_Peyton": "ACEH_OPERATIONAL_DOMINION",
+      "1621_Beaulieu": "ACEH_OPERATIONAL_DOMINION",
+      "concordance_1615_vs_1616": "NOT_CLAIMED_1615_BUT_ATTESTED_1616",
+      "concordance_1615_vs_1621": "NOT_CLAIMED_1615_BUT_ATTESTED_1616_1621",
+      "locator": "docs/gutenberg_13055_chapter3_11_extract.md L5765 (Cottatinga); docs/beaulieu_1619_1622_harris_extract.txt L4221 & L4381"
+    },
+    {
+      "polity": "Salido (Salida)",
+      "place_id": "PL-SALIDO",
+      "1515_Pires": "NON_ATTESTED",
+      "1529_Parmentier": "NON_ATTESTED",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "NON_ATTESTED",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "NON_ATTESTED",
+      "1621_Beaulieu": "NON_ATTESTED",
+      "concordance_1615_vs_1616": "UNATTESTED_OPERATIONAL_BY_1616",
+      "concordance_1615_vs_1621": "UNATTESTED_OPERATIONAL_BY_1621",
+      "locator": "docs/biostor-176520.md L1220 (Salida); 0 hits in Pires/Parmentier/Lancaster/Kerr/Beaulieu"
+    },
+    {
+      "polity": "Indrapura (Andripour)",
+      "place_id": "PL-INDRAPURA",
+      "1515_Pires": "NON_ATTESTED",
+      "1529_Parmentier": "AUTONOMOUS_LOCAL",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "NON_ATTESTED",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "NON_ATTESTED",
+      "1621_Beaulieu": "EXPLICITLY_NON_ACEH",
+      "concordance_1615_vs_1616": "UNATTESTED_OPERATIONAL_BY_1616",
+      "concordance_1615_vs_1621": "DIRECTLY_FALSIFIED_BY_EYEWITNESS",
+      "locator": "docs/lediscoursdelana00parm.md L3745-L3856; docs/beaulieu_1619_1622_harris_extract.txt L4228 & L4316 (autonomous 1621)"
+    },
+    {
+      "polity": "Jambi (Jambo)",
+      "place_id": "PL-JAMBI",
+      "1515_Pires": "EXPLICITLY_NON_ACEH",
+      "1529_Parmentier": "NON_ATTESTED",
+      "1602_Lancaster": "NON_ATTESTED",
+      "1612_1613_Middleton_Best": "NON_ATTESTED",
+      "1615_Surat_Emas_Claim": "DIPLOMATIC_CLAIM_ONLY",
+      "1616_Peyton": "EXPLICITLY_NON_ACEH",
+      "1621_Beaulieu": "EXPLICITLY_NON_ACEH",
+      "concordance_1615_vs_1616": "DIRECTLY_FALSIFIED_BY_EYEWITNESS",
+      "concordance_1615_vs_1621": "DIRECTLY_FALSIFIED_BY_EYEWITNESS",
+      "locator": "docs/tome_pires_1515_sumatra_extract.txt L1114 (Demak); docs/gutenberg_13055_chapter3_11_extract.md L5759; docs/beaulieu_1619_1622_harris_extract.txt L4226"
+    }
+  ]
+}

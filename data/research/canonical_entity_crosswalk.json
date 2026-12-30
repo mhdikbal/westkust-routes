@@ -3,11 +3,11 @@
   "apps_checked": {
     "ranji_3d_holders": 587,
     "ranji_3d_kin_edges": 89,
-    "graf_v2_nodes": 1209,
-    "graf_v2_edges": 2952,
+    "graf_v2_nodes": 1214,
+    "graf_v2_edges": 2969,
     "regen_nodes": 22,
-    "regen_transitions": 88,
-    "regen_elites": 51
+    "regen_transitions": 93,
+    "regen_elites": 53
   },
   "integrity": {
     "missing_cross_app_refs": [],
@@ -63,19 +63,18 @@
     {
       "canonical_id": "CANON:JAMBU_LIPO_SILENCE",
       "label": "Kerajaan Jambu Lipo (Lubuk Tarok, Sijunjung) — Tambo sebagai Gejala",
-      "homonym_guard": "STRICTLY_DISJOINT_FROM:H:SUTAN_DJAMBU_BAROS_1707 (behuwden broeder Radja Baros, NA 8499_0288)",
+      "homonym_guard": "STRICTLY_DISJOINT_FROM:H:SUTAN_DJAMBU_BAROS_1707 (behuwden broeder Radja Baros, NA 8499_0288) & NOT_IDENTICAL_TO:MANICABERS_IN_JAMBI (NA 8480_0022)",
       "epistemic_status": "TAMBO_SEBAGAI_GEJALA (0 hit di 7 korpus VOC & EIC, ~2,83 juta unit teks)",
-      "ranji_3d_ids": [
-        "H:SUTAN_DJAMBU_BAROS_1707"
-      ],
+      "ranji_3d_ids": [],
       "graf_v2_ids": [
         "EVD:BATANG_HARI_OPTICS_SILENCE_1708_1764"
       ],
-      "regen_node_ids": [
-        "JAMBI_BATANG_HARI",
-        "SIGUNTUR_DHARMASRAYA"
+      "regen_node_ids": [],
+      "regen_elite_ids": [],
+      "disjoint_homonym_ids": [
+        "H:SUTAN_DJAMBU_BAROS_1707"
       ],
-      "regen_elite_ids": []
+      "non_conflation_note": "Sebutan 'Manicabers'/'bovenlanders' pada OBP Jambi (NA 8480_0022) dan entitas Jambi/Siguntur Dharmasraya TIDAK boleh disamakan dengan atau dimasukkan sebagai bagian dari Kerajaan Jambu Lipo (0 hit terverifikasi)."
     },
     {
       "canonical_id": "CANON:KUANTAN_INDRAGIRI_AXIS",
