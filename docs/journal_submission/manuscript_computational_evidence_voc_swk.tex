@@ -126,50 +126,49 @@ chronological ledgers.
 
 \subsection{Abstract}\label{abstract}
 
-Digitized colonial archives---especially large-scale Handwritten Text
+Digitized colonial archives---particularly large-scale Handwritten Text
 Recognition (HTR) corpora of the Dutch East India Company (VOC)---are
-transforming the historiography of early modern Southeast Asia. Yet raw
-keyword searches over noisy HTR text risk reproducing two symmetric
-epistemic failures: uncritically projecting colonial administrative
-optics onto indigenous political landscapes, or mistaking technical
-transcription noise for historical absence. This study presents an
-end-to-end computational provenance framework applied to \textbf{2.83
-million text units} across \textbf{seven independent historical corpora}
-spanning 1624--1811, centered on \textbf{1,055,539 VOC \emph{Overgekomen
-Brieven en Papieren} (OBP) HTR pages} (\texttt{2,012} inventories,
-1681--1780), printed VOC digests (\emph{Dagh-Register}, \emph{Generale
-Missiven}, \emph{Corpus Diplomaticum}, \emph{Nederlandsch-Indisch
-Plakaatboek}), British East India Company (EIC) accounts, and
-\emph{Oost-Indische Testamenten}. By integrating an Archival-Optics
-Asymmetry Index \(A(e)\) with percentile bootstrap confidence intervals
-(\(B = 2{,}000\)), multi-stream capture--recapture modeling, PAGE-XML
-ground-truth HTR false-negative calibration (\(n = 74\) pages, \(835\)
-proper-noun bigrams), tripartite watershed--commodity--mechanism network
-analysis, and Kaplan--Meier tenure-survival modeling, we demonstrate
-three main findings. First, VOC visibility across Sumatra is sharply
-bifurcated by the Bukit Barisan watershed: polities of Eastern
-\emph{Darek} and the \emph{Rantau Timur} (\emph{Kampar--Siak},
+reshaping the historiography of early modern Southeast Asia, yet naive
+keyword searches over noisy transcriptions risk projecting
+single-residency administrative optics onto indigenous polities or
+mistaking transcription noise for historical absence. Bridging
+qualitative Sumatran historiography (Drakard, 1999; Gallop, 2015) with
+computational archival-silence research (Borrini et al., 2026; Luthra et
+al., 2022), this study develops a calibrated provenance pipeline applied
+to \textbf{1,108,909 HTR manuscript pages} (\texttt{1,055,539} VOC
+\emph{Overgekomen Brieven en Papieren} {[}OBP{]} pages across
+\texttt{2,012} inventories, \texttt{1681–1780}; \texttt{53,370}
+\emph{Oost-Indische Testamenten} pages) and \textbf{1,724,233 printed
+and British East India Company (EIC) text lines} across seven corpora
+(\texttt{1624–1811}), extended by \texttt{1,031,952} \emph{GLOBALISE v2}
+lines (\texttt{1641–1680}, \texttt{1779–1792}). Integrating an
+Archival-Optics Asymmetry Index \(A(e)\) over the Padang
+(\(N_P = 61{,}604\) pages) and East-Coast (\(N_E = 95{,}545\) pages)
+subsets with percentile bootstrap confidence intervals
+(\(B = 2{,}000\)), four-stream capture--recapture modeling, PAGE-XML
+ground-truth false-negative calibration (\(n = 74\) pages, \(835\)
+proper-noun bigrams), tripartite network analysis, and Kaplan--Meier
+tenure-survival modeling, we establish three findings. First, VOC
+visibility is sharply bifurcated by the Bukit Barisan watershed: Eastern
+\emph{Darek} and \emph{Rantau Timur} polities (\emph{Kampar--Siak},
 \(A = +0.981\); \emph{Batang Hari}, \(+0.898\); \emph{Lima Puluh
-Kota--Patapahan}, \(+0.798\)) appear predominantly in East-Coast
-residencies, whereas Western \emph{Darek} (\emph{Sungai Tarap},
-\(-0.971\); \emph{Pagaruyung}, \(-0.952\); \emph{Suruaso}, \(-0.944\))
-is captured in Padang, with \emph{Kuantan--Indragiri} (\(+0.095\))
-operating as the principal bi-coastal pivot. Second, multi-residency
-triangulation resolves long-standing prosopographic
-ambiguities---revealing that Jambi OBP recorded the classical \emph{Rajo
-Tigo Selo} (\texttt{paggerCoejong,\ sompoe,\ boeo}) in 1740 (44 years
-before Marsden), while printed \emph{Generale Missiven VIII} (1726)
-independently corroborates the Upper Batang Hari ruling triad
-(\emph{Baginda Ratoe} of Siguntur Dharmasraya and \emph{Radja Itam} of
-Sitiung) first traced across 24 years of Jambi HTR (1708--1732). Third,
-calibrating empirical HTR detection (\(p_{\text{det}} = 0.9557\))
-establishes that the total absence (\texttt{0} hits) of \emph{Kerajaan
-Jambu Lipo} across all seven corpora cannot be dismissed as HTR failure
+Kota--Patapahan}, \(+0.798\)) dominate East-Coast records, whereas
+Western \emph{Darek} (\emph{Sungai Tarap}, \(-0.971\);
+\emph{Pagaruyung}, \(-0.952\); \emph{Suruaso}, \(-0.944\)) clusters in
+Padang, with \emph{Kuantan--Indragiri} (\(+0.095\)) acting as the sole
+high-volume bi-coastal pivot. Second, multi-residency and print-to-HTR
+triangulation records the \emph{Rajo Tigo Selo}
+(\texttt{paggerCoejong,\ sompoe,\ boeo}) in Jambi OBP in 1740 (44 years
+before Marsden), corroborates the Upper Batang Hari triad (\emph{Baginda
+Ratoe} and \emph{Radja Itam}) in \emph{Generale Missiven VIII} (1726),
+and identifies \emph{Soutan Abdul Jalil} in four 1716--1717 Padang
+folios. Third, empirical HTR calibration
+(\(\hat{p}_{\text{det}} = 0.9557\)) rejects transcription failure as the
+cause of \emph{Kerajaan Jambu Lipo}'s \texttt{0} hits
 (\(P(0 \mid k=3) < 9 \times 10^{-5}\);
-\(P(0 \mid k=5) = 1.7 \times 10^{-7}\)), but reflects a \emph{bounded
-structural silence} directly explained by a 1761--1762 VOC Jambi scribal
-note stating that Company clerks lumped all highland groups under the
-ethnic umbrella \emph{``Manicabers''}.
+\(P(0 \mid k=5) = 1.7 \times 10^{-7}\)), pointing instead to a
+\emph{bounded structural silence} explained by a 1761 Jambi scribal note
+(\emph{``NB alle bovenlanders worden Manicabers genoemd''}).
 
 \textbf{Keywords:} computational history; VOC archives; Handwritten Text
 Recognition (HTR); archival silence; West Sumatra; Minangkabau;
@@ -187,13 +186,15 @@ historiography. From the mid-seventeenth century onward, the
 factories along the island's western littoral (\emph{Sumatra's
 Westkust}, centered on Padang, Salido, Painan, Pariaman, and Barus) as
 well as its eastern river estuaries (Jambi, Palembang, Indragiri, Siak,
-and Malaka). Because the Company generated millions of manuscript pages
-of letters, treaties, daily registers, and intelligence reports,
-historians have long relied on Padang's administrative correspondence to
-reconstruct the transformation of coastal leadership---from Acehnese-era
-\emph{panglima} to salaried VOC \emph{regenten} (Amran 1981; Kato 1982;
-Dobbin 1983; Drakard 1999)---and to infer political dynamics in the
-Minangkabau highlands (\emph{Darek}).
+and Malaka). Because the Company generated an extensive manuscript
+archive (of which \texttt{1,055,539} OBP HTR pages across \texttt{2,012}
+inventories {[}\texttt{1681–1780}{]} and \texttt{53,370}
+\emph{Testamenten} pages are analyzed in this study), historians have
+long relied on Padang's administrative correspondence to reconstruct the
+transformation of coastal leadership---from Acehnese-era \emph{panglima}
+to salaried VOC \emph{regenten} (Amran 1981; Kato 1982; Dobbin 1983;
+Drakard 1999)---and to infer political dynamics in the Minangkabau
+highlands (\emph{Darek}).
 
 Yet colonial archives are never neutral sensors. They are institutional
 instruments engineered around commercial monopolies, fiscal tribute
@@ -237,6 +238,51 @@ to be merged with Company correspondence. Simultaneously, we treat
 non-existence, but as an \textbf{empirically testable, probabilistically
 bounded quantity}.
 
+\subsubsection{1.1 Contributions and Historiographical--Computational
+Bridge}\label{contributions-and-historiographicalcomputational-bridge}
+
+This study bridges two previously disconnected scholarly traditions:
+qualitative source criticism of Minangkabau--VOC relations and
+computational approaches to archival silence in Digital Humanities. In
+Sumatran historiography, Drakard (1999) demonstrated how seventeenth-
+and eighteenth-century VOC correspondence from the West Coast
+(\emph{Padang Westkust}) refracted indigenous royal authority through
+European commercial and Calvinist assumptions, while Gallop (2015)
+established that Minangkabau royal seals functioned uniquely as undated,
+institutional ``seals of office'' (\emph{Maharaja Diraja}) alongside
+patronage seals bearing the title \emph{Sultan Abdul Jalil}---whose
+historical referent remained largely unattested in Malay court
+chronicles. Extending both lines of inquiry across East-Coast VOC
+residencies, printed digests, and \emph{GLOBALISE v2} transcriptions, we
+provide empirical archival counterparts to Gallop's sigillographic
+boundary formulas (in Jambi, 1723), trace the eastern \emph{Rajo Tigo
+Selo} seat structure to 1740, and identify a named \emph{Soutan Abdul
+Jalil} in four Padang folios (1716--1717). Conversely, in computational
+archival studies, Luthra et al.~(2022) advanced automated entity
+recognition to surface unnamed enslaved and marginalized individuals in
+noisy VOC \emph{Testamenten} HTR while warning against dubious automated
+categorizations, and Borrini et al.~(2026) modeled Holocaust collections
+as knowledge graphs using Graph Neural Networks to flag structural
+anomalies and absence risks while preserving \emph{respect des fonds}.
+
+Building on these methodological foundations, our contribution is
+twofold. Methodologically, rather than treating HTR noise solely as a
+preprocessing hurdle or leaving detected anomalies at the level of
+statistical graph scores (Borrini et al., 2026), we pair empirical
+PAGE-XML false-negative bounds (\(P(0 \mid k)\)), cross-residency
+normalization (\(A(e)\)), four-stream capture--recapture completeness,
+and Fellegi--Sunter prosopographic \emph{Cannot-Link} constraints with
+direct visual paleographic inspection of Nationaal Archief IIIF scans
+and four-tier epistemic typing---thereby separating technical retrieval
+failure from \emph{bounded structural silence} without collapsing
+indigenous \emph{tambo} into colonial chronology. Substantively, we
+offer a transferable analytical diagnostic for multi-factory colonial
+archives that quantifies how hydrographic watersheds and scribal
+umbrella labels (\emph{``Manicabers''}) jointly structured European
+archival visibility in early modern Sumatra, subject to final human
+paleographer sign-off on the twelve inspected IIIF folios and pending
+empirical validation on non-Sumatran corpora.
+
 To operationalize this epistemological stance, we ask three interlocking
 research questions:
 
@@ -272,14 +318,17 @@ research questions:
 Stratification}\label{corpus-architecture-and-four-tier-epistemic-stratification}
 
 \subsubsection{\texorpdfstring{2.1 Seven Independent Historical Corpora
-(\texttt{\textasciitilde{}2.83M} Text
-Units)}{2.1 Seven Independent Historical Corpora (\textasciitilde2.83M Text Units)}}\label{seven-independent-historical-corpora-2.83m-text-units}
+(\texttt{1,108,909} HTR Pages + \texttt{1,724,233} Printed/EIC
+Lines)}{2.1 Seven Independent Historical Corpora (1,108,909 HTR Pages + 1,724,233 Printed/EIC Lines)}}\label{seven-independent-historical-corpora-1108909-htr-pages-1724233-printedeic-lines}
 
-Rather than relying on a single repository, our computational evidence
-pipeline ingests \textbf{seven distinct historical corpora} spanning
-\texttt{1624–1811} (Table 0). All text units were indexed and scanned
-locally through deterministic, version-controlled Python and Rust
-pipelines.
+Rather than relying on a single repository, our baseline computational
+evidence pipeline ingests \textbf{seven historical corpora} spanning
+\texttt{1624–1811} (Table 0), comprising \textbf{1,108,909 HTR
+manuscript pages} (\texttt{1,055,539} OBP pages and \texttt{53,370}
+\emph{Testamenten} pages) and \textbf{1,724,233 printed and EIC text
+lines} (\texttt{2,833,142} heterogeneous text units in total). All text
+units were indexed and scanned locally through deterministic,
+version-controlled Python and Rust pipelines.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -370,22 +419,25 @@ tagged with one of four mutually exclusive provenance tiers:
   verify that every quoted substring exists verbatim at its cited file
   and line range.
 \item
-  \textbf{\texttt{HTR\_UNCHECKED} (Unverified Machine-Read Manuscript):}
-  Discoveries retrieved from automated HTR over
+  \textbf{\texttt{HTR\_UNCHECKED} /
+  \texttt{SCAN\_VERIFIED\_PENDING\_HUMAN\_SIGNOFF} (Machine-Read
+  Manuscript Layer):} Discoveries retrieved from automated HTR over
   \texttt{NL-HaNA\ 1.04.02} folios. Until a human paleographer inspects
-  the corresponding Nationaal Archief scan image, these records are
-  strictly barred from promotion to confirmed status. To operationalize
-  this boundary, we generated a structured \textbf{Wave 3 Paleography
-  Verification Checklist}
+  and signs off on the corresponding Nationaal Archief scan image, these
+  records are strictly barred from promotion to confirmed status. To
+  operationalize this boundary, we generated a structured \textbf{Wave 3
+  Paleography Verification Checklist}
   (\texttt{data/research/paleography\_wave3\_checklist.csv} and
-  \texttt{docs/lembar-verifikasi-citra-gelombang3-jurnal.md}) containing
-  direct scan URLs and targeted paleographic queries for the \textbf{12
-  highest-priority folios} supporting this paper (\texttt{P1}:
-  \texttt{8466\_0176}, \texttt{8466\_0177}, \texttt{8555\_0141},
-  \texttt{8450\_0087}, \texttt{8372\_0091}, \texttt{8480\_0022};
-  \texttt{P2}: \texttt{8485\_0191}, \texttt{8459\_0179},
-  \texttt{8505\_0025}, \texttt{8499\_0288}, \texttt{8444\_0360},
-  \texttt{8064\_0176}).
+  \texttt{docs/lembar-verifikasi-citra-gelombang3-jurnal.md}) covering
+  the \textbf{12 highest-priority folios} supporting this paper
+  (\texttt{P1}: \texttt{8466\_0176}, \texttt{8466\_0177},
+  \texttt{8555\_0141}, \texttt{8450\_0087}, \texttt{8372\_0091},
+  \texttt{8480\_0022}; \texttt{P2}: \texttt{8485\_0191},
+  \texttt{8459\_0179}, \texttt{8505\_0025}, \texttt{8499\_0288},
+  \texttt{8444\_0360}, \texttt{8064\_0176}), all of which have undergone
+  initial visual inspection
+  (\texttt{SCAN\_VERIFIED\_PENDING\_HUMAN\_SIGNOFF}) pending final
+  paleographer sign-off.
 \item
   \textbf{\texttt{EIC\_PARALLEL\_WITNESS} (Independent British
   Witness):} Observations from non-VOC imperial archives (Marsden, Fort
@@ -403,13 +455,13 @@ tagged with one of four mutually exclusive provenance tiers:
 To prevent accidental scholarly overclaiming during iterative data
 engineering, our test suite enforces hard negative invariants:
 \textbf{zero \texttt{"CONFIRMED"} identity status leaks} across
-\texttt{578} prosopographic holders and \texttt{87} kinship edges
+\texttt{587} prosopographic holders and \texttt{89} kinship edges
 (\texttt{test\_seed\_no\_confirmed\_anywhere}), a banned overclaim
 lexicon filter (\texttt{terbukti}, \texttt{dikonfirmasi},
 \texttt{terkonfirmasi}, \texttt{mengonfirmasi}, \texttt{membuktikan},
 \texttt{identik}, \texttt{mutlak}, \texttt{tuntas}) on institutional
 transition tables, and full deterministic byte-reproducibility across
-all \texttt{88} automated tests (\texttt{84} Python + \texttt{4} Rust).
+all \texttt{94} automated tests (\texttt{90} Python + \texttt{4} Rust).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -421,8 +473,8 @@ and Tenure
 Survival}\label{prosopographic-record-linkage-spatial-clustering-and-tenure-survival}
 
 Before analyzing macro-level archival optics, prosopographic records
-extracted from VOC Westkust and East-Coast sources (\texttt{578}
-attested officeholders, \texttt{87} kinship/collegial edges, \texttt{84}
+extracted from VOC Westkust and East-Coast sources (\texttt{587}
+attested officeholders, \texttt{89} kinship/collegial edges, \texttt{88}
 institutional transitions across \texttt{22} Sumatran polities) were
 subjected to three mathematical preprocessing stages:
 
@@ -556,10 +608,10 @@ modularity \(Q\), weighted betweenness centrality, and PageRank. Every
 canonical entity identifier was validated through \textbf{Model 5
 (\texttt{canonical\_entity\_crosswalk.json})}, an automated
 referential-integrity audit enforcing 100\% alignment across
-\texttt{Ranji\ 3D} (\texttt{578} holders, \texttt{87} kin edges),
-\texttt{Graf\ 2.1} (\texttt{1,195} nodes, \texttt{2,907} active edges,
-\texttt{100} timeline events), and \texttt{/regen/} (\texttt{22}
-polities, \texttt{84} transitions, \texttt{51} elites, \texttt{16}
+\texttt{Ranji\ 3D} (\texttt{587} holders, \texttt{89} kin edges),
+\texttt{Graf\ 2.1} (\texttt{1,209} nodes, \texttt{2,952} active edges,
+\texttt{104} timeline events), and \texttt{/regen/} (\texttt{22}
+polities, \texttt{88} transitions, \texttt{51} elites, \texttt{16}
 councils, \texttt{18} mechanisms).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -570,10 +622,12 @@ councils, \texttt{18} mechanisms).
 (Table 1, Fig.
 1)}\label{the-bukit-barisan-watershed-divide-in-colonial-optics-table-1-fig.-1}
 
-Scanning all \textbf{1,055,539 VOC OBP HTR pages} reveals a stark,
-statistically decisive \textbf{bipolarization of colonial archival
-visibility} aligned with Sumatra's hydrographic watershed (Table 1; Fig.
-1).
+Comparing the Padang (\(N_P = 61{,}604\) pages) and East-Coast
+(\(N_E = 95{,}545\) pages) residency subsets (\texttt{157,149} pages
+combined, or \texttt{14.89\%} of the \texttt{1,055,539}-page VOC OBP HTR
+corpus) reveals a stark, statistically decisive \textbf{bipolarization
+of colonial archival visibility} aligned with Sumatra's hydrographic
+watershed (Table 1; Fig. 1).
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -775,9 +829,11 @@ Naive string matching on \texttt{"Siguntur"} yields \(A = -0.681\)
 \textbf{homonym conflation} between \emph{Negorij Siguntur Pesisir} (a
 coastal settlement near Tarusan/Bayang under \emph{Radja Nangsatti}) and
 the inland polity of \textbf{Kerajaan Siguntur Dharmasraya} on the Upper
-Batang Hari. Manual contextual auditing isolates \textbf{100\% of
-Siguntur Dharmasraya attestations strictly inside East-Coast Jambi OBP
-(\(A_{\text{audited}} = +1.000\))}, where a remarkably stable
+Batang Hari. Manual contextual auditing of all \textbf{\texttt{22}
+retrieved \texttt{"Siguntur"} OBP HTR pages} (\texttt{17} Padang,
+\texttt{5} East-Coast) isolates all Dharmasraya attestations strictly
+inside East-Coast Jambi OBP (\texttt{n\ =\ 5} pages;
+\(A_{\text{audited}} = +1.000\)), where a remarkably stable
 \textbf{Upper Batang Hari Ruling Triad} appears continuously across 24
 years of HTR correspondence (\texttt{1708–1732}):
 
@@ -916,15 +972,17 @@ Testing Annabel Teh Gallop (2015) and Jane Drakard (1999) across
 (\texttt{doi:10.34894/50ZYWS}, \texttt{1,031,952} lines across
 \texttt{1641–1680} \& \texttt{1779–1792})} yields four empirical
 revisions: 1. \textbf{East-Coast Priority in the 1630s--1640s \& the
-1645 \emph{Sitiung} Breakthrough:} Printed VOC mentions of
-Minangkabau/Pagaruyung in the 1630s (\texttt{25} hits:
-\texttt{west\ =\ 0}, \texttt{east\ =\ 11}) and 1640s (\texttt{45} hits:
-\texttt{west\ =\ 0}, \texttt{east\ =\ 12}) originate \textbf{100\% from
-East-Coast optics} prior to VOC's 1663 entry into Padang. Crucially,
-\textbf{\texttt{GLOBALISE\ v2\ inv.\ 1155} (Jambi, 1645, L3253--3267)}
-reveals that rebels in \textbf{\texttt{dorp\ sitijongh} (Sitiung,
-Dharmasraya)} above \emph{Quamangh} (\emph{Kuamang}) intercepted a
-gift-bearing letter from the Pangeran of Jambi to
+1645 \emph{Sitiung} Breakthrough:} Among residency-attributed printed
+VOC mentions of Minangkabau/Pagaruyung in the 1630s (\texttt{11}
+East-Coast vs.~\texttt{0} West-Coast out of \texttt{25} total hits) and
+1640s (\texttt{12} East-Coast vs.~\texttt{0} West-Coast out of
+\texttt{45} total hits), regional visibility originates
+\textbf{exclusively from East-Coast optics} prior to the VOC's 1663
+entry into Padang. Crucially, \textbf{\texttt{GLOBALISE\ v2\ inv.\ 1155}
+(Jambi, 1645, L3253--3267)} reveals that rebels in
+\textbf{\texttt{dorp\ sitijongh} (Sitiung, Dharmasraya)} above
+\emph{Quamangh} (\emph{Kuamang}) intercepted a gift-bearing letter from
+the Pangeran of Jambi to
 \textbf{\texttt{radia\ pagger\ Oedjongh\ ofte\ manicabousen\ Coninck}}
 (\emph{``hun Heere die verre van daer telande woont''})---pushing
 verified attestations of Sitiung back \textbf{63 years before our 1708
@@ -958,15 +1016,17 @@ diplomatic optics stayed locked on the western houses through 1789,
 while \textbf{four DataverseNL GLOBALISE 2026 reference datasets}
 (\texttt{UFFFNO}, \texttt{CGQ4J1}, \texttt{PAHO7Q}, \texttt{SIAUPO}) and
 all \texttt{1,031,952} \texttt{GLOBALISE\ v2} lines again return
-\textbf{strictly \texttt{0} hits for \emph{Jambu Lipo}} (total scanned
-text now \textbf{\texttt{\textasciitilde{}3.86\ million} text units}).
-4. \textbf{Direct Synthesis with Drakard (1999) \& Gallop's Dual-Circuit
-Model:} Our evidence strongly corroborates Drakard's thesis that
-Pagaruyung acted through authoritative words and seals (even triggering
-a forged letter of \emph{Poetri Smelan} in \texttt{GM\ VIII:47} and
-interception in \texttt{1645}), while extending it beyond Padang to the
-East-Coast gold/pepper economy. Crucially, Gallop's distinction
-(pp.~272--273) between \textbf{external European-addressed letters} and
+\textbf{strictly \texttt{0} hits for \emph{Jambu Lipo}} (bringing the
+combined indexed baseline and \texttt{GLOBALISE\ v2} scan volume to
+\textbf{\texttt{3,865,094} pages and lines}, supplemented by the four
+DataverseNL reference datasets). 4. \textbf{Direct Synthesis with
+Drakard (1999) \& Gallop's Dual-Circuit Model:} Our evidence strongly
+corroborates Drakard's thesis that Pagaruyung acted through
+authoritative words and seals (even triggering a forged letter of
+\emph{Poetri Smelan} in \texttt{GM\ VIII:47} and interception in
+\texttt{1645}), while extending it beyond Padang to the East-Coast
+gold/pepper economy. Crucially, Gallop's distinction (pp.~272--273)
+between \textbf{external European-addressed letters} and
 \textbf{internal Malay \emph{pusaka} circuits} (such as Kerinci heirloom
 scrolls \texttt{KITLV\ Or.\ 414} / \texttt{EAP117}, absent from VOC
 archives) explains why \emph{Jambu Lipo}'s \texttt{0}-hit silence across
@@ -978,8 +1038,9 @@ non-existence.
 The \emph{Jambu Lipo} Case (Table 3, Fig.
 2)}{4.3 Quantifying Bounded Archival Silence: The Jambu Lipo Case (Table 3, Fig. 2)}}\label{quantifying-bounded-archival-silence-the-jambu-lipo-case-table-3-fig.-2}
 
-Across all \textbf{seven independent corpora}
-(\texttt{\textasciitilde{}2.83\ million} text units)---spanning
+Across all \textbf{seven baseline historical corpora}
+(\texttt{1,108,909} HTR pages and \texttt{1,724,233} printed/EIC lines;
+\texttt{2,833,142} heterogeneous text units)---spanning
 \texttt{1,055,539} VOC OBP HTR pages, \texttt{790,176}
 \emph{Dagh-Register} lines, \texttt{566,498} \emph{Generale Missiven}
 lines, \texttt{155,879} \emph{Corpus Diplomaticum} lines,
@@ -992,8 +1053,10 @@ pages---targeted phonetic and orthographic sweeps return
 adjacent polities in Eastern \emph{Darek} and the Upper Batang Hari
 (\emph{Siguntur Dharmasraya}, \emph{Sitiung}, \emph{Sumpur Kudus},
 \emph{Buo}, \emph{Padang Sibusuk}, \emph{Sumanik}, \emph{Kuantan},
-\emph{Batang Hari}, \emph{Limun}) register \textbf{over 1,500 verified
-hits} across the same corpora (Fig. 2B).
+\emph{Batang Hari}, \emph{Limun}) register \textbf{\texttt{761} OBP HTR
+page hits} in Table 1 (\texttt{3,184} when including the
+\emph{Kampar--Siak--Rokan} corridor), alongside additional attestations
+in the printed VOC and EIC corpora (Fig. 2B).
 
 \begin{figure}
 \centering
@@ -1285,11 +1348,13 @@ suite (Fig. 5):
 \item
   \textbf{Horizontal Coastal/Foothill Kinship vs.~Vertical Highland
   Patronage (\texttt{Test\ 4}, Fisher's Exact \(p = 0.000205\),
-  \(\text{OR} = 0.0246\)):} Across all \texttt{89} curated
-  \texttt{kin\_edges} in \texttt{adat\_tree\_seed.json} (after excluding
-  internal visiting-envoy kinship between Suruaso royals),
-  \textbf{biological/marital kinship is heavily concentrated in
-  horizontal coastal and foothill ties
+  \(\text{OR} = 0.0246\)):} Across the \textbf{\texttt{n\ =\ 42}
+  cross-polity edges} (\texttt{34} horizontal coastal--foothill ties and
+  \texttt{8} vertical Pagaruyung ties) retained from the \texttt{89}
+  curated \texttt{kin\_edges} in \texttt{adat\_tree\_seed.json} after
+  excluding internal same-polity and visiting-envoy kinship between
+  Suruaso royals, \textbf{biological/marital kinship is heavily
+  concentrated in horizontal coastal and foothill ties
   (\texttt{29/34\ =\ 85.3\%}}---such as \emph{Padang ↔ Indrapura}
   \texttt{NA\ 8496} 1692, \emph{Salido ↔ Sungai Pagu} \texttt{DR\ 1673},
   \emph{Salido ↔ Bayang ↔ Indrapura} \texttt{DR\ 1664}, \emph{Tarusan ↔
@@ -1363,7 +1428,7 @@ share between the West VOC Orbit and East Autonomous Corridor
 \texttt{{[}+19.1,\ +81.0{]}}). Vector source:
 \texttt{docs/journal\_figures/fig5\_dyadic\_kinship\_and\_causality.svg}.
 
-Linking our \texttt{/regen/} institutional ledger (\texttt{84}
+Linking our \texttt{/regen/} institutional ledger (\texttt{88}
 documented transitions across \texttt{22} polities) with the
 \texttt{107}-inventory Westkust HTR sweep corroborates this dynamic
 dynamically over time (Fig. 4):
@@ -1414,7 +1479,8 @@ schemas and interactive interfaces (\texttt{Ranji\ 3D},
 \texttt{Graf\ 2.1}, \texttt{/regen/}), our workflow demonstrates that
 \textbf{computational methods can sharpen---rather than
 flatten---traditional archival skepticism}. Four methodological lessons
-generalize beyond Sumatra:
+offer a \textbf{transferable analytical framework} for multi-factory
+colonial archives, pending empirical validation on non-Sumatran corpora:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1423,8 +1489,9 @@ generalize beyond Sumatra:
   \textbf{Always normalize across administrative residencies.} Measuring
   entity frequency in a single colonial hub conflates historical
   presence with institutional optics. The Asymmetry Index \(A(e)\) with
-  bootstrap confidence intervals provides a portable diagnostic for any
-  multi-factory empire (VOC, EIC, Spanish, Ottoman).
+  bootstrap confidence intervals provides a structured diagnostic
+  adaptable to multi-factory archival contexts (e.g., VOC, EIC, Spanish,
+  or Ottoman repositories).
 \item
   \textbf{Never assert archival silence without calibrating HTR/OCR
   error.} Empirical PAGE-XML ground-truth benchmarking converts vague
@@ -1637,6 +1704,12 @@ Methodology}\label{historiography-computational-methodology}
   Southeast Sumatra in the Seventeenth and Eighteenth Centuries}.
   Honolulu: University of Hawai'i Press.
 \item
+  \textbf{Borrini, O. M., Papadopoulou, C., \& Blanke, T. (2026).}
+  Countering silences in the EHRI collection: A graph neural network
+  approach for archival justice. \emph{International Journal of Digital
+  Humanities}, \emph{8}, 389--414.
+  https://doi.org/10.1007/s42803-026-00134-y
+\item
   \textbf{Dobbin, Christine (1983).} \emph{Islamic Revivalism in a
   Changing Peasant Economy: Central Sumatra, 1784--1847}. London: Curzon
   Press.
@@ -1661,6 +1734,11 @@ Methodology}\label{historiography-computational-methodology}
   (2020).} ``Toward a Model for Digital Tool Criticism: Reflection as
   Integrative Practice.'' \emph{Digital Scholarship in the Humanities},
   34(2), 368--385.
+\item
+  \textbf{Luthra, M., Todorov, K., Jeurgens, C., \& Colavizza, G.
+  (2022).} \emph{Unsilencing colonial archives via automated entity
+  recognition} (arXiv:2210.02194v1). arXiv.
+  https://arxiv.org/abs/2210.02194
 \item
   \textbf{Putnam, Lara (2016).} ``The Transnational and the
   Text-Searchable: Digitized Sources and the Shadows They Cast.''

@@ -35,6 +35,16 @@ BIBTEX_CONTENT = r"""@book{amran1981,
   address   = {Honolulu}
 }
 
+@article{borrini2026,
+  author  = {Borrini, O. M. and Papadopoulou, C. and Blanke, T.},
+  title   = {Countering silences in the EHRI collection: A graph neural network approach for archival justice},
+  journal = {International Journal of Digital Humanities},
+  year    = {2026},
+  volume  = {8},
+  pages   = {389--414},
+  doi     = {10.1007/s42803-026-00134-y}
+}
+
 @book{dobbin1983,
   author    = {Dobbin, Christine},
   title     = {Islamic Revivalism in a Changing Peasant Economy: Central Sumatra, 1784--1847},
@@ -88,6 +98,15 @@ BIBTEX_CONTENT = r"""@book{amran1981,
   volume  = {34},
   number  = {2},
   pages   = {368--385}
+}
+
+@misc{luthra2022,
+  author        = {Luthra, Mrinalini and Todorov, Konstantin and Jeurgens, Charles and Colavizza, Giovanni},
+  title         = {Unsilencing colonial archives via automated entity recognition},
+  year          = {2022},
+  eprint        = {2210.02194},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2210.02194}
 }
 
 @book{marsden1811,
