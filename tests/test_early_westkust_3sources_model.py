@@ -73,6 +73,10 @@ class EarlyWestkust3SourcesModelTests(unittest.TestCase):
             (ROOT / "docs/kisah_kapal_karam_sumatra.txt").read_text(encoding="utf-8", errors="ignore"),
         )
         self.assertIn("ouro muito fino de Monancabo", dias)
+        self.assertIn("doze e quinze quintaes", dias)
+        self.assertIn("os temem como a próprios", dias)
+        self.assertIn("outenta almadias", dias)
+        self.assertIn("por terra a Malaca", dias)
         self.assertIn("Xabandar da terra", dias)
         self.assertIn("seu Bendara", dias)
         self.assertIn("Baleus d'El Rei", dias)
@@ -88,6 +92,13 @@ class EarlyWestkust3SourcesModelTests(unittest.TestCase):
         self.assertEqual(len(c21["corroborated_operational_by_1621"]), 4)
         self.assertEqual(c21["unattested_operational_by_1621"], ["Salido (Salida)"])
         self.assertEqual(c21["directly_falsified_by_1616_1621_eyewitness"], ["Indrapura (Andripour)", "Jambi (Jambo)"])
+
+        dias_meta = data["sources_verified"]["henrique_dias_1561"]
+        self.assertEqual(dias_meta["gold_to_malacca_quintais_per_year"], "12-15")
+        self.assertTrue(dias_meta["banda_de_fora_unnavigated_blindspot"])
+        self.assertTrue(dias_meta["aceh_reputational_terror_bluff"])
+        self.assertEqual(dias_meta["menencabo_campar_river_war_almadias"], 80)
+        self.assertEqual(dias_meta["coastal_days_to_sunda_banten"], 10)
 
         self.assertIsNone(BANNED_RE.search(MODEL_JSON.read_text(encoding="utf-8")))
         self.assertIsNone(BANNED_RE.search(PANEL_CSV.read_text(encoding="utf-8")))

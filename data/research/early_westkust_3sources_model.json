@@ -31,7 +31,19 @@
         "achem": 1
       },
       "xabandar_bendara_baleus_attested": true,
-      "overland_10days_to_malacca": true
+      "overland_10days_to_malacca": true,
+      "gold_to_malacca_quintais_per_year": "12-15",
+      "banda_de_fora_unnavigated_blindspot": true,
+      "aceh_reputational_terror_bluff": true,
+      "menencabo_campar_river_war_almadias": 80,
+      "coastal_days_to_sunda_banten": 10,
+      "locators": {
+        "blind_spot_banda_de_fora": "L1081-L1099",
+        "gold_12_15_quintais": "L1149-L1154",
+        "aceh_reputation_bluff": "L1736-L1740",
+        "menencabo_campar_court_80_almadias": "L1990-L2080",
+        "sunda_10_days_route": "L2108-L2153"
+      }
     },
     "lancaster_middleton_best_1602_1613": {
       "file": "docs/voyagesofsirjame00markrich.md",
@@ -131,7 +143,7 @@
   "institutional_layering": {
     "stratum_0_1515": "Three Kings of Menangkabau & Baros-Tico-Priaman autonomous kingdoms (Tomé Pires 1515)",
     "stratum_1_1529": "Chabandaire de Ticou & Seigneurie lokal (Parmentier 1529)",
-    "stratum_1b_1561": "Xabandar + Xeque + Bendara + Baleus d'El Rei + 10-day overland corridor to Malaka (Henrique Dias 1561)",
+    "stratum_1b_1561": "Xabandar/Xeque + Bendara + Baleus/Principaes + 80 war almadias + 12-15 quintais/yr Monancabo gold to Malacca + 10-day overland corridor + Aceh reputational bluff vs. local autonomy (Henrique Dias 1561)",
     "stratum_2_1612_1621": "Governor + Council of 16 Chiefs + Aceh Chop/Barter & Padang conquest limit (Middleton 1612, Best 1613, Peyton 1616, Beaulieu 1621)",
     "stratum_3_1663_1667": "Pengusiran Panglima Aceh & konversi ke Regent VOC (29 transisi terkait Panglima di /regen/)"
   },
