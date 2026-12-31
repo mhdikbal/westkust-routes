@@ -1,0 +1,659 @@
+{
+  "schema": "spacy_enclosure_gap_audit/1",
+  "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+  "enclosure_summary": {
+    "covered_unique_folios": 245,
+    "htr_packets_total": 248,
+    "evidence_total": 41,
+    "mine_economics_rows": 24,
+    "visum_acts": 20
+  },
+  "recent_discoveries_coverage": [
+    {
+      "topic": "Thomas de Lima (DeLima.docx 1681 / Bantal 1687)",
+      "matched_tokens": [
+        "de lima",
+        "7619_0557"
+      ],
+      "status": "TERCAKUP_SEBAGIAN"
+    },
+    {
+      "topic": "Amping Parak 1705 (8498_0393)",
+      "matched_tokens": [
+        "8498_0393",
+        "piaman parak",
+        "pramanparak"
+      ],
+      "status": "TERCAKUP_SEBAGIAN"
+    },
+    {
+      "topic": "Lakitan-Pelangai 1686 (8491_0266)",
+      "matched_tokens": [
+        "8491_0266"
+      ],
+      "status": "TERCAKUP_SEBAGIAN"
+    },
+    {
+      "topic": "Panglima Zilida / Kepala Kerbau 1705 (8498_0357)",
+      "matched_tokens": [
+        "8498_0357"
+      ],
+      "status": "TERCAKUP_SEBAGIAN"
+    },
+    {
+      "topic": "Ulakan 1751 (8553_0447-0453)",
+      "matched_tokens": [],
+      "status": "BELUM_MASUK"
+    },
+    {
+      "topic": "Natal Matrilineal 1751 (8553_0445-0446)",
+      "matched_tokens": [],
+      "status": "BELUM_MASUK"
+    }
+  ],
+  "wave4_htr_checked_in_enclosure": {
+    "total": 16,
+    "present": 7,
+    "missing": 9,
+    "items": [
+      {
+        "folio": "_0202",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0208",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0445",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0446",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0447",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0451",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0452",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0453",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0357",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      },
+      {
+        "folio": "_0393",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      },
+      {
+        "folio": "_0171",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      },
+      {
+        "folio": "_0121",
+        "theme": "",
+        "status": "",
+        "in_enclosure": false
+      },
+      {
+        "folio": "_0557",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      },
+      {
+        "folio": "_0054",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      },
+      {
+        "folio": "_0266",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      },
+      {
+        "folio": "_0031",
+        "theme": "",
+        "status": "",
+        "in_enclosure": true
+      }
+    ]
+  },
+  "spacy_unseen_summary": {
+    "unseen_commodity_rows": 275,
+    "unseen_commodity_unique_folios": 216,
+    "top_unseen_commodities": {
+      "slaven": 68,
+      "FISCAL_CURRENCY_UNSPECIFIED": 67,
+      "goud": 32,
+      "gout": 22,
+      "zout": 20,
+      "erts": 13,
+      "rijst": 11,
+      "boete": 9,
+      "rijs": 7,
+      "peper": 6,
+      "sout": 4,
+      "penningen": 3
+    },
+    "high_signal_salido_mine_folios_count": 46,
+    "unseen_triplet_rows": 503,
+    "unseen_triplet_unique_folios": 492
+  },
+  "priority_enclosure_clusters": [
+    {
+      "cluster_id": "LEDGER_1685_1686_INV_8360",
+      "title": "Buku Besar Tambang Emas Salido 1685–1686 (inv. 8360)",
+      "folios": [
+        "8360_0028",
+        "8360_0030",
+        "8360_0060",
+        "8360_0063",
+        "8360_0127",
+        "8360_0157",
+        "8360_0171",
+        "8360_0174"
+      ],
+      "relevance": "Menutup celah neraca 1685–1686 pada E1 (termasuk catatan 440 lb erts f 236:12:14 dan Zuijder werk 1e zoort).",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "cluster_id": "RUNAWAY_SLAVE_TREATY_INV_7663",
+      "title": "Pasal Ekstradisi Budak Pelarian Cingkuk–Salido–Tambang (inv. 7663_0309)",
+      "folios": [
+        "7663_0309"
+      ],
+      "relevance": "Klausa perjanjian pelarian budak dan pegawai VOC dari Pulau Cingkuk, Salido, dan tambang emas.",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "cluster_id": "ASSAY_REPORTS_1690_INV_8494",
+      "title": "Laporan Uji Kadar Bijih Salido kepada Commandeur Salomon Lesage (1690, inv. 8494)",
+      "folios": [
+        "8494_0368",
+        "8494_0370",
+        "8494_0371"
+      ],
+      "relevance": "Memperkaya E5 (standar assay centenaar / 100 pond bijih tambang Salido).",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "cluster_id": "MINE_LEASE_1712_INV_8503",
+      "title": "Penurunan Sewa Tambang Salido ke 80 Rx (1712, inv. 8503_0321)",
+      "folios": [
+        "8503_0321"
+      ],
+      "relevance": "Memperpanjang jejak sewa tambang Salido 8 tahun lebih awal daripada catatan sewa 1720 di E1.",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "cluster_id": "PRE_LIQUIDATION_PROVISIONS_1736_INV_8463",
+      "title": "Pasokan 60 Lasten Beras & 20 Tong Bir Salido (9 Apr 1736, inv. 8463_0059)",
+      "folios": [
+        "8463_0059"
+      ],
+      "relevance": "Menambah data logistik pangan dan minuman menjelang fase likuidasi Salido 1737–1738 (E4 / Buku Gaji).",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "cluster_id": "BENEDEN_PAGGER_SLAVES_INV_7531",
+      "title": "Budak di Beneden Pagger & Interaksi Kapal Inggris–Mardijker (inv. 7531_0417)",
+      "folios": [
+        "7531_0417"
+      ],
+      "relevance": "Menambah potret mikro interaksi budak Beneden Pagger dengan orang Inggris dan mardijker.",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    }
+  ],
+  "high_signal_candidates": [
+    {
+      "folio": "8360_0028",
+      "inventory": "8360",
+      "commodity": "gout",
+      "quantity_raw": "1685",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Somma Van de Sillidase gout mijnen ao 1685."
+    },
+    {
+      "folio": "8360_0030",
+      "inventory": "8360",
+      "commodity": "gout",
+      "quantity_raw": "1685",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van de Sillidase gout mijnen ao 1685."
+    },
+    {
+      "folio": "8360_0063",
+      "inventory": "8360",
+      "commodity": "gout",
+      "quantity_raw": "1685",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van de Sillidase Gout mijnen a 1685."
+    },
+    {
+      "folio": "8360_0157",
+      "inventory": "8360",
+      "commodity": "gout",
+      "quantity_raw": "1686",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van de Sillidare Gout mijnen 1686."
+    },
+    {
+      "folio": "8360_0171",
+      "inventory": "8360",
+      "commodity": "gout",
+      "quantity_raw": "1686",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van de Sillidare Gout mijnen a 1686."
+    },
+    {
+      "folio": "8360_0174",
+      "inventory": "8360",
+      "commodity": "gout",
+      "quantity_raw": "1686",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van de Sillidare Gout mijnen 1686."
+    },
+    {
+      "folio": "8452_0053",
+      "inventory": "8452",
+      "commodity": "goud",
+      "quantity_raw": "Een",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Cattijs alle in geel linne benaaijt, van wegens de goud mijnen en hout„ „werken voor 's E:s pagger en punten heb ik den pang: Astra Widjaja al over gesprooken dog om dewijl hij nog niet als koning Ing"
+    },
+    {
+      "folio": "8488_0066",
+      "inventory": "8488",
+      "commodity": "goud",
+      "quantity_raw": "491½",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatraas Westcust den 15 Maert 1682 veroverde baijangse metale bassen &amp;amp; mede soude te passe komen Aengaende de sillidase goud mijne connen thans niet anders seggen als dat hier nevens sen"
+    },
+    {
+      "folio": "8492_0180",
+      "inventory": "8492",
+      "commodity": "slaven",
+      "quantity_raw": "300",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "afronten en misnoegingen dat hij van leene hem met En heeft ontsien wanneer eens op plo chinco gekomen, en zijn Logijs op de ronduijt Zillidawas nemende quam te verstaen de afcomste van 2 baijangse sl"
+    },
+    {
+      "folio": "8494_0368",
+      "inventory": "8494",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "uijt de sillidase tambang sijn geprocureert deselve geprobeert hebbende bevonden 't Een tenaar offte hondert ponden d:o ertsen inhoudende syn gout insilver, als hier Naevolgende staet te beoogen Assai"
+    },
+    {
+      "folio": "8494_0370",
+      "inventory": "8494",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "van de gedane proeven der ertsen dewelke uijt de sillidase tambang syn geprocureert deselve geprobeert hebbende bevonden 't centenaar ofte de hondert ponden d:o ertsen inhoudende syn gout in silver al"
+    },
+    {
+      "folio": "8510_0536",
+      "inventory": "8510",
+      "commodity": "goud",
+      "quantity_raw": "een",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Wijzullen ook den meergem: mentenius ofte den berg schrijver d’welke hier seer siek Legt in spectie van alle de papieren d’ sillidase goud mijn betreffende La„ „ten nemen en haer ook de verlangde Extr"
+    },
+    {
+      "folio": "8510_0638",
+      "inventory": "8510",
+      "commodity": "goud",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "E: Oost Indische Comp ter Camer Amster dewelcke in de Visitatie van de goud mijne probeeren voorgekomen sijn, door mij ond„ ponden der bovengenoemde Ertse in houdende De hondert ponden bedraagt aan ge"
+    },
+    {
+      "folio": "8511_0017",
+      "inventory": "8511",
+      "commodity": "gout",
+      "quantity_raw": "332½",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "332½. thailen gout waervan 298¼. thailen tot p=lo chinco en tot adijerhadja genegotieert 34¼ „ „ beslooten in een versegelt aisje."
+    },
+    {
+      "folio": "8511_0390",
+      "inventory": "8511",
+      "commodity": "rijst",
+      "quantity_raw": "6",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "voor Mond Costen, Rx: 6: Aan rijst 50 lb: Lamp Oli 6: kannen N:o 2: Extract, als boven de a„o 1693: Willem Koeling Luijtenant, en p: Hooft in de Goud mijne voor Mond Costen - - - Rp: 6: Lamp olij 8: k"
+    },
+    {
+      "folio": "8517_0036",
+      "inventory": "8517",
+      "commodity": "goud",
+      "quantity_raw": "1642",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "tot Chinco genegotieert 72½ synde marcquen 948 uijtma„ „ 54 16 off oncen kende realen 1642 1/25 â 50 stver:s en in ligt gelt: ƒ 3258:15— tot ajerhadja genegotieert 32 thijlen goud door mettenius gewas"
+    },
+    {
+      "folio": "8517_0038",
+      "inventory": "8517",
+      "commodity": "goud",
+      "quantity_raw": "72½",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "tot Chinco genegotieert synde marcquen 948 uijtma„ „ 54 16 off oncen 72½ kende realen 1642 1/25 â 50 stver:s en in ligt gelt: ƒ 3258:15— tot ajerhadja genegotieert 32 thijlen goud door mettenius gewas"
+    },
+    {
+      "folio": "8519_0065",
+      "inventory": "8519",
+      "commodity": "goud",
+      "quantity_raw": "14½",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Chinco gekomen, mede brengende een thaijl gewassen goud zoo mede 14½. ponden Ends waer voor men den inlander 14 rd:s uijt ’sEComp:s cassa betaelt heeft. —"
+    },
+    {
+      "folio": "8520_0043",
+      "inventory": "8520",
+      "commodity": "goud",
+      "quantity_raw": "vier",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "aan haar was Edele groot agtb: heeren 17=en gecommuniceert dat door een geloofwaardig matijer aan hem zoude gecommuni„ van den 28:' aug: des ver„ seert wesen twee considerable Goud mijnen leden Iaars "
+    },
+    {
+      "folio": "8521_0132",
+      "inventory": "8521",
+      "commodity": "goud",
+      "quantity_raw": "32842.10",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "sijnde met nevens gem: in guldens 32842.10.—. goud lading tot poulo chinco genego„ tieerd."
+    },
+    {
+      "folio": "8523_0318",
+      "inventory": "8523",
+      "commodity": "goud",
+      "quantity_raw": "80",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Extract aan den Zoldij boekhouder mag werden overhandigt den panglima en Pongoulo van Zillida hebben ons ter hand gesteld de verlopene pagt penningen van de Zillidasse goud mijn ten bedragen van rx: 8"
+    },
+    {
+      "folio": "8524_0133",
+      "inventory": "8524",
+      "commodity": "goud",
+      "quantity_raw": "10",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Zynde het bedragen â 10 rd:s op de afgezette 10 rd: p=r Corg=s van dat ver Corgies van gesegde Lywaat goed te doen, gelyk mede kogte goeden goed te doen door de Geene die het zoo hier als op Chinco en"
+    },
+    {
+      "folio": "8525_0205",
+      "inventory": "8525",
+      "commodity": "goud",
+      "quantity_raw": "613",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "bij hetemelten verloren a 15 2 1/6 pC„to schaars „ 18 — — 10 staven p=o chincos goud megeen en beloopt in't geheel thailen 613 4 staven ter frontier post adjarhadja ingezamelt door den zerg commandr W"
+    },
+    {
+      "folio": "8525_0367",
+      "inventory": "8525",
+      "commodity": "rijst",
+      "quantity_raw": "acht",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "353 Van Sumatras west Cust den 29 occtob=r 1732 raads besluijt van den 10 dezer aan de Chincosche residenten by ons briefje van huydigen datum aan geschreven hebben de scheepsch overheden by hare onko"
+    },
+    {
+      "folio": "8526_0050",
+      "inventory": "8526",
+      "commodity": "goud",
+      "quantity_raw": "twee",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "trekken als wanneer de kostelyjke si„ paijangse goudmijnen twee dagen reijsens van dit Comptoir wrijbeter zoude gelegen zijn als mangiato wel„ kins distantie vrij verder is en dies goud niet hoog van "
+    },
+    {
+      "folio": "8526_0113",
+      "inventory": "8526",
+      "commodity": "goud",
+      "quantity_raw": "500",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras Westcust onderdato 6 Januarij legentheijd te blijven veel min om verstrekking aan de Considerable man„ schan die voor de Sillidase Goud mijn „reeds aangekomen is en nogh verwacht word te "
+    },
+    {
+      "folio": "8527_0368",
+      "inventory": "8527",
+      "commodity": "goud",
+      "quantity_raw": "twee",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Versterkt door den heer Willem maurits Bruijnink; Den oppergebieder over de sillidase mijnwerken, den den heer willem maurits bruijnink gisteren avond alhier aangekomen zijnde, om met den heer gesaghe"
+    },
+    {
+      "folio": "8530_0387",
+      "inventory": "8530",
+      "commodity": "goud",
+      "quantity_raw": "Een",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "tot Een de froijement vereert wierd waar van de sillidase regenten doen de helft gedragen hebben, vermits nu aan de Eene kant door die luijden nooijt aan hunne en gagementen voldaan is, nog de waarde "
+    },
+    {
+      "folio": "8531_0385",
+      "inventory": "8531",
+      "commodity": "rijst",
+      "quantity_raw": "80",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Nawelkers resumptie, gesien zijnde dat er op een quantiteijt van 80: Lasten Javaase rijst voorsillida perdien bodem aangebragt, 2."
+    },
+    {
+      "folio": "8533_0032",
+      "inventory": "8533",
+      "commodity": "rijst",
+      "quantity_raw": "60",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras Westcust den 30:' 9ber: 1736: als wanneer overde bevinding op hun aange„ bragte lading soo voor de sillidase meijne defecten op haare sadin als ’t eijland Chinco gedisponneerd wierd, staa"
+    },
+    {
+      "folio": "8533_0034",
+      "inventory": "8533",
+      "commodity": "rijst",
+      "quantity_raw": "60",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras Westcust den 30:' 9ber: 1736: — als wanneer overde bevinding op hun aange„ bragte lading soo voor de sillidase meijne defecten op haare lading en ’t eijland Chinco gedisponneerd wierd, st"
+    },
+    {
+      "folio": "8535_0043",
+      "inventory": "8535",
+      "commodity": "rijst",
+      "quantity_raw": "4½",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Silidase Goud Mynen werwaert den eerst getekende, als directeur tot besigtiging dier werken op den 7„e maij „sig begeeven hebbende, hier omtrend gedaane rhijse van den gesaghebber na de sillidaese mij"
+    },
+    {
+      "folio": "8536_0178",
+      "inventory": "8536",
+      "commodity": "rijst",
+      "quantity_raw": "een",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sillida onder dato 26 Januarij 1738 op UED: besluijt ten aansien der verstrek„ „king van 5 lb s maans an ’s E Comp=s lijfijgene in steede van geld, Als denkende dat uEd: daar ontrend het Eijllsaam"
+    },
+    {
+      "folio": "8542_1103",
+      "inventory": "8542",
+      "commodity": "goud",
+      "quantity_raw": "een",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras W„t Cust, onder dato 20 Janu„ 1742 Da„ Chinco by factuure in de maart naad er syn aangereekent op dat voorm: somma niet over ’t hooft soude wer „den gesien, waarom de secunde schoester di"
+    },
+    {
+      "folio": "8550_0190",
+      "inventory": "8550",
+      "commodity": "rijst",
+      "quantity_raw": "6",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "ll Van Sumat„s westcust onder dato ult„o Ianu: 1749: Vergadering van Politie ouden geh op Vrijdag den 6: 8ber 1748: present als vooren bij een p:lo Chincose van den 27: aug:s J:o verweken geblee„ ken "
+    },
+    {
+      "folio": "8556_0098",
+      "inventory": "8556",
+      "commodity": "goud",
+      "quantity_raw": "6",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "rd:s zouden kun„ nen komen te kosten Gelijk ook ons vroomd: Chincose Presidenten te qualificeeren ter afschrijvinge der begravenis ongelden tot rd: 6: van den aldaer overleeden soldaet Jan Nicolaas Ri"
+    },
+    {
+      "folio": "8577_0126",
+      "inventory": "8577",
+      "commodity": "rijst",
+      "quantity_raw": "128000",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "den 7„e December A:o 1779 Rijst Volgens factuur Voor Padang Rd 128000 „ Chinco . - . „"
+    },
+    {
+      "folio": "8589_0315",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "zuijder Werck Sillidase Goutmijne Anno 16823: de welcke aldaer sijn gedaen geworden sijn in getal 15: ende is de hoole daer mede tot aen ’t hitorti meest nagevolgt met het zitorta int suijder werck cu"
+    },
+    {
+      "folio": "8589_0318",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "12 Sillidase Goutmijne Anno 1683: hier mede sluijte en beveele u E Agtb: in de bescherminge van godt almagtigh ende mij tot u E Agtb faveur verblijvende onder stont E Agtbare heer Commandeur u E Agtb:"
+    },
+    {
+      "folio": "8589_0326",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Onderstont hier mede sluijte noghmalen en verblijve als voren E Agtbare Heer Command:r u E Agtb: onderdanige trouwe gehoor same Dienaer Johan Willem vogel Ter sijde stont Sillidase gout 17zijne Tamban"
+    },
+    {
+      "folio": "8589_0334",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "28 Sillidase Goutmijne Anno 1683: werck als oock uijt de oude maleijtse wercken d:o als boven sijn vergadert de selve geprobeert hebbende bevonden de hondert ponden ongewassen minerael, Jnhoudende fij"
+    },
+    {
+      "folio": "8589_0337",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Sillidase Goutmijne Anno 1683: Weeckelix Assaij Rapport van ig:e tot den 21 februarij Ao 1683: Aen den E Agtb: Heer Johan van Leene Command:r en Oppergebieder deser Sumatrase westCust &amp;amp;„a van "
+    },
+    {
+      "folio": "8589_0352",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "46 Sillidase Goutmijne Anno 1683: bij brengen het coolen branden gaet mede noch voort om eenige voorraet van houtscoolen tot onderhoudinge van ’t werck te procureren ende is in ’t laeste van dese weec"
+    },
+    {
+      "folio": "8589_0358",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "12 Oude mijne Sillidase Goutmijne Anno 1683: Weeckelijx Assaij Rapport van 18:' tot 24:e April 1683: Aen den E Achtbaren Heer Johan van Leene Commandeur en Oppergebieder deser Sumatrase west Cust &amp"
+    },
+    {
+      "folio": "8589_0360",
+      "inventory": "8589",
+      "commodity": "gout",
+      "quantity_raw": "hondert",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "54 Sillidase goutmijne Aino 1683 Calculatie 855 lb Erts levert fijn Silver : 14: 2 : 10: ƒ 353 : 19 : 13: do gout : 1: 9: 11: „ 568: 4 : 14: somma silver en gout : 15 : 12: 3: ƒ 922: 4 : 11: sluijte h"
+    },
+    {
+      "folio": "9486_0957",
+      "inventory": "9486",
+      "commodity": "goud",
+      "quantity_raw": "1200",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Copij briev van de Songijpagineesen Translaat omtrent in de substantie als deeze briev van Ian dupertouangs ampat succos van de negorij songispago 1200 goud mijnen onder„ zig hebbende /: die god zeege"
+    }
+  ]
+}

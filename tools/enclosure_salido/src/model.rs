@@ -2888,17 +2888,17 @@ mod tests {
         }
         if let Json::Obj(sum) = &map["summary"] {
             assert_eq!(sum["inventories_outside_batch"], Json::Int(5));
-            assert_eq!(sum["total_mine_economics"], Json::Int(20));
+            assert_eq!(sum["total_mine_economics"], Json::Int(24));
             assert_eq!(sum["total_voc_misconduct"], Json::Int(23));
             assert_eq!(sum["total_payroll_ledgers"], Json::Int(23));
             assert_eq!(sum["total_visum_afschrijving"], Json::Int(20));
             assert_eq!(sum["total_local_elite_debts"], Json::Int(8));
-            assert_eq!(sum["total_assets_consumptie"], Json::Int(10));
+            assert_eq!(sum["total_assets_consumptie"], Json::Int(11));
             if let Json::Obj(opsi) = &sum["opsi_coverage"] {
                 assert_eq!(opsi["opsi_a_gt_packets"], Json::Int(17));
                 assert_eq!(opsi["opsi_a_obp_packets"], Json::Int(28));
                 assert_eq!(opsi["opsi_b_transkribus_packets"], Json::Int(2));
-                assert_eq!(opsi["opsi_b_mine_economics_rows"], Json::Int(20));
+                assert_eq!(opsi["opsi_b_mine_economics_rows"], Json::Int(24));
                 assert_eq!(opsi["opsi_c_testamenten_packets"], Json::Int(14));
                 assert_eq!(opsi["opsi_c_testamenten_inventories"], Json::Int(39));
             } else {

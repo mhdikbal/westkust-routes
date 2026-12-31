@@ -557,7 +557,7 @@
     const totalRvj = s.total_raad_verdicts || ((DATA.raad_justitie && DATA.raad_justitie.verdicts) || []).length;
     const totalMc = s.total_voc_misconduct || ((DATA.voc_misconduct && DATA.voc_misconduct.cases) || []).length;
     const totalPay = s.total_payroll_ledgers || ((DATA.payroll_ledgers && DATA.payroll_ledgers.rows) || []).length;
-    $("stats").textContent = `${totalPkt} HTR/GT · ${totalInv} inv. NA · ${s.total_ship_manifests || 0} faktur (${totalSlaves} budak) · 4 lapis (${totalL4}) · Raad (${totalRvj}) · Audit VOC (${totalMc}) · Buku Gaji (${totalPay})`;
+    $("stats").textContent = `${totalPkt} HTR/GT · ${totalInv} inv. NA · ${s.total_ship_manifests || 0} faktur (${totalSlaves} budak) · ${totalL4 + totalRvj} kasus hukum/sosial`;
     $("epistemicNote").textContent = "Potret 1681 (214), 1682 (244+64), 1687 (510+90+70), & 1738 (67+172) dipisahkan; HTR NA 1.04.02 dilabeli per status bacaan.";
   }
 
@@ -572,18 +572,17 @@
 
     const s = DATA.summary || {};
     const hs = s.htr_by_reading_status || {};
-    const totalGloss = GLOSSARY.dutch_wnt_entries.length + GLOSSARY.non_wnt_german_and_technical_terms.length;
     const totalPkt = s.total_htr_packets || (DATA.htr_packets || []).length;
     const totalInv = s.total_inventories || (DATA.inventory_matrix || []).length;
     const outInv = s.inventories_outside_batch ?? 6;
-    const totalL4 = s.total_settlement_cases || 0;
-    const totalRvj = s.total_raad_verdicts || 0;
+    const totalVis = s.total_visum_afschrijving || (DATA.visum_afschrijving || []).length || 20;
+    const totalMe = s.total_mine_economics || (DATA.mine_economics || []).length || 20;
 
     const tiles = [
       {
         num: totalPkt,
         lbl: "Paket HTR & GT",
-        sub: `${hs.GT_PAGEXML_NA || 17} GT · ${hs.HTR_DIVERIFIKASI_PENELITI || 69} Verif · ${hs.HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI || 130} HTR`,
+        sub: `${hs.GT_PAGEXML_NA || 17} GT · ${hs.HTR_DIVERIFIKASI_PENELITI || 86} Terverifikasi`,
         tab: "htr",
         msub: ""
       },
@@ -595,46 +594,18 @@
         msub: "na"
       },
       {
-        num: s.total_ship_manifests || 17,
+        num: s.total_ship_manifests || 18,
         lbl: "Pelayaran & Faktur",
         sub: "Peta geodesik Atlas + CARTO",
         tab: "peta",
         msub: ""
       },
       {
-        num: totalL4,
-        lbl: "4 Lapis Kawin-Mawin",
-        sub: "Lapis 1–4 + Testamen SWK",
-        tab: "lapis4",
+        num: `${totalVis}+${totalMe}`,
+        lbl: "Visum & Neraca",
+        sub: "Sankey kohort, E1–E6, & IISH",
+        tab: "akuntansi",
         msub: ""
-      },
-      {
-        num: totalRvj,
-        lbl: "Putusan Raad",
-        sub: "Termasuk audit inv. 8582",
-        tab: "rvj",
-        msub: ""
-      },
-      {
-        num: s.total_voc_misconduct || 23,
-        lbl: "Audit Pegawai VOC",
-        sub: "Kolusi Nias 1732 · Müller 1689 · Kas f.123.983",
-        tab: "misconduct",
-        msub: ""
-      },
-      {
-        num: s.total_payroll_ledgers || 23,
-        lbl: "Buku Gaji & Soldij",
-        sub: "5 lapis akun · Salido 1681–1738 & Padang 1791–1792",
-        tab: "payroll",
-        msub: ""
-      },
-      {
-        num: totalGloss || 36,
-        lbl: "Glosarium WNT",
-        sub: `${GLOSSARY.dutch_wnt_entries.length} WNT · ${GLOSSARY.non_wnt_german_and_technical_terms.length} Tambang Jerman`,
-        tab: "matriks",
-        msub: "glossary"
       }
     ];
 
@@ -2178,17 +2149,17 @@
       { yr: "1737/38", lbl: "Likuidasi -40,6k ƒ", val: 40635, pos: false },
     ];
     const maxV = Math.max(1, ...milestones.map((m) => m.val));
-    const W = 820, H = 190, padL = 50, padB = 34, barW = 70, gap = 22;
+    const W = 860, H = 200, padL = 52, padB = 38, barW = 68, gap = 28;
     const svgBars = milestones.map((m, i) => {
       const x = padL + i * (barW + gap);
-      const bh = Math.max(8, Math.round((m.val / maxV) * (H - padB - 24)));
+      const bh = Math.max(8, Math.round((m.val / maxV) * (H - padB - 28)));
       const y = H - padB - bh;
-      const fill = m.pos ? "#1d6f5f" : "#b3261e";
+      const fill = m.pos ? "#1b7a68" : "#b83b35";
       return `<g>
-        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="3" fill="${fill}" opacity="0.88"></rect>
-        <text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="9.5" fill="#1e242b">${esc((m.val / 1000).toFixed(1))}k</text>
-        <text x="${x + barW / 2}" y="${H - 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e242b">${esc(m.yr)}</text>
-        <text x="${x + barW / 2}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="#5a6470">${esc(m.lbl.slice(0, 16))}</text>
+        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${fill}" opacity="0.88"></rect>
+        <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">${esc((m.val / 1000).toFixed(1))}k</text>
+        <text x="${x + barW / 2}" y="${H - 18}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${esc(m.yr)}</text>
+        <text x="${x + barW / 2}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="var(--muted)">${esc(m.lbl.slice(0, 16))}</text>
       </g>`;
     }).join("");
 
@@ -2239,102 +2210,207 @@
       <td><span class="mono-meta">${esc(a.anomaly_crossref)}</span></td>
     </tr>`).join("");
 
-    // E0 Sankey SVG: Pencacahan Aliran Manusia yang Diperbudak (Madagaskar -> Padang/Cingkuk/Salido -> Keluaran/Afschrijving)
-    const skW = 860, skH = 310;
+    // E0 Sankey SVG: Publikasi-grade stacked Bezier ribbons (tidak menjumlahkan populasi lintas tahun)
+    const skW = 1040, skH = 420;
     const sNodes = [
-      { id: "S1682", x: 16, y: 18, w: 175, h: 66, fill: "#2b6cb0", title: "Jagt Sillida (1682)", sub: "236 dibeli · f 10.509:4:5" },
-      { id: "S1732", x: 16, y: 104, w: 175, h: 82, fill: "#1d6f5f", title: "Binnewijsend (1732)", sub: "190 dimuat di Boina · NA 11257" },
-      { id: "S1733", x: 16, y: 206, w: 175, h: 72, fill: "#6d4c8a", title: "'t Huijs ten Donk (1733)", sub: "208 dimuat · dari-sillida-1733" },
+      { id: "S1682", col: 0, x: 228, y: 66, w: 14, h: 86, fill: "#2f6b9a", title: "Jagt Sillida (1682)", sub: "236 dibeli · f 10.509:4:5", align: "left" },
+      { id: "S1732", col: 0, x: 228, y: 178, w: 14, h: 72, fill: "#1d7a64", title: "Binnenwijzend (1732)", sub: "190 dimuat di Boina · NA 11257", align: "left" },
+      { id: "S1733", col: 0, x: 228, y: 276, w: 14, h: 78, fill: "#6e5294", title: "'t Huijs ten Donk (1733)", sub: "208 dimuat · dari-sillida-1733", align: "left" },
 
-      { id: "M_MORT", x: 335, y: 18, w: 175, h: 62, fill: "#b3261e", title: "Wafat di Laut / Pascatiba", sub: "97+75 (1682) · 30+9 (1732) · 7 (1733)" },
-      { id: "M_SAL", x: 335, y: 104, w: 185, h: 174, fill: "#8c5a18", title: "Simpul Padang → Cingkuk → Salido", sub: "64 (1682) · 160→154→151 (1732) · 201 (1733)" },
+      { id: "M_MORT", col: 1, x: 514, y: 62, w: 14, h: 84, fill: "#b83b35", title: "Wafat di Laut / Pascatiba", sub: "172 (1682) · 39 (1732) · 7 (1733)", align: "top" },
+      { id: "M_SAL", col: 1, x: 514, y: 188, w: 14, h: 176, fill: "#9a6420", title: "Simpul Padang → Cingkuk → Salido", sub: "64 (1682) · 151 (1732) · 201 (1733)", align: "top" },
 
-      { id: "O_ROTE", x: 665, y: 18, w: 180, h: 48, fill: "#1d6f5f", title: "Tebus Tunai Rote (1690)", sub: "17 jiwa · 40–50 rx (NA 8494)" },
-      { id: "O_EEN", x: 665, y: 78, w: 180, h: 52, fill: "#2b6cb0", title: "Eenhoorn → Batavia (1695)", sub: "92 budak · f 6.520:10:10" },
-      { id: "O_VIS", x: 665, y: 142, w: 180, h: 54, fill: "#b3261e", title: "20 Akta Visum (1736–1737)", sub: "24 jiwa afschrijving (salida-1738)" },
-      { id: "O_LIQ", x: 665, y: 208, w: 180, h: 70, fill: "#495057", title: "Likuidasi 26 Jan 1738", sub: "172 Batavia (De Boot) + 67 Padang (40 pria)" },
+      { id: "O_ROTE", col: 2, x: 786, y: 62, w: 14, h: 32, fill: "#1d7a64", title: "Tebus Tunai Rote (1690)", sub: "17 jiwa · 40–50 rx (NA 8494)", align: "right" },
+      { id: "O_EEN", col: 2, x: 786, y: 118, w: 14, h: 58, fill: "#2f6b9a", title: "Eenhoorn → Batavia (1695)", sub: "92 budak · f 6.520:10:10", align: "right" },
+      { id: "O_VIS", col: 2, x: 786, y: 200, w: 14, h: 38, fill: "#b83b35", title: "20 Akta Visum (1736–1737)", sub: "24 jiwa afschrijving (salida-1738)", align: "right" },
+      { id: "O_LIQ", col: 2, x: 786, y: 262, w: 14, h: 108, fill: "#4f5b66", title: "Likuidasi 26 Jan 1738", sub: "172 Batavia (De Boot) + 67 Padang", align: "right" },
     ];
     const sMap = Object.fromEntries(sNodes.map((n) => [n.id, n]));
-    const sFlows = [
-      ["S1682", 0.25, "M_MORT", 0.30, 18, "#b3261e"],
-      ["S1682", 0.72, "M_SAL", 0.14, 14, "#2b6cb0"],
-      ["S1732", 0.20, "M_MORT", 0.62, 10, "#b3261e"],
-      ["S1732", 0.68, "M_SAL", 0.48, 28, "#1d6f5f"],
-      ["S1733", 0.16, "M_MORT", 0.85, 6, "#b3261e"],
-      ["S1733", 0.62, "M_SAL", 0.82, 32, "#6d4c8a"],
-      ["M_SAL", 0.12, "O_ROTE", 0.50, 8, "#1d6f5f"],
-      ["M_SAL", 0.34, "O_EEN", 0.50, 16, "#2b6cb0"],
-      ["M_SAL", 0.56, "O_VIS", 0.50, 12, "#b3261e"],
-      ["M_SAL", 0.80, "O_LIQ", 0.50, 34, "#495057"],
+    const sLinks = [
+      { a: "S1682", b: "M_MORT", qty: 172, lbl: "172 wafat (1682)" },
+      { a: "S1682", b: "M_SAL", qty: 64, lbl: "64 tiba (1682)" },
+      { a: "S1732", b: "M_MORT", qty: 39, lbl: "39 wafat (1732)" },
+      { a: "S1732", b: "M_SAL", qty: 151, lbl: "151 di Salido (1732)" },
+      { a: "S1733", b: "M_MORT", qty: 7, lbl: "7 wafat (1733)" },
+      { a: "S1733", b: "M_SAL", qty: 201, lbl: "201 tiba (1733)" },
+      { a: "M_SAL", b: "O_ROTE", qty: 17, lbl: "17 tebus Rote (1690)" },
+      { a: "M_SAL", b: "O_EEN", qty: 92, lbl: "92 dikirim Batavia (1695)" },
+      { a: "M_SAL", b: "O_VIS", qty: 24, lbl: "24 akta visum (1736–1737)" },
+      { a: "M_SAL", b: "O_LIQ", qty: 239, lbl: "239 kohort likuidasi (1738)" },
     ];
-    const sankeyPaths = sFlows.map(([a, ay, b, by, sw, col]) => {
-      const na = sMap[a], nb = sMap[b];
-      const x1 = na.x + na.w, y1 = na.y + na.h * ay;
-      const x2 = nb.x, y2 = nb.y + nb.h * by;
+    const outSum = {};
+    const inSum = {};
+    for (const l of sLinks) {
+      outSum[l.a] = (outSum[l.a] || 0) + l.qty;
+      inSum[l.b] = (inSum[l.b] || 0) + l.qty;
+    }
+    const outCur = {};
+    const inCur = {};
+    const sankeyGrads = [];
+    const sankeyRibbons = [];
+    const sankeyFlowTags = [];
+    sLinks.forEach((l, idx) => {
+      const na = sMap[l.a];
+      const nb = sMap[l.b];
+      const hA = (l.qty / outSum[l.a]) * na.h;
+      const hB = (l.qty / inSum[l.b]) * nb.h;
+      const y1t = na.y + (outCur[l.a] || 0);
+      const y1b = y1t + hA;
+      outCur[l.a] = (outCur[l.a] || 0) + hA;
+
+      const y2t = nb.y + (inCur[l.b] || 0);
+      const y2b = y2t + hB;
+      inCur[l.b] = (inCur[l.b] || 0) + hB;
+
+      const x1 = na.x + na.w;
+      const x2 = nb.x;
       const mx = (x1 + x2) / 2;
-      return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-opacity="0.34"></path>`;
-    }).join("");
-    const sankeyRects = sNodes.map((n) => `<g>
-      <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${n.fill}" opacity="0.92"></rect>
-      <text x="${n.x + 10}" y="${n.y + 21}" font-size="11" font-weight="700" fill="#fff">${esc(n.title)}</text>
-      <text x="${n.x + 10}" y="${n.y + 38}" font-size="9.5" fill="#f1f3f5">${esc(n.sub)}</text>
+      const gid = `skGrad_${idx}`;
+      sankeyGrads.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="0" x2="${x2}" y2="0"><stop offset="0%" stop-color="${na.fill}"/><stop offset="100%" stop-color="${nb.fill}"/></linearGradient>`);
+      const d = `M ${x1} ${y1t.toFixed(1)} C ${mx} ${y1t.toFixed(1)}, ${mx} ${y2t.toFixed(1)}, ${x2} ${y2t.toFixed(1)} L ${x2} ${y2b.toFixed(1)} C ${mx} ${y2b.toFixed(1)}, ${mx} ${y1b.toFixed(1)}, ${x1} ${y1b.toFixed(1)} Z`;
+      sankeyRibbons.push(`<path class="sankey-ribbon" d="${d}" fill="url(#${gid})"><title>${esc(l.lbl)}</title></path>`);
+
+      const midX = (x1 + x2) / 2;
+      const midY = (y1t + y1b + y2t + y2b) / 4;
+      sankeyFlowTags.push(`<g pointer-events="none"><rect x="${midX - 15}" y="${midY - 8}" width="30" height="16" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/><text x="${midX}" y="${midY + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${l.qty}</text></g>`);
+    });
+
+    const sankeyGuides = [
+      { x: 235, lbl: "1 · PEMBELIAN & KAPAL" },
+      { x: 521, lbl: "2 · PENYUSUTAN LAUT & SALIDO" },
+      { x: 793, lbl: "3 · KELUARAN BUKU (1690–1738)" },
+    ].map((g) => `<g>
+      <line x1="${g.x}" y1="44" x2="${g.x}" y2="394" stroke="var(--line)" stroke-dasharray="3 4" stroke-width="1"/>
+      <text x="${g.x}" y="26" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">${g.lbl}</text>
     </g>`).join("");
 
+    const sankeyRects = sNodes.map((n) => {
+      let lblHtml = "";
+      if (n.align === "left") {
+        lblHtml = `
+          <text x="${n.x - 10}" y="${n.y + n.h / 2 - 4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">${esc(n.title)}</text>
+          <text x="${n.x - 10}" y="${n.y + n.h / 2 + 12}" text-anchor="end" font-size="10.5" fill="var(--muted)">${esc(n.sub)}</text>`;
+      } else if (n.align === "right") {
+        lblHtml = `
+          <text x="${n.x + n.w + 10}" y="${n.y + n.h / 2 - 4}" text-anchor="start" font-size="12" font-weight="700" fill="var(--ink)">${esc(n.title)}</text>
+          <text x="${n.x + n.w + 10}" y="${n.y + n.h / 2 + 12}" text-anchor="start" font-size="10.5" fill="var(--muted)">${esc(n.sub)}</text>`;
+      } else {
+        const ty = n.id === "M_MORT" ? n.y - 24 : n.y + n.h + 18;
+        lblHtml = `
+          <text x="${n.x + n.w / 2}" y="${ty}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">${esc(n.title)}</text>
+          <text x="${n.x + n.w / 2}" y="${ty + 14}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(n.sub)}</text>`;
+      }
+      return `<g>
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${n.fill}"></rect>
+        ${lblHtml}
+      </g>`;
+    }).join("");
+
     host.innerHTML = `
-      <section id="e0-sankey" style="margin-top:14px">
-        <h3>Pencacahan Arus Manusia yang Diperbudak (Sankey Kohort 1682–1738)</h3>
-        <p style="margin:6px 0 8px">Dalam pembukuan VOC, tubuh manusia yang diperbudak dicacah secara berlapis dari harga pembelian per kepala (<i>coppen</i>) hingga penyusutan di laut dan penghapusan buku (<i>afschrijving</i>). Diagram ini menelusuri kohort pelayaran langsung dari Madagaskar ke Pantai Barat Sumatra—termasuk pelayaran langsung kapal <b><i>Binnenwijzend</i> (1732)</b> dari Teluk Boina di bawah Kapten Willem Hendriksen (<code>NA 11257 × 8526_0638</code>)—serta arus keluar penebusan dan likuidasi. <b>Catatan epistemik:</b> angka tiap kohort (1682, 1732, 1733, 1738) berasal dari tahun berbeda dan <b>tidak dijumlahkan</b> menjadi satu populasi serentak.</p>
-        <div class="table-wrap" style="padding:10px;margin-bottom:10px">
-          <svg id="sankeyEnslavedSvg" width="100%" viewBox="0 0 ${skW} ${skH}" role="img" aria-label="Diagram Sankey pencacahan budak Tambang Salido 1682-1738">${sankeyPaths}${sankeyRects}</svg>
+      <section id="e0-sankey" class="ak-card">
+        <div class="ak-card-head">
+          <div>
+            <h3>Pencacahan Arus Manusia yang Diperbudak (Sankey Kohort 1682–1738)</h3>
+            <p class="box-sub">Pelayaran langsung Madagaskar (termasuk <b><i>Binnenwijzend</i> 1732</b> di Boina, <code>NA 11257</code>) hingga penyusutan laut, tebus tunai, 20 akta <i>visum</i>, dan likuidasi 1738. <b>Catatan epistemik:</b> angka antar-tahun berbeda <b>tidak dijumlahkan</b> menjadi populasi serentak.</p>
+          </div>
+        </div>
+        <div class="sankey-frame">
+          <svg id="sankeyEnslavedSvg" width="100%" viewBox="0 0 ${skW} ${skH}" role="img" aria-label="Diagram Sankey pencacahan budak Tambang Salido 1682-1738">
+            <defs>${sankeyGrads.join("")}</defs>
+            ${sankeyGuides}${sankeyRibbons}${sankeyRects}${sankeyFlowTags.join("")}
+          </svg>
         </div>
       </section>
 
-      <section id="e0-nias" style="margin-top:18px">
-        <h3>Skema Pengadaan Budak Nias, Kontrak Penguasa Lokal, &amp; Rujukan Sumber Luar</h3>
-        <div class="boundary-box" style="margin-bottom:10px">
-          <p style="margin:0 0 8px"><b>Bagaimana skema budak Nias dan apakah VOC menjalin hubungan dengan penguasa di Nias?</b> Ya—arsip <i>Corpus Diplomaticum</i> dan <i>Generale Missiven</i> menunjukkan bahwa pengadaan budak Nias bertumpu pada kombinasi kontrak proteksi politik dengan raja/regenten Nias serta jaringan perantara Padang:</p>
-          <ol style="margin:0 0 8px 18px;padding:0">
-            <li><b>1668–1669 (Kontrak Proteksi Awal):</b> Ancaman serangan perbudakan dari Aceh mendorong kepala-kepala negeri di Nias Utara, Nias Selatan, dan Kepulauan Hinako mencari perjanjian perlindungan ke pos VOC di Padang.</li>
-            <li><b>1675–1680-an (Tiga Kanal Pengadaan Paralel, <code>GM IV</code> L497, L11564, L15891):</b> VOC mengirim kapal <i>opkoop</i> langsung dari Padang dengan modal barang/uang (mis. <code>f 11.178:13:1</code>), memberi lisensi dagang budak (<i>gelicenteert tot den slavenhandel</i>) kepada <b>tiga warga Tionghoa Padang</b>, serta membeli melalui perantara Melayu dengan tarif sekitar <code>f 36–40</code> per jiwa.</li>
-            <li><b>Januari–Mei 1693 (Ekspedisi Vaandrig Joannes Sas, <code>CD IV</code> <code>DIL–DLVI</code>, hlm. 13–54):</b> Joannes Sas berlayar dari Padang–Air Bangis–Baros ke <i>Goenoeng Sitoli</i>, merebut kubu Aceh (<i>pagger</i>) di <i>Gido</i>, lalu menandatangani <b>7 traktat resmi</b>—antara lain dengan <b>Radja Sillibo</b> dan para regentennya (<code>26 April 1693</code>) serta 8 desa <i>Kleyn Gido</i> (<code>2–3 Mei 1693</code>). Kontrak-kontrak itu mencatat bahwa hasil utama Nias <i>"meest bestaet in slaven en levensmiddelen"</i>, mematok monopoli pembelian budak bagi VOC, dan mewajibkan penguasa Nias mengembalikan budak maupun orang bebas pelarian (<i>"vrye off slaven, quamen weg te loopen"</i>).</li>
-            <li><b>1733 (Krisis &amp; Peralihan di Baros, <code>RVJ-04/05</code>):</b> Setelah pelarian 7 budak pembakaran kapur asal Nias (<i>Silen</i> &amp; <i>Tintinde</i>) yang membajak perahu kembali ke Nias, Dewan Padang menghentikan pengiriman budak ke Baros dan beralih menyewa <b>10 <i>vrije Niassers</i></b> (pekerja Nias merdeka) di bawah mandor merdeka.</li>
-          </ol>
-          <p style="margin:0"><b>Rujukan Silang Sumber Luar (<code>dataverse.nl</code>, ESTA / IISH, &amp; Thiébaut 2015):</b> Pencarian langsung pada <code>dataverse.nl</code> belum memuat log mentah Tambang Salido atau kapal <i>Binnewijsend</i>. Data kuantitatif lintas-samudra dan studi mikro pelayaran 1732 terhubung ke proyek <b>Exploring Slave Trade in Asia (ESTA, IISH Amsterdam)</b>, riset <b>Rafaël Thiébaut (2015)</b> (<i>"De Madagascar à Sumatra : une route négrière peu commune. Le voyage du navire Binnenwijzend de la VOC en 1732"</i> berbasis <code>NA 1.04.02 inv. 11257</code>, yang menguraikan negosiasi Kapten Willem Hendriksen dengan Kerajaan Sakalava di Boina melalui makelar <i>Don Jan Sandpinder</i> dan <i>Crismis</i>), serta korpus <b>GLOBALISE / Nationaal Archief</b>.</p>
+      <section id="e1-neraca" class="ak-card">
+        <div class="ak-card-head">
+          <div>
+            <h3>E1 &middot; Deret Waktu Neraca &amp; Sewa Tambang Salido (1674–1738 &middot; ${me.length} Baris)</h3>
+            <p class="box-sub">Hijau = nilai jual / aset (<i>Effecten</i>) / transfer; Merah = kerugian / <i>lastpost</i> / defisit (satuan ribu gulden, tidak dijumlahkan lintas tahun).</p>
+          </div>
         </div>
-      </section>
-
-      <section id="e1-neraca" style="margin-top:16px">
-        <h3>E1 · Deret Waktu Neraca &amp; Sewa Tambang Salido (1674–1738 · ${me.length} Baris)</h3>
-        <p style="margin:4px 0 8px">Pembukuan tambang VOC memisahkan neraca aset akumulatif (<i>wesentlijke Effecten</i>, <code>f 529.078:4:4</code> pada 1687) dari akun beban berjalan (<i>lastpost</i>) tanpa kalkulasi depresiasi modern. Ketika defisit berulang membesar hingga tutup buku 1733 (<code>f 171.441:14:8</code>) dan likuidasi 1738 (<code>f 40.635:1:-</code>), VOC beralih dari operasi padat modal budak ke kontrak sewa tahunan bagi elite lokal (<code>80 rd/th</code> pada 1720 menjadi <code>160 rd/th</code> pada 1738).</p>
-        <p class="mono-meta">Hijau = nilai jual / aset (Effecten) / transfer; Merah = kerugian / lastpost / defisit (satuan ribu gulden, tidak dijumlahkan lintas tahun).</p>
-        <div class="table-wrap" style="padding:10px;margin-bottom:10px">
+        <div class="sankey-frame" style="margin-bottom:10px">
           <svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tonggak neraca Tambang Salido 1674-1738">${svgBars}</svg>
         </div>
-        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tahun &amp; Cakupan</th><th>Metrik</th><th>Pendapatan / Aset</th><th>Beban</th><th>Saldo / Kuantitas</th><th>Catatan &amp; Sumber</th></tr></thead><tbody>${e1Rows}</tbody></table></div>
+        <details class="ak-inline-details">
+          <summary>Lihat Tabel Lengkap Neraca E1 (${me.length} baris 1674–1738)</summary>
+          <div class="ak-disclosure-inner">
+            <p class="box-sub" style="margin-bottom:10px">Pembukuan tambang VOC memisahkan neraca aset akumulatif (<i>wesentlijke Effecten</i>, <code>f 529.078:4:4</code> pada 1687) dari akun beban berjalan (<i>lastpost</i>) sebelum beralih ke sewa tahunan (<code>80–160 rd/th</code>).</p>
+            <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tahun &amp; Cakupan</th><th>Metrik</th><th>Pendapatan / Aset</th><th>Beban</th><th>Saldo / Kuantitas</th><th>Catatan &amp; Sumber</th></tr></thead><tbody>${e1Rows}</tbody></table></div>
+          </div>
+        </details>
       </section>
-      <section id="e2-visum" style="margin-top:22px">
-        <h3>E2 · Register 20 Akta Visum Forensik &amp; Afschrijving Budak (1736–1737 · ${vis.length} Akta, ${totalSubjects} Jiwa)</h3>
-        <p style="margin:4px 0 8px">Menjelang likuidasi Januari 1738, penghapusan aset tubuh manusia dari buku tambang (<i>afschrijving</i>) tidak cukup dicatat sepihak oleh kepala tambang Johan Andreas Bollmann. Setiap kematian—serta pelarian <i>Loeppo</i> asal Malabar (<code>VIS-13</code>)—wajib dilegalisasi lewat akta notarial panitera Christoffel Stigehuijs bersama visum ahli bedah (Thomas Wildschut, Christiaan August Müller, dan Jan Barents Lont) yang menyatakan tiadanya sebab kekerasan luar.</p>
-        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tanggal Akta</th><th>Subjek &amp; Asal</th><th>Pemeriksa &amp; Panitera</th><th>Sebab &amp; Fungsi Akuntansi</th><th>Kutipan Naskah (<code>salida-1738.md</code>)</th></tr></thead><tbody>${e2Rows}</tbody></table></div>
-      </section>
-      <section id="e3-piutang" style="margin-top:22px">
-        <h3>E3 · Buku Piutang &amp; Kontrak Fiskal Elite Lokal (1681–1762 · ${debts.length} Entri)</h3>
-        <p style="margin:4px 0 8px">Pembukuan Pulau Cingkuk bekerja sebagai mekanisme penguncian utang (<i>settling-up mechanism</i>): hak atas upeti tahunan (<i>gerechtigheid</i>) Indrapura dan Majutta disita sepihak (<i>vereffening</i>) untuk biaya perang sementara pokok utang lama <code>f 3.427:10:-</code> tetap dipertahankan di sisi debit. Pola tunggakan ini berlanjut ke elite Painan–Salido–Sungai Pagu (<i>Dato Siri Nara</i>, <i>Radja Carbouw</i>) hingga daftar <i>boedel</i> 1762 (<code>5.116 rx</code>).</p>
-        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tahun</th><th>Pihak Lokal</th><th>Jenis &amp; Nominal</th><th>Mekanisme Pembukuan &amp; Dampak Politik</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e3Rows}</tbody></table></div>
-      </section>
-      <section id="e4-aset" style="margin-top:22px">
-        <h3>E4 · Inventaris Aset Tetap, Consumptie Bahan, &amp; Likuidasi Perkakas (1682–1741 · ${assets.length} Entri)</h3>
-        <p style="margin:4px 0 8px">Di luar upah dan catuan beras, buku tambang mencatat bahan peledak (<i>buskruit</i>), timah, arang, dan perak murni uji pada buku terpisah (<i>mijns consumptie boeckje</i>) serta aset fisik terowongan (<i>Princenstolle</i>, <i>Van Cloon</i>, rumah sakit Cingkuk). Saat penutupan 1738, pagar pertahanan (<i>bepaggering</i>) sengaja dibongkar dan diratakan sebelum pos pengawasan digeser ke <b>Kroonenburg</b>.</p>
-        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Kategori</th><th>Item / Infrastruktur</th><th>Kuantitas / Nilai</th><th>Perlakuan Akuntansi</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e4Rows}</tbody></table></div>
-      </section>
-      <section id="e5-assay" style="margin-top:22px">
-        <h3>E5 · Standar Assay Kadar Bijih &amp; Konversi Kurs Moneter VOC</h3>
-        <p style="margin:4px 0 8px">Audit angka pembukuan Salido memerlukan pemetaan konversi antara satuan rekening Eropa (<i>gulden:stuivers:penningen</i>), koin sirkulasi Hindia (<i>rijksdaalder</i> + agio <i>opgelt</i> 4 <i>stuivers</i>, <i>paijement</i>, <i>ducaton</i>), serta bobot pengujian logam mulia (<i>Centner–Pond–Mark–Loth–Grein</i>) yang menjelaskan disparitas kurs leleh Batavia vs Amsterdam 1679 dan anomali aritmetika juru tulis <code>AN-001..AN-005</code>.</p>
-        <div class="table-wrap" style="margin-bottom:12px"><table class="ledger-table"><thead><tr><th>Satuan Moneter</th><th>Subdivisi / Kurs</th><th>Konteks Pembukuan VOC</th><th>Rujukan</th></tr></thead><tbody>${e5CurRows}</tbody></table></div>
-        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Standar Bobot / Tarif Assay</th><th>Definisi Rasio</th><th>Penerapan di Salido</th><th>Tautan Anomali</th></tr></thead><tbody>${e5AsyRows}</tbody></table></div>
-      </section>
+
+      <details id="e0-nias" class="ak-disclosure">
+        <summary>
+          <span><strong>Skema Pengadaan Budak Nias, 7 Kontrak 1693, &amp; Rujukan Sumber Luar (ESTA / IISH)</strong><small>4 tahap pengadaan (1668–1733), Radja Sillibo, &amp; studi Thi&eacute;baut (2015)</small></span>
+          <span class="badge">1668–1733</span>
+        </summary>
+        <div class="ak-disclosure-body">
+          <p style="margin:0 0 8px"><b>Bagaimana skema budak Nias dan apakah VOC menjalin hubungan dengan penguasa di Nias?</b> Arsip <i>Corpus Diplomaticum</i> dan <i>Generale Missiven</i> menunjukkan pengadaan budak Nias bertumpu pada kontrak proteksi politik dengan raja/regenten Nias serta perantara Padang:</p>
+          <ol style="margin:0 0 10px 18px;padding:0;display:grid;gap:6px">
+            <li><b>1668–1669 (Kontrak Proteksi Awal):</b> Ancaman serangan perbudakan dari Aceh mendorong kepala negeri Nias Utara, Nias Selatan, dan Hinako mencari perjanjian perlindungan ke pos VOC Padang.</li>
+            <li><b>1675–1680-an (Tiga Kanal Pengadaan Paralel, <code>GM IV</code> L497, L11564, L15891):</b> Kapal <i>opkoop</i> langsung dari Padang (mis. <code>f 11.178:13:1</code>), lisensi dagang budak bagi tiga warga Tionghoa Padang, serta perantara Melayu sekitar <code>f 36–40</code> per jiwa.</li>
+            <li><b>Januari–Mei 1693 (Ekspedisi Vaandrig Joannes Sas, <code>CD IV</code> <code>DIL–DLVI</code>, hlm. 13–54):</b> Penandatanganan <b>7 traktat resmi</b>—termasuk dengan <b>Radja Sillibo</b> (<code>26 April 1693</code>) dan 8 desa <i>Kleyn Gido</i> (<code>2–3 Mei 1693</code>)—yang mematok monopoli pembelian budak dan pengembalian pelarian.</li>
+            <li><b>1733 (Krisis &amp; Peralihan di Baros, <code>RVJ-04/05</code>):</b> Pasca-pelarian 7 budak pembakaran kapur asal Nias, Dewan Padang menghentikan pengiriman budak ke Baros dan menyewa <b>10 <i>vrije Niassers</i></b> (pekerja Nias merdeka).</li>
+          </ol>
+          <p style="margin:0"><b>Rujukan Silang Sumber Luar (<code>dataverse.nl</code>, ESTA / IISH, &amp; Thi&eacute;baut 2015):</b> Terhubung ke proyek <b>ESTA (IISH Amsterdam)</b>, riset <b>Rafa&euml;l Thi&eacute;baut (2015)</b> atas pelayaran <i>Binnenwijzend</i> 1732 (<code>NA 1.04.02 inv. 11257</code>, Boina, <i>Don Jan Sandpinder</i> &amp; <i>Crismis</i>), serta <b>GLOBALISE</b>.</p>
+        </div>
+      </details>
+
+      <details id="e2-visum" class="ak-disclosure">
+        <summary>
+          <span><strong>E2 &middot; Register 20 Akta <i>Visum</i> Forensik &amp; <i>Afschrijving</i> Budak (1736–1737)</strong><small>Legalisasi notarial Christoffel Stigehuijs &amp; 3 ahli bedah menjelang likuidasi 1738</small></span>
+          <span class="badge">${vis.length} akta &middot; ${totalSubjects} jiwa</span>
+        </summary>
+        <div class="ak-disclosure-body">
+          <p class="box-sub" style="margin:0 0 10px">Penghapusan aset tubuh manusia dari buku tambang wajib dilegalisasi lewat akta notarial dan visum ahli bedah (Thomas Wildschut, Christiaan August M&uuml;ller, Jan Barents Lont), termasuk pelarian <i>Loeppo</i> asal Malabar (<code>VIS-13</code>).</p>
+          <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tanggal Akta</th><th>Subjek &amp; Asal</th><th>Pemeriksa &amp; Panitera</th><th>Sebab &amp; Fungsi Akuntansi</th><th>Kutipan Naskah (<code>salida-1738.md</code>)</th></tr></thead><tbody>${e2Rows}</tbody></table></div>
+        </div>
+      </details>
+
+      <details id="e3-piutang" class="ak-disclosure">
+        <summary>
+          <span><strong>E3 &middot; Buku Piutang &amp; Kontrak Fiskal Elite Lokal (1681–1762)</strong><small>Mekanisme <i>settling-up</i>, penyitaan <i>gerechtigheid</i> Indrapura, &amp; tunggakan elite Salido</small></span>
+          <span class="badge">${debts.length} entri</span>
+        </summary>
+        <div class="ak-disclosure-body">
+          <p class="box-sub" style="margin:0 0 10px">Pembukuan Pulau Cingkuk menahan hak upeti tahunan (<i>gerechtigheid</i>) Indrapura dan Majutta (<i>vereffening</i>) sambil menjaga pokok utang debit dan mencatat tunggakan elite Painan–Salido–Sungai Pagu.</p>
+          <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Tahun</th><th>Pihak Lokal</th><th>Jenis &amp; Nominal</th><th>Mekanisme Pembukuan &amp; Dampak Politik</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e3Rows}</tbody></table></div>
+        </div>
+      </details>
+
+      <details id="e4-aset" class="ak-disclosure">
+        <summary>
+          <span><strong>E4 &middot; Inventaris Aset Tetap, <i>Consumptie</i> Bahan, &amp; Likuidasi Perkakas (1682–1741)</strong><small>Terowongan tambang, mesiu, rumah sakit Cingkuk, &amp; perataan <i>bepaggering</i> 1738</small></span>
+          <span class="badge">${assets.length} entri</span>
+        </summary>
+        <div class="ak-disclosure-body">
+          <p class="box-sub" style="margin:0 0 10px">Buku terpisah (<i>mijns consumptie boeckje</i>) mencatat mesiu, timah, arang, perak murni uji, aset terowongan (<i>Princenstolle</i>, <i>Van Cloon</i>), hingga pembongkaran pagar 1738 sebelum pos digeser ke <b>Kroonenburg</b>.</p>
+          <div class="table-wrap"><table class="ledger-table"><thead><tr><th>ID &amp; Kategori</th><th>Item / Infrastruktur</th><th>Kuantitas / Nilai</th><th>Perlakuan Akuntansi</th><th>Status &amp; Sumber</th></tr></thead><tbody>${e4Rows}</tbody></table></div>
+        </div>
+      </details>
+
+      <details id="e5-assay" class="ak-disclosure">
+        <summary>
+          <span><strong>E5 &middot; Standar <i>Assay</i> Kadar Bijih &amp; Konversi Kurs Moneter VOC</strong><small>Gulden:stuiver:penning, rijksdaalder, agio opgelt, &amp; Centner–Pond–Mark–Loth–Grein</small></span>
+          <span class="badge">${curList.length + asyList.length} standar</span>
+        </summary>
+        <div class="ak-disclosure-body">
+          <p class="box-sub" style="margin:0 0 10px">Pemetaan konversi satuan rekening Eropa, koin sirkulasi Hindia, serta bobot uji logam mulia yang menjelaskan disparitas leleh Batavia vs Amsterdam 1679 dan anomali <code>AN-001..AN-005</code>.</p>
+          <div class="table-wrap" style="margin-bottom:12px"><table class="ledger-table"><thead><tr><th>Satuan Moneter</th><th>Subdivisi / Kurs</th><th>Konteks Pembukuan VOC</th><th>Rujukan</th></tr></thead><tbody>${e5CurRows}</tbody></table></div>
+          <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Standar Bobot / Tarif Assay</th><th>Definisi Rasio</th><th>Penerapan di Salido</th><th>Tautan Anomali</th></tr></thead><tbody>${e5AsyRows}</tbody></table></div>
+        </div>
+      </details>
       ${renderIishComparativeSection()}
     `;
+
+    ($("panel-akuntansi") || host).querySelectorAll('a[href^="#e"]').forEach((lnk) => {
+      lnk.addEventListener("click", () => {
+        const tgt = document.querySelector(lnk.getAttribute("href"));
+        if (tgt && tgt.tagName === "DETAILS") tgt.open = true;
+      });
+    });
   }
 
   function renderIishComparativeSection() {
@@ -2369,27 +2445,32 @@
       )
       .join("");
     return `
-      <section id="e6-iish-dataverse" style="margin-top:22px">
-        <h3>E6 · Komparasi Sumber Luar DataverseNL / ESTA–IISH (<code>doi:10.34894/JPJJ0M</code> &amp; <code>ZXZNLL</code>)</h3>
-        <div class="boundary-box" style="margin-bottom:10px">
-          <p style="margin:0 0 6px"><b>Stratifikasi Harga Beli Budak BGB/VOC (Gulden Belanda/jiwa, <code>doi:10.34894/JPJJ0M</code>):</b> <b>Madagaskar Borongan VOC (1677–1686)</b> (${esc(fmtStats(st.madagascar_voc_wholesale_1677_1686))}) · <b>Nias (1679–1700)</b> (${esc(fmtStats(st.nias_dutch_fl_per_person))}) · <b>Padang Era Tambang VOC (1675–1700)</b> (${esc(fmtStats(st.padang_voc_mine_era_1675_1700))}) · <b>Padang Pasca-Tambang Swasta (1750–1780)</b> (${esc(fmtStats(st.padang_post_mine_private_1750_1780))}).</p>
-          <p style="margin:0 0 6px"><b>Peringatan Metodologis (Anti-Bias Agregasi):</b> ${esc(st.critical_methodological_note || "")}</p>
-          <p style="margin:0 0 6px"><b>Kontras Biaya Pemeliharaan Tahunan:</b> ${esc(cmp.note || "")}</p>
-          <p style="margin:0"><b>Dataset Terbatas (Agenda Konsultasi IISH Amsterdam):</b> Tiga dataset Madagaskar/VOC di DataverseNL masih berstatus <code>restricted=True</code> (<i>Jane Hooper</i> <code>doi:10.34894/CWOEDA</code>, <i>Rafaël Thiébaut</i> <code>doi:10.34894/BTZ0NE</code>, dan <i>VOC References</i> <code>doi:10.34894/16PABV</code>) dan dicatat sebagai prioritas akses saat kunjungan riset.</p>
+      <details id="e6-iish-dataverse" class="ak-disclosure">
+        <summary>
+          <span><strong>E6 &middot; Komparasi Sumber Luar DataverseNL / ESTA–IISH (<code>JPJJ0M</code> &amp; <code>ZXZNLL</code>)</strong><small>Stratifikasi harga beli BGB/VOC di Madagaskar, Nias, &amp; Padang serta pelayaran 1677–1780</small></span>
+          <span class="badge">IISH Dataverse</span>
+        </summary>
+        <div class="ak-disclosure-body">
+          <div class="boundary-box" style="margin-bottom:12px">
+            <p style="margin:0 0 6px"><b>Stratifikasi Harga Beli Budak BGB/VOC (Gulden Belanda/jiwa, <code>doi:10.34894/JPJJ0M</code>):</b> <b>Madagaskar Borongan VOC (1677–1686)</b> (${esc(fmtStats(st.madagascar_voc_wholesale_1677_1686))}) · <b>Nias (1679–1700)</b> (${esc(fmtStats(st.nias_dutch_fl_per_person))}) · <b>Padang Era Tambang VOC (1675–1700)</b> (${esc(fmtStats(st.padang_voc_mine_era_1675_1700))}) · <b>Padang Pasca-Tambang Swasta (1750–1780)</b> (${esc(fmtStats(st.padang_post_mine_private_1750_1780))}).</p>
+            <p style="margin:0 0 6px"><b>Peringatan Metodologis (Anti-Bias Agregasi):</b> ${esc(st.critical_methodological_note || "")}</p>
+            <p style="margin:0 0 6px"><b>Kontras Biaya Pemeliharaan Tahunan:</b> ${esc(cmp.note || "")}</p>
+            <p style="margin:0"><b>Dataset Terbatas (Agenda Konsultasi IISH Amsterdam):</b> Tiga dataset Madagaskar/VOC di DataverseNL masih berstatus <code>restricted=True</code> (<i>Jane Hooper</i> <code>doi:10.34894/CWOEDA</code>, <i>Rafaël Thiébaut</i> <code>doi:10.34894/BTZ0NE</code>, dan <i>VOC References</i> <code>doi:10.34894/16PABV</code>).</p>
+          </div>
+          <div class="table-wrap" style="margin-bottom:12px">
+            <table class="ledger-table">
+              <thead><tr><th>Tahun</th><th>Wilayah (IISH)</th><th>Jumlah</th><th>Harga Asli</th><th>Dutch fl/jiwa</th><th>Sumber Arsip (JPJJ0M)</th></tr></thead>
+              <tbody>${sampleRows}</tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead><tr><th>Boekjaar</th><th>Kapal (BGB)</th><th>Rute</th><th>Jumlah</th><th>Dutch fl/jiwa</th></tr></thead>
+              <tbody>${bgbRows}</tbody>
+            </table>
+          </div>
         </div>
-        <div class="table-wrap" style="margin-bottom:12px">
-          <table class="ledger-table">
-            <thead><tr><th>Tahun</th><th>Wilayah (IISH)</th><th>Jumlah</th><th>Harga Asli</th><th>Dutch fl/jiwa</th><th>Sumber Arsip (JPJJ0M)</th></tr></thead>
-            <tbody>${sampleRows}</tbody>
-          </table>
-        </div>
-        <div class="table-wrap">
-          <table class="ledger-table">
-            <thead><tr><th>Boekjaar</th><th>Kapal (BGB)</th><th>Rute</th><th>Jumlah</th><th>Dutch fl/jiwa</th></tr></thead>
-            <tbody>${bgbRows}</tbody>
-          </table>
-        </div>
-      </section>
+      </details>
     `;
   }
 

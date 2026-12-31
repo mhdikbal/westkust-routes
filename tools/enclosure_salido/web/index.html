@@ -7,77 +7,104 @@
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css?v=20261224c" />
+  <link rel="stylesheet" href="style.css?v=20261231b" />
 </head>
 <body>
   <header class="top">
     <div class="top-row">
       <div class="brand">
-        <h1>Enclosure Enclave Salido <span class="tag">korpus × HTR × atlas</span></h1>
+        <h1>Enclosure Enclave Salido <span class="tag">korpus &times; HTR &times; atlas</span></h1>
         <span id="stats" class="stats" aria-live="polite">Memuat korpus...</span>
       </div>
       <div class="top-utils">
-        <a id="link-dashboard" class="util-link" href="../" hidden>← Dashboard Riset</a>
-        <a id="link-graf" class="util-link" href="../graf/?domain=ENCLOSURE_SALIDO&amp;place=PL-TAMBANG_SALIDO" hidden>Graf v2</a>
-        <a id="link-ranji-3d" class="util-link" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Ranji 3D ↗</a>
+        <a id="link-dashboard" class="util-link" href="../" hidden>&larr; Dashboard</a>
+        <a id="link-graf" class="util-link" href="../graf/?domain=ENCLOSURE_SALIDO&amp;place=PL-TAMBANG_SALIDO" hidden><svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="8" cy="12" r="2"/><path d="M5.7 5.2L10.3 5.2M4.9 5.8L7.1 10.2M11.1 5.8L8.9 10.2"/></svg>Graf v2</a>
+        <a id="link-ranji-3d" class="util-link" href="http://127.0.0.1:8091/" target="_blank" rel="noopener"><svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z"/><path d="M8 8V14.5M8 8L13.5 4.7M8 8L2.5 4.7"/></svg>Ranji 3D &nearr;</a>
         <a id="link-signout" class="util-link" href="/atlas/accounts/signout/" hidden>Keluar</a>
-        <button id="btn-toggle-hero" class="util-btn" type="button" aria-pressed="true" title="Tampilkan atau sembunyikan ringkasan Hero">Ringkasan</button>
-        <button id="btn-toggle-source" class="util-btn" type="button" aria-pressed="false" title="Buka atau tutup panel kutipan sumber asli">Panel Sumber</button>
-        <button id="btn-theme" class="util-btn" type="button" title="Ganti tema terang atau gelap">Gelap</button>
+        <button id="btn-toggle-hero" class="util-btn" type="button" aria-pressed="true" title="Tampilkan atau sembunyikan ringkasan Hero"><svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.5H14"/></svg>Ringkasan</button>
+        <button id="btn-toggle-source" class="util-btn" type="button" aria-pressed="false" title="Buka atau tutup panel kutipan sumber asli"><svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5H10.5L13 5V13.5H3V2.5Z"/><path d="M5.5 7.5H10.5M5.5 10H9"/></svg>Panel Sumber</button>
+        <button id="btn-theme" class="util-btn" type="button" title="Ganti tema terang atau gelap"><svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5"/></svg>Gelap</button>
       </div>
     </div>
 
-    <nav class="top-tabs" role="tablist" aria-label="Ruang kerja Enclosure Salido">
-      <button type="button" role="tab" class="tab-btn active" data-tab="peta" aria-selected="true">Peta Pelayaran</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="faktur" aria-selected="false">Faktur Kapal (DR)</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="uji" aria-selected="false">Uji Silang Sumber</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="potret" aria-selected="false">Potret, Likuidasi &amp; Anomali</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="korpus" aria-selected="false">Korpus Verbatum</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="lapis4" aria-selected="false">4 Lapis Penetapan &amp; Kawin-Mawin</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="rvj" aria-selected="false">Raad van Justitie</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="bifurkasi" aria-selected="false">Bifurkasi dari Bawah</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="misconduct" aria-selected="false">Korupsi &amp; Eksploitasi VOC</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="payroll" aria-selected="false">Buku Gaji &amp; Soldij</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="akuntansi" aria-selected="false">Akuntansi &amp; Aset</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (237)</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="matriks" aria-selected="false">Matriks NA &amp; Glosarium</button>
+    <nav class="top-tabs top-tabs-chunked" role="tablist" aria-label="Ruang kerja Enclosure Salido">
+      <div class="tab-cluster">
+        <span class="tab-cluster-label"><svg class="ui-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5L6 2L10 3.5L14 2V12.5L10 14L6 12.5L2 14V3.5Z"/><path d="M6 2V12.5M10 3.5V14"/></svg>Peta &amp; Pelayaran</span>
+        <div class="tab-cluster-btns">
+          <button type="button" role="tab" class="tab-btn active" data-tab="peta" aria-selected="true">Peta Pelayaran</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="faktur" aria-selected="false">Faktur Kapal (DR)</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="potret" aria-selected="false">Potret &amp; Likuidasi</button>
+        </div>
+      </div>
+      <div class="tab-cluster">
+        <span class="tab-cluster-label"><svg class="ui-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5H13V13.5H3V2.5Z"/><path d="M5.5 6H10.5M5.5 9H10.5M5.5 11.5H8.5"/></svg>Akuntansi &amp; Fiskal</span>
+        <div class="tab-cluster-btns">
+          <button type="button" role="tab" class="tab-btn" data-tab="akuntansi" aria-selected="false">Akuntansi &amp; Aset</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="payroll" aria-selected="false">Buku Gaji &amp; Soldij</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="misconduct" aria-selected="false">Korupsi &amp; Eksploitasi VOC</button>
+        </div>
+      </div>
+      <div class="tab-cluster">
+        <span class="tab-cluster-label"><svg class="ui-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2V13.5M4 13.5H12M3 5.5H13"/><path d="M3 5.5L1.8 9.2H4.2L3 5.5ZM13 5.5L11.8 9.2H14.2L13 5.5Z"/></svg>Masyarakat &amp; Hukum</span>
+        <div class="tab-cluster-btns">
+          <button type="button" role="tab" class="tab-btn" data-tab="lapis4" aria-selected="false">4 Lapis &amp; Kawin-Mawin</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="bifurkasi" aria-selected="false">Bifurkasi dari Bawah</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="rvj" aria-selected="false">Raad van Justitie</button>
+        </div>
+      </div>
+      <div class="tab-cluster">
+        <span class="tab-cluster-label"><svg class="ui-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Verifikasi Arsip</span>
+        <div class="tab-cluster-btns">
+          <button type="button" role="tab" class="tab-btn" data-tab="uji" aria-selected="false">Uji Silang Sumber</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="korpus" aria-selected="false">Korpus Verbatum</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="htr" aria-selected="false">Arsip HTR &amp; GT (248)</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="matriks" aria-selected="false">Matriks NA &amp; Glosarium</button>
+        </div>
+      </div>
     </nav>
   </header>
 
   <div id="epistemicBar" class="ev-legend" role="region" aria-label="Batas epistemik dan lapisan bukti">
-    <span class="ev-legend-title">Lapisan bukti</span>
-    <span class="ev-key ev-key-cetak"><i class="ev-mark ev-mark-cetak" aria-hidden="true"></i>Korpus Cetak &amp; HTR_VERIFIED</span>
-    <span class="ev-key ev-key-voc"><i class="ev-mark ev-mark-voc" aria-hidden="true"></i>VOC 7964 (DOCX)</span>
-    <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (belum cek scan)</span>
+    <span class="ev-legend-title">Filter Lapisan</span>
     <label class="ev-check"><input type="checkbox" id="toggleHtr" checked /> Tampilkan HTR</label>
     <label class="ev-check"><input type="checkbox" id="toggleVoc7964" checked /> Tampilkan VOC 7964</label>
     <span class="ev-legend-note" id="epistemicNote">Angka populasi 1681, 1682, dan 1687 dipisahkan; tidak dijumlahkan.</span>
   </div>
 
-  <!-- HERO ARSIP INTERAKTIF (RINGKAS, DAPAT DIRINGKAS VIA TOMBOL) -->
-  <section id="editorialHero" class="hero-band" aria-label="Ringkasan interaktif korpus dan navigasi fase">
+  <!-- HERO ARSIP RINGKAS DENGAN PROGRESSIVE DISCLOSURE -->
+  <section id="editorialHero" class="hero-band hero-clean" aria-label="Ringkasan interaktif korpus dan navigasi fase">
     <div class="hero-main">
-      <div class="hero-kicker">VOC 1.04.02 · SUMATRA'S WESTKUST · 1670–1788 · CRITICAL ACCOUNTING &amp; FAIR+CARE</div>
+      <div class="hero-kicker">VOC 1.04.02 &middot; SUMATRA'S WESTKUST &middot; 1670–1788 &middot; CRITICAL ACCOUNTING &amp; FAIR+CARE</div>
       <h2 class="hero-title"><i>Calculative Enclosure</i>: Tambang Emas Salido, Sirkuit Budak Samudra Hindia, &amp; Likuidasi 1738</h2>
-      <p class="hero-sub">Eksplorasi terintegrasi atas korpus cetak Batavia, sensus mikro <code>VOC 7964</code>, <b>237 paket bukti HTR &amp; Ground Truth NA</b>, peta inventaris <b>240 bundel arsip</b>, glosarium tambang WNT, dan rekam jejak individu di balik pembukuan kolonial tanpa koreksi sepihak.</p>
+      <p class="hero-sub">Eksplorasi terpadu atas korpus cetak Batavia, sensus mikro <code>VOC 7964</code>, <b>248 paket HTR &amp; Ground Truth NA</b>, serta inventaris <b>240 bundel arsip</b> tanpa penggabungan angka lintas tahun.</p>
       <div class="hero-controls-row">
-        <div class="hero-phases" id="heroPhasePills" role="group" aria-label="Lompat cepat ke fase penelitian">
-          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 0 (1670-1681)">Fase 0 · 1670–1681</button>
-          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 1 (1682-1687)">Fase 1 · 1682–1687</button>
-          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 2 (1688-1735)">Fase 2 · 1688–1735</button>
-          <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 3 (1736-1738)">Fase 3 · Likuidasi 1736–1738</button>
-          <button type="button" class="hero-phase-pill" data-jump-tab="rvj" data-phase="">Pasca-1738 · Peradilan &amp; Testamen</button>
-        </div>
-        <div class="hero-opsi-row" id="heroOpsiPills" role="group" aria-label="Pintasan dataset Opsi A, Opsi B, Opsi C, dan Audit Pegawai VOC">
-          <button type="button" class="hero-opsi-pill" data-opsi="A">Opsi A · 28 OBP + 17 GT</button>
-          <button type="button" class="hero-opsi-pill" data-opsi="B">Opsi B · 11 Neraca + Kolasi + Uji Silang</button>
-          <button type="button" class="hero-opsi-pill" data-opsi="C">Opsi C · 14 Testamen + 39 Jilid</button>
-          <button type="button" class="hero-opsi-pill" data-opsi="MISCONDUCT">Audit Pegawai VOC · 23 Kasus (PB &times; GM &times; HTR)</button>
-        </div>
         <div class="hero-search-wrap">
-          <input type="search" id="heroQuickSearch" placeholder="Cari lintas korpus: Simalaradja, Lijnspossen, Sillida, 3%, afschrijving..." aria-label="Pencarian cepat lintas seluruh lapisan" />
+          <input type="search" id="heroQuickSearch" placeholder="Cari lintas korpus: Simalaradja, Lijnspossen, Sillida, afschrijving..." aria-label="Pencarian cepat lintas seluruh lapisan" />
           <div id="heroQuickResults" class="hero-search-results" hidden></div>
         </div>
+        <details class="hero-disclosure">
+          <summary><svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg>Pintasan Fase 1670–1788, Lapisan Bukti, &amp; Dataset Opsi A–C (klik untuk membuka)</summary>
+          <div class="hero-disclosure-body">
+            <div class="ev-disclosure-keys">
+              <span class="ev-key ev-key-cetak"><i class="ev-mark ev-mark-cetak" aria-hidden="true"></i>Korpus Cetak &amp; HTR_VERIFIED</span>
+              <span class="ev-key ev-key-voc"><i class="ev-mark ev-mark-voc" aria-hidden="true"></i>VOC 7964 (DOCX)</span>
+              <span class="ev-key ev-key-htr"><i class="ev-mark ev-mark-htr" aria-hidden="true"></i>HTR_UNCHECKED (belum cek scan)</span>
+            </div>
+            <div class="hero-phases" id="heroPhasePills" role="group" aria-label="Lompat cepat ke fase penelitian">
+              <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 0 (1670-1681)">Fase 0 &middot; 1670–1681</button>
+              <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 1 (1682-1687)">Fase 1 &middot; 1682–1687</button>
+              <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 2 (1688-1735)">Fase 2 &middot; 1688–1735</button>
+              <button type="button" class="hero-phase-pill" data-jump-tab="htr" data-phase="Fase 3 (1736-1738)">Fase 3 &middot; Likuidasi 1736–1738</button>
+              <button type="button" class="hero-phase-pill" data-jump-tab="rvj" data-phase="">Pasca-1738 &middot; Peradilan &amp; Testamen</button>
+            </div>
+            <div class="hero-opsi-row" id="heroOpsiPills" role="group" aria-label="Pintasan dataset Opsi A, Opsi B, Opsi C, dan Audit Pegawai VOC">
+              <button type="button" class="hero-opsi-pill" data-opsi="A">Opsi A &middot; 28 OBP + 17 GT</button>
+              <button type="button" class="hero-opsi-pill" data-opsi="B">Opsi B &middot; 11 Neraca + Kolasi + Uji Silang</button>
+              <button type="button" class="hero-opsi-pill" data-opsi="C">Opsi C &middot; 14 Testamen + 39 Jilid</button>
+              <button type="button" class="hero-opsi-pill" data-opsi="MISCONDUCT">Audit Pegawai VOC &middot; 23 Kasus</button>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
     <div id="heroMetrics" class="hero-metrics" aria-label="Indikator metrik korpus yang dapat diklik"></div>
@@ -628,16 +655,17 @@
       <!-- TAB 10C: AKUNTANSI ENKLAVE, 20 AKTA VISUM, PIUTANG ELITE, ASET, & STANDAR ASSAY (E1-E5) -->
       <div id="panel-akuntansi" class="tab-panel" role="tabpanel" hidden>
         <div class="boundary-box">
-          <strong>Korpus Akuntansi Enklave Salido (E1–E5):</strong>
-          Menghimpun (E1) deret waktu neraca tambang <code>1674–1738</code> (20 baris), (E2) register penuh <b>20 akta <i>visum</i> forensik &amp; <i>afschrijving</i> budak</b> (<code>1736–1737</code>), (E3) buku piutang &amp; kontrak fiskal elite lokal (<code>1681–1762</code>), (E4) inventaris aset tetap, <i>consumptie</i> bahan, &amp; likuidasi perkakas (<code>1682–1741</code>), serta (E5) standar <i>assay</i> kadar bijih &amp; konversi kurs moneter VOC.
-          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+          <strong>Korpus Akuntansi Enklave Salido (E0–E6):</strong>
+          Sankey arus kohort Madagaskar–Salido, deret neraca (E1), 20 akta <i>visum</i> (E2), piutang elite (E3), aset (E4), <i>assay</i> (E5), dan komparasi ESTA/IISH (E6).
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
             <a class="util-btn" href="#e0-sankey">Sankey Pencacahan Budak</a>
-            <a class="util-btn" href="#e0-nias">Skema Nias &amp; Sumber Luar</a>
-            <a class="util-btn" href="#e1-neraca">E1 · Neraca 1674–1738</a>
-            <a class="util-btn" href="#e2-visum">E2 · 20 Akta Visum</a>
-            <a class="util-btn" href="#e3-piutang">E3 · Piutang Elite</a>
-            <a class="util-btn" href="#e4-aset">E4 · Aset &amp; Consumptie</a>
-            <a class="util-btn" href="#e5-assay">E5 · Assay &amp; Kurs</a>
+            <a class="util-btn" href="#e1-neraca">E1 &middot; Neraca</a>
+            <a class="util-btn" href="#e0-nias">Nias &amp; IISH</a>
+            <a class="util-btn" href="#e2-visum">E2 &middot; 20 Visum</a>
+            <a class="util-btn" href="#e3-piutang">E3 &middot; Piutang</a>
+            <a class="util-btn" href="#e4-aset">E4 &middot; Aset</a>
+            <a class="util-btn" href="#e5-assay">E5 &middot; Assay</a>
+            <a class="util-btn" href="#e6-iish-dataverse">E6 &middot; DataverseNL</a>
           </div>
         </div>
         <div id="akuntansiContent"></div>
@@ -663,6 +691,6 @@
     </aside>
   </main>
 
-  <script src="app.js?v=20261224i"></script>
+  <script src="app.js?v=20261231b"></script>
 </body>
 </html>

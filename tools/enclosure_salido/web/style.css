@@ -1264,3 +1264,227 @@ mark {
     grid-template-columns: 1fr;
   }
 }
+
+/* === Clean Anti-Slop Editorial v2.2 (Chunking, Visual Hierarchy, Progressive Disclosure) === */
+.ui-ico {
+  vertical-align: -2px;
+  margin-right: 5px;
+  flex: none;
+  opacity: 0.85;
+}
+.util-btn, .util-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-color: var(--line);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.top-tabs-chunked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 4px;
+  align-items: flex-end;
+}
+.tab-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+.tab-cluster:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+.tab-cluster-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0 4px;
+}
+.tab-cluster-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.hero-band.hero-clean {
+  padding: 18px 20px;
+  gap: 18px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.hero-clean .hero-title {
+  margin: 4px 0 6px;
+  font-size: 21px;
+  line-height: 1.28;
+}
+.hero-clean .hero-sub {
+  max-width: 72ch;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.hero-disclosure {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 7px 12px;
+  margin-top: 8px;
+}
+.hero-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
+.hero-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.hero-disclosure[open] > summary svg {
+  transform: rotate(180deg);
+}
+.hero-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+}
+.ev-disclosure-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+}
+.tab-panel {
+  padding: 18px 20px 28px;
+}
+.arch-box {
+  padding: 16px 18px;
+  border-radius: 6px;
+}
+.ledger-table th,
+.ledger-table td {
+  padding: 8px 11px;
+}
+@media (max-width: 960px) {
+  .tab-cluster {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+/* === Sankey Publikasi & Tata Ruang Longgar v2.3 === */
+.hero-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(125px, 1fr)) !important;
+  gap: 10px !important;
+  align-content: start;
+}
+.hero-tile {
+  padding: 12px 14px !important;
+  border-radius: 6px !important;
+}
+.tab-panel:not(#panel-peta) {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+}
+#akuntansiContent {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+.ak-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 22px;
+}
+.ak-card-head h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+.sankey-frame {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+}
+.sankey-ribbon {
+  opacity: 0.42;
+  transition: opacity 0.16s ease;
+  cursor: pointer;
+}
+.sankey-ribbon:hover {
+  opacity: 0.82;
+}
+.ak-inline-details {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 8px 12px;
+}
+.ak-inline-details > summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ak-disclosure-inner {
+  margin-top: 10px;
+}
+.ak-disclosure {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 18px;
+}
+.ak-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.ak-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.ak-disclosure > summary strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.ak-disclosure > summary small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.ak-disclosure-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 960px) {
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .tab-panel:not(#panel-peta) {
+    padding: 16px;
+  }
+}
