@@ -12,7 +12,7 @@ const { summary, voyagesGeoJson } = Astro.props as {
 
 <section class="card" id="ocean-map-section">
   <div class="section-head">
-    <h2>1. Peta Arus Diaspora Samudra Hindia–Nusantara (1641–1754)</h2>
+    <h2><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8H14M8 2C9.8 4 10.6 6 10.6 8C10.6 10 9.8 12 8 14C6.2 12 5.4 10 5.4 8C5.4 6 6.2 4 8 2Z"/></svg>1. Peta Arus Diaspora Samudra Hindia–Nusantara (1641–1779)</h2>
     <div class="map-head-meta">
       <span class="meta" id="voyage-count-pill">
         Menampilkan {summary.voyages_count} dari {summary.voyages_count} lintasan · {summary.nodes_count} simpul
@@ -29,8 +29,8 @@ const { summary, voyagesGeoJson } = Astro.props as {
       <button type="button" class="btn" data-stream="COMPARATIVE_EXILE" aria-pressed="false">Pembanding Kaap</button>
     </div>
     <label class="year-ctl">
-      Tahun maksimal: <strong id="year-val">1760</strong>
-      <input id="year-slider" type="range" min="1640" max="1760" value="1760" step="1" />
+      Tahun maksimal: <strong id="year-val">1780</strong>
+      <input id="year-slider" type="range" min="1640" max="1780" value="1780" step="1" />
     </label>
   </div>
 
@@ -107,7 +107,7 @@ const { summary, voyagesGeoJson } = Astro.props as {
       const totalVoyages = allLines.length;
 
       let activeStream = 'ALL';
-      let maxYear = 1760;
+      let maxYear = 1780;
       let map = null;
       let layerGroup = null;
 
@@ -219,7 +219,7 @@ const { summary, voyagesGeoJson } = Astro.props as {
 
       if (slider && yearVal) {
         slider.addEventListener('input', () => {
-          maxYear = parseInt(slider.value, 10) || 1760;
+          maxYear = parseInt(slider.value, 10) || 1780;
           yearVal.textContent = String(maxYear);
           broadcastFilter();
         });
@@ -227,15 +227,15 @@ const { summary, voyagesGeoJson } = Astro.props as {
 
       window.addEventListener('diaspora:reset-filter', () => {
         activeStream = 'ALL';
-        maxYear = 1760;
+        maxYear = 1780;
         filterBtns.forEach((b) => {
           const isAll = b.getAttribute('data-stream') === 'ALL';
           b.classList.toggle('active', isAll);
           b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
         });
         if (slider && yearVal) {
-          slider.value = '1760';
-          yearVal.textContent = '1760';
+          slider.value = '1780';
+          yearVal.textContent = '1780';
         }
         broadcastFilter();
       });

@@ -38,6 +38,21 @@ class Ranji3DV2PipelineTests(unittest.TestCase):
         self.assertGreaterEqual(len(padang["holders"]), 100)
         self.assertGreaterEqual(len(padang["councils"]), 1)
 
+        holder_ids = {h["id"] for h in self.core["holders"]}
+        edge_ids = {e["edge_id"] for e in self.core["edges"]}
+        for hid in (
+            "H:NATAL_1693_RADIA_INDRA_SOUTHAN",
+            "H:BANDAR_X_1700_AYAH_SAPULUAH",
+            "H:AIR_BANGIS_1705_IBU_PATIH_BUBUR",
+            "H:NATAL_1751_BAGINDA_MAHARADJA_LELLO",
+        ):
+            self.assertIn(hid, holder_ids)
+        for i in range(1, 11):
+            self.assertIn(f"KIN:NAT8553:{i:02d}", edge_ids)
+        natal_shard = json.loads((V2 / "out/shards/natal.json").read_text(encoding="utf-8"))
+        natal_ids = {h["id"] for h in natal_shard["holders"]}
+        self.assertIn("H:NATAL_1751_BAGINDA_MAHARADJA_LELLO", natal_ids)
+
     def test_astro_dist_offline_and_vendor_three_present(self):
         self.assertTrue((V2 / "web/dist/vendor/three/three.module.js").is_file())
         self.assertTrue((V2 / "web/dist/data/scene_core.json").is_file())

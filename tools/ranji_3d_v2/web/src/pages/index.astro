@@ -32,7 +32,7 @@ import '../styles/ranji.css';
           <button type="button" data-lens="exile">Pembuangan</button>
           <button type="button" data-lens="archive">Arsip Penuh</button>
         </div>
-        <button type="button" class="hud-btn active" id="btn-tour">Tur 5 Babak</button>
+        <button type="button" class="hud-btn active" id="btn-tour">Tur 6 Babak</button>
         <button type="button" class="hud-btn" id="btn-analytics">Analitik</button>
       </div>
 
@@ -55,7 +55,7 @@ import '../styles/ranji.css';
 
     <aside class="drawer" id="dossier-drawer" aria-label="Dossier Bukti &amp; Tur">
       <div class="drawer-head">
-        <strong id="drawer-title">Tur Cerita 5 Babak</strong>
+        <strong id="drawer-title">Tur Cerita 6 Babak</strong>
         <button type="button" class="hud-btn" id="btn-drawer-close" aria-label="Tutup panel">×</button>
       </div>
       <div class="drawer-body" id="drawer-body"></div>
@@ -81,6 +81,7 @@ import '../styles/ranji.css';
           <button type="button" data-era-yr="1705">III. Regen × Penghulu (1705)</button>
           <button type="button" data-era-yr="1781">IV. Senja VOC (1781)</button>
         </div>
+        <button type="button" class="hud-btn active" id="btn-contours" title="Tampilkan atau sembunyikan garis kontur topografi GPU"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><ellipse cx="8" cy="8" rx="6.5" ry="4.5"/><ellipse cx="8" cy="8" rx="4" ry="2.6"/><circle cx="8" cy="8" r="1.2"/></svg>Kontur</button>
         <button type="button" class="hud-btn" id="btn-reset-cam">Reset Kamera</button>
       </div>
     </footer>
@@ -102,6 +103,7 @@ import '../styles/ranji.css';
     let currentLens: LensMode = 'role';
     let currentLod = 2;
     let currentTheme: ThemeMode = 'dark';
+    let contoursVisible = true;
     let tourIdx = 0;
     let playTimer: number | null = null;
 
@@ -156,7 +158,7 @@ import '../styles/ranji.css';
           <small style="color:var(--muted)">${esc(core.meta.epistemic_notice)}</small>
         </div>
       `;
-      openDrawer('Tur Cerita 5 Babak', html);
+      openDrawer(`Tur Cerita ${chs.length} Babak`, html);
       document.querySelectorAll('[data-tour-i]').forEach((b) =>
         b.addEventListener('click', () => showTourChapter(Number((b as HTMLElement).dataset.tourI || 0))),
       );
@@ -205,7 +207,7 @@ import '../styles/ranji.css';
                 <span class="drawer-badge">${esc(h.period)}</span>
               </div>
               <small style="color:var(--muted)">${esc(h.role_class)} · status: ${esc(h.identity_status)}</small>
-              ${ev ? `<q>${esc(ev.quote)}</q><small style="color:var(--muted)">${esc(ev.locator.volume)} · ${esc(ev.locator.file)}:${ev.locator.line_start}</small>` : ''}
+              ${ev ? `<q>${esc(ev.quote)}</q><small style="color:var(--muted)">${ev.locator.volume ? `${esc(ev.locator.volume)} · ` : ''}${esc(ev.locator.file)}:${esc(ev.locator.lines || ev.locator.line_start || '')}</small>` : ''}
             </div>`;
           })
           .join('');
@@ -325,6 +327,11 @@ import '../styles/ranji.css';
           btn.textContent = '⏸ Jeda';
           playTimer = window.setInterval(() => setYear(currentYear >= 1799 ? 1628 : currentYear + 1), 160);
         }
+      });
+      $('btn-contours')?.addEventListener('click', () => {
+        contoursVisible = !contoursVisible;
+        $('btn-contours')?.classList.toggle('active', contoursVisible);
+        engine.setState({ contours: contoursVisible });
       });
       $('btn-reset-cam')?.addEventListener('click', () => {
         engine.setState({ focusPolity: null, focusHolder: null });

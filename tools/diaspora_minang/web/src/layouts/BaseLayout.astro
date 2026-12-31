@@ -26,20 +26,20 @@ const { title, subtitle } = Astro.props;
     ></script>
     <style is:global>
       :root {
-        --bg: #efe6d5;
-        --bg-grain: #f4ede0;
-        --bg-panel: #faf5ea;
-        --paper-bright: #fffdf8;
-        --paper-manila: #e9dcc2;
-        --paper-manila-dark: #dccab0;
-        --ink: #231e18;
-        --ink-soft: #4e453b;
-        --muted: #6c6154;
-        --line: #c8b89a;
-        --line-soft: #dfd3bd;
+        --bg: #f6f4ef;
+        --bg-grain: #f6f4ef;
+        --bg-panel: #ffffff;
+        --paper-bright: #ffffff;
+        --paper-manila: #f3efe6;
+        --paper-manila-dark: #eae4d7;
+        --ink: #1e1b18;
+        --ink-soft: #48423a;
+        --muted: #6b6358;
+        --line: #e2ddd3;
+        --line-soft: #ede9e0;
         --accent: #8f3d17;
         --accent-2: #1d4e68;
-        --accent-soft: #eadbc3;
+        --accent-soft: #f2ece1;
         --exile: #9e2a2b;
         --rantau: #1d4e68;
         --comp: #9c6615;
@@ -56,16 +56,6 @@ const { title, subtitle } = Astro.props;
         font-family: var(--sans);
         line-height: 1.58;
         background-color: var(--bg);
-        background-image:
-          radial-gradient(rgba(110, 82, 48, 0.06) 1px, transparent 0),
-          repeating-linear-gradient(
-            0deg,
-            rgba(166, 138, 99, 0.03) 0px,
-            rgba(166, 138, 99, 0.03) 1px,
-            transparent 1px,
-            transparent 28px
-          );
-        background-size: 22px 22px, 100% 28px;
       }
 
       h1, h2, h3, .serif {
@@ -76,85 +66,91 @@ const { title, subtitle } = Astro.props;
         font-family: var(--mono);
       }
 
+      .ui-ico {
+        vertical-align: -2px;
+        margin-right: 6px;
+        flex: none;
+        opacity: 0.82;
+      }
+
       .topbar {
-        background: linear-gradient(180deg, #1b221e 0%, #242b26 100%);
+        background: #1d2320;
         color: #f4efe4;
         padding: 14px 24px;
-        border-bottom: 4px double var(--accent);
+        border-bottom: 1px solid #353e38;
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
         align-items: center;
         justify-content: space-between;
-        box-shadow: 0 3px 12px rgba(20, 16, 10, 0.25);
       }
       .topbar h1 {
         margin: 0;
-        font-size: 1.25rem;
+        font-size: 1.22rem;
         font-weight: 700;
-        letter-spacing: 0.02em;
-        color: #fbf5e8;
+        letter-spacing: 0.01em;
+        color: #fbf8f2;
       }
       .topbar .sub {
-        font-size: 0.82rem;
-        color: #d2c7b4;
+        font-size: 0.81rem;
+        color: #cbc3b4;
         margin-top: 2px;
       }
       .nav-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 7px;
+        gap: 6px;
       }
       .nav-links a {
-        color: #e8dfd0;
+        display: inline-flex;
+        align-items: center;
+        color: #e8e2d5;
         text-decoration: none;
-        font-size: 0.81rem;
+        font-size: 0.8rem;
         padding: 5px 10px;
-        border: 1px solid rgba(255, 245, 224, 0.22);
-        border-radius: 4px;
-        transition: background 0.18s ease, border-color 0.18s ease;
+        border: 1px solid rgba(255, 250, 240, 0.18);
+        border-radius: 5px;
+        transition: background 0.15s ease, border-color 0.15s ease;
       }
       .nav-links a:hover {
-        background: rgba(255, 245, 224, 0.12);
-        border-color: rgba(255, 245, 224, 0.45);
+        background: rgba(255, 250, 240, 0.1);
+        border-color: rgba(255, 250, 240, 0.38);
       }
       .nav-links a.active {
         background: var(--accent);
-        border-color: #c56f40;
+        border-color: var(--accent);
         color: #fff;
         font-weight: 600;
       }
 
       .epistemic-bar {
-        background: linear-gradient(90deg, #eadbc3 0%, #f1e5d1 50%, #eadbc3 100%);
+        background: #efebe2;
         border-bottom: 1px solid var(--line);
-        padding: 9px 24px;
-        font-size: 0.82rem;
-        color: #462d18;
+        padding: 8px 24px;
+        font-size: 0.81rem;
+        color: var(--ink-soft);
       }
       .epistemic-bar code {
-        background: rgba(143, 61, 23, 0.1);
+        background: rgba(143, 61, 23, 0.08);
         padding: 1px 5px;
         border-radius: 3px;
-        font-size: 0.78rem;
+        font-size: 0.77rem;
       }
 
       .container {
-        max-width: 1320px;
+        max-width: 1280px;
         margin: 0 auto;
-        padding: 22px 24px 56px;
+        padding: 26px 24px 64px;
         display: grid;
-        gap: 28px;
+        gap: 30px;
       }
 
       .card {
         background: var(--bg-panel);
         border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 20px 22px;
-        box-shadow:
-          0 2px 6px rgba(45, 32, 16, 0.07),
-          inset 0 0 28px rgba(190, 164, 124, 0.12);
+        border-radius: 8px;
+        padding: 24px 26px;
+        box-shadow: 0 1px 3px rgba(30, 25, 18, 0.04);
         position: relative;
       }
 
@@ -162,22 +158,53 @@ const { title, subtitle } = Astro.props;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        align-items: baseline;
+        align-items: center;
         gap: 10px;
-        margin-bottom: 16px;
-        border-bottom: 2px solid var(--line);
-        padding-bottom: 9px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 11px;
       }
       .section-head h2 {
+        display: inline-flex;
+        align-items: center;
         margin: 0;
-        font-size: 1.18rem;
-        color: #1f1a14;
-        letter-spacing: 0.01em;
+        font-size: 1.15rem;
+        color: var(--ink);
+        letter-spacing: 0.005em;
       }
       .section-head .meta {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--muted);
         font-family: var(--mono);
+      }
+
+      .ui-disclosure {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #faf9f5;
+        padding: 9px 14px;
+        margin-top: 14px;
+      }
+      .ui-disclosure > summary {
+        cursor: pointer;
+        list-style: none;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ui-disclosure > summary::-webkit-details-marker {
+        display: none;
+      }
+      .ui-disclosure[open] > summary svg {
+        transform: rotate(180deg);
+      }
+      .ui-disclosure-body {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line);
       }
 
       /* Badges & Stempel Arsip */
@@ -283,85 +310,57 @@ const { title, subtitle } = Astro.props;
         box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
       }
 
-      /* ==========================================================
-         KOMPONEN DOSSIER ARSIP 3D (Tactile Opening Archival Folder)
-         ========================================================== */
+      /* Clean Archival Dossier Cards (Zero AI Slop, Progressive Disclosure) */
       .dossier-folder {
         position: relative;
-        margin-top: 16px;
-        perspective: 1100px;
-        transition: transform 0.2s ease, opacity 0.2s ease;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent-2);
+        border-radius: 6px;
+        background: #ffffff;
+        transition: border-color 0.16s ease;
+      }
+      .dossier-folder[data-stream="EXILE_FORCED"] {
+        border-left-color: var(--exile);
+      }
+      .dossier-folder[data-stream="COMPARATIVE_EXILE"] {
+        border-left-color: var(--comp);
       }
       .dossier-folder.is-hidden {
         display: none;
       }
       .dossier-tab {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 8px;
-        background: var(--paper-manila-dark);
-        border: 1px solid var(--line);
-        border-bottom: none;
-        border-radius: 6px 6px 0 0;
-        padding: 3px 12px 2px;
+        gap: 6px;
+        padding: 8px 14px 0;
         font-family: var(--mono);
-        font-size: 0.71rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        color: #4b3b29;
+        color: var(--muted);
         letter-spacing: 0.04em;
-        margin-left: 10px;
       }
-      .wax-seal {
-        display: inline-block;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
-      }
-      .wax-exile { background: var(--exile); }
-      .wax-rantau { background: var(--rantau); }
-      .wax-comp { background: var(--comp); }
 
       .dossier-flap {
         width: 100%;
         text-align: left;
         cursor: pointer;
-        background: linear-gradient(180deg, var(--paper-manila) 0%, #e1d1b3 100%);
-        border: 1px solid var(--line);
-        border-radius: 0 6px 6px 6px;
-        padding: 13px 16px;
+        background: transparent;
+        border: none;
+        padding: 8px 14px 13px;
         color: var(--ink);
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        transform-origin: top center;
-        transition:
-          transform 0.42s cubic-bezier(0.22, 0.9, 0.32, 1),
-          box-shadow 0.3s ease,
-          border-radius 0.25s ease,
-          background 0.25s ease;
-        box-shadow: 0 2px 5px rgba(40, 28, 12, 0.1);
-        position: relative;
-        z-index: 2;
+        gap: 5px;
       }
       .dossier-flap:hover {
-        background: linear-gradient(180deg, #eee1c8 0%, #e5d5b7 100%);
-        box-shadow: 0 4px 10px rgba(40, 28, 12, 0.14);
-      }
-      .dossier-folder[data-open="true"] .dossier-flap {
-        transform: rotateX(-8deg) translateY(-1px);
-        border-radius: 0 6px 2px 2px;
-        background: linear-gradient(180deg, #dfd0b2 0%, #d4c19e 100%);
-        box-shadow: 0 6px 14px rgba(40, 28, 12, 0.16);
+        background: #fbfaf7;
       }
 
       .dossier-sheet {
         display: grid;
         grid-template-rows: 0fr;
         opacity: 0;
-        transition:
-          grid-template-rows 0.38s cubic-bezier(0.22, 0.9, 0.32, 1),
-          opacity 0.28s ease;
+        transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
       }
       .dossier-folder[data-open="true"] .dossier-sheet {
         grid-template-rows: 1fr;
@@ -371,46 +370,40 @@ const { title, subtitle } = Astro.props;
         overflow: hidden;
       }
       .dossier-paper {
-        background: var(--paper-bright);
-        border: 1px solid var(--line);
-        border-top: none;
+        background: #faf8f4;
+        border-top: 1px solid var(--line);
         border-radius: 0 0 6px 6px;
-        padding: 15px 17px 16px;
-        margin: 0 4px;
-        box-shadow:
-          inset 0 8px 12px -10px rgba(55, 38, 18, 0.35),
-          0 4px 10px rgba(45, 32, 16, 0.08);
+        padding: 13px 15px 15px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 9px;
       }
 
       /* ==========================================================
-         BUKU FOLIO TERBUKA 2 HALAMAN (Open Two-Page Archival Folio)
+         BUKU FOLIO 2 HALAMAN (Clean Two-Page Archival Folio)
          ========================================================== */
       .folio-spread {
         display: grid;
-        grid-template-columns: 360px 1fr;
-        border: 1px solid #b5a17f;
+        grid-template-columns: 330px 1fr;
+        border: 1px solid var(--line);
         border-radius: 6px;
         overflow: hidden;
-        background: var(--paper-bright);
-        box-shadow: 0 6px 18px rgba(38, 28, 14, 0.12);
+        background: #ffffff;
       }
       .folio-page-left {
-        background: linear-gradient(90deg, #f8f2e4 0%, #f5edd9 93%, #e5d8bd 100%);
-        border-right: 1px solid #cbb998;
+        background: #faf8f4;
+        border-right: 1px solid var(--line);
         padding: 16px 18px;
         display: flex;
         flex-direction: column;
         gap: 12px;
       }
       .folio-page-right {
-        background: linear-gradient(90deg, #eee4ce 0%, #fffdf8 4%, #fffdf8 100%);
-        padding: 16px 20px;
+        background: #ffffff;
+        padding: 18px 22px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
       @media (max-width: 900px) {
         .folio-spread {

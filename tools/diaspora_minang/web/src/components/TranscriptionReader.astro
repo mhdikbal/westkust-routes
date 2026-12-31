@@ -32,7 +32,7 @@ const translatedCount = items.filter((it) => Boolean(it.translation_id)).length;
 
 <section class="card" id="transcription-section">
   <div class="section-head">
-    <h2>4. Buku Folio Transkripsi HTR &amp; Terjemahan Paralel (Banda &amp; Pembanding Kaap)</h2>
+    <h2><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5H7.5V13.5H2.5V3.5ZM8.5 3.5H13.5V13.5H8.5V3.5Z"/></svg>4. Buku Folio Transkripsi HTR &amp; Terjemahan Paralel (Banda &amp; Pembanding Kaap)</h2>
     <span class="meta">{items.length} pindaian · {translatedCount} memiliki terjemahan kerja Indonesia [HTR_CHECKED]</span>
   </div>
 
@@ -75,9 +75,12 @@ const translatedCount = items.filter((it) => Boolean(it.translation_id)).length;
         </div>
       </div>
 
-      <div class="scan-quick-list-wrap">
-        <div class="mono quick-list-title">Daftar Cepat Pindaian ({items.length}) · [ID] = Terjemahan Tersedia</div>
-        <div class="scan-quick-list" id="scan-quick-list">
+      <details class="ui-disclosure scan-quick-list-wrap">
+        <summary class="mono quick-list-title">
+          <svg class="ui-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg>
+          Daftar Cepat ({items.length} Pindaian) &middot; [ID] = Terjemahan
+        </summary>
+        <div class="scan-quick-list ui-disclosure-body" id="scan-quick-list">
           {items.map((it, idx) => (
             <button
               type="button"
@@ -85,14 +88,14 @@ const translatedCount = items.filter((it) => Boolean(it.translation_id)).length;
               data-doc-id={it.doc_id}
             >
               <span class="mono">
-                inv. {it.inv} · {it.scan}
+                inv. {it.inv} &middot; {it.scan}
                 {it.translation_id && <em class="tag-id">ID</em>}
               </span>
               <small>{it.date_label} ({it.line_count} brs)</small>
             </button>
           ))}
         </div>
-      </div>
+      </details>
     </aside>
 
     <div class="folio-page-right" aria-label="Isi transkripsi dan terjemahan paralel">

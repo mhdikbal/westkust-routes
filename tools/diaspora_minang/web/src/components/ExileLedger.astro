@@ -19,7 +19,7 @@ const { ledger } = Astro.props as { ledger: LedgerRow[] };
 
 <section class="card" id="ledger-section">
   <div class="section-head">
-    <h2>3. Buku Kas &amp; Kuitansi Pembuangan (<em>Negotieboek</em> Banda, 1714–1754)</h2>
+    <h2><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5H13V13.5H3V2.5Z"/><path d="M5.5 6H10.5M5.5 9H10.5M5.5 11.5H8.5"/></svg>3. Buku Kas &amp; Kuitansi Pembuangan (<em>Negotieboek</em> Banda, 1714–1754)</h2>
     <span class="meta">Jatah hidup bulanan, lelang boedel, &amp; kenduri 3–7–9–40–100 hari ({ledger.length} entri)</span>
   </div>
 
@@ -42,44 +42,47 @@ const { ledger } = Astro.props as { ledger: LedgerRow[] };
     </div>
   </div>
 
-  <div class="ledger-sheet">
-    <div class="ledger-sheet-head mono">
-      REGISTER PENGELUARAN &amp; LEILANG BOEDEL · KANTOR BANDA NEIRA
-    </div>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>ID &amp; Tanggal</th>
-            <th>Kategori Kas</th>
-            <th>Nominal</th>
-            <th>Rincian Arsip &amp; Catatan</th>
-            <th>Sumber &amp; Locator</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ledger.map((row) => (
+  <details class="ui-disclosure">
+    <summary>
+      <svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg>
+      Register Lengkap {ledger.length} Entri Pengeluaran &amp; Lelang Boedel Kantor Banda Neira (klik untuk membuka)
+    </summary>
+    <div class="ui-disclosure-body ledger-sheet">
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
             <tr>
-              <td>
-                <strong class="mono">{row.ledger_id}</strong><br />
-                <small>{row.date_label}</small>
-              </td>
-              <td><code>{row.category}</code></td>
-              <td class="mono"><strong>{row.amount_raw}</strong> <small>{row.currency}</small></td>
-              <td>
-                {row.items_detail}<br />
-                <small style="color:var(--muted)">{row.note_id}</small>
-              </td>
-              <td>
-                <span class={`badge tier-${row.source_tier}`}>{row.source_tier}</span><br />
-                <small class="mono">{row.locator}</small>
-              </td>
+              <th>ID &amp; Tanggal</th>
+              <th>Kategori Kas</th>
+              <th>Nominal</th>
+              <th>Rincian Arsip &amp; Catatan</th>
+              <th>Sumber &amp; Locator</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {ledger.map((row) => (
+              <tr>
+                <td>
+                  <strong class="mono">{row.ledger_id}</strong><br />
+                  <small>{row.date_label}</small>
+                </td>
+                <td><code>{row.category}</code></td>
+                <td class="mono"><strong>{row.amount_raw}</strong> <small>{row.currency}</small></td>
+                <td>
+                  {row.items_detail}<br />
+                  <small style="color:var(--muted)">{row.note_id}</small>
+                </td>
+                <td>
+                  <span class={`badge tier-${row.source_tier}`}>{row.source_tier}</span><br />
+                  <small class="mono">{row.locator}</small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  </details>
 </section>
 
 <style>
@@ -97,7 +100,7 @@ const { ledger } = Astro.props as { ledger: LedgerRow[] };
     padding: 10px 13px;
   }
   .stat-featured {
-    background: #fdf6e9;
+    background: #ffffff;
     border-left-color: var(--exile);
   }
   .stat-num {

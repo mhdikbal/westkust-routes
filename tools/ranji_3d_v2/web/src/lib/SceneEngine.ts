@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { CameraRig } from './CameraRig';
+import { TerrainFloor } from './TerrainFloor';
 import type { GraphEdge, HolderNode, LensMode, PolityNode, RoleClass, SceneCore, ThemeMode } from './types';
 
 const ROLE_COLORS: Record<RoleClass, string> = {
@@ -50,6 +51,9 @@ export class SceneEngine {
   private smugLines: THREE.Line[] = [];
   private eraGroup = new THREE.Group();
   private yearPlane: THREE.Mesh;
+  private terrain!: TerrainFloor;
+  private hemiLight!: THREE.HemisphereLight;
+  private dirLight!: THREE.DirectionalLight;
 
   private activeYear = 1705;
   private activeLens: LensMode = 'role';
@@ -67,6 +71,7 @@ export class SceneEngine {
   ) {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#0d1117');
+    this.scene.fog = new THREE.FogExp2('#0d1117', 0.0019);
 
     const w = Math.max(320, host.clientWidth);
     const h = Math.max(240, host.clientHeight);
@@ -93,10 +98,12 @@ export class SceneEngine {
     this.controls.minDistance = 12;
     this.rig = new CameraRig(this.camera, this.controls);
 
-    this.scene.add(new THREE.AmbientLight(0xffffff, 0.88));
-    const dir = new THREE.DirectionalLight(0xffffff, 0.72);
-    dir.position.set(60, 180, 90);
-    this.scene.add(dir);
+    this.scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    this.hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.58);
+    this.scene.add(this.hemiLight);
+    this.dirLight = new THREE.DirectionalLight(0xfff5e4, 1.08);
+    this.dirLight.position.set(-72, 118, 76);
+    this.scene.add(this.dirLight);
 
     this.yearPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(142, 74),
@@ -131,40 +138,52 @@ export class SceneEngine {
   }
 
   private buildFloorAndPolities() {
-    const bands: { label: string; z: number; depth: number; color: string }[] = [
-      { label: 'LAUT HINDIA & PORTAL PEMBUANGAN', z: 28, depth: 12, color: '#ef4444' },
-      { label: 'PASISIA BARAT (UTARA → SELATAN)', z: 8, depth: 18, color: '#3b82f6' },
-      { label: 'DAREK · BUKIT BARISAN', z: -14, depth: 16, color: '#a855f7' },
-      { label: 'RANTAU TIMUR · PATAPAHAN–SIAK', z: -34, depth: 14, color: '#14b8a6' },
+    this.terrain = new TerrainFloor(this.theme);
+    this.scene.add(this.terrain.group);
+
+    const bands: { label: string; z: number }[] = [
+      { label: 'LAUT HINDIA & PORTAL PEMBUANGAN', z: 28 },
+      { label: 'PASISIA BARAT (UTARA → SELATAN)', z: 8 },
+      { label: 'DAREK · BUKIT BARISAN', z: -14 },
+      { label: 'RANTAU TIMUR · PATAPAHAN–SIAK', z: -34 },
     ];
     for (const b of bands) {
-      const plane = new THREE.Mesh(
-        new THREE.PlaneGeometry(144, b.depth),
-        new THREE.MeshBasicMaterial({ color: b.color, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }),
-      );
-      plane.rotation.x = -Math.PI / 2;
-      plane.position.set(12, -0.4, b.z);
-      this.scene.add(plane);
-      this.scene.add(this.makeFloorLabel(b.label, 'zone', new THREE.Vector3(-58, 0.2, b.z)));
+      const labelY = Math.max(0.65, this.terrain.getHeight(-58, b.z) + 0.85);
+      this.scene.add(this.makeFloorLabel(b.label, 'zone', new THREE.Vector3(-58, labelY, b.z)));
     }
 
-    const discGeo = new THREE.CylinderGeometry(2.1, 2.3, 0.24, 24);
+    const discGeo = new THREE.CylinderGeometry(2.05, 2.35, 0.28, 28);
+    const ringGeo = new THREE.RingGeometry(2.35, 2.65, 28);
+    ringGeo.rotateX(-Math.PI / 2);
     for (const p of this.data.polities) {
       const col = p.macro_zone === 'LAUT_EXILE' ? '#ef4444' : p.macro_zone === 'DAREK' ? '#a855f7' : p.macro_zone === 'RANTAU_TIMUR' ? '#14b8a6' : '#3b82f6';
-      const disc = new THREE.Mesh(discGeo, new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.42 }));
-      disc.position.set(p.x, -0.25, p.z);
+      const baseY = p.macro_zone === 'LAUT_EXILE' ? 0.12 : Math.max(0.14, this.terrain.getHeight(p.x, p.z));
+      const disc = new THREE.Mesh(
+        discGeo,
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.45, metalness: 0.12, transparent: true, opacity: 0.82 }),
+      );
+      disc.position.set(p.x, baseY + 0.14, p.z);
       disc.userData = { polity: p };
       this.scene.add(disc);
       this.polityDiscs.push(disc);
 
+      if (p.major_label) {
+        const halo = new THREE.Mesh(
+          ringGeo,
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false }),
+        );
+        halo.position.set(p.x, baseY + 0.08, p.z);
+        this.scene.add(halo);
+      }
+
       const mast = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p.x, 0, p.z), new THREE.Vector3(p.x, 150, p.z)]),
-        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.14 }),
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p.x, baseY + 0.25, p.z), new THREE.Vector3(p.x, 150, p.z)]),
+        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.15 }),
       );
       this.scene.add(mast);
 
       if (p.major_label) {
-        this.scene.add(this.makeFloorLabel(p.label, 'polity', new THREE.Vector3(p.x, -1.6, p.z + 2.2)));
+        this.scene.add(this.makeFloorLabel(p.label, 'polity', new THREE.Vector3(p.x, baseY + 0.95, p.z + 2.2)));
       }
     }
   }
@@ -262,15 +281,23 @@ export class SceneEngine {
     }
   }
 
-  setState(opts: { year?: number; lens?: LensMode; lod?: number; focusPolity?: string | null; focusHolder?: string | null; theme?: ThemeMode }) {
+  setState(opts: { year?: number; lens?: LensMode; lod?: number; focusPolity?: string | null; focusHolder?: string | null; theme?: ThemeMode; contours?: boolean }) {
     if (opts.year !== undefined) this.activeYear = opts.year;
     if (opts.lens !== undefined) this.activeLens = opts.lens;
     if (opts.lod !== undefined) this.activeLod = opts.lod;
     if (opts.focusPolity !== undefined) this.focusPolity = opts.focusPolity;
     if (opts.focusHolder !== undefined) this.focusHolder = opts.focusHolder;
+    if (opts.contours !== undefined) {
+      this.terrain.setContoursVisible(opts.contours);
+      this.needsRender = true;
+    }
     if (opts.theme !== undefined) {
       this.theme = opts.theme;
-      this.scene.background = new THREE.Color(this.theme === 'dark' ? '#0d1117' : '#f6f1e7');
+      const bgHex = this.theme === 'dark' ? '#0d1117' : '#f6f1e7';
+      this.scene.background = new THREE.Color(bgHex);
+      this.scene.fog = new THREE.FogExp2(bgHex, 0.0019);
+      this.hemiLight.groundColor.set(this.theme === 'dark' ? 0x1e293b : 0xb5a68e);
+      this.terrain.setTheme(this.theme);
     }
     this.applyState();
   }

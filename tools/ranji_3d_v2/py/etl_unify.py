@@ -83,7 +83,7 @@ POLITY_TOPOLOGY = {
 }
 
 MAJOR_FLOOR_LABELS = {
-    "PLACE:BAROS", "PLACE:TIKU", "PLACE:PRIAMAN", "PLACE:PADANG", "PLACE:SILLIDA",
+    "PLACE:BAROS", "PLACE:NATAL", "PLACE:AIR_BANGIS", "PLACE:TIKU", "PLACE:PRIAMAN", "PLACE:PADANG", "PLACE:SILLIDA",
     "PLACE:PAINAN", "PLACE:BANDAR_X", "PLACE:AIR_HAJI", "PLACE:INDRAPURA",
     "PLACE:AGAM", "PLACE:LIMO_KAUM", "PLACE:PAGARUYUNG", "PLACE:SUNGAI_PAGU",
     "PLACE:SIAK_KUANTAN", "PLACE:BATAVIA", "PLACE:BANDA", "PLACE:KAAP",
@@ -104,6 +104,12 @@ DIASPORA_NODE_TO_PLACE = {
     "INDRAPURA": "PLACE:INDRAPURA", "BARUS": "PLACE:BAROS", "PARIAMAN": "PLACE:PRIAMAN",
     "TIKU": "PLACE:TIKU", "PAGARUYUNG": "PLACE:PAGARUYUNG", "SUNGAI_PAGU": "PLACE:SUNGAI_PAGU",
     "BATAVIA": "PLACE:BATAVIA", "BANDA_BELGICA": "PLACE:BANDA", "KAAP": "PLACE:KAAP",
+    "KAAP_GOEDE_HOOP": "PLACE:KAAP", "NATAL_TAPANULI": "PLACE:NATAL",
+    "AIR_BANGIS": "PLACE:AIR_BANGIS", "BANDA_SAPULUAH": "PLACE:BANDAR_X",
+    "AMPING_PARAK": "PLACE:BANDAR_X", "KAMBANG": "PLACE:BANDAR_X", "LAKITAN": "PLACE:BANDAR_X",
+    "AIR_HAJI": "PLACE:AIR_HAJI", "SINGKEL": "PLACE:SINGKIL", "TARUSAN": "PLACE:TARUSAN",
+    "LIMA_KOTO": "PLACE:V_KOTO", "PATAPAHAN": "PLACE:SIAK_KUANTAN",
+    "SIAK": "PLACE:SIAK_KUANTAN", "MELAKA": "PLACE:MALAKA",
     "SILEBAR": "PLACE:SILEBAR", "ACEH": "PLACE:ACEH", "INDRAGIRI": "PLACE:INDERAGIRI",
     "JAMBI": "PLACE:JAMBI", "MALAKA": "PLACE:MALAKA",
 }
@@ -202,6 +208,51 @@ def main():
             shards_raw.setdefault(pid, {"holders": [], "attestations": [], "councils": [], "transitions": [], "lifelines": [], "exiles": []})
             shards_raw[pid]["attestations"] = sorted(ats, key=lambda x: x["year"])[:80]
 
+    # Kurasi Ranji Matrilineal Natal-Air Bangis-Sapuluah Buah Bandar (NA 8553_0445-0446, HTR_CHECKED)
+    natal_quote = "uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander (NA 8553_0446 L87-97)."
+    natal_holders_spec = [
+        ("H:NATAL_1693_RADIA_INDRA_SOUTHAN", "Radia Indra Southan & Baginda (Eerste Regent Natal, 1693)", "PLACE:NATAL", 1693, 1693, "REGENT", "L4-L16", "Regent perdana Natal (kontrak 1 Feb 1693), berasal dari tanah Batak, beristri Baginda dan beranak dua putri: Siberia (sulung) & Sirinatta (bungsu)."),
+        ("H:NATAL_1710_SIBERIA", "Siberia (Putri Sulung Radia Indra Southan)", "PLACE:NATAL", 1705, 1720, "OTHER", "L15-L37", "Putri sulung Radia Indra Southan & Baginda dalam ranji 27 Des 1751; melahirkan Titanti & Sinakat."),
+        ("H:NATAL_1710_SIRINATTA", "Sirinatta & Dato Nachoda Boentje van Nilabo", "PLACE:NATAL", 1705, 1720, "OTHER", "L14-L39", "Putri bungsu Radia Indra Southan; menikah dengan Dato Nachoda Boentje dari Nilabo dan melahirkan Sinagara serta Radja Putich."),
+        ("H:NATAL_1725_RADJA_PUTICH", "Radja Putich (Hoofdregent Natal, wafat tanpa keturunan)", "PLACE:NATAL", 1720, 1740, "REGENT", "L37-L69", "Putra Sirinatta; pernah menjabat hoofd regent Natal lalu wafat tanpa keturunan."),
+        ("H:NATAL_1725_SINAGARA", "Sinagara & Tidaja van Nilabo (orang tua Pipitha)", "PLACE:NATAL", 1725, 1751, "REGENT", "L35-L85", "Putri Sirinatta; menikah dengan Tidaja dari Nilabo dan melahirkan Pipitha; Tidaja menguasai jabatan hooft regent Natal."),
+        ("H:BANDAR_X_1700_AYAH_SAPULUAH", "Leluhur dari Sapuluboa Bandhara (Minangkabau)", "PLACE:BANDAR_X", 1700, 1720, "OTHER", "L44-L54", "Ayah Dato Bazaar Hasja Barad dan Dato Sirinarg Pandjang yang disebut berasal dari 'uijt de Sapuluboa bandhara uijt 't rijk van minangcabo'."),
+        ("H:AIR_BANGIS_1705_IBU_PATIH_BUBUR", "Perempuan Patih Bubur (Wilayah Air Bangis)", "PLACE:AIR_BANGIS", 1705, 1725, "OTHER", "L50-L59", "Ibu dari Dato Bazaar Hasja Barad dan Dato Sirinarg Pandjang; tercatat sebagai 'een vrouws persoon van Patih Bubur in het gebiet van Aijer Banges'."),
+        ("H:NATAL_1730_DATO_BAZAAR_HASJA_BARAD", "Dato Bazaar Hasja Barad & Titanti", "PLACE:NATAL", 1725, 1745, "PENGHULU", "L34-L45", "Saudara kandung Dato Sirinarg Pandjang dari ayah asal Sapuluboa Bandhara dan ibu Patih Bubur (Air Bangis); menikah dengan Titanti (putri Siberia)."),
+        ("H:NATAL_1730_DATO_SIRINARG_PANDJANG", "Dato Sirinarg Pandjang & Sinakat", "PLACE:NATAL", 1725, 1745, "PENGHULU", "L34-L45", "Saudara kandung Dato Bazaar Hasja Barad dari ayah asal Sapuluboa Bandhara dan ibu Patih Bubur (Air Bangis); menikah dengan Sinakat (putri Siberia)."),
+        ("H:NATAL_1751_BAGINDA_MAHARADJA_LELLO", "Baginda Maharadja Lello (Ranji Matrilineal Natal 1751)", "PLACE:NATAL", 1751, 1751, "REGENT", "L67-L97", "Pemohon sah jabatan hoofd regent Natal pada 27 Des 1751 atas dasar garis perempuan (vrouwelijke Linie); tercatat sebagai hoofdregent Natal pada CD6 (1760)."),
+    ]
+    for hid, lbl, pid, y0, y1, role, loc_lines, note_s in natal_holders_spec:
+        period_str = f"{y0}" if y0 == y1 else f"{y0}-{y1}"
+        holders.append({
+            "holder_id": hid,
+            "display_label": _short_label(lbl),
+            "source_form": lbl,
+            "role_class": role,
+            "holder_kind": "NAMED_INDIVIDUAL",
+            "identity_status": "UNRESOLVED",
+            "epistemic_layer": "HTR_CHECKED_GENEALOGY",
+            "place_id": pid,
+            "y0": y0,
+            "y1": y1,
+            "title_line_id": None,
+            "polity": pid,
+            "note": f"{note_s} Gelar bukan identitas lintas wilayah.",
+        })
+        shards_raw.setdefault(pid, {"holders": [], "attestations": [], "councils": [], "transitions": [], "lifelines": [], "exiles": []})
+        shards_raw[pid]["holders"].append({
+            "id": hid,
+            "label": lbl,
+            "period": period_str,
+            "role_class": role,
+            "identity_status": "UNRESOLVED",
+            "note": f"{note_s} (HTR_CHECKED Gelombang 4 IIIF).",
+            "evidence": [{
+                "locator": {"file": "data/research/htr_extracts/NL-HaNA_1.04.02_8553_0446.txt", "lines": loc_lines},
+                "quote": natal_quote,
+            }],
+        })
+
     # Edges: KIN + TITLE_CHAIN + TRANSITION + EXILE_ARC + SMUGGLING_ARC
     edges = []
     kin_touch = set()
@@ -216,6 +267,30 @@ def main():
             "caution": "Istilah kerabat berasal dari laporan VOC, bukan silsilah adat terkonfirmasi.",
         })
         kin_touch.update([k["from_id"], k["to_id"]])
+
+    natal_kin_edges = [
+        ("KIN:NAT8553:01", "H:NATAL_1693_RADIA_INDRA_SOUTHAN", "H:NATAL_1710_SIBERIA", "PARENT_OF"),
+        ("KIN:NAT8553:02", "H:NATAL_1693_RADIA_INDRA_SOUTHAN", "H:NATAL_1710_SIRINATTA", "PARENT_OF"),
+        ("KIN:NAT8553:03", "H:NATAL_1710_SIRINATTA", "H:NATAL_1725_SINAGARA", "PARENT_OF"),
+        ("KIN:NAT8553:04", "H:NATAL_1710_SIRINATTA", "H:NATAL_1725_RADJA_PUTICH", "PARENT_OF"),
+        ("KIN:NAT8553:05", "H:BANDAR_X_1700_AYAH_SAPULUAH", "H:NATAL_1730_DATO_BAZAAR_HASJA_BARAD", "PARENT_OF"),
+        ("KIN:NAT8553:06", "H:BANDAR_X_1700_AYAH_SAPULUAH", "H:NATAL_1730_DATO_SIRINARG_PANDJANG", "PARENT_OF"),
+        ("KIN:NAT8553:07", "H:AIR_BANGIS_1705_IBU_PATIH_BUBUR", "H:NATAL_1730_DATO_BAZAAR_HASJA_BARAD", "PARENT_OF"),
+        ("KIN:NAT8553:08", "H:AIR_BANGIS_1705_IBU_PATIH_BUBUR", "H:NATAL_1730_DATO_SIRINARG_PANDJANG", "PARENT_OF"),
+        ("KIN:NAT8553:09", "H:NATAL_1710_SIBERIA", "H:NATAL_1730_DATO_BAZAAR_HASJA_BARAD", "MATRILINEAL_LINE"),
+        ("KIN:NAT8553:10", "H:NATAL_1730_DATO_SIRINARG_PANDJANG", "H:NATAL_1751_BAGINDA_MAHARADJA_LELLO", "MATRILINEAL_CLAIM"),
+    ]
+    for eid, src_id, dst_id, rel_type in natal_kin_edges:
+        edges.append({
+            "edge_id": eid,
+            "from_id": src_id,
+            "to_id": dst_id,
+            "edge_kind": "KIN",
+            "relation_type": rel_type,
+            "confidence": "HIGH",
+            "caution": "Diagram silsilah matrilineal tertulis Baginda Maharadja Lello kepada Dewan Padang (NA 8553_0445-0446, 27 Des 1751, HTR_CHECKED).",
+        })
+        kin_touch.update([src_id, dst_id])
 
     # TITLE_CHAIN
     by_line = {}
@@ -366,6 +441,12 @@ def main():
             "year": 1781, "lens": "centrality", "focus_polity": "PLACE:PADANG",
             "camera": [24.0, 146.0, 46.0], "target": [10.0, 128.0, 8.0],
             "summary": "Menjelang akhir abad ke-18, perebutan kursi Panglima/Regent Padang terus berlangsung di tengah peralihan kuasa ke Inggris (1781) dan Prancis (1793), melibatkan Radja Djalil, Radja Djohan, dan Radja di Ilir.",
+        },
+        {
+            "num": 6, "era": "1693–1751", "title": "Ranji Matrilineal Natal–Air Bangis–Sapuluah Buah Bandar",
+            "year": 1751, "lens": "archive", "focus_polity": "PLACE:NATAL",
+            "camera": [-28.0, 108.0, 56.0], "target": [-34.0, 96.0, 8.0],
+            "summary": "Silsilah 27 Des 1751 (NA 8553_0445–0446) melacak keturunan Radia Indra Southan di Natal yang bersambung dengan perantau Sapuluah Buah Bandar dan perempuan Patih Bubur (Air Bangis) atas dasar hak garis perempuan.",
         },
     ]
 

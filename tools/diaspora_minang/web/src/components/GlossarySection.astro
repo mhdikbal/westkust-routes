@@ -48,7 +48,7 @@ const {
 
 <section class="card" id="glossary-section">
   <div class="section-head">
-    <h2>5. Glosarium WNT, Indeks Sapuan 85 Inventaris HTR, &amp; Akses Data Huygens / GLOBALISE</h2>
+    <h2><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>5. Glosarium WNT, Indeks Sapuan {htrSweep.distinct_inventories} Inventaris HTR, &amp; Akses Data GLOBALISE</h2>
     <span class="meta">{glossary.terms.length} entri istilah · {rantauTotal} surat rantau · {htrSweep.total_scans} hit HTR ({htrSweep.distinct_inventories} inv.)</span>
   </div>
 
@@ -93,61 +93,70 @@ const {
     </div>
   </div>
 
-  <div class="sweep-panel" id="htr-sweep-panel">
-    <div class="sweep-head">
-      <div>
+  <details class="ui-disclosure" id="htr-sweep-panel">
+    <summary>
+      <svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg>
+      Indeks Pencarian Cepat {htrSweep.distinct_inventories} Inventaris ({htrSweep.total_scans} Scan dari {htrSweep.scanned_zips.toLocaleString('id-ID')} Bundel ZIP) — klik untuk membuka
+    </summary>
+    <div class="ui-disclosure-body">
+      <div class="sweep-head">
         <div class="panel-kicker mono">
-          KATALOG SAPUAN {htrSweep.scanned_txt_files.toLocaleString('id-ID')} BERKAS HTR ({htrSweep.scanned_zips.toLocaleString('id-ID')} BUNDEL ZIP VOC)
+          KATALOG SAPUAN {htrSweep.scanned_txt_files.toLocaleString('id-ID')} BERKAS HTR
         </div>
-        <h3>Indeks Pencarian Cepat {htrSweep.distinct_inventories} Inventaris ({htrSweep.total_scans} Scan Pembuangan Pantai Barat Sumatra)</h3>
+        <div class="sweep-controls">
+          <input
+            id="sweep-search"
+            type="search"
+            placeholder="Cari inv, tempat, atau kata (mis. 8503, Chincol, Cambang, Ceylon, Caap, mijnen)..."
+          />
+          <span class="mono sweep-count" id="sweep-count-pill">Menampilkan {htrSweep.total_scans} scan</span>
+        </div>
       </div>
-      <div class="sweep-controls">
-        <input
-          id="sweep-search"
-          type="search"
-          placeholder="Cari inv, tempat, atau kata (mis. 8503, Chincol, Cambang, Ceylon, Caap, mijnen)..."
-        />
-        <span class="mono sweep-count" id="sweep-count-pill">Menampilkan {htrSweep.total_scans} scan</span>
-      </div>
-    </div>
 
-    <div class="sweep-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Inventaris &amp; Scan</th>
-            <th>Baris</th>
-            <th>Cuplikan Konteks HTR</th>
-            <th>Tautan</th>
-          </tr>
-        </thead>
-        <tbody id="sweep-tbody">
-          {htrSweep.items.map((it) => (
-            <tr data-search={`${it.inv} ${it.scan} ${it.doc_id} ${it.excerpt}`.toLowerCase()}>
-              <td class="mono">
-                <strong>inv. {it.inv}</strong> · {it.scan}
-              </td>
-              <td class="mono">L{it.line_no}</td>
-              <td>{it.excerpt}</td>
-              <td>
-                <a href={it.na_url} target="_blank" rel="noopener">NA 1.04.02 ↗</a>
-              </td>
+      <div class="sweep-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Inventaris &amp; Scan</th>
+              <th>Baris</th>
+              <th>Cuplikan Konteks HTR</th>
+              <th>Tautan</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="glossary-grid">
-    {glossary.terms.map((t) => (
-      <div class="gl-card">
-        <div class="gl-term">{t.term} <small>({t.language})</small></div>
-        <div class="gl-mean">{t.meaning}</div>
-        <div class="gl-ctx">{t.archival_context}</div>
+          </thead>
+          <tbody id="sweep-tbody">
+            {htrSweep.items.map((it) => (
+              <tr data-search={`${it.inv} ${it.scan} ${it.doc_id} ${it.excerpt}`.toLowerCase()}>
+                <td class="mono">
+                  <strong>inv. {it.inv}</strong> · {it.scan}
+                </td>
+                <td class="mono">L{it.line_no}</td>
+                <td>{it.excerpt}</td>
+                <td>
+                  <a href={it.na_url} target="_blank" rel="noopener">NA 1.04.02 ↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    ))}
-  </div>
+    </div>
+  </details>
+
+  <details class="ui-disclosure">
+    <summary>
+      <svg class="ui-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6L8 10L12 6"/></svg>
+      Glosarium Istilah Hukum &amp; Pelayaran WNT ({glossary.terms.length} entri) — klik untuk membuka
+    </summary>
+    <div class="ui-disclosure-body glossary-grid">
+      {glossary.terms.map((t) => (
+        <div class="gl-card">
+          <div class="gl-term">{t.term} <small>({t.language})</small></div>
+          <div class="gl-mean">{t.meaning}</div>
+          <div class="gl-ctx">{t.archival_context}</div>
+        </div>
+      ))}
+    </div>
+  </details>
 </section>
 
 <style>

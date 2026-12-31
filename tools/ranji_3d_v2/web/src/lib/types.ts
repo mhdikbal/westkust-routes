@@ -107,7 +107,7 @@ export interface PolityShard {
     role_class: string;
     identity_status: string;
     note: string;
-    evidence: { quote: string; locator: { volume: string; file: string; line_start: number; line_end: number } }[];
+    evidence: { quote: string; locator: { volume?: string; file: string; line_start?: number; line_end?: number; lines?: string } }[];
   }[];
   attestations: { id: string; year: number; actor: string; place: string; source: string }[];
   councils: { polity_name: string; leader_title_pre_voc: string; leader_title_voc: string; council_size: string; voc_oversight_mechanism: string; locator: string }[];
