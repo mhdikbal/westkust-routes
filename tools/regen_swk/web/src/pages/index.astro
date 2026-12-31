@@ -27,14 +27,17 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
       <div>
         <div class="bundel-code mono">KORPUS PROSOPOGRAFI &amp; REKOGNISI · NL-HaNA 1.04.02 · GM · DR · CD</div>
         <h2>Transformasi Kepemimpinan Pribumi: Pesisir Barat &amp; Rantau Timur (1631–1799)</h2>
-        <p class="bundel-desc">
-          Menelaah bagaimana jabatan <em>Panglima</em> warisan Aceh bergeser menjadi kursi <em>Regent</em>,
-          <em>Hoofdregent</em>, atau <em>Eerste Regent</em> melalui uang <em>recognitie</em>, kriteria
-          <em>de naaste en bequaamste</em>, dan pembuangan politik di Padang (12 Penghulu), Salido (8 Penghulu 4+4),
-          Painan (<em>Hooft Regent</em>), Indrapura (20 Mantri), Pariaman (12 Regenten &amp; 2 <em>Hoofd-Ponglous</em>),
-          Tiku (<em>Eerste Regent</em> &amp; 6 Penghulu), dan Barus (<em>Radja Hulu–Hilir</em>), serta hubungannya
-          dengan pedalaman Agam dan jalur timur Lima Puluh Kota–Patapahan–Kampar–Siak.
+        <p class="bundel-lead-short">
+          Menelaah transisi jabatan <em>Panglima</em> warisan Aceh menuju kursi <em>Regent / Hoofdregent</em> lewat uang <em>recognitie</em>, asas <em>de naaste en bequaamste</em>, dan pembuangan politik.
         </p>
+        <details class="cover-disclosure">
+          <summary>Klik selengkapnya: Rincian Model Dewan Pesisir &amp; Rantau</summary>
+          <p class="bundel-desc">
+            Cakupan model dewan: Padang (12 Penghulu), Salido (8 Penghulu 4+4),
+            Painan (<em>Hooft Regent</em>), Indrapura (20 Mantri), Pariaman (12 Regenten &amp; 2 <em>Hoofd-Ponglous</em>),
+            Tiku (<em>Eerste Regent</em> &amp; 6 Penghulu), Barus (<em>Radja Hulu–Hilir</em>), serta hubungannya dengan pedalaman Agam dan jalur timur Lima Puluh Kota–Patapahan–Kampar–Siak.
+          </p>
+        </details>
       </div>
       <div class="bundel-metrics">
         <div class="m-chip">
@@ -95,13 +98,15 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
 
 <style>
   .bundel-cover {
-    background: linear-gradient(135deg, #f3efe6 0%, #fcfaf3 55%, #e4ece6 100%);
-    border: 1px solid #aebaa8; border-left: 6px solid var(--emerald);
+    background: #fcfaf5;
+    border: 1px solid #d9d1c0; border-left: 5px solid var(--emerald);
   }
   .bundel-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start; }
   .bundel-code { font-size: 0.72rem; font-weight: 700; color: var(--emerald); letter-spacing: 0.06em; margin-bottom: 4px; }
   .bundel-top h2 { margin: 0 0 6px; font-size: 1.32rem; color: #162420; }
-  .bundel-desc { margin: 0; max-width: 700px; font-size: 0.87rem; color: var(--ink-soft); }
+  .bundel-lead-short { margin: 0 0 8px; max-width: 680px; font-size: 0.87rem; color: var(--ink-soft); }
+  .cover-disclosure summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--emerald); margin-bottom: 4px; }
+  .bundel-desc { margin: 4px 0 0; max-width: 700px; font-size: 0.84rem; color: var(--ink-soft); }
   .bundel-metrics { display: grid; grid-template-columns: repeat(3, minmax(96px, 1fr)); gap: 8px; min-width: 300px; }
   .m-chip {
     background: var(--paper-bright); border: 1px solid var(--line); border-radius: 5px;

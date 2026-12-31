@@ -6,7 +6,7 @@
   "kpis": [
     {
       "label": "Seri Fiskal Tercatat",
-      "value": "12 tahun buku"
+      "value": "15 tahun buku"
     },
     {
       "label": "Pembanding IISH–ESTA",
@@ -27,8 +27,85 @@
       "Rantai Nias–Padang–Salido: pada 1675 VOC memberi lisensi resmi kepada 3 warga Tionghoa Padang berdagang budak ke Nias (GM IV L495–497); pada 1687–1688 pegawai VOC Baros Peperman diseret ke pengadilan karena mark-up 31 budak Nias tak layak seharga 49 rsd/orang (patokan 45 rsd, GM V L10742–10756); dan pada Jan–Mei 1693 Vaandrig Joannes Sas meneken serangkaian kontrak politik-dagang di Air Bangis, Baros, dan Nias (GM V L27568–27569).",
       "Temuan HTR (HTR_UNCHECKED / PENDING_MANUAL_ADJUDICATION): NA 7647_0413 mencatat pengiriman Pantjallang Padang membawa kargo barang dagangan untuk ditukar langsung (trocqueren) dengan budak Nias; sementara ekstraktor Tahap B Oost-Indische Testamenten (51 ZIP, 53.370 hlm.) mengekstrak 576 halaman terhubung Sumatra, 31 klausul manumisi, dan 42 individu Sumatra merdeka maupun terperbudak (termasuk NA 6849 & 6855: April, Fortuijn, Delima ca. 13 thn) yang berstatus PENDING_MANUAL_ADJUDICATION.",
       "Pembanding DataverseNL / IISH–ESTA (salido_iish_dataverse_comparative.json): memuat 95 baris seri harga budak & 13 baris BGB Westkust sebagai tolok ukur eksternal atas biaya konsumsi dan penyusutan tubuh pekerja tambang.",
-      "Jalur Hulu–Hilir Salido ↔ Sungai Pagu (17 Jun–13 Sep 1681, docs/delima_1681_sungai_pagu_extract.md [LOCAL_TRANSLATION]): ekspedisi Thomas de Lima merekam 120 saham tambang milik Gubernur Sri Narra Salido di Sungai Pagu yang dijual ke VOC (P047), sengketa hak pendapatan Salido (P037–P038, P092), kondisi tambang emas yang rusak, serta boikot kuli & intrik lintas-politi (Parempan, Bunga Pasang, Bayang, Indrapura)."
+      "Jalur Hulu–Hilir Salido ↔ Sungai Pagu (17 Jun–13 Sep 1681, docs/delima_1681_sungai_pagu_extract.md [LOCAL_TRANSLATION_PARTIALLY_ANCHORED_DR1681_P425]): ekspedisi Thomas de Lima merekam 120 saham tambang milik Gubernur Sri Narra Salido di Sungai Pagu yang dijual ke VOC (P047), sengketa hak pendapatan Salido (P037–P038, P092), kondisi tambang emas yang rusak, serta boikot kuli & intrik lintas-politi (Parempan, Bunga Pasang, Bayang, Indrapura).",
+      "Enklave Kolonial vs. Ruang Belakang Otonom (Hinterland): Salido–Pulau Cingkuk–Painan berfungsi sebagai enklave tambang-fiskal VOC, namun ruang belakangnya (Sungai Pagu, XIII Koto, Sapuluah Buah Bandar, Air Haji, Indrapura) mempertahankan daya tawar dan resistensi—tampak pada krisis Panglima Zilida (30 Mar 1705, NA 8498_0357, HTR_UNCHECKED) ketika pemerasan atas sepupu Radja Carbouw, Batang Kapas, dan Sapuluah Buah Bandar memicu serbuan rakyat Sungai Pagu + XIII Koto ke Salido, serta pada perlawanan kolektif lintas-suku Ulakan–Pakandangan (1751, NA 8553_0447–0453, HTR_UNCHECKED).",
+      "Lapisan Ekstraksi Kuantitatif spaCy (SPACY_CANDIDATE_PENDING_REVIEW): 55 ekstraksi kuantitas komoditas/fiskal (thailen goud, realen, rds, lasten zout, pack peper, mineraal) dan sapuan koridor selatan (Air Haji–Banda Sapuluah: 4027 folio terindeks; {'PAINAN': 465, 'BAYANG_TARUSAN': 1169, 'TAPAN_INDRAPURA': 764, 'BANDA_SAPULUAH': 97, 'AMPING_PARAK': 58, 'AIR_HAJI': 2179, 'BATANG_KAPAS': 343, 'KAMBANG': 635, 'BANTAL_FRONTIER': 115, 'PELANGAI': 282, 'LAKITAN': 66, 'SURANTIAH': 156}) dicatat sebagai kandidat pra-verifikasi IIIF, terpisah tegas dari KORPUS_CETAK/HTR_CHECKED."
     ]
+  },
+  "spacy_enclave_signals": {
+    "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+    "spacy_commodity_extractions": 55,
+    "southern_corridor_matched_folios": 4027,
+    "southern_corridor_hits_by_place": {
+      "PAINAN": 465,
+      "BAYANG_TARUSAN": 1169,
+      "TAPAN_INDRAPURA": 764,
+      "BANDA_SAPULUAH": 97,
+      "AMPING_PARAK": 58,
+      "AIR_HAJI": 2179,
+      "BATANG_KAPAS": 343,
+      "KAMBANG": 635,
+      "BANTAL_FRONTIER": 115,
+      "PELANGAI": 282,
+      "LAKITAN": 66,
+      "SURANTIAH": 156
+    },
+    "genre_counts_by_place": {
+      "AIR_HAJI": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 885,
+        "GARRISON_ACCOUNTING_LEDGER": 894
+      },
+      "AMPING_PARAK": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 44,
+        "GARRISON_ACCOUNTING_LEDGER": 5
+      },
+      "BANDA_SAPULUAH": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 77,
+        "GARRISON_ACCOUNTING_LEDGER": 9
+      },
+      "BANTAL_FRONTIER": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 62,
+        "GARRISON_ACCOUNTING_LEDGER": 22
+      },
+      "BATANG_KAPAS": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 200,
+        "GARRISON_ACCOUNTING_LEDGER": 56
+      },
+      "BAYANG_TARUSAN": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 590,
+        "GARRISON_ACCOUNTING_LEDGER": 106
+      },
+      "KAMBANG": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 370,
+        "GARRISON_ACCOUNTING_LEDGER": 81
+      },
+      "LAKITAN": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 46,
+        "GARRISON_ACCOUNTING_LEDGER": 3
+      },
+      "PAINAN": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 244,
+        "GARRISON_ACCOUNTING_LEDGER": 139
+      },
+      "PELANGAI": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 177,
+        "GARRISON_ACCOUNTING_LEDGER": 27
+      },
+      "SURANTIAH": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 109,
+        "GARRISON_ACCOUNTING_LEDGER": 19
+      },
+      "TAPAN_INDRAPURA": {
+        "POLITICAL_DIPLOMATIC_NARRATIVE": 464,
+        "GARRISON_ACCOUNTING_LEDGER": 141
+      }
+    },
+    "rq3_pagaruyung_indrapura_counts": {
+      "printed_cooccur_windows": 24,
+      "htr_cooccur_folios": 20,
+      "total_cooccur_records": 44,
+      "newly_extracted_htr_folios": 15
+    }
   },
   "caution": "Angka pada Sankey menggabungkan catatan pelayaran/inventaris berlainan tahun sebagai alur struktural fase I–II—bukan stok populasi tunggal pada satu hari yang sama."
 }

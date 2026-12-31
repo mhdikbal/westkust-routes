@@ -6,7 +6,7 @@
   "kpis": [
     {
       "label": "Wilayah Terekam VOC",
-      "value": "61 / 61"
+      "value": "75 / 75"
     },
     {
       "label": "Wilayah dengan Saksi Non-VOC",
@@ -14,18 +14,18 @@
     },
     {
       "label": "Estimasi Chapman (N)",
-      "value": "61.0 wilayah"
+      "value": "75.0 wilayah"
     },
     {
       "label": "Zona Monopoli Saksi VOC",
-      "value": "18 wilayah"
+      "value": "32 wilayah"
     }
   ],
   "dyad_spotlight": {
     "title": "Triangulasi Lintas-Korpus: Menutup Celah Monopoli Saksi VOC",
     "points": [
-      "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 43 dari 61 wilayah.",
-      "Zona monopoli murni saksi VOC kini terisolasi menjadi 18 wilayah (Batavia, Agam, Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batipuah, Siguntur, Manjuto, VII Koto (Toedjoe Cottas), VIII–IX Koto (Salappan & Sambilang Cottas)...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
+      "Dengan menautkan indeks saksi Non-VOC (data/research/non_voc_place_witnesses.csv: EIC/BL IOR/SFR, William Marsden 1811, J.W. Vogel 1690, Surat Emas 1615, Tambo Inderapura, A.S. Bickmore 1868, dan IISH–ESTA), cakupan saksi Non-VOC meningkat dari 12 wilayah (hanya sisi graf awal) menjadi 43 dari 75 wilayah.",
+      "Zona monopoli murni saksi VOC kini terisolasi menjadi 32 wilayah (Batavia, Agam, Pesisir Barat (Tempat Tak Tentu dalam Sumber), Batipuah, Siguntur, Manjuto, VII Koto (Toedjoe Cottas), VIII–IX Koto (Salappan & Sambilang Cottas)...) yang memang belum terekam dalam 7 korpus Non-VOC lokal maupun dataset pembanding IISH–ESTA.",
       "Pemisahan 5 keluarga saksi juga menampilkan kontribusi korpus korupsi EIC (BL IOR SFR) dan jaringan pelayaran/harga budak IISH–DataverseNL sebagai penyeimbang narasi VOC."
     ]
   },

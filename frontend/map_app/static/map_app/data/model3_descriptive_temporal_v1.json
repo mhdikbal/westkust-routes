@@ -1,9 +1,9 @@
 {
   "caution": "Visualisasi deskriptif ini mempertahankan presisi tanggal arsip tanpa jitter sub-tahun dan memisahkan baris HTR_UNCHECKED ke lapisan sensitivitas tersendiri. Fano factor dan korelasi kepadatan sumber bersifat deskriptif serta tidak menyiratkan pemicuan atau hubungan sebab-akibat.",
   "counts_overview": {
-    "htr_unchecked_rows": 123,
-    "total_rows": 356,
-    "verified_or_printed_rows": 233
+    "htr_unchecked_rows": 163,
+    "total_rows": 437,
+    "verified_or_printed_rows": 274
   },
   "governance": {
     "hawkes_authorized_rows": 0,
@@ -13,7 +13,7 @@
     "source_grounded_causal_edges": 0,
     "status": "ACTIVE_RECOMMENDED_PATH"
   },
-  "input_sha256": "fb302c180b627b82afd465e8cd6181221d1f590ba2ac3a52bd1789061241b92e",
+  "input_sha256": "dcf85bbbb0936611b7daf92b2f0d2d6dbb22c6a50ae6fc77da8a2e0faa1508ea",
   "layers": {
     "all_including_htr_unchecked": {
       "by_decade": [
@@ -21,7 +21,7 @@
           "decade": "1600-an",
           "event_types": {
             "administratif": 1,
-            "diplomasi": 0,
+            "diplomasi": 1,
             "konflik": 0,
             "perjanjian": 2,
             "suksesi": 0
@@ -30,16 +30,40 @@
             "EXACT_DAY": 1,
             "INTERVAL_OR_APPROX": 0,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 0
+            "YEAR_ONLY": 1
           },
           "start_year": 1600,
           "top_sources": [
             "CD1",
+            "Lancaster-1602",
             "lancaster-1601-1603"
           ],
-          "total": 3,
+          "total": 4,
+          "unique_forts": 2,
+          "unique_source_documents": 3
+        },
+        {
+          "decade": "1610-an",
+          "event_types": {
+            "administratif": 0,
+            "diplomasi": 1,
+            "konflik": 0,
+            "perjanjian": 0,
+            "suksesi": 0
+          },
+          "precision": {
+            "EXACT_DAY": 0,
+            "INTERVAL_OR_APPROX": 1,
+            "MONTH_ONLY": 0,
+            "YEAR_ONLY": 0
+          },
+          "start_year": 1610,
+          "top_sources": [
+            "MS-Laud-1615"
+          ],
+          "total": 1,
           "unique_forts": 1,
-          "unique_source_documents": 2
+          "unique_source_documents": 1
         },
         {
           "decade": "1620-an",
@@ -68,13 +92,13 @@
           "decade": "1630-an",
           "event_types": {
             "administratif": 2,
-            "diplomasi": 0,
+            "diplomasi": 1,
             "konflik": 1,
             "perjanjian": 0,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 3,
+            "EXACT_DAY": 4,
             "INTERVAL_OR_APPROX": 1,
             "MONTH_ONLY": 0,
             "YEAR_ONLY": 0
@@ -86,15 +110,15 @@
             "1637",
             "GM1"
           ],
-          "total": 4,
-          "unique_forts": 1,
-          "unique_source_documents": 4
+          "total": 5,
+          "unique_forts": 2,
+          "unique_source_documents": 5
         },
         {
           "decade": "1640-an",
           "event_types": {
             "administratif": 4,
-            "diplomasi": 2,
+            "diplomasi": 3,
             "konflik": 0,
             "perjanjian": 1,
             "suksesi": 2
@@ -102,7 +126,7 @@
           "precision": {
             "EXACT_DAY": 1,
             "INTERVAL_OR_APPROX": 5,
-            "MONTH_ONLY": 2,
+            "MONTH_ONLY": 3,
             "YEAR_ONLY": 1
           },
           "start_year": 1640,
@@ -112,9 +136,9 @@
             "1647-1648",
             "CD1"
           ],
-          "total": 9,
-          "unique_forts": 2,
-          "unique_source_documents": 4
+          "total": 10,
+          "unique_forts": 3,
+          "unique_source_documents": 5
         },
         {
           "decade": "1650-an",
@@ -145,17 +169,17 @@
         {
           "decade": "1660-an",
           "event_types": {
-            "administratif": 9,
+            "administratif": 11,
             "diplomasi": 7,
-            "konflik": 11,
-            "perjanjian": 8,
+            "konflik": 12,
+            "perjanjian": 9,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 24,
+            "EXACT_DAY": 26,
             "INTERVAL_OR_APPROX": 5,
             "MONTH_ONLY": 1,
-            "YEAR_ONLY": 5
+            "YEAR_ONLY": 7
           },
           "start_year": 1660,
           "top_sources": [
@@ -164,24 +188,25 @@
             "1664",
             "1665"
           ],
-          "total": 35,
+          "total": 39,
           "unique_forts": 9,
-          "unique_source_documents": 9
+          "unique_source_documents": 11
         },
         {
           "decade": "1670-an",
           "event_types": {
             "administratif": 4,
-            "diplomasi": 1,
-            "konflik": 3,
+            "diplomasi": 2,
+            "ekonomi": 1,
+            "konflik": 4,
             "perjanjian": 6,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 9,
+            "EXACT_DAY": 11,
             "INTERVAL_OR_APPROX": 2,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 1
+            "YEAR_ONLY": 2
           },
           "start_year": 1670,
           "top_sources": [
@@ -190,243 +215,247 @@
             "CD2",
             "CD3"
           ],
-          "total": 14,
-          "unique_forts": 8,
-          "unique_source_documents": 7
+          "total": 17,
+          "unique_forts": 9,
+          "unique_source_documents": 10
         },
         {
           "decade": "1680-an",
           "event_types": {
-            "administratif": 11,
-            "diplomasi": 19,
-            "konflik": 18,
+            "administratif": 13,
+            "diplomasi": 22,
+            "ekonomi": 1,
+            "hukum": 1,
+            "konflik": 21,
             "perjanjian": 17,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 39,
-            "INTERVAL_OR_APPROX": 19,
+            "EXACT_DAY": 46,
+            "INTERVAL_OR_APPROX": 20,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 6
+            "YEAR_ONLY": 8
           },
           "start_year": 1680,
           "top_sources": [
             "1681",
+            "7531",
             "7619",
-            "8064",
-            "8488"
+            "8064"
           ],
-          "total": 66,
-          "unique_forts": 15,
-          "unique_source_documents": 18
+          "total": 76,
+          "unique_forts": 16,
+          "unique_source_documents": 20
         },
         {
           "decade": "1690-an",
           "event_types": {
-            "administratif": 4,
-            "diplomasi": 9,
-            "konflik": 5,
-            "perjanjian": 11,
+            "administratif": 6,
+            "diplomasi": 14,
+            "konflik": 6,
+            "perjanjian": 12,
             "suksesi": 5
           },
           "precision": {
-            "EXACT_DAY": 25,
-            "INTERVAL_OR_APPROX": 7,
+            "EXACT_DAY": 31,
+            "INTERVAL_OR_APPROX": 9,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 2
+            "YEAR_ONLY": 3
           },
           "start_year": 1690,
           "top_sources": [
-            "8366",
-            "8494",
-            "8495",
-            "8496"
+            "1557",
+            "8364",
+            "8365",
+            "8366"
           ],
-          "total": 34,
-          "unique_forts": 13,
-          "unique_source_documents": 9
+          "total": 43,
+          "unique_forts": 14,
+          "unique_source_documents": 13
         },
         {
           "decade": "1700-an",
           "event_types": {
-            "administratif": 3,
-            "diplomasi": 19,
-            "konflik": 7,
+            "administratif": 5,
+            "diplomasi": 21,
+            "konflik": 8,
             "perjanjian": 3,
             "suksesi": 5
           },
           "precision": {
-            "EXACT_DAY": 19,
-            "INTERVAL_OR_APPROX": 6,
-            "MONTH_ONLY": 1,
+            "EXACT_DAY": 21,
+            "INTERVAL_OR_APPROX": 8,
+            "MONTH_ONLY": 2,
             "YEAR_ONLY": 11
           },
           "start_year": 1700,
           "top_sources": [
+            "7936",
             "8368",
             "8497",
-            "8498",
-            "8499"
+            "8498"
           ],
-          "total": 37,
-          "unique_forts": 8,
-          "unique_source_documents": 9
+          "total": 42,
+          "unique_forts": 9,
+          "unique_source_documents": 10
         },
         {
           "decade": "1710-an",
           "event_types": {
-            "administratif": 7,
-            "diplomasi": 15,
-            "konflik": 8,
-            "perjanjian": 3,
-            "suksesi": 1
+            "administratif": 11,
+            "diplomasi": 21,
+            "konflik": 12,
+            "perjanjian": 4,
+            "suksesi": 2
           },
           "precision": {
-            "EXACT_DAY": 24,
-            "INTERVAL_OR_APPROX": 4,
+            "EXACT_DAY": 30,
+            "INTERVAL_OR_APPROX": 10,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 4
+            "YEAR_ONLY": 8
           },
           "start_year": 1710,
           "top_sources": [
-            "8501",
-            "8502",
-            "8503",
-            "8504"
+            "7536",
+            "8083",
+            "8377",
+            "8501"
           ],
-          "total": 34,
-          "unique_forts": 9,
-          "unique_source_documents": 13
+          "total": 50,
+          "unique_forts": 13,
+          "unique_source_documents": 17
         },
         {
           "decade": "1720-an",
           "event_types": {
             "administratif": 4,
+            "diplomasi": 3,
+            "hukum": 1,
+            "konflik": 7,
+            "perjanjian": 1,
+            "suksesi": 2
+          },
+          "precision": {
+            "EXACT_DAY": 10,
+            "INTERVAL_OR_APPROX": 6,
+            "MONTH_ONLY": 0,
+            "YEAR_ONLY": 2
+          },
+          "start_year": 1720,
+          "top_sources": [
+            "8509",
+            "8510",
+            "8511",
+            "8515"
+          ],
+          "total": 18,
+          "unique_forts": 5,
+          "unique_source_documents": 11
+        },
+        {
+          "decade": "1730-an",
+          "event_types": {
+            "administratif": 13,
             "diplomasi": 2,
             "konflik": 3,
             "perjanjian": 1,
             "suksesi": 2
           },
           "precision": {
-            "EXACT_DAY": 8,
+            "EXACT_DAY": 15,
             "INTERVAL_OR_APPROX": 4,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 0
-          },
-          "start_year": 1720,
-          "top_sources": [
-            "8509",
-            "8511",
-            "8515",
-            "8520"
-          ],
-          "total": 12,
-          "unique_forts": 3,
-          "unique_source_documents": 8
-        },
-        {
-          "decade": "1730-an",
-          "event_types": {
-            "administratif": 12,
-            "diplomasi": 0,
-            "konflik": 2,
-            "perjanjian": 1,
-            "suksesi": 2
-          },
-          "precision": {
-            "EXACT_DAY": 14,
-            "INTERVAL_OR_APPROX": 3,
-            "MONTH_ONLY": 0,
-            "YEAR_ONLY": 0
+            "YEAR_ONLY": 2
           },
           "start_year": 1730,
           "top_sources": [
             "8463",
-            "8527",
-            "8530",
-            "8533"
+            "8501",
+            "8524",
+            "8527"
           ],
-          "total": 17,
-          "unique_forts": 6,
-          "unique_source_documents": 13
+          "total": 21,
+          "unique_forts": 7,
+          "unique_source_documents": 17
         },
         {
           "decade": "1740-an",
           "event_types": {
-            "administratif": 3,
-            "diplomasi": 1,
-            "konflik": 5,
+            "administratif": 6,
+            "diplomasi": 3,
+            "konflik": 6,
             "perjanjian": 0,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 6,
-            "INTERVAL_OR_APPROX": 3,
+            "EXACT_DAY": 9,
+            "INTERVAL_OR_APPROX": 5,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 1
+            "YEAR_ONLY": 2
           },
           "start_year": 1740,
           "top_sources": [
             "8539",
+            "8541",
             "8542",
-            "8543",
-            "8545"
+            "8543"
           ],
-          "total": 10,
-          "unique_forts": 5,
-          "unique_source_documents": 9
+          "total": 16,
+          "unique_forts": 7,
+          "unique_source_documents": 12
         },
         {
           "decade": "1750-an",
           "event_types": {
-            "administratif": 8,
-            "diplomasi": 2,
-            "konflik": 1,
+            "administratif": 10,
+            "diplomasi": 4,
+            "konflik": 4,
             "perjanjian": 4,
             "suksesi": 2
           },
           "precision": {
-            "EXACT_DAY": 10,
-            "INTERVAL_OR_APPROX": 0,
+            "EXACT_DAY": 12,
+            "INTERVAL_OR_APPROX": 3,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 5
+            "YEAR_ONLY": 7
           },
           "start_year": 1750,
           "top_sources": [
             "8552",
             "8553",
-            "8557",
-            "8580"
+            "8556",
+            "8557"
           ],
-          "total": 17,
-          "unique_forts": 7,
-          "unique_source_documents": 8
+          "total": 24,
+          "unique_forts": 10,
+          "unique_source_documents": 12
         },
         {
           "decade": "1760-an",
           "event_types": {
             "administratif": 13,
             "diplomasi": 1,
+            "ekonomi": 1,
             "konflik": 5,
             "perjanjian": 3,
             "suksesi": 1
           },
           "precision": {
             "EXACT_DAY": 8,
-            "INTERVAL_OR_APPROX": 4,
+            "INTERVAL_OR_APPROX": 5,
             "MONTH_ONLY": 7,
             "YEAR_ONLY": 4
           },
           "start_year": 1760,
           "top_sources": [
             "8569",
+            "BL-IOR-SFR-1764",
             "CD6",
-            "buku-padang-1718",
-            "kathirithamby-1965"
+            "buku-padang-1718"
           ],
-          "total": 23,
+          "total": 24,
           "unique_forts": 4,
-          "unique_source_documents": 4
+          "unique_source_documents": 5
         },
         {
           "decade": "1770-an",
@@ -456,7 +485,7 @@
         {
           "decade": "1780-an",
           "event_types": {
-            "administratif": 7,
+            "administratif": 8,
             "diplomasi": 0,
             "konflik": 8,
             "perjanjian": 1,
@@ -464,61 +493,89 @@
           },
           "precision": {
             "EXACT_DAY": 7,
-            "INTERVAL_OR_APPROX": 3,
+            "INTERVAL_OR_APPROX": 4,
             "MONTH_ONLY": 5,
             "YEAR_ONLY": 1
           },
           "start_year": 1780,
           "top_sources": [
             "botham-letter-1781",
+            "dataverse-iish-jpjj0m",
             "kathirithamby-1965",
             "plakaatboek-10"
           ],
-          "total": 16,
+          "total": 17,
           "unique_forts": 5,
+          "unique_source_documents": 4
+        },
+        {
+          "decade": "1790-an",
+          "event_types": {
+            "administratif": 3,
+            "diplomasi": 0,
+            "konflik": 2,
+            "perjanjian": 0,
+            "suksesi": 0
+          },
+          "precision": {
+            "EXACT_DAY": 0,
+            "INTERVAL_OR_APPROX": 1,
+            "MONTH_ONLY": 0,
+            "YEAR_ONLY": 4
+          },
+          "start_year": 1790,
+          "top_sources": [
+            "3962",
+            "3985",
+            "netscher-1881"
+          ],
+          "total": 5,
+          "unique_forts": 1,
           "unique_source_documents": 3
         }
       ],
       "dispersion_and_archival_density": {
         "archival_density_proxy_active_decades": {
-          "n_active_decades": 18,
-          "pearson_r_events_vs_unique_sources": 0.7952,
-          "spearman_rho_events_vs_unique_sources": 0.7456
+          "n_active_decades": 20,
+          "pearson_r_events_vs_unique_sources": 0.817,
+          "spearman_rho_events_vs_unique_sources": 0.8448
         },
         "fano_10y_1600_1789": {
           "bin_width_years": 10,
-          "fano_factor": 13.353,
-          "mean_per_bin": 18.7368,
+          "fano_factor": 15.5872,
+          "mean_per_bin": 22.7368,
           "n_bins": 19,
-          "n_events_in_window": 356,
-          "variance": 250.1939
+          "n_events_in_window": 432,
+          "variance": 354.4044
         },
         "fano_5y_1600_1784": {
           "bin_width_years": 5,
-          "fano_factor": 8.5301,
-          "mean_per_bin": 9.6216,
+          "fano_factor": 10.0743,
+          "mean_per_bin": 11.6757,
           "n_bins": 37,
-          "n_events_in_window": 356,
-          "variance": 82.073
+          "n_events_in_window": 432,
+          "variance": 117.6245
         }
       },
       "event_type_counts": {
-        "administratif": 101,
-        "diplomasi": 80,
-        "konflik": 87,
-        "perjanjian": 65,
-        "suksesi": 23
+        "administratif": 123,
+        "diplomasi": 108,
+        "ekonomi": 3,
+        "hukum": 2,
+        "konflik": 109,
+        "perjanjian": 68,
+        "suksesi": 24
       },
       "layer_id": "all_including_htr_unchecked",
       "precision_counts": {
-        "EXACT_DAY": 210,
-        "INTERVAL_OR_APPROX": 72,
-        "MONTH_ONLY": 30,
-        "YEAR_ONLY": 44
+        "EXACT_DAY": 244,
+        "INTERVAL_OR_APPROX": 95,
+        "MONTH_ONLY": 32,
+        "YEAR_ONLY": 66
       },
-      "total_events": 356,
-      "unique_source_documents": 91,
-      "year_max": 1784,
+      "total_events": 437,
+      "unique_source_documents": 126,
+      "year_max": 1793,
       "year_min": 1600
     },
     "verified_only": {
@@ -527,7 +584,7 @@
           "decade": "1600-an",
           "event_types": {
             "administratif": 1,
-            "diplomasi": 0,
+            "diplomasi": 1,
             "konflik": 0,
             "perjanjian": 2,
             "suksesi": 0
@@ -536,16 +593,40 @@
             "EXACT_DAY": 1,
             "INTERVAL_OR_APPROX": 0,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 0
+            "YEAR_ONLY": 1
           },
           "start_year": 1600,
           "top_sources": [
             "CD1",
+            "Lancaster-1602",
             "lancaster-1601-1603"
           ],
-          "total": 3,
+          "total": 4,
+          "unique_forts": 2,
+          "unique_source_documents": 3
+        },
+        {
+          "decade": "1610-an",
+          "event_types": {
+            "administratif": 0,
+            "diplomasi": 1,
+            "konflik": 0,
+            "perjanjian": 0,
+            "suksesi": 0
+          },
+          "precision": {
+            "EXACT_DAY": 0,
+            "INTERVAL_OR_APPROX": 1,
+            "MONTH_ONLY": 0,
+            "YEAR_ONLY": 0
+          },
+          "start_year": 1610,
+          "top_sources": [
+            "MS-Laud-1615"
+          ],
+          "total": 1,
           "unique_forts": 1,
-          "unique_source_documents": 2
+          "unique_source_documents": 1
         },
         {
           "decade": "1620-an",
@@ -574,13 +655,13 @@
           "decade": "1630-an",
           "event_types": {
             "administratif": 2,
-            "diplomasi": 0,
+            "diplomasi": 1,
             "konflik": 1,
             "perjanjian": 0,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 3,
+            "EXACT_DAY": 4,
             "INTERVAL_OR_APPROX": 1,
             "MONTH_ONLY": 0,
             "YEAR_ONLY": 0
@@ -592,15 +673,15 @@
             "1637",
             "GM1"
           ],
-          "total": 4,
-          "unique_forts": 1,
-          "unique_source_documents": 4
+          "total": 5,
+          "unique_forts": 2,
+          "unique_source_documents": 5
         },
         {
           "decade": "1640-an",
           "event_types": {
             "administratif": 4,
-            "diplomasi": 2,
+            "diplomasi": 3,
             "konflik": 0,
             "perjanjian": 1,
             "suksesi": 2
@@ -608,7 +689,7 @@
           "precision": {
             "EXACT_DAY": 1,
             "INTERVAL_OR_APPROX": 5,
-            "MONTH_ONLY": 2,
+            "MONTH_ONLY": 3,
             "YEAR_ONLY": 1
           },
           "start_year": 1640,
@@ -618,9 +699,9 @@
             "1647-1648",
             "CD1"
           ],
-          "total": 9,
-          "unique_forts": 2,
-          "unique_source_documents": 4
+          "total": 10,
+          "unique_forts": 3,
+          "unique_source_documents": 5
         },
         {
           "decade": "1650-an",
@@ -653,15 +734,15 @@
           "event_types": {
             "administratif": 9,
             "diplomasi": 5,
-            "konflik": 11,
-            "perjanjian": 8,
+            "konflik": 12,
+            "perjanjian": 9,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 22,
+            "EXACT_DAY": 23,
             "INTERVAL_OR_APPROX": 5,
             "MONTH_ONLY": 1,
-            "YEAR_ONLY": 5
+            "YEAR_ONLY": 6
           },
           "start_year": 1660,
           "top_sources": [
@@ -670,7 +751,7 @@
             "1664",
             "1665"
           ],
-          "total": 33,
+          "total": 35,
           "unique_forts": 9,
           "unique_source_documents": 8
         },
@@ -678,92 +759,95 @@
           "decade": "1670-an",
           "event_types": {
             "administratif": 3,
-            "diplomasi": 1,
-            "konflik": 3,
+            "diplomasi": 2,
+            "ekonomi": 1,
+            "konflik": 4,
             "perjanjian": 6,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 9,
+            "EXACT_DAY": 11,
             "INTERVAL_OR_APPROX": 1,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 1
+            "YEAR_ONLY": 2
           },
           "start_year": 1670,
           "top_sources": [
             "1673",
             "CD2",
             "CD3",
-            "buku-padang-1718"
+            "DR1673"
           ],
-          "total": 13,
-          "unique_forts": 7,
-          "unique_source_documents": 6
+          "total": 16,
+          "unique_forts": 8,
+          "unique_source_documents": 9
         },
         {
           "decade": "1680-an",
           "event_types": {
-            "administratif": 7,
-            "diplomasi": 3,
-            "konflik": 14,
+            "administratif": 8,
+            "diplomasi": 5,
+            "ekonomi": 1,
+            "hukum": 1,
+            "konflik": 15,
             "perjanjian": 14,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 23,
+            "EXACT_DAY": 28,
             "INTERVAL_OR_APPROX": 10,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 3
+            "YEAR_ONLY": 4
           },
           "start_year": 1680,
           "top_sources": [
             "1681",
-            "CD3",
-            "GM4",
-            "buku-vogel-1690"
+            "8491",
+            "8589",
+            "CD3"
           ],
-          "total": 38,
-          "unique_forts": 13,
-          "unique_source_documents": 9
+          "total": 44,
+          "unique_forts": 14,
+          "unique_source_documents": 13
         },
         {
           "decade": "1690-an",
           "event_types": {
-            "administratif": 2,
-            "diplomasi": 0,
+            "administratif": 3,
+            "diplomasi": 3,
             "konflik": 4,
             "perjanjian": 11,
             "suksesi": 2
           },
           "precision": {
-            "EXACT_DAY": 15,
-            "INTERVAL_OR_APPROX": 4,
+            "EXACT_DAY": 16,
+            "INTERVAL_OR_APPROX": 6,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 0
+            "YEAR_ONLY": 1
           },
           "start_year": 1690,
           "top_sources": [
+            "8496",
             "CD3",
             "CD4",
-            "GM5",
-            "gm-vol04-05"
+            "GM5"
           ],
-          "total": 19,
-          "unique_forts": 8,
-          "unique_source_documents": 5
+          "total": 23,
+          "unique_forts": 9,
+          "unique_source_documents": 7
         },
         {
           "decade": "1700-an",
           "event_types": {
-            "administratif": 2,
-            "diplomasi": 2,
+            "administratif": 3,
+            "diplomasi": 3,
             "konflik": 2,
             "perjanjian": 3,
             "suksesi": 2
           },
           "precision": {
-            "EXACT_DAY": 5,
-            "INTERVAL_OR_APPROX": 2,
+            "EXACT_DAY": 6,
+            "INTERVAL_OR_APPROX": 3,
             "MONTH_ONLY": 1,
             "YEAR_ONLY": 3
           },
@@ -774,65 +858,67 @@
             "GM6",
             "buku-padang-1718"
           ],
-          "total": 11,
+          "total": 13,
           "unique_forts": 5,
           "unique_source_documents": 5
         },
         {
           "decade": "1710-an",
           "event_types": {
-            "administratif": 4,
+            "administratif": 6,
             "diplomasi": 4,
             "konflik": 5,
             "perjanjian": 3,
-            "suksesi": 0
+            "suksesi": 1
           },
           "precision": {
             "EXACT_DAY": 11,
-            "INTERVAL_OR_APPROX": 0,
+            "INTERVAL_OR_APPROX": 1,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 3
+            "YEAR_ONLY": 5
           },
           "start_year": 1710,
           "top_sources": [
+            "8503",
+            "8508",
             "CD4",
-            "GM6",
-            "GM7",
-            "buku-padang-1718"
+            "GM6"
           ],
-          "total": 16,
-          "unique_forts": 6,
-          "unique_source_documents": 6
+          "total": 19,
+          "unique_forts": 9,
+          "unique_source_documents": 8
         },
         {
           "decade": "1720-an",
           "event_types": {
             "administratif": 0,
-            "diplomasi": 1,
-            "konflik": 0,
+            "diplomasi": 2,
+            "hukum": 1,
+            "konflik": 4,
             "perjanjian": 1,
             "suksesi": 1
           },
           "precision": {
-            "EXACT_DAY": 2,
-            "INTERVAL_OR_APPROX": 1,
+            "EXACT_DAY": 4,
+            "INTERVAL_OR_APPROX": 3,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 0
+            "YEAR_ONLY": 2
           },
           "start_year": 1720,
           "top_sources": [
+            "8510",
+            "8526",
             "CD5",
-            "GM7",
-            "kathirithamby-1965"
+            "GM7"
           ],
-          "total": 3,
-          "unique_forts": 1,
-          "unique_source_documents": 3
+          "total": 9,
+          "unique_forts": 3,
+          "unique_source_documents": 6
         },
         {
           "decade": "1730-an",
           "event_types": {
-            "administratif": 3,
+            "administratif": 4,
             "diplomasi": 0,
             "konflik": 1,
             "perjanjian": 1,
@@ -842,94 +928,97 @@
             "EXACT_DAY": 4,
             "INTERVAL_OR_APPROX": 2,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 0
+            "YEAR_ONLY": 1
           },
           "start_year": 1730,
           "top_sources": [
+            "8524",
             "CD5",
             "GM9",
-            "buku-padang-1718",
-            "transkripsi-1682-1738"
+            "buku-padang-1718"
           ],
-          "total": 6,
+          "total": 7,
           "unique_forts": 4,
-          "unique_source_documents": 4
+          "unique_source_documents": 5
         },
         {
           "decade": "1740-an",
           "event_types": {
-            "administratif": 0,
+            "administratif": 3,
             "diplomasi": 0,
-            "konflik": 3,
+            "konflik": 4,
             "perjanjian": 0,
             "suksesi": 0
           },
           "precision": {
-            "EXACT_DAY": 1,
-            "INTERVAL_OR_APPROX": 1,
+            "EXACT_DAY": 2,
+            "INTERVAL_OR_APPROX": 3,
             "MONTH_ONLY": 0,
-            "YEAR_ONLY": 1
+            "YEAR_ONLY": 2
           },
           "start_year": 1740,
           "top_sources": [
+            "8543",
+            "8546",
             "CD5",
-            "GM10",
-            "buku-padang-1718"
+            "GM10"
           ],
-          "total": 3,
-          "unique_forts": 2,
-          "unique_source_documents": 3
+          "total": 7,
+          "unique_forts": 4,
+          "unique_source_documents": 6
         },
         {
           "decade": "1750-an",
           "event_types": {
-            "administratif": 7,
-            "diplomasi": 1,
-            "konflik": 1,
+            "administratif": 8,
+            "diplomasi": 2,
+            "konflik": 2,
             "perjanjian": 4,
             "suksesi": 0
           },
           "precision": {
             "EXACT_DAY": 6,
-            "INTERVAL_OR_APPROX": 0,
+            "INTERVAL_OR_APPROX": 2,
             "MONTH_ONLY": 2,
-            "YEAR_ONLY": 5
+            "YEAR_ONLY": 6
           },
           "start_year": 1750,
           "top_sources": [
+            "8564",
+            "BL-IOR-SFR-1751",
             "CD6",
-            "GM12",
-            "buku-padang-1718",
-            "kathirithamby-1965"
+            "GM12"
           ],
-          "total": 13,
-          "unique_forts": 6,
-          "unique_source_documents": 4
+          "total": 16,
+          "unique_forts": 7,
+          "unique_source_documents": 7
         },
         {
           "decade": "1760-an",
           "event_types": {
             "administratif": 12,
             "diplomasi": 1,
+            "ekonomi": 1,
             "konflik": 5,
             "perjanjian": 3,
             "suksesi": 1
           },
           "precision": {
             "EXACT_DAY": 7,
-            "INTERVAL_OR_APPROX": 4,
+            "INTERVAL_OR_APPROX": 5,
             "MONTH_ONLY": 7,
             "YEAR_ONLY": 4
           },
           "start_year": 1760,
           "top_sources": [
+            "BL-IOR-SFR-1764",
             "CD6",
             "buku-padang-1718",
             "kathirithamby-1965"
           ],
-          "total": 22,
+          "total": 23,
           "unique_forts": 3,
-          "unique_source_documents": 3
+          "unique_source_documents": 4
         },
         {
           "decade": "1770-an",
@@ -958,7 +1047,7 @@
         {
           "decade": "1780-an",
           "event_types": {
-            "administratif": 7,
+            "administratif": 8,
             "diplomasi": 0,
             "konflik": 8,
             "perjanjian": 1,
@@ -966,61 +1055,87 @@
           },
           "precision": {
             "EXACT_DAY": 7,
-            "INTERVAL_OR_APPROX": 3,
+            "INTERVAL_OR_APPROX": 4,
             "MONTH_ONLY": 5,
             "YEAR_ONLY": 1
           },
           "start_year": 1780,
           "top_sources": [
             "botham-letter-1781",
+            "dataverse-iish-jpjj0m",
             "kathirithamby-1965",
             "plakaatboek-10"
           ],
-          "total": 16,
+          "total": 17,
           "unique_forts": 5,
-          "unique_source_documents": 3
+          "unique_source_documents": 4
+        },
+        {
+          "decade": "1790-an",
+          "event_types": {
+            "administratif": 0,
+            "diplomasi": 0,
+            "konflik": 1,
+            "perjanjian": 0,
+            "suksesi": 0
+          },
+          "precision": {
+            "EXACT_DAY": 0,
+            "INTERVAL_OR_APPROX": 1,
+            "MONTH_ONLY": 0,
+            "YEAR_ONLY": 0
+          },
+          "start_year": 1790,
+          "top_sources": [
+            "netscher-1881"
+          ],
+          "total": 1,
+          "unique_forts": 1,
+          "unique_source_documents": 1
         }
       ],
       "dispersion_and_archival_density": {
         "archival_density_proxy_active_decades": {
-          "n_active_decades": 18,
-          "pearson_r_events_vs_unique_sources": 0.792,
-          "spearman_rho_events_vs_unique_sources": 0.6427
+          "n_active_decades": 20,
+          "pearson_r_events_vs_unique_sources": 0.7984,
+          "spearman_rho_events_vs_unique_sources": 0.6936
         },
         "fano_10y_1600_1789": {
           "bin_width_years": 10,
-          "fano_factor": 8.0759,
-          "mean_per_bin": 12.2632,
+          "fano_factor": 7.9796,
+          "mean_per_bin": 14.3684,
           "n_bins": 19,
-          "n_events_in_window": 233,
-          "variance": 99.036
+          "n_events_in_window": 273,
+          "variance": 114.6537
         },
         "fano_5y_1600_1784": {
           "bin_width_years": 5,
-          "fano_factor": 5.4237,
-          "mean_per_bin": 6.2973,
+          "fano_factor": 5.2993,
+          "mean_per_bin": 7.3784,
           "n_bins": 37,
-          "n_events_in_window": 233,
-          "variance": 34.1549
+          "n_events_in_window": 273,
+          "variance": 39.1001
         }
       },
       "event_type_counts": {
-        "administratif": 71,
-        "diplomasi": 22,
-        "konflik": 68,
-        "perjanjian": 62,
-        "suksesi": 10
+        "administratif": 82,
+        "diplomasi": 35,
+        "ekonomi": 3,
+        "hukum": 2,
+        "konflik": 78,
+        "perjanjian": 63,
+        "suksesi": 11
       },
       "layer_id": "verified_only",
       "precision_counts": {
-        "EXACT_DAY": 129,
-        "INTERVAL_OR_APPROX": 44,
-        "MONTH_ONLY": 30,
-        "YEAR_ONLY": 30
+        "EXACT_DAY": 143,
+        "INTERVAL_OR_APPROX": 58,
+        "MONTH_ONLY": 31,
+        "YEAR_ONLY": 42
       },
-      "total_events": 233,
-      "unique_source_documents": 41,
-      "year_max": 1784,
+      "total_events": 274,
+      "unique_source_documents": 67,
+      "year_max": 1793,
       "year_min": 1600
     }
   },

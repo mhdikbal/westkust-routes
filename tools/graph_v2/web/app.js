@@ -733,12 +733,10 @@
     const adj = state.data.adjudication_summary;
     const revCount = sub.activeEdges.filter((e) => e.relation_status === 'RELATION_SUPPORTED' || e.relation_status === 'RELATION_PARTIALLY_SUPPORTED').length;
     const cards = [
-      { val: state.data.summary.total_places, lbl: 'Wilayah Kanonik (0 Kosong)' },
-      { val: `${sub.visibleNodes.length} / ${state.data.summary.total_nodes}`, lbl: 'Simpul Aktif / Total Korpus' },
-      { val: `${sub.activeEdges.length} / ${state.data.summary.total_active_edges}`, lbl: 'Sisi Aktif / Total Korpus' },
-      { val: `${revCount} / ${adj.g6_relation_decisions_applied}`, lbl: 'Relasi G6 Ditinjau Peneliti' },
-      { val: `${adj.tier1_na_verified_count}/20 + ${adj.gt_pagexml_count} GT`, lbl: 'Tier 1 NA & Ground Truth' },
-      { val: `${adj.voc_misconduct_count} MC + ${adj.colonial_foreign_malfeasance_count || 0} Mal · ${adj.raad_justitie_count} RvJ`, lbl: 'Perkara Aparat VOC/EIC/Asing & RvJ' },
+      { val: `${state.data.summary.total_places} wilayah`, lbl: 'Registri Kanonik (v2)' },
+      { val: `${sub.visibleNodes.length} / ${sub.activeEdges.length}`, lbl: 'Simpul · Sisi Aktif' },
+      { val: `${revCount} / ${adj.g6_relation_decisions_applied} G6`, lbl: `Relasi Terverifikasi · ${adj.tier1_na_verified_count}/20 Tier 1` },
+      { val: `${adj.voc_misconduct_count + (adj.colonial_foreign_malfeasance_count || 0)} perkara`, lbl: `Kolonial/Asing · ${adj.raad_justitie_count} Vonis RvJ` },
     ];
     document.getElementById('kpi-strip').innerHTML = cards.map((c) =>
       `<div class="kpi-card"><span class="kpi-val">${esc(c.val)}</span><span class="kpi-lbl">${esc(c.lbl)}</span></div>`
@@ -3106,8 +3104,9 @@
 
   const renderDhLabView = (stage) => {
     const models = state.dhModels?.models || [];
+    const spacyAudit = state.dhModels?.spacy_validation_audit || null;
     if (!models.length) {
-      stage.innerHTML = `<div class="data-card"><h3>Lab DH (7 Model Matematis Sejarah)</h3><p class="muted-note">Ringkasan model DH belum dimuat. Jalankan <code>tools/dh_models/run_all_dh_models.py</code> terlebih dahulu.</p></div>`;
+      stage.innerHTML = `<div class="data-card"><h3>Lab DH (Model Matematis 1–8 &amp; Audit spaCy)</h3><p class="muted-note">Ringkasan model DH belum dimuat. Jalankan <code>tools/dh_models/run_all_dh_models.py</code> terlebih dahulu.</p></div>`;
       return;
     }
     const active = models.find((m) => m.id === state.activeDhModel) || models[0];
@@ -3120,39 +3119,92 @@
       const spotMeta = (spot && typeof spot.direct_edges_count === 'number')
         ? `<p class="muted-note" style="margin:4px 0 6px">Jejak Graf v2: <strong>${esc(spot.direct_edges_count)} sisi langsung</strong> &amp; <strong>${esc(spot.shared_nodes_count)} simpul bersama</strong> (${esc((spot.shared_node_labels || []).slice(0, 5).join(' · '))}).</p>`
         : '';
+      const spotPts = (spot && Array.isArray(spot.points)) ? spot.points : [];
       const spotHtml = spot ? `
-        <div class="dhlab-spotlight-box">
-          <h4>${esc(spot.title)}</h4>
-          ${spotMeta}
-          <ul class="bridge-seq-list">${(spot.points || []).map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
-        </div>` : '';
+        <details class="dhlab-disclosure">
+          <summary>Klik selengkapnya: ${esc(spot.title)} (${spotPts.length} butir bukti)</summary>
+          <div class="dhlab-spotlight-box">
+            ${spotMeta}
+            <ul class="bridge-seq-list">${spotPts.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
+          </div>
+        </details>` : '';
       return `
         <div class="visual-stage-box is-entering">
           <div class="dhlab-kpi-row">${kpisHtml}</div>
-          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261230a" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
+          <iframe class="${frameCls}" src="${esc(m.interactive_html)}?v=20261231c" title="${esc(m.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
           ${spotHtml}
-          <div class="dhlab-caution-box"><strong>Pagar Historiografis:</strong> ${esc(m.caution || '')}</div>
-          <div class="visual-caption-bar">
-            <span class="muted-note">Seluruh metrik bersumber langsung dari korpus lokal tanpa pemaksaan hukum universal.</span>
-            <div class="visual-caption-actions">
-              <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261230a" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
-              <a class="btn-mini" href="${esc(m.svg_path)}?v=20261230a" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
+          <details class="dhlab-disclosure dhlab-caution-disclosure">
+            <summary>Pagar Historiografis &amp; Tautan Unduhan (${esc(m.id.toUpperCase())})</summary>
+            <div class="dhlab-caution-box">${esc(m.caution || '')}</div>
+            <div class="visual-caption-bar">
+              <span class="muted-note">Seluruh metrik bersumber langsung dari korpus lokal tanpa pemaksaan hukum universal.</span>
+              <div class="visual-caption-actions">
+                <a class="btn-mini" href="${esc(m.interactive_html)}?v=20261231c" target="_blank" rel="noopener">Buka Interaktif Penuh ↗</a>
+                <a class="btn-mini" href="${esc(m.svg_path)}?v=20261231c" target="_blank" rel="noopener">Unduh Cetak SVG ↗</a>
+              </div>
             </div>
+          </details>
+        </div>`;
+    };
+
+    const renderSpacyAuditCard = (au) => {
+      if (!au) return '';
+      const p100 = au.precision_at_100 || {};
+      const byMod = p100.by_modality || {};
+      const t50 = byMod.triplets_50 || {};
+      const c50 = byMod.commodities_50 || {};
+      const errTax = Object.entries(p100.error_taxonomy || {}).slice(0, 12);
+      const strictPct = typeof p100.strict_tp_rate === 'number' ? `${Math.round(p100.strict_tp_rate * 100)}%` : '—';
+      const lenPct = typeof p100.lenient_tp_rate === 'number' ? `${Math.round(p100.lenient_tp_rate * 100)}%` : '—';
+      const southHits = au.southern_corridor_hits_by_place || {};
+      return `
+        <div class="data-card spacy-audit-card" style="margin-top:14px">
+          <div class="spacy-audit-head">
+            <div>
+              <h4 style="margin:0">Audit Validasi spaCy &amp; Koridor Selatan</h4>
+              <p class="muted-note" style="margin:2px 0 0">Status epistemik terukur untuk ekstraksi HTR berskala korpus sebelum dipakai ke inferensi historis.</p>
+            </div>
+            <span class="badge">${esc(au.epistemic_status || '')}</span>
           </div>
+          <div class="dhlab-kpi-row" style="margin-top:10px">
+            <div class="dhlab-kpi"><span>Precision@100 (Ketat / Longgar)</span><strong>${esc(strictPct)} / ${esc(lenPct)}</strong></div>
+            <div class="dhlab-kpi"><span>Toponim &amp; Aktor Terkurasi</span><strong>${esc(au.toponyms_reviewed)} toponim · ${esc(au.actors_reviewed)} aktor</strong></div>
+            <div class="dhlab-kpi"><span>Registri &amp; IIIF Gelombang 4</span><strong>${esc(au.registry_places_count)} wilayah · ${esc(au.wave4_htr_checked)}/16 HTR</strong></div>
+            <div class="dhlab-kpi"><span>Koridor Selatan (HTR Sweep)</span><strong>${esc(au.southern_corridor_matched_folios)} folio · Amping Parak ${esc(southHits.AMPING_PARAK || 0)} · Bantal ${esc(southHits.BANTAL_FRONTIER || 0)}</strong></div>
+          </div>
+          <details class="dhlab-disclosure" style="margin-top:10px">
+            <summary>Klik selengkapnya: Rincian CI Wilson 95% per Modalitas &amp; Taksonomi Galat (${errTax.length} kategori utama)</summary>
+            <div class="spacy-audit-detail">
+              <div class="table-wrap">
+                <table class="mini-audit-table">
+                  <thead><tr><th>Modalitas (n=50)</th><th>TP Ketat</th><th>Partial OCR</th><th>False Positive</th><th>Laju Ketat (Wilson 95% CI)</th><th>Laju Longgar (Wilson 95% CI)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Triplet Relasi</td><td>${esc(t50.true_positive)}</td><td>${esc(t50.partial_ocr_valid)}</td><td>${esc(t50.false_positive)}</td><td>${esc(t50.strict_tp_rate)} ${esc(JSON.stringify(t50.strict_wilson_95ci || []))}</td><td>${esc(t50.lenient_tp_rate)} ${esc(JSON.stringify(t50.lenient_wilson_95ci || []))}</td></tr>
+                    <tr><td>Kuantitas Komoditas</td><td>${esc(c50.true_positive)}</td><td>${esc(c50.partial_ocr_valid)}</td><td>${esc(c50.false_positive)}</td><td>${esc(c50.strict_tp_rate)} ${esc(JSON.stringify(c50.strict_wilson_95ci || []))}</td><td>${esc(c50.lenient_tp_rate)} ${esc(JSON.stringify(c50.lenient_wilson_95ci || []))}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="err-chip-grid">${errTax.map(([k, v]) => `<span class="err-chip"><code>${esc(k)}</code> · ${esc(v)}</span>`).join('')}</div>
+            </div>
+          </details>
         </div>`;
     };
 
     stage.innerHTML = `
-      <div class="paradox-banner" role="note">
-        <strong>Lab Pemodelan Digital Humanities (Epistemically Gated Historical Modeling):</strong>
-        Tujuh model matematis di bawah ini dihitung langsung dari data nyata proyek (1600–1799) sebagai alat audit negatif, pelacak silensi arsip, penguji dyadic anti-overclaim, dan kompas menuju <em>close reading</em>—bukan hukum deterministik atas sejarah.
+      <div class="paradox-banner paradox-compact" role="note">
+        <span><strong>Lab Pemodelan DH (Model 1–8):</strong> Hitungan empiris korpus (1600–1799) sebagai alat audit negatif dan kompas <em>close reading</em>.</span>
+        <details class="guardrail-more">
+          <summary>Catatan Metodologi</summary>
+          <p>Setiap model dipisahkan oleh pagar epistemik (<code>KORPUS_CETAK</code> vs <code>HTR_CHECKED</code> vs <code>SPACY_VALIDATED_SAMPLE_CHECKED</code>) agar tidak diperlakukan sebagai hukum deterministik atas sejarah.</p>
+        </details>
       </div>
       <div class="data-card">
         <div class="visual-tab-bar" role="tablist" aria-label="Pilih Model Digital Humanities">
           ${models.map((m) => `<button type="button" class="visual-tab-btn" role="tab" aria-selected="${m.id === active.id ? 'true' : 'false'}" data-dh-model="${esc(m.id)}">${esc(m.title)}</button>`).join('')}
         </div>
         <div id="dhlab-stage">${renderModelBody(active)}</div>
-      </div>`;
+      </div>
+      ${renderSpacyAuditCard(spacyAudit)}`;
 
     stage.querySelectorAll('[data-dh-model]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3507,7 +3559,7 @@
       .catch(() => ({})),
     fetch('./data/paksi_pesisir_selatan_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('./data/banda_sapuluah_v1.geojson', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('./data/dh_models_summary.json?v=20261230a', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('./data/dh_models_summary.json?v=20261231c', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ])
     .then(([data, cfg, paksiGeo, bandaGeo, dhModels]) => {
       state.data = data;

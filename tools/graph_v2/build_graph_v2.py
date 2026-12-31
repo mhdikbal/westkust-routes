@@ -2054,7 +2054,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("COUNCIL:PADANG_1698_RADJA_DARAT", "Radja Darat (Penandatangan CD4 DXCVII, Padang 1698)", "COUNCIL_OFFICE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-PADANG"], 1698, 1698, "CD4.md L6305-L6314", "Bagian dari struktur dewan kolektif kota dagang Padang 1698."),
         ("COUNCIL:BAROS_1690_RADIA_DILHIER", "Radia d'Ilhier (Mage Radia) — Baros (CD3 DXXXII 1690 & CD4 DXCIX 1698)", "COUNCIL_OFFICE", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-BAROS"], 1690, 1698, "CD3.md L23549-23638; CD4.md L6597", "Pasangan dualistik Radia d'Houlou di Baros; dibedakan eksplisit dari orangkaya Panglima-radja Padang dan Radja d'Ilier Padang."),
         ("EIC:POTTS_BLOOME_1686", "Samuel Potts & Benjamin Bloome (EIC Batang Kapas–Silebar, 1686)", "ACTOR", "PAINAN_PASISIA", "KORPUS_CETAK", ["PL-BATANG_KAPAS", "PL-SILEBAR", "PL-INDRAPURA"], 1686, 1687, "BL IOR G/35/198 ff. 87-90; NA 8492_0166-0176", "Surat 18 Sep 1686 (Bloome) menelanjangi klaim penyerahan Baros–Silebar dan menyebut posisi Batang Kapas sekadar 'Bravado' tanpa kemampuan militer melawan 'first Possession' VOC."),
-        ("PGY:PIAMAN_PARA_1686", "Radja Piaman Para & 10/11 Mantri Banda Sapuluah (Rekrutmen Limo Kaum 1686)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_DIVERIFIKASI_PENELITI", ["PL-BANDA_SAPULUAH", "PL-BATANG_KAPAS", "PL-LIMO_KAUM"], 1686, 1687, "NA 8492_0068 L19-37; NA 8492_0166-0170", "Elite Banda Sapuluah yang menjemput utusan kecil Limo Kaum (Radjas Duachelas: cegam gam & celikan) ke Batang Kapas — contoh politisasi legitimasi dari bawah."),
+        ("PGY:PIAMAN_PARA_1686", "Radja Piaman Para & 10/11 Mantri Banda Sapuluah (Rekrutmen Limo Kaum 1686)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_DIVERIFIKASI_PENELITI", ["PL-BANDA_SAPULUAH", "PL-BATANG_KAPAS", "PL-LIMO_KAUM", "PL-AMPING_PARAK"], 1686, 1687, "NA 8492_0068 L19-37; NA 8492_0166-0170", "Elite Banda Sapuluah yang menjemput utusan kecil Limo Kaum (Radjas Duachelas: cegam gam & celikan) ke Batang Kapas — contoh politisasi legitimasi dari bawah."),
         ("PGY:MONANCABO_1600_1632", "Fase Pra-Pagaruyung: Monancabo / Manincabo (0 Kemunculan Pagaruyung, 1600–1632)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-PADANG", "PL-PARIAMAN", "PL-ACEH"], 1600, 1632, "DR1624–1634; CD I; audit-sultan-alif L41–52", "Catatan pelaut Portugis (1512+) dan laporan awal VOC (1600–1632) memakai nama kolektif Monancabo/Manincabo dengan 0 kemunculan toponim Pagaruyung."),
         ("PGY:ACEH_JAMES_1615_NO_PGY", "Surat Emas Iskandar Muda ke Raja James I: Klaim Barus–Silebar Tanpa Pagaruyung (1615)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-ACEH", "PL-PAGARUYUNG", "PL-BAROS", "PL-TIKU", "PL-PARIAMAN", "PL-INDRAPURA", "PL-SILEBAR"], 1615, 1615, "MS. Laud Or. b. I (R); biostor-176520.md L1215–1240", "Surat diplomatik 1615/1024 H mencantumkan Barus–Silebar sebagai pihak maghrib Aceh tanpa menyebut Pagaruyung, sekaligus menolak izin dagang Inggris di Tiku–Pariaman ('negri dusun, lagi jauh deri-pada kita')."),
         ("PGY:SOLTAN_PAGAROYONGH_1641", "Soltan Pagaroyongh — Coninck der Manicabersen in Andragirj (10 Mei 1641)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-PAGARUYUNG", "PL-INDERAGIRI", "PL-SITIUNG", "PL-BATAVIA"], 1641, 1641, "DR1640–1641 L15092–15115", "Penyebutan perdana toponim Pagaruyung dalam korpus cetak VOC melalui Rantau Timur (Inderagiri): mengutus Nachoda Poete ke GG Antonio van Diemen dengan ungkapan 'Batavia is Pagaroyongh ende Pagaroyongh is Batavia', 33 tahun sebelum wafatnya Kaisar 1674."),
@@ -2070,7 +2070,7 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
         ("PGY:BATIPUAH_1676", "Bandhara Panjangh dari Batipuah & Poros Sungai Tarab (1676)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-BATIPUAH", "PL-SUNGAI_TARAB", "PL-ULAKAN", "PL-PARIAMAN"], 1676, 1676, "GM IV L3224–3255 (23 Nov 1676)", "Dalam krisis suksesi 1674–1676, keempat rijxraden buntu lalu Bandhara Panjangh dari Batipuah bersama Bandara Pouty (Sungai Tarab) mengirim pasukan ke Ulakan–Pariaman."),
         ("POL:AGAM_REGENTEN_1682_1689", "Bergvolkeren & Regenten Agam (Poros Tiku–Pariaman–Ulakan, 1682–1689)", "ACTOR", "PAGARUYUNG_RANTAU", "KORPUS_CETAK", ["PL-AGAM", "PL-TIKU", "PL-PARIAMAN", "PL-ULAKAN"], 1682, 1689, "GM IV hlm. 556, 558; GM V hlm. 86, 134, 227, 325", "Pembaruan persahabatan Agam–IX Koto (1683), dukungan tak langsung bagi Orangkaja Besar Tiku & Radja Macota, suaka Radja Ibrahim Pariaman sejak 1676, serta sengketa tol kapas Agam–Ulakan (1688–1689)."),
         ("POL:AGAM_POUNGLOUS_PRIAMAN_1694", "Pounglous Agam & Utusan Mahorom dari Dato Sirinarra (Komisi Pariaman, 1693–1694)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-AGAM", "PL-PARIAMAN", "PL-PADANG"], 1693, 1694, "NA 1557_0860–0862; NA 8365_0537–0592 (HTR_UNCHECKED)", "Perundingan komisi Padang–Pariaman bersama Pounglous Agam mengenai pasokan beras/pangan dan gudang garam di Pariaman."),
-        ("POL:AGAM_5_NAGARI_1714_1715", "Regenten Agam & 5 Nagari Agam (Koto Gadang, Sianok, Guguak, Tabek Sarojo, Koto Tuo, 1714–1715)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-AGAM", "PL-PARIAMAN", "PL-PADANG", "PL-BATIPUAH", "PL-SUNGAI_TARAB"], 1714, 1715, "NA 8083_0425, 0433 (4 Nov 1714); NA 8377_0018 (HTR_UNCHECKED); GM VII hlm. 154", "Korespondensi resmi Padang kepada gesamentlijke Regenten van Agam dan pembukaan paksa jalur dagang ke Pariaman oleh 5 nagari Agam dengan pedang."),
+        ("POL:AGAM_5_NAGARI_1714_1715", "Regenten Agam & 5 Nagari Agam (Koto Gadang, Sianok, Guguak, Tabek Sarojo, Koto Tuo, 1714–1715)", "ACTOR", "PAGARUYUNG_RANTAU", "HTR_UNCHECKED", ["PL-AGAM", "PL-KOTO_GADANG", "PL-PARIAMAN", "PL-PADANG", "PL-BATIPUAH", "PL-SUNGAI_TARAB"], 1714, 1715, "NA 8083_0425, 0433 (4 Nov 1714); NA 8377_0018 (HTR_UNCHECKED); GM VII hlm. 154", "Korespondensi resmi Padang kepada gesamentlijke Regenten van Agam dan pembukaan paksa jalur dagang ke Pariaman oleh 5 nagari Agam dengan pedang."),
         ("TAMBO:INDERAPURA_2023", "Naskah Tambo Inderapura (Salinan Abad ke-20 / Sisipan Halaman 139)", "EVENT_EVIDENCE", "PAGARUYUNG_RANTAU", "TAMBO_ADAT_SEBAGAI_GEJALA", ["PL-INDRAPURA", "PL-PAGARUYUNG", "PL-TIGA_LURAH_TAPAN", "PL-PADANG"], 1900, 1936, "TAMBO INDERAPURA_2023.md L163-174, L4546-4577, L6447-6465, L7848-7861", "Dibaca sebagai gejala wacana legitimasi era penyalinan (penolakan sapiah balahan & Tuan Sayyidina, serta kisah Tuanku Panglima Raja di Padang/Maharaja Kacik), bukan penentu tarikh abad ke-17."),
         ("TAMBO:UU_ADAT_MINANG", "Undang-Undang Adat Lembaga Minangkabau (Silsilah Tuanku Panglimo Raja di Hilir)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "TAMBO_ADAT_SEBAGAI_GEJALA", ["PL-PADANG", "PL-LIMO_KAUM"], 1800, 1900, "UndangAdatLembagaMinang.md L1212-1213, L4568-4571, L4600-4602", "Teks adat menempatkan Tuanku nan Suluah bergelar Tuanku Panglimo Raja di Hilir (suku Jambak) sejajar tradisi Rang Kayo Kecil Padang sebagai gejala silsilah adat."),
         ("TAMBO:DARWIS_THAIB_1965", "Darwis Thaib Datuk Sidi Bandaro (1965): Adat Minangkabau & Paksi Pesisir", "EVENT_EVIDENCE", "PAINAN_PASISIA", "TAMBO_ADAT_SEBAGAI_GEJALA", ["PL-BAYANG", "PL-BUNGO_PASANG", "PL-SUNGAI_PAGU", "PL-PAINAN"], 1965, 1965, "darwis-thaib-seluk-beluk-adat-minangkabau-1965-h112-121.md", "Merekam pola Bayang nan Tujuh, pasangan Bungo Pasang–Painan, 4 Basa Andiko Sungai Pagu, dan prinsip kato pusako 'Berdiri Radjo, sekato Alam'."),
@@ -2174,8 +2174,64 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 "is_identity_merge": False,
             })
 
+    curated_v22_place_actors = [
+        ("POL:AMPING_PARAK_4_PANGULU_1705", "Radja Piaman Parak & 4 Pangulu Amping Parak (Raja Perkasa, Mandana Bumi, Sri Maharaja, Raja Bagagar, 1705)", "PAINAN_PASISIA", "HTR_DIVERIFIKASI_PENELITI", ["PL-AMPING_PARAK", "PL-PELANGAI", "PL-KAMBANG"], 1705, 1705, "NA 8498_0393 (Gelombang 4 IIIF)", "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF."),
+        ("POL:RADJA_LAKITAN_PELANGAI_1686", "Radja Lakitan, Nang Sattij, & Kepala Pelangai (1686)", "PAINAN_PASISIA", "HTR_DIVERIFIKASI_PENELITI", ["PL-LAKITAN", "PL-PELANGAI", "PL-SALIDO"], 1686, 1686, "NA 8491_0266 (Gelombang 4 IIIF)", "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686."),
+        ("POL:THOMAS_DE_LIMA_BANTAL_1687", "Vaandrig Thomas de Lima — Komandan Pos Bantal & Kontrak Indrapura (1687–1688)", "PAINAN_PASISIA", "HTR_DIVERIFIKASI_PENELITI", ["PL-BANTAL", "PL-INDRAPURA", "PL-AIR_HAJI", "PL-KAMBANG"], 1687, 1688, "NA 7619_0557; 8492_0322; 8493_0103 (Gelombang 4 IIIF)", "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688."),
+        ("POL:SAMPORNO_CAIJO_PUNGGASAN_1687", "Samporno Caijo & 9 Penghulu Punggasan (1687–1710)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PUNGGASAN", "PL-AIR_HAJI", "PL-PELANGAI"], 1687, 1710, "NA 8492_0207; 8501_0185 (HTR_UNCHECKED)", "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710."),
+        ("POL:RADJA_PULUT_SURANTIAH_1691", "Radja Poulut Poulut & Nieuwe Radja Surantiah / Pirantie (1691–1780)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PULUT_PULUT", "PL-SURANTIAH", "PL-BAYANG", "PL-TARUSAN"], 1691, 1780, "NA 8495_0260; 8436_0673 (HTR_UNCHECKED)", "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan."),
+        ("POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751", "Radja Macappa / Pamuncak Maharadja Lelo & Radja Alam Toboh (1736–1751)", "PAINAN_PASISIA", "HTR_DIVERIFIKASI_PENELITI", ["PL-TOBOH", "PL-ULAKAN", "PL-PARIAMAN"], 1736, 1751, "NA 8553_0453 (Gelombang 4 IIIF); 8532_0265", "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung)."),
+        ("POL:PENGHULU_LIMAU_MANIH_1726", "Dua Penghulu Limau Manih (Gampo & Dato Bongsoe) & Penghulu Tanjung Saba (1726)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-LIMAU_MANIH", "PL-PAUH", "PL-PADANG"], 1726, 1726, "NA 8516_0166; 8516_0232 (HTR_UNCHECKED)", "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726."),
+        ("POL:RADJA_PERA_PISANG_PAUH_1726", "Radja Pera (Penghulu Pisang / Nieuw Pauw), Macharadja Lela, & Orangkaija Moelia (1726)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-PISANG_PAUH", "PL-PAUH", "PL-PADANG"], 1726, 1726, "NA 8515_0289; 8515_0303 (HTR_UNCHECKED)", "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726."),
+        ("POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721", "Soutan Manghoussij — Hoofdregent Sungai Limau / Tanah Merah (1721)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-SUNGAI_LIMAU", "PL-TIKU", "PL-PARIAMAN"], 1721, 1721, "NA 8510_0058 (HTR_UNCHECKED)", "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi)."),
+        ("POL:SOUTHAN_LARANG_SUNGAI_PINANG_1750", "Southan Larang — Kroon-Prins Tarusan & Kepala Sungai Pinang (1745–1750)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-SUNGAI_PINANG", "PL-TARUSAN"], 1745, 1750, "NA 8552_0528 (HTR_UNCHECKED)", "Pewaris takhta Tarusan yang berkedudukan di Sungai Pinang (Songij pijnang) menurut laporan VOC 1745–1750."),
+        ("POL:RADJA_MANTOGA_KOLANG_1691_1733", "Radja Mantoga — Kepala Kolang / Corlang & Poros Sorkam–Baros (1691–1733)", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-KOLANG", "PL-BAROS", "PL-SINGKIL"], 1691, 1733, "NA 8495_0131; 8528_0026 (HTR_UNCHECKED)", "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil."),
+        ("POL:NATAL_MATRILINEAL_1693_1751", "Radia Indra Southan (1693), Cabang Siberia–Sirinatta, & Baginda Maharadja Lello (Ranji Natal 1751)", "PAINAN_PASISIA", "HTR_DIVERIFIKASI_PENELITI", ["PL-NATAL", "PL-AIR_BANGIS", "PL-BANDA_SAPULUAH", "PL-PADANG"], 1693, 1751, "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)", "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan."),
+        ("POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751", "Perantau Sapuluboa Bandhara (Minangkabau), Ibu Patih Bubur (Air Bangis), Dato Bazaar Hasja Barad, & Dato Sirinarg Pandjang", "PAGARUYUNG_RANTAU", "HTR_DIVERIFIKASI_PENELITI", ["PL-BANDA_SAPULUAH", "PL-AIR_BANGIS", "PL-NATAL", "PL-PAGARUYUNG"], 1700, 1751, "NA 8553_0446 (Gelombang 4 IIIF)", "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal."),
+    ]
+    for k, lbl, dom, tier, pids, y1, y2, loc_s, note in curated_v22_place_actors:
+        doms = _domains_list(dom, pids)
+        add_node({
+            "key": k,
+            "kind": "ACTOR",
+            "label": lbl,
+            "domain": dom,
+            "domains": doms,
+            "epistemic_tier": tier,
+            "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+            "place_id": pids[0],
+            "place_ids": pids,
+            "year_start": y1,
+            "year_end": y2,
+            "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+            "source_locator": loc_s,
+            "anti_conflation_note": note,
+            "researcher_gloss": _attach_gloss(lbl, "ACTOR", glosses_v2),
+        })
+        for pl in pids:
+            add_edge({
+                "edge_id": f"CUR22-{k}-{pl}",
+                "source": k,
+                "target": pl,
+                "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+                "label": f"Atestasi Kurasi v2.2 ({y1}" + (f"–{y2}" if y2 != y1 else "") + ")",
+                "domain": dom,
+                "domains": doms,
+                "epistemic_tier": tier,
+                "relation_status": "ARCHIVAL_ATTESTATION",
+                "place_ids": [pl],
+                "year_start": y1,
+                "year_end": y2,
+                "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+                "source_locator": loc_s,
+                "quote": note,
+                "anti_conflation_note": note,
+                "is_identity_merge": False,
+            })
+
     # 4c. Pengayaan wilayah tipis (<= 2 aktor atau 0 bukti) dengan simpul aktor & EVENT_EVIDENCE terkurasi
     sparse_enrichment = [
+        ("EVD:RANJI_MATRILINEAL_NATAL_1751", "Diagram Silsilah Matrilineal Natal–Air Bangis–Sapuluah Buah Bandar (NA 8553_0445–0446, 27 Des 1751)", "EVENT_EVIDENCE", "PAINAN_PASISIA", "HTR_DIVERIFIKASI_PENELITI", ["PL-NATAL", "PL-AIR_BANGIS", "PL-BANDA_SAPULUAH", "PL-PADANG"], 1693, 1751, "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)", "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau)."),
         ("POL:AIR_HAJI_SOEKOE_1710", "Radja Aijerhadja, Suku Yang Ampek, & Penghulu Tiga Ibu (1710–1713)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-AIR_HAJI", "PL-BANDA_SAPULUAH", "PL-PADANG"], 1710, 1713, "NA 8501_0185; 8504_0126", "Korespondensi Melayu dari Air Haji bersama Panghulu Tiga Ibu, Suku Yang Ampek (soekoe Jangampat), 9 Penghulu Punggasan, dan 5 Penghulu Sungai Tunu."),
         ("POL:RADJA_PALANGIT_SIKUMBANG_1711", "Jang Dipertuan Radja Palangit & Suku Sikumbang Nan Ampek (1711)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-BANDA_SAPULUAH", "PL-PULAU_CINGKUK"], 1711, 1711, "NA 8502_0306", "Surat 10 Okt 1711 kepada Opperhooft Nicolaas de Groot di Pulau Cingkuk yang menyinggung stammen Sicoembang Jangampat (Sikumbang Nan Ampek)."),
         ("POL:SUKU_MAGEK_BAROS_1713", "Suku Magek (Magat Soekoe) & Radja Manoewarsah di Baros (1713)", "ACTOR", "PAINAN_PASISIA", "HTR_UNCHECKED", ["PL-BAROS", "PL-SINGKIL"], 1713, 1713, "NA 8504_0223", "Laporan 24 Apr 1713 bahwa Suku Magek (magat soekoe) menetap di Baros melalui peranan Radja Manoewarsah di tengah kontrak pasokan papan Sontamas."),
@@ -2945,6 +3001,9 @@ def build_graph_v2(output_path: Path | None = DEFAULT_OUT) -> dict:
                 ),
                 "pending_count": sum(
                     1 for r in pq_items if (r.get("verification_status") or "").strip().upper() == "PENDING_IMAGE_CHECK"
+                ),
+                "needs_visual_check_count": sum(
+                    1 for r in pq_items if (r.get("verification_status") or "").strip().upper() == "NEEDS_VISUAL_CHECK"
                 ),
                 "items": pq_items,
             }

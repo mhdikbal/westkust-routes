@@ -103,7 +103,10 @@ class GraphV2ContractTests(unittest.TestCase):
 
     def test_graph_integrity_and_expanded_corpora(self):
         adj = self.data["adjudication_summary"]
-        self.assertEqual(self.data["summary"]["total_places"], 61)
+        self.assertEqual(self.data["summary"]["total_places"], 75)
+        self.assertIn("PL-AMPING_PARAK", self.places)
+        self.assertIn("PL-BANTAL", self.places)
+        self.assertIn("PL-KOLANG", self.places)
         self.assertIn("PL-SIGUNTUR_DHARMASRAYA", self.places)
         self.assertIn("PL-SITIUNG", self.places)
         self.assertIn("PL-SIJUNJUNG", self.places)
@@ -132,8 +135,8 @@ class GraphV2ContractTests(unittest.TestCase):
         self.assertEqual(adj["local_elite_debts_count"], 8)
         self.assertEqual(adj["settlement_4layers_count"], 48)
         self.assertEqual(adj["visum_afschrijving_count"], 20)
-        self.assertEqual(adj["assets_consumptie_count"], 10)
-        self.assertEqual(adj["mine_economics_count"], 20)
+        self.assertEqual(adj["assets_consumptie_count"], 11)
+        self.assertEqual(adj["mine_economics_count"], 24)
         self.assertEqual(adj["alliance_edges_count"], 12)
         self.assertEqual(adj["title_form_crosswalk_count"], 4)
         self.assertEqual(adj["tambo_nodes_count"], 3)

@@ -70,8 +70,12 @@ class PasisiaRantauAndUIIntegrationTests(unittest.TestCase):
             self.assertNotEqual(row.get("source_layer"), "HTR_UNCHECKED_BELUM_DIPERIKSA_PENELITI")
 
         pq = json.loads(pq_path.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(pq["total"], 16)
-        self.assertEqual(pq["verified_count"], pq["total"])
+        self.assertGreaterEqual(pq["total"], 20)
+        self.assertGreaterEqual(pq["verified_count"], 16)
+        self.assertEqual(
+            pq["verified_count"] + pq["pending_count"] + pq["needs_visual_check_count"],
+            pq["total"],
+        )
         self.assertEqual(pq["pending_count"], 0)
 
         html = (ROOT / "tools/graph_v2/web/index.html").read_text(encoding="utf-8")

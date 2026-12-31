@@ -1,0 +1,666 @@
+{
+  "schema": "spacy_stage3_dh_signals_v1",
+  "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+  "model3_markov_resistance_signals": {
+    "ulakan_1751_case": {
+      "polity": "Ulakan (Oulaccan)",
+      "year": 1751,
+      "locators": [
+        "NL-HaNA 1.04.02 inv. 8553 scans 0202, 0206, 0208, 0272 (Jun-Des 1751)",
+        "NL-HaNA 1.04.02 inv. 8553 scans 0447-0453 (Resolusi Padang 26 Nov 1751 / 27 Des 1751)"
+      ],
+      "source_tier": "HTR_CHECKED",
+      "transitions": [
+        {
+          "actor_or_group": "Southan Abdul Jaliel (Hoofdregent Ulakan)",
+          "from_state": "COOPERATIVE_REGENT",
+          "to_state": "DEPOSED_HONORABLY",
+          "mechanism": "Replaced by Radja Gering ('behoudens zijn fatsoen') on 26 Nov 1751",
+          "cannot_link_guard": "SOUTHAN_ABDUL_JALIEL_ULAKAN_NON_GALLOP_PAGARUYUNG"
+        },
+        {
+          "actor_or_group": "Bagindo Malim, Radja Macoeto, Pallawan Bassaar",
+          "from_state": "COOPERATIVE_REGENT",
+          "to_state": "LOCAL_RESISTANCE_EXILE_BATAVIA",
+          "mechanism": "Arrested in Fort Padang & exiled to Batavia (26 Nov 1751)",
+          "cannot_link_guard": "PASS"
+        },
+        {
+          "actor_or_group": "7 Penghulu Suku (Datuak Panyalai, Paduko Magek, Datuak Jambak, Datuak Tanjuang, Datuak Sikumbang, Raja di Hilir, Paduka Sri Indau)",
+          "from_state": "NAGARI_OFFICE_HOLDER",
+          "to_state": "LOCAL_RESISTANCE_PERMANENT_BANISHMENT",
+          "mechanism": "Permanent banishment, house razing, Malay warning pillar (26 Nov 1751)",
+          "cannot_link_guard": "PASS"
+        }
+      ],
+      "diaspora_records_linked": 4
+    },
+    "stage1_new_actor_pool_size": 138,
+    "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+  },
+  "model4_signed_hawkes_candidates": {
+    "total_dyads": 44,
+    "top20_dyads": [
+      {
+        "entity_pair": "Padang <-> VOC",
+        "total": 14,
+        "diplomacy_pos": 11,
+        "conflict_neg": 3,
+        "net_signed_score": 8,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Salido (Koridor Muara–Cingkuk) <-> VOC",
+        "total": 8,
+        "diplomacy_pos": 6,
+        "conflict_neg": 2,
+        "net_signed_score": 4,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pauh <-> VOC",
+        "total": 4,
+        "diplomacy_pos": 4,
+        "conflict_neg": 0,
+        "net_signed_score": 4,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Baros <-> VOC",
+        "total": 4,
+        "diplomacy_pos": 3,
+        "conflict_neg": 1,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pulau Cingkuk <-> VOC",
+        "total": 4,
+        "diplomacy_pos": 4,
+        "conflict_neg": 0,
+        "net_signed_score": 4,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Padang <-> Pariaman",
+        "total": 3,
+        "diplomacy_pos": 2,
+        "conflict_neg": 1,
+        "net_signed_score": 1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Koto Tangah <-> Pariaman",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pulau Cingkuk <-> Salido (Koridor Muara–Cingkuk)",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pariaman <-> VOC",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Bayang–Lumpo <-> VOC",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pariaman <-> Ulakan",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Padang <-> Pulau Cingkuk",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Indrapura <-> VOC",
+        "total": 2,
+        "diplomacy_pos": 2,
+        "conflict_neg": 0,
+        "net_signed_score": 2,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Aceh <-> Baros",
+        "total": 1,
+        "diplomacy_pos": 1,
+        "conflict_neg": 0,
+        "net_signed_score": 1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Baros <-> Pasaman",
+        "total": 1,
+        "diplomacy_pos": 1,
+        "conflict_neg": 0,
+        "net_signed_score": 1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Malaka <-> Siak – Patapahan – Kuantan",
+        "total": 1,
+        "diplomacy_pos": 1,
+        "conflict_neg": 0,
+        "net_signed_score": 1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Agam <-> Sijunjung & Padang Sibusuk",
+        "total": 1,
+        "diplomacy_pos": 0,
+        "conflict_neg": 1,
+        "net_signed_score": -1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Siguntur Dharmasraya (Hulu Batang Hari) <-> Sitiung (Sation / Sitijongh)",
+        "total": 1,
+        "diplomacy_pos": 1,
+        "conflict_neg": 0,
+        "net_signed_score": 1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Bayang–Lumpo <-> Salido (Koridor Muara–Cingkuk)",
+        "total": 1,
+        "diplomacy_pos": 1,
+        "conflict_neg": 0,
+        "net_signed_score": 1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Koto Tangah <-> Padang",
+        "total": 1,
+        "diplomacy_pos": 0,
+        "conflict_neg": 1,
+        "net_signed_score": -1,
+        "cannot_link_guards": [],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      }
+    ]
+  },
+  "model6_entropy_voc_decentering": {
+    "trigger_shannon_entropy_bits": 4.4333,
+    "unique_action_triggers": 29,
+    "total_signed_triplets": 82,
+    "voc_centric_to_local_centric_lexicon": [
+      {
+        "voc_archival_term": "schelmen / verraders",
+        "local_centric_recoding": "LOCAL_RESISTANCE_CROSS_SUKU",
+        "evidence_folio": "NL-HaNA 1.04.02 inv. 8553 scan 0451"
+      },
+      {
+        "voc_archival_term": "rebell (Rebell Sjakat)",
+        "local_centric_recoding": "ANTI_VOC_ARMED_COALITION_PAKANDANGAN_SUNUR",
+        "evidence_folio": "NL-HaNA 1.04.02 inv. 8553 scan 0202"
+      },
+      {
+        "voc_archival_term": "troubles met den Vorst van Paggeroeiong",
+        "local_centric_recoding": "PAGARUYUNG_ULAMA_COUNTER_ALLIANCE_40_PRIESTERS",
+        "evidence_folio": "NL-HaNA 1.04.02 inv. 8553 scans 0208 & 0447"
+      }
+    ],
+    "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+  },
+  "model5_commodity_fiscal_signals": {
+    "total_extractions": 55,
+    "counts_by_commodity": {
+      "FISCAL_CURRENCY_UNSPECIFIED": 38,
+      "goud": 4,
+      "peper": 3,
+      "gout": 2,
+      "sout": 2,
+      "zout": 2,
+      "slaven": 1,
+      "penningen": 1,
+      "mineraal": 1,
+      "boete": 1
+    },
+    "explicit_commodity_samples": [
+      {
+        "qty_id": "SPQ2-0023",
+        "folio": "NL-HaNA_1.04.02_7995_0140.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "1¾",
+        "unit": "rd",
+        "commodity": "slaven"
+      },
+      {
+        "qty_id": "SPQ2-0025",
+        "folio": "NL-HaNA_1.04.02_8366_0125.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "70",
+        "unit": "rx",
+        "commodity": "penningen"
+      },
+      {
+        "qty_id": "SPQ2-0026",
+        "folio": "NL-HaNA_1.04.02_8409_0053.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "243¾",
+        "unit": "realen",
+        "commodity": "goud"
+      },
+      {
+        "qty_id": "SPQ2-0028",
+        "folio": "NL-HaNA_1.04.02_8484_0071.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "17",
+        "unit": "rd",
+        "commodity": "goud"
+      },
+      {
+        "qty_id": "SPQ2-0029",
+        "folio": "NL-HaNA_1.04.02_8484_0071.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "17½",
+        "unit": "rd",
+        "commodity": "mineraal"
+      },
+      {
+        "qty_id": "SPQ2-0036",
+        "folio": "NL-HaNA_1.04.02_8492_0357.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "4",
+        "unit": "thailen",
+        "commodity": "gout"
+      },
+      {
+        "qty_id": "SPQ2-0039",
+        "folio": "NL-HaNA_1.04.02_8499_0256.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "dertig",
+        "unit": "rd",
+        "commodity": "gout"
+      },
+      {
+        "qty_id": "SPQ2-0040",
+        "folio": "NL-HaNA_1.04.02_8502_0191.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "Een",
+        "unit": "pack",
+        "commodity": "peper"
+      },
+      {
+        "qty_id": "SPQ2-0041",
+        "folio": "NL-HaNA_1.04.02_8504_0106.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "een",
+        "unit": "stuk",
+        "commodity": "sout"
+      },
+      {
+        "qty_id": "SPQ2-0042",
+        "folio": "NL-HaNA_1.04.02_8504_0106.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "een",
+        "unit": "stuk",
+        "commodity": "sout"
+      },
+      {
+        "qty_id": "SPQ2-0044",
+        "folio": "NL-HaNA_1.04.02_8508_0086.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "¼",
+        "unit": "thail",
+        "commodity": "goud"
+      },
+      {
+        "qty_id": "SPQ2-0045",
+        "folio": "NL-HaNA_1.04.02_8508_0086.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "½",
+        "unit": "rd",
+        "commodity": "peper"
+      },
+      {
+        "qty_id": "SPQ2-0048",
+        "folio": "NL-HaNA_1.04.02_8509_0204.txt",
+        "polity_loc": "Pulau Cingkuk",
+        "quantity_raw": "16",
+        "unit": "rd",
+        "commodity": "peper"
+      },
+      {
+        "qty_id": "SPQ2-0050",
+        "folio": "NL-HaNA_1.04.02_8535_0092.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "14",
+        "unit": "rd",
+        "commodity": "goud"
+      },
+      {
+        "qty_id": "SPQ2-0051",
+        "folio": "NL-HaNA_1.04.02_8545_0096.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "100",
+        "unit": "rd",
+        "commodity": "boete"
+      },
+      {
+        "qty_id": "SPQ2-0052",
+        "folio": "NL-HaNA_1.04.02_8552_0837.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "7",
+        "unit": "lasten",
+        "commodity": "zout"
+      },
+      {
+        "qty_id": "SPQ2-0053",
+        "folio": "NL-HaNA_1.04.02_8598_0238.txt",
+        "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+        "quantity_raw": "½",
+        "unit": "coijang",
+        "commodity": "zout"
+      }
+    ],
+    "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+  },
+  "westkust_full_66k_mining": {
+    "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+    "zips_scanned": 149,
+    "pages_scanned": 66114,
+    "relevant_westkust_pages": 28077,
+    "counts": {
+      "unique_toponyms_ge2": 56,
+      "unique_elite_actors_ge2": 299,
+      "unique_subaltern_actors_ge2": 5,
+      "triplets_total": 4871,
+      "unique_signed_dyads": 327,
+      "commodities_total": 4732,
+      "explicit_non_unspecified_commodities": 3229
+    },
+    "zone_folio_counts": {
+      "TENGAH_PASAMAN_PADANG": 11927,
+      "SELATAN_BANDA_SAPULUAH": 6171,
+      "UTARA_SINGKIL_BAROS_NATAL": 4912,
+      "INDRAPURA_ANAK_SUNGAI": 791,
+      "PEDALAMAN_DAREK": 162
+    },
+    "triplets_by_category": {
+      "DIPLOMACY_ALLIANCE": 4263,
+      "CONFLICT": 608
+    },
+    "top10_dyads": [
+      {
+        "entity_pair": "Padang <-> VOC",
+        "total_mentions": 1177,
+        "diplomacy_pos": 1100,
+        "conflict_neg": 77,
+        "top_triggers": [
+          "missive",
+          "brief",
+          "brieff",
+          "briev"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Padang <-> Pulau Cingkuk",
+        "total_mentions": 339,
+        "diplomacy_pos": 316,
+        "conflict_neg": 23,
+        "top_triggers": [
+          "missive",
+          "brief",
+          "briefje",
+          "gesonden"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Baros <-> VOC",
+        "total_mentions": 295,
+        "diplomacy_pos": 278,
+        "conflict_neg": 17,
+        "top_triggers": [
+          "brieff",
+          "brief",
+          "gesonden",
+          "briev"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Baros <-> Padang",
+        "total_mentions": 218,
+        "diplomacy_pos": 199,
+        "conflict_neg": 19,
+        "top_triggers": [
+          "missive",
+          "brieff",
+          "brief",
+          "brieven"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pulau Cingkuk <-> VOC",
+        "total_mentions": 191,
+        "diplomacy_pos": 180,
+        "conflict_neg": 11,
+        "top_triggers": [
+          "missive",
+          "gesonden",
+          "brieff",
+          "briefje"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Padang <-> Pariaman",
+        "total_mentions": 176,
+        "diplomacy_pos": 151,
+        "conflict_neg": 25,
+        "top_triggers": [
+          "missive",
+          "brief",
+          "brieff",
+          "briefje"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Salido (Koridor Muara–Cingkuk) <-> VOC",
+        "total_mentions": 123,
+        "diplomacy_pos": 113,
+        "conflict_neg": 10,
+        "top_triggers": [
+          "missive",
+          "brief",
+          "brieven",
+          "brieff"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Padang <-> Salido (Koridor Muara–Cingkuk)",
+        "total_mentions": 104,
+        "diplomacy_pos": 90,
+        "conflict_neg": 14,
+        "top_triggers": [
+          "brief",
+          "missive",
+          "brieff",
+          "brieven"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pariaman <-> VOC",
+        "total_mentions": 102,
+        "diplomacy_pos": 89,
+        "conflict_neg": 13,
+        "top_triggers": [
+          "brief",
+          "gesonden",
+          "missive",
+          "brieff"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      },
+      {
+        "entity_pair": "Pulau Cingkuk <-> Salido (Koridor Muara–Cingkuk)",
+        "total_mentions": 90,
+        "diplomacy_pos": 78,
+        "conflict_neg": 12,
+        "top_triggers": [
+          "brief",
+          "gesonden",
+          "brieff",
+          "senden"
+        ],
+        "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+      }
+    ]
+  },
+  "cannot_link_disambiguations": [
+    {
+      "entity_a": "Southan Abdul Jaliel (Hoofdregent Ulakan, 1749-1751)",
+      "entity_b": "Sultan Abdul Jalil al-Mu'azzam Syah (Raja Pagaruyung dalam Gallop 2015 / cap mohor Melayu)",
+      "verdict": "SOUTHAN_ABDUL_JALIEL_ULAKAN_NON_GALLOP_PAGARUYUNG",
+      "evidence": "In inv. 8553 scans 0206, 0208, 0272, 0448-0451, Southan Abdul Jaliel is the pro-VOC hoofdregent of Ulakan (brother of Radja Johan of Pauwkamer/Sunur) who fled when Ulakan's subordinate regents sent Palla Gaddang to Pagaruyung, and was honorably pensioned off ('behoudens zijn fatsoen') by VOC in Nov 1751 in favor of Radja Gering."
+    },
+    {
+      "entity_a": "Slavinne Cambang van Boegis (Testamenten inv. 6897 scan 0651, 1799)",
+      "entity_b": "Nagari Kambang (Bandar Sepuluh, Pesisir Selatan)",
+      "verdict": "SLAVINNE_CAMBANG_BOEGIS_NON_KAMBANG_PESISIR",
+      "evidence": "Personal name of an enslaved woman from Bugis emancipated alongside Cananga and Rosemond from Padang."
+    },
+    {
+      "entity_a": "Radja Jndermare / Indramaere (Oudsten ponglou tot Sillida, inv. 8366_0031, 1695)",
+      "entity_b": "Sultan Inderamansyah (Inderapura)",
+      "verdict": "PENGLOU_SALIDO_NON_SULTAN_INDERAPURA",
+      "evidence": "Described in inv. 8366_0031 L8-L18 as 'oudsten ponglou tot Sillida' with a 16 rixd debt settled from Salido geregtigheijt."
+    }
+  ],
+  "final_review_gate": {
+    "schema": "spacy_final_review_report_v1",
+    "verifier": "Lead Researcher (Owner Sign-Off, AI-Assisted Full-Context Concordance Audit)",
+    "adjudication_method": "FULL_100_ITEM_PHILOLOGICAL_CONCORDANCE_AUDIT_OWNER_APPROVED",
+    "reviewed_date": "2026-12-31",
+    "epistemic_status": "SPACY_VALIDATED_SAMPLE_CHECKED",
+    "toponyms_reviewed": 47,
+    "toponyms_approved_or_merged": 35,
+    "actors_reviewed": 80,
+    "actors_approved_or_merged": 75,
+    "precision_at_100": {
+      "reviewed_count": 100,
+      "strict_tp_rate": 0.44,
+      "strict_wilson_95ci": [
+        0.3467,
+        0.5377
+      ],
+      "lenient_tp_rate": 0.6,
+      "lenient_wilson_95ci": [
+        0.502,
+        0.6906
+      ],
+      "by_modality": {
+        "triplets_50": {
+          "count": 50,
+          "true_positive": 19,
+          "partial_ocr_valid": 9,
+          "false_positive": 22,
+          "strict_tp_rate": 0.38,
+          "strict_wilson_95ci": [
+            0.2586,
+            0.5185
+          ],
+          "lenient_tp_rate": 0.56,
+          "lenient_wilson_95ci": [
+            0.4231,
+            0.6884
+          ]
+        },
+        "commodities_50": {
+          "count": 50,
+          "true_positive": 25,
+          "partial_ocr_valid": 7,
+          "false_positive": 18,
+          "strict_tp_rate": 0.5,
+          "strict_wilson_95ci": [
+            0.3664,
+            0.6336
+          ],
+          "lenient_tp_rate": 0.64,
+          "lenient_wilson_95ci": [
+            0.5014,
+            0.7586
+          ]
+        }
+      },
+      "error_taxonomy": {
+        "CROSS_ITEM_BOUNDARY": 11,
+        "WRONG_ENTITY_BOUNDARY": 4,
+        "CROSS_SENTENCE_OR_MISSING_ENTITY": 4,
+        "WRONG_SECOND_ENTITY": 4,
+        "ROLE_OR_DIRECTION_AMBIGUOUS": 3,
+        "NEGATION_OR_PREVENTIVE_CLAUSE": 3,
+        "LEDGER_COLUMN_ALIGNMENT": 3,
+        "PERSON_NAME_CONFLATED_WITH_PLACE": 2,
+        "BOILERPLATE_LEGAL_TERM": 2,
+        "UNIT_SWAP_ADJACENT_PHRASE": 2,
+        "PARTIAL_NUMBER_TRUNCATION": 2,
+        "SHIP_TONNAGE_AS_COMMODITY": 2,
+        "OCR_HOMOGRAPH_ZIJNDE_VS_ZIJDE": 2,
+        "CROSS_CLAUSE_COREF": 1,
+        "POLARITY_INVERTED_PEACE_CLAUSE": 1,
+        "SHIP_NAME_FALSE_POSITIVE": 1,
+        "WRONG_FIRST_ENTITY": 1,
+        "OCR_HOMOGRAPH_FALSE_POSITIVE": 1,
+        "INTERNAL_GARRISON_DISCIPLINE": 1,
+        "LEXICAL_AMBIGUITY_VERBAND": 1,
+        "FORENSIC_OATH_NOT_DIPLOMACY": 1,
+        "REGISTER_LIST_COOCCURRENCE": 1,
+        "POLYSEMY_LASTEN_COSTS_VS_UNIT": 1,
+        "OCR_UNIT_FALSE_POSITIVE": 1,
+        "WRONG_POLITY_TAG": 1
+      }
+    }
+  }
+}

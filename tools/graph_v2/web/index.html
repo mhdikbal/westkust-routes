@@ -4,22 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Graf Jejaring Wilayah–Aktor–Bukti v2.1.1 · Westkust, Pagaruyung &amp; Rantau Timur 1600–1799</title>
+  <title>Graf Jejaring Wilayah–Aktor–Bukti v2.2 · Westkust, Pagaruyung &amp; Rantau Timur 1600–1799</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=20261230b">
+  <link rel="stylesheet" href="./styles.css?v=20261231c">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script defer src="./d3.min.js"></script>
-  <script defer src="./app.js?v=20261230b"></script>
+  <script defer src="./app.js?v=20261231c"></script>
 </head>
-<body>
+<body class="ui-v22">
   <header class="topbar">
     <div class="brand-wrap">
-      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2.1.1</span></a>
-      <span class="brand-sub">Evolusi Het Painan Contract &amp; Panglima → Regen (1600–1799) · Berpagar Epistemik</span>
+      <a class="brand-title" href="./">Graf Jejaring Wilayah–Aktor–Bukti <span>v2.2</span></a>
+      <span class="brand-sub">Het Painan Contract &amp; Panglima → Regen (1600–1799) · Terpagar Epistemik</span>
     </div>
     <nav class="top-nav" aria-label="Tautan riset terhubung">
-      <button type="button" id="btn-open-narrative" class="nav-pill nav-essay">Esai Uji Literatur</button>
-      <a href="../" class="nav-pill">Dasbor Riset</a>
+      <button type="button" id="btn-open-narrative" class="nav-pill nav-essay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Esai Literatur
+      </button>
+      <a href="../" class="nav-pill">Dasbor</a>
       <a href="../../linimasa/" class="nav-pill">Linimasa</a>
       <details class="nav-dropdown">
         <summary class="nav-pill">Modul Riset ▾</summary>
@@ -39,27 +42,27 @@
   </header>
 
   <div class="guardrail-banner" id="domain-guardrail" role="note">
-    <strong>Pratinjau Penelitian Terautentikasi (1600–1799):</strong> Identitas kandidat, relasi yang ditinjau peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta jalur Pagaruyung–Jambi–Sijunjung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.
+    <div class="guardrail-inline">
+      <span class="guardrail-lead">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <strong>Pemisahan Bukti Aktif (1600–1799):</strong> 75 wilayah kanonik, Gelombang 3–4 IIIF terperiksa, dan audit spaCy <em>Precision@100</em> dipisahkan menurut lapisan bukti.
+      </span>
+      <details class="guardrail-more">
+        <summary>Rincian Korpus &amp; Pagar</summary>
+        <p>Identitas kandidat, relasi tinjauan peneliti (G6), korpus Ranji 3D, 20/20 Tier 1 Salido, 17 GT NA, 23 perkara VOC-MC, 25 vonis Raad van Justitie, serta koridor Pagaruyung–Jambi–Sijunjung dijaga terpisah menurut domain dan lapisan bukti tanpa penyatuan identitas diam-diam.</p>
+      </details>
+    </div>
   </div>
 
-  <section class="hero-banner" aria-label="Ringkasan dan orientasi riset">
+  <section class="hero-banner hero-editorial" aria-label="Ringkasan dan orientasi riset">
     <div class="hero-inner">
-      <div>
+      <div class="hero-copy">
         <div class="hero-eyebrow">
-          <span>Arsip Terstruktur Pantai Barat Sumatra</span>
+          <span>Arsip Terstruktur Pantai Barat &amp; Pedalaman Sumatra</span>
           <span class="hero-context-chip" id="hero-context-chip">Semua Wilayah · 1600–1799</span>
         </div>
-        <h2 class="hero-title">Jejaring Politik, Bifurkasi L1–L6, dan Audit Model Kausal</h2>
-        <p class="hero-lead">Telusuri keterhubungan aktor adat dan VOC per pelabuhan beserta rantai bifurkasi, matriks Markov, serta uji identifikasi Hawkes tanpa penyatuan identitas diam-diam.</p>
-        <div class="hero-actions">
-          <button class="hero-btn hero-btn-accent" type="button" data-hero-view="time">Waktu &amp; Entropi</button>
-          <button class="hero-btn" type="button" data-hero-view="network">Graf Jaringan</button>
-          <button class="hero-btn" type="button" data-hero-view="map">Peta Spasial</button>
-          <button class="hero-btn" type="button" data-hero-view="dhlab">Lab DH (7 Model)</button>
-          <button class="hero-btn" type="button" data-hero-view="colonial">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
-          <a class="hero-btn" href="./regen/" style="text-decoration:none;border-color:#d9983e;color:#f7dfb6">Panglima → Regen (Padang–Indrapura) ↗</a>
-          <button class="hero-btn" type="button" id="btn-hero-essay">Esai &amp; Uji Literatur</button>
-        </div>
+        <h2 class="hero-title">Jejaring Politik, Bifurkasi L1–L6, &amp; Audit Model DH</h2>
+        <p class="hero-lead">Pilih wilayah atau lensa di kiri, lalu navigasi langsung tab eksplorasi, analisis kuantitatif (Model 1–8), atau audit epistemik di bawah.</p>
       </div>
       <div class="kpi-strip hero-kpi-grid" id="kpi-strip" aria-label="Ringkasan graf aktif"></div>
     </div>
@@ -68,79 +71,93 @@
   <main class="layout-shell">
     <aside class="panel panel-left" aria-label="Navigasi wilayah dan saringan">
       <div class="panel-header">
-        <h2>Lensa Domain &amp; Wilayah</h2>
+        <h2>Lensa &amp; Wilayah</h2>
         <button type="button" id="btn-reset-all" class="btn-subtle">Reset</button>
       </div>
 
-      <div class="field-group">
-        <label for="select-domain">Lensa Domain (Pemisahan Riset)</label>
-        <select id="select-domain"></select>
-        <p id="domain-desc" class="muted-note"></p>
-      </div>
-
-      <div class="field-group">
-        <label for="place-search">Cari Wilayah / Ejaan Sumber</label>
-        <input id="place-search" type="search" placeholder="Tiku, TP-C002, Sillida, Paijnang…">
-      </div>
-
-      <div class="field-group">
-        <label for="actor-search">Cari Aktor / Kata Kunci Lokator</label>
-        <input id="actor-search" type="search" placeholder="Sri Nara, Olitsch, 8492, Potts…">
-      </div>
-
-      <div class="field-group">
-        <label for="select-dh-lens">Lensa Entitas &amp; Gender (DH)</label>
-        <select id="select-dh-lens">
-          <option value="ALL">Semua Aktor &amp; Kategori</option>
-          <option value="WOMAN">Perempuan &amp; Raja Perempuan (WOMAN)</option>
-          <option value="FEMALE_ADAT_SOVEREIGN_OR_REGENT">Otoritas Adat Perempuan (Raja Perempuan)</option>
-          <option value="ADAT_LOCAL_TITLE">Gelar Adat Lokal (ADAT_LOCAL_TITLE)</option>
-          <option value="VOC_COLONIAL_TERM">Istilah Administratif VOC (VOC_COLONIAL_TERM)</option>
-          <option value="MIXED">Istilah Campuran Adat × VOC (MIXED)</option>
-          <option value="ENSLAVED_OR_SUBALTERN_ACTOR">Pekerja Diperbudak &amp; Terhukum</option>
-          <option value="COLONIAL_OFFICIAL_MALFEASANCE">Praktik Ekonomi-Politik Aparat VOC</option>
-          <option value="EIC_RESIDENT_PRIVATE_TRADE">Dagang Pribadi &amp; Fiskal EIC (Inggris)</option>
-          <option value="FOREIGN_INTERMEDIARY">Perantara &amp; Aktor Lintas-Bendera</option>
-        </select>
-      </div>
-
-      <div class="era-presets" id="era-presets" aria-label="Preset periode"></div>
-
-      <div class="year-row">
-        <div>
-          <label for="year-min">Dari Tahun</label>
-          <input id="year-min" type="number" min="1600" max="1799" value="1600">
+      <div class="sidebar-chunk">
+        <div class="field-group">
+          <label for="select-domain">Lensa Domain</label>
+          <select id="select-domain"></select>
+          <p id="domain-desc" class="muted-note"></p>
         </div>
-        <div>
-          <label for="year-max">Sampai Tahun</label>
-          <input id="year-max" type="number" min="1600" max="1799" value="1799">
+
+        <div class="field-group">
+          <label for="place-search">Cari Wilayah / Ejaan Sumber</label>
+          <input id="place-search" type="search" placeholder="Tiku, TP-C002, Piaman Parak…">
+        </div>
+
+        <div class="field-group">
+          <label for="actor-search">Cari Aktor / Lokator</label>
+          <input id="actor-search" type="search" placeholder="Sri Nara, De Lima, 8553…">
+        </div>
+
+        <div class="field-group">
+          <div class="row-between">
+            <label>Wilayah Kanonik (<span id="place-count-badge">0</span>)</label>
+            <button type="button" id="btn-all-places" class="btn-mini">Semua Wilayah</button>
+          </div>
+          <div id="place-list" class="place-list" role="listbox" aria-label="Daftar wilayah"></div>
         </div>
       </div>
 
-      <div class="field-group">
-        <div class="row-between">
-          <label>Wilayah Kanonik (<span id="place-count-badge">0</span>)</label>
-          <button type="button" id="btn-all-places" class="btn-mini">Semua Wilayah</button>
+      <details class="accordion sidebar-disclosure">
+        <summary>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Saringan Lanjutan (Era, Entitas, Pembanding)
+        </summary>
+        <div class="disclosure-body">
+          <div class="field-group">
+            <label for="select-dh-lens">Lensa Entitas &amp; Gender (DH)</label>
+            <select id="select-dh-lens">
+              <option value="ALL">Semua Aktor &amp; Kategori</option>
+              <option value="WOMAN">Perempuan &amp; Raja Perempuan (WOMAN)</option>
+              <option value="FEMALE_ADAT_SOVEREIGN_OR_REGENT">Otoritas Adat Perempuan (Raja Perempuan)</option>
+              <option value="ADAT_LOCAL_TITLE">Gelar Adat Lokal (ADAT_LOCAL_TITLE)</option>
+              <option value="VOC_COLONIAL_TERM">Istilah Administratif VOC (VOC_COLONIAL_TERM)</option>
+              <option value="MIXED">Istilah Campuran Adat × VOC (MIXED)</option>
+              <option value="ENSLAVED_OR_SUBALTERN_ACTOR">Pekerja Diperbudak &amp; Terhukum</option>
+              <option value="COLONIAL_OFFICIAL_MALFEASANCE">Praktik Ekonomi-Politik Aparat VOC</option>
+              <option value="EIC_RESIDENT_PRIVATE_TRADE">Dagang Pribadi &amp; Fiskal EIC (Inggris)</option>
+              <option value="FOREIGN_INTERMEDIARY">Perantara &amp; Aktor Lintas-Bendera</option>
+            </select>
+          </div>
+
+          <div class="era-presets" id="era-presets" aria-label="Preset periode"></div>
+
+          <div class="year-row">
+            <div>
+              <label for="year-min">Dari Tahun</label>
+              <input id="year-min" type="number" min="1600" max="1799" value="1600">
+            </div>
+            <div>
+              <label for="year-max">Sampai Tahun</label>
+              <input id="year-max" type="number" min="1600" max="1799" value="1799">
+            </div>
+          </div>
+
+          <div class="field-group compare-box">
+            <label for="compare-place">Bandingkan dengan Wilayah Ke-2</label>
+            <select id="compare-place"><option value="">— Tanpa pembanding —</option></select>
+          </div>
         </div>
-        <div id="place-list" class="place-list" role="listbox" aria-label="Daftar wilayah"></div>
-      </div>
+      </details>
 
-      <div class="field-group compare-box">
-        <label for="compare-place">Bandingkan dengan Wilayah Ke-2</label>
-        <select id="compare-place"><option value="">— Tanpa pembanding —</option></select>
-      </div>
-
-      <div class="field-group evidence-toggle-box">
-        <label class="tier-item" style="font-weight:600">
-          <input type="checkbox" id="toggle-evidence-nodes">
-          <span>Sertakan simpul dokumen/HTR/kapal (non-orang)</span>
-        </label>
-        <p class="muted-note" style="margin:3px 0 0">Secara baku kanvas hanya menampilkan <strong>Wilayah, Nama Orang, &amp; Dewan</strong>; kode HTR/GT/NA tetap tampil di Panel Detail &amp; Alur Bukti.</p>
-      </div>
-
-      <details class="accordion" open>
-        <summary>Lapisan Epistemik (Pemisahan Bukti)</summary>
-        <div id="tier-filters" class="tier-list"></div>
+      <details class="accordion sidebar-disclosure">
+        <summary>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Lapisan Epistemik &amp; Simpul Dokumen
+        </summary>
+        <div class="disclosure-body">
+          <div class="field-group evidence-toggle-box">
+            <label class="tier-item" style="font-weight:600">
+              <input type="checkbox" id="toggle-evidence-nodes">
+              <span>Sertakan simpul dokumen/HTR/kapal (non-orang)</span>
+            </label>
+            <p class="muted-note" style="margin:3px 0 0">Secara baku kanvas menampilkan <strong>Wilayah, Nama Orang, &amp; Dewan</strong>; kode arsip tetap tampil di Panel Detail.</p>
+          </div>
+          <div id="tier-filters" class="tier-list"></div>
+        </div>
       </details>
     </aside>
 
@@ -154,20 +171,55 @@
         <div class="workspace-actions">
           <button type="button" id="btn-toggle-physics" class="btn-subtle" title="Jeda atau gerakkan kembali simulasi fisika node">Jeda Fisika</button>
           <button type="button" id="btn-reset-zoom" class="btn-subtle" title="Kembalikan posisi dan pembesaran kanvas">Reset Zoom</button>
-          <button type="button" id="btn-export-json" class="btn-subtle" title="Unduh subgraf aktif dalam JSON">Ekspor JSON</button>
-          <button type="button" id="btn-export-csv" class="btn-subtle" title="Unduh daftar sisi aktif dalam CSV">Ekspor CSV</button>
+          <button type="button" id="btn-export-json" class="btn-subtle" title="Unduh subgraf aktif dalam JSON">JSON</button>
+          <button type="button" id="btn-export-csv" class="btn-subtle" title="Unduh daftar sisi aktif dalam CSV">CSV</button>
         </div>
       </div>
 
-      <div class="tab-bar" id="view-tabs" role="tablist" style="margin-bottom:10px">
-        <button type="button" role="tab" data-view="network" aria-selected="true">Jaringan</button>
-        <button type="button" role="tab" data-view="flow" aria-selected="false">Alur Bukti</button>
-        <button type="button" role="tab" data-view="time" aria-selected="false">Waktu &amp; Entropi</button>
-        <button type="button" role="tab" data-view="matrix" aria-selected="false">Matriks</button>
-        <button type="button" role="tab" data-view="map" aria-selected="false">Peta Spasial</button>
-        <button type="button" role="tab" data-view="dhlab" aria-selected="false">Lab DH (7 Model)</button>
-        <button type="button" role="tab" data-view="colonial" aria-selected="false">Aktor Kolonial &amp; Asing (VOC · EIC)</button>
-        <button type="button" role="tab" data-view="adjudication" aria-selected="false">Audit &amp; Adjudikasi</button>
+      <div class="tab-bar tab-bar-chunked" id="view-tabs" role="tablist">
+        <div class="tab-group" aria-label="Eksplorasi Struktural">
+          <span class="tab-group-lbl">Eksplorasi</span>
+          <button type="button" role="tab" data-view="network" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9L15.8 7.1M8.2 13.1l7.6 3.8"/></svg>
+            Jaringan
+          </button>
+          <button type="button" role="tab" data-view="map" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="1 6 8 3 16 6 23 3 23 18 16 21 8 18 1 21 1 6"/><line x1="8" y1="3" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="21"/></svg>
+            Peta Spasial
+          </button>
+          <button type="button" role="tab" data-view="flow" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h7l2 6h7M4 18h7l2-6"/></svg>
+            Alur Bukti
+          </button>
+        </div>
+
+        <div class="tab-group" aria-label="Pemodelan Kuantitatif">
+          <span class="tab-group-lbl">Analisis</span>
+          <button type="button" role="tab" data-view="time" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            Waktu &amp; Entropi
+          </button>
+          <button type="button" role="tab" data-view="matrix" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            Matriks
+          </button>
+          <button type="button" role="tab" data-view="dhlab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.7-2.5L14 8V3"/></svg>
+            Lab DH (Model 1–8)
+          </button>
+        </div>
+
+        <div class="tab-group" aria-label="Audit Sumber & Aktor">
+          <span class="tab-group-lbl">Audit</span>
+          <button type="button" role="tab" data-view="colonial" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Aktor Kolonial
+          </button>
+          <button type="button" role="tab" data-view="adjudication" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Audit &amp; Adjudikasi
+          </button>
+        </div>
       </div>
 
       <div id="compare-banner" class="compare-banner" hidden></div>

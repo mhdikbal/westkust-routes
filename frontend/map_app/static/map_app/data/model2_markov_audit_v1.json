@@ -4,7 +4,7 @@
     "corpus_345_all_including_htr_unchecked": {
       "counts": {
         "aceh_dominion": {
-          "aceh_dominion": 5,
+          "aceh_dominion": 7,
           "foreign_orbit": 0,
           "independence": 0,
           "internal_conflict": 0,
@@ -14,7 +14,7 @@
         },
         "foreign_orbit": {
           "aceh_dominion": 0,
-          "foreign_orbit": 4,
+          "foreign_orbit": 5,
           "independence": 0,
           "internal_conflict": 4,
           "relapse_aceh": 0,
@@ -32,11 +32,11 @@
         },
         "internal_conflict": {
           "aceh_dominion": 0,
-          "foreign_orbit": 2,
+          "foreign_orbit": 3,
           "independence": 0,
-          "internal_conflict": 20,
+          "internal_conflict": 25,
           "relapse_aceh": 0,
-          "voc_alliance": 32,
+          "voc_alliance": 41,
           "voc_withdrawal": 0
         },
         "relapse_aceh": {
@@ -52,10 +52,10 @@
           "aceh_dominion": 0,
           "foreign_orbit": 9,
           "independence": 3,
-          "internal_conflict": 28,
-          "relapse_aceh": 0,
-          "voc_alliance": 100,
-          "voc_withdrawal": 2
+          "internal_conflict": 38,
+          "relapse_aceh": 1,
+          "voc_alliance": 131,
+          "voc_withdrawal": 3
         },
         "voc_withdrawal": {
           "aceh_dominion": 1,
@@ -63,28 +63,28 @@
           "independence": 0,
           "internal_conflict": 0,
           "relapse_aceh": 0,
-          "voc_alliance": 0,
+          "voc_alliance": 1,
           "voc_withdrawal": 0
         }
       },
       "dataset_id": "corpus_345_all_including_htr_unchecked",
       "probs": {
         "aceh_dominion": {
-          "aceh_dominion": 0.5556,
+          "aceh_dominion": 0.6364,
           "foreign_orbit": 0.0,
           "independence": 0.0,
           "internal_conflict": 0.0,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.4444,
+          "voc_alliance": 0.3636,
           "voc_withdrawal": 0.0
         },
         "foreign_orbit": {
           "aceh_dominion": 0.0,
-          "foreign_orbit": 0.3333,
+          "foreign_orbit": 0.3846,
           "independence": 0.0,
-          "internal_conflict": 0.3333,
+          "internal_conflict": 0.3077,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.3333,
+          "voc_alliance": 0.3077,
           "voc_withdrawal": 0.0
         },
         "independence": {
@@ -98,11 +98,11 @@
         },
         "internal_conflict": {
           "aceh_dominion": 0.0,
-          "foreign_orbit": 0.037,
+          "foreign_orbit": 0.0435,
           "independence": 0.0,
-          "internal_conflict": 0.3704,
+          "internal_conflict": 0.3623,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.5926,
+          "voc_alliance": 0.5942,
           "voc_withdrawal": 0.0
         },
         "relapse_aceh": {
@@ -116,42 +116,42 @@
         },
         "voc_alliance": {
           "aceh_dominion": 0.0,
-          "foreign_orbit": 0.0634,
-          "independence": 0.0211,
-          "internal_conflict": 0.1972,
-          "relapse_aceh": 0.0,
-          "voc_alliance": 0.7042,
-          "voc_withdrawal": 0.0141
+          "foreign_orbit": 0.0486,
+          "independence": 0.0162,
+          "internal_conflict": 0.2054,
+          "relapse_aceh": 0.0054,
+          "voc_alliance": 0.7081,
+          "voc_withdrawal": 0.0162
         },
         "voc_withdrawal": {
-          "aceh_dominion": 1.0,
+          "aceh_dominion": 0.5,
           "foreign_orbit": 0.0,
           "independence": 0.0,
           "internal_conflict": 0.0,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.0,
+          "voc_alliance": 0.5,
           "voc_withdrawal": 0.0
         }
       },
       "state_stats": [
         {
-          "ci95_hi": 0.8112,
-          "ci95_lo": 0.2667,
-          "e_dwell": 2.25,
-          "n_outgoing": 9,
-          "n_rows": 9,
-          "note": "sampel kecil (n<10)",
-          "p_self": 0.5556,
+          "ci95_hi": 0.8483,
+          "ci95_lo": 0.3538,
+          "e_dwell": 2.75,
+          "n_outgoing": 11,
+          "n_rows": 11,
+          "note": "ok",
+          "p_self": 0.6364,
           "state": "aceh_dominion"
         },
         {
-          "ci95_hi": 0.7731,
-          "ci95_lo": 0.6246,
-          "e_dwell": 3.381,
-          "n_outgoing": 142,
-          "n_rows": 152,
+          "ci95_hi": 0.7689,
+          "ci95_lo": 0.6389,
+          "e_dwell": 3.426,
+          "n_outgoing": 185,
+          "n_rows": 193,
           "note": "ok",
-          "p_self": 0.7042,
+          "p_self": 0.7081,
           "state": "voc_alliance"
         },
         {
@@ -169,57 +169,57 @@
           "ci95_lo": null,
           "e_dwell": null,
           "n_outgoing": 0,
-          "n_rows": 0,
+          "n_rows": 1,
           "note": "n=0 observasi transisi keluar",
           "p_self": null,
           "state": "relapse_aceh"
         },
         {
-          "ci95_hi": 0.6094,
-          "ci95_lo": 0.1381,
-          "e_dwell": 1.5,
-          "n_outgoing": 12,
-          "n_rows": 18,
+          "ci95_hi": 0.6448,
+          "ci95_lo": 0.1771,
+          "e_dwell": 1.625,
+          "n_outgoing": 13,
+          "n_rows": 20,
           "note": "ok",
-          "p_self": 0.3333,
+          "p_self": 0.3846,
           "state": "foreign_orbit"
         },
         {
-          "ci95_hi": 0.7935,
+          "ci95_hi": 0.6576,
           "ci95_lo": 0.0,
           "e_dwell": 1.0,
-          "n_outgoing": 1,
-          "n_rows": 2,
+          "n_outgoing": 2,
+          "n_rows": 3,
           "note": "sampel kecil (n<10)",
           "p_self": 0.0,
           "state": "voc_withdrawal"
         },
         {
-          "ci95_hi": 0.5037,
-          "ci95_lo": 0.2542,
-          "e_dwell": 1.588,
-          "n_outgoing": 54,
-          "n_rows": 57,
+          "ci95_hi": 0.4802,
+          "ci95_lo": 0.259,
+          "e_dwell": 1.568,
+          "n_outgoing": 69,
+          "n_rows": 72,
           "note": "ok",
-          "p_self": 0.3704,
+          "p_self": 0.3623,
           "state": "internal_conflict"
         }
       ],
       "transition_gate_audit": {
         "n_forts": 20,
-        "same_year_tie_pairs": 66,
-        "self_reaffirmation_pairs": 129,
-        "state_change_pairs": 94,
-        "strict_verified_state_change_pairs": 29,
-        "strictly_ordered_pairs": 157,
-        "total_pairs": 223,
-        "total_status_rows": 243
+        "same_year_tie_pairs": 84,
+        "self_reaffirmation_pairs": 168,
+        "state_change_pairs": 117,
+        "strict_verified_state_change_pairs": 37,
+        "strictly_ordered_pairs": 201,
+        "total_pairs": 285,
+        "total_status_rows": 305
       }
     },
     "corpus_345_verified_only": {
       "counts": {
         "aceh_dominion": {
-          "aceh_dominion": 5,
+          "aceh_dominion": 7,
           "foreign_orbit": 0,
           "independence": 0,
           "internal_conflict": 0,
@@ -229,7 +229,7 @@
         },
         "foreign_orbit": {
           "aceh_dominion": 0,
-          "foreign_orbit": 1,
+          "foreign_orbit": 2,
           "independence": 0,
           "internal_conflict": 2,
           "relapse_aceh": 0,
@@ -247,12 +247,12 @@
         },
         "internal_conflict": {
           "aceh_dominion": 0,
-          "foreign_orbit": 0,
+          "foreign_orbit": 1,
           "independence": 0,
-          "internal_conflict": 5,
+          "internal_conflict": 6,
           "relapse_aceh": 0,
-          "voc_alliance": 14,
-          "voc_withdrawal": 1
+          "voc_alliance": 19,
+          "voc_withdrawal": 0
         },
         "relapse_aceh": {
           "aceh_dominion": 0,
@@ -267,10 +267,10 @@
           "aceh_dominion": 0,
           "foreign_orbit": 6,
           "independence": 1,
-          "internal_conflict": 11,
+          "internal_conflict": 17,
           "relapse_aceh": 0,
-          "voc_alliance": 53,
-          "voc_withdrawal": 1
+          "voc_alliance": 68,
+          "voc_withdrawal": 3
         },
         "voc_withdrawal": {
           "aceh_dominion": 1,
@@ -278,28 +278,28 @@
           "independence": 0,
           "internal_conflict": 0,
           "relapse_aceh": 0,
-          "voc_alliance": 0,
+          "voc_alliance": 1,
           "voc_withdrawal": 0
         }
       },
       "dataset_id": "corpus_345_verified_only",
       "probs": {
         "aceh_dominion": {
-          "aceh_dominion": 0.5556,
+          "aceh_dominion": 0.6364,
           "foreign_orbit": 0.0,
           "independence": 0.0,
           "internal_conflict": 0.0,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.4444,
+          "voc_alliance": 0.3636,
           "voc_withdrawal": 0.0
         },
         "foreign_orbit": {
           "aceh_dominion": 0.0,
-          "foreign_orbit": 0.2,
+          "foreign_orbit": 0.3333,
           "independence": 0.0,
-          "internal_conflict": 0.4,
+          "internal_conflict": 0.3333,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.4,
+          "voc_alliance": 0.3333,
           "voc_withdrawal": 0.0
         },
         "independence": {
@@ -313,12 +313,12 @@
         },
         "internal_conflict": {
           "aceh_dominion": 0.0,
-          "foreign_orbit": 0.0,
+          "foreign_orbit": 0.0385,
           "independence": 0.0,
-          "internal_conflict": 0.25,
+          "internal_conflict": 0.2308,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.7,
-          "voc_withdrawal": 0.05
+          "voc_alliance": 0.7308,
+          "voc_withdrawal": 0.0
         },
         "relapse_aceh": {
           "aceh_dominion": null,
@@ -331,42 +331,42 @@
         },
         "voc_alliance": {
           "aceh_dominion": 0.0,
-          "foreign_orbit": 0.0833,
-          "independence": 0.0139,
-          "internal_conflict": 0.1528,
+          "foreign_orbit": 0.0632,
+          "independence": 0.0105,
+          "internal_conflict": 0.1789,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.7361,
-          "voc_withdrawal": 0.0139
+          "voc_alliance": 0.7158,
+          "voc_withdrawal": 0.0316
         },
         "voc_withdrawal": {
-          "aceh_dominion": 1.0,
+          "aceh_dominion": 0.5,
           "foreign_orbit": 0.0,
           "independence": 0.0,
           "internal_conflict": 0.0,
           "relapse_aceh": 0.0,
-          "voc_alliance": 0.0,
+          "voc_alliance": 0.5,
           "voc_withdrawal": 0.0
         }
       },
       "state_stats": [
         {
-          "ci95_hi": 0.8112,
-          "ci95_lo": 0.2667,
-          "e_dwell": 2.25,
-          "n_outgoing": 9,
-          "n_rows": 9,
-          "note": "sampel kecil (n<10)",
-          "p_self": 0.5556,
+          "ci95_hi": 0.8483,
+          "ci95_lo": 0.3538,
+          "e_dwell": 2.75,
+          "n_outgoing": 11,
+          "n_rows": 11,
+          "note": "ok",
+          "p_self": 0.6364,
           "state": "aceh_dominion"
         },
         {
-          "ci95_hi": 0.8241,
-          "ci95_lo": 0.6242,
-          "e_dwell": 3.789,
-          "n_outgoing": 72,
-          "n_rows": 82,
+          "ci95_hi": 0.7967,
+          "ci95_lo": 0.6181,
+          "e_dwell": 3.519,
+          "n_outgoing": 95,
+          "n_rows": 103,
           "note": "ok",
-          "p_self": 0.7361,
+          "p_self": 0.7158,
           "state": "voc_alliance"
         },
         {
@@ -390,45 +390,45 @@
           "state": "relapse_aceh"
         },
         {
-          "ci95_hi": 0.6245,
-          "ci95_lo": 0.0362,
-          "e_dwell": 1.25,
-          "n_outgoing": 5,
-          "n_rows": 11,
+          "ci95_hi": 0.7,
+          "ci95_lo": 0.0968,
+          "e_dwell": 1.5,
+          "n_outgoing": 6,
+          "n_rows": 13,
           "note": "sampel kecil (n<10)",
-          "p_self": 0.2,
+          "p_self": 0.3333,
           "state": "foreign_orbit"
         },
         {
-          "ci95_hi": 0.7935,
+          "ci95_hi": 0.6576,
           "ci95_lo": 0.0,
           "e_dwell": 1.0,
-          "n_outgoing": 1,
-          "n_rows": 2,
+          "n_outgoing": 2,
+          "n_rows": 3,
           "note": "sampel kecil (n<10)",
           "p_self": 0.0,
           "state": "voc_withdrawal"
         },
         {
-          "ci95_hi": 0.4687,
-          "ci95_lo": 0.1119,
-          "e_dwell": 1.333,
-          "n_outgoing": 20,
-          "n_rows": 23,
+          "ci95_hi": 0.4205,
+          "ci95_lo": 0.1103,
+          "e_dwell": 1.3,
+          "n_outgoing": 26,
+          "n_rows": 30,
           "note": "ok",
-          "p_self": 0.25,
+          "p_self": 0.2308,
           "state": "internal_conflict"
         }
       ],
       "transition_gate_audit": {
         "n_forts": 20,
-        "same_year_tie_pairs": 22,
-        "self_reaffirmation_pairs": 64,
-        "state_change_pairs": 46,
-        "strict_verified_state_change_pairs": 41,
-        "strictly_ordered_pairs": 88,
-        "total_pairs": 110,
-        "total_status_rows": 130
+        "same_year_tie_pairs": 28,
+        "self_reaffirmation_pairs": 83,
+        "state_change_pairs": 60,
+        "strict_verified_state_change_pairs": 52,
+        "strictly_ordered_pairs": 115,
+        "total_pairs": 143,
+        "total_status_rows": 163
       }
     },
     "legacy_baseline_101": {
@@ -662,7 +662,7 @@
     },
     "linimasa_csv": {
       "path": "data/research/linimasa_events.csv",
-      "sha256": "fb302c180b627b82afd465e8cd6181221d1f590ba2ac3a52bd1789061241b92e"
+      "sha256": "dcf85bbbb0936611b7daf92b2f0d2d6dbb22c6a50ae6fc77da8a2e0faa1508ea"
     }
   },
   "states": [

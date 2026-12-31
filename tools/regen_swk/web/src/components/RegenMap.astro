@@ -22,25 +22,36 @@ const { summary, mapGeoJson, transitions } = Astro.props as {
     </div>
   </div>
 
-  <div class="map-controls">
-    <div class="filter-group" role="group" aria-label="Penyaring wilayah pemerintahan">
-      <button type="button" class="btn active" data-zone-filter="ALL" aria-pressed="true">Semua ({transitions.length})</button>
-      <button type="button" class="btn" data-zone-filter="PADANG" aria-pressed="false">Padang (12)</button>
-      <button type="button" class="btn" data-zone-filter="SALIDO" aria-pressed="false">Salido (8)</button>
-      <button type="button" class="btn" data-zone-filter="PAINAN" aria-pressed="false">Painan</button>
-      <button type="button" class="btn" data-zone-filter="INDRAPURA" aria-pressed="false">Indrapura (20)</button>
-      <button type="button" class="btn" data-zone-filter="TARUSAN_BAYANG" aria-pressed="false">Tarusan–Bayang</button>
-      <button type="button" class="btn" data-zone-filter="BANDA_AIR_HAJI" aria-pressed="false">Banda X–Air Haji</button>
-      <button type="button" class="btn" data-zone-filter="SUNGAI_PAGU" aria-pressed="false">Sungai Pagu (4)</button>
-      <button type="button" class="btn" data-zone-filter="PARIAMAN" aria-pressed="false">Pariaman (12)</button>
-      <button type="button" class="btn" data-zone-filter="TIKU" aria-pressed="false">Tiku (6)</button>
-      <button type="button" class="btn" data-zone-filter="BARUS" aria-pressed="false">Barus</button>
-      <button type="button" class="btn" data-zone-filter="PATAPAHAN_KAMPAR" aria-pressed="false">Patapahan–Kampar</button>
-      <button type="button" class="btn" data-zone-filter="LIMA_PULUH_KOTA" aria-pressed="false">Lima Puluh Kota</button>
-      <button type="button" class="btn" data-zone-filter="SIAK_MALAKA" aria-pressed="false">Siak–Malaka</button>
-      <button type="button" class="btn" data-zone-filter="KUANTAN_INDRAGIRI" aria-pressed="false">Kuantan–Indragiri</button>
-      <button type="button" class="btn" data-zone-filter="SIGUNTUR_DHARMASRAYA" aria-pressed="false">Siguntur Dharmasraya (3)</button>
-      <button type="button" class="btn" data-zone-filter="JAMBI_BATANG_HARI" aria-pressed="false">Jambi–Batang Hari</button>
+  <div class="map-controls map-controls-chunked">
+    <div class="filter-chunks" role="group" aria-label="Penyaring wilayah pemerintahan">
+      <div class="filter-chunk filter-chunk-all">
+        <button type="button" class="btn active" data-zone-filter="ALL" aria-pressed="true">Semua ({transitions.length})</button>
+      </div>
+      <div class="filter-chunk">
+        <span class="chunk-lbl mono">Pasisia Tengah–Selatan</span>
+        <button type="button" class="btn" data-zone-filter="PADANG" aria-pressed="false">Padang (12)</button>
+        <button type="button" class="btn" data-zone-filter="SALIDO" aria-pressed="false">Salido (8)</button>
+        <button type="button" class="btn" data-zone-filter="PAINAN" aria-pressed="false">Painan</button>
+        <button type="button" class="btn" data-zone-filter="INDRAPURA" aria-pressed="false">Indrapura (20)</button>
+        <button type="button" class="btn" data-zone-filter="TARUSAN_BAYANG" aria-pressed="false">Tarusan–Bayang</button>
+        <button type="button" class="btn" data-zone-filter="BANDA_AIR_HAJI" aria-pressed="false">Banda X–Air Haji</button>
+        <button type="button" class="btn" data-zone-filter="SUNGAI_PAGU" aria-pressed="false">Sungai Pagu (4)</button>
+      </div>
+      <div class="filter-chunk">
+        <span class="chunk-lbl mono">Pasisia Utara</span>
+        <button type="button" class="btn" data-zone-filter="PARIAMAN" aria-pressed="false">Pariaman (12)</button>
+        <button type="button" class="btn" data-zone-filter="TIKU" aria-pressed="false">Tiku (6)</button>
+        <button type="button" class="btn" data-zone-filter="BARUS" aria-pressed="false">Barus</button>
+      </div>
+      <div class="filter-chunk">
+        <span class="chunk-lbl mono">Darek &amp; Rantau Timur</span>
+        <button type="button" class="btn" data-zone-filter="PATAPAHAN_KAMPAR" aria-pressed="false">Patapahan–Kampar</button>
+        <button type="button" class="btn" data-zone-filter="LIMA_PULUH_KOTA" aria-pressed="false">Lima Puluh Kota</button>
+        <button type="button" class="btn" data-zone-filter="SIAK_MALAKA" aria-pressed="false">Siak–Malaka</button>
+        <button type="button" class="btn" data-zone-filter="KUANTAN_INDRAGIRI" aria-pressed="false">Kuantan–Indragiri</button>
+        <button type="button" class="btn" data-zone-filter="SIGUNTUR_DHARMASRAYA" aria-pressed="false">Siguntur Dharmasraya (3)</button>
+        <button type="button" class="btn" data-zone-filter="JAMBI_BATANG_HARI" aria-pressed="false">Jambi–Batang Hari</button>
+      </div>
     </div>
     <label class="year-ctl">
       Tahun maksimal: <strong id="regen-year-val">1764</strong>
@@ -64,8 +75,17 @@ const { summary, mapGeoJson, transitions } = Astro.props as {
     font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;
     background: #e4ece6; border: 1px solid #9ab4a7; color: #19382e;
   }
-  .map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .filter-chunks { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 620px; }
+  .filter-chunk {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    padding: 5px 8px; background: #faf8f3; border: 1px solid var(--line); border-radius: 6px;
+  }
+  .filter-chunk-all { background: transparent; border: none; padding: 0; align-items: stretch; }
+  .chunk-lbl {
+    font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted); margin-right: 3px;
+  }
   .year-ctl { font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
   .map-canvas { height: 410px; border-radius: 6px; border: 1px solid var(--line); background: #e5dfd2; }
   .map-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.79rem; color: var(--muted); margin-top: 10px; }

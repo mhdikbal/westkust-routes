@@ -3,9 +3,9 @@
  "source_hashes": {
   "person_place_graph_source": "0917d8edad72f5d5",
   "researcher_decisions_g6": "e72e2d373c2678fd",
-  "westkust_places_v2": "8eb69a1994b5036e",
+  "westkust_places_v2": "24dc333fc54060df",
   "viz_data": "7d99efadc6f4f941",
-  "enclosure_data": "1b208454febc84d1"
+  "enclosure_data": "e175e4c2109dd7b9"
  },
  "metadata": {
   "title": "Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra, Darek & Rantau Timur (v2.1.1)",
@@ -212,7 +212,46 @@
    "PL-LIMUN_TAMBESI": "PL-LIMUN_TAMBESI",
    "LIMUN_TAMBESI": "PL-LIMUN_TAMBESI",
    "PLACE:LIMUN": "PL-LIMUN_TAMBESI",
-   "PLACE:TAMBESI": "PL-LIMUN_TAMBESI"
+   "PLACE:TAMBESI": "PL-LIMUN_TAMBESI",
+   "PL-KOTO_GADANG": "PL-KOTO_GADANG",
+   "KOTO_GADANG": "PL-KOTO_GADANG",
+   "PL-LAKITAN": "PL-LAKITAN",
+   "LAKITAN": "PL-LAKITAN",
+   "PL-SURANTIAH": "PL-SURANTIAH",
+   "SURANTIAH": "PL-SURANTIAH",
+   "PL-AMPING_PARAK": "PL-AMPING_PARAK",
+   "AMPING_PARAK": "PL-AMPING_PARAK",
+   "PLACE:AMPING_PARAK": "PL-AMPING_PARAK",
+   "PL-PELANGAI": "PL-PELANGAI",
+   "PELANGAI": "PL-PELANGAI",
+   "PLACE:PELANGAI": "PL-PELANGAI",
+   "PL-PUNGGASAN": "PL-PUNGGASAN",
+   "PUNGGASAN": "PL-PUNGGASAN",
+   "PLACE:PUNGGASAN": "PL-PUNGGASAN",
+   "PL-PULUT_PULUT": "PL-PULUT_PULUT",
+   "PULUT_PULUT": "PL-PULUT_PULUT",
+   "PLACE:PULUT_PULUT": "PL-PULUT_PULUT",
+   "PL-TOBOH": "PL-TOBOH",
+   "TOBOH": "PL-TOBOH",
+   "PLACE:TOBOH": "PL-TOBOH",
+   "PL-LIMAU_MANIH": "PL-LIMAU_MANIH",
+   "LIMAU_MANIH": "PL-LIMAU_MANIH",
+   "PLACE:LIMAU_MANIH": "PL-LIMAU_MANIH",
+   "PL-PISANG_PAUH": "PL-PISANG_PAUH",
+   "PISANG_PAUH": "PL-PISANG_PAUH",
+   "PLACE:PISANG_PAUH": "PL-PISANG_PAUH",
+   "PL-SUNGAI_LIMAU": "PL-SUNGAI_LIMAU",
+   "SUNGAI_LIMAU": "PL-SUNGAI_LIMAU",
+   "PLACE:SUNGAI_LIMAU": "PL-SUNGAI_LIMAU",
+   "PL-SUNGAI_PINANG": "PL-SUNGAI_PINANG",
+   "SUNGAI_PINANG": "PL-SUNGAI_PINANG",
+   "PLACE:SUNGAI_PINANG": "PL-SUNGAI_PINANG",
+   "PL-KOLANG": "PL-KOLANG",
+   "KOLANG": "PL-KOLANG",
+   "PLACE:KOLANG": "PL-KOLANG",
+   "PL-BANTAL": "PL-BANTAL",
+   "BANTAL": "PL-BANTAL",
+   "PLACE:BANTAL": "PL-BANTAL"
   },
   "domains": [
    {
@@ -336,7 +375,7 @@
    "license": "CC-BY-4.0",
    "citation": "Ikbal, M. (2026). Graf Jejaring Wilayah–Aktor–Bukti Pantai Barat Sumatra, Darek & Rantau Timur (Graf v2.1.1). Silida.org.",
    "persistent_project_url": "https://silida.org/atlas/riset/graf/",
-   "external_uri_status": "INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_15_OF_61",
+   "external_uri_status": "INTERNAL_PERSISTENT_URI_ACTIVE; ESTA_HCUBNK_LINKED_15_OF_75",
    "care_principles": {
     "collective_benefit": "Membuka jejak aktor lokal, perempuan adat, dan komunitas nagari tanpa memusatkan sejarah pada narasi kolonial tunggal.",
     "authority_to_control": "Memisahkan istilah administratif VOC dari gelar adat Minangkabau melalui atribut term_origin dan menjaga batas ranah studi.",
@@ -345,11 +384,11 @@
    },
    "epistemic_audit_counts": {
     "nodes_by_tier": {
-     "KORPUS_CETAK": 666,
+     "KORPUS_CETAK": 684,
      "KANDIDAT_G6": 45,
      "REVIEWED_G6": 11,
-     "HTR_UNCHECKED": 286,
-     "HTR_DIVERIFIKASI_PENELITI": 143,
+     "HTR_UNCHECKED": 294,
+     "HTR_DIVERIFIKASI_PENELITI": 150,
      "TRANSKRIPSI_PENELITI_DOCX": 39,
      "GT_PAGEXML_NA": 18,
      "TAMBO_ADAT_SEBAGAI_GEJALA": 6
@@ -357,9 +396,9 @@
     "edges_by_tier": {
      "KANDIDAT_G6": 330,
      "REVIEWED_G6": 40,
-     "KORPUS_CETAK": 1356,
-     "HTR_UNCHECKED": 706,
-     "HTR_DIVERIFIKASI_PENELITI": 344,
+     "KORPUS_CETAK": 1368,
+     "HTR_UNCHECKED": 730,
+     "HTR_DIVERIFIKASI_PENELITI": 370,
      "TRANSKRIPSI_PENELITI_DOCX": 130,
      "GT_PAGEXML_NA": 46,
      "TAMBO_ADAT_SEBAGAI_GEJALA": 17
@@ -426,7 +465,8 @@
     "Bandar Chalifah",
     "Bhandar Califa",
     "Bandhaer Galiffa",
-    "Galiffa"
+    "Galiffa",
+    "Picou"
    ],
    "zone": "PASISIA_UTARA",
    "lat": -0.402,
@@ -440,8 +480,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 62,
-   "connected_edge_count": 99
+   "connected_node_count": 63,
+   "connected_edge_count": 100
   },
   {
    "place_id": "PL-ACEH",
@@ -501,8 +541,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 109,
-   "connected_edge_count": 169
+   "connected_node_count": 111,
+   "connected_edge_count": 171
   },
   {
    "place_id": "PL-INDRAPURA",
@@ -517,7 +557,14 @@
     "Indrapoura",
     "Indrapoera",
     "Indopuro",
-    "Indrapura"
+    "Indrapura",
+    "Jndra",
+    "Indra",
+    "Jntrapoura",
+    "Judrapoera",
+    "Indrapoura Radja",
+    "Jndrapoura Radja",
+    "Jntrapouro"
    ],
    "zone": "PASISIA_SELATAN_7PAKSI",
    "lat": -2.073,
@@ -531,8 +578,8 @@
     "esta_location_id": "ESTA_165"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 110,
-   "connected_edge_count": 197
+   "connected_node_count": 111,
+   "connected_edge_count": 198
   },
   {
    "place_id": "PL-SALIDO",
@@ -563,8 +610,8 @@
     "esta_location_id": "ESTA_390"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 232,
-   "connected_edge_count": 306
+   "connected_node_count": 238,
+   "connected_edge_count": 312
   },
   {
    "place_id": "PL-MANJUTO",
@@ -622,8 +669,8 @@
     "esta_location_id": "ESTA_292"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 383,
-   "connected_edge_count": 565
+   "connected_node_count": 391,
+   "connected_edge_count": 573
   },
   {
    "place_id": "PL-BAROS",
@@ -637,7 +684,8 @@
     "Baros",
     "Barus",
     "Baroos",
-    "Baroes"
+    "Baroes",
+    "Baras"
    ],
    "zone": "PASISIA_UTARA",
    "lat": 2.008,
@@ -651,8 +699,8 @@
     "esta_location_id": "ESTA_46"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 57,
-   "connected_edge_count": 83
+   "connected_node_count": 58,
+   "connected_edge_count": 84
   },
   {
    "place_id": "PL-SINGKIL",
@@ -678,8 +726,8 @@
     "esta_location_id": "ESTA_391"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 14,
-   "connected_edge_count": 23
+   "connected_node_count": 15,
+   "connected_edge_count": 24
   },
   {
    "place_id": "PL-KOTO_TANGAH",
@@ -747,7 +795,11 @@
     "Troessang",
     "Troussan",
     "Troessangh",
-    "Trousan"
+    "Trousan",
+    "Troussang",
+    "Troussing",
+    "Trouffang",
+    "Trousjang"
    ],
    "zone": "PASISIA_SELATAN_7PAKSI",
    "lat": -1.21,
@@ -761,8 +813,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 15,
-   "connected_edge_count": 31
+   "connected_node_count": 17,
+   "connected_edge_count": 33
   },
   {
    "place_id": "PL-BAYANG",
@@ -788,8 +840,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 20,
-   "connected_edge_count": 35
+   "connected_node_count": 21,
+   "connected_edge_count": 36
   },
   {
    "place_id": "PL-PULAU_CINGKUK",
@@ -799,7 +851,8 @@
     "Poelo Chinco",
     "Chinco",
     "Poulo Chingko",
-    "Pulau Chinco"
+    "Pulau Chinco",
+    "Chinko"
    ],
    "zone": "PASISIA_SELATAN_7PAKSI",
    "lat": -1.331,
@@ -838,8 +891,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 162,
-   "connected_edge_count": 181
+   "connected_node_count": 167,
+   "connected_edge_count": 186
   },
   {
    "place_id": "PL-KROONENBURG",
@@ -903,7 +956,10 @@
     "Sapoelo Boabandaars",
     "Banda Sapuluah",
     "10 Bandar",
-    "thien handel plaats"
+    "thien handel plaats",
+    "Sapoelo",
+    "Sapoelo bowa bandar",
+    "Sapuluboa bandhara"
    ],
    "zone": "PASISIA_SELATAN_7PAKSI",
    "lat": -1.62,
@@ -917,8 +973,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 25,
-   "connected_edge_count": 43
+   "connected_node_count": 28,
+   "connected_edge_count": 46
   },
   {
    "place_id": "PL-BATANG_KAPAS",
@@ -967,8 +1023,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 8,
-   "connected_edge_count": 12
+   "connected_node_count": 10,
+   "connected_edge_count": 14
   },
   {
    "place_id": "PL-AIR_HAJI",
@@ -979,7 +1035,11 @@
     "Adjerady",
     "Ayer Radje",
     "Aijer Hadji",
-    "Air Haji"
+    "Air Haji",
+    "Adjerhadja",
+    "Adjarhadja",
+    "Adjar",
+    "Ayer Hadji"
    ],
    "zone": "PASISIA_SELATAN_7PAKSI",
    "lat": -1.875,
@@ -993,8 +1053,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 18,
-   "connected_edge_count": 24
+   "connected_node_count": 20,
+   "connected_edge_count": 26
   },
   {
    "place_id": "PL-TIGA_LURAH_TAPAN",
@@ -1044,8 +1104,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 22,
-   "connected_edge_count": 38
+   "connected_node_count": 24,
+   "connected_edge_count": 40
   },
   {
    "place_id": "PL-PASAMAN",
@@ -1080,7 +1140,9 @@
    "source_variants": [
     "Olakan",
     "Oulacan",
-    "Ulakan"
+    "Ulakan",
+    "Oulaccan",
+    "Oulaise"
    ],
    "zone": "PASISIA_UTARA",
    "lat": -0.718,
@@ -1093,8 +1155,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 20,
-   "connected_edge_count": 31
+   "connected_node_count": 21,
+   "connected_edge_count": 32
   },
   {
    "place_id": "PL-LUBUK_ALUNG",
@@ -1156,7 +1218,10 @@
     "Songy Pagou",
     "Zongipago",
     "Songeij Pagu",
-    "Sungai Pagu"
+    "Sungai Pagu",
+    "Soengi Pagoe",
+    "revier pagoe",
+    "Soengi"
    ],
    "zone": "DAREK",
    "lat": -1.49,
@@ -1305,8 +1370,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 178,
-   "connected_edge_count": 334
+   "connected_node_count": 179,
+   "connected_edge_count": 335
   },
   {
    "place_id": "PL-PADANG_GANTING",
@@ -1373,7 +1438,8 @@
     "Agammers",
     "Agamma",
     "Agamse gebergte",
-    "Loeboe Agamme"
+    "Loeboe Agamme",
+    "Hagham"
    ],
    "zone": "DAREK",
    "lat": -0.305,
@@ -1452,7 +1518,8 @@
     "Jamby",
     "Jambi",
     "Battingh Karry",
-    "Sigentang Panggiringan"
+    "Sigentang Panggiringan",
+    "Iambij"
    ],
    "zone": "RANTAU_TIMUR",
    "lat": -1.61,
@@ -1622,7 +1689,9 @@
     "Air Bangis",
     "Ayer Bangies",
     "Ajer Bangis",
-    "Ayer Bangis"
+    "Ayer Bangis",
+    "Aijerbangis",
+    "Aijer Banges"
    ],
    "zone": "PASISIA_UTARA",
    "lat": 0.198,
@@ -1636,8 +1705,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 14,
-   "connected_edge_count": 22
+   "connected_node_count": 17,
+   "connected_edge_count": 25
   },
   {
    "place_id": "PL-NATAL",
@@ -1646,7 +1715,9 @@
    "source_variants": [
     "Natal",
     "Nattal",
-    "Natall"
+    "Natall",
+    "Natter",
+    "Nattar"
    ],
    "zone": "PASISIA_UTARA",
    "lat": 0.556,
@@ -1660,8 +1731,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 11,
-   "connected_edge_count": 21
+   "connected_node_count": 14,
+   "connected_edge_count": 24
   },
   {
    "place_id": "PL-UMUM",
@@ -1699,7 +1770,8 @@
     "Lima Cotta",
     "Lima Cottas",
     "Lima Cattas",
-    "V Koto"
+    "V Koto",
+    "Lima"
    ],
    "zone": "DAREK",
    "lat": -0.545,
@@ -1729,7 +1801,10 @@
     "Toedjou Cottas",
     "Tousjou Cotta",
     "VII Koto",
-    "Pakandangan"
+    "Pakandangan",
+    "Toejoe Cottas",
+    "Toejoe",
+    "Oulaskang"
    ],
    "zone": "DAREK",
    "lat": -0.585,
@@ -2018,6 +2093,376 @@
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
    "connected_node_count": 1,
    "connected_edge_count": 3
+  },
+  {
+   "place_id": "PL-KOTO_GADANG",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Koto Gadang",
+   "source_variants": [
+    "Koto Gadang",
+    "Cotta Gadang",
+    "Cota Gadang",
+    "Cotta",
+    "Sianok",
+    "Tabek Sarojo"
+   ],
+   "zone": "DAREK_AGAM",
+   "lat": -0.312,
+   "lon": 100.363,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari di Agam yang disebut bersama Sianok dan Guguak dalam korespondensi VOC 1714 (inv. 8377_0153).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOTO_GADANG",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-LAKITAN",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Lakitan",
+   "source_variants": [
+    "Lakitan",
+    "Lakitain",
+    "Cakitan",
+    "Calitan"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.725,
+   "lon": 100.717,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari di Pesisir Selatan (dekat Surantiah); tercatat dalam surat-surat 1686–1703 (inv. 8491_0266, 8366_0031, 8503_0020).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LAKITAN",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-SURANTIAH",
+   "legacy_toponym_keys": [],
+   "canonical_label": "Surantiah",
+   "source_variants": [
+    "Surantiah",
+    "Sorantij",
+    "Surantih",
+    "Pirantie",
+    "Ziranti",
+    "Sirantih",
+    "Sirantie"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.644,
+   "lon": 100.684,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari di Pesisir Selatan; tercatat dalam GLOBALISE v2 (inv. 3583, 1781).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SURANTIAH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-AMPING_PARAK",
+   "legacy_toponym_keys": [
+    "PLACE:AMPING_PARAK"
+   ],
+   "canonical_label": "Amping Parak",
+   "source_variants": [
+    "Amping Parak",
+    "Piaman Parak",
+    "Pramanparak",
+    "Priampara",
+    "Pariaman Parak"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.6636,
+   "lon": 100.7031,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Bandar di poros Bandar Sepuluh (4 pangulu: Raja Perkasa, Mandana Bumi, Sri Maharaja, Raja Bagagar dalam inv. 8498_0393, 10 Apr 1705; dieja piaman parak / pramanparak / Priampara).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AMPING_PARAK",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 2,
+   "connected_edge_count": 2
+  },
+  {
+   "place_id": "PL-PELANGAI",
+   "legacy_toponym_keys": [
+    "PLACE:PELANGAI"
+   ],
+   "canonical_label": "Pelangai",
+   "source_variants": [
+    "Pelangai",
+    "Palangai",
+    "Pelangij",
+    "Palangie",
+    "Palangit"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.756,
+   "lon": 100.752,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari di Bandar Sepuluh, Pesisir Selatan (Raja Pelangai beserta 4 pangulu tercatat pada inv. 8498_0393, 8491_0266, dan 8510_0109).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PELANGAI",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 3,
+   "connected_edge_count": 3
+  },
+  {
+   "place_id": "PL-PUNGGASAN",
+   "legacy_toponym_keys": [
+    "PLACE:PUNGGASAN"
+   ],
+   "canonical_label": "Punggasan",
+   "source_variants": [
+    "Punggasan",
+    "Pongassang",
+    "Pongassan",
+    "Poengasan"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.825,
+   "lon": 100.818,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari pesisir antara Pelangai dan Air Haji; simpul logistik selatan pada krisis 1687 (inv. 8492_0207).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PUNGGASAN",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-PULUT_PULUT",
+   "legacy_toponym_keys": [
+    "PLACE:PULUT_PULUT"
+   ],
+   "canonical_label": "Pulut-Pulut",
+   "source_variants": [
+    "Pulut-Pulut",
+    "Poulo Poulut",
+    "Poeloet Poeloet",
+    "Poulut Poulut"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.281,
+   "lon": 100.534,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari dekat Bayang/Tarusan di Pesisir Selatan (inv. 8436_0673, 8495_0260, 8547_0138).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PULUT_PULUT",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-TOBOH",
+   "legacy_toponym_keys": [
+    "PLACE:TOBOH"
+   ],
+   "canonical_label": "Toboh",
+   "source_variants": [
+    "Toboh",
+    "Tobo",
+    "Tobo Radja",
+    "Tobo Tepackij"
+   ],
+   "zone": "PASISIA_TENGAH",
+   "lat": -0.665,
+   "lon": 100.185,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari di kawasan Pariaman–Ulakan (Radja Alam / Radja Macappa pada inv. 8532_0265, 8553_0453).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TOBOH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-LIMAU_MANIH",
+   "legacy_toponym_keys": [
+    "PLACE:LIMAU_MANIH"
+   ],
+   "canonical_label": "Limau Manih",
+   "source_variants": [
+    "Limau Manih",
+    "Lemoemanies",
+    "Limau Manis"
+   ],
+   "zone": "PASISIA_TENGAH",
+   "lat": -0.922,
+   "lon": 100.461,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari di pedalaman Pauh, Padang; berpasangan dengan Tanjung Saba (tandjong Sabar) pada inv. 8516_0166/0232.",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMAU_MANIH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-PISANG_PAUH",
+   "legacy_toponym_keys": [
+    "PLACE:PISANG_PAUH"
+   ],
+   "canonical_label": "Pisang (Pauh)",
+   "source_variants": [
+    "Pisang",
+    "Nieuw Pauw",
+    "Andoerian",
+    "Caloemboe"
+   ],
+   "zone": "PASISIA_TENGAH",
+   "lat": -0.935,
+   "lon": 100.422,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari Pisang di Pauh, Padang (Andoerian, Caloemboe, Nieuw Pauw; blokade ranjau penghulu buta Radja Pera 4 Jan 1726, inv. 8515_0289/0303).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PISANG_PAUH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-SUNGAI_LIMAU",
+   "legacy_toponym_keys": [
+    "PLACE:SUNGAI_LIMAU"
+   ],
+   "canonical_label": "Sungai Limau",
+   "source_variants": [
+    "Sungai Limau",
+    "Songij Limoen",
+    "Tannamera",
+    "Tanah Merah"
+   ],
+   "zone": "PASISIA_UTARA",
+   "lat": -0.532,
+   "lon": 100.068,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari pesisir Padang Pariaman di selatan Gasang dan Tiku (Soutan Manghoussij, 16 Jan 1721, inv. 8510_0058; terpisah dari Sungai Limun Jambi).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_LIMAU",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-SUNGAI_PINANG",
+   "legacy_toponym_keys": [
+    "PLACE:SUNGAI_PINANG"
+   ],
+   "canonical_label": "Sungai Pinang (Tarusan)",
+   "source_variants": [
+    "Sungai Pinang",
+    "Songij Pijnang"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.196,
+   "lon": 100.449,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Nagari pesisir Tarusan, Pesisir Selatan; kedudukan Kroon-Prins Tarusan Southan Larang (31 Des 1750, inv. 8552_0528).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_PINANG",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-KOLANG",
+   "legacy_toponym_keys": [
+    "PLACE:KOLANG"
+   ],
+   "canonical_label": "Kolang",
+   "source_variants": [
+    "Kolang",
+    "Corlang"
+   ],
+   "zone": "PASISIA_UTARA",
+   "lat": 1.832,
+   "lon": 98.661,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Bandar pesisir Tapanuli Tengah dekat Sorkam/Barus (Radja Mantoga, niaga kemenyan dan interaksi Batak, inv. 8495_0131, 8528_0026).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOLANG",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "place_id": "PL-BANTAL",
+   "legacy_toponym_keys": [
+    "PLACE:BANTAL"
+   ],
+   "canonical_label": "Bantal",
+   "source_variants": [
+    "Bantal",
+    "Bantajan",
+    "Bantheim"
+   ],
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -2.688,
+   "lon": 101.216,
+   "registry_status": "CANONICAL_PLACE",
+   "note": "Pos perbatasan di selatan Indrapura (Mukomuko/Bengkulu Utara), dijaga Vaandrig Thomas de Lima pada 1687 (inv. 8492_0007/0207/0322; bukan Banten Jawa).",
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANTAL",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
   }
  ],
  "nodes": [
@@ -2122,7 +2567,8 @@
     "Bandar Chalifah",
     "Bhandar Califa",
     "Bandhaer Galiffa",
-    "Galiffa"
+    "Galiffa",
+    "Picou"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -2135,8 +2581,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 62,
-   "connected_edge_count": 99
+   "connected_node_count": 63,
+   "connected_edge_count": 100
   },
   {
    "key": "PL-ACEH",
@@ -2238,8 +2684,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 109,
-   "connected_edge_count": 169
+   "connected_node_count": 111,
+   "connected_edge_count": 171
   },
   {
    "key": "PL-INDRAPURA",
@@ -2276,7 +2722,14 @@
     "Indrapoura",
     "Indrapoera",
     "Indopuro",
-    "Indrapura"
+    "Indrapura",
+    "Jndra",
+    "Indra",
+    "Jntrapoura",
+    "Judrapoera",
+    "Indrapoura Radja",
+    "Jndrapoura Radja",
+    "Jntrapouro"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -2289,8 +2742,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 110,
-   "connected_edge_count": 197
+   "connected_node_count": 111,
+   "connected_edge_count": 198
   },
   {
    "key": "PL-SALIDO",
@@ -2343,8 +2796,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 232,
-   "connected_edge_count": 306
+   "connected_node_count": 238,
+   "connected_edge_count": 312
   },
   {
    "key": "PL-MANJUTO",
@@ -2444,8 +2897,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 383,
-   "connected_edge_count": 565
+   "connected_node_count": 391,
+   "connected_edge_count": 573
   },
   {
    "key": "PL-BAROS",
@@ -2481,7 +2934,8 @@
     "Baros",
     "Barus",
     "Baroos",
-    "Baroes"
+    "Baroes",
+    "Baras"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -2494,8 +2948,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 57,
-   "connected_edge_count": 83
+   "connected_node_count": 58,
+   "connected_edge_count": 84
   },
   {
    "key": "PL-SINGKIL",
@@ -2543,8 +2997,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 14,
-   "connected_edge_count": 23
+   "connected_node_count": 15,
+   "connected_edge_count": 24
   },
   {
    "key": "PL-KOTO_TANGAH",
@@ -2695,7 +3149,11 @@
     "Troessang",
     "Troussan",
     "Troessangh",
-    "Trousan"
+    "Trousan",
+    "Troussang",
+    "Troussing",
+    "Trouffang",
+    "Trousjang"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -2708,8 +3166,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 15,
-   "connected_edge_count": 31
+   "connected_node_count": 17,
+   "connected_edge_count": 33
   },
   {
    "key": "PL-BAYANG",
@@ -2756,8 +3214,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 20,
-   "connected_edge_count": 35
+   "connected_node_count": 21,
+   "connected_edge_count": 36
   },
   {
    "key": "PL-PULAU_CINGKUK",
@@ -2789,7 +3247,8 @@
     "Poelo Chinco",
     "Chinco",
     "Poulo Chingko",
-    "Pulau Chinco"
+    "Pulau Chinco",
+    "Chinko"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -2848,8 +3307,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 162,
-   "connected_edge_count": 181
+   "connected_node_count": 167,
+   "connected_edge_count": 186
   },
   {
    "key": "PL-KROONENBURG",
@@ -2977,7 +3436,10 @@
     "Sapoelo Boabandaars",
     "Banda Sapuluah",
     "10 Bandar",
-    "thien handel plaats"
+    "thien handel plaats",
+    "Sapoelo",
+    "Sapoelo bowa bandar",
+    "Sapuluboa bandhara"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -2990,8 +3452,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 25,
-   "connected_edge_count": 43
+   "connected_node_count": 28,
+   "connected_edge_count": 46
   },
   {
    "key": "PL-BATANG_KAPAS",
@@ -3083,8 +3545,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 8,
-   "connected_edge_count": 12
+   "connected_node_count": 10,
+   "connected_edge_count": 14
   },
   {
    "key": "PL-AIR_HAJI",
@@ -3117,7 +3579,11 @@
     "Adjerady",
     "Ayer Radje",
     "Aijer Hadji",
-    "Air Haji"
+    "Air Haji",
+    "Adjerhadja",
+    "Adjarhadja",
+    "Adjar",
+    "Ayer Hadji"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -3130,8 +3596,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 18,
-   "connected_edge_count": 24
+   "connected_node_count": 20,
+   "connected_edge_count": 26
   },
   {
    "key": "PL-TIGA_LURAH_TAPAN",
@@ -3224,8 +3690,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 22,
-   "connected_edge_count": 38
+   "connected_node_count": 24,
+   "connected_edge_count": 40
   },
   {
    "key": "PL-PASAMAN",
@@ -3304,7 +3770,9 @@
    "source_variants": [
     "Olakan",
     "Oulacan",
-    "Ulakan"
+    "Ulakan",
+    "Oulaccan",
+    "Oulaise"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -3317,8 +3785,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 20,
-   "connected_edge_count": 31
+   "connected_node_count": 21,
+   "connected_edge_count": 32
   },
   {
    "key": "PL-LUBUK_ALUNG",
@@ -3446,7 +3914,10 @@
     "Songy Pagou",
     "Zongipago",
     "Songeij Pagu",
-    "Sungai Pagu"
+    "Sungai Pagu",
+    "Soengi Pagoe",
+    "revier pagoe",
+    "Soengi"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -3701,8 +4172,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 178,
-   "connected_edge_count": 334
+   "connected_node_count": 179,
+   "connected_edge_count": 335
   },
   {
    "key": "PL-PADANG_GANTING",
@@ -3833,7 +4304,8 @@
     "Agammers",
     "Agamma",
     "Agamse gebergte",
-    "Loeboe Agamme"
+    "Loeboe Agamme",
+    "Hagham"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -3976,7 +4448,8 @@
     "Jamby",
     "Jambi",
     "Battingh Karry",
-    "Sigentang Panggiringan"
+    "Sigentang Panggiringan",
+    "Iambij"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -4295,7 +4768,9 @@
     "Air Bangis",
     "Ayer Bangies",
     "Ajer Bangis",
-    "Ayer Bangis"
+    "Ayer Bangis",
+    "Aijerbangis",
+    "Aijer Banges"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -4308,8 +4783,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 14,
-   "connected_edge_count": 22
+   "connected_node_count": 17,
+   "connected_edge_count": 25
   },
   {
    "key": "PL-NATAL",
@@ -4340,7 +4815,9 @@
    "source_variants": [
     "Natal",
     "Nattal",
-    "Natall"
+    "Natall",
+    "Natter",
+    "Nattar"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -4353,8 +4830,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 11,
-   "connected_edge_count": 21
+   "connected_node_count": 14,
+   "connected_edge_count": 24
   },
   {
    "key": "PL-UMUM",
@@ -4435,7 +4912,8 @@
     "Lima Cotta",
     "Lima Cottas",
     "Lima Cattas",
-    "V Koto"
+    "V Koto",
+    "Lima"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -4486,7 +4964,10 @@
     "Toedjou Cottas",
     "Tousjou Cotta",
     "VII Koto",
-    "Pakandangan"
+    "Pakandangan",
+    "Toejoe Cottas",
+    "Toejoe",
+    "Oulaskang"
    ],
    "year_start": 1600,
    "year_end": 1784,
@@ -4984,6 +5465,673 @@
    "term_origin": "TOPONYM",
    "connected_node_count": 1,
    "connected_edge_count": 3
+  },
+  {
+   "key": "PL-KOTO_GADANG",
+   "kind": "PLACE",
+   "label": "Koto Gadang",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "DAREK_AGAM",
+   "lat": -0.312,
+   "lon": 100.363,
+   "place_id": "PL-KOTO_GADANG",
+   "place_ids": [
+    "PL-KOTO_GADANG"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOTO_GADANG",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "STAGED_PENDING_VERIFIED_AUTHORITY_CROSSWALK",
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Koto Gadang",
+    "Cotta Gadang",
+    "Cota Gadang",
+    "Cotta",
+    "Sianok",
+    "Tabek Sarojo"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari di Agam yang disebut bersama Sianok dan Guguak dalam korespondensi VOC 1714 (inv. 8377_0153).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Koto Gadang",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-LAKITAN",
+   "kind": "PLACE",
+   "label": "Lakitan",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.725,
+   "lon": 100.717,
+   "place_id": "PL-LAKITAN",
+   "place_ids": [
+    "PL-LAKITAN"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LAKITAN",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "STAGED_PENDING_VERIFIED_AUTHORITY_CROSSWALK",
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Lakitan",
+    "Lakitain",
+    "Cakitan",
+    "Calitan"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari di Pesisir Selatan (dekat Surantiah); tercatat dalam surat-surat 1686–1703 (inv. 8491_0266, 8366_0031, 8503_0020).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Lakitan",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-SURANTIAH",
+   "kind": "PLACE",
+   "label": "Surantiah",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.644,
+   "lon": 100.684,
+   "place_id": "PL-SURANTIAH",
+   "place_ids": [
+    "PL-SURANTIAH"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SURANTIAH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "STAGED_PENDING_VERIFIED_AUTHORITY_CROSSWALK",
+   "legacy_toponym_keys": [],
+   "source_variants": [
+    "Surantiah",
+    "Sorantij",
+    "Surantih",
+    "Pirantie",
+    "Ziranti",
+    "Sirantih",
+    "Sirantie"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari di Pesisir Selatan; tercatat dalam GLOBALISE v2 (inv. 3583, 1781).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Surantiah",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-AMPING_PARAK",
+   "kind": "PLACE",
+   "label": "Amping Parak",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.6636,
+   "lon": 100.7031,
+   "place_id": "PL-AMPING_PARAK",
+   "place_ids": [
+    "PL-AMPING_PARAK"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AMPING_PARAK",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:AMPING_PARAK"
+   ],
+   "source_variants": [
+    "Amping Parak",
+    "Piaman Parak",
+    "Pramanparak",
+    "Priampara",
+    "Pariaman Parak"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Bandar di poros Bandar Sepuluh (4 pangulu: Raja Perkasa, Mandana Bumi, Sri Maharaja, Raja Bagagar dalam inv. 8498_0393, 10 Apr 1705; dieja piaman parak / pramanparak / Priampara).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Amping Parak",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 2,
+   "connected_edge_count": 2
+  },
+  {
+   "key": "PL-PELANGAI",
+   "kind": "PLACE",
+   "label": "Pelangai",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.756,
+   "lon": 100.752,
+   "place_id": "PL-PELANGAI",
+   "place_ids": [
+    "PL-PELANGAI"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PELANGAI",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:PELANGAI"
+   ],
+   "source_variants": [
+    "Pelangai",
+    "Palangai",
+    "Pelangij",
+    "Palangie",
+    "Palangit"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari di Bandar Sepuluh, Pesisir Selatan (Raja Pelangai beserta 4 pangulu tercatat pada inv. 8498_0393, 8491_0266, dan 8510_0109).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Pelangai",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 3,
+   "connected_edge_count": 3
+  },
+  {
+   "key": "PL-PUNGGASAN",
+   "kind": "PLACE",
+   "label": "Punggasan",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.825,
+   "lon": 100.818,
+   "place_id": "PL-PUNGGASAN",
+   "place_ids": [
+    "PL-PUNGGASAN"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PUNGGASAN",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:PUNGGASAN"
+   ],
+   "source_variants": [
+    "Punggasan",
+    "Pongassang",
+    "Pongassan",
+    "Poengasan"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari pesisir antara Pelangai dan Air Haji; simpul logistik selatan pada krisis 1687 (inv. 8492_0207).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Punggasan",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-PULUT_PULUT",
+   "kind": "PLACE",
+   "label": "Pulut-Pulut",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.281,
+   "lon": 100.534,
+   "place_id": "PL-PULUT_PULUT",
+   "place_ids": [
+    "PL-PULUT_PULUT"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PULUT_PULUT",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:PULUT_PULUT"
+   ],
+   "source_variants": [
+    "Pulut-Pulut",
+    "Poulo Poulut",
+    "Poeloet Poeloet",
+    "Poulut Poulut"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari dekat Bayang/Tarusan di Pesisir Selatan (inv. 8436_0673, 8495_0260, 8547_0138).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Pulut-Pulut",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-TOBOH",
+   "kind": "PLACE",
+   "label": "Toboh",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_TENGAH",
+   "lat": -0.665,
+   "lon": 100.185,
+   "place_id": "PL-TOBOH",
+   "place_ids": [
+    "PL-TOBOH"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TOBOH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:TOBOH"
+   ],
+   "source_variants": [
+    "Toboh",
+    "Tobo",
+    "Tobo Radja",
+    "Tobo Tepackij"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari di kawasan Pariaman–Ulakan (Radja Alam / Radja Macappa pada inv. 8532_0265, 8553_0453).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Toboh",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-LIMAU_MANIH",
+   "kind": "PLACE",
+   "label": "Limau Manih",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_TENGAH",
+   "lat": -0.922,
+   "lon": 100.461,
+   "place_id": "PL-LIMAU_MANIH",
+   "place_ids": [
+    "PL-LIMAU_MANIH"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMAU_MANIH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:LIMAU_MANIH"
+   ],
+   "source_variants": [
+    "Limau Manih",
+    "Lemoemanies",
+    "Limau Manis"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari di pedalaman Pauh, Padang; berpasangan dengan Tanjung Saba (tandjong Sabar) pada inv. 8516_0166/0232.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Limau Manih",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-PISANG_PAUH",
+   "kind": "PLACE",
+   "label": "Pisang (Pauh)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_TENGAH",
+   "lat": -0.935,
+   "lon": 100.422,
+   "place_id": "PL-PISANG_PAUH",
+   "place_ids": [
+    "PL-PISANG_PAUH"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PISANG_PAUH",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:PISANG_PAUH"
+   ],
+   "source_variants": [
+    "Pisang",
+    "Nieuw Pauw",
+    "Andoerian",
+    "Caloemboe"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari Pisang di Pauh, Padang (Andoerian, Caloemboe, Nieuw Pauw; blokade ranjau penghulu buta Radja Pera 4 Jan 1726, inv. 8515_0289/0303).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Pisang (Pauh)",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-SUNGAI_LIMAU",
+   "kind": "PLACE",
+   "label": "Sungai Limau",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_UTARA",
+   "lat": -0.532,
+   "lon": 100.068,
+   "place_id": "PL-SUNGAI_LIMAU",
+   "place_ids": [
+    "PL-SUNGAI_LIMAU"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_LIMAU",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:SUNGAI_LIMAU"
+   ],
+   "source_variants": [
+    "Sungai Limau",
+    "Songij Limoen",
+    "Tannamera",
+    "Tanah Merah"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari pesisir Padang Pariaman di selatan Gasang dan Tiku (Soutan Manghoussij, 16 Jan 1721, inv. 8510_0058; terpisah dari Sungai Limun Jambi).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Sungai Limau",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-SUNGAI_PINANG",
+   "kind": "PLACE",
+   "label": "Sungai Pinang (Tarusan)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -1.196,
+   "lon": 100.449,
+   "place_id": "PL-SUNGAI_PINANG",
+   "place_ids": [
+    "PL-SUNGAI_PINANG"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_PINANG",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:SUNGAI_PINANG"
+   ],
+   "source_variants": [
+    "Sungai Pinang",
+    "Songij Pijnang"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Nagari pesisir Tarusan, Pesisir Selatan; kedudukan Kroon-Prins Tarusan Southan Larang (31 Des 1750, inv. 8552_0528).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Sungai Pinang (Tarusan)",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-KOLANG",
+   "kind": "PLACE",
+   "label": "Kolang",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_UTARA",
+   "lat": 1.832,
+   "lon": 98.661,
+   "place_id": "PL-KOLANG",
+   "place_ids": [
+    "PL-KOLANG"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOLANG",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:KOLANG"
+   ],
+   "source_variants": [
+    "Kolang",
+    "Corlang"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Bandar pesisir Tapanuli Tengah dekat Sorkam/Barus (Radja Mantoga, niaga kemenyan dan interaksi Batak, inv. 8495_0131, 8528_0026).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Kolang",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
+  },
+  {
+   "key": "PL-BANTAL",
+   "kind": "PLACE",
+   "label": "Bantal",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "CANONICAL_PLACE",
+   "registry_status": "CANONICAL_PLACE",
+   "zone": "PASISIA_SELATAN_7PAKSI",
+   "lat": -2.688,
+   "lon": 101.216,
+   "place_id": "PL-BANTAL",
+   "place_ids": [
+    "PL-BANTAL"
+   ],
+   "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANTAL",
+   "external_ids": {
+    "geonames": null,
+    "wikidata": null,
+    "esta_location_id": null
+   },
+   "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
+   "legacy_toponym_keys": [
+    "PLACE:BANTAL"
+   ],
+   "source_variants": [
+    "Bantal",
+    "Bantajan",
+    "Bantheim"
+   ],
+   "year_start": 1600,
+   "year_end": 1784,
+   "source_corpus": "PLACE_REGISTRY_V2",
+   "source_locator": "data/research/place_registry/westkust_places_v2.json",
+   "anti_conflation_note": "Pos perbatasan di selatan Indrapura (Mukomuko/Bengkulu Utara), dijaga Vaandrig Thomas de Lima pada 1687 (inv. 8492_0007/0207/0322; bukan Banten Jawa).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Bantal",
+   "gender": null,
+   "role_category": "PLACE",
+   "term_origin": "TOPONYM",
+   "connected_node_count": 1,
+   "connected_edge_count": 1
   },
   {
    "key": "ACT-CAND-000001",
@@ -32508,6 +33656,33 @@
    "term_origin": "UNCLASSIFIED"
   },
   {
+   "key": "ENC:ASSET:AST-11",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[AST-11] Aset/Konsumsi CONSUMPTIE_LOGISTIK: Pasokan 60 lasten beras (Rijst) & 20 tong Serbst (1736)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-TAMBANG_SALIDO"
+   ],
+   "year_start": 1736,
+   "year_end": 1736,
+   "source_corpus": "ENCLOSURE_ASSETS_CONSUMPTIE",
+   "source_locator": "NA 1.04.02 inv. 8463_0059 (HTR-SPC-06)",
+   "quote": "60 lasten Rijst; 20 vaten Serbster bier; Jopen bier",
+   "anti_conflation_note": "Menunjukkan beban logistik pangan dan minuman Eropa bagi kepala tambang serta pekerja masih dicatat pada April 1736 menjelang penutupan 1737–1738.",
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "is_evidence_node": true,
+   "display_label": "[AST-11] Aset/Konsumsi CONSUMPTIE_LOGISTIK: Pasokan 60 lasten beras (Rijst) & 20 tong Serbst (1736)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
    "key": "ENC:ECON:01",
    "kind": "EVENT_EVIDENCE",
    "label": "[ECON-01] Neraca winst_lasten westkust_total (1674/75)",
@@ -33077,6 +34252,118 @@
    "term_origin": "UNCLASSIFIED"
   },
   {
+   "key": "ENC:ECON:21",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-21] Neraca ore_assay_ledger salida_only (1685)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-TAMBANG_SALIDO",
+    "PL-PADANG"
+   ],
+   "year_start": 1685,
+   "year_end": 1685,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0060 · HTR-SPC-01 (HTR_UNCHECKED) (1685)",
+   "quote": "Winst/Rev: f.22.18.5 (30 lb Zuijderwerk) | Lasten/Cost: - | Net: - | Ore: 940 lb sorteerde erts",
+   "anti_conflation_note": "Temuan spaCy NLP pada buku besar tambang Salido 1685 (Beneden Pagger): 940 pond bijih tersortir; menunggu cek citra asli.",
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "is_evidence_node": true,
+   "display_label": "[ECON-21] Neraca ore_assay_ledger salida_only (1685)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "ENC:ECON:22",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-22] Neraca ore_assay_ledger salida_only (1686)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-TAMBANG_SALIDO",
+    "PL-PADANG"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0127 · HTR-SPC-02 (HTR_UNCHECKED) (1686)",
+   "quote": "Winst/Rev: f.680.15.6 | Lasten/Cost: - | Net: - | Ore: 340 lb erts (Zuijderwerk 1e/2e zoort)",
+   "anti_conflation_note": "Temuan spaCy NLP pada laporan assay Tambang Salido 1686 (Beneden Pagger): 340 pond bijih senilai f 680:15:6; menunggu cek citra asli.",
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "is_evidence_node": true,
+   "display_label": "[ECON-22] Neraca ore_assay_ledger salida_only (1686)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "ENC:ECON:23",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-23] Neraca ore_assay_ledger salida_only (1690)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-TAMBANG_SALIDO",
+    "PL-PADANG"
+   ],
+   "year_start": 1690,
+   "year_end": 1690,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8494_0371 · HTR-SPC-04 (HTR_UNCHECKED) (1690)",
+   "quote": "Winst/Rev: f.26525 (perak f.13136 + emas f.13388) | Lasten/Cost: - | Net: - | Ore: 12065 lb erts (No.1 8050 lb + No.2 4015 lb)",
+   "anti_conflation_note": "Laporan uji kadar bijih kepada Commandeur Salomon Lesage (1690): 12.065 pond bijih diuji per centenaar; menunggu cek citra asli.",
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "is_evidence_node": true,
+   "display_label": "[ECON-23] Neraca ore_assay_ledger salida_only (1690)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "ENC:ECON:24",
+   "kind": "EVENT_EVIDENCE",
+   "label": "[ECON-24] Neraca annual_lease salida_lease (1712)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SALIDO",
+   "place_ids": [
+    "PL-SALIDO",
+    "PL-TAMBANG_SALIDO",
+    "PL-PADANG"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8503_0321 · HTR-SPC-05 (HTR_UNCHECKED) (1712)",
+   "quote": "Winst/Rev: 80 rx/tahun | Lasten/Cost: - | Net: -50 rd vs sebelumnya | Ore: -",
+   "anti_conflation_note": "Temuan spaCy NLP: sewa tambang emas Salido pada 1712 turun 50 rd menjadi 80 rx (8 tahun lebih awal dari catatan sewa 1720); menunggu cek citra asli.",
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "is_evidence_node": true,
+   "display_label": "[ECON-24] Neraca annual_lease salida_lease (1712)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
    "key": "ENC:DOCX:1733_HUIJS_TEN_DONK",
    "kind": "EVENT_EVIDENCE",
    "label": "Kapal 't Huijs ten Donk (201/208 budak Madagaskar & tutup buku f 171.441)",
@@ -33399,7 +34686,8 @@
    "place_ids": [
     "PL-BANDA_SAPULUAH",
     "PL-BATANG_KAPAS",
-    "PL-LIMO_KAUM"
+    "PL-LIMO_KAUM",
+    "PL-AMPING_PARAK"
    ],
    "year_start": 1686,
    "year_end": 1687,
@@ -33824,6 +35112,7 @@
    "place_id": "PL-AGAM",
    "place_ids": [
     "PL-AGAM",
+    "PL-KOTO_GADANG",
     "PL-PARIAMAN",
     "PL-PADANG",
     "PL-BATIPUAH",
@@ -34480,6 +35769,403 @@
    "display_label": "Hoofdnegeri Lima Puluh Kota & Poros Patapahan (1688–1764)",
    "gender": "UNSPECIFIED",
    "role_category": "UNSPECIFIED",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "POL:AMPING_PARAK_4_PANGULU_1705",
+   "kind": "ACTOR",
+   "label": "Radja Piaman Parak & 4 Pangulu Amping Parak (Raja Perkasa, Mandana Bumi, Sri Maharaja, Raja Bagagar, 1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-AMPING_PARAK",
+   "place_ids": [
+    "PL-AMPING_PARAK",
+    "PL-PELANGAI",
+    "PL-KAMBANG"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8498_0393 (Gelombang 4 IIIF)",
+   "anti_conflation_note": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Piaman Parak & 4 Pangulu Amping Parak (Raja Perkasa, Mandana Bumi, Sri Maharaja, Raja Bagagar, 1705)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_LAKITAN_PELANGAI_1686",
+   "kind": "ACTOR",
+   "label": "Radja Lakitan, Nang Sattij, & Kepala Pelangai (1686)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-LAKITAN",
+   "place_ids": [
+    "PL-LAKITAN",
+    "PL-PELANGAI",
+    "PL-SALIDO"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8491_0266 (Gelombang 4 IIIF)",
+   "anti_conflation_note": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Lakitan, Nang Sattij, & Kepala Pelangai (1686)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:THOMAS_DE_LIMA_BANTAL_1687",
+   "kind": "ACTOR",
+   "label": "Vaandrig Thomas de Lima — Komandan Pos Bantal & Kontrak Indrapura (1687–1688)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-BANTAL",
+   "place_ids": [
+    "PL-BANTAL",
+    "PL-INDRAPURA",
+    "PL-AIR_HAJI",
+    "PL-KAMBANG"
+   ],
+   "year_start": 1687,
+   "year_end": 1688,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 7619_0557; 8492_0322; 8493_0103 (Gelombang 4 IIIF)",
+   "anti_conflation_note": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Vaandrig Thomas de Lima — Komandan Pos Bantal & Kontrak Indrapura (1687–1688)",
+   "gender": "MAN",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "VOC_COLONIAL_TERM"
+  },
+  {
+   "key": "POL:SAMPORNO_CAIJO_PUNGGASAN_1687",
+   "kind": "ACTOR",
+   "label": "Samporno Caijo & 9 Penghulu Punggasan (1687–1710)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PUNGGASAN",
+   "place_ids": [
+    "PL-PUNGGASAN",
+    "PL-AIR_HAJI",
+    "PL-PELANGAI"
+   ],
+   "year_start": 1687,
+   "year_end": 1710,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8492_0207; 8501_0185 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Samporno Caijo & 9 Penghulu Punggasan (1687–1710)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_PULUT_SURANTIAH_1691",
+   "kind": "ACTOR",
+   "label": "Radja Poulut Poulut & Nieuwe Radja Surantiah / Pirantie (1691–1780)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PULUT_PULUT",
+   "place_ids": [
+    "PL-PULUT_PULUT",
+    "PL-SURANTIAH",
+    "PL-BAYANG",
+    "PL-TARUSAN"
+   ],
+   "year_start": 1691,
+   "year_end": 1780,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0260; 8436_0673 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Poulut Poulut & Nieuwe Radja Surantiah / Pirantie (1691–1780)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751",
+   "kind": "ACTOR",
+   "label": "Radja Macappa / Pamuncak Maharadja Lelo & Radja Alam Toboh (1736–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-TOBOH",
+   "place_ids": [
+    "PL-TOBOH",
+    "PL-ULAKAN",
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1736,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0453 (Gelombang 4 IIIF); 8532_0265",
+   "anti_conflation_note": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Macappa / Pamuncak Maharadja Lelo & Radja Alam Toboh (1736–1751)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:PENGHULU_LIMAU_MANIH_1726",
+   "kind": "ACTOR",
+   "label": "Dua Penghulu Limau Manih (Gampo & Dato Bongsoe) & Penghulu Tanjung Saba (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-LIMAU_MANIH",
+   "place_ids": [
+    "PL-LIMAU_MANIH",
+    "PL-PAUH",
+    "PL-PADANG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8516_0166; 8516_0232 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Dua Penghulu Limau Manih (Gampo & Dato Bongsoe) & Penghulu Tanjung Saba (1726)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:RADJA_PERA_PISANG_PAUH_1726",
+   "kind": "ACTOR",
+   "label": "Radja Pera (Penghulu Pisang / Nieuw Pauw), Macharadja Lela, & Orangkaija Moelia (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PISANG_PAUH",
+   "place_ids": [
+    "PL-PISANG_PAUH",
+    "PL-PAUH",
+    "PL-PADANG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8515_0289; 8515_0303 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Pera (Penghulu Pisang / Nieuw Pauw), Macharadja Lela, & Orangkaija Moelia (1726)",
+   "gender": "COLLECTIVE",
+   "role_category": "ADAT_COUNCIL_OR_SUKU",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721",
+   "kind": "ACTOR",
+   "label": "Soutan Manghoussij — Hoofdregent Sungai Limau / Tanah Merah (1721)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SUNGAI_LIMAU",
+   "place_ids": [
+    "PL-SUNGAI_LIMAU",
+    "PL-TIKU",
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1721,
+   "year_end": 1721,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8510_0058 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Soutan Manghoussij — Hoofdregent Sungai Limau / Tanah Merah (1721)",
+   "gender": "UNSPECIFIED",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "POL:SOUTHAN_LARANG_SUNGAI_PINANG_1750",
+   "kind": "ACTOR",
+   "label": "Southan Larang — Kroon-Prins Tarusan & Kepala Sungai Pinang (1745–1750)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-SUNGAI_PINANG",
+   "place_ids": [
+    "PL-SUNGAI_PINANG",
+    "PL-TARUSAN"
+   ],
+   "year_start": 1745,
+   "year_end": 1750,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8552_0528 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Pewaris takhta Tarusan yang berkedudukan di Sungai Pinang (Songij pijnang) menurut laporan VOC 1745–1750.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Southan Larang — Kroon-Prins Tarusan & Kepala Sungai Pinang (1745–1750)",
+   "gender": "MAN",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "POL:RADJA_MANTOGA_KOLANG_1691_1733",
+   "kind": "ACTOR",
+   "label": "Radja Mantoga — Kepala Kolang / Corlang & Poros Sorkam–Baros (1691–1733)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-KOLANG",
+   "place_ids": [
+    "PL-KOLANG",
+    "PL-BAROS",
+    "PL-SINGKIL"
+   ],
+   "year_start": 1691,
+   "year_end": 1733,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0131; 8528_0026 (HTR_UNCHECKED)",
+   "anti_conflation_note": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radja Mantoga — Kepala Kolang / Corlang & Poros Sorkam–Baros (1691–1733)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:NATAL_MATRILINEAL_1693_1751",
+   "kind": "ACTOR",
+   "label": "Radia Indra Southan (1693), Cabang Siberia–Sirinatta, & Baginda Maharadja Lello (Ranji Natal 1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-NATAL",
+   "place_ids": [
+    "PL-NATAL",
+    "PL-AIR_BANGIS",
+    "PL-BANDA_SAPULUAH",
+    "PL-PADANG"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "anti_conflation_note": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Radia Indra Southan (1693), Cabang Siberia–Sirinatta, & Baginda Maharadja Lello (Ranji Natal 1751)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751",
+   "kind": "ACTOR",
+   "label": "Perantau Sapuluboa Bandhara (Minangkabau), Ibu Patih Bubur (Air Bangis), Dato Bazaar Hasja Barad, & Dato Sirinarg Pandjang",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-BANDA_SAPULUAH",
+   "place_ids": [
+    "PL-BANDA_SAPULUAH",
+    "PL-AIR_BANGIS",
+    "PL-NATAL",
+    "PL-PAGARUYUNG"
+   ],
+   "year_start": 1700,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0446 (Gelombang 4 IIIF)",
+   "anti_conflation_note": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Perantau Sapuluboa Bandhara (Minangkabau), Ibu Patih Bubur (Air Bangis), Dato Bazaar Hasja Barad, & Dato Sirinarg Pandjang",
+   "gender": "UNSPECIFIED",
+   "role_category": "ADAT_RULER_OR_TITLEHOLDER",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "EVD:RANJI_MATRILINEAL_NATAL_1751",
+   "kind": "EVENT_EVIDENCE",
+   "label": "Diagram Silsilah Matrilineal Natal–Air Bangis–Sapuluah Buah Bandar (NA 8553_0445–0446, 27 Des 1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "identity_status": "EVIDENCE_LOCUS_VERIFIED",
+   "place_id": "PL-NATAL",
+   "place_ids": [
+    "PL-NATAL",
+    "PL-AIR_BANGIS",
+    "PL-BANDA_SAPULUAH",
+    "PL-PADANG"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "anti_conflation_note": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "researcher_gloss": null,
+   "is_evidence_node": true,
+   "display_label": "Diagram Silsilah Matrilineal Natal–Air Bangis–Sapuluah Buah Bandar (NA 8553_0445–0446, 27 Des 1751)",
+   "gender": "UNSPECIFIED",
+   "role_category": "ARCHIVAL_EVENT_OR_TEXT",
    "term_origin": "UNCLASSIFIED"
   },
   {
@@ -93685,6 +95371,56 @@
    "direction_basis": "unclassified_undirected"
   },
   {
+   "edge_id": "ENC-ASSET-AST-11-PL-SALIDO",
+   "source": "ENC:ASSET:AST-11",
+   "target": "PL-SALIDO",
+   "edge_kind": "ASSET_CONSUMPTIE_LIQUIDATION",
+   "label": "Aset CONSUMPTIE_LOGISTIK (1736)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1736,
+   "year_end": 1736,
+   "source_corpus": "ENCLOSURE_ASSETS_CONSUMPTIE",
+   "source_locator": "NA 1.04.02 inv. 8463_0059 (HTR-SPC-06)",
+   "quote": "60 lasten Rijst; 20 vaten Serbster bier; Jopen bier",
+   "anti_conflation_note": "Menunjukkan beban logistik pangan dan minuman Eropa bagi kepala tambang serta pekerja masih dicatat pada April 1736 menjelang penutupan 1737–1738.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ASSET-AST-11-PL-TAMBANG_SALIDO",
+   "source": "ENC:ASSET:AST-11",
+   "target": "PL-TAMBANG_SALIDO",
+   "edge_kind": "ASSET_CONSUMPTIE_LIQUIDATION",
+   "label": "Aset CONSUMPTIE_LOGISTIK (1736)",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TAMBANG_SALIDO"
+   ],
+   "year_start": 1736,
+   "year_end": 1736,
+   "source_corpus": "ENCLOSURE_ASSETS_CONSUMPTIE",
+   "source_locator": "NA 1.04.02 inv. 8463_0059 (HTR-SPC-06)",
+   "quote": "60 lasten Rijst; 20 vaten Serbster bier; Jopen bier",
+   "anti_conflation_note": "Menunjukkan beban logistik pangan dan minuman Eropa bagi kepala tambang serta pekerja masih dicatat pada April 1736 menjelang penutupan 1737–1738.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
    "edge_id": "ENC-ECON-01-PL-SALIDO",
    "source": "ENC:ECON:01",
    "target": "PL-SALIDO",
@@ -95410,6 +97146,306 @@
    "direction_basis": "unclassified_undirected"
   },
   {
+   "edge_id": "ENC-ECON-21-PL-SALIDO",
+   "source": "ENC:ECON:21",
+   "target": "PL-SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1685",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1685,
+   "year_end": 1685,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0060 HTR-SPC-01 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.22.18.5 (30 lb Zuijderwerk) | Lasten/Cost: - | Net: - | Ore: 940 lb sorteerde erts",
+   "anti_conflation_note": "Temuan spaCy NLP pada buku besar tambang Salido 1685 (Beneden Pagger): 940 pond bijih tersortir; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-21-PL-TAMBANG_SALIDO",
+   "source": "ENC:ECON:21",
+   "target": "PL-TAMBANG_SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1685",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TAMBANG_SALIDO"
+   ],
+   "year_start": 1685,
+   "year_end": 1685,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0060 HTR-SPC-01 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.22.18.5 (30 lb Zuijderwerk) | Lasten/Cost: - | Net: - | Ore: 940 lb sorteerde erts",
+   "anti_conflation_note": "Temuan spaCy NLP pada buku besar tambang Salido 1685 (Beneden Pagger): 940 pond bijih tersortir; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-21-PL-PADANG",
+   "source": "ENC:ECON:21",
+   "target": "PL-PADANG",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1685",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1685,
+   "year_end": 1685,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0060 HTR-SPC-01 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.22.18.5 (30 lb Zuijderwerk) | Lasten/Cost: - | Net: - | Ore: 940 lb sorteerde erts",
+   "anti_conflation_note": "Temuan spaCy NLP pada buku besar tambang Salido 1685 (Beneden Pagger): 940 pond bijih tersortir; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-22-PL-SALIDO",
+   "source": "ENC:ECON:22",
+   "target": "PL-SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1686",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0127 HTR-SPC-02 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.680.15.6 | Lasten/Cost: - | Net: - | Ore: 340 lb erts (Zuijderwerk 1e/2e zoort)",
+   "anti_conflation_note": "Temuan spaCy NLP pada laporan assay Tambang Salido 1686 (Beneden Pagger): 340 pond bijih senilai f 680:15:6; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-22-PL-TAMBANG_SALIDO",
+   "source": "ENC:ECON:22",
+   "target": "PL-TAMBANG_SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1686",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TAMBANG_SALIDO"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0127 HTR-SPC-02 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.680.15.6 | Lasten/Cost: - | Net: - | Ore: 340 lb erts (Zuijderwerk 1e/2e zoort)",
+   "anti_conflation_note": "Temuan spaCy NLP pada laporan assay Tambang Salido 1686 (Beneden Pagger): 340 pond bijih senilai f 680:15:6; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-22-PL-PADANG",
+   "source": "ENC:ECON:22",
+   "target": "PL-PADANG",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1686",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8360_0127 HTR-SPC-02 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.680.15.6 | Lasten/Cost: - | Net: - | Ore: 340 lb erts (Zuijderwerk 1e/2e zoort)",
+   "anti_conflation_note": "Temuan spaCy NLP pada laporan assay Tambang Salido 1686 (Beneden Pagger): 340 pond bijih senilai f 680:15:6; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-23-PL-SALIDO",
+   "source": "ENC:ECON:23",
+   "target": "PL-SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1690",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1690,
+   "year_end": 1690,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8494_0371 HTR-SPC-04 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.26525 (perak f.13136 + emas f.13388) | Lasten/Cost: - | Net: - | Ore: 12065 lb erts (No.1 8050 lb + No.2 4015 lb)",
+   "anti_conflation_note": "Laporan uji kadar bijih kepada Commandeur Salomon Lesage (1690): 12.065 pond bijih diuji per centenaar; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-23-PL-TAMBANG_SALIDO",
+   "source": "ENC:ECON:23",
+   "target": "PL-TAMBANG_SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1690",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TAMBANG_SALIDO"
+   ],
+   "year_start": 1690,
+   "year_end": 1690,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8494_0371 HTR-SPC-04 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.26525 (perak f.13136 + emas f.13388) | Lasten/Cost: - | Net: - | Ore: 12065 lb erts (No.1 8050 lb + No.2 4015 lb)",
+   "anti_conflation_note": "Laporan uji kadar bijih kepada Commandeur Salomon Lesage (1690): 12.065 pond bijih diuji per centenaar; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-23-PL-PADANG",
+   "source": "ENC:ECON:23",
+   "target": "PL-PADANG",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1690",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1690,
+   "year_end": 1690,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8494_0371 HTR-SPC-04 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: f.26525 (perak f.13136 + emas f.13388) | Lasten/Cost: - | Net: - | Ore: 12065 lb erts (No.1 8050 lb + No.2 4015 lb)",
+   "anti_conflation_note": "Laporan uji kadar bijih kepada Commandeur Salomon Lesage (1690): 12.065 pond bijih diuji per centenaar; menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-24-PL-SALIDO",
+   "source": "ENC:ECON:24",
+   "target": "PL-SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1712",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8503_0321 HTR-SPC-05 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: 80 rx/tahun | Lasten/Cost: - | Net: -50 rd vs sebelumnya | Ore: -",
+   "anti_conflation_note": "Temuan spaCy NLP: sewa tambang emas Salido pada 1712 turun 50 rd menjadi 80 rx (8 tahun lebih awal dari catatan sewa 1720); menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-24-PL-TAMBANG_SALIDO",
+   "source": "ENC:ECON:24",
+   "target": "PL-TAMBANG_SALIDO",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1712",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TAMBANG_SALIDO"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8503_0321 HTR-SPC-05 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: 80 rx/tahun | Lasten/Cost: - | Net: -50 rd vs sebelumnya | Ore: -",
+   "anti_conflation_note": "Temuan spaCy NLP: sewa tambang emas Salido pada 1712 turun 50 rd menjadi 80 rx (8 tahun lebih awal dari catatan sewa 1720); menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
+   "edge_id": "ENC-ECON-24-PL-PADANG",
+   "source": "ENC:ECON:24",
+   "target": "PL-PADANG",
+   "edge_kind": "MINE_ECONOMICS_LEDGER",
+   "label": "Neraca 1712",
+   "domain": "ENCLOSURE_SALIDO",
+   "epistemic_tier": "KORPUS_CETAK",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1712,
+   "year_end": 1712,
+   "source_corpus": "ENCLOSURE_MINE_ECONOMICS",
+   "source_locator": "NA-8503_0321 HTR-SPC-05 (HTR_UNCHECKED)",
+   "quote": "Winst/Rev: 80 rx/tahun | Lasten/Cost: - | Net: -50 rd vs sebelumnya | Ore: -",
+   "anti_conflation_note": "Temuan spaCy NLP: sewa tambang emas Salido pada 1712 turun 50 rd menjadi 80 rx (8 tahun lebih awal dari catatan sewa 1720); menunggu cek citra asli.",
+   "is_identity_merge": false,
+   "domains": [
+    "ENCLOSURE_SALIDO"
+   ],
+   "directed": false,
+   "direction_basis": "unclassified_undirected"
+  },
+  {
    "edge_id": "ENC-DK-ENC:DOCX:1733_HUIJS_TEN_DONK-PL-PULAU_CINGKUK",
    "source": "ENC:DOCX:1733_HUIJS_TEN_DONK",
    "target": "PL-PULAU_CINGKUK",
@@ -96021,6 +98057,31 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-LIMO_KAUM"
+   ],
+   "year_start": 1686,
+   "year_end": 1687,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8492_0068 L19-37; NA 8492_0166-0170",
+   "quote": "Elite Banda Sapuluah yang menjemput utusan kecil Limo Kaum (Radjas Duachelas: cegam gam & celikan) ke Batang Kapas — contoh politisasi legitimasi dari bawah.",
+   "anti_conflation_note": "Elite Banda Sapuluah yang menjemput utusan kecil Limo Kaum (Radjas Duachelas: cegam gam & celikan) ke Batang Kapas — contoh politisasi legitimasi dari bawah.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "POL-PGY:PIAMAN_PARA_1686-PL-AMPING_PARAK",
+   "source": "PGY:PIAMAN_PARA_1686",
+   "target": "PL-AMPING_PARAK",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi 1686–1687",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AMPING_PARAK"
    ],
    "year_start": 1686,
    "year_end": 1687,
@@ -97246,6 +99307,31 @@
    "relation_status": "ARCHIVAL_ATTESTATION",
    "place_ids": [
     "PL-AGAM"
+   ],
+   "year_start": 1714,
+   "year_end": 1715,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8083_0425, 0433 (4 Nov 1714); NA 8377_0018 (HTR_UNCHECKED); GM VII hlm. 154",
+   "quote": "Korespondensi resmi Padang kepada gesamentlijke Regenten van Agam dan pembukaan paksa jalur dagang ke Pariaman oleh 5 nagari Agam dengan pedang.",
+   "anti_conflation_note": "Korespondensi resmi Padang kepada gesamentlijke Regenten van Agam dan pembukaan paksa jalur dagang ke Pariaman oleh 5 nagari Agam dengan pedang.",
+   "is_identity_merge": false,
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "POL-POL:AGAM_5_NAGARI_1714_1715-PL-KOTO_GADANG",
+   "source": "POL:AGAM_5_NAGARI_1714_1715",
+   "target": "PL-KOTO_GADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi 1714–1715",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOTO_GADANG"
    ],
    "year_start": 1714,
    "year_end": 1715,
@@ -99042,6 +101128,1159 @@
    "source_locator": "GM V:227 (L10780); NA 8552_0360; NA 8589_0076",
    "quote": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
    "anti_conflation_note": "Satu-satunya sebutan eksplisit Lima Puluh Kota di arsip pesisir barat (GM V:227); arus emas dan rantau adatnya mengarah ke timur lewat Kampar–Patapahan–Siak.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:AMPING_PARAK_4_PANGULU_1705-PL-AMPING_PARAK",
+   "source": "POL:AMPING_PARAK_4_PANGULU_1705",
+   "target": "PL-AMPING_PARAK",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AMPING_PARAK"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8498_0393 (Gelombang 4 IIIF)",
+   "quote": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "anti_conflation_note": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:AMPING_PARAK_4_PANGULU_1705-PL-PELANGAI",
+   "source": "POL:AMPING_PARAK_4_PANGULU_1705",
+   "target": "PL-PELANGAI",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PELANGAI"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8498_0393 (Gelombang 4 IIIF)",
+   "quote": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "anti_conflation_note": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:AMPING_PARAK_4_PANGULU_1705-PL-KAMBANG",
+   "source": "POL:AMPING_PARAK_4_PANGULU_1705",
+   "target": "PL-KAMBANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1705)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KAMBANG"
+   ],
+   "year_start": 1705,
+   "year_end": 1705,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8498_0393 (Gelombang 4 IIIF)",
+   "quote": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "anti_conflation_note": "Struktur penghulu Amping Parak (piaman parak/pramanparak) bersama empat pangulu nagari dalam berkas 1705 yang diperiksa IIIF.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_LAKITAN_PELANGAI_1686-PL-LAKITAN",
+   "source": "POL:RADJA_LAKITAN_PELANGAI_1686",
+   "target": "PL-LAKITAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1686)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-LAKITAN"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8491_0266 (Gelombang 4 IIIF)",
+   "quote": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "anti_conflation_note": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_LAKITAN_PELANGAI_1686-PL-PELANGAI",
+   "source": "POL:RADJA_LAKITAN_PELANGAI_1686",
+   "target": "PL-PELANGAI",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1686)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PELANGAI"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8491_0266 (Gelombang 4 IIIF)",
+   "quote": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "anti_conflation_note": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_LAKITAN_PELANGAI_1686-PL-SALIDO",
+   "source": "POL:RADJA_LAKITAN_PELANGAI_1686",
+   "target": "PL-SALIDO",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1686)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA",
+    "ENCLOSURE_SALIDO"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SALIDO"
+   ],
+   "year_start": 1686,
+   "year_end": 1686,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8491_0266 (Gelombang 4 IIIF)",
+   "quote": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "anti_conflation_note": "Koalisi pemimpin lokal Lakitan dan Pelangai dalam ketegangan politik Pesisir Selatan terhadap Salido tahun 1686.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:THOMAS_DE_LIMA_BANTAL_1687-PL-BANTAL",
+   "source": "POL:THOMAS_DE_LIMA_BANTAL_1687",
+   "target": "PL-BANTAL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1688)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BANTAL"
+   ],
+   "year_start": 1687,
+   "year_end": 1688,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 7619_0557; 8492_0322; 8493_0103 (Gelombang 4 IIIF)",
+   "quote": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "anti_conflation_note": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:THOMAS_DE_LIMA_BANTAL_1687-PL-INDRAPURA",
+   "source": "POL:THOMAS_DE_LIMA_BANTAL_1687",
+   "target": "PL-INDRAPURA",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1688)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-INDRAPURA"
+   ],
+   "year_start": 1687,
+   "year_end": 1688,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 7619_0557; 8492_0322; 8493_0103 (Gelombang 4 IIIF)",
+   "quote": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "anti_conflation_note": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:THOMAS_DE_LIMA_BANTAL_1687-PL-AIR_HAJI",
+   "source": "POL:THOMAS_DE_LIMA_BANTAL_1687",
+   "target": "PL-AIR_HAJI",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1688)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_HAJI"
+   ],
+   "year_start": 1687,
+   "year_end": 1688,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 7619_0557; 8492_0322; 8493_0103 (Gelombang 4 IIIF)",
+   "quote": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "anti_conflation_note": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:THOMAS_DE_LIMA_BANTAL_1687-PL-KAMBANG",
+   "source": "POL:THOMAS_DE_LIMA_BANTAL_1687",
+   "target": "PL-KAMBANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1688)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KAMBANG"
+   ],
+   "year_start": 1687,
+   "year_end": 1688,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 7619_0557; 8492_0322; 8493_0103 (Gelombang 4 IIIF)",
+   "quote": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "anti_conflation_note": "Komandan pos VOC di Bantal (Bantam/Bantheim/Bantajan di perbatasan Indrapura–Mukomuko Sumatra, bukan Banten di Jawa) serta pelaksana kontrak Indrapura 15 Jan 1687 dan Air Haji 1688.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAMPORNO_CAIJO_PUNGGASAN_1687-PL-PUNGGASAN",
+   "source": "POL:SAMPORNO_CAIJO_PUNGGASAN_1687",
+   "target": "PL-PUNGGASAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1710)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PUNGGASAN"
+   ],
+   "year_start": 1687,
+   "year_end": 1710,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8492_0207; 8501_0185 (HTR_UNCHECKED)",
+   "quote": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "anti_conflation_note": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAMPORNO_CAIJO_PUNGGASAN_1687-PL-AIR_HAJI",
+   "source": "POL:SAMPORNO_CAIJO_PUNGGASAN_1687",
+   "target": "PL-AIR_HAJI",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1710)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_HAJI"
+   ],
+   "year_start": 1687,
+   "year_end": 1710,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8492_0207; 8501_0185 (HTR_UNCHECKED)",
+   "quote": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "anti_conflation_note": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAMPORNO_CAIJO_PUNGGASAN_1687-PL-PELANGAI",
+   "source": "POL:SAMPORNO_CAIJO_PUNGGASAN_1687",
+   "target": "PL-PELANGAI",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1687–1710)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PELANGAI"
+   ],
+   "year_start": 1687,
+   "year_end": 1710,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8492_0207; 8501_0185 (HTR_UNCHECKED)",
+   "quote": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "anti_conflation_note": "Figur lokal dan dewan sembilan penghulu Punggasan dalam korespondensi Air Haji dan Banda Sapuluah 1687–1710.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PULUT_SURANTIAH_1691-PL-PULUT_PULUT",
+   "source": "POL:RADJA_PULUT_SURANTIAH_1691",
+   "target": "PL-PULUT_PULUT",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1780)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PULUT_PULUT"
+   ],
+   "year_start": 1691,
+   "year_end": 1780,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0260; 8436_0673 (HTR_UNCHECKED)",
+   "quote": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "anti_conflation_note": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PULUT_SURANTIAH_1691-PL-SURANTIAH",
+   "source": "POL:RADJA_PULUT_SURANTIAH_1691",
+   "target": "PL-SURANTIAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1780)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SURANTIAH"
+   ],
+   "year_start": 1691,
+   "year_end": 1780,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0260; 8436_0673 (HTR_UNCHECKED)",
+   "quote": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "anti_conflation_note": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PULUT_SURANTIAH_1691-PL-BAYANG",
+   "source": "POL:RADJA_PULUT_SURANTIAH_1691",
+   "target": "PL-BAYANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1780)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BAYANG"
+   ],
+   "year_start": 1691,
+   "year_end": 1780,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0260; 8436_0673 (HTR_UNCHECKED)",
+   "quote": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "anti_conflation_note": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PULUT_SURANTIAH_1691-PL-TARUSAN",
+   "source": "POL:RADJA_PULUT_SURANTIAH_1691",
+   "target": "PL-TARUSAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1780)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TARUSAN"
+   ],
+   "year_start": 1691,
+   "year_end": 1780,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0260; 8436_0673 (HTR_UNCHECKED)",
+   "quote": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "anti_conflation_note": "Pemimpin nagari Pulut-Pulut dan pemegang gelar Surantiah (Sorantij/Pirantie) dalam jaringan politik pesisir antara Bayang dan Tarusan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751-PL-TOBOH",
+   "source": "POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751",
+   "target": "PL-TOBOH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1736–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TOBOH"
+   ],
+   "year_start": 1736,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0453 (Gelombang 4 IIIF); 8532_0265",
+   "quote": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "anti_conflation_note": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751-PL-ULAKAN",
+   "source": "POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751",
+   "target": "PL-ULAKAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1736–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-ULAKAN"
+   ],
+   "year_start": 1736,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0453 (Gelombang 4 IIIF); 8532_0265",
+   "quote": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "anti_conflation_note": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751-PL-PARIAMAN",
+   "source": "POL:RADJA_ALAM_TOBOH_ULAKAN_1736_1751",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1736–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1736,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0453 (Gelombang 4 IIIF); 8532_0265",
+   "quote": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "anti_conflation_note": "Elite adat Toboh dan Ulakan dalam mobilisasi perlawanan 1736–1751 (dijaga terpisah dari pemegang gelar Radja Alam di Padang, Salido, dan Pagaruyung).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:PENGHULU_LIMAU_MANIH_1726-PL-LIMAU_MANIH",
+   "source": "POL:PENGHULU_LIMAU_MANIH_1726",
+   "target": "PL-LIMAU_MANIH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-LIMAU_MANIH"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8516_0166; 8516_0232 (HTR_UNCHECKED)",
+   "quote": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "anti_conflation_note": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:PENGHULU_LIMAU_MANIH_1726-PL-PAUH",
+   "source": "POL:PENGHULU_LIMAU_MANIH_1726",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8516_0166; 8516_0232 (HTR_UNCHECKED)",
+   "quote": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "anti_conflation_note": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:PENGHULU_LIMAU_MANIH_1726-PL-PADANG",
+   "source": "POL:PENGHULU_LIMAU_MANIH_1726",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8516_0166; 8516_0232 (HTR_UNCHECKED)",
+   "quote": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "anti_conflation_note": "Penghulu Limau Manih (Gampo dan Dato Bongsoe) bersama penghulu Tanjung Saba dalam sengketa jalur pedalaman di belakang Pauh dan Padang 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PERA_PISANG_PAUH_1726-PL-PISANG_PAUH",
+   "source": "POL:RADJA_PERA_PISANG_PAUH_1726",
+   "target": "PL-PISANG_PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PISANG_PAUH"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8515_0289; 8515_0303 (HTR_UNCHECKED)",
+   "quote": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "anti_conflation_note": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PERA_PISANG_PAUH_1726-PL-PAUH",
+   "source": "POL:RADJA_PERA_PISANG_PAUH_1726",
+   "target": "PL-PAUH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAUH"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8515_0289; 8515_0303 (HTR_UNCHECKED)",
+   "quote": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "anti_conflation_note": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_PERA_PISANG_PAUH_1726-PL-PADANG",
+   "source": "POL:RADJA_PERA_PISANG_PAUH_1726",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1726)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1726,
+   "year_end": 1726,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8515_0289; 8515_0303 (HTR_UNCHECKED)",
+   "quote": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "anti_conflation_note": "Kelompok penghulu Pisang/Nieuw Pauw di koridor Pauh–Padang yang dilaporkan memblokade akses pedagang pedalaman pada Januari 1726.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721-PL-SUNGAI_LIMAU",
+   "source": "POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721",
+   "target": "PL-SUNGAI_LIMAU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1721)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SUNGAI_LIMAU"
+   ],
+   "year_start": 1721,
+   "year_end": 1721,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8510_0058 (HTR_UNCHECKED)",
+   "quote": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "anti_conflation_note": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721-PL-TIKU",
+   "source": "POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721",
+   "target": "PL-TIKU",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1721)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TIKU"
+   ],
+   "year_start": 1721,
+   "year_end": 1721,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8510_0058 (HTR_UNCHECKED)",
+   "quote": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "anti_conflation_note": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721-PL-PARIAMAN",
+   "source": "POL:SOUTAN_MANGHOUSSIJ_SUNGAI_LIMAU_1721",
+   "target": "PL-PARIAMAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1721)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PARIAMAN"
+   ],
+   "year_start": 1721,
+   "year_end": 1721,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8510_0058 (HTR_UNCHECKED)",
+   "quote": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "anti_conflation_note": "Hoofdregent di Sungai Limau / Tanah Merah (wilayah pesisir Padang Pariaman antara Tiku dan Pariaman; terpisah dari Sungai Limun di hulu Jambi).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SOUTHAN_LARANG_SUNGAI_PINANG_1750-PL-SUNGAI_PINANG",
+   "source": "POL:SOUTHAN_LARANG_SUNGAI_PINANG_1750",
+   "target": "PL-SUNGAI_PINANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1745–1750)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SUNGAI_PINANG"
+   ],
+   "year_start": 1745,
+   "year_end": 1750,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8552_0528 (HTR_UNCHECKED)",
+   "quote": "Pewaris takhta Tarusan yang berkedudukan di Sungai Pinang (Songij pijnang) menurut laporan VOC 1745–1750.",
+   "anti_conflation_note": "Pewaris takhta Tarusan yang berkedudukan di Sungai Pinang (Songij pijnang) menurut laporan VOC 1745–1750.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SOUTHAN_LARANG_SUNGAI_PINANG_1750-PL-TARUSAN",
+   "source": "POL:SOUTHAN_LARANG_SUNGAI_PINANG_1750",
+   "target": "PL-TARUSAN",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1745–1750)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-TARUSAN"
+   ],
+   "year_start": 1745,
+   "year_end": 1750,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8552_0528 (HTR_UNCHECKED)",
+   "quote": "Pewaris takhta Tarusan yang berkedudukan di Sungai Pinang (Songij pijnang) menurut laporan VOC 1745–1750.",
+   "anti_conflation_note": "Pewaris takhta Tarusan yang berkedudukan di Sungai Pinang (Songij pijnang) menurut laporan VOC 1745–1750.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_MANTOGA_KOLANG_1691_1733-PL-KOLANG",
+   "source": "POL:RADJA_MANTOGA_KOLANG_1691_1733",
+   "target": "PL-KOLANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1733)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-KOLANG"
+   ],
+   "year_start": 1691,
+   "year_end": 1733,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0131; 8528_0026 (HTR_UNCHECKED)",
+   "quote": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "anti_conflation_note": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_MANTOGA_KOLANG_1691_1733-PL-BAROS",
+   "source": "POL:RADJA_MANTOGA_KOLANG_1691_1733",
+   "target": "PL-BAROS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1733)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BAROS"
+   ],
+   "year_start": 1691,
+   "year_end": 1733,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0131; 8528_0026 (HTR_UNCHECKED)",
+   "quote": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "anti_conflation_note": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:RADJA_MANTOGA_KOLANG_1691_1733-PL-SINGKIL",
+   "source": "POL:RADJA_MANTOGA_KOLANG_1691_1733",
+   "target": "PL-SINGKIL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1691–1733)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-SINGKIL"
+   ],
+   "year_start": 1691,
+   "year_end": 1733,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8495_0131; 8528_0026 (HTR_UNCHECKED)",
+   "quote": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "anti_conflation_note": "Pemimpin Kolang (Corlang) di pantai utara Tapanuli Tengah yang menjalin niaga kamper dan kemenyan pada poros Sorkam–Baros–Singkil.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:NATAL_MATRILINEAL_1693_1751-PL-NATAL",
+   "source": "POL:NATAL_MATRILINEAL_1693_1751",
+   "target": "PL-NATAL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "anti_conflation_note": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:NATAL_MATRILINEAL_1693_1751-PL-AIR_BANGIS",
+   "source": "POL:NATAL_MATRILINEAL_1693_1751",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "anti_conflation_note": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:NATAL_MATRILINEAL_1693_1751-PL-BANDA_SAPULUAH",
+   "source": "POL:NATAL_MATRILINEAL_1693_1751",
+   "target": "PL-BANDA_SAPULUAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BANDA_SAPULUAH"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "anti_conflation_note": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:NATAL_MATRILINEAL_1693_1751-PL-PADANG",
+   "source": "POL:NATAL_MATRILINEAL_1693_1751",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "anti_conflation_note": "Diagram silsilah matrilineal Natal (1693–1751) dari Radia Indra Southan (kontrak 1 Feb 1693) melalui putri Siberia & Sirinatta sampai tuntutan hak hoofdregent Baginda Maharadja Lello pada 27 Des 1751 atas dasar garis perempuan.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751-PL-BANDA_SAPULUAH",
+   "source": "POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751",
+   "target": "PL-BANDA_SAPULUAH",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1700–1751)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BANDA_SAPULUAH"
+   ],
+   "year_start": 1700,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0446 (Gelombang 4 IIIF)",
+   "quote": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "anti_conflation_note": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751-PL-AIR_BANGIS",
+   "source": "POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1700–1751)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1700,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0446 (Gelombang 4 IIIF)",
+   "quote": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "anti_conflation_note": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751-PL-NATAL",
+   "source": "POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751",
+   "target": "PL-NATAL",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1700–1751)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1700,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0446 (Gelombang 4 IIIF)",
+   "quote": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "anti_conflation_note": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "CUR22-POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751-PL-PAGARUYUNG",
+   "source": "POL:SAPULUAH_BANDAR_PATIH_BUBUR_1751",
+   "target": "PL-PAGARUYUNG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi Kurasi v2.2 (1700–1751)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG"
+   ],
+   "year_start": 1700,
+   "year_end": 1751,
+   "source_corpus": "WAVE4_AND_TOPONYM_CURATED",
+   "source_locator": "NA 8553_0446 (Gelombang 4 IIIF)",
+   "quote": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "anti_conflation_note": "Menghubungkan perantau asal Sapuluah Buah Bandar (uijt de Sapuluboa bandhara uijt 't rijk van minangcabo) yang beristri perempuan Patih Bubur di wilayah Air Bangis hingga kedua putranya menikah dengan Titanti & Sinakat di Natal.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:RANJI_MATRILINEAL_NATAL_1751-PL-NATAL",
+   "source": "EVD:RANJI_MATRILINEAL_NATAL_1751",
+   "target": "PL-NATAL",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-NATAL"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "anti_conflation_note": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:RANJI_MATRILINEAL_NATAL_1751-PL-AIR_BANGIS",
+   "source": "EVD:RANJI_MATRILINEAL_NATAL_1751",
+   "target": "PL-AIR_BANGIS",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-AIR_BANGIS"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "anti_conflation_note": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:RANJI_MATRILINEAL_NATAL_1751-PL-BANDA_SAPULUAH",
+   "source": "EVD:RANJI_MATRILINEAL_NATAL_1751",
+   "target": "PL-BANDA_SAPULUAH",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-BANDA_SAPULUAH"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "anti_conflation_note": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-EVD:RANJI_MATRILINEAL_NATAL_1751-PL-PADANG",
+   "source": "EVD:RANJI_MATRILINEAL_NATAL_1751",
+   "target": "PL-PADANG",
+   "edge_kind": "EVIDENCE_PLACE_LINK",
+   "label": "Bukti arsip (1693–1751)",
+   "domain": "PAINAN_PASISIA",
+   "domains": [
+    "PAINAN_PASISIA"
+   ],
+   "epistemic_tier": "HTR_DIVERIFIKASI_PENELITI",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1693,
+   "year_end": 1751,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8553_0445–0446 (27 Des 1751, Gelombang 4 IIIF)",
+   "quote": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
+   "anti_conflation_note": "Dokumen geslagt register asli yang menuntut hak suksesi hoofdregent Natal 'uyt hoofde van de vrouwelijke Linie naar de absoluten over al in usance zynde practijk bij den inlander' (kebiasaan adat garis perempuan yang berlaku umum) serta menghubungkan Natal, Patih Bubur (Air Bangis), dan Sapuluboa Bandhara (Minangkabau).",
    "is_identity_merge": false,
    "directed": true,
    "direction_basis": "actor_or_evidence_to_locus"
@@ -119661,67 +122900,67 @@
     {
      "decade": "1680-an",
      "start_year": 1680,
-     "n_edges": 441,
-     "active_places": 46,
-     "unique_locators": 167,
-     "shannon_entropy_bits": 4.694,
-     "effective_places_n1": 25.89,
-     "evenness_j": 0.85,
-     "jsd_from_prev_bits": 0.18,
+     "n_edges": 458,
+     "active_places": 51,
+     "unique_locators": 172,
+     "shannon_entropy_bits": 4.744,
+     "effective_places_n1": 26.8,
+     "evenness_j": 0.836,
+     "jsd_from_prev_bits": 0.186,
      "by_domain": {
-      "ENCLOSURE_SALIDO": 166,
-      "PAGARUYUNG_RANTAU": 143,
-      "PAINAN_PASISIA": 128,
+      "ENCLOSURE_SALIDO": 172,
+      "PAGARUYUNG_RANTAU": 144,
+      "PAINAN_PASISIA": 138,
       "PANGLIMA_REGEN": 4
      },
      "by_tier": {
       "GT_PAGEXML_NA": 6,
-      "HTR_DIVERIFIKASI_PENELITI": 61,
-      "HTR_UNCHECKED": 145,
+      "HTR_DIVERIFIKASI_PENELITI": 69,
+      "HTR_UNCHECKED": 148,
       "KANDIDAT_G6": 23,
-      "KORPUS_CETAK": 194,
+      "KORPUS_CETAK": 200,
       "TRANSKRIPSI_PENELITI_DOCX": 12
      }
     },
     {
      "decade": "1690-an",
      "start_year": 1690,
-     "n_edges": 206,
-     "active_places": 38,
-     "unique_locators": 83,
-     "shannon_entropy_bits": 4.348,
-     "effective_places_n1": 20.37,
-     "evenness_j": 0.829,
-     "jsd_from_prev_bits": 0.163,
+     "n_edges": 224,
+     "active_places": 41,
+     "unique_locators": 87,
+     "shannon_entropy_bits": 4.437,
+     "effective_places_n1": 21.66,
+     "evenness_j": 0.828,
+     "jsd_from_prev_bits": 0.176,
      "by_domain": {
-      "ENCLOSURE_SALIDO": 77,
+      "ENCLOSURE_SALIDO": 80,
       "PAGARUYUNG_RANTAU": 40,
-      "PAINAN_PASISIA": 89
+      "PAINAN_PASISIA": 104
      },
      "by_tier": {
-      "HTR_DIVERIFIKASI_PENELITI": 51,
-      "HTR_UNCHECKED": 55,
+      "HTR_DIVERIFIKASI_PENELITI": 59,
+      "HTR_UNCHECKED": 62,
       "KANDIDAT_G6": 12,
-      "KORPUS_CETAK": 88
+      "KORPUS_CETAK": 91
      }
     },
     {
      "decade": "1700-an",
      "start_year": 1700,
-     "n_edges": 236,
-     "active_places": 37,
-     "unique_locators": 95,
-     "shannon_entropy_bits": 3.947,
-     "effective_places_n1": 15.42,
-     "evenness_j": 0.758,
-     "jsd_from_prev_bits": 0.286,
+     "n_edges": 243,
+     "active_places": 42,
+     "unique_locators": 97,
+     "shannon_entropy_bits": 4.055,
+     "effective_places_n1": 16.62,
+     "evenness_j": 0.752,
+     "jsd_from_prev_bits": 0.284,
      "by_domain": {
       "ENCLOSURE_SALIDO": 10,
-      "PAGARUYUNG_RANTAU": 62,
-      "PAINAN_PASISIA": 164
+      "PAGARUYUNG_RANTAU": 66,
+      "PAINAN_PASISIA": 167
      },
      "by_tier": {
-      "HTR_DIVERIFIKASI_PENELITI": 5,
+      "HTR_DIVERIFIKASI_PENELITI": 12,
       "HTR_UNCHECKED": 86,
       "KANDIDAT_G6": 16,
       "KORPUS_CETAK": 129
@@ -119730,46 +122969,46 @@
     {
      "decade": "1710-an",
      "start_year": 1710,
-     "n_edges": 521,
-     "active_places": 47,
-     "unique_locators": 204,
-     "shannon_entropy_bits": 4.368,
-     "effective_places_n1": 20.65,
-     "evenness_j": 0.786,
+     "n_edges": 525,
+     "active_places": 48,
+     "unique_locators": 205,
+     "shannon_entropy_bits": 4.384,
+     "effective_places_n1": 20.88,
+     "evenness_j": 0.785,
      "jsd_from_prev_bits": 0.185,
      "by_domain": {
-      "ENCLOSURE_SALIDO": 22,
-      "PAGARUYUNG_RANTAU": 233,
+      "ENCLOSURE_SALIDO": 25,
+      "PAGARUYUNG_RANTAU": 234,
       "PAINAN_PASISIA": 259,
       "PANGLIMA_REGEN": 7
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 54,
-      "HTR_UNCHECKED": 144,
+      "HTR_UNCHECKED": 145,
       "KANDIDAT_G6": 54,
-      "KORPUS_CETAK": 269
+      "KORPUS_CETAK": 272
      }
     },
     {
      "decade": "1720-an",
      "start_year": 1720,
-     "n_edges": 202,
-     "active_places": 31,
-     "unique_locators": 74,
-     "shannon_entropy_bits": 4.147,
-     "effective_places_n1": 17.72,
-     "evenness_j": 0.837,
-     "jsd_from_prev_bits": 0.289,
+     "n_edges": 211,
+     "active_places": 34,
+     "unique_locators": 77,
+     "shannon_entropy_bits": 4.221,
+     "effective_places_n1": 18.65,
+     "evenness_j": 0.83,
+     "jsd_from_prev_bits": 0.282,
      "by_domain": {
       "ENCLOSURE_SALIDO": 54,
       "PAGARUYUNG_RANTAU": 92,
-      "PAINAN_PASISIA": 54,
+      "PAINAN_PASISIA": 63,
       "PANGLIMA_REGEN": 2
      },
      "by_tier": {
       "GT_PAGEXML_NA": 3,
       "HTR_DIVERIFIKASI_PENELITI": 27,
-      "HTR_UNCHECKED": 56,
+      "HTR_UNCHECKED": 65,
       "KANDIDAT_G6": 31,
       "KORPUS_CETAK": 85
      }
@@ -119777,22 +123016,22 @@
     {
      "decade": "1730-an",
      "start_year": 1730,
-     "n_edges": 329,
-     "active_places": 34,
-     "unique_locators": 117,
-     "shannon_entropy_bits": 3.822,
-     "effective_places_n1": 14.14,
-     "evenness_j": 0.751,
-     "jsd_from_prev_bits": 0.239,
+     "n_edges": 334,
+     "active_places": 35,
+     "unique_locators": 119,
+     "shannon_entropy_bits": 3.845,
+     "effective_places_n1": 14.37,
+     "evenness_j": 0.75,
+     "jsd_from_prev_bits": 0.247,
      "by_domain": {
-      "ENCLOSURE_SALIDO": 270,
+      "ENCLOSURE_SALIDO": 272,
       "PAGARUYUNG_RANTAU": 43,
-      "PAINAN_PASISIA": 16
+      "PAINAN_PASISIA": 19
      },
      "by_tier": {
       "GT_PAGEXML_NA": 37,
-      "HTR_DIVERIFIKASI_PENELITI": 63,
-      "HTR_UNCHECKED": 62,
+      "HTR_DIVERIFIKASI_PENELITI": 66,
+      "HTR_UNCHECKED": 64,
       "KANDIDAT_G6": 14,
       "KORPUS_CETAK": 35,
       "TRANSKRIPSI_PENELITI_DOCX": 118
@@ -119801,22 +123040,22 @@
     {
      "decade": "1740-an",
      "start_year": 1740,
-     "n_edges": 87,
-     "active_places": 29,
-     "unique_locators": 36,
-     "shannon_entropy_bits": 4.293,
-     "effective_places_n1": 19.61,
-     "evenness_j": 0.884,
-     "jsd_from_prev_bits": 0.315,
+     "n_edges": 89,
+     "active_places": 31,
+     "unique_locators": 37,
+     "shannon_entropy_bits": 4.364,
+     "effective_places_n1": 20.59,
+     "evenness_j": 0.881,
+     "jsd_from_prev_bits": 0.32,
      "by_domain": {
       "ENCLOSURE_SALIDO": 17,
       "PAGARUYUNG_RANTAU": 48,
-      "PAINAN_PASISIA": 17,
+      "PAINAN_PASISIA": 19,
       "PANGLIMA_REGEN": 5
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 19,
-      "HTR_UNCHECKED": 42,
+      "HTR_UNCHECKED": 44,
       "KANDIDAT_G6": 13,
       "KORPUS_CETAK": 13
      }
@@ -119830,7 +123069,7 @@
      "shannon_entropy_bits": 4.457,
      "effective_places_n1": 21.96,
      "evenness_j": 0.891,
-     "jsd_from_prev_bits": 0.325,
+     "jsd_from_prev_bits": 0.32,
      "by_domain": {
       "ENCLOSURE_SALIDO": 20,
       "PAGARUYUNG_RANTAU": 54,
@@ -119913,28 +123152,28 @@
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 38,
-    "n_events_in_window": 2942,
-    "mean_per_bin": 77.4211,
-    "variance": 6428.4543,
-    "fano_factor": 83.0324
+    "n_events_in_window": 3004,
+    "mean_per_bin": 79.0526,
+    "variance": 6743.0499,
+    "fano_factor": 85.2982
    },
    "archival_density_proxy": {
     "n_active_decades": 19,
-    "pearson_r_edges_vs_unique_locators": 0.9948,
+    "pearson_r_edges_vs_unique_locators": 0.995,
     "spearman_rho_edges_vs_unique_locators": 0.9851
    },
    "ei_by_zone": {
-    "external_ties": 309,
-    "internal_ties": 165,
-    "total_ties": 474,
-    "ei_index": 0.304
+    "external_ties": 321,
+    "internal_ties": 194,
+    "total_ties": 515,
+    "ei_index": 0.247
    },
    "peak_entropy_decade": {
     "decade": "1680-an",
-    "shannon_entropy_bits": 4.694,
-    "effective_places_n1": 25.89,
-    "active_places": 46,
-    "n_edges": 441
+    "shannon_entropy_bits": 4.744,
+    "effective_places_n1": 26.8,
+    "active_places": 51,
+    "n_edges": 458
    },
    "formulas": {
     "hill_n1": "N1(t) = 2^H(t) menyatakan jumlah wilayah efektif setara pada dekade t.",
@@ -119946,6 +123185,132 @@
   },
   "absence_risk_by_place": {
    "places": [
+    {
+     "place_id": "PL-KOLANG",
+     "canonical_label": "Kolang",
+     "zone": "PASISIA_UTARA",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-KOTO_GADANG",
+     "canonical_label": "Koto Gadang",
+     "zone": "DAREK_AGAM",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-LIMAU_MANIH",
+     "canonical_label": "Limau Manih",
+     "zone": "PASISIA_TENGAH",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-PISANG_PAUH",
+     "canonical_label": "Pisang (Pauh)",
+     "zone": "PASISIA_TENGAH",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-PULUT_PULUT",
+     "canonical_label": "Pulut-Pulut",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-PUNGGASAN",
+     "canonical_label": "Punggasan",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-SUNGAI_LIMAU",
+     "canonical_label": "Sungai Limau",
+     "zone": "PASISIA_UTARA",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-SUNGAI_PINANG",
+     "canonical_label": "Sungai Pinang (Tarusan)",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
+    {
+     "place_id": "PL-SURANTIAH",
+     "canonical_label": "Surantiah",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 1.0,
+     "verified_or_print_ratio": 0.0,
+     "absence_risk_score": 0.927,
+     "risk_band": "HIGH"
+    },
     {
      "place_id": "PL-BANDA",
      "canonical_label": "Kepulauan Banda (Neira / Kasteel Belgica)",
@@ -120031,6 +123396,62 @@
      "risk_band": "HIGH"
     },
     {
+     "place_id": "PL-BANTAL",
+     "canonical_label": "Bantal",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 0,
+     "htr_unchecked_ratio": 0.0,
+     "verified_or_print_ratio": 1.0,
+     "absence_risk_score": 0.578,
+     "risk_band": "MODERATE"
+    },
+    {
+     "place_id": "PL-LAKITAN",
+     "canonical_label": "Lakitan",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 0,
+     "htr_unchecked_ratio": 0.0,
+     "verified_or_print_ratio": 1.0,
+     "absence_risk_score": 0.578,
+     "risk_band": "MODERATE"
+    },
+    {
+     "place_id": "PL-TOBOH",
+     "canonical_label": "Toboh",
+     "zone": "PASISIA_TENGAH",
+     "actor_count": 1,
+     "female_actor_count": 0,
+     "edge_count": 1,
+     "unique_locators": 1,
+     "htr_unchecked_edges": 0,
+     "htr_unchecked_ratio": 0.0,
+     "verified_or_print_ratio": 1.0,
+     "absence_risk_score": 0.578,
+     "risk_band": "MODERATE"
+    },
+    {
+     "place_id": "PL-PELANGAI",
+     "canonical_label": "Pelangai",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 3,
+     "female_actor_count": 0,
+     "edge_count": 3,
+     "unique_locators": 3,
+     "htr_unchecked_edges": 1,
+     "htr_unchecked_ratio": 0.333,
+     "verified_or_print_ratio": 0.667,
+     "absence_risk_score": 0.549,
+     "risk_band": "MODERATE"
+    },
+    {
      "place_id": "PL-KROONENBURG",
      "canonical_label": "Pos Kroonenburg (Salido)",
      "zone": "PASISIA_SELATAN_7PAKSI",
@@ -120087,6 +123508,20 @@
      "risk_band": "MODERATE"
     },
     {
+     "place_id": "PL-AMPING_PARAK",
+     "canonical_label": "Amping Parak",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 2,
+     "female_actor_count": 0,
+     "edge_count": 2,
+     "unique_locators": 2,
+     "htr_unchecked_edges": 0,
+     "htr_unchecked_ratio": 0.0,
+     "verified_or_print_ratio": 1.0,
+     "absence_risk_score": 0.505,
+     "risk_band": "MODERATE"
+    },
+    {
      "place_id": "PL-AMBON",
      "canonical_label": "Ambon (Kastil Nieuw Victoria)",
      "zone": "KOLONIAL_LUAR",
@@ -120129,20 +123564,6 @@
      "risk_band": "MODERATE"
     },
     {
-     "place_id": "PL-KAMBANG",
-     "canonical_label": "Kambang",
-     "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 3,
-     "female_actor_count": 0,
-     "edge_count": 12,
-     "unique_locators": 9,
-     "htr_unchecked_edges": 4,
-     "htr_unchecked_ratio": 0.333,
-     "verified_or_print_ratio": 0.417,
-     "absence_risk_score": 0.362,
-     "risk_band": "MODERATE"
-    },
-    {
      "place_id": "PL-SIGUNTUR",
      "canonical_label": "Siguntur",
      "zone": "PASISIA_SELATAN_7PAKSI",
@@ -120168,6 +123589,20 @@
      "htr_unchecked_ratio": 0.389,
      "verified_or_print_ratio": 0.5,
      "absence_risk_score": 0.276,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-KAMBANG",
+     "canonical_label": "Kambang",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 5,
+     "female_actor_count": 0,
+     "edge_count": 14,
+     "unique_locators": 11,
+     "htr_unchecked_edges": 4,
+     "htr_unchecked_ratio": 0.286,
+     "verified_or_print_ratio": 0.5,
+     "absence_risk_score": 0.275,
      "risk_band": "LOW"
     },
     {
@@ -120258,14 +123693,14 @@
      "place_id": "PL-AIR_HAJI",
      "canonical_label": "Air Haji",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 13,
+     "actor_count": 15,
      "female_actor_count": 1,
-     "edge_count": 24,
-     "unique_locators": 19,
-     "htr_unchecked_edges": 13,
-     "htr_unchecked_ratio": 0.542,
-     "verified_or_print_ratio": 0.333,
-     "absence_risk_score": 0.19,
+     "edge_count": 26,
+     "unique_locators": 21,
+     "htr_unchecked_edges": 14,
+     "htr_unchecked_ratio": 0.538,
+     "verified_or_print_ratio": 0.346,
+     "absence_risk_score": 0.188,
      "risk_band": "LOW"
     },
     {
@@ -120311,20 +123746,6 @@
      "risk_band": "LOW"
     },
     {
-     "place_id": "PL-AIR_BANGIS",
-     "canonical_label": "Air Bangis",
-     "zone": "PASISIA_UTARA",
-     "actor_count": 8,
-     "female_actor_count": 1,
-     "edge_count": 22,
-     "unique_locators": 17,
-     "htr_unchecked_edges": 6,
-     "htr_unchecked_ratio": 0.273,
-     "verified_or_print_ratio": 0.682,
-     "absence_risk_score": 0.166,
-     "risk_band": "LOW"
-    },
-    {
      "place_id": "PL-BATIPUAH",
      "canonical_label": "Batipuah",
      "zone": "DAREK",
@@ -120367,16 +123788,30 @@
      "risk_band": "LOW"
     },
     {
+     "place_id": "PL-PAUH",
+     "canonical_label": "Pauh",
+     "zone": "PASISIA_TENGAH",
+     "actor_count": 17,
+     "female_actor_count": 2,
+     "edge_count": 40,
+     "unique_locators": 29,
+     "htr_unchecked_edges": 15,
+     "htr_unchecked_ratio": 0.375,
+     "verified_or_print_ratio": 0.55,
+     "absence_risk_score": 0.131,
+     "risk_band": "LOW"
+    },
+    {
      "place_id": "PL-PAGARUYUNG",
      "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
      "zone": "DAREK",
-     "actor_count": 165,
+     "actor_count": 166,
      "female_actor_count": 5,
-     "edge_count": 334,
-     "unique_locators": 192,
+     "edge_count": 335,
+     "unique_locators": 193,
      "htr_unchecked_edges": 125,
-     "htr_unchecked_ratio": 0.374,
-     "verified_or_print_ratio": 0.383,
+     "htr_unchecked_ratio": 0.373,
+     "verified_or_print_ratio": 0.385,
      "absence_risk_score": 0.131,
      "risk_band": "LOW"
     },
@@ -120384,27 +123819,13 @@
      "place_id": "PL-ULAKAN",
      "canonical_label": "Ulakan",
      "zone": "PASISIA_UTARA",
-     "actor_count": 17,
+     "actor_count": 18,
      "female_actor_count": 2,
-     "edge_count": 31,
-     "unique_locators": 21,
+     "edge_count": 32,
+     "unique_locators": 22,
      "htr_unchecked_edges": 11,
-     "htr_unchecked_ratio": 0.355,
-     "verified_or_print_ratio": 0.645,
-     "absence_risk_score": 0.124,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-PAUH",
-     "canonical_label": "Pauh",
-     "zone": "PASISIA_TENGAH",
-     "actor_count": 15,
-     "female_actor_count": 2,
-     "edge_count": 38,
-     "unique_locators": 27,
-     "htr_unchecked_edges": 13,
-     "htr_unchecked_ratio": 0.342,
-     "verified_or_print_ratio": 0.579,
+     "htr_unchecked_ratio": 0.344,
+     "verified_or_print_ratio": 0.656,
      "absence_risk_score": 0.12,
      "risk_band": "LOW"
     },
@@ -120482,14 +123903,14 @@
      "place_id": "PL-BANDA_SAPULUAH",
      "canonical_label": "Banda Sapuluah (Sepuluh Bandar)",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 16,
+     "actor_count": 18,
      "female_actor_count": 0,
-     "edge_count": 43,
-     "unique_locators": 34,
+     "edge_count": 46,
+     "unique_locators": 36,
      "htr_unchecked_edges": 12,
-     "htr_unchecked_ratio": 0.279,
-     "verified_or_print_ratio": 0.698,
-     "absence_risk_score": 0.098,
+     "htr_unchecked_ratio": 0.261,
+     "verified_or_print_ratio": 0.717,
+     "absence_risk_score": 0.091,
      "risk_band": "LOW"
     },
     {
@@ -120504,6 +123925,48 @@
      "htr_unchecked_ratio": 0.053,
      "verified_or_print_ratio": 0.947,
      "absence_risk_score": 0.089,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-TARUSAN",
+     "canonical_label": "Tarusan",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 15,
+     "female_actor_count": 0,
+     "edge_count": 33,
+     "unique_locators": 18,
+     "htr_unchecked_edges": 8,
+     "htr_unchecked_ratio": 0.242,
+     "verified_or_print_ratio": 0.697,
+     "absence_risk_score": 0.085,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-AIR_BANGIS",
+     "canonical_label": "Air Bangis",
+     "zone": "PASISIA_UTARA",
+     "actor_count": 10,
+     "female_actor_count": 1,
+     "edge_count": 25,
+     "unique_locators": 19,
+     "htr_unchecked_edges": 6,
+     "htr_unchecked_ratio": 0.24,
+     "verified_or_print_ratio": 0.72,
+     "absence_risk_score": 0.084,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-BAYANG",
+     "canonical_label": "Bayang–Lumpo",
+     "zone": "PASISIA_SELATAN_7PAKSI",
+     "actor_count": 13,
+     "female_actor_count": 0,
+     "edge_count": 36,
+     "unique_locators": 27,
+     "htr_unchecked_edges": 8,
+     "htr_unchecked_ratio": 0.222,
+     "verified_or_print_ratio": 0.722,
+     "absence_risk_score": 0.078,
      "risk_band": "LOW"
     },
     {
@@ -120524,28 +123987,14 @@
      "place_id": "PL-PADANG",
      "canonical_label": "Padang",
      "zone": "PASISIA_TENGAH",
-     "actor_count": 226,
+     "actor_count": 229,
      "female_actor_count": 14,
-     "edge_count": 565,
-     "unique_locators": 369,
-     "htr_unchecked_edges": 119,
+     "edge_count": 573,
+     "unique_locators": 376,
+     "htr_unchecked_edges": 121,
      "htr_unchecked_ratio": 0.211,
      "verified_or_print_ratio": 0.75,
      "absence_risk_score": 0.074,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-BAYANG",
-     "canonical_label": "Bayang–Lumpo",
-     "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 12,
-     "female_actor_count": 0,
-     "edge_count": 35,
-     "unique_locators": 26,
-     "htr_unchecked_edges": 7,
-     "htr_unchecked_ratio": 0.2,
-     "verified_or_print_ratio": 0.743,
-     "absence_risk_score": 0.07,
      "risk_band": "LOW"
     },
     {
@@ -120554,11 +124003,11 @@
      "zone": "PASISIA_SELATAN_7PAKSI",
      "actor_count": 29,
      "female_actor_count": 0,
-     "edge_count": 181,
-     "unique_locators": 165,
-     "htr_unchecked_edges": 36,
+     "edge_count": 186,
+     "unique_locators": 170,
+     "htr_unchecked_edges": 37,
      "htr_unchecked_ratio": 0.199,
-     "verified_or_print_ratio": 0.768,
+     "verified_or_print_ratio": 0.769,
      "absence_risk_score": 0.07,
      "risk_band": "LOW"
     },
@@ -120566,42 +124015,14 @@
      "place_id": "PL-SALIDO",
      "canonical_label": "Salido (Koridor Muara–Cingkuk)",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 85,
+     "actor_count": 86,
      "female_actor_count": 1,
-     "edge_count": 306,
-     "unique_locators": 244,
-     "htr_unchecked_edges": 61,
+     "edge_count": 312,
+     "unique_locators": 250,
+     "htr_unchecked_edges": 62,
      "htr_unchecked_ratio": 0.199,
-     "verified_or_print_ratio": 0.696,
+     "verified_or_print_ratio": 0.699,
      "absence_risk_score": 0.07,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-NATAL",
-     "canonical_label": "Natal",
-     "zone": "PASISIA_UTARA",
-     "actor_count": 9,
-     "female_actor_count": 0,
-     "edge_count": 21,
-     "unique_locators": 11,
-     "htr_unchecked_edges": 2,
-     "htr_unchecked_ratio": 0.095,
-     "verified_or_print_ratio": 0.905,
-     "absence_risk_score": 0.068,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-TARUSAN",
-     "canonical_label": "Tarusan",
-     "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 13,
-     "female_actor_count": 0,
-     "edge_count": 31,
-     "unique_locators": 16,
-     "htr_unchecked_edges": 6,
-     "htr_unchecked_ratio": 0.194,
-     "verified_or_print_ratio": 0.742,
-     "absence_risk_score": 0.068,
      "risk_band": "LOW"
     },
     {
@@ -120622,27 +124043,27 @@
      "place_id": "PL-TIKU",
      "canonical_label": "Tiku",
      "zone": "PASISIA_UTARA",
-     "actor_count": 48,
+     "actor_count": 49,
      "female_actor_count": 1,
-     "edge_count": 99,
-     "unique_locators": 68,
-     "htr_unchecked_edges": 18,
-     "htr_unchecked_ratio": 0.182,
-     "verified_or_print_ratio": 0.697,
-     "absence_risk_score": 0.064,
+     "edge_count": 100,
+     "unique_locators": 69,
+     "htr_unchecked_edges": 19,
+     "htr_unchecked_ratio": 0.19,
+     "verified_or_print_ratio": 0.69,
+     "absence_risk_score": 0.066,
      "risk_band": "LOW"
     },
     {
      "place_id": "PL-INDRAPURA",
      "canonical_label": "Indrapura",
      "zone": "PASISIA_SELATAN_7PAKSI",
-     "actor_count": 97,
+     "actor_count": 98,
      "female_actor_count": 9,
-     "edge_count": 197,
-     "unique_locators": 114,
+     "edge_count": 198,
+     "unique_locators": 115,
      "htr_unchecked_edges": 36,
-     "htr_unchecked_ratio": 0.183,
-     "verified_or_print_ratio": 0.675,
+     "htr_unchecked_ratio": 0.182,
+     "verified_or_print_ratio": 0.677,
      "absence_risk_score": 0.064,
      "risk_band": "LOW"
     },
@@ -120650,14 +124071,28 @@
      "place_id": "PL-PARIAMAN",
      "canonical_label": "Pariaman",
      "zone": "PASISIA_UTARA",
-     "actor_count": 88,
+     "actor_count": 90,
      "female_actor_count": 1,
-     "edge_count": 169,
-     "unique_locators": 117,
-     "htr_unchecked_edges": 30,
-     "htr_unchecked_ratio": 0.178,
-     "verified_or_print_ratio": 0.657,
-     "absence_risk_score": 0.062,
+     "edge_count": 171,
+     "unique_locators": 119,
+     "htr_unchecked_edges": 31,
+     "htr_unchecked_ratio": 0.181,
+     "verified_or_print_ratio": 0.655,
+     "absence_risk_score": 0.063,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-SINGKIL",
+     "canonical_label": "Singkil",
+     "zone": "PASISIA_UTARA",
+     "actor_count": 12,
+     "female_actor_count": 0,
+     "edge_count": 24,
+     "unique_locators": 19,
+     "htr_unchecked_edges": 4,
+     "htr_unchecked_ratio": 0.167,
+     "verified_or_print_ratio": 0.542,
+     "absence_risk_score": 0.058,
      "risk_band": "LOW"
     },
     {
@@ -120714,20 +124149,6 @@
      "htr_unchecked_ratio": 0.132,
      "verified_or_print_ratio": 0.645,
      "absence_risk_score": 0.046,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-SINGKIL",
-     "canonical_label": "Singkil",
-     "zone": "PASISIA_UTARA",
-     "actor_count": 11,
-     "female_actor_count": 0,
-     "edge_count": 23,
-     "unique_locators": 18,
-     "htr_unchecked_edges": 3,
-     "htr_unchecked_ratio": 0.13,
-     "verified_or_print_ratio": 0.565,
-     "absence_risk_score": 0.045,
      "risk_band": "LOW"
     },
     {
@@ -120790,22 +124211,36 @@
      "place_id": "PL-BAROS",
      "canonical_label": "Baros",
      "zone": "PASISIA_UTARA",
-     "actor_count": 34,
+     "actor_count": 35,
      "female_actor_count": 0,
-     "edge_count": 83,
-     "unique_locators": 60,
-     "htr_unchecked_edges": 7,
-     "htr_unchecked_ratio": 0.084,
-     "verified_or_print_ratio": 0.892,
+     "edge_count": 84,
+     "unique_locators": 61,
+     "htr_unchecked_edges": 8,
+     "htr_unchecked_ratio": 0.095,
+     "verified_or_print_ratio": 0.881,
+     "absence_risk_score": 0.033,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-NATAL",
+     "canonical_label": "Natal",
+     "zone": "PASISIA_UTARA",
+     "actor_count": 11,
+     "female_actor_count": 0,
+     "edge_count": 24,
+     "unique_locators": 13,
+     "htr_unchecked_edges": 2,
+     "htr_unchecked_ratio": 0.083,
+     "verified_or_print_ratio": 0.917,
      "absence_risk_score": 0.029,
      "risk_band": "LOW"
     }
    ],
    "summary": {
-    "total_places": 61,
-    "high_risk_places": 6,
-    "moderate_risk_places": 8,
-    "low_risk_places": 47,
+    "total_places": 75,
+    "high_risk_places": 15,
+    "moderate_risk_places": 12,
+    "low_risk_places": 48,
     "formula": "0.35*(1 - min(actor_count,10)/10) + 0.35*htr_unchecked_ratio + 0.30*(1 - min(unique_locators,8)/8)",
     "caution": "Skor tinggi menandakan silensi arsip VOC atau ketergantungan pada HTR_UNCHECKED, bukan ketiadaan kehidupan politik lokal."
    }
@@ -120815,27 +124250,27 @@
     "markov": {
      "available": true,
      "caution": "Matriks transisi pooled mengasumsikan sifat memoryless dan bergantung pada kategori dominion_status yang tercatat di korpus VOC. Status n kecil (terutama relapse_aceh=0, independence, voc_withdrawal) tidak layak diinterpretasikan sebagai hukum perilaku umum atau hubungan sebab-akibat historis.",
-     "all_345_total_transitions": 223,
+     "all_345_total_transitions": 285,
      "all_345_top_transitions": [
       {
        "from": "voc_alliance",
        "to": "voc_alliance",
-       "count": 100
+       "count": 131
       },
       {
        "from": "internal_conflict",
        "to": "voc_alliance",
-       "count": 32
+       "count": 41
       },
       {
        "from": "voc_alliance",
        "to": "internal_conflict",
-       "count": 28
+       "count": 38
       },
       {
        "from": "internal_conflict",
        "to": "internal_conflict",
-       "count": 20
+       "count": 25
       },
       {
        "from": "voc_alliance",
@@ -120845,16 +124280,16 @@
       {
        "from": "aceh_dominion",
        "to": "aceh_dominion",
+       "count": 7
+      },
+      {
+       "from": "foreign_orbit",
+       "to": "foreign_orbit",
        "count": 5
       },
       {
        "from": "aceh_dominion",
        "to": "voc_alliance",
-       "count": 4
-      },
-      {
-       "from": "foreign_orbit",
-       "to": "foreign_orbit",
        "count": 4
       },
       {
@@ -120868,22 +124303,32 @@
        "count": 4
       }
      ],
-     "verified_only_total_transitions": 110,
+     "verified_only_total_transitions": 143,
      "verified_only_top_transitions": [
       {
        "from": "voc_alliance",
        "to": "voc_alliance",
-       "count": 53
+       "count": 68
       },
       {
        "from": "internal_conflict",
        "to": "voc_alliance",
-       "count": 14
+       "count": 19
       },
       {
        "from": "voc_alliance",
        "to": "internal_conflict",
-       "count": 11
+       "count": 17
+      },
+      {
+       "from": "aceh_dominion",
+       "to": "aceh_dominion",
+       "count": 7
+      },
+      {
+       "from": "internal_conflict",
+       "to": "internal_conflict",
+       "count": 6
       },
       {
        "from": "voc_alliance",
@@ -120892,26 +124337,16 @@
       },
       {
        "from": "aceh_dominion",
-       "to": "aceh_dominion",
-       "count": 5
-      },
-      {
-       "from": "internal_conflict",
-       "to": "internal_conflict",
-       "count": 5
-      },
-      {
-       "from": "aceh_dominion",
        "to": "voc_alliance",
        "count": 4
       },
       {
-       "from": "foreign_orbit",
-       "to": "internal_conflict",
-       "count": 2
+       "from": "voc_alliance",
+       "to": "voc_withdrawal",
+       "count": 3
       }
      ],
-     "relapse_aceh_count": 0
+     "relapse_aceh_count": 1
     },
     "hawkes": {
      "available": true,
@@ -121297,18 +124732,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 99,
+      "n_dated_edges": 100,
       "year_span": [
        1607,
        1767
       ],
-      "unique_locators": 68,
-      "fano_5y": 4.29,
+      "unique_locators": 69,
+      "fano_5y": 4.33,
       "by_tier": {
        "KANDIDAT_G6": 12,
        "REVIEWED_G6": 4,
        "KORPUS_CETAK": 64,
-       "HTR_UNCHECKED": 18,
+       "HTR_UNCHECKED": 19,
        "HTR_DIVERIFIKASI_PENELITI": 1
       }
      }
@@ -121526,19 +124961,19 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 169,
+      "n_dated_edges": 171,
       "year_span": [
        1600,
        1759
       ],
-      "unique_locators": 117,
-      "fano_5y": 10.11,
+      "unique_locators": 119,
+      "fano_5y": 9.99,
       "by_tier": {
        "KANDIDAT_G6": 28,
        "REVIEWED_G6": 5,
        "KORPUS_CETAK": 89,
-       "HTR_UNCHECKED": 30,
-       "HTR_DIVERIFIKASI_PENELITI": 17
+       "HTR_UNCHECKED": 31,
+       "HTR_DIVERIFIKASI_PENELITI": 18
       }
      }
     },
@@ -121739,19 +125174,19 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 196,
+      "n_dated_edges": 197,
       "year_span": [
        1607,
        1767
       ],
-      "unique_locators": 114,
-      "fano_5y": 9.24,
+      "unique_locators": 115,
+      "fano_5y": 9.27,
       "by_tier": {
        "KANDIDAT_G6": 27,
        "REVIEWED_G6": 7,
        "KORPUS_CETAK": 123,
        "HTR_UNCHECKED": 36,
-       "HTR_DIVERIFIKASI_PENELITI": 3,
+       "HTR_DIVERIFIKASI_PENELITI": 4,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
      }
@@ -121947,19 +125382,19 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 305,
+      "n_dated_edges": 311,
       "year_span": [
        1607,
        1762
       ],
-      "unique_locators": 244,
-      "fano_5y": 17.75,
+      "unique_locators": 250,
+      "fano_5y": 18.12,
       "by_tier": {
        "REVIEWED_G6": 6,
        "KANDIDAT_G6": 32,
-       "HTR_UNCHECKED": 61,
-       "KORPUS_CETAK": 119,
-       "HTR_DIVERIFIKASI_PENELITI": 46,
+       "HTR_UNCHECKED": 62,
+       "KORPUS_CETAK": 123,
+       "HTR_DIVERIFIKASI_PENELITI": 47,
        "TRANSKRIPSI_PENELITI_DOCX": 32,
        "GT_PAGEXML_NA": 10
       }
@@ -122173,20 +125608,20 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 556,
+      "n_dated_edges": 564,
       "year_span": [
        1600,
        1788
       ],
-      "unique_locators": 369,
-      "fano_5y": 24.52,
+      "unique_locators": 376,
+      "fano_5y": 24.66,
       "by_tier": {
        "KANDIDAT_G6": 20,
        "REVIEWED_G6": 8,
-       "KORPUS_CETAK": 346,
-       "HTR_UNCHECKED": 119,
+       "KORPUS_CETAK": 350,
+       "HTR_UNCHECKED": 121,
        "TRANSKRIPSI_PENELITI_DOCX": 5,
-       "HTR_DIVERIFIKASI_PENELITI": 61,
+       "HTR_DIVERIFIKASI_PENELITI": 63,
        "GT_PAGEXML_NA": 4,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 2
       }
@@ -122365,18 +125800,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 83,
+      "n_dated_edges": 84,
       "year_span": [
        1607,
        1771
       ],
-      "unique_locators": 60,
-      "fano_5y": 6.43,
+      "unique_locators": 61,
+      "fano_5y": 6.55,
       "by_tier": {
        "KANDIDAT_G6": 2,
        "REVIEWED_G6": 1,
        "KORPUS_CETAK": 59,
-       "HTR_UNCHECKED": 7,
+       "HTR_UNCHECKED": 8,
        "HTR_DIVERIFIKASI_PENELITI": 14
       }
      }
@@ -122468,17 +125903,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 23,
+      "n_dated_edges": 24,
       "year_span": [
        1624,
        1713
       ],
-      "unique_locators": 18,
-      "fano_5y": 4.22,
+      "unique_locators": 19,
+      "fano_5y": 4.37,
       "by_tier": {
        "KANDIDAT_G6": 7,
        "KORPUS_CETAK": 10,
-       "HTR_UNCHECKED": 3,
+       "HTR_UNCHECKED": 4,
        "HTR_DIVERIFIKASI_PENELITI": 3
       }
      }
@@ -122787,16 +126222,16 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 31,
+      "n_dated_edges": 33,
       "year_span": [
        1667,
        1767
       ],
-      "unique_locators": 16,
-      "fano_5y": 2.51,
+      "unique_locators": 18,
+      "fano_5y": 2.5,
       "by_tier": {
        "KORPUS_CETAK": 21,
-       "HTR_UNCHECKED": 6,
+       "HTR_UNCHECKED": 8,
        "KANDIDAT_G6": 2,
        "HTR_DIVERIFIKASI_PENELITI": 2
       }
@@ -122962,16 +126397,16 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 33,
+      "n_dated_edges": 34,
       "year_span": [
        1640,
        1739
       ],
-      "unique_locators": 26,
-      "fano_5y": 4.07,
+      "unique_locators": 27,
+      "fano_5y": 4.28,
       "by_tier": {
        "KORPUS_CETAK": 21,
-       "HTR_UNCHECKED": 7,
+       "HTR_UNCHECKED": 8,
        "HTR_DIVERIFIKASI_PENELITI": 4,
        "GT_PAGEXML_NA": 1,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 2
@@ -123131,17 +126566,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 181,
+      "n_dated_edges": 186,
       "year_span": [
        1645,
        1762
       ],
-      "unique_locators": 165,
-      "fano_5y": 18.63,
+      "unique_locators": 170,
+      "fano_5y": 18.97,
       "by_tier": {
-       "HTR_UNCHECKED": 36,
+       "HTR_UNCHECKED": 37,
        "KANDIDAT_G6": 6,
-       "KORPUS_CETAK": 44,
+       "KORPUS_CETAK": 48,
        "TRANSKRIPSI_PENELITI_DOCX": 39,
        "HTR_DIVERIFIKASI_PENELITI": 42,
        "GT_PAGEXML_NA": 14
@@ -123226,17 +126661,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 42,
+      "n_dated_edges": 45,
       "year_span": [
        1633,
        1764
       ],
-      "unique_locators": 34,
-      "fano_5y": 6.51,
+      "unique_locators": 36,
+      "fano_5y": 6.04,
       "by_tier": {
        "KORPUS_CETAK": 28,
        "HTR_UNCHECKED": 12,
-       "HTR_DIVERIFIKASI_PENELITI": 2,
+       "HTR_DIVERIFIKASI_PENELITI": 5,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
      }
@@ -123290,18 +126725,18 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 12,
+      "n_dated_edges": 14,
       "year_span": [
        1663,
-       1688
+       1705
       ],
-      "unique_locators": 9,
-      "fano_5y": 3.18,
+      "unique_locators": 11,
+      "fano_5y": 3.2,
       "by_tier": {
        "KANDIDAT_G6": 3,
        "KORPUS_CETAK": 4,
        "HTR_UNCHECKED": 4,
-       "HTR_DIVERIFIKASI_PENELITI": 1
+       "HTR_DIVERIFIKASI_PENELITI": 3
       }
      }
     },
@@ -123397,18 +126832,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 24,
+      "n_dated_edges": 26,
       "year_span": [
        1681,
        1737
       ],
-      "unique_locators": 19,
-      "fano_5y": 2.7,
+      "unique_locators": 21,
+      "fano_5y": 3.16,
       "by_tier": {
-       "HTR_UNCHECKED": 13,
+       "HTR_UNCHECKED": 14,
        "KANDIDAT_G6": 3,
        "KORPUS_CETAK": 6,
-       "HTR_DIVERIFIKASI_PENELITI": 1,
+       "HTR_DIVERIFIKASI_PENELITI": 2,
        "GT_PAGEXML_NA": 1
       }
      }
@@ -123533,17 +126968,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 38,
+      "n_dated_edges": 40,
       "year_span": [
        1663,
        1782
       ],
-      "unique_locators": 27,
-      "fano_5y": 5.0,
+      "unique_locators": 29,
+      "fano_5y": 5.05,
       "by_tier": {
        "KORPUS_CETAK": 20,
        "KANDIDAT_G6": 3,
-       "HTR_UNCHECKED": 13,
+       "HTR_UNCHECKED": 15,
        "HTR_DIVERIFIKASI_PENELITI": 2
       }
      }
@@ -123596,17 +127031,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 31,
+      "n_dated_edges": 32,
       "year_span": [
        1676,
        1755
       ],
-      "unique_locators": 21,
-      "fano_5y": 5.54,
+      "unique_locators": 22,
+      "fano_5y": 5.41,
       "by_tier": {
        "KORPUS_CETAK": 15,
        "HTR_UNCHECKED": 11,
-       "HTR_DIVERIFIKASI_PENELITI": 5
+       "HTR_DIVERIFIKASI_PENELITI": 6
       }
      }
     },
@@ -123852,18 +127287,18 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 332,
+      "n_dated_edges": 333,
       "year_span": [
        1600,
        1788
       ],
-      "unique_locators": 192,
-      "fano_5y": 21.65,
+      "unique_locators": 193,
+      "fano_5y": 21.61,
       "by_tier": {
        "KANDIDAT_G6": 80,
        "KORPUS_CETAK": 119,
        "HTR_UNCHECKED": 125,
-       "HTR_DIVERIFIKASI_PENELITI": 9,
+       "HTR_DIVERIFIKASI_PENELITI": 10,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
      }
@@ -124505,18 +127940,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 22,
+      "n_dated_edges": 25,
       "year_span": [
        1666,
        1767
       ],
-      "unique_locators": 17,
-      "fano_5y": 4.33,
+      "unique_locators": 19,
+      "fano_5y": 4.82,
       "by_tier": {
        "KORPUS_CETAK": 12,
        "HTR_UNCHECKED": 6,
        "KANDIDAT_G6": 1,
-       "HTR_DIVERIFIKASI_PENELITI": 3
+       "HTR_DIVERIFIKASI_PENELITI": 6
       }
      }
     },
@@ -124602,17 +128037,17 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 21,
+      "n_dated_edges": 24,
       "year_span": [
        1672,
        1760
       ],
-      "unique_locators": 11,
-      "fano_5y": 7.21,
+      "unique_locators": 13,
+      "fano_5y": 6.7,
       "by_tier": {
        "KORPUS_CETAK": 17,
        "HTR_UNCHECKED": 2,
-       "HTR_DIVERIFIKASI_PENELITI": 2
+       "HTR_DIVERIFIKASI_PENELITI": 5
       }
      }
     },
@@ -125013,39 +128448,446 @@
        "KORPUS_CETAK": 1
       }
      }
+    },
+    "PL-KOTO_GADANG": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1714,
+       1714
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-LAKITAN": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1686,
+       1686
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_DIVERIFIKASI_PENELITI": 1
+      }
+     }
+    },
+    "PL-SURANTIAH": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1691,
+       1691
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-AMPING_PARAK": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 2,
+      "year_span": [
+       1686,
+       1705
+      ],
+      "unique_locators": 2,
+      "fano_5y": 0.95,
+      "by_tier": {
+       "HTR_DIVERIFIKASI_PENELITI": 2
+      }
+     }
+    },
+    "PL-PELANGAI": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 3,
+      "year_span": [
+       1686,
+       1705
+      ],
+      "unique_locators": 3,
+      "fano_5y": 1.59,
+      "by_tier": {
+       "HTR_DIVERIFIKASI_PENELITI": 2,
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-PUNGGASAN": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1687,
+       1687
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-PULUT_PULUT": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1691,
+       1691
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-TOBOH": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1736,
+       1736
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_DIVERIFIKASI_PENELITI": 1
+      }
+     }
+    },
+    "PL-LIMAU_MANIH": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1726,
+       1726
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-PISANG_PAUH": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1726,
+       1726
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-SUNGAI_LIMAU": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1721,
+       1721
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-SUNGAI_PINANG": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1745,
+       1745
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-KOLANG": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1691,
+       1691
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_UNCHECKED": 1
+      }
+     }
+    },
+    "PL-BANTAL": {
+     "markov": {
+      "n_events_total": 0,
+      "n_coded_status": 0,
+      "status_counts": {},
+      "n_transitions": 0,
+      "transitions": [],
+      "sample_sequence": []
+     },
+     "hawkes": {
+      "n_rows": 0,
+      "by_evidence_tier": {},
+      "by_precision": {},
+      "by_provenance": {},
+      "sample_events": []
+     },
+     "graph_temporal": {
+      "n_dated_edges": 1,
+      "year_span": [
+       1687,
+       1687
+      ],
+      "unique_locators": 1,
+      "fano_5y": 0.97,
+      "by_tier": {
+       "HTR_DIVERIFIKASI_PENELITI": 1
+      }
+     }
     }
    }
   },
   "dh_typology_summary": {
    "gender_breakdown": {
-    "MAN": 183,
-    "UNSPECIFIED": 849,
-    "COLLECTIVE": 92,
+    "MAN": 185,
+    "UNSPECIFIED": 863,
+    "COLLECTIVE": 95,
     "WOMAN": 29
    },
    "role_category_breakdown": {
-    "ADAT_RULER_OR_TITLEHOLDER": 497,
-    "UNSPECIFIED": 193,
-    "ADAT_COUNCIL_OR_SUKU": 71,
+    "ADAT_RULER_OR_TITLEHOLDER": 504,
+    "UNSPECIFIED": 196,
+    "ADAT_COUNCIL_OR_SUKU": 74,
     "VOC_OFFICIAL_OR_STAFF": 14,
     "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 25,
     "ENSLAVED_OR_SUBALTERN_ACTOR": 15,
-    "ARCHIVAL_EVENT_OR_TEXT": 335,
+    "ARCHIVAL_EVENT_OR_TEXT": 341,
     "EIC_OR_FOREIGN_AGENT": 3
    },
    "term_origin_breakdown": {
-    "ADAT_LOCAL_TITLE": 552,
-    "UNCLASSIFIED": 436,
-    "VOC_COLONIAL_TERM": 119,
+    "ADAT_LOCAL_TITLE": 562,
+    "UNCLASSIFIED": 444,
+    "VOC_COLONIAL_TERM": 120,
     "MIXED": 46
    },
-   "directed_edges_count": 1949,
-   "undirected_edges_count": 1020,
+   "directed_edges_count": 1997,
+   "undirected_edges_count": 1034,
    "direction_basis_breakdown": {
     "candidate_hypothesis_undirected": 127,
     "co_occurrence_undirected": 454,
     "structural_separation_undirected": 11,
-    "actor_or_evidence_to_locus": 1452,
+    "actor_or_evidence_to_locus": 1500,
     "kinship_anchor_to_relative": 88,
     "temporal_title_sequence": 206,
     "descent_claim_direction": 1,
@@ -125054,7 +128896,7 @@
     "overlordship_claim_direction": 2,
     "refuge_movement_direction": 1,
     "colonial_record_to_locus": 114,
-    "unclassified_undirected": 390,
+    "unclassified_undirected": 404,
     "maritime_cargo_to_locus": 50,
     "discourse_reference_undirected": 10,
     "visum_to_liquidation_sequence": 1,
@@ -125158,7 +129000,7 @@
    "HTR-P1-05": "8488_0403",
    "HTR-P1-16C": "8490_0270"
   },
-  "place_registry_v2_count": 61,
+  "place_registry_v2_count": 75,
   "gt_pagexml_count": 17,
   "voc_misconduct_count": 23,
   "colonial_foreign_malfeasance_count": 20,
@@ -125169,8 +129011,8 @@
   "local_elite_debts_count": 8,
   "settlement_4layers_count": 48,
   "visum_afschrijving_count": 20,
-  "assets_consumptie_count": 10,
-  "mine_economics_count": 20,
+  "assets_consumptie_count": 11,
+  "mine_economics_count": 24,
   "alliance_edges_count": 12,
   "title_form_crosswalk_count": 4,
   "tambo_nodes_count": 3,
@@ -125237,24 +129079,24 @@
   ]
  },
  "summary": {
-  "total_places": 61,
-  "total_nodes": 1214,
-  "actor_and_event_nodes": 1153,
-  "total_active_edges": 2969,
+  "total_places": 75,
+  "total_nodes": 1247,
+  "actor_and_event_nodes": 1172,
+  "total_active_edges": 3031,
   "total_audit_edges": 5,
   "domains_breakdown": {
-   "PAINAN_PASISIA": 564,
-   "ENCLOSURE_SALIDO": 289,
-   "PAGARUYUNG_RANTAU": 296,
+   "PAINAN_PASISIA": 591,
+   "ENCLOSURE_SALIDO": 294,
+   "PAGARUYUNG_RANTAU": 297,
    "G6_BASELINE": 56,
    "PANGLIMA_REGEN": 9
   },
   "epistemic_breakdown": {
    "KANDIDAT_G6": 330,
    "REVIEWED_G6": 40,
-   "KORPUS_CETAK": 1356,
-   "HTR_UNCHECKED": 706,
-   "HTR_DIVERIFIKASI_PENELITI": 344,
+   "KORPUS_CETAK": 1368,
+   "HTR_UNCHECKED": 730,
+   "HTR_DIVERIFIKASI_PENELITI": 370,
    "TRANSKRIPSI_PENELITI_DOCX": 130,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 17
