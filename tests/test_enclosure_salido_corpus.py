@@ -467,9 +467,25 @@ class EnclosureSalidoCorpusTest(unittest.TestCase):
         self.assertIn('>Akuntansi &amp; Aset<', idx_html)
         self.assertIn('>Bifurkasi dari Bawah<', idx_html)
         self.assertIn('id="panel-akuntansi"', idx_html)
-        for marker in ("sankeyEnslavedSvg", "Radja Sillibo", "Binnewijsend", "SUB-1681-PETISI", "SUB-1691-KLEY", "SUB-1728-1782-EMANSIPASI"):
+        for marker in ("sankeyEnslavedSvg", "m5bWaterfallUnitDotSvg", "m5bCounterTornadoSvg", "Radja Sillibo", "Binnewijsend", "SUB-1681-PETISI", "SUB-1691-KLEY", "SUB-1728-1782-EMANSIPASI"):
             self.assertIn(marker, app_js)
         self.assertIsNone(BANNED_OVERCLAIM_RE.search(app_js))
+
+        # Model 5B Counter-Accounting & Afschrijving contract
+        m5b_path = ROOT / "tools/enclosure_salido/web/data/model5b_counter_accounting.json"
+        self.assertTrue(m5b_path.exists(), f"Missing {m5b_path}")
+        m5b_raw = m5b_path.read_text(encoding="utf-8")
+        self.assertIsNone(BANNED_OVERCLAIM_RE.search(m5b_raw))
+        m5b = json.loads(m5b_raw)
+        self.assertEqual(m5b["unit_dot_strip"]["named_or_recorded_subjects"], 24)
+        self.assertEqual(m5b["unit_dot_strip"]["archival_silence_unvisumed_deaths"], 13)
+        self.assertEqual(m5b["unit_dot_strip"]["total_dots"], 37)
+        self.assertGreaterEqual(len(m5b["waterfall_episodes"]), 7)
+        self.assertGreaterEqual(len(m5b["counter_accounting_tornado"]["episodes"]), 8)
+        self.assertGreater(
+            m5b["counter_accounting_tornado"]["epistemic_sensitivity_bootstrap"]["verified_and_printed_only"]["observed_asymmetry_ratio"],
+            1.5,
+        )
 
 
 if __name__ == "__main__":

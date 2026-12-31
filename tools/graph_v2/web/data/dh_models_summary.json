@@ -1,14 +1,15 @@
 {
   "schema_version": "dh_models_summary_v1",
-  "total_duration_sec": 33.72,
+  "total_duration_sec": 33.96,
   "timings_sec": {
-    "m5": 1.21,
-    "m4": 1.23,
-    "m8": 1.23,
-    "m1": 1.42,
-    "m3": 1.55,
-    "m2": 3.22,
-    "m6": 32.92
+    "m4": 1.42,
+    "m8": 1.45,
+    "m5": 1.46,
+    "m1": 1.61,
+    "m3": 1.82,
+    "m5b": 1.9,
+    "m2": 3.26,
+    "m6": 33.11
   },
   "models": [
     {
@@ -275,6 +276,24 @@
         }
       },
       "caution": "Angka pada Sankey menggabungkan catatan pelayaran/inventaris berlainan tahun sebagai alur struktural fase I–II—bukan stok populasi tunggal pada satu hari yang sama."
+    },
+    {
+      "id": "m5b",
+      "title": "Model 5B · Counter-Accounting & Afschrijving Salido",
+      "svg": "assets/dh_models/m5b_counter_accounting.svg",
+      "interactive_html": "assets/dh_models/m5b_counter_accounting_interactive.html",
+      "web_json": "tools/enclosure_salido/web/data/model5b_counter_accounting.json",
+      "metrics": {
+        "waterfall_episodes": 7,
+        "visum_individuals": 24,
+        "archival_silence_dots": 13,
+        "tornado_episodes": 8,
+        "asymmetry_ratio_verified_only": 2.019,
+        "asymmetry_ratio_all_layers": 1.001,
+        "bootstrap_prob_cost_gt_claimed_verified": 1.0,
+        "unmonetized_shadow_cost_items": 5
+      },
+      "caveat": "Prinsip Critical Accounting & Anti-Death-Dealing: angka populasi lintas tahun (1681, 1682, 1687, 1738) tidak digabung; nilai HTR_UNCHECKED ditandai terpisah dari korpus cetak/terverifikasi; 1 titik pada strip bawah merepresentasikan 1 manusia (24 subjek akta visum + 13 silensi arsip dalam penghapusan 36 jiwa)."
     },
     {
       "id": "m6",

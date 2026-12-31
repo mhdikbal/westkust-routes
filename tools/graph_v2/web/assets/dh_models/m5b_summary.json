@@ -1,0 +1,18 @@
+{
+  "id": "m5b",
+  "title": "Model 5B · Counter-Accounting & Afschrijving Salido",
+  "svg": "assets/dh_models/m5b_counter_accounting.svg",
+  "interactive_html": "assets/dh_models/m5b_counter_accounting_interactive.html",
+  "web_json": "tools/enclosure_salido/web/data/model5b_counter_accounting.json",
+  "metrics": {
+    "waterfall_episodes": 7,
+    "visum_individuals": 24,
+    "archival_silence_dots": 13,
+    "tornado_episodes": 8,
+    "asymmetry_ratio_verified_only": 2.019,
+    "asymmetry_ratio_all_layers": 1.001,
+    "bootstrap_prob_cost_gt_claimed_verified": 1.0,
+    "unmonetized_shadow_cost_items": 5
+  },
+  "caveat": "Prinsip Critical Accounting & Anti-Death-Dealing: angka populasi lintas tahun (1681, 1682, 1687, 1738) tidak digabung; nilai HTR_UNCHECKED ditandai terpisah dari korpus cetak/terverifikasi; 1 figur manusia pada lapisan bawah merepresentasikan 1 jiwa sesuai jenis kelamin yang tertulis pada akta visum (13 laki-laki, 1 anak laki-laki, 9 perempuan, 1 tak disebut, ditambah 13 silensi arsip dalam penghapusan 36 jiwa)."
+}

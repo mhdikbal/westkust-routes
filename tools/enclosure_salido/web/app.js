@@ -1,6 +1,7 @@
 (() => {
   let DATA = null;
   let IISH_COMP = null;
+  let MODEL5B = null;
   let GLOSSARY = { dutch_wnt_entries: [], non_wnt_german_and_technical_terms: [] };
   let CARTO_KEY = "";
   let lastCitation = "";
@@ -59,6 +60,7 @@
     glossarySearch: "",
     showHtr: true,
     showVoc7964: true,
+    m5bTornadoMode: "ALL",
     sourceOpen: false,
     theme: "light"
   };
@@ -254,9 +256,10 @@
 
   async function init() {
     configureProdNav();
-    const [encRes, iishRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
-      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261224i"))).then((r) => r.json()),
+    const [encRes, iishRes, m5bRes, glossRes, cfgRes, geoRes, paksiRes, geomMod] = await Promise.all([
+      fetch("./api/enclosure").then((r) => (r.ok ? r : fetch("./data/enclosure_data.json?v=20261231c"))).then((r) => r.json()),
       fetch("./data/salido_iish_dataverse_comparative.json?v=20261224i").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("./data/model5b_counter_accounting.json?v=20261231e").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("./api/glossary").then((r) => (r.ok ? r : fetch("./data/wnt_salido_glossary.json?v=20261223d"))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./api/config").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./data/banda_sapuluah_v1.geojson?v=20261223d").then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -265,6 +268,7 @@
     ]);
     DATA = encRes;
     IISH_COMP = iishRes;
+    MODEL5B = m5bRes;
     GLOSSARY = {
       dutch_wnt_entries: Array.isArray(glossRes && glossRes.dutch_wnt_entries) ? glossRes.dutch_wnt_entries : [],
       non_wnt_german_and_technical_terms: Array.isArray(glossRes && glossRes.non_wnt_german_and_technical_terms) ? glossRes.non_wnt_german_and_technical_terms : []
@@ -2124,6 +2128,337 @@
     if (map) setTimeout(() => map.invalidateSize(), 60);
   }
 
+  function showVisumUnitSource(unitId) {
+    if (!MODEL5B || !MODEL5B.unit_dot_strip) return;
+    const u = (MODEL5B.unit_dot_strip.units || []).find((x) => x.unit_id === unitId);
+    if (!u) return;
+    const html = `
+      <div class="src-meta-grid">
+        <div><span>Unit / Akta</span><strong>${esc(u.unit_id)} · ${esc(u.visum_id)}</strong></div>
+        <div><span>Tanggal Akta</span><strong>${esc(u.act_date)}</strong></div>
+        <div><span>Jenis Kelamin (Naskah)</span><strong>${esc(u.gender_label || "—")}</strong></div>
+        <div><span>Asal Tercatat</span><strong>${esc(u.origin)}</strong></div>
+      </div>
+      <div class="src-block">
+        <h4>Subjek &amp; Sebab Tercatat (Anti-Death-Dealing)</h4>
+        <p><strong>${esc(u.name)}</strong> — ${esc(u.recorded_cause)}</p>
+        <p class="mono-meta">Tanggal wafat/hilang: ${esc(u.death_date)} · Pemeriksa: ${esc(u.surgeon)} · Panitera: ${esc(u.secretary)}</p>
+      </div>
+      <div class="src-block">
+        <h4>Kutipan Verbatum Naskah</h4>
+        <blockquote>${esc(u.verbatim_excerpt)}</blockquote>
+        <p class="mono-meta">${esc(u.file_path)} L${esc(String(u.line_start))}–L${esc(String(u.line_end))}</p>
+      </div>
+    `;
+    const cit = `${u.visum_id} (${u.act_date}), ${u.name} — ${u.file_path} L${u.line_start}-L${u.line_end}`;
+    openSourcePanel(u.unit_id, `${u.name} · ${u.visum_id}`, html, cit);
+  }
+
+  function showModel5BEpisodeSource(epId) {
+    if (!MODEL5B) return;
+    const wf = (MODEL5B.waterfall_episodes || []).find((x) => x.step_id === epId);
+    const ca = ((MODEL5B.counter_accounting_tornado && MODEL5B.counter_accounting_tornado.episodes) || []).find((x) => x.episode_id === epId);
+    const item = wf || ca;
+    if (!item) return;
+    if (ca && ca.source_kind === "MISCONDUCT" && ca.source_id) {
+      showMisconductSource(ca.source_id);
+      return;
+    }
+    if (ca && ca.source_kind === "MANIFEST" && ca.source_id) {
+      showManifestSource(ca.source_id);
+      return;
+    }
+    if (ca && ca.source_kind === "HTR" && ca.source_id) {
+      showHtrPacketSource(ca.source_id);
+      return;
+    }
+    const valBlock = wf
+      ? `<p><strong>Angka Buku:</strong> ${esc(wf.display_raw)}</p>`
+      : `<p><strong>Klaim Buku VOC:</strong> ${esc(ca.claimed_raw)}<br><strong>Beban / Kebocoran:</strong> ${esc(ca.cost_raw)}</p>`;
+    const html = `
+      <div class="src-meta-grid">
+        <div><span>Episode</span><strong>${esc(item.year || item.period)}</strong></div>
+        <div><span>Lapisan Epistemik</span><strong>${esc(item.epistemic_layer)}</strong></div>
+        <div><span>Rujukan</span><strong>${esc(item.source_ref)}</strong></div>
+      </div>
+      <div class="src-block">
+        <h4>Catatan Critical Accounting</h4>
+        ${valBlock}
+        <p>${esc(item.critical_note)}</p>
+      </div>
+    `;
+    openSourcePanel(epId, `${item.year || item.period} · ${item.label}`, html, `${item.source_ref} (${item.epistemic_layer})`);
+  }
+
+  function renderModel5BCounterAccounting() {
+    if (!MODEL5B) return "";
+    const wf = MODEL5B.waterfall_episodes || [];
+    const strip = MODEL5B.unit_dot_strip || {};
+    const units = strip.units || [];
+    const torWrap = MODEL5B.counter_accounting_tornado || {};
+    const allTor = torWrap.episodes || [];
+    const sens = torWrap.epistemic_sensitivity_bootstrap || {};
+    const shadow = MODEL5B.unmonetized_shadow_costs || [];
+
+    // 1) Dual-Layer SVG: Top = Ledger Waterfall (ribu gulden), Bottom = Anti-Death-Dealing Human-Figure Matrix (Isotype Laki-laki / Perempuan / Anak / Silensi)
+    const wfW = 1080, wfH = 592;
+    const topY0 = 40, topPlotH = 186, zeroY = topY0 + 112;
+    const maxPos = Math.max(1, ...wf.filter((w) => w.amount_f > 0).map((w) => w.amount_f));
+    const maxNeg = Math.max(1, ...wf.filter((w) => w.amount_f < 0).map((w) => Math.abs(w.amount_f)));
+    const scalePos = 92 / maxPos;
+    const scaleNeg = 66 / maxNeg;
+    const barW = 84, slotW = (wfW - 104) / Math.max(1, wf.length);
+
+    const wfBars = wf.map((w, i) => {
+      const cx = 64 + i * slotW + slotW / 2;
+      const x = cx - barW / 2;
+      const isPos = w.amount_f >= 0;
+      const h = isPos ? Math.max(8, Math.round(w.amount_f * scalePos)) : Math.max(8, Math.round(Math.abs(w.amount_f) * scaleNeg));
+      const y = isPos ? zeroY - h : zeroY;
+      const fill = isPos ? (w.kind === "CAPITALIZED_ASSET" ? "#2f6b9a" : "#1d7a64") : "#b83b35";
+      const isUnchecked = w.epistemic_layer === "HTR_UNCHECKED";
+      const valLbl = `${w.amount_f >= 0 ? "+" : ""}${(w.amount_f / 1000).toFixed(1)}k${isUnchecked ? "*" : ""}`;
+      const valY = isPos ? y - 7 : y + h + 13;
+      return `<g class="m5b-click" data-m5b-ep="${esc(w.step_id)}">
+        <title>${esc(w.year)} · ${esc(w.label)}\n${esc(w.display_raw)}\n${esc(w.epistemic_layer)} — ${esc(w.critical_note)}</title>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="0.88"></rect>
+        ${isUnchecked ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h}" rx="4" fill="url(#m5bHatch)"></rect>` : ""}
+        <text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${esc(valLbl)}</text>
+        <text x="${cx.toFixed(1)}" y="${topY0 + topPlotH + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${esc(w.year)}</text>
+        <text x="${cx.toFixed(1)}" y="${topY0 + topPlotH + 36}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(w.label)}</text>
+      </g>`;
+    }).join("");
+
+    // Helper: siluet manusia Isotype (berpusat di (cx, cy), tinggi ~24px)
+    const renderHumanIcon = (cx, cy, gCode, color, hollow) => {
+      const scale = gCode === "L_ANAK" ? 0.8 : 1.0;
+      const yShift = gCode === "L_ANAK" ? 2.2 : 0;
+      const fillAttr = hollow ? "var(--surface)" : color;
+      const strokeAttr = hollow ? color : "var(--bg)";
+      const sw = hollow ? "1.35" : "0.7";
+      const dash = hollow ? ' stroke-dasharray="2.4 1.6"' : "";
+      let bodyPath = "";
+      if (gCode === "P") {
+        // Siluet perempuan: gaun A-line + dua kaki
+        bodyPath = `
+          <circle cx="0" cy="-7.6" r="2.7" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${dash}/>
+          <path d="M-2.2 -3.9 L2.2 -3.9 L5.2 4.4 L2.4 4.4 L2.4 10.2 L0.5 10.2 L0.5 4.6 L-0.5 4.6 L-0.5 10.2 L-2.4 10.2 L-2.4 4.4 L-5.2 4.4 Z" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}" stroke-linejoin="round"${dash}/>`;
+      } else if (gCode === "U" || gCode === "SILENSI") {
+        // Siluet netral (tidak disebut jenis kelamin / silensi arsip)
+        bodyPath = `
+          <circle cx="0" cy="-7.6" r="2.7" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${dash}/>
+          <path d="M-3.4 -3.8 C-4.2 -3.8 -4.6 -3.1 -4.6 -2.2 L-4.6 3.8 L-2.5 3.8 L-2.5 10.2 L2.5 10.2 L2.5 3.8 L4.6 3.8 L4.6 -2.2 C4.6 -3.1 4.2 -3.8 3.4 -3.8 Z" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}" stroke-linejoin="round"${dash}/>`;
+      } else {
+        // Siluet laki-laki (L / L_ANAK): bahu tegas + dua kaki
+        bodyPath = `
+          <circle cx="0" cy="-7.6" r="2.7" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${dash}/>
+          <path d="M-3.6 -3.9 C-4.6 -3.9 -5.1 -3.1 -5.1 -2.0 L-5.1 2.8 L-3.4 2.8 L-3.4 10.2 L-0.6 10.2 L-0.6 3.6 L0.6 3.6 L0.6 10.2 L3.4 10.2 L3.4 2.8 L5.1 2.8 L5.1 -2.0 C5.1 -3.1 4.6 -3.9 3.6 -3.9 Z" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}" stroke-linejoin="round"${dash}/>`;
+      }
+      return `<g transform="translate(${cx.toFixed(1)}, ${(cy + yShift).toFixed(1)}) scale(${scale})">${bodyPath}</g>`;
+    };
+
+    const gCounts = strip.counts_by_gender || {};
+    const genderLegendY = 334;
+    const genderLegendItems = [
+      { code: "L", lbl: `Laki-laki (${gCounts.L || 0})`, col: "var(--ink)", hollow: false, x: 24 },
+      { code: "L_ANAK", lbl: `Anak laki-laki (${gCounts.L_ANAK || 0})`, col: "var(--ink)", hollow: false, x: 162 },
+      { code: "P", lbl: `Perempuan (${gCounts.P || 0})`, col: "var(--ink)", hollow: false, x: 332 },
+      { code: "U", lbl: `Tak disebut (${gCounts.U || 0})`, col: "var(--muted)", hollow: false, x: 478 },
+      { code: "SILENSI", lbl: `Silensi arsip (${gCounts.SILENSI || 0})`, col: "#6b7280", hollow: true, x: 632 },
+    ];
+    const genderLegendSvg = genderLegendItems.map((it) => `<g>
+      ${renderHumanIcon(it.x, genderLegendY, it.code, it.col, it.hollow)}
+      <text x="${it.x + 12}" y="${genderLegendY + 4}" font-size="10" font-weight="600" fill="var(--ink)">${esc(it.lbl)}</text>
+    </g>`).join("");
+
+    // Bottom Human-Figure Matrix: 5 baris rapi (1 kategori = 1 baris, 1 figur manusia = 1 jiwa)
+    const causeGroups = [
+      { code: "DEMAM_TINGGI", label: "Demam tinggi yang hebat", fill: "#b83b35", hollow: false },
+      { code: "DISENTRI_MERANA", label: "Disentri, anasarca, & merana", fill: "#c26a2b", hollow: false },
+      { code: "PENYAKIT_LAIN", label: "Penyakit alami / M. Gallicum", fill: "#8c6d1f", hollow: false },
+      { code: "PELARIAN", label: "Pelarian (Loeppo · VIS-13)", fill: "#2f6b9a", hollow: false },
+      { code: "SILENSI_ARSIP", label: "Silensi arsip (tanpa akta visum)", fill: "#6b7280", hollow: true },
+    ];
+    const rowStartY = 382;
+    const rowStepY = 38;
+    const dotStartX = 306;
+    const dotStepX = 27;
+    const dotElems = [];
+    const grpLabels = [];
+    causeGroups.forEach((g, rIdx) => {
+      const sub = units.filter((u) => u.cause_code === g.code);
+      if (!sub.length) return;
+      const ry = rowStartY + rIdx * rowStepY;
+      const nL = sub.filter((u) => u.gender_code === "L" || u.gender_code === "L_ANAK").length;
+      const nP = sub.filter((u) => u.gender_code === "P").length;
+      const subMeta = g.hollow
+        ? `${sub.length} jiwa`
+        : `${sub.length} (${nL}L · ${nP}P${sub.length - nL - nP > 0 ? ` · ${sub.length - nL - nP}?` : ""})`;
+      grpLabels.push(`<g>
+        <text x="16" y="${ry + 4}" font-size="11" font-weight="700" fill="var(--ink)">${esc(g.label)}</text>
+        <text x="282" y="${ry + 4}" text-anchor="end" font-size="10" font-weight="700" font-family="ui-monospace, monospace" fill="${g.fill}">${esc(subMeta)}</text>
+        <line x1="292" y1="${ry - 12}" x2="292" y2="${ry + 12}" stroke="var(--line)" stroke-width="1"/>
+      </g>`);
+      sub.forEach((u, j) => {
+        const cx = dotStartX + j * dotStepX;
+        dotElems.push(`<g class="m5b-unit-dot" data-m5b-unit="${esc(u.unit_id)}">
+          <title>${esc(u.name)} — ${esc(u.gender_label || "—")} (${esc(u.visum_id)} · ${esc(u.act_date)})\nAsal: ${esc(u.origin)}\nSebab: ${esc(u.recorded_cause)}\nKlik untuk membuka kutipan naskah.</title>
+          ${renderHumanIcon(cx, ry, u.gender_code || (g.hollow ? "SILENSI" : "U"), g.fill, g.hollow)}
+        </g>`);
+      });
+      const endX = dotStartX + (sub.length - 1) * dotStepX;
+      const sampleNames = g.hollow
+        ? "Selisih 36 afschrijving − 23 wafat berakta visum"
+        : sub.slice(0, 4).map((u) => u.name.split(" ")[0]).join(", ") + (sub.length > 4 ? `, +${sub.length - 4} lainnya` : "");
+      grpLabels.push(`<text x="${endX + 18}" y="${ry + 4}" font-size="9.5" fill="var(--muted)">${esc(sampleNames)}</text>`);
+    });
+
+    // 2) Diverging Counter-Accounting Tornado SVG (kolom label & area batang terpisah tegas -> nol tumpang tindih)
+    const mode = state.m5bTornadoMode || "ALL";
+    const visTor = mode === "VERIFIED"
+      ? allTor.filter((r) => r.epistemic_layer !== "HTR_UNCHECKED")
+      : allTor;
+    const activeBoot = mode === "VERIFIED"
+      ? (sens.verified_and_printed_only || {})
+      : (sens.all_layers_including_htr_unchecked || {});
+    const verBoot = sens.verified_and_printed_only || {};
+    const allBoot = sens.all_layers_including_htr_unchecked || {};
+
+    const torW = 1120;
+    const rowH = 50;
+    const torH = 66 + visTor.length * rowH + 22;
+    const labelColRight = 352;
+    const axisX = 724;
+    const halfSpan = 250;
+    const maxTor = Math.max(1, ...visTor.map((r) => Math.max(r.claimed_book_f, r.externalized_cost_f)));
+    const trunc = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s || "");
+
+    const torRowsSvg = visTor.map((r, i) => {
+      const y = 58 + i * rowH;
+      const barY = y + 6;
+      const wL = r.claimed_book_f > 0 ? Math.max(6, Math.round((r.claimed_book_f / maxTor) * halfSpan)) : 0;
+      const wR = r.externalized_cost_f > 0 ? Math.max(6, Math.round((r.externalized_cost_f / maxTor) * halfSpan)) : 0;
+      const isUnchecked = r.epistemic_layer === "HTR_UNCHECKED";
+      const tag = isUnchecked ? " · HTR_UNCHECKED" : "";
+      const stripe = i % 2 === 1
+        ? `<rect x="8" y="${y - 4}" width="${torW - 16}" height="${rowH - 4}" rx="4" fill="var(--surface)" opacity="0.55"/>`
+        : "";
+      const leftBar = wL > 0
+        ? `<rect x="${axisX - wL}" y="${barY}" width="${wL}" height="22" rx="3" fill="#1d7a64" opacity="0.88"/>
+           ${isUnchecked ? `<rect x="${axisX - wL}" y="${barY}" width="${wL}" height="22" rx="3" fill="url(#m5bHatchTor)"/>` : ""}
+           <text x="${axisX - wL - 7}" y="${barY + 15}" text-anchor="end" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${(r.claimed_book_f / 1000).toFixed(1)}k</text>`
+        : `<text x="${axisX - 10}" y="${barY + 15}" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">0</text>`;
+      const rightBar = wR > 0
+        ? `<rect x="${axisX}" y="${barY}" width="${wR}" height="22" rx="3" fill="#b83b35" opacity="0.88"/>
+           ${isUnchecked ? `<rect x="${axisX}" y="${barY}" width="${wR}" height="22" rx="3" fill="url(#m5bHatchTor)"/>` : ""}
+           <text x="${axisX + wR + 7}" y="${barY + 15}" text-anchor="start" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${(r.externalized_cost_f / 1000).toFixed(1)}k</text>`
+        : `<text x="${axisX + 10}" y="${barY + 15}" text-anchor="start" font-size="9.5" fill="var(--muted)">celah biaya</text>`;
+      return `<g class="m5b-click" data-m5b-ep="${esc(r.episode_id)}">
+        <title>${esc(r.period)} · ${esc(r.label)} (${esc(r.epistemic_layer)})\nKlaim buku: ${esc(r.claimed_raw)}\nBeban/kebocoran: ${esc(r.cost_raw)}\n${esc(r.critical_note)}\nKlik untuk membuka sumber.</title>
+        ${stripe}
+        <text x="16" y="${barY + 9}" font-size="11" font-weight="700" fill="var(--ink)">${esc(trunc(`${r.period} · ${r.label}`, 40))}</text>
+        <text x="16" y="${barY + 23}" font-size="9.5" fill="var(--muted)">${esc(trunc(`${r.source_ref}${tag}`, 46))}</text>
+        ${leftBar}${rightBar}
+      </g>`;
+    }).join("");
+
+    const shadowRows = shadow.map((s) => `<tr>
+      <td><strong>${esc(s.year)}</strong><br><span class="mono-meta">${esc(s.category)}</span></td>
+      <td><strong>${esc(s.title)}</strong><br><span class="mono-meta">${esc(s.note)}</span></td>
+      <td><strong>${esc(s.raw_measure)}</strong></td>
+      <td><span class="badge">${esc(s.epistemic_layer)}</span><br><span class="mono-meta">${esc(s.source_ref)}</span></td>
+    </tr>`).join("");
+
+    return `
+      <section id="e1b-counter-accounting" class="ak-card m5b-section">
+        <div class="ak-card-head m5b-head">
+          <div>
+            <span class="m5b-kicker">MODEL 5B · PYTHON CRITICAL ACCOUNTING ENGINE</span>
+            <h3>Dual-Layer <i>Afschrijving</i> Waterfall + Unit-Dot Tubuh Manusia &amp; Counter-Accounting Tornado</h3>
+            <p class="box-sub">Membongkar bagaimana pembukuan VOC mengubah nyawa pekerja tambang menjadi pos buku (<i>Effecten</i> / <i>afschrijving</i>), memisahkan ilusi kapitalisasi dari beban riil, serta mengembalikan setiap individu ke ruang visual (<b>1 titik = 1 manusia</b>).</p>
+          </div>
+          <div class="m5b-kpi-strip" aria-label="Ringkasan sensitivitas epistemik Model 5B">
+            <div class="m5b-kpi">
+              <span class="m5b-kpi-num">${esc((verBoot.observed_asymmetry_ratio ?? 2.02).toFixed(2))}&times;</span>
+              <span class="m5b-kpi-lbl">Rasio Beban/Klaim<br><small>Cetak &amp; Terverifikasi</small></span>
+            </div>
+            <div class="m5b-kpi">
+              <span class="m5b-kpi-num">${esc((allBoot.observed_asymmetry_ratio ?? 1.0).toFixed(2))}&times;</span>
+              <span class="m5b-kpi-lbl">Saat <i>Effecten</i> Masuk<br><small>Ilusi Kapitalisasi HTR</small></span>
+            </div>
+            <div class="m5b-kpi">
+              <span class="m5b-kpi-num">${esc(String(strip.named_or_recorded_subjects || 24))} + ${esc(String(strip.archival_silence_unvisumed_deaths || 13))}</span>
+              <span class="m5b-kpi-lbl">Unit-Dot Jiwa (1736–38)<br><small>24 Visum + 13 Silensi</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="m5b-block">
+          <div class="m5b-subhead">
+            <h4>1. Dual-Layer <i>Afschrijving</i> Waterfall &amp; Strip Individu (<i>Anti-Death-Dealing</i>)</h4>
+            <span class="mono-meta">Klik batang atau titik individu untuk membaca kutipan sumber di panel kanan &middot; Arsiran = <code>HTR_UNCHECKED</code></span>
+          </div>
+          <div class="sankey-frame">
+            <svg id="m5bWaterfallUnitDotSvg" width="100%" viewBox="0 0 ${wfW} ${wfH}" role="img" aria-label="Dual-Layer Waterfall pembukuan Salido dan unit-dot individu 20 akta visum plus 13 silensi arsip">
+              <defs>
+                <pattern id="m5bHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.52)" stroke-width="2.2"/>
+                </pattern>
+              </defs>
+              <text x="16" y="20" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="var(--muted)">LAPISAN ATAS &middot; JEMBATAN PEMBUKUAN VOC (RIBU GULDEN PER EPISODE TERPISAH, NON-POOLED)</text>
+              <line x1="36" y1="${zeroY}" x2="${wfW - 24}" y2="${zeroY}" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="28" y="${zeroY + 4}" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">0</text>
+              ${wfBars}
+              <line x1="16" y1="286" x2="${wfW - 16}" y2="286" stroke="var(--line)" stroke-dasharray="4 4" stroke-width="1"/>
+              <text x="16" y="308" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="var(--muted)">LAPISAN BAWAH &middot; 1 FIGUR MANUSIA = 1 JIWA (20 AKTA VISUM = 24 SUBJEK BERNAMA/TERCATAT + 13 SILENSI ARSIP DARI 36 AFSCHRIJVING 1737–1738)</text>
+              ${genderLegendSvg}
+              ${dotElems.join("")}
+              ${grpLabels.join("")}
+              <text x="16" y="572" font-size="10" fill="var(--muted)">Catatan anti-penjumlahan: realokasi 1738 (67 Padang + 172 Batavia per De Boot = 239) dipisahkan dari angka stok 1681 (214), 1682 (244+64), dan 1687 (510).</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="m5b-block">
+          <div class="m5b-subhead">
+            <div>
+              <h4>2. Diverging <i>Counter-Accounting</i> &amp; Kebocoran Kas Tornado (Sensitivitas Bootstrap 10.000&times;)</h4>
+              <p class="box-sub" style="margin:2px 0 0">Kiri (hijau) = penerimaan / aset buku diklaim VOC; Kanan (merah) = beban operasi, susut laut <i>Sillida</i>, defisit, dan kebocoran aparat. Bootstrap 95% CI rasio beban/klaim: <b>${esc(String((activeBoot.bootstrap_ratio_ci95 || [])[0] ?? "—"))}&times;–${esc(String((activeBoot.bootstrap_ratio_ci95 || [])[1] ?? "—"))}&times;</b> (P[beban &gt; klaim] = <b>${esc(((activeBoot.prob_cost_exceeds_claimed || 0) * 100).toFixed(1))}%</b>).</p>
+            </div>
+            <div class="filter-group" id="m5bTornadoSwitch" role="group" aria-label="Filter lapisan epistemik Counter-Accounting Tornado">
+              <button type="button" class="seg-btn ${mode === "ALL" ? "active" : ""}" data-m5b-mode="ALL">Semua Lapisan (${allTor.length})</button>
+              <button type="button" class="seg-btn ${mode === "VERIFIED" ? "active" : ""}" data-m5b-mode="VERIFIED">Cetak &amp; Terverifikasi (${allTor.filter((r) => r.epistemic_layer !== "HTR_UNCHECKED").length})</button>
+            </div>
+          </div>
+          <div class="sankey-frame">
+            <svg id="m5bCounterTornadoSvg" width="100%" viewBox="0 0 ${torW} ${torH}" role="img" aria-label="Diverging Counter-Accounting Tornado membandingkan klaim buku VOC dengan beban dan kebocoran kas">
+              <defs>
+                <pattern id="m5bHatchTor" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.52)" stroke-width="2.2"/>
+                </pattern>
+              </defs>
+              <text x="16" y="26" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--muted)">EPISODE &amp; RUJUKAN SUMBER</text>
+              <line x1="${labelColRight}" y1="14" x2="${labelColRight}" y2="${torH - 14}" stroke="var(--line)" stroke-dasharray="3 3" stroke-width="1"/>
+              <text x="${axisX - 14}" y="26" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d7a64">&larr; KLAIM BUKU VOC (RIBU ƒ)</text>
+              <text x="${axisX + 14}" y="26" text-anchor="start" font-size="10.5" font-weight="700" fill="#b83b35">BEBAN, SUSUT &amp; KEBOCORAN KAS (RIBU ƒ) &rarr;</text>
+              <line x1="${axisX}" y1="40" x2="${axisX}" y2="${torH - 14}" stroke="var(--line-strong)" stroke-width="1.3"/>
+              <text x="${axisX}" y="37" text-anchor="middle" font-size="9" font-family="ui-monospace, monospace" fill="var(--muted)">0</text>
+              ${torRowsSvg}
+            </svg>
+          </div>
+        </div>
+
+        <details class="ak-inline-details">
+          <summary>Biaya Bayangan Non-Gulden &amp; Eksternalitas Tidak Dikonversi (${shadow.length} pos: logistik beras/bir, hadiah pelarian 8 rd, bunga rentenir, piutang 1762, &amp; 23 kasus misconduct)</summary>
+          <div class="ak-disclosure-inner">
+            <p class="box-sub" style="margin-bottom:8px">Pos-pos berikut sengaja <b>tidak dikonversi paksa ke gulden</b> guna menghindari distorsi kurs historis, namun membentuk biaya sosial-koersif nyata di luar neraca tambang.</p>
+            <div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tahun &amp; Kategori</th><th>Pos Biaya Bayangan</th><th>Ukuran Asli Arsip</th><th>Lapisan &amp; Rujukan</th></tr></thead><tbody>${shadowRows}</tbody></table></div>
+          </div>
+        </details>
+      </section>
+    `;
+  }
+
   function renderAkuntansiPanel() {
     const host = $("akuntansiContent");
     if (!host) return;
@@ -2321,6 +2656,8 @@
           </svg>
         </div>
       </section>
+
+      ${renderModel5BCounterAccounting()}
 
       <section id="e1-neraca" class="ak-card">
         <div class="ak-card-head">
@@ -3160,6 +3497,25 @@
         else if (btn.dataset.vid) showRvjSource(btn.dataset.vid);
         else if (btn.dataset.cid) showSettlementSource(btn.dataset.cid);
         else if (btn.dataset.mid) showManifestSource(btn.dataset.mid);
+      });
+    }
+    if ($("akuntansiContent")) {
+      $("akuntansiContent").addEventListener("click", (ev) => {
+        const modeBtn = ev.target.closest("button[data-m5b-mode]");
+        if (modeBtn) {
+          state.m5bTornadoMode = modeBtn.dataset.m5bMode;
+          renderAkuntansiPanel();
+          return;
+        }
+        const unitDot = ev.target.closest("[data-m5b-unit]");
+        if (unitDot) {
+          showVisumUnitSource(unitDot.dataset.m5bUnit);
+          return;
+        }
+        const epNode = ev.target.closest("[data-m5b-ep]");
+        if (epNode) {
+          showModel5BEpisodeSource(epNode.dataset.m5bEp);
+        }
       });
     }
   }

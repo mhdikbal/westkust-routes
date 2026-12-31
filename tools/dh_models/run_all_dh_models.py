@@ -18,6 +18,7 @@ import model2_multilayer_brokerage as m2  # noqa: E402
 import model3_semimarkov_survival as m3  # noqa: E402
 import model4_signed_hawkes_audit as m4  # noqa: E402
 import model5_calculative_enclosure as m5  # noqa: E402
+import model5b_counter_accounting as m5b  # noqa: E402
 import model6_semantic_drift_boomerang as m6  # noqa: E402
 import model8_dyadic_causality_pagaruyung as m8  # noqa: E402
 
@@ -27,6 +28,7 @@ WORKERS = {
     "m3": m3.run,
     "m4": m4.run,
     "m5": m5.run,
+    "m5b": m5b.run,
     "m6": m6.run,
     "m8": m8.run,
 }
@@ -44,7 +46,7 @@ def main() -> None:
     results: dict[str, dict] = {}
     timings: dict[str, float] = {}
 
-    with ProcessPoolExecutor(max_workers=7) as pool:
+    with ProcessPoolExecutor(max_workers=8) as pool:
         futs = {pool.submit(_run_one, k): k for k in WORKERS}
         for fut in as_completed(futs):
             key, res, dt = fut.result()
@@ -52,7 +54,7 @@ def main() -> None:
             timings[key] = dt
             print(f"[OK] {key}: {res['title']} ({dt:.2f}s)")
 
-    ordered = [results[k] for k in ("m1", "m2", "m3", "m4", "m5", "m6", "m8")]
+    ordered = [results[k] for k in ("m1", "m2", "m3", "m4", "m5", "m5b", "m6", "m8")]
     spacy_rep_p = ROOT / "data/research/review/spacy_final_review_report.json"
     south_p = ROOT / "data/research/southern_corridor_htr_sweep.json"
     reg_p = ROOT / "data/research/place_registry/westkust_places_v2.json"
