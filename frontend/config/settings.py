@@ -112,3 +112,32 @@ CSRF_TRUSTED_ORIGINS = [
     for o in os.getenv("CSRF_TRUSTED_ORIGINS", "https://silida.org,https://www.silida.org").split(",")
     if o.strip()
 ]
+
+# Login brute-force & anti-bot hardening defaults
+LOGIN_MIN_FAIL_DELAY_MS = int(os.getenv("LOGIN_MIN_FAIL_DELAY_MS", "350"))
+LOGIN_MIN_FORM_FILL_SECONDS = float(os.getenv("LOGIN_MIN_FORM_FILL_SECONDS", "0.5"))
+LOGIN_FORM_TOKEN_MAX_AGE_SECONDS = int(os.getenv("LOGIN_FORM_TOKEN_MAX_AGE_SECONDS", str(4 * 60 * 60)))
+LOGIN_REQUIRE_FORM_TOKEN = os.getenv("LOGIN_REQUIRE_FORM_TOKEN", "False").lower() == "true"
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "security": {
+            "format": "[%(asctime)s] %(levelname)s %(name)s: %(message)s",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "security",
+        },
+    },
+    "loggers": {
+        "map_app.security": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}

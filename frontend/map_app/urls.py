@@ -2,6 +2,7 @@ from django.urls import path
 from django.urls import re_path
 from django.contrib.auth import views as auth_views
 from . import views
+from .login_security import SecureLoginView
 
 urlpatterns = [
     path("internal/auth-check/", views.internal_auth_check, name="internal_auth_check"),
@@ -54,7 +55,7 @@ urlpatterns = [
     path("riset/penyakit/api/config/", views.enclosure_config, name="penyakit_config_slash"),
     path("linimasa/", views.linimasa, name="linimasa"),
     path("ports/<slug:slug>/", views.port_detail, name="port_detail"),
-    path("accounts/login/", auth_views.LoginView.as_view(template_name="map_app/login.html"), name="login"),
+    path("accounts/login/", SecureLoginView.as_view(), name="login"),
     path("accounts/signout/", views.signout_confirm, name="signout_confirm"),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
 ]

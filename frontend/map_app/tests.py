@@ -3690,3 +3690,201 @@ class GrafV2RouteTests(LoggedInTestCase):
             self.assertEqual(response["X-Content-Type-Options"], "nosniff")
             self.assertIn("private", response["Cache-Control"])
             self.assertIn("no-store", response["Cache-Control"])
+
+
+from django.test import override_settings
+
+
+@override_settings(LOGIN_MIN_FAIL_DELAY_MS=0, LOGIN_MIN_FORM_FILL_SECONDS=0.5)
+class LoginBruteForceAndHardeningTests(TestCase):
+    """Defense-in-depth login security: brute-force lockout, spraying, honeypot, and headers."""
+
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(
+            username="peneliti_sec",
+            password="Strong-Password-Salido-1738!",
+        )
+        self.login_url = reverse("login")
+
+    def test_login_page_sets_no_store_noindex_and_bot_controls(self):
+        response = self.client.get(self.login_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        html = response.content.decode("utf-8")
+        self.assertIn('name="website_url"', html)
+        self.assertIn('name="_lt"', html)
+        self.assertIn('maxlength="256"', html)
+        self.assertNotIn('action="/accounts/login/"', html)
+
+    def test_five_failed_attempts_trigger_429_lockout_and_block_even_valid_creds(self):
+        headers = {"HTTP_CF_CONNECTING_IP": "203.0.113.10"}
+        for attempt in range(1, 5):
+            r = self.client.post(
+                self.login_url,
+                {"username": "peneliti_sec", "password": f"wrong-{attempt}"},
+                **headers,
+            )
+            self.assertEqual(r.status_code, 200, f"attempt {attempt} should not lock yet")
+
+        # 5th failed attempt triggers 15-minute lockout (HTTP 429 + Retry-After)
+        r5 = self.client.post(
+            self.login_url,
+            {"username": "peneliti_sec", "password": "wrong-5"},
+            **headers,
+        )
+        self.assertEqual(r5.status_code, 429)
+        self.assertGreaterEqual(int(r5["Retry-After"]), 60)
+
+        # Subsequent attempt — even with valid password — stays locked until cooldown ends
+        r6 = self.client.post(
+            self.login_url,
+            {"username": "peneliti_sec", "password": "Strong-Password-Salido-1738!"},
+            **headers,
+        )
+        self.assertEqual(r6.status_code, 429)
+        self.assertFalse(r6.wsgi_request.user.is_authenticated)
+
+    def test_successful_login_resets_account_ip_failures(self):
+        headers = {"HTTP_CF_CONNECTING_IP": "203.0.113.20"}
+        for i in range(4):
+            r = self.client.post(
+                self.login_url,
+                {"username": "peneliti_sec", "password": f"wrong-{i}"},
+                **headers,
+            )
+            self.assertEqual(r.status_code, 200)
+
+        ok = self.client.post(
+            self.login_url,
+            {"username": "peneliti_sec", "password": "Strong-Password-Salido-1738!"},
+            **headers,
+        )
+        self.assertEqual(ok.status_code, 302)
+        self.client.logout()
+
+        # After reset, 1 failed attempt should NOT immediately lock out
+        r_after = self.client.post(
+            self.login_url,
+            {"username": "peneliti_sec", "password": "wrong-again"},
+            **headers,
+        )
+        self.assertEqual(r_after.status_code, 200)
+
+    def test_ip_credential_spraying_locks_across_usernames(self):
+        headers = {"HTTP_CF_CONNECTING_IP": "203.0.113.30"}
+        for i in range(9):
+            r = self.client.post(
+                self.login_url,
+                {"username": f"random_user_{i}", "password": "guess"},
+                **headers,
+            )
+            self.assertEqual(r.status_code, 200)
+        # 10th distinct-username guess from same IP hits IP spraying lockout
+        r10 = self.client.post(
+            self.login_url,
+            {"username": "random_user_9", "password": "guess"},
+            **headers,
+        )
+        self.assertEqual(r10.status_code, 429)
+
+    def test_honeypot_blocks_even_valid_credentials(self):
+        r = self.client.post(
+            self.login_url,
+            {
+                "username": "peneliti_sec",
+                "password": "Strong-Password-Salido-1738!",
+                "website_url": "https://spam-bot.example",
+            },
+            HTTP_CF_CONNECTING_IP="203.0.113.40",
+        )
+        self.assertEqual(r.status_code, 400)
+        self.assertFalse(r.wsgi_request.user.is_authenticated)
+
+    def test_tampered_and_instant_form_token_rejected(self):
+        from map_app.login_security import issue_form_token
+
+        r_bad = self.client.post(
+            self.login_url,
+            {
+                "username": "peneliti_sec",
+                "password": "Strong-Password-Salido-1738!",
+                "_lt": "forged:token:value",
+            },
+            HTTP_CF_CONNECTING_IP="203.0.113.50",
+        )
+        self.assertEqual(r_bad.status_code, 400)
+        self.assertFalse(r_bad.wsgi_request.user.is_authenticated)
+
+        # Fresh token submitted instantly (<0.5s) is rejected as bot speed
+        fresh_tok = issue_form_token()
+        r_fast = self.client.post(
+            self.login_url,
+            {
+                "username": "peneliti_sec",
+                "password": "Strong-Password-Salido-1738!",
+                "_lt": fresh_tok,
+            },
+            HTTP_CF_CONNECTING_IP="203.0.113.51",
+        )
+        self.assertEqual(r_fast.status_code, 400)
+        self.assertFalse(r_fast.wsgi_request.user.is_authenticated)
+
+    def test_oversized_password_rejected_before_hashing(self):
+        r = self.client.post(
+            self.login_url,
+            {
+                "username": "peneliti_sec",
+                "password": "A" * 500,
+            },
+            HTTP_CF_CONNECTING_IP="203.0.113.60",
+        )
+        self.assertEqual(r.status_code, 400)
+        self.assertFalse(r.wsgi_request.user.is_authenticated)
+
+    def test_extract_client_ip_only_trusts_proxy_headers_from_trusted_hops(self):
+        from django.test import RequestFactory
+        from map_app.login_security import extract_client_ip
+
+        rf = RequestFactory()
+        # Trusted Docker/loopback proxy -> uses CF-Connecting-IP
+        req_proxy = rf.get(
+            self.login_url,
+            REMOTE_ADDR="172.18.0.2",
+            HTTP_CF_CONNECTING_IP="198.51.100.77",
+        )
+        self.assertEqual(extract_client_ip(req_proxy), "198.51.100.77")
+
+        # Direct untrusted internet peer trying to spoof CF-Connecting-IP -> ignored!
+        req_spoof = rf.get(
+            self.login_url,
+            REMOTE_ADDR="198.51.100.99",
+            HTTP_CF_CONNECTING_IP="203.0.113.1",
+        )
+        self.assertEqual(extract_client_ip(req_spoof), "198.51.100.99")
+
+    def test_unlock_login_command_clears_lockout(self):
+        from django.core.management import call_command
+
+        headers = {"HTTP_CF_CONNECTING_IP": "203.0.113.70"}
+        for i in range(5):
+            self.client.post(
+                self.login_url,
+                {"username": "peneliti_sec", "password": f"bad-{i}"},
+                **headers,
+            )
+        r_locked = self.client.post(
+            self.login_url,
+            {"username": "peneliti_sec", "password": "Strong-Password-Salido-1738!"},
+            **headers,
+        )
+        self.assertEqual(r_locked.status_code, 429)
+
+        call_command("unlock_login", username="peneliti_sec", ip="203.0.113.70")
+        r_ok = self.client.post(
+            self.login_url,
+            {"username": "peneliti_sec", "password": "Strong-Password-Salido-1738!"},
+            **headers,
+        )
+        self.assertEqual(r_ok.status_code, 302)
