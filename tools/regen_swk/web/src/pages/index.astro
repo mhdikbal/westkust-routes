@@ -6,6 +6,7 @@ import RegenIcon from '../components/RegenIcon.astro';
 import RegenMap from '../components/RegenMap.astro';
 import TransitionTimeline from '../components/TransitionTimeline.astro';
 import CouncilAndRadjaAlam from '../components/CouncilAndRadjaAlam.astro';
+import RegenExiledRulersPanel from '../components/RegenExiledRulersPanel.astro';
 import RegenModelsPanel from '../components/RegenModelsPanel.astro';
 import RegenDossierGrid from '../components/RegenDossierGrid.astro';
 import RegenFolioReader from '../components/RegenFolioReader.astro';
@@ -14,8 +15,10 @@ import RegenMiniBlogModal from '../components/RegenMiniBlogModal.astro';
 
 const bundlePath = path.resolve(process.cwd(), '../out/regen_bundle.json');
 const geojsonPath = path.resolve(process.cwd(), '../out/regen_map.geojson');
+const exiledPath = path.resolve(process.cwd(), '../../../data/research/local_rulers_exiled_swk_1660_1790.json');
 const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf-8'));
 const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
+const exiledRulers = JSON.parse(fs.readFileSync(exiledPath, 'utf-8'));
 ---
 
 <BaseLayout
@@ -78,6 +81,7 @@ const mapGeoJson = JSON.parse(fs.readFileSync(geojsonPath, 'utf-8'));
   <TransitionTimeline transitions={bundle.transitions} councilCounts={bundle.models?.local_roles_and_resistance?.council_counts || []} tenureLifelines={bundle.models?.tenure_lifelines || {}} />
   <RegenModelsPanel models={bundle.models} />
   <CouncilAndRadjaAlam councils={bundle.councils} />
+  <RegenExiledRulersPanel exiledData={exiledRulers} />
   <RegenDossierGrid
     elites={bundle.elites}
     transitions={bundle.transitions}

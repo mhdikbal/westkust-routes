@@ -1,0 +1,300 @@
+---
+interface ExiledRecord {
+  exile_id: string;
+  year: number;
+  origin_places: string[];
+  rulers_mentioned: string;
+  destination: string;
+  source_corpus: string;
+  locator: string;
+  epistemic_status: string;
+  cause_summary: string;
+  excerpt: string;
+}
+
+interface Props {
+  exiledData: {
+    meta: {
+      title: string;
+      total_records: number;
+      by_destination: Record<string, number>;
+      by_epistemic_status: Record<string, number>;
+      by_decade: Record<string, number>;
+      by_origin_place: Record<string, number>;
+    };
+    records: ExiledRecord[];
+  };
+}
+
+const { exiledData } = Astro.props;
+const meta = exiledData.meta;
+const records = exiledData.records || [];
+
+// Curate clean initial payload (all verified + all KORPUS_CETAK + top 65 HTR_UNCHECKED = ~124 crisp records)
+const verifiedAndCetak = records.filter(
+  (r) => r.epistemic_status === 'HTR_DIVERIFIKASI_PENELITI' || r.epistemic_status === 'KORPUS_CETAK'
+);
+const htrSlice = records
+  .filter((r) => r.epistemic_status === 'HTR_UNCHECKED')
+  .slice(0, 66);
+const displayRecords = [...verifiedAndCetak, ...htrSlice].sort((a, b) => a.year - b.year);
+
+const destLabels: Record<string, string> = {
+  BATAVIA: 'Batavia',
+  CEYLON: 'Ceylon (Colombo)',
+  KAAP_ROBBEN: 'Tanjung Harapan / P. Robben',
+  EDAM_ONRUST: 'P. Edam / Onrust',
+  LUAR_YURISDIKSI_SWK: 'Luar Yurisdiksi SWK',
+  BATAVIA_ATAU_LAINNYA: 'Batavia / Lainnya',
+};
+
+const decades = Object.entries(meta.by_decade || {}).sort((a, b) => a[0].localeCompare(b[0]));
+const maxDec = Math.max(1, ...decades.map(([, v]) => v));
+const decPts = decades.map(([dec, val], i) => {
+  const x = 44 + (i / Math.max(1, decades.length - 1)) * 692;
+  const y = 112 - Math.round((val / maxDec) * 76);
+  return { dec, val, x, y };
+});
+const polylinePoints = decPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+const places = Object.keys(meta.by_origin_place || {});
+const jsonPayload = JSON.stringify(displayRecords);
+---
+
+<section class="card exiled-panel" id="pembuangan-penguasa" aria-label="Penguasa Lokal yang Dihukum Buang oleh VOC (1660–1790)">
+  <div class="ex-head">
+    <div>
+      <div class="ex-kicker mono">SANKSI POLITIK &amp; PEMBUANGAN · 1660–1790 · KORPUS CETAK &times; HTR OBP &times; 9XXX</div>
+      <h3>Penguasa &amp; Elite Lokal Pantai Barat yang Dihukum Buang oleh VOC</h3>
+      <p class="ex-sub">
+        Sisi koersif dari transisi <em>Panglima &rarr; Regen</em>: ketika <em>Radja, Panglima, Datuk,</em> atau <em>Regenten</em> menolak monopoli atau membangkang, VOC membuang mereka ke <strong>Batavia</strong>, <strong>Ceylon</strong>, <strong>Pulau Edam</strong>, hingga <strong>Tanjung Harapan / Pulau Robben</strong>.
+      </p>
+    </div>
+    <div class="ex-kpis">
+      <div class="ex-kpi"><strong>{meta.total_records}</strong><span>Total Catatan</span></div>
+      <div class="ex-kpi"><strong>{(meta.by_epistemic_status?.KORPUS_CETAK || 0) + (meta.by_epistemic_status?.HTR_DIVERIFIKASI_PENELITI || 0)}</strong><span>Cetak &amp; Verifikasi</span></div>
+      <div class="ex-kpi"><strong>{meta.by_destination?.BATAVIA || 0}</strong><span>Ke Batavia</span></div>
+      <div class="ex-kpi"><strong>{(meta.by_destination?.CEYLON || 0) + (meta.by_destination?.KAAP_ROBBEN || 0)}</strong><span>Ceylon &amp; Kaap/Robben</span></div>
+    </div>
+  </div>
+
+  <!-- Kurva Linimasa Pembuangan Non-Batang (1660s–1770s) -->
+  <div class="ex-curve-box">
+    <div class="ex-curve-title">
+      <span>Gelombang Pembuangan Penguasa Lokal per Dekade (Kurva Kontinuitas, Non-Batang)</span>
+      <span class="mono">Puncak: 1680s (31) · 1730s (25) · 1750s (29, Ulakan 1751)</span>
+    </div>
+    <svg viewBox="0 0 780 144" class="ex-curve-svg" role="img" aria-label="Kurva gelombang pembuangan penguasa lokal 1660s hingga 1770s">
+      <line x1="40" y1="112" x2="740" y2="112" stroke="#d9d1c0" stroke-width="1" />
+      <line x1="40" y1="74" x2="740" y2="74" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="40" y1="36" x2="740" y2="36" stroke="#ebe5d8" stroke-width="1" stroke-dasharray="3 3" />
+      <polyline points={polylinePoints} fill="none" stroke="#a6363c" stroke-width="2.2" />
+      {decPts.map((p) => (
+        <g>
+          <line x1={p.x} y1="112" x2={p.x} y2={p.y} stroke="#d9c6c7" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx={p.x} cy={p.y} r="4.8" fill="#fbfaf7" stroke="#a6363c" stroke-width="2.2" />
+          <text x={p.x} y={p.y - 10} text-anchor="middle" font-size="10" font-weight="700" fill="#1b242c">{p.val}</text>
+          <text x={p.x} y="130" text-anchor="middle" font-size="10" fill="#5c6873">{p.dec}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  <!-- Filter 1 Baris -->
+  <div class="ex-controls">
+    <input type="search" id="exSearchInput" placeholder="Cari tokoh (Datuk Djambak, Radja, Panglima), lokasi, atau NA..." />
+    <select id="exPlaceFilter" aria-label="Filter wilayah asal">
+      <option value="ALL">Semua Wilayah Asal</option>
+      {places.map((pl) => <option value={pl}>{pl}</option>)}
+    </select>
+    <select id="exDestFilter" aria-label="Filter tujuan pembuangan">
+      <option value="ALL">Semua Tujuan Pembuangan</option>
+      {Object.entries(destLabels).map(([k, lbl]) => <option value={k}>{lbl}</option>)}
+    </select>
+    <select id="exEpFilter" aria-label="Filter status epistemik">
+      <option value="ALL">Semua Status Bukti</option>
+      <option value="VERIFIED_OR_CETAK">Korpus Cetak &amp; Terverifikasi</option>
+      <option value="HTR_UNCHECKED">HTR Unchecked</option>
+    </select>
+    <span class="mono ex-meta" id="exMetaCount">{displayRecords.length} catatan ditampilkan</span>
+  </div>
+
+  <div id="exList" class="ex-list"></div>
+</section>
+
+<script define:vars={{ jsonPayload, destLabels }}>
+  (function () {
+    const records = JSON.parse(jsonPayload || '[]');
+    const qEl = document.getElementById('exSearchInput');
+    const plEl = document.getElementById('exPlaceFilter');
+    const dsEl = document.getElementById('exDestFilter');
+    const epEl = document.getElementById('exEpFilter');
+    const metaEl = document.getElementById('exMetaCount');
+    const listEl = document.getElementById('exList');
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      if (!listEl) return;
+      const q = (qEl?.value || '').trim().toLowerCase();
+      const pl = plEl?.value || 'ALL';
+      const ds = dsEl?.value || 'ALL';
+      const ep = epEl?.value || 'ALL';
+
+      const filtered = records.filter((r) => {
+        if (pl !== 'ALL' && !(r.origin_places || []).includes(pl)) return false;
+        if (ds !== 'ALL' && r.destination !== ds) return false;
+        if (ep === 'VERIFIED_OR_CETAK' && r.epistemic_status === 'HTR_UNCHECKED') return false;
+        if (ep === 'HTR_UNCHECKED' && r.epistemic_status !== 'HTR_UNCHECKED') return false;
+        if (q) {
+          const hay = `${r.year} ${r.rulers_mentioned} ${(r.origin_places || []).join(' ')} ${r.destination} ${r.locator} ${r.excerpt}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (metaEl) metaEl.textContent = `Menampilkan ${Math.min(filtered.length, 40)} dari ${filtered.length} catatan`;
+      if (!filtered.length) {
+        listEl.innerHTML = '<p class="ex-empty">Tidak ada catatan pembuangan penguasa lokal yang cocok dengan filter ini.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.slice(0, 40).map((r) => {
+        const isV = r.epistemic_status !== 'HTR_UNCHECKED';
+        const badge = isV
+          ? `<span class="ex-badge ex-badge-ok">${esc(r.epistemic_status.replace(/_/g, ' '))}</span>`
+          : '<span class="ex-badge ex-badge-htr">HTR UNCHECKED</span>';
+        const destLbl = destLabels[r.destination] || r.destination;
+        return `
+          <article class="ex-card">
+            <div class="ex-card-top">
+              <div class="ex-tags">
+                <span class="ex-yr mono">${esc(r.year)}</span>
+                <span class="ex-place">${esc((r.origin_places || []).join(' · '))}</span>
+                <span class="ex-dest">&rarr; ${esc(destLbl)}</span>
+                ${badge}
+              </div>
+              <span class="mono ex-loc">${esc(r.locator)}</span>
+            </div>
+            <div class="ex-rulers">${esc(r.rulers_mentioned)}</div>
+            <details class="ex-more">
+              <summary>Lihat transkrip &amp; konteks pembuangan</summary>
+              <p class="ex-excerpt">${esc(r.excerpt)}</p>
+            </details>
+          </article>
+        `;
+      }).join('');
+    }
+
+    [plEl, dsEl, epEl].forEach((el) => el && el.addEventListener('change', render));
+    if (qEl) qEl.addEventListener('input', render);
+    render();
+  })();
+</script>
+
+<style>
+  .exiled-panel {
+    background: #fcfaf5;
+    border: 1px solid #d9d1c0;
+    border-left: 5px solid #a6363c;
+    margin-top: 20px;
+  }
+  .ex-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .ex-kicker { font-size: 0.72rem; font-weight: 700; color: #a6363c; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .ex-head h3 { margin: 0 0 6px; font-size: 1.2rem; color: #162420; }
+  .ex-sub { margin: 0; max-width: 640px; font-size: 0.85rem; color: var(--ink-soft); }
+  .ex-kpis { display: grid; grid-template-columns: repeat(4, minmax(84px, 1fr)); gap: 8px; }
+  .ex-kpi {
+    background: var(--paper-bright);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .ex-kpi strong { display: block; font-family: var(--serif); font-size: 1.15rem; color: #162420; }
+  .ex-kpi span { font-size: 0.7rem; color: var(--muted); }
+
+  .ex-curve-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 16px 8px;
+    margin-bottom: 16px;
+  }
+  .ex-curve-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #162420;
+    margin-bottom: 6px;
+  }
+  .ex-curve-svg { width: 100%; height: auto; display: block; }
+
+  .ex-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .ex-controls input, .ex-controls select {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #fff;
+  }
+  .ex-controls input { flex: 1 1 220px; }
+  .ex-meta { font-size: 0.76rem; color: var(--muted); margin-left: auto; }
+
+  .ex-list { display: flex; flex-direction: column; gap: 10px; }
+  .ex-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .ex-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .ex-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ex-yr { font-weight: 700; font-size: 0.82rem; color: #162420; }
+  .ex-place { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
+  .ex-dest {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #a6363c;
+    background: rgba(166, 54, 60, 0.09);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ex-badge { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+  .ex-badge-ok { color: #1f6f78; background: rgba(31, 111, 120, 0.12); }
+  .ex-badge-htr { color: #8f5c17; background: rgba(217, 152, 48, 0.16); }
+  .ex-loc { font-size: 0.74rem; color: var(--muted); }
+  .ex-rulers { font-size: 0.88rem; font-weight: 600; color: #162420; margin-bottom: 6px; }
+  .ex-more summary { font-size: 0.78rem; font-weight: 600; color: var(--emerald); cursor: pointer; }
+  .ex-excerpt { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); }
+  .ex-empty { font-size: 0.84rem; color: var(--muted); padding: 12px 0; }
+</style>

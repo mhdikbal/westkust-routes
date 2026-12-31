@@ -1,0 +1,953 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import '../styles/justitie.css';
+
+const bundlePath = path.resolve(process.cwd(), '../out/justitie_bundle.json');
+const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf-8'));
+const clientPayload = JSON.stringify({
+  timeline: bundle.timeline,
+  institutions: bundle.institutions,
+  glossary: bundle.glossary,
+  execution_sites: bundle.execution_sites,
+  models: bundle.models,
+  cases: bundle.cases,
+  morality_lifecycle: bundle.morality_lifecycle,
+});
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raad van Justitie Padang (1681–1781) — Hukum Kolonial Sumatra's Westkust</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <h1>Raad van Justitie Padang</h1>
+        <span class="brand-tag">VOC 1.04.02 &middot; 1681–1781</span>
+      </div>
+      <div class="header-actions">
+        <a class="btn-util" href="../">&larr; Dashboard</a>
+        <a class="btn-util" href="../enclosure/">Enclosure</a>
+        <a class="btn-util" href="../graf/regen/">Regen &amp; Adat</a>
+        <button id="btnToggleHero" class="btn-util" type="button" aria-pressed="true">Ringkasan</button>
+        <button id="btnTheme" class="btn-util" type="button">Tema</button>
+        <a class="btn-util" href="/atlas/accounts/signout/">Keluar</a>
+      </div>
+    </div>
+    <nav class="tab-bar" role="tablist" aria-label="Ruang kerja Raad van Justitie Padang">
+      <div class="tab-bar-inner">
+        <button type="button" role="tab" class="tab-btn active" data-tab="sejarah" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 13.5H14M3.5 13.5V6.5M8 13.5V6.5M12.5 13.5V6.5M2 6.5L8 2.5L14 6.5H2Z"/></svg>
+          1. Sejarah &amp; Kelembagaan
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="peta" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5L6 2L10 3.5L14 2V12.5L10 14L6 12.5L2 14V3.5Z"/><path d="M6 2V12.5M10 3.5V14"/></svg>
+          2. Peta &amp; Spektrum Hukuman
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="perkara" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5H10.5L13 5V13.5H3V2.5Z"/><path d="M5.5 7.5H10.5M5.5 10H9"/></svg>
+          3. Direktori Perkara (1681–1781)
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="moralitas" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5C3.5 10.6 5.4 9.5 8 9.5C10.6 9.5 12.5 10.6 13 13.5"/></svg>
+          4. Moralitas &amp; Daur Hidup
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section id="editorialHero" class="hero-band" aria-label="Ringkasan Hero Raad van Justitie Padang">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="ed-kicker">VOC 1.04.02 &middot; SUMATRA'S WESTKUST &middot; 1663–1785 &middot; HUKUM KOLONIAL &amp; DUALISME ADAT</div>
+        <h2 class="hero-title"><i>Raad van Justitie</i> Padang, <i>Landraad</i> Adat, &amp; Pemidanaan Tambang Salido</h2>
+        <p class="hero-sub">
+          Menelusuri pelembagaan pengadilan kolonial dan hibrida adat hampir dua abad sebelum <em>Reglement</em> 1860–1875 — dari banding pertama <strong>21 Mei 1691</strong> (<code>NA 7620_0151</code>), <em>Concept Instructie</em> <strong>16 Juli 1753</strong>, hingga prosopografi <strong>725 penyebutan pejabat</strong> dan perkara lintas <em>Sillidase Landraad</em> (<code>NA 8577_0060</code>).
+        </p>
+        <div class="hero-search-row">
+          <input type="search" id="heroQuickSearch" placeholder="Cari cepat lintas perkara, pejabat, atau glosarium (Lemanire, Molla van Timor, Claas Nias, Tortuur)..." />
+          <button id="btnHeroJump" class="btn-util" type="button">Cari di Direktori &rarr;</button>
+        </div>
+      </div>
+      <div class="hero-kpis">
+        <button type="button" class="kpi-box kpi-click" data-jump="perkara"><strong>{bundle.meta.counts.verified_verdicts}</strong><span>Vonis Terverifikasi (`inv. 8582`)</span></button>
+        <button type="button" class="kpi-box kpi-click" data-jump="perkara"><strong>{bundle.meta.counts.obp_cases} + {bundle.meta.counts.criminal_9xxx}</strong><span>Perkara OBP &amp; Pidana `9xxx`</span></button>
+        <button type="button" class="kpi-box kpi-click" data-jump="sejarah"><strong>{bundle.meta.counts.prosopography_mentions}</strong><span>Penyebutan Pejabat (1664–1785)</span></button>
+        <button type="button" class="kpi-box kpi-click" data-jump="sejarah"><strong>{bundle.meta.counts.landraad_records}</strong><span>Catatan Sidang Adat &amp; Landraad</span></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <!-- TAB 1: SEJARAH & KELEMBAGAAN (HALAMAN AWAL DEFAULT) -->
+    <section id="panel-sejarah" class="tab-panel" role="tabpanel">
+      <article class="ed-card">
+        <div class="ed-kicker">REVISI HISTORIOGRAFI HUKUM SUMATRA'S WESTKUST &middot; 1663–1785</div>
+        <h2>Sebelum 1833 dan 1875: Peradilan Kolonial &amp; Hibrida Adat di Padang Era VOC</h2>
+        <p class="ed-lead" style="margin-bottom:0">
+          Kajian sejarah hukum Sumatra Barat umumnya menandai pelembagaan pengadilan modern pada masa reorganisasi Hindia Belanda tahun 1833 atau <em>Reglement tot regeling van het regtswezen</em> 1860–1875. Arsip primer <code>NA 1.04.02</code> mencatat garis kelembagaan hampir dua abad lebih awal: pada <strong>21 Mei 1691</strong> (<code>NA 7620_0151</code>), putusan tingkat pertama (<em>ter eerster instantie</em>) di Sumatra's Westkust sudah masuk mekanisme banding (<em>in appel</em>) ke Batavia; pada <strong>1717–1718</strong> (<code>NA 8507_0100</code>), <em>Agtbare Raad van Justitie tot Padang</em> mengirim berkas peradilan terpisah; pada <strong>16 Juli 1753</strong> disusun <em>Concept instructie voor den raad van justitie te Padang</em>; dan sepanjang <strong>1682–1779</strong> elite serta warga lokal secara aktif bersidang dan mengajukan aduan lintas <em>Landraad</em> dan <em>Raad van Justitie</em> Padang.
+        </p>
+      </article>
+
+      <article class="ed-card">
+        <div class="ed-kicker">LINIMASA KELEMBAGAAN &middot; KLIK TONGGAK UNTUK RUJUKAN ARSIP</div>
+        <h3>Linimasa Pendirian &amp; Evolusi <em>Raad van Justitie</em> Padang (1663–1781)</h3>
+        <div id="timelineTrack" class="tl-track">
+          {bundle.timeline.map((item: any, idx: number) => (
+            <button type="button" class={`tl-node${idx === 0 ? ' active' : ''}`} data-tl-idx={idx}>
+              <div class="tl-period">{item.period}</div>
+              <div class="tl-title">{item.title}</div>
+              <div class="tl-refs">{item.refs.split(';')[0]}</div>
+            </button>
+          ))}
+        </div>
+        <div id="timelineDetail" class="tl-detail">
+          <strong>{bundle.timeline[0].period} — {bundle.timeline[0].title}:</strong> {bundle.timeline[0].summary}
+          <div class="mono muted" style="margin-top:6px;font-size:11.5px">Rujukan: {bundle.timeline[0].refs} &middot; Status: {bundle.timeline[0].epistemic_status}</div>
+        </div>
+      </article>
+
+      <div class="grid-2">
+        <article class="ed-card">
+          <div class="ed-kicker">STRUKTUR KELEMBAGAAN &middot; KLIK JABATAN UNTUK DAFTAR PEJABAT 1664–1785</div>
+          <h3>Struktur Kelembagaan &amp; Alur Sidang Padang</h3>
+          <div id="chartInstitution" class="dyn-box"></div>
+          <div id="roleDetail" class="role-detail">
+            <strong>{bundle.institutions[0].role}</strong> — <span class="muted">{bundle.institutions[0].holder}</span>
+            <p style="margin:6px 0">{bundle.institutions[0].function}</p>
+            <div class="mono muted" style="font-size:11.5px">Pejabat tercatat (1664–1785):</div>
+            <ul>
+              {bundle.institutions[0].officials.map((o: string) => <li>{o}</li>)}
+            </ul>
+          </div>
+        </article>
+
+        <article class="ed-card">
+          <div class="ed-kicker">PERAN DI PADANG &amp; KAMUS ISTILAH HUKUM VOC</div>
+          <h3>Empat Fungsi Utama &amp; Glosarium Hukum</h3>
+          <ul class="func-list">
+            <li class="func-item"><span class="func-num">01</span><div><strong>Disiplin Aparat &amp; Garnisun VOC:</strong> Penuntutan korupsi, <em>morshandel</em>, desersi, dan pelanggaran jabatan (<code>28</code> folio degradasi/potong gaji).</div></li>
+            <li class="func-item"><span class="func-num">02</span><div><strong>Kontrol Biopolitik Budak (<em>Lijfeigenen</em>):</strong> Perkara pembunuhan, pelarian, dan pencurian aset Kompeni dengan durasi sidang cepat <code>14–26 hari</code> (<code>inv. 8582</code>).</div></li>
+            <li class="func-item"><span class="func-num">03</span><div><strong>Penyitaan &amp; Sentralisasi Pos Luar:</strong> Menerima tersangka dari Cingkuk, Salido, Barus, Pariaman, dan Air Haji; mengirim komisi <em>in loco</em> (<code>NA 8507_0145</code>).</div></li>
+            <li class="func-item"><span class="func-num">04</span><div><strong>Aduan Lokal &amp; Batas Adat:</strong> Menangani aduan lintas-lembaga seperti <em>Ampat Suku Sungai Pagu</em> &amp; sumpah <em>Sillidase Landraad</em> (<code>NA 8577_0057–0061</code>; lihat detail dewan adat di <a href="../graf/regen/">laman Regen</a>).</div></li>
+          </ul>
+          <div class="controls-row">
+            <input type="search" id="glossSearch" placeholder="Cari istilah hukum (Exhibitum, Tortuur, Geledebraakt, Ketting)..." />
+            <select id="glossCluster" aria-label="Filter klaster glosarium">
+              <option value="ALL">Semua Klaster (20)</option>
+              <option value="ACARA_SIDANG">Acara Sidang</option>
+              <option value="KITAB_HUKUM">Kitab Hukum</option>
+              <option value="HUKUMAN">Jenis Hukuman</option>
+              <option value="SUBJEK_HUKUM">Subjek Hukum</option>
+            </select>
+          </div>
+          <div style="max-height:290px;overflow:auto">
+            <table class="gloss-table">
+              <thead><tr><th>Istilah</th><th>Makna &amp; Rujukan Arsip</th></tr></thead>
+              <tbody id="glossBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- LEMBAGA PERADILAN ADAT & DUALISME HUKUM (LANDRAAD PANTAI BARAT) -->
+      <article class="ed-card" id="lembaga-adat">
+        <div class="ed-kicker">DUALISME HUKUM &middot; 136 CATATAN LANDRAAD &amp; REGENTEN (1669–1780)</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px">
+          <h3 style="margin:0">Lembaga Peradilan Adat (<em>Landraad</em>) &amp; Friksi Yurisdiksi dengan <em>Raad van Justitie</em></h3>
+          <a class="btn-util" href="../graf/regen/#council-and-radja-alam">Lihat 16 Dewan Adat Lengkap di /regen &rarr;</a>
+        </div>
+        <p class="muted" style="margin:0 0 14px;font-size:13.5px">
+          VOC tidak memonopoli peradilan sendirian. Berdasarkan <em>Art. 11 Renovatie der Contracten</em> (<code>NA 7620_0285</code>, 1692), perkara Eropa, Tionghoa, dan budak Kompeni masuk ke <em>Raad van Justitie</em> Padang, sedangkan perkara antar-pribumi di luar batas benteng ditangani dewan negeri (<em>Landraad</em>) yang bersidang dengan adat dan sumpah Al-Qur'an.
+        </p>
+        <div class="strat-grid">
+          <div class="strat-card">
+            <h4>1. <i>Sillidase Landraad</i> (8 Penghulu Salido)</h4>
+            <p style="margin:0 0 6px">Dipimpin <strong>Panglima / Orang Kaya Sri Nara</strong> (1719–1750, <code>NA 8509_0042, 8550_0347</code>) lalu <strong>Panglima Radja Pinto Langit</strong>, Wakil <em>Radja Hindal</em>, &amp; <strong>8 Penghulu</strong> (<em>Radja Darat, Sindo Palauwang, Simporno Batoea, Radja Kitjel, Southan Langit, Datoe Bandhara, Bandhara Caijo, Radja Moeda</em> — 11 cap, <code>NA 8577_0060</code>).</p>
+            <div class="mono muted" style="font-size:11px">Sumpah adat saksi Surantiah 17 Jul 1779 &rarr; dikirim ke RvJ Padang; sententie 1735 (NA 8530_0593).</div>
+          </div>
+          <div class="strat-card">
+            <h4>2. <i>Padangse / Algemenen Landraad</i></h4>
+            <p style="margin:0 0 6px">Dewan sekutu setia (<em>trouw gebleve bondgenoten</em>) beranggotakan <em>Panglima Radja</em>, <em>Datuk Bendahara Maharadja</em>, &amp; 12 Penghulu Padang. Memutus denda <code>200 Rds</code> yang dibagikan ke para <em>Regenten</em> (<code>NA 8492_0213/0238</code>) serta suksesi matrilineal kemenakan <em>Paduka Radja</em> &rarr; <em>Radja Lingam</em> (<code>NA 8525_0059/0108</code>).</p>
+            <div class="mono muted" style="font-size:11px">NA 7619_0359 (1687); NA 8488_0047 (1682); NA 8507_0117 (1717–18).</div>
+          </div>
+          <div class="strat-card">
+            <h4>3. <i>Barossen</i> &amp; <i>Tarusan–Bayang Landraad</i></h4>
+            <p style="margin:0 0 6px">Di utara, <strong>Barossen Landraad</strong> bersidang bersama <em>Gezaghebber</em> De Klerk mengadili <em>Soutan Pakke</em> (<code>NA 8532_0323</code>, 1736). Di selatan, <strong>Landraad Tarusan–Bayang</strong> mengesahkan kontrak tertulis melalui <strong>sumpah di atas Al-Qur'an</strong> (<em>op den Alcoran besweeren</em>, <code>NA 8488_0467</code>, 1682).</p>
+            <div class="mono muted" style="font-size:11px">NA 8488_0467 (1682); NA 8532_0323 (1736).</div>
+          </div>
+          <div class="strat-card">
+            <h4>4. Friksi Adat vs. VOC &amp; Aduan Hulu (1735 &amp; 1779)</h4>
+            <p style="margin:0 0 6px"><strong>Benturan 1735:</strong> VOC mengecam vonis lunak denda adat <em>Landraad</em> sebagai <em>wanschickelijk gewijsde</em> dan menuntut pembatalan agar diganti eksekusi mati (<code>NA 8530_0161/0580</code>). <strong>Aduan 1779:</strong> <em>Ampat Suku Sungai Pagu</em> mengadu via Cingkuk agar pembunuh warganya diadili di Padang (<code>NA 8577_0061</code>).</p>
+            <div class="mono muted" style="font-size:11px">NA 8530_0161 (1735); NA 8577_0057–0061 (1779).</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- KITAB HUKUM ACARA, UNDANG-UNDANG & YURISPRUDENSI -->
+      <article class="ed-card" id="kitab-hukum">
+        <div class="ed-kicker">KITAB HUKUM ACARA, UNDANG-UNDANG &amp; YURISPRUDENSI</div>
+        <h3>Rujukan Hukum Romawi-Belanda, Peraturan VOC &amp; Hukum Adat di Padang</h3>
+        <div class="strat-grid">
+          {(bundle.legal_codes || []).map((lc: any) => (
+            <div class="strat-card">
+              <div class="mono muted" style="font-size:10.5px;margin-bottom:3px">{lc.role}</div>
+              <h4>{lc.title}</h4>
+              <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:5px">{lc.author}</div>
+              <p style="margin:0">{lc.usage_padang}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: PETA & PEMODELAN PEMIDANAAN -->
+    <section id="panel-peta" class="tab-panel" role="tabpanel" hidden>
+      <article class="ed-card">
+        <div class="ed-kicker">GEOGRAFI HUKUM &amp; PEMIDANAAN</div>
+        <h3>Peta Ruang Sidang, Penjara, Pulau Pisang &amp; Tambang Kerja Paksa Salido</h3>
+        <p class="muted" style="margin:0 0 12px;font-size:13px">Klik penanda lokasi untuk melihat fungsi hukum dan perkara kunci, termasuk jalur pembuangan kerja paksa lintas-Nusantara ke Tambang Salido dan Batavia.</p>
+        <div id="justitieMap" class="map-box" style="height:420px"></div>
+      </article>
+
+      <article class="ed-card">
+        <div class="ed-kicker">AUDIT KUANTITATIF KORPUS PENUH (N = {bundle.models?.execution_appeal_audit?.total_modeled_cases || bundle.cases.length} PERKARA TERDEDUPLIKASI)</div>
+        <h3>Total Jenis Pemidanaan, Pelaksanaan Hukuman Mati &amp; Mekanisme Banding ke Batavia</h3>
+        <div class="kpi-strip" style="margin-bottom:16px">
+          {Object.entries(bundle.models?.execution_appeal_audit?.by_severity_tier || {}).map(([tier, cnt]: [string, any]) => (
+            <div class="kpi-box"><strong>{cnt}</strong><span>{tier}</span></div>
+          ))}
+        </div>
+        <div class="grid-2-eq">
+          <div class="strat-card">
+            <h4>Hukuman Mati: Dilaksanakan vs. Batal / Wafat ({bundle.models?.execution_appeal_audit?.death_penalty_audit?.total_death_cases || 0} Perkara Tingkat 5)</h4>
+            <p style="margin:0 0 6px"><strong>Dilaksanakan:</strong></p>
+            <ul style="margin:0 0 8px;padding-left:18px;font-size:12.5px">
+              {(bundle.models?.execution_appeal_audit?.death_penalty_audit?.executed_confirmed_examples || []).map((x: string) => <li>{x}</li>)}
+            </ul>
+            <p style="margin:0 0 4px"><strong>Wafat / Dibatalkan / Dibebaskan:</strong></p>
+            <ul style="margin:0;padding-left:18px;font-size:12.5px">
+              {(bundle.models?.execution_appeal_audit?.death_penalty_audit?.non_executed_or_altered_examples || []).map((x: string) => <li>{x}</li>)}
+            </ul>
+          </div>
+          <div class="strat-card">
+            <h4>Banding (<i>In Appel</i>) &amp; Rujukan ke <i>Raad van Justitie</i> Batavia ({bundle.models?.execution_appeal_audit?.appeal_batavia_audit?.total_appeal_or_batavia_linked || 0} Berkas Bertaut)</h4>
+            <p style="margin:0 0 10px;font-size:13px">{bundle.models?.execution_appeal_audit?.appeal_batavia_audit?.mechanism_summary}</p>
+            <div class="mono muted" style="font-size:11.5px">Rujukan kunci: NA 7620_0151 (banding 21 Mei 1691, vonis Westkust dibatalkan Batavia) · NA 8488_0030 (gerenvojeert) · NA 8507_0100 (surat tertutup RvJ Padang → Batavia).</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ed-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px">
+          <div>
+            <div class="ed-kicker">PEMODELAN PYTHON &amp; SPACY &middot; KORPUS PENUH ({bundle.cases.length} PERKARA)</div>
+            <h3 id="modelChartTitle" style="margin:0 0 4px">Model J2: Perbandingan Berat Pemidanaan per Kelompok (Skala 1–5) &amp; Uji Permutasi 10.000&times;</h3>
+            <p id="modelChartSub" class="muted" style="margin:0;font-size:13px">Memuat hasil pemodelan penuh...</p>
+          </div>
+          <div class="controls-row" style="margin:0">
+            <button type="button" class="btn-util model-switch active" data-model="J2">J2 &middot; Beeswarm (N={bundle.cases.length})</button>
+            <button type="button" class="btn-util model-switch" data-model="J1">J1 &middot; CA Biplot</button>
+            <button type="button" class="btn-util model-switch" data-model="J3">J3 &middot; Jejaring Interaktif</button>
+          </div>
+        </div>
+        <div id="chartSunburst" class="dyn-box" style="height:410px"></div>
+        <div id="j3NodeInspector" class="role-detail" hidden></div>
+      </article>
+
+      <article class="ed-card">
+        <div class="ed-kicker">STRATIFIKASI HUKUMAN KOLONIAL &amp; MEKANISME PERSIDANGAN</div>
+        <h3>Perbedaan Hukuman: Orang Eropa, Orang Rantai, Budak &amp; Pribumi/Tionghoa</h3>
+        <div class="strat-grid">
+          {bundle.stratification.map((s: any) => (
+            <div class="strat-card">
+              <h4>{s.group}</h4>
+              <p style="margin:0 0 8px">{s.typical}</p>
+              <div class="mono muted" style="font-size:11.5px">{s.example}</div>
+            </div>
+          ))}
+        </div>
+        <details class="pd-more" style="margin-top:16px">
+          <summary>Lihat potret jumlah tahanan (1687–1739) &amp; durasi putusan terverifikasi (1757)</summary>
+          <div class="grid-2-eq" style="margin-top:12px">
+            <div>
+              <strong>Potret Kohort Tahanan (Gevangenen &amp; Kettinggangers):</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
+                {bundle.mechanics.prisoner_snapshots.map((p: any) => (
+                  <li><code>{p.year}</code> · <strong>{p.qty} {p.term}</strong> ({p.locator})</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <strong>Durasi Putusan Nyata (`inv. 8582`, HTR_DIVERIFIKASI_PENELITI):</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
+                {bundle.mechanics.verified_durations.map((d: any) => (
+                  <li><strong>{d.case}</strong> ({d.inv}): {d.duration_note}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- TAB 3: DIREKTORI PERKARA (1681–1781) -->
+    <section id="panel-perkara" class="tab-panel" role="tabpanel" hidden>
+      <article class="ed-card">
+        <div class="ed-kicker">DIREKTORI PERKARA &amp; VONIS &middot; PROGRESSIVE DISCLOSURE</div>
+        <h3>Perkara <em>Raad van Justitie</em> Padang &amp; Tambang Pemidanaan Salido (1681–1781)</h3>
+        <p class="muted" style="margin:0 0 14px;font-size:13px">{bundle.meta.epistemic_note}</p>
+        <div class="controls-row">
+          <input type="search" id="caseSearch" placeholder="Cari nama terdakwa (Lemanire, Silameh, Molla van Timor, Coridon, Simadang), inv., atau vonis..." />
+          <select id="caseStatusFilter" aria-label="Filter status terdakwa">
+            <option value="ALL">Semua Kelompok Terdakwa</option>
+            <option value="Budak / Nias">Budak / Nias</option>
+            <option value="Budak / Nusantara">Budak / Nusantara</option>
+            <option value="Orang Rantai / Nusantara">Orang Rantai / Nusantara</option>
+            <option value="Orang Eropa">Orang Eropa</option>
+            <option value="Elite / Warga Lokal">Elite / Warga Lokal</option>
+          </select>
+          <select id="caseEpFilter" aria-label="Filter status epistemik">
+            <option value="ALL">Semua Status Epistemik</option>
+            <option value="HTR_DIVERIFIKASI_PENELITI">HTR Diverifikasi Peneliti</option>
+            <option value="RUJUKAN_BUKU_SEKUNDER">Rujukan Buku Sekunder (1717)</option>
+            <option value="HTR_UNCHECKED">HTR Unchecked</option>
+          </select>
+          <span id="caseMetaCount" class="mono muted" style="font-size:12px"></span>
+        </div>
+        <div id="caseList" class="pd-list"></div>
+      </article>
+    </section>
+
+    <!-- TAB 4: MORALITAS & DAUR HIDUP -->
+    <section id="panel-moralitas" class="tab-panel" role="tabpanel" hidden>
+      <article class="ed-card">
+        <div class="ed-kicker">MORALITAS, PERGUNDIKAN, AMORAL, MABUK, JUDI &amp; DAUR HIDUP</div>
+        <h3>Pengawasan Moralitas Kolonial, Pergundikan &amp; <em>Weeskamer</em></h3>
+        <p class="ed-lead" style="margin-bottom:14px">
+          Di luar perkara pidana berat, yurisdiksi moral VOC di Padang dan Cingkuk mengatur relasi intim kolonial (pergundikan/<em>bijzit</em> &amp; <em>manumissie</em> dari <code>83</code> berkas <em>Testamenten</em>), tindak amoral (<em>sodomie</em> &amp; kekerasan seksual anak), konsumsi <em>arak</em>/mabuk, judi &amp; sabung ayam, serta nasib anak campuran (<em>mixtiezen</em>) di bawah <em>Weeskamer</em> dan <em>Diaconie</em>.
+        </p>
+        <div class="controls-row">
+          <input type="search" id="morSearch" placeholder="Cari Candasa, Sietjie, Anna Sophia, Lebrun, Mixtiezen, Weeskamer, sabung ayam..." />
+          <select id="morCatFilter" aria-label="Filter kategori moralitas">
+            <option value="ALL">Semua Kategori Moralitas &amp; Daur Hidup</option>
+            <option value="PERGUNDIKAN_MANUMISSIE">Pergundikan &amp; Manumissie</option>
+            <option value="AMORAL_SEKSUALITAS">Amoral &amp; Kekerasan Seksual</option>
+            <option value="JUDI_MABUK">Judi, Sabung Ayam &amp; Mabuk</option>
+            <option value="MIXTIEZEN_WEESKAMER">Mixtiezen, Weeskamer &amp; Daur Hidup</option>
+          </select>
+          <span id="morMetaCount" class="mono muted" style="font-size:12px"></span>
+        </div>
+        <div id="morList" class="pd-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script define:vars={{ clientPayload }}>
+    (function () {
+      const DATA = JSON.parse(clientPayload);
+      let activeTab = 'sejarah';
+      let instChart = null;
+      let sunChart = null;
+      let mapObj = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function epBadge(status) {
+        const st = String(status || 'HTR_UNCHECKED');
+        if (st.includes('DIVERIFIKASI') || st.includes('CETAK')) return `<span class="ep-badge ep-verified">${esc(st.replace(/_/g, ' '))}</span>`;
+        if (st.includes('SEKUNDER')) return `<span class="ep-badge ep-book">RUJUKAN BUKU SEKUNDER</span>`;
+        return `<span class="ep-badge ep-htr">HTR UNCHECKED</span>`;
+      }
+
+      function cssVar(name, fb) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
+      }
+
+      function switchTab(tabId) {
+        activeTab = tabId;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const on = b.dataset.tab === tabId;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.hidden = p.id !== `panel-${tabId}`;
+        });
+        setTimeout(() => {
+          if (tabId === 'sejarah') renderInstitutionChart();
+          if (tabId === 'peta') { renderMap(); renderSunburst(); }
+        }, 45);
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      // Theme toggle
+      const btnTheme = document.getElementById('btnTheme');
+      if (btnTheme) {
+        btnTheme.addEventListener('click', () => {
+          const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+          setTimeout(() => {
+            if (activeTab === 'sejarah') renderInstitutionChart();
+            if (activeTab === 'peta') renderSunburst();
+          }, 50);
+        });
+      }
+
+      // Interactive timeline nodes
+      document.querySelectorAll('.tl-node').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.tlIdx || 0);
+          const item = DATA.timeline[idx];
+          if (!item) return;
+          document.querySelectorAll('.tl-node').forEach((n) => n.classList.toggle('active', n === btn));
+          const box = document.getElementById('timelineDetail');
+          if (box) {
+            box.innerHTML = `<strong>${esc(item.period)} — ${esc(item.title)}:</strong> ${esc(item.summary)}
+              <div class="mono muted" style="margin-top:6px;font-size:11.5px">Rujukan: ${esc(item.refs)} &middot; Status: ${esc(item.epistemic_status)}</div>`;
+          }
+        });
+      });
+
+      // Interactive ECharts Institutional Graph (Tab 1)
+      function showRoleDetail(roleId) {
+        const inst = DATA.institutions.find((x) => x.id === roleId);
+        const box = document.getElementById('roleDetail');
+        if (!inst || !box) return;
+        box.innerHTML = `<strong>${esc(inst.role)}</strong> — <span class="muted">${esc(inst.holder)}</span>
+          <p style="margin:6px 0">${esc(inst.function)}</p>
+          <div class="mono muted" style="font-size:11.5px">Pejabat tercatat (1664–1785):</div>
+          <ul>${inst.officials.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>`;
+      }
+
+      function renderInstitutionChart() {
+        if (typeof window.echarts === 'undefined') return;
+        const el = document.getElementById('chartInstitution');
+        if (!el || el.offsetParent === null) return;
+        if (!instChart) {
+          instChart = window.echarts.init(el, null, { renderer: 'canvas' });
+          instChart.on('click', (p) => {
+            if (p.data && p.data.roleId) showRoleDetail(p.data.roleId);
+          });
+        }
+        const ink = cssVar('--ink', '#1b242c');
+        const surf = cssVar('--surface', '#ffffff');
+        const line = cssVar('--line-strong', '#c9c0ae');
+        instChart.setOption({
+          tooltip: { trigger: 'item', confine: true, formatter: (p) => p.data?.tip || esc(p.name) },
+          series: [{
+            type: 'graph',
+            layout: 'none',
+            roam: false,
+            symbol: 'roundRect',
+            edgeSymbol: ['none', 'arrow'],
+            edgeSymbolSize: 8,
+            label: { show: true, color: ink, fontSize: 11.5, fontWeight: 600, lineHeight: 15 },
+            data: [
+              { name: 'President\n(Commandeur / Gezaghebber)', x: 260, y: 40, symbolSize: [215, 46], roleId: 'PRESIDENT', itemStyle: { color: surf, borderColor: '#1f6f78', borderWidth: 2 }, tip: 'Klik untuk daftar President 1670–1785' },
+              { name: 'Fiscaal\n(Penuntut Pro Fisco)', x: 85, y: 155, symbolSize: [155, 46], roleId: 'FISCAAL', itemStyle: { color: surf, borderColor: '#b86b25', borderWidth: 1.6 }, tip: 'Klik untuk daftar Fiscaal 1683–1767' },
+              { name: 'Gecommitteerde\nLeden (Hakim)', x: 260, y: 155, symbolSize: [145, 46], roleId: 'GECOMMITTEERDE_LEDEN', itemStyle: { color: surf, borderColor: line, borderWidth: 1.5 }, tip: 'Klik untuk daftar Hakim Pemeriksa' },
+              { name: 'Secretaris\nvan Justitie', x: 425, y: 155, symbolSize: [130, 46], roleId: 'SECRETARIS', itemStyle: { color: surf, borderColor: line, borderWidth: 1.5 }, tip: 'Klik untuk daftar Secretaris 1664–1785' },
+              { name: 'Geweldiger\n(Sipir Benteng)', x: 175, y: 270, symbolSize: [140, 44], roleId: 'GEWELDIGER', itemStyle: { color: surf, borderColor: line, borderWidth: 1.5 }, tip: 'Klik untuk daftar Geweldiger 1692–1768' },
+              { name: 'Scherpregter\n(Algojo: Claas Nias)', x: 345, y: 270, symbolSize: [155, 44], roleId: 'SCHERPREGTER', itemStyle: { color: surf, borderColor: '#a6363c', borderWidth: 1.6 }, tip: 'Claas Nias (NA 8526_0240)' },
+              { name: 'Banding:\nRvJ Batavia', x: 595, y: 95, symbolSize: [120, 44], itemStyle: { color: surf, borderColor: '#3d5a80', borderWidth: 1.4, borderType: 'dashed' }, tip: 'Banding resmi sejak 21 Mei 1691 (NA 7620_0151)' },
+              { name: 'Batas Adat:\nSillidase Landraad', x: 595, y: 220, symbolSize: [130, 46], itemStyle: { color: surf, borderColor: '#3b7a57', borderWidth: 1.4, borderType: 'dashed' }, tip: '8 Penghulu Salido + Panglima (NA 8577_0060)' },
+            ],
+            links: [
+              { source: 'President\n(Commandeur / Gezaghebber)', target: 'Fiscaal\n(Penuntut Pro Fisco)' },
+              { source: 'President\n(Commandeur / Gezaghebber)', target: 'Gecommitteerde\nLeden (Hakim)' },
+              { source: 'President\n(Commandeur / Gezaghebber)', target: 'Secretaris\nvan Justitie' },
+              { source: 'Gecommitteerde\nLeden (Hakim)', target: 'Geweldiger\n(Sipir Benteng)' },
+              { source: 'Gecommitteerde\nLeden (Hakim)', target: 'Scherpregter\n(Algojo: Claas Nias)' },
+              { source: 'Secretaris\nvan Justitie', target: 'Banding:\nRvJ Batavia', lineStyle: { type: 'dashed', color: '#3d5a80' } },
+              { source: 'Secretaris\nvan Justitie', target: 'Batas Adat:\nSillidase Landraad', lineStyle: { type: 'dashed', color: '#3b7a57' } },
+            ],
+            lineStyle: { color: line, width: 1.6, curveness: 0.08 },
+          }],
+        }, true);
+        instChart.resize();
+      }
+
+      // Glossary filter (Tab 1)
+      function renderGlossary() {
+        const q = (document.getElementById('glossSearch')?.value || '').trim().toLowerCase();
+        const cl = document.getElementById('glossCluster')?.value || 'ALL';
+        const body = document.getElementById('glossBody');
+        if (!body) return;
+        const rows = DATA.glossary.filter((g) => {
+          if (cl !== 'ALL' && g.cluster !== cl) return false;
+          if (q && !`${g.term} ${g.meaning_id} ${g.archival_example}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        body.innerHTML = rows.map((g) => `
+          <tr>
+            <td><strong>${esc(g.term)}</strong></td>
+            <td>${esc(g.meaning_id)}<div class="mono muted" style="font-size:11px;margin-top:3px">${esc(g.archival_example)}</div></td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('glossSearch')?.addEventListener('input', renderGlossary);
+      document.getElementById('glossCluster')?.addEventListener('change', renderGlossary);
+
+      // Hero collapse & quick cross-corpus search
+      const btnHero = document.getElementById('btnToggleHero');
+      const heroBand = document.getElementById('editorialHero');
+      if (btnHero && heroBand) {
+        btnHero.addEventListener('click', () => {
+          heroBand.hidden = !heroBand.hidden;
+          btnHero.setAttribute('aria-pressed', heroBand.hidden ? 'false' : 'true');
+        });
+      }
+      document.querySelectorAll('.kpi-click[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+      });
+      function runHeroJump() {
+        const q = (document.getElementById('heroQuickSearch')?.value || '').trim();
+        const caseQ = document.getElementById('caseSearch');
+        if (caseQ) caseQ.value = q;
+        renderCases();
+        switchTab('perkara');
+      }
+      document.getElementById('btnHeroJump')?.addEventListener('click', runHeroJump);
+      document.getElementById('heroQuickSearch')?.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') runHeroJump();
+      });
+
+      // Leaflet 2D Map (Tab 2 — Instant OSM locally, CARTO API Key in production)
+      function renderMap() {
+        if (typeof window.L === 'undefined') return;
+        const el = document.getElementById('justitieMap');
+        if (!el || el.offsetParent === null) return;
+        if (!mapObj) {
+          mapObj = window.L.map(el).setView([-0.65, 100.05], 7);
+          (async function resolveBasemap() {
+            let cartoKey = '';
+            const isLocal = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+            if (!isLocal) {
+              for (const cfgUrl of ['/atlas/riset/graf/api/config', '../graf/api/config', '../api/config', '/api/config']) {
+                try {
+                  const resp = await fetch(cfgUrl, { cache: 'no-store' });
+                  if (resp.ok) {
+                    const cfg = await resp.json();
+                    if (cfg && cfg.carto_basemap_key) { cartoKey = String(cfg.carto_basemap_key).trim(); break; }
+                  }
+                } catch (_) {}
+              }
+            }
+            const osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+            if (isLocal && !cartoKey) {
+              window.L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(mapObj);
+              return;
+            }
+            const styleName = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark_all' : 'light_all';
+            const keySuffix = cartoKey ? `?key=${encodeURIComponent(cartoKey)}` : '';
+            const cartoUrl = `https://{s}.basemaps.cartocdn.com/${styleName}/{z}/{x}/{y}{r}.png${keySuffix}`;
+            const layer = window.L.tileLayer(cartoUrl, {
+              attribution: '&copy; CARTO &copy; OpenStreetMap contributors',
+              subdomains: 'abcd',
+              maxZoom: 19,
+            });
+            layer.on('tileerror', () => {
+              if (!mapObj._osmFallback) {
+                mapObj._osmFallback = true;
+                window.L.tileLayer(osmUrl, { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18 }).addTo(mapObj);
+              }
+            });
+            layer.addTo(mapObj);
+          })();
+
+          const padang = [-0.9595, 100.3585];
+          [
+            { to: [-0.9965, 100.3355], col: '#b86b25' },
+            { to: [-1.3260, 100.5690], col: '#3d5a80' },
+            { to: [-1.3350, 100.5540], col: '#3b7a57' },
+            { to: [-0.6267, 100.1200], col: '#a6363c' },
+            { to: [-0.6950, 100.1850], col: '#455a64' },
+            { to: [2.0080, 98.4040], col: '#3b7a57' },
+            { to: [-1.2250, 100.4950], col: '#3b7a57' },
+            { to: [-1.6950, 100.7850], col: '#3b7a57' },
+            { to: [-1.4850, 101.0700], col: '#3b7a57' },
+          ].forEach((r) => {
+            window.L.polyline([padang, r.to], { color: r.col, weight: 1.8, dashArray: '5 5', opacity: 0.7 }).addTo(mapObj);
+          });
+
+          const colMap = {
+            PENGADILAN_PENJARA: '#1f6f78',
+            EKSEKUSI: '#a6363c',
+            PAJANGAN_MAYAT: '#b86b25',
+            PENAL_MINE: '#3d5a80',
+            POS_ADUAN_LANDRAAD: '#3b7a57',
+            BANDING_PEMBUANGAN: '#455a64',
+          };
+          DATA.execution_sites.forEach((s) => {
+            const col = colMap[s.kind] || '#1f6f78';
+            window.L.circleMarker([s.lat, s.lng], {
+              radius: 8, fillColor: col, color: '#ffffff', weight: 2, fillOpacity: 0.92,
+            }).addTo(mapObj).bindPopup(
+              `<strong>${esc(s.name)}</strong><br/><span style="font-size:12px">${esc(s.legal_function)}</span><br/><em style="font-size:11px">${esc((s.key_cases || []).join(' · '))}</em>`
+            );
+          });
+        }
+        setTimeout(() => mapObj && mapObj.invalidateSize(), 160);
+      }
+
+      // 3 Dynamic Python+spaCy Models (J2 Beeswarm, J1 CA Biplot, J3 Jurisdiction Network — ZERO bar charts!)
+      let activeModel = 'J2';
+      document.querySelectorAll('.model-switch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeModel = btn.dataset.model || 'J2';
+          document.querySelectorAll('.model-switch').forEach((b) => b.classList.toggle('active', b === btn));
+          renderSunburst();
+        });
+      });
+
+      function renderSunburst() {
+        if (typeof window.echarts === 'undefined' || !DATA.models) return;
+        const el = document.getElementById('chartSunburst');
+        if (!el || el.offsetParent === null) return;
+        if (!sunChart) {
+          sunChart = window.echarts.init(el, null, { renderer: 'canvas' });
+          sunChart.on('click', (p) => {
+            if (activeModel === 'J3' && p.dataType === 'node' && p.data) {
+              renderJ3Inspector(p.data);
+            }
+          });
+        }
+        const j3Insp = document.getElementById('j3NodeInspector');
+        if (j3Insp) j3Insp.hidden = activeModel !== 'J3';
+
+        function renderJ3Inspector(node) {
+          if (!j3Insp) return;
+          const nm = String(node.name || '').replace(/\n/g, ' ');
+          const kwMap = {
+            'Sungai Pagu': 'simadang',
+            'Cingkuk': 'chinco',
+            'Tambang Salido': 'salido',
+            'Pariaman': 'priaman',
+            'Sillidase Landraad': 'landraad',
+            'Padangse': 'landraad',
+            'Raad van Justitie Padang': '8582',
+            'Van Leeuwen': 'leeuwen',
+            'Statuten': 'statuten',
+            'Batavia': 'batavia',
+          };
+          const kw = Object.entries(kwMap).find(([k]) => nm.includes(k))?.[1] || '';
+          const matched = DATA.cases.filter((c) => !kw || `${c.defendant} ${c.summary_id} ${c.excerpt_nl} ${c.source_ref}`.toLowerCase().includes(kw));
+          j3Insp.hidden = false;
+          j3Insp.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+              <strong>Simpul Dipilih: ${esc(nm)} (${matched.length} perkara bertaut)</strong>
+              <button type="button" class="btn-util" id="btnJ3Jump">Buka di Direktori Perkara &rarr;</button>
+            </div>
+            <p style="margin:6px 0">${esc(node.detail || '')}</p>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px">
+              ${matched.slice(0, 4).map((c) => `<li><code>${esc(c.year)}</code> · <strong>${esc(c.defendant)}</strong> — ${esc(c.verdict_class)} <span class="mono muted">(${esc(c.source_ref)})</span></li>`).join('')}
+            </ul>
+          `;
+          document.getElementById('btnJ3Jump')?.addEventListener('click', () => {
+            const q = document.getElementById('caseSearch');
+            if (q) q.value = kw;
+            renderCases();
+            switchTab('perkara');
+          });
+        }
+        const ink = cssVar('--ink', '#1b242c');
+        const muted = cssVar('--muted', '#5c6873');
+        const line = cssVar('--line', '#e2dcd0');
+        const surf = cssVar('--surface', '#ffffff');
+        const titleEl = document.getElementById('modelChartTitle');
+        const subEl = document.getElementById('modelChartSub');
+
+        if (activeModel === 'J2') {
+          const j2 = DATA.models.j2_severity_beeswarm;
+          if (titleEl) titleEl.textContent = 'Model J2: Perbandingan Berat Pemidanaan per Kelompok (Skala 1–5) & Uji Permutasi 10.000×';
+          if (subEl) subEl.innerHTML = `Setiap titik = 1 perkara nyata (<b>titik penuh</b> = terverifikasi/buku, <b>titik kosong</b> = HTR unchecked, <b>berlian hitam ◆</b> = rata-rata kelompok). Selisih Budak (<code>${j2.group_stats[3].mean}</code>) vs. Elite/Lokal (<code>${j2.group_stats[0].mean}</code>): <strong>+${j2.perm_budak_vs_lokal.diff_mean} tingkat (p = ${j2.perm_budak_vs_lokal.p_value})</strong>.`;
+
+          const colBySev = { 1: '#455a64', 2: '#3d5a80', 3: '#b86b25', 4: '#c85a32', 5: '#a6363c' };
+          const rangeLines = j2.group_stats.map((g) => {
+            const xs = j2.dots.filter((d) => d.group === g.group).map((d) => d.severity);
+            return [g.y_idx, Math.min(...xs), Math.max(...xs)];
+          });
+
+          sunChart.setOption({
+            tooltip: {
+              trigger: 'item',
+              confine: true,
+              formatter: (p) => {
+                const d = p.data;
+                if (!d || !d.label) return '';
+                return `<strong>${esc(d.label)}</strong><br/>Tahun: <b>${esc(d.year)}</b> &middot; ${esc(d.group)}<br/>Vonis: <b>${esc(d.verdict)}</b> (Tingkat ${d.severity}/5)<br/><span style="font-size:11px;opacity:.8">${esc(d.source_ref)} &middot; ${esc(d.epistemic_status)}</span>`;
+              },
+            },
+            legend: { top: 0, left: 0, textStyle: { color: ink, fontSize: 11.5 } },
+            grid: { left: 215, right: 48, top: 38, bottom: 54 },
+            xAxis: {
+              type: 'value',
+              min: 0.65,
+              max: 5.45,
+              interval: 1,
+              name: 'Tingkat Keparahan Pemidanaan (1 = paling ringan → 5 = hukuman mati)',
+              nameLocation: 'middle', nameGap: 32,
+              nameTextStyle: { color: muted, fontSize: 11 },
+              axisLabel: {
+                color: ink, fontSize: 11, fontWeight: 600,
+                formatter: (v) => ({ 1: '1 · Denda/Sita', 2: '2 · Pembuangan', 3: '3 · Cambuk', 4: '4 · Rantai/Salido', 5: '5 · Eksekusi Mati' }[v] || ''),
+              },
+              splitLine: { lineStyle: { color: line, type: 'dashed' } },
+            },
+            yAxis: {
+              type: 'value',
+              min: -0.55,
+              max: 3.55,
+              interval: 1,
+              axisLabel: {
+                color: ink, fontSize: 11.8, fontWeight: 600,
+                formatter: (v) => {
+                  const gs = j2.group_stats[v];
+                  return gs ? `${gs.group} (n=${gs.n})` : '';
+                },
+              },
+              axisLine: { show: false },
+              axisTick: { show: false },
+              splitLine: { lineStyle: { color: line } },
+            },
+            series: [
+              {
+                name: 'Rentang Min–Maks',
+                type: 'custom',
+                silent: true,
+                renderItem: (params, api) => {
+                  const y = api.coord([0, api.value(0)])[1];
+                  const x1 = api.coord([api.value(1), 0])[0];
+                  const x2 = api.coord([api.value(2), 0])[0];
+                  return { type: 'line', shape: { x1, y1: y, x2, y2: y }, style: { stroke: '#c9c0ae', lineWidth: 2.5 } };
+                },
+                data: rangeLines,
+              },
+              {
+                name: 'Perkara (1 titik = 1 berkas)',
+                type: 'scatter',
+                symbolSize: 10.5,
+                data: j2.dots.map((d) => ({
+                  ...d,
+                  value: [d.x, d.y],
+                  itemStyle: {
+                    color: d.epistemic_status === 'HTR_UNCHECKED' ? surf : colBySev[d.severity],
+                    borderColor: colBySev[d.severity],
+                    borderWidth: 2,
+                  },
+                })),
+              },
+              {
+                name: 'Rata-rata Kelompok (◆)',
+                type: 'scatter',
+                symbol: 'diamond',
+                symbolSize: 16,
+                silent: true,
+                label: {
+                  show: true,
+                  position: 'top',
+                  distance: 6,
+                  formatter: (p) => `rata-rata ${p.data.value[0]}`,
+                  color: ink,
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                },
+                data: j2.group_stats.map((g) => ({
+                  value: [g.mean, g.y_idx],
+                  itemStyle: { color: '#1b242c', borderColor: '#fff', borderWidth: 1.5 },
+                })),
+              },
+            ],
+          }, true);
+        } else if (activeModel === 'J1') {
+          const j1 = DATA.models.j1_correspondence_analysis;
+          if (titleEl) titleEl.textContent = `Model J1: Correspondence Analysis (Biplot 2D Asimetri Pemidanaan, N = ${j1.n_cases})`;
+          if (subEl) subEl.innerHTML = `Uji Chi-Square: <strong>&chi;&sup2; = ${j1.chi2}</strong> (df = ${j1.df}), <strong>Cram&eacute;r's V = ${j1.cramers_v}</strong>, <strong>p = ${j1.p_value_perm5000}</strong> (5.000&times; permutasi) &middot; Total inersia 2 dimensi: <strong>${(j1.dim1_var_pct + j1.dim2_var_pct).toFixed(1)}%</strong>.`;
+
+          sunChart.setOption({
+            tooltip: {
+              trigger: 'item',
+              confine: true,
+              formatter: (p) => `<strong>${esc(p.data.name)}</strong> (${p.data.kind})<br/>Jumlah: <b>${p.data.n} perkara</b><br/>Dim 1: ${p.data.value[0]} &middot; Dim 2: ${p.data.value[1]}`,
+            },
+            legend: { top: 0, left: 0, textStyle: { color: ink } },
+            grid: { left: 60, right: 44, top: 40, bottom: 48 },
+            xAxis: {
+              type: 'value',
+              name: `Dimensi 1 (${j1.dim1_var_pct}% inersia)`,
+              nameLocation: 'middle', nameGap: 26,
+              axisLabel: { color: muted }, splitLine: { lineStyle: { color: line, type: 'dashed' } },
+            },
+            yAxis: {
+              type: 'value',
+              name: `Dimensi 2 (${j1.dim2_var_pct}% inersia)`,
+              axisLabel: { color: muted }, splitLine: { lineStyle: { color: line, type: 'dashed' } },
+            },
+            series: [
+              {
+                name: 'Status Terdakwa (Lingkaran)',
+                type: 'scatter',
+                symbol: 'circle',
+                symbolSize: (v, p) => Math.max(14, Math.min(34, 12 + Math.sqrt(p.data.n) * 3.2)),
+                label: { show: true, position: 'top', formatter: (p) => p.data.name, color: '#1f6f78', fontSize: 11.5, fontWeight: 700 },
+                itemStyle: { color: '#1f6f78', borderColor: '#fff', borderWidth: 1.5 },
+                data: j1.row_points.map((r) => ({ ...r, value: [r.x, r.y] })),
+              },
+              {
+                name: 'Kategori Pemidanaan (Berlian)',
+                type: 'scatter',
+                symbol: 'diamond',
+                symbolSize: (v, p) => Math.max(14, Math.min(32, 12 + Math.sqrt(p.data.n) * 3.0)),
+                label: { show: true, position: 'bottom', formatter: (p) => p.data.name, color: '#a6363c', fontSize: 11, fontWeight: 600 },
+                itemStyle: { color: '#a6363c', borderColor: '#fff', borderWidth: 1.5 },
+                data: j1.col_points.map((c) => ({ ...c, value: [c.x, c.y] })),
+              },
+            ],
+          }, true);
+        } else {
+          const j3 = DATA.models.j3_jurisdiction_network;
+          if (titleEl) titleEl.textContent = 'Model J3: Jejaring Yurisdiksi Pos Luar, Landraad Adat, Kitab Hukum & Banding Batavia (Klik Simpul)';
+          if (subEl) subEl.textContent = 'Klik simpul mana saja di bawah untuk membuka detail peran, jumlah perkara bertaut dari korpus penuh, dan pintasan langsung ke Direktori Perkara.';
+          if (j3.nodes && j3.nodes.length) renderJ3Inspector(j3.nodes[6]);
+
+          sunChart.setOption({
+            tooltip: {
+              trigger: 'item',
+              confine: true,
+              formatter: (p) => p.dataType === 'edge'
+                ? `<strong>${esc(p.data.source.replace(/\n/g, ' '))}</strong> &rarr; <strong>${esc(p.data.target.replace(/\n/g, ' '))}</strong><br/>${esc(p.data.label || '')}`
+                : `<strong>${esc(p.data.name.replace(/\n/g, ' '))}</strong><br/>${esc(p.data.detail || '')}`,
+            },
+            series: [{
+              type: 'graph',
+              layout: 'none',
+              roam: false,
+              symbol: 'roundRect',
+              symbolSize: [148, 46],
+              edgeSymbol: ['none', 'arrow'],
+              edgeSymbolSize: 8,
+              label: { show: true, color: ink, fontSize: 10.8, fontWeight: 600, lineHeight: 14 },
+              edgeLabel: { show: true, fontSize: 9.5, color: muted, formatter: (p) => p.data.label || '' },
+              data: j3.nodes.map((n) => ({
+                ...n,
+                itemStyle: { color: surf, borderColor: n.color, borderWidth: 2 },
+              })),
+              links: j3.links.map((l) => ({
+                ...l,
+                lineStyle: { color: '#9aa5b1', width: 1.6, curveness: 0.1 },
+              })),
+            }],
+          }, true);
+        }
+        sunChart.resize();
+      }
+
+      // Case Directory (Tab 3)
+      function renderCases() {
+        const q = (document.getElementById('caseSearch')?.value || '').trim().toLowerCase();
+        const st = document.getElementById('caseStatusFilter')?.value || 'ALL';
+        const ep = document.getElementById('caseEpFilter')?.value || 'ALL';
+        const list = document.getElementById('caseList');
+        const meta = document.getElementById('caseMetaCount');
+        if (!list) return;
+        const rows = DATA.cases.filter((c) => {
+          if (st !== 'ALL' && c.status_group !== st) return false;
+          if (ep !== 'ALL' && c.epistemic_status !== ep) return false;
+          if (q && !`${c.year} ${c.defendant} ${c.offense} ${c.verdict_class} ${c.source_ref} ${c.summary_id} ${c.excerpt_nl}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (meta) meta.textContent = `${rows.length} perkara ditampilkan`;
+        list.innerHTML = rows.map((c) => `
+          <article class="pd-card">
+            <div class="pd-top">
+              <div class="pd-meta">
+                <span class="pd-yr">${esc(c.year)}</span>
+                <span class="pd-pill">${esc(c.status_group)}</span>
+                <span class="pd-pill">${esc(c.verdict_class)}</span>
+                ${epBadge(c.epistemic_status)}
+              </div>
+              <span class="mono muted" style="font-size:11.5px">${esc(c.source_ref)}</span>
+            </div>
+            <div class="pd-title">${esc(c.defendant)} <span class="muted" style="font-weight:400">&middot; ${esc(c.offense)}</span></div>
+            <p class="pd-summary">${esc(c.summary_id)}</p>
+            <details class="pd-more">
+              <summary>Lihat transkrip Belanda &amp; catatan arsip</summary>
+              <p class="pd-excerpt">${esc(c.excerpt_nl)}</p>
+            </details>
+          </article>
+        `).join('');
+      }
+      document.getElementById('caseSearch')?.addEventListener('input', renderCases);
+      document.getElementById('caseStatusFilter')?.addEventListener('change', renderCases);
+      document.getElementById('caseEpFilter')?.addEventListener('change', renderCases);
+
+      // Morality & Lifecycle (Tab 4)
+      function renderMorality() {
+        const q = (document.getElementById('morSearch')?.value || '').trim().toLowerCase();
+        const cat = document.getElementById('morCatFilter')?.value || 'ALL';
+        const list = document.getElementById('morList');
+        const meta = document.getElementById('morMetaCount');
+        if (!list) return;
+        const catNames = {
+          PERGUNDIKAN_MANUMISSIE: 'Pergundikan & Manumissie',
+          AMORAL_SEKSUALITAS: 'Amoral & Seksualitas',
+          JUDI_MABUK: 'Judi, Sabung Ayam & Mabuk',
+          MIXTIEZEN_WEESKAMER: 'Mixtiezen & Weeskamer',
+        };
+        const rows = DATA.morality_lifecycle.filter((m) => {
+          if (cat !== 'ALL' && m.category !== cat) return false;
+          if (q && !`${m.year} ${m.title} ${m.locator} ${m.summary} ${m.excerpt}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (meta) meta.textContent = `${rows.length} catatan ditampilkan`;
+        list.innerHTML = rows.map((m) => `
+          <article class="pd-card">
+            <div class="pd-top">
+              <div class="pd-meta">
+                <span class="pd-yr">${esc(m.year || '—')}</span>
+                <span class="pd-pill">${esc(catNames[m.category] || m.category)}</span>
+                ${epBadge(m.epistemic_status)}
+              </div>
+              <span class="mono muted" style="font-size:11.5px">${esc(m.locator)}</span>
+            </div>
+            <div class="pd-title">${esc(m.title)}</div>
+            <p class="pd-summary">${esc(m.summary)}</p>
+            <details class="pd-more">
+              <summary>Lihat transkrip &amp; rujukan</summary>
+              <p class="pd-excerpt">${esc(m.excerpt)}</p>
+            </details>
+          </article>
+        `).join('');
+      }
+      document.getElementById('morSearch')?.addEventListener('input', renderMorality);
+      document.getElementById('morCatFilter')?.addEventListener('change', renderMorality);
+
+      window.addEventListener('resize', () => {
+        if (instChart) instChart.resize();
+        if (sunChart) sunChart.resize();
+      });
+
+      // Initial render (Tab 1 default!)
+      renderGlossary();
+      renderCases();
+      renderMorality();
+      setTimeout(renderInstitutionChart, 80);
+    })();
+  </script>
+</body>
+</html>

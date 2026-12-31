@@ -1,0 +1,12 @@
+{
+  "name": "justitie-padang-web",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --port 4325",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build"
+  },
+  "dependencies": {
+    "astro": "^4.16.18"
+  }
+}

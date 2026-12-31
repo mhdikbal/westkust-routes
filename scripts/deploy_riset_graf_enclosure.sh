@@ -32,9 +32,10 @@ test -f "$ROOT_DIR/tools/enclosure_salido/web/data/model5c_enclave_expansion.jso
 test -f "$ROOT_DIR/tools/enclosure_salido/web/js/enclave_v5c.js"
 test -f "$ROOT_DIR/tools/diaspora_minang/web/dist/index.html"
 test -f "$ROOT_DIR/tools/penyakit_swk/web/dist/index.html"
+test -f "$ROOT_DIR/tools/justitie_padang/web/dist/index.html"
 
 echo "==> 2. Preparing target directories on $PROD_USER_HOST"
-ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi/data' '$PROD_REPO/astro-dist/atlas/riset/surat/data' '$PROD_REPO/astro-dist/atlas/riset/diaspora' '$PROD_REPO/astro-dist/atlas/riset/penyakit' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1/data' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1/vendor' && if [ -f '$PROD_REPO/astro-dist/atlas/riset/index.html' ] && [ ! -f '$PROD_REPO/astro-dist/atlas/riset/index.html.bak.20261231' ]; then cp '$PROD_REPO/astro-dist/atlas/riset/index.html' '$PROD_REPO/astro-dist/atlas/riset/index.html.bak.20261231'; fi"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "mkdir -p '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi/data' '$PROD_REPO/astro-dist/atlas/riset/surat/data' '$PROD_REPO/astro-dist/atlas/riset/diaspora' '$PROD_REPO/astro-dist/atlas/riset/penyakit' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/justitie' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1/data' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1/vendor' && if [ -f '$PROD_REPO/astro-dist/atlas/riset/index.html' ] && [ ! -f '$PROD_REPO/astro-dist/atlas/riset/index.html.bak.20261231' ]; then cp '$PROD_REPO/astro-dist/atlas/riset/index.html' '$PROD_REPO/astro-dist/atlas/riset/index.html.bak.20261231'; fi"
 
 echo "==> 2b. Syncing Dashboard Riset (/atlas/riset/)"
 rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
@@ -90,6 +91,11 @@ rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/enclosure_salido/web/" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/enclosure/"
 
+echo "==> 4b. Syncing Standalone Raad van Justitie Padang (/atlas/riset/justitie/)"
+rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
+  "$ROOT_DIR/tools/justitie_padang/web/dist/" \
+  "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/justitie/"
+
 echo "==> 5. Syncing Ranji 3D v2 (/atlas/riset/ranji-3d/) & preserving Ranji 3D v1 (/atlas/riset/ranji-3d-v1/)"
 rsync -avz --delete -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$ROOT_DIR/tools/ranji_3d_v2/web/dist/" \
@@ -111,7 +117,7 @@ rsync -avz -e "ssh -o BatchMode=yes -p $PROD_PORT -i $PROD_KEY" \
   "$PROD_USER_HOST:$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1/vendor/"
 
 echo "==> 6. Setting read permissions & reloading voc_nginx"
-ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/index.html' '$PROD_REPO/astro-dist/atlas/riset/styles.css' '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi' '$PROD_REPO/astro-dist/atlas/riset/surat' '$PROD_REPO/astro-dist/atlas/riset/diaspora' '$PROD_REPO/astro-dist/atlas/riset/penyakit' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
+ssh "${SSH_OPTS[@]}" "$PROD_USER_HOST" "chmod -R a+rX '$PROD_REPO/astro-dist/atlas/riset/index.html' '$PROD_REPO/astro-dist/atlas/riset/styles.css' '$PROD_REPO/astro-dist/atlas/riset/graf' '$PROD_REPO/astro-dist/atlas/riset/etnografi' '$PROD_REPO/astro-dist/atlas/riset/surat' '$PROD_REPO/astro-dist/atlas/riset/diaspora' '$PROD_REPO/astro-dist/atlas/riset/penyakit' '$PROD_REPO/astro-dist/atlas/riset/enclosure' '$PROD_REPO/astro-dist/atlas/riset/justitie' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d' '$PROD_REPO/astro-dist/atlas/riset/ranji-3d-v1' && cd '$PROD_REPO' && docker compose exec -T nginx nginx -t && docker compose exec -T nginx nginx -s reload"
 
 echo "==> 7. Live HTTPS smoke checks"
 curl -sI https://silida.org/atlas/api/health | head -n 5
@@ -129,4 +135,5 @@ curl -sI https://silida.org/atlas/riset/penyakit/ | head -n 5
 curl -sI https://silida.org/atlas/riset/ranji-3d/ | head -n 5
 curl -sI https://silida.org/atlas/riset/ranji-3d-v1/ | head -n 5
 curl -sI https://silida.org/atlas/riset/enclosure/ | head -n 5
+curl -sI https://silida.org/atlas/riset/justitie/ | head -n 5
 echo "Deploy finished."
