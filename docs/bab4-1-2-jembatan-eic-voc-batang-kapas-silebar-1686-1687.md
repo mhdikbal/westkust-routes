@@ -141,15 +141,25 @@ Penemuan korespondensi `8492_0171–0172` membuka celah kritik sumber yang sanga
 
 ---
 
-## 8. Status Celah Arsip & Panduan Pemesanan Scan Penuh `BL IOR/G/35/2` (29 Agustus 1686)
+## 8. Prolog Fiskal–Akuntansi `1685`, Status Celah Arsip (`inv. 11256`), & Panduan `BL IOR/G/35/2`
 
-### A. Status Celah Arsip (Zenodo `11209325` vs NA Den Haag & British Library)
+### A. Prolog Fiskal–Akuntansi `1685` (Kampanye Joan van Leene → *Enclosure Enclave Salido*)
+Untuk menjaga fokus penelitian **akuntansi kritis (*Enclosure Enclave Salido*)** tanpa melebar menjadi narasi sejarah militer, transkrip penuh kampanye Joan van Leene (`Maret–Mei 1685`, `HTR_BELUM_DIVERIFIKASI_CITRA`) dihimpun terpisah pada [transkrip-htr-kampanye-joan-van-leene-1685-enclosure-salido.md](file:///Users/ladangid/Documents/wsl-recovery/naro/westkust-routes/docs/transkrip-htr-kampanye-joan-van-leene-1685-enclosure-salido.md). Empat mekanisme pembukuan-ekstraktif langsung melatari krisis Batang Kapas–Salido `1686–1687`:
+1. **Beban pada Rekening *Gerechtigheid* (`8681_0215–0216`, `0325`):** Pengerahan ke Air Haji (`600 rx` kain *uijtkoops* + pinjaman senjata VOC & `1.000 rx` modal pribadi Panglima Radja) serta mobilisasi `> 1.500` laskar di Salido dibebankan dengan pos *verstrecking op reekening van geregtigheijt*.
+2. **Sita–Lelang *Vendurol* & Asimetri Utang (`8681_0325–0326`):** Harta Sultan Indrapura di Salido dilelang lewat *Maleijtse Inventaris ende Vendurol* (`ƒ 1.122.4.3`: `10` budak `256 rx`, `30` kerbau `80 rx`, `2` meriam tembaga `ƒ 114.4.3`), sementara saldo *gerechtigheid* Indrapura sejak `1 Jul 1683` (`ƒ 3.112.2.8`) dan Majutta (`ƒ 165` neto setelah potongan *Natib Moeda* `ƒ 822.15`) langsung disita untuk kompensasi biaya perang (*vereffening*) — namun **utang lama Sultan sebesar `ƒ 3.427.10.–`** (`ƒ 3.300` + `42 rx / ƒ 126`) tetap dipertahankan aktif (*onwedersprekelijk schuld*).
+3. **Eksklusi Monopoli Garam & *Gerechtigheid* Pulau (`8490_0324–0325`, `0363`):** Surat pembelaan Sultan Muhammad Syah (`18 Sep 1685`) menuding monopoli *sout negotie* hanya di antara Commandeur & Panglima Radja serta penahanan hak *gerechtigheid* pulau selama beberapa musim sebagai akar pecahnya aliansi Indrapura ke EIC.
+4. **Anomali Audit Kas *Negotieboecken* (`8492_0186`):** Remonstrantie Fiskaal Cornelis de Vries (`4 Mar 1687`) mencatat pengeluaran tunai `500 rx` untuk pelayaran *Hoogergeest* ke Batang Kapas serta pos pembayaran kepada Panglima Radja & para penghulu yang disangkal penerimanya (*dat deselve ontkennen*), menunjukkan perlunya kritik audit internal terhadap pembukuan VOC sendiri.
+
+### B. Status Celah Arsip (Zenodo `11209325` vs NA Den Haag & British Library)
 - **Zenodo `11209325`:** Seluruh berkas teks VOC utama (`HTR results VOC TXT.zip` = `2.013` berkas, termasuk 13 pecahan non-numerik `7872A/B`, `8770.7z`, `9013–9015`, `9524`; dan `Oost-Indische Testamenten TXT.zip` = `51` berkas `6847–6897`) sudah lengkap di lokal, disertai `ijsberg train-val.xlsx` dan 2 XML *ground truth* relevan (`8495_0137`, `8536_0014`). Tidak ada berkas wajib Zenodo yang belum diunduh.
 - **Celah di luar Zenodo yang masih terbuka:**
   1. **British Library (`BL IOR/G/35/2`):** Surat **Samuel Potts dari Indrapura tanggal 29 Agustus 1686** kepada Bencoolen / Benjamin Bloome (naskah penuh belum tersedia *open access*; baru tersedia kutipan lewat Veevers 2020 hlm. 197 fn. 84).
-  2. **Nationaal Archief Den Haag (`1.04.02` di luar batch `7527–9540`):** `inv. 1369` (Thomas de Lima 1681), `inv. 2287` (1734), `inv. 4858` (1723–1725), `inv. 4862` (t.t.), `inv. 11255` (1684–1685), dan `inv. 11257` (*Binnewijzend* 1732), plus citra digital asli `inv. 8492 ff. 0166–0176` untuk verifikasi grafis HTR.
+  2. **Nationaal Archief Den Haag (`1.04.02` di luar batch `7527–9540`):**
+     - **`inv. 11256` (*Kopie-dagregister van Joan van Mechelen ... Padang Capas, 1686*):** berada di luar batch Zenodo dan pada situs resmi Nationaal Archief **belum memiliki transkripsi HTR resmi** (masih menunggu transkripsi manual / pembacaan citra langsung).
+     - ***Daghregister* harian Joan van Leene `1684–1685` (`8681_0206` No. 4, `0207` No. 13, `0320` No. 7):** tercatat di daftar isi kiriman Padang, tetapi naskah harian mentahnya tidak ikut terjilid dalam berkas HTR `8681.zip` maupun `8490.zip`.
+     - **Inventaris lain di luar batch:** `inv. 1369` (Thomas de Lima 1681), `inv. 2287` (1734), `inv. 4858` (1723–1725), `inv. 4862` (t.t.), `inv. 11255` (1684–1685), dan `inv. 11257` (*Binnewijzend* 1732), plus citra digital asli `inv. 8492 ff. 0153–0176` & `8681_0325–0332` untuk verifikasi grafis HTR.
 
-### B. Tautan Resmi & Draf Pemesanan Scan Penuh via British Library Digitisation Services
+### C. Tautan Resmi & Draf Pemesanan Scan Penuh via British Library Digitisation Services
 - **Portal Pemesanan Resmi:** `https://www.bl.uk/digitisation` (*British Library Digitisation Services — Online Digitisation Order Form*).
 - **Katalog Verifikasi Shelfmark:** `https://searcharchives.bl.uk/` (cari `IOR/G/35/2` dalam seri `GB 59 IOR/G/35`).
 

@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" agent="WestkustRoutes-HLD-EN">
+  <diagram id="hld-voc-swk-en" name="HLD Architecture (EN)">
+    <mxGraphModel dx="1600" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="940">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="H1" value="1. HEURISTICS&#10;Multi-Stream Source Discovery" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="350" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="H2" value="2. SOURCE CRITICISM&#10;External (IIIF/PAGE-XML) &amp; Internal (Bias/Linkage)" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="20" width="360" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="H3" value="3. INTERPRETATION&#10;Epistemic Stratification &amp; Verification Gates" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#fef9c3;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="830" y="20" width="350" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="H4" value="4. HISTORIOGRAPHY&#10;Reproducible Web Atlas &amp; Journal Outputs" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="20" width="360" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" value="1. Multi-Stream Historical Corpora (1515–1811)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="350" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="2. Deterministic Processing Engine (Python + Rust)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="360" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="3. Epistemic Provenance &amp; Quality Gates" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=2;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="830" y="100" width="350" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" value="4. Interactive Atlas &amp; Journal Outputs" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="100" width="360" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" value="VOC OBP HTR (NL-HaNA 1.04.02)&#10;1,055,539 pages (2,012 ZIPs, 1681–1780)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="L1">
+          <mxGeometry x="20" y="70" width="310" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="Oost-Indische Testamenten&#10;53,370 pages (51 ZIPs, 576 Sumatra hits)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="L1">
+          <mxGeometry x="20" y="215" width="310" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" value="Printed VOC &amp; GLOBALISE v2&#10;DR · GM · CD · Plakaatboek · 1.03M lines" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="L1">
+          <mxGeometry x="20" y="350" width="310" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" value="Pre-VOC Europe &amp; Parallel Witnesses&#10;1515–1621 (6 corpora) · EIC · EAP/KITLV · Tambo" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="L1">
+          <mxGeometry x="20" y="500" width="310" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" value="Python ETL, NLP &amp; Record Linkage&#10;rapidfuzz (&gt;=78) · PAGE-XML (74 p., 835 bigrams)&#10;Bayesian Spatial + Fellegi-Sunter (107 Cannot-Link)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="L2">
+          <mxGeometry x="20" y="85" width="320" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="7 Computational DH Models (m1–m6, m8)&#10;A(e) · Capture-Recapture · P(0|k)&#10;Tripartite Network · Enclosure · Dyadic Causality" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="L2">
+          <mxGeometry x="20" y="275" width="320" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="R1" value="Rust Static Bundlers&#10;regen_bundler · ranji_3d_compiler&#10;Deterministic JSON / GeoJSON / Shards" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff7ed;strokeColor=#c2410c;strokeWidth=1.5;" vertex="1" parent="L2">
+          <mxGeometry x="20" y="480" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="G1" value="4-Tier Epistemic Provenance Contract&#10;• Printed Primary (KORPUS_CETAK)&#10;• HTR / IIIF-Inspected&#10;• EIC Parallel Witness&#10;• Indigenous Tradition (Tambo)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="L3">
+          <mxGeometry x="20" y="105" width="310" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="G2" value="Automated &amp; Human Verification Gates&#10;• 88/88 Python+Rust Tests · 0 CONFIRMED Leaks&#10;• 12 NA IIIF Folios (2200px, 10 ink fixes)&#10;• Crossref &amp; OpenAlex DOI Retraction Audit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="L3">
+          <mxGeometry x="20" y="345" width="310" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="W1" value="Production Atlas (silida.org/atlas/riset/)&#10;Ranji 3D (MapLibre) · Graf v2.1.1&#10;Panglima -&gt; Regen (/regen/) · Enclosure Salido" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="L4">
+          <mxGeometry x="20" y="115" width="320" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="J1" value="Journal Submission Package (v5 EN/ID)&#10;DOCX · BibTeX · 7 Figures (300 DPI)&#10;JSON/CSV Replication Pack" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="L4">
+          <mxGeometry x="20" y="355" width="320" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="C1" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="C2" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="C3" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="C4" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="P1" target="P2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="P2" target="R1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="P2" target="G1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="R1" target="G2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="G1" target="G2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="G2" target="W1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="G2" target="J1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

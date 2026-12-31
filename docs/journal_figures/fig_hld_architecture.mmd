@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph M1["Stage 1: Heuristics — Multi-Stream Historical Corpora (1515–1811)"]
+    C1["VOC OBP HTR (NL-HaNA 1.04.02)\n1,055,539 pages (2,012 ZIPs, 1681–1780)"]
+    C2["Oost-Indische Testamenten\n53,370 pages (51 ZIPs)"]
+    C3["Printed VOC & GLOBALISE v2\nDR · GM · CD · Plakaatboek · 1.03M lines"]
+    C4["Pre-VOC Europe & Parallel Witnesses\n1515–1621 · EIC · EAP/KITLV · Tambo"]
+  end
+
+  subgraph M2["Stage 2: Source Criticism & Modeling — Python + Rust Engine"]
+    P1["Python ETL, NLP & Record Linkage\nrapidfuzz (>=78) · PAGE-XML (74 p., 835 bigrams)\nBayesian Spatial + Fellegi-Sunter (107 Cannot-Link)"]
+    P2["7 Computational DH Models (m1–m6, m8)\nA(e) · Capture-Recapture · P(0|k)\nTripartite Network · Enclosure · Dyadic Causality"]
+    R1["Rust Static Bundlers\nregen_bundler · ranji_3d_compiler\nDeterministic JSON / GeoJSON / Shards"]
+  end
+
+  subgraph M3["Stage 3: Epistemic Provenance & Quality Gates"]
+    G1["4-Tier Provenance Contract\nPrinted Primary (KORPUS_CETAK)\nHTR / IIIF-Inspected · EIC Parallel\nIndigenous Tradition (Tambo)"]
+    G2["Automated & Human Verification Gates\n88/88 Python+Rust Tests · 0 CONFIRMED Leaks\n12 NA IIIF Folios · Crossref/OpenAlex DOI Audit"]
+  end
+
+  subgraph M4["Stage 4: Historiography — Production Atlas & Journal Outputs"]
+    W1["Interactive Atlas (silida.org/atlas/riset/)\nRanji 3D (MapLibre) · Graf v2.1.1\nPanglima->Regen (/regen/) · Enclosure Salido"]
+    J1["Journal Submission Package (v5 EN/ID)\nDOCX · BibTeX · 7 Figures (300 DPI)\nJSON/CSV Replication Pack"]
+  end
+
+  C1 --> P1
+  C2 --> P1
+  C3 --> P1
+  C4 --> P1
+  P1 --> P2
+  P2 --> R1
+  P2 --> G1
+  R1 --> G2
+  G1 --> G2
+  G2 --> W1
+  G2 --> J1
