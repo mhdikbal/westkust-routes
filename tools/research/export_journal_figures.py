@@ -56,7 +56,7 @@ NICE_LABELS = {
     "SIJUNJUNG": "Padang Sibusuk · Syeikh Sijoenjong",
     "SIGUNTUR": "Siguntur (Pesisir + Dharmasraya*)",
     "RAJO_ADAT_IBADAT_BASA": "Rajo Adat/Ibadat · Basa Ampek",
-    "JAMBU_MINANG_CONTEXT": "Soutan di Jamboe (Barus, non-Jambu Lipo)",
+    "JAMBU_MINANG_CONTEXT": "Soutan di Jamboe (Barus deputy)",
     "PADANG_GANTING_BATIPUAH": "Padang Ganting · Batipuah · Limo Kaum",
     "SURUASO": "Suruaso",
     "SUNGAI_PAGU_KERINCI": "Sungai Pagu · Kerinci",
@@ -104,7 +104,7 @@ def fig1_asymmetry(pack: dict) -> None:
     ax.set_xlim(-1.10, 1.12)
     ax.set_ylim(-0.8, len(rows) + 1.45)
     ax.set_xlabel("Archival-Optics Asymmetry Index  A(e) = (r_East − r_Padang) / (r_East + r_Padang)   [95% Bootstrap CI, B = 2,000]", fontsize=9.0)
-    ax.set_title("Fig. 1. Archival-Optics Asymmetry Across 1,055,539 VOC OBP HTR Pages (1681–1780)", fontsize=11.0, pad=12)
+    ax.set_title("Fig. 3B. Archival-Optics Asymmetry Across 1,055,539 VOC OBP HTR Pages (1681–1780)", fontsize=11.0, pad=12)
 
     banner_y = len(rows) + 1.18
     ax.text(-0.775, banner_y, "Padang Westkust Optics\n(n = 61,604 pages)", ha="center", va="top", fontsize=8.1, color="#991b1b", fontweight="bold")
@@ -113,7 +113,6 @@ def fig1_asymmetry(pack: dict) -> None:
 
     fig.text(
         0.5, 0.012,
-        "Bounded Archival Silence (0 verified hits across 2,012 ZIPs + DR/GM/CD/Plakaatboek/EIC): Jambu Lipo, Lubuk Tarok, Bagindo Tan Ameh, Kalambu Suto, Pulau Punjung.\n"
         "*Manual paleographic audit isolates Siguntur Dharmasraya (+1.00) & Sompoe–Boeo 1740 (+1.00) strictly inside East-Coast Jambi OBP.",
         ha="center", va="bottom", fontsize=7.6, color="#475569", style="italic",
     )
@@ -143,23 +142,21 @@ def fig2_htr_calibration(pack: dict) -> None:
     ax1.legend(frameon=False, fontsize=7.5, loc="lower left")
     ax1.grid(True, which="major", ls=":", alpha=0.35)
 
-    # Panel B: Cross-corpus capture comparison (Jambu Lipo vs Eastern Neighbors)
+    # Panel B: Cross-corpus capture comparison (Eastern Darek / Upper Batang Hari)
     corpora = ["VOC HTR\n(2,012 ZIPs)", "Dagh-Reg.\n(29 vols)", "Gen. Miss.\n(14 vols)", "Corp. Dipl.\n(5 vols)", "Plakaatb.\n(6 vols)", "EIC/Marsden\n(4 src.)"]
     neighbors = [550, 197, 128, 48, 23, 21]
-    jambu = [0, 0, 0, 0, 0, 0]
     x = np.arange(len(corpora))
-    bars = ax2.bar(x, neighbors, width=0.56, color="#1d4ed8", alpha=0.85, label="Eastern Darek / Batang Hari neighbors")
-    ax2.bar(x, jambu, width=0.56, color="#dc2626", label="Jambu Lipo / Lubuk Tarok (0 hits)")
+    bars = ax2.bar(x, neighbors, width=0.56, color="#1d4ed8", alpha=0.85, label="Eastern Darek / Batang Hari polities")
     for b, v in zip(bars, neighbors):
         ax2.text(b.get_x() + b.get_width() / 2, v + 12, f"{v}", ha="center", va="bottom", fontsize=8.0, color="#1e3a8a", fontweight="bold")
     ax2.set_xticks(x)
     ax2.set_xticklabels(corpora, fontsize=7.6)
     ax2.set_ylabel("Verified Attestations / Pages")
     ax2.set_ylim(0, 645)
-    ax2.set_title("B. Multi-Corpus Neighbors vs Jambu Lipo (0 Hits)", fontsize=10.2)
+    ax2.set_title("B. Multi-Corpus Attestations: Eastern Darek & Batang Hari", fontsize=10.2)
     ax2.legend(frameon=False, fontsize=7.6, loc="upper right")
 
-    fig.suptitle("Fig. 2. Probabilistic Calibration of Archival Silence via PAGE-XML Ground Truth & Multi-Corpus Triangulation", fontsize=11, fontweight="bold", y=0.98)
+    fig.suptitle("Fig. 4. Probabilistic Calibration of Archival Silence via PAGE-XML Ground Truth & Multi-Corpus Triangulation", fontsize=11, fontweight="bold", y=0.98)
     plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.93])
     plt.subplots_adjust(wspace=0.26)
     for ext in ("svg", "png"):
@@ -262,7 +259,7 @@ def fig3_network(pack: dict) -> None:
     ax.set_xlim(-3.55, 3.65)
     ax.set_ylim(-1.26, 1.32)
     ax.axis("off")
-    ax.set_title(f"Fig. 3. Tripartite Watershed–Commodity–Mechanism Network (n={m4['nodes_count']}, e={m4['edges_count']}, Modularity Q={m4['modularity_Q']:.4f})", fontsize=11.0, pad=10)
+    ax.set_title(f"Fig. 5. Tripartite Watershed–Commodity–Mechanism Network (n={m4['nodes_count']}, e={m4['edges_count']}, Modularity Q={m4['modularity_Q']:.4f})", fontsize=11.0, pad=10)
 
     handles = [
         mpatches.Patch(color="#b91c1c", label="West Coast (VOC Padang Orbit)"),
@@ -326,7 +323,7 @@ def fig4_survival_and_smuggling(regen_models: dict) -> None:
     )
 
     rt = smug["routes_total"]
-    fig.suptitle("Fig. 4. Institutional Instability vs. East-Coast Trade Diversion Resistance Across VOC Sumatra", fontsize=11, fontweight="bold", y=0.98)
+    fig.suptitle("Fig. 6. Institutional Instability vs. East-Coast Trade Diversion Resistance Across VOC Sumatra", fontsize=11, fontweight="bold", y=0.98)
     fig.text(
         0.5, 0.015,
         f"Co-attested smuggling routes across 107 VOC Westkust HTR inventories (n = 42,882 scans): "

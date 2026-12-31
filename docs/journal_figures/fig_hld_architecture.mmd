@@ -7,19 +7,19 @@ flowchart LR
   end
 
   subgraph M2["Stage 2: Source Criticism & Modeling — Python + Rust Engine"]
-    P1["Python ETL, NLP & Record Linkage\nrapidfuzz (>=78) · PAGE-XML (74 p., 835 bigrams)\nBayesian Spatial + Fellegi-Sunter (107 Cannot-Link)"]
-    P2["7 Computational DH Models (m1–m6, m8)\nA(e) · Capture-Recapture · P(0|k)\nTripartite Network · Enclosure · Dyadic Causality"]
+    P1["Python ETL, spaCy NLP & Linkage\nspaCy + EntityRuler · rapidfuzz (>=78)\nPAGE-XML · Fellegi-Sunter (107 Cannot-Link)"]
+    P2["7 Core DH Models (m1–m6, m8)\nA(e) · Capture-Recapture · P(0|k)\nTripartite Network · Dyadic Causality"]
     R1["Rust Static Bundlers\nregen_bundler · ranji_3d_compiler\nDeterministic JSON / GeoJSON / Shards"]
   end
 
   subgraph M3["Stage 3: Epistemic Provenance & Quality Gates"]
-    G1["4-Tier Provenance Contract\nPrinted Primary (KORPUS_CETAK)\nHTR / IIIF-Inspected · EIC Parallel\nIndigenous Tradition (Tambo)"]
-    G2["Automated & Human Verification Gates\n88/88 Python+Rust Tests · 0 CONFIRMED Leaks\n12 NA IIIF Folios · Crossref/OpenAlex DOI Audit"]
+    G1["4-Tier Provenance Contract\nPrinted Primary (KORPUS_CETAK)\nHTR_CHECKED / SPACY_VALIDATED\nEIC Parallel · Indigenous Tambo"]
+    G2["Automated & Human Verification Gates\nPython+Rust Tests · 0 CONFIRMED Leaks\n28 NA IIIF Folios · Precision@100 Audit"]
   end
 
   subgraph M4["Stage 4: Historiography — Production Atlas & Journal Outputs"]
-    W1["Interactive Atlas (silida.org/atlas/riset/)\nRanji 3D (MapLibre) · Graf v2.1.1\nPanglima->Regen (/regen/) · Enclosure Salido"]
-    J1["Journal Submission Package (v5 EN/ID)\nDOCX · BibTeX · 7 Figures (300 DPI)\nJSON/CSV Replication Pack"]
+    W1["Interactive Atlas (silida.org/atlas/riset/)\nRanji 3D v2 · Graf v2.2 & DH Lab\nPanglima->Regen · Diaspora Minangkabau"]
+    J1["Journal Submission Package (v6 EN/ID)\nDOCX · BibTeX · 8 Figures (300 DPI)\nJSON/CSV Replication Pack"]
   end
 
   C1 --> P1

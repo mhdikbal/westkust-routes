@@ -25,19 +25,19 @@ MERMAID_SRC = """flowchart LR
   end
 
   subgraph M2["Stage 2: Source Criticism & Modeling — Python + Rust Engine"]
-    P1["Python ETL, NLP & Record Linkage\\nrapidfuzz (>=78) · PAGE-XML (74 p., 835 bigrams)\\nBayesian Spatial + Fellegi-Sunter (107 Cannot-Link)"]
-    P2["7 Computational DH Models (m1–m6, m8)\\nA(e) · Capture-Recapture · P(0|k)\\nTripartite Network · Enclosure · Dyadic Causality"]
+    P1["Python ETL, spaCy NLP & Linkage\\nspaCy + EntityRuler · rapidfuzz (>=78)\\nPAGE-XML · Fellegi-Sunter (107 Cannot-Link)"]
+    P2["7 Core DH Models (m1–m6, m8)\\nA(e) · Capture-Recapture · P(0|k)\\nTripartite Network · Dyadic Causality"]
     R1["Rust Static Bundlers\\nregen_bundler · ranji_3d_compiler\\nDeterministic JSON / GeoJSON / Shards"]
   end
 
   subgraph M3["Stage 3: Epistemic Provenance & Quality Gates"]
-    G1["4-Tier Provenance Contract\\nPrinted Primary (KORPUS_CETAK)\\nHTR / IIIF-Inspected · EIC Parallel\\nIndigenous Tradition (Tambo)"]
-    G2["Automated & Human Verification Gates\\n88/88 Python+Rust Tests · 0 CONFIRMED Leaks\\n12 NA IIIF Folios · Crossref/OpenAlex DOI Audit"]
+    G1["4-Tier Provenance Contract\\nPrinted Primary (KORPUS_CETAK)\\nHTR_CHECKED / SPACY_VALIDATED\\nEIC Parallel · Indigenous Tambo"]
+    G2["Automated & Human Verification Gates\\nPython+Rust Tests · 0 CONFIRMED Leaks\\n28 NA IIIF Folios · Precision@100 Audit"]
   end
 
   subgraph M4["Stage 4: Historiography — Production Atlas & Journal Outputs"]
-    W1["Interactive Atlas (silida.org/atlas/riset/)\\nRanji 3D (MapLibre) · Graf v2.1.1\\nPanglima->Regen (/regen/) · Enclosure Salido"]
-    J1["Journal Submission Package (v5 EN/ID)\\nDOCX · BibTeX · 7 Figures (300 DPI)\\nJSON/CSV Replication Pack"]
+    W1["Interactive Atlas (silida.org/atlas/riset/)\\nRanji 3D v2 · Graf v2.2 & DH Lab\\nPanglima->Regen · Diaspora Minangkabau"]
+    J1["Journal Submission Package (v6 EN/ID)\\nDOCX · BibTeX · 8 Figures (300 DPI)\\nJSON/CSV Replication Pack"]
   end
 
   C1 --> P1
@@ -120,13 +120,13 @@ def build_drawio_xml() -> str:
         ("C2", "Oost-Indische Testamenten\n53,370 pages (51 ZIPs, 576 Sumatra hits)", "L1", 20, 215, 310, 105, "#ffffff", "#475569"),
         ("C3", "Printed VOC & GLOBALISE v2\nDR · GM · CD · Plakaatboek · 1.03M lines", "L1", 20, 350, 310, 120, "#ffffff", "#475569"),
         ("C4", "Pre-VOC Europe & Parallel Witnesses\n1515–1621 (6 corpora) · EIC · EAP/KITLV · Tambo", "L1", 20, 500, 310, 120, "#ffffff", "#475569"),
-        ("P1", "Python ETL, NLP & Record Linkage\nrapidfuzz (>=78) · PAGE-XML (74 p., 835 bigrams)\nBayesian Spatial + Fellegi-Sunter (107 Cannot-Link)", "L2", 20, 85, 320, 155, "#ffffff", "#1d4ed8"),
-        ("P2", "7 Computational DH Models (m1–m6, m8)\nA(e) · Capture-Recapture · P(0|k)\nTripartite Network · Enclosure · Dyadic Causality", "L2", 20, 275, 320, 165, "#ffffff", "#1d4ed8"),
+        ("P1", "Python ETL, spaCy NLP & Linkage\nspaCy + EntityRuler · rapidfuzz (>=78)\nPAGE-XML · Fellegi-Sunter (107 Cannot-Link)", "L2", 20, 85, 320, 155, "#ffffff", "#1d4ed8"),
+        ("P2", "7 Core DH Models (m1–m6, m8)\nA(e) · Capture-Recapture · P(0|k)\nTripartite Network · Dyadic Causality", "L2", 20, 275, 320, 165, "#ffffff", "#1d4ed8"),
         ("R1", "Rust Static Bundlers\nregen_bundler · ranji_3d_compiler\nDeterministic JSON / GeoJSON / Shards", "L2", 20, 480, 320, 140, "#fff7ed", "#c2410c"),
-        ("G1", "4-Tier Epistemic Provenance Contract\n• Printed Primary (KORPUS_CETAK)\n• HTR / IIIF-Inspected\n• EIC Parallel Witness\n• Indigenous Tradition (Tambo)", "L3", 20, 105, 310, 195, "#ffffff", "#a16207"),
-        ("G2", "Automated & Human Verification Gates\n• 88/88 Python+Rust Tests · 0 CONFIRMED Leaks\n• 12 NA IIIF Folios (2200px, 10 ink fixes)\n• Crossref & OpenAlex DOI Retraction Audit", "L3", 20, 345, 310, 200, "#ffffff", "#a16207"),
-        ("W1", "Production Atlas (silida.org/atlas/riset/)\nRanji 3D (MapLibre) · Graf v2.1.1\nPanglima -> Regen (/regen/) · Enclosure Salido", "L4", 20, 115, 320, 185, "#ffffff", "#15803d"),
-        ("J1", "Journal Submission Package (v5 EN/ID)\nDOCX · BibTeX · 7 Figures (300 DPI)\nJSON/CSV Replication Pack", "L4", 20, 355, 320, 185, "#ffffff", "#15803d"),
+        ("G1", "4-Tier Epistemic Provenance Contract\n• Printed Primary (KORPUS_CETAK)\n• HTR_CHECKED / SPACY_VALIDATED\n• EIC Parallel Witness\n• Indigenous Tradition (Tambo)", "L3", 20, 105, 310, 195, "#ffffff", "#a16207"),
+        ("G2", "Automated & Human Verification Gates\n• Python+Rust Tests · 0 CONFIRMED Leaks\n• 28 NA IIIF Folios (Wave 3–4)\n• spaCy Precision@100 & DOI Audit", "L3", 20, 345, 310, 200, "#ffffff", "#a16207"),
+        ("W1", "Production Atlas (silida.org/atlas/riset/)\nRanji 3D v2 · Graf v2.2 & DH Lab\nPanglima -> Regen · Diaspora Minangkabau", "L4", 20, 115, 320, 185, "#ffffff", "#15803d"),
+        ("J1", "Journal Submission Package (v6 EN/ID)\nDOCX · BibTeX · 8 Figures (300 DPI)\nJSON/CSV Replication Pack", "L4", 20, 355, 320, 185, "#ffffff", "#15803d"),
     ]
     for nid, val, parent, x, y, w, h, fill, stroke in nodes:
         c = ET.SubElement(
@@ -191,7 +191,7 @@ def export_diagram_images() -> None:
         (2.0, 22.5, "#f8fafc", "#64748b", "Multi-Stream Corpora\n(1515–1811)"),
         (27.0, 23.0, "#eff6ff", "#2563eb", "Processing Engine\n(Python + Rust)"),
         (52.5, 22.0, "#fefce8", "#ca8a04", "Provenance & Quality Gates\n(Epistemic + Automated)"),
-        (77.0, 21.0, "#f0fdf4", "#16a34a", "Production Apps & Journal\n(silida.org + v5)"),
+        (77.0, 21.0, "#f0fdf4", "#16a34a", "Production Apps & Journal\n(silida.org + v6)"),
     ]
     for x, w, fc, ec, title in cols:
         ax.add_patch(FancyBboxPatch((x, 4), w, 79.5, boxstyle="round,pad=0.5,rounding_size=1.6", fc=fc, ec=ec, lw=1.8))
@@ -202,13 +202,13 @@ def export_diagram_images() -> None:
         "C2": (3.4, 44.5, 19.7, 11.5, "#ffffff", "#475569", "Oost-Indische Testamenten\n53,370 pages (51 ZIPs)"),
         "C3": (3.4, 26.5, 19.7, 13.5, "#ffffff", "#475569", "Printed & GLOBALISE v2\nDR · GM · CD · Plakaatboek\n+ 1.03M GLOBALISE lines"),
         "C4": (3.4, 7.5, 19.7, 14.5, "#ffffff", "#475569", "Pre-VOC & Parallel\n1515–1621 (6 corpora) · EIC\nEAP/KITLV · Tambo Tradition"),
-        "P1": (28.5, 53.5, 20.0, 18.5, "#ffffff", "#1d4ed8", "Python ETL & Record Linkage\nrapidfuzz (>=78) · PAGE-XML\nBayesian Spatial Cleaning\nFellegi-Sunter (107 Cannot-Link)"),
-        "P2": (28.5, 30.0, 20.0, 18.5, "#ffffff", "#1d4ed8", "7 Computational DH Models\nA(e) · Capture-Recapture\nP(0|k) · Tripartite Network\nEnclosure · Dyadic Causality"),
+        "P1": (28.5, 53.5, 20.0, 18.5, "#ffffff", "#1d4ed8", "Python ETL, spaCy & Linkage\nspaCy + EntityRuler · rapidfuzz\nBayesian Spatial Cleaning\nFellegi-Sunter (107 Cannot-Link)"),
+        "P2": (28.5, 30.0, 20.0, 18.5, "#ffffff", "#1d4ed8", "7 Core DH Models (m1–m6, m8)\nA(e) · Capture-Recapture\nP(0|k) · Tripartite Network\nDyadic Causality (RQ3)"),
         "R1": (28.5, 7.5, 20.0, 17.0, "#fff7ed", "#c2410c", "Rust Static Bundlers\nregen_bundler · ranji_3d_compiler\nDeterministic JSON / GeoJSON"),
-        "G1": (54.0, 44.5, 19.0, 26.0, "#ffffff", "#a16207", "4-Tier Provenance Contract\n• Printed Primary (KORPUS_CETAK)\n• HTR / IIIF-Inspected\n• EIC Parallel Witness\n• Indigenous Tradition (Tambo)"),
-        "G2": (54.0, 11.5, 19.0, 27.0, "#ffffff", "#a16207", "Verification & Audit Gates\n• 88/88 Python+Rust Tests\n• 0 'CONFIRMED' Leaks\n• 12 NA IIIF Folios (10 fixes)\n• Crossref/OpenAlex DOI Audit"),
-        "W1": (78.5, 44.5, 18.0, 26.0, "#ffffff", "#15803d", "silida.org/atlas/riset/\n• Ranji 3D (MapLibre)\n• Graf v2.1.1 & DH Lab\n• /regen/ (1631–1799)\n• Enclosure Salido"),
-        "J1": (78.5, 11.5, 18.0, 26.0, "#ffffff", "#15803d", "Journal Package (v5)\n• EN & ID Manuscripts\n• DOCX + BibTeX\n• 7 Figures (300 DPI)\n• JSON/CSV Replication"),
+        "G1": (54.0, 44.5, 19.0, 26.0, "#ffffff", "#a16207", "4-Tier Provenance Contract\n• Printed Primary (KORPUS_CETAK)\n• HTR_CHECKED / SPACY_VALIDATED\n• EIC Parallel Witness\n• Indigenous Tradition (Tambo)"),
+        "G2": (54.0, 11.5, 19.0, 27.0, "#ffffff", "#a16207", "Verification & Audit Gates\n• Python+Rust Contract Tests\n• 0 'CONFIRMED' Leaks\n• 28 NA IIIF Folios (Wave 3–4)\n• spaCy Precision@100 & DOI Audit"),
+        "W1": (78.5, 44.5, 18.0, 26.0, "#ffffff", "#15803d", "silida.org/atlas/riset/\n• Ranji 3D v2 (Three.js)\n• Graf v2.2 & DH Lab\n• /regen/ (1631–1799)\n• Diaspora Minangkabau"),
+        "J1": (78.5, 11.5, 18.0, 26.0, "#ffffff", "#15803d", "Journal Package (v6)\n• EN & ID Manuscripts\n• DOCX + BibTeX\n• 8 Figures (300 DPI)\n• JSON/CSV Replication"),
     }
     for k, (x, y, w, h, fc, ec, lbl) in boxes.items():
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.38,rounding_size=1.1", fc=fc, ec=ec, lw=1.35))

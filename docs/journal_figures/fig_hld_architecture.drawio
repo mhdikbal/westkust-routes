@@ -40,25 +40,25 @@
         <mxCell id="C4" value="Pre-VOC Europe &amp; Parallel Witnesses&#10;1515–1621 (6 corpora) · EIC · EAP/KITLV · Tambo" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="L1">
           <mxGeometry x="20" y="500" width="310" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="P1" value="Python ETL, NLP &amp; Record Linkage&#10;rapidfuzz (&gt;=78) · PAGE-XML (74 p., 835 bigrams)&#10;Bayesian Spatial + Fellegi-Sunter (107 Cannot-Link)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="L2">
+        <mxCell id="P1" value="Python ETL, spaCy NLP &amp; Linkage&#10;spaCy + EntityRuler · rapidfuzz (&gt;=78)&#10;PAGE-XML · Fellegi-Sunter (107 Cannot-Link)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="L2">
           <mxGeometry x="20" y="85" width="320" height="155" as="geometry" />
         </mxCell>
-        <mxCell id="P2" value="7 Computational DH Models (m1–m6, m8)&#10;A(e) · Capture-Recapture · P(0|k)&#10;Tripartite Network · Enclosure · Dyadic Causality" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="L2">
+        <mxCell id="P2" value="7 Core DH Models (m1–m6, m8)&#10;A(e) · Capture-Recapture · P(0|k)&#10;Tripartite Network · Dyadic Causality" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;" vertex="1" parent="L2">
           <mxGeometry x="20" y="275" width="320" height="165" as="geometry" />
         </mxCell>
         <mxCell id="R1" value="Rust Static Bundlers&#10;regen_bundler · ranji_3d_compiler&#10;Deterministic JSON / GeoJSON / Shards" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff7ed;strokeColor=#c2410c;strokeWidth=1.5;" vertex="1" parent="L2">
           <mxGeometry x="20" y="480" width="320" height="140" as="geometry" />
         </mxCell>
-        <mxCell id="G1" value="4-Tier Epistemic Provenance Contract&#10;• Printed Primary (KORPUS_CETAK)&#10;• HTR / IIIF-Inspected&#10;• EIC Parallel Witness&#10;• Indigenous Tradition (Tambo)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="L3">
+        <mxCell id="G1" value="4-Tier Epistemic Provenance Contract&#10;• Printed Primary (KORPUS_CETAK)&#10;• HTR_CHECKED / SPACY_VALIDATED&#10;• EIC Parallel Witness&#10;• Indigenous Tradition (Tambo)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="L3">
           <mxGeometry x="20" y="105" width="310" height="195" as="geometry" />
         </mxCell>
-        <mxCell id="G2" value="Automated &amp; Human Verification Gates&#10;• 88/88 Python+Rust Tests · 0 CONFIRMED Leaks&#10;• 12 NA IIIF Folios (2200px, 10 ink fixes)&#10;• Crossref &amp; OpenAlex DOI Retraction Audit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="L3">
+        <mxCell id="G2" value="Automated &amp; Human Verification Gates&#10;• Python+Rust Tests · 0 CONFIRMED Leaks&#10;• 28 NA IIIF Folios (Wave 3–4)&#10;• spaCy Precision@100 &amp; DOI Audit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="L3">
           <mxGeometry x="20" y="345" width="310" height="200" as="geometry" />
         </mxCell>
-        <mxCell id="W1" value="Production Atlas (silida.org/atlas/riset/)&#10;Ranji 3D (MapLibre) · Graf v2.1.1&#10;Panglima -&gt; Regen (/regen/) · Enclosure Salido" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="L4">
+        <mxCell id="W1" value="Production Atlas (silida.org/atlas/riset/)&#10;Ranji 3D v2 · Graf v2.2 &amp; DH Lab&#10;Panglima -&gt; Regen · Diaspora Minangkabau" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="L4">
           <mxGeometry x="20" y="115" width="320" height="185" as="geometry" />
         </mxCell>
-        <mxCell id="J1" value="Journal Submission Package (v5 EN/ID)&#10;DOCX · BibTeX · 7 Figures (300 DPI)&#10;JSON/CSV Replication Pack" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="L4">
+        <mxCell id="J1" value="Journal Submission Package (v6 EN/ID)&#10;DOCX · BibTeX · 8 Figures (300 DPI)&#10;JSON/CSV Replication Pack" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=1.5;" vertex="1" parent="L4">
           <mxGeometry x="20" y="355" width="320" height="185" as="geometry" />
         </mxCell>
         <mxCell id="E1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;strokeColor=#334155;" edge="1" parent="1" source="C1" target="P1">

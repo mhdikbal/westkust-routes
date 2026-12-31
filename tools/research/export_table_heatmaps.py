@@ -27,7 +27,7 @@ OPTICS_ROWS = [
     ("Padang Sibusuk · Sijoenjong", 6, 5, 0.97, 0.52, -0.301, "ns"),
     ("Siguntur (Pesisir + Dharmasraya*)", 17, 5, 2.76, 0.52, -0.681, "***"),
     ("Rajo Adat/Ibadat · Basa Ampek", 27, 4, 4.38, 0.42, -0.826, "***"),
-    ("Soutan di Jamboe (Barus, non-JL)", 14, 2, 2.27, 0.21, -0.831, "***"),
+    ("Soutan di Jamboe (Barus deputy)", 14, 2, 2.27, 0.21, -0.831, "***"),
     ("Padang Ganting · Batipuah · Limo Kaum", 95, 6, 15.42, 0.63, -0.922, "***"),
     ("Suruaso", 111, 5, 18.02, 0.52, -0.944, "***"),
     ("Sungai Pagu · Kerinci", 25, 1, 4.06, 0.10, -0.950, "***"),
@@ -35,7 +35,6 @@ OPTICS_ROWS = [
     ("VII Koto (Pariaman–Ulakan)", 36, 1, 5.84, 0.10, -0.965, "***"),
     ("Rao · Pasaman · Air Bangis", 125, 3, 20.29, 0.31, -0.970, "***"),
     ("Sungai Tarap", 43, 1, 6.98, 0.10, -0.971, "***"),
-    ("Jambu Lipo · Lubuk Tarok (Neg. Ctrl)", 0, 0, 0.00, 0.00, None, "SILENT"),
 ]
 
 # Exact verified matrix from Table 5 (Section 4.6)
@@ -166,7 +165,7 @@ def export_fig5b_dyadic_heatmap() -> None:
     ax.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=5, frameon=False, fontsize=8.4)
     fig.text(
         0.5, -0.01,
-        "Methodological Negative Control (Outside Matrix): Kerajaan Jambu Lipo (Lubuk Tarok) = Non-Attested across all 5 archival axes S1–S4 (0 hits in ~3.86M units); Tradition Only on S5.",
+        "Note: Axes S1–S4 are strictly anchored in primary VOC/EIC/Malay archives; S5 encodes indigenous tambo historiography (e.g., Tambo Inderapura) as a separate analytical layer.",
         ha="center", va="top", fontsize=8.0, style="italic", color="#475569",
     )
     ax.set_title("Five-Axis Dyadic Evidence Matrix: Pagaruyung ↔ Sumatran Corridors (Model 8 Option B)", fontsize=11.5, fontweight="bold", pad=16)
