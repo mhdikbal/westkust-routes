@@ -1,0 +1,85 @@
+{
+  "schema": "spacy_final_review_report_v1",
+  "verifier": "Lead Researcher (Owner Sign-Off, AI-Assisted Full-Context Concordance Audit)",
+  "adjudication_method": "FULL_100_ITEM_PHILOLOGICAL_CONCORDANCE_AUDIT_OWNER_APPROVED",
+  "reviewed_date": "2026-12-31",
+  "epistemic_status": "SPACY_VALIDATED_SAMPLE_CHECKED",
+  "toponyms_reviewed": 47,
+  "toponyms_approved_or_merged": 35,
+  "actors_reviewed": 80,
+  "actors_approved_or_merged": 75,
+  "precision_at_100": {
+    "reviewed_count": 100,
+    "strict_tp_rate": 0.44,
+    "strict_wilson_95ci": [
+      0.3467,
+      0.5377
+    ],
+    "lenient_tp_rate": 0.6,
+    "lenient_wilson_95ci": [
+      0.502,
+      0.6906
+    ],
+    "by_modality": {
+      "triplets_50": {
+        "count": 50,
+        "true_positive": 19,
+        "partial_ocr_valid": 9,
+        "false_positive": 22,
+        "strict_tp_rate": 0.38,
+        "strict_wilson_95ci": [
+          0.2586,
+          0.5185
+        ],
+        "lenient_tp_rate": 0.56,
+        "lenient_wilson_95ci": [
+          0.4231,
+          0.6884
+        ]
+      },
+      "commodities_50": {
+        "count": 50,
+        "true_positive": 25,
+        "partial_ocr_valid": 7,
+        "false_positive": 18,
+        "strict_tp_rate": 0.5,
+        "strict_wilson_95ci": [
+          0.3664,
+          0.6336
+        ],
+        "lenient_tp_rate": 0.64,
+        "lenient_wilson_95ci": [
+          0.5014,
+          0.7586
+        ]
+      }
+    },
+    "error_taxonomy": {
+      "CROSS_ITEM_BOUNDARY": 11,
+      "WRONG_ENTITY_BOUNDARY": 4,
+      "CROSS_SENTENCE_OR_MISSING_ENTITY": 4,
+      "WRONG_SECOND_ENTITY": 4,
+      "ROLE_OR_DIRECTION_AMBIGUOUS": 3,
+      "NEGATION_OR_PREVENTIVE_CLAUSE": 3,
+      "LEDGER_COLUMN_ALIGNMENT": 3,
+      "PERSON_NAME_CONFLATED_WITH_PLACE": 2,
+      "BOILERPLATE_LEGAL_TERM": 2,
+      "UNIT_SWAP_ADJACENT_PHRASE": 2,
+      "PARTIAL_NUMBER_TRUNCATION": 2,
+      "SHIP_TONNAGE_AS_COMMODITY": 2,
+      "OCR_HOMOGRAPH_ZIJNDE_VS_ZIJDE": 2,
+      "CROSS_CLAUSE_COREF": 1,
+      "POLARITY_INVERTED_PEACE_CLAUSE": 1,
+      "SHIP_NAME_FALSE_POSITIVE": 1,
+      "WRONG_FIRST_ENTITY": 1,
+      "OCR_HOMOGRAPH_FALSE_POSITIVE": 1,
+      "INTERNAL_GARRISON_DISCIPLINE": 1,
+      "LEXICAL_AMBIGUITY_VERBAND": 1,
+      "FORENSIC_OATH_NOT_DIPLOMACY": 1,
+      "REGISTER_LIST_COOCCURRENCE": 1,
+      "POLYSEMY_LASTEN_COSTS_VS_UNIT": 1,
+      "OCR_UNIT_FALSE_POSITIVE": 1,
+      "WRONG_POLITY_TAG": 1
+    }
+  }
+}

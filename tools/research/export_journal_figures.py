@@ -224,10 +224,14 @@ def fig3_network(pack: dict) -> None:
         2.15: ["POL:SIAK_MALAKA", "POL:PATAPAHAN_KAMPAR", "POL:KUANTAN_INDRAGIRI", "POL:SIGUNTUR_DHARMASRAYA", "POL:JAMBI_BATANG_HARI"],
     }
     wrap_labels = {
-        "MECH:RECOGNITIE_EXILE": "Recognitie Kas VOC\n& Pembuangan",
-        "MECH:SLUIKHANDEL": "Sluikhandel /\nPengalihan Timur",
-        "MECH:CAP_BEVELBRIEF": "Cap Kerajaan &\nBevelbrief",
-        "MECH:KAIN_HADIAH_KONTRAK": "Hadiah Kain &\nKontrak Otonom",
+        "MECH:RECOGNITIE_EXILE": "VOC Recognitie\n& Exile",
+        "MECH:SLUIKHANDEL": "Smuggling /\nEast Diversion",
+        "MECH:CAP_BEVELBRIEF": "Royal Seal &\nBevelbrief",
+        "MECH:KAIN_HADIAH_KONTRAK": "Cloth Gifts &\nAutonomous Treaties",
+        "COM:EMAS": "Gold (Goud / Limoens Goud)",
+        "COM:LADA": "Pepper (Peper)",
+        "COM:KAIN_GARAM": "Cloth & Salt (Cleeden/Zout)",
+        "COM:TIMAH_LILIN_KAMPER": "Tin, Beeswax & Camphor",
     }
     pos = {}
     for cx, nlist in by_col.items():
@@ -261,10 +265,10 @@ def fig3_network(pack: dict) -> None:
     ax.set_title(f"Fig. 3. Tripartite Watershed–Commodity–Mechanism Network (n={m4['nodes_count']}, e={m4['edges_count']}, Modularity Q={m4['modularity_Q']:.4f})", fontsize=11.0, pad=10)
 
     handles = [
-        mpatches.Patch(color="#b91c1c", label="Pesisir Barat (VOC Padang Orbit)"),
-        mpatches.Patch(color="#6d28d9", label="Darek Inti & Selatan"),
-        mpatches.Patch(color="#0f766e", label="Rantau Timur (Siak · Kuantan · Batang Hari)"),
-        mpatches.Patch(color="#d97706", label="Commodities (Emas, Lada, Kain, Timah)"),
+        mpatches.Patch(color="#b91c1c", label="West Coast (VOC Padang Orbit)"),
+        mpatches.Patch(color="#6d28d9", label="Core & Southern Darek"),
+        mpatches.Patch(color="#0f766e", label="East Coast (Siak · Kuantan · Batang Hari)"),
+        mpatches.Patch(color="#d97706", label="Commodities (Gold, Pepper, Cloth, Tin)"),
         mpatches.Patch(color="#334155", label="Governance / Resistance Mechanisms"),
     ]
     ax.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=8.0, bbox_to_anchor=(0.5, -0.04))

@@ -1,0 +1,87 @@
+{
+  "schema": "spacy_curated_stage12_audit_v1",
+  "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+  "curated_toponyms": {
+    "variant_additions": {
+      "PL-BAROS": ["Baras"],
+      "PL-PULAU_CINGKUK": ["Chinko"],
+      "PL-SUNGAI_PAGU": ["Soengi Pagoe", "revier pagoe"],
+      "PL-BANDA_SAPULUAH": ["Sapoelo", "Sapoelo bowa bandar", "Sapuluboa bandhara"],
+      "PL-ULAKAN": ["Oulaccan", "Oulaise"],
+      "PL-NATAL": ["Natter", "Nattar"],
+      "PL-AIR_BANGIS": ["Aijerbangis", "Aijer Banges"]
+    },
+    "new_canonical_places": [
+      {
+        "place_id": "PL-KOTO_GADANG",
+        "canonical_label": "Koto Gadang",
+        "source_variants": ["Koto Gadang", "Cotta Gadang", "Cota Gadang"],
+        "zone": "DAREK_AGAM",
+        "locator": "NL-HaNA 1.04.02 inv. 8377 scan 0153 (1714)"
+      },
+      {
+        "place_id": "PL-LAKITAN",
+        "canonical_label": "Lakitan",
+        "source_variants": ["Lakitan", "Lakitain", "Cakitan", "Calitan"],
+        "zone": "PASISIA_SELATAN_7PAKSI",
+        "locator": "NL-HaNA 1.04.02 inv. 8366 scan 0031; inv. 8491 scan 0266; inv. 8503 scan 0020"
+      },
+      {
+        "place_id": "PL-SURANTIAH",
+        "canonical_label": "Surantiah",
+        "source_variants": ["Surantiah", "Sorantij", "Surantih"],
+        "zone": "PASISIA_SELATAN_7PAKSI",
+        "locator": "GLOBALISE_V2_3583_1781_SORANTIJ_KEMPEN.txt"
+      }
+    ],
+    "excluded_false_positives": [
+      {"surface_form": "Ballen", "reason": "European artisan surname Johan Iurgen Koning van Ballen (Testamenten inv. 6857 scan 0291)"},
+      {"surface_form": "Ppia", "reason": "Line-break artifact of Priamang (NL-HaNA 1.04.02 inv. 8564 scan 0045)"},
+      {"surface_form": "Wettig", "reason": "Dutch adjective 'wettig' (lawful) attached to Bagindo Maharadja Lillo (inv. 8564 scan 0113)"}
+    ]
+  },
+  "ulakan_1751_local_resistance_dossier": {
+    "locators": [
+      "NL-HaNA 1.04.02 inv. 8553 scans 0202, 0206, 0208, 0272 (Jun-Des 1751)",
+      "NL-HaNA 1.04.02 inv. 8553 scans 0447-0453 (Resolusi Padang 26 Nov 1751 / 27 Des 1751)"
+    ],
+    "source_tier": "HTR_UNCHECKED",
+    "trigger_cause_analysis": "Bukan perang garam; dipicu oleh konflik Pakandangan–Ulakan–Pagaruyung (Rebell Sjakat menduduki Sunur & Kurai Taji, pengepungan Pakandangan oleh pasukan Vredenburch + VII Koto + V Koto + XII Koto pada 1 Juni 1751, penghentian sementara perkebunan lada di Ulakan, serta misi utusan Palla Gaddang bersama ~40 ulama ke Pagaruyung).",
+    "voc_centric_vs_local_centric": {
+      "voc_centric_terms": ["schelmen", "verraders", "verraderse conduite", "rebell"],
+      "local_centric_recoding": "Resistensi kolektif lintas-suku (Datuak Panyalai, Paduko Magek, Datuak Jambak, Datuak Tanjuang, Datuak Sikumbang, Raja di Hulu, Padriccassir Indau) serta mede-regent Bagindo Malim, Radja Macoeto, dan Pallawan Bassaar terhadap tekanan militer-ekonomi VOC."
+    },
+    "exile_and_erasure_measures": [
+      "Batavia exile: Bagindo Malim, Radja Macoeto, Pallawan Bassaar (scans 0451-0452)",
+      "Permanent banishment + house razing + Malay warning inscriptions: 7 penghulu suku & orang tua Ulakan (scan 0451)",
+      "Military enforcement: 24 European soldiers + 50 Padang/Pauh/Koto Tangah troops + 24 Nias troops under Sgt. Jacob Fredricor (scan 0453)"
+    ]
+  },
+  "natal_matrilineal_genealogy_1751": {
+    "locator": "NL-HaNA 1.04.02 inv. 8553 scans 0445-0446 (27 Des 1751)",
+    "source_tier": "HTR_UNCHECKED",
+    "claimant": "Bagindo Maharadja Lello (calon hoofdregent Natal)",
+    "matrilineal_rule_quote": "uyt hoofde van de vrouwelijke Linie naar de al in usance zynde practijk bij den inlander",
+    "connected_polities": ["Natal (Nattar)", "Air Bangis (Aijer Banges)", "Sapuluah Buah Bandar (Sapuluboa bandhara)", "Minangkabau", "Meulaboh (Nilabo)"]
+  },
+  "cannot_link_disambiguations": [
+    {
+      "entity_a": "Southan Abdul Jaliel (Hoofdregent Ulakan, 1749-1751)",
+      "entity_b": "Sultan Abdul Jalil al-Mu'azzam Syah (Raja Pagaruyung dalam Gallop 2015 / cap mohor Melayu)",
+      "verdict": "SOUTHAN_ABDUL_JALIEL_ULAKAN_NON_GALLOP_PAGARUYUNG",
+      "evidence": "In inv. 8553 scans 0206, 0208, 0272, 0448-0451, Southan Abdul Jaliel is the pro-VOC hoofdregent of Ulakan (brother of Radja Johan of Pauwkamer/Sunur) who fled when Ulakan's subordinate regents sent Palla Gaddang to Pagaruyung, and was honorably pensioned off ('behoudens zijn fatsoen') by VOC in Nov 1751 in favor of Radja Gering."
+    },
+    {
+      "entity_a": "Slavinne Cambang van Boegis (Testamenten inv. 6897 scan 0651, 1799)",
+      "entity_b": "Nagari Kambang (Bandar Sepuluh, Pesisir Selatan)",
+      "verdict": "SLAVINNE_CAMBANG_BOEGIS_NON_KAMBANG_PESISIR",
+      "evidence": "Personal name of an enslaved woman from Bugis emancipated alongside Cananga and Rosemond from Padang."
+    },
+    {
+      "entity_a": "Radja Jndermare / Indramaere (Oudsten ponglou tot Sillida, inv. 8366_0031, 1695)",
+      "entity_b": "Sultan Inderamansyah (Inderapura)",
+      "verdict": "PENGLOU_SALIDO_NON_SULTAN_INDERAPURA",
+      "evidence": "Described in inv. 8366_0031 L8-L18 as 'oudsten ponglou tot Sillida' with a 16 rixd debt settled from Salido geregtigheijt."
+    }
+  ]
+}

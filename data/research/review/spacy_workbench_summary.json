@@ -1,0 +1,18 @@
+{
+  "schema": "spacy_final_review_workbench_v1",
+  "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+  "wave4_iiif_checklist_count": 16,
+  "workbench_queues": {
+    "toponyms_clean_count": 47,
+    "toponyms_noise_filtered": 9,
+    "actors_top80_count": 80,
+    "actors_noise_filtered": 5,
+    "triplets_commodities_sample100_count": 100
+  },
+  "files": {
+    "wave4_checklist": "data/research/paleography_wave4_checklist.csv",
+    "adjudication_toponyms": "data/research/review/adjudication_toponyms_clean.csv",
+    "adjudication_actors": "data/research/review/adjudication_actors_top80.csv",
+    "adjudication_sample100": "data/research/review/adjudication_triplets_commodities_sample100.csv"
+  }
+}

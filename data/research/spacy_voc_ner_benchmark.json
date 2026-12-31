@@ -1,0 +1,311 @@
+{
+  "schema": "spacy_voc_ner_benchmark_v1",
+  "spacy_version": "3.8.21",
+  "model": "nl_core_news_lg",
+  "pagexml_matched_pairs": 74,
+  "pagexml_benchmark": {
+    "baseline_spacy_nl_core_news_lg": {
+      "tp": 1,
+      "fp": 479,
+      "fn": 26,
+      "precision": 0.0021,
+      "recall": 0.037,
+      "f1": 0.0039
+    },
+    "hybrid_spacy_plus_entity_ruler": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.9583,
+      "recall": 0.8519,
+      "f1": 0.902
+    },
+    "rapidfuzz_ge_78_recall_only": {
+      "tp": 25,
+      "fn": 2,
+      "recall": 0.9259
+    }
+  },
+  "priority_12_folios": {
+    "folios_scanned": 12,
+    "label_counts": {
+      "POLITY_LOC": 20,
+      "COMMODITY_FISCAL": 5,
+      "VOC_OFFICIAL": 2,
+      "INDIGENOUS_TITLE": 27
+    },
+    "cannot_link_disambiguations": [
+      {
+        "folio": "NL-HaNA_1.04.02_8499_0288.txt",
+        "entity": "soutan jamboe",
+        "guard_verdict": "SOUTAN_DI_JAMBOE_BARUS_NON_JL"
+      }
+    ],
+    "folios": [
+      {
+        "folio": "NL-HaNA_1.04.02_8466_0176.txt",
+        "domain_entity_count": 2,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "goud",
+            "label": "COMMODITY_FISCAL"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8466_0177.txt",
+        "domain_entity_count": 5,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "paggerCoejong",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "sompoe",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "boeo",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "goud",
+            "label": "COMMODITY_FISCAL"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8555_0141.txt",
+        "domain_entity_count": 4,
+        "sample_entities": [
+          {
+            "text": "Padang",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "Sourouassa",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "Commandeur",
+            "label": "VOC_OFFICIAL"
+          },
+          {
+            "text": "Commandeur",
+            "label": "VOC_OFFICIAL"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8450_0087.txt",
+        "domain_entity_count": 4,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "Jambyj",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "regenten",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8372_0091.txt",
+        "domain_entity_count": 5,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "Sation",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "zout",
+            "label": "COMMODITY_FISCAL"
+          },
+          {
+            "text": "recognitie",
+            "label": "COMMODITY_FISCAL"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8480_0022.txt",
+        "domain_entity_count": 2,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "Radja",
+            "label": "INDIGENOUS_TITLE"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8485_0191.txt",
+        "domain_entity_count": 2,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8459_0179.txt",
+        "domain_entity_count": 3,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "regenten",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8505_0025.txt",
+        "domain_entity_count": 3,
+        "sample_entities": [
+          {
+            "text": "padang",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "padang",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "padang",
+            "label": "POLITY_LOC"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8499_0288.txt",
+        "domain_entity_count": 10,
+        "sample_entities": [
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "soutan jamboe",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "ponghoulous",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8444_0360.txt",
+        "domain_entity_count": 12,
+        "sample_entities": [
+          {
+            "text": "Jambij",
+            "label": "POLITY_LOC"
+          },
+          {
+            "text": "Radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "Radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "Radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          }
+        ]
+      },
+      {
+        "folio": "NL-HaNA_1.04.02_8064_0176.txt",
+        "domain_entity_count": 2,
+        "sample_entities": [
+          {
+            "text": "radja",
+            "label": "INDIGENOUS_TITLE"
+          },
+          {
+            "text": "goud",
+            "label": "COMMODITY_FISCAL"
+          }
+        ]
+      }
+    ]
+  }
+}

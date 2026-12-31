@@ -1,0 +1,162 @@
+{
+  "schema": "epistemic_promotion_audit_v1",
+  "events": [
+    {
+      "gate": "WAVE3_IIIF_PALEOGRAPHY_SIGNOFF",
+      "verifier": "Lead Researcher (Owner Sign-Off)",
+      "verified_date": "2026-12-31",
+      "target_status": "HTR_CHECKED",
+      "promoted_count": 12,
+      "folios": [
+        {
+          "folio": "8466_0176",
+          "sha256": "0fb5b8c54cb4a582ed8f1eb27faa0b18e9921ba708a39be2b8cea0c2e836cb6b"
+        },
+        {
+          "folio": "8466_0177",
+          "sha256": "d07fbbbcc194160cb7d15bfc22c161f993e34ba9f173a4ec4c0c24bd51d53bca"
+        },
+        {
+          "folio": "8555_0141",
+          "sha256": "638ffa51022d0bfd95828ecb2dfb94f145eea31b78a468d49fa8cebe5e35dc6c"
+        },
+        {
+          "folio": "8450_0087",
+          "sha256": "0b8ae7c937ddcc8c491a7612ef81a680515684891a44d120c3b3a5e9bb15939c"
+        },
+        {
+          "folio": "8372_0091",
+          "sha256": "4256491febf713ce1317382b8329a7a4b165615285a170bb82f092b02f67c06d"
+        },
+        {
+          "folio": "8480_0022",
+          "sha256": "75063748b284ab5486f93a82061df41d635ba3947ab95621e0f0aa9950d6d61d"
+        },
+        {
+          "folio": "8485_0191",
+          "sha256": "17076f2743af6dfd1a725b75db508bf46abf5c7e2107a3c4e07210363bd11729"
+        },
+        {
+          "folio": "8459_0179",
+          "sha256": "f2ffd68cfade32b9e9d17e718e544f70dc9ce3ef8f6820b46056492fdee4cbce"
+        },
+        {
+          "folio": "8505_0025",
+          "sha256": "a2e7cac5a068b05b67664cbb20ef7829e12ec36de8b82dde55c046be0ab8f1d8"
+        },
+        {
+          "folio": "8499_0288",
+          "sha256": "c153bdc6734d20a04a11b224a0af9a6dd5d7bad413221acf49f486d7a3f0fc2e"
+        },
+        {
+          "folio": "8444_0360",
+          "sha256": "d9253597bc1532bc82ca2e61e08175cd4fb8b2b0cff42ed68b7f9ecdae503b87"
+        },
+        {
+          "folio": "8064_0176",
+          "sha256": "5b5d5bfa2cc3d7c337db228881324a032862a200ee07231d35fbebde0f2ba56a"
+        }
+      ]
+    },
+    {
+      "gate": "WAVE4_IIIF_PALEOGRAPHY_SIGNOFF",
+      "verifier": "Lead Researcher (Owner Sign-Off)",
+      "verified_date": "2026-12-31",
+      "target_status": "HTR_CHECKED",
+      "promoted_count": 16,
+      "folios": [
+        {
+          "folio": "8553_0202",
+          "sha256": "f90271468ccac720a931ef5521cf38f3f55e68436e97a9f03e093d412adc65ed"
+        },
+        {
+          "folio": "8553_0208",
+          "sha256": "1473a4b7fa0e17b56d7f1556bdbe37408e423ed5d3c157723a814e642a5bb4d1"
+        },
+        {
+          "folio": "8553_0445",
+          "sha256": "d5157c8cf954b6959b353205a320921aeeb626422fcde8d552382926b49b1cd2"
+        },
+        {
+          "folio": "8553_0446",
+          "sha256": "87a20167b2b1a0583cb2fd1850ec1e6db7cc8975b4c29a60c70af692ce8ddab5"
+        },
+        {
+          "folio": "8553_0447",
+          "sha256": "9a85135b580b39613c6561264a603c0eace88ce71d8cd6ed13fb3a0a1010f34c"
+        },
+        {
+          "folio": "8553_0451",
+          "sha256": "3e2851ecb940ce67562008824a491b2ddd9347c63ac78242acef8e95db115921"
+        },
+        {
+          "folio": "8553_0452",
+          "sha256": "ca0a76dc733ca0631262e438ecf65438f75095ff914b34eb35dd497ccdce771a"
+        },
+        {
+          "folio": "8553_0453",
+          "sha256": "0ea5eb1126db9ec96f851baba10f04f95b07a7d551ed2566dbbbe6b5550e10fd"
+        },
+        {
+          "folio": "8498_0357",
+          "sha256": "06ac8e8d1e36634dcfbc0549b523bab59ae4dcec68e4fcf2b763231da4353075"
+        },
+        {
+          "folio": "8498_0393",
+          "sha256": "4407e604442722879953fd1a5d2bd7d3291402174b296076d773dced864da3ac"
+        },
+        {
+          "folio": "8510_0171",
+          "sha256": "b30b28b096dd4233e93acef89720787583978b70da2c62ac8ba9d59f9a0c0260"
+        },
+        {
+          "folio": "8492_0121",
+          "sha256": "97f9675e0817c6438183044884a26d2e0d5dd0b51e446aaa98907759faee1501"
+        },
+        {
+          "folio": "7619_0557",
+          "sha256": "bcae28099c7e0b14f9254b900e9aa09c7663b797dc4b9377cbbec7b8a7368a8e"
+        },
+        {
+          "folio": "8496_0054",
+          "sha256": "cc7c07f574fead94177ac925baa7c898ea16e6df03ba53d33d0fb74485544929"
+        },
+        {
+          "folio": "8491_0266",
+          "sha256": "04055fbc2aa0b2e87b7c3e3145ac9d7c710f7b3e107c5f01329f690ca6e1ba22"
+        },
+        {
+          "folio": "8366_0031",
+          "sha256": "92a3785b9b4bb451ad1e20ca7b46c1d0bcb7255f89225eb704dfbbd73d4b1eba"
+        }
+      ]
+    },
+    {
+      "gate": "SPACY_FINAL_REVIEW_GATE",
+      "verifier": "Lead Researcher (Owner Sign-Off)",
+      "verified_date": "2026-12-31",
+      "target_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "toponyms_approved": 35,
+      "actors_approved": 0,
+      "sample100_reviewed": 0
+    },
+    {
+      "gate": "SPACY_FINAL_REVIEW_GATE",
+      "verifier": "Lead Researcher (Owner Sign-Off)",
+      "verified_date": "2026-12-31",
+      "target_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "toponyms_approved": 35,
+      "actors_approved": 75,
+      "sample100_reviewed": 0
+    },
+    {
+      "gate": "SPACY_FINAL_REVIEW_GATE",
+      "verifier": "Lead Researcher (Owner Sign-Off, AI-Assisted Full-Context Concordance Audit)",
+      "verified_date": "2026-12-31",
+      "target_status": "SPACY_VALIDATED_SAMPLE_CHECKED",
+      "toponyms_approved": 35,
+      "actors_approved": 75,
+      "sample100_reviewed": 100
+    }
+  ]
+}

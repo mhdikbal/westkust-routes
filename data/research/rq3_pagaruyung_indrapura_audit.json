@@ -1,0 +1,262 @@
+{
+  "schema": "rq3_pagaruyung_indrapura_audit_v1",
+  "elapsed_seconds": 47.49,
+  "scope": {
+    "printed_corpora": "docs/DR, docs/GM, docs/cd (15-line windows)",
+    "htr_inventories_scanned": 118
+  },
+  "counts": {
+    "printed_cooccur_windows": 24,
+    "htr_cooccur_folios": 20,
+    "total_cooccur_records": 44,
+    "newly_extracted_htr_folios": 15
+  },
+  "hypothesis_distribution_printed": {
+    "H3_AUTONOMOUS_TACTICAL_ALIGNMENT": 10,
+    "H0_CO_MENTION_WITHOUT_DIRECT_LINK": 7,
+    "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION": 7
+  },
+  "hypothesis_distribution_htr": {
+    "H3_AUTONOMOUS_TACTICAL_ALIGNMENT": 10,
+    "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION": 7,
+    "H0_CO_MENTION_WITHOUT_DIRECT_LINK": 3
+  },
+  "hypothesis_distribution_combined": {
+    "H3_AUTONOMOUS_TACTICAL_ALIGNMENT": 20,
+    "H0_CO_MENTION_WITHOUT_DIRECT_LINK": 10,
+    "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION": 14
+  },
+  "htr_decade_distribution": {
+    "1680s": 12,
+    "1690s": 2,
+    "1700s": 3,
+    "1710s": 2
+  },
+  "newly_extracted_folios": [
+    "NL-HaNA_1.04.02_8492_0068.txt",
+    "NL-HaNA_1.04.02_7619_0557.txt",
+    "NL-HaNA_1.04.02_7619_0568.txt",
+    "NL-HaNA_1.04.02_7619_0735.txt",
+    "NL-HaNA_1.04.02_8492_0121.txt",
+    "NL-HaNA_1.04.02_8493_0145.txt",
+    "NL-HaNA_1.04.02_8494_0087.txt",
+    "NL-HaNA_1.04.02_8496_0054.txt",
+    "NL-HaNA_1.04.02_7619_0367.txt",
+    "NL-HaNA_1.04.02_7619_0530.txt",
+    "NL-HaNA_1.04.02_8492_0067.txt",
+    "NL-HaNA_1.04.02_8492_0175.txt",
+    "NL-HaNA_1.04.02_8500_0637.txt",
+    "NL-HaNA_1.04.02_8507_0068.txt",
+    "NL-HaNA_1.04.02_8497_0066.txt"
+  ],
+  "anti_overclaim_verdict": "RELASI_SIMBOLIK_DAN_OTONOMI_TAKTIS_TANPA_SUBORDINASI_ADMINISTRATIF_TERVERIFIKASI: H2 (legitimasi simbolik-epistolari) dan H3 (manuver otonom Indrapura bersama EIC/VOC/pesisir) mendominasi ko-okurensi lintas korpus, sedangkan H1 (subordinasi administratif langsung) tetap minoritas atau nihil.",
+  "top_printed_evidence": [
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1641-1642.md:L33223-L33237",
+      "year_hint": "1642",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "snippet": "238, 239, 241, 273, 312, 313, Mamala, 89, 91, 92, 401, 104, 105. Machado (Anthonio de Faria), 213, Man (Hendrick), 230. 217, 218, 220, 304, 305, 344. Manaar, 219, 237, 239. Machado (Gregorio Rebeira), 231. Manak, 55, 56,"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1643-1644.md:L14335-L14349",
+      "year_hint": "1644",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "snippet": "| 217, | 218, 220, | 304, | 305, 311. | | Manaar, | 219, | 237, 239. | | | | Machado | (Gregorio | Rebeira), | 231. | | Manak, | 55, 56, | 58, | | | | Macquelijn | (Octavio), | | 103, 109. | | Manginado, | 119. | | | | |"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1670-1671.md:L22084-L22098",
+      "year_hint": "1671",
+      "hypothesis": "H0_CO_MENTION_WITHOUT_DIRECT_LINK",
+      "snippet": "Vorders naer dit, soo maekt de orangcaya gouverneur, Siry Narra, nevens de 8 raedsheeren in Sillida bekent, dat de Sapoela Boa Bandaeras, die onder Sillida hooren, daervan en bevinden wy niet, datse eenigh quaet verstand"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1670-1671.md:L22132-L22146",
+      "year_hint": "1671",
+      "hypothesis": "H0_CO_MENTION_WITHOUT_DIRECT_LINK",
+      "snippet": "<!-- PDF_PAGE_START:0415 --> 11—13 AUGUSTUS. 401 En de opdracht van ’t eylandt Sinco en Sillida. In ’tjaer 1078, in dien tyt, soo hebben Jan Depertuan Sulthan Bajangh, Agametchia, en de raedsheeren in Bajangh, Sulthan Ma"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1670-1671.md:L22147-L22161",
+      "year_hint": "1671",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "snippet": "aen de West, soodat nu niet meer die van Bajangh, Indrapoura, Trousan off die van de 10 handelplaetsen iets daerop meer te seggen hebben; dogh orangcaya commandeur en vermagh Sillida niet weder te geven aen Sulthan Bajan"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1681.md:L18349-L18363",
+      "year_hint": "",
+      "hypothesis": "H0_CO_MENTION_WITHOUT_DIRECT_LINK",
+      "snippet": "71 vaetjens en 1 kasjo mineraels ertz, bedragende met malcanderen een somma van.... f 88248:19:—. Met geciteerde fluyt Goylant is ons buyten 't paciuet oocq nogh toegecomen een apart advisje van Fronica Wys, weduwe van d"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1681.md:L18364-L18378",
+      "year_hint": "1667",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "snippet": "Troessangh, waarby de opdragt en overgifte van \"teylant Sineo ende het geheele landt van Sillida, streckende zuydwaarts over de Sillidase revier tot aen het geberghte van Pynang en noortwaarts tot aen de revier Lampo, ge"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/DR/DR1681.md:L18386-L18400",
+      "year_hint": "",
+      "hypothesis": "H0_CO_MENTION_WITHOUT_DIRECT_LINK",
+      "snippet": "<!-- PDF_PAGE_END:0345 --> <!-- PDF_PAGE_START:0346 --> 10 JUNY. Sat Raden van India, representerende de Vereenigde Geoetroyeerde Nederlantse Oost-Indische Compagnie in dese landen, te raade zyn geworden gemelte opdragt "
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/GM/GeneraleMissiven_3.md:L23130-L23144",
+      "year_hint": "",
+      "hypothesis": "H0_CO_MENTION_WITHOUT_DIRECT_LINK",
+      "snippet": "goedtvinden 't versochte toe te staen, maer sal tot voorcoming van alle onheylen en vorwijderingh, die daeruyt in 't gemoet sien, best wesen by de maniere, gelyk nu den handel gints gedreven wordt, te continuoren. P. 139"
+    },
+    {
+      "source_tier": "KORPUS_CETAK",
+      "locator": "docs/GM/GeneraleMissiven_3.md:L30951-L30965",
+      "year_hint": "",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "snippet": "gelegen, met de wapenen der bontgenoten onder 't gesag van den grooton gouv.^ panglyma Radja ^), geadsistoert met 't fluytjen den Santloper ende een chaloupe, daerover gestraft ende uyt hare negerijen naer een cleene wed"
+    }
+  ],
+  "top_htr_evidence": [
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8492 scan 0068",
+      "year_hint": "",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 5,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras West Cust den 11:' mart 87. dewelcke weene negorijen besitten, die onder de hooft negorijen limo kouwen sorteeren, en zijn uijt haer zelve van geringe manschap die zoozij van hinokouwen niet beschermt werden"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 7619 scan 0557",
+      "year_hint": "1687",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 1,
+      "indra_hits": 2,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "ux. 6 551 Sumatras westust den 13: aug.o 1687 en geen de minste reden van claagen te suppoditeren, dog bij incas dindrapourese man magt trijs met eijgender aldien de mantrijs van indrapoura die tot bantamn na de dengese "
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 7619 scan 0568",
+      "year_hint": "1687",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "pagar_hits": 2,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "562 Sumatras westcust den 13:' aug:o 1687. N: 20 copia Translaetbrief vanden datopaducca radja tot Iohor aen haer Ed:s tot batavia de dato 18:' april 1686 nevens 2 stx: transloet verclaringen subdato 22 Januarij 1677 ite"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 7619 scan 0735",
+      "year_hint": "1687",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "pagar_hits": 1,
+      "indra_hits": 2,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "729 Sumatras westCust den 11:e october ao 1687 loijang of ooperdraet, hier nevens gaet copie van onsen algemenen copiabrief na allocomparen van India geconcipiert sijnde insgelijx hierneffens brief; naer alle quartieren "
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8491 scan 0266",
+      "year_hint": "1686",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 2,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras west Cust onder dato 10„' 8b=r 1686 werk is maer ten goeden van ons, enden gouverneur panglima, „ sirij narra ende 8. ponngleus binnen Zillida verders nu zin de beveelens van onsen Heer den ko. van minancabo"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8492 scan 0121",
+      "year_hint": "1687",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 2,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras West Cust onder dato 1„e maart 17. haer afscheijd van gen E. mortier genomen en gem:t Radjas na boort geconvoijeert, des agter mddags omtrent 5iluren komt den radja van aier hadje binnen om zijn afscheijd te"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8493 scan 0145",
+      "year_hint": "1688",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 2,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumat„s westCust onder dato 10„e aug„o 1688 notable schade toegebragt niet minder competeren desen odieusen Namen de geene die uE qualificeren van minang Cabou tewesen, zijnde weijnige persoonen hun latende noemen de"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8494 scan 0087",
+      "year_hint": "1690",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "pagar_hits": 2,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "13 Van Sumat:s W:t Cust adij, 26:en Julij, a:o 1690: wenschen wij dat de overige in sijn heijlige bewaringe gelieve te nemen, en een langleven tot dienst en voor= stant van d’E. Comp: te vergunnen. Op den 2:e Maij, passa"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8496 scan 0054",
+      "year_hint": "1692",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "pagar_hits": 1,
+      "indra_hits": 2,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "verscheide na leylbe brieven aangekomen voorslag van den E Coenraets om secoers na den sulthair mametchia tesenden Van Sumatras West Cust den 5 May 1692. in verlegentheijt raken, soo hebben niet ondienstig geoordeelt u H"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 7619 scan 0367",
+      "year_hint": "1683",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 1,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "355 Sumatras westCust den 24:e Junij 1683 hebben deselve geguasteert sijn tot onderhout van een onnodige swiete dat onredelijk tot laste vande Comp: soude komen, dan wy sijn verwondnergens te blijken van eenige onderhand"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 7619 scan 0530",
+      "year_hint": "1687",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "pagar_hits": 1,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "522 Sumatras westcust den 13:e aug.o 1687 van indrapoura suijdwaert opgelegen, tot aier bangijnoord waers naest tiko, vrijwillig door de principaelste regenten in hunne ponglous aende comp: sijm opgedragen, maar ook het "
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8491 scan 0299",
+      "year_hint": "1686",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 1,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras west Cust onder dato 10„e' 8b:r 1686. Zoutan de langit, om uE herwaarts te geleijden, met versoeck dat ten eersten hier gelieven te verschijnen op dat wij betoonen mogen den jnhoud van uE brief in alle recht"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8492 scan 0067",
+      "year_hint": "1687",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 1,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "33 Van Sumatras west Cust den 11„' mart 1687 tragten aftetrecken, en dat talck niet genegen zijn van Jndraporina (schoon het hun geen voordeel geeft) te vertrecken ten ware het uEd=l dog achtb: beliefte was, dat men den "
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8492 scan 0175",
+      "year_hint": "1686",
+      "hypothesis": "H3_AUTONOMOUS_TACTICAL_ALIGNMENT",
+      "pagar_hits": 1,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras West Cust onder dato 11„e mart 87. Comp:s dienaren bij libertijt becomen vande manicabon Een logie gestabileert voor reeckE van onse recht henorab. meesters tot batang capas ende hebbende een bequame logie a"
+    },
+    {
+      "locator": "NL-HaNA 1.04.02 inv. 8492 scan 0194",
+      "year_hint": "1687",
+      "hypothesis": "H2_SYMBOLIC_EPISTOLARY_LEGITIMATION",
+      "pagar_hits": 1,
+      "indra_hits": 1,
+      "source_tier": "HTR_UNCHECKED",
+      "snippet": "Van Sumatras West Cust den 4„' Mart 1687. Poulo chinko tweede compt.r van de Custe is, daerbij siecke versending voor heen altijd communicatie geschiedis, en leitura vande geschriften gegeven werd. Den guarnisoen boeckho"
+    }
+  ]
+}

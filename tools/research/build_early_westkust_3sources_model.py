@@ -343,10 +343,10 @@ def build_payload() -> dict:
 def export_figure(payload: dict, entry_rows: list[dict]) -> None:
     state_map = {
         "NON_ATTESTED": (0, "#e2e8f0", "0"),
-        "AUTONOMOUS_LOCAL": (1, "#0f766e", "Otonom"),
-        "ACEH_COMMERCIAL_LINK": (2, "#0284c7", "Niaga Aceh"),
-        "ACEH_OPERATIONAL_DOMINION": (3, "#b45309", "Operasional"),
-        "DIPLOMATIC_CLAIM_ONLY": (4, "#7c3aed", "Klaim 1615"),
+        "AUTONOMOUS_LOCAL": (1, "#0f766e", "Autonomous"),
+        "ACEH_COMMERCIAL_LINK": (2, "#0284c7", "Aceh Trade"),
+        "ACEH_OPERATIONAL_DOMINION": (3, "#b45309", "Operational"),
+        "DIPLOMATIC_CLAIM_ONLY": (4, "#7c3aed", "1615 Claim"),
         "EXPLICITLY_NON_ACEH": (5, "#dc2626", "Non-Aceh"),
     }
 
@@ -377,7 +377,7 @@ def export_figure(payload: dict, entry_rows: list[dict]) -> None:
             code, _, short_lbl = state_map[r[ek]]
             txt_col = "#1e293b" if code == 0 else "white"
             ax1.text(j, i, short_lbl, ha="center", va="center", color=txt_col, fontsize=7.2, fontweight="bold")
-    ax1.set_title("A. Matriks Epistemik 5 Sumber Awal Eropa (1515–1621) vs. Klaim 1615", loc="left", fontweight="bold", pad=10)
+    ax1.set_title("A. Epistemic Matrix: Early European Sources (1515–1621) vs. 1615 Claim", loc="left", fontweight="bold", pad=10)
 
     dists = [float(r["dist_from_banda_aceh_km"]) for r in entry_rows]
     yrs = [int(r["year_aceh_panglima_operational"]) for r in entry_rows]
@@ -388,15 +388,15 @@ def export_figure(payload: dict, entry_rows: list[dict]) -> None:
         ax2.annotate(f"{lb} ({y})", (d, y), xytext=(4, dy), textcoords="offset points", fontsize=8.0, fontweight="bold", color="#1e293b")
     ns = payload["north_south_operational_diffusion"]
     ax2.axhline(1615, color="#7c3aed", linestyle="--", lw=1.2, label="Surat Emas (1615)")
-    ax2.set_xlabel("Jarak dari Banda Aceh (km)", fontweight="bold")
-    ax2.set_ylabel("Tahun Atestasi Operasional Aceh", fontweight="bold")
+    ax2.set_xlabel("Distance from Banda Aceh (km)", fontweight="bold")
+    ax2.set_ylabel("Year of Operational Aceh Attestation", fontweight="bold")
     ax2.set_ylim(1595, 1672)
     ax2.set_xlim(440, 1130)
     ax2.grid(True, linestyle="--", alpha=0.35)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.set_title(
-        f"B. Difusi Utara→Selatan (Spearman ρ={ns['spearman_rho']:+.3f}, p={ns['exact_perm_p_onesided']:.4f})",
+        f"B. North→South Diffusion (Spearman ρ={ns['spearman_rho']:+.3f}, p={ns['exact_perm_p_onesided']:.4f})",
         loc="left", fontweight="bold", pad=10,
     )
     ax2.legend(loc="lower right", fontsize=8.2, frameon=True)

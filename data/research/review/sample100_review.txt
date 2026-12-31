@@ -1,0 +1,604 @@
+========================================================================
+SPACY FINAL REVIEW — SAMPEL PRECISION@100 (100 ITEM: 50 TRIPLET + 50 KOMODITAS)
+Pilihan DECISION: PENDING_REVIEW | TRUE_POSITIVE | PARTIAL_OCR_VALID | FALSE_POSITIVE
+========================================================================
+
+[RVS-001] [TRIPLET_CONFLICT] Ulakan --[verjaagde (-1)]--> Pariaman
+     Folio   : NL-HaNA_1.04.02_8504_0049.txt (thn: 1713) | Guard: PASS
+     Kalimat : als konnende hun voordeel beter inden Landbouw, de visserij en den handel vinden: maar door de berg volkeren door de berg volkeren gehuurt die deselve in huur hebben, vande strand: regenten tegens een
+     DECISION: Yes
+     NOTE    : 
+
+[RVS-002] [TRIPLET_CONFLICT] Pariaman --[oorlog (-1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8504_0073.txt (thn: 1713) | Guard: PASS
+     Kalimat : Van Sum:s w„t Cust, onder dato 24:' Maart A:o 1713 radias van priaman waren, beslissen soude, soo heeft hij aanradja djoehan en radja Jbrahim sijne Lasteringe doen bekend maken, waar door alle verrig 
+     DECISION: Yes, 
+     NOTE    : Sumatra West Cust, Johan en Raja Ibrahim
+
+[RVS-003] [TRIPLET_CONFLICT] Banda Sapuluah (Sepuluh Bandar) --[oorlog (-1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_7663_0311.txt (thn: 1686) | Guard: PASS
+     Kalimat : Dese is geschreeven opgesteld, en geaccor„ deert om voor altoos en eeuwig onderhouden te werden, op dat geene veranderingen meer — tusschen de Comp=e en de sapoelo boa bandhaars mogen koomen, (alsoo d
+     DECISION: OK
+     NOTE    : 
+
+[RVS-004] [TRIPLET_CONFLICT] Padang --[morshandel (-1)]--> Natal
+     Folio   : NL-HaNA_1.04.02_8544_0087.txt (thn: 1742) | Guard: PASS
+     Kalimat : haer en heeren /:lagen:/ Uw hoog Edelens zeer gehoor„ „same, en onderdanige Dienaren /:was geteekent:/ C: W: van den Eelk: J: E: Lefangie, W„„ Jordijn, D: H: Maller, C=r Ezevier /:in margine:/ Padang 
+     DECISION: Ok
+     NOTE    : 
+
+[RVS-005] [TRIPLET_CONFLICT] Pariaman --[gevlugt (-1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8503_0362.txt (thn: 1712) | Guard: PASS
+     Kalimat : meede indien doenlijk denselven in handen sien te crijgen, ten welken eijnde als tot meerder aenmoedinge haer daer beneevens liet presenteeren, dat zoo zij de drie hooffden radja Jouhan van oulacvan, 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-006] [TRIPLET_CONFLICT] Koto Tangah --[oorlog (-1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8436_0589.txt (thn: -) | Guard: PASS
+     Kalimat : 155 over een Dief Stal van Telkens 30 Stuks, volgens de Maleydse wet telkens gecomdemneerd zynde om het gestoolen te moeten betaalen, wierd hy in de Nood Zaaklykheyd gebragt telkens weer op het Nieuwe
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-007] [TRIPLET_CONFLICT] VOC --[gevlugt (-1)]--> Baros
+     Folio   : NL-HaNA_1.04.02_8589_0231.txt (thn: 1683) | Guard: PASS
+     Kalimat : Van Sumatras westcust den 7:' augustij 1683 de ordre van haar Hoog Ed:le daartoe ontfangen te begrijpen, tot goede ende betere gesintheden zal connen dienen, om ons — als dan dier wegen verder na te c
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-008] [TRIPLET_CONFLICT] Surantiah --[morshandel (-1)]--> Pulau Cingkuk
+     Folio   : NL-HaNA_1.04.02_8511_0058.txt (thn: 1722) | Guard: PASS
+     Kalimat : daer van te moeten voorsien en wederom na sijn boord begeven; soo als dat ook door hem wierd volbragt ook hebben wij aenstonds tot pre„ ventie van allen morshandel de pantst: de cestijboem sal hem obs
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-009] [TRIPLET_CONFLICT] Padang --[vlugt (-1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8494_0286.txt (thn: 1691) | Guard: PASS
+     Kalimat : Van Sumatras West Cust onder dato 13 Januarij 1691 vier pongelous der negorijen, syde dat yjder weder naar omlang condegaan, en bij barrong belante den uijtgesteld tyt der doorsen en doekoese pongelou
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-010] [TRIPLET_CONFLICT] Pulau Cingkuk --[verwoest (-1)]--> Tarusan
+     Folio   : NL-HaNA_1.04.02_8489_0424.txt (thn: 1689) | Guard: PASS
+     Kalimat : Van Sumatras West Cust den 1 Maart 1689 verlaten ende alsoo verwoest geworden nader land niet wel weder te doen keren ende nog qualijker weder aant houchacken sijn te kuijgen als hun meest met den lan
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-011] [TRIPLET_CONFLICT] Pariaman --[vlugten (-1)]--> Tarusan
+     Folio   : NL-HaNA_1.04.02_8488_0480.txt (thn: 1682) | Guard: PASS
+     Kalimat : Van Sumatraas Westcust den 26 december Ao 1682: aen kleden uijtkoops eenig kruijt en loot weder aen panglima Radja na priaman afgesonden van waer den verderen uijtslagh der saecken dan moeten blijven 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-012] [TRIPLET_CONFLICT] Padang --[oorlogs (-1)]--> Malaka
+     Folio   : NL-HaNA_1.04.02_8364_0431.txt (thn: 1692) | Guard: PASS
+     Kalimat : sedert voorsz: tijt, off gisteren voormiddagh quam uijt Bengale hier ter rheede te verschijnen, de Chialoup Padang, rapporterende den daar op gebiedenden opperstuurman Evert doetis, dat hij na zijn ve
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-013] [TRIPLET_CONFLICT] Tiku --[verjaegd (-1)]--> VII Koto (Toedjoe Cottas)
+     Folio   : NL-HaNA_1.04.02_8503_0360.txt (thn: 1712) | Guard: PASS
+     Kalimat : Een wijl Tijds daer aen quam orangcaija Souradjavanticou, neevens 2 pounglous van gassan zijn E: verwelcomen, doende den eersten zijn beclag, als dat hij vandie vanticou (:om reedenen hij een ’s Comps
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-014] [TRIPLET_CONFLICT] VOC --[verbrande (-1)]--> Ambon (Kastil Nieuw Victoria)
+     Folio   : NL-HaNA_1.04.02_8530_0058.txt (thn: 1733) | Guard: PASS
+     Kalimat : Van Sumatras Westcust onder dato 4 febr: 17358 moeten stil zitten, in hoope, om na k men hoopt de muslut „te desseinen na de aan kouist van recruteede aankomst der versogte recrutes noch tot effect te
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-015] [TRIPLET_CONFLICT] Pariaman --[vermoord (-1)]--> Pauh
+     Folio   : NL-HaNA_1.04.02_8551_0586.txt (thn: 1749) | Guard: PASS
+     Kalimat : dempto den E: manh: Capit Jan van der Poest, door indispositie — R De Leeden bij den anderen plaats genomen hebbende besoigne over depost ten sne over de post post Priamang nader tebe„ priamantg soigu
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-016] [TRIPLET_CONFLICT] Suruaso --[g'arresteerd (-1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8550_0130.txt (thn: 1749) | Guard: PASS
+     Kalimat : Van Sumatras Westcust onder dato ult„o Janu: 1749: Vergadering van Politie gehouden op Dingsdag Voor de middag, den 28: Maij A„o 1748:; bij absentie van den p:l eersten administrateur DE: m:r Bruno He
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-017] [TRIPLET_CONFLICT] Malaka --[oorlogen (-1)]--> Jambi
+     Folio   : NL-HaNA_1.04.02_8590_0168.txt (thn: 1684) | Guard: PASS
+     Kalimat : biddende godt voorsijn lang leven k Zende andiappa na Malacca met mijn Coopmansz: om te Negotieren, en maack u Ed„le bekent als dat wij gehoort hebben dat die van palimbang volck wilde zenden op Riou 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-018] [TRIPLET_CONFLICT] Koto Tangah --[oorlogs (-1)]--> Pauh
+     Folio   : NL-HaNA_1.04.02_8501_0322.txt (thn: -) | Guard: PASS
+     Kalimat : 32: 4 Van Sumat„s W„t Cust, den 28„en Janu: 171: men door affable beweegmiddelen de uijtberstinge deses dreijgenden oorlogs vuurs soude konnen preveniëren en ingevalle sulx mede mogte komen te obstere
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-019] [TRIPLET_CONFLICT] Padang --[verbrand (-1)]--> Tambang Emas Salido (Boven/Beneden Pagger)
+     Folio   : NL-HaNA_1.04.02_8518_0178.txt (thn: 1727) | Guard: PASS
+     Kalimat : opneminge te gewerden de openne en consmm„ „tie reekenings benevens de verklaring van de overleeden en verlopene ’s EComp:s Lyf Eijgenen so als deselve zullen„ komen dienen tot verEffeninge van de boe
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-020] [TRIPLET_CONFLICT] Baros --[straffe (-1)]--> Pulau Nias
+     Folio   : NL-HaNA_1.04.02_8552_0468.txt (thn: 1733) | Guard: PASS
+     Kalimat : niet aangesproken off gecorrigeert soude worden; wierd na overweging van t geen ten deeser in aanmerking heeft kunnen komen, mede goed gevonden den meergemelde Resident tot Baros almeede aan te schrij
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-021] [TRIPLET_CONFLICT] Koto Tangah --[straffe (-1)]--> Pariaman
+     Folio   : NL-HaNA_1.04.02_8488_0444.txt (thn: 1682) | Guard: PASS
+     Kalimat : Van Sumatras WestCust den 26 december Ao 1682: baart ende behalven dat ook buijten Cottatenga want den quaet aerdigen Oranghkaij bassaer van Tijcou den bewusten radia Ebrahim van priaman ende de vijan
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-022] [TRIPLET_CONFLICT] VOC --[g'arresteert (-1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8553_0194.txt (thn: 1757) | Guard: PASS
+     Kalimat : an Sumatras W„tt Cust onder dato 27 cber 1757 overgesondene verklaringen, dog vermits het door hun ge„ „communiceerde dat de voorsz: doeken na hare praesum„ „tien en voorm: Tangjongpoure D' Oppas verm
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-023] [TRIPLET_CONFLICT] VOC --[straffen (-1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8490_0361.txt (thn: -) | Guard: PASS
+     Kalimat : dit is 't geente den Command.r in mijn alsentie vandie pelaatse gevordert heeft 1 den commandeur heeft aeck met panglima radja de negorij tiko aangetaeft, het welck ik door myn volk van merapoura hebb
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-024] [TRIPLET_CONFLICT] Pariaman --[straff (-1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8436_0547.txt (thn: -) | Guard: PASS
+     Kalimat : act volk zeer swaare diensten heefft hebben ik de 3 Jnlandse Corparaals geprojecteerd voor Priamang P=lo Thinko en Adjarhadja heer meede by t guarnisoen houden moeten om daar door weer vergoed te kryg
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-025] [TRIPLET_CONFLICT] VOC --[verbandt (-1)]--> Pulau Cingkuk
+     Folio   : NL-HaNA_1.04.02_8549_0315.txt (thn: 1747) | Guard: PASS
+     Kalimat : nov„ss 1747: alle Present Demp„ „to, de heer Iean Estiemue Lafar„ „que, door Indispositie voor off zeijde, den heere Commandeur, dat diver„ se milletairen wel ten getallen van 15: welkers„ tijdt alle 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-026] [TRIPLET_DIPLOMACY_ALLIANCE] Padang --[brieff (1)]--> Indrapura
+     Folio   : NL-HaNA_1.04.02_8495_0097.txt (thn: 1692) | Guard: PASS
+     Kalimat : Van Sumatras West Cust den 5 Januarij Ao 1692 maar wel van radja Cadie tegens desin en tot misnoeginge van den eersten) bemagtigt, en sou men eerder konnen seggen dat door wan„ devoiren van mangsorsa 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-027] [TRIPLET_DIPLOMACY_ALLIANCE] Salido (Koridor Muara–Cingkuk) --[brief (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8498_0006.txt (thn: 1667) | Guard: PASS
+     Kalimat : 133: „ translaat opdragt brief van de negorije Sillida door de sulthans van baijang, en Jndrapoera Item den radja van troussang aan de heer Commandeur Jacob Joris Pits inden Jare 1667.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-028] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[senden (1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_7613_0409.txt (thn: 1724) | Guard: PASS
+     Kalimat : Den Gouverneur Generaal Henric ZwaardeCroon „ met de Raden van jndia residerende in het Casteel tot „ Batavia, senden desen brieff onder alle soorten van „ zegenwenschen aan den panghima Radja Parat b
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-029] [TRIPLET_DIPLOMACY_ALLIANCE] Baros --[aangestelt (1)]--> Pulau Cingkuk
+     Folio   : NL-HaNA_1.04.02_8543_0142.txt (thn: 1739) | Guard: PASS
+     Kalimat : van voorm: meulenbeek wederom tot p„l secret„s aan te stellen den beekhouder en secunde van ’t Egland Chinke Pieter van Raak die bereeds dien dienst in den Jaere: 1739 ruijm 9 maanden na genoegen heef
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-030] [TRIPLET_DIPLOMACY_ALLIANCE] Ulakan --[briefje (1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8501_0240.txt (thn: 1710) | Guard: PASS
+     Kalimat : 110: Van Sumatra's W„t Cust, onder dato 3„e 9ber: 1710: panglima, maharadja Lauwt aanradja jouhan phalouwan alam, dienende dat desselfs briefje uijt tobo aan ons gesz: wel is ontfangen, en daar uijt g
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-031] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[brieven (1)]--> Batipuah
+     Folio   : NL-HaNA_1.04.02_8504_0375.txt (thn: 1713) | Guard: PASS
+     Kalimat : Sounour, priaman, toedjoe Lima, en donablas Cottas, mitsgaders sicon tesien wie van haar genegen mogte wesen 's Comp vrienden te worden orangkaija baginda moulano heeft sig op priaman ter nedergestelt
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-032] [TRIPLET_DIPLOMACY_ALLIANCE] Madagaskar (Teluk Magelage) --[eede (1)]--> Salido (Koridor Muara–Cingkuk)
+     Folio   : NL-HaNA_1.04.02_8536_0044.txt (thn: 1738) | Guard: PASS
+     Kalimat : ter requisitie van d E erntreste Heer Johan Andreas Bollman, Coopman en hooft deser mijn werken verklaarde dat op heden een van sE Comp: mansslaven met name Simalaradja van Madagascar in’t quartier de
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-033] [TRIPLET_DIPLOMACY_ALLIANCE] Salido (Koridor Muara–Cingkuk) --[eed (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8533_0410.txt (thn: 1737) | Guard: PASS
+     Kalimat : Van Sumatras Westcust onder dato 6:' Januarij 1737: Jndrapoura het welke nogthans dit ministerium maar off ten principalen was rakende het uijt dienhoofde ook wel konde weesen, deselve ons iets advert
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-034] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[missive (1)]--> Pulau Cingkuk
+     Folio   : NL-HaNA_1.04.02_8526_0454.txt (thn: 1732) | Guard: PASS
+     Kalimat : en wij niet meerder van Batavia gevordert heb„ ben dan 6 lasten terwijl uE Ed: agtb: gerespecteerde ordre dit vaartuigje ten alderspoedigsten weeder Costij waards afte zenden te voldoen desen dus kor„
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-035] [TRIPLET_DIPLOMACY_ALLIANCE] Jambi --[missive (1)]--> Limun & Tambesi (Emas Hulu Jambi)
+     Folio   : NL-HaNA_1.04.02_8360_0429.txt (thn: 1686) | Guard: PASS
+     Kalimat : Dat de missive benevens de geschencken die hoog Ed: aen den pangeran adepattij hebben gelieven te zenden,, door desselfs geretourneerde geranten angabeij Nato praija en marta onpaija met de behoorlijc
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-036] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[brief (1)]--> Ulakan
+     Folio   : NL-HaNA_1.04.02_8523_0396.txt (thn: 1730) | Guard: PASS
+     Kalimat : heden ontfing men ook p„r de chial, de sleuteldrager een brief van den Command„r tot priaman op gisteren gedagteekent ten principalen behelsende dat volgens d’ ingekome berigten van enen radja ando, d
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-037] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[senden (1)]--> Ulakan
+     Folio   : NL-HaNA_1.04.02_8504_0371.txt (thn: 1713) | Guard: PASS
+     Kalimat : te senden, gelieft sijn E. dierhalven niet bekommerd te wesen, dat de peper nae andere plaatsen vervoerd soude werden alsoo de poungl gesamentl op regte herten, tot sijn E. dragen, welke duuren sullen
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-038] [TRIPLET_DIPLOMACY_ALLIANCE] Padang --[missive (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8503_0007.txt (thn: 1712) | Guard: PASS
+     Kalimat : 7ber: p:r de fluijt schoonderloo register der papieren missive van den gesaghebber Coenraad k fred„ hofman, en den raad tot Padang aan Jaar Ed. de hooge req: tot batavia „ 221.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-039] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[missive (1)]--> Malaka
+     Folio   : NL-HaNA_1.04.02_8372_0227.txt (thn: 1708) | Guard: PASS
+     Kalimat : Van Palembang, den 15„en April 1708: Register der papieren thans per tjagt audromeda naar batavia overgaande, geconsigneert aan Lijn Ed„t den hoog Ed„le gestrengen heere Ioan van hoorn gouverneur gene
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-040] [TRIPLET_DIPLOMACY_ALLIANCE] Jambi --[brieven (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8456_0060.txt (thn: 1730) | Guard: PASS
+     Kalimat : Van Jambij Den 26 october A:o 1730: uijtwijsens de g’incloseerde Copia brieven de dato 13: Junij en 8 aug:s deses Iaars, van Hier 4 na derrewaards afgegaan Lublende wijders op de veel gerespecteerde b
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-041] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[brief (1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8533_0739.txt (thn: 1737) | Guard: PASS
+     Kalimat : Terwijl den fiscaal DE Jan Estienne lafarque vermits de langdurige ontstuijmige en contrarij winden te rade geworden zynde om met zijn bij„ hebbende gecommitteerdens van adTerhadja de weg over de Sa p
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-042] [TRIPLET_DIPLOMACY_ALLIANCE] Salido (Koridor Muara–Cingkuk) --[missive (1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8520_0072.txt (thn: 1728) | Guard: PASS
+     Kalimat : voorsienige en seer genereuse heer en Heeren /ub agtb: onderdanige en gehoorsame dienaren /was getekent:/ N„s mettenius F„r h„r mumme en E„s Sierens /in margine:/ Zillidase goudmijn op Sumatra's W=t C
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-043] [TRIPLET_DIPLOMACY_ALLIANCE] Pulau Cingkuk --[briefje (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8521_0169.txt (thn: 1729) | Guard: PASS
+     Kalimat : waren aangekomen den Stuurman, bootsman en sevengemene, van het in de maand octo„ ber d’ anna passado uijt het patria voor de camer rotterdam geseijd, En thans alhier ter kuste vervallene schip de her
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-044] [TRIPLET_DIPLOMACY_ALLIANCE] Ulakan --[gesonden (1)]--> Pariaman
+     Folio   : NL-HaNA_1.04.02_8502_0055.txt (thn: 1711) | Guard: PASS
+     Kalimat : den gesaghebber en raad verstaan hebbende, vanden datou bandara en maharadja besaar, dewelke van haar Expres naar oulaccan en priaman gesonden waren om de onlusten door de trouwloose, en ournstige hoo
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-045] [TRIPLET_DIPLOMACY_ALLIANCE] Ulakan --[missive (1)]--> Padang
+     Folio   : NL-HaNA_1.04.02_8377_0091.txt (thn: 1714) | Guard: PASS
+     Kalimat : Translaat uijt een malaijtse missive door radja Jouhan hhalouwan alam„ Van oulaccan, aan den datou bandhara en den Jonglou datou maharadja basaar tot Padang gesz: ontfangen den 26: maart 1714.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-046] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[brieven (1)]--> Pulau Cingkuk
+     Folio   : NL-HaNA_1.04.02_8525_0016.txt (thn: -) | Guard: PASS
+     Kalimat : weegens haare verrigting op tapenoeli — N„o 10 jnstructie van den barossen resident aan harmanuus altona en den huurm willem krijgeman tot het aan gaan van een expeditie in de baij van tavenoeli — 112
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-047] [TRIPLET_DIPLOMACY_ALLIANCE] Air Haji --[briefje (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8564_0033.txt (thn: 1754) | Guard: PASS
+     Kalimat : 10 Extract uijt een briefje gesz: door den onderCoopman en resident tot Adjer hadja, Christiaan Ernst van Seijffert aan haar hoog Edelens tot Batavia„ Contineerende nstancie Om van de belastinge, op ’
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-048] [TRIPLET_DIPLOMACY_ALLIANCE] Jambi --[missive (1)]--> VOC
+     Folio   : NL-HaNA_1.04.02_8078_0146.txt (thn: 1709) | Guard: PASS
+     Kalimat : 34 Van Jambij den 14=en Octob: 1709 comende voor sz:n geschonkene peper ongeschat over en cost d overige d=o neevens de hier vooren vermelde overgesonden werdende goede cleeden, en ver„ schotene penni
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-049] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[gesonde (1)]--> Batang Kapas
+     Folio   : NL-HaNA_1.04.02_8491_0068.txt (thn: 1686) | Guard: PASS
+     Kalimat : zoude schrijven; waerop onse retcriptie hebben laten afgaen gehelsende dat de H=r commandeur de besigtinge wegens een over gesonde maleijtse brief door d’ E van Methelen na batang capas vervaerdigt ni
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-050] [TRIPLET_DIPLOMACY_ALLIANCE] Padang --[brieff (1)]--> Pulau Cingkuk
+     Folio   : NL-HaNA_1.04.02_8501_0244.txt (thn: 1710) | Guard: PASS
+     Kalimat : Desen brieff, komt uijt een suijver hert van den p„l gesaghebber Johan dewolff, en raad, en panglima maharadja lauwt, radja troussang en datou ban dara, benevens deverdere pougl: van padang, aan datou
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-051] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1/5 picols peper
+     Folio   : NL-HaNA_1.04.02_8468_0092.txt (thn: 1741) | Guard: PASS
+     Kalimat : picols swarte peper, 6 1/5 picols gezuijverd wax 1500.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-052] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ last zout
+     Folio   : NL-HaNA_1.04.02_8526_0937.txt (thn: 1733) | Guard: PASS
+     Kalimat : 139 — p„s 3 Stlmp:m bn: ll: Cust p„s — 40 90 7 bethillis „ 240 4 Cangams sw: sourats 210 „ _:o 76 4 baftas sw: br heele 256 „ bengaals 96 „ „ gerassen van 36 Cob: 96 _„ „ 21 salemp: gem: gebl: 1 14 Zo
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-053] [COMMODITY_QUANTITY] Padang | 144 realen gout
+     Folio   : NL-HaNA_1.04.02_8488_0060.txt (thn: 1682) | Guard: PASS
+     Kalimat : Van Sumatraas WestCust den 9 Maert 1682: 'T Aengebragte p ’t schip nieuw middelburgh heeft wel gerespon deert maer op den rijs omtrent 1½ pC=to gelaxeert, gelijck de pro= visien met velsen ende Rammek
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-054] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 69¾ lasten rijs
+     Folio   : NL-HaNA_1.04.02_7612_0669.txt (thn: 1663) | Guard: PASS
+     Kalimat : man 69¾ lasten rijs, 2400.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-055] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 5 picol peper
+     Folio   : NL-HaNA_1.04.02_7612_0323.txt (thn: 1663) | Guard: PASS
+     Kalimat : picol 5 cattij peper, 1 picol wasch 520.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-056] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1071 last rijst
+     Folio   : NL-HaNA_1.04.02_8526_0847.txt (thn: 1733) | Guard: PASS
+     Kalimat : 6 8 827 Van Sumatras Westcust onder dato 6„' Jann 1733 Provisien restanten onder den nieuwen Eijsch xber: 1732 ult=o 1071 rijst last 100 lasten 54 3000 leijgen aracq Apij 40: legg: 21 360 waxtraarsen 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-057] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 20 lasten rijs
+     Folio   : NL-HaNA_1.04.02_7977_0252.txt (thn: 1716) | Guard: PASS
+     Kalimat : is dien vertrocken dien bodem soude daar en boven nog wel 10: â 20: dog na 10: â 20: lasten meer die den selven lasten hebben konnen vervoeren: dog aangesien 'er nog konde innemen geen uijtgestampte n
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-058] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 10 lasten lijwaat
+     Folio   : NL-HaNA_1.04.02_8567_0070.txt (thn: 1759) | Guard: PASS
+     Kalimat : zijnde gem: chialoup den 28 maij met 93 pakken lijwaaten hier g’arriveerd, wenschende dat zulks maar in afkorting der geeischte 195 pakken onder ult=o de„ „cember 1759 moogen weezen anders in 4 a 5 ma
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-059] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 10 lasten rijst
+     Folio   : NL-HaNA_1.04.02_8539_0389.txt (thn: 1740) | Guard: PASS
+     Kalimat : die wij in't Vervolg: — — weederom sullen laten Crediteeren : voort geene voor een Natterees: Sluijkaart is afgehaalt gelijk in JoE brief van den 20: A„r A„o pas:sato:- staat gespecificeert welken goe
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-060] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang zout
+     Folio   : NL-HaNA_1.04.02_8685_0374.txt (thn: 1705) | Guard: PASS
+     Kalimat : ½ cijang, zout _:o _:o Intje de La Iohoriet dienaer als boven met een baloe en 12 coppen den 13.e deser van johor alhier en nu na Slangoor met zijn aengeb„te 15 org: jav: kleden daer van geen thol bet
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-061] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 5 ponden zout
+     Folio   : NL-HaNA_1.04.02_8370_0327.txt (thn: 1706) | Guard: PASS
+     Kalimat : sp„s permaant nog geniet 50: ponden Rijs 5: kannen arackapij 5: ponden zout, en 4: kannen lampolij tot nagtligt Een Europiaans Corporaal behalven 15.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-062] [COMMODITY_QUANTITY] Pulau Cingkuk | 27 lasten sout
+     Folio   : NL-HaNA_1.04.02_8528_0299.txt (thn: 1733) | Guard: PASS
+     Kalimat : 295 Van Sumat„s W„t Cust onder dato 15„e xber 1733 vervolgens gaf gem: administrateur dak aan de vergadering over het opgestelde vertoog vande lasten En winsten die in’t voorlede boekjaar op dese kust
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-063] [COMMODITY_QUANTITY] Padang | een lasten zout
+     Folio   : NL-HaNA_1.04.02_8510_0694.txt (thn: 1721) | Guard: PASS
+     Kalimat : — Van Sumat„s W„t Cust, ond:r d„to 24:' Sepb: 1721: ter Rheede leggende schip hafften gelasten aenge„ bragt bestaende in 175½ segge hondert vyff en seventig en een halv lasten zout, waermede verhoope 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-064] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 3½ lasten rijs
+     Folio   : NL-HaNA_1.04.02_7612_0182.txt (thn: 1665) | Guard: PASS
+     Kalimat : van tscheassem met 4 man ende 3½ lasten rijs 2.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-065] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 10 rx zout
+     Folio   : NL-HaNA_1.04.02_8510_0032.txt (thn: 1721) | Guard: PASS
+     Kalimat : vember en 9=en Decembr komtte blijcken, gelijck mede onder laast gem: datum, dat den groten vertier van het zout, ten aensien van den voorraat ons heeft doen besluijten, dies verkoops prijs 10 rx=rs p
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-066] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 15 thailen goud
+     Folio   : NL-HaNA_1.04.02_8555_0258.txt (thn: 1753) | Guard: PASS
+     Kalimat : honnuur, off voorregten in de verdeelinge der ordinaire geregtigheeden, die uijt den handel oorspronkelijk zijn, invoe„ „gen zulx alles, zo wel als desselfs instantie tot dat Eijnde bi voorm: resol: w
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-067] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 2650 picols peper
+     Folio   : NL-HaNA_1.04.02_8376_0089.txt (thn: -) | Guard: PASS
+     Kalimat : vaartuijgen, die volgens opgave souden Jngehad hebben, picols 2650.—. welke quantiteijt peper ruijm, uijt d.o vaar huijgen gelost, en binnen ’s EComp:s pakhuij „sen gebragt is, niet tegenstaande er ee
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-068] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 20 lasten zout
+     Folio   : NL-HaNA_1.04.02_8545_0416.txt (thn: 1743) | Guard: PASS
+     Kalimat : als Provasien 132 Lasten zout volgens factura daar van L: 127: 45 maten ontfangen 4„ „ _:o ter min zynde 3 pCto 132 Last als Even gem 7 Last tarwe en Rogge volg:s factura daar van 6 Last 39 maten ontf
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-069] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 50 rd zout
+     Folio   : NL-HaNA_1.04.02_8492_0330.txt (thn: 1687) | Guard: PASS
+     Kalimat : jncopie toegezonden, waer aen zig hadde gehouden uijt cragte van het woord voordaen, Edog daer ware zijn E weijnig aen gelegen, zoo u hoog Ed:l geliefden tBout branden maer toe telaten, zoo wist hij h
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-070] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | een prauw peper
+     Folio   : NL-HaNA_1.04.02_8496_0207.txt (thn: 1692) | Guard: PASS
+     Kalimat : Van Sumatra's West Cust, onder dato 5: Mayj 1692: lager stont Ed=le agtb heeren, naar ’'t schrijven deses soo komt hier nog een prauw met 70 bharen peper van de Zuijt aen, soo dat als nu hier ten eyjl
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-071] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 last rijst
+     Folio   : NL-HaNA_1.04.02_8545_0545.txt (thn: 1743) | Guard: PASS
+     Kalimat : Willem van der Felz en haad temo„ gen Erlangen Sodanige afschrijvinge der provisien als in den zijd van m:r of zedert P=mo September A:o pas sado tot reden gevallen zijn te weeten Rijst voor Last 1.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-072] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 40 rd boete
+     Folio   : NL-HaNA_1.04.02_8492_0237.txt (thn: 1687) | Guard: PASS
+     Kalimat : en een boete van 40 rd=rs hadden afgedrongen tegens het recht der Volckeren, ende tot hoon, ensmaat van den manicabousen keijser daer d’ Comp=e stadthouder van is, uijtwelcken hoofdeend' E: Comp=e de 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-073] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 134 picols peper
+     Folio   : NL-HaNA_1.04.02_8372_0235.txt (thn: 1708) | Guard: PASS
+     Kalimat : Van Palimbang, den 15=en April 1708: Op onse Continueele aammaningh zijn wij eijndelij met behulp van den sulthan (alswelke de leveranciers de peper heeft doen binnen brengen:) in staat geraakt, om di
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-074] [COMMODITY_QUANTITY] Baros | 60 rx goud
+     Folio   : NL-HaNA_1.04.02_8556_0356.txt (thn: -) | Guard: PASS
+     Kalimat : ene gand in’s Comp: Catsa te doen komen te„ rgens dien Crijs, of ’t mark tot ƒ 378= dog waer na den generaelen Prijs Courant voor allen de„ „biet uijt de Pakhuijsen ten advance van 60 rx„s Contos bere
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-075] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1500 lasten zout
+     Folio   : NL-HaNA_1.04.02_8539_0190.txt (thn: 1739) | Guard: PASS
+     Kalimat : salempoeris gem: gebl: „ — 3: Htaav: ijser langplat 1500: lasten zout Javae 35.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-076] [COMMODITY_QUANTITY] Baros | 100 rd zout
+     Folio   : NL-HaNA_1.04.02_8492_0183.txt (thn: 1607) | Guard: PASS
+     Kalimat : 90 en 100 rd=rs tot bewijs van dit alle wij ons refereere aende de Edigde verclaring vanden corporael en zoldaaten aen de boom bescheijden geweest zijnde, en oock aen die vanden songlou derbarring wae
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-077] [COMMODITY_QUANTITY] Padang | 40 rx.s sout
+     Folio   : NL-HaNA_1.04.02_7619_0737.txt (thn: 1687) | Guard: PASS
+     Kalimat : Sumatras westcust den 11:e October 1687 van sijlieden panglima radja communicatie sullen doen, en daar over met de ande trouwe bondgenoten ook beraetslagen, daer van haer Ed:l een goed snaes sullen ve
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-078] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | een last rijst
+     Folio   : NL-HaNA_1.04.02_8533_0482.txt (thn: 1737) | Guard: PASS
+     Kalimat : kennen te geven, dat om sijn aanstaande rijs naar Batavia met gerustheijd te vervorderen, hij nodig g’oordeeld heeft V:E:E: agtb: te moeten versoeken om nog met een last rijst te werden voorsien alsoo
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-079] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 60 lasten cleeden
+     Folio   : NL-HaNA_1.04.02_8598_0068.txt (thn: 1709) | Guard: PASS
+     Kalimat : den 9„e decemb:r Lackmidas benjaans nachoda op het schip gen„t Caderij groot 60: lasten voert 12: stucken en bemand met 50: Coppen den 17„e junij pass„o van, en nu weder naar souratta heeft aange brag
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-080] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 picol goud
+     Folio   : NL-HaNA_1.04.02_9486_0224.txt (thn: -) | Guard: PASS
+     Kalimat : Rotting en Sawasse knoop ¶harts vanger en port d’Epee 1 hoed J: silvere Pount d’ Espagnie 1 Goud horologie verruyld 1 Roer met een getrokken loop 1 Eysere Evenaar 1 Picol Waxkaarsen 1 Tokedilje doosje
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-081] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 44 rd zout
+     Folio   : NL-HaNA_1.04.02_8549_0254.txt (thn: 1748) | Guard: PASS
+     Kalimat : Veu Van Sumatras West Cust onderdato den 4:' Janu: 1748: jndirect bevoordeelt, maer in alles met de ver„ „eijschte trouwe gehandelt te hebben, zullende ten dien Eijnde denodige Extracten daer toe spec
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-082] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang rijs
+     Folio   : NL-HaNA_1.04.02_8685_0139.txt (thn: 1709) | Guard: PASS
+     Kalimat : To-allang boug.s dienaer vanden datho bandhara tot Johor d.o d.o met 1 baloe en 8: Coppen van Iohor in 6 dagen hier met een brief van zijn 't m.r aenden saband.r alhier versoekt pas na Slangoor geeft 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-083] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 26000 rd peper
+     Folio   : NL-HaNA_1.04.02_8377_0396.txt (thn: 1719) | Guard: PASS
+     Kalimat : Van tsedert het begindersiekte van voorn: overledene sulthan, heeft men een goed gedeeltamp van depl Tengedeehoderper ver diegelijk wij de eer gehad hebben, ikho: die voor diverse groet opgelegt gewee
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-084] [COMMODITY_QUANTITY] Aceh | 36 lasten goud
+     Folio   : NL-HaNA_1.04.02_8685_0126.txt (thn: 1709) | Guard: PASS
+     Kalimat : keenko Chinees in plaets van goudsinko mede Chinees inwoonder tot batavia met een Chialoup en 30: Coppen, den 2.e aug:o na en nu weder van aetchin, in 11: dagen hier geeft aen 2 p.ls Conin 80 d„os poe
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-085] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang rijst
+     Folio   : NL-HaNA_1.04.02_8618_0176.txt (thn: 1732) | Guard: PASS
+     Kalimat : vaartuijgen van Callang bemand met 12 Coppen en belaaden met 5037 lb thin 3 _„o „ Lingij bemand met 19 Coppen en beladen met 4789 lb thin 4 _„o bencalis bemand met 42 Coppen en beladen met 1280 lb thi
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-086] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | twee picols boete
+     Folio   : NL-HaNA_1.04.02_8528_0156.txt (thn: -) | Guard: PASS
+     Kalimat : Van Sumatras W„t Cust onderdato 15x ber 173 onschuld weer naar haar negorije te mogen gaan omte gelijk haar mede regenten van hunne commissie verslag tedoen met belasf„ van binnen weijnige dagen te su
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-087] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 17½ rd goud
+     Folio   : NL-HaNA_1.04.02_8562_0035.txt (thn: -) | Guard: PASS
+     Kalimat : de bereekening van ’t goudt geschiet thans naa de seer geve„ nereerde beveelens van Haar og Edelens; Zijnde, 27 Commandeur van Herzeele bene„ „vens den Raad alhier, daar toe„ alle hunnen vermogens Sul
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-088] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1/5 rx.s peper
+     Folio   : NL-HaNA_1.04.02_7528_0229.txt (thn: -) | Guard: PASS
+     Kalimat : lang wij de peper alleen magtigh zijn sullen de portugese maccausz Negotianten haar daar mede seer wel te vreden houden dewijl zij ten alderminst 10 Theijlen dat is 13 1/5 rx.s in China, en tspiaulter
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-089] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang rijst
+     Folio   : NL-HaNA_1.04.02_8436_0366.txt (thn: -) | Guard: PASS
+     Kalimat : maanden van zijn woonplaats over Pannij hier g’arriveerd, brengt aan„ ½. Coijang Rijst.
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-090] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 800 lasten rijs
+     Folio   : NL-HaNA_1.04.02_7542_0257.txt (thn: 1717) | Guard: PASS
+     Kalimat : Ddat het voorleden Jaar 1717: de vol:„ Aan de betonge recog„ nitie rijs en de„ doeninge der jaarlijckse 800 Lasten 1a costen der sourase besettinge heeft Jonst recognitie rijs en het geld voor de een 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-091] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 rd kleeden
+     Folio   : NL-HaNA_1.04.02_7613_0219.txt (thn: -) | Guard: PASS
+     Kalimat : ruwe zijde 750 gommelack t5„ quitasollen 43¾ kleeden 450, messen 20, houte kam„ „men 12½ tabax pijpen 15„, thee ketels 20, houte klompen 6¼; plancken 26 en aan arack rs 62½ rd=s „ Tagal, meede neemend
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-092] [COMMODITY_QUANTITY] Kambang | 16¼ rd boete
+     Folio   : NL-HaNA_1.04.02_8503_0325.txt (thn: 1712) | Guard: PASS
+     Kalimat : desen briev neevens de groetenisse van Lang dipertuan radjaCambang en zijne vier poung:, gewerde den al vermogenden god, aen den sabandhaer en ’t subaltern hooft tot p„l chineo, dienende om bekend te 
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-093] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 3¾ rd zijde
+     Folio   : NL-HaNA_1.04.02_8526_0475.txt (thn: 1733) | Guard: PASS
+     Kalimat : 461 Van Sumatras Westcust onder dato 6„' Jann: 1733 na een geruijmen tijd aan een uijtterende ziekte gelaboreerd te hebben op den 11„' Junij J„o leeden zonder testament te maken of iets na te laten al
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-094] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | Een corgie goud
+     Folio   : NL-HaNA_1.04.02_8542_0795.txt (thn: 1742) | Guard: PASS
+     Kalimat : salen p: b: bl: gerieft te mogen werden nademaal die volckeren niets anders pretenderen te neemen als gerral van 36, Copido en bovengem salemp: of dreijgen met Htaar goud weder terugte gaar endewyl da
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-095] [COMMODITY_QUANTITY] Baros | 3 lasten zout
+     Folio   : NL-HaNA_1.04.02_8551_0529.txt (thn: 1750) | Guard: PASS
+     Kalimat : Eeve hadden uw hoog Edelens berigt te doen, van alle het zaakelijke deese Colonie betref„ „fende, en laten deese in gezelschap van ’t dublicaat ootmoedig dienen ter vervolg van het gepasseerde mitsgad
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-096] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 200 packen zijde
+     Folio   : NL-HaNA_1.04.02_8528_0074.txt (thn: 1733) | Guard: PASS
+     Kalimat : afkoomen doch dewijl wij in desen jaare Een geringe qualiteijt lijn waten bekoomen hebben En de maleijers haare powassa ofte vasten voor handen, En als dande confluentie van Coop„ „luijden groot is tw
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-097] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ last zout
+     Folio   : NL-HaNA_1.04.02_8530_0970.txt (thn: 1735) | Guard: PASS
+     Kalimat : 4„ stuxijzer lang plat âre„s 28 d’ 8 stav: _„o 16 „ 8 „ nes: _„o pannen „ „ 2 tnes:t 20 ½ Last zout Javas „ „ 40t last do „ adjarhad Jal: algem:: geregtigh„s reecq: over Jnhandingan 4 rd„s of 15 stver
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-098] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 5 packen goud
+     Folio   : NL-HaNA_1.04.02_8456_0057.txt (thn: 1730) | Guard: PASS
+     Kalimat : terwijl zulx nadato een gegoede sleet in ’s Ecomp: terwijl nog te dier belange met Een verschuldi„ kleeden heeft veroor„ saakt ontsag in desen werd genotificeerd, dat men na den teneur Ende de ware in
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-099] [COMMODITY_QUANTITY] Aceh | een prauw rijs
+     Folio   : NL-HaNA_1.04.02_8685_0366.txt (thn: 1704) | Guard: PASS
+     Kalimat : Albertus de ruijvert inw.r alhier met een prauw en 5: den 19.e aug:o Christen Coppen vertrekt na moar vervoerd niets „ 21.e _=o nachoda toassa bong: dienaer vanden dato bandhara tot johor, met een lam
+     DECISION: PENDING_REVIEW
+     NOTE    : 
+
+[RVS-100] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 pak zout
+     Folio   : NL-HaNA_1.04.02_8523_0368.txt (thn: 1730) | Guard: PASS
+     Kalimat : december 1730 meede komen te Eijschen voor het aanstaande boekjaar, als 1 pak salempoeris pbr: bl= Cust gem: geb:t _=o 1 _=o _=o _=oo 2 d=o parkall: br: bl: 2 _=o _=o gem: geb„t d=o _=o 1 _=o guinees 
+     DECISION: PENDING_REVIEW
+     NOTE    : 

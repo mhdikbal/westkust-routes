@@ -1,0 +1,19 @@
+{
+  "schema": "sample100_pretriage_summary_v1",
+  "total_items": 100,
+  "buckets": {
+    "KERANJANG_A_LIKELY_TP": 33,
+    "KERANJANG_B_LIKELY_FP": 39,
+    "KERANJANG_C_NEEDS_REVIEW": 28
+  },
+  "detected_anomaly_hints": {
+    "CROSS_SENTENCE_OR_MISSING_ENTITY": 32,
+    "NEGATION_OR_PREVENTIVE_CLAUSE": 1,
+    "SHIP_NAME_FALSE_POSITIVE": 1,
+    "BOILERPLATE_CONTEXT": 3,
+    "PARTIAL_NUMBER_TRUNCATION": 2,
+    "CROSS_ITEM_BOUNDARY": 1,
+    "MISSING_UNIT_IN_CONTEXT": 1
+  },
+  "note": "Klasifikasi awal berbantu NLP bersifat indikatif; keputusan akhir tetap dilakukan peneliti pada adjudikasi manusia."
+}

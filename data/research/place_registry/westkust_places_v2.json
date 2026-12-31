@@ -58,7 +58,8 @@
         "Bandar Chalifah",
         "Bhandar Califa",
         "Bandhaer Galiffa",
-        "Galiffa"
+        "Galiffa",
+        "Picou"
       ],
       "zone": "PASISIA_UTARA",
       "lat": -0.402,
@@ -143,7 +144,14 @@
         "Indrapoura",
         "Indrapoera",
         "Indopuro",
-        "Indrapura"
+        "Indrapura",
+        "Jndra",
+        "Indra",
+        "Jntrapoura",
+        "Judrapoera",
+        "Indrapoura Radja",
+        "Jndrapoura Radja",
+        "Jntrapouro"
       ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -2.073,
@@ -255,7 +263,8 @@
         "Baros",
         "Barus",
         "Baroos",
-        "Baroes"
+        "Baroes",
+        "Baras"
       ],
       "zone": "PASISIA_UTARA",
       "lat": 2.008,
@@ -357,7 +366,11 @@
         "Troessang",
         "Troussan",
         "Troessangh",
-        "Trousan"
+        "Trousan",
+        "Troussang",
+        "Troussing",
+        "Trouffang",
+        "Trousjang"
       ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.21,
@@ -405,7 +418,8 @@
         "Poelo Chinco",
         "Chinco",
         "Poulo Chingko",
-        "Pulau Chinco"
+        "Pulau Chinco",
+        "Chinko"
       ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.331,
@@ -501,7 +515,10 @@
         "Sapoelo Boabandaars",
         "Banda Sapuluah",
         "10 Bandar",
-        "thien handel plaats"
+        "thien handel plaats",
+        "Sapoelo",
+        "Sapoelo bowa bandar",
+        "Sapuluboa bandhara"
       ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.62,
@@ -571,7 +588,11 @@
         "Adjerady",
         "Ayer Radje",
         "Aijer Hadji",
-        "Air Haji"
+        "Air Haji",
+        "Adjerhadja",
+        "Adjarhadja",
+        "Adjar",
+        "Ayer Hadji"
       ],
       "zone": "PASISIA_SELATAN_7PAKSI",
       "lat": -1.875,
@@ -664,7 +685,9 @@
       "source_variants": [
         "Olakan",
         "Oulacan",
-        "Ulakan"
+        "Ulakan",
+        "Oulaccan",
+        "Oulaise"
       ],
       "zone": "PASISIA_UTARA",
       "lat": -0.718,
@@ -734,7 +757,10 @@
         "Songy Pagou",
         "Zongipago",
         "Songeij Pagu",
-        "Sungai Pagu"
+        "Sungai Pagu",
+        "Soengi Pagoe",
+        "revier pagoe",
+        "Soengi"
       ],
       "zone": "DAREK",
       "lat": -1.49,
@@ -935,7 +961,8 @@
         "Agammers",
         "Agamma",
         "Agamse gebergte",
-        "Loeboe Agamme"
+        "Loeboe Agamme",
+        "Hagham"
       ],
       "zone": "DAREK",
       "lat": -0.305,
@@ -1008,7 +1035,8 @@
         "Jamby",
         "Jambi",
         "Battingh Karry",
-        "Sigentang Panggiringan"
+        "Sigentang Panggiringan",
+        "Iambij"
       ],
       "zone": "RANTAU_TIMUR",
       "lat": -1.61,
@@ -1164,7 +1192,9 @@
         "Air Bangis",
         "Ayer Bangies",
         "Ajer Bangis",
-        "Ayer Bangis"
+        "Ayer Bangis",
+        "Aijerbangis",
+        "Aijer Banges"
       ],
       "zone": "PASISIA_UTARA",
       "lat": 0.198,
@@ -1186,7 +1216,9 @@
       "source_variants": [
         "Natal",
         "Nattal",
-        "Natall"
+        "Natall",
+        "Natter",
+        "Nattar"
       ],
       "zone": "PASISIA_UTARA",
       "lat": 0.556,
@@ -1235,7 +1267,8 @@
         "Lima Cotta",
         "Lima Cottas",
         "Lima Cattas",
-        "V Koto"
+        "V Koto",
+        "Lima"
       ],
       "zone": "DAREK",
       "lat": -0.545,
@@ -1263,7 +1296,10 @@
         "Toedjou Cottas",
         "Tousjou Cotta",
         "VII Koto",
-        "Pakandangan"
+        "Pakandangan",
+        "Toejoe Cottas",
+        "Toejoe",
+        "Oulaskang"
       ],
       "zone": "DAREK",
       "lat": -0.585,
@@ -1524,6 +1560,348 @@
       "registry_status": "CANONICAL_PLACE",
       "note": "Distrik tambang emas pedalaman Minangkabau di hulu Jambi–Palembang: surat palsu Poetri Smelan 1726 (GM VIII:47), pergerakan Triad 1732 (NA 8459_0179), surat Sultan Palembang ke Empat Kepala Tanah Datar 1751 (GM XII:107–108), dan konfirmasi Marsden.",
       "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMUN_TAMBESI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-KOTO_GADANG",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Koto Gadang",
+      "source_variants": [
+        "Koto Gadang",
+        "Cotta Gadang",
+        "Cota Gadang",
+        "Cotta",
+        "Sianok",
+        "Tabek Sarojo"
+      ],
+      "zone": "DAREK_AGAM",
+      "lat": -0.312,
+      "lon": 100.363,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari di Agam yang disebut bersama Sianok dan Guguak dalam korespondensi VOC 1714 (inv. 8377_0153).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOTO_GADANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      }
+    },
+    {
+      "place_id": "PL-LAKITAN",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Lakitan",
+      "source_variants": [
+        "Lakitan",
+        "Lakitain",
+        "Cakitan",
+        "Calitan"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.725,
+      "lon": 100.717,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari di Pesisir Selatan (dekat Surantiah); tercatat dalam surat-surat 1686–1703 (inv. 8491_0266, 8366_0031, 8503_0020).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LAKITAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      }
+    },
+    {
+      "place_id": "PL-SURANTIAH",
+      "legacy_toponym_keys": [],
+      "canonical_label": "Surantiah",
+      "source_variants": [
+        "Surantiah",
+        "Sorantij",
+        "Surantih",
+        "Pirantie",
+        "Ziranti",
+        "Sirantih",
+        "Sirantie"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.644,
+      "lon": 100.684,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari di Pesisir Selatan; tercatat dalam GLOBALISE v2 (inv. 3583, 1781).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SURANTIAH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      }
+    },
+    {
+      "place_id": "PL-AMPING_PARAK",
+      "legacy_toponym_keys": [
+        "PLACE:AMPING_PARAK"
+      ],
+      "canonical_label": "Amping Parak",
+      "source_variants": [
+        "Amping Parak",
+        "Piaman Parak",
+        "Pramanparak",
+        "Priampara",
+        "Pariaman Parak"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.6636,
+      "lon": 100.7031,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Bandar di poros Bandar Sepuluh (4 pangulu: Raja Perkasa, Mandana Bumi, Sri Maharaja, Raja Bagagar dalam inv. 8498_0393, 10 Apr 1705; dieja piaman parak / pramanparak / Priampara).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-AMPING_PARAK",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PELANGAI",
+      "legacy_toponym_keys": [
+        "PLACE:PELANGAI"
+      ],
+      "canonical_label": "Pelangai",
+      "source_variants": [
+        "Pelangai",
+        "Palangai",
+        "Pelangij",
+        "Palangie",
+        "Palangit"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.756,
+      "lon": 100.752,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari di Bandar Sepuluh, Pesisir Selatan (Raja Pelangai beserta 4 pangulu tercatat pada inv. 8498_0393, 8491_0266, dan 8510_0109).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PELANGAI",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PUNGGASAN",
+      "legacy_toponym_keys": [
+        "PLACE:PUNGGASAN"
+      ],
+      "canonical_label": "Punggasan",
+      "source_variants": [
+        "Punggasan",
+        "Pongassang",
+        "Pongassan",
+        "Poengasan"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.825,
+      "lon": 100.818,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari pesisir antara Pelangai dan Air Haji; simpul logistik selatan pada krisis 1687 (inv. 8492_0207).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PUNGGASAN",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PULUT_PULUT",
+      "legacy_toponym_keys": [
+        "PLACE:PULUT_PULUT"
+      ],
+      "canonical_label": "Pulut-Pulut",
+      "source_variants": [
+        "Pulut-Pulut",
+        "Poulo Poulut",
+        "Poeloet Poeloet",
+        "Poulut Poulut"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.281,
+      "lon": 100.534,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari dekat Bayang/Tarusan di Pesisir Selatan (inv. 8436_0673, 8495_0260, 8547_0138).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PULUT_PULUT",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-TOBOH",
+      "legacy_toponym_keys": [
+        "PLACE:TOBOH"
+      ],
+      "canonical_label": "Toboh",
+      "source_variants": [
+        "Toboh",
+        "Tobo",
+        "Tobo Radja",
+        "Tobo Tepackij"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.665,
+      "lon": 100.185,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari di kawasan Pariaman–Ulakan (Radja Alam / Radja Macappa pada inv. 8532_0265, 8553_0453).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-TOBOH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-LIMAU_MANIH",
+      "legacy_toponym_keys": [
+        "PLACE:LIMAU_MANIH"
+      ],
+      "canonical_label": "Limau Manih",
+      "source_variants": [
+        "Limau Manih",
+        "Lemoemanies",
+        "Limau Manis"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.922,
+      "lon": 100.461,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari di pedalaman Pauh, Padang; berpasangan dengan Tanjung Saba (tandjong Sabar) pada inv. 8516_0166/0232.",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-LIMAU_MANIH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-PISANG_PAUH",
+      "legacy_toponym_keys": [
+        "PLACE:PISANG_PAUH"
+      ],
+      "canonical_label": "Pisang (Pauh)",
+      "source_variants": [
+        "Pisang",
+        "Nieuw Pauw",
+        "Andoerian",
+        "Caloemboe"
+      ],
+      "zone": "PASISIA_TENGAH",
+      "lat": -0.935,
+      "lon": 100.422,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari Pisang di Pauh, Padang (Andoerian, Caloemboe, Nieuw Pauw; blokade ranjau penghulu buta Radja Pera 4 Jan 1726, inv. 8515_0289/0303).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-PISANG_PAUH",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SUNGAI_LIMAU",
+      "legacy_toponym_keys": [
+        "PLACE:SUNGAI_LIMAU"
+      ],
+      "canonical_label": "Sungai Limau",
+      "source_variants": [
+        "Sungai Limau",
+        "Songij Limoen",
+        "Tannamera",
+        "Tanah Merah"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": -0.532,
+      "lon": 100.068,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari pesisir Padang Pariaman di selatan Gasang dan Tiku (Soutan Manghoussij, 16 Jan 1721, inv. 8510_0058; terpisah dari Sungai Limun Jambi).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_LIMAU",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-SUNGAI_PINANG",
+      "legacy_toponym_keys": [
+        "PLACE:SUNGAI_PINANG"
+      ],
+      "canonical_label": "Sungai Pinang (Tarusan)",
+      "source_variants": [
+        "Sungai Pinang",
+        "Songij Pijnang"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -1.196,
+      "lon": 100.449,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Nagari pesisir Tarusan, Pesisir Selatan; kedudukan Kroon-Prins Tarusan Southan Larang (31 Des 1750, inv. 8552_0528).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-SUNGAI_PINANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-KOLANG",
+      "legacy_toponym_keys": [
+        "PLACE:KOLANG"
+      ],
+      "canonical_label": "Kolang",
+      "source_variants": [
+        "Kolang",
+        "Corlang"
+      ],
+      "zone": "PASISIA_UTARA",
+      "lat": 1.832,
+      "lon": 98.661,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Bandar pesisir Tapanuli Tengah dekat Sorkam/Barus (Radja Mantoga, niaga kemenyan dan interaksi Batak, inv. 8495_0131, 8528_0026).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-KOLANG",
+      "external_ids": {
+        "geonames": null,
+        "wikidata": null,
+        "esta_location_id": null
+      },
+      "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS"
+    },
+    {
+      "place_id": "PL-BANTAL",
+      "legacy_toponym_keys": [
+        "PLACE:BANTAL"
+      ],
+      "canonical_label": "Bantal",
+      "source_variants": [
+        "Bantal",
+        "Bantajan",
+        "Bantheim"
+      ],
+      "zone": "PASISIA_SELATAN_7PAKSI",
+      "lat": -2.688,
+      "lon": 101.216,
+      "registry_status": "CANONICAL_PLACE",
+      "note": "Pos perbatasan di selatan Indrapura (Mukomuko/Bengkulu Utara), dijaga Vaandrig Thomas de Lima pada 1687 (inv. 8492_0007/0207/0322; bukan Banten Jawa).",
+      "persistent_uri": "https://silida.org/atlas/riset/graf/?place=PL-BANTAL",
       "external_ids": {
         "geonames": null,
         "wikidata": null,

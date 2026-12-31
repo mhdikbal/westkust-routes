@@ -1,0 +1,1270 @@
+{
+  "schema": "spacy_westkust_full_mining_v1",
+  "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+  "source_tier": "HTR_UNCHECKED",
+  "elapsed_seconds": 184.36,
+  "zips_scanned": 149,
+  "pages_scanned": 66114,
+  "relevant_westkust_pages": 28077,
+  "zone_folio_counts": {
+    "TENGAH_PASAMAN_PADANG": 11927,
+    "SELATAN_BANDA_SAPULUAH": 6171,
+    "UTARA_SINGKIL_BAROS_NATAL": 4912,
+    "INDRAPURA_ANAK_SUNGAI": 791,
+    "PEDALAMAN_DAREK": 162
+  },
+  "counts": {
+    "unique_toponyms_ge2": 56,
+    "unique_elite_actors_ge2": 299,
+    "unique_subaltern_actors_ge2": 5,
+    "triplets_total": 4871,
+    "unique_signed_dyads": 327,
+    "commodities_total": 4732,
+    "explicit_non_unspecified_commodities": 3229
+  },
+  "triplets_by_category": {
+    "DIPLOMACY_ALLIANCE": 4263,
+    "CONFLICT": 608
+  },
+  "commodities_by_type": {
+    "FISCAL_CURRENCY_UNSPECIFIED": 1503,
+    "zout": 765,
+    "goud": 623,
+    "peper": 485,
+    "rijst": 287,
+    "rijs": 266,
+    "gout": 128,
+    "sout": 118,
+    "boete": 101,
+    "kleeden": 77,
+    "slaven": 76,
+    "cleeden": 53,
+    "zijde": 46,
+    "schuld": 42,
+    "penningen": 36,
+    "lijwaat": 25,
+    "contante": 15,
+    "erts": 13,
+    "tol": 12,
+    "mineraal": 11
+  },
+  "explicit_commodities_top_polities": {
+    "Padang": 304,
+    "Pulau Cingkuk": 157,
+    "Baros": 143,
+    "Malaka": 62,
+    "Jambi": 56,
+    "Pariaman": 52,
+    "Salido (Koridor Muara–Cingkuk)": 39,
+    "Kambang": 19,
+    "Kepulauan Banda (Neira / Kasteel Belgica)": 17,
+    "Pulau Nias": 13,
+    "Manjuto": 13,
+    "Natal": 12,
+    "Ulakan": 12,
+    "Tambang Emas Salido (Boven/Beneden Pagger)": 10,
+    "Aceh": 10,
+    "Silebar & Bengkulu (York Fort EIC)": 6,
+    "Indrapura": 5,
+    "Pauh": 4,
+    "Air Bangis": 3,
+    "Batipuah": 3
+  },
+  "cannot_link_disambiguations_triggered": {
+    "JAMBU_LIPO_OR_UNRESOLVED_CHECK": 3,
+    "SOUTAN_DI_JAMBOE_BARUS_NON_JL": 3,
+    "ABDUL_JALIL_CHECK_PAGARUYUNG_VS_SIAK": 1,
+    "SOUTHAN_ABDUL_JALIEL_ULAKAN_NON_GALLOP_PAGARUYUNG": 1,
+    "SIGUNTUR_DHARMASRAYA": 1
+  },
+  "top25_toponyms": [
+    {
+      "surface_form": "Iohor",
+      "freq": 27,
+      "folio_count": 25,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7619_0121.txt|NL-HaNA_1.04.02_7619_0558.txt|NL-HaNA_1.04.02_7619_0568.txt|NL-HaNA_1.04.02_7619_0654.txt|NL-HaNA_1.04.02_8618_0038.txt",
+      "sample_snippet": "anders dan voor een saeke aensien dat den paducca radja van Iohor sijne Crijgsmagt intijts bij den anderen versamele om dese rovers en quaade menschen mede",
+      "toponym_id": "WKT-0001"
+    },
+    {
+      "surface_form": "Jndra",
+      "freq": 16,
+      "folio_count": 16,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8083_0440.txt|NL-HaNA_1.04.02_8488_0423.txt|NL-HaNA_1.04.02_8492_0052.txt|NL-HaNA_1.04.02_8493_0205.txt|NL-HaNA_1.04.02_8496_0214.txt",
+      "sample_snippet": "ns een menigte van groetemesen van jang dipermnan sultan van Jndra poera radja passisia baraten komt ouder godevegeleijde aan den heere gouvern=r gener=l en",
+      "toponym_id": "WKT-0002"
+    },
+    {
+      "surface_form": "Johoor",
+      "freq": 13,
+      "folio_count": 10,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7619_0568.txt|NL-HaNA_1.04.02_8492_0317.txt|NL-HaNA_1.04.02_8594_0104.txt|NL-HaNA_1.04.02_8594_0131.txt|NL-HaNA_1.04.02_8594_0148.txt",
+      "sample_snippet": "issives door haer gemelte Ed:s aenden datopaducca radja tot Johoor mantwoort gesz gedateert 25 feb: en 20 maij 1687 wegens het agterstal van seker geschoren",
+      "toponym_id": "WKT-0003"
+    },
+    {
+      "surface_form": "Adjerhadja",
+      "freq": 9,
+      "folio_count": 9,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8559_0072.txt|NL-HaNA_1.04.02_9486_0258.txt|NL-HaNA_1.04.02_9486_0403.txt|NL-HaNA_1.04.02_9486_0404.txt|NL-HaNA_1.04.02_9486_0411.txt",
+      "sample_snippet": " Engris 58. 36: „ den pongul van Padang 7 16. „ „ koning van Adjerhadja 45. 190. „ „ Trousjang 4. 865. dato Panjang 8 13. 475. „ Jntje Bongsoe 1351 12 „ Mara Ein",
+      "toponym_id": "WKT-0004"
+    },
+    {
+      "surface_form": "Palembang",
+      "freq": 9,
+      "folio_count": 9,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7613_0023.txt|NL-HaNA_1.04.02_7613_0456.txt|NL-HaNA_1.04.02_8370_0170.txt|NL-HaNA_1.04.02_8370_0264.txt|NL-HaNA_1.04.02_8370_0410.txt",
+      "sample_snippet": "st: goederen met nog eenige dienaren 420. van den koning van Palembang -„ 19",
+      "toponym_id": "WKT-0005"
+    },
+    {
+      "surface_form": "Cotta",
+      "freq": 7,
+      "folio_count": 7,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8083_0427.txt|NL-HaNA_1.04.02_8377_0153.txt|NL-HaNA_1.04.02_8504_0215.txt|NL-HaNA_1.04.02_8542_0622.txt|NL-HaNA_1.04.02_8544_0159.txt",
+      "sample_snippet": "ot Cotta gadang, tanail kali van sianok datou Eer bandara van Cotta fona en datou molda van tabit Saroje gewerde den almogende god aanden heer gesach gbben p",
+      "toponym_id": "WKT-0006"
+    },
+    {
+      "surface_form": "Adjarhadja",
+      "freq": 6,
+      "folio_count": 6,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8523_0288.txt|NL-HaNA_1.04.02_8524_0152.txt|NL-HaNA_1.04.02_8529_0059.txt|NL-HaNA_1.04.02_8547_0190.txt|NL-HaNA_1.04.02_8569_0052.txt",
+      "sample_snippet": "ntlijke hooft regenten. Jnmiddens dat wij aan den koning van Adjarhadja en zijn pongoulon hebben aangekundigt uEEd: agtb: gevallene dispositie over het ontslag v",
+      "toponym_id": "WKT-0007"
+    },
+    {
+      "surface_form": "Johor",
+      "freq": 6,
+      "folio_count": 5,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7612_0190.txt|NL-HaNA_1.04.02_7612_0421.txt|NL-HaNA_1.04.02_8685_0124.txt|NL-HaNA_1.04.02_8685_0143.txt|NL-HaNA_1.04.02_8685_0278.txt",
+      "sample_snippet": "waerts gedaen, en versocht, dat de broeder vanden koning van Johor, die met de dochter vanden pangoran van Jambij getrouwt js, zijn Gemalinme die in Jambij ",
+      "toponym_id": "WKT-0008"
+    },
+    {
+      "surface_form": "Indra",
+      "freq": 5,
+      "folio_count": 5,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8510_0473.txt|NL-HaNA_1.04.02_8526_0529.txt|NL-HaNA_1.04.02_8531_0534.txt|NL-HaNA_1.04.02_8533_0708.txt|NL-HaNA_1.04.02_8549_0236.txt",
+      "sample_snippet": "ssisser koning tot Indrapoura heeft op den 5te De Koning tot Indra noura na sijn Land maert jongstheden met de Pantsjalang de Indigoboom gereverteert. Eijnd",
+      "toponym_id": "WKT-0009"
+    },
+    {
+      "surface_form": "Sumatras West",
+      "freq": 5,
+      "folio_count": 5,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8520_0219.txt|NL-HaNA_1.04.02_8520_0221.txt|NL-HaNA_1.04.02_8555_0333.txt|NL-HaNA_1.04.02_8555_0335.txt|NL-HaNA_1.04.02_8555_0337.txt",
+      "sample_snippet": "Cutskonder dato Van Sumatras West lasten van destantij sepacaelijk aostantij ao pass:o mander meerder „r Transport . . . . ",
+      "toponym_id": "WKT-0010"
+    },
+    {
+      "surface_form": "Kilang",
+      "freq": 4,
+      "folio_count": 4,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7936_0080.txt|NL-HaNA_1.04.02_7936_0162.txt|NL-HaNA_1.04.02_7936_0180.txt|NL-HaNA_1.04.02_7936_0268.txt",
+      "sample_snippet": "en opgedragen voordeel daar door veroorsaakt. den Radja van Kilang van zijn Regentschap ontslagen om reeden als vermeld staan Den Jongen Orangkaij van Toeba",
+      "toponym_id": "WKT-0011"
+    },
+    {
+      "surface_form": "Lima",
+      "freq": 4,
+      "folio_count": 4,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8498_0135.txt|NL-HaNA_1.04.02_8498_0137.txt|NL-HaNA_1.04.02_8498_0412.txt|NL-HaNA_1.04.02_8530_1021.txt",
+      "sample_snippet": "ria„ „man, orang kaija Maradja nanda tot ticon en soutan tot Lima Cottas, doe god gewerden aand'heer gesag„ „hebber abraham schepioes en raad tot Padang &a",
+      "toponym_id": "WKT-0012"
+    },
+    {
+      "surface_form": "Poulo",
+      "freq": 4,
+      "folio_count": 4,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8492_0008.txt|NL-HaNA_1.04.02_8522_0029.txt|NL-HaNA_1.04.02_8572_0047.txt|NL-HaNA_1.04.02_8589_0226.txt",
+      "sample_snippet": "emorie voorden ondercoopman cornelis de bries als hooft van Poulo chinco. Translaat brieff van pangeima radja aen haer EEd:e Contract met die van de Sapoel",
+      "toponym_id": "WKT-0013"
+    },
+    {
+      "surface_form": "Poulo Poulut",
+      "freq": 4,
+      "folio_count": 4,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8547_0138.txt|NL-HaNA_1.04.02_8547_0144.txt|NL-HaNA_1.04.02_8547_0148.txt|NL-HaNA_1.04.02_8547_0155.txt",
+      "sample_snippet": "ten aanzeggen, dat zijlieden voormelden landloper uijt de negorije Poulo Poulut zelvs zullen moeten gaan verdrijven, indien ’t moge„ „lijk is, arresteeren, en in 'sEComp",
+      "toponym_id": "WKT-0014"
+    },
+    {
+      "surface_form": "Taroena",
+      "freq": 4,
+      "folio_count": 4,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8078_0196.txt|NL-HaNA_1.04.02_8078_0199.txt|NL-HaNA_1.04.02_8078_0221.txt|NL-HaNA_1.04.02_8078_0258.txt",
+      "sample_snippet": "brengen aangenomen hebbende namen sij als ook den koning van Taroena, naar deselve onder het voeren van een onver„ schillend discours met een glasie sterke dr",
+      "toponym_id": "WKT-0015"
+    },
+    {
+      "surface_form": "Axele",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8531_0554.txt|NL-HaNA_1.04.02_8533_0398.txt|NL-HaNA_1.04.02_8537_0118.txt",
+      "sample_snippet": "n, aan het goed overlegen beleijd van het opper„ „hoofd van Axele, en den Vaandrig Welters overgelat en moetende ons te zyner zyd het noodige beriyt van de",
+      "toponym_id": "WKT-0016"
+    },
+    {
+      "surface_form": "Bantam",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7654_0346.txt|NL-HaNA_1.04.02_8546_0314.txt|NL-HaNA_1.04.02_8589_0029.txt",
+      "sample_snippet": "oekomen het nederduitsch translaat van de van den Koning van Bantam op den 12 dezer ontvangen brief ged: den 9 bevorens ten einde ons nader te elucideren, ho",
+      "toponym_id": "WKT-0017"
+    },
+    {
+      "surface_form": "Corlang",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8495_0131.txt|NL-HaNA_1.04.02_8528_0026.txt|NL-HaNA_1.04.02_8587_0572.txt",
+      "sample_snippet": " van surcam gen:t grosmahila en groemiaja jtemden radja van Corlang met name mantoga klagende gesamentelijk over den verval harer landen ende armoede derselv",
+      "toponym_id": "WKT-0018"
+    },
+    {
+      "surface_form": "Jndrapoura Radja",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8533_0044.txt|NL-HaNA_1.04.02_8552_0599.txt|NL-HaNA_1.04.02_8552_0674.txt",
+      "sample_snippet": "rden almeede terselver plaatse binnen versogt den keijser van Jndrapoura Radja Pasissir„ den panglima Soethanamaas, benevens de twaalff padangse pongulous, en radja Tro",
+      "toponym_id": "WKT-0019"
+    },
+    {
+      "surface_form": "Palemb",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7613_0456.txt|NL-HaNA_1.04.02_8370_0185.txt|NL-HaNA_1.04.02_8372_0257.txt",
+      "sample_snippet": "e dienaren vanden met nog Eenige dienaren van den koning van Palemb koning van Palembang, met namen de Juragaus riema en Angij, mitsgaders pangantien risia m",
+      "toponym_id": "WKT-0020"
+    },
+    {
+      "surface_form": "Ternaten",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8078_0329.txt|NL-HaNA_1.04.02_8078_0334.txt|NL-HaNA_1.04.02_8078_0422.txt",
+      "sample_snippet": "ge tekonnen nemen den 17: van dese maand, aan den koning van Ternaten door den secretaris Hendrik van der burgh kennisse laten geven, van sijn E. gedane sprong",
+      "toponym_id": "WKT-0021"
+    },
+    {
+      "surface_form": "Tobo",
+      "freq": 3,
+      "folio_count": 3,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8532_0265.txt|NL-HaNA_1.04.02_8533_0027.txt|NL-HaNA_1.04.02_8551_0193.txt",
+      "sample_snippet": "or naam„ oten toeschreef aan een Radja Alam hooft regent van Tobo, als la„ tende, zich van deesen den oulac= canschen hoofd ponghoulou Radja Moedo genoigsa",
+      "toponym_id": "WKT-0022"
+    },
+    {
+      "surface_form": "Adjar",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8555_0114.txt|NL-HaNA_1.04.02_9486_0258.txt",
+      "sample_snippet": "mbang, Priampara, Palangit en Ziranti als ook den Radja van Adjar: hadja passeeren door een dubbeld ranquet van ’t wagts volk met ’t Geweer op schouder en ",
+      "toponym_id": "WKT-0023"
+    },
+    {
+      "surface_form": "Amsterdam",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8530_1132.txt|NL-HaNA_1.04.02_8532_0199.txt",
+      "sample_snippet": "ng, en voorde naie noemene getuijgen Ian Pietersz Keyser van Amsterdam, en Willem Krijgsman van den brielle, beyde onderstuurlieden in dienst der EComp: heerten",
+      "toponym_id": "WKT-0024"
+    },
+    {
+      "surface_form": "Dompo",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7613_0025.txt|NL-HaNA_1.04.02_7613_0027.txt",
+      "sample_snippet": "r Adriaan tanaris. Opstand vandam tololo tegen de koning van Dompo d-o. en heijmelijk voornemen van de bimanesen jtem voorge„ nomen vlugt vanden gedetroneer",
+      "toponym_id": "WKT-0025"
+    }
+  ],
+  "top25_elite_actors": [
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Bongsoe",
+      "freq": 58,
+      "folio_count": 54,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7542_0773.txt|NL-HaNA_1.04.02_8377_0173.txt|NL-HaNA_1.04.02_8494_0159.txt|NL-HaNA_1.04.02_8505_0057.txt|NL-HaNA_1.04.02_8508_0085.txt",
+      "sample_snippet": "ten lous 343 Van Radja Bongsoe 6: koeken benzuin 1. packje met 2 stux benzui hout van Soetan disamboe 2. koeken beuzuin ",
+      "actor_id": "WKA-0001"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Boeijang",
+      "freq": 42,
+      "folio_count": 37,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8524_0040.txt|NL-HaNA_1.04.02_8533_0025.txt|NL-HaNA_1.04.02_8533_0027.txt|NL-HaNA_1.04.02_8533_0175.txt|NL-HaNA_1.04.02_8533_0209.txt",
+      "sample_snippet": "d werd Bandhara wel de voornaamste aan legger van Radja Boeijang was uijt angst Waar t gebergti ge vlugt dit werk geweest is:) hadde sig naar ’t gebergte ",
+      "actor_id": "WKA-0002"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "radja Lakitang",
+      "freq": 32,
+      "folio_count": 25,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8503_0130.txt|NL-HaNA_1.04.02_8526_0443.txt|NL-HaNA_1.04.02_8531_0609.txt|NL-HaNA_1.04.02_8531_0694.txt|NL-HaNA_1.04.02_8540_0210.txt",
+      "sample_snippet": "ijtse briefje door radja Cambang, radja palangit, radja Lakitang, radja, piaman para, en radja Siranti, aanden E. heer gesaghebber Coenr:t fredrick Tofman",
+      "actor_id": "WKA-0003"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Simorang",
+      "freq": 31,
+      "folio_count": 27,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8537_0023.txt|NL-HaNA_1.04.02_8537_0210.txt|NL-HaNA_1.04.02_8538_0294.txt|NL-HaNA_1.04.02_8538_0362.txt|NL-HaNA_1.04.02_8538_0369.txt",
+      "sample_snippet": "den resident met den Coning en Pon„ guls, gedagte Radja Simorang bij missive op baros ontbooden denselven heeft op Baros miet hadden om sijn gedragte vera",
+      "actor_id": "WKA-0004"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "radja Jbra",
+      "freq": 25,
+      "folio_count": 25,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8501_0319.txt|NL-HaNA_1.04.02_8502_0220.txt|NL-HaNA_1.04.02_8503_0155.txt|NL-HaNA_1.04.02_8503_0265.txt|NL-HaNA_1.04.02_8504_0112.txt",
+      "sample_snippet": "p: nog aankleven namentlijk op gedagte verstotene radja Jbra„ „him, en radja macouta hooft regent van de tiga blas Cottas een ligue gemaakt om voorn. ",
+      "actor_id": "WKA-0005"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Geering",
+      "freq": 23,
+      "folio_count": 18,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8549_0049.txt|NL-HaNA_1.04.02_8549_0195.txt|NL-HaNA_1.04.02_8549_0196.txt|NL-HaNA_1.04.02_8549_0197.txt|NL-HaNA_1.04.02_8549_0198.txt",
+      "sample_snippet": "Van Sumatras West Cust den 14:' Janu: 1748: Radja Geering op d’ G’ Eerde approbatie van op Eenen radja Geering tot koning van dat district aangeste",
+      "actor_id": "WKA-0006"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "soutan Amaas",
+      "freq": 20,
+      "folio_count": 18,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8368_0243.txt|NL-HaNA_1.04.02_8368_0261.txt|NL-HaNA_1.04.02_8368_0262.txt|NL-HaNA_1.04.02_8368_0265.txt|NL-HaNA_1.04.02_8368_0277.txt",
+      "sample_snippet": "ren deckmantel, om den oorlog te continueren, dat soutan Amaas, de regering aan sig getrocken ende daar inne diverse buijtensporigheden aangeregt heeft:",
+      "actor_id": "WKA-0007"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "dato Garram",
+      "freq": 20,
+      "folio_count": 17,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8540_0028.txt|NL-HaNA_1.04.02_8540_0095.txt|NL-HaNA_1.04.02_8540_0097.txt|NL-HaNA_1.04.02_8540_0098.txt|NL-HaNA_1.04.02_8540_0238.txt",
+      "sample_snippet": "ct, — weder in haar gebied te herstellen, en ged: dato Garram (:die zig al van d’ negorijen Aboekit kitjil, Loebotjibada, en Campor paauw Tarratta doer",
+      "actor_id": "WKA-0008"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Boekit",
+      "freq": 19,
+      "folio_count": 18,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8523_0029.txt|NL-HaNA_1.04.02_8523_0069.txt|NL-HaNA_1.04.02_8523_0211.txt|NL-HaNA_1.04.02_8524_0037.txt|NL-HaNA_1.04.02_8542_1201.txt",
+      "sample_snippet": "antestellen den wettigen successeur tot het selve radja Boekit dog niet als onder uw hoog Edelens g’Eerde op probatie die ootmoedig werd versogt Twee da",
+      "actor_id": "WKA-0009"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "dato Caijo",
+      "freq": 18,
+      "folio_count": 17,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8542_0498.txt|NL-HaNA_1.04.02_8542_1203.txt|NL-HaNA_1.04.02_8542_1204.txt|NL-HaNA_1.04.02_8543_0122.txt|NL-HaNA_1.04.02_8545_0119.txt",
+      "sample_snippet": "benevens de ponghoulous maradja Lelen dato Titia, Dato Caijo, sentan namoeda, radja bongsoe met zoo veel volk als 'er maar op de been zal kunnen gebra",
+      "actor_id": "WKA-0010"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "dato Primo Maij",
+      "freq": 17,
+      "folio_count": 17,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8589_0048.txt|NL-HaNA_1.04.02_8589_0050.txt|NL-HaNA_1.04.02_8589_0051.txt|NL-HaNA_1.04.02_8589_0060.txt|NL-HaNA_1.04.02_8589_0063.txt",
+      "sample_snippet": "Van Malacca onder dato Primo Maij No 1683 van noden hebbende hem gelieft te helpen p d’ eerste occagie weder na herwaerts t",
+      "actor_id": "WKA-0011"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "dato Ult",
+      "freq": 16,
+      "folio_count": 16,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8078_0036.txt|NL-HaNA_1.04.02_8443_0359.txt|NL-HaNA_1.04.02_8489_0208.txt|NL-HaNA_1.04.02_8491_0011.txt|NL-HaNA_1.04.02_8501_0084.txt",
+      "sample_snippet": "28: Van Jambij onder dato Ult„o febr: 1709: aan den heer gouvern: gen„l en raden van india bekent dat VEd: ho: agtb: br",
+      "actor_id": "WKA-0012"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "radja Lawoet",
+      "freq": 16,
+      "folio_count": 13,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8377_0055.txt|NL-HaNA_1.04.02_8377_0183.txt|NL-HaNA_1.04.02_8503_0119.txt|NL-HaNA_1.04.02_8503_0120.txt|NL-HaNA_1.04.02_8503_0121.txt",
+      "sample_snippet": "rt ’t vertrek ende absentie van der Panglima maha radja Lawoet denegorijen padang weder in rust en vrieede geraakt is, ende onderdanen hebben weder om s",
+      "actor_id": "WKA-0013"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "dato Poras",
+      "freq": 16,
+      "folio_count": 12,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8557_0373.txt|NL-HaNA_1.04.02_8557_0374.txt|NL-HaNA_1.04.02_8558_0017.txt|NL-HaNA_1.04.02_8560_0006.txt|NL-HaNA_1.04.02_8560_0010.txt",
+      "sample_snippet": "lling Southan Pat„o stara den voorm: hooft regent dato Poras door presentatie van duij „sent spaanse reaelen heeft wil „len Te 325 1755",
+      "actor_id": "WKA-0014"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "dato Bazaar",
+      "freq": 14,
+      "folio_count": 14,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8552_0383.txt|NL-HaNA_1.04.02_8552_0768.txt|NL-HaNA_1.04.02_8552_0872.txt|NL-HaNA_1.04.02_8552_0938.txt|NL-HaNA_1.04.02_8552_1149.txt",
+      "sample_snippet": " wilde mede geeven, aan de Grooten aldaar geraamd Dato Bazaar &amp;amp; brangcaijo Mollee zij als dan sig zelven aan de E Comp: melden onderwerpen, en ",
+      "actor_id": "WKA-0015"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "radja Lela",
+      "freq": 14,
+      "folio_count": 13,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8503_0141.txt|NL-HaNA_1.04.02_8503_0345.txt|NL-HaNA_1.04.02_8511_0300.txt|NL-HaNA_1.04.02_8511_0401.txt|NL-HaNA_1.04.02_8515_0257.txt",
+      "sample_snippet": "een maleijtse missive door radja Jndra moulia, en Radja Lela sittia, mitsgaders de poungl=s van beijde revieren van Chincol, aan den resident tot baro",
+      "actor_id": "WKA-0016"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "panglima Zilida",
+      "freq": 14,
+      "folio_count": 9,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8365_0633.txt|NL-HaNA_1.04.02_8498_0331.txt|NL-HaNA_1.04.02_8498_0350.txt|NL-HaNA_1.04.02_8498_0352.txt|NL-HaNA_1.04.02_8498_0356.txt",
+      "sample_snippet": "onnen bekoomen, en dat volgens het seggen van den Panglima Zilida den Command=r vervangen wierde, en op sijn vertrek stond, dessijl„ nog wat sonder vertoev",
+      "actor_id": "WKA-0017"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Iohan",
+      "freq": 13,
+      "folio_count": 13,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7989_0253.txt|NL-HaNA_1.04.02_8521_0272.txt|NL-HaNA_1.04.02_8524_0025.txt|NL-HaNA_1.04.02_8542_0095.txt|NL-HaNA_1.04.02_8542_0225.txt",
+      "sample_snippet": "gewesene Padangse pongoulous Berbangsa, dieradja, Radja Iohan en hun gevolg voor een rond Iaar tot levens onderhoud verstrekt is, ƒ65436: 1:8: gelijk d",
+      "actor_id": "WKA-0018"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Panglima Sillida",
+      "freq": 12,
+      "folio_count": 10,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8365_0545.txt|NL-HaNA_1.04.02_8365_0633.txt|NL-HaNA_1.04.02_8368_0224.txt|NL-HaNA_1.04.02_8377_0072.txt|NL-HaNA_1.04.02_8499_0118.txt",
+      "sample_snippet": "ommissie met de volmaghten van Panglima Radja, en Panglima Sillida derw=ts heen gesonden, om het gebesoigneerde tot sillida ontrent sulthan mahumetcha, en R",
+      "actor_id": "WKA-0019"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Panglima Chaija",
+      "freq": 12,
+      "folio_count": 9,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8365_0588.txt|NL-HaNA_1.04.02_8365_0635.txt|NL-HaNA_1.04.02_8365_0637.txt|NL-HaNA_1.04.02_8365_0638.txt|NL-HaNA_1.04.02_8368_0263.txt",
+      "sample_snippet": "dat tot Sillida voor den Command=r abraham Bouden Panglima Chaija Radja waren verscheenen Radja ametchia soon van sulthan mametchia, en Radja Bongsou broed",
+      "actor_id": "WKA-0020"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "radja Gandam",
+      "freq": 11,
+      "folio_count": 11,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8515_0355.txt|NL-HaNA_1.04.02_8551_0542.txt|NL-HaNA_1.04.02_8551_0563.txt|NL-HaNA_1.04.02_8551_0564.txt|NL-HaNA_1.04.02_8552_0514.txt",
+      "sample_snippet": "hart tot de E. Comp dragen gen:t soetan salahaden radja Gandam nadja boedjang radja Tankas en Malim Kaija dient tot bekentmaking van alle de quade gedoe",
+      "actor_id": "WKA-0021"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Radja Nando",
+      "freq": 11,
+      "folio_count": 10,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8368_0187.txt|NL-HaNA_1.04.02_8368_0188.txt|NL-HaNA_1.04.02_8368_0426.txt|NL-HaNA_1.04.02_8436_0741.txt|NL-HaNA_1.04.02_8530_0737.txt",
+      "sample_snippet": "t hulp tegens de pauwers aff te senden dat voorn: radja Nando, onder ’tseggen, dat sij op priaman selfs wel overvallen konden werden en als dan tot hun",
+      "actor_id": "WKA-0022"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "koning Carel",
+      "freq": 10,
+      "folio_count": 10,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_7613_0006.txt|NL-HaNA_1.04.02_7613_0018.txt|NL-HaNA_1.04.02_8515_0237.txt|NL-HaNA_1.04.02_8518_0013.txt|NL-HaNA_1.04.02_8518_0015.txt",
+      "sample_snippet": "ading vandat schip „ 22„' d_o. den boekh„t van de koning Carel komende van Ceijlon p„r losboot aan de wal med colomb:, nagapatn„s en gaalse ad visen -„ ",
+      "actor_id": "WKA-0023"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "panglima Teco",
+      "freq": 10,
+      "folio_count": 9,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8589_0018.txt|NL-HaNA_1.04.02_8589_0029.txt|NL-HaNA_1.04.02_8589_0030.txt|NL-HaNA_1.04.02_8589_0060.txt|NL-HaNA_1.04.02_8589_0081.txt",
+      "sample_snippet": " door Jntje none rakende de gelegentheijt van den panglima Teco dato 10 April 20. Copia der ondervraging gedaen aen den soldaet Coristoffel gader van lub",
+      "actor_id": "WKA-0024"
+    },
+    {
+      "category": "WESTKUST_ELITE_ACTOR",
+      "surface_form": "Panglima Coelop",
+      "freq": 10,
+      "folio_count": 8,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8364_0417.txt|NL-HaNA_1.04.02_8364_0426.txt|NL-HaNA_1.04.02_8365_0447.txt|NL-HaNA_1.04.02_8591_0019.txt|NL-HaNA_1.04.02_8591_0073.txt",
+      "sample_snippet": "jt henriefta op Dingding door den besaamden rover Panglima Coelop is, verdestru„ eert geworden invoegen als wij uw ho: Ed:s ook bij onsen brieff van den 22",
+      "actor_id": "WKA-0025"
+    }
+  ],
+  "top25_subaltern_actors": [
+    {
+      "category": "WESTKUST_SUBALTERN_ACTOR",
+      "surface_form": "slaven Quartier",
+      "freq": 8,
+      "folio_count": 8,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8526_0866.txt|NL-HaNA_1.04.02_8529_0007.txt|NL-HaNA_1.04.02_8529_0015.txt|NL-HaNA_1.04.02_8529_0253.txt|NL-HaNA_1.04.02_8531_0300.txt",
+      "sample_snippet": "el omslag gem: vijl kopere passer speerhaak In ’t slaven Quartier onder santwoordinge van eevengem: stuurman Viffer. p„s Parrings bijlen schoppen Watervaat",
+      "actor_id": "WKA-0032"
+    },
+    {
+      "category": "WESTKUST_SUBALTERN_ACTOR",
+      "surface_form": "mardijker Soldaten",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8589_0170.txt|NL-HaNA_1.04.02_8589_0197.txt",
+      "sample_snippet": "lijck den aenleijder tot tet wegloopen onser vier mardijker Soldaten waer van bij de onse van 26 december en 3 maert passato sij gesproken ende int vervolg na",
+      "actor_id": "WKA-0286"
+    },
+    {
+      "category": "WESTKUST_SUBALTERN_ACTOR",
+      "surface_form": "slaven Ongelden",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8516_0239.txt|NL-HaNA_1.04.02_8535_0628.txt",
+      "sample_snippet": "999. . - 1.8ƒ . . . . . . ƒ1810.15.8 ƒ22226.15.13 slaven Ongelden. op Padang„ 1694.10.8 „ 1436.17.8 257.13.– „ ht meerder beloopen van ƒ257: 13: - hier„ Ch",
+      "actor_id": "WKA-0287"
+    },
+    {
+      "category": "WESTKUST_SUBALTERN_ACTOR",
+      "surface_form": "slaven genaamt Java",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8527_0098.txt|NL-HaNA_1.04.02_8527_0100.txt",
+      "sample_snippet": "ongstleeden absent geraakt was een van ’s EComp:s slaven genaamt Java zijnde een Javaan die hij soo ras hem sulx aangesegt wierd wel over al hadde laten soeken",
+      "actor_id": "WKA-0288"
+    },
+    {
+      "category": "WESTKUST_SUBALTERN_ACTOR",
+      "surface_form": "vrije Vrouw Adriana",
+      "freq": 2,
+      "folio_count": 2,
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sample_folios": "NL-HaNA_1.04.02_8539_0043.txt|NL-HaNA_1.04.02_8539_0085.txt",
+      "sample_snippet": "luijt ons te vooren gekomen is Een versoek van de vrije Vrouw Adriana versoek van de vrije vrouw Adria „na van padang om Eenige aan haar gemaakte soldij-reek: ",
+      "actor_id": "WKA-0289"
+    }
+  ],
+  "top25_dyadic_signed_pairs": [
+    {
+      "entity_pair": "Padang <-> VOC",
+      "total_mentions": 1177,
+      "diplomacy_pos": 1100,
+      "conflict_neg": 77,
+      "top_triggers": [
+        "missive",
+        "brief",
+        "brieff",
+        "briev"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Pulau Cingkuk",
+      "total_mentions": 339,
+      "diplomacy_pos": 316,
+      "conflict_neg": 23,
+      "top_triggers": [
+        "missive",
+        "brief",
+        "briefje",
+        "gesonden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> VOC",
+      "total_mentions": 295,
+      "diplomacy_pos": 278,
+      "conflict_neg": 17,
+      "top_triggers": [
+        "brieff",
+        "brief",
+        "gesonden",
+        "briev"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> Padang",
+      "total_mentions": 218,
+      "diplomacy_pos": 199,
+      "conflict_neg": 19,
+      "top_triggers": [
+        "missive",
+        "brieff",
+        "brief",
+        "brieven"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pulau Cingkuk <-> VOC",
+      "total_mentions": 191,
+      "diplomacy_pos": 180,
+      "conflict_neg": 11,
+      "top_triggers": [
+        "missive",
+        "gesonden",
+        "brieff",
+        "briefje"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Pariaman",
+      "total_mentions": 176,
+      "diplomacy_pos": 151,
+      "conflict_neg": 25,
+      "top_triggers": [
+        "missive",
+        "brief",
+        "brieff",
+        "briefje"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Salido (Koridor Muara–Cingkuk) <-> VOC",
+      "total_mentions": 123,
+      "diplomacy_pos": 113,
+      "conflict_neg": 10,
+      "top_triggers": [
+        "missive",
+        "brief",
+        "brieven",
+        "brieff"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Salido (Koridor Muara–Cingkuk)",
+      "total_mentions": 104,
+      "diplomacy_pos": 90,
+      "conflict_neg": 14,
+      "top_triggers": [
+        "brief",
+        "missive",
+        "brieff",
+        "brieven"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pariaman <-> VOC",
+      "total_mentions": 102,
+      "diplomacy_pos": 89,
+      "conflict_neg": 13,
+      "top_triggers": [
+        "brief",
+        "gesonden",
+        "missive",
+        "brieff"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pulau Cingkuk <-> Salido (Koridor Muara–Cingkuk)",
+      "total_mentions": 90,
+      "diplomacy_pos": 78,
+      "conflict_neg": 12,
+      "top_triggers": [
+        "brief",
+        "gesonden",
+        "brieff",
+        "senden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> Pulau Cingkuk",
+      "total_mentions": 83,
+      "diplomacy_pos": 77,
+      "conflict_neg": 6,
+      "top_triggers": [
+        "brieven",
+        "gesonden",
+        "missive",
+        "brief"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Pauh",
+      "total_mentions": 82,
+      "diplomacy_pos": 52,
+      "conflict_neg": 30,
+      "top_triggers": [
+        "gesonden",
+        "oorlog",
+        "brieven",
+        "eede"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pariaman <-> Ulakan",
+      "total_mentions": 77,
+      "diplomacy_pos": 50,
+      "conflict_neg": 27,
+      "top_triggers": [
+        "gesonden",
+        "briefje",
+        "oorlog",
+        "gevangen"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> Natal",
+      "total_mentions": 60,
+      "diplomacy_pos": 50,
+      "conflict_neg": 10,
+      "top_triggers": [
+        "brieven",
+        "brieff",
+        "briefje",
+        "senden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Jambi <-> VOC",
+      "total_mentions": 58,
+      "diplomacy_pos": 56,
+      "conflict_neg": 2,
+      "top_triggers": [
+        "missive",
+        "brieff",
+        "brieven",
+        "briev"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Malaka <-> VOC",
+      "total_mentions": 57,
+      "diplomacy_pos": 55,
+      "conflict_neg": 2,
+      "top_triggers": [
+        "missive",
+        "gesonden",
+        "brief",
+        "brieff"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Indrapura <-> Padang",
+      "total_mentions": 51,
+      "diplomacy_pos": 43,
+      "conflict_neg": 8,
+      "top_triggers": [
+        "missive",
+        "brieven",
+        "brieff",
+        "brief"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Kambang <-> Pulau Cingkuk",
+      "total_mentions": 43,
+      "diplomacy_pos": 36,
+      "conflict_neg": 7,
+      "top_triggers": [
+        "brief",
+        "missive",
+        "gezonden",
+        "gevangen"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Indrapura <-> VOC",
+      "total_mentions": 42,
+      "diplomacy_pos": 40,
+      "conflict_neg": 2,
+      "top_triggers": [
+        "brieff",
+        "brief",
+        "brieven",
+        "gesonden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> Pariaman",
+      "total_mentions": 42,
+      "diplomacy_pos": 38,
+      "conflict_neg": 4,
+      "top_triggers": [
+        "brieven",
+        "briefje",
+        "brief",
+        "gesonden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pariaman <-> Pulau Cingkuk",
+      "total_mentions": 41,
+      "diplomacy_pos": 39,
+      "conflict_neg": 2,
+      "top_triggers": [
+        "brieven",
+        "brieff",
+        "briefje",
+        "gesonden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> Pulau Nias",
+      "total_mentions": 38,
+      "diplomacy_pos": 33,
+      "conflict_neg": 5,
+      "top_triggers": [
+        "gesonden",
+        "brieven",
+        "contracten",
+        "contract"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pariaman <-> Tiku",
+      "total_mentions": 30,
+      "diplomacy_pos": 23,
+      "conflict_neg": 7,
+      "top_triggers": [
+        "gesonden",
+        "brief",
+        "missive",
+        "aangestelt"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Indrapura <-> Pulau Cingkuk",
+      "total_mentions": 30,
+      "diplomacy_pos": 28,
+      "conflict_neg": 2,
+      "top_triggers": [
+        "gesonden",
+        "brieff",
+        "missive",
+        "senden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Ulakan",
+      "total_mentions": 30,
+      "diplomacy_pos": 25,
+      "conflict_neg": 5,
+      "top_triggers": [
+        "brieff",
+        "missive",
+        "brief",
+        "briefje"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    }
+  ],
+  "top25_explicit_commodities": [
+    {
+      "folio": "NL-HaNA_1.04.02_7528_0098.txt",
+      "year_hint": "",
+      "polity_loc": "Jambi",
+      "quantity_raw": "5",
+      "unit": "packen",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "geworden ook van palimbang bekent oprwentaan welckers desseyn den sulthan hadde geoordeelt geensints op palimbang maar wel op Jambij off Riauw te wesen aangesien, en dat dat geboeste door pangiran Arr",
+      "qty_id": "WKQ-00002"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7536_0088.txt",
+      "year_hint": "",
+      "polity_loc": "Jambi",
+      "quantity_raw": "1500",
+      "unit": "picols",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "sij seggen te resulteren uijt een grooter getal van manschap door een meerder getal van vaertuijgen dat Jaer in't vaerwater gehou„ „ den 2 Tot voldoeninge van ’t gevorderde waren niet instaat om het g",
+      "qty_id": "WKQ-00067"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7536_0094.txt",
+      "year_hint": "1711",
+      "polity_loc": "Kepulauan Banda (Neira / Kasteel Belgica)",
+      "quantity_raw": "14",
+      "unit": "picols",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "aangebragt: peper en schrijvens genoegen van Lieij gedee over den jnhoud van onsen brief aan hem gez: en ’'t versonden Van pringad:o na banda 7 o leden die met de 14 picols voor d’EComp:e ter schenk o",
+      "qty_id": "WKQ-00068"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7542_0740.txt",
+      "year_hint": "",
+      "polity_loc": "Baros",
+      "quantity_raw": "26",
+      "unit": "rd",
+      "commodity": "lijwaat",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "helft aantenemen, ende derde off slegte soort voor 26, rd:s de cattij baros mogen verwerpen, ende dat voor 26: rd: de Cattij baros, waerop wij uw Hoog Edelens gestrenge g’Eerde beveelen met het versch",
+      "qty_id": "WKQ-00107"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7542_0740.txt",
+      "year_hint": "",
+      "polity_loc": "Baros",
+      "quantity_raw": "26",
+      "unit": "rd",
+      "commodity": "lijwaat",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "helft aantenemen, ende derde off slegte soort voor 26, rd:s de cattij baros mogen verwerpen, ende dat voor 26: rd: de Cattij baros, waerop wij uw Hoog Edelens gestrenge g’Eerde beveelen met het versch",
+      "qty_id": "WKQ-00108"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7542_0740.txt",
+      "year_hint": "",
+      "polity_loc": "Baros",
+      "quantity_raw": "2",
+      "unit": "packen",
+      "commodity": "lijwaat",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "helft aantenemen, ende derde off slegte soort voor 26, rd:s de cattij baros mogen verwerpen, ende dat voor 26: rd: de Cattij baros, waerop wij uw Hoog Edelens gestrenge g’Eerde beveelen met het versch",
+      "qty_id": "WKQ-00109"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7542_0772.txt",
+      "year_hint": "",
+      "polity_loc": "Padang",
+      "quantity_raw": "32",
+      "unit": "rd",
+      "commodity": "slaven",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "gesaghebber geschoncken en voor d’ SComp„s aengenomen mitsg„s getaxeert â 32 rd:s Ider, werdende deselve overgesonden om reden die soort van slaven, alhier ligt wegloopen, en beswaerlijk weder te beko",
+      "qty_id": "WKQ-00111"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0100.txt",
+      "year_hint": "",
+      "polity_loc": "Malaka",
+      "quantity_raw": "250",
+      "unit": "picol",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "van andragirij is tamelijcke quantiteijt gout tot malacca aengecomen Item van palembangh omtrent 250: picol peper een pangoran van palembangh heeft een brieffken aende n president riebeeck geschreven ",
+      "qty_id": "WKQ-00116"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0100.txt",
+      "year_hint": "",
+      "polity_loc": "Malaka",
+      "quantity_raw": "10",
+      "unit": "packen",
+      "commodity": "cleeden",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "10: packen cleeden vanden overleden schipper Jacob walwout tot malacca aengehaelt 55 Ordre nae malacca mettetschip de nagelboom 25: septemb=",
+      "qty_id": "WKQ-00117"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0321.txt",
+      "year_hint": "1663",
+      "polity_loc": "Malaka",
+      "quantity_raw": "19/25",
+      "unit": "picol",
+      "commodity": "tin",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "stx: porceleijnen 2006 lb tin, en 18 19/25 picol radix china, beloopende ƒ 176012„ 9 „ 11„ van malacca stonden oock noch 4.",
+      "qty_id": "WKQ-00154"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0419.txt",
+      "year_hint": "1663",
+      "polity_loc": "Malaka",
+      "quantity_raw": "3/32",
+      "unit": "teijl",
+      "commodity": "goud",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Js het Jacht hoorn twelck een tijd lang gemist was, van siam over ligor — tot malacca gekeert, met 143 3/32 teijl swaerte goud van siam bedragende nevens eenige kleenigheden ƒ 26335„ 4„ 6.,",
+      "qty_id": "WKQ-00190"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0690.txt",
+      "year_hint": "1663",
+      "polity_loc": "Malaka",
+      "quantity_raw": "4800",
+      "unit": "coijang",
+      "commodity": "rijs",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "picol bedorten radix china te rug nemende korts nae sijn aenkomste sijn de Javanen met rijs vande oost tot malacca verschenen, in zulcken menight dat het coijang van 4800.",
+      "qty_id": "WKQ-00268"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0690.txt",
+      "year_hint": "1663",
+      "polity_loc": "Malaka",
+      "quantity_raw": "2957",
+      "unit": "rx",
+      "commodity": "kleeden",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "packen diverse sorteringe kleeden, in hadden vanden fiscael tot malacca vervallen, en door wees en boedelmeesters verkocht voor de somme van Rx 2957 /3 ende alsoo desselfs weduwe op batavia is, en de ",
+      "qty_id": "WKQ-00269"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0806.txt",
+      "year_hint": "1663",
+      "polity_loc": "Kepulauan Banda (Neira / Kasteel Belgica)",
+      "quantity_raw": "91",
+      "unit": "lasten",
+      "commodity": "rijs",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "een slaeff off twee daer bij, de rijcke uijtgehondert Aende H=r laurens pit Raadtordiarij van jndia, wert toe gestaen sijn E: twee soonen nae ’t vaderlandt te senden Js mede goet gevonden de gemeene b",
+      "qty_id": "WKQ-00284"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0814.txt",
+      "year_hint": "1663",
+      "polity_loc": "Jambi",
+      "quantity_raw": "200",
+      "unit": "picol",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "a:o 1663: Batavia in ’t Casteel 6: november, plachten te geven, sal affnemen, ende ’t geene bij haer aende Comp=e gelevert werdt, ofte anders jngekocht, sal thel vrij sijn nare gewoonte Komt juliaen d",
+      "qty_id": "WKQ-00285"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7612_0814.txt",
+      "year_hint": "1663",
+      "polity_loc": "Jambi",
+      "quantity_raw": "300",
+      "unit": "picol",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "a:o 1663: Batavia in ’t Casteel 6: november, plachten te geven, sal affnemen, ende ’t geene bij haer aende Comp=e gelevert werdt, ofte anders jngekocht, sal thel vrij sijn nare gewoonte Komt juliaen d",
+      "qty_id": "WKQ-00286"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7613_0097.txt",
+      "year_hint": "",
+      "polity_loc": "Padang",
+      "quantity_raw": "2193",
+      "unit": "thailen",
+      "commodity": "goud",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "63 In 't Casteel Batavia Aro292 Anruarij snamiddags roverteerde van Sumatras west„ het schip de prins Engenius med den predic:t 1: v: d:' tijd den cust het schip de prins Engenius met den afsaijeur pr",
+      "qty_id": "WKQ-00291"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7613_0219.txt",
+      "year_hint": "",
+      "polity_loc": "Ambon (Kastil Nieuw Victoria)",
+      "quantity_raw": "260",
+      "unit": "rd",
+      "commodity": "kleeden",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "49 vaartuijgen Transport „celijnen 455¼; ijsere pannen 250, chineese taback 362½: en aan kleeden 260 rd=s d:o na Amboina meedeneemende 1 — aan zoute rd=s 25.",
+      "qty_id": "WKQ-00338"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7613_0479.txt",
+      "year_hint": "1724",
+      "polity_loc": "Malaka",
+      "quantity_raw": "275",
+      "unit": "rx",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "chinese taback 275: rx:s 2: d=os „ malacca medenemende aanstaart peper rx: 120.",
+      "qty_id": "WKQ-00416"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7613_0479.txt",
+      "year_hint": "1724",
+      "polity_loc": "Malaka",
+      "quantity_raw": "120",
+      "unit": "rx",
+      "commodity": "peper",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "chinese taback 275: rx:s 2: d=os „ malacca medenemende aanstaart peper rx: 120.",
+      "qty_id": "WKQ-00417"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0371.txt",
+      "year_hint": "1686",
+      "polity_loc": "Silebar & Bengkulu (York Fort EIC)",
+      "quantity_raw": "50",
+      "unit": "lasten",
+      "commodity": "rijs",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Item 50 lasten rijs, eenig buscruijt, roer, enmusquets cogts ten bedrage van 3715 gl: 1stver:s die aen'tschip de betuwe de 50rp:s a:ls o6 aende gesanten naar sillebaer vertreckende, sin verstreckt dat",
+      "qty_id": "WKQ-00469"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0371.txt",
+      "year_hint": "1686",
+      "polity_loc": "Silebar & Bengkulu (York Fort EIC)",
+      "quantity_raw": "50",
+      "unit": "rx",
+      "commodity": "rijs",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Item 50 lasten rijs, eenig buscruijt, roer, enmusquets cogts ten bedrage van 3715 gl: 1stver:s die aen'tschip de betuwe de 50rp:s a:ls o6 aende gesanten naar sillebaer vertreckende, sin verstreckt dat",
+      "qty_id": "WKQ-00470"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0540.txt",
+      "year_hint": "1688",
+      "polity_loc": "Salido (Koridor Muara–Cingkuk)",
+      "quantity_raw": "30",
+      "unit": "realen",
+      "commodity": "erts",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "en 30 realen costgelt ter maand ook berunstigt geweest, en herwaers gesonden is, om daar van de visite te nemen en rapport te rug tebrengen, daarandre van geen minder renome, een favorabelder gevoelen",
+      "qty_id": "WKQ-00483"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0547.txt",
+      "year_hint": "1684",
+      "polity_loc": "Baros",
+      "quantity_raw": "73",
+      "unit": "ponden",
+      "commodity": "campher",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "het terrigtene tot gem: barc wat wij na speciael en besonder tot voors:e baros uE te staet bis 'tjongste schrijven aengehaelt recommanderen hebben magting te nemen en te volbrengen staet ten mirendele",
+      "qty_id": "WKQ-00485"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0549.txt",
+      "year_hint": "1687",
+      "polity_loc": "Padang",
+      "quantity_raw": "200",
+      "unit": "rx.s",
+      "commodity": "slaven",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "541 Sumatras west Cust den 13:e aug:o 1687 klaer en behoorlijk geslooten maeken te hebben, en naer padang oversenden, omdaer in getrocken te kunnen werden, voorts de militie onder behoorlijke diciplin",
+      "qty_id": "WKQ-00486"
+    }
+  ]
+}

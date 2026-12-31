@@ -1,0 +1,542 @@
+{
+  "schema": "southern_corridor_htr_sweep_v1",
+  "source_tier": "HTR_UNCHECKED",
+  "elapsed_seconds": 23.71,
+  "inventories_scanned": 118,
+  "total_matched_folios": 4027,
+  "cannot_link_excluded_kambang_boegis": 6,
+  "hits_by_place": {
+    "PAINAN": 465,
+    "BAYANG_TARUSAN": 1169,
+    "TAPAN_INDRAPURA": 764,
+    "BANDA_SAPULUAH": 97,
+    "AMPING_PARAK": 58,
+    "AIR_HAJI": 2179,
+    "BATANG_KAPAS": 343,
+    "KAMBANG": 635,
+    "BANTAL_FRONTIER": 115,
+    "PELANGAI": 282,
+    "LAKITAN": 66,
+    "SURANTIAH": 156
+  },
+  "genre_counts_by_place": {
+    "AIR_HAJI": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 885,
+      "GARRISON_ACCOUNTING_LEDGER": 894
+    },
+    "AMPING_PARAK": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 44,
+      "GARRISON_ACCOUNTING_LEDGER": 5
+    },
+    "BANDA_SAPULUAH": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 77,
+      "GARRISON_ACCOUNTING_LEDGER": 9
+    },
+    "BANTAL_FRONTIER": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 62,
+      "GARRISON_ACCOUNTING_LEDGER": 22
+    },
+    "BATANG_KAPAS": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 200,
+      "GARRISON_ACCOUNTING_LEDGER": 56
+    },
+    "BAYANG_TARUSAN": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 590,
+      "GARRISON_ACCOUNTING_LEDGER": 106
+    },
+    "KAMBANG": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 370,
+      "GARRISON_ACCOUNTING_LEDGER": 81
+    },
+    "LAKITAN": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 46,
+      "GARRISON_ACCOUNTING_LEDGER": 3
+    },
+    "PAINAN": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 244,
+      "GARRISON_ACCOUNTING_LEDGER": 139
+    },
+    "PELANGAI": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 177,
+      "GARRISON_ACCOUNTING_LEDGER": 27
+    },
+    "SURANTIAH": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 109,
+      "GARRISON_ACCOUNTING_LEDGER": 19
+    },
+    "TAPAN_INDRAPURA": {
+      "POLITICAL_DIPLOMATIC_NARRATIVE": 464,
+      "GARRISON_ACCOUNTING_LEDGER": 141
+    }
+  },
+  "top_inventories_by_place": {
+    "AIR_HAJI": {
+      "9486": 314,
+      "8542": 111,
+      "8530": 96,
+      "8526": 94,
+      "8541": 91,
+      "8510": 87,
+      "8539": 86,
+      "8524": 78
+    },
+    "AMPING_PARAK": {
+      "8492": 20,
+      "8491": 6,
+      "8493": 5,
+      "8499": 4,
+      "8510": 4,
+      "8555": 3,
+      "7531": 2,
+      "8503": 2
+    },
+    "BANDA_SAPULUAH": {
+      "8491": 20,
+      "8493": 9,
+      "8492": 8,
+      "9486": 7,
+      "7663": 5,
+      "8365": 5,
+      "8488": 3,
+      "8498": 3
+    },
+    "BANTAL_FRONTIER": {
+      "8365": 16,
+      "8492": 16,
+      "8503": 14,
+      "8501": 11,
+      "8507": 11,
+      "8508": 9,
+      "8502": 7,
+      "8366": 5
+    },
+    "BATANG_KAPAS": {
+      "8492": 91,
+      "8491": 76,
+      "8368": 17,
+      "8436": 16,
+      "8547": 15,
+      "8545": 12,
+      "8510": 11,
+      "8539": 11
+    },
+    "BAYANG_TARUSAN": {
+      "8488": 150,
+      "8501": 118,
+      "8492": 110,
+      "8494": 74,
+      "8499": 63,
+      "8498": 46,
+      "8515": 40,
+      "8491": 38
+    },
+    "KAMBANG": {
+      "9486": 65,
+      "8498": 46,
+      "8497": 45,
+      "8531": 42,
+      "8524": 33,
+      "8547": 33,
+      "8545": 32,
+      "8499": 28
+    },
+    "LAKITAN": {
+      "8491": 11,
+      "8498": 11,
+      "8503": 10,
+      "8492": 5,
+      "8499": 5,
+      "8540": 4,
+      "8497": 3,
+      "8500": 3
+    },
+    "PAINAN": {
+      "8436": 44,
+      "7612": 41,
+      "8536": 37,
+      "8492": 28,
+      "8542": 23,
+      "8552": 23,
+      "8491": 12,
+      "8503": 12
+    },
+    "PELANGAI": {
+      "8541": 42,
+      "8540": 30,
+      "8491": 29,
+      "8497": 20,
+      "8499": 19,
+      "8492": 18,
+      "8503": 15,
+      "8501": 14
+    },
+    "SURANTIAH": {
+      "8577": 37,
+      "8524": 14,
+      "8492": 10,
+      "8510": 10,
+      "8503": 8,
+      "8491": 7,
+      "8436": 6,
+      "8501": 6
+    },
+    "TAPAN_INDRAPURA": {
+      "8497": 84,
+      "8490": 50,
+      "8491": 35,
+      "8492": 35,
+      "9486": 30,
+      "8501": 26,
+      "8493": 24,
+      "8495": 23
+    }
+  },
+  "newly_extracted_count": 25,
+  "newly_extracted_folios": [
+    "NL-HaNA_1.04.02_8503_0136.txt",
+    "NL-HaNA_1.04.02_8503_0130.txt",
+    "NL-HaNA_1.04.02_8497_0147.txt",
+    "NL-HaNA_1.04.02_8540_0038.txt",
+    "NL-HaNA_1.04.02_8555_0114.txt",
+    "NL-HaNA_1.04.02_9486_0357.txt",
+    "NL-HaNA_1.04.02_8497_0155.txt",
+    "NL-HaNA_1.04.02_8492_0069.txt",
+    "NL-HaNA_1.04.02_8498_0133.txt",
+    "NL-HaNA_1.04.02_8502_0243.txt",
+    "NL-HaNA_1.04.02_8540_0080.txt",
+    "NL-HaNA_1.04.02_8540_0207.txt",
+    "NL-HaNA_1.04.02_8541_0304.txt",
+    "NL-HaNA_1.04.02_8542_0709.txt",
+    "NL-HaNA_1.04.02_8492_0208.txt",
+    "NL-HaNA_1.04.02_8497_0143.txt",
+    "NL-HaNA_1.04.02_8503_0242.txt",
+    "NL-HaNA_1.04.02_8501_0207.txt",
+    "NL-HaNA_1.04.02_8502_0306.txt",
+    "NL-HaNA_1.04.02_8531_0769.txt",
+    "NL-HaNA_1.04.02_8542_0597.txt",
+    "NL-HaNA_1.04.02_8542_0602.txt",
+    "NL-HaNA_1.04.02_8557_0112.txt",
+    "NL-HaNA_1.04.02_8499_0271.txt",
+    "NL-HaNA_1.04.02_8547_0276.txt"
+  ],
+  "top20_matched_folios": [
+    {
+      "inv": "8499",
+      "scan": "0272",
+      "member": "NL-HaNA_1.04.02_8499_0272.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8499_0272.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "KAMBANG": 5,
+        "PELANGAI": 6,
+        "BAYANG_TARUSAN": 1
+      },
+      "priority_score": 109,
+      "snippet": "34: Van Sumat:s W:t Cust, onder dato 11„en Janu: 1707: en radia palangit voor die hoogwaardige gifte nedrigh bedancken; desgelijcx hebben radia Cambang enradia palangit, d’ordres van d’ heer gesaghebber wel ver „slaan vo"
+    },
+    {
+      "inv": "8491",
+      "scan": "0278",
+      "member": "NL-HaNA_1.04.02_8491_0278.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8491_0278.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "KAMBANG": 2,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 6
+      },
+      "priority_score": 107,
+      "snippet": "Van Sumatras westCust ond:r dato 10„' 8b:r 1686. dat denouden radja met d’ 2 radjas vertrocken was op piaman para als vooren, en zoo was den radja brengo passang met de 2. radjas na pelangij vertrocken tot Cambang als bo"
+    },
+    {
+      "inv": "8492",
+      "scan": "0205",
+      "member": "NL-HaNA_1.04.02_8492_0205.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8492_0205.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "BATANG_KAPAS": 5,
+        "KAMBANG": 2,
+        "LAKITAN": 1,
+        "SURANTIAH": 1,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 100,
+      "snippet": "Van Sumatras West Cust den 6„e april 87 Batang capas een buffel en 4 sackhes rijs tot teecken van onder danigh.t aen hem alencon vereerd hadden, met beede door hem J„ de beveelens vand' Comp=e mogten berend gemaeckt werd"
+    },
+    {
+      "inv": "8503",
+      "scan": "0136",
+      "member": "NL-HaNA_1.04.02_8503_0136.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8503_0136.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 3,
+        "KAMBANG": 1,
+        "SURANTIAH": 1,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 99,
+      "snippet": "Van Sumat„s W„t Cust, onder dato 3 April A:o 1712. Cambang, radja palangit, radja Siranti, radja piaman para en Radja boedi banan van laki„ „tan afgemaakt, soo mede hebben wij radjas Lima, kadoedoekan, en Souccajang ampa"
+    },
+    {
+      "inv": "8503",
+      "scan": "0130",
+      "member": "NL-HaNA_1.04.02_8503_0130.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8503_0130.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 1,
+        "KAMBANG": 2,
+        "SURANTIAH": 1,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 2
+      },
+      "priority_score": 93,
+      "snippet": "102. Van Sumat„s W„t Cust, onder dato 3:' April 1712. stellen, maar de vreese dien wij voor de EComp:e hebben, heeft ons tegen gehouden, om Eenige malestie onder ’s Comp:s gebied te pleegen, ik soude ook geensints jets b"
+    },
+    {
+      "inv": "8589",
+      "scan": "0176",
+      "member": "NL-HaNA_1.04.02_8589_0176.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8589_0176.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "BANDA_SAPULUAH": 1,
+        "KAMBANG": 1,
+        "SURANTIAH": 2,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 1,
+        "TAPAN_INDRAPURA": 1
+      },
+      "priority_score": 92,
+      "snippet": "Van Sumatraas West Cust den 19 Maij Ao 1683: den 29 maert ende van 17 tot 28 April omstandiger aen wijsing sal connen doen daer ons met alle eerbiedigheijt toe gedragen hebbende den Commandeur met sijn aancomste tot Sill"
+    },
+    {
+      "inv": "8497",
+      "scan": "0147",
+      "member": "NL-HaNA_1.04.02_8497_0147.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8497_0147.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "KAMBANG": 3,
+        "PELANGAI": 5
+      },
+      "priority_score": 88,
+      "snippet": "Van Sumat:s westc„s onder dato 9:e 9b„r 1709. ald.r den vrij mardijker oranje die nij VE Agtb: missive in ’t duplicaet over Chinco gesz: ter hand stelde en quamen des avonds den radia van palangit met vier zijner nieuwe "
+    },
+    {
+      "inv": "8540",
+      "scan": "0038",
+      "member": "NL-HaNA_1.04.02_8540_0038.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8540_0038.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 2,
+        "LAKITAN": 1,
+        "PELANGAI": 3
+      },
+      "priority_score": 83,
+      "snippet": "eece Van Sumatras W:t Cust den 31:' maart 1740. hadde zig over het roepen van die ponguls, als onderhoorig aan adjarhadja in’t minste ge„ stoond tehouden, zoo heeft den selve aanden geene, die hem dat antwoord toegebragt"
+    },
+    {
+      "inv": "8555",
+      "scan": "0114",
+      "member": "NL-HaNA_1.04.02_8555_0114.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8555_0114.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 1,
+        "KAMBANG": 1,
+        "SURANTIAH": 1,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 79,
+      "snippet": "Van Sumatras West Cust onder dato 21: art 1732. „gepresenteert Geweer en 11. Eerschooten „ontfangen en uijtgeleid werden. „den Panglima van Zilida daaglijks om ’s Comp=s Affaires binnen ’t Fort komende „ salin sulken gev"
+    },
+    {
+      "inv": "8492",
+      "scan": "0070",
+      "member": "NL-HaNA_1.04.02_8492_0070.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8492_0070.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "BANDA_SAPULUAH": 1,
+        "BATANG_KAPAS": 2,
+        "KAMBANG": 1,
+        "SURANTIAH": 1,
+        "AMPING_PARAK": 1
+      },
+      "priority_score": 77,
+      "snippet": "Dog almede te vergeef gelijk dien aengaende bneder bijt dagnegist en diverse brieven blijckt Van Sumatras WestCust den 11„' mart 87 trecken, omderadjas duachecas op d’ een off d’ andere wijs: in handen te krijgen, dog op"
+    },
+    {
+      "inv": "8542",
+      "scan": "0407",
+      "member": "NL-HaNA_1.04.02_8542_0407.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8542_0407.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 1,
+        "BATANG_KAPAS": 1,
+        "KAMBANG": 2,
+        "SURANTIAH": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 77,
+      "snippet": "393 Van Sumatras W„t Cust den 20 Janu: 1742 over syn persoon ten eenemaal overgelaten aan ’t geeerd en de dere dispositie over zyn persoon aan haar hoog Ed: overgelaten goed vinden van uw hoog Edele groot agtb: ten welke"
+    },
+    {
+      "inv": "9486",
+      "scan": "0357",
+      "member": "NL-HaNA_1.04.02_9486_0357.txt",
+      "extract_filename": "NL-HaNA_1.04.02_9486_0357.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 2,
+        "KAMBANG": 1,
+        "SURANTIAH": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 76,
+      "snippet": "Adjerhadja na batavia dat in de Jongst gepasseerten 5: maenden 13. thuine met 9100: bomen aengeplant sijn mitsg:s 21315: lb: peeper en dus 7765: lb: meerder als ’'t Jaer beborens geleevert, dat tegenswoordig in mijnen kl"
+    },
+    {
+      "inv": "8497",
+      "scan": "0155",
+      "member": "NL-HaNA_1.04.02_8497_0155.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8497_0155.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "KAMBANG": 1,
+        "LAKITAN": 2,
+        "SURANTIAH": 1,
+        "PELANGAI": 2
+      },
+      "priority_score": 74,
+      "snippet": "Van Bestcust onder dato 9:e 9b=r 1704. volk aen strand te brengen, want zoodra wij tot palangit aengekomen waren hebben die van sougt Soenoe en radja van Lakitan (die te dier tijt op ’t huijs van Soutan kabatoullasaten t"
+    },
+    {
+      "inv": "8492",
+      "scan": "0069",
+      "member": "NL-HaNA_1.04.02_8492_0069.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8492_0069.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "LAKITAN": 1,
+        "AMPING_PARAK": 3,
+        "PELANGAI": 1
+      },
+      "priority_score": 73,
+      "snippet": "Van Sumatras westCust den 11:' mart 87. welckers tubstantie is, datter een brief van den radje minangcabou, direct uijt songij pago aengekomen was; waer in stond aengehaeld zoo radja lakitan en radja aijer hadje verklaer"
+    },
+    {
+      "inv": "8492",
+      "scan": "0238",
+      "member": "NL-HaNA_1.04.02_8492_0238.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8492_0238.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "BATANG_KAPAS": 1,
+        "KAMBANG": 1,
+        "SURANTIAH": 1,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 73,
+      "snippet": "waerom uijt ijder provintie derfapoet boa bandaers met een panglou jnden grooten raad tot zillida gesurrogeert is. Van Sumatras WestCust den 24„e Junij 1687 — geensints menschelijcker wijse gesproocken of jndrapouro „ Zo"
+    },
+    {
+      "inv": "8493",
+      "scan": "0224",
+      "member": "NL-HaNA_1.04.02_8493_0224.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8493_0224.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "PELANGAI": 5
+      },
+      "priority_score": 73,
+      "snippet": "Van Sumatras west Cust onder dato 2„' Septb 1688, nu ziende den radja door uEd. goedheijt ontslagen rondense daer van d’ eere danck en belooninge nog daer en boven verwagten en alsoo haer gezag en authoriteijt hoonen, we"
+    },
+    {
+      "inv": "8491",
+      "scan": "0171",
+      "member": "NL-HaNA_1.04.02_8491_0171.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8491_0171.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "BANDA_SAPULUAH": 1,
+        "KAMBANG": 1,
+        "LAKITAN": 1,
+        "PELANGAI": 2
+      },
+      "priority_score": 70,
+      "snippet": "Van Sumatras West Cust den 10:' 8b:r 1686. 1000 d=rs volgens ’t voorgeven van de maleijers, en dat de radjas cambang en jerantij hun voor die gebraed: hadden verclaard dewelcke met decomste van de Engelsth. tot palangj h"
+    },
+    {
+      "inv": "8498",
+      "scan": "0133",
+      "member": "NL-HaNA_1.04.02_8498_0133.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8498_0133.txt",
+      "already_extracted": false,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "KAMBANG": 1,
+        "LAKITAN": 1,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 2
+      },
+      "priority_score": 70,
+      "snippet": "7. 123. A:o 1705 Van Sumatras Wt Cust onder dato 22:' 9ber aijerhadja benevens den sergeant van een man van palangit komende) gewaarschouwt wierd, dat den radja van Palangit voorsz:, nevens radja lakitan radia Cambang en"
+    },
+    {
+      "inv": "8518",
+      "scan": "0064",
+      "member": "NL-HaNA_1.04.02_8518_0064.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8518_0064.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "AIR_HAJI": 2,
+        "AMPING_PARAK": 1,
+        "PELANGAI": 1
+      },
+      "priority_score": 69,
+      "snippet": "d — Van Sumatras West Cust den 31:' december 1727 5 werden gelijk met eenen werden voor„ gedraagen de persoonen van sactan „ moeda tot pongoeto op ajerhadja in stede van Eenen radja bilang dewelke ter resol: van den 23:'"
+    },
+    {
+      "inv": "8510",
+      "scan": "0117",
+      "member": "NL-HaNA_1.04.02_8510_0117.txt",
+      "extract_filename": "NL-HaNA_1.04.02_8510_0117.txt",
+      "already_extracted": true,
+      "genre": "POLITICAL_DIPLOMATIC_NARRATIVE",
+      "matched_places": {
+        "BATANG_KAPAS": 3,
+        "SURANTIAH": 3
+      },
+      "priority_score": 68,
+      "snippet": "Van Sumatras W„t Cust, onder dato den 18 jan: 1721 Maleijers, en dat wij soolang van onse Plaetsen geweest hadden, zonder te weten, off 'er jets mogt voorgevallen zijn, een besluijt naemen niet langer hier te vertoeven, "
+    }
+  ]
+}

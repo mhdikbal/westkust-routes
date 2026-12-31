@@ -1,0 +1,768 @@
+========================================================================
+SPACY PRECISION@100 — LEMBAR ADJUDIKASI CEPAT BERBANTU KONTEKS PENUH
+Catatan metodologi: pengelompokan NLP di bawah HANYA saran/triage awal.
+Keputusan final Precision@100 tetap 100% otoritas peneliti.
+
+CARA CEPAT MENGISI:
+1) Baca KERANJANG A: kalau semua yang tidak Anda ubah valid -> ganti baris di bawah jadi YES:
+   BULK_A_ACCEPT_UNMODIFIED_AS_TP: ADJUDICATED_ITEM_BY_ITEM
+2) Baca KERANJANG B: kalau semua yang tidak Anda ubah keliru -> ganti baris di bawah jadi YES:
+   BULK_B_ACCEPT_UNMODIFIED_AS_FP: ADJUDICATED_ITEM_BY_ITEM
+   (Atau biarkan BULK = PENDING jika ingin isi satu per satu secara eksplisit.)
+3) Putuskan satu per satu semua item di KERANJANG C + pengecualian di A/B.
+   Nilai DECISION: TRUE_POSITIVE (TP) | PARTIAL_OCR_VALID (P) | FALSE_POSITIVE (FP)
+   Legenda sorotan: [[...]] = pemicu/angka/unit/komoditas | <<...>> = entitas/lokasi
+========================================================================
+
+========================================================================
+KERANJANG A — KANDIDAT KUAT TRUE POSITIVE (Scan cepat sorotan <<...>> / [[...]], ubah hanya jika salah) (33 item)
+========================================================================
+
+[RVS-001] [TRIPLET_CONFLICT] Ulakan --[verjaagde (-1)]--> Pariaman
+     Folio     : NL-HaNA_1.04.02_8504_0049.txt (thn: 1713) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'verjaagde' berada dalam rentang 12 kar. tanpa anomali kapal/negasi
+     Konteks   : ...ar afhalen daar door vervolgens rijk weeldrig, en voor derselver nabuuren ontsaggel: werden, en na dat derselver neijgingen quaad, en oproerig sijn, die te kragtiger door de voorverhaalde aankomende middelen konnen werk stelligmaken gelijk gebleeken is, aande [[verjaagde]] hooft regenten van <<oulaccan>> en <<priaman>> die door dat voordeel van over de 2000. hier van geli teerde Exempelen zoutpannen, soo veele andere van haar in Huur hadden: door dienfonds, en de
+     DECISION  : PARTIAL_OCR_VALID (ROLE_OR_DIRECTION_AMBIGUOUS)
+     NOTE      : Kedua hoofdregent Ulakan dan Pariaman sama-sama diusir (bukan Ulakan mengusir Pariaman); 8504_0049
+
+[RVS-006] [TRIPLET_CONFLICT] Koto Tangah --[oorlog (-1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8436_0589.txt (thn: -) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'oorlog' berada dalam rentang 139 kar. tanpa anomali kapal/negasi
+     Konteks   : ...gens Gehouden wierd dat hy niet wis wat hy met hem Doen Zouden Den Dief Familie hebbende Onderd Ponghouls van <<Cotta Tenga>> die zyn Partij sterk op vatten hebbende moogelyk in de Gestoolene Buffels deel gehad resolveerde dezelven aan den Panglima van <<Padang>> den [[Oorlog]] te declareeren om zig over hem te sreeken Jn die Tyd en twee daagen van te vooren dat dien [[Oorlog]] beginnen Zouden kwam ik net hier, wanneer Sy daar door en uyt ouden Agting voor Neederlands Maat „schappij haar gemaakten toe rustinge staakden. en alles s...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Penghulu Koto Tangah menyatakan perang terhadap Panglima Padang; 8436_0589
+
+[RVS-021] [TRIPLET_CONFLICT] Koto Tangah --[straffe (-1)]--> Pariaman
+     Folio     : NL-HaNA_1.04.02_8488_0444.txt (thn: 1682) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'straffe' berada dalam rentang 96 kar. tanpa anomali kapal/negasi
+     Konteks   : ...alven dat ook buijten <<Cottatenga>> want den quaet aerdigen Oranghkaij bassaer van Tijcou den bewusten radia Ebrahim van <<priaman>> ende de vijandige pauwers aen dien vijantdelijcken vrunt haer heul en troost verloren hebben, ende door sijnen val ende wel verdiende [[straffe]] seer verswakt ende bevreest sijn geworden dat in de sulcke wel mag wesen als daer door des te meer ingetogen werdende ende alsoo te be quamer d’ een voor d’ andere na van sulke trouwloose ende meijn eedige gasten van kant sijn te helpen volgende daer i...
+     DECISION  : PARTIAL_OCR_VALID (ROLE_OR_DIRECTION_AMBIGUOUS)
+     NOTE      : Konteks konflik & hukuman koalisi Koto Tangah–Tiku–Pariaman–Pauh (arah panah bukan Koto Tangah->Pariaman); 8488_0444
+
+[RVS-029] [TRIPLET_DIPLOMACY_ALLIANCE] Baros --[aangestelt (1)]--> Pulau Cingkuk
+     Folio     : NL-HaNA_1.04.02_8543_0142.txt (thn: 1739) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'aangestelt' berada dalam rentang 111 kar. tanpa anomali kapal/negasi
+     Konteks   : ...rgenomen en den zelven te laaten vervangen door den assistent Hermanus Altena, om welke gemaakte scheckingen wierd verstaan de residenten van <<Baros>> aan te schrijven om aan de Inlandse grooten aldaar te zeggen dat gem: Altena nu J„o tot secunde van p„lo <<Chinco>> [[aangestelt]] zynde, men haar versoek voor dit maal niet konde inwilligen maar dat men hooftte dat den nieuwen resident haar volkomen genoegen sal toe brengen, waarom almede wierd verstaan om aan dezelve te recommandeeren alle merkantile middelen in ’t werk teen ...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Pemberitahuan kepada Residen Baros atas pengangkatan Altena sebagai secunde Pulau Cingkuk; 8543_0142
+
+[RVS-036] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[brief (1)]--> Ulakan
+     Folio     : NL-HaNA_1.04.02_8523_0396.txt (thn: 1730) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'brief' berada dalam rentang 182 kar. tanpa anomali kapal/negasi
+     Konteks   : ...was getekent/ Diderik durven / ter zijde stond op een ronde papiere ruijt sComp: zegel gedrukt in roode lacque (:daar onder ter ouderdonn, van hoog gem: haar Edelens /was getekent/ M„s storm secretaris. heden ontfing men ook p„r de chial, de sleuteldrager een [[brief]] van den Command„r tot <<priaman>> op gisteren gedagteekent ten principalen behelsende dat volgens d’ ingekome berigten van enen radja ando, den berugten rebel radja Alam van thoba benev„s sijne pongoulous op <<oulaccan>> tot koning hadden aangesteld Eenen sima g...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Surat Commandant Pariaman melaporkan pelantikan raja di Ulakan oleh Radja Alam Toboh; 8523_0396
+
+[RVS-044] [TRIPLET_DIPLOMACY_ALLIANCE] Ulakan --[gesonden (1)]--> Pariaman
+     Folio     : NL-HaNA_1.04.02_8502_0055.txt (thn: 1711) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'gesonden' berada dalam rentang 12 kar. tanpa anomali kapal/negasi
+     Konteks   : ...mahemoesia, hooft regent, den douabale Cotte, boven <<priaman>>, afgesondenden 26.' Januarij 11711. Naar voorgaande Complimenten. den gesaghebber en raad verstaan hebbende, vanden datou bandara en maharadja besaar, dewelke van haar Expres naar <<oulaccan>> en <<priaman>> [[gesonden]] waren om de onlusten door de trouwloose, en ournstige hoofden, den orangkaija Siri amar en den Soera padang mangis aldaar verwekt testillen, en te verhoeden dat daar uijt geen bederffelijke oorlog kome te ontstaan, maar parthijen weder verEenigt mogte...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Misi diplomatik Datou Bandara & Maharadja Besaar dikirim ke Ulakan dan Pariaman; 8502_0055
+
+[RVS-045] [TRIPLET_DIPLOMACY_ALLIANCE] Ulakan --[missive (1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8377_0091.txt (thn: 1714) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'missive' berada dalam rentang 75 kar. tanpa anomali kapal/negasi
+     Konteks   : 81 Van Sumatras W„t Cust onder dato 6:' april 1744. Translaat uijt een malaijtse [[missive]] door radja Jouhan hhalouwan alamVan <<oulaccan>>, aan den datou bandhara en den Jonglou datou maharadja basaar tot <<Padang>> gesz: ontfangen den 26: maart 1714. Daar Gewoone malaijtse Complimenten luijd den inhoud als volgt dienende dese brievom tonanko digoe...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Surat Melayu Radja Jouhan Phalouwan Alam dari Ulakan ke Datou Bandhara & Maharadja Basaar Padang; 8377_0091
+
+[RVS-046] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[brieven (1)]--> Pulau Cingkuk
+     Folio     : NL-HaNA_1.04.02_8525_0016.txt (thn: -) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'brieven' berada dalam rentang 86 kar. tanpa anomali kapal/negasi
+     Konteks   : ...na en den huurm willem krijgeman tot het aan gaan van een expeditie in de baij van tavenoeli — 112 harmanus altona en stuurm „ 11 rapport van wwillem krrijgeman aan den re sident voorn„t weegens het voorgevallene in de baij van tapenoeli „ 12 copia aankomende [[brieven]] van <<priaman>> 'theed„t den 5=n Janu tot den „ maert „ 13 copia aankomende [[brieven]] van poilo <<chinco>> ’t zeed„t den 25. xber 1731 totden 23 maart is 14 copia gewisselde [[brieven]] tuscrhen de residenten van chincco en de bed„t van adjerhadja t zeedert den 1 fe...
+     DECISION  : FALSE_POSITIVE (REGISTER_LIST_COOCCURRENCE)
+     NOTE      : Dua butir terpisah pada daftar surat (no. 12 Priaman & no. 13 Pulau Cingkuk), bukan surat antar-keduanya; 8525_0016
+
+[RVS-049] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[gesonde (1)]--> Batang Kapas
+     Folio     : NL-HaNA_1.04.02_8491_0068.txt (thn: 1686) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Kedua entitas & pemicu 'gesonde' berada dalam rentang 149 kar. tanpa anomali kapal/negasi
+     Konteks   : ...q copie vande brief door N. Middelb: van batavia hier aen gebragt, alsmede ons recomg manderende dat wij na batavia aen uEd=le oog agtb. zoude schrijven; waerop <<onse>> retcriptie hebben laten afgaen gehelsende dat de H=r commandeur de besigtinge wegens een over [[gesonde]] maleijtse brief door d’ E van Methelen na <<batang capas>> vervaerdigt niet hadde verwagt schrijvende voords zonder reproches d’ uijtlegginge van dien brieff, declenerende haer E: voorstel omtrent t versenden van sComp=s dienaren naer sonngi pagon, haer E=...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Surat Melayu yang dikirim d'E van Mechelen (VOC) ke Batang Kapas; 8491_0068
+
+[RVS-052] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ last zout
+     Folio     : NL-HaNA_1.04.02_8526_0937.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '½', unit 'last', & komoditas 'zout' berdekatan (11 kar.) tanpa batas silang item lain
+     Konteks   : ...21 salemp: gem: gebl: 1 14 Zourats 18 „ 24 dekens gecatoeneerde 10 10 Cassa hendiaalse met goude hoofden — 43 43 parcallen roode Cust 3 3 baftas sw: sm: heele zouaats „ 23 60 60 — bethilles roode Cust 27 Stav: sta27 11 ijser lang plat [[last]] ½ ½ lasten [[Zout]] Jataas — N„o 42 42 neff: 22 ijsere panpen Provisien voor 12 360 k: 360 kan: Aracq apij. boeken tot de Godsdienst 12 p„l 1 1 predicatieb„ van van den hagen p. Arthillerij Goederen voor 13 135 lb buscruijt 135 lb 20 20 loode m...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat ½ last garam Jawa (Zout Javaas); 8526_0937
+
+[RVS-053] [COMMODITY_QUANTITY] Padang | 144 realen gout
+     Folio     : NL-HaNA_1.04.02_8488_0060.txt (thn: 1682) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '144', unit 'realen', & komoditas 'gout' berdekatan (34 kar.) tanpa batas silang item lain
+     Konteks   : ...gs werck Eende de wapenen eerst gedaen gecregen ende van Cottateuge hier weder binnen <<padang>> sijn gecomen int een nogh ’t ander niet een uijr versuijmt gaende thans met dese bodem aen u Ede ho agtb: behalven de voorm=te spaense [[Realen]] over [[144]] thaijlen inlants on gesmolten [[gout]] 97 19/220 bharen gehar, ote peper 98 lb Camphur hier van Aijer bangij aengebragt en ingecogt mits aders 40 kisten off 10000 lb Benjuin Baros gelijck de factuire nader sal aenwijsen waer toe ons eerbied...
+     DECISION  : PARTIAL_OCR_VALID (UNIT_SWAP_ADJACENT_PHRASE)
+     NOTE      : Angka 144 adalah thaijlen emas (gout) Padang, bukan realen (unit terserap dari frasa sebelumnya); 8488_0060
+
+[RVS-054] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 69¾ lasten rijs
+     Folio     : NL-HaNA_1.04.02_7612_0669.txt (thn: 1663) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '69¾', unit 'lasten', & komoditas 'rijs' berdekatan (11 kar.) tanpa batas silang item lain
+     Konteks   : ...en, 2000. oude pinang, 10. korren saffraen, 5. picol tabacq, 100. bos tammarinde, 400. steen braessenis, 800. p:s pada, en 800. cabos. 1. van sangor met 5. man 50. picols gedroogde garneelen, en. 1000. dammers. — 3. van rambang met 44. man [[69¾]] [[lasten]] [[rijs]], 2400. plancken, 100. balcken, 60. p=r 70. cattij peper, 1500. [[rijs]] mantieus, 8. korven afuijn, 100. bos loock, 300. matieus, 30. potten olij, 1000. bos rottang, s00. oude calappus. 20000. bos suijker, 10. picol sandelhout, ...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat 69¾ lasten beras (rijs); 7612_0669
+
+[RVS-055] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 5 picol peper
+     Folio     : NL-HaNA_1.04.02_7612_0323.txt (thn: 1663) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '5', unit 'picol', & komoditas 'peper' berdekatan (9 kar.) tanpa batas silang item lain
+     Konteks   : ... loopende maent sijn alhier van verscheijde plaetsen hier omtrent gelegen aengecomen 86. Jnlandse vaertuijgen gemant met 502. coppen die hier aengebragt hebben de navolgende coopmansz: ende waren 18. van palembang met 164. man, 2966. [[picol]] 5 cattij [[peper]], 1 [[picol]] wasch 520. bos rottang 100. matieus, 1140. cadjangs, 130000. oude pinnangh, 7500 oude clappun, en 50. aerde gorgelets. 2. van samarang met 9. man, 200. bos padie, 10. [[picol]] tabacq, 10000. oude pinnang, 1000. plancken...
+     DECISION  : FALSE_POSITIVE (UNIT_SWAP_ADJACENT_PHRASE)
+     NOTE      : Angka 5 adalah cattij lada dari '2966 picol 5 cattij peper', bukan 5 picol; 7612_0323
+
+[RVS-056] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1071 last rijst
+     Folio     : NL-HaNA_1.04.02_8526_0847.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '1071', unit 'last', & komoditas 'rijst' berdekatan (5 kar.) tanpa batas silang item lain
+     Konteks   : 6 8 827 Van Sumatras Westcust onder dato 6„' Jann 1733 Provisien restanten onder den nieuwen Eijsch xber: 1732 ult=o [[1071]] [[rijst]] [[last]] 100 lasten 54 3000 leijgen aracq Apij 40: legg: 21 360 waxtraarsen 823 600. lb 4 vaderlandse gedisteleerde wateren 2. keld„s „keld: legg: spaance wijn 1. legg france 1 253 zecq 1 360 Olijven olij aan kam ½. 168 hollandse boo...
+     DECISION  : PARTIAL_OCR_VALID (LEDGER_COLUMN_ALIGNMENT)
+     NOTE      : Tabel inventaris beras (1071 vs 100 lasten); pergeseran kolom tabel; 8526_0847
+
+[RVS-060] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang zout
+     Folio     : NL-HaNA_1.04.02_8685_0374.txt (thn: 1705) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '½', unit 'coijang', & komoditas 'zout' berdekatan (10 kar.) tanpa batas silang item lain
+     Konteks   : ..._.o Intje panda Johoriet dienaer van datou tammagon tot johor met Een contingh en 25 Coppen den 13.e deser van johor alhier en nu na Slangoor met zijn aengebragte 10 corg: pattanisekleden 10 d:o 1 Javaense d=o 4 daer van geen thol betaeld. ½ cijang, [[zout]] _:o _:o Intje de La Iohoriet dienaer als boven met een baloe en 12 coppen den 13.e deser van johor alhier en nu na Slangoor met zijn aengeb„te 15 org: jav: kleden daer van geen thol bet=t ½ [[coijang]] [[zout]]. „ 18.e D=o Ioannes de...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat ½ coijang garam (zout); 8685_0374
+
+[RVS-062] [COMMODITY_QUANTITY] Pulau Cingkuk | 27 lasten sout
+     Folio     : NL-HaNA_1.04.02_8528_0299.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '27', unit 'lasten', & komoditas 'sout' berdekatan (11 kar.) tanpa batas silang item lain
+     Konteks   : ... staande onder de grooter posten de afbetaelde scheeps soldij reeckeningen met Een meerder somma van ƒ 3824: 10:15: beswaart het geene veroosaakt is door het belasten der soldij; reekeningen vande overheeden van t schip, Einschooten wegens [[27]]: [[lasten]] [[sout]] en eenige provisien die zij op de lading te kort uijt gelevert hadden als ook door Een verstrecking op <<chinco>> aen12: koppen op reeckening van winnende maand gelden gedaan tin tweede sijn ook de in guarsoens ongelden soo op p...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat kekurangan 27 lasten garam (sout) terkait Pulau Cingkuk; 8528_0299
+
+[RVS-063] [COMMODITY_QUANTITY] Padang | een lasten zout
+     Folio     : NL-HaNA_1.04.02_8510_0694.txt (thn: 1721) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka 'een', unit 'lasten', & komoditas 'zout' berdekatan (16 kar.) tanpa batas silang item lain
+     Konteks   : — Van Sumat„s W„t Cust, ond:r d„to 24:' Sepb: 1721: ter Rheede leggende schip hafften gelasten aengebragt bestaende in 175½ segge hondert vyff en seventig en [[een]] halv [[lasten]] [[zout]], waermede verhoope VE E: agtbre g’eerde ordre ten genoegen te sullen hebben vollbragt (:onderstont) EE: agtb: heeren VEE: agtb: gehoorsaeme dienaren, (was geteekent) A: Decker, en Lourens Visscher (in margine) <<Padang>> op...
+     DECISION  : PARTIAL_OCR_VALID (PARTIAL_NUMBER_TRUNCATION)
+     NOTE      : Aslinya '175½ (hondert vyff en seventig en een halv) lasten zout' di Padang; angka 175 terpotong; 8510_0694
+
+[RVS-064] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 3½ lasten rijs
+     Folio     : NL-HaNA_1.04.02_7612_0182.txt (thn: 1665) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '3½', unit 'lasten', & komoditas 'rijs' berdekatan (10 kar.) tanpa batas silang item lain
+     Konteks   : ... Laestem met 4 man en 1=t last [[rijs]] 1. van bencalis met 5. man ende 2000. gesoute kuijt 6. van palembangh met 36. man 445. picol 46: cattij peper 103000. oude pinang, 5000. gesoute kuijt en 3 potten olij. — 1. van tscheassem met 4 man ende [[3½]] [[lasten]] [[rijs]] 2. van cherebon met 9. man 48 picol 95. cattij peper, 20 picols bruijne suijcker, 200. groote bosten suijcker, 200. bossen afuijn en look, boo. oude calappus, 2 potten olij en 14 sacken capock. 2. van pamanoekan met 8. man [[3½]]...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat 3½ lasten beras (rijs); 7612_0182
+
+[RVS-066] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 15 thailen goud
+     Folio     : NL-HaNA_1.04.02_8555_0258.txt (thn: 1753) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '15', unit 'thailen', & komoditas 'goud' berdekatan (12 kar.) tanpa batas silang item lain
+     Konteks   : ...rwijl thans de hier zijnde Jnlandse regeen uw hoog Edelens na gewoonte wederhant den ord: brieff en geschenken dier regenten aan te bieden, hunner Jaarlijksen brieff en geschenken, in Compagnie van een dito en teffens mede een geschink van [[15]]: [[Thailen]] [[goud]], ter welkers versending den Panglima En meede van die van Zilida komen over en regenten, tot zilida ook zijn komen verzoek te doen en wij hun niet verder hebben willen refuseeren, dan met alleen hun te zeggen dat Een gesche...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Hadiah resmi 15 thailen emas dari Panglima & penghulu Salido; 8555_0258
+
+[RVS-067] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 2650 picols peper
+     Folio     : NL-HaNA_1.04.02_8376_0089.txt (thn: -) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '2650', unit 'picols', & komoditas 'peper' berdekatan (26 kar.) tanpa batas silang item lain
+     Konteks   : ...gegeven, daar Jnne geladen tesin pre 600.- 1. als Even kamaas praija dita als voren „ 600. 1. „ _o bantjeer, den 26:' maart voors„ 450. „ talamba „. 1. april „ 1000. 1. v mun 4. vaartuijgen, die volgens opgave souden Jngehad hebben, [[picols]] [[2650]].—. welke quantiteijt [[peper]] ruijm, uijt d.o vaar huijgen gelost, en binnen ’s EComp:s pakhuij „sen gebragt is, niet tegenstaande er eenige [[picols]] (stinkenden wat bevonden) door ons met sijn geaccepteerd, en dewijle de Contanten, soo tot...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Muatan 2650 picols lada dari 4 perahu; 8376_0089
+
+[RVS-070] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | een prauw peper
+     Folio     : NL-HaNA_1.04.02_8496_0207.txt (thn: 1692) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka 'een', unit 'prauw', & komoditas 'peper' berdekatan (24 kar.) tanpa batas silang item lain
+     Konteks   : Van Sumatra's West Cust, onder dato 5: Mayj 1692: lager stont Ed=le agtb heeren, naar ’'t schrijven deses soo komt hier nog [[een]] [[prauw]] met 70 bharen [[peper]] van de Zuijt aen, soo dat als nu hier ten eyjlande 150 bhaar reets in voorraet is welke parthije volgens 'tschrijven vande mess=rs uijl, en van heijst en ook volgens 'tretaes der [[prauw]] volkeren inkorten dagen m...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Satu perahu (een prauw) membawa 70 bahar lada dari selatan; 8496_0207
+
+[RVS-071] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 last rijst
+     Folio     : NL-HaNA_1.04.02_8545_0545.txt (thn: 1743) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '1', unit 'last', & komoditas 'rijst' berdekatan (16 kar.) tanpa batas silang item lain
+     Konteks   : ...genbij den E E Agtb: heer gesaghebber Christ. Willem van der Felz en haad temogen Erlangen Sodanige afschrijvinge der provisien als in den zijd van m:r of zedert P=mo September A:o pas sado tot reden gevallen zijn te weeten [[Rijst]] voor [[Last]] 1. en 34. lb: op een quantiteijd van Lasten 53 en lb: 2488 3/8 soo in't uijtdeelen der randsoenen als in't versenden alhier door de stof gelaxeert en verpilt mitsg:s 12
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Afschrijving susut beras sebesar 1 last 34 lb; 8545_0545
+
+[RVS-073] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 134 picols peper
+     Folio     : NL-HaNA_1.04.02_8372_0235.txt (thn: 1708) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '134', unit 'picols', & komoditas 'peper' berdekatan (12 kar.) tanpa batas silang item lain
+     Konteks   : ... geschenck aan VE: E: ho: Ed„s bij deongst gesondene brieff gehorende, in 25: dubbelde stroosacken gevult, en met rottings omwoeld, door ons niet naegewogen, mede in desen bodem geladen Wij hebben bij de pakhuijsen nog overgehouden omtrent [[134]]: [[picols]] swarte [[peper]] welke verhopen zoodrae de Chineesen hunne roekoes volladen sijn, van meerder gevolgd zal werden, waar vanwij VE E: hoog Ed„s denodige advertentie in tijdsschultpligtig zullen 45:
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Sisa gudang 134 picols lada hitam (swarte peper); 8372_0235
+
+[RVS-075] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1500 lasten zout
+     Folio     : NL-HaNA_1.04.02_8539_0190.txt (thn: 1739) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '1500', unit 'lasten', & komoditas 'zout' berdekatan (13 kar.) tanpa batas silang item lain
+     Konteks   : ...pen. Lakk: Guinees gem: gebl: kust 2: tr: bl: 6: 8 zarkallen roode 5: —. Salempoeris gem: gebl: 2:—. vr: bl: 6: — Guinees gem: gebl: bengaals 3:—. gerrassen van 36. Cob: 1: — „ 30. „. 6: „. salempoeris gem: gebl: — 3: Htaav: ijser langplat [[1500]]: [[lasten]] [[zout]] Javae 35. lb: specerijen in soort 6: Provisien 3: leg: aracq rasten rijst 12 lb. cattoene Gaaren 20: poten bengaelse boter 4 Vat hollandse _=o 1: kann: Zecq Wijn 48: steep: Leep Sourats 100: bottels franse wijn 500: 4.—. V...
+     DECISION  : FALSE_POSITIVE (LEDGER_COLUMN_ALIGNMENT)
+     NOTE      : 1500 milik besi (ijser langplat), sedangkan garam Jawa adalah 35 lasten; 8539_0190
+
+[RVS-078] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | een last rijst
+     Folio     : NL-HaNA_1.04.02_8533_0482.txt (thn: 1737) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka 'een', unit 'last', & komoditas 'rijst' berdekatan (9 kar.) tanpa batas silang item lain
+     Konteks   : Van Sumatras Westcust onder dato 6:' Januarij 1737. kennen te geven, dat om sijn aanstaande rijs naar Batavia met gerustheijd te vervorderen, hij nodig g’oordeeld heeft V:E:E: agtb: te moeten versoeken om nog met [[een]] [[last]] [[rijst]] te werden voorsien alsoo sijn onderhebbende bodem niet langer dan tot den 7:' febr: aanstaande geproviandeert is, en het somtijds bij [[een]] tegenspoedige rheijse, dat god verhoede :/ met dat graan wat sobertjes soude omkoomen e...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Permintaan perbekalan 1 last beras (een last rijst); 8533_0482
+
+[RVS-081] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 44 rd zout
+     Folio     : NL-HaNA_1.04.02_8549_0254.txt (thn: 1748) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '44', unit 'rd', & komoditas 'zout' berdekatan (36 kar.) tanpa batas silang item lain
+     Konteks   : ...ndirect bevoordeelt, maer in alles met de vereijschte trouwe gehandelt te hebben, zullende ten dien Eijnde denodige Extracten daer toe specteerende humderwaarts gezonden, en „teffens aangesz: werden om’t [[zout]] voortaan niet minder dan tegen [[44]]: [[rd]]„s aff 55: ligte [[Rd]]:s ’t last vande handt te setten als mede om de Cooplieden ’t onthefsen en bncuseeren van het geene men bevoorens genoodzaekt was, ter hunner beswaringe, voor het risicio van het Credit te negotieren, aan te reekene...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Patokan harga jual minimum garam 44 rd per last; 8549_0254
+
+[RVS-082] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang rijs
+     Folio     : NL-HaNA_1.04.02_8685_0139.txt (thn: 1709) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '½', unit 'coijang', & komoditas 'rijs' berdekatan (10 kar.) tanpa batas silang item lain
+     Konteks   : ...agen hier geeft aen 2 Coij:s padij. To-allang boug.s dienaer vanden datho bandhara tot Johor d.o d.o met 1 baloe en 8: Coppen van Iohor in 6 dagen hier met een brief van zijn 't m.r aenden saband.r alhier versoekt pas na Slangoor geeft aen ½ [[Coijang]] [[rijs]], 1 picol kopere beckens 1000 stx: grove coppen 1. maert. Lebeito Slamat bong:s dien.r vanden dato tommagon tot Iohor met een baloe en 6 Coppen van Iohor in 5 dagen hier, met Een brief van zijn m:r aenden saband.r alhier verso...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat ½ coijang beras (rijs); 8685_0139
+
+[RVS-085] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang rijst
+     Folio     : NL-HaNA_1.04.02_8618_0176.txt (thn: 1732) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '½', unit 'coijang', & komoditas 'rijst' berdekatan (10 kar.) tanpa batas silang item lain
+     Konteks   : ...nnij bemand met 28 Coppen beladen met 1½ Cojangs padij en 300 bossen bindrottings _o 4 „Rackan bemand met 32 Coppen en beladen met 1 [[Coijang]] [[rijst]] 2½ Coijangs Padij en 100 bossen bindrottings 1 _„o roupat bemand met 9 Coppen en beladen met ½ [[Coijang]] [[rijst]] en t do padij 1 nanning bemand met 2 Coppen en beladen _„o met 2009 lb thin Zamarang bemand met 38 Coppen en beladen 3 _„o met 23 Coij zout 10 p=l Jav: tabak 30 Corg Jav: kleedjes 50 Cranjangs zuijker en 40 thonnen Arak D Sl...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat ½ coijang beras (rijst) dari Rupat; 8618_0176
+
+[RVS-089] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ coijang rijst
+     Folio     : NL-HaNA_1.04.02_8436_0366.txt (thn: -) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '½', unit 'coijang', & komoditas 'rijst' berdekatan (11 kar.) tanpa batas silang item lain
+     Konteks   : .... p:s handroktings en Eenige Kleijnig heden. Moebing Maleijer woonagtig tot Assahan, per een Banting gemonteerd met 2. Rantakken, 3. sond-voers, en benant 4. Coppen, in 2. maanden van zijn woonplaats over Pannij hier g’arriveerd, brengt aan½. [[Coijang]] [[Rijst]]. 1800. p:s Tambijsche Handroktings 206. „ Handrottings 1000. „ drooge Vissen en Eenige Kleijnigheden Codja Maleijer; woohagtig tot Sac per een Balo bemant met 4. Coppen in 4. dagen van zijn woonplaats hier g’arriveerd, bren...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat ½ coijang beras (rijst) dari Asahan; 8436_0366
+
+[RVS-090] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 800 lasten rijs
+     Folio     : NL-HaNA_1.04.02_7542_0257.txt (thn: 1717) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '800', unit 'lasten', & komoditas 'rijs' berdekatan (37 kar.) tanpa batas silang item lain
+     Konteks   : en d a. 235 hooren trouwe te doen dienen, en daer over tegens verlopen, als anders ook een stricter militaire discipemete konnen oeffenen. Ddat het voorleden Jaar 1717: de vol:Aan de betonge recognitie [[rijs]] en de„ doeninge der jaarlijckse [[800]] [[Lasten]] 1a costen der sourase besettinge heeft Jonst recognitie [[rijs]] en het geld voor de een gedeelte gemanq„t 1 Costen der Cartasourase besettinge niet ten vollen is geschied, maes op het eerste ruijm 127. [[Lasten]], en op het laatste 1705...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Kewajiban tahunan 800 lasten recognitie beras (rijs); 7542_0257
+
+[RVS-091] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 rd kleeden
+     Folio     : NL-HaNA_1.04.02_7613_0219.txt (thn: -) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '1', unit 'rd', & komoditas 'kleeden' berdekatan (46 kar.) tanpa batas silang item lain
+     Konteks   : 207 183 In't Casteel Batavia 174: V l„s Maatt. 49 vaartuijgen Transport „celijnen 455¼; ijsere pannen 250, chineese taback 362½: en aan [[kleeden]] 260 [[rd]]=s d:o na Amboina meedeneemende 1 — aan zoute [[rd]]=s 25. ruwe zijde 750 gommelack t5„ quitasollen 43¾ [[kleeden]] 450, messen 20, houte kammen 12½ tabax pijpen 15„, thee ketels 20, houte klompen 6¼; plancken 26 en aan arack rs 62½ [[rd]]=s „ Tagal, meede neemende aan _:o 1 amphioen...
+     DECISION  : FALSE_POSITIVE (LEDGER_COLUMN_ALIGNMENT)
+     NOTE      : Angka 1 adalah jumlah perahu baris berikutnya, sementara kain bernilai 260 rd; 7613_0219
+
+[RVS-095] [COMMODITY_QUANTITY] Baros | 3 lasten zout
+     Folio     : NL-HaNA_1.04.02_8551_0529.txt (thn: 1750) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '3', unit 'lasten', & komoditas 'zout' berdekatan (9 kar.) tanpa batas silang item lain
+     Konteks   : ...ndenzijn, welke minheijd in Conformiteijd de promesse door den Eerst genoemde met den hoeker ter veer op den 28 Maard alhier gearriveerd, in onse vergadering van den 1 April, dusdanig verantwoord is, dat naamentlijk op de 6 [[Lasten]] [[zout]], en 3 [[lasten]] Reijst p„ den Jnlandsen gonting be hoorende aan den Chinees kee Pandjang volgens den besluijt van den 22 8ber: des voor 51 Transport van den aankomende, door den afgaande resident tot <<Baros>> gedaan de te kort gekomene goederen bij d...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : '3 lasten' adalah beras (Reijst), bukan garam (6 Lasten zout); 8551_0529
+
+[RVS-097] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | ½ last zout
+     Folio     : NL-HaNA_1.04.02_8530_0970.txt (thn: 1735) | Guard: PASS
+     SARAN_NLP : TRUE_POSITIVE | Alasan: Angka '½', unit 'last', & komoditas 'zout' berdekatan (7 kar.) tanpa batas silang item lain
+     Konteks   : ...rd„s 38: 30 de 2057. _„o 8 „ bafftas sw:t sm: halve zourat b /a re„ 18 de 20 p„s 12 – 31. 41 bafftas broet met 9: hoofde â: rd„s 155 de 20 p„s _„o 10. —. 4„ stuxijzer lang plat âre„s 28 d’ 8 stav: _„o 16 8 „ nes: _„o pannen „ „ 2 tnes:t 20 ½ [[Last]] [[zout]] Javas „ „ 40t [[last]] do adjarhad Jal: algem:: geregtigh„s reecq: over Jnhandingan 4 rd„s of 15 stver:s 11:8 29 „. 20 rd=s, op ider Transporteere Rd„s 236347:8: — 711
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat ½ last garam Jawa (zout Javas); 8530_0970
+
+========================================================================
+KERANJANG B — KANDIDAT KUAT FALSE POSITIVE / ANOMALI (Cek alasan anomali, ubah hanya jika ternyata valid) (39 item)
+========================================================================
+
+[RVS-002] [TRIPLET_CONFLICT] Pariaman --[oorlog (-1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8504_0073.txt (thn: 1713) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...elos die de <<Comp:>> getrouw bleven, raakten mede weg, en uw hoog Ed:s dienstknegt behaalde schaamte, en schande van wegens de slinpe gedoentens van hem maharadja besar, die maar poogt om tot aansien te geraken even soda ing heeft hij mede gehandelt, staande den [[oorlog]] tot talarboerga, met tee: kens van sijn volk nae radja djoehan te stuuren, edog met een dat er assistentie van batavia gekomen was, en sij gehoord hebbende dat er veele soldaten En Couginesen, door den Heere gouv:r generaal, ende raden van Jndia ge. sou...
+     DECISION  : PARTIAL_OCR_VALID (CROSS_CLAUSE_COREF)
+     NOTE      : Konflik Radja Djoehan & Compagnie benar tercatat; penyebutan Priaman ada di bagian awal folio 8504_0073
+
+[RVS-003] [TRIPLET_CONFLICT] Banda Sapuluah (Sepuluh Bandar) --[oorlog (-1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_7663_0311.txt (thn: 1686) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ... sec=ts Translaat van ’t nevens staande maleijts contract. Dese is geschreeven opgesteld, en geaccordeert om voor altoos en eeuwig onderhouden te werden, op dat geene veranderingen meer — tusschen de Comp=e en de <<sapoelo>> boa <<bandhaars>> mogen koomen, (alsoo den [[oorlog]] ter neder en bijgelegt is, door den opperkoopm Joan van mechelen gemagtigde van den heer Commandeur Jacobus Couper„ — welken alhier toppergesag eid. over dese strandland voert uijt den naam van den Gouvern=r Generaal Joannes Camphuijs. binnen de stad ba...
+     DECISION  : FALSE_POSITIVE (POLARITY_INVERTED_PEACE_CLAUSE)
+     NOTE      : Kontrak damai 1686 ('alsoo den oorlog ter neder en bijgelegt is') terbaca sebagai konflik (-1); 7663_0311
+
+[RVS-005] [TRIPLET_CONFLICT] Pariaman --[gevlugt (-1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8503_0362.txt (thn: 1712) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...fd een honderd, dog dood voor ijder hoofd vijvtig rd:, tot een recompens souden genieten Jntusscher quamer denregenten van nartas bij zijn Erelateerende dat de sopn van souten <<padang>> djangis, radja amhongen„t, die op den 9„' deser zijn E had Comen verwelcomen [[gevlugt]] was, sonder te weeten wat reedenen hem daer toe genpveerd hadden, hier op ordonneerde zijn E: de regenten heem op tesoeken, en de oorsaek van zijne vlugt te verneemen. wijders ondonneerde zijn Ehaer, dat zij de in geseeteren in ged: negorije nietsgints...
+     DECISION  : FALSE_POSITIVE (PERSON_NAME_CONFLATED_WITH_PLACE)
+     NOTE      : Nama tokoh 'Souten Padang [Manggis]' terbaca sebagai kota Padang; 8503_0362
+
+[RVS-007] [TRIPLET_CONFLICT] VOC --[gevlugt (-1)]--> Baros
+     Folio     : NL-HaNA_1.04.02_8589_0231.txt (thn: 1683) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...leren, staande de zaacke met tijcon nog zoodanig, als bij ons vorig schrijven zij vermelt, hebbende de Chialoup de Rooseboom tzedert voor aier bangij een tijcous vaartuijg connende van aatchin, tegen de wal gejaagt, en de 't volck met eenige goederen daaruijt [[gevlugt]] zijnde, ’t Resterende mettet zelve weggenomen, zijnde de kleeden daarin bevonden, van weijnig belang, gelijck den nevens gaanden Jnventaris zal vertoonen ende onder 't volck tot meerder aamoeding ten buijte uijtgedeelt, ’t welck wij vertrouwen u E: Hoo...
+     DECISION  : FALSE_POSITIVE (WRONG_ENTITY_BOUNDARY)
+     NOTE      : Peristiwa pengejaran kapal Tiku/Aceh terjadi di Air Bangis, bukan Baros; 8589_0231
+
+[RVS-008] [TRIPLET_CONFLICT] Surantiah --[morshandel (-1)]--> Pulau Cingkuk
+     Folio     : NL-HaNA_1.04.02_8511_0058.txt (thn: 1722) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: NEGATED_OR_PREVENTIVE_CLAUSE, ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : NEGATION_OR_PREVENTIVE_CLAUSE
+     Konteks   : ...n hem heeft toegestaen keuring dien knaep afgeset net onder recemordre van hem op sijn spoedigste merndatie. daer van te moeten voorsien en wederom na sijn boord begeven; soo als dat ook door hem wierd volbragt ook hebben wij aenstonds tot preventie van allen [[morshandel]] de pantst: de cestijboem sal hem observeren aengelegt de pantchallangh de Coffij boom omged: scheepje tot de hoek van sirantij bij te blijven en te observeeren, en daer mede een brievtot narigt en verdere waekendaermede ee brievje gesonden _o saemh:...
+     DECISION  : FALSE_POSITIVE (NEGATION_OR_PREVENTIVE_CLAUSE)
+     NOTE      : Patroli pencegahan ('tot preventie van allen morshandel') ke Tanjung Surantiah; Pulau Cingkuk tak disebut di klausa; 8511_0058
+
+[RVS-009] [TRIPLET_CONFLICT] Padang --[vlugt (-1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8494_0286.txt (thn: 1691) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...doorsen en doekoese pongelous souden blyven afwagth:n waar op de vier pongelous der negorijen naar omlaag wilde vertrecken, wierden wij net geweer en geclater der musquetten op 't geluijt der tabo vervolgt en naar gejaegt soo dat wij ons yder syns weegs op de [[vlugt]] mosten begeven en by soo verre wij voor den heer command:r en panglima <<padang>> niet bevreest waren geweest soosouden wiy te dier tyt met haar in’t gevegt hadde geraekt als mede maeken de vier pongelous van songij tallang bekent hoe dat by haar syn gekomen...
+     DECISION  : PARTIAL_OCR_VALID (ROLE_OR_DIRECTION_AMBIGUOUS)
+     NOTE      : Empat penghulu nagari melarikan diri karena gentar pada Commandeur & Panglima Padang; 8494_0286
+
+[RVS-010] [TRIPLET_CONFLICT] Pulau Cingkuk --[verwoest (-1)]--> Tarusan
+     Folio     : NL-HaNA_1.04.02_8489_0424.txt (thn: 1689) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : Van Sumatras West Cust den 1 Maart 1689 verlaten ende alsoo [[verwoest]] geworden nader land niet wel weder te doen keren ende nog qualijker weder aant houchacken sijn te kuijgen als hun meest met den landbouw vermits nu in rust en vrede sitten genereude ende de costwining daar bij bequamer weten te soeken egter doen Wij t...
+     DECISION  : FALSE_POSITIVE (CROSS_SENTENCE_OR_MISSING_ENTITY)
+     NOTE      : Pulau Cingkuk dan Tarusan tidak muncul dalam klausa 'verlaten ende verwoest'; 8489_0424
+
+[RVS-011] [TRIPLET_CONFLICT] Pariaman --[vlugten (-1)]--> Tarusan
+     Folio     : NL-HaNA_1.04.02_8488_0480.txt (thn: 1682) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...e verdrevene baijangers thans groote armoede want de bergvolckeren hun geene zaijlanden die inde geheele Tigablas Cotas ende over al in ’t gebergte seer duir sijn hebbende willen overdoen nog verkoopen hebben die verdrevelingen hunne montkost van ’t geene int [[vlugten]] hebben connen mede nemen, moe ten koopen ende thans alles verteert sijnde, connen nu niet meer aen de kost komen, en sterven bij na van honger waer door dan genootsaekt werden ’t een oft ander middel ter uijt comst bij der hand te nemen ende wij daer i...
+     DECISION  : FALSE_POSITIVE (WRONG_ENTITY_BOUNDARY)
+     NOTE      : Pengungsi Bayang di XIII Koto, bukan Pariaman ke Tarusan; 8488_0480
+
+[RVS-012] [TRIPLET_CONFLICT] Padang --[oorlogs (-1)]--> Malaka
+     Folio     : NL-HaNA_1.04.02_8364_0431.txt (thn: 1692) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: SHIP_NAME_ENTITY
+     ERR_HINT  : SHIP_NAME_FALSE_POSITIVE
+     Konteks   : ...teren voormiddagh quam uijt Bengale hier ter rheede te verschijnen, de Chialoup <<Padang>>, rapporterende den daar op gebiedenden opperstuurman Evert doetis, dat hij na zijn vertrek uijt de revier de ganges tot hier toe, geen scheepen, nogh ook Comp:s uijtgesette [[oorlogs]] vloot hadde vernomen, bij welk laatste toeval, hem door den h:r direct=r arnoldus muijkons, bevoolen was, het mede gegeven pacquet met geschriften als dan aan den gouvern=r van <<malacca>> over te geven ’t gene dan geschiet, de lecture daar van, bij zijn E...
+     DECISION  : FALSE_POSITIVE (SHIP_NAME_FALSE_POSITIVE)
+     NOTE      : 'Chialoup Padang' adalah nama kapal (bukan kota Padang) dan klausa 'oorlogs vloot' bernada negatif ('geen'); 8364_0431
+
+[RVS-013] [TRIPLET_CONFLICT] Tiku --[verjaegd (-1)]--> VII Koto (Toedjoe Cottas)
+     Folio     : NL-HaNA_1.04.02_8503_0360.txt (thn: 1712) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...en en de negorije in de assche gelegd hadde. Een wijl Tijds daer aen quam orangcaija Souradjavanticou, neevens 2 pounglous van gassan zijn E: verwelcomen, doende den eersten zijn beclag, als dat hij vandie vanticou (:om reedenen hij een ’s Comps bondgenoot is [[verjaegd]] was geworden, met dreijgementen zoo hij niet goedwillig uijt <<ticou>> vertrecken wilde, zij hem de nek souden breeken, dies hij na gassam hadde moeten wijcken, seggende wijders dat gem: Licouers hunne eijgene negorijen verbrand en haer met sak en pak Lan...
+     DECISION  : PARTIAL_OCR_VALID (WRONG_SECOND_ENTITY)
+     NOTE      : Orang Kaya Suradja diusir dari Tiku menuju Gasan (bukan VII Koto); 8503_0360
+
+[RVS-014] [TRIPLET_CONFLICT] VOC --[verbrande (-1)]--> Ambon (Kastil Nieuw Victoria)
+     Folio     : NL-HaNA_1.04.02_8530_0058.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...t over dit district, zijn arbeid te doen niemant uijt de tol tjo roo Cottas is zig noch men sijbmitteren veklaagen, zijnde hij noch nemant, of vrijheijt van woo ning verzoeken voor als noch te voorschijn gekoomen om zig te submitteren, of het weeroprigten der [[verbrande]] londjoe Cottas te besolliciteren, leevende de regenten aan dien oird na het goet dunken van hun Earte gelijk al medeblijkt aan D den hoofd regent van de Lima Coltas onder anderen over rad radja <<Ambon>>, die na bevorens in de ambonhoof van d Lima ottas ...
+     DECISION  : FALSE_POSITIVE (PERSON_NAME_CONFLATED_WITH_PLACE)
+     NOTE      : Nama tokoh lokal 'Radja Ambon' (V Koto) tersalah-paut ke pulau Ambon Maluku; 8530_0058
+
+[RVS-015] [TRIPLET_CONFLICT] Pariaman --[vermoord (-1)]--> Pauh
+     Folio     : NL-HaNA_1.04.02_8551_0586.txt (thn: 1749) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...ijden Gaf zijn E: E: agtb: og aan de leeden te kennen; hoe dat de ponghouls berigt door den porgus, van <<Pauw>> thans tegen woordig in deze vesting zig bevindende berigt hadde, dat op Loebo Trauw even bovende negorije <<Pauw>> door Eenige struijk rovers 2: maleijers [[vermoord]] &amp;amp; 2: d:o gequest resoly dien aangaand waren, hier over Eene wijle gesprooken te hebben genomen wierd geresolveerd opstonds een Commando der Jnlandse Cougineesen
+     DECISION  : PARTIAL_OCR_VALID (WRONG_FIRST_ENTITY)
+     NOTE      : Pembunuhan 2 orang Melayu di atas Pauh oleh penyamun (bukan Pariaman); 8551_0586
+
+[RVS-016] [TRIPLET_CONFLICT] Suruaso --[g'arresteerd (-1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8550_0130.txt (thn: 1749) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: SIGNATURE_OR_BOILERPLATE, ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : BOILERPLATE_CONTEXT
+     Konteks   : ...en in die tijd niet weder hersteld mogten zijn, omme de vergadering bij kunnen woonen is, naer Eenige deliberatien goedgevonden, deselve tot aanstaende woenjdag uijtte stellen; waer mee dese bij een komste fineerde /:onderstond:/ aldus gedaen, geresolveert en [[G'arresteerd]] ten Rod=s hoofd Comptoir <<Padang>> op Sumat„s west Cust dato voors: /:getekend:/ Christiaan Elsevier J„l Aalders, Hend:k laver en I:n H:s Kleijn P:l Secrets: Vergedenng
+     DECISION  : FALSE_POSITIVE (BOILERPLATE_LEGAL_TERM)
+     NOTE      : Formula penutup rapat 'gedaen, geresolveert en G'arresteert' (= disahkan), bukan penangkapan; 8550_0130
+
+[RVS-017] [TRIPLET_CONFLICT] Malaka --[oorlogen (-1)]--> Jambi
+     Folio     : NL-HaNA_1.04.02_8590_0168.txt (thn: 1684) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...e Heer Cornelis van quaalberg gouverneur tot <<malacca>>. biddende godt voorsijn lang leven k Zende andiappa na <<Malacca>> met mijn Coopmansz: om te Negotieren, en maack u Ed„le bekent als dat wij gehoort hebben dat die van palimbang volck wilde zenden op Riou om te [[oorlogen]], daarop heb Jck volck na palimbang gesonden, om te weten of zulcx waar is, digt bij palmib: Comende Rescontreerde in hee eenen sadagoena ambassadeur van Jambij, die op palimbang was geweest met versoeck van den Coning van Jambij: aan die van Palimbang...
+     DECISION  : FALSE_POSITIVE (WRONG_ENTITY_BOUNDARY)
+     NOTE      : Kabar perang Palembang terhadap Riau (bukan Malaka terhadap Jambi); 8590_0168
+
+[RVS-018] [TRIPLET_CONFLICT] Koto Tangah --[oorlogs (-1)]--> Pauh
+     Folio     : NL-HaNA_1.04.02_8501_0322.txt (thn: -) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : 32: 4 Van Sumat„s W„t Cust, den 28„en Janu: 171: men door affable beweegmiddelen de uijtberstinge deses dreijgenden [[oorlogs]] vuurs soude konnen preveniëren en ingevalle sulx mede mogte komen te obsteren dan haar toe testaan den vermetelen roervink van datwerk meerged: siri amar op de voorsigtigste wijse en met de minste nmbrage in hare magt sien te krijgen en deverdere regen...
+     DECISION  : FALSE_POSITIVE (NEGATION_OR_PREVENTIVE_CLAUSE)
+     NOTE      : Upaya pencegahan perang ('dreijgenden oorlogs vuurs preveniëren'); entitas tidak di klausa; 8501_0322
+
+[RVS-019] [TRIPLET_CONFLICT] Padang --[verbrand (-1)]--> Tambang Emas Salido (Boven/Beneden Pagger)
+     Folio     : NL-HaNA_1.04.02_8518_0178.txt (thn: 1727) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...e ’s EComp:s Lyf Eijgenen so als deselve zullenkomen dienen tot verEffeninge van de boeken voor sEComp:s Sillidase goud mijne van het voorleeden jaar, voorts gaat hier nevens meden en schelps reeck: van den soldaat Jacob gronwauw: gen„t die na dat zijn eerste [[verbrand]], g’Expireert is, genegen is om zigh te verhuuren, en verbeteringe van gagib te ontfangen, en wijl bij in sigh wel gelegentheijd naar <<padang>> op doen sullen Eo: werd deselve uE. toegesonden, omse aan haar E:E: agtb=re ordres te verleenen, waar mede na g...
+     DECISION  : FALSE_POSITIVE (OCR_HOMOGRAPH_FALSE_POSITIVE)
+     NOTE      : OCR 'verbrand' sejatinya 'verband' (= masa dinas serdadu habis), bukan pembakaran tambang; 8518_0178
+
+[RVS-020] [TRIPLET_CONFLICT] Baros --[straffe (-1)]--> Pulau Nias
+     Folio     : NL-HaNA_1.04.02_8552_0468.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...se regeering te doen weten dat men van sijne voorn: Jntentie niet onkundig is, en ook heeft kunnen goedvinden om onder Voorsch: mits aan hem sijn versoek te accordeeren, met verseekering dat als dan aan hem op der een off ander manier geen vervolg gedaan, off [[straffe]] gesogt sal Wenden. Jns gelijks wierd alverder goedgevonden omme ten observantie en soo veel mogelijk de Spoedige
+     DECISION  : FALSE_POSITIVE (NEGATION_OR_PREVENTIVE_CLAUSE)
+     NOTE      : Jaminan amnesti ('geen vervolg off straffe'); entitas Baros/Nias tak ada di klausa; 8552_0468
+
+[RVS-022] [TRIPLET_CONFLICT] VOC --[g'arresteert (-1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8553_0194.txt (thn: 1757) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: SIGNATURE_OR_BOILERPLATE, ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : BOILERPLATE_CONTEXT
+     Konteks   : ... gecommuniceerde dat de voorsz: doeken na hare praesumtien en voorm: Tangjongpoure D' Oppas vermist geraakt souden sijn alverder verstaan den E. Fiscaal t ordonneeren dierwegens rat: offt: de nodige Enquesten tenenen /onderstond:/ Aldus gedaan geresolveert en [[G'arresteert]] ten hoofd Compt„r <<padang>> op sumat WtCust dato voorz: / was getekent/ M. J: W Josinga P. D V. Herseele, J:n J:s Visboom H:k Claver of:k van dewall en p.s de valbert Secrett Saturdag den 26 Junij 1751. voordemiddag gecombineerde Vergade. „ring absen...
+     DECISION  : FALSE_POSITIVE (BOILERPLATE_LEGAL_TERM)
+     NOTE      : Formula penutup rapat 'Aldus gedaan geresolveert en G'arresteert ten hoofd Comptr padang'; 8553_0194
+
+[RVS-024] [TRIPLET_CONFLICT] Pariaman --[straff (-1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8436_0547.txt (thn: -) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...ik zoo onder de Europeesen als Jnlandse militairen het grootste gedeelte zulk uytschot van volk van Batavia meede Gekreegen hebben dat ik er by na men geen Maans Iugt eenigen accuratessen off waaksaamheyd in brengen kan en niet teegen staanden de veele Swaare [[Straff]] oeffeningen die ik reeds zoo dikwyls over de de Slaaperigheyt in dienst hebben Laaten doen, gebeuren dog nog Daaglyks aller Schandelaisten gevallen gelyk nog Kortelykst op de Noord Pun ten van het Fort alwaar daaglyks 's konnonier 4 Europiesen en 3 Jnl:...
+     DECISION  : FALSE_POSITIVE (INTERNAL_GARRISON_DISCIPLINE)
+     NOTE      : Hukuman disiplin internal serdadu garnisun VOC, bukan konflik Pariaman-VOC; 8436_0547
+
+[RVS-025] [TRIPLET_CONFLICT] VOC --[verbandt (-1)]--> Pulau Cingkuk
+     Folio     : NL-HaNA_1.04.02_8549_0315.txt (thn: 1747) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...mmandeur, dat diverse milletairen wel ten getallen van 15: welkerstijdt alle neets lange g’expireert is, instantghe om hunne verlossing na de hooftplaatze hadden verzogt, en die men dezelve niet wel konde weijgeren, als reets meerendeels twee en drie maal hun [[verbandt]] hebbende uijtgedient dog aande andere kant, men moeste Considereeren het guarnisoen alhier daerdoor sodanig zoude verswakt werden dat men buijten staat soude zijnde Comptoiren <<Chinco>>, adjarhadja, en het ongesondt, en soo veel volk verslindende baros, ...
+     DECISION  : FALSE_POSITIVE (LEXICAL_AMBIGUITY_VERBAND)
+     NOTE      : Kata Belanda 'verbandt' = kontrak dinas militer (bukan pembuangan/verbannen); 8549_0315
+
+[RVS-026] [TRIPLET_DIPLOMACY_ALLIANCE] Padang --[brieff (1)]--> Indrapura
+     Folio     : NL-HaNA_1.04.02_8495_0097.txt (thn: 1692) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...at door wandevoiren van mangsorsa als uijt oorsaek de bevorderinge en herstellinge van dat werk niet met de behoorlijke en vereijste vlyt is gehandhaeft de peper negotie die bereets van goede verwagtinge was soo doen de staet vernietig te werden, hoedanig den [[brieff]] die thans van den sulthan mametchia overgaet op <<padang>> gekomen en gebragt is, blijft niet alleen ons maar ook de verdere leden des raets d’ E hoffman en de mess=rs uijl en Noblet (volgens eygen bekentenis onbekent, synde gedagte mangsorsa nog niet op in...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Surat Sultan Muhammad Syah (Indrapura) tiba di Padang; 8495_0097
+
+[RVS-027] [TRIPLET_DIPLOMACY_ALLIANCE] Salido (Koridor Muara–Cingkuk) --[brief (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8498_0006.txt (thn: 1667) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...ent Jndius, tot padang overgeleverd den 9„e Septemb: 1705. wegens hare verrigtinge tot phiaman. 128: formulier van den Eed door den Panglima mahara lant, ende 12 Ponglous tot padang inpoliticque rade aldaar afgelegt den 13.' aug„o 1705. 133: translaat opdragt [[brief]] van de negorije <<Sillida>> door de sulthans van baijang, en Jndrapoera Item den radja van troussang aan de heer Commandeur Jacob Joris Pits inden Jare 1667. verleend. 138. Rendement der omgesette Coopmanschappen ten Comptoire baros, 'tsedert p„ro 7ber: 1704...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Translat surat penyerahan Salido 1667 kepada Commandeur VOC Jacob Pits; 8498_0006
+
+[RVS-028] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[senden (1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_7613_0409.txt (thn: 1724) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...lima radjadarat En eerstelijk die aan den panghima radjadarat met met de gesamentlijke pongoulous tot <<Padang>>. (de gesamentlijke ponglons tot <<padang>>. Den Gouverneur Generaal Henric ZwaardeCroon „ met de Raden van jndia residerende in het Casteel tot „ Batavia, [[senden]] desen brieff onder alle soorten van „ zegenwenschen aan den panghima Radja Parat bene „vens de Gesamentlijke poungoulas tot <<Padang>> ter bekentmaking
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Surat GG Hendrik Zwaardecroon (VOC) kepada Panglima Radja Darat dan penghulu Padang; 7613_0409
+
+[RVS-030] [TRIPLET_DIPLOMACY_ALLIANCE] Ulakan --[briefje (1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8501_0240.txt (thn: 1710) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : 110: Van Sumatra's W„t Cust, onder dato 3„e 9ber: 1710: panglima, maharadja Lauwt aanradja jouhan phalouwan alam, dienende dat desselfs [[briefje]] uijt tobo aan ons gesz: wel is ontfangen, en daar uijt gesien, dat door de goede tusschen spraak van radja boedjang en die van de drie negorijen, de verschillen omtrent <<oulaccan>>, en betipon sijn terneder geleijt en door radja jouhan de ordres, en uijts...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Korespondensi surat Radja Jouhan Phalouwan Alam (Ulakan) dan Panglima Maharadja Lauwt (Padang); 8501_0240
+
+[RVS-033] [TRIPLET_DIPLOMACY_ALLIANCE] Salido (Koridor Muara–Cingkuk) --[eed (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8533_0410.txt (thn: 1737) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...a <<sillida>> bij gelegendheijd aan de bedient:s aldaar afftesenden, ende voorstellinge aan derselver goedvinden te defereeren; wijders gesprooken werdende dat vermits de scheeps, overheeden van de hierpresent sijnde scheepen knappen hoff en ’t huijs ten donk den [[eed]] op batavia aan welgem: zijn Edelheijd niet hadden gepresteerd, het dierhalven niet noodsakelijk zoude weesen, deselve 'thier quamen te doen en soo Ja in wat voegen, en op wat manier men sulx zouden laten geschieden, zoo wierd verstaan dat deselve na dat de...
+     DECISION  : FALSE_POSITIVE (CROSS_SENTENCE_OR_MISSING_ENTITY)
+     NOTE      : Sumpah perwira kapal di Batavia terpisah klausa dari pengiriman ke Salido; 8533_0410
+
+[RVS-034] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[missive (1)]--> Pulau Cingkuk
+     Folio     : NL-HaNA_1.04.02_8526_0454.txt (thn: 1732) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: SIGNATURE_OR_BOILERPLATE
+     ERR_HINT  : BOILERPLATE_CONTEXT
+     Konteks   : ...zeer genereusen Heer en Heeren, UE Ed: Agtbare onderdanige gehoorzame dienaren /:getekent:/ Hend„k Andrewes en Iacob Pelk /:in margine:/ <<Poulo Chinco>> op Zumatras Westcust den 29„' Junij 1732 Padang Aan als voren Tot nakoninge van uE Ed: agtb: zeer gespretiede [[missive]] van P=mo deser diend dese eenelijk ten geleijde van de in den hoofde deses gem: kieftje en zullen wij zoo dragen deselve weder herwaards aankomt niet nalaten <<onse>> schuldige respect rescribtie op uE Ed: agtb: zeer gerespecteerde missives van dato 20„' m...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Balasan resmi missive VOC dari pos Pulau Cingkuk; 8526_0454
+
+[RVS-035] [TRIPLET_DIPLOMACY_ALLIANCE] Jambi --[missive (1)]--> Limun & Tambesi (Emas Hulu Jambi)
+     Folio     : NL-HaNA_1.04.02_8360_0429.txt (thn: 1686) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...rtheijt des tijds niet wel vermogens zijn, te kunnen vervaerdigen, wesalven dan, en om dit kieltje nergens na te laten vertoepen Zullenwe jn responce van uw Ed agtb geeerde missivens van 23=en maart en p=mo april eenelijk dienen en ten aenpanck seggen. Dat de [[missive]] benevens de geschencken die hoog Ed: aen den pangeran adepattij hebben gelieven te zenden,, door desselfs geretourneerde geranten angabeij Nato praija en marta onpaija met de behoorlijcke complimenten overgegeven en door dien prins niet zonder betuijgi...
+     DECISION  : PARTIAL_OCR_VALID (WRONG_SECOND_ENTITY)
+     NOTE      : Missive & hadiah VOC untuk Pangeran Adipati Jambi (Limun & Tambesi tidak di klausa); 8360_0429
+
+[RVS-037] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[senden (1)]--> Ulakan
+     Folio     : NL-HaNA_1.04.02_8504_0371.txt (thn: 1713) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : E 115. Van Sumat„s W„t Cust, onder dato 28:' 9ber: A:o 1713 thans in de boven Landen oorlogen egter sullen wij onse devoir doen, om Een par thij van dien Corl, aan den E: h:r gesagh. te [[senden]], gelieft sijn E. dierhalven niet bekommerd te wesen, dat de peper nae andere plaatsen vervoerd soude werden alsoo de poungl gesamentl op regte herten, tot sijn E. dragen, welke duuren sullen van den ogtent tot den avond, en van 't begin tot den eijnde, ...
+     DECISION  : FALSE_POSITIVE (CROSS_SENTENCE_OR_MISSING_ENTITY)
+     NOTE      : Pengiriman lada ke Gezaghebber tanpa penyebutan Pariaman maupun Ulakan di klausa; 8504_0371
+
+[RVS-038] [TRIPLET_DIPLOMACY_ALLIANCE] Padang --[missive (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8503_0007.txt (thn: 1712) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...everd„ 200. translaat brieven, van den panglima twee en de regenten van <<padang>>, Cotta tenga. paauw, troussang, bajang en songi pagon, aan haar Ed:s de hooge regeeringe tot batavia gerigt„ 209. „ 219. 21.' 7ber: p:r de fluijt schoonderloo register der papieren [[missive]] van den gesaghebber Coenraad k fred„ hofman, en den raad tot <<Padang>> aan Jaar Ed. de hooge req: tot batavia „ 221. gedateert den 9:' aug„o 1712. translaat brief van den pangerang radja moara Lout, en radja Parampoar tot <<padang>> aan diverse andere Jul: „ ...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Missive resmi Gezaghebber Hofman & Raad Padang ke Hoge Regering Batavia; 8503_0007
+
+[RVS-039] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[missive (1)]--> Malaka
+     Folio     : NL-HaNA_1.04.02_8372_0227.txt (thn: 1708) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...en 15„en April 1708: Register der papieren thans per tjagt audromeda naar batavia overgaande, geconsigneert aan Lijn Ed„t den hoog Ed„le gestrengen heere Ioan van hoorn gouverneur generaal en de Ed„le agtb: heeren raden van nederlantst India N„o 1: origineele [[missive]] aan op gem: haar ho Ed„s door 't opperhooft en raad alhier onderhuijdigen datum gesz: 2: Copia d„o aan en van als voren den 4=en maart 7leden per 'tschip bredenhoff afgesonden 3: _„o _„o aan en van als boven in dato 13=e maart per inlands vaartuijgen 4...
+     DECISION  : FALSE_POSITIVE (CROSS_SENTENCE_OR_MISSING_ENTITY)
+     NOTE      : Daftar surat menuju Batavia tanpa penyebutan Malaka di klausa; 8372_0227
+
+[RVS-040] [TRIPLET_DIPLOMACY_ALLIANCE] Jambi --[brieven (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8456_0060.txt (thn: 1730) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : Van Jambij Den 26 october A:o 1730: uijtwijsens de g’incloseerde Copia [[brieven]] de dato 13: Junij en 8 aug:s deses Iaars, van Hier 4 na derrewaards afgegaan Lublende wijders op de veel gerespecteerde bevelsyt aanbevolene ten regarde de goudwerke van zulth: kiaij gedee „leus van VE: Hoog Edele groot agtbare in opzigte zal schuldvel...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Salinan surat keluar dari pos Jambi kepada Hoge Regering VOC; 8456_0060
+
+[RVS-041] [TRIPLET_DIPLOMACY_ALLIANCE] VOC --[brief (1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8533_0739.txt (thn: 1737) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...tstuijmige en contrarij winden te rade geworden zynde om met zijn bijhebbende gecommitteerdens van adTerhadja de weg over de Sa poeloboabandhaars naherwaarts tenemen, is zijn E: alhier op den 2:' deser t benevens ged: gecommitt:s gereverteerd hebbende ons een [[brief]] van die posthouderen ter Land gesteld geworden; welkers copia desen al mede verselt, waar bij VEE: agtb: zal consteeren dat die bediendens allet haar door ons aanbevolene hebben volbragt, dog nopens het Eprait wegens t billioen verklaarde mint ent daar n...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Surat pos VOC dari Air Haji/Sapuluah Buah Bandar diserahkan kepada Dewan Padang; 8533_0739
+
+[RVS-042] [TRIPLET_DIPLOMACY_ALLIANCE] Salido (Koridor Muara–Cingkuk) --[missive (1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8520_0072.txt (thn: 1728) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...ijn op Sumatra's W=t Cust adij 20:' meij ao 1728 <<Padang>> Aan den EE: agtb: Heer Emond Buijk oppercoopman en gesaghebber over Sumatras W=t Cust, benevens den Raad E: E: agtb: Wijse Voorsiennige en seer genereuse Heer en Heeren Ingevolge uEE agtb: gerespecteerde [[missive]] in dato den 15:' der voorleeden maand Iunij zijn beijde gecommitteerdens deser plaatse op Chinco geweestten bevonden dat de uijtlevering van alle de mijns Effecten overkomstig is geweest med het ten nedergestelde unt Extract:
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Missive Padang terkait komisi serah-terima aset tambang Salido/Pulau Cingkuk; 8520_0072
+
+[RVS-043] [TRIPLET_DIPLOMACY_ALLIANCE] Pulau Cingkuk --[briefje (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8521_0169.txt (thn: 1729) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...s westcust den 9:' 8ber: 1729. waren aangekomen den Stuurman, bootsman en sevengemene, van het in de maand october d’ anna passado uijt het patria voor de camer rotterdam geseijd, En thans alhier ter kuste vervallene schip de herstelling, en naderhand bij een [[briefje]] van den 5: d:o nog toegebragt, een [[briefje]] door de overheden van dien bodem aan het opperhoofd van dat Eijland gesz:, in copia desen versellende; Eenelijk behelsende dat het haar ten prin, cipalen marqueerde aan vipres, sonder dat daar bij genoteert ge...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Nota (briefje) perwira kapal de Herstelling kepada kepala pos VOC Pulau Cingkuk; 8521_0169
+
+[RVS-047] [TRIPLET_DIPLOMACY_ALLIANCE] Air Haji --[briefje (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8564_0033.txt (thn: 1754) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : 25. Van Sumatras West Cust den 15 Jann: 1739 H„ g’Extract uijt een particulier [[briefje]] geschreeven door den Commandant tot Priamang, willem van Leer, aan den Commandeur C: Zalig=r:) gedateerd den 28 febr: anno Passato. „ 10 Extract uijt een [[briefje]] gesz: door den onderCoopman en resident tot Adjer hadja, Christiaan Ernst van Seijffert aa...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Ekstrak surat Onderkoopman & Residen VOC Air Haji C.E. van Seijffert; 8564_0033
+
+[RVS-048] [TRIPLET_DIPLOMACY_ALLIANCE] Jambi --[missive (1)]--> VOC
+     Folio     : NL-HaNA_1.04.02_8078_0146.txt (thn: 1709) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : ...en der seven Chinesen die schipbrenk geleeden voegens de ingeslotene faktuur, een somma van ƒ2117: 18: 8 en syn d' overhee, den op desen bodem gelast de quala tot palembang aan te doen mitsg=s aldaar de orders van d' opperhoof den ten dat comtoir (en wie w by [[missive]] het bijna leedigh zijn van voorsz: Jagt adviseert) het zy tot het bovencomen, en innemen van meerder pepers dan het voort setten van Jumul te rugh reijse naar batavia teblijven afwagten, 't geen eerbiedigh versoeke van u Hoog Ed:e gestr: goetkeuring te...
+     DECISION  : FALSE_POSITIVE (WRONG_ENTITY_BOUNDARY)
+     NOTE      : Kantor dagang Palembang (bukan Jambi) berkorespondensi dengan Batavia; 8078_0146
+
+[RVS-050] [TRIPLET_DIPLOMACY_ALLIANCE] Padang --[brieff (1)]--> Pulau Cingkuk
+     Folio     : NL-HaNA_1.04.02_8501_0244.txt (thn: 1710) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: ENTITY_ABSENT_FROM_WINDOW
+     ERR_HINT  : CROSS_SENTENCE_OR_MISSING_ENTITY
+     Konteks   : 114: Van Sumat„s W„t Cust onder dato 3„e 9ber: 1710: Raede gewoone Voorreeden. Desen [[brieff]], komt uijt een suijver hert van den p„l gesaghebber Johan dewolff, en raad, en panglima maharadja lauwt, radja troussang en datou ban dara, benevens deverdere pougl: van <<padang>>, aan datou sulthan mahamoelia in de negorije baijangh, dien den almogenden E...
+     DECISION  : PARTIAL_OCR_VALID (WRONG_SECOND_ENTITY)
+     NOTE      : Surat Padang ditujukan kepada Sultan Mahamoelia di Bayang (bukan Pulau Cingkuk); 8501_0244
+
+[RVS-061] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 5 ponden zout
+     Folio     : NL-HaNA_1.04.02_8370_0327.txt (thn: 1706) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: CLOSER_COMMODITY_IS_'rijs'_NOT_'zout'
+     ERR_HINT  : CROSS_ITEM_BOUNDARY
+     Konteks   : ...mpele aantekeninge gehouden, waar uijt om de driemaanden, een reeck: op gemaackt en nae palembang gesonden werd, bij welckers resumptie ons is komen te blijcken dat den sergeant Commandant, buijten en behalven zin koolgelt, zijnde rd„s 3 1/5. sp„s permaant nog geniet 50: [[ponden]] Rijs 5: kannen arackapij 5: [[ponden]] [[zout]], en 4: kannen lampolij tot nagtligt Een Europiaans Corporaal behalven 15. rd„s spaans kostgelt 40: [[ponden]] rijs 2½. kannen arack apij, en 3: – [[ponden]] [[zout]]; Een ge...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Tercatat tepat jatah '5 ponden zout' (koreksi atas pre-triage NLP); 8370_0327
+
+[RVS-094] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | Een corgie goud
+     Folio     : NL-HaNA_1.04.02_8542_0795.txt (thn: 1742) | Guard: PASS
+     SARAN_NLP : FALSE_POSITIVE | Alasan: UNIT_NOT_FOUND_IN_WINDOW
+     ERR_HINT  : MISSING_UNIT_IN_CONTEXT
+     Konteks   : ...n krygen. Alsoo eenige daagen geleden weder ter hander sijn afgekomen eenige souquipagoneesenen dagelyks door andere volgens haar seggen staan gevolgt tewerden, Ja reeds onder weege soude sijn, versoeke mij uEd Agtb: seer onderdanig om met [[een]] pak: r4. salen p: b: bl: gerieft te mogen werden nademaal die volckeren niets anders pretenderen te neemen als gerral van 36, Copido en bovengem salemp: of dreijgen met Htaar [[goud]] weder terugte gaar endewyl dat onse restanten nog in aan...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : 'een pak' adalah kain salempoeris, bukan 'corgie goud'; 8542_0795
+
+========================================================================
+KERANJANG C — ZONA ABU-ABU / WAJIB PUTUSKAN SATU PER SATU (Isi DECISION: TP | P | FP) (28 item)
+========================================================================
+
+[RVS-004] [TRIPLET_CONFLICT] Padang --[morshandel (-1)]--> Natal
+     Folio     : NL-HaNA_1.04.02_8544_0087.txt (thn: 1742) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Rentang entitas=225 kar. atau perlu verifikasi arah/relasi 'morshandel'
+     Konteks   : ... Ezevier /:in margine:/ <<Padang>> op sumatras wiCust den den 26 9ber: 1742 /:daar onder:/ P: S: Na dat dese tot ins dewe in gened hijt was gebragt inssing men des tyding dat en vier groote gontings geladen met zout Lywaten en amphioen in de revier van <<Natter>> ten [[morshandel]] Lagen ’t geen wy noodig hebben g’oordeelt uw hoog Edelens te moeten Communiceeren gelyk almede dat ons op het sluijten deser nader ter kennisse werd gebragt wy eerstdaags een visite van den vorst van minang labo zullen hebben om in schijn van vrient...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Laporan Padang mengenai 4 gonting penyelundupan (morshandel) di sungai Natal; 8544_0087
+
+[RVS-023] [TRIPLET_CONFLICT] VOC --[straffen (-1)]--> Padang
+     Folio     : NL-HaNA_1.04.02_8490_0361.txt (thn: -) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Rentang entitas=299 kar. atau perlu verifikasi arah/relasi 'straffen'
+     Konteks   : ... <<padangh>>, ende soon van panghiina radja hooft op Crko gemaakten dat dl sonder naatspleginge naderhant soo quam mij terooren, dat die van majoeta met de Engelse natie woude handelen, en haar peper na sillebaar brengen, dies ik daar na toe ben gegaan om haar te [[straffen]] naarluijd vant contract met de <<Ecomp>>.e, het welke ik bij mij hadde, dogen coken met Dinnen majolta comen maar verbaelff in een negorij genaamt cocamalaoet leggende digte bij majoeta alwaar ik doen door radje adil overvallen wiert, en geheel verswackt,...
+     DECISION  : PARTIAL_OCR_VALID (WRONG_SECOND_ENTITY)
+     NOTE      : Ekspedisi penghukuman terhadap Manjuto berdasarkan kontrak VOC (bukan menghukum Padang); 8490_0361
+
+[RVS-031] [TRIPLET_DIPLOMACY_ALLIANCE] Pariaman --[brieven (1)]--> Batipuah
+     Folio     : NL-HaNA_1.04.02_8504_0375.txt (thn: 1713) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Rentang entitas=237 kar. atau perlu verifikasi arah/relasi 'brieven'
+     Konteks   : ...vrienden te worden orangkaija baginda moulano heeft sig op <<priaman>> ter nedergestelt, op dat de bergluyden niet bevreest soude wesen, om op pria „man af te Comen, want hij mede een hooft regent is; in’t gebergte, Jngevalle Eenige berglieden mogten afComen, met [[brieven]] onder voorgeven, dat sy van <<batipoe>> af komen, versoeken wij dat den E. heere gesaghebber gen gehoor aan haar ge. lieve te verleenen, ten sij dat sodanige [[brieven]], door brangkaija baginda mon „lano bestelt wierden, niets isser tot een oogciersel van ons...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Protokol verifikasi surat-menyurat antara Pariaman (Baginda Moulano) dan Batipuah; 8504_0375
+
+[RVS-032] [TRIPLET_DIPLOMACY_ALLIANCE] Madagaskar (Teluk Magelage) --[eede (1)]--> Salido (Koridor Muara–Cingkuk)
+     Folio     : NL-HaNA_1.04.02_8536_0044.txt (thn: 1738) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Rentang entitas=288 kar. atau perlu verifikasi arah/relasi 'eede'
+     Konteks   : ...p: mansslaven met name Simalaradja van <<Madagascar>> in’t quartier der lijfijgene aan de brandende koorts gestorve zij, gevende voor reeden van wetenschap de selve besien, g’visiteerd en onder hande g had te hebben, berijd blyvende het selve ten allen tijden met [[eede]] te presteeren /:onderstond:/ Aldus gedaan en 9 pas „seerd tot <<Sillida>> op Sumatras westCust, dag maand, en Jaar, voorsz: /:was geteekend:/ Thomas Wildschut /in margine:/ als getuijge M: A: Lindquist en H:J metthoff /: lager:/ in kennis, van mij C: Stigenhu...
+     DECISION  : FALSE_POSITIVE (FORENSIC_OATH_NOT_DIPLOMACY)
+     NOTE      : Sumpah visum kematian budak Simalaradja asal Madagaskar di Salido (bukan diplomasi antar-politi); 8536_0044
+
+[RVS-051] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1/5 picols peper
+     Folio     : NL-HaNA_1.04.02_8468_0092.txt (thn: 1741) | Guard: PASS
+     SARAN_NLP : PARTIAL_OCR_VALID | Alasan: FRACTION_PREFIX_TRUNCATED (cek apakah angka utuh terpotong sebagian)
+     ERR_HINT  : PARTIAL_NUMBER_TRUNCATION
+     Konteks   : ...6:' December 1741. onthaald te hebben, nevens mijne vrundelijke groete aan genoemde majesteijd wederom hofwaarts Den 21: xber: niets voorgevallen „ 22: in de tanjongpoura de kakatoe afgescheept 260. thailen goud, 29. [[picols]] swarte [[peper]], 6 [[1/5]] [[picols]] gezuijverd wax 1500. p:s handrott:s, en 14000. p:s Journang rottings; zo mede de geschenken op den 20: dezer vermeld. „ 23: wierden mij door de vier ordinaire zendelingen inhan digd 1: Carris met een goude band en aies bovensteen...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : '6 1/5 picols' milik gezuijverd wax, bukan swarte peper (29 picols); 8468_0092
+
+[RVS-057] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 20 lasten rijs
+     Folio     : NL-HaNA_1.04.02_7977_0252.txt (thn: 1716) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'rijs' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : Van Cheribon den 11„' Januij A„o 1716. van 240: [[lasten]] nieuwet witte [[rijs]], waar van de dubbelde met 240: [[Lasten]] [[rijs]] der factura, en van het Cognoissement hier nevens gaat. is dien vertrocken dien bodem soude daar en boven nog wel 10: â [[20]]: dog na 10: â [[20]]: [[lasten]] meer die den selven [[lasten]] hebben konnen vervoeren: dog aangesien 'er nog konde innemen geen uijtgestampte nieuwe [[rijs]] meer aan de hand was: hebniet opgehouden „ben wij dien bodem niet mogen op houden, na dien we...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Kapasitas angkut tambahan 10–20 lasten beras (rijs); 7977_0252
+
+[RVS-058] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 10 lasten lijwaat
+     Folio     : NL-HaNA_1.04.02_8567_0070.txt (thn: 1759) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'lijwaat' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ... verzoeke, zijnde bij teegenswoordige instantie 100 pokken witte en 100 pakken brbl: [[lijwaat]] om te zetten, blijkens hier neevens gaande ren „dement van 1 md ƒ111508:18:— na aftrek van risico ƒ29590:8 of 38¾ prC=os sch:s winst de [[lasten]] van [[10]] maonden ƒ5553:4: - afgetrokken ƒ24037: 4:— reele winsten blij1 maan 23773:14: 8 of 27 prC„to„ ven dat noch in de aanstaande 2 md augmenteeren zal sch: zoude gewonnen zijn, zulke Verder in diep schuldigste b'antwoording uw Hoog zijn of ƒ ...
+     DECISION  : FALSE_POSITIVE (POLYSEMY_LASTEN_COSTS_VS_UNIT)
+     NOTE      : 'lasten van 10 maonden' = biaya operasional 10 bulan, bukan satuan last kain; 8567_0070
+
+[RVS-059] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 10 lasten rijst
+     Folio     : NL-HaNA_1.04.02_8539_0389.txt (thn: 1740) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'rijst' = 77 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...n 2: vaten suur bieo p„r de brigantijn De Rotten ten uwen Comp: aangebragt die in presentie van gecommitteerdin de rivier moeten werden uitgestort:/ beneff„s ano 15½ maeten Zout en 15„e Marij Eijt sijnde de gepormitteerde 3 p„s C: byden op [[10]] [[Lasten]] te min uijtgeleevert konnende UE de Oordrre lapatie van 16½ Maaten [[rijst]] boven de 3pC. van dat graan te min uijtgeleevert op reek=e van scheeps Soldij af schrijden also den gesagverder. Van
+     DECISION  : PARTIAL_OCR_VALID (CROSS_ITEM_BOUNDARY)
+     NOTE      : '10 Lasten' merujuk penyusutan garam, sementara beras adalah 16½ maaten; 8539_0389
+
+[RVS-065] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 10 rx zout
+     Folio     : NL-HaNA_1.04.02_8510_0032.txt (thn: 1721) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zout' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ... resolutie boeck onder den 20=n Juli, 15=e Noten. vember en 9=en Decembr komtte blijcken, gelijck mede onder laast gem: datum, dat den groten vertier van het [[zout]], ten aensien van den voorraat ons heeft doen besluijten, dies verkoops prijs [[10]] [[rx]]=rs per dog het zoudt is [[10]] rl=s ker Coijang verhoogt Coijang te verhoogen off van 50: tot 60: rxs=s te brengen, om daar door den Innlander in het koopen traom reden als nevens ger te doen sijn, en tekonnen toerijcken tot de komst der
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Kenaikan harga jual garam sebesar 10 rx/coijang (dari 50 ke 60 rx); 8510_0032
+
+[RVS-068] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 20 lasten zout
+     Folio     : NL-HaNA_1.04.02_8545_0416.txt (thn: 1743) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zout' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...ntfangen. als Provasien 132 [[Lasten]] [[zout]] volgens factura daar van L: 127: 45 maten ontfangen 4„ „ _:o ter min zynde 3 pCto 132 Last als Even gem 7 Last tarwe en Rogge volg:s factura daar van 6 Last 39 maten ontfangen 7 te min sijnde 2 pC=to [[20]] [[Lasten]] aijst volgens fuctura daar van 19 L: 28 maten ontfangen „ 18 _.o te men sijnde 2 pCto sch=s [[20]] [[Lasten]] als vooren 375 kann Clappus olij volgens factura daar van 364 kann ontfangen 11 _.o te men zijnde 3 pC=te P„s e75 kann als Even ...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : '20 Lasten' adalah beras (OCR aijst), bukan garam (132 Lasten zout); 8545_0416
+
+[RVS-069] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 50 rd zout
+     Folio     : NL-HaNA_1.04.02_8492_0330.txt (thn: 1687) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zout' = 66 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ... geanthoneerd aen te brengen, en het branden van't [[zout]] was verbaden gebleven, het welck zoohet u Hoog Ed.s nog believen mochte te doen, meende hij panglima dat men 'Scomp:s [[zout]] (dat men andersints inpendide zal blijven leggen) nog tegens [[50]]: [[rd]]=rs de coijang zoude kunnen slijten, de vermogenste chineesen 'tzout aengepresenteert maeckten swarigh.t ijts daer in tedoen ten ware onsen (zoo ontsaggelijcken Panglima daerjn teweten jnt contract van coop quame te heudeeren; om dat ...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Harga jual garam Kompeni 50 rd per coijang; 8492_0330
+
+[RVS-072] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 40 rd boete
+     Folio     : NL-HaNA_1.04.02_8492_0237.txt (thn: 1687) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'boete' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...rgens verbleven; maer alsoo dit de plaatss waren, daer den afgezondene van’t manicabonse hoof Catib Bedij mochodon (int doortrecken der Zapoela boabandaers van ajer Erdje na Zillida) niet alleenig opgehouden maer gearrest. en een [[boete]] van [[40]] [[rd]]=rs hadden afgedrongen tegens het recht der Volckeren, ende tot hoon, ensmaat van den manicabousen keijser daer d’ Comp=e stadthouder van is, uijtwelcken hoofdeend' E: Comp=e de rechtvaerdige straffe most gessenen, temeer desselfs rege...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Denda (boete) 40 rd yang dipaksakan kepada utusan Pagaruyung Catib Bedij Mochodon; 8492_0237
+
+[RVS-074] [COMMODITY_QUANTITY] Baros | 60 rx goud
+     Folio     : NL-HaNA_1.04.02_8556_0356.txt (thn: -) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'goud' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : f Van Sumat„s Westust onder dato 0 Aber 173. ene gand in’s Comp: Catsa te doen komen tergens dien Crijs, of ’t mark tot ƒ 378= dog waer na den generaelen Prijs Courant voor allen debiet uijt de Pakhuijsen ten advance van [[60]] [[rx]]„s Contos bereekent, als dan ook weeder onsijlbaer zoude moeten daelen omme ten minsten die adlociatie niet verkeerdelijk te noodzaeken de bij hun ontfangene in Prijzen op te trekken of zo al niet absolute ’'t middel te ontneemen omme ...
+     DECISION  : FALSE_POSITIVE (OCR_UNIT_FALSE_POSITIVE)
+     NOTE      : OCR salah baca '60 pr Cento' (margin 60%) menjadi '60 rx„s Contos'; 8556_0356
+
+[RVS-076] [COMMODITY_QUANTITY] Baros | 100 rd zout
+     Folio     : NL-HaNA_1.04.02_8492_0183.txt (thn: 1607) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zout' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...peelende van leene zoo zijn personadie laten op: priaman 2 lange packhuijsen stigten om zijne coopmansz: en voornamentlijk [[zout]] daerjnne tebergen, 'twelcke door zoutan â maas voor van leene zijne particuliere reek. vercogt tegens 80. 90 en [[100]] [[rd]]=rs tot bewijs van dit alle wij ons refereere aende de Edigde verclaring vanden corporael en zoldaaten aen de boom bescheijden geweest zijnde, en oock aen die vanden songlou derbarring waer bij nog verdercomt teblijcken dat van leene ...
+     DECISION  : PARTIAL_OCR_VALID (WRONG_POLITY_TAG)
+     NOTE      : Harga garam 80–100 rd benar tercatat, namun lokus di klausa adalah Pariaman (bukan Baros); 8492_0183
+
+[RVS-077] [COMMODITY_QUANTITY] Padang | 40 rx.s sout
+     Folio     : NL-HaNA_1.04.02_7619_0737.txt (thn: 1687) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'sout' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...nde trouwe bondgenoten ook beraetslagen, daer van haer Ed:l een goed snaes sullen verwagen wat nu panglima radjaschrijft wegens den aenbreng van't [[sout]] ter westcust van Sumatra door de comp: met haare scheepen, dat tselve voor de prijs van [[40]] [[rx.s]] het last panglima radja soude sijn belooft en sulx tot 100 off 150 lasten of wel sooveel als het selve mogte wesen tot bevesting daervan allegerende den brief door sijn Ed:t mijn heere den gouv.r generael Rijklof rangoens bij sijn l...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Harga garam 40 rx.s per last yang dituntut Panglima Radja Padang; 7619_0737
+
+[RVS-079] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 60 lasten cleeden
+     Folio     : NL-HaNA_1.04.02_8598_0068.txt (thn: 1709) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'cleeden' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : 5 Van Malacca, onder dato 26„en xber: 1709: 310: bossen bindrott:, en 2 tholvrij — — 20: picols dadels . - - - - den 9„e decemb:r Lackmidas benjaans nachoda op het schip gen„t Caderij groot [[60]]: [[lasten]] voert 12: stucken en bemand met 50: Coppen den 17„e junij pass„o van, en nu weder naar souratta heeft aange bragt 40: stux packen als packjes diverse souratse [[Cleeden]] daar van den tholl a 13: p„r C„to voor in en uijtvoer geligt, ...
+     DECISION  : FALSE_POSITIVE (SHIP_TONNAGE_AS_COMMODITY)
+     NOTE      : '60 lasten' adalah tonase kapal Caderij, bukan kain (40 packen cleeden); 8598_0068
+
+[RVS-080] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 picol goud
+     Folio     : NL-HaNA_1.04.02_9486_0224.txt (thn: -) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'goud' = 103 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...ter verantwoordinge te staan te betaalen of noteer zullen wy egter in opmede genomen volging van het g’eerde bevel voorvaaren en hier onder kostelyk noteere wat van de zaak is Het agter gehoudene zoude hebben bestaan volgens zyne opgave in 1 Paard 1. Rotting en Sawasse knoop ¶harts vanger en port d’Epee 1 hoed J: silvere Pount d’ Espagnie 1 [[Goud]] horologie verruyld 1 Roer met een getrokken loop 1 Eysere Evenaar 1 [[Picol]] Waxkaarsen 1 Tokedilje doosje 1 schrijflaadje van dit alle...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : '1 Picol' milik lilin (waxkaarsen), bukan jam emas (1 Goud horologie); 9486_0224
+
+[RVS-083] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 26000 rd peper
+     Folio     : NL-HaNA_1.04.02_8377_0396.txt (thn: 1719) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'peper' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...t dies afhaling herwaarts gesonden temogen werden, nevens de contanten, Coopmanschappen en weijnige provisien, in den nevens de Contanten begroot op /â 2000o [[rd]]:s om reene en overgaanden eysch vermeld, zijnde de als nevens contanten op 15â [[26000]]: [[rd]]:s begroot om heden dat de restanten daar van bestaan in [[rd]]: 8500: en het als nog onseker is, ofmen alhier gerust sal blijven, en den inlanden — in staatgeraken, een aanstenelijke quantiteit [[peper]] met eijgene vaartuijgen in't aanst...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Anggaran kontan 15–26.000 rd untuk pembelian lada musim mendatang; 8377_0396
+
+[RVS-084] [COMMODITY_QUANTITY] Aceh | 36 lasten goud
+     Folio     : NL-HaNA_1.04.02_8685_0126.txt (thn: 1709) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'goud' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...cko Chinees inwoonder tot batavia met een Chialoup En 12 Coppen den 16.e aug.o na, en nu weder van delen in 13: dagen hier, geeft aen 300 rd.s aen [[goud]] mazen wira ragoea moetiappa inwoonder tot batavia met een Chialoup en 1: Chiampan groot [[36]] [[Lasten]], en 43 coppen den 11.e aug:o na, en nu weder van aetchin in 15 dagen hier, geed=r 8
+     DECISION  : FALSE_POSITIVE (SHIP_TONNAGE_AS_COMMODITY)
+     NOTE      : '36 Lasten' adalah tonase kapal/chiampan dari Aceh, bukan emas (300 rd goud); 8685_0126
+
+[RVS-086] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | twee picols boete
+     Folio     : NL-HaNA_1.04.02_8528_0156.txt (thn: -) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'boete' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...lloortje dat in vergadering vanden ddeser wel besloten was tot gebruijk aanhouden maar bij visitatie bevonden is van onderen gantsch verrot En nergens toebequaam te sijn Eijndelijk gaven dE: ad ministrateurs te kennen dat de jongst gekogte [[twee]] [[picols]] staal reeds verarbeijd waren versoekende, dierhalven om nog een picol tot behulp te mogen inkoopen het geene heulieden om redenen van dies noodsakeli
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : 'twee picols' milik baja (staal), bukan boete; 8528_0156
+
+[RVS-087] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 17½ rd goud
+     Folio     : NL-HaNA_1.04.02_8562_0035.txt (thn: -) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'goud' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...schen, op dat aan hun niet werden benomen, de middelen, om den handel alhier Eenigzints op tebeuren, — De bereekening van t [[goud]], dat 'SComp: weegen, werd in gezameldt soo als UE: die zedert eenige tydt alhier hebben g’introduceert, tegens [[17½]] [[rd]]„s de re=aal insteede van 15 1/3 [[rd]]:s aan ons bedenkelyk synde voorgekomen hebben wi, bij onse letteren, 9be. van 0„ o„r 1754, dien aangaande eenige Elucidatie gevordert, — wij verwagten als nog daar op UE: andwoort dog geeven UE teff...
+     DECISION  : TRUE_POSITIVE
+     NOTE      : Kurs perhitungan emas 17½ rd per reaal (dibanding 15 1/3 rd); 8562_0035
+
+[RVS-088] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1/5 rx.s peper
+     Folio     : NL-HaNA_1.04.02_7528_0229.txt (thn: -) | Guard: PASS
+     SARAN_NLP : PARTIAL_OCR_VALID | Alasan: FRACTION_PREFIX_TRUNCATED (cek apakah angka utuh terpotong sebagian)
+     ERR_HINT  : PARTIAL_NUMBER_TRUNCATION
+     Konteks   : Bengala. lang wij de [[peper]] alleen magtigh zijn sullen de portugese maccausz Negotianten haar daar mede seer wel te vreden houden dewijl zij ten alderminst 10 Theijlen dat is 13 [[1/5]] [[rx.s]] in China, en tspiaulter ongeveer tot 6 [[rx.s]] t picol introcque bekomen, en ingevalle men de [[peper]] haar tot Hoger prijs wilde aanrekenen, entspiaulter een derde op de prijs verhoogen; gelijkst hier aan de burgers a;a zoude konnen ver...
+     DECISION  : PARTIAL_OCR_VALID (PARTIAL_NUMBER_TRUNCATION)
+     NOTE      : Aslinya '13 1/5 rx.s' untuk lada di Cina; angka depan 13 terpotong; 7528_0229
+
+[RVS-092] [COMMODITY_QUANTITY] Kambang | 16¼ rd boete
+     Folio     : NL-HaNA_1.04.02_8503_0325.txt (thn: 1712) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'boete' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...k aldaer ’t zelve neevens 4 ringen, een Silvere kalkdoos, een pinang beurs met ketting, en een goude knoopje; twee sleutels, een Spiegel, en twee dathams van hem Chatib, seleman affgenomen hebben, costende volgens voorgeeven van hem chatib [[16¼]] [[rd]]„s, en nog bovendien den selven opgelegd een [[boete]] van 20 [[rd]]:, en dewijl t geschrift die wij. 27.
+     DECISION  : PARTIAL_OCR_VALID (CROSS_ITEM_BOUNDARY)
+     NOTE      : 16¼ rd adalah nilai barang rampasan di Kambang, sedangkan dendanya (boete) 20 rd; 8503_0325
+
+[RVS-093] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 3¾ rd zijde
+     Folio     : NL-HaNA_1.04.02_8526_0475.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zijde' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...erhandigt die voorgeeft van bankahoeloe weg „ged„t gelopen te zijn, wij hebben aan de „ Ponghoulous het ordinaire opbreng loon van 5 [[rd]]„s betaald zoo mede tot zijn nodig onderhoud a 3 stver's daags aan den Corporaal den boeginesen A alhier [[3¾]] [[rd]]„s voor 60 dagen die den zelven hier geseten heeft of te zamen [[rd]]„s 8¾. gaande deselve bij dese gelegentheijd tot uE: E:d: Agtb: over Onder hoope van gunstige welduijdinge nemen wij de vrijmoedigheijd UE Ed: agtb: in alle eerbied ter k...
+     DECISION  : FALSE_POSITIVE (OCR_HOMOGRAPH_ZIJNDE_VS_ZIJDE)
+     NOTE      : 3¾ rd adalah biaya makan tahanan 60 hari; kata 'zijnde' terbaca sebagai 'zijde' (sutra); 8526_0475
+
+[RVS-096] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 200 packen zijde
+     Folio     : NL-HaNA_1.04.02_8528_0074.txt (thn: 1733) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zijde' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...et weshalven ter preuve gesonden is, is tot rd„s 300 de wij uw Ed: hoog agtb: oodmoedig versoeken om picol verkogt in de maand van april ofte twee maanden vroeger als naer gewoonte in mindering van onsen eijsch te mogen voorsien worden met [[200]]: [[packen]] cormandelse En bengaalse lijmoaten Zy
+     DECISION  : FALSE_POSITIVE (OCR_HOMOGRAPH_ZIJNDE_VS_ZIJDE)
+     NOTE      : '200 packen' adalah kain lijwaten, bukan sutra (zijde); 8528_0074
+
+[RVS-098] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 5 packen goud
+     Folio     : NL-HaNA_1.04.02_8456_0057.txt (thn: 1730) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'goud' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : ...r dat middel staande de laaste drie gepasseerde maanden hier al Een merkelijken vertier ts: geweest in 's EComp:s doekene, alzoo dat ik buijten den voorraad nog goed gevonden hebbet zevoegen men buijten den voorraad onder verderen zodanige 5: paken als op het te anderen althans nog komt te worden 5: [[packen]] vooren gemelde Eischje genoteerd staan, ten Eijnde, men van die gewilde Coopmanschappen Jn het geheel met destituit mag worden; En waaromme dan VE Hoog Edele groot agtbaar ...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : '5 packen' adalah kain (doeken), bukan emas; 8456_0057
+
+[RVS-099] [COMMODITY_QUANTITY] Aceh | een prauw rijs
+     Folio     : NL-HaNA_1.04.02_8685_0366.txt (thn: 1704) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'rijs' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : Van malacca onder dato 16:e Janij 1704. Albertus de ruijvert inw.r alhier met [[een]] [[prauw]] en 5: den 19.e aug:o Christen Coppen vertrekt na moar vervoerd niets „ 21.e _=o nachoda toassa bong: dienaer vanden dato bandhara tot johor, met [[een]] lamboe en 30 coppen, den 16.e deser van johor en nu na <<atchin>> met zijn aengebragt...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : Perahu kosong ('vervoerd niets'); Aceh milik entri kapal berikutnya; 8685_0366
+
+[RVS-100] [COMMODITY_QUANTITY] UNSPECIFIED_IN_SENTENCE | 1 pak zout
+     Folio     : NL-HaNA_1.04.02_8523_0368.txt (thn: 1730) | Guard: PASS
+     SARAN_NLP : NEEDS_HUMAN_CHECK | Alasan: Jarak angka–komoditas 'zout' = 999 kar. — perlu verifikasi ikatan klausa
+     Konteks   : Van Sumatras Westcust onder dato 30. december 1730 meede komen te Eijschen voor het aanstaande boekjaar, als 1 [[pak]] salempoeris pbr: bl= Cust gem: geb:t _=o 1 _=o _=o _=oo 2 d=o parkall: br: bl: 2 _=o _=o gem: geb„t d=o _=o 1 _=o guinees b: bl: 1 _=o _=o gem: geb:t _=o 20 p„s gingam pinasse _=o 50 „ beshilles roode _=o br: bl: portonovose 50 50„ Ca...
+     DECISION  : FALSE_POSITIVE (CROSS_ITEM_BOUNDARY)
+     NOTE      : '1 pak' adalah kain salempoeris, bukan garam (zout); 8523_0368

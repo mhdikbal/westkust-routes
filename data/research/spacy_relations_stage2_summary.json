@@ -1,0 +1,769 @@
+{
+  "schema": "spacy_relations_stage2_v1",
+  "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+  "elapsed_seconds": 21.08,
+  "htr_files_scanned": 582,
+  "triplets_total": 82,
+  "triplets_by_category": {
+    "DIPLOMACY_ALLIANCE": 64,
+    "CONFLICT": 18
+  },
+  "commodities_total": 55,
+  "commodities_by_type": {
+    "FISCAL_CURRENCY_UNSPECIFIED": 38,
+    "goud": 4,
+    "peper": 3,
+    "gout": 2,
+    "sout": 2,
+    "zout": 2,
+    "slaven": 1,
+    "penningen": 1,
+    "mineraal": 1,
+    "boete": 1
+  },
+  "top20_dyadic_signed_pairs": [
+    {
+      "entity_pair": "Padang <-> VOC",
+      "total_mentions": 14,
+      "diplomacy_pos": 11,
+      "conflict_neg": 3,
+      "top_triggers": [
+        "geschreven",
+        "brief",
+        "vijand",
+        "overvallen"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Salido (Koridor Muara–Cingkuk) <-> VOC",
+      "total_mentions": 8,
+      "diplomacy_pos": 6,
+      "conflict_neg": 2,
+      "top_triggers": [
+        "gevangen",
+        "gesonden",
+        "geschreven",
+        "schrijvens"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pauh <-> VOC",
+      "total_mentions": 4,
+      "diplomacy_pos": 4,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "brieven",
+        "briefjes",
+        "gesonden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> VOC",
+      "total_mentions": 4,
+      "diplomacy_pos": 3,
+      "conflict_neg": 1,
+      "top_triggers": [
+        "gezonden",
+        "gesonden",
+        "vermoorden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pulau Cingkuk <-> VOC",
+      "total_mentions": 4,
+      "diplomacy_pos": 4,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "gezonden",
+        "gesonden",
+        "briefje",
+        "zenden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Pariaman",
+      "total_mentions": 3,
+      "diplomacy_pos": 2,
+      "conflict_neg": 1,
+      "top_triggers": [
+        "schrijvens",
+        "gesonden",
+        "vijanden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Koto Tangah <-> Pariaman",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "vrede"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pulau Cingkuk <-> Salido (Koridor Muara–Cingkuk)",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "brief"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pariaman <-> VOC",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "schrijven",
+        "brieven"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Bayang–Lumpo <-> VOC",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "schrijven",
+        "brief"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Pariaman <-> Ulakan",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "contracteren"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Padang <-> Pulau Cingkuk",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "gesonden",
+        "brief"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Indrapura <-> VOC",
+      "total_mentions": 2,
+      "diplomacy_pos": 2,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "schrijven",
+        "gezant"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Aceh <-> Baros",
+      "total_mentions": 1,
+      "diplomacy_pos": 1,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "schrijvens"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Baros <-> Pasaman",
+      "total_mentions": 1,
+      "diplomacy_pos": 1,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "contract"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Malaka <-> Siak – Patapahan – Kuantan",
+      "total_mentions": 1,
+      "diplomacy_pos": 1,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "gesant"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Agam <-> Sijunjung & Padang Sibusuk",
+      "total_mentions": 1,
+      "diplomacy_pos": 0,
+      "conflict_neg": 1,
+      "top_triggers": [
+        "vijand"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Siguntur Dharmasraya (Hulu Batang Hari) <-> Sitiung (Sation / Sitijongh)",
+      "total_mentions": 1,
+      "diplomacy_pos": 1,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "schrijvens"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Bayang–Lumpo <-> Salido (Koridor Muara–Cingkuk)",
+      "total_mentions": 1,
+      "diplomacy_pos": 1,
+      "conflict_neg": 0,
+      "top_triggers": [
+        "gesonden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "entity_pair": "Koto Tangah <-> Padang",
+      "total_mentions": 1,
+      "diplomacy_pos": 0,
+      "conflict_neg": 1,
+      "top_triggers": [
+        "vijanden"
+      ],
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW"
+    }
+  ],
+  "top20_sample_triplets": [
+    {
+      "folio": "7541_0318.txt",
+      "year_hint": "",
+      "entity_a": "Baros",
+      "action_trigger": "schrijvens",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Aceh",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "volgens het schrijvens van ’s Comp: berigt van baros wegens de Engelse op atchin.",
+      "triplet_id": "SPT2-0001"
+    },
+    {
+      "folio": "7663_0305.txt",
+      "year_hint": "",
+      "entity_a": "VOC",
+      "action_trigger": "vijand",
+      "action_category": "CONFLICT",
+      "sign": "-1",
+      "entity_b": "Padang",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "met alle de inwoonderen van dien op haare verdemoedinge en 't nederleggen der wapenen in genade aangenomen van d’ E. Comp=e gepardonneert en versoent zijn, ende voortaan als vrinden en bondgenooten gehouden en erkent sul",
+      "triplet_id": "SPT2-0002"
+    },
+    {
+      "folio": "8364_0360.txt",
+      "year_hint": "",
+      "entity_a": "Pasaman",
+      "action_trigger": "contract",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Baros",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "volght Contract, en articulen waar op de gandsche regeringe en gemeente van Passaman als ware bondgenoten sijn aangenomen, en veraccordeert, bij het geeligeert Provisioneel hooft van Baros, den Boekhouder Nicolaas spring",
+      "triplet_id": "SPT2-0003"
+    },
+    {
+      "folio": "8368_0304.txt",
+      "year_hint": "",
+      "entity_a": "VOC",
+      "action_trigger": "brieven",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Pauh",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "hebbende radja boedjang onlangs brieven gebragt, die door de kwaadmeenene gesz: zijn en saken melden die ten tijden vanden overleden en presenten pongli„ na met sijne regenten onder het gesag van den E. heer Cornelis bee",
+      "triplet_id": "SPT2-0004"
+    },
+    {
+      "folio": "8368_0304.txt",
+      "year_hint": "",
+      "entity_a": "Koto Tangah",
+      "action_trigger": "vrede",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Pariaman",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "soo ben jck al egter van advijs, dat ingevalle den panglima en sijne regenten met sufficante redenen weten te verthoonen, dat de vrede met die van Cottatenga, priaman en oulaccan, door — het weg senden van soutan amas ka",
+      "triplet_id": "SPT2-0005"
+    },
+    {
+      "folio": "8502_0281.txt",
+      "year_hint": "",
+      "entity_a": "Salido (Koridor Muara–Cingkuk)",
+      "action_trigger": "brief",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Pulau Cingkuk",
+      "direction_method": "DEP_SUBJ_OBJ",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Zillida sal komen, versoek ik dat hij orangkaija panglima aan’t opperh:t op Chinco gelieven te bestellen, en met den anderen aldaar gelesen en gesprooken hebbende verder naar Padang, aan den E. heer gesagh: te senden, en",
+      "triplet_id": "SPT2-0006"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_1557_0861.txt",
+      "year_hint": "",
+      "entity_a": "Padang",
+      "action_trigger": "overvallen",
+      "action_category": "CONFLICT",
+      "sign": "-1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "wegens het afbranden van 't zout, en rijst pakhuijs, soude met de komst van Panglima Radja tot Padang daar van gesptroken werden, off in vergoedinge daar iets in wilde contribueren alsoo't door de verwelkominge van sijn ",
+      "triplet_id": "SPT2-0007"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8064_0178.txt",
+      "year_hint": "",
+      "entity_a": "Siak – Patapahan – Kuantan",
+      "action_trigger": "gesant",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Malaka",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "dias aan het hoff van Pagger oedjang niet is geweest maar in de egrijs quantam, bij een minder Coning, na de receptie van den voorsz gesant alhier, is een briefjen ons in handen gekomen, van den ads=t van Cleef aan Temme",
+      "triplet_id": "SPT2-0008"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8083_0425.txt",
+      "year_hint": "",
+      "entity_a": "Agam",
+      "action_trigger": "vijand",
+      "action_category": "CONFLICT",
+      "sign": "-1",
+      "entity_b": "Sijunjung & Padang Sibusuk",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": ": regenten van agam op gistteren ontvangen gesien dat door hare be„ stendige streuwe overwinnaars van hun troosten vijand den radja Sijoenjang en zijn aanhang zijn geworden waar mede haar ook bij desen genegentlijk:",
+      "triplet_id": "SPT2-0009"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8083_0433.txt",
+      "year_hint": "",
+      "entity_a": "Padang",
+      "action_trigger": "gesonden",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "nevens een menigte van groetenissen verselt met en heijn hert, wert gesonden door den panglima iadja darat, dat ook bendhana en de verdere panghoelos van padang en is gerigt aan den heergouverne gener Christoffel van swo",
+      "triplet_id": "SPT2-0010"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8365_0537.txt",
+      "year_hint": "",
+      "entity_a": "Pariaman",
+      "action_trigger": "schrijven",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "aug:o vastgestelt hem van daar op Broepen Priaman van waar zedert ons Jongst schrijven aan uEd:",
+      "triplet_id": "SPT2-0011"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8366_0005.txt",
+      "year_hint": "1695",
+      "entity_a": "Padang",
+      "action_trigger": "geschreven",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "tot Padang aan haar Edelhedens de hoge regeringe tot Batavia geschreven de dato 7=n Januarij anno 1695.",
+      "triplet_id": "SPT2-0012"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8366_0006.txt",
+      "year_hint": "1695",
+      "entity_a": "Padang",
+      "action_trigger": "geschreven",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Bouden ende den raad tot Padang aan haar dehedens tot Batavia geschreven de datos 7=en octo„ „ber anno 1695.",
+      "triplet_id": "SPT2-0013"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8366_0068.txt",
+      "year_hint": "",
+      "entity_a": "VOC",
+      "action_trigger": "gesonden",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Baros",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "zijnde hij eerstelijk gesonden door den Commandeur om den sectoor van baros te geleijden, daar komen„ „de vertrockhij, na de Eijlanden van Nias, wanneer daar quam, zoo runneerde hij alle de praauwen die tot Nias aan„ „ge",
+      "triplet_id": "SPT2-0014"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8366_0124.txt",
+      "year_hint": "",
+      "entity_a": "Salido (Koridor Muara–Cingkuk)",
+      "action_trigger": "geschreven",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Translaat Maleijtse missive geschreven door den Panglima Sermarra tot Sillida aande hooge Regeringe tot Batavia, ontfan„ gen den 11=en November",
+      "triplet_id": "SPT2-0015"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8368_0184.txt",
+      "year_hint": "",
+      "entity_a": "VOC",
+      "action_trigger": "bevestigt",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Padang",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "de haren hadden afgesonden aan den — orangkaija tanglima radja, met- belofte van d’ E. comp: en die van padang gehouw en getrouw te sullen blijven, Ja sulcx nog daags bevorens gesamentlijk met diers Eeden in handen vande",
+      "triplet_id": "SPT2-0016"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8368_0241.txt",
+      "year_hint": "",
+      "entity_a": "Pauh",
+      "action_trigger": "briefjes",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "VOC",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "sullen gelieven te gelooven, dat alle de briefjes, door die van Pauw, in den aanvang van de dilusten, aan d’E. Comp= gesonden en thans onder de secretariale papieren jdemoverde briefjes door die van bams ges: origineel g",
+      "triplet_id": "SPT2-0017"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8368_0304.txt",
+      "year_hint": "",
+      "entity_a": "VOC",
+      "action_trigger": "brieven",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Pauh",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "hebbende radja boedjang onlangs brieven gebragt, die door de kwaadmeenene gesz: zijn en saken melden die ten tijden vanden overleden en presenten pongli„ na met sijne regenten onder het gesag van den E. heer Cornelis bee",
+      "triplet_id": "SPT2-0018"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8368_0304.txt",
+      "year_hint": "",
+      "entity_a": "Koto Tangah",
+      "action_trigger": "vrede",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Pariaman",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "soo ben jck al egter van advijs, dat ingevalle den panglima en sijne regenten met sufficante redenen weten te verthoonen, dat de vrede met die van Cottatenga, priaman en oulaccan, door — het weg senden van soutan amas ka",
+      "triplet_id": "SPT2-0019"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8372_0091.txt",
+      "year_hint": "",
+      "entity_a": "Siguntur Dharmasraya (Hulu Batang Hari)",
+      "action_trigger": "schrijvens",
+      "action_category": "DIPLOMACY_ALLIANCE",
+      "sign": "1",
+      "entity_b": "Sitiung (Sation / Sitijongh)",
+      "direction_method": "SENTENCE_ORDER_FALLBACK",
+      "cannot_link_guard": "PASS",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "gewerden zijn baginda ratoe, hooft van sigontor radja mahometh d„o batoedjingi, en - - _„o Sation _„o hitam welk schrijvens sijn hoogh„t meend, best te zijn op de beloofde vrije doortogt en handel door pangiran pringabai",
+      "triplet_id": "SPT2-0020"
+    }
+  ],
+  "top20_commodity_quantities": [
+    {
+      "folio": "8501_0187.txt",
+      "year_hint": "",
+      "polity_loc": "Batipuah",
+      "quantity_raw": "vier",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Soutan Amaas afgesonden is, om vier hondert rd„s aan de ponglous van batipoe te brengen, hebbende de ponglous van batipoe, aan den panglima, ende 12:",
+      "qty_id": "SPQ2-0001"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0779.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "1/3",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "rd=s Contant tot kostpenningen aan de natemeldene ten deezen Comptoire bescheijdene Comp s Dienaaren teweeten p 158 1/3 rd=s aan 74 koppen",
+      "qty_id": "SPQ2-0002"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0779.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "16",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "16 — rd=s aan den WelEdelen",
+      "qty_id": "SPQ2-0003"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0779.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "6",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "„ „ 4 Gequalificeerdens a 6 /24 rd=s ieder Vaandrig 1",
+      "qty_id": "SPQ2-0004"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0779.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "3/96",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Michiel Ruijs „ 7 mindere gequalificeerdens a 3 3/96 rd=s",
+      "qty_id": "SPQ2-0005"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0779.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "7/8",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "22½ „ „ 12 Diverse dienstdoenders a 1 7/8 rd=s ieder 1",
+      "qty_id": "SPQ2-0006"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0779.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "17/32",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "175 39/96 158 2/3 45 17/32 Rd=s aan 25 koppen die Transporteere 22 3/96 „ 10 3/12",
+      "qty_id": "SPQ2-0007"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0781.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "136",
+      "unit": "rds",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "150 /p 136 7/0r rds an 64 koppen, per Transport 1",
+      "qty_id": "SPQ2-0008"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0781.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "5/8",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "zeevaerende a 1 5/8 rd:",
+      "qty_id": "SPQ2-0009"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0950.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "86",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "„86 — Rd=s aan Contant ten laste der volgende reekeningen",
+      "qty_id": "SPQ2-0010"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0950.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "20",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "uijtbetaald als 20 - Rd=s tot het defrooijeerender",
+      "qty_id": "SPQ2-0011"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0950.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "53½",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "„ oppermeester Ruijs 4 „ „ „ selven tot 's maandelijks onder„ „houd van 't Hospitaal 53½ Rd=s als gemeld 5 rd=s aan 1 gegagieerd oud sergeant Ian Matthijs Steenbach - - 4: 18:— „ den geweezene Boekhouder Michiel Willem H",
+      "qty_id": "SPQ2-0012"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0950.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "5",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "„ oppermeester Ruijs 4 „ „ „ selven tot 's maandelijks onder„ „houd van 't Hospitaal 53½ Rd=s als gemeld 5 rd=s aan 1 gegagieerd oud sergeant Ian Matthijs Steenbach - - 4: 18:— „ den geweezene Boekhouder Michiel Willem H",
+      "qty_id": "SPQ2-0013"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0950.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "86",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "„ 14:17:— 86 Rd=s als boven gemeld uijt Cassa Ducat=o 51 2/5.",
+      "qty_id": "SPQ2-0014"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0954.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "102½",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "440½ 300 — 102½ Rd=",
+      "qty_id": "SPQ2-0015"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_3985_0954.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "277½",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "„ „ „ „ „ 440½ 300 — 277½ Rd=s die Transporteeren",
+      "qty_id": "SPQ2-0016"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0367.txt",
+      "year_hint": "",
+      "polity_loc": "Indrapura",
+      "quantity_raw": "300",
+      "unit": "rd",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "' maart dat panglima radja, met den laxamana, radje aijerhadie, en sillidate pongsons binnen quamen en hunne clagten over den cap:t lieutenant stir deeden tersaeke van d’ eerst beloofde, en daar na door hem geweijgerde 3",
+      "qty_id": "SPQ2-0017"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0557.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "300",
+      "unit": "rx.s",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Hlier sig informeren soude opde beloften in dat geval, en van 300 rx.s voort vervaren van de pagger tot bantam wanneer die plaets dan ook aende comp: wierde opgedragen aende manicaoose afgesanten gelijk geschied is door ",
+      "qty_id": "SPQ2-0018"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0557.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "200",
+      "unit": "rx",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "Hlier sig informeren soude opde beloften in dat geval, en van 300 rx.s voort vervaren van de pagger tot bantam wanneer die plaets dan ook aende comp: wierde opgedragen aende manicaoose afgesanten gelijk geschied is door ",
+      "qty_id": "SPQ2-0019"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_7619_0557.txt",
+      "year_hint": "",
+      "polity_loc": "UNSPECIFIED_IN_SENTENCE",
+      "quantity_raw": "200",
+      "unit": "rx",
+      "commodity": "FISCAL_CURRENCY_UNSPECIFIED",
+      "epistemic_status": "SPACY_CANDIDATE_PENDING_REVIEW",
+      "sentence_snippet": "' april laestleden bij Ioost 6 dinkels en philip david van michelen verleent als uE sult riderest ingehouden ter tijd kunnen sien met 200 rx:",
+      "qty_id": "SPQ2-0020"
+    }
+  ],
+  "cannot_link_flags": [
+    {
+      "folio": "8498_0113.txt",
+      "entity": "soutan di jamboe",
+      "canonical": "soutan di jamboe",
+      "guard_verdict": "JAMBU_LIPO_OR_UNRESOLVED_CHECK"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8499_0288.txt",
+      "entity": "soutan jamboe",
+      "canonical": "Soutan di Jamboe (Barus)",
+      "guard_verdict": "SOUTAN_DI_JAMBOE_BARUS_NON_JL"
+    },
+    {
+      "folio": "NL-HaNA_1.04.02_8569_0077.txt",
+      "entity": "Siguntur",
+      "canonical": "Siguntur (Dharmasraya)",
+      "guard_verdict": "SIGUNTUR_DHARMASRAYA"
+    }
+  ]
+}
