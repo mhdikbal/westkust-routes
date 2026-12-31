@@ -1,0 +1,1352 @@
+{
+  "total_rvj_folios": 1224,
+  "substantive_cases_richness_ge2": 192,
+  "by_decade": {
+    "1680s": 40,
+    "1690s": 15,
+    "1700s": 21,
+    "1710s": 72,
+    "1720s": 88,
+    "1730s": 319,
+    "1740s": 285,
+    "1750s": 233,
+    "1760s": 81,
+    "1770s": 18,
+    "1780s": 46
+  },
+  "crime_counts": {
+    "PEMBUNUHAN_KEKERASAN": 43,
+    "DISIPLIN_MILITER_DESERSI": 30,
+    "PERBUDAKAN_PELARIAN": 30,
+    "POLITIK_RESISTENSI_LOKAL": 13,
+    "KORUPSI_PENYELUNDUPAN_PENCURIAN": 12,
+    "MORAL_SEKS_RUMAHTANGGA": 1
+  },
+  "punishment_counts": {
+    "RANTAI_KETTINGGANG": 44,
+    "SKORS_DENDA_POTONG_GAJI": 35,
+    "HUKUMAN_MATI": 14,
+    "SPITSGAARDEN_CAMBUK": 12,
+    "PEMBUANGAN_EXILE": 10,
+    "TORTUUR_PIJNBANK": 2
+  },
+  "ethnic_status_top": [
+    [
+      "chinees",
+      20
+    ],
+    [
+      "nias",
+      15
+    ],
+    [
+      "soldaat",
+      11
+    ],
+    [
+      "maleijdse",
+      7
+    ],
+    [
+      "bergwerker",
+      6
+    ],
+    [
+      "europeese",
+      6
+    ],
+    [
+      "chineesen",
+      6
+    ],
+    [
+      "boegineese",
+      4
+    ],
+    [
+      "europees",
+      4
+    ],
+    [
+      "niasse",
+      4
+    ],
+    [
+      "niassers",
+      4
+    ],
+    [
+      "europeesen",
+      4
+    ],
+    [
+      "boegineesen",
+      3
+    ],
+    [
+      "chineese",
+      3
+    ],
+    [
+      "maleijds",
+      3
+    ]
+  ],
+  "top_cases": [
+    {
+      "year": 1753,
+      "inv": "8555",
+      "folio": "NL-HaNA_1.04.02_8555_0320",
+      "trigger": "gecondemneerd",
+      "richness": 11,
+      "crimes": [
+        "KORUPSI_PENYELUNDUPAN_PENCURIAN"
+      ],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK",
+        "RANTAI_KETTINGGANG",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Agtb",
+        "Jnlanders",
+        "Landsius",
+        "Simanigang van Tapakkie",
+        "Sinangarang van Tobo",
+        "Sitappon"
+      ],
+      "excerpt": ": van Rhijn, J„s J=sz Di boom, J: F: Landsius en H„k Slaver, /: in margine:/ Padang ter onser vergadering den 2„e Maart 1753 Vervolgens door zijn E: Agtb„e nog gecommu„ niceert zijnde dat seekere 4. Jnlanders na mers Sinangarang van Tobo, Sitappon en radja Mage van Priamang en Simanigang van Tapakkie, bij den Landrade gecondemneerd ware, den eersten over diefstal uijt een open„ staande huijs bij nagt, tot een geesseling en 15. Jarigen Kettinggang, den tweeden over steelen van Pluijm vee beneden seker woonhuijs en het Kwetsen van eenen sibanna die hem in zyn vlugtwilde ophouden, tot een geesseling en brandmerk, met bannissement uijt",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1708,
+      "inv": "8562",
+      "folio": "NL-HaNA_1.04.02_8562_0055",
+      "trigger": "gecondemneert",
+      "richness": 10,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "PERBUDAKAN_PELARIAN",
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK"
+      ],
+      "ethnic_status": [
+        "maleijds"
+      ],
+      "spacy_persons": [
+        "Eijland",
+        "Iusticieele",
+        "Sisouw",
+        "Slaaf Casar",
+        "dang Timaloua",
+        "den Chialoup"
+      ],
+      "excerpt": "je gem„ met p. Inmiddens heeft onsen resident op even waar reets post gevat genoemt Eijland post gevat, die ons bij sijn Letteren goede hoop tot een rijke Inoogst van rijst geeft, waarom wij den Chialoup de Meeuw derwaarts ter afhaal hebben gezonden, omme baros en aijerbangis Empassant van dat graan te voorsien, — rse gecondemneert Iusticieele betreffende is met het Kruijs gestraft eenen Silameh Lijfeijgenen van den Sergeant David van der Heijden over moord van zijn mede Slaaf Casar, voorts eenen Sima„ „dang Timaloua en ’t maleijds wijf Sisouw de Eerste met de koorde, de twee met geseling en brandmerk ende derde Insgelijx tot de ges",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1761,
+      "inv": "8569",
+      "folio": "NL-HaNA_1.04.02_8569_0126",
+      "trigger": "raad van justitie",
+      "richness": 10,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "Van Sumatra 's Westkust den 15 December 1761 in x„o 1757. met het schip Ouwerkerk van hier naar Batavia verzonden zyn. Bij de Raad van Justitie is eenelijk een slaaf over moord met d tast gestraft. één slaaf die over gepleegde moord aan een an„ „der slaaf, gevangen zat, doch zig met een stukje van een porcellaine piring, de buik bereeds open gescheurt hadde, schielijk ter dood gebragt, en een ander, als een mede Complice in de ketting ge klon",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1683,
+      "inv": "8589",
+      "folio": "NL-HaNA_1.04.02_8589_0198",
+      "trigger": "in de ketting",
+      "richness": 9,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "SPITSGAARDEN_CAMBUK",
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Claes",
+        "Coenraet degenaer",
+        "den hals onder de galq",
+        "ende brantmerck",
+        "ende geexcuteert",
+        "hendrik kemp"
+      ],
+      "excerpt": "d’ E Comp: dierwegen nader satisfactie soude moeten doen gaende hier nevens de stucken der procesen van de vonnissen over eenen mis dadiger Claes backer van Doornijck ter doot ende over een an deren Coenraet degenaer uijt ’t stigt muuster ter strop om den hals onder de galq met geeseling ende brantmerck ende 20 Jaren in de ketting te arbeijden uijtgesproken ende geexcuteert waer aen ons verder in aller eerbiedigheijt gedrae gen sijnde ons bij ’t schrijven van den E Eijlvins van den 29:e april comen te blijcken dat een slaef van de Weduwe van den overleden boeckhouder hendrik kemp tot poulo Chinco door de selve met voorkennisse ende",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1735,
+      "inv": "8530",
+      "folio": "NL-HaNA_1.04.02_8530_0092",
+      "trigger": "in de ketting",
+      "richness": 9,
+      "crimes": [],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK",
+        "RANTAI_KETTINGGANG",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Ian",
+        "asereee",
+        "den Eersten",
+        "den raad van justitte gcondemneert",
+        "kleijn van traarbag"
+      ],
+      "excerpt": "met name Ian naartijn kleijn van traarbag; en goseph Busso van verbi, die den 21: maij van hier gedeserteert, door de maleijers voor de rivier van Palangit agterhaalt. en vervolgens op den 8: Iunij door den raad van justitte gcondemneert ge„ worden zijn den Eersten in een gelfse„ „ling en bannissement voor vijf gaaren in de ketting, ende Caatste ineen geesseling asereee een brandmerk en om thien jaaren in de ketting aan 'sComp:s gemeene werken te arbeiden ge„ „lijk",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1757,
+      "inv": "8582",
+      "folio": "NL-HaNA_1.04.02_8582_0151",
+      "trigger": "in de ketting",
+      "richness": 9,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "RANTAI_KETTINGGANG",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "daart den Agtb",
+        "den scherpregter overgeleevert"
+      ],
+      "excerpt": "meent 121 Condemneert de gev„e Cisouw van Couboulien„ „ta:/ omme gebragt te werden ter plaatse daar men gewoon is de Crimineele sencentien te Executeeren en aldaar den scherpregter overgeleevert zijnde, aan één paal gebonden, met roeden op de bloote rugge strengelijk gegeeselt, en in de ketting geklon„ ken sijnde, daar inne 15 agter een volgende Jaaren adopus publicum sonder loon te anbeijden en van hier verbannen te werden ter plaatze daart den Agtb: raad van Politie verstaan zal moogen te behooren met Condemnatie van de gev„e in de kosten en missen van Iustitie; ontseggende t: verdere g’eyscht",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1758,
+      "inv": "8582",
+      "folio": "NL-HaNA_1.04.02_8582_0147",
+      "trigger": "in de ketting",
+      "richness": 9,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "RANTAI_KETTINGGANG",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Generaal der vereenigde",
+        "den Gevangen",
+        "den Scherpregter",
+        "den gev",
+        "ende Heeren Staaten"
+      ],
+      "excerpt": "ende Heeren Staaten Generaal der vereenigde neederlanden Condemneert den gev„e Simaloua van Padang omme gebragt te werden ter plaatse daar men gewoon is de Crimineele sintentie te Exccu „teeren en aldaar den Scherpregter overgeleevert zijnde aan een paal gebonden op de bloote rugge strengelijk gegeselt gebrandmerkt en in de ketting geklonken zijnde daar inne 15 agter een volgende Jaaren adopus publicum sonder loon te arbeijden mitsgaders van hier verbannen te werden ter plaat se daar het den Agtbaaren raad van Politie ver staan zal moogen te behooren met Condemnati tie van den Gevangen in de kosten en Missen van Justitie, ontseggend",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1729,
+      "inv": "8521",
+      "folio": "NL-HaNA_1.04.02_8521_0133",
+      "trigger": "raad van justitie",
+      "richness": 8,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN",
+        "POLITIK_RESISTENSI_LOKAL"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [
+        "niasser"
+      ],
+      "spacy_persons": [
+        "Simang djoejang",
+        "Tioedjoe",
+        "agtb",
+        "confesso",
+        "den gem",
+        "den raad van Justitie alhier"
+      ],
+      "excerpt": "agtb: nog over twee pauwse nagebonden gen:t tavia waards verson„ den in goede verseke„ ring Randja Padang en Simang djoejang, na de maal deselve alhier beschuldigd dog niet in confesso gekomen syn van met hunne vijandelijke landsgenoten het negorgtje soen„ gi lari in den brand te hebben gestoken, en daar„ om door den raad van Justitie alhier gecon„ denneert sijn om levens Lang in de ketting t' arbeijden, en dan nog een niasser genaemt Tioedjoe, welke over attentaat van Slaven„ die vergonder meer andere straffe, voor den tijd van vijf agter een volgende Jaren in de ketting om aan dechillidase mijnwerken te aerbeijden door den gem: r",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "inv": "8555",
+      "folio": "NL-HaNA_1.04.02_8555_0131",
+      "trigger": "gecondemneert",
+      "richness": 8,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Commandeur",
+        "Fiscal",
+        "Lieut= Visboom",
+        "Mara Hindo",
+        "Radja",
+        "den E. Manhaften"
+      ],
+      "excerpt": "ktens daarin gelegen hebben. — Laatstelijk door den Heer Commandeur ge= communiceert zijnde, dat zeekeren Radja Jndra mage uijt de Negorie Sigountour over altentaat van Moord aan den Pad=s Ponghul Mara Hindo door de Jnlandse re= genten tot een Geesseling en Braadmerk met een Bannissement uijt alle ’s Comp=s districten gecondemneert ware, wierd verstaan daar van deese aanteekening te houden, en in suppositie van volkomen bewijs die Sententie te approbeeren, als meede om tot het bijwonen dier Executie na gewoonten den E. Manhaften Cap=n Lieut= Visboom en E. Fiscal Claver te committeeren. — Aldus gedaan geresolveert en gearresteert ten",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1686,
+      "inv": "8491",
+      "folio": "NL-HaNA_1.04.02_8491_0256",
+      "trigger": "ter executie\ngesteld",
+      "richness": 7,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [
+        "HUKUMAN_MATI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Anth",
+        "Anthonij de Costa",
+        "agtb",
+        "den kranckbesoecken",
+        "gador verdestieusere",
+        "gedreijgt"
+      ],
+      "excerpt": "dragt, middeler wijle waren de oorlogs Orijgementen van de salappan Ensambelang kotas die gador verdestieusere en priaman gedreijgt hadden weder in Roocq verdivenen, Op den 21=e Septem. ist vonnis der 2 macassaren over 't wegvoeren der slaven &amp;amp;=a daags bevoorens ter dood gevoningt, behoorlijk gepronuncieert en ter Executie gesteld, welcke Copie stucken bij desen als vooren gesz: tot uEd=le hoog agtb. opergaen. En hebbenwe den kranckbesoecken Anth. gillik= En vrijburger Anthonij de Costa op hun versoeck mede toegestaen, omme eenige boomen in sComp.s thuijn ledigstaende, en waervan d’ EComp=e geen voordeelen treckt tottet sett",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "inv": "8525",
+      "folio": "NL-HaNA_1.04.02_8525_0188",
+      "trigger": "gecondemneerde",
+      "richness": 7,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [
+        "HUKUMAN_MATI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Tidooij",
+        "deeser rheeden",
+        "den 5",
+        "george gecommandeert"
+      ],
+      "excerpt": "cholten van den 5 febr pass„y niets zonderlings inhoudende, hebbende voorm: vaartuig bij zijne terug reijse het eijlandmas aangegierd ten incoop van een partij slaven voor den dienst der Ecomp:e — Donderdag „ 27 d.o niets voorgevallen Vrijdag „ 28 d:o vergadering van justitie en wierd deesen morgen een op den 25 deser gecondemneerde vrije masser Tidooij gen:t met de koorde aan de galge van het leven ter dood gebragt. heeden arriveerde deeser rheeden het en gese schip de king george gecommandeert door captn tellard",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "inv": "8555",
+      "folio": "NL-HaNA_1.04.02_8555_0225",
+      "trigger": "gecondemneert",
+      "richness": 7,
+      "crimes": [],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [
+        "maleijds"
+      ],
+      "spacy_persons": [
+        "E. Agtb",
+        "Eynde",
+        "Malim Mage",
+        "den Geeselpaal",
+        "den jnlandsen"
+      ],
+      "excerpt": "aat Exsaij tot 20: rds:, ten Eynde omme dus die finesses sig selfs te doen verlieden. indelijk wierd op communicatie van zijn E. Agtb=re, dat sekeren Maleijer Sabaro Zah' van Battahan over dieverijen het omverkappen van diverse vrugtdragende boomen op ’t Land van den Maleijds Koopman Malim Mage door den jnlandsen rade gecondemneert ware tot den Geeselpaal, met bannissement uijt ’s Comp=s districten, goedgevonden die sententie in suppositie van volkomen bewys te approbeeren mitsgaders",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1754,
+      "inv": "8582",
+      "folio": "NL-HaNA_1.04.02_8582_0216",
+      "trigger": "in\nde ketting",
+      "richness": 7,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [
+        "nias"
+      ],
+      "spacy_persons": [
+        "Aldus gesententieert",
+        "Aron van nias omme gebragt",
+        "den scherp"
+      ],
+      "excerpt": "der vereenigde nederlanden Condemneerende beijde gev: Simuij, en Aron van nias omme gebragt te Werden ter plaat„ „ze daar men gewoon is de Crimineele sen„ tentien te Executeeren en aldaar den scherp„ regter overgeleevert zijnde aan een paal gebonden met roeden op de bloote rugge Strengelijk gegeeselt gebrandmerkt en in de ketting geklomren zijnde daar inne vijf en twintig agter een volgende Jaaren ado„ pul Cubolicum te arbeijden met Condemnatie van de gev=n in de koste en missi van Justitie Aldus gesententieert ten Nederlans hoofd Comp toire Padang op Sumatras west Cuest den 5 en gepronuntieert den 10. December 1754 bij Thijmon Pi",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "inv": "8525",
+      "folio": "NL-HaNA_1.04.02_8525_0030",
+      "trigger": "raad van justitie",
+      "richness": 6,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [
+        "nias"
+      ],
+      "spacy_persons": [
+        "Inspicie van die verije",
+        "genaamt soethan Catti"
+      ],
+      "excerpt": "hip boukenroode naer batavia verzonden geweest zijnde zeedert middelen heeft weeten uijt te vinden om over bantem en bankahoulou weeder herw:t als ook de verclaring zijn ontweegen te keeren uijtwijsensde daarvan overgaande — belegt verklaaring: ook vaart thans mee de over„ een slaaf genaamt silche van nias die bij den raad van justitie op ’t versoek van nog gaat een gecon zijn lijfheer genaamt soethan Catti over donneerde maest manslaaf met brenger wegloopen en Inspicie van die verije /:uijtwijs=s deeses over 't hierneevens gaande extract uijt decrimine= le rolle:/ gecondemneert is om zijn leeven lang in de ketting aan ’s Ecomp geme",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1757,
+      "inv": "8582",
+      "folio": "NL-HaNA_1.04.02_8582_0206",
+      "trigger": "in de ketting",
+      "richness": 6,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "/:was geteekend:/",
+        "Ondensteyn Elias",
+        "niehe van beijde de gers"
+      ],
+      "excerpt": "Overgeleevert; zinde, aan een paal gebonden, strengelijk met Roede op de bloote ruyge gegeselt, gebrand. merkt en in de ketting geklonten werden, omme daar en een tijdt van vyf en twinstig agter een vol„ gende Jaeren ad opul: Publicam sonder Loon te arbeijden, met Condemnatie en niehe van beijde de gers in de kosten en missen van Justitie /:was geteekend:/ F V„n Ondensteyn Elias /in margine:/ Padang op Suma tras west Cust den 5„e",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1758,
+      "inv": "8581",
+      "folio": "NL-HaNA_1.04.02_8581_0034",
+      "trigger": "gecondemneert",
+      "richness": 6,
+      "crimes": [
+        "MORAL_SEKS_RUMAHTANGGA"
+      ],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [
+        "maleijdse"
+      ],
+      "spacy_persons": [
+        "Siebens",
+        "boudewijn",
+        "den barrang",
+        "maleijdse Coopman Pandite",
+        "verscheijde"
+      ],
+      "excerpt": "4 Siebens werd voor ses maanden gesuspendeert over zijn Eerloosen conduites — aan eenen aldaar op den barrang woonagtig zijnde maleijdse Coopman Pandite Southan gepleegde ge „weldenarijen aan seker vrouws Perzoon /: waar med voorn„ Pandito Southan in ondertrouw stond te treeden:/ en verscheijde die verijen gecondemneert waar tot de Chiapiteering met omvraage oft ware dat bij desen rade omtrent dat vonnis eenige bedenking tot alteratie zoude mogen vallen, wierd verstaen die sententie in suppositie van volkomen bewijs bij den landraad aldaar Conform ’t genoteerde bij t daer nevens mede ontfangen briefje van gem„ boudewijn",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1767,
+      "inv": "8569",
+      "folio": "NL-HaNA_1.04.02_8569_0125",
+      "trigger": "in de ketting",
+      "richness": 6,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI",
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Fiscaal",
+        "zijne sustenue"
+      ],
+      "excerpt": "Van Sumatra 's Westkust den 15 Dcember 1767 dewijl zij, volgens zijne sustenue daar door van ’t ongeluk der Bougineezen oorzaak waren, dat ze daarom ook verdienden, met de strop om de half onder de galg ten toongesteld voorts gegeeselt, gebrandmerkt, voor 25 jaaren in de ketting ge„ „klonken, en verzonden te werden. Nu is het volgens ons gering gevoelen zeker dat als die slaa„ „ven wezendlijk verleid zijn, zij dan onmogelijk voor de oorzaak van ’t ongeluk der verleiders gehouden kunnen werden. Bijgevolg schijnd het ons ook toe dat schoon de harde eisch van den Fiscaal bij ’t daar",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1780,
+      "inv": "8578",
+      "folio": "NL-HaNA_1.04.02_8578_0088",
+      "trigger": "in de ketting",
+      "richness": 6,
+      "crimes": [],
+      "punishments": [
+        "RANTAI_KETTINGGANG",
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "daar en boven nog in de ketting geklonken, en verbannen te worden, en dat verschil ook niet toerijkende is, om de onkosten hunner vaer„ „thuijgen die zij daar toe moeten houden goed te maeken. Egter is het onmoogelijk, dat zulx in de Eerste drie Jaeren volkoomen aen de verwagting van de Heeren en Meesters zal voldoen, dewijl meest alle",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1686,
+      "inv": "8491",
+      "folio": "NL-HaNA_1.04.02_8491_0220",
+      "trigger": "in de ketting",
+      "richness": 5,
+      "crimes": [
+        "POLITIK_RESISTENSI_LOKAL"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Dienaer van den sultan vanjndrapaura",
+        "commandeur",
+        "panglima",
+        "radja",
+        "vaertuijg",
+        "vaertuijgh onso"
+      ],
+      "excerpt": "s, mitsgaders een Dienaer van den sultan vanjndrapaura met een Engelstn vlag op een vaertuijg tot poulou chinco aengecomen, En van daer aen den commandeur tot troussang gerenvoij„ zonder nade sijne wederim gedemitteerd off terug gesonden tewerden, met confiquatie van vaertuijg en maleijers voor d’Comp=e doende deselve in de ketting kenken, om dat D:o vaertuijgh onso vijanden toebehoorde, overwelckers eerste Proceduuren soo door panglima radja als andere maleijns ons tevooren gecomen zij; dattet huwelijk scheijden bij meijn„ Eedige bondbreuck, en agterhaalen der vrouwen en middelen, bij de wachometaanen stand grijpt, onper„ mindert",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1706,
+      "inv": "8499",
+      "folio": "NL-HaNA_1.04.02_8499_0142",
+      "trigger": "fiscaal",
+      "richness": 5,
+      "crimes": [
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Ed",
+        "Ed.e agtb",
+        "Egbert",
+        "Jan heemskerk van beest",
+        "Jsbrand Jndius",
+        "Jtem"
+      ],
+      "excerpt": "port gedaan door den E. pieter backer aan sijn p„le vervan„ ger den adsistent Egbert backer Zal:r op Chinco en den transport van’t Compt: baros aan den Ad: „sist:t en tegenwoordigen resident aldaar Jsbrand Jndius, gedaan, door den ondercoopm: hend„k dissel„ en transporten brink, Jtem de afgeslotene reek:s van den gew: fiscaal benevens reek: Jan heemskerk van beest, en den adsistent francois nessing der gesuspendeerden vaardrager lebremke, en gedepor„ teerder sergeant nieuw kerk. waar mede &amp;amp;.a (:onderstond) hoog Ed:le groot agtb: welwijse voors: ende seer genereuse onse gebiedende heeren: uE Ed.e agtb: onderdanige, en trouwsc",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1731,
+      "inv": "8524",
+      "folio": "NL-HaNA_1.04.02_8524_0034",
+      "trigger": "gecondemneerd",
+      "richness": 5,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "den koning van seranti",
+        "den titutie",
+        "ponghoulous",
+        "vande de moordenaars"
+      ],
+      "excerpt": "erdeeld geworden is — oom van een der moordenaars gedeeld heeft, gelijk sulx omstandig verhaald word in een Chincose briev vande de moordenaars zijn 24 Julij soo mede dat men de moordenaers niet had„ niet te agterhalen geweest de kunnen attrapeeren, maar dat het koningtje den koning van seranti was met zine Longoulous gecondemneerd inberes„ van siranti met zijn ponghoulous benevens den titutie van dien buijt en 500 rd=s boete gem Cattisoethan (om dat zij deverdeeling geto„ om nevenstaande redenen lereerd, en kennisse van de moord hadde/ op Chinco waren gecondemneerd tot de restitutie van de boven gem: 1600 rijxd:s en daar en boven i",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1731,
+      "inv": "8524",
+      "folio": "NL-HaNA_1.04.02_8524_0104",
+      "trigger": "gecondemneerde",
+      "richness": 5,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "den goede aftrek",
+        "den raad van Iustitie",
+        "den tyd van"
+      ],
+      "excerpt": "resteerde malijer kattij soethan te doen overvoeren als mede zoo veel staven ijser en zoo veel yser als dat Lang Plat als op Chinco nog gemist kunnen worden. Comptoir gemist kan worden zynde door den goede aftrek van dat metael hier by de pakhuijsen niets meer in voorraed Een maleytsche slaaf genaamd moeda berlang Een gecondemneerde slaav en slavinne in de ketting naar baror benevens zijn wijff met name Sibakouw op den 14 versonden deser door den raad van Iustitie gecondemneerd zynde om den tyd van drie Iaren inde ketting aen sComp=s gemene werken voor de kost te arbiden zoo is bij de Leeden deser vergadering Secuurst En raadsaamst",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1731,
+      "inv": "8524",
+      "folio": "NL-HaNA_1.04.02_8524_0642",
+      "trigger": "gecondemneerde",
+      "richness": 5,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "HUKUMAN_MATI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Donaordag",
+        "Van Sumatras",
+        "den raad van Justitie deeser",
+        "staet Heeden"
+      ],
+      "excerpt": "Van Sumatras W„t Cust onder d„o 30:e 8ber: 1731. Woensdag den 18:e Julij Vergadering van Justitie waarweede, 4 agterhaalde en op den 14:e deeser terpynbank gecondemneerde mattroo„ sen ter dood wierden gevonnist gelijk by het geveynsden van den raad van Justitie deeser Custe tezin op de Cromineele rolle: saken Donaordag 19:' d:m Politique vergadering waar in over soodanige gebesoigneerd is als in het resolutieboek aangeteekend staet Heeden arriveerde van Priaman de pant Ch",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "inv": "8555",
+      "folio": "NL-HaNA_1.04.02_8555_0174",
+      "trigger": "gecondemneert",
+      "richness": 5,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "E. Agtb",
+        "Sitadja van Ticou",
+        "Tan Malipoete",
+        "den Jnlandsen",
+        "dieverije",
+        "gecommuri= ceert"
+      ],
+      "excerpt": "beide van ƒ9 en 11: tot ƒ13 den eersten voor vijf en den laatsten voor drie Jaren van heden af: Eijndelijk door zijn E. Agtb=e gecommuri= ceert zijnde dat sekere 2: maleijers Tan Malipoete van Pakkandangan en Sitadja van Ticou, Verpandeling van eenen alhier woonagtig sijnden Orang Caija senga, door den Jnlandsen rade gecondemneert waren den eersten over menschen diefte en moord tot de Capiteering en den laatsten over dieverije tot een Geesseling en brand= merk met een vijfjarigen ketting gang in dienst van voorm: zijnen meester af 't ware dat bij desen rade dierwegens eenige bedenkingen souden mogen valen. werd verstaan beide die P",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1735,
+      "inv": "8530",
+      "folio": "NL-HaNA_1.04.02_8530_0093",
+      "trigger": "sententie",
+      "richness": 5,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN",
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [],
+      "ethnic_status": [
+        "chineesen",
+        "nias"
+      ],
+      "spacy_persons": [
+        "Louw pouanke",
+        "den 23 Iunij",
+        "den Chineesen",
+        "den hollandschen mandadoor",
+        "den onderstuurman",
+        "leevendig"
+      ],
+      "excerpt": "keijser den hollandschen mandadoor over de kalk branders, en een matroos vermoort te hebben, de vlugt genoomen hadden en door den onderstuurman krijgsman op mas weder om was ingekogt, gevannist hebben om met gloeijende tangne geneepen, en vervolgens leevendig gerabraakt te worden, welke eijge staaf ook door een andere sententie van den 23 Iunij, ge„ „oeffent is aan twee slaven van den Chineesen steenbakker Louw pouanke met namen silaride en stannako die op het vaartuijg, daar zij van nias mede herwaards gebaerd wierden, het vermoorden van alle de daar op bescheide zeevarende bestemt dach door",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1736,
+      "inv": "8530",
+      "folio": "NL-HaNA_1.04.02_8530_0442",
+      "trigger": "raad van justitie",
+      "richness": 5,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "/:welke laaste",
+        "den ontfangst"
+      ],
+      "excerpt": "nog geen eijsch voor 't jaar 173 7/5n hebben gedaan ons ook niet hebben afgeschreven; op den 17:' Iulij 1731: hebben: wij uE miet de pantjalling de pinpter blaem toege„ zauden der maleytsen Lijfeijgen moeda Barlang, en desselfs wijf sicabouw /:welke laaste (zedert gesturven isJam aldaar, volgens het ge„ wijsde van den raad van justitie de dato 14: Iulij des gemelden jaars den tijd van drie jaaren in de ketting aan de gemeene werken zonder loon te arbeijden, en dewijl voor of kort na den ontfangst deeses gem: tijd geExpireert zal zijn, werd uE: gelast voorn: slaaf weer te largeeren en met het Eerste vertrekkende vaartuijg naar herwaa",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1739,
+      "inv": "8539",
+      "folio": "NL-HaNA_1.04.02_8539_0218",
+      "trigger": "gecondemneerd",
+      "richness": 5,
+      "crimes": [
+        "POLITIK_RESISTENSI_LOKAL"
+      ],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Extract Resolutien",
+        "Susanna Catharina",
+        "den Raad van Iustitie",
+        "den p",
+        "den scheeps-timmerman",
+        "dese Cust"
+      ],
+      "excerpt": "lijk d’ Engelsen practiteeren, van dese Cust te versenden, mitsgs: vier affgestraffte van de Chialoup De Susanna Catharina, dewelke over gepleegde rebellie en ascurantie tegen haar Gesaghebber, bij vonnisse van den Raad van Iustitie van de rhee hebben geloopen, vervolgens gelaarst, en in 2. maenden boete profisca zijn gecondemneerd, waarvan de voor„ „naamste belhamels als den p„l ondermeester en bootsman tot mattroosen zijn gedeporteerd, gelijk dat uw Hoog Edelhedens bij nevensgaande Extract Resolutien en overgaande Iustitieele stukken omstandig sal komen te blijken, dog den scheeps-timmerman, welke mede onder dit getal geweest is,",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1744,
+      "inv": "8546",
+      "folio": "NL-HaNA_1.04.02_8546_0050",
+      "trigger": "in de ketting",
+      "richness": 5,
+      "crimes": [
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Bouginees",
+        "Ed dispog",
+        "Eerbied b'antwoord",
+        "regenten"
+      ],
+      "excerpt": "te largeren Wijders gaan nog per desen bodem over een ge„ deserteerde Bouginees, en 6 maleijers die om benevens een bouginees en 6 malijers. haare schelen en dieverijen op versoek der regenten en Condemnatie der Inlandsche vergadering ter dispositie van UW Hoog Ed: groot agtbr: in de welke ter uw Hoog Ed dispog sitie in de ketting werden ketting werden versonden. thans uw Hoog Ed: groot versonden agtbr: seer gehonoreerde letteren in alle Eerbied b'antwoord hebbende sullen wij hier nog moeten noodsakelijkheijd om ein germaten de ordres van uw Hoog Ed=s: te overtreed bij voegen dat schoon wij volgens onse pligt in alles de hoog g’agt",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1749,
+      "inv": "8550",
+      "folio": "NL-HaNA_1.04.02_8550_0106",
+      "trigger": "gecondemneert",
+      "richness": 5,
+      "crimes": [
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "den Eenen",
+        "den meede",
+        "uijt Consteert",
+        "uijt den bondel"
+      ],
+      "excerpt": "nde heeft het gevelde vonnissen ten de selve ’t schrijfwerk ook menigvuldiger gemaakt gelijk „Een hoofdplaatse: uijt den bondel dier papieren onder N„o 12: kan blijken, en waar uijt Consteert dat wij op den 4: Junij A„o pass„o een madagasearse ’s EComp„s manslaav gen„t Lemoura over ’t quetsen van den meede slavin lijs gecondemneert hebben, omme gegeeselt, en voor drie jaaren in de ketting geklonken te werden, gelijk ook op den 2: october: dessel„ „ven jaers drie boug„s zoldaten over desertie van ’t Comp„t Baros verweesen zijn, den Eenen als d’aanvoerder en verlijder der twee andere ter galge den 2„de als mede zijn geweir mede genoom",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1757,
+      "inv": "8561",
+      "folio": "NL-HaNA_1.04.02_8561_0054",
+      "trigger": "gecondemneer",
+      "richness": 5,
+      "crimes": [
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Cupido",
+        "Louis",
+        "Taa",
+        "bescheijdene valbert verzockt",
+        "den Eerstgem",
+        "den mattroos"
+      ],
+      "excerpt": "randmerk en vijf en twintig Iarigen ket„ „ting gang, en de twee laaste, ieder tot een gusseling, en vijf Taa„ rigen ketting gang, waar van den Eerstgem: Cupido reeds p=r Sparinrijk verzonden is, en de twee anderen alhier aan de gemene werken g’emploijeert werden en Eijndelijk den thans overvaarende mattroos herma, een gecondemneer „den mattroos vaart nus Louis, meede over desertie 1074 van adjerhadja, met ses van zijne medemakters, met een geeseling, en vijf Iarige kettin„ gang, alles volgens den thans overgaande Iustitieele papieren waar aan ons kortheijds halven in eerbied refereeren Onder de alhier bescheijdene valbert verzockt o",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1765,
+      "inv": "8571",
+      "folio": "NL-HaNA_1.04.02_8571_0130",
+      "trigger": "sententies",
+      "richness": 5,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN",
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [],
+      "ethnic_status": [
+        "europeese"
+      ],
+      "spacy_persons": [
+        "Desertie",
+        "Edelens"
+      ],
+      "excerpt": "e volgen, in hoopen van in deesen aan uw hoogedelens g’eerde ordres te hebben voldaan zo gaan wij over tot De Justitieele zaken: welke ’t zeedert ons laast verslag dier aangaande alhier zyn voorgevallen, en waar„ „omtrent wij eerstelyk de vryheid gebruyken, uw hoog Edelens onder N„o 15. aan te bieden, de procedures en sententies tegens de met brenger deses overgaande twe gecondemneerde Mattroosen, en een slaven Jongen, die alhier na de Hout„ „baaij verweesen is en aldaar voor de kost dienst doet om dat hy met op gem: twe Europeese mattroosen zig mede aan dieff stal en Desertie hadde schuldig gemaakt, gelyk zulx dan alles breedvoeng",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1768,
+      "inv": "8574",
+      "folio": "NL-HaNA_1.04.02_8574_0202",
+      "trigger": "in de ketting",
+      "richness": 5,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Jaere voormeldte",
+        "Kinaleij",
+        "Roeland Pale / J"
+      ],
+      "excerpt": "de kek den gepleegden Moord van den sergeent Jahn, geen deel hadden ting va Batavie en dat alleen den kunnen lasten was dat ze onder zoutken te senden &amp;amp;=a Kinaleij gedient hadden zoo wierd na deliberatie hier over goed gevonden en verstaen, de zelve met voorsz: berigt en bijlaegen ven t schip t Hluijsve Roede in de ketting na Batavia over te zenden, ter vispositie van Haer Hoofd=s /onden stondt/ Aldus Gedaan, geresolveert en g'arretteert in ’t Needer lands Comptoir te Padang op Sumatraas westkust ten daage maend en Jaere voormeldte. / was geteekent/ H: V: Staveren / Roeland Pale / J=r s=t w Vicolai J: Ohrentrout / A=m F: Ad",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1770,
+      "inv": "8576",
+      "folio": "NL-HaNA_1.04.02_8576_0215",
+      "trigger": "gecondemneerd",
+      "richness": 5,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "aen den Jnlandse Regente",
+        "affslaen",
+        "den moordenaer"
+      ],
+      "excerpt": "erzoeke dat g’Essa„ ijeerd en mij p=r brenger deezes dies gehalten vermeld mag werden. volgens uwel Edele g’eerde ordre hebbe d’ bewuste ge„ vangen aen den Jnlandse Regente overgeleeverd. D'wel„ „ke den moordenaer Siemoesan op den 8: deezer 't: hoofd hebbe laeten affslaen en sipedanden tot een boete van twintig rijxd„ gecondemneerd Soctan",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1780,
+      "inv": "8578",
+      "folio": "NL-HaNA_1.04.02_8578_0024",
+      "trigger": "fiscaal",
+      "richness": 5,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN"
+      ],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Fiscaal",
+        "desselvs Casfers",
+        "uijt"
+      ],
+      "excerpt": "4. den 8:e Januarij 1780. gehouden zyn het Eerste en over alle andere den brand opstraat overluijd uijt te roepen en zulx op een boete van 20 zware Reped„t ten behoeven van de armen Art=en 13. Den geweldiger van den Fiscaal nevens desselvs Casfers zal gedurende den tijd dat men bezig is den brand te blusschen 5 nauwkeurig moeten oppassen dat niemand op de slangen der brandspuit komt te treden off dezelve aan stukken brijden, maar zullen ge„ houden zijn om de gene die zij bevinden, dat komen te doen dan wel rets anders werkstellig",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1683,
+      "inv": "8589",
+      "folio": "NL-HaNA_1.04.02_8589_0539",
+      "trigger": "fiscaal",
+      "richness": 4,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN",
+        "POLITIK_RESISTENSI_LOKAL"
+      ],
+      "punishments": [],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Herbert",
+        "bolleasses van balck",
+        "den Heer",
+        "den eenen",
+        "fiscaal",
+        "uijt onse"
+      ],
+      "excerpt": "loop wel de Helft van ’t volck van dit scheepje, en oock het groote schip Herbert voor bellesoor zoude wesen overleden, derhalven sterck zouden aanleggen om onse matroosen in Haren dienst aante locken, gelijck oock Reets hebben gedaan, zijnde twee der zelve die bij d’ omse in en omtrent hare logie zijn gesien door den fiscaal d=r pan vrouwing en ecretaris uijt onse naam van den Heer agent hadjes terug versogt, gelijck oock aanstonts zijn overgelevert, den eenen is van de Rheede, en strengelijck gelaarst te werden, gevonnist, maar den anderen bolleasses van balck om dat boven het wegloopen nog 150: ducatons schelmagtig hadde gestoole",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1707,
+      "inv": "8499",
+      "folio": "NL-HaNA_1.04.02_8499_0247",
+      "trigger": "gecondemneert",
+      "richness": 4,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Caspar warnaar",
+        "den gewesen",
+        "den raat van justitie alhier",
+        "sijn"
+      ],
+      "excerpt": "d Van Sumat:s W:t Cust den 11=en Januarij 1707 en den gewesen sergeant Caspar warnaar dewelcken door den raat van justitie alhier over sijn gepleegde dieffstal en andere onbehoorlijckheden gecondemneert is inde ketting adopus publicum te arbeijden, daar 't VEd„le agtb: sullen believen goet tevinden, als mede 13: inlandse militairen uijt ons taalrijck inlants garnisoen en een weeskint zijnde een dogtertje van een overleden geweldiger alhier, voor het welcke deweesmeesteren alhier hebben versogt om per ’s",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "inv": "8525",
+      "folio": "NL-HaNA_1.04.02_8525_0029",
+      "trigger": "raad van justitie",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI"
+      ],
+      "ethnic_status": [
+        "europees"
+      ],
+      "spacy_persons": [
+        "den 10e",
+        "den raad van justitie deezen delinquant",
+        "den raad van justitie heeft"
+      ],
+      "excerpt": "en vrije zwa gewoor dat hij er hout daar op masser zoodanigen forsen stoot met de vuijst gestorven is in zijne linkerzijde toegebragt, dat deesen europees een half uur daarnaar is komende overlijven, enwijl bij opening in visitatie van dit doodelichaam de milt op drie plaet „zen gescheurt bevonden wierd, zoo heeft den raad van justitie deezen delinquant op den 25 maart tot de galg gecondemneert, wel den raad van justitie heeft den vader op ehangen kessententie op den 10e daaraan volbragt e is. — Uijt 't rapport des opsienders van de timmer werf ende twee stuurl Goossen willemsz aanwijsing der on„ herstelbare toestand van de losboot",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1733,
+      "inv": "8528",
+      "folio": "NL-HaNA_1.04.02_8528_0028",
+      "trigger": "raad van justitie",
+      "richness": 4,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "den raad van Justitie op den",
+        "deser levendigh",
+        "stux"
+      ],
+      "excerpt": "stuur„ een der moordenaarsman maarten pietjerse Een raan die seven is weer ingekogt herw„s geb: En op genaamt silen ofte badjiloe bij geval weder 10 zijn confessie hier op den 3„' xber is ingekogt En gevanckelijk herwaards g'executeert. gebragt die dan ook op sijne vrij willige confessie agtervolgens 't vonnis van den raad van Justitie op den 3„e deser levendigh geleede draakt is, naar dat bevooleys desselfs regterhand met Een gloijende lang afgeneepen was, buijten opgemelde vlugt dier seven E: comp:s slaven sijn moordenaars zijn op den 1. Junij noch vijf op den 7„' junij wes gelopen En is nooit stux andere waar van men sedert noch",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1739,
+      "inv": "8521",
+      "folio": "NL-HaNA_1.04.02_8521_0037",
+      "trigger": "sententie",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [
+        "maleijdse"
+      ],
+      "spacy_persons": [
+        "Titta",
+        "agtb",
+        "camphur",
+        "den raad van Justitie alhier",
+        "moharadja mada"
+      ],
+      "excerpt": "- - - - d=o - - - - „. „ bongsoe 1. bondel camphur 5. koeken bensuin J„ „ pas schat 1. koek do - - - -„ - - „ moharadja mada - - „ - - „ Titta maeda 1. d=o - - - d=o „ . . maharadja Lela 1. d=o - - - - d=o - - - 1. d=o - - - d=o - - - - „ pongoula hackim „ mage vande 1. d=o - - - d=o. met brenger deseslaat men volgens sententie van den raad van Justitie alhier, ter g’eerde dispositie van uwEd: hoog agtb: in de ketting over„ varen drie maleijdse vagebonden drie maleijdse deug„ met",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1740,
+      "inv": "8549",
+      "folio": "NL-HaNA_1.04.02_8549_0122",
+      "trigger": "gecondemneerden",
+      "richness": 4,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "POLITIK_RESISTENSI_LOKAL"
+      ],
+      "punishments": [],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "den zelven pr",
+        "regenten",
+        "srlegte obervanci der Chincose bediendens"
+      ],
+      "excerpt": "j tot onze uijterste verwondering te blyken de weynige attentie en srlegte obervanci der Chincose bediendens in het na leezen Onser brieven opvolginge onser daar ingegeene Ordres alsoo sij bij Evengem:e Letteren op haar voordragen om ingevolge het versoek der zillidase regenten sekeren door hen over dieveri tot slaaff gecondemneerden malijer voor de E: Comp„e voor R„s zo aan te neemen van Ons ten antwoord gekreegen hebben„ de dat D: E: Comp„ niet gewoon is schelmen en dieven te koopen maar dat sy Lieden namentlyk de zillidade regenten:/ soo Lange in de Kettingkom den bewaaren tot men den zelven pr„ Scheeps",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1750,
+      "inv": "8552",
+      "folio": "NL-HaNA_1.04.02_8552_0630",
+      "trigger": "gecondemneert",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [
+        "niassers"
+      ],
+      "spacy_persons": [
+        "Th"
+      ],
+      "excerpt": "r 1750: verwijderinge tussen deese twee volkeren soo groot geworden was, dat de niassers die van Boluara gedreijgt hadden met de Wapenen te willen attaqueeren, dog waar over zij zoo wel als over derselver halstarrige ongehoorsaamheijd, en ont= recking van hunne billijke subordon= naatie door bovengem: gecommitteerdens gecondemneert waren in eene amende van 5 Th: goud ofte 100 rd:s, waar meede par= „theijen zig dan te vreeden hielden en selfs door de gecondemneerdens twee dagen daar na de helfte van die boete voldaan wierd, met belofte van d’andere helft binnen weinige daagen insgelijks te sullen betaalen, in tusschen welke tijd zig",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1757,
+      "inv": "8582",
+      "folio": "NL-HaNA_1.04.02_8582_0042",
+      "trigger": "in judicio",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "TORTUUR_PIJNBANK"
+      ],
+      "ethnic_status": [
+        "maleijds"
+      ],
+      "spacy_persons": [
+        "Judicio",
+        "Simadan",
+        "Sisouw gedateert",
+        "den meerm",
+        "den voorn",
+        "meij"
+      ],
+      "excerpt": "Justitie geExhibeert op den 4 deesen Ca I. Notul ofte aanteekening gehouden in Judicio, omtrent het voorgevallene bij de tortuur van den meerm gev=e Simadan op den 5„de en 6„de deeser. G: gerecolleerde Confesse vant voorsz: maleijds vrouws= „ persoon Sisouw gedateert 9„de mei deeses Iaars, — van den voorn: maleijer Simalou — „ H: gedateert 1=e meij A„o Pujus „ Trimineelen Eijsch en Conclucie d",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1758,
+      "inv": "8581",
+      "folio": "NL-HaNA_1.04.02_8581_0060",
+      "trigger": "fiscaal",
+      "richness": 4,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Elias den",
+        "Fiscaal",
+        "Jacob van oudensteijn",
+        "commandeur",
+        "den 15 Iunij",
+        "den Jnlander"
+      ],
+      "excerpt": "te recommandeeren geen behoor„ „lijken middelen onbesogt te Laten om den Jnlander tot ’t stampen van rijst te annimeeren alsoo gee„ padij maar rijst geEijscht werd en waar toe in tussen Comp„s slaven kan gebruijken dog binnen de forte wijl Edpappeerende voor desselfs reek:d zal blijven, Verder door den onderCoopman en Fiscaal M„r Jacob van oudensteijn Elias den commandeur en raad. vertoont hem de nodige bewijzen quaame te ontbreeken om te kennen voortvaren in ’t Proces Crimineele van den moord aan Een slaaff waer van: den resid„t in zijn brieff van den 15 Iunij gewaagd en welkers gesuspecteerde dader thans alhier in hegtenis is sitt",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1760,
+      "inv": "8567",
+      "folio": "NL-HaNA_1.04.02_8567_0009",
+      "trigger": "crimineele proces",
+      "richness": 4,
+      "crimes": [
+        "PEMBUNUHAN_KEKERASAN",
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [],
+      "ethnic_status": [],
+      "spacy_persons": [
+        "Continueerende",
+        "Jan Keijsscher",
+        "Jan Keijsscher N",
+        "Jan Simonsz",
+        "Jare",
+        "Joseph Wiro"
+      ],
+      "excerpt": "wel gem: haar Hoog Edelens 3. dupplicaat secrete d=o door en aan als ooken gedateerd „ 20. passato „ 4. Een bondel positike ordres kanden Jare 1734. tot a=o 1759. „ 5. twee bondels Copia frimineele papieren rakende de procedures Contra den Quartier= =meester Jan Keijsscher C: S: over moord en desertie. „ 6. Een bondel Crimineele proces papieren Contra de Mattrosen Joseph Wiro en Jan Simonsz: relative tot voorn: proceduires van gem:d Jan Keijsscher N: 7. =o Continueerende de proceduires Contra sekere.",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1761,
+      "inv": "8569",
+      "folio": "NL-HaNA_1.04.02_8569_0123",
+      "trigger": "raad van justitie",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [
+        "nias"
+      ],
+      "spacy_persons": [
+        "Frederiks",
+        "den Raad van Justitie"
+      ],
+      "excerpt": "e bijeenkomst op den 13„en November 1760 op rederikzen Mertsz verzoeken om de restitutie presenteerden het Hoofd der Militie Frederiks, en van haare slaaven de Essaijeur Merst aan ons een Request waar bij zij te kennen gaaven: Dat twee van haare slaaven in naame P„lo Chinco en Wygo, beide van Nias in A„o 1757 door den Raad van Justitie hier gevon= „nist waren, om gegeesseld en in de ketting geklon„ „ken zijnde, 12 jaaren aan de gemeene werken te ar= beiden; dat dit vonnis ook, aan haar ter uitvoer gebragt",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1768,
+      "inv": "8574",
+      "folio": "NL-HaNA_1.04.02_8574_0020",
+      "trigger": "fiscael",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [
+        "boegineesen"
+      ],
+      "spacy_persons": [
+        "Cassa",
+        "Pieter",
+        "Sieben van Baros",
+        "den Boeginues",
+        "uijt den „"
+      ],
+      "excerpt": "fs komste van Batavia alhier, Resolutie van 24 Septemb: 1768. — Den opneem en Transporte van de groote geld Cassa gedaan. gelijk ook 2 transport van de 138 „ weeskamen 1 Jnsgelijks van de kerk en arm gelden 6 Resumptie van een Barosbriefjen Pieter te gelasten om reeden van den „ geringen Jnsaam te geeven &amp;a Den 6: fiscael van t neevenstaende nopens den Boeginues Dulantjol 139 kennisse te geeven boven de bepaaling op Baros zijnde E boegineesen, des doenlijk te rug te „ zenden „ De gagie van neevens gem: overleedene te lasten affschrijven „ „ Sieben van Baros verlost en uijt den „ 340 dienst ontslagen Deen Boekhouder Bastenkz inde",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": null,
+      "inv": "8575",
+      "folio": "NL-HaNA_1.04.02_8575_0074",
+      "trigger": "gecondemneer",
+      "richness": 4,
+      "crimes": [],
+      "punishments": [
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [
+        "bengaalen"
+      ],
+      "spacy_persons": [
+        "Abraham woutenszon",
+        "Ian Jansen",
+        "adjerhadja g’aprahen",
+        "den raad van Iustitie",
+        "den tijdt van seeven Jaaren",
+        "sjeeg Nazier"
+      ],
+      "excerpt": "erk van amster „dam, Abraham woutenszon van Coeverden, Ian Jansen ten komp: van groningen en sjeeg Nazier fata mar„ meth van Bengaalen, van hun bescheijden Bodem ’t huijste Boede gedesseerkte adjerhadja g’aprahen„ 6 zijn door den raad van Iustitie als besijden deert, en alhier door den raad van Iustitie gecon„ vermeld gecondemneer edemneert zijn, d’eerste om van hier na het Eijland edam verbannen te worden om aldaar den tijdt van seeven Jaaren voor de kost en kleederen in de lijn„ „baan te werken, de tweede van 's gelijken voor den tijdt van drie Jaaren en de derde aditem voor den tidt „gaan Deeses need. „batie van de met aan resot",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1686,
+      "inv": "8491",
+      "folio": "NL-HaNA_1.04.02_8491_0093",
+      "trigger": "fiscael",
+      "richness": 3,
+      "crimes": [
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [],
+      "ethnic_status": [
+        "soldaat"
+      ],
+      "spacy_persons": [],
+      "excerpt": "n Luijten=t en p=l fescael Hendrik de Jong dato 16=en februarij Jongst leden, aen wien wy een manmoedig wacker soldaat mitsgaders ervaren ’scomp=s dienaer en lit uijt onsen raadt verlooren hebben, bij provisie op uw hoog Ed= nader ordre en goed vinden (behoudens ’t waernemen vande guarnisoen boecken) jn gem=te 9=t van fiscael is aengesteld, sijnde mannen van vereijste capaciteijt en bequaemheijt, en d’ eerste een lit uijt onsen raadt beijde persoonen waer van d’ EComp=e nog lange/ en goede diensten soo wij verhoopen zullen konnen trecken En derhalven versoecken wij seer nedrig dat der selver requesten bij uEd=le inagtgenomen, en hae",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1686,
+      "inv": "8491",
+      "folio": "NL-HaNA_1.04.02_8491_0147",
+      "trigger": "fiscael",
+      "richness": 3,
+      "crimes": [
+        "PERBUDAKAN_PELARIAN"
+      ],
+      "punishments": [],
+      "ethnic_status": [
+        "bengala"
+      ],
+      "spacy_persons": [],
+      "excerpt": "Van Sumatras westCust den 10„' octob 1686 N„o 16 Copie berigt door den resident tot troussang s=r panlus bolck wegens de bejegening van radja dialeer tot chinco in dato 10=en Septemb 1686 Seductie door den fiscael deser commande„ 17 — rije opgesteld, nopende de oneenigheijt tussen de mijns opperhoofden s.r Adampen end’ Vogel de dato 26=en aug.o deses Jaers. stucken der proceduren van den fiscael deser 18 Cult, tegen christina van bengala geExecu„ teerde overtombrengen van een harer slavinne onder haer apart regilter de d",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1686,
+      "inv": "8491",
+      "folio": "NL-HaNA_1.04.02_8491_0253",
+      "trigger": "fiscael",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "van dit Commandem„t ontslagen is, en daer voor niet verder en behoeft teverantwoorden met protestatie &amp;amp;=a dus warende Eijgenwoorden van d’E van mechelen als largo bij zijn E: ingegeven geschrijft Comt teblijcken, waer toe ons voor soo verre onderdanig refereren Den 16=en September na het avond gebeth goff den fiscael S=r Cornelis debries een req=t in raade over niet versoek dat 17 persoonen daer in voormeld miet nae Batavia mogten vertrecken om redenen als hier vooren aengehaelt, en in gem=te Reg.s breeder uijtgedruckt staen, waer op d’E van Mechelen sijn entiment daer op afgevraagd sijnde antwoorde en zeijde dat tegens de",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1687,
+      "inv": "7619",
+      "folio": "NL-HaNA_1.04.02_7619_0733",
+      "trigger": "gecondemneerden",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "e handen vervallen, en van sillidaal hooggel: waeren, sulx 'tselve wel wat meer als 2 maenden gagie en 320 rx.s daar men dien ouden man mee tevreden heeft gestelt, in plaets vang00. rx.s die hij tot vergoeding van sijn geleden schade hadde gepretendeert, gemeriteert heeft, over welke civiele boete en uijtkering danden gecondemneerden wood schieten van dekelts soontie werd aengods lieut.t anthonij anthonijse niet en heeft te wandanken, maer wie sal nu het soontie van den selven sirre-narra, dat wijverstaen indewracke ove furie doodgeschoten tesijn, aende vader vergoeden, en die misdaet na behoren boeten. t is te beclagen dat wij sulk",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1705,
+      "inv": "8498",
+      "folio": "NL-HaNA_1.04.02_8498_0193",
+      "trigger": "gecondemneert",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "n die van soutan maas, en malincaija. priaman hier vooren gemeld, gelijk zij ons ook mandelingh deselfde beloften hebben gedaan ende geklaagt, dat panghima radja in geselschap van malincaija en sontanmaas over eenige Jaren een tour door alle hunne negorijen gedaan, en Jder huijsgesin sonder eenige redenen in een boete gecondemneert hadden, ende dat de pounglous van tobo daar en boven nogh een geld boete aan sontanmaas hadden moeten opbrengen, 'twelk hun al te swaar gevallen was, ende zij egter bij de Comp=e daar over niet hadden durven klager, om dat panghina radja bij hun gekomen was met een lijfwagt van eurapeaanse soldaten De vaa",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1705,
+      "inv": "8498",
+      "folio": "NL-HaNA_1.04.02_8498_0208",
+      "trigger": "gecondemneert",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": ": ende alhoewel hij door 'sEComp=s militie daar uijt gejaagt was al egter nog niet naliet, om hem en die van bontaijan lastigh te vallen. desen radja heeft ook aan d’ E=s gecommitteerdens geklaagt klagten van desen over dat hem panglima Zillida nu omtrent 4: Jaren geleden radja van aijerhadja in 2: verscheijde reijsen gecondemneert en gedwongen had over panglima Zilli„ te betalen een boete van 13: thailen gouds, ende dat om „da, waar mede d’E.t gecommitt:s sig niet redenen hij radja zijne onderdanen niet wel geregeert had hebben willen bemoeys ofte konde regeren, sonder dat voorsz: panglima hem eens om redenen hadde willen seggen of",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1705,
+      "inv": "8498",
+      "folio": "NL-HaNA_1.04.02_8498_0243",
+      "trigger": "gecondemneert",
+      "richness": 3,
+      "crimes": [
+        "DISIPLIN_MILITER_DESERSI"
+      ],
+      "punishments": [],
+      "ethnic_status": [
+        "soldaat"
+      ],
+      "spacy_persons": [],
+      "excerpt": "ook weijnigh daar toe schijnt te inclineren: Jtem een kranksinnigh soldaat genaamt gerrit vermurten, die alhier in ons kleijne siekenhuijs niet bewaart veel min gecureert kan werden, en wiens afgeslote reeq: mede onder de bijlagen deses overgaat: nog een bougise soldaat die van zijn post wegh gelopen en daarom alhier gecondemneert is om in de kettingh naar batavia gesonden te werden Den secretaris Jan gogel heeft mede gereet geweest, om agter„ „volgens uEd=le agtb: g’eerde aanschrijvens ende verkrege Consent tot zijne versogte demissie van dese Custe met desen bodem tot uEd=le agtb: over te varen, dogh heeft naderhand niet goedvind",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1708,
+      "inv": "8596",
+      "folio": "NL-HaNA_1.04.02_8596_0616",
+      "trigger": "fiscaal",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "SKORS_DENDA_POTONG_GAJI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "602:„ Van Malacca den 16=en 8ber: 1708: en door den selven tot een boete de somma van 40: rd„s afgevordert zijnde hij Chinco daar op nae ged„ fiscaal gegaan, zyn beklag aan hem oper sulx gedaan, en met eenen zijn E: gevraagd hebbende waarom gem: zijn Compagnion een poene zoude betalen daar hy aan hem fiscaal voor die previlegie 30: rd„s s'maands moeste opbrengen &amp;amp;„a, hij des niet jegenstaande vermits den E: Kervel daar nae geen gehoor wilde geven zel",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1710,
+      "inv": "8501",
+      "folio": "NL-HaNA_1.04.02_8501_0326",
+      "trigger": "sententie",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "n=t denmatroos andries lusting over Jngegestraf andries Lustig van stokholm fugatieff gesteld gehad, dan is omtrent aijerhadja door de inland: gevat en vandaar over poulo chinco herw„ts terug gesonden geworden: werwegen denselven vervolg:s ook op 19„e xber: J„o leden hier inrade van justitie uijtwijsens denevensgaande sententie met de Sra bewijsen daar toegehorende onder 2„ 9. is gecondemneerd geworden aan boord van gem: fegat driemalen van de groote rhee af telopen, daar na strengelijk door de dienaars der Iustitie gelaarst en verders voor drie jaren aid opns publicum in de ketting gekloncken tewerden gelijk dat pounis ook des daag",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1711,
+      "inv": "8502",
+      "folio": "NL-HaNA_1.04.02_8502_0151",
+      "trigger": "sententien",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "HUKUMAN_MATI"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "swaarlijk gequast heeft, over dat geweijgerd hadde, hem de weg tot de Engelsen naar bantal aan te wijsen, met de stroponder de galg te staan, vervolgens mede gegeesselt, gebrandmerkt en voor vijfthien Jaren inde keten aande gemeene werken tot bat„a gestelt te werden, werwaarts heem p:r desen bodem met de confessien en sententien, onder l„ra F. nu ook overvaren, inhoope uw hoog Ed.s dese versendinge ten goeden sullen gelieven te duijden alsoo ’t geschied om blimmere gevolgen welke hun verblijf hier soude konnen veroorsaken, voor te komen. vier borginese. sijnde sedert april deses Jaars nog van hier militairen naar weg gelopen vier st",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1715,
+      "inv": "8506",
+      "folio": "NL-HaNA_1.04.02_8506_0199",
+      "trigger": "fiscael",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "PEMBUANGAN_EXILE"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "inde Cassa als waer van inged=te Copia resol: gesproken werd; Dog bij het rosol: boek blijkt met dater op 14. 8ber: een resol: maer wel daegs daeraen genomen is, waer inegter almede niet gesproken werd van soodanige saken als de Copiaresolijk dicteert en bij de resol: van 16. 8ber blijkt alleen dat het versoek vanden fiscael Paulus destordeur tot het verbannen van sekere nasse vrouw 'tsia geadjudiceert werd. Ook blijkt bij het meergem: resol: boek mede 163. 9ber: 1717.",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1717,
+      "inv": "8505",
+      "folio": "NL-HaNA_1.04.02_8505_0164",
+      "trigger": "raad van justitie",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "SPITSGAARDEN_CAMBUK"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "Van Sumatras west Cust den 26=e Januarij 1717. — t jampaka poettij, welcken over een door nootweer jtem 4. gemeene bougineesen gecommitteerden manslag tot Zillida aanden ifder een gecondem„ Pmeer. — maleijer Simaroela in dato 8=e deses maants door den raad van justitie is gestelt buijten Comp=s dienst met verbeurte van zijn hier te voorenstaande maandgelden en wijders gecondemneert, vier malen ginds en weeder door de spitsgaarden van ’t geheele guarnisoen teloopen, en met t eerst van hier vertreckende schip versonden te werden uijtwijsens de nevensgaande sententie.",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1720,
+      "inv": "8510",
+      "folio": "NL-HaNA_1.04.02_8510_0314",
+      "trigger": "raad van justitie",
+      "richness": 3,
+      "crimes": [],
+      "punishments": [
+        "RANTAI_KETTINGGANG"
+      ],
+      "ethnic_status": [],
+      "spacy_persons": [],
+      "excerpt": "gegeven sijn er Ed„o gevat en de 7 genoemt bangaaij, toebehoorende den E:E: heer gesaghebber nog vlugtig, benevens een vrije casfer basseeuw genaamt, die nae het voor geven deselve soude vervoert hebben, en in het laaste van den jaeren /717: over het vervoert heb ben van een slavin van Radja parampoear door den agtb: Raad van justitie voor den tijd van drie jaeren in de ketting is gecondemneert geworden, waer uijt omtrent twee maendenge „na leden, is gevlugt, waer nae VE, gelast werden ondersoek te doen. Hier nevens een Maleytse Brieffje aen den Radja tot palangie, die opstond addresse sal verleent moeten werden waer mede wij dese",
+      "status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    }
+  ]
+}

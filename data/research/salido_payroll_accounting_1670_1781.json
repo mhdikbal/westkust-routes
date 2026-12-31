@@ -1,0 +1,1170 @@
+{
+  "wage_rate_hits": 41,
+  "payroll_ledger_hits": 51,
+  "top_payroll_terms": [
+    [
+      "gagie",
+      259
+    ],
+    [
+      "soldij",
+      200
+    ],
+    [
+      "kostgeld",
+      42
+    ],
+    [
+      "maandgelden",
+      25
+    ],
+    [
+      "soldy",
+      24
+    ],
+    [
+      "monster rolle",
+      21
+    ],
+    [
+      "soldijen",
+      19
+    ],
+    [
+      "winnende maand",
+      18
+    ],
+    [
+      "soldijboeken",
+      13
+    ],
+    [
+      "tractement",
+      12
+    ],
+    [
+      "quitantie rolle",
+      11
+    ],
+    [
+      "kostgelden",
+      10
+    ],
+    [
+      "gagien",
+      10
+    ],
+    [
+      "rustgagie",
+      10
+    ],
+    [
+      "quitantie roll",
+      8
+    ],
+    [
+      "rantsoenen",
+      7
+    ],
+    [
+      "rantsoen",
+      5
+    ],
+    [
+      "soldije",
+      4
+    ],
+    [
+      "monster roll",
+      4
+    ],
+    [
+      "soldijboekhouder",
+      3
+    ]
+  ],
+  "top_roles_with_wages": [
+    [
+      "soldaat",
+      6
+    ],
+    [
+      "adsistent",
+      3
+    ],
+    [
+      "chirurgijn",
+      2
+    ],
+    [
+      "zergeant",
+      2
+    ],
+    [
+      "slaven",
+      1
+    ],
+    [
+      "boekhouder",
+      1
+    ],
+    [
+      "timmerman",
+      1
+    ],
+    [
+      "quartiermeester",
+      1
+    ],
+    [
+      "corporaal",
+      1
+    ],
+    [
+      "bergwerker",
+      1
+    ],
+    [
+      "bergsmit",
+      1
+    ]
+  ],
+  "wage_records": [
+    {
+      "year": 1710,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8501_0050",
+      "rate_expression": "tractement van rd:s 9:",
+      "roles": [
+        "slaven",
+        "soldaat"
+      ],
+      "spacy_persons": [
+        "Sumatr",
+        "aangestelt sijn",
+        "bouginees",
+        "mandadoor der",
+        "sijn"
+      ],
+      "excerpt": "42: Van Sumatr:s W„t Cust Adij ult„o maart 1710: en tot mandadoor der slaven met een tractement van rd:s 9: p„r maand aangestelt sijn, soo dat 'er weijnig apparentie is dat dien wegloper tot sijn pligt wederkeeren sal, ook heeft Een bouginees soldaat op den 21„en der verlede maand een bouginees soldaat genaamd hee",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1710,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8501_0174",
+      "rate_expression": "ƒ 13: p=r m",
+      "roles": [],
+      "spacy_persons": [
+        "Ed",
+        "Van Sumatras",
+        "inne den h"
+      ],
+      "excerpt": "44: Van Sumatras W„t Cust, den 3„e 9ber: 1710: goedvinden daarop zal zijn gevolgt, maandelijx voor tractement 3¼. rd„s laten genieten en de verho „ginge sijner gagie van uw ho: Ed„ss goeth„t blijven afwagten winnende thans ƒ 13: p=r maant. Jnsgelijcx hebben wij op een nader vertoog van ged: Eerwaarde kerken raad, ter saeke 'thuijs, waar inne den h: gods besluijt om een nieuw kerkhuijs voor de dienst gepleegt wierd, geheel vervallen sonder dat eenige",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1720,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8509_0162",
+      "rate_expression": "gagie van ƒ30.",
+      "roles": [],
+      "spacy_persons": [
+        "blijckt",
+        "gagee vanden meergei voomm",
+        "rene",
+        "waaroveris gedis"
+      ],
+      "excerpt": "en 30 decembere afgevaardigde brief op den 2 Courant: blijckt waaroveris gedis: poneerd gedisponeert tesijn, uitgenomen op een mede daer inne staande verboek, om inplaats van Een behalven op te versogt o verledene bergwercker de gagie van ƒ30. aande:) verhoging is gagee vanden meergei voomm: schrijver genaamd Iohan wijnbergen toet dergochrijver vougen twesck op onse rene salificatie is",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0035",
+      "rate_expression": "Gagie van ƒ 30,",
+      "roles": [],
+      "spacy_persons": [
+        "Iohann Wijnbergen",
+        "blijckt gedisponeert",
+        "neert sijne"
+      ],
+      "excerpt": "rdig gedragen . de brieff op den 2=en Courant blijckt gedisponeert te waer over is gedispo= neert sijne, uytgenomen op een mede daer innen staen de versoeck, om in plaets van een overledene den behaelven op de ver„ Lergwercker de Gagie van ƒ 30, aan den voorm sogte verhoging in gagie van den meer: schrijver, genaemt, Iohann Wijnbergen, toetevoegen gem: berg schrijver: 'twelcke op onse nonqualificatie is afgewesen, eg„ ter met belofte van het selve aen u Ho",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0125",
+      "rate_expression": "ƒ 30 gagie",
+      "roles": [],
+      "spacy_persons": [
+        "Ed",
+        "Madagascar gedeserteert",
+        "Samuel Hijdemann",
+        "Wercken",
+        "agtb"
+      ],
+      "excerpt": "E: E: agtb=re uijt mijne Naem versoecken, dat deselve mij de gunst gelieven te betoonen, van te approbeeren het Priedicaat van Bergschrijver, 'twelke ik op adproba„ tie V: hebbe bijgelegt, niet minder ook over de daer op staende ƒ 30 gagie Haer hoog Ed=ls op batavia hebben het getall van de op Madagascar gedeserteert te kergwerckers wederom met 2: andere completeert in qua„ liteijt en gagie. terwijl nu voor weyjnig Dagen den berg„ Wercken Samuel Hijdemann",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0147",
+      "rate_expression": "gagie tot ƒ 20",
+      "roles": [],
+      "spacy_persons": [
+        "aansien van d’",
+        "desselvs",
+        "haer Hoog",
+        "sijn allhier"
+      ],
+      "excerpt": "blijven affwagten Wij sijn allhier niet gequalificeert om iem=t der die„ naeren binnen sijnen verbonden tijt in gagie te ver= hogen, waerom VE: versoek ten aansien van d’ schrij„ der Iohann Wwijnbergen voorn„ ten eijnde desselvs gagie tot ƒ 20 ter maand mag werden verhogt, haer Hoog Ed=les eerbiediglijk voorgedragen staat te werden Door het op den 29 der laest gepasseerde maend overleden",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0260",
+      "rate_expression": "gagie tot ƒ:",
+      "roles": [
+        "boekhouder"
+      ],
+      "spacy_persons": [
+        "eerbiedigh",
+        "haer hoog",
+        "sijn van den soldij"
+      ],
+      "excerpt": "n, en te blijven affwagten. Wy syn allhier niet geqalificeert, om jemandder dienaren binnen synen verbonden tyt in gagie ta verhoogen, waerom VE: Versoek ten aansien van de schrijver Iohann wijnbergen voorn„t ten eyn„ de desselfs gagie tot ƒ: 30 ter maand mag werden verhoogt, haer hoog Edelen eerbiedigh: voorgedragen staat te werden. door ’t op den 29: der laast gepasseerde maand over„ leden sijn van den soldij boekhouder heeft niet konnen werden ondersogt",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1722,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8511_0330",
+      "rate_expression": "Gagie van ƒ.",
+      "roles": [],
+      "spacy_persons": [
+        "Ed",
+        "sije",
+        "zamentlijck"
+      ],
+      "excerpt": "rland met opree„ ming eeniger Plaatsen ter deser Cust als Natter en Mlagulte, en dat aldaar voor d’ Ed„le Comp„e soo veel voordeele te behaalen sije, aan Goud, Salpeter, en N3: steenko„ gels (: en wie weet wat al meer:) een mogje Gagie van ƒ. 50: ter maand afgelockt, maar hier gekomen zijnde, getoont heeft, dat dinge„ alle zoodaenige groot aangegeve, enige ge„ zamentlijck zijn van Een groot Niets. Aangezien den 8=en Augustij A„o 1721: hier in de zillidase",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1722,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8511_0361",
+      "rate_expression": "Gagie van ƒ 50:",
+      "roles": [],
+      "spacy_persons": [
+        "Batavise Brieffen",
+        "Charge",
+        "smit geconsidereert"
+      ],
+      "excerpt": "n aan„ thoonen, daerin met die of Een ander Bergwercks qualiteijt onsen Charge was geconsidereert worden; maar dat ter contraire in alle zoo vaderlandse als Batavise Brieffen, niet anders als een smit geconsidereert word, die ten Gagie van ƒ 50: ter maant tot geen ander finem zij gegeven, als alleenlijck dat herwaart zulle gaan, en zigh bij ons gevoegt hebbende, ons ter plaatse zulle brengen",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1728,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8519_0041",
+      "rate_expression": "gagie tot ƒ 20.",
+      "roles": [],
+      "spacy_persons": [
+        "Expiratie",
+        "agtb",
+        "zijne gagie"
+      ],
+      "excerpt": "om zijn verbetering aen depen Eenigen tijd tot genoegen waergenoomen heb„ bende, dog aen d’ Expiratie van zijn verbondentijd nog een jaer mancqueerende versoekt VEE: agtb: Egter om hem onder een nieuw verband van 5. jaeren zijne gagie tot ƒ 20. tewillen verhoogen beloovende dese gunste van VEE: agtb: te zullen soeken te meriteeren door Een Orneprochabel.",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1728,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8520_0111",
+      "rate_expression": "gagie tot ƒ2.",
+      "roles": [],
+      "spacy_persons": [
+        "Adam Henning",
+        "sijn",
+        "toegelegt"
+      ],
+      "excerpt": "ussen het mineerwerk met ijver envlijt onderhet apdigt vanden bergstijger Adam Henning moeten werden voortgeset, naluijd van het laast gem: Extract waar bij ook Consteerd dat aande bergwerkens na hun versoek een vermeerdering van gagie tot ƒ2. ter maand is toegelegt, en sullen die geene die genegen sijn daar voor tedienen per naasten versoek konnen doen, ook werd aan den voorm: berg„ meester in sijne keure gelaaten of hij van Chinco",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1736,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8531_0365",
+      "rate_expression": "gagie van ƒ30:",
+      "roles": [
+        "adsistent"
+      ],
+      "spacy_persons": [
+        "Willem Schoester"
+      ],
+      "excerpt": "en den aldaar dienst doende adsistent Willem Schoester om mits hun tyd expiratie in gagie verhoogt, en tot boekhouders gevondert te worden, zoo is ook hier omtrent geresolveert die verzoeken te accordeeren, en gem=t persoonen de gagie van ƒ30: onder een nieuw driejaarig verband toe te leggen, en verders nagesien zijnde een naam rolletje van eenige Impotente, en andere militai„ „ren die weegens tyds expiratie van gem= Eij„ landje versogten verlost te zijn,",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1737,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0045",
+      "rate_expression": "verhoogt van ƒ 16.",
+      "roles": [
+        "bergwerker"
+      ],
+      "spacy_persons": [
+        "Hans Harmen Heik",
+        "Hendrik mernik",
+        "Jan andries Blees",
+        "Jngaande",
+        "Johan Cartel Denke"
+      ],
+      "excerpt": "ier als waarom aldaar verleegen sijn, mitsgad=s dat desselfs soldij reeck: op padang affge„ „slooten wierd; de bergwerkers Johan Hendrik Klenk en Jan andries Blees werden op haer instantig versoek en mits tijds Expiratie in gagie verhoogt van ƒ 16. tot ƒ 20. en den bergwerker Johan Cartel Denke van ƒ15. tot ƒ20. termaand onder een drie Jarig verband nu Jngaande; de soldaaten Hans Harmen Heik, Jurgen Christoffel Freedeman, Hendrik mernik, Johannes Wijgant,",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1737,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0046",
+      "rate_expression": "gagie van ƒ24.",
+      "roles": [
+        "adsistent"
+      ],
+      "spacy_persons": [
+        "Expireert",
+        "den adsistent",
+        "michael Lindquist",
+        "sijn",
+        "toegelegt"
+      ],
+      "excerpt": "1737;—. als p=l bergwerkers hebbende g’absolveerd werden in dien dienst bevestigd met ƒ16. ter maand, omdaar voor haar lopend verband uijt te dienen; — den adsistent michael Lindquist wierd op sijn instantig versoek toegelegt de gagie van ƒ24. ter maand met een surplus à p=mo September 1735. vermijts sijn tijd den 31:' aug:o verleeden Jaar is g’Expireert en deselve te diertijd daarom versoek gedaen heeft; wijders is ingagie verhoogt van ƒ14. tot 26 ter ma",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1737,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0046",
+      "rate_expression": "verhoogt van ƒ14.",
+      "roles": [
+        "chirurgijn",
+        "soldaat"
+      ],
+      "spacy_persons": [
+        "Expireert",
+        "Willem schaader",
+        "den derden",
+        "sijn",
+        "toegelegt"
+      ],
+      "excerpt": "instantig versoek toegelegt de gagie van ƒ24. ter maand met een surplus à p=mo September 1735. vermijts sijn tijd den 31:' aug:o verleeden Jaar is g’Expireert en deselve te diertijd daarom versoek gedaen heeft; wijders is ingagie verhoogt van ƒ14. tot 26 ter maand onder een verband van drie Jaren heeden ingaande den derden Chirurgijn Willem schaader, na dat deselve instantig daarom aangehouden en sijn verband uijt„ gediend heeft; verders wierd de soldaat P",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1737,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0129",
+      "rate_expression": "gagie van ƒ16.",
+      "roles": [
+        "bergsmit",
+        "soldaat"
+      ],
+      "spacy_persons": [
+        "Pieter Wijsman",
+        "sijn",
+        "sijn Jnstantig"
+      ],
+      "excerpt": "robatie te sterken, hebbende daarbij den soldaat Pieter Wijsman, soo nu Eenigen tijd herwaards den dienst als bergsmit heeft waargenoomen, en op sijn Jnstantig versoek en goed getuijgenis in dien dienst bevestigd, en toegelegt de gagie van ƒ16. termaand om daarvoor sijn lopend verband uijttedienen, welke ambagts gesellen tot het veelvoudige aanmaken en repareeren der berg gereedsz: ons bijsonders dienstig sijn leggende desselfs acte van hier besijden met v",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1738,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8520_0154",
+      "rate_expression": "gagie van ƒ2.",
+      "roles": [],
+      "spacy_persons": [
+        "teslaan",
+        "tijdi"
+      ],
+      "excerpt": "tract eener gehonoreerde missive haarer hoog edelens komt teblijken, dat de hooge regeering op ’t gedann versoek der gesamentlijke bergwerkers hebben gelieven refectie teslaan en haar dierhalven 't accordeeren eene ver hooging jn gagie van ƒ2. soo hebben wij die menschen dese resolutie bekent gemaakt dewelke alle maniuuter dese verbetering gerefuceert hebben met bijvoeging dat bij aldien med d’ eerste pantchiallings gele„ „gentheijt geen favorabelder tijdi",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1739,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8539_0044",
+      "rate_expression": "Gagie van ƒ1429:5:15.",
+      "roles": [
+        "soldaat",
+        "timmerman"
+      ],
+      "spacy_persons": [
+        "Diderik Mattheus Muller",
+        "Iacob Sim",
+        "Iacob Timmerman",
+        "den g"
+      ],
+      "excerpt": "goed hebbende gagie van de den p„l fiscael Diderik Mattheus Muller raekende de gecon g’Executeerde soldaat Iacob Timmerman „fiqueerden boedel van den g’Executeerden soldaat Iacob Sim„ „merman onder dewelke sijne te goed hebbende Gagie van ƒ1429:5:15. ook begreepen zijnde hij van gedagten was, dat wanneer dese somme in afkorting van ’t bedragen van de 182. lb: 2½ m:s Goud A„o pass„o om die in affkorting van ’t gestoolene goud bij de boeken in te neemen uij",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1739,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8539_0218",
+      "rate_expression": "gagie van ƒ 9.",
+      "roles": [],
+      "spacy_persons": [
+        "Gerrit Wollon",
+        "Hendrik Iaas",
+        "Jakkers",
+        "Resolutie van den 10",
+        "den beginne"
+      ],
+      "excerpt": "gtslieden, mattroosen en Jakkers, waaronder ook begreepen zijn vier Engelse deserteurs aan welke twee eerste Gerrit Wollon van turnhout en Hendrik Iaas van baad, als hupsche kaerels zijnde, volgens Resolutie van den 10:' Aug„s de gagie van ƒ 9. als soldaten is toegelegt, dog de derde dat een Haliaan van geboorte en een assurante knevel is, ja selfs van den beginne aff sijn dienst als mattroos niet heeft willen waarneemen heeft men benevens den vierde, dat",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1739,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8539_0301",
+      "rate_expression": "gagie van ƒ14.",
+      "roles": [],
+      "spacy_persons": [
+        "Eldert Hongaart van bergen",
+        "Haverman",
+        "den mattroos",
+        "feltz W",
+        "s Muller"
+      ],
+      "excerpt": "argine:/ Padang op Sumatras West= Cust den 4:' Maij 1739. Wanneer wijders g’arresteerd wierd den mattroos Eldert Hongaart van bergen, die al eenige tijd den dienst als quartierm„r heeft waargenomen, daar„ „toe aantestellen met de gagie van ƒ14. ter maand onder een nieuwe verband van 3. Jaeren. Aldus Gedaan en Gearresteerd tot Padang dag, magnd en Iaar voorsi /:was geteekend:/ G:s F: Haverman, C„n W„m V„n d„r feltz W„m J„n Jordijn C„ Ellevier, D„ M„s Muller",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1740,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8539_0315",
+      "rate_expression": "gagie van ƒ9.",
+      "roles": [],
+      "spacy_persons": [
+        "Commandeur",
+        "E. Comp",
+        "den heer",
+        "manslaaf",
+        "sijn Ed"
+      ],
+      "excerpt": "n 's E. Comp„s dienst aangenomen te mogen werden, soo proponeerde den heer Commandeur, omme soo drae die menschen hier sullen zijn gearriveert de twee Europeesen als soldaten aante neemen, en haar lieden het ordinaire Costgeld en gagie van ƒ9. toeteleggen, en de„ „selve als dan bij Eerste occasie bataviawaerde te senden, off tegens 's E Comp„s dag hier gedeserteerde dienaren der mogelijk te verruijlen, dog aangaande voorm: manslaaf oordeelde sijn Ed: het b",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1740,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8539_0378",
+      "rate_expression": "ƒ 9. per maand",
+      "roles": [],
+      "spacy_persons": [
+        "Arij Evertsz",
+        "Ian de Lange sijne",
+        "Kraap",
+        "aansien derselve",
+        "den Raad g’"
+      ],
+      "excerpt": "quaede directie van die Kraap nog schade souden te wagten hebben ’t geepe van den Raad g’advoueerd zijnde, is unanimiter besloten desen Ian de Lange sijne qualiteit van Quartier m„r te ontneemen, en te deporteeren tot makroos met ƒ 9. per maand Laatstelijk nog reflexie geslagen zijnde, op ’t versoek van den p„l Equipa „gie opsiender in loco Arij Evertsz, omme begunstigd te worden met de qualit:t en gagie van onderstuirman, zoo is ten aansien derselve altij",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1740,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8539_0378",
+      "rate_expression": "gagie van ƒ 26.",
+      "roles": [],
+      "spacy_persons": [
+        "Commandeur",
+        "den Heere",
+        "sijn"
+      ],
+      "excerpt": "eemt, op ’t voorstel van den Heere Commandeur goedgevonden denselve op sijne bediening te vorderen tot onderstuurman, en hem daar benevens /:ingevolge ’t reglement we„ „gens de verbeteringen:/ op sijn loopend verband toegelegt de gagie van ƒ 26. p„r m„s mits hij door twee zeekundigen sal moeten worden g’Gamineerd, off hij de vereijschte bequaemh:t tot dien dienst heeft. Aldus Gedaan, Geresolveerd en Gearresteerd ten n„s Comptoir Padang 9",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1741,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8542_0087",
+      "rate_expression": "gagie van ƒ21",
+      "roles": [
+        "adsistent"
+      ],
+      "spacy_persons": [
+        "Expiratie:)",
+        "Heere",
+        "Heeren UwEE",
+        "Michiel Arnoldus Lende quist van",
+        "agtb"
+      ],
+      "excerpt": "e en zeer genereuse Heere en Heeren UwEE: agtb: onderdanige dienaar Michiel Arnoldus Lende quist van aldewelt geeft nedrig te kennen hoe dat hy in ’t Iaar 173 Caan de zelldase goud mynen tot absoluct adsistent is gevordert met de gagie van ƒ21 permaand en naderhand op p„lo Chinco een geruymen tyd dien dienst gepresteert hebbende zoo mede tot Adjerhedja als p„l socande derhalven nemen (:mits ruyme tyds Expiratie:) zeer nedrig de vryheyd UEE agtb: te versoek",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1743,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8545_0103",
+      "rate_expression": "gagie van ƒ30.",
+      "roles": [
+        "chirurgijn"
+      ],
+      "spacy_persons": [
+        "Chirurgijn",
+        "Evert Ioosten d’ Jonge",
+        "den on"
+      ],
+      "excerpt": "n hem almede vertrekt, bij haare handel boekjes te laten affschrijven. Laastelijk wierd nog g’arresteerd om den on„ dermeester Evert Ioosten d’ Jonge op sijn versoek en mits tijds expiratie te advanceeren tot Chirurgijn en hem de gagie van ƒ30. p:r maand onder een nieuw verband van 3: Jaaren toeteleggen Aldus gedaan geresolveert en g’arresteerd ten neederlants hooft Comptoir Padang op Sumatras West Cust, ten dage maant en Iaar voorsz: /was getver C: W:m V:",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1748,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8549_0233",
+      "rate_expression": "Gagie van ƒ 24:",
+      "roles": [
+        "quartiermeester"
+      ],
+      "spacy_persons": [
+        "Michiel Baars",
+        "Paulo Chinto"
+      ],
+      "excerpt": "bende quartiermeester Michiel Baars op zijn instantig verzoek en vermits nu ruijm 16: Iaren dEComp: als quartierm:r gedient en zig althoos meer als gemeen ten genoegen zijner gebieders gegunten heeft tevorderen tot bootem: met de Gagie van ƒ 24: p„r maandt zullende gem: bootsman welke het schip Sijbecarspel door d' gebrooken hoek na herwaerts geloost heeft thans p:r inlands vaerthuijg weder te rug gesonden, dog de last prauw van Paulo Chinto nog een â twee",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1750,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8552_0186",
+      "rate_expression": "Gagie af 24",
+      "roles": [],
+      "spacy_persons": [
+        "Arnoldus Neederhoff",
+        "sijn"
+      ],
+      "excerpt": "illem de kooning omdoor vertooning als bewustheid van de door hem in A.o P=lo zoo door bederff als Gemis van Parce geleeden schaaden hebben goed Gevonden de„nselven weeder in sijn voorige dienst als krankbesoeker met sin Gewonnen Gagie af 24 p maant aan te neemen enden alhier tzeedert arrivement van t schip T Heeren Arends kerk in Annop=lo 1749 dienst ge„ daan hebbende Arnoldus Neederhoff wee„ derom naar batavia te laaten oovergaan als waar toe wij booven",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1750,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8552_0369",
+      "rate_expression": "gagie tot ƒ11:",
+      "roles": [],
+      "spacy_persons": [
+        "Bertram",
+        "Jan",
+        "we15"
+      ],
+      "excerpt": "7 Jaaren met alle trouwhartigheijd gediend heeft, sullende deselve met nog twee gemeene Europeeser p:r Eerste geleegentheijd na derwaards gedepecheert werden; als ook om den zoldaat Jan baptist de Bertram, volgens t' reglement in gagie tot ƒ11: ter maand te verhoogen; En wat aangaat het versoek om met we15 p: galeij Vaatjes &amp;amp; twee p:s trommely ellen, voorsiente werden, soo sal het selve tot nadere geleegendheijd opgeschort moeten werden tot tijd &a",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1750,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8552_1050",
+      "rate_expression": "Gagie van ƒ 14",
+      "roles": [],
+      "spacy_persons": [
+        "Ian julius Besel",
+        "den den Soldaet",
+        "neevens"
+      ],
+      "excerpt": "=l 174 In Selver voegen wierd god Gemm den den Soldaet Ian julius Besel in syn en Provisioneelen dienst van Corporael uijm een Jaar door hem ten Genoegen waer„ genoomen te bevestigen en hem daar beneevs toe te Leggen de ordinaire Gagie van ƒ 14 P= maands meede onder een Nieuw engagement van drie Jaaren heeden aan„ vank neemende, By resumptie van een briefje van Chinco van den 15 deeser neevens een daar by oovergesonden Eysje gesien zynden dat onder anderen",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1750,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8583_0066",
+      "rate_expression": "ƒ 7 p=r maand",
+      "roles": [],
+      "spacy_persons": [
+        "mattroos"
+      ],
+      "excerpt": "SWillem Ooeter van amsterdam Ao 1750 met het schip Zuijderburg in India aang „land voor J=o mattroos met ƒ 7 p=r maand werd bij desen op versoek mits tijts Expi„ „ratie, na het reglement in gagie verhoog tot 9 guldens smaands onder een nieuw verband van drie Iaren heiden ingaand Padang op Sumatras westCust den 4 maij 175 /:was geteke",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1751,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8555_0130",
+      "rate_expression": "verhoogen van ƒ9.",
+      "roles": [
+        "corporaal"
+      ],
+      "spacy_persons": [
+        "Jan Coenrad",
+        "Jan Gott=",
+        "Nollijn",
+        "Noo",
+        "Pieter Classen"
+      ],
+      "excerpt": "ek van de Soldaten Jan Gott= fried Siegter en Pieter van Paarhoven, wierd goedgevonden den Eersten in zijnen pl dienste als Corporaal ten Eylande Chinco te bevestigen, met de Gage van ƒ14.— en den laatsten mits tyds exspiratie te verhoogen van ƒ9. tot ƒ11.— beide onder een nieuw Ver= band van 3. Jaren heden ingaande.— Gelijk mede om den Cornoral Sigismuend Rediger en Soldaten Pieter Classen, Noo„ laas Nollijn en Jan Coenrad Bekker op versoek volgens haar H",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1752,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8555_0139",
+      "rate_expression": "verhoogen van ƒ9.",
+      "roles": [
+        "soldaat"
+      ],
+      "spacy_persons": [
+        "E. Comp",
+        "Willem Pruijss",
+        "den 7",
+        "den ten voorm"
+      ],
+      "excerpt": "ren, om de bij die Gelegenheijd gespen„ deerde 30. rd=s bij zijne handelsboekjes te mogen afschrijven. Gelyk ook om op versoek van den ten voorm: Eylande bescheyden soldaat Willem Pruijss denselven mits tyds exspiratie in Gage te verhoogen van ƒ9. tot ƒ13. onder een nieuw 5. Jarig Verband van heden af en genot van zijne, bij de E. Comp: te goed staande soldijen, na t Voorbeelt van zijne makkers laatst vermelt„ ter resolutie van den 7. deser Aldus gedaan, g",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1757,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8580_0152",
+      "rate_expression": "gagie van ƒ 20",
+      "roles": [
+        "zergeant"
+      ],
+      "spacy_persons": [
+        "Jan Christoffel",
+        "Johan michiel Coenradij",
+        "Petrus korps weder",
+        "den na batavia",
+        "den zoldaat"
+      ],
+      "excerpt": "prijs Courant bekent ge„ „stelt is; Eijndelijk goedgevonden in steede van den na batavia vertrokken Zergeant Petrus korps weder aan te stellen den tot P„lo Chinco bescheij„ „den Corp„l Jan Christoffel grim met de daar toe staande gagie van ƒ 20 en een verband van vijf Iaren mitsg„s in sijn plaats tot Corp„l weder te laten oftreeden den zoldaat Johan michiel Coenradij aldus",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1758,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8564_0022",
+      "rate_expression": "ƒ1996:15: soldij",
+      "roles": [],
+      "spacy_persons": [
+        "Randsoenen"
+      ],
+      "excerpt": "n de winsten maar sijn ƒ10432: 10: winsten ende en daar en teegen de lasten gesteij„ Casten gest dit Jaar, weegens nieuwe om„ „ pagrieng nieuwe vlaggestok en een 8 Pakhuijs tot zout en Peper, dus bedragende „ 7237: 18. waar onder ƒ1996:15: soldijen, en ƒ 2113: 5: Randsoenen 8 ƒ 3294:11 Ordinare sijn, soo dat riele winste blijven",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1758,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8581_0089",
+      "rate_expression": "ƒ 20 p:r maand",
+      "roles": [],
+      "spacy_persons": [
+        "Ed",
+        "Gerrit Coerte",
+        "Johan michiel Coenradi",
+        "den Corp",
+        "den brkoonen"
+      ],
+      "excerpt": "d’ residenten van adjarhadja en Aijerbangis, rgement voor den opperm„r Item bij naaste schrijvens na Chinco haar hoog d' Iong Ed„s ordre te laten afgaan dat den geweesene opperchirur„ „gijn Evert Ioosten d’ Jong gegagieert is met ƒ 20 p:r maand de gagien van nevens gem: Vervolgens wierd goedgevonden de gagien van den brkoonen te rug te laten trijven Equipagie opsiender Gerrit Coerte den scheeps timmer„ „man fredriktrent en den Corp„l Johan michiel Coenradi",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1768,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8574_0101",
+      "rate_expression": "gagie rd=s 2089:",
+      "roles": [],
+      "spacy_persons": [],
+      "excerpt": "voorts is aan de te rug gekomene 156 koppen Bougineesen van dit Commandement op ordre van haar Hoog Ed=s aan gagie betaalte rd=s 1911: 9 — en aan de erffgenamen van 42: 177: 44. „ koppen overleeden Bougineesen 5013: 17 alzoo aan gagie rd=s 2089: 5: 5177 — — gagie Te samen aan — en Nog op voorjaarige Lasteen de volgende geweeren Bodems Voor waapens, met de militairen p=r de te melde bequaam bevonden zijn als. 8. 4: 438 „ de het schip Yselmonde ƒ586: 12 8:",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1774,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8577_0206",
+      "rate_expression": "gagie van ƒ 12",
+      "roles": [
+        "zergeant"
+      ],
+      "spacy_persons": [
+        "Dikloff",
+        "Ed",
+        "den zergeant",
+        "jaarig"
+      ],
+      "excerpt": "lke de scheeps overheeden /: buijten wettige en voldoende reeden nen om contrarie van dien te doen:/ steets moeten agte rblg=en den zergeant Dikloff hebben wij uijthoovde zijner lang jaarig dienst en hooge ouderdom de gewoone rustgagie van ƒ 12 p=r maan Provisioneel en op gunstige approbatie van Hot: H: Ed„e toegestaan ten",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1778,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8577_0276",
+      "rate_expression": "gagie ƒ 2218",
+      "roles": [],
+      "spacy_persons": [],
+      "excerpt": "H Batavia 1 ’t betaalde aan diverse Jnlandsche Militaire op ten voor hun hier op deese Cusse te goedgemaakte gagie ƒ 2218 bedraagen van 21 1 bedrager van diverse waepens, die p=r 't schip Deemsterwewaaren van hier voor bekwaam zyn aangereekent, dog aldaar by Eaminatie onte 66 quaam bevonden en te rug gereekent voor ’t rug gereekende nae",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1779,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8577_0188",
+      "rate_expression": "gagie van ƒ14.",
+      "roles": [],
+      "spacy_persons": [
+        "dank den willd",
+        "smaends winne"
+      ],
+      "excerpt": "uijgen hem ne dank den willd„e gest, Haer aff =gaande gesag hebber heeft Transport gedaan — by die geene die men veronderstellen moet dat in die tusschen tijd zullen te overleiden Deese Lieden waar van de meesste reedts de Hoogst gagie van ƒ14. en ƒ13. smaends winne kunnen Oversulks niet verbeekerd werden en Insteeren daer omme ten sterkste om hunne verlossing ona batavia die vleijende aldaer zeeter bevordert te sullen worden wy neemen de Eerbiedige vrijhe",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1780,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8578_0011",
+      "rate_expression": "gagie tot ƒ16",
+      "roles": [],
+      "spacy_persons": [
+        "affgevallene",
+        "den Coldaet",
+        "den zoldaet",
+        "gebl",
+        "gegeevene rede"
+      ],
+      "excerpt": "lijkens overgezondene memorie tot ƒ 110:9: . . . . . . „ - - te mogen affschrijven en om een gerief van 7 pakken guinees gem . . . . „ gebl:t en i Pak bafftas sw: s: Heele. mitsgaders voor den Coldaet G: A: Tinx om verhooging van gagie tot ƒ16 p„r maand. op welk een en ander wierd beslooten het verstreckte rd„s 5. over begraff ongelden aan den zoldaet steenkop om gegeevene rede „ „nen aff te schrijven. het affgevallene zeehoofft te vernieuwen, met recomman",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1780,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8578_0162",
+      "rate_expression": "gagie tot ƒ.16",
+      "roles": [
+        "soldaat"
+      ],
+      "spacy_persons": [
+        ":) I",
+        "Agtbarens",
+        "Arnoldus Pin",
+        "t Truijen"
+      ],
+      "excerpt": "art smalle heele moogen Erlangen alsoo wij Bergkooplieden tende zijn Inmiddels den soldaat Gerhardus Arnoldus Pin„ van S:t Truijen wiens acte meede in Closa tegt uweled Agtbarens om een Nieuw verband versoekt met verhoogin zijner gagie tot ƒ.16 p=s maand. wij hebben de Eer met alle Eerbied te zijn. /:onderstond) wel Edele Agtbaare Heer en Heeren /:lager:/ uweledel Agtbarens Gehoorsaeme Dienaren. /:was Geteekend:) I: V: Kempen sz: en Z: Bastenkz: /:in margi",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    }
+  ],
+  "ledger_records": [
+    {
+      "year": 1712,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8503_0228",
+      "doc_type": "monster rolle",
+      "excerpt": "oire padang als ten Comptoire poulo Chinco te kort sijn bevonden, met de pakbriefjes daar aan gehegt. N. onkostreek. van verstreckte, aan 'tfluijt schap schoonderloo. N. request van't subaltern Hooft tot Chinco d mons: Hendrick vlasvat. O. monster rolle van sodanige ’s EComp:s dienaren, als er hier ter custe onder ult„o Junij stantij, bescheyden syn bevonden. 2. gequalificeerde rolle adjdem. 9. Extract uijt de criminele rolle, rakende desaak vanden gesarquebuseerden Corporaal",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1720,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0619",
+      "doc_type": "rantsoeno",
+      "excerpt": "op de mijne sijn dienst te sullen doen. Ten vierden dat VEE: agtb=e wilden gelieven aen het Comptoir P=o Chinco te ordonneeren dat het selve in de Camer van de bergwerkersen in de wagt van de soldaten tot een brannend= Ligt, de behoorlijke rantsoeno lij sullen daer — geven Waer mede deze besluijtende naer hertelijke groete verbijven (:onderstond:) VE: agtb=e dienst gehoor„ same dienaer (:was geteekent:) N=s mettenius :in margine:) Sillidaes Tambang den 23„' maert A=o 1721. Co",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0171",
+      "doc_type": "soldij boekhou",
+      "excerpt": "t Adjerhadja beschijden is, En overmits sijne siekte versogt heeft; van daer verlost te mo„ gen werden De Naam rolle der besettelingen tot E„o Chinco en Adjerhadja sullen wij bij d’eerste occasie die te voo„ ren komt verwagten, om door den soldij boekhou„ der daer op aengewesen werden, wat een jder te vooren off te graat staat, mitsgaders VE: en de bediendens tot Adjerhadja voors in staat te stellen de gewone verstreckinge op reecq: van Maand gel„ den bij tijds te doen, en ha",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0260",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "n de schrijver Iohann wijnbergen voorn„t ten eyn„ de desselfs gagie tot ƒ: 30 ter maand mag werden verhoogt, haer hoog Edelen eerbiedigh: voorgedragen staat te werden. door ’t op den 29: der laast gepasseerde maand over„ leden sijn van den soldij boekhouder heeft niet konnen werden ondersogt, hoeveel den overleedenen bergwerker samuel Heijdemann, bij sijne lopen= de Reecq: te goed heeft behouden, en is in raade g’arresteert, de door VE: verschotene Penn: voor deselve tot mond",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1721,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0578",
+      "doc_type": "quitantie roll",
+      "excerpt": "=o passato tot ul=to feb:, benevens een aanwijsinge derwinste en hoe veel p=r C=tos op de vertierde goederen sijn gehaelt, als ook een sesmaendige specificatie van goederen en Contanten in de voors=z tijd ingekogt en verstrekt soo mede een Quitantie roll van de gedane verstrecking op reekening van winnende maendgelden soo wel van aijerhadja als p=lo Chinco met ootmoedig versoek, als dat elk voor zijn genot bij de soldij boeken van het hooft Comptoirpa„ „dang mag belast worden",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1722,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8511_0131",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "123. van Sumats West Cust onder Dato 30 Janu: 1722 475. 24. Coppen Per Transport 7 adsistenten teweten 4. op padang als 1. fiscaet 1. soldij boekhouder 1. Eerste Clercq 1.. op secretarie bescheijden 1. op poulo Chinco 2. „ baros. 7. p=le assistenten teweten 5. op Padang als 1. dispensier 2. op secretarie 2. in't negotie pakhuijs 1. op poulo chinco 1. op adjarhadja 1. male",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1724,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0588",
+      "doc_type": "quitantie rolle",
+      "excerpt": "oemde datum p=r eenige der sillidase ponglous, waernevens wij ook de overgesondene papieren bij VE brief gementio„ nieert ontfangen hebben, en daer op de halffjarige „ verstreckinge onder ult=o februarij gedaen sijnde verselt deze de Copia Quitantie rolle, met eerbiedig- versoek dat dezelve naert hooft Comptoir Padang mag geschickt, ten eijnde elk voor sijn genot bij de soldij reeq: daer Lopende, te werden gedebiteert= de sesmaendigen opneem en Confrontatie mitsgs: aanwijsing",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1728,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8520_0011",
+      "doc_type": "soldij boeken",
+      "excerpt": "n annex een confrontatie teegens d’ boeken „ 26. opneem en transport van alle ’s Comp:s effecten op den 15:' 9ber: laastleeden door den p„l adsi„ „stent Josias Jacobus Sas Iansz: aanden„ „resid„ Isaac van zanen tot baros gedaan Een kas met soldij boeken gesl: onder ult:o aug jongstleeden N„o 27. opneemen transport, met Confrantatie teegens de ne„ „gotie boeken van alles Comp:s reele effecten aande mijnen op den 19:' deeser door den bergmeester nicolaas met„ „tenius aande geco",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1728,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8520_0065",
+      "doc_type": "rantsoen",
+      "excerpt": "57. Van Sumatras W=t Cust onder dato 31:' decemb„r 1728 en bergwerkens van dese ordre soude bevrijd zijn en alle 10. daagen haar rantsoen te gelijk ontfangen, wij hebben hem tot drie diverse reijsen door den boovengen: adsistent laaten aanseggen dat wij onse toestemminge tot inoe„ „ring van deese nieuwigheijd strijdende directe„ lijk tegens uEE agtb: ordre niet konde",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1728,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8520_0194",
+      "doc_type": "rantsoenen",
+      "excerpt": "bestaat wel bijsonder nEen nieuwe weg van sillida naare ponglou passang, alsoo de oude niet weder konde hersteld werden, temaken de verdre weg mede naar detambang terevareeren sparren en andere houtwerke tot de wagt benoodigt t kappen, de rantsoenen van rijst, araak; lampolij enz: zoo ook Planke kruijwagens smeekole van Chinco tehaalen, en Eijndelijk in’t neg kruijen van soooveel aanden, waardoor de pagger tot",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1729,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8521_0046",
+      "doc_type": "soldij\nboekhouder",
+      "excerpt": "Van Sumat„s westcust onder dato 31:' maart 1729 telingen aen deesen oord bescheijden, ten Eijnde uEE: agtb: de goedheijt gelie„ ven te hebben, om voor ons een goede maanden rolle door den soldij boekhouder te Laten formeeren naar ’t vertrek van den bergmeester Mettenius hebben wij bevonden, dat den selven alle ’s E: comp:s papieren van den Jare 1720. tot 1727. inclusioe meede genoomen heeft, ook veel van d’ oude papieren wor",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1729,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8521_0239",
+      "doc_type": "quitantie rolle",
+      "excerpt": "vabiuns essaeijens. en berggereedschappen i het scheepje thien hoven sullen ingescheept wordenende overige soo als ambagtsgereedsz: Et„a op Chinco sullen moeten verblijven ook wat wy met de alhier zynde wonings doen zullen Een Copia vande quitantie rolle, soomeede een extract uijtons Iournaal is hier inne gevoegd met oodmoedig versoek, dat deselve aanden soldij soekhouder mogen overgegeven worden ten eijnde een ijder voorsijn genot te belasten wij versoeken mede VEE agtb: go",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1729,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8521_0288",
+      "doc_type": "soldijboek",
+      "excerpt": "ring van ƒ367: 15. tot Chinco en adjerhadja is veroorsaekt door ’t betalen van meerder begraffenis kosten aldaer een ruijmen verstrecking waeron der ook begrepen is een getal van meerder verhuurders dananno passado ƒ812.2. 8. ƒ 183. 68. 'T soldijboek der inlanderen op Padang 7988.16 21. - - 1521.–. —„ de vermindering van dese Poule Cinco„ 1548. — 747.–.— 117 — — reek: tot padangbanos werd „ banoo „ 630.—. te weege gebragt door een ƒ 300:6:8ƒ 27.–.— ƒ 273:6:8: minder getal inl",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1730,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8522_0024",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "esz: niets anders in houdende dan het overlijden van den secunde desese Eijlands den boekhouder Willem van Mander, oversulx Hebben wij ter resolutie van den 28:' deser In sijn plaatse tot secunde van Poulo Chinco aangesteld den adsitent En soldij boekhouder mitsgaders den soldij boekhouder abraham bernard in zijn plaats alhier Abraham Dernard, En weder weder aangesteld. tot soldij boekhouder den P.l adsistent Jacob Eerwen, en vermits sij bij de genoegen die werder vervangen k",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1730,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8522_0038",
+      "doc_type": "soldij boekhouder",
+      "excerpt": ": om Een Predikant, tot het bedienen der Ht: Sa„ herhaling van ons versoek om Een predi kout Cramenten ’t geen alhier in geen vijff Jaren is verrigt onder de thans afgaande bijlagen — sal uw Ed: Hoog agtb: te voren komen Een berigt van den soldij boekhouder Abraham op Een ingediend berigt van den soldij boekhouder is d’ EComp: rd:s 120 Bernard, wegens Een ontdekt erreur inde ten goede En het chinco Hoofd Cornelis van der Holven ter lasten soldijsoeken gesloten onder ult:o aug",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8536_0144",
+      "doc_type": "rantsoenen",
+      "excerpt": "Van Sillidar onder dato 36: Jar: 1732 provisien &amp;amp;=a tot verstrekking der maande lijkse rantsoenen als andersints te willen bij springen en bi eerste bequame gelegent„ hijt, dit Comptoir daarvoor debiteeren na heerwaarts oversenden. — 6: vaten bier 1: legger wijn 200. lb vriese boter ½aan asijn hollans 200 lb: wax kaarsen 1 p=",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1732,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8555_0242",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "nde.— Mitsgaders om in sijne plaatsen tot seciende op Chinco weder p=l te nomineeren, den Boek= „houder en gesw: Scriba ter Secretarij alhier Jan Boudewyns waarvan derwards de nodige communicatie gedaan sal werden.— Voor door den afgaanden soldij Boekhouder en presenten tweeden Administrateur den E„ Hend=k Claver ter vergadering overgebragt zijnde de afgeslooten soldij boeken van a=o 145½ mind goed gevonden tot dies examinatie en confron„ tatie na gewoonte te versoeken en com",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1733,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8526_0089",
+      "doc_type": "soldijboeken",
+      "excerpt": "ir een brieffe van wees meesteren alhier aan ’t eerw: Collegie van heeren weesmeesteren tot Batavia en wat dies meer is uijtwij„ sens 't daar bij ingesloote register na„ vens: welk kasje nogh twee andere gevoegt zijn als een met de nego„ desoldijboeken zyn bis en ’t tweede met de soldijboeken in vergedering geex„ „amineert euwte (:waar onder die van de Sillidasche bevonden goud mijn:) ijder met Aparte registers en de nodige bijlagen behoorlijk affge„ packt zijnde Laast genoem",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1733,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8527_0195",
+      "doc_type": "soldij boeken",
+      "excerpt": "eglement Rolle om 'er desel maandige verstrekking; onder ult=o februarij na te kunnen richten, waarbij noch gevoegt is een modelletje om er de rekeningen van de daarbij genoemde persoonen na telaten opmaken alsoo deselve bij de Sillidasche soldij boeken niet bekent staan; Ook versoek onsen soldijboekhouder dat uw Edele agtb: behalven een naamrolletie van alle ’s EComp:s Europesche dienaaren aan de mijn /: ten eijnde de gequalificeerde roll onder.",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1733,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8528_0306",
+      "doc_type": "soldijboeken",
+      "excerpt": "bij de leeden; uijt hoofde van de bekome permissie om deselve op de profitabelste wijse afte setten Eyde vergeefsch aangewende maijfens om meer te bedingen g’ approbeert wierd Nadese voerigting bragt ook den guarnisaen boeckh: de gesloote soldijboeken soo van padang als van de sillidase goud mijnen in vergadering benevens de schuldrolle van",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1733,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8528_0308",
+      "doc_type": "soldijboeken",
+      "excerpt": "e bijde leeden uijt hoofde van de bekome permissie om deselve op de profitabelste wijse afte setten Eijde vergeefsch aangewende moijsens om meer te bedingen g’ approbeert wierd Nadese voerigting bragt ook den guarnisaen boeckh: de gesloote soldijboeken soo van padang als van de sillidase goud mijnen in vergadering benevens de schuldrolle van",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1734,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8529_0016",
+      "doc_type": "monster rolle",
+      "excerpt": "Van Sumatras W„t Cust den 1. April 1734. N„o 32. Generale gequalificeerde Monster rolle Vans, E„ Comp=e dienaeren hier ter kuste CExcepto aan de sillidase goudmynen Onder den laasten Maart 1731. „. 33. Korte Sterke Van alle S. E: Comp:s in Weezen Zynde dienaeren hier ter kuste C:Ercqste behalven die aan Voorsz: G",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1735,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8530_0796",
+      "doc_type": "quitantie rollen",
+      "excerpt": "de zelve naar de noord — waar mede E: /:onderstond:) en gete„ kend als vooren /:in margine:) P„lo Chinco op Sumatras Westcust den 3:' September 1734 anals Vooren — P„r onlands vaartuijg deese diend ten principale tot geleijde der Extracten quitantie rollen; van de gedaane ses maandelijkse verstrekkinge zoo ten deesen Comptoir als tot adjarhadja zoo mede de opgisteren bekoome per„ „klaaringe van de weg gedreevene schip",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1735,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8530_0997",
+      "doc_type": "monster\nrolle",
+      "excerpt": "Al 173 en 969 ge Van Sumatras West Cust den 6:' April 1735 N„o 30 dubbelde principale Eijsch als booven voor het Comptoir p„r Chinco met de Colalogen van de benodigde medicamenten „ 34 generale gequalificeerde monster rolle van sComp:s deennaren hier ter Custe onder den laasten maart 1735 „ 32 korte strekte van ’s Comp:s inweesen zijnde dienaaren hier ten Custe onder ult„o maart laast loeden „ „ 33 dood ralle van de gestuuvene s E Comp:s dienaare",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1736,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8531_0183",
+      "doc_type": "monster rolle",
+      "excerpt": "elk kalje nog een andere d=o gevoegd is met desoldyboeken van deese hooftplaets ende myn, benevens de papieren daer toe Spec„ „teerende, soo meede syn al verder versellende envolg. een schuld rolle der soldijen van derse Custe, de generale monster rolle van Padang, ende Sillidale myne benevens twee gequalificeerde d=os onder ult=o Iunij pass=o de monster rollen van de brigantijn d’ hoop, dscheepen ’t hoff niet altijd winter, Piermerlust en deesen bodem als ook nog een general",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1736,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0121",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "aardige dienaaren /:was getekend:/ I: A: Bollian E: A: Ziegenhirtt, I: A: Lindner, G: Meijer, I: H: Koster, /:in margine:/ Sillida den 25:' Januarij 1736; Aan als vooren Dese diend alleen om UE: E: agtb: te versoeken van te gelieven aander soldij boekhouder te laten behandigen de hier nevensleggende naam rolle van de mijns dienaren om daar uijt eene goede maanden rolle onder desen maand te formeeren, en 17. stux actens om getekenden ingeboekt te werden, verwagtende dese papie",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1736,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0167",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "153 Van Sillida onder dato 11:' Januarij 173 1 per voorsz: bodem te doen vertrecken, voorts den soldij boekhouder derselven soldij reeken: laten affsluijten en ons laten toekomen, Jntusschen sluijten en betuijgen hoeseer sijn en blijven /:onderstond:/ en /:was getekend:/ als vooren /:in margine:/ Sillida den 17:' xber: 1736. /:lager:/",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1736,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0175",
+      "doc_type": "quitantie rolle",
+      "excerpt": "Van Sillida onder dato 11:' Januarij een legger Clappus olij waar meede VE: van dit ministerum sijn gerieft geworden. Ik hebbe inmiddels het overgesonden Extract uyt de quitantie rolle aan den soldy boekhouder laten behandigen, en dewijl bovengem: sijn E: sijn affaires alhier verrigt hebbende thans de te rug reijse soekt te onderneemen soo laten desen eenlijk dienen tot desselfs geleijde terwijl na alvoore",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1737,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8517_0074",
+      "doc_type": "rantsoenen",
+      "excerpt": "Van Sumatras uest c:t onder dato 20 maart: 1737 P:d Chinco voorgeeft Een nieuwe ord're te sijn dat ijder aparte- sijnen randsoenen voor de geheele maand ontfangen sullen alleen daeromme dat wegens de tekort coomende rantsoenen geen leckasie Uw vergoeden wil die hem van d’ Ecomp: bij na driemael soo hoog te goede komt alse hier aan Een legger bevonden is, soo wensche dat uE: E: agtb: hier door gelegentheijt believden te neemen, om op Een middel bedaeght",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1737,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8585_0164",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "ondersteijger geavanceert met ƒ25. ter maand, ende bergwerkers Jan Christoffel asmus mits tijds Expiratie toegevoegt ƒ 25. en aan Sander Nieuwhoff ƒ20. termaand volgens de hier bijgevoegde actens, welke versoeken dat na ratificatie van den soldij boekhouder mogen ingeboekt, en bij",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1738,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8535_0016",
+      "doc_type": "monster rolle",
+      "excerpt": "Van Sumat„s W„t Cust den 12„e Januarij 1738. Weesmeesteren deser plaatser aan Heeren Weesmeesteren tot Batavia. N„o 34. Generaale, Monster rolle van alle ’s Comp„s dienaaren die alhier ter Custe, ende Zillidase goud Mijn onder ult„o Iunij 1737. en Weesen sijn bevonden. „ 35. Gequalificeerde rolle van ’sE Comp„s dienaaren onder voorsz datum „ 36. _„o _„o van d’ Sillidas",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1738,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8536_0129",
+      "doc_type": "monster rolle",
+      "excerpt": "121 Van Sillida onder dato 26 Januarij 1738 der verwagt werdende scheepen te adsisteeren, welke amieniatie ons thans ontbreekt en tot welke behulpsaamhijd haar selve ook gereed vinden. „geformeerd uyjt de monster rolle Hier bij sijden legt eene naam rolle „ van Ulto. Junij Jongstleeden, twee liste van de sieken in’t hospitaal van de maand Junij en Julij eenige namen van Pelsoonen soo al„ „hier overleden zijn, en een Extract uijt het mijn qui",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1738,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8536_0155",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "147 Van Sillida onder dato 26 Januarij 1738 een extract uijt uijt het mijns quitantie boekje over de verstrekte maandgeldenan de voorsz: g’ transporteerde met versoek an UEE Agtbr: dat de selven aan de soldij boekhouder mag werden behandigt als ook de naamrolle desen versellenden, en dat de soldij reekenings van de daar op staande en na Batavia te vertrekkene mijns dienaaren door selven mogen werden afgeslooten doende de bergliden ins g’l",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1738,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8537_0322",
+      "doc_type": "soldij boek",
+      "excerpt": "15. d’ 20 p=s „ 24.45. 20 „ baftafbr: bl: heek â rd„s 55. — d 20 p„s 35 18. de. _o sm:r halve „ „ 18 — d20 „ 30.— „ 379. rds 3400.22 Uijtgereijkte Contanten als 373. op reecq: van mondCost 30. ad „ Extraordinaire ongelden 9. „ „ Tauropees soldij boek van Padaug„ 89.52 8. met d’ besgaffenis onkosten 's Jnlaatse soldijboek v. Padang riet 13. de begraffenis onkosten „ samp p„l Chinco over t verstrekte voor op rangloon van 5. g apprecendeerd Eur op: al 2. sold„n 3 mt:„ 9330.— —",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1739,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8521_0144",
+      "doc_type": "rantsoenen",
+      "excerpt": "as. demaleijtse huurlinge hebben sedert veer„ Saturdag „ 26 d: tien dagen gecontinueert in het maake Sondag „ 27. „ van een nieuwe weg naar de niijnen als maandag „ 28„ dingsdag „ 29„' meede Eenige hondwerkar naar bove gebragt benevens de, rantsoenen van rijst zout en Woensdag „ 30 donderdag, 31„ peper ook eenige provisie voor de gecom„ mitteerdens van chinco gehaalt ook sijnder wederom",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1740,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8519_0050",
+      "doc_type": "quitantie rollen",
+      "excerpt": "hier mede bij gevoegt vinden een opneem nevens eenige andere papieren gaen hier besijden. — en confrontatie tegens de boeken, onsen principaelen Eijsch en dag register, den cathalogus der verEijschte medicamenten alle dubbelt, zoo mede de quitantie rollen der verstrekte maendgeeden, en een request vanden provisioneel adsistent jan van den bosch als ook een specificatie van eenige artserijen, dewelke den Eenge medicamenten wer den versogt. onderchirurgijn op Chinco niet kan b",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1740,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8540_0220",
+      "doc_type": "quitantieroll",
+      "excerpt": "Eligeerde secunde P:r van Baak voor desselfs verkregene Gunste van UEE: agtb: ootmoedig verzoekende ’t in leggende request onder gunstige voorschrijving aan haar hoog Edelens toete schicken, gaande hier nevens meede in geslooten: getekende Quitantieroll der goedemaanden van Chinco en adjarhadja dien wij versoeken aan den zoldij boekhouder telaten afgeven om daar voor ijder zijn reecq: te belasten, van welk Laastgem: Compt: wijheeden 50: thailen goud ontfangen hebben",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1741,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8510_0312",
+      "doc_type": "monster\nrolle",
+      "excerpt": "llen goed vinden. op den 9=t junij, sijnde den dag der generallen Monstering, hebben wij soo hier ten Compt, als den reduijt Sillida, benevens de hier ter rhe„ de leggende pantjall d’ jndramaijo behoorlijke monstering laten doen, gaende de monster rolle hier nevens te De trom hier ten Comp„ onbegraem geraekt — sijnde, versoeken wij per eerste occasie met — 4: â 2: tromvellen te mogen werden gerieft, sul lende p„r eerste pantjallangs gelegentheyt de ge„ weeren van de drie tot",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1741,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8541_0684",
+      "doc_type": "soldijboek",
+      "excerpt": "off veragtegt is ende laestelijk d’las„ ten teegens d’ voordeelen van a: stantij vergeleken met dies meerder &amp;amp;:a minder als Anno Stantij Lasten van ao pass:o a:o stantij Saparatelijk int generaal minder meerder mgerder minder D ’t soldijboek d’ iurop: op Padang op Priamang t - - - - - - . — 44079: 19: — ƒ40845:18.— ƒ 3234.1 „ „ „ „ Chinco „ adjerhadja 7338: - : - 7565.18.—„ „ - - - - „ 227.18. baros „ „ „ „ „ 2417.4.. 2068.6.8„ 348.17. 8 ƒ3582.18.8 ƒ 227.18.— de aans",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1743,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8545_0059",
+      "doc_type": "soldij boeken",
+      "excerpt": "bben gesien haare eenigen temin bevondene onbequame WapenCamers goederen verantwoordinge te doen, die onder de bijlaagen is berustende, voorts de negotie boeken soo van hier als Chinco en Baros mitsg„s de gaande denegotie boeken alle over. soldij boeken met alle de daar toe behoorende papieren; op onse gedaane dubbelden eijsch p:r hille„ gonda, Waar aan wij ons eerbiedig gedraagen en de Copia daar van deese doen versellen, smee„ ken wij Uw hoog Edelens nogmaals om p:r ’t eers",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1743,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8545_0078",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "de, om bij voor te vallene verschans„ fingen door Uw Hoog Edelens ten goede bedagt te werden Een d„o van den vaandrig Adam hendrikx om vermits zijne hooge ouderdom en swacke„ lijke staat na de hooftplaats te werden verloft. len d„o van den soldij boekhouder Hendrik Langerzaan om mits tijds expiratie na Batavia gelicentieerd te werden; Een d„o van den geweesen eerste Clercq hendrik Goede thans p:l secunde van p„lo Chinco om in die bediening temooge werden bevestigd; Een _:o va",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1743,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8545_0235",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "ours te doen neemen dog gedeurende de tijd sijner absentie voor als nog niets toe te leggen maar daar over aan haar Hoog Ed„s te schrijven en derselver hoog gerespecteerde ordre daar op afte wagten Wijders gelezen synde een request van den soldij Boekhouder Hendrik Langer gaan waar bij hij verthoonde 4: 9: met _ alleen g administreert te hebben den boedel van den overleeden secunde van p„lo Chinco Jan Servaas ten bedragen van rd",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1743,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8545_0237",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "en Cristiaan willem van der Feltz oppercoopman en gezaghebber deser Cust als Preesident benevens de verdere E heeren van den Agtb:r Raad van Politie 1 Alhier E: E: Agtb: Heer en Hleren verthoond met behoorlijke reverentie Hend„k Langerjaan soldij boekhouder en Curator al, =nier hoe hij g’administreerd hebbende den boedel van den geweesen Chincos Seeunde Ian servaas niet alleen de daar uijt geproflueerde penn ten bedragen van rd„s 2933: 25 maar ook nog rd.s 1452 sijnde ’t geen",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1743,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8546_0047",
+      "doc_type": "soldij boekhoud",
+      "excerpt": "vigilantie in den dienst sal b'antwoorden, gelijk al mede den als mede van’t opperh=t van 2o Chinco Theodorus van Chineo gekomen Ondercoopman Theodorus Justinus Rheen den Vaan d ig adam Hendriks Justinus Rheen den Vaandrig Adam Hendriks en soldij boekhoud=r langerjaan voor derselver en Guarnisoen Boekhouder Hendrik Langerjaen verlossing voor hun verlossing sijn doende waarvan wij den laatsten beneffens den door uw Hoog Ed: groot sinde den laasten Eene „vens den Capitan Lieut.",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1744,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8546_0228",
+      "doc_type": "monster rolle",
+      "excerpt": "rgegeven lo „ 17 d:o verklaring wegens Een sig tot p. Chinco verhangen hebbende mansslaaf in dato 20 maart 1744. 18. d:o Leijst der uijtstaande adjar had jase schulden in dato Januarij 1744. 19 Register der soldij papieren „ „ 20 Een Copia monster Rolle vande Chialoup Susenna Catharina de dato 2 febr: 1744 „ 21. Een Copia gequalificeerde Rolle van alle sodanige gequalificeerdens als er onder Ult:o maart J=o al omme op Sumatras westCust in waren weesen zijn, 22. Een Copia kort",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1749,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8550_0171",
+      "doc_type": "quitantie\nrollen",
+      "excerpt": "n qualificeeren, maer zig nade oude gewoonte zal hebben te reguleeren ook zullen met bovengem: kielso voor Chinco als adjar„ Radja overgesonden werden de goede maanden rollen de besettelin„ gen aldaer, waer van zij ten eersten de getekende quitantie rollen terug moeten senden; den Eijsch der Chincose residenten beletteren van den 6: aug:s om 10: vaatjes buskruijt zal voldaen werden, Ook wierd eenparig goed gevonden, door de slegte mint die zig thans hier is bevindende rd„s 30",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1749,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8551_0266",
+      "doc_type": "soldij boekjes",
+      "excerpt": "kend tegens 64: stv:s beloopende alzo ƒ19: 4:— en Een zulander gelijke rd:s 6: derijx d:s tot 60: stv:s ingenomen, monteerd aldus ƒ18:—: waarop ge„ resolveerd is, deministers tot Chinco te qua„ lificeeren 't voorsz: naar de ulance in hunne soldij boekjes afte boeken en den — resident tot adjarhadja zulx mede te Commiueerceeren de instantie van den kijzen van Indrapoura omme als naar ondergewoonte met voe",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1759,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8565_0011",
+      "doc_type": "quitantie roll",
+      "excerpt": "re P=lo Chinco Onder dato berustende geweest en door den Ondercoopman en Geleligeert opperhoofd M=r Jacob Van Oudenstem Elias, getransporteert zijn. „. 24. Factuur Cognossement van ’t geladene in brenger deeses annex de onkost reekening en Quitantie roll van de betaalde zoldijen aan d’ bouginesen „ . 25. memorie der over en te kort uitgelederde provisien en Equipagie goederen als er bij uitlekering der lading van ’t schip Tasgeld, voor dit en het Comptoir p=lo Chinco uijtgele",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1764,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8570_0104",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "g sullen bevinden. uu hoog Ed=s ons gelast hebbende een der pen„ „nisten te plaatsen bij den essayeur Fredrik altena, ten eijnde om tot dat werk bequaam gemaakt te worden, zoo hebben wij daar toe niemande beeters kunnen uijtvinden, als den soldij boekhouder willem Nersz: die bereeds eenige kennis daar van heeft en het nog manqueerende ligtelijk kan leeren, by het waarnemen van zijnen presenten dienst 6 voor den op Chinco bescheyden geweest zijnden, en bij deesen overgaande on",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1764,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8570_0106",
+      "doc_type": "soldij boekhouder",
+      "excerpt": "odanig sullen bevinde uu hoog Ed=s ons gelast hebbende een der pe„ „nisten te plaatsen bij den essayeur Fredrik altena, ten eijnde om tot dat werk bequaam gema„ te worden, zoo hebben wij daar toe niemande beeters kunnen uijtvinden, als den soldij boekhouder willem Mersz: die bereeds eenige kennis daar van heeft en het nog manqueerende ligtelijk kan leeren het waarnomen van zijnen presenten dienst. voor den op Chinco bescheijden geweest zijnden, e bij deesen overgaande onder C",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    },
+    {
+      "year": 1783,
+      "corpus": "VOC_OBP_HTR",
+      "locator": "NL-HaNA_1.04.02_8528_0096",
+      "doc_type": "rantsoenen",
+      "excerpt": "via zij bedankende danklegging voor de totsending van een uw Ed: hoog agtb: op't alder eerbiedigste voor predicant gedaane toeschikking, van dien wakkeren leeraar aanwien wij geduurende zijn eerwaarde aan„ weesen de ord„s kost penningen En rantsoenen hebben verstrekt En die innahier ten comptoire En ten eijlande chinco de E: sacramenten uijt gedeelt tot stigting onder ons verkeert En verrigtingen van dienkeraar hier over dese gemeente volgens het aange„ en op chinco haalde bi",
+      "epistemic_status": "HTR_UNCHECKED / SPACY_CANDIDATE_PENDING_REVIEW"
+    }
+  ]
+}
