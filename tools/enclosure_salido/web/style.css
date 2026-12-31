@@ -1569,3 +1569,319 @@ mark {
     padding: 16px;
   }
 }
+
+
+/* === MODEL 5C CLEAN 5-TAB WORKSPACE & PROGRESSIVE DISCLOSURE (ANTI-AI-SLOP) === */
+.ws-tabs-5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 10px;
+  border-top: 1px solid var(--line);
+}
+.ws-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.ws-tab-btn:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.ws-tab-btn.active {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.subtab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 12px;
+  border-top: 1px dashed var(--line);
+}
+.subtab-btn {
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.subtab-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.subtab-btn.active {
+  color: #fff;
+  background: var(--accent, #1f6f78);
+  border-color: var(--accent, #1f6f78);
+}
+
+.util-menu {
+  position: relative;
+}
+.util-menu summary {
+  list-style: none;
+}
+.util-menu summary::-webkit-details-marker {
+  display: none;
+}
+.util-menu-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 80;
+  min-width: 220px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clean-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.clean-kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.clean-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.clean-kpi-lbl {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.python-fig-card {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  background: #fbfaf7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.python-fig-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.pd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.pd-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.pd-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pd-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pd-year {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+.pd-post {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pd-dir {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.pd-dir.dir-in {
+  color: #1f6f78;
+  background: rgba(31, 111, 120, 0.09);
+  border-color: rgba(31, 111, 120, 0.25);
+}
+.pd-dir.dir-out {
+  color: #b86b25;
+  background: rgba(184, 107, 37, 0.10);
+  border-color: rgba(184, 107, 37, 0.28);
+}
+.pd-dir.dir-both {
+  color: #455a64;
+  background: rgba(69, 90, 100, 0.10);
+  border-color: rgba(69, 90, 100, 0.25);
+}
+.ep-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.ep-cetak {
+  color: #1f6f78;
+  background: rgba(31, 111, 120, 0.12);
+}
+.ep-htr {
+  color: #8f5c17;
+  background: rgba(217, 152, 48, 0.16);
+}
+.pd-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.pd-qtys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pd-more summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent, #1f6f78);
+  cursor: pointer;
+  user-select: none;
+}
+.pd-more-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.pd-excerpt {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.clean-split-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.clean-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.clean-card h4 {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+}
+.clean-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.clean-disclosure {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.clean-disclosure summary {
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.clean-disclosure-body {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.justitie-handoff {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid #3d5a80;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+
+/* === DYNAMIC ECHARTS CANVAS CARDS (ZERO OVERLAP) === */
+.dyn-chart-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 20px 14px;
+  margin-bottom: 20px;
+}
+.dyn-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dyn-chart-head h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dyn-chart-head p {
+  margin: 0;
+  font-size: 12.8px;
+}
+.dyn-chart {
+  width: 100%;
+  min-height: 360px;
+}

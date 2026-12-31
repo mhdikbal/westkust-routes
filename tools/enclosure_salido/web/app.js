@@ -1015,28 +1015,31 @@
       }
     ];
 
-    const scale = (v) => Math.round((v / 700) * 290);
+    const scaleR = (v) => Math.max(5.5, Math.min(18, Math.sqrt(v) * 0.88));
     const body = rows
       .map((r) => {
-        let cx = 160;
-        const rects = r.segs
+        let cx = 178;
+        const dots = r.segs
           .map((s) => {
-            const bw = Math.max(8, scale(s.v));
-            const out = `<rect x="${cx}" y="${r.y}" width="${bw}" height="20" rx="2" fill="${s.c}" />`;
-            cx += bw + 2;
+            const rad = scaleR(s.v);
+            const px = cx + rad;
+            const out = `<circle cx="${px.toFixed(1)}" cy="${r.y + 10}" r="${rad.toFixed(1)}" fill="${s.c}" fill-opacity="0.22" stroke="${s.c}" stroke-width="2" />
+              <text x="${px.toFixed(1)}" y="${r.y + 13.5}" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${s.v}</text>`;
+            cx = px + rad + 18;
             return out;
           })
           .join("");
         return `<g style="cursor:pointer" data-eid="${r.eid}">
+          <line x1="168" y1="${r.y + 10}" x2="${Math.max(cx - 10, 260)}" y2="${r.y + 10}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3" />
           <text x="4" y="${r.y + 14}" font-size="11.5" font-weight="600" fill="var(--ink)">${esc(r.title)}</text>
-          ${rects}
-          <text x="${cx + 6}" y="${r.y + 14}" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--muted)">${esc(r.segs.map((s) => s.l).join(" · "))}</text>
+          ${dots}
+          <text x="${cx + 2}" y="${r.y + 14}" font-size="10" font-family="ui-monospace, monospace" fill="var(--muted)">${esc(r.segs.map((s) => s.l).join(" · "))}</text>
         </g>`;
       })
       .join("");
 
     $("demographySvgWrap").innerHTML = `<svg viewBox="0 0 600 176" xmlns="http://www.w3.org/2000/svg">
-      <text x="160" y="13" font-size="10" font-family="ui-monospace, monospace" fill="var(--warn)">TIAP POTRET TERPISAH — KLIK BARIS UNTUK BUKA KUTIPAN</text>
+      <text x="168" y="13" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--warn)">LINGKARAN KOHORT TERPISAH (NON-BATANG) — KLIK UNTUK KUTIPAN</text>
       ${body}
       <line x1="4" y1="64" x2="596" y2="64" stroke="var(--line-strong)" stroke-dasharray="4 4" />
       <line x1="4" y1="118" x2="596" y2="118" stroke="var(--line-strong)" stroke-dasharray="4 4" />
@@ -1045,25 +1048,29 @@
 
   function renderAttritionSvg() {
     const va = DATA.voyage_attrition || [];
+    const x0 = 18;
     const body = va
       .map((item, i) => {
-        const y = 26 + i * 52;
-        const tot = Math.round((item.purchased / 245) * 280);
-        const surv = Math.round((item.survived_arrival / 245) * 280);
+        const y = 30 + i * 50;
+        const xTot = x0 + Math.round((item.purchased / 245) * 320);
+        const xSurv = x0 + Math.round((item.survived_arrival / 245) * 320);
         const isHtr = item.verification_status !== "KORPUS_CETAK";
+        const lossCol = isHtr ? "var(--htr)" : "var(--warn)";
         return `<g>
           <text x="4" y="${y}" font-size="11" font-weight="600" fill="${isHtr ? "var(--htr)" : "var(--ink)"}">${esc(item.label)}</text>
-          <rect x="4" y="${y + 6}" width="${tot}" height="15" rx="2" fill="${isHtr ? "var(--htr)" : "var(--warn)"}" opacity="0.85" />
-          <rect x="4" y="${y + 6}" width="${surv}" height="15" rx="2" fill="var(--cetak)" />
-          <text x="${tot + 8}" y="${y + 17}" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--muted)">${esc(item.death_rate_label)}</text>
+          <line x1="${x0}" y1="${y + 14}" x2="${xSurv}" y2="${y + 14}" stroke="var(--cetak)" stroke-width="2.4" />
+          <line x1="${xSurv}" y1="${y + 14}" x2="${xTot}" y2="${y + 14}" stroke="${lossCol}" stroke-width="2.4" ${isHtr ? 'stroke-dasharray="4 3"' : ""} />
+          <circle cx="${xSurv}" cy="${y + 14}" r="5.5" fill="var(--cetak)" stroke="var(--bg)" stroke-width="1.2" />
+          <circle cx="${xTot}" cy="${y + 14}" r="5.5" fill="var(--bg)" stroke="${lossCol}" stroke-width="2.2" />
+          <text x="${xTot + 12}" y="${y + 18}" font-size="10.2" font-family="ui-monospace, monospace" fill="var(--muted)">${esc(item.death_rate_label)}</text>
         </g>`;
       })
       .join("");
 
     $("attritionSvgWrap").innerHTML = `<svg viewBox="0 0 600 182" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="9" height="9" fill="var(--cetak)" /><text x="17" y="12" font-size="10" fill="var(--muted)">Tiba hidup</text>
-      <rect x="86" y="4" width="9" height="9" fill="var(--warn)" /><text x="99" y="12" font-size="10" fill="var(--muted)">Wafat di laut (cetak)</text>
-      <rect x="218" y="4" width="9" height="9" fill="var(--htr)" /><text x="231" y="12" font-size="10" fill="var(--htr)">HTR_UNCHECKED (belum cek scan)</text>
+      <circle cx="9" cy="8" r="4.5" fill="var(--cetak)" /><text x="19" y="12" font-size="10" fill="var(--muted)">Tiba hidup</text>
+      <circle cx="91" cy="8" r="4.5" fill="var(--bg)" stroke="var(--warn)" stroke-width="2" /><text x="101" y="12" font-size="10" fill="var(--muted)">Dimuat / susut laut (cetak)</text>
+      <circle cx="248" cy="8" r="4.5" fill="var(--bg)" stroke="var(--htr)" stroke-width="2" /><text x="258" y="12" font-size="10" fill="var(--htr)">HTR_UNCHECKED (garis putus)</text>
       ${body}
     </svg>`;
   }
@@ -2209,20 +2216,25 @@
     const scaleNeg = 66 / maxNeg;
     const barW = 84, slotW = (wfW - 104) / Math.max(1, wf.length);
 
-    const wfBars = wf.map((w, i) => {
+    const wfPts = wf.map((w, i) => {
       const cx = 64 + i * slotW + slotW / 2;
-      const x = cx - barW / 2;
       const isPos = w.amount_f >= 0;
-      const h = isPos ? Math.max(8, Math.round(w.amount_f * scalePos)) : Math.max(8, Math.round(Math.abs(w.amount_f) * scaleNeg));
-      const y = isPos ? zeroY - h : zeroY;
+      const h = isPos ? Math.max(10, Math.round(w.amount_f * scalePos)) : Math.max(10, Math.round(Math.abs(w.amount_f) * scaleNeg));
+      const py = isPos ? zeroY - h : zeroY + h;
+      return { w, cx, py, isPos };
+    });
+    const wfBridgeLine = wfPts.length > 1
+      ? `<polyline points="${wfPts.map((p) => `${p.cx.toFixed(1)},${p.py.toFixed(1)}`).join(" ")}" fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 3" />`
+      : "";
+    const wfBars = wfBridgeLine + wfPts.map(({ w, cx, py, isPos }) => {
       const fill = isPos ? (w.kind === "CAPITALIZED_ASSET" ? "#2f6b9a" : "#1d7a64") : "#b83b35";
       const isUnchecked = w.epistemic_layer === "HTR_UNCHECKED";
       const valLbl = `${w.amount_f >= 0 ? "+" : ""}${(w.amount_f / 1000).toFixed(1)}k${isUnchecked ? "*" : ""}`;
-      const valY = isPos ? y - 7 : y + h + 13;
+      const valY = isPos ? py - 12 : py + 18;
       return `<g class="m5b-click" data-m5b-ep="${esc(w.step_id)}">
         <title>${esc(w.year)} · ${esc(w.label)}\n${esc(w.display_raw)}\n${esc(w.epistemic_layer)} — ${esc(w.critical_note)}</title>
-        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="0.88"></rect>
-        ${isUnchecked ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h}" rx="4" fill="url(#m5bHatch)"></rect>` : ""}
+        <line x1="${cx.toFixed(1)}" y1="${zeroY}" x2="${cx.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${fill}" stroke-width="2.4" ${isUnchecked ? 'stroke-dasharray="4 2"' : ""} />
+        <circle cx="${cx.toFixed(1)}" cy="${py.toFixed(1)}" r="7.2" fill="${isUnchecked ? "var(--bg)" : fill}" stroke="${fill}" stroke-width="2.2" />
         <text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${esc(valLbl)}</text>
         <text x="${cx.toFixed(1)}" y="${topY0 + topPlotH + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${esc(w.year)}</text>
         <text x="${cx.toFixed(1)}" y="${topY0 + topPlotH + 36}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(w.label)}</text>
@@ -2343,16 +2355,17 @@
       const stripe = i % 2 === 1
         ? `<rect x="8" y="${y - 4}" width="${torW - 16}" height="${rowH - 4}" rx="4" fill="var(--surface)" opacity="0.55"/>`
         : "";
+      const cy = barY + 11;
       const leftBar = wL > 0
-        ? `<rect x="${axisX - wL}" y="${barY}" width="${wL}" height="22" rx="3" fill="#1d7a64" opacity="0.88"/>
-           ${isUnchecked ? `<rect x="${axisX - wL}" y="${barY}" width="${wL}" height="22" rx="3" fill="url(#m5bHatchTor)"/>` : ""}
-           <text x="${axisX - wL - 7}" y="${barY + 15}" text-anchor="end" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${(r.claimed_book_f / 1000).toFixed(1)}k</text>`
-        : `<text x="${axisX - 10}" y="${barY + 15}" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">0</text>`;
+        ? `<line x1="${axisX}" y1="${cy}" x2="${axisX - wL}" y2="${cy}" stroke="#1d7a64" stroke-width="2.6" ${isUnchecked ? 'stroke-dasharray="4 3"' : ""}/>
+           <circle cx="${axisX - wL}" cy="${cy}" r="6.5" fill="${isUnchecked ? "var(--bg)" : "#1d7a64"}" stroke="#1d7a64" stroke-width="2.2"/>
+           <text x="${axisX - wL - 11}" y="${cy + 4}" text-anchor="end" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${(r.claimed_book_f / 1000).toFixed(1)}k</text>`
+        : `<text x="${axisX - 10}" y="${cy + 4}" text-anchor="end" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">0</text>`;
       const rightBar = wR > 0
-        ? `<rect x="${axisX}" y="${barY}" width="${wR}" height="22" rx="3" fill="#b83b35" opacity="0.88"/>
-           ${isUnchecked ? `<rect x="${axisX}" y="${barY}" width="${wR}" height="22" rx="3" fill="url(#m5bHatchTor)"/>` : ""}
-           <text x="${axisX + wR + 7}" y="${barY + 15}" text-anchor="start" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${(r.externalized_cost_f / 1000).toFixed(1)}k</text>`
-        : `<text x="${axisX + 10}" y="${barY + 15}" text-anchor="start" font-size="9.5" fill="var(--muted)">celah biaya</text>`;
+        ? `<line x1="${axisX}" y1="${cy}" x2="${axisX + wR}" y2="${cy}" stroke="#b83b35" stroke-width="2.6" ${isUnchecked ? 'stroke-dasharray="4 3"' : ""}/>
+           <polygon points="${axisX + wR},${cy - 7} ${axisX + wR + 7},${cy} ${axisX + wR},${cy + 7} ${axisX + wR - 7},${cy}" fill="${isUnchecked ? "var(--bg)" : "#b83b35"}" stroke="#b83b35" stroke-width="2"/>
+           <text x="${axisX + wR + 12}" y="${cy + 4}" text-anchor="start" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${(r.externalized_cost_f / 1000).toFixed(1)}k</text>`
+        : `<text x="${axisX + 10}" y="${cy + 4}" text-anchor="start" font-size="9.5" fill="var(--muted)">celah biaya</text>`;
       return `<g class="m5b-click" data-m5b-ep="${esc(r.episode_id)}">
         <title>${esc(r.period)} · ${esc(r.label)} (${esc(r.epistemic_layer)})\nKlaim buku: ${esc(r.claimed_raw)}\nBeban/kebocoran: ${esc(r.cost_raw)}\n${esc(r.critical_note)}\nKlik untuk membuka sumber.</title>
         ${stripe}
@@ -2485,16 +2498,21 @@
     ];
     const maxV = Math.max(1, ...milestones.map((m) => m.val));
     const W = 860, H = 200, padL = 52, padB = 38, barW = 68, gap = 28;
-    const svgBars = milestones.map((m, i) => {
-      const x = padL + i * (barW + gap);
-      const bh = Math.max(8, Math.round((m.val / maxV) * (H - padB - 28)));
-      const y = H - padB - bh;
+    const baseLineY = H - padB;
+    const e1Pts = milestones.map((m, i) => {
+      const cx = padL + i * (barW + gap) + barW / 2;
+      const bh = Math.max(10, Math.round((m.val / maxV) * (H - padB - 32)));
+      return { m, cx, py: baseLineY - bh };
+    });
+    const e1Trail = `<polyline points="${e1Pts.map((p) => `${p.cx},${p.py}`).join(" ")}" fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 3" />`;
+    const svgBars = e1Trail + e1Pts.map(({ m, cx, py }) => {
       const fill = m.pos ? "#1b7a68" : "#b83b35";
       return `<g>
-        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${fill}" opacity="0.88"></rect>
-        <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">${esc((m.val / 1000).toFixed(1))}k</text>
-        <text x="${x + barW / 2}" y="${H - 18}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${esc(m.yr)}</text>
-        <text x="${x + barW / 2}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="var(--muted)">${esc(m.lbl.slice(0, 16))}</text>
+        <line x1="${cx}" y1="${baseLineY}" x2="${cx}" y2="${py}" stroke="${fill}" stroke-width="2.2" />
+        <circle cx="${cx}" cy="${py}" r="6.2" fill="${fill}" stroke="var(--bg)" stroke-width="1.5" />
+        <text x="${cx}" y="${py - 10}" text-anchor="middle" font-size="10" font-weight="700" font-family="ui-monospace, monospace" fill="var(--ink)">${esc((m.val / 1000).toFixed(1))}k</text>
+        <text x="${cx}" y="${H - 18}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${esc(m.yr)}</text>
+        <text x="${cx}" y="${H - 4}" text-anchor="middle" font-size="8.5" fill="var(--muted)">${esc(m.lbl.slice(0, 18))}</text>
       </g>`;
     }).join("");
 

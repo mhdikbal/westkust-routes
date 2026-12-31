@@ -28,6 +28,8 @@ test -f "$ROOT_DIR/tools/enclosure_salido/web/index.html"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/app.js"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/data/enclosure_data.json"
 test -f "$ROOT_DIR/tools/enclosure_salido/web/data/model5b_counter_accounting.json"
+test -f "$ROOT_DIR/tools/enclosure_salido/web/data/model5c_enclave_expansion.json"
+test -f "$ROOT_DIR/tools/enclosure_salido/web/js/enclave_v5c.js"
 test -f "$ROOT_DIR/tools/diaspora_minang/web/dist/index.html"
 test -f "$ROOT_DIR/tools/penyakit_swk/web/dist/index.html"
 
