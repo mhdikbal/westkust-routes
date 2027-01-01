@@ -10,142 +10,142 @@
    "gysbert_v2_meta": {
     "model": "emanjavacas/GysBERT-v2",
     "torch_version": "2.16.0",
-    "device_used": "mps",
+    "device_used": "cpu",
     "embedding_dim": 768,
     "note": "Diproses secara lokal pada laptop M2 Pro; server hanya menyajikan JSON hasil statis."
    }
   },
   "pca_explained_variance_ratio": [
-   0.2159,
-   0.1219
+   0.2182,
+   0.121
   ]
  },
  "counts": {
-  "total_letters": 198,
+  "total_letters": 202,
   "by_zone": {
    "PASISIA": 103,
-   "DAREK": 20,
-   "RANTAU": 75
+   "DAREK": 23,
+   "RANTAU": 76
   },
   "by_document_type": {
-   "SURAT_MELAYU_TERJEMAHAN": 86,
+   "SURAT_MELAYU_TERJEMAHAN": 90,
    "KONTRAK_DAGANG_CD": 112
   },
   "by_source_layer": {
    "KORPUS_CETAK": 180,
    "HTR_DIVERIFIKASI_PENELITI": 17,
-   "HTR_UNCHECKED": 1
+   "HTR_UNCHECKED": 5
   },
   "polite_protest_paradox_count": 5,
-  "audit_seal_or_forgery_count": 7,
+  "audit_seal_or_forgery_count": 8,
   "glossary_entries": 113
  },
  "zone_summary": {
   "DAREK": {
-   "count": 20,
-   "mean_valence_index": 0.2,
+   "count": 23,
+   "mean_valence_index": 0.174,
    "paradox_count": 1,
    "dimension_totals": {
     "KOOPERATIF_ALIANSI": 16,
     "PERMOHONAN_BANTUAN": 2,
-    "NEGOSIASI_SYARAT": 13,
+    "NEGOSIASI_SYARAT": 15,
     "PROTES_KELUHAN_AUDIT": 9,
     "KONFLIK_ANCAMAN_PERINGATAN": 4
    },
    "distinctive_terms": [
     {
+     "term": "radja",
+     "tfidf_weight": 0.475
+    },
+    {
      "term": "datou",
-     "tfidf_weight": 0.525
+     "tfidf_weight": 0.459
     },
     {
      "term": "brief",
-     "tfidf_weight": 0.349
-    },
-    {
-     "term": "radja",
-     "tfidf_weight": 0.271
+     "tfidf_weight": 0.339
     },
     {
      "term": "kotta",
-     "tfidf_weight": 0.249
+     "tfidf_weight": 0.218
     },
     {
      "term": "padang",
-     "tfidf_weight": 0.232
+     "tfidf_weight": 0.203
     },
     {
      "term": "westkust",
-     "tfidf_weight": 0.232
-    },
-    {
-     "term": "sulthan",
-     "tfidf_weight": 0.194
-    },
-    {
-     "term": "sumatra",
-     "tfidf_weight": 0.194
-    },
-    {
-     "term": "regenten",
-     "tfidf_weight": 0.155
+     "tfidf_weight": 0.203
     },
     {
      "term": "bandhara",
-     "tfidf_weight": 0.155
+     "tfidf_weight": 0.203
+    },
+    {
+     "term": "alam",
+     "tfidf_weight": 0.175
+    },
+    {
+     "term": "sulthan",
+     "tfidf_weight": 0.17
+    },
+    {
+     "term": "sumatra",
+     "tfidf_weight": 0.17
     }
    ]
   },
   "RANTAU": {
-   "count": 75,
-   "mean_valence_index": -0.075,
+   "count": 76,
+   "mean_valence_index": -0.087,
    "paradox_count": 1,
    "dimension_totals": {
     "KOOPERATIF_ALIANSI": 13,
     "PERMOHONAN_BANTUAN": 8,
-    "NEGOSIASI_SYARAT": 52,
+    "NEGOSIASI_SYARAT": 53,
     "PROTES_KELUHAN_AUDIT": 7,
-    "KONFLIK_ANCAMAN_PERINGATAN": 35
+    "KONFLIK_ANCAMAN_PERINGATAN": 36
    },
    "distinctive_terms": [
     {
      "term": "malakka",
-     "tfidf_weight": 0.439
+     "tfidf_weight": 0.433
     },
     {
      "term": "palembang",
-     "tfidf_weight": 0.278
+     "tfidf_weight": 0.284
     },
     {
      "term": "siak",
-     "tfidf_weight": 0.264
-    },
-    {
-     "term": "sultan",
-     "tfidf_weight": 0.234
-    },
-    {
-     "term": "jamby",
-     "tfidf_weight": 0.205
+     "tfidf_weight": 0.254
     },
     {
      "term": "djohor",
-     "tfidf_weight": 0.205
+     "tfidf_weight": 0.224
+    },
+    {
+     "term": "jamby",
+     "tfidf_weight": 0.209
     },
     {
      "term": "batavia",
-     "tfidf_weight": 0.201
+     "tfidf_weight": 0.204
     },
     {
      "term": "djambi",
-     "tfidf_weight": 0.189
+     "tfidf_weight": 0.193
+    },
+    {
+     "term": "sultan",
+     "tfidf_weight": 0.185
     },
     {
      "term": "brief",
-     "tfidf_weight": 0.147
+     "tfidf_weight": 0.15
     },
     {
      "term": "was",
-     "tfidf_weight": 0.134
+     "tfidf_weight": 0.136
     }
    ]
   },
@@ -163,27 +163,23 @@
    "distinctive_terms": [
     {
      "term": "sumatra",
-     "tfidf_weight": 0.494
+     "tfidf_weight": 0.496
     },
     {
      "term": "westkust",
-     "tfidf_weight": 0.487
+     "tfidf_weight": 0.489
     },
     {
      "term": "radja",
-     "tfidf_weight": 0.27
+     "tfidf_weight": 0.271
     },
     {
      "term": "by",
-     "tfidf_weight": 0.191
-    },
-    {
-     "term": "panglima",
-     "tfidf_weight": 0.145
+     "tfidf_weight": 0.192
     },
     {
      "term": "padang",
-     "tfidf_weight": 0.138
+     "tfidf_weight": 0.139
     },
     {
      "term": "februari",
@@ -191,7 +187,7 @@
     },
     {
      "term": "brief",
-     "tfidf_weight": 0.125
+     "tfidf_weight": 0.126
     },
     {
      "term": "1755",
@@ -199,20 +195,24 @@
     },
     {
      "term": "cmlx",
-     "tfidf_weight": 0.111
+     "tfidf_weight": 0.112
+    },
+    {
+     "term": "1693",
+     "tfidf_weight": 0.112
     }
    ]
   }
  },
  "document_type_summary": {
   "SURAT_MELAYU_TERJEMAHAN": {
-   "count": 86,
-   "mean_valence_index": -0.063,
+   "count": 90,
+   "mean_valence_index": -0.072,
    "top_topics": [
     "NIAGA_MONOPOLI_CUKAI",
     "ALIANSI_KONTRAK",
     "KORESPONDENSI_UMUM",
-    "PERANG_KEAMANAN"
+    "ADAT_SUMPAH_SUKU"
    ],
    "top_commodities": [
     "lada",
@@ -474,7 +474,7 @@
    },
    {
     "term": "utusan",
-    "count": 9
+    "count": 12
    },
    {
     "term": "timah",
@@ -595,9 +595,9 @@
   "ALIANSI_KONTRAK": 126,
   "PERANG_KEAMANAN": 26,
   "KORESPONDENSI_UMUM": 19,
-  "LEGITIMASI_SUKSESI": 8,
-  "ADAT_SUMPAH_SUKU": 58,
-  "AUDIT_MATERAI_PALSU": 7,
+  "LEGITIMASI_SUKSESI": 11,
+  "ADAT_SUMPAH_SUKU": 61,
+  "AUDIT_MATERAI_PALSU": 8,
   "PERBUDAKAN_TENAGA_KERJA": 2
  },
  "commodity_counts": {
@@ -638,7 +638,7 @@
    "lon": 100.558,
    "in_degree": 2,
    "out_degree": 2,
-   "betweenness": 0.0049
+   "betweenness": 0.0079
   },
   {
    "place_id": "PL-INDRAPURA",
@@ -667,8 +667,8 @@
    "lat": -0.947,
    "lon": 100.354,
    "in_degree": 24,
-   "out_degree": 5,
-   "betweenness": 0.1
+   "out_degree": 6,
+   "betweenness": 0.1744
   },
   {
    "place_id": "PL-PARIAMAN",
@@ -696,9 +696,9 @@
    "zone": "DAREK",
    "lat": -0.475,
    "lon": 100.618,
-   "in_degree": 0,
-   "out_degree": 4,
-   "betweenness": 0.0
+   "in_degree": 1,
+   "out_degree": 5,
+   "betweenness": 0.0616
   },
   {
    "place_id": "PL-XIII_KOTO",
@@ -718,7 +718,7 @@
    "lon": 100.63,
    "in_degree": 2,
    "out_degree": 1,
-   "betweenness": 0.0098
+   "betweenness": 0.0146
   },
   {
    "place_id": "PL-BATIPUAH",
@@ -796,9 +796,9 @@
    "zone": "RANTAU_TIMUR",
    "lat": -1.61,
    "lon": 103.61,
-   "in_degree": 0,
+   "in_degree": 1,
    "out_degree": 2,
-   "betweenness": 0.0
+   "betweenness": 0.0165
   },
   {
    "place_id": "PL-SIAK_KUANTAN",
@@ -848,7 +848,7 @@
    "lon": 102.29,
    "in_degree": 1,
    "out_degree": 1,
-   "betweenness": 0.0055
+   "betweenness": 0.0079
   },
   {
    "place_id": "PL-VII_KOTO",
@@ -1408,6 +1408,51 @@
    "valence_index": -0.5
   },
   {
+   "letter_id": "SUR-DRK-1714-02",
+   "zone": "DAREK",
+   "year": 1714,
+   "from_id": "PL-PADANG",
+   "from_label": "Padang",
+   "from_lat": -0.947,
+   "from_lon": 100.354,
+   "to_id": "PL-PAGARUYUNG",
+   "to_label": "Pagaruyung / Pedalaman Minangkabau",
+   "to_lat": -0.475,
+   "to_lon": 100.618,
+   "lexical_top_discourse": "NEGOSIASI_SYARAT",
+   "valence_index": 0.0
+  },
+  {
+   "letter_id": "SUR-DRK-1714-03",
+   "zone": "DAREK",
+   "year": 1714,
+   "from_id": "PL-PAGARUYUNG",
+   "from_label": "Pagaruyung / Pedalaman Minangkabau",
+   "from_lat": -0.475,
+   "from_lon": 100.618,
+   "to_id": "PL-PADANG",
+   "to_label": "Padang",
+   "to_lat": -0.947,
+   "to_lon": 100.354,
+   "lexical_top_discourse": "NETRAL_ADMINISTRATIF",
+   "valence_index": 0.0
+  },
+  {
+   "letter_id": "SUR-DRK-1714-04",
+   "zone": "DAREK",
+   "year": 1714,
+   "from_id": "PL-PAGARUYUNG",
+   "from_label": "Pagaruyung / Pedalaman Minangkabau",
+   "from_lat": -0.475,
+   "from_lon": 100.618,
+   "to_id": "PL-PADANG",
+   "to_label": "Padang",
+   "to_lat": -0.947,
+   "to_lon": 100.354,
+   "lexical_top_discourse": "NEGOSIASI_SYARAT",
+   "valence_index": 0.0
+  },
+  {
    "letter_id": "SUR-DRK-1715-01",
    "zone": "DAREK",
    "year": 1715,
@@ -1543,6 +1588,21 @@
    "valence_index": 0.0
   },
   {
+   "letter_id": "SUR-RNT-1708-01",
+   "zone": "RANTAU",
+   "year": 1708,
+   "from_id": "PL-PAGARUYUNG",
+   "from_label": "Pagaruyung / Pedalaman Minangkabau",
+   "from_lat": -0.475,
+   "from_lon": 100.618,
+   "to_id": "PL-JAMBI",
+   "to_label": "Jambi & Hulu Batang Hari",
+   "to_lat": -1.61,
+   "to_lon": 103.61,
+   "lexical_top_discourse": "NEGOSIASI_SYARAT",
+   "valence_index": 0.0
+  },
+  {
    "letter_id": "SUR-RNT-1717-01",
    "zone": "RANTAU",
    "year": 1717,
@@ -1554,8 +1614,8 @@
    "to_label": "Malaka",
    "to_lat": 2.189,
    "to_lon": 102.25,
-   "lexical_top_discourse": "NETRAL_ADMINISTRATIF",
-   "valence_index": 0.0
+   "lexical_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
+   "valence_index": -1.0
   },
   {
    "letter_id": "SUR-RNT-1758-01",
@@ -5516,15 +5576,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5267
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1246,
-    "PERMOHONAN_BANTUAN": -0.8066,
-    "NEGOSIASI_SYARAT": -0.7005,
-    "PROTES_KELUHAN_AUDIT": -1.0654,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.1764
+    "KOOPERATIF_ALIANSI": -1.1047,
+    "PERMOHONAN_BANTUAN": -0.7838,
+    "NEGOSIASI_SYARAT": -0.7086,
+    "PROTES_KELUHAN_AUDIT": -1.0538,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.1443
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.127,
-   "sem_y": -0.3576,
+   "sem_x": 0.1242,
+   "sem_y": -0.3425,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1666-L02",
@@ -5624,15 +5684,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5984
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2368,
-    "PERMOHONAN_BANTUAN": 0.0674,
-    "NEGOSIASI_SYARAT": 1.5782,
-    "PROTES_KELUHAN_AUDIT": 0.5947,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.0027
+    "KOOPERATIF_ALIANSI": -0.2155,
+    "PERMOHONAN_BANTUAN": 0.0913,
+    "NEGOSIASI_SYARAT": 1.6196,
+    "PROTES_KELUHAN_AUDIT": 0.6191,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.0278
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1211,
-   "sem_y": -0.1796,
+   "sem_x": 0.1199,
+   "sem_y": -0.1732,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1670-L01",
@@ -5752,15 +5812,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5771
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.1246,
-    "PERMOHONAN_BANTUAN": -0.2997,
-    "NEGOSIASI_SYARAT": 0.5031,
-    "PROTES_KELUHAN_AUDIT": 0.4107,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.3484
+    "KOOPERATIF_ALIANSI": 0.1465,
+    "PERMOHONAN_BANTUAN": -0.2762,
+    "NEGOSIASI_SYARAT": 0.5211,
+    "PROTES_KELUHAN_AUDIT": 0.4337,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.3211
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.16,
-   "sem_y": -0.2278,
+   "sem_x": 0.1554,
+   "sem_y": -0.2154,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1666-L02",
@@ -5875,15 +5935,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5378
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1481,
-    "PERMOHONAN_BANTUAN": -1.0935,
-    "NEGOSIASI_SYARAT": -1.1699,
-    "PROTES_KELUHAN_AUDIT": -1.1569,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9944
+    "KOOPERATIF_ALIANSI": -1.1282,
+    "PERMOHONAN_BANTUAN": -1.071,
+    "NEGOSIASI_SYARAT": -1.1883,
+    "PROTES_KELUHAN_AUDIT": -1.1461,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.9633
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2377,
-   "sem_y": -0.293,
+   "sem_x": 0.23,
+   "sem_y": -0.2715,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1667-L01",
@@ -5995,15 +6055,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5311
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.9763,
-    "PERMOHONAN_BANTUAN": -1.025,
-    "NEGOSIASI_SYARAT": -0.8741,
-    "PROTES_KELUHAN_AUDIT": -0.8342,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.1046
+    "KOOPERATIF_ALIANSI": -0.9562,
+    "PERMOHONAN_BANTUAN": -1.0024,
+    "NEGOSIASI_SYARAT": -0.8861,
+    "PROTES_KELUHAN_AUDIT": -0.8209,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0729
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.1375,
-   "sem_y": -0.3065,
+   "sem_x": 0.1319,
+   "sem_y": -0.2895,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1666-L01",
@@ -6119,15 +6179,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5332
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.2755,
-    "PERMOHONAN_BANTUAN": -1.0865,
-    "NEGOSIASI_SYARAT": -0.8415,
-    "PROTES_KELUHAN_AUDIT": -1.2395,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.0688
+    "KOOPERATIF_ALIANSI": -1.2558,
+    "PERMOHONAN_BANTUAN": -1.064,
+    "NEGOSIASI_SYARAT": -0.8528,
+    "PROTES_KELUHAN_AUDIT": -1.2293,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0373
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1449,
-   "sem_y": -0.3695,
+   "sem_x": 0.1396,
+   "sem_y": -0.3501,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1663-L05",
@@ -6229,15 +6289,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5499
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.8439,
-    "PERMOHONAN_BANTUAN": -0.4683,
-    "NEGOSIASI_SYARAT": -0.7635,
-    "PROTES_KELUHAN_AUDIT": -0.7473,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7946
+    "KOOPERATIF_ALIANSI": -0.8236,
+    "PERMOHONAN_BANTUAN": -0.445,
+    "NEGOSIASI_SYARAT": -0.773,
+    "PROTES_KELUHAN_AUDIT": -0.7333,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7648
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": 0.0991,
-   "sem_y": -0.3305,
+   "sem_x": 0.0922,
+   "sem_y": -0.3116,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1663-L04",
@@ -6342,15 +6402,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.533
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.2112,
-    "PERMOHONAN_BANTUAN": -1.2854,
-    "NEGOSIASI_SYARAT": -0.6719,
-    "PROTES_KELUHAN_AUDIT": -1.2081,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.072
+    "KOOPERATIF_ALIANSI": -1.1914,
+    "PERMOHONAN_BANTUAN": -1.2631,
+    "NEGOSIASI_SYARAT": -0.6794,
+    "PROTES_KELUHAN_AUDIT": -1.1976,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0405
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.163,
-   "sem_y": -0.3213,
+   "sem_x": 0.1604,
+   "sem_y": -0.3057,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1667-L01",
@@ -6478,15 +6538,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5344
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1449,
-    "PERMOHONAN_BANTUAN": -0.7968,
-    "NEGOSIASI_SYARAT": -0.4682,
-    "PROTES_KELUHAN_AUDIT": -0.6535,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.05
+    "KOOPERATIF_ALIANSI": -1.1251,
+    "PERMOHONAN_BANTUAN": -0.7739,
+    "NEGOSIASI_SYARAT": -0.4713,
+    "PROTES_KELUHAN_AUDIT": -0.6388,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0186
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1495,
-   "sem_y": -0.2584,
+   "sem_x": 0.1482,
+   "sem_y": -0.248,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1670-L01",
@@ -6603,15 +6663,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5499
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.8874,
-    "PERMOHONAN_BANTUAN": -0.6893,
-    "NEGOSIASI_SYARAT": -0.2107,
-    "PROTES_KELUHAN_AUDIT": -0.5554,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.795
+    "KOOPERATIF_ALIANSI": -0.8672,
+    "PERMOHONAN_BANTUAN": -0.6663,
+    "NEGOSIASI_SYARAT": -0.2082,
+    "PROTES_KELUHAN_AUDIT": -0.5399,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7651
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0762,
-   "sem_y": -0.3303,
+   "sem_x": 0.0733,
+   "sem_y": -0.3178,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1663-L05",
@@ -6723,15 +6783,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5086
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.6301,
-    "PERMOHONAN_BANTUAN": -1.469,
-    "NEGOSIASI_SYARAT": -1.011,
-    "PROTES_KELUHAN_AUDIT": -1.2763,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.4737
+    "KOOPERATIF_ALIANSI": -1.611,
+    "PERMOHONAN_BANTUAN": -1.447,
+    "NEGOSIASI_SYARAT": -1.0259,
+    "PROTES_KELUHAN_AUDIT": -1.2663,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.4398
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1886,
-   "sem_y": -0.3604,
+   "sem_x": 0.185,
+   "sem_y": -0.3429,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1664-L01",
@@ -6862,15 +6922,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.567
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.0234,
-    "PERMOHONAN_BANTUAN": -0.4655,
-    "NEGOSIASI_SYARAT": -0.0757,
-    "PROTES_KELUHAN_AUDIT": -0.5491,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.5135
+    "KOOPERATIF_ALIANSI": -1.0034,
+    "PERMOHONAN_BANTUAN": -0.4422,
+    "NEGOSIASI_SYARAT": -0.0703,
+    "PROTES_KELUHAN_AUDIT": -0.5336,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4853
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2057,
-   "sem_y": -0.2382,
+   "sem_x": 0.2014,
+   "sem_y": -0.2235,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1664-L01",
@@ -7016,15 +7076,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5687
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2017,
-    "PERMOHONAN_BANTUAN": -0.1711,
-    "NEGOSIASI_SYARAT": -0.0416,
-    "PROTES_KELUHAN_AUDIT": -0.0549,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.4853
+    "KOOPERATIF_ALIANSI": -0.1803,
+    "PERMOHONAN_BANTUAN": -0.1474,
+    "NEGOSIASI_SYARAT": -0.0354,
+    "PROTES_KELUHAN_AUDIT": -0.0355,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4573
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2006,
-   "sem_y": -0.1918,
+   "sem_x": 0.1946,
+   "sem_y": -0.1765,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1661-L02",
@@ -7139,15 +7199,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5207
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.943,
-    "PERMOHONAN_BANTUAN": -1.4839,
-    "NEGOSIASI_SYARAT": -0.7715,
-    "PROTES_KELUHAN_AUDIT": -0.9439,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2754
+    "KOOPERATIF_ALIANSI": -0.9228,
+    "PERMOHONAN_BANTUAN": -1.462,
+    "NEGOSIASI_SYARAT": -0.7812,
+    "PROTES_KELUHAN_AUDIT": -0.9314,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2427
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2937,
-   "sem_y": -0.2104,
+   "sem_x": 0.2911,
+   "sem_y": -0.198,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1686-01",
@@ -7295,15 +7355,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.531
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.7199,
-    "PERMOHONAN_BANTUAN": -1.6858,
-    "NEGOSIASI_SYARAT": -2.1403,
-    "PROTES_KELUHAN_AUDIT": -1.8968,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.1056
+    "KOOPERATIF_ALIANSI": -1.7009,
+    "PERMOHONAN_BANTUAN": -1.6641,
+    "NEGOSIASI_SYARAT": -2.1798,
+    "PROTES_KELUHAN_AUDIT": -1.8917,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.074
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2938,
-   "sem_y": -0.1823,
+   "sem_x": 0.282,
+   "sem_y": -0.1558,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1679-01",
@@ -7445,15 +7505,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5912
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2,
-    "PERMOHONAN_BANTUAN": -0.5876,
-    "NEGOSIASI_SYARAT": 0.3634,
-    "PROTES_KELUHAN_AUDIT": -0.0979,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1157
+    "KOOPERATIF_ALIANSI": -0.1787,
+    "PERMOHONAN_BANTUAN": -0.5645,
+    "NEGOSIASI_SYARAT": 0.3784,
+    "PROTES_KELUHAN_AUDIT": -0.0788,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.0899
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2578,
-   "sem_y": -0.0308,
+   "sem_x": 0.2573,
+   "sem_y": -0.0271,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1712-01",
@@ -7596,15 +7656,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5868
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.3094,
-    "PERMOHONAN_BANTUAN": -0.4123,
-    "NEGOSIASI_SYARAT": 0.0763,
-    "PROTES_KELUHAN_AUDIT": 0.3929,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1887
+    "KOOPERATIF_ALIANSI": 0.3316,
+    "PERMOHONAN_BANTUAN": -0.389,
+    "NEGOSIASI_SYARAT": 0.0851,
+    "PROTES_KELUHAN_AUDIT": 0.4158,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1625
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.2646,
-   "sem_y": -0.094,
+   "sem_x": 0.2621,
+   "sem_y": -0.0854,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1702-01",
@@ -7747,15 +7807,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5216
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1613,
-    "PERMOHONAN_BANTUAN": -1.5881,
-    "NEGOSIASI_SYARAT": -0.593,
-    "PROTES_KELUHAN_AUDIT": -1.3292,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2601
+    "KOOPERATIF_ALIANSI": -1.1415,
+    "PERMOHONAN_BANTUAN": -1.5663,
+    "NEGOSIASI_SYARAT": -0.5988,
+    "PROTES_KELUHAN_AUDIT": -1.3197,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2275
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2725,
-   "sem_y": -0.0684,
+   "sem_x": 0.2792,
+   "sem_y": -0.0701,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1713-01",
@@ -7912,15 +7972,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5953
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0172,
-    "PERMOHONAN_BANTUAN": -0.5941,
-    "NEGOSIASI_SYARAT": 0.4449,
-    "PROTES_KELUHAN_AUDIT": 0.3737,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.048
+    "KOOPERATIF_ALIANSI": 0.0389,
+    "PERMOHONAN_BANTUAN": -0.571,
+    "NEGOSIASI_SYARAT": 0.4617,
+    "PROTES_KELUHAN_AUDIT": 0.3964,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.0226
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.3085,
-   "sem_y": -0.1105,
+   "sem_x": 0.303,
+   "sem_y": -0.096,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1680-01",
@@ -8080,23 +8140,16 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5428
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.0999,
-    "PERMOHONAN_BANTUAN": -1.8005,
-    "NEGOSIASI_SYARAT": -1.5161,
-    "PROTES_KELUHAN_AUDIT": -1.5225,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9118
+    "KOOPERATIF_ALIANSI": -1.08,
+    "PERMOHONAN_BANTUAN": -1.7789,
+    "NEGOSIASI_SYARAT": -1.542,
+    "PROTES_KELUHAN_AUDIT": -1.5145,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.8813
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2151,
-   "sem_y": -0.1802,
+   "sem_x": 0.2066,
+   "sem_y": -0.1595,
    "nearest_neighbors": [
-    {
-     "letter_id": "SUR-RNT-1717-01",
-     "zone": "RANTAU",
-     "year": 1717,
-     "sender_label": "Putri Djamilan (Pagger Oedjong) & Radja Ketjil",
-     "cosine_similarity": 0.8941
-    },
     {
      "letter_id": "SUR-DRK-1713-02",
      "zone": "DAREK",
@@ -8110,6 +8163,13 @@
      "year": 1683,
      "sender_label": "Sulthan Siri Pada Moeda Coning van paggar Oejong & Dato Bhandara",
      "cosine_similarity": 0.8909
+    },
+    {
+     "letter_id": "SUR-RNT-1680-01",
+     "zone": "RANTAU",
+     "year": 1680,
+     "sender_label": "Jang de Pertuan Indragiri & Radja Jamby",
+     "cosine_similarity": 0.8843
     }
    ],
    "matched_glossary_terms": [
@@ -8241,36 +8301,36 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.4655
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -2.4093,
-    "PERMOHONAN_BANTUAN": -2.7145,
-    "NEGOSIASI_SYARAT": -1.9984,
-    "PROTES_KELUHAN_AUDIT": -2.5869,
-    "KONFLIK_ANCAMAN_PERINGATAN": -2.1819
+    "KOOPERATIF_ALIANSI": -2.3914,
+    "PERMOHONAN_BANTUAN": -2.6941,
+    "NEGOSIASI_SYARAT": -2.0348,
+    "PROTES_KELUHAN_AUDIT": -2.5872,
+    "KONFLIK_ANCAMAN_PERINGATAN": -2.1439
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.272,
-   "sem_y": -0.1261,
+   "sem_x": 0.2799,
+   "sem_y": -0.1262,
    "nearest_neighbors": [
+    {
+     "letter_id": "SUR-DRK-1714-02",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Gezaghebber Coenraad Fredrik Hofman (Padang)",
+     "cosine_similarity": 0.9237
+    },
+    {
+     "letter_id": "SUR-DRK-1714-03",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+     "cosine_similarity": 0.9223
+    },
     {
      "letter_id": "SUR-DRK-1686-02",
      "zone": "DAREK",
      "year": 1686,
      "sender_label": "Komandan Jacobus Couper (VOC)",
      "cosine_similarity": 0.9212
-    },
-    {
-     "letter_id": "SUR-DRK-1713-01",
-     "zone": "DAREK",
-     "year": 1713,
-     "sender_label": "Dewan Adat Sambilang Cottas (IX Koto) – Batipuah – Loubou Agam",
-     "cosine_similarity": 0.9182
-    },
-    {
-     "letter_id": "SUR-DRK-1712-01",
-     "zone": "DAREK",
-     "year": 1712,
-     "sender_label": "Tujuh Regent Bawah & Tujuh Regent Atas Batipuah (14 Regent)",
-     "cosine_similarity": 0.9165
     }
    ],
    "matched_glossary_terms": [
@@ -8408,15 +8468,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5292
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.7224,
-    "PERMOHONAN_BANTUAN": -1.3235,
-    "NEGOSIASI_SYARAT": -0.7319,
-    "PROTES_KELUHAN_AUDIT": -0.7759,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.1356
+    "KOOPERATIF_ALIANSI": -0.7018,
+    "PERMOHONAN_BANTUAN": -1.3013,
+    "NEGOSIASI_SYARAT": -0.7407,
+    "PROTES_KELUHAN_AUDIT": -0.7621,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.1037
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2533,
-   "sem_y": -0.0674,
+   "sem_x": 0.2568,
+   "sem_y": -0.0664,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1711-01",
@@ -8426,18 +8486,18 @@
      "cosine_similarity": 0.9165
     },
     {
-     "letter_id": "SUR-PAS-1694-01",
-     "zone": "PASISIA",
-     "year": 1694,
-     "sender_label": "Mahorom (Utusan Dato Sirinarra, Agam) & Boekhouder Steur",
-     "cosine_similarity": 0.9112
+     "letter_id": "SUR-RNT-1708-01",
+     "zone": "RANTAU",
+     "year": 1708,
+     "sender_label": "Poetri Djamelang (Opperste Coningin der Manacabers, Pagaruyung)",
+     "cosine_similarity": 0.9119
     },
     {
-     "letter_id": "SUR-DRK-1669-01",
+     "letter_id": "SUR-DRK-1714-04",
      "zone": "DAREK",
-     "year": 1669,
-     "sender_label": "Siry Sulthan Agmettha, Coninck onder de wolcken van Maninghcabos",
-     "cosine_similarity": 0.9109
+     "year": 1714,
+     "sender_label": "Radja Poetri Jamilan & Radja Gagar Alam (Pagaruyung)",
+     "cosine_similarity": 0.9119
     }
    ],
    "matched_glossary_terms": [
@@ -8555,15 +8615,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.4534
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -2.935,
-    "PERMOHONAN_BANTUAN": -3.0579,
-    "NEGOSIASI_SYARAT": -1.8916,
-    "PROTES_KELUHAN_AUDIT": -3.007,
-    "KONFLIK_ANCAMAN_PERINGATAN": -2.3822
+    "KOOPERATIF_ALIANSI": -2.918,
+    "PERMOHONAN_BANTUAN": -3.0379,
+    "NEGOSIASI_SYARAT": -1.9257,
+    "PROTES_KELUHAN_AUDIT": -3.0106,
+    "KONFLIK_ANCAMAN_PERINGATAN": -2.3429
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.243,
-   "sem_y": -0.1335,
+   "sem_x": 0.2526,
+   "sem_y": -0.1372,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1686-02",
@@ -8705,15 +8765,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5747
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3136,
-    "PERMOHONAN_BANTUAN": -0.446,
-    "NEGOSIASI_SYARAT": -0.2406,
-    "PROTES_KELUHAN_AUDIT": -0.2966,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.3878
+    "KOOPERATIF_ALIANSI": -0.2924,
+    "PERMOHONAN_BANTUAN": -0.4227,
+    "NEGOSIASI_SYARAT": -0.2388,
+    "PROTES_KELUHAN_AUDIT": -0.2791,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.3603
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.236,
-   "sem_y": -0.2044,
+   "sem_x": 0.2317,
+   "sem_y": -0.188,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1715-01",
@@ -8858,15 +8918,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5243
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.567,
-    "PERMOHONAN_BANTUAN": -1.7878,
-    "NEGOSIASI_SYARAT": -0.8654,
-    "PROTES_KELUHAN_AUDIT": -1.5758,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2164
+    "KOOPERATIF_ALIANSI": -1.5478,
+    "PERMOHONAN_BANTUAN": -1.7662,
+    "NEGOSIASI_SYARAT": -0.8771,
+    "PROTES_KELUHAN_AUDIT": -1.5683,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.1841
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1945,
-   "sem_y": -0.2039,
+   "sem_x": 0.198,
+   "sem_y": -0.1974,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-PAS-1698-01",
@@ -8970,6 +9030,490 @@
    ]
   },
   {
+   "letter_id": "SUR-DRK-1714-02",
+   "batch_origin": "DAREK_CORE",
+   "zone": "DAREK",
+   "year": 1714,
+   "date_label": "19 Jul 1714",
+   "sender_label": "Gezaghebber Coenraad Fredrik Hofman (Padang)",
+   "sender_place_id": "PL-PADANG",
+   "recipient_label": "Sultan Radja Gagar Alam & Poetri Jamilang (Pagaruyung)",
+   "recipient_place_id": "PL-PAGARUYUNG",
+   "direction": "PASISIA_VOC_TO_DAREK",
+   "language_of_record": "BELANDA_OBP_HTR",
+   "source_layer": "HTR_UNCHECKED",
+   "source_citation": "NA VOC 1.04.02 inv. 8377, scan 0156–0158",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8377/file/NL-HaNA_1.04.02_8377_0156",
+   "verbatim_text_orig": "Missive van den Gesaghebber Coenraad Fredrik Hofman aen den sultan van minangcabou Radja Gakar Alam en de poetrij Jamilang desselfs schoon moeder ... in handen van Radja Mangsor ... zes poungoulous van Lima Caoen ... flesjes roosewater en twee cattijs cassumba",
+   "summary_id": "Balasan resmi Gezaghebber Hofman via Radja Mangsor kepada Radja Gagar Alam dan ibu mertuanya Poetri Jamilang: mengungkap penghasutan Dato du Pillan di Salayo atas utusan Lima Kaum (6 penghulu tetap ke Padang) serta hadiah air mawar dan 2 kati kasumba.",
+   "seal_authenticity_note": "Menunjukkan diplomasi timbal-balik dan hadiah resmi VOC langsung kepada Putri Jamilan sebagai ko-otoritas Pagaruyung.",
+   "epistemic_note": "Status HTR_UNCHECKED (transkripsi mesin NA 8377_0156–0158; belum diverifikasi visual IIIF).",
+   "document_type": "SURAT_MELAYU_TERJEMAHAN",
+   "sender_place_label": "Padang",
+   "recipient_place_label": "Pagaruyung / Pedalaman Minangkabau",
+   "epistolary_stance": {
+    "formulaik_hits": [
+     "tuan"
+    ],
+    "dimension_counts": {
+     "KOOPERATIF_ALIANSI": 0,
+     "PERMOHONAN_BANTUAN": 0,
+     "NEGOSIASI_SYARAT": 1,
+     "PROTES_KELUHAN_AUDIT": 0,
+     "KONFLIK_ANCAMAN_PERINGATAN": 0
+    },
+    "dimension_triggers": {
+     "NEGOSIASI_SYARAT": [
+      "utusan"
+     ]
+    },
+    "lexical_top_discourse": "NEGOSIASI_SYARAT",
+    "valence_index": 0.0,
+    "polite_protest_paradox": false,
+    "topics": [
+     "ADAT_SUMPAH_SUKU",
+     "LEGITIMASI_SUKSESI"
+    ],
+    "commodities": []
+   },
+   "gysbert_prototype_similarity": {
+    "KOOPERATIF_ALIANSI": 0.5517,
+    "PERMOHONAN_BANTUAN": 0.5406,
+    "NEGOSIASI_SYARAT": 0.6496,
+    "PROTES_KELUHAN_AUDIT": 0.5214,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4989
+   },
+   "gysbert_relative_affinity": {
+    "KOOPERATIF_ALIANSI": -1.351,
+    "PERMOHONAN_BANTUAN": -1.7432,
+    "NEGOSIASI_SYARAT": -1.2527,
+    "PROTES_KELUHAN_AUDIT": -1.7764,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.5991
+   },
+   "gysbert_top_discourse": "NEGOSIASI_SYARAT",
+   "sem_x": 0.2806,
+   "sem_y": -0.0923,
+   "nearest_neighbors": [
+    {
+     "letter_id": "SUR-DRK-1714-04",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Radja Poetri Jamilan & Radja Gagar Alam (Pagaruyung)",
+     "cosine_similarity": 0.9411
+    },
+    {
+     "letter_id": "SUR-DRK-1714-03",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+     "cosine_similarity": 0.9357
+    },
+    {
+     "letter_id": "SUR-RNT-1717-01",
+     "zone": "RANTAU",
+     "year": 1717,
+     "sender_label": "Jang Dipertoewan Baginda Poetrie Djamilan (Pagaruyung) via Hadji Abdul Rachman & Nachoda Boeijong",
+     "cosine_similarity": 0.9306
+    }
+   ],
+   "matched_glossary_terms": [
+    {
+     "lemma_id": "GL-008",
+     "lemma_modern": "gezant",
+     "language": "DUTCH_VOC_WNT",
+     "category": "FORMULAIK_DIPLOMASI",
+     "matched_form": "utusan",
+     "definition_id": "Utusan atau duta resmi yang membawa surat dan berunding langsung atas nama penguasa."
+    },
+    {
+     "lemma_id": "GL-033",
+     "lemma_modern": "penghulu",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "penghulu",
+     "definition_id": "Kepala kaum atau pemuka adat nagari yang menandatangani surat dan memutus perkara."
+    },
+    {
+     "lemma_id": "GL-036",
+     "lemma_modern": "radja",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "radja",
+     "definition_id": "Gelar penguasa lokal pesisir maupun pedalaman (beragam tingkat kewenangan)."
+    },
+    {
+     "lemma_id": "GL-037",
+     "lemma_modern": "sultan",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "sultan",
+     "definition_id": "Gelar kedaulatan bertradisi Islam yang dipakai penguasa Aceh, Indrapura, Pagaruyung, dan Siak."
+    },
+    {
+     "lemma_id": "GL-040",
+     "lemma_modern": "datuk",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "dato",
+     "definition_id": "Gelar penghulu adat yang memegang tampuk pimpinan kaum dan perundingan nagari."
+    }
+   ],
+   "nl_stem_sample": [
+    "aan",
+    "alam",
+    "caoen",
+    "cassumba",
+    "cattys",
+    "coenraad",
+    "den",
+    "desself",
+    "fles",
+    "fredrik",
+    "gakar",
+    "hand"
+   ],
+   "id_stem_sample": [
+    "aen",
+    "air",
+    "alam",
+    "atas",
+    "balas",
+    "caoen",
+    "cassumba",
+    "cattijs",
+    "coenraad",
+    "dan",
+    "datuk",
+    "den"
+   ]
+  },
+  {
+   "letter_id": "SUR-DRK-1714-03",
+   "batch_origin": "DAREK_CORE",
+   "zone": "DAREK",
+   "year": 1714,
+   "date_label": "30 Nov 1714 (reg.)",
+   "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+   "sender_place_id": "PL-PAGARUYUNG",
+   "recipient_label": "Gezaghebber Hofman, Panglima Radja, Bandhara, & 12 Penghulu Padang",
+   "recipient_place_id": "PL-PADANG",
+   "direction": "DAREK_TO_VOC",
+   "language_of_record": "BELANDA_TRANSLAAT_HTR",
+   "source_layer": "HTR_UNCHECKED",
+   "source_citation": "NA VOC 1.04.02 inv. 8377, scan 0171",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8377/file/NL-HaNA_1.04.02_8377_0171",
+   "verbatim_text_orig": "Dese bevel brief van Jang di pertuan Jagar alam en Jang dipertuan poetri Jamilan ... dewijl bandhara tot panglima Radja en Maradja bazaar tot bandhara verheven zijn ... de pounglous van Lima Caoum van boven Goenong Berapi aff tot beneden toe en van beneden Boekit Gombak aff tot boven toe ... groot zegel in't swart gedrukt",
+   "summary_id": "Bevelbrief bersama berstempel hitam besar Pagaruyung yang mengukuhkan pengangkatan Bandhara menjadi Panglima Radja dan Maradja Bazaar menjadi Bandhara di Padang, serta menegaskan ketaatan penghulu Lima Kaum (Gunung Berapi–Bukit Gombak).",
+   "seal_authenticity_note": "Bukti primer gelar ko-penguasa 'Jang dipertuan poetri Jamilan' dalam surat perintah resmi berstempel hitam.",
+   "epistemic_note": "Status HTR_UNCHECKED (transkripsi mesin NA 8377_0171; belum diverifikasi visual IIIF).",
+   "document_type": "SURAT_MELAYU_TERJEMAHAN",
+   "sender_place_label": "Pagaruyung / Pedalaman Minangkabau",
+   "recipient_place_label": "Padang",
+   "epistolary_stance": {
+    "formulaik_hits": [
+     "tuan"
+    ],
+    "dimension_counts": {
+     "KOOPERATIF_ALIANSI": 0,
+     "PERMOHONAN_BANTUAN": 0,
+     "NEGOSIASI_SYARAT": 0,
+     "PROTES_KELUHAN_AUDIT": 0,
+     "KONFLIK_ANCAMAN_PERINGATAN": 0
+    },
+    "dimension_triggers": {},
+    "lexical_top_discourse": "NETRAL_ADMINISTRATIF",
+    "valence_index": 0.0,
+    "polite_protest_paradox": false,
+    "topics": [
+     "ADAT_SUMPAH_SUKU",
+     "AUDIT_MATERAI_PALSU"
+    ],
+    "commodities": []
+   },
+   "gysbert_prototype_similarity": {
+    "KOOPERATIF_ALIANSI": 0.5607,
+    "PERMOHONAN_BANTUAN": 0.5484,
+    "NEGOSIASI_SYARAT": 0.6702,
+    "PROTES_KELUHAN_AUDIT": 0.5534,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5298
+   },
+   "gysbert_relative_affinity": {
+    "KOOPERATIF_ALIANSI": -1.1748,
+    "PERMOHONAN_BANTUAN": -1.5757,
+    "NEGOSIASI_SYARAT": -0.7589,
+    "PROTES_KELUHAN_AUDIT": -1.1058,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0939
+   },
+   "gysbert_top_discourse": "NEGOSIASI_SYARAT",
+   "sem_x": 0.2648,
+   "sem_y": -0.1344,
+   "nearest_neighbors": [
+    {
+     "letter_id": "SUR-DRK-1714-04",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Radja Poetri Jamilan & Radja Gagar Alam (Pagaruyung)",
+     "cosine_similarity": 0.9464
+    },
+    {
+     "letter_id": "SUR-RNT-1717-01",
+     "zone": "RANTAU",
+     "year": 1717,
+     "sender_label": "Jang Dipertoewan Baginda Poetrie Djamilan (Pagaruyung) via Hadji Abdul Rachman & Nachoda Boeijong",
+     "cosine_similarity": 0.9431
+    },
+    {
+     "letter_id": "SUR-DRK-1714-02",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Gezaghebber Coenraad Fredrik Hofman (Padang)",
+     "cosine_similarity": 0.9357
+    }
+   ],
+   "matched_glossary_terms": [
+    {
+     "lemma_id": "GL-004",
+     "lemma_modern": "bevelbrief",
+     "language": "DUTCH_VOC_WNT",
+     "category": "OTORITAS_MATERAI",
+     "matched_form": "bevelbrief",
+     "definition_id": "Surat perintah atau piagam titah resmi dari raja/pembesar kepada utusan atau wilayah pesisir."
+    },
+    {
+     "lemma_id": "GL-006",
+     "lemma_modern": "zegel",
+     "language": "DUTCH_VOC_WNT",
+     "category": "OTORITAS_MATERAI",
+     "matched_form": "zegel",
+     "definition_id": "Cap/materai resmi penguasa yang mengesahkan keabsahan surat atau blanco berstempel."
+    },
+    {
+     "lemma_id": "GL-033",
+     "lemma_modern": "penghulu",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "pounglous",
+     "definition_id": "Kepala kaum atau pemuka adat nagari yang menandatangani surat dan memutus perkara."
+    },
+    {
+     "lemma_id": "GL-036",
+     "lemma_modern": "radja",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "radja",
+     "definition_id": "Gelar penguasa lokal pesisir maupun pedalaman (beragam tingkat kewenangan)."
+    },
+    {
+     "lemma_id": "GL-038",
+     "lemma_modern": "panglima",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "panglima",
+     "definition_id": "Gelar pemimpin pemerintahan/militer pesisir (Padang, Pariaman, Tiku) — berbeda dari raja pedalaman."
+    },
+    {
+     "lemma_id": "GL-039",
+     "lemma_modern": "bandhara",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "bandhara",
+     "definition_id": "Gelar pejabat tinggi adat (seperti Dato Bandhara Panjang di Batipuah atau Bandhara Pariangan/Sungai Tarab)."
+    },
+    {
+     "lemma_id": "GL-041",
+     "lemma_modern": "balai",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "bazaar",
+     "definition_id": "Ruang sidang adat terbuka atau gedung musyawarah tempat surat dibacakan dan diputuskan."
+    }
+   ],
+   "nl_stem_sample": [
+    "aff",
+    "alam",
+    "bandhara",
+    "bazaar",
+    "beneed",
+    "berapi",
+    "bevel",
+    "boekit",
+    "boof",
+    "brief",
+    "caoum",
+    "dese"
+   ],
+   "id_stem_sample": [
+    "aff",
+    "alam",
+    "angkat",
+    "bazaar",
+    "bendahara",
+    "beneden",
+    "besar",
+    "bevel",
+    "bevelbrief",
+    "boekit",
+    "boven",
+    "brief"
+   ]
+  },
+  {
+   "letter_id": "SUR-DRK-1714-04",
+   "batch_origin": "DAREK_CORE",
+   "zone": "DAREK",
+   "year": 1714,
+   "date_label": "30 Nov 1714 (reg.)",
+   "sender_label": "Radja Poetri Jamilan & Radja Gagar Alam (Pagaruyung)",
+   "sender_place_id": "PL-PAGARUYUNG",
+   "recipient_label": "12 Penghulu & Gezaghebber VOC Padang",
+   "recipient_place_id": "PL-PADANG",
+   "direction": "DAREK_TO_VOC",
+   "language_of_record": "BELANDA_TRANSLAAT_HTR",
+   "source_layer": "HTR_UNCHECKED",
+   "source_citation": "NA VOC 1.04.02 inv. 8377, scan 0165",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8377/file/NL-HaNA_1.04.02_8377_0165",
+   "verbatim_text_orig": "Naar een korte voorreden int Arabisch ... Dit Briefje van Radja poetri Jamilan Radja Gagar alam gewerde als onse ordre door Siri Maradja en Moulano bazaar ... een onderdaen van den Radja is door een bouginees vermoort geworden omtrent de barrong van Radja Parampouan",
+   "summary_id": "Surat Melayu berpembukaan Arab melalui utusan Siri Maradja dan Moulano Bazaar yang menuntut pertanggungjawaban 12 Penghulu dan Gezaghebber Padang atas pembunuhan seorang rakyat Pagaruyung oleh seorang Bugis di dekat barrong milik Radja Parampouan.",
+   "seal_authenticity_note": "Memperlihatkan intervensi yudisial langsung Putri Jamilan dan Sultan Pagaruyung dalam perkara pidana lintas-yurisdiksi di pesisir.",
+   "epistemic_note": "Status HTR_UNCHECKED (transkripsi mesin NA 8377_0165; belum diverifikasi visual IIIF).",
+   "document_type": "SURAT_MELAYU_TERJEMAHAN",
+   "sender_place_label": "Pagaruyung / Pedalaman Minangkabau",
+   "recipient_place_label": "Padang",
+   "epistolary_stance": {
+    "formulaik_hits": [],
+    "dimension_counts": {
+     "KOOPERATIF_ALIANSI": 0,
+     "PERMOHONAN_BANTUAN": 0,
+     "NEGOSIASI_SYARAT": 1,
+     "PROTES_KELUHAN_AUDIT": 0,
+     "KONFLIK_ANCAMAN_PERINGATAN": 0
+    },
+    "dimension_triggers": {
+     "NEGOSIASI_SYARAT": [
+      "utusan"
+     ]
+    },
+    "lexical_top_discourse": "NEGOSIASI_SYARAT",
+    "valence_index": 0.0,
+    "polite_protest_paradox": false,
+    "topics": [
+     "ADAT_SUMPAH_SUKU",
+     "LEGITIMASI_SUKSESI"
+    ],
+    "commodities": []
+   },
+   "gysbert_prototype_similarity": {
+    "KOOPERATIF_ALIANSI": 0.5452,
+    "PERMOHONAN_BANTUAN": 0.5506,
+    "NEGOSIASI_SYARAT": 0.6644,
+    "PROTES_KELUHAN_AUDIT": 0.5322,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.508
+   },
+   "gysbert_relative_affinity": {
+    "KOOPERATIF_ALIANSI": -1.4798,
+    "PERMOHONAN_BANTUAN": -1.5273,
+    "NEGOSIASI_SYARAT": -0.8969,
+    "PROTES_KELUHAN_AUDIT": -1.551,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.4501
+   },
+   "gysbert_top_discourse": "NEGOSIASI_SYARAT",
+   "sem_x": 0.2452,
+   "sem_y": -0.1625,
+   "nearest_neighbors": [
+    {
+     "letter_id": "SUR-DRK-1714-03",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+     "cosine_similarity": 0.9464
+    },
+    {
+     "letter_id": "SUR-DRK-1714-02",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Gezaghebber Coenraad Fredrik Hofman (Padang)",
+     "cosine_similarity": 0.9411
+    },
+    {
+     "letter_id": "SUR-RNT-1717-01",
+     "zone": "RANTAU",
+     "year": 1717,
+     "sender_label": "Jang Dipertoewan Baginda Poetrie Djamilan (Pagaruyung) via Hadji Abdul Rachman & Nachoda Boeijong",
+     "cosine_similarity": 0.9352
+    }
+   ],
+   "matched_glossary_terms": [
+    {
+     "lemma_id": "GL-008",
+     "lemma_modern": "gezant",
+     "language": "DUTCH_VOC_WNT",
+     "category": "FORMULAIK_DIPLOMASI",
+     "matched_form": "utusan",
+     "definition_id": "Utusan atau duta resmi yang membawa surat dan berunding langsung atas nama penguasa."
+    },
+    {
+     "lemma_id": "GL-024",
+     "lemma_modern": "onderdanigheid",
+     "language": "DUTCH_VOC_WNT",
+     "category": "OTORITAS_MATERAI",
+     "matched_form": "onderdaen",
+     "definition_id": "Status bawahan atau ketundukan administratif terhadap suatu otoritas politik."
+    },
+    {
+     "lemma_id": "GL-033",
+     "lemma_modern": "penghulu",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "penghulu",
+     "definition_id": "Kepala kaum atau pemuka adat nagari yang menandatangani surat dan memutus perkara."
+    },
+    {
+     "lemma_id": "GL-036",
+     "lemma_modern": "radja",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "radja",
+     "definition_id": "Gelar penguasa lokal pesisir maupun pedalaman (beragam tingkat kewenangan)."
+    },
+    {
+     "lemma_id": "GL-041",
+     "lemma_modern": "balai",
+     "language": "MALAY_MINANG",
+     "category": "INSTITUSI_ADAT",
+     "matched_form": "bazaar",
+     "definition_id": "Ruang sidang adat terbuka atau gedung musyawarah tempat surat dibacakan dan diputuskan."
+    }
+   ],
+   "nl_stem_sample": [
+    "al",
+    "alam",
+    "arabisch",
+    "barrong",
+    "bazaar",
+    "bouginees",
+    "brief",
+    "den",
+    "dit",
+    "door",
+    "een",
+    "gagar"
+   ],
+   "id_stem_sample": [
+    "alam",
+    "als",
+    "arab",
+    "arabisch",
+    "atas",
+    "barrong",
+    "bazaar",
+    "bouginees",
+    "briefje",
+    "bugis",
+    "buka",
+    "bunuh"
+   ]
+  },
+  {
    "letter_id": "SUR-DRK-1715-01",
    "batch_origin": "DAREK_CORE",
    "zone": "DAREK",
@@ -9023,15 +9567,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5866
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.5008,
-    "PERMOHONAN_BANTUAN": -0.7983,
-    "NEGOSIASI_SYARAT": -0.7683,
-    "PROTES_KELUHAN_AUDIT": -0.9805,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.191
+    "KOOPERATIF_ALIANSI": -0.4799,
+    "PERMOHONAN_BANTUAN": -0.7754,
+    "NEGOSIASI_SYARAT": -0.7779,
+    "PROTES_KELUHAN_AUDIT": -0.9683,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1648
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2299,
-   "sem_y": -0.1611,
+   "sem_x": 0.2247,
+   "sem_y": -0.1446,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1758-01",
@@ -9185,15 +9729,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5413
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.8591,
-    "PERMOHONAN_BANTUAN": -1.0731,
-    "NEGOSIASI_SYARAT": -2.2734,
-    "PROTES_KELUHAN_AUDIT": -2.0373,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9364
+    "KOOPERATIF_ALIANSI": -0.8388,
+    "PERMOHONAN_BANTUAN": -1.0506,
+    "NEGOSIASI_SYARAT": -2.3158,
+    "PROTES_KELUHAN_AUDIT": -2.0333,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.9057
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2119,
-   "sem_y": -0.2735,
+   "sem_x": 0.204,
+   "sem_y": -0.2499,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1684-01",
@@ -9320,15 +9864,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5117
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -2.4378,
-    "PERMOHONAN_BANTUAN": -2.3067,
-    "NEGOSIASI_SYARAT": -1.9602,
-    "PROTES_KELUHAN_AUDIT": -2.1558,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.423
+    "KOOPERATIF_ALIANSI": -2.4199,
+    "PERMOHONAN_BANTUAN": -2.2858,
+    "NEGOSIASI_SYARAT": -1.9958,
+    "PROTES_KELUHAN_AUDIT": -2.1527,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.3894
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2536,
-   "sem_y": -0.168,
+   "sem_x": 0.253,
+   "sem_y": -0.159,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-PAS-1698-01",
@@ -9338,18 +9882,18 @@
      "cosine_similarity": 0.8902
     },
     {
+     "letter_id": "SUR-RNT-1717-01",
+     "zone": "RANTAU",
+     "year": 1717,
+     "sender_label": "Jang Dipertoewan Baginda Poetrie Djamilan (Pagaruyung) via Hadji Abdul Rachman & Nachoda Boeijong",
+     "cosine_similarity": 0.8744
+    },
+    {
      "letter_id": "CAN-DR1670-L01",
      "zone": "PASISIA",
      "year": 1670,
      "sender_label": "Sulthan Mahomelcha of Indrapoura; Panglima Radja of Padangh; Orangcaya Siry Nara of Sillida; Orangcaya Poety of Colatenga; other grandees and subjects",
      "cosine_similarity": 0.8676
-    },
-    {
-     "letter_id": "SUR-DRK-1712-01",
-     "zone": "DAREK",
-     "year": 1712,
-     "sender_label": "Tujuh Regent Bawah & Tujuh Regent Atas Batipuah (14 Regent)",
-     "cosine_similarity": 0.8641
     }
    ],
    "matched_glossary_terms": [
@@ -9463,15 +10007,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6093
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.2074,
-    "PERMOHONAN_BANTUAN": -0.0361,
-    "NEGOSIASI_SYARAT": 0.5988,
-    "PROTES_KELUHAN_AUDIT": 0.2696,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.1815
+    "KOOPERATIF_ALIANSI": 0.2294,
+    "PERMOHONAN_BANTUAN": -0.0122,
+    "NEGOSIASI_SYARAT": 0.6189,
+    "PROTES_KELUHAN_AUDIT": 0.2915,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.2056
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2743,
-   "sem_y": -0.1583,
+   "sem_x": 0.2688,
+   "sem_y": -0.1413,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1680-01",
@@ -9610,15 +10154,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5455
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.0385,
-    "PERMOHONAN_BANTUAN": -1.1183,
-    "NEGOSIASI_SYARAT": -1.1383,
-    "PROTES_KELUHAN_AUDIT": -1.0151,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.867
+    "KOOPERATIF_ALIANSI": -1.0185,
+    "PERMOHONAN_BANTUAN": -1.0958,
+    "NEGOSIASI_SYARAT": -1.156,
+    "PROTES_KELUHAN_AUDIT": -1.0032,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.8367
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2843,
-   "sem_y": -0.1978,
+   "sem_x": 0.2747,
+   "sem_y": -0.175,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1683-01",
@@ -9750,15 +10294,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5979
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2074,
-    "PERMOHONAN_BANTUAN": -0.2165,
-    "NEGOSIASI_SYARAT": 0.5511,
-    "PROTES_KELUHAN_AUDIT": 0.0184,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.0055
+    "KOOPERATIF_ALIANSI": -0.186,
+    "PERMOHONAN_BANTUAN": -0.1929,
+    "NEGOSIASI_SYARAT": 0.5702,
+    "PROTES_KELUHAN_AUDIT": 0.0384,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.0197
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2384,
-   "sem_y": -0.2151,
+   "sem_x": 0.2329,
+   "sem_y": -0.1983,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1668-01",
@@ -9888,15 +10432,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5871
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.496,
-    "PERMOHONAN_BANTUAN": -0.8328,
-    "NEGOSIASI_SYARAT": -0.4712,
-    "PROTES_KELUHAN_AUDIT": -0.7585,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1841
+    "KOOPERATIF_ALIANSI": -0.4751,
+    "PERMOHONAN_BANTUAN": -0.81,
+    "NEGOSIASI_SYARAT": -0.4744,
+    "PROTES_KELUHAN_AUDIT": -0.7446,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1579
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2663,
-   "sem_y": -0.2079,
+   "sem_x": 0.2598,
+   "sem_y": -0.1877,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-RNT-1680-01",
@@ -10021,15 +10565,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5828
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6487,
-    "PERMOHONAN_BANTUAN": -1.1065,
-    "NEGOSIASI_SYARAT": -1.705,
-    "PROTES_KELUHAN_AUDIT": -1.5275,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.2543
+    "KOOPERATIF_ALIANSI": -0.6281,
+    "PERMOHONAN_BANTUAN": -1.0841,
+    "NEGOSIASI_SYARAT": -1.735,
+    "PROTES_KELUHAN_AUDIT": -1.5195,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.2276
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.2335,
-   "sem_y": -0.2446,
+   "sem_x": 0.2224,
+   "sem_y": -0.2175,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1743-01",
@@ -10155,15 +10699,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5409
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6691,
-    "PERMOHONAN_BANTUAN": -1.406,
-    "NEGOSIASI_SYARAT": -0.3751,
-    "PROTES_KELUHAN_AUDIT": -0.6331,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9421
+    "KOOPERATIF_ALIANSI": -0.6485,
+    "PERMOHONAN_BANTUAN": -1.3839,
+    "NEGOSIASI_SYARAT": -0.3762,
+    "PROTES_KELUHAN_AUDIT": -0.6182,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.9113
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2625,
-   "sem_y": -0.0437,
+   "sem_x": 0.2675,
+   "sem_y": -0.0465,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1686-02",
@@ -10243,38 +10787,42 @@
    ]
   },
   {
-   "letter_id": "SUR-RNT-1717-01",
+   "letter_id": "SUR-RNT-1708-01",
    "batch_origin": "RANTAU_TRACK",
    "zone": "RANTAU",
-   "year": 1717,
-   "date_label": "30 Nov 1717 – Des 1718",
-   "sender_label": "Putri Djamilan (Pagger Oedjong) & Radja Ketjil",
+   "year": 1708,
+   "date_label": "19 Nov 1708 – 10 Jan 1714",
+   "sender_label": "Poetri Djamelang (Opperste Coningin der Manacabers, Pagaruyung)",
    "sender_place_id": "PL-PAGARUYUNG",
-   "recipient_label": "Gubernur VOC Malaka",
-   "recipient_place_id": "PL-MALAKA",
-   "direction": "DAREK_TO_MALAKA",
-   "language_of_record": "BELANDA_CETAK_GM",
-   "source_layer": "KORPUS_CETAK",
-   "source_citation": "GM VII L13565–13583, L16241–16266, L21199",
-   "na_scan_url": "",
-   "verbatim_text_orig": "brieff van Putri Djamilan uijt Pagger Oedjong aan Malakka wegens den togt van Radja Ketjil (Sulthan Abduldjalim Alam) naar Johor en Siak",
-   "summary_id": "Surat Putri Djamilan dari Pagaruyung ke Malaka mengenai legitimasi dan pergerakan Radja Ketjil (Sultan Abduldjalim Alam) dalam penaklukan Johor–Siak.",
-   "seal_authenticity_note": "Menghubungkan diplomasi istana Minangkabau dengan politik maritim Selat Malaka.",
-   "epistemic_note": "Sumber cetak GM VII; Radja Ketjil dijaga terpisah dari empat tokoh Radja Kitchil lain.",
+   "recipient_label": "Sultan Kiai Gede & Residen VOC Jambi",
+   "recipient_place_id": "PL-JAMBI",
+   "direction": "DAREK_TO_VOC",
+   "language_of_record": "BELANDA_OBP_HTR",
+   "source_layer": "HTR_UNCHECKED",
+   "source_citation": "NA VOC 1.04.02 inv. 8372, scan 0169–0170; inv. 8445, scan 0189; GM VII hlm. 96–97",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8372/file/NL-HaNA_1.04.02_8372_0169",
+   "verbatim_text_orig": "door poetri djamelang opperste Coningin der manacabers affgesonden ... een briefje vande maningcabase Coninginne poetrie djamelang aan zulthan kiaij gede herw:ts gesonden",
+   "summary_id": "Jejaring diplomasi Putri Djamilan ke koridor Jambi: utusan Braijan/Nadoor memantau perundingan Kiai Gede–Pringabaya (1708), disusul surat intersesi kepada Sultan Kiai Gede mengenai Radja Ibrahim (1714).",
+   "seal_authenticity_note": "Memperlihatkan jangkauan korespondensi diplomatik Putri Jamilan di Pantai Timur (Batang Hari) sejajar dengan Pantai Barat.",
+   "epistemic_note": "Status HTR_UNCHECKED (NA 8372_0169–0170 & NA 8445_0189) dengan pembanding cetak GM VII hlm. 96–97.",
    "document_type": "SURAT_MELAYU_TERJEMAHAN",
    "sender_place_label": "Pagaruyung / Pedalaman Minangkabau",
-   "recipient_place_label": "Malaka",
+   "recipient_place_label": "Jambi & Hulu Batang Hari",
    "epistolary_stance": {
     "formulaik_hits": [],
     "dimension_counts": {
      "KOOPERATIF_ALIANSI": 0,
      "PERMOHONAN_BANTUAN": 0,
-     "NEGOSIASI_SYARAT": 0,
+     "NEGOSIASI_SYARAT": 1,
      "PROTES_KELUHAN_AUDIT": 0,
      "KONFLIK_ANCAMAN_PERINGATAN": 0
     },
-    "dimension_triggers": {},
-    "lexical_top_discourse": "NETRAL_ADMINISTRATIF",
+    "dimension_triggers": {
+     "NEGOSIASI_SYARAT": [
+      "utusan"
+     ]
+    },
+    "lexical_top_discourse": "NEGOSIASI_SYARAT",
     "valence_index": 0.0,
     "polite_protest_paradox": false,
     "topics": [
@@ -10283,46 +10831,54 @@
     "commodities": []
    },
    "gysbert_prototype_similarity": {
-    "KOOPERATIF_ALIANSI": 0.4945,
-    "PERMOHONAN_BANTUAN": 0.4792,
-    "NEGOSIASI_SYARAT": 0.5742,
-    "PROTES_KELUHAN_AUDIT": 0.4615,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4824
+    "KOOPERATIF_ALIANSI": 0.5342,
+    "PERMOHONAN_BANTUAN": 0.5287,
+    "NEGOSIASI_SYARAT": 0.6491,
+    "PROTES_KELUHAN_AUDIT": 0.5396,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4949
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -2.4999,
-    "PERMOHONAN_BANTUAN": -3.0808,
-    "NEGOSIASI_SYARAT": -3.0004,
-    "PROTES_KELUHAN_AUDIT": -3.0255,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.9042
+    "KOOPERATIF_ALIANSI": -1.6985,
+    "PERMOHONAN_BANTUAN": -1.9979,
+    "NEGOSIASI_SYARAT": -1.2636,
+    "PROTES_KELUHAN_AUDIT": -1.3947,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.6642
    },
-   "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.3246,
-   "sem_y": -0.2131,
+   "gysbert_top_discourse": "NEGOSIASI_SYARAT",
+   "sem_x": 0.2636,
+   "sem_y": -0.1022,
    "nearest_neighbors": [
     {
-     "letter_id": "SUR-RNT-1679-01",
-     "zone": "RANTAU",
-     "year": 1679,
-     "sender_label": "Zulthan Califatoela & Sulthan Ahhmadschaah (Hulu Batang Hari / Jambi)",
-     "cosine_similarity": 0.898
+     "letter_id": "SUR-PAS-1694-01",
+     "zone": "PASISIA",
+     "year": 1694,
+     "sender_label": "Mahorom (Utusan Dato Sirinarra, Agam) & Boekhouder Steur",
+     "cosine_similarity": 0.942
     },
     {
-     "letter_id": "SUR-RNT-1683-01",
-     "zone": "RANTAU",
-     "year": 1683,
-     "sender_label": "Sulthan Siri Pada Moeda Coning van paggar Oejong & Dato Bhandara",
-     "cosine_similarity": 0.8979
-    },
-    {
-     "letter_id": "SUR-DRK-1710-01",
+     "letter_id": "SUR-DRK-1714-02",
      "zone": "DAREK",
-     "year": 1710,
-     "sender_label": "Sultan Indramachia (Campong paggar roeijang)",
-     "cosine_similarity": 0.8941
+     "year": 1714,
+     "sender_label": "Gezaghebber Coenraad Fredrik Hofman (Padang)",
+     "cosine_similarity": 0.9148
+    },
+    {
+     "letter_id": "SUR-DRK-1712-01",
+     "zone": "DAREK",
+     "year": 1712,
+     "sender_label": "Tujuh Regent Bawah & Tujuh Regent Atas Batipuah (14 Regent)",
+     "cosine_similarity": 0.9119
     }
    ],
    "matched_glossary_terms": [
+    {
+     "lemma_id": "GL-008",
+     "lemma_modern": "gezant",
+     "language": "DUTCH_VOC_WNT",
+     "category": "FORMULAIK_DIPLOMASI",
+     "matched_form": "utusan",
+     "definition_id": "Utusan atau duta resmi yang membawa surat dan berunding langsung atas nama penguasa."
+    },
     {
      "lemma_id": "GL-036",
      "lemma_modern": "radja",
@@ -10336,9 +10892,124 @@
      "lemma_modern": "sultan",
      "language": "MALAY_MINANG",
      "category": "INSTITUSI_ADAT",
-     "matched_form": "sulthan",
+     "matched_form": "sultan",
      "definition_id": "Gelar kedaulatan bertradisi Islam yang dipakai penguasa Aceh, Indrapura, Pagaruyung, dan Siak."
+    }
+   ],
+   "nl_stem_sample": [
+    "aan",
+    "affsond",
+    "brief",
+    "coningin",
+    "coninginne",
+    "der",
+    "djamelang",
+    "door",
+    "een",
+    "gede",
+    "herw",
+    "kiay"
+   ],
+   "id_stem_sample": [
+    "aan",
+    "affgesonden",
+    "braijan",
+    "briefje",
+    "coningin",
+    "coninginne",
+    "der",
+    "diplomasi",
+    "djamelang",
+    "djamilan",
+    "door",
+    "een"
+   ]
+  },
+  {
+   "letter_id": "SUR-RNT-1717-01",
+   "batch_origin": "RANTAU_TRACK",
+   "zone": "RANTAU",
+   "year": 1717,
+   "date_label": "15–20 Ags 1717 (diterima Batavia 27 Okt 1717)",
+   "sender_label": "Jang Dipertoewan Baginda Poetrie Djamilan (Pagaruyung) via Hadji Abdul Rachman & Nachoda Boeijong",
+   "sender_place_id": "PL-PAGARUYUNG",
+   "recipient_label": "Gubernur Willem Moerman & Dewan VOC Malaka",
+   "recipient_place_id": "PL-MALAKA",
+   "direction": "DAREK_TO_MALAKA",
+   "language_of_record": "BELANDA_TRANSLAAT_HTR",
+   "source_layer": "KORPUS_CETAK",
+   "source_citation": "NA VOC 1.04.02 inv. 8603, scan 0088–0089 (HTR_UNCHECKED); GM VII hlm. 300–301 (KORPUS_CETAK)",
+   "na_scan_url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/@8603/file/NL-HaNA_1.04.02_8603_0088",
+   "verbatim_text_orig": "komt desen briev van jang diper toewan baginda poetrie djamilan die het hoogste en opperste gebied en Coninglijke heerschappije voerd, binnen de negori: pagar rojong ... mitsdien Djohor en Pagger Rojong, bij voorbeelt maer als een landschap is ... een swart paert en ieder een rottang",
+   "summary_id": "Surat penuh Putri Djamilan dari Pagaruyung ke Malaka melalui Hadji Abdul Rachman dan Nachoda Boeijong (disertai hadiah seekor kuda hitam dan 4 batang rotan), menegaskan Johor dan Pagaruyung bagaikan satu negeri serta memprotes serangan orang Bugis.",
+   "seal_authenticity_note": "Menghubungkan diplomasi istana Minangkabau langsung dengan politik maritim Selat Malaka menjelang penaklukan Johor oleh Radja Ketjil (1718).",
+   "epistemic_note": "Penggabungan transkrip penuh HTR NA 8603_0088–0089 (HTR_UNCHECKED) dan saksi cetak GM VII hlm. 300–301.",
+   "document_type": "SURAT_MELAYU_TERJEMAHAN",
+   "sender_place_label": "Pagaruyung / Pedalaman Minangkabau",
+   "recipient_place_label": "Malaka",
+   "epistolary_stance": {
+    "formulaik_hits": [],
+    "dimension_counts": {
+     "KOOPERATIF_ALIANSI": 0,
+     "PERMOHONAN_BANTUAN": 0,
+     "NEGOSIASI_SYARAT": 0,
+     "PROTES_KELUHAN_AUDIT": 0,
+     "KONFLIK_ANCAMAN_PERINGATAN": 1
     },
+    "dimension_triggers": {
+     "KONFLIK_ANCAMAN_PERINGATAN": [
+      "serangan"
+     ]
+    },
+    "lexical_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
+    "valence_index": -1.0,
+    "polite_protest_paradox": false,
+    "topics": [
+     "LEGITIMASI_SUKSESI"
+    ],
+    "commodities": []
+   },
+   "gysbert_prototype_similarity": {
+    "KOOPERATIF_ALIANSI": 0.5657,
+    "PERMOHONAN_BANTUAN": 0.5776,
+    "NEGOSIASI_SYARAT": 0.6897,
+    "PROTES_KELUHAN_AUDIT": 0.5523,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5332
+   },
+   "gysbert_relative_affinity": {
+    "KOOPERATIF_ALIANSI": -1.0743,
+    "PERMOHONAN_BANTUAN": -0.9483,
+    "NEGOSIASI_SYARAT": -0.2921,
+    "PROTES_KELUHAN_AUDIT": -1.1296,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0379
+   },
+   "gysbert_top_discourse": "NEGOSIASI_SYARAT",
+   "sem_x": 0.269,
+   "sem_y": -0.1471,
+   "nearest_neighbors": [
+    {
+     "letter_id": "SUR-DRK-1714-03",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+     "cosine_similarity": 0.9431
+    },
+    {
+     "letter_id": "SUR-DRK-1714-04",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Radja Poetri Jamilan & Radja Gagar Alam (Pagaruyung)",
+     "cosine_similarity": 0.9352
+    },
+    {
+     "letter_id": "SUR-DRK-1714-02",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Gezaghebber Coenraad Fredrik Hofman (Padang)",
+     "cosine_similarity": 0.9306
+    }
+   ],
+   "matched_glossary_terms": [
     {
      "lemma_id": "GL-051",
      "lemma_modern": "pagger",
@@ -10349,32 +11020,32 @@
     }
    ],
    "nl_stem_sample": [
-    "aan",
-    "abduldjalim",
-    "alam",
+    "al",
+    "baginda",
+    "bied",
+    "bin",
     "brief",
-    "den",
+    "coninglyke",
+    "dees",
+    "die",
+    "diper",
     "djamilan",
-    "johor",
-    "ketjil",
-    "malakka",
-    "naar",
-    "oedjong",
-    "pagger"
+    "djohor",
+    "een"
    ],
    "id_stem_sample": [
-    "aan",
-    "abduldjalim",
-    "alam",
-    "brieff",
-    "dalam",
-    "dan",
-    "dari",
-    "den",
-    "djamilan",
-    "gera",
-    "johor",
-    "kena"
+    "abdul",
+    "als",
+    "bagai",
+    "baginda",
+    "batang",
+    "bij",
+    "binnen",
+    "boeijong",
+    "briev",
+    "bugis",
+    "coninglijke",
+    "dan"
    ]
   },
   {
@@ -10439,15 +11110,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.58
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.4848,
-    "PERMOHONAN_BANTUAN": -0.2567,
-    "NEGOSIASI_SYARAT": -0.4884,
-    "PROTES_KELUHAN_AUDIT": -1.4009,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.3003
+    "KOOPERATIF_ALIANSI": -0.4639,
+    "PERMOHONAN_BANTUAN": -0.2331,
+    "NEGOSIASI_SYARAT": -0.4919,
+    "PROTES_KELUHAN_AUDIT": -1.3919,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.2733
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": 0.1863,
-   "sem_y": -0.1824,
+   "sem_x": 0.182,
+   "sem_y": -0.1661,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1715-01",
@@ -10586,15 +11257,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.4119
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -3.966,
-    "PERMOHONAN_BANTUAN": -3.7468,
-    "NEGOSIASI_SYARAT": -3.9388,
-    "PROTES_KELUHAN_AUDIT": -4.2914,
-    "KONFLIK_ANCAMAN_PERINGATAN": -3.0639
+    "KOOPERATIF_ALIANSI": -3.9507,
+    "PERMOHONAN_BANTUAN": -3.7277,
+    "NEGOSIASI_SYARAT": -4.0175,
+    "PROTES_KELUHAN_AUDIT": -4.305,
+    "KONFLIK_ANCAMAN_PERINGATAN": -3.0206
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.1777,
-   "sem_y": -0.3714,
+   "sem_x": 0.1845,
+   "sem_y": -0.3635,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1714-01",
@@ -10723,15 +11394,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5413
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1199,
-    "PERMOHONAN_BANTUAN": -1.2382,
-    "NEGOSIASI_SYARAT": -1.0465,
-    "PROTES_KELUHAN_AUDIT": -1.4124,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9358
+    "KOOPERATIF_ALIANSI": -1.1,
+    "PERMOHONAN_BANTUAN": -1.2159,
+    "NEGOSIASI_SYARAT": -1.0622,
+    "PROTES_KELUHAN_AUDIT": -1.4036,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.9051
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.1868,
-   "sem_y": -0.2507,
+   "sem_x": 0.1845,
+   "sem_y": -0.2371,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1714-01",
@@ -10887,15 +11558,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6506
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8691,
-    "PERMOHONAN_BANTUAN": 0.6184,
-    "NEGOSIASI_SYARAT": 1.9017,
-    "PROTES_KELUHAN_AUDIT": 1.7718,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.8602
+    "KOOPERATIF_ALIANSI": 0.8922,
+    "PERMOHONAN_BANTUAN": 0.6431,
+    "NEGOSIASI_SYARAT": 1.9502,
+    "PROTES_KELUHAN_AUDIT": 1.8054,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.8803
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1678,
-   "sem_y": -0.162,
+   "sem_x": 0.1662,
+   "sem_y": -0.1527,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1702-01",
@@ -11056,15 +11727,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5306
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.2402,
-    "PERMOHONAN_BANTUAN": -0.6499,
-    "NEGOSIASI_SYARAT": -1.7029,
-    "PROTES_KELUHAN_AUDIT": -1.4841,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.1118
+    "KOOPERATIF_ALIANSI": -1.2205,
+    "PERMOHONAN_BANTUAN": -0.6269,
+    "NEGOSIASI_SYARAT": -1.7329,
+    "PROTES_KELUHAN_AUDIT": -1.4758,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0801
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": 0.0697,
-   "sem_y": -0.2068,
+   "sem_x": 0.0676,
+   "sem_y": -0.1985,
    "nearest_neighbors": [
     {
      "letter_id": "CAN-DR1663-L05",
@@ -11184,16 +11855,23 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5512
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.852,
-    "PERMOHONAN_BANTUAN": -0.7796,
-    "NEGOSIASI_SYARAT": 0.0422,
-    "PROTES_KELUHAN_AUDIT": -0.5782,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7731
+    "KOOPERATIF_ALIANSI": -0.8316,
+    "PERMOHONAN_BANTUAN": -0.7567,
+    "NEGOSIASI_SYARAT": 0.0502,
+    "PROTES_KELUHAN_AUDIT": -0.5629,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7434
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2564,
-   "sem_y": -0.0867,
+   "sem_x": 0.2616,
+   "sem_y": -0.0872,
    "nearest_neighbors": [
+    {
+     "letter_id": "SUR-RNT-1708-01",
+     "zone": "RANTAU",
+     "year": 1708,
+     "sender_label": "Poetri Djamelang (Opperste Coningin der Manacabers, Pagaruyung)",
+     "cosine_similarity": 0.942
+    },
     {
      "letter_id": "SUR-DRK-1686-02",
      "zone": "DAREK",
@@ -11207,13 +11885,6 @@
      "year": 1757,
      "sender_label": "Komandan Padang & Lima Penghulu Suku (Panyalai, Magek, Jambak, Tanjuang, Sikumbang)",
      "cosine_similarity": 0.9163
-    },
-    {
-     "letter_id": "SUR-DRK-1712-01",
-     "zone": "DAREK",
-     "year": 1712,
-     "sender_label": "Tujuh Regent Bawah & Tujuh Regent Atas Batipuah (14 Regent)",
-     "cosine_similarity": 0.9112
     }
    ],
    "matched_glossary_terms": [
@@ -11344,15 +12015,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5375
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.2388,
-    "PERMOHONAN_BANTUAN": -1.4914,
-    "NEGOSIASI_SYARAT": -0.7318,
-    "PROTES_KELUHAN_AUDIT": -1.6691,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9994
+    "KOOPERATIF_ALIANSI": -1.2191,
+    "PERMOHONAN_BANTUAN": -1.4694,
+    "NEGOSIASI_SYARAT": -0.7406,
+    "PROTES_KELUHAN_AUDIT": -1.6623,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.9684
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
    "sem_x": 0.2659,
-   "sem_y": -0.1239,
+   "sem_y": -0.1144,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-DRK-1714-01",
@@ -11510,16 +12181,23 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5198
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.3267,
-    "PERMOHONAN_BANTUAN": -1.2411,
-    "NEGOSIASI_SYARAT": -0.1649,
-    "PROTES_KELUHAN_AUDIT": -1.3305,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2904
+    "KOOPERATIF_ALIANSI": -1.3071,
+    "PERMOHONAN_BANTUAN": -1.2188,
+    "NEGOSIASI_SYARAT": -0.1614,
+    "PROTES_KELUHAN_AUDIT": -1.321,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2576
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1555,
-   "sem_y": -0.1609,
+   "sem_x": 0.1655,
+   "sem_y": -0.1667,
    "nearest_neighbors": [
+    {
+     "letter_id": "SUR-DRK-1714-04",
+     "zone": "DAREK",
+     "year": 1714,
+     "sender_label": "Radja Poetri Jamilan & Radja Gagar Alam (Pagaruyung)",
+     "cosine_similarity": 0.9293
+    },
     {
      "letter_id": "SUR-DRK-1686-02",
      "zone": "DAREK",
@@ -11528,18 +12206,11 @@
      "cosine_similarity": 0.9195
     },
     {
-     "letter_id": "SUR-PAS-1694-01",
-     "zone": "PASISIA",
-     "year": 1694,
-     "sender_label": "Mahorom (Utusan Dato Sirinarra, Agam) & Boekhouder Steur",
-     "cosine_similarity": 0.9163
-    },
-    {
-     "letter_id": "SUR-DRK-1711-01",
+     "letter_id": "SUR-DRK-1714-03",
      "zone": "DAREK",
-     "year": 1711,
-     "sender_label": "Gezaghebber Padang & Empat Kepala Regent Batipuah (Dato Bandhara Panjang, Bandhara Gomok, Orangkaija Nang Gadang, Dato Smarra)",
-     "cosine_similarity": 0.9114
+     "year": 1714,
+     "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+     "cosine_similarity": 0.9177
     }
    ],
    "matched_glossary_terms": [
@@ -11681,15 +12352,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5995
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4491,
-    "PERMOHONAN_BANTUAN": -0.2123,
-    "NEGOSIASI_SYARAT": -0.1665,
-    "PROTES_KELUHAN_AUDIT": 0.4071,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.0205
+    "KOOPERATIF_ALIANSI": 0.4715,
+    "PERMOHONAN_BANTUAN": -0.1887,
+    "NEGOSIASI_SYARAT": -0.163,
+    "PROTES_KELUHAN_AUDIT": 0.4301,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.0455
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2189,
-   "sem_y": 0.0887,
+   "sem_x": 0.2142,
+   "sem_y": 0.0891,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1647-01",
@@ -11835,15 +12506,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5537
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.0767,
-    "PERMOHONAN_BANTUAN": -0.548,
-    "NEGOSIASI_SYARAT": -0.187,
-    "PROTES_KELUHAN_AUDIT": 0.071,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7327
+    "KOOPERATIF_ALIANSI": -0.0551,
+    "PERMOHONAN_BANTUAN": -0.5248,
+    "NEGOSIASI_SYARAT": -0.1839,
+    "PROTES_KELUHAN_AUDIT": 0.0914,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7032
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.2196,
-   "sem_y": 0.0084,
+   "sem_x": 0.2223,
+   "sem_y": 0.0035,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1648-01",
@@ -11982,15 +12653,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6306
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6169,
-    "PERMOHONAN_BANTUAN": 0.3576,
-    "NEGOSIASI_SYARAT": 0.232,
-    "PROTES_KELUHAN_AUDIT": 0.6617,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5326
+    "KOOPERATIF_ALIANSI": 0.6396,
+    "PERMOHONAN_BANTUAN": 0.382,
+    "NEGOSIASI_SYARAT": 0.2442,
+    "PROTES_KELUHAN_AUDIT": 0.6867,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5546
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.2276,
-   "sem_y": 0.1486,
+   "sem_x": 0.2183,
+   "sem_y": 0.1517,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1640-02",
@@ -12140,15 +12811,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6277
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5099,
-    "PERMOHONAN_BANTUAN": -0.0118,
-    "NEGOSIASI_SYARAT": 0.2001,
-    "PROTES_KELUHAN_AUDIT": 0.5455,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.485
+    "KOOPERATIF_ALIANSI": 0.5324,
+    "PERMOHONAN_BANTUAN": 0.0121,
+    "NEGOSIASI_SYARAT": 0.2116,
+    "PROTES_KELUHAN_AUDIT": 0.5696,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5072
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.2451,
-   "sem_y": 0.1278,
+   "sem_x": 0.2385,
+   "sem_y": 0.1288,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1640-01",
@@ -12285,15 +12956,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5581
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0545,
-    "PERMOHONAN_BANTUAN": -0.3921,
-    "NEGOSIASI_SYARAT": -0.2709,
-    "PROTES_KELUHAN_AUDIT": 0.1243,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.6604
+    "KOOPERATIF_ALIANSI": 0.0763,
+    "PERMOHONAN_BANTUAN": -0.3687,
+    "NEGOSIASI_SYARAT": -0.2697,
+    "PROTES_KELUHAN_AUDIT": 0.1451,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6313
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.1751,
-   "sem_y": 0.1013,
+   "sem_x": 0.1696,
+   "sem_y": 0.0998,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1659-01",
@@ -12408,15 +13079,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5777
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.3712,
-    "PERMOHONAN_BANTUAN": -0.399,
-    "NEGOSIASI_SYARAT": -0.5437,
-    "PROTES_KELUHAN_AUDIT": 0.1809,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.3383
+    "KOOPERATIF_ALIANSI": 0.3934,
+    "PERMOHONAN_BANTUAN": -0.3756,
+    "NEGOSIASI_SYARAT": -0.5484,
+    "PROTES_KELUHAN_AUDIT": 0.2021,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.3112
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2211,
-   "sem_y": 0.1579,
+   "sem_x": 0.2121,
+   "sem_y": 0.1598,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1640-01",
@@ -12533,15 +13204,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5767
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2032,
-    "PERMOHONAN_BANTUAN": -0.4336,
-    "NEGOSIASI_SYARAT": -0.5355,
-    "PROTES_KELUHAN_AUDIT": -0.3145,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.3538
+    "KOOPERATIF_ALIANSI": -0.1818,
+    "PERMOHONAN_BANTUAN": -0.4103,
+    "NEGOSIASI_SYARAT": -0.54,
+    "PROTES_KELUHAN_AUDIT": -0.2971,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.3266
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2694,
-   "sem_y": 0.0908,
+   "sem_x": 0.2672,
+   "sem_y": 0.0897,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1648-01",
@@ -12684,14 +13355,14 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.557
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.7821,
-    "PERMOHONAN_BANTUAN": -1.1279,
-    "NEGOSIASI_SYARAT": -0.8722,
-    "PROTES_KELUHAN_AUDIT": -0.5946,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.6783
+    "KOOPERATIF_ALIANSI": -0.7617,
+    "PERMOHONAN_BANTUAN": -1.1055,
+    "NEGOSIASI_SYARAT": -0.8841,
+    "PROTES_KELUHAN_AUDIT": -0.5793,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6491
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.2868,
+   "sem_x": 0.2844,
    "sem_y": 0.0978,
    "nearest_neighbors": [
     {
@@ -12833,15 +13504,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6118
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.0338,
-    "PERMOHONAN_BANTUAN": 0.1867,
-    "NEGOSIASI_SYARAT": 0.0546,
-    "PROTES_KELUHAN_AUDIT": 0.6553,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.2232
+    "KOOPERATIF_ALIANSI": 1.0572,
+    "PERMOHONAN_BANTUAN": 0.2108,
+    "NEGOSIASI_SYARAT": 0.0628,
+    "PROTES_KELUHAN_AUDIT": 0.6803,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.247
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2694,
-   "sem_y": 0.1751,
+   "sem_x": 0.2615,
+   "sem_y": 0.1779,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1641-03",
@@ -12950,15 +13621,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6149
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6353,
-    "PERMOHONAN_BANTUAN": 0.1911,
-    "NEGOSIASI_SYARAT": 0.4025,
-    "PROTES_KELUHAN_AUDIT": 0.3637,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.2734
+    "KOOPERATIF_ALIANSI": 0.658,
+    "PERMOHONAN_BANTUAN": 0.2152,
+    "NEGOSIASI_SYARAT": 0.4183,
+    "PROTES_KELUHAN_AUDIT": 0.3863,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.297
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2193,
-   "sem_y": 0.0813,
+   "sem_x": 0.2163,
+   "sem_y": 0.0809,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1664-02",
@@ -13082,15 +13753,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5451
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3235,
-    "PERMOHONAN_BANTUAN": -1.5919,
-    "NEGOSIASI_SYARAT": -1.3004,
-    "PROTES_KELUHAN_AUDIT": -1.2941,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.8739
+    "KOOPERATIF_ALIANSI": -0.3023,
+    "PERMOHONAN_BANTUAN": -1.5701,
+    "NEGOSIASI_SYARAT": -1.3216,
+    "PROTES_KELUHAN_AUDIT": -1.2843,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.8436
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.3329,
-   "sem_y": 0.1401,
+   "sem_x": 0.3271,
+   "sem_y": 0.1441,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1665-02",
@@ -13211,15 +13882,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5474
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3242,
-    "PERMOHONAN_BANTUAN": -0.9368,
-    "NEGOSIASI_SYARAT": -0.2224,
-    "PROTES_KELUHAN_AUDIT": -0.6075,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.836
+    "KOOPERATIF_ALIANSI": -0.303,
+    "PERMOHONAN_BANTUAN": -0.9141,
+    "NEGOSIASI_SYARAT": -0.2202,
+    "PROTES_KELUHAN_AUDIT": -0.5924,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.8059
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2409,
-   "sem_y": 0.031,
+   "sem_x": 0.2402,
+   "sem_y": 0.0307,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1672-01",
@@ -13342,15 +14013,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.61
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8166,
-    "PERMOHONAN_BANTUAN": 0.0049,
-    "NEGOSIASI_SYARAT": 0.042,
-    "PROTES_KELUHAN_AUDIT": 0.1898,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.1936
+    "KOOPERATIF_ALIANSI": 0.8396,
+    "PERMOHONAN_BANTUAN": 0.0288,
+    "NEGOSIASI_SYARAT": 0.05,
+    "PROTES_KELUHAN_AUDIT": 0.2111,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.2176
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.329,
-   "sem_y": 0.1317,
+   "sem_x": 0.3217,
+   "sem_y": 0.1377,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1667-ANDRAGIRY-C",
@@ -13495,15 +14166,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5651
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0869,
-    "PERMOHONAN_BANTUAN": -0.2837,
-    "NEGOSIASI_SYARAT": 0.1205,
-    "PROTES_KELUHAN_AUDIT": 0.1503,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.5447
+    "KOOPERATIF_ALIANSI": 0.1087,
+    "PERMOHONAN_BANTUAN": -0.2602,
+    "NEGOSIASI_SYARAT": 0.1302,
+    "PROTES_KELUHAN_AUDIT": 0.1713,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.5163
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.2425,
-   "sem_y": 0.022,
+   "sem_x": 0.2414,
+   "sem_y": 0.0206,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1679-01",
@@ -13630,15 +14301,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5718
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6471,
-    "PERMOHONAN_BANTUAN": -0.2466,
-    "NEGOSIASI_SYARAT": -0.2546,
-    "PROTES_KELUHAN_AUDIT": -0.4273,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.4346
+    "KOOPERATIF_ALIANSI": -0.6264,
+    "PERMOHONAN_BANTUAN": -0.2231,
+    "NEGOSIASI_SYARAT": -0.2531,
+    "PROTES_KELUHAN_AUDIT": -0.4108,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4069
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": 0.227,
-   "sem_y": 0.0258,
+   "sem_x": 0.2283,
+   "sem_y": 0.0226,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1672-01",
@@ -13770,15 +14441,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5573
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6715,
-    "PERMOHONAN_BANTUAN": -0.6819,
-    "NEGOSIASI_SYARAT": -0.3106,
-    "PROTES_KELUHAN_AUDIT": -0.7564,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.6737
+    "KOOPERATIF_ALIANSI": -0.6509,
+    "PERMOHONAN_BANTUAN": -0.6589,
+    "NEGOSIASI_SYARAT": -0.3103,
+    "PROTES_KELUHAN_AUDIT": -0.7424,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6446
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.2386,
-   "sem_y": 0.0574,
+   "sem_x": 0.2366,
+   "sem_y": 0.0586,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1664-02",
@@ -13915,15 +14586,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5515
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.0734,
-    "PERMOHONAN_BANTUAN": -0.7833,
-    "NEGOSIASI_SYARAT": -0.8134,
-    "PROTES_KELUHAN_AUDIT": -0.9249,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7691
+    "KOOPERATIF_ALIANSI": -0.0519,
+    "PERMOHONAN_BANTUAN": -0.7604,
+    "NEGOSIASI_SYARAT": -0.824,
+    "PROTES_KELUHAN_AUDIT": -0.9122,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7394
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.3259,
-   "sem_y": 0.0834,
+   "sem_x": 0.322,
+   "sem_y": 0.0859,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1665-01",
@@ -14058,15 +14729,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.652
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7155,
-    "PERMOHONAN_BANTUAN": 0.6404,
-    "NEGOSIASI_SYARAT": 0.7316,
-    "PROTES_KELUHAN_AUDIT": 0.6408,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.8838
+    "KOOPERATIF_ALIANSI": 0.7383,
+    "PERMOHONAN_BANTUAN": 0.6651,
+    "NEGOSIASI_SYARAT": 0.7546,
+    "PROTES_KELUHAN_AUDIT": 0.6656,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.9037
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.1658,
-   "sem_y": 0.101,
+   "sem_x": 0.1593,
+   "sem_y": 0.1026,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1673-L03",
@@ -14192,15 +14863,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.633
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7875,
-    "PERMOHONAN_BANTUAN": 0.717,
-    "NEGOSIASI_SYARAT": -0.0472,
-    "PROTES_KELUHAN_AUDIT": 0.7757,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5715
+    "KOOPERATIF_ALIANSI": 0.8104,
+    "PERMOHONAN_BANTUAN": 0.7418,
+    "NEGOSIASI_SYARAT": -0.0411,
+    "PROTES_KELUHAN_AUDIT": 0.8016,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5933
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.159,
-   "sem_y": 0.1565,
+   "sem_x": 0.1498,
+   "sem_y": 0.159,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1673-L02",
@@ -14328,15 +14999,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6082
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7122,
-    "PERMOHONAN_BANTUAN": 0.156,
-    "NEGOSIASI_SYARAT": 0.5487,
-    "PROTES_KELUHAN_AUDIT": 0.5761,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.1631
+    "KOOPERATIF_ALIANSI": 0.7351,
+    "PERMOHONAN_BANTUAN": 0.1801,
+    "NEGOSIASI_SYARAT": 0.5677,
+    "PROTES_KELUHAN_AUDIT": 0.6004,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.1873
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2306,
-   "sem_y": 0.1321,
+   "sem_x": 0.2247,
+   "sem_y": 0.1331,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1679-01",
@@ -14471,15 +15142,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6149
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.5304,
-    "PERMOHONAN_BANTUAN": 0.2559,
-    "NEGOSIASI_SYARAT": 0.6522,
-    "PROTES_KELUHAN_AUDIT": 0.721,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.2735
+    "KOOPERATIF_ALIANSI": 1.5545,
+    "PERMOHONAN_BANTUAN": 0.2801,
+    "NEGOSIASI_SYARAT": 0.6734,
+    "PROTES_KELUHAN_AUDIT": 0.7465,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.297
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2434,
-   "sem_y": 0.0788,
+   "sem_x": 0.2404,
+   "sem_y": 0.0791,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1678-01",
@@ -14628,15 +15299,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6246
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4066,
-    "PERMOHONAN_BANTUAN": 0.8003,
-    "NEGOSIASI_SYARAT": 1.0437,
-    "PROTES_KELUHAN_AUDIT": 0.4988,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4328
+    "KOOPERATIF_ALIANSI": 0.429,
+    "PERMOHONAN_BANTUAN": 0.8252,
+    "NEGOSIASI_SYARAT": 1.0735,
+    "PROTES_KELUHAN_AUDIT": 0.5226,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4554
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.1994,
-   "sem_y": 0.0266,
+   "sem_x": -0.2038,
+   "sem_y": 0.0209,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCXLII",
@@ -14763,15 +15434,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6282
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.2706,
-    "PERMOHONAN_BANTUAN": 0.4774,
-    "NEGOSIASI_SYARAT": 0.8498,
-    "PROTES_KELUHAN_AUDIT": 0.5965,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4931
+    "KOOPERATIF_ALIANSI": 0.2927,
+    "PERMOHONAN_BANTUAN": 0.5019,
+    "NEGOSIASI_SYARAT": 0.8754,
+    "PROTES_KELUHAN_AUDIT": 0.621,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5154
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.0657,
-   "sem_y": 0.0483,
+   "sem_x": -0.0706,
+   "sem_y": 0.0468,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCXLI",
@@ -14893,15 +15564,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5229
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.0541,
-    "PERMOHONAN_BANTUAN": -0.3516,
-    "NEGOSIASI_SYARAT": -0.5301,
-    "PROTES_KELUHAN_AUDIT": -0.966,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2382
+    "KOOPERATIF_ALIANSI": -1.0341,
+    "PERMOHONAN_BANTUAN": -0.3281,
+    "NEGOSIASI_SYARAT": -0.5345,
+    "PROTES_KELUHAN_AUDIT": -0.9536,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2057
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2589,
-   "sem_y": -0.1682,
+   "sem_x": -0.2558,
+   "sem_y": -0.18,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLVII",
@@ -15021,15 +15692,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5505
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.9226,
-    "PERMOHONAN_BANTUAN": -0.1581,
-    "NEGOSIASI_SYARAT": -0.6796,
-    "PROTES_KELUHAN_AUDIT": -0.5274,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7854
+    "KOOPERATIF_ALIANSI": -0.9023,
+    "PERMOHONAN_BANTUAN": -0.1344,
+    "NEGOSIASI_SYARAT": -0.6873,
+    "PROTES_KELUHAN_AUDIT": -0.5117,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7556
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3168,
-   "sem_y": -0.1258,
+   "sem_x": -0.3161,
+   "sem_y": -0.1357,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXCVII",
@@ -15138,15 +15809,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5886
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.5927,
-    "PERMOHONAN_BANTUAN": 0.3193,
-    "NEGOSIASI_SYARAT": -0.3953,
-    "PROTES_KELUHAN_AUDIT": -0.5045,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1585
+    "KOOPERATIF_ALIANSI": -0.572,
+    "PERMOHONAN_BANTUAN": 0.3436,
+    "NEGOSIASI_SYARAT": -0.3968,
+    "PROTES_KELUHAN_AUDIT": -0.4886,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1324
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2495,
-   "sem_y": -0.0372,
+   "sem_x": -0.2523,
+   "sem_y": -0.0436,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-D",
@@ -15254,15 +15925,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.4931
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.2577,
-    "PERMOHONAN_BANTUAN": -0.6609,
-    "NEGOSIASI_SYARAT": -1.3285,
-    "PROTES_KELUHAN_AUDIT": -0.7276,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.7292
+    "KOOPERATIF_ALIANSI": -1.238,
+    "PERMOHONAN_BANTUAN": -0.6379,
+    "NEGOSIASI_SYARAT": -1.3503,
+    "PROTES_KELUHAN_AUDIT": -0.7134,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.6938
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2631,
-   "sem_y": -0.1431,
+   "sem_x": -0.2587,
+   "sem_y": -0.1587,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLVII",
@@ -15366,15 +16037,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6241
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6877,
-    "PERMOHONAN_BANTUAN": 0.7901,
-    "NEGOSIASI_SYARAT": 1.4163,
-    "PROTES_KELUHAN_AUDIT": 1.0731,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.425
+    "KOOPERATIF_ALIANSI": 0.7105,
+    "PERMOHONAN_BANTUAN": 0.815,
+    "NEGOSIASI_SYARAT": 1.4542,
+    "PROTES_KELUHAN_AUDIT": 1.1013,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4476
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.1667,
-   "sem_y": 0.0212,
+   "sem_x": -0.1697,
+   "sem_y": 0.0142,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCXLI",
@@ -15495,15 +16166,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6804
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6004,
-    "PERMOHONAN_BANTUAN": 0.8463,
-    "NEGOSIASI_SYARAT": 1.0064,
-    "PROTES_KELUHAN_AUDIT": 0.7149,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.35
+    "KOOPERATIF_ALIANSI": 0.6231,
+    "PERMOHONAN_BANTUAN": 0.8712,
+    "NEGOSIASI_SYARAT": 1.0354,
+    "PROTES_KELUHAN_AUDIT": 0.7403,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.3672
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1934,
-   "sem_y": 0.0584,
+   "sem_x": -0.2008,
+   "sem_y": 0.0583,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXVI",
@@ -15631,15 +16302,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6676
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6372,
-    "PERMOHONAN_BANTUAN": 0.8747,
-    "NEGOSIASI_SYARAT": 1.0571,
-    "PROTES_KELUHAN_AUDIT": 0.7151,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.1404
+    "KOOPERATIF_ALIANSI": 0.6599,
+    "PERMOHONAN_BANTUAN": 0.8997,
+    "NEGOSIASI_SYARAT": 1.0873,
+    "PROTES_KELUHAN_AUDIT": 0.7405,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.1588
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1109,
-   "sem_y": 0.1076,
+   "sem_x": -0.1209,
+   "sem_y": 0.1114,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCCXXX",
@@ -15748,15 +16419,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5706
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3368,
-    "PERMOHONAN_BANTUAN": 0.0248,
-    "NEGOSIASI_SYARAT": 0.6052,
-    "PROTES_KELUHAN_AUDIT": 0.0368,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.454
+    "KOOPERATIF_ALIANSI": -0.3157,
+    "PERMOHONAN_BANTUAN": 0.0488,
+    "NEGOSIASI_SYARAT": 0.6254,
+    "PROTES_KELUHAN_AUDIT": 0.0569,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4262
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.1407,
-   "sem_y": -0.0551,
+   "sem_x": -0.1381,
+   "sem_y": -0.0674,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DLXIII",
@@ -15859,15 +16530,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6898
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.5082,
-    "PERMOHONAN_BANTUAN": 1.5472,
-    "NEGOSIASI_SYARAT": 1.4724,
-    "PROTES_KELUHAN_AUDIT": 1.4036,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.5056
+    "KOOPERATIF_ALIANSI": 1.5323,
+    "PERMOHONAN_BANTUAN": 1.5731,
+    "NEGOSIASI_SYARAT": 1.5116,
+    "PROTES_KELUHAN_AUDIT": 1.4343,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.5218
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2189,
-   "sem_y": 0.1079,
+   "sem_x": -0.2278,
+   "sem_y": 0.1066,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DXLVI",
@@ -15999,15 +16670,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6424
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0041,
-    "PERMOHONAN_BANTUAN": 0.4129,
-    "NEGOSIASI_SYARAT": 0.3028,
-    "PROTES_KELUHAN_AUDIT": -0.1956,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.7254
+    "KOOPERATIF_ALIANSI": 0.0258,
+    "PERMOHONAN_BANTUAN": 0.4373,
+    "NEGOSIASI_SYARAT": 0.3165,
+    "PROTES_KELUHAN_AUDIT": -0.1773,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7462
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1473,
-   "sem_y": 0.0087,
+   "sem_x": -0.1534,
+   "sem_y": 0.0106,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXVI",
@@ -16127,15 +16798,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6263
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4521,
-    "PERMOHONAN_BANTUAN": 0.9099,
-    "NEGOSIASI_SYARAT": 0.5486,
-    "PROTES_KELUHAN_AUDIT": 0.5403,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4613
+    "KOOPERATIF_ALIANSI": 0.4745,
+    "PERMOHONAN_BANTUAN": 0.935,
+    "NEGOSIASI_SYARAT": 0.5676,
+    "PROTES_KELUHAN_AUDIT": 0.5644,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4837
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3001,
-   "sem_y": 0.0262,
+   "sem_x": -0.3064,
+   "sem_y": 0.0214,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXVI",
@@ -16238,15 +16909,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5224
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1102,
-    "PERMOHONAN_BANTUAN": -0.9208,
-    "NEGOSIASI_SYARAT": -1.2971,
-    "PROTES_KELUHAN_AUDIT": -1.2557,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2463
+    "KOOPERATIF_ALIANSI": -1.0903,
+    "PERMOHONAN_BANTUAN": -0.8981,
+    "NEGOSIASI_SYARAT": -1.3182,
+    "PROTES_KELUHAN_AUDIT": -1.2457,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2138
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2296,
-   "sem_y": -0.1859,
+   "sem_x": -0.2264,
+   "sem_y": -0.1939,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-DXVII",
@@ -16392,15 +17063,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5545
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.5088,
-    "PERMOHONAN_BANTUAN": -0.1656,
-    "NEGOSIASI_SYARAT": -0.4309,
-    "PROTES_KELUHAN_AUDIT": -0.4197,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7199
+    "KOOPERATIF_ALIANSI": -0.4879,
+    "PERMOHONAN_BANTUAN": -0.1419,
+    "NEGOSIASI_SYARAT": -0.4332,
+    "PROTES_KELUHAN_AUDIT": -0.4031,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6905
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3154,
-   "sem_y": -0.1021,
+   "sem_x": -0.3166,
+   "sem_y": -0.1107,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXCVIII",
@@ -16517,15 +17188,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5472
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.8839,
-    "PERMOHONAN_BANTUAN": 0.0976,
-    "NEGOSIASI_SYARAT": -0.3456,
-    "PROTES_KELUHAN_AUDIT": -0.5647,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.8386
+    "KOOPERATIF_ALIANSI": -0.8636,
+    "PERMOHONAN_BANTUAN": 0.1216,
+    "NEGOSIASI_SYARAT": -0.346,
+    "PROTES_KELUHAN_AUDIT": -0.5493,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.8084
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2751,
-   "sem_y": -0.0869,
+   "sem_x": -0.2745,
+   "sem_y": -0.0978,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXCVIII",
@@ -16632,15 +17303,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6335
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.0289,
-    "PERMOHONAN_BANTUAN": 0.2418,
-    "NEGOSIASI_SYARAT": -0.2467,
-    "PROTES_KELUHAN_AUDIT": 0.7129,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5801
+    "KOOPERATIF_ALIANSI": -0.0073,
+    "PERMOHONAN_BANTUAN": 0.266,
+    "NEGOSIASI_SYARAT": -0.245,
+    "PROTES_KELUHAN_AUDIT": 0.7383,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.6017
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2708,
-   "sem_y": 0.0015,
+   "sem_x": -0.2759,
+   "sem_y": -0.0038,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCVII",
@@ -16755,15 +17426,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5662
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2948,
-    "PERMOHONAN_BANTUAN": -0.0447,
-    "NEGOSIASI_SYARAT": 0.0483,
-    "PROTES_KELUHAN_AUDIT": 0.0079,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.5276
+    "KOOPERATIF_ALIANSI": -0.2736,
+    "PERMOHONAN_BANTUAN": -0.0209,
+    "NEGOSIASI_SYARAT": 0.0565,
+    "PROTES_KELUHAN_AUDIT": 0.0278,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4993
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.3248,
-   "sem_y": -0.104,
+   "sem_x": -0.3252,
+   "sem_y": -0.1144,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXXV",
@@ -16880,15 +17551,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.55
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6097,
-    "PERMOHONAN_BANTUAN": 0.0586,
-    "NEGOSIASI_SYARAT": -0.2052,
-    "PROTES_KELUHAN_AUDIT": -0.2164,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7938
+    "KOOPERATIF_ALIANSI": -0.5889,
+    "PERMOHONAN_BANTUAN": 0.0826,
+    "NEGOSIASI_SYARAT": -0.2026,
+    "PROTES_KELUHAN_AUDIT": -0.1983,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7639
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2777,
-   "sem_y": -0.134,
+   "sem_x": -0.2765,
+   "sem_y": -0.1437,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXXV",
@@ -16995,15 +17666,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5874
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.1019,
-    "PERMOHONAN_BANTUAN": 0.4121,
-    "NEGOSIASI_SYARAT": 0.3783,
-    "PROTES_KELUHAN_AUDIT": -0.0917,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1778
+    "KOOPERATIF_ALIANSI": -0.0804,
+    "PERMOHONAN_BANTUAN": 0.4366,
+    "NEGOSIASI_SYARAT": 0.3936,
+    "PROTES_KELUHAN_AUDIT": -0.0726,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1516
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.217,
-   "sem_y": -0.0738,
+   "sem_x": -0.2169,
+   "sem_y": -0.0817,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLII",
@@ -17128,15 +17799,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6276
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.1824,
-    "PERMOHONAN_BANTUAN": 0.7149,
-    "NEGOSIASI_SYARAT": 0.1591,
-    "PROTES_KELUHAN_AUDIT": 0.2652,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.482
+    "KOOPERATIF_ALIANSI": 0.2044,
+    "PERMOHONAN_BANTUAN": 0.7397,
+    "NEGOSIASI_SYARAT": 0.1696,
+    "PROTES_KELUHAN_AUDIT": 0.2871,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5043
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2502,
-   "sem_y": -0.0597,
+   "sem_x": -0.2521,
+   "sem_y": -0.0668,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXV",
@@ -17254,15 +17925,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.611
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2544,
-    "PERMOHONAN_BANTUAN": 0.4197,
-    "NEGOSIASI_SYARAT": -0.2365,
-    "PROTES_KELUHAN_AUDIT": -0.0775,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.2099
+    "KOOPERATIF_ALIANSI": -0.2331,
+    "PERMOHONAN_BANTUAN": 0.4441,
+    "NEGOSIASI_SYARAT": -0.2345,
+    "PROTES_KELUHAN_AUDIT": -0.0582,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.2338
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2734,
-   "sem_y": -0.0877,
+   "sem_x": -0.273,
+   "sem_y": -0.097,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DL",
@@ -17379,15 +18050,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6154
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5125,
-    "PERMOHONAN_BANTUAN": 0.6485,
-    "NEGOSIASI_SYARAT": 0.8969,
-    "PROTES_KELUHAN_AUDIT": 1.1089,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.2825
+    "KOOPERATIF_ALIANSI": 0.535,
+    "PERMOHONAN_BANTUAN": 0.6732,
+    "NEGOSIASI_SYARAT": 0.9235,
+    "PROTES_KELUHAN_AUDIT": 1.1374,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.306
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.0261,
-   "sem_y": 0.1801,
+   "sem_x": -0.0359,
+   "sem_y": 0.1807,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXVII",
@@ -17499,15 +18170,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6298
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0608,
-    "PERMOHONAN_BANTUAN": 0.4273,
-    "NEGOSIASI_SYARAT": 0.567,
-    "PROTES_KELUHAN_AUDIT": 0.05,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5196
+    "KOOPERATIF_ALIANSI": 0.0826,
+    "PERMOHONAN_BANTUAN": 0.4517,
+    "NEGOSIASI_SYARAT": 0.5864,
+    "PROTES_KELUHAN_AUDIT": 0.0703,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5416
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.1566,
-   "sem_y": -0.0886,
+   "sem_x": -0.1564,
+   "sem_y": -0.0929,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DL",
@@ -17626,15 +18297,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6449
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4848,
-    "PERMOHONAN_BANTUAN": 0.866,
-    "NEGOSIASI_SYARAT": 0.901,
-    "PROTES_KELUHAN_AUDIT": 0.4964,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.767
+    "KOOPERATIF_ALIANSI": 0.5073,
+    "PERMOHONAN_BANTUAN": 0.891,
+    "NEGOSIASI_SYARAT": 0.9277,
+    "PROTES_KELUHAN_AUDIT": 0.5201,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7876
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.254,
-   "sem_y": -0.0026,
+   "sem_x": -0.2588,
+   "sem_y": -0.0066,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXXXII",
@@ -17744,15 +18415,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6293
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.112,
-    "PERMOHONAN_BANTUAN": 0.602,
-    "NEGOSIASI_SYARAT": 0.5544,
-    "PROTES_KELUHAN_AUDIT": 0.2196,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5109
+    "KOOPERATIF_ALIANSI": -0.0905,
+    "PERMOHONAN_BANTUAN": 0.6267,
+    "NEGOSIASI_SYARAT": 0.5735,
+    "PROTES_KELUHAN_AUDIT": 0.2411,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.533
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
    "sem_x": -0.2515,
-   "sem_y": -0.0838,
+   "sem_y": -0.0916,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DXLV",
@@ -17883,15 +18554,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6616
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5461,
-    "PERMOHONAN_BANTUAN": 0.6276,
-    "NEGOSIASI_SYARAT": 0.6577,
-    "PROTES_KELUHAN_AUDIT": 0.5447,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0408
+    "KOOPERATIF_ALIANSI": 0.5687,
+    "PERMOHONAN_BANTUAN": 0.6523,
+    "NEGOSIASI_SYARAT": 0.6791,
+    "PROTES_KELUHAN_AUDIT": 0.5687,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0598
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.0899,
-   "sem_y": 0.0816,
+   "sem_x": -0.0985,
+   "sem_y": 0.0864,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXXVI",
@@ -18003,15 +18674,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5329
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.53,
-    "PERMOHONAN_BANTUAN": -1.1213,
-    "NEGOSIASI_SYARAT": -0.7224,
-    "PROTES_KELUHAN_AUDIT": -0.4468,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.0747
+    "KOOPERATIF_ALIANSI": -0.5092,
+    "PERMOHONAN_BANTUAN": -1.0988,
+    "NEGOSIASI_SYARAT": -0.731,
+    "PROTES_KELUHAN_AUDIT": -0.4305,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.0432
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.1449,
-   "sem_y": -0.1268,
+   "sem_x": -0.1441,
+   "sem_y": -0.1322,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCLXXVI",
@@ -18114,15 +18785,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5209
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.5288,
-    "PERMOHONAN_BANTUAN": -1.2444,
-    "NEGOSIASI_SYARAT": -0.5141,
-    "PROTES_KELUHAN_AUDIT": -1.4051,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2711
+    "KOOPERATIF_ALIANSI": -1.5096,
+    "PERMOHONAN_BANTUAN": -1.2221,
+    "NEGOSIASI_SYARAT": -0.5182,
+    "PROTES_KELUHAN_AUDIT": -1.3962,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2384
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0979,
-   "sem_y": -0.1034,
+   "sem_x": 0.1005,
+   "sem_y": -0.1033,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-PAS-1698-01",
@@ -18139,11 +18810,11 @@
      "cosine_similarity": 0.902
     },
     {
-     "letter_id": "CD4-DCCXV",
+     "letter_id": "SUR-DRK-1714-03",
      "zone": "DAREK",
-     "year": 1716,
-     "sender_label": "Sultan Minangkabau Radja Gagar Alam & Pembesar Pesisir",
-     "cosine_similarity": 0.8963
+     "year": 1714,
+     "sender_label": "Jang Dipertuan Jagar Alam & Jang Dipertuan Poetri Jamilan (Pagaruyung)",
+     "cosine_similarity": 0.8985
     }
    ],
    "matched_glossary_terms": [
@@ -18287,15 +18958,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.636
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7731,
-    "PERMOHONAN_BANTUAN": 0.5252,
-    "NEGOSIASI_SYARAT": 1.3254,
-    "PROTES_KELUHAN_AUDIT": 0.7803,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.6212
+    "KOOPERATIF_ALIANSI": 0.7961,
+    "PERMOHONAN_BANTUAN": 0.5498,
+    "NEGOSIASI_SYARAT": 1.3613,
+    "PROTES_KELUHAN_AUDIT": 0.8062,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.6426
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0533,
-   "sem_y": 0.1407,
+   "sem_x": 0.0463,
+   "sem_y": 0.1429,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXXIII",
@@ -18439,15 +19110,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6302
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5238,
-    "PERMOHONAN_BANTUAN": 0.2504,
-    "NEGOSIASI_SYARAT": 0.2981,
-    "PROTES_KELUHAN_AUDIT": 0.3497,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5247
+    "KOOPERATIF_ALIANSI": 0.5463,
+    "PERMOHONAN_BANTUAN": 0.2747,
+    "NEGOSIASI_SYARAT": 0.3117,
+    "PROTES_KELUHAN_AUDIT": 0.3723,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5468
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1276,
-   "sem_y": 0.1207,
+   "sem_x": -0.1383,
+   "sem_y": 0.1259,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXV",
@@ -18561,15 +19232,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5973
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.1889,
-    "PERMOHONAN_BANTUAN": -0.1121,
-    "NEGOSIASI_SYARAT": 0.535,
-    "PROTES_KELUHAN_AUDIT": 0.1035,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.0155
+    "KOOPERATIF_ALIANSI": 0.2109,
+    "PERMOHONAN_BANTUAN": -0.0884,
+    "NEGOSIASI_SYARAT": 0.5538,
+    "PROTES_KELUHAN_AUDIT": 0.1241,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.0098
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0702,
-   "sem_y": 0.1134,
+   "sem_x": 0.0649,
+   "sem_y": 0.1151,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXIII",
@@ -18692,15 +19363,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6247
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.638,
-    "PERMOHONAN_BANTUAN": 0.3205,
-    "NEGOSIASI_SYARAT": 1.1115,
-    "PROTES_KELUHAN_AUDIT": 0.6499,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4356
+    "KOOPERATIF_ALIANSI": 0.6607,
+    "PERMOHONAN_BANTUAN": 0.3448,
+    "NEGOSIASI_SYARAT": 1.1428,
+    "PROTES_KELUHAN_AUDIT": 0.6748,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4582
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0293,
-   "sem_y": 0.127,
+   "sem_x": 0.0207,
+   "sem_y": 0.1313,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXIII",
@@ -18835,15 +19506,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6788
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.1716,
-    "PERMOHONAN_BANTUAN": 0.8143,
-    "NEGOSIASI_SYARAT": 0.9026,
-    "PROTES_KELUHAN_AUDIT": 0.7325,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.3251
+    "KOOPERATIF_ALIANSI": 1.1951,
+    "PERMOHONAN_BANTUAN": 0.8392,
+    "NEGOSIASI_SYARAT": 0.9294,
+    "PROTES_KELUHAN_AUDIT": 0.758,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.3423
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0413,
-   "sem_y": 0.1505,
+   "sem_x": 0.0299,
+   "sem_y": 0.16,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLX",
@@ -18966,15 +19637,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6543
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.1884,
-    "PERMOHONAN_BANTUAN": 0.8798,
-    "NEGOSIASI_SYARAT": 0.2944,
-    "PROTES_KELUHAN_AUDIT": 0.1839,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.921
+    "KOOPERATIF_ALIANSI": 0.2104,
+    "PERMOHONAN_BANTUAN": 0.9049,
+    "NEGOSIASI_SYARAT": 0.3079,
+    "PROTES_KELUHAN_AUDIT": 0.2052,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.9407
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1537,
-   "sem_y": 0.0969,
+   "sem_x": -0.1643,
+   "sem_y": 0.1016,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCCXXX",
@@ -19095,15 +19766,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7143
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6298,
-    "PERMOHONAN_BANTUAN": 1.4834,
-    "NEGOSIASI_SYARAT": 0.9494,
-    "PROTES_KELUHAN_AUDIT": 0.8876,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.9084
+    "KOOPERATIF_ALIANSI": 0.6525,
+    "PERMOHONAN_BANTUAN": 1.5092,
+    "NEGOSIASI_SYARAT": 0.9772,
+    "PROTES_KELUHAN_AUDIT": 0.9144,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.9223
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.082,
-   "sem_y": 0.1081,
+   "sem_x": -0.0927,
+   "sem_y": 0.1152,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXCIX",
@@ -19219,15 +19890,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7048
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.9738,
-    "PERMOHONAN_BANTUAN": 1.9125,
-    "NEGOSIASI_SYARAT": 1.0015,
-    "PROTES_KELUHAN_AUDIT": 0.8339,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.7521
+    "KOOPERATIF_ALIANSI": 0.9971,
+    "PERMOHONAN_BANTUAN": 1.9389,
+    "NEGOSIASI_SYARAT": 1.0304,
+    "PROTES_KELUHAN_AUDIT": 0.8602,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.7669
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.1009,
-   "sem_y": 0.1895,
+   "sem_x": -0.1154,
+   "sem_y": 0.1989,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXVI",
@@ -19339,15 +20010,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6753
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8266,
-    "PERMOHONAN_BANTUAN": 0.8539,
-    "NEGOSIASI_SYARAT": 0.9261,
-    "PROTES_KELUHAN_AUDIT": 0.8961,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.2676
+    "KOOPERATIF_ALIANSI": 0.8496,
+    "PERMOHONAN_BANTUAN": 0.8789,
+    "NEGOSIASI_SYARAT": 0.9533,
+    "PROTES_KELUHAN_AUDIT": 0.9229,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.2852
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1935,
-   "sem_y": 0.132,
+   "sem_x": -0.2069,
+   "sem_y": 0.1377,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXVIII",
@@ -19464,15 +20135,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6219
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4767,
-    "PERMOHONAN_BANTUAN": 0.7752,
-    "NEGOSIASI_SYARAT": 0.3113,
-    "PROTES_KELUHAN_AUDIT": 0.8074,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.3884
+    "KOOPERATIF_ALIANSI": 0.4992,
+    "PERMOHONAN_BANTUAN": 0.8001,
+    "NEGOSIASI_SYARAT": 0.3252,
+    "PROTES_KELUHAN_AUDIT": 0.8335,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4113
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.3372,
-   "sem_y": 0.0127,
+   "sem_x": -0.3433,
+   "sem_y": 0.0062,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLI",
@@ -19602,15 +20273,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6098
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5619,
-    "PERMOHONAN_BANTUAN": 0.5887,
-    "NEGOSIASI_SYARAT": 0.2665,
-    "PROTES_KELUHAN_AUDIT": 1.0845,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.1903
+    "KOOPERATIF_ALIANSI": 0.5845,
+    "PERMOHONAN_BANTUAN": 0.6134,
+    "NEGOSIASI_SYARAT": 0.2794,
+    "PROTES_KELUHAN_AUDIT": 1.1127,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.2143
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.3137,
-   "sem_y": 0.0033,
+   "sem_x": -0.3194,
+   "sem_y": -0.0032,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDL",
@@ -19730,15 +20401,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6448
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.3263,
-    "PERMOHONAN_BANTUAN": 0.4826,
-    "NEGOSIASI_SYARAT": 0.8196,
-    "PROTES_KELUHAN_AUDIT": 1.4244,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.7653
+    "KOOPERATIF_ALIANSI": 1.3501,
+    "PERMOHONAN_BANTUAN": 0.5071,
+    "NEGOSIASI_SYARAT": 0.8445,
+    "PROTES_KELUHAN_AUDIT": 1.4553,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7859
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.0035,
-   "sem_y": 0.2427,
+   "sem_x": -0.0195,
+   "sem_y": 0.2505,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXII",
@@ -19858,15 +20529,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5994
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6024,
-    "PERMOHONAN_BANTUAN": 0.7406,
-    "NEGOSIASI_SYARAT": 0.7415,
-    "PROTES_KELUHAN_AUDIT": 0.7848,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.019
+    "KOOPERATIF_ALIANSI": 0.6251,
+    "PERMOHONAN_BANTUAN": 0.7655,
+    "NEGOSIASI_SYARAT": 0.7647,
+    "PROTES_KELUHAN_AUDIT": 0.8107,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.044
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.118,
-   "sem_y": 0.1184,
+   "sem_x": -0.1272,
+   "sem_y": 0.1188,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXI",
@@ -19993,15 +20664,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6555
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.117,
-    "PERMOHONAN_BANTUAN": 1.0436,
-    "NEGOSIASI_SYARAT": 1.3719,
-    "PROTES_KELUHAN_AUDIT": 1.2615,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.9407
+    "KOOPERATIF_ALIANSI": 1.1405,
+    "PERMOHONAN_BANTUAN": 1.0689,
+    "NEGOSIASI_SYARAT": 1.4088,
+    "PROTES_KELUHAN_AUDIT": 1.2912,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.9602
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.18,
-   "sem_y": 0.1044,
+   "sem_x": -0.1894,
+   "sem_y": 0.105,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXVIII",
@@ -20121,15 +20792,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6262
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6409,
-    "PERMOHONAN_BANTUAN": 1.0667,
-    "NEGOSIASI_SYARAT": 0.537,
-    "PROTES_KELUHAN_AUDIT": 1.0395,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4589
+    "KOOPERATIF_ALIANSI": 0.6636,
+    "PERMOHONAN_BANTUAN": 1.092,
+    "NEGOSIASI_SYARAT": 0.5558,
+    "PROTES_KELUHAN_AUDIT": 1.0675,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4814
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2595,
-   "sem_y": 0.0918,
+   "sem_x": -0.2708,
+   "sem_y": 0.0925,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXVIII",
@@ -20248,15 +20919,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.655
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8086,
-    "PERMOHONAN_BANTUAN": 0.7814,
-    "NEGOSIASI_SYARAT": 0.9599,
-    "PROTES_KELUHAN_AUDIT": 1.0143,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.9331
+    "KOOPERATIF_ALIANSI": 0.8316,
+    "PERMOHONAN_BANTUAN": 0.8063,
+    "NEGOSIASI_SYARAT": 0.9879,
+    "PROTES_KELUHAN_AUDIT": 1.0421,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.9527
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2043,
-   "sem_y": 0.089,
+   "sem_x": -0.214,
+   "sem_y": 0.0902,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXIX",
@@ -20368,15 +21039,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6593
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.0087,
-    "PERMOHONAN_BANTUAN": 1.0328,
-    "NEGOSIASI_SYARAT": 1.0811,
-    "PROTES_KELUHAN_AUDIT": 1.3642,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0031
+    "KOOPERATIF_ALIANSI": 1.032,
+    "PERMOHONAN_BANTUAN": 1.0581,
+    "NEGOSIASI_SYARAT": 1.1117,
+    "PROTES_KELUHAN_AUDIT": 1.3947,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0222
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2109,
-   "sem_y": 0.0991,
+   "sem_x": -0.2221,
+   "sem_y": 0.1003,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXVIII",
@@ -20495,15 +21166,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5567
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0044,
-    "PERMOHONAN_BANTUAN": 0.5331,
-    "NEGOSIASI_SYARAT": 0.3134,
-    "PROTES_KELUHAN_AUDIT": 0.2885,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.683
+    "KOOPERATIF_ALIANSI": 0.0261,
+    "PERMOHONAN_BANTUAN": 0.5577,
+    "NEGOSIASI_SYARAT": 0.3273,
+    "PROTES_KELUHAN_AUDIT": 0.3106,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6538
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.1786,
-   "sem_y": 0.02,
+   "sem_x": -0.1819,
+   "sem_y": 0.0123,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLIV",
@@ -20635,15 +21306,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5407
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6429,
-    "PERMOHONAN_BANTUAN": -0.2614,
-    "NEGOSIASI_SYARAT": -0.6775,
-    "PROTES_KELUHAN_AUDIT": -0.6488,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.9459
+    "KOOPERATIF_ALIANSI": -0.6222,
+    "PERMOHONAN_BANTUAN": -0.2378,
+    "NEGOSIASI_SYARAT": -0.6852,
+    "PROTES_KELUHAN_AUDIT": -0.6341,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.9151
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2848,
-   "sem_y": -0.1165,
+   "sem_x": -0.2855,
+   "sem_y": -0.1232,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXV",
@@ -20746,15 +21417,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5209
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.0943,
-    "PERMOHONAN_BANTUAN": -0.8981,
-    "NEGOSIASI_SYARAT": -1.0599,
-    "PROTES_KELUHAN_AUDIT": -1.2776,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2721
+    "KOOPERATIF_ALIANSI": -1.0743,
+    "PERMOHONAN_BANTUAN": -0.8754,
+    "NEGOSIASI_SYARAT": -1.0759,
+    "PROTES_KELUHAN_AUDIT": -1.2677,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2394
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3081,
-   "sem_y": -0.1546,
+   "sem_x": -0.3057,
+   "sem_y": -0.1664,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXIV",
@@ -20866,15 +21537,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.553
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.9438,
-    "PERMOHONAN_BANTUAN": -0.449,
-    "NEGOSIASI_SYARAT": -0.5158,
-    "PROTES_KELUHAN_AUDIT": 0.1123,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7431
+    "KOOPERATIF_ALIANSI": -0.9236,
+    "PERMOHONAN_BANTUAN": -0.4257,
+    "NEGOSIASI_SYARAT": -0.52,
+    "PROTES_KELUHAN_AUDIT": 0.133,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7136
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2722,
-   "sem_y": -0.0287,
+   "sem_x": -0.2748,
+   "sem_y": -0.0377,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXIV",
@@ -20999,15 +21670,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5728
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.4163,
-    "PERMOHONAN_BANTUAN": 0.1481,
-    "NEGOSIASI_SYARAT": 0.0365,
-    "PROTES_KELUHAN_AUDIT": 0.2116,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.4181
+    "KOOPERATIF_ALIANSI": -0.3953,
+    "PERMOHONAN_BANTUAN": 0.1722,
+    "NEGOSIASI_SYARAT": 0.0444,
+    "PROTES_KELUHAN_AUDIT": 0.2331,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.3905
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2376,
-   "sem_y": -0.1066,
+   "sem_x": -0.238,
+   "sem_y": -0.1132,
    "nearest_neighbors": [
     {
      "letter_id": "CD5-DCCCLXX",
@@ -21109,15 +21780,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.458
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.8537,
-    "PERMOHONAN_BANTUAN": -1.604,
-    "NEGOSIASI_SYARAT": -2.2246,
-    "PROTES_KELUHAN_AUDIT": -1.387,
-    "KONFLIK_ANCAMAN_PERINGATAN": -2.3066
+    "KOOPERATIF_ALIANSI": -1.835,
+    "PERMOHONAN_BANTUAN": -1.5822,
+    "NEGOSIASI_SYARAT": -2.2659,
+    "PROTES_KELUHAN_AUDIT": -1.378,
+    "KONFLIK_ANCAMAN_PERINGATAN": -2.2678
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.389,
-   "sem_y": -0.1459,
+   "sem_x": -0.386,
+   "sem_y": -0.1626,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXIV",
@@ -21233,15 +21904,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6183
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.3833,
-    "PERMOHONAN_BANTUAN": 0.5979,
-    "NEGOSIASI_SYARAT": 0.6931,
-    "PROTES_KELUHAN_AUDIT": 0.8527,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.3291
+    "KOOPERATIF_ALIANSI": 0.4056,
+    "PERMOHONAN_BANTUAN": 0.6226,
+    "NEGOSIASI_SYARAT": 0.7153,
+    "PROTES_KELUHAN_AUDIT": 0.8792,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.3523
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2578,
-   "sem_y": -0.0271,
+   "sem_x": -0.2621,
+   "sem_y": -0.0312,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLI",
@@ -21364,15 +22035,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6691
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5881,
-    "PERMOHONAN_BANTUAN": 0.3288,
-    "NEGOSIASI_SYARAT": 0.4565,
-    "PROTES_KELUHAN_AUDIT": 0.4797,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.1657
+    "KOOPERATIF_ALIANSI": 0.6107,
+    "PERMOHONAN_BANTUAN": 0.3531,
+    "NEGOSIASI_SYARAT": 0.4735,
+    "PROTES_KELUHAN_AUDIT": 0.5032,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.184
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.0881,
-   "sem_y": 0.0351,
+   "sem_x": -0.0954,
+   "sem_y": 0.0396,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXV",
@@ -21512,15 +22183,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5494
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.6746,
-    "PERMOHONAN_BANTUAN": -0.4897,
-    "NEGOSIASI_SYARAT": -0.1633,
-    "PROTES_KELUHAN_AUDIT": -0.2684,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.803
+    "KOOPERATIF_ALIANSI": -0.654,
+    "PERMOHONAN_BANTUAN": -0.4664,
+    "NEGOSIASI_SYARAT": -0.1597,
+    "PROTES_KELUHAN_AUDIT": -0.2506,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7731
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.2648,
-   "sem_y": -0.1265,
+   "sem_x": -0.2626,
+   "sem_y": -0.1379,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-DXVII",
@@ -21643,15 +22314,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6946
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4027,
-    "PERMOHONAN_BANTUAN": 0.9856,
-    "NEGOSIASI_SYARAT": 0.5263,
-    "PROTES_KELUHAN_AUDIT": 0.0887,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.5843
+    "KOOPERATIF_ALIANSI": 0.4251,
+    "PERMOHONAN_BANTUAN": 1.0108,
+    "NEGOSIASI_SYARAT": 0.5448,
+    "PROTES_KELUHAN_AUDIT": 0.1092,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.6001
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.0655,
-   "sem_y": 0.0683,
+   "sem_x": -0.0763,
+   "sem_y": 0.0782,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MIX",
@@ -21774,15 +22445,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6638
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.3643,
-    "PERMOHONAN_BANTUAN": 1.5562,
-    "NEGOSIASI_SYARAT": 0.8216,
-    "PROTES_KELUHAN_AUDIT": 1.3845,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0777
+    "KOOPERATIF_ALIANSI": 1.3882,
+    "PERMOHONAN_BANTUAN": 1.5821,
+    "NEGOSIASI_SYARAT": 0.8466,
+    "PROTES_KELUHAN_AUDIT": 1.4151,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0965
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.118,
-   "sem_y": 0.2709,
+   "sem_x": -0.1365,
+   "sem_y": 0.2818,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXXVI",
@@ -21893,15 +22564,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6819
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.1757,
-    "PERMOHONAN_BANTUAN": 0.6713,
-    "NEGOSIASI_SYARAT": 0.5795,
-    "PROTES_KELUHAN_AUDIT": 1.0113,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.3762
+    "KOOPERATIF_ALIANSI": 1.1992,
+    "PERMOHONAN_BANTUAN": 0.696,
+    "NEGOSIASI_SYARAT": 0.5992,
+    "PROTES_KELUHAN_AUDIT": 1.039,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.3932
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.0266,
-   "sem_y": 0.215,
+   "sem_x": -0.0433,
+   "sem_y": 0.2286,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXII",
@@ -22025,15 +22696,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7076
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.1671,
-    "PERMOHONAN_BANTUAN": 1.6313,
-    "NEGOSIASI_SYARAT": 0.3965,
-    "PROTES_KELUHAN_AUDIT": 1.4545,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.7975
+    "KOOPERATIF_ALIANSI": 1.1907,
+    "PERMOHONAN_BANTUAN": 1.6573,
+    "NEGOSIASI_SYARAT": 0.4122,
+    "PROTES_KELUHAN_AUDIT": 1.4857,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.812
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0074,
-   "sem_y": 0.2282,
+   "sem_x": -0.0082,
+   "sem_y": 0.2404,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXXXV",
@@ -22144,15 +22815,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7075
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7817,
-    "PERMOHONAN_BANTUAN": 1.3436,
-    "NEGOSIASI_SYARAT": 0.3548,
-    "PROTES_KELUHAN_AUDIT": 0.2824,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.7955
+    "KOOPERATIF_ALIANSI": 0.8046,
+    "PERMOHONAN_BANTUAN": 1.3692,
+    "NEGOSIASI_SYARAT": 0.3696,
+    "PROTES_KELUHAN_AUDIT": 0.3044,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.81
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1007,
-   "sem_y": 0.137,
+   "sem_x": -0.1145,
+   "sem_y": 0.1469,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLVII",
@@ -22265,15 +22936,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6814
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5845,
-    "PERMOHONAN_BANTUAN": 0.6936,
-    "NEGOSIASI_SYARAT": 0.4058,
-    "PROTES_KELUHAN_AUDIT": -0.1368,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.3674
+    "KOOPERATIF_ALIANSI": 0.6072,
+    "PERMOHONAN_BANTUAN": 0.7183,
+    "NEGOSIASI_SYARAT": 0.4217,
+    "PROTES_KELUHAN_AUDIT": -0.1181,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.3844
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.0526,
-   "sem_y": 0.1247,
+   "sem_x": -0.0638,
+   "sem_y": 0.1339,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLVII",
@@ -22389,15 +23060,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.665
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.9018,
-    "PERMOHONAN_BANTUAN": 1.3792,
-    "NEGOSIASI_SYARAT": 0.478,
-    "PROTES_KELUHAN_AUDIT": 0.6206,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.098
+    "KOOPERATIF_ALIANSI": 0.9249,
+    "PERMOHONAN_BANTUAN": 1.4049,
+    "NEGOSIASI_SYARAT": 0.4956,
+    "PROTES_KELUHAN_AUDIT": 0.6452,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.1167
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.127,
-   "sem_y": 0.1419,
+   "sem_x": -0.1407,
+   "sem_y": 0.1506,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXVIII",
@@ -22505,15 +23176,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6223
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.2226,
-    "PERMOHONAN_BANTUAN": 0.3352,
-    "NEGOSIASI_SYARAT": 1.3916,
-    "PROTES_KELUHAN_AUDIT": 0.5634,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.3954
+    "KOOPERATIF_ALIANSI": 1.2463,
+    "PERMOHONAN_BANTUAN": 0.3595,
+    "NEGOSIASI_SYARAT": 1.429,
+    "PROTES_KELUHAN_AUDIT": 0.5876,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4182
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0137,
-   "sem_y": 0.1376,
+   "sem_x": 0.005,
+   "sem_y": 0.143,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MCLVIII",
@@ -22627,15 +23298,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6297
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7948,
-    "PERMOHONAN_BANTUAN": 0.5255,
-    "NEGOSIASI_SYARAT": 1.2395,
-    "PROTES_KELUHAN_AUDIT": 0.686,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5175
+    "KOOPERATIF_ALIANSI": 0.8178,
+    "PERMOHONAN_BANTUAN": 0.5501,
+    "NEGOSIASI_SYARAT": 1.2736,
+    "PROTES_KELUHAN_AUDIT": 0.7112,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5395
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1098,
-   "sem_y": 0.145,
+   "sem_x": 0.1003,
+   "sem_y": 0.1523,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXIII",
@@ -22757,15 +23428,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6792
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.9332,
-    "PERMOHONAN_BANTUAN": 1.5761,
-    "NEGOSIASI_SYARAT": 0.2068,
-    "PROTES_KELUHAN_AUDIT": 0.609,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.3311
+    "KOOPERATIF_ALIANSI": 0.9564,
+    "PERMOHONAN_BANTUAN": 1.6021,
+    "NEGOSIASI_SYARAT": 0.2184,
+    "PROTES_KELUHAN_AUDIT": 0.6336,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.3483
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.0342,
-   "sem_y": 0.1338,
+   "sem_x": -0.0458,
+   "sem_y": 0.1431,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MCLVI",
@@ -22896,15 +23567,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5905
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8398,
-    "PERMOHONAN_BANTUAN": -0.1052,
-    "NEGOSIASI_SYARAT": 0.3901,
-    "PROTES_KELUHAN_AUDIT": 0.4424,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1273
+    "KOOPERATIF_ALIANSI": 0.8629,
+    "PERMOHONAN_BANTUAN": -0.0815,
+    "NEGOSIASI_SYARAT": 0.4057,
+    "PROTES_KELUHAN_AUDIT": 0.4657,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1014
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.0911,
-   "sem_y": 0.0771,
+   "sem_x": 0.084,
+   "sem_y": 0.0838,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXIII",
@@ -23047,15 +23718,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6824
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.44,
-    "PERMOHONAN_BANTUAN": 1.333,
-    "NEGOSIASI_SYARAT": 0.4471,
-    "PROTES_KELUHAN_AUDIT": 1.0432,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.3842
+    "KOOPERATIF_ALIANSI": 1.464,
+    "PERMOHONAN_BANTUAN": 1.3586,
+    "NEGOSIASI_SYARAT": 0.4639,
+    "PROTES_KELUHAN_AUDIT": 1.0712,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.4011
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": -0.1064,
-   "sem_y": 0.2769,
+   "sem_x": -0.126,
+   "sem_y": 0.2896,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXXVI",
@@ -23174,15 +23845,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6635
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.1259,
-    "PERMOHONAN_BANTUAN": 1.3514,
-    "NEGOSIASI_SYARAT": 0.0908,
-    "PROTES_KELUHAN_AUDIT": 1.0973,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0721
+    "KOOPERATIF_ALIANSI": 1.1494,
+    "PERMOHONAN_BANTUAN": 1.377,
+    "NEGOSIASI_SYARAT": 0.0999,
+    "PROTES_KELUHAN_AUDIT": 1.1257,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0909
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.056,
-   "sem_y": 0.2754,
+   "sem_x": -0.0761,
+   "sem_y": 0.2904,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXXVI",
@@ -23301,15 +23972,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.673
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.4443,
-    "PERMOHONAN_BANTUAN": 1.5114,
-    "NEGOSIASI_SYARAT": 1.0224,
-    "PROTES_KELUHAN_AUDIT": 0.7749,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.2285
+    "KOOPERATIF_ALIANSI": 1.4683,
+    "PERMOHONAN_BANTUAN": 1.5372,
+    "NEGOSIASI_SYARAT": 1.0518,
+    "PROTES_KELUHAN_AUDIT": 0.8007,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.2463
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": 0.0042,
-   "sem_y": 0.1197,
+   "sem_x": -0.0079,
+   "sem_y": 0.1302,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXXI",
@@ -23431,15 +24102,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7024
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.432,
-    "PERMOHONAN_BANTUAN": 1.0557,
-    "NEGOSIASI_SYARAT": 1.7692,
-    "PROTES_KELUHAN_AUDIT": 1.5436,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.713
+    "KOOPERATIF_ALIANSI": 1.456,
+    "PERMOHONAN_BANTUAN": 1.081,
+    "NEGOSIASI_SYARAT": 1.8148,
+    "PROTES_KELUHAN_AUDIT": 1.5754,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.728
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.0441,
-   "sem_y": 0.1256,
+   "sem_x": -0.0557,
+   "sem_y": 0.1346,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MCXLVII",
@@ -23571,15 +24242,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6476
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.6829,
-    "PERMOHONAN_BANTUAN": 0.5036,
-    "NEGOSIASI_SYARAT": 1.1246,
-    "PROTES_KELUHAN_AUDIT": 1.3409,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.8112
+    "KOOPERATIF_ALIANSI": 1.7072,
+    "PERMOHONAN_BANTUAN": 0.5282,
+    "NEGOSIASI_SYARAT": 1.1562,
+    "PROTES_KELUHAN_AUDIT": 1.3712,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.8316
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.0157,
-   "sem_y": 0.1993,
+   "sem_x": 0.0009,
+   "sem_y": 0.21,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MCLVII",
@@ -23695,15 +24366,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6688
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8088,
-    "PERMOHONAN_BANTUAN": -0.1656,
-    "NEGOSIASI_SYARAT": 0.5927,
-    "PROTES_KELUHAN_AUDIT": 0.2406,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.1601
+    "KOOPERATIF_ALIANSI": 0.8318,
+    "PERMOHONAN_BANTUAN": -0.1419,
+    "NEGOSIASI_SYARAT": 0.6127,
+    "PROTES_KELUHAN_AUDIT": 0.2623,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.1784
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.0113,
-   "sem_y": 0.1688,
+   "sem_x": -0.0226,
+   "sem_y": 0.1768,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MCLVIII",
@@ -23851,15 +24522,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.675
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.6355,
-    "PERMOHONAN_BANTUAN": 1.5072,
-    "NEGOSIASI_SYARAT": 1.4581,
-    "PROTES_KELUHAN_AUDIT": 1.2784,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.2619
+    "KOOPERATIF_ALIANSI": 1.6599,
+    "PERMOHONAN_BANTUAN": 1.5331,
+    "NEGOSIASI_SYARAT": 1.497,
+    "PROTES_KELUHAN_AUDIT": 1.3081,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.2795
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": -0.0406,
-   "sem_y": 0.1148,
+   "sem_x": -0.053,
+   "sem_y": 0.1241,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMXCIII",
@@ -24005,15 +24676,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7103
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.9315,
-    "PERMOHONAN_BANTUAN": 1.4427,
-    "NEGOSIASI_SYARAT": 0.5588,
-    "PROTES_KELUHAN_AUDIT": 0.5743,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.8428
+    "KOOPERATIF_ALIANSI": 0.9547,
+    "PERMOHONAN_BANTUAN": 1.4685,
+    "NEGOSIASI_SYARAT": 0.5781,
+    "PROTES_KELUHAN_AUDIT": 0.5986,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.857
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.033,
-   "sem_y": 0.1251,
+   "sem_x": -0.0443,
+   "sem_y": 0.1342,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLVII",
@@ -24146,15 +24817,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6305
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.6354,
-    "PERMOHONAN_BANTUAN": 0.3857,
-    "NEGOSIASI_SYARAT": 0.7923,
-    "PROTES_KELUHAN_AUDIT": 0.7954,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.531
+    "KOOPERATIF_ALIANSI": 1.6597,
+    "PERMOHONAN_BANTUAN": 0.4101,
+    "NEGOSIASI_SYARAT": 0.8167,
+    "PROTES_KELUHAN_AUDIT": 0.8215,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.553
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.0464,
-   "sem_y": 0.1991,
+   "sem_x": 0.0325,
+   "sem_y": 0.2094,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MCV",
@@ -24275,15 +24946,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.643
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.7494,
-    "PERMOHONAN_BANTUAN": -0.1121,
-    "NEGOSIASI_SYARAT": 0.5283,
-    "PROTES_KELUHAN_AUDIT": 0.927,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.7365
+    "KOOPERATIF_ALIANSI": 0.7723,
+    "PERMOHONAN_BANTUAN": -0.0883,
+    "NEGOSIASI_SYARAT": 0.5469,
+    "PROTES_KELUHAN_AUDIT": 0.9541,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7572
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.0209,
-   "sem_y": 0.1371,
+   "sem_x": 0.0111,
+   "sem_y": 0.1443,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXIII",
@@ -24436,15 +25107,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6606
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.2559,
-    "PERMOHONAN_BANTUAN": 0.8565,
-    "NEGOSIASI_SYARAT": 1.3966,
-    "PROTES_KELUHAN_AUDIT": 1.3732,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0248
+    "KOOPERATIF_ALIANSI": 1.2796,
+    "PERMOHONAN_BANTUAN": 0.8815,
+    "NEGOSIASI_SYARAT": 1.4341,
+    "PROTES_KELUHAN_AUDIT": 1.4038,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0439
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.0609,
-   "sem_y": 0.2018,
+   "sem_x": -0.0757,
+   "sem_y": 0.2108,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMXCIII",
@@ -24577,15 +25248,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7319
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.1248,
-    "PERMOHONAN_BANTUAN": 1.8998,
-    "NEGOSIASI_SYARAT": 0.1644,
-    "PROTES_KELUHAN_AUDIT": 1.2477,
-    "KONFLIK_ANCAMAN_PERINGATAN": 2.1974
+    "KOOPERATIF_ALIANSI": 1.1482,
+    "PERMOHONAN_BANTUAN": 1.9261,
+    "NEGOSIASI_SYARAT": 0.1751,
+    "PROTES_KELUHAN_AUDIT": 1.2772,
+    "KONFLIK_ANCAMAN_PERINGATAN": 2.2095
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1132,
-   "sem_y": 0.3047,
+   "sem_x": -0.1336,
+   "sem_y": 0.3173,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXXVI",
@@ -24716,15 +25387,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5804
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3156,
-    "PERMOHONAN_BANTUAN": 0.0923,
-    "NEGOSIASI_SYARAT": 0.1954,
-    "PROTES_KELUHAN_AUDIT": 0.0692,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.2927
+    "KOOPERATIF_ALIANSI": -0.2944,
+    "PERMOHONAN_BANTUAN": 0.1164,
+    "NEGOSIASI_SYARAT": 0.2068,
+    "PROTES_KELUHAN_AUDIT": 0.0896,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.2658
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.3292,
-   "sem_y": -0.0895,
+   "sem_x": -0.3285,
+   "sem_y": -0.101,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCXLI",
@@ -24844,15 +25515,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6128
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5736,
-    "PERMOHONAN_BANTUAN": 1.0226,
-    "NEGOSIASI_SYARAT": 0.433,
-    "PROTES_KELUHAN_AUDIT": 1.0343,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.2395
+    "KOOPERATIF_ALIANSI": 0.5962,
+    "PERMOHONAN_BANTUAN": 1.0478,
+    "NEGOSIASI_SYARAT": 0.4495,
+    "PROTES_KELUHAN_AUDIT": 1.0622,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.2632
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.2895,
-   "sem_y": -0.006,
+   "sem_x": -0.295,
+   "sem_y": -0.0116,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLII",
@@ -24973,15 +25644,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5882
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.9327,
-    "PERMOHONAN_BANTUAN": -0.1866,
-    "NEGOSIASI_SYARAT": -0.8332,
-    "PROTES_KELUHAN_AUDIT": -0.7169,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1654
+    "KOOPERATIF_ALIANSI": -0.9125,
+    "PERMOHONAN_BANTUAN": -0.1629,
+    "NEGOSIASI_SYARAT": -0.8442,
+    "PROTES_KELUHAN_AUDIT": -0.7026,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1393
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.3271,
-   "sem_y": -0.1074,
+   "sem_x": -0.3287,
+   "sem_y": -0.1155,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXIV",
@@ -25091,15 +25762,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7065
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.1466,
-    "PERMOHONAN_BANTUAN": 1.0711,
-    "NEGOSIASI_SYARAT": 0.9663,
-    "PROTES_KELUHAN_AUDIT": 1.4558,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.7791
+    "KOOPERATIF_ALIANSI": 1.1701,
+    "PERMOHONAN_BANTUAN": 1.0964,
+    "NEGOSIASI_SYARAT": 0.9944,
+    "PROTES_KELUHAN_AUDIT": 1.4869,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.7937
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1521,
-   "sem_y": 0.1009,
+   "sem_x": -0.1634,
+   "sem_y": 0.1051,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCCXXX",
@@ -25203,15 +25874,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5552
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.5237,
-    "PERMOHONAN_BANTUAN": -0.0264,
-    "NEGOSIASI_SYARAT": -0.2316,
-    "PROTES_KELUHAN_AUDIT": -0.2061,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7081
+    "KOOPERATIF_ALIANSI": -0.5028,
+    "PERMOHONAN_BANTUAN": -0.0025,
+    "NEGOSIASI_SYARAT": -0.2295,
+    "PROTES_KELUHAN_AUDIT": -0.1878,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6787
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.184,
-   "sem_y": -0.0595,
+   "sem_x": -0.1839,
+   "sem_y": -0.07,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-DXIII",
@@ -25324,15 +25995,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5684
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.5861,
-    "PERMOHONAN_BANTUAN": 0.1439,
-    "NEGOSIASI_SYARAT": -0.5749,
-    "PROTES_KELUHAN_AUDIT": -0.0308,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.491
+    "KOOPERATIF_ALIANSI": -0.5653,
+    "PERMOHONAN_BANTUAN": 0.168,
+    "NEGOSIASI_SYARAT": -0.5804,
+    "PROTES_KELUHAN_AUDIT": -0.0112,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.463
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3911,
-   "sem_y": -0.0866,
+   "sem_x": -0.3923,
+   "sem_y": -0.0989,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLV",
@@ -25447,15 +26118,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5651
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.0221,
-    "PERMOHONAN_BANTUAN": 0.1751,
-    "NEGOSIASI_SYARAT": 0.1004,
-    "PROTES_KELUHAN_AUDIT": -0.0333,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.5449
+    "KOOPERATIF_ALIANSI": 0.0439,
+    "PERMOHONAN_BANTUAN": 0.1993,
+    "NEGOSIASI_SYARAT": 0.1097,
+    "PROTES_KELUHAN_AUDIT": -0.0137,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.5165
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2866,
-   "sem_y": -0.0886,
+   "sem_x": -0.2872,
+   "sem_y": -0.0979,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXCVIII",
@@ -25568,15 +26239,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5105
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.5038,
-    "PERMOHONAN_BANTUAN": -0.8831,
-    "NEGOSIASI_SYARAT": -1.8497,
-    "PROTES_KELUHAN_AUDIT": -1.2695,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.4428
+    "KOOPERATIF_ALIANSI": -1.4845,
+    "PERMOHONAN_BANTUAN": -0.8603,
+    "NEGOSIASI_SYARAT": -1.8828,
+    "PROTES_KELUHAN_AUDIT": -1.2595,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.4091
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3808,
-   "sem_y": -0.1665,
+   "sem_x": -0.3794,
+   "sem_y": -0.1797,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCXCI",
@@ -25687,15 +26358,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6319
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4808,
-    "PERMOHONAN_BANTUAN": 0.7007,
-    "NEGOSIASI_SYARAT": 0.627,
-    "PROTES_KELUHAN_AUDIT": 0.3683,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5535
+    "KOOPERATIF_ALIANSI": 0.5032,
+    "PERMOHONAN_BANTUAN": 0.7255,
+    "NEGOSIASI_SYARAT": 0.6477,
+    "PROTES_KELUHAN_AUDIT": 0.391,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5754
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2223,
-   "sem_y": -0.0156,
+   "sem_x": -0.2256,
+   "sem_y": -0.021,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXVI",
@@ -25799,15 +26470,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5602
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.577,
-    "PERMOHONAN_BANTUAN": -0.0278,
-    "NEGOSIASI_SYARAT": -0.0467,
-    "PROTES_KELUHAN_AUDIT": -0.6173,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.6259
+    "KOOPERATIF_ALIANSI": -0.5562,
+    "PERMOHONAN_BANTUAN": -0.0039,
+    "NEGOSIASI_SYARAT": -0.0406,
+    "PROTES_KELUHAN_AUDIT": -0.6022,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.597
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.177,
-   "sem_y": -0.152,
+   "sem_x": -0.1733,
+   "sem_y": -0.1615,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DL",
@@ -25927,15 +26598,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6362
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.3939,
-    "PERMOHONAN_BANTUAN": 1.0092,
-    "NEGOSIASI_SYARAT": 0.5024,
-    "PROTES_KELUHAN_AUDIT": 0.5005,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.6237
+    "KOOPERATIF_ALIANSI": 0.4163,
+    "PERMOHONAN_BANTUAN": 1.0344,
+    "NEGOSIASI_SYARAT": 0.5204,
+    "PROTES_KELUHAN_AUDIT": 0.5242,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.6451
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2579,
-   "sem_y": 0.0166,
+   "sem_x": -0.2642,
+   "sem_y": 0.0129,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-D",
@@ -26043,15 +26714,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6632
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5602,
-    "PERMOHONAN_BANTUAN": 0.7744,
-    "NEGOSIASI_SYARAT": -0.1865,
-    "PROTES_KELUHAN_AUDIT": 0.0841,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0681
+    "KOOPERATIF_ALIANSI": 0.5828,
+    "PERMOHONAN_BANTUAN": 0.7993,
+    "NEGOSIASI_SYARAT": -0.1835,
+    "PROTES_KELUHAN_AUDIT": 0.1046,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0869
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1598,
-   "sem_y": 0.0593,
+   "sem_x": -0.1685,
+   "sem_y": 0.062,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MLVI",
@@ -26163,15 +26834,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5997
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.2274,
-    "PERMOHONAN_BANTUAN": 0.8227,
-    "NEGOSIASI_SYARAT": 0.6652,
-    "PROTES_KELUHAN_AUDIT": 0.1874,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.0233
+    "KOOPERATIF_ALIANSI": 0.2495,
+    "PERMOHONAN_BANTUAN": 0.8476,
+    "NEGOSIASI_SYARAT": 0.6868,
+    "PROTES_KELUHAN_AUDIT": 0.2087,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.0483
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.1969,
-   "sem_y": -0.104,
+   "sem_x": -0.1953,
+   "sem_y": -0.1119,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXV",
@@ -26285,15 +26956,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5829
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3147,
-    "PERMOHONAN_BANTUAN": 0.1069,
-    "NEGOSIASI_SYARAT": -0.1715,
-    "PROTES_KELUHAN_AUDIT": -0.3069,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.2515
+    "KOOPERATIF_ALIANSI": -0.2935,
+    "PERMOHONAN_BANTUAN": 0.1309,
+    "NEGOSIASI_SYARAT": -0.1681,
+    "PROTES_KELUHAN_AUDIT": -0.2895,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.2249
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.1956,
-   "sem_y": -0.1001,
+   "sem_x": -0.1962,
+   "sem_y": -0.1053,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DLIII",
@@ -26396,15 +27067,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5695
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.1047,
-    "PERMOHONAN_BANTUAN": 0.1964,
-    "NEGOSIASI_SYARAT": 0.7982,
-    "PROTES_KELUHAN_AUDIT": -0.1237,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.4733
+    "KOOPERATIF_ALIANSI": -0.0832,
+    "PERMOHONAN_BANTUAN": 0.2206,
+    "NEGOSIASI_SYARAT": 0.8227,
+    "PROTES_KELUHAN_AUDIT": -0.1048,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4454
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.1142,
-   "sem_y": -0.0729,
+   "sem_x": -0.1115,
+   "sem_y": -0.0821,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DLV",
@@ -26531,15 +27202,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5646
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.4945,
-    "PERMOHONAN_BANTUAN": -0.0072,
-    "NEGOSIASI_SYARAT": -0.5416,
-    "PROTES_KELUHAN_AUDIT": -0.455,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.5534
+    "KOOPERATIF_ALIANSI": -0.4736,
+    "PERMOHONAN_BANTUAN": 0.0167,
+    "NEGOSIASI_SYARAT": -0.5463,
+    "PROTES_KELUHAN_AUDIT": -0.4387,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.525
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2008,
-   "sem_y": -0.0413,
+   "sem_x": -0.203,
+   "sem_y": -0.0471,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DLI",
@@ -26642,15 +27313,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6053
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.3769,
-    "PERMOHONAN_BANTUAN": 0.5112,
-    "NEGOSIASI_SYARAT": 1.1303,
-    "PROTES_KELUHAN_AUDIT": 0.5714,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.1154
+    "KOOPERATIF_ALIANSI": 0.3992,
+    "PERMOHONAN_BANTUAN": 0.5358,
+    "NEGOSIASI_SYARAT": 1.162,
+    "PROTES_KELUHAN_AUDIT": 0.5957,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.1399
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.0072,
-   "sem_y": 0.0867,
+   "sem_x": -0.0084,
+   "sem_y": 0.0795,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DLII",
@@ -26769,15 +27440,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5092
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.8884,
-    "PERMOHONAN_BANTUAN": -0.5219,
-    "NEGOSIASI_SYARAT": -1.599,
-    "PROTES_KELUHAN_AUDIT": -0.513,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.4641
+    "KOOPERATIF_ALIANSI": -0.8681,
+    "PERMOHONAN_BANTUAN": -0.4987,
+    "NEGOSIASI_SYARAT": -1.6267,
+    "PROTES_KELUHAN_AUDIT": -0.4971,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.4303
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": -0.4093,
-   "sem_y": -0.0709,
+   "sem_x": -0.4112,
+   "sem_y": -0.0846,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDLXXIV",
@@ -26884,15 +27555,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.576
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4089,
-    "PERMOHONAN_BANTUAN": 0.2456,
-    "NEGOSIASI_SYARAT": 0.5588,
-    "PROTES_KELUHAN_AUDIT": 0.3127,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.3665
+    "KOOPERATIF_ALIANSI": 0.4312,
+    "PERMOHONAN_BANTUAN": 0.2698,
+    "NEGOSIASI_SYARAT": 0.578,
+    "PROTES_KELUHAN_AUDIT": 0.335,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.3392
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.1876,
-   "sem_y": -0.0369,
+   "sem_x": -0.1888,
+   "sem_y": -0.0446,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCCXXV",
@@ -27011,15 +27682,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.587
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.3831,
-    "PERMOHONAN_BANTUAN": 0.3146,
-    "NEGOSIASI_SYARAT": 0.1614,
-    "PROTES_KELUHAN_AUDIT": -0.0116,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1853
+    "KOOPERATIF_ALIANSI": -0.362,
+    "PERMOHONAN_BANTUAN": 0.3389,
+    "NEGOSIASI_SYARAT": 0.172,
+    "PROTES_KELUHAN_AUDIT": 0.0081,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1591
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3103,
-   "sem_y": -0.0974,
+   "sem_x": -0.3093,
+   "sem_y": -0.1081,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLII",
@@ -27142,15 +27813,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5878
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2014,
-    "PERMOHONAN_BANTUAN": 0.2056,
-    "NEGOSIASI_SYARAT": 0.2046,
-    "PROTES_KELUHAN_AUDIT": 0.0605,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1716
+    "KOOPERATIF_ALIANSI": -0.1801,
+    "PERMOHONAN_BANTUAN": 0.2297,
+    "NEGOSIASI_SYARAT": 0.2162,
+    "PROTES_KELUHAN_AUDIT": 0.0808,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.1455
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2595,
-   "sem_y": -0.1139,
+   "sem_x": -0.2591,
+   "sem_y": -0.123,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DXLV",
@@ -27269,15 +27940,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5176
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.1441,
-    "PERMOHONAN_BANTUAN": -0.5586,
-    "NEGOSIASI_SYARAT": -0.5617,
-    "PROTES_KELUHAN_AUDIT": -0.8738,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.3261
+    "KOOPERATIF_ALIANSI": -1.1242,
+    "PERMOHONAN_BANTUAN": -0.5354,
+    "NEGOSIASI_SYARAT": -0.5669,
+    "PROTES_KELUHAN_AUDIT": -0.8608,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2931
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.2909,
-   "sem_y": -0.206,
+   "sem_x": -0.2839,
+   "sem_y": -0.2213,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXLII",
@@ -27389,15 +28060,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.64
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.3023,
-    "PERMOHONAN_BANTUAN": 1.0326,
-    "NEGOSIASI_SYARAT": 0.5034,
-    "PROTES_KELUHAN_AUDIT": 0.9585,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.6873
+    "KOOPERATIF_ALIANSI": 0.3245,
+    "PERMOHONAN_BANTUAN": 1.0579,
+    "NEGOSIASI_SYARAT": 0.5215,
+    "PROTES_KELUHAN_AUDIT": 0.9858,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7084
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3257,
-   "sem_y": -0.0166,
+   "sem_x": -0.3304,
+   "sem_y": -0.0238,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DXLVI",
@@ -27519,15 +28190,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5221
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.7362,
-    "PERMOHONAN_BANTUAN": -0.5851,
-    "NEGOSIASI_SYARAT": -1.3931,
-    "PROTES_KELUHAN_AUDIT": -0.9991,
-    "KONFLIK_ANCAMAN_PERINGATAN": -1.2512
+    "KOOPERATIF_ALIANSI": -1.7173,
+    "PERMOHONAN_BANTUAN": -0.562,
+    "NEGOSIASI_SYARAT": -1.4164,
+    "PROTES_KELUHAN_AUDIT": -0.987,
+    "KONFLIK_ANCAMAN_PERINGATAN": -1.2187
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.3562,
-   "sem_y": -0.1862,
+   "sem_x": -0.3509,
+   "sem_y": -0.2028,
    "nearest_neighbors": [
     {
      "letter_id": "CD3-CDXCVII",
@@ -27635,15 +28306,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.463
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -2.3364,
-    "PERMOHONAN_BANTUAN": -1.571,
-    "NEGOSIASI_SYARAT": -2.5539,
-    "PROTES_KELUHAN_AUDIT": -2.1266,
-    "KONFLIK_ANCAMAN_PERINGATAN": -2.2241
+    "KOOPERATIF_ALIANSI": -2.3184,
+    "PERMOHONAN_BANTUAN": -1.5491,
+    "NEGOSIASI_SYARAT": -2.6024,
+    "PROTES_KELUHAN_AUDIT": -2.1233,
+    "KONFLIK_ANCAMAN_PERINGATAN": -2.1858
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.4013,
-   "sem_y": -0.2231,
+   "sem_x": -0.3955,
+   "sem_y": -0.241,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCXCI",
@@ -27746,15 +28417,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.66
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6225,
-    "PERMOHONAN_BANTUAN": 0.9698,
-    "NEGOSIASI_SYARAT": 0.6744,
-    "PROTES_KELUHAN_AUDIT": 0.568,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0154
+    "KOOPERATIF_ALIANSI": 0.6452,
+    "PERMOHONAN_BANTUAN": 0.995,
+    "NEGOSIASI_SYARAT": 0.6962,
+    "PROTES_KELUHAN_AUDIT": 0.5922,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0345
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0056,
-   "sem_y": 0.1704,
+   "sem_x": -0.0059,
+   "sem_y": 0.1773,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXXXI",
@@ -27871,15 +28542,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6628
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.3321,
-    "PERMOHONAN_BANTUAN": 1.0762,
-    "NEGOSIASI_SYARAT": 0.3798,
-    "PROTES_KELUHAN_AUDIT": 0.9981,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0619
+    "KOOPERATIF_ALIANSI": 1.3559,
+    "PERMOHONAN_BANTUAN": 1.1015,
+    "NEGOSIASI_SYARAT": 0.3952,
+    "PROTES_KELUHAN_AUDIT": 1.0257,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0807
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": -0.0601,
-   "sem_y": 0.2442,
+   "sem_x": -0.0758,
+   "sem_y": 0.2535,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXV",
@@ -27991,15 +28662,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.649
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5806,
-    "PERMOHONAN_BANTUAN": 0.3467,
-    "NEGOSIASI_SYARAT": 0.7701,
-    "PROTES_KELUHAN_AUDIT": 0.7328,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.8348
+    "KOOPERATIF_ALIANSI": 0.6033,
+    "PERMOHONAN_BANTUAN": 0.371,
+    "NEGOSIASI_SYARAT": 0.794,
+    "PROTES_KELUHAN_AUDIT": 0.7583,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.855
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0523,
-   "sem_y": 0.2231,
+   "sem_x": 0.0406,
+   "sem_y": 0.2284,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXVI",
@@ -28134,15 +28805,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.66
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.3083,
-    "PERMOHONAN_BANTUAN": 1.2175,
-    "NEGOSIASI_SYARAT": 0.4912,
-    "PROTES_KELUHAN_AUDIT": 0.9753,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0155
+    "KOOPERATIF_ALIANSI": 1.3321,
+    "PERMOHONAN_BANTUAN": 1.243,
+    "NEGOSIASI_SYARAT": 0.509,
+    "PROTES_KELUHAN_AUDIT": 1.0027,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0346
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": -0.0796,
-   "sem_y": 0.2418,
+   "sem_x": -0.0951,
+   "sem_y": 0.2499,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXII",
@@ -28247,15 +28918,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6593
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.0175,
-    "PERMOHONAN_BANTUAN": 0.5592,
-    "NEGOSIASI_SYARAT": 1.0933,
-    "PROTES_KELUHAN_AUDIT": 1.1298,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0035
+    "KOOPERATIF_ALIANSI": 1.0408,
+    "PERMOHONAN_BANTUAN": 0.5838,
+    "NEGOSIASI_SYARAT": 1.1242,
+    "PROTES_KELUHAN_AUDIT": 1.1584,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0226
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.0297,
-   "sem_y": 0.2214,
+   "sem_x": 0.0158,
+   "sem_y": 0.2291,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXVII",
@@ -28375,15 +29046,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6605
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8421,
-    "PERMOHONAN_BANTUAN": 0.5994,
-    "NEGOSIASI_SYARAT": 0.8977,
-    "PROTES_KELUHAN_AUDIT": 0.9111,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.024
+    "KOOPERATIF_ALIANSI": 0.8652,
+    "PERMOHONAN_BANTUAN": 0.624,
+    "NEGOSIASI_SYARAT": 0.9244,
+    "PROTES_KELUHAN_AUDIT": 0.938,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0431
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0241,
-   "sem_y": 0.234,
+   "sem_x": 0.0089,
+   "sem_y": 0.2424,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXVI",
@@ -28502,15 +29173,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6225
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4901,
-    "PERMOHONAN_BANTUAN": 0.03,
-    "NEGOSIASI_SYARAT": 0.1412,
-    "PROTES_KELUHAN_AUDIT": 0.4713,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.3991
+    "KOOPERATIF_ALIANSI": 0.5125,
+    "PERMOHONAN_BANTUAN": 0.0539,
+    "NEGOSIASI_SYARAT": 0.1514,
+    "PROTES_KELUHAN_AUDIT": 0.4948,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4219
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.1077,
-   "sem_y": 0.2054,
+   "sem_x": 0.096,
+   "sem_y": 0.2123,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXVI",
@@ -28633,15 +29304,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6666
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.0608,
-    "PERMOHONAN_BANTUAN": 1.1053,
-    "NEGOSIASI_SYARAT": 0.4962,
-    "PROTES_KELUHAN_AUDIT": 0.6205,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.1232
+    "KOOPERATIF_ALIANSI": 1.0842,
+    "PERMOHONAN_BANTUAN": 1.1306,
+    "NEGOSIASI_SYARAT": 0.5141,
+    "PROTES_KELUHAN_AUDIT": 0.6452,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.1417
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": -0.1094,
-   "sem_y": 0.184,
+   "sem_x": -0.124,
+   "sem_y": 0.1922,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-CMLXV",
@@ -28759,15 +29430,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7017
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8572,
-    "PERMOHONAN_BANTUAN": 1.8384,
-    "NEGOSIASI_SYARAT": 0.31,
-    "PROTES_KELUHAN_AUDIT": 0.5349,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.7004
+    "KOOPERATIF_ALIANSI": 0.8803,
+    "PERMOHONAN_BANTUAN": 1.8646,
+    "NEGOSIASI_SYARAT": 0.3239,
+    "PROTES_KELUHAN_AUDIT": 0.5589,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.7155
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": -0.0941,
-   "sem_y": 0.1871,
+   "sem_x": -0.1091,
+   "sem_y": 0.1965,
    "nearest_neighbors": [
     {
      "letter_id": "CD6-MXCIX",
@@ -28885,15 +29556,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5963
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.9258,
-    "PERMOHONAN_BANTUAN": 0.4526,
-    "NEGOSIASI_SYARAT": 0.1337,
-    "PROTES_KELUHAN_AUDIT": 0.6479,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.0323
+    "KOOPERATIF_ALIANSI": 0.949,
+    "PERMOHONAN_BANTUAN": 0.4771,
+    "NEGOSIASI_SYARAT": 0.1438,
+    "PROTES_KELUHAN_AUDIT": 0.6728,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.007
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.225,
-   "sem_y": 0.1519,
+   "sem_x": 0.2162,
+   "sem_y": 0.1539,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1641-02",
@@ -29008,15 +29679,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5534
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2872,
-    "PERMOHONAN_BANTUAN": -1.3529,
-    "NEGOSIASI_SYARAT": -1.3312,
-    "PROTES_KELUHAN_AUDIT": -0.7188,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.7379
+    "KOOPERATIF_ALIANSI": -0.2659,
+    "PERMOHONAN_BANTUAN": -1.3307,
+    "NEGOSIASI_SYARAT": -1.3531,
+    "PROTES_KELUHAN_AUDIT": -0.7045,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.7084
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.3017,
-   "sem_y": 0.1425,
+   "sem_x": 0.2941,
+   "sem_y": 0.1468,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1663-06",
@@ -29132,15 +29803,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.624
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4972,
-    "PERMOHONAN_BANTUAN": 0.1056,
-    "NEGOSIASI_SYARAT": 0.318,
-    "PROTES_KELUHAN_AUDIT": 0.4709,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4233
+    "KOOPERATIF_ALIANSI": 0.5197,
+    "PERMOHONAN_BANTUAN": 0.1297,
+    "NEGOSIASI_SYARAT": 0.332,
+    "PROTES_KELUHAN_AUDIT": 0.4944,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.446
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.1896,
-   "sem_y": 0.1951,
+   "sem_x": 0.1803,
+   "sem_y": 0.1976,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1668-MENJUTA",
@@ -29264,15 +29935,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6061
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.4298,
-    "PERMOHONAN_BANTUAN": 0.0052,
-    "NEGOSIASI_SYARAT": 0.2882,
-    "PROTES_KELUHAN_AUDIT": 0.169,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.1288
+    "KOOPERATIF_ALIANSI": 1.4538,
+    "PERMOHONAN_BANTUAN": 0.0291,
+    "NEGOSIASI_SYARAT": 0.3016,
+    "PROTES_KELUHAN_AUDIT": 0.1901,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.1531
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2643,
-   "sem_y": 0.1741,
+   "sem_x": 0.2571,
+   "sem_y": 0.1761,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1678-01",
@@ -29406,15 +30077,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6285
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4685,
-    "PERMOHONAN_BANTUAN": 0.446,
-    "NEGOSIASI_SYARAT": 0.8437,
-    "PROTES_KELUHAN_AUDIT": 0.7715,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.498
+    "KOOPERATIF_ALIANSI": 0.4909,
+    "PERMOHONAN_BANTUAN": 0.4705,
+    "NEGOSIASI_SYARAT": 0.8692,
+    "PROTES_KELUHAN_AUDIT": 0.7974,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5202
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1501,
-   "sem_y": 0.1669,
+   "sem_x": 0.1444,
+   "sem_y": 0.1652,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1667-ANDRAGIRY-A",
@@ -29542,15 +30213,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6418
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.128,
-    "PERMOHONAN_BANTUAN": 0.7991,
-    "NEGOSIASI_SYARAT": 0.1488,
-    "PROTES_KELUHAN_AUDIT": 0.4387,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.7162
+    "KOOPERATIF_ALIANSI": 1.1515,
+    "PERMOHONAN_BANTUAN": 0.8241,
+    "NEGOSIASI_SYARAT": 0.1591,
+    "PROTES_KELUHAN_AUDIT": 0.462,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7371
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.1354,
-   "sem_y": 0.2085,
+   "sem_x": 0.1285,
+   "sem_y": 0.2068,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1674-JAMBI",
@@ -29680,15 +30351,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6637
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6623,
-    "PERMOHONAN_BANTUAN": 0.7388,
-    "NEGOSIASI_SYARAT": 1.635,
-    "PROTES_KELUHAN_AUDIT": 1.0357,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.0757
+    "KOOPERATIF_ALIANSI": 0.685,
+    "PERMOHONAN_BANTUAN": 0.7636,
+    "NEGOSIASI_SYARAT": 1.6776,
+    "PROTES_KELUHAN_AUDIT": 1.0636,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.0944
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.0173,
-   "sem_y": 0.0439,
+   "sem_x": 0.0129,
+   "sem_y": 0.0448,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCXLII",
@@ -29823,15 +30494,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6793
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.3935,
-    "PERMOHONAN_BANTUAN": 1.5255,
-    "NEGOSIASI_SYARAT": 2.0394,
-    "PROTES_KELUHAN_AUDIT": 1.7182,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.3328
+    "KOOPERATIF_ALIANSI": 1.4174,
+    "PERMOHONAN_BANTUAN": 1.5513,
+    "NEGOSIASI_SYARAT": 2.0909,
+    "PROTES_KELUHAN_AUDIT": 1.7514,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.3501
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": -0.017,
-   "sem_y": 0.0614,
+   "sem_x": -0.0208,
+   "sem_y": 0.0592,
    "nearest_neighbors": [
     {
      "letter_id": "GM4-1682-SIAK",
@@ -29969,15 +30640,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6256
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.5533,
-    "PERMOHONAN_BANTUAN": -0.1145,
-    "NEGOSIASI_SYARAT": 0.8609,
-    "PROTES_KELUHAN_AUDIT": 0.3847,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4492
+    "KOOPERATIF_ALIANSI": 0.5759,
+    "PERMOHONAN_BANTUAN": -0.0908,
+    "NEGOSIASI_SYARAT": 0.8867,
+    "PROTES_KELUHAN_AUDIT": 0.4076,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4717
    },
    "gysbert_top_discourse": "NEGOSIASI_SYARAT",
-   "sem_x": 0.1705,
-   "sem_y": 0.1436,
+   "sem_x": 0.1689,
+   "sem_y": 0.1413,
    "nearest_neighbors": [
     {
      "letter_id": "SUR-PAS-1694-01",
@@ -30104,15 +30775,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6366
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.2349,
-    "PERMOHONAN_BANTUAN": -0.321,
-    "NEGOSIASI_SYARAT": 0.1453,
-    "PROTES_KELUHAN_AUDIT": -0.3711,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.6299
+    "KOOPERATIF_ALIANSI": -0.2136,
+    "PERMOHONAN_BANTUAN": -0.2975,
+    "NEGOSIASI_SYARAT": 0.1556,
+    "PROTES_KELUHAN_AUDIT": -0.3542,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.6513
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0166,
-   "sem_y": -0.0165,
+   "sem_x": 0.0117,
+   "sem_y": -0.0105,
    "nearest_neighbors": [
     {
      "letter_id": "CD4-DCCXXXV",
@@ -30231,15 +30902,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.7037
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8728,
-    "PERMOHONAN_BANTUAN": 1.022,
-    "NEGOSIASI_SYARAT": 1.1411,
-    "PROTES_KELUHAN_AUDIT": 1.2002,
-    "KONFLIK_ANCAMAN_PERINGATAN": 1.7331
+    "KOOPERATIF_ALIANSI": 0.8959,
+    "PERMOHONAN_BANTUAN": 1.0472,
+    "NEGOSIASI_SYARAT": 1.173,
+    "PROTES_KELUHAN_AUDIT": 1.2294,
+    "KONFLIK_ANCAMAN_PERINGATAN": 1.7479
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.1108,
-   "sem_y": 0.0468,
+   "sem_x": 0.1045,
+   "sem_y": 0.0534,
    "nearest_neighbors": [
     {
      "letter_id": "GM4-1682-SIAK",
@@ -30373,15 +31044,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6288
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.6266,
-    "PERMOHONAN_BANTUAN": 0.3393,
-    "NEGOSIASI_SYARAT": 0.9387,
-    "PROTES_KELUHAN_AUDIT": 0.9566,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.502
+    "KOOPERATIF_ALIANSI": 0.6493,
+    "PERMOHONAN_BANTUAN": 0.3636,
+    "NEGOSIASI_SYARAT": 0.9663,
+    "PROTES_KELUHAN_AUDIT": 0.9839,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.5241
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.0806,
-   "sem_y": 0.0333,
+   "sem_x": 0.0824,
+   "sem_y": 0.0277,
    "nearest_neighbors": [
     {
      "letter_id": "GM4-1682-SIAK",
@@ -30486,15 +31157,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6338
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 1.2916,
-    "PERMOHONAN_BANTUAN": 0.767,
-    "NEGOSIASI_SYARAT": 0.4448,
-    "PROTES_KELUHAN_AUDIT": 0.5382,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.5845
+    "KOOPERATIF_ALIANSI": 1.3153,
+    "PERMOHONAN_BANTUAN": 0.7918,
+    "NEGOSIASI_SYARAT": 0.4616,
+    "PROTES_KELUHAN_AUDIT": 0.5622,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.6061
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2419,
-   "sem_y": 0.1494,
+   "sem_x": 0.237,
+   "sem_y": 0.1484,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1667-ANDRAGIRY-C",
@@ -30621,15 +31292,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5918
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -0.1059,
-    "PERMOHONAN_BANTUAN": 0.0697,
-    "NEGOSIASI_SYARAT": -0.3663,
-    "PROTES_KELUHAN_AUDIT": -0.2892,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.1058
+    "KOOPERATIF_ALIANSI": -0.0844,
+    "PERMOHONAN_BANTUAN": 0.0937,
+    "NEGOSIASI_SYARAT": -0.3672,
+    "PROTES_KELUHAN_AUDIT": -0.2716,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.0801
    },
    "gysbert_top_discourse": "PERMOHONAN_BANTUAN",
-   "sem_x": 0.2107,
-   "sem_y": 0.1903,
+   "sem_x": 0.2034,
+   "sem_y": 0.1904,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1667-ANDRAGIRY-A",
@@ -30758,15 +31429,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6235
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.126,
-    "PERMOHONAN_BANTUAN": 0.1652,
-    "NEGOSIASI_SYARAT": 0.1696,
-    "PROTES_KELUHAN_AUDIT": 0.6062,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.4145
+    "KOOPERATIF_ALIANSI": 0.1479,
+    "PERMOHONAN_BANTUAN": 0.1894,
+    "NEGOSIASI_SYARAT": 0.1804,
+    "PROTES_KELUHAN_AUDIT": 0.6308,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.4372
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.1477,
-   "sem_y": 0.1771,
+   "sem_x": 0.1406,
+   "sem_y": 0.1757,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1674-JAMBI",
@@ -30877,15 +31548,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.4042
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -3.2936,
-    "PERMOHONAN_BANTUAN": -3.5015,
-    "NEGOSIASI_SYARAT": -4.8033,
-    "PROTES_KELUHAN_AUDIT": -3.2769,
-    "KONFLIK_ANCAMAN_PERINGATAN": -3.1902
+    "KOOPERATIF_ALIANSI": -3.2771,
+    "PERMOHONAN_BANTUAN": -3.4821,
+    "NEGOSIASI_SYARAT": -4.9007,
+    "PROTES_KELUHAN_AUDIT": -3.2825,
+    "KONFLIK_ANCAMAN_PERINGATAN": -3.1462
    },
    "gysbert_top_discourse": "KONFLIK_ANCAMAN_PERINGATAN",
-   "sem_x": 0.0369,
-   "sem_y": -0.0242,
+   "sem_x": 0.0331,
+   "sem_y": -0.0203,
    "nearest_neighbors": [
     {
      "letter_id": "GM7-1720-MALAKA",
@@ -31000,15 +31671,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5582
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": -1.0715,
-    "PERMOHONAN_BANTUAN": -0.7264,
-    "NEGOSIASI_SYARAT": -1.4536,
-    "PROTES_KELUHAN_AUDIT": -0.4497,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.6585
+    "KOOPERATIF_ALIANSI": -1.0515,
+    "PERMOHONAN_BANTUAN": -0.7034,
+    "NEGOSIASI_SYARAT": -1.4782,
+    "PROTES_KELUHAN_AUDIT": -0.4334,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.6295
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.0351,
-   "sem_y": -0.0301,
+   "sem_x": 0.0305,
+   "sem_y": -0.0286,
    "nearest_neighbors": [
     {
      "letter_id": "CD2-CCXLII",
@@ -31124,15 +31795,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6404
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4482,
-    "PERMOHONAN_BANTUAN": 0.9113,
-    "NEGOSIASI_SYARAT": 0.1476,
-    "PROTES_KELUHAN_AUDIT": 1.4052,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.6926
+    "KOOPERATIF_ALIANSI": 0.4706,
+    "PERMOHONAN_BANTUAN": 0.9364,
+    "NEGOSIASI_SYARAT": 0.1579,
+    "PROTES_KELUHAN_AUDIT": 1.436,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.7136
    },
    "gysbert_top_discourse": "PROTES_KELUHAN_AUDIT",
-   "sem_x": 0.0987,
-   "sem_y": 0.1926,
+   "sem_x": 0.0908,
+   "sem_y": 0.1905,
    "nearest_neighbors": [
     {
      "letter_id": "DR-1670-L02",
@@ -31234,15 +31905,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6205
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.8349,
-    "PERMOHONAN_BANTUAN": 0.1681,
-    "NEGOSIASI_SYARAT": -0.4816,
-    "PROTES_KELUHAN_AUDIT": 0.2339,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.3654
+    "KOOPERATIF_ALIANSI": 0.8579,
+    "PERMOHONAN_BANTUAN": 0.1922,
+    "NEGOSIASI_SYARAT": -0.4849,
+    "PROTES_KELUHAN_AUDIT": 0.2555,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.3883
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2063,
-   "sem_y": 0.1878,
+   "sem_x": 0.201,
+   "sem_y": 0.1875,
    "nearest_neighbors": [
     {
      "letter_id": "HTR-1691-MAHAMETCHA-B",
@@ -31381,15 +32052,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.6019
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.592,
-    "PERMOHONAN_BANTUAN": 0.0899,
-    "NEGOSIASI_SYARAT": 0.3461,
-    "PROTES_KELUHAN_AUDIT": 0.1625,
-    "KONFLIK_ANCAMAN_PERINGATAN": 0.0603
+    "KOOPERATIF_ALIANSI": 0.6146,
+    "PERMOHONAN_BANTUAN": 0.1139,
+    "NEGOSIASI_SYARAT": 0.3608,
+    "PROTES_KELUHAN_AUDIT": 0.1836,
+    "KONFLIK_ANCAMAN_PERINGATAN": 0.0851
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2203,
-   "sem_y": 0.0727,
+   "sem_x": 0.2221,
+   "sem_y": 0.0682,
    "nearest_neighbors": [
     {
      "letter_id": "HTR-1691-PARAMPOEAN",
@@ -31522,15 +32193,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5708
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.254,
-    "PERMOHONAN_BANTUAN": -0.7388,
-    "NEGOSIASI_SYARAT": -1.1454,
-    "PROTES_KELUHAN_AUDIT": -0.5803,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.4509
+    "KOOPERATIF_ALIANSI": 0.2761,
+    "PERMOHONAN_BANTUAN": -0.7158,
+    "NEGOSIASI_SYARAT": -1.1632,
+    "PROTES_KELUHAN_AUDIT": -0.565,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4231
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.2257,
-   "sem_y": 0.1351,
+   "sem_x": 0.2226,
+   "sem_y": 0.1346,
    "nearest_neighbors": [
     {
      "letter_id": "HTR-1691-PARAMPOEAN",
@@ -31657,15 +32328,15 @@
     "KONFLIK_ANCAMAN_PERINGATAN": 0.5672
    },
    "gysbert_relative_affinity": {
-    "KOOPERATIF_ALIANSI": 0.4753,
-    "PERMOHONAN_BANTUAN": -0.6376,
-    "NEGOSIASI_SYARAT": -0.3136,
-    "PROTES_KELUHAN_AUDIT": -0.0063,
-    "KONFLIK_ANCAMAN_PERINGATAN": -0.5113
+    "KOOPERATIF_ALIANSI": 0.4977,
+    "PERMOHONAN_BANTUAN": -0.6145,
+    "NEGOSIASI_SYARAT": -0.3134,
+    "PROTES_KELUHAN_AUDIT": 0.0134,
+    "KONFLIK_ANCAMAN_PERINGATAN": -0.4831
    },
    "gysbert_top_discourse": "KOOPERATIF_ALIANSI",
-   "sem_x": 0.1623,
-   "sem_y": 0.1142,
+   "sem_x": 0.1598,
+   "sem_y": 0.1118,
    "nearest_neighbors": [
     {
      "letter_id": "HTR-1691-MAHAMETCHA-B",
