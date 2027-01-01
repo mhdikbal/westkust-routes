@@ -387,7 +387,7 @@
      "KORPUS_CETAK": 684,
      "KANDIDAT_G6": 45,
      "REVIEWED_G6": 11,
-     "HTR_UNCHECKED": 294,
+     "HTR_UNCHECKED": 297,
      "HTR_DIVERIFIKASI_PENELITI": 150,
      "TRANSKRIPSI_PENELITI_DOCX": 39,
      "GT_PAGEXML_NA": 18,
@@ -397,7 +397,7 @@
      "KANDIDAT_G6": 330,
      "REVIEWED_G6": 40,
      "KORPUS_CETAK": 1368,
-     "HTR_UNCHECKED": 730,
+     "HTR_UNCHECKED": 739,
      "HTR_DIVERIFIKASI_PENELITI": 370,
      "TRANSKRIPSI_PENELITI_DOCX": 130,
      "GT_PAGEXML_NA": 46,
@@ -669,8 +669,8 @@
     "esta_location_id": "ESTA_292"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 391,
-   "connected_edge_count": 573
+   "connected_node_count": 393,
+   "connected_edge_count": 577
   },
   {
    "place_id": "PL-BAROS",
@@ -1370,8 +1370,8 @@
     "esta_location_id": null
    },
    "external_authority_status": "UNLISTED_IN_ESTA_MICRO_LOCUS",
-   "connected_node_count": 179,
-   "connected_edge_count": 335
+   "connected_node_count": 182,
+   "connected_edge_count": 341
   },
   {
    "place_id": "PL-PADANG_GANTING",
@@ -1533,8 +1533,8 @@
     "esta_location_id": "ESTA_170"
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
-   "connected_node_count": 40,
-   "connected_edge_count": 70
+   "connected_node_count": 41,
+   "connected_edge_count": 72
   },
   {
    "place_id": "PL-SIAK_KUANTAN",
@@ -1582,7 +1582,7 @@
    },
    "external_authority_status": "LINKED_ESTA_HCUBNK",
    "connected_node_count": 17,
-   "connected_edge_count": 24
+   "connected_edge_count": 25
   },
   {
    "place_id": "PL-SILEBAR",
@@ -2897,8 +2897,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 391,
-   "connected_edge_count": 573
+   "connected_node_count": 393,
+   "connected_edge_count": 577
   },
   {
    "key": "PL-BAROS",
@@ -4172,8 +4172,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 179,
-   "connected_edge_count": 335
+   "connected_node_count": 182,
+   "connected_edge_count": 341
   },
   {
    "key": "PL-PADANG_GANTING",
@@ -4462,8 +4462,8 @@
    "gender": null,
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
-   "connected_node_count": 40,
-   "connected_edge_count": 70
+   "connected_node_count": 41,
+   "connected_edge_count": 72
   },
   {
    "key": "PL-SIAK_KUANTAN",
@@ -4554,7 +4554,7 @@
    "role_category": "PLACE",
    "term_origin": "TOPONYM",
    "connected_node_count": 17,
-   "connected_edge_count": 24
+   "connected_edge_count": 25
   },
   {
    "key": "PL-SILEBAR",
@@ -16449,8 +16449,8 @@
    ],
    "is_evidence_node": false,
    "display_label": "de Maningcabose Vorstin Poetri Smelan (rujukan surat palsu di Jambi) (1726)",
-   "gender": "UNSPECIFIED",
-   "role_category": "UNSPECIFIED",
+   "gender": "WOMAN",
+   "role_category": "FEMALE_ADAT_SOVEREIGN_OR_REGENT",
    "term_origin": "UNCLASSIFIED"
   },
   {
@@ -16774,8 +16774,8 @@
    ],
    "is_evidence_node": false,
    "display_label": "Princesse Jamillan / Portrie Djamilang (Pagaruyung, 1713) (1713)",
-   "gender": "UNSPECIFIED",
-   "role_category": "UNSPECIFIED",
+   "gender": "WOMAN",
+   "role_category": "FEMALE_ADAT_SOVEREIGN_OR_REGENT",
    "term_origin": "UNCLASSIFIED"
   },
   {
@@ -19288,7 +19288,7 @@
    ],
    "is_evidence_node": false,
    "display_label": "Radja Jonhan op Oulaccan (anak angkat Putri Jamilan, 1713) (1713)",
-   "gender": "WOMAN",
+   "gender": "MAN",
    "role_category": "ADAT_RULER_OR_TITLEHOLDER",
    "term_origin": "ADAT_LOCAL_TITLE"
   },
@@ -37041,9 +37041,90 @@
    "term_origin": "UNCLASSIFIED"
   },
   {
+   "key": "PGY:PUTRI_DJAMILAN_JAMBI_1708_1714",
+   "kind": "ACTOR",
+   "label": "Poetri Djamelang (Opperste Coningin der Manacabers) & Jejaring Jambi–Mangunjaya (1708–1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAGARUYUNG",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-JAMBI"
+   ],
+   "year_start": 1708,
+   "year_end": 1714,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8372_0169–0170 (19 Nov 1708); NA 8444_0317–0318 (20–28 Mar 1711); NA 8445_0189 (10 Jan 1714); GM VI hlm. 766; GM VII hlm. 96–97",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang utusannya (Braijan/Nadoor 1708) memantau perundingan Kiai Gede–Pringabaya, dirujuk Radja Ibrahim bersama lempeng perak 1698 (1711), serta mengirim surat kepada Sultan Kiai Gede terkait pembebasan Radja Ibrahim (1714).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Poetri Djamelang (Opperste Coningin der Manacabers) & Jejaring Jambi–Mangunjaya (1708–1714)",
+   "gender": "WOMAN",
+   "role_category": "FEMALE_ADAT_SOVEREIGN_OR_REGENT",
+   "term_origin": "UNCLASSIFIED"
+  },
+  {
+   "key": "PGY:PUTRI_JAMILAN_BEVELBRIEF_1714",
+   "kind": "ACTOR",
+   "label": "Jang Dipertuan Poetri Jamilan & Radja Gagar Alam: Bevelbrief Cap Hitam Padang–Lima Kaum (1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAGARUYUNG",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "year_start": 1714,
+   "year_end": 1714,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8377_0129, 0156–0157, 0165, 0171 (19 Jul & 30 Nov 1714)",
+   "anti_conflation_note": "Korespondensi resmi Gezaghebber Coenraad Fredrik Hofman dengan Radja Gagar Alam & ibu mertuanya Poetri Jamilan via utusan Radja Mangsor, disertai bevelbrief berstempel hitam yang mengukuhkan Bandhara→Panglima Radja, Maradja Bazaar→Bandhara, serta ketaatan penghulu Lima Kaum (Gunung Berapi–Bukit Gombak).",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Jang Dipertuan Poetri Jamilan & Radja Gagar Alam: Bevelbrief Cap Hitam Padang–Lima Kaum (1714)",
+   "gender": "WOMAN",
+   "role_category": "FEMALE_ADAT_SOVEREIGN_OR_REGENT",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
+   "key": "PGY:PUTRI_DJAMILAN_SUKSESI_1717",
+   "kind": "ACTOR",
+   "label": "Wafat Putri Jamilan Tua & Suksesi Gelar ke Putrinya (10 Nov 1717)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "identity_status": "ARCHIVE_ACTOR_VERIFIED",
+   "place_id": "PL-PAGARUYUNG",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "year_start": 1717,
+   "year_end": 1717,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8506_0127 (10 Nov 1717)",
+   "anti_conflation_note": "Laporan resmi VOC Padang bahwa Putri Jamilan yang tua (de oude pontri djamelangh, ibu mertua Jang Dipertuan Gagar Alam) telah wafat dan putrinya langsung mewarisi gelar kehormatan tersebut (en haer dogter den voorsz: eertitul hebben aengenomen)—menunjukkan Putri Jamilan sebagai gelar jabatan matrilineal turun-temurun.",
+   "researcher_gloss": null,
+   "is_evidence_node": false,
+   "display_label": "Wafat Putri Jamilan Tua & Suksesi Gelar ke Putrinya (10 Nov 1717)",
+   "gender": "WOMAN",
+   "role_category": "UNSPECIFIED",
+   "term_origin": "ADAT_LOCAL_TITLE"
+  },
+  {
    "key": "PGY:PUTRI_DJAMILAN_1717",
    "kind": "ACTOR",
-   "label": "Putri Djamilan (Phatra Baginda Patrie Jamielan) & Utusan Hadje Abdul Rachman (1717)",
+   "label": "Putri Djamilan (Jang Dipertoewan Baginda Poetrie Djamilan) & Utusan Hadje Abdul Rachman (1717)",
    "domain": "PAGARUYUNG_RANTAU",
    "domains": [
     "PAGARUYUNG_RANTAU"
@@ -37059,11 +37140,11 @@
    "year_start": 1711,
    "year_end": 1717,
    "source_corpus": "SPARSE_PLACE_ENRICHMENT",
-   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583",
-   "anti_conflation_note": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
+   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583; NA 8603_0088 (20 Ags 1717)",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
    "researcher_gloss": null,
    "is_evidence_node": false,
-   "display_label": "Putri Djamilan (Phatra Baginda Patrie Jamielan) & Utusan Hadje Abdul Rachman (1717)",
+   "display_label": "Putri Djamilan (Jang Dipertoewan Baginda Poetrie Djamilan) & Utusan Hadje Abdul Rachman (1717)",
    "gender": "WOMAN",
    "role_category": "FEMALE_ADAT_SOVEREIGN_OR_REGENT",
    "term_origin": "ADAT_LOCAL_TITLE"
@@ -105282,6 +105363,156 @@
    "direction_basis": "actor_or_evidence_to_locus"
   },
   {
+   "edge_id": "SPR-PGY:PUTRI_DJAMILAN_JAMBI_1708_1714-PL-PAGARUYUNG",
+   "source": "PGY:PUTRI_DJAMILAN_JAMBI_1708_1714",
+   "target": "PL-PAGARUYUNG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1708–1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG"
+   ],
+   "year_start": 1708,
+   "year_end": 1714,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8372_0169–0170 (19 Nov 1708); NA 8444_0317–0318 (20–28 Mar 1711); NA 8445_0189 (10 Jan 1714); GM VI hlm. 766; GM VII hlm. 96–97",
+   "quote": "Penguasa perempuan Pagaruyung yang utusannya (Braijan/Nadoor 1708) memantau perundingan Kiai Gede–Pringabaya, dirujuk Radja Ibrahim bersama lempeng perak 1698 (1711), serta mengirim surat kepada Sultan Kiai Gede terkait pembebasan Radja Ibrahim (1714).",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang utusannya (Braijan/Nadoor 1708) memantau perundingan Kiai Gede–Pringabaya, dirujuk Radja Ibrahim bersama lempeng perak 1698 (1711), serta mengirim surat kepada Sultan Kiai Gede terkait pembebasan Radja Ibrahim (1714).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-PGY:PUTRI_DJAMILAN_JAMBI_1708_1714-PL-JAMBI",
+   "source": "PGY:PUTRI_DJAMILAN_JAMBI_1708_1714",
+   "target": "PL-JAMBI",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1708–1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-JAMBI"
+   ],
+   "year_start": 1708,
+   "year_end": 1714,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8372_0169–0170 (19 Nov 1708); NA 8444_0317–0318 (20–28 Mar 1711); NA 8445_0189 (10 Jan 1714); GM VI hlm. 766; GM VII hlm. 96–97",
+   "quote": "Penguasa perempuan Pagaruyung yang utusannya (Braijan/Nadoor 1708) memantau perundingan Kiai Gede–Pringabaya, dirujuk Radja Ibrahim bersama lempeng perak 1698 (1711), serta mengirim surat kepada Sultan Kiai Gede terkait pembebasan Radja Ibrahim (1714).",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang utusannya (Braijan/Nadoor 1708) memantau perundingan Kiai Gede–Pringabaya, dirujuk Radja Ibrahim bersama lempeng perak 1698 (1711), serta mengirim surat kepada Sultan Kiai Gede terkait pembebasan Radja Ibrahim (1714).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-PGY:PUTRI_JAMILAN_BEVELBRIEF_1714-PL-PAGARUYUNG",
+   "source": "PGY:PUTRI_JAMILAN_BEVELBRIEF_1714",
+   "target": "PL-PAGARUYUNG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG"
+   ],
+   "year_start": 1714,
+   "year_end": 1714,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8377_0129, 0156–0157, 0165, 0171 (19 Jul & 30 Nov 1714)",
+   "quote": "Korespondensi resmi Gezaghebber Coenraad Fredrik Hofman dengan Radja Gagar Alam & ibu mertuanya Poetri Jamilan via utusan Radja Mangsor, disertai bevelbrief berstempel hitam yang mengukuhkan Bandhara→Panglima Radja, Maradja Bazaar→Bandhara, serta ketaatan penghulu Lima Kaum (Gunung Berapi–Bukit Gombak).",
+   "anti_conflation_note": "Korespondensi resmi Gezaghebber Coenraad Fredrik Hofman dengan Radja Gagar Alam & ibu mertuanya Poetri Jamilan via utusan Radja Mangsor, disertai bevelbrief berstempel hitam yang mengukuhkan Bandhara→Panglima Radja, Maradja Bazaar→Bandhara, serta ketaatan penghulu Lima Kaum (Gunung Berapi–Bukit Gombak).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-PGY:PUTRI_JAMILAN_BEVELBRIEF_1714-PL-PADANG",
+   "source": "PGY:PUTRI_JAMILAN_BEVELBRIEF_1714",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1714,
+   "year_end": 1714,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8377_0129, 0156–0157, 0165, 0171 (19 Jul & 30 Nov 1714)",
+   "quote": "Korespondensi resmi Gezaghebber Coenraad Fredrik Hofman dengan Radja Gagar Alam & ibu mertuanya Poetri Jamilan via utusan Radja Mangsor, disertai bevelbrief berstempel hitam yang mengukuhkan Bandhara→Panglima Radja, Maradja Bazaar→Bandhara, serta ketaatan penghulu Lima Kaum (Gunung Berapi–Bukit Gombak).",
+   "anti_conflation_note": "Korespondensi resmi Gezaghebber Coenraad Fredrik Hofman dengan Radja Gagar Alam & ibu mertuanya Poetri Jamilan via utusan Radja Mangsor, disertai bevelbrief berstempel hitam yang mengukuhkan Bandhara→Panglima Radja, Maradja Bazaar→Bandhara, serta ketaatan penghulu Lima Kaum (Gunung Berapi–Bukit Gombak).",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-PGY:PUTRI_DJAMILAN_SUKSESI_1717-PL-PAGARUYUNG",
+   "source": "PGY:PUTRI_DJAMILAN_SUKSESI_1717",
+   "target": "PL-PAGARUYUNG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1717)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG"
+   ],
+   "year_start": 1717,
+   "year_end": 1717,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8506_0127 (10 Nov 1717)",
+   "quote": "Laporan resmi VOC Padang bahwa Putri Jamilan yang tua (de oude pontri djamelangh, ibu mertua Jang Dipertuan Gagar Alam) telah wafat dan putrinya langsung mewarisi gelar kehormatan tersebut (en haer dogter den voorsz: eertitul hebben aengenomen)—menunjukkan Putri Jamilan sebagai gelar jabatan matrilineal turun-temurun.",
+   "anti_conflation_note": "Laporan resmi VOC Padang bahwa Putri Jamilan yang tua (de oude pontri djamelangh, ibu mertua Jang Dipertuan Gagar Alam) telah wafat dan putrinya langsung mewarisi gelar kehormatan tersebut (en haer dogter den voorsz: eertitul hebben aengenomen)—menunjukkan Putri Jamilan sebagai gelar jabatan matrilineal turun-temurun.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
+   "edge_id": "SPR-PGY:PUTRI_DJAMILAN_SUKSESI_1717-PL-PADANG",
+   "source": "PGY:PUTRI_DJAMILAN_SUKSESI_1717",
+   "target": "PL-PADANG",
+   "edge_kind": "POLITY_OR_COUNCIL_ATTESTATION",
+   "label": "Atestasi (1717)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PADANG"
+   ],
+   "year_start": 1717,
+   "year_end": 1717,
+   "source_corpus": "SPARSE_PLACE_ENRICHMENT",
+   "source_locator": "NA 8506_0127 (10 Nov 1717)",
+   "quote": "Laporan resmi VOC Padang bahwa Putri Jamilan yang tua (de oude pontri djamelangh, ibu mertua Jang Dipertuan Gagar Alam) telah wafat dan putrinya langsung mewarisi gelar kehormatan tersebut (en haer dogter den voorsz: eertitul hebben aengenomen)—menunjukkan Putri Jamilan sebagai gelar jabatan matrilineal turun-temurun.",
+   "anti_conflation_note": "Laporan resmi VOC Padang bahwa Putri Jamilan yang tua (de oude pontri djamelangh, ibu mertua Jang Dipertuan Gagar Alam) telah wafat dan putrinya langsung mewarisi gelar kehormatan tersebut (en haer dogter den voorsz: eertitul hebben aengenomen)—menunjukkan Putri Jamilan sebagai gelar jabatan matrilineal turun-temurun.",
+   "is_identity_merge": false,
+   "directed": true,
+   "direction_basis": "actor_or_evidence_to_locus"
+  },
+  {
    "edge_id": "SPR-PGY:PUTRI_DJAMILAN_1717-PL-PAGARUYUNG",
    "source": "PGY:PUTRI_DJAMILAN_1717",
    "target": "PL-PAGARUYUNG",
@@ -105299,9 +105530,9 @@
    "year_start": 1711,
    "year_end": 1717,
    "source_corpus": "SPARSE_PLACE_ENRICHMENT",
-   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583",
-   "quote": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
-   "anti_conflation_note": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
+   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583; NA 8603_0088 (20 Ags 1717)",
+   "quote": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
    "is_identity_merge": false,
    "directed": true,
    "direction_basis": "actor_or_evidence_to_locus"
@@ -105324,9 +105555,9 @@
    "year_start": 1711,
    "year_end": 1717,
    "source_corpus": "SPARSE_PLACE_ENRICHMENT",
-   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583",
-   "quote": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
-   "anti_conflation_note": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
+   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583; NA 8603_0088 (20 Ags 1717)",
+   "quote": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
    "is_identity_merge": false,
    "directed": true,
    "direction_basis": "actor_or_evidence_to_locus"
@@ -105349,9 +105580,9 @@
    "year_start": 1711,
    "year_end": 1717,
    "source_corpus": "SPARSE_PLACE_ENRICHMENT",
-   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583",
-   "quote": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
-   "anti_conflation_note": "Tokoh perempuan otoritatif Pagaruyung yang mengirim surat ke Malaka memprotes serangan Bugis (1717) dan menurut catatan Coolhaas membesarkan Radja Ketjil.",
+   "source_locator": "GeneraleMissiven_6.md L34360–34362; GeneraleMissiven_7.md L13565–13583; NA 8603_0088 (20 Ags 1717)",
+   "quote": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
+   "anti_conflation_note": "Penguasa perempuan Pagaruyung yang dalam surat Malaka 1717 (NA 8603_0088) bergelar 'jang diper toewan baginda poetrie djamilan', memprotes serangan Bugis terhadap wilayahnya dan kemenakannya (Johor/jaringan Radja Ketjil) kepada Gubernur Willem Moerman.",
    "is_identity_merge": false,
    "directed": true,
    "direction_basis": "actor_or_evidence_to_locus"
@@ -117003,6 +117234,85 @@
    "direction_basis": "temporal_political_cascade"
   },
   {
+   "edge_id": "STRUCT-JAMILAN-JAMBI-1708",
+   "source": "PGY:PUTRI_DJAMILAN_JAMBI_1708_1714",
+   "target": "PGY:TRIAD_BATANG_HARI_1708_1732",
+   "edge_kind": "RANTAU_TIMUR_CHAIN",
+   "label": "Jejaring Putri Djamilan di Jambi (1708–1714): utusan Braijan, Radja Ibrahim & lempeng perak 1711, serta surat ke Kiai Gede 1714",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-JAMBI"
+   ],
+   "year_start": 1708,
+   "year_end": 1714,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8372_0169–0170; NA 8444_0317–0318; NA 8445_0189",
+   "quote": "Jejaring Putri Djamilan di Jambi (1708–1714): utusan Braijan, Radja Ibrahim & lempeng perak 1711, serta surat ke Kiai Gede 1714",
+   "anti_conflation_note": "Jejaring Putri Djamilan di Jambi (1708–1714): utusan Braijan, Radja Ibrahim & lempeng perak 1711, serta surat ke Kiai Gede 1714",
+   "is_identity_merge": false,
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "directed": true,
+   "direction_basis": "temporal_political_cascade"
+  },
+  {
+   "edge_id": "STRUCT-JAMILAN-PADANG-1714",
+   "source": "PGY:PUTRI_JAMILAN_BEVELBRIEF_1714",
+   "target": "PGY:PUTRI_DJAMILAN_SUKSESI_1717",
+   "edge_kind": "RANTAU_TIMUR_CHAIN",
+   "label": "Dari ko-penguasa Bevelbrief Padang–Lima Kaum (1714) hingga wafat Putri Jamilan tua & suksesi gelar ke putrinya (10 Nov 1717)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "year_start": 1714,
+   "year_end": 1717,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8377_0156, 0171; NA 8506_0127",
+   "quote": "Dari ko-penguasa Bevelbrief Padang–Lima Kaum (1714) hingga wafat Putri Jamilan tua & suksesi gelar ke putrinya (10 Nov 1717)",
+   "anti_conflation_note": "Dari ko-penguasa Bevelbrief Padang–Lima Kaum (1714) hingga wafat Putri Jamilan tua & suksesi gelar ke putrinya (10 Nov 1717)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "directed": true,
+   "direction_basis": "temporal_political_cascade"
+  },
+  {
+   "edge_id": "STRUCT-JAMILAN-MALAKA-1717",
+   "source": "PGY:PUTRI_DJAMILAN_SUKSESI_1717",
+   "target": "PGY:PUTRI_DJAMILAN_1717",
+   "edge_kind": "RANTAU_TIMUR_CHAIN",
+   "label": "Kesinambungan gelar Jang Dipertuan Baginda Poetri Djamilan antara Pagaruyung–Padang (1717) & surat Malaka (20 Ags 1717)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "relation_status": "ARCHIVAL_ATTESTATION",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-MALAKA",
+    "PL-PADANG"
+   ],
+   "year_start": 1717,
+   "year_end": 1717,
+   "source_corpus": "PASISIA_PAGARUYUNG",
+   "source_locator": "NA 8506_0127; NA 8603_0088; GM VII L13565",
+   "quote": "Kesinambungan gelar Jang Dipertuan Baginda Poetri Djamilan antara Pagaruyung–Padang (1717) & surat Malaka (20 Ags 1717)",
+   "anti_conflation_note": "Kesinambungan gelar Jang Dipertuan Baginda Poetri Djamilan antara Pagaruyung–Padang (1717) & surat Malaka (20 Ags 1717)",
+   "is_identity_merge": false,
+   "domains": [
+    "PAGARUYUNG_RANTAU"
+   ],
+   "directed": true,
+   "direction_basis": "temporal_political_cascade"
+  },
+  {
    "edge_id": "STRUCT-TIMUR-1718",
    "source": "PGY:PUTRI_DJAMILAN_1717",
    "target": "PGY:RADJA_KETJIL_SIAK_1718",
@@ -120285,18 +120595,45 @@
    "locator": "GM VII hlm. 15 L825–849; pendamping HTR NA 8504_0033–0368"
   },
   {
+   "id": "TL-1708-1714-DJAMILAN-JAMBI",
+   "year": 1708,
+   "date_label": "19 Nov 1708 – 10 Jan 1714",
+   "title": "Putri Djamilan ('opperste Coningin der Manacabers') di Jambi: utusan Braijan (1708), klaim lempeng perak Radja Ibrahim (1711), & surat pembebasan ke Kiai Gede (1714)",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-JAMBI"
+   ],
+   "locator": "NA 8372_0169–0170; NA 8444_0317–0318; NA 8445_0189; GM VI:766; GM VII:96–97"
+  },
+  {
+   "id": "TL-1714-DJAMILAN-BEVELBRIEF",
+   "year": 1714,
+   "date_label": "19 Jul & 30 Nov 1714",
+   "title": "Korespondensi Hofman ↔ Radja Gagar Alam & Jang Dipertuan Poetri Jamilan + bevelbrief cap hitam pengukuhan Panglima Radja & Bandhara Padang serta Lima Kaum",
+   "domain": "PAGARUYUNG_RANTAU",
+   "epistemic_tier": "HTR_UNCHECKED",
+   "place_ids": [
+    "PL-PAGARUYUNG",
+    "PL-PADANG"
+   ],
+   "locator": "NA 8377_0129, 0156–0157, 0165, 0171"
+  },
+  {
    "id": "TL-1717-DJAMILAN",
    "year": 1717,
-   "date_label": "30 Nov 1717 – Des 1718",
-   "title": "Surat Putri Djamilan (Pagger Oedjong) ke Malaka & penaklukan Johor oleh Radja Ketjil (Sultan Abduldjalim Alam)",
+   "date_label": "20 Ags – 10 Nov 1717",
+   "title": "Surat penuh Jang Dipertoewan Baginda Poetrie Djamilan ke Malaka (NA 8603_0088), wafat Putri Jamilan tua & suksesi gelar ke putrinya (NA 8506_0127), serta penaklukan Johor oleh Radja Ketjil",
    "domain": "PAGARUYUNG_RANTAU",
    "epistemic_tier": "KORPUS_CETAK",
    "place_ids": [
     "PL-PAGARUYUNG",
     "PL-SIAK_KUANTAN",
-    "PL-MALAKA"
+    "PL-MALAKA",
+    "PL-PADANG"
    ],
-   "locator": "GM VII L13565–13583, L16241–16266, L21199"
+   "locator": "NA 8603_0088; NA 8506_0127; GM VII L13565–13583, L16241–16266"
   },
   {
    "id": "TL-1720",
@@ -122947,21 +123284,21 @@
     {
      "decade": "1700-an",
      "start_year": 1700,
-     "n_edges": 243,
+     "n_edges": 246,
      "active_places": 42,
-     "unique_locators": 97,
+     "unique_locators": 99,
      "shannon_entropy_bits": 4.055,
-     "effective_places_n1": 16.62,
+     "effective_places_n1": 16.63,
      "evenness_j": 0.752,
-     "jsd_from_prev_bits": 0.284,
+     "jsd_from_prev_bits": 0.287,
      "by_domain": {
       "ENCLOSURE_SALIDO": 10,
-      "PAGARUYUNG_RANTAU": 66,
+      "PAGARUYUNG_RANTAU": 69,
       "PAINAN_PASISIA": 167
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 12,
-      "HTR_UNCHECKED": 86,
+      "HTR_UNCHECKED": 89,
       "KANDIDAT_G6": 16,
       "KORPUS_CETAK": 129
      }
@@ -122969,22 +123306,22 @@
     {
      "decade": "1710-an",
      "start_year": 1710,
-     "n_edges": 525,
+     "n_edges": 531,
      "active_places": 48,
-     "unique_locators": 205,
-     "shannon_entropy_bits": 4.384,
-     "effective_places_n1": 20.88,
-     "evenness_j": 0.785,
-     "jsd_from_prev_bits": 0.185,
+     "unique_locators": 209,
+     "shannon_entropy_bits": 4.365,
+     "effective_places_n1": 20.6,
+     "evenness_j": 0.782,
+     "jsd_from_prev_bits": 0.184,
      "by_domain": {
       "ENCLOSURE_SALIDO": 25,
-      "PAGARUYUNG_RANTAU": 234,
+      "PAGARUYUNG_RANTAU": 240,
       "PAINAN_PASISIA": 259,
       "PANGLIMA_REGEN": 7
      },
      "by_tier": {
       "HTR_DIVERIFIKASI_PENELITI": 54,
-      "HTR_UNCHECKED": 145,
+      "HTR_UNCHECKED": 151,
       "KANDIDAT_G6": 54,
       "KORPUS_CETAK": 272
      }
@@ -122998,7 +123335,7 @@
      "shannon_entropy_bits": 4.221,
      "effective_places_n1": 18.65,
      "evenness_j": 0.83,
-     "jsd_from_prev_bits": 0.282,
+     "jsd_from_prev_bits": 0.281,
      "by_domain": {
       "ENCLOSURE_SALIDO": 54,
       "PAGARUYUNG_RANTAU": 92,
@@ -123152,10 +123489,10 @@
    "fano_5y": {
     "bin_width_years": 5,
     "n_bins": 38,
-    "n_events_in_window": 3004,
-    "mean_per_bin": 79.0526,
-    "variance": 6743.0499,
-    "fano_factor": 85.2982
+    "n_events_in_window": 3013,
+    "mean_per_bin": 79.2895,
+    "variance": 6813.6267,
+    "fano_factor": 85.9336
    },
    "archival_density_proxy": {
     "n_active_decades": 19,
@@ -123777,14 +124114,28 @@
      "place_id": "PL-JAMBI",
      "canonical_label": "Jambi & Hulu Batang Hari",
      "zone": "RANTAU_TIMUR",
-     "actor_count": 34,
-     "female_actor_count": 1,
-     "edge_count": 70,
-     "unique_locators": 48,
-     "htr_unchecked_edges": 29,
-     "htr_unchecked_ratio": 0.414,
-     "verified_or_print_ratio": 0.243,
-     "absence_risk_score": 0.145,
+     "actor_count": 35,
+     "female_actor_count": 3,
+     "edge_count": 72,
+     "unique_locators": 50,
+     "htr_unchecked_edges": 31,
+     "htr_unchecked_ratio": 0.431,
+     "verified_or_print_ratio": 0.236,
+     "absence_risk_score": 0.151,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-PAGARUYUNG",
+     "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
+     "zone": "DAREK",
+     "actor_count": 169,
+     "female_actor_count": 9,
+     "edge_count": 341,
+     "unique_locators": 199,
+     "htr_unchecked_edges": 131,
+     "htr_unchecked_ratio": 0.384,
+     "verified_or_print_ratio": 0.378,
+     "absence_risk_score": 0.134,
      "risk_band": "LOW"
     },
     {
@@ -123802,25 +124153,11 @@
      "risk_band": "LOW"
     },
     {
-     "place_id": "PL-PAGARUYUNG",
-     "canonical_label": "Pagaruyung / Pedalaman Minangkabau",
-     "zone": "DAREK",
-     "actor_count": 166,
-     "female_actor_count": 5,
-     "edge_count": 335,
-     "unique_locators": 193,
-     "htr_unchecked_edges": 125,
-     "htr_unchecked_ratio": 0.373,
-     "verified_or_print_ratio": 0.385,
-     "absence_risk_score": 0.131,
-     "risk_band": "LOW"
-    },
-    {
      "place_id": "PL-ULAKAN",
      "canonical_label": "Ulakan",
      "zone": "PASISIA_UTARA",
      "actor_count": 18,
-     "female_actor_count": 2,
+     "female_actor_count": 1,
      "edge_count": 32,
      "unique_locators": 22,
      "htr_unchecked_edges": 11,
@@ -123987,14 +124324,28 @@
      "place_id": "PL-PADANG",
      "canonical_label": "Padang",
      "zone": "PASISIA_TENGAH",
-     "actor_count": 229,
-     "female_actor_count": 14,
-     "edge_count": 573,
-     "unique_locators": 376,
-     "htr_unchecked_edges": 121,
-     "htr_unchecked_ratio": 0.211,
-     "verified_or_print_ratio": 0.75,
-     "absence_risk_score": 0.074,
+     "actor_count": 231,
+     "female_actor_count": 16,
+     "edge_count": 577,
+     "unique_locators": 380,
+     "htr_unchecked_edges": 125,
+     "htr_unchecked_ratio": 0.217,
+     "verified_or_print_ratio": 0.745,
+     "absence_risk_score": 0.076,
+     "risk_band": "LOW"
+    },
+    {
+     "place_id": "PL-MALAKA",
+     "canonical_label": "Malaka",
+     "zone": "KOLONIAL_LUAR",
+     "actor_count": 14,
+     "female_actor_count": 1,
+     "edge_count": 25,
+     "unique_locators": 24,
+     "htr_unchecked_edges": 5,
+     "htr_unchecked_ratio": 0.2,
+     "verified_or_print_ratio": 0.72,
+     "absence_risk_score": 0.07,
      "risk_band": "LOW"
     },
     {
@@ -124092,20 +124443,6 @@
      "htr_unchecked_edges": 4,
      "htr_unchecked_ratio": 0.167,
      "verified_or_print_ratio": 0.542,
-     "absence_risk_score": 0.058,
-     "risk_band": "LOW"
-    },
-    {
-     "place_id": "PL-MALAKA",
-     "canonical_label": "Malaka",
-     "zone": "KOLONIAL_LUAR",
-     "actor_count": 14,
-     "female_actor_count": 1,
-     "edge_count": 24,
-     "unique_locators": 23,
-     "htr_unchecked_edges": 4,
-     "htr_unchecked_ratio": 0.167,
-     "verified_or_print_ratio": 0.75,
      "absence_risk_score": 0.058,
      "risk_band": "LOW"
     },
@@ -125608,18 +125945,18 @@
       ]
      },
      "graph_temporal": {
-      "n_dated_edges": 564,
+      "n_dated_edges": 568,
       "year_span": [
        1600,
        1788
       ],
-      "unique_locators": 376,
-      "fano_5y": 24.66,
+      "unique_locators": 380,
+      "fano_5y": 25.28,
       "by_tier": {
        "KANDIDAT_G6": 20,
        "REVIEWED_G6": 8,
        "KORPUS_CETAK": 350,
-       "HTR_UNCHECKED": 121,
+       "HTR_UNCHECKED": 125,
        "TRANSKRIPSI_PENELITI_DOCX": 5,
        "HTR_DIVERIFIKASI_PENELITI": 63,
        "GT_PAGEXML_NA": 4,
@@ -127287,17 +127624,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 333,
+      "n_dated_edges": 339,
       "year_span": [
        1600,
        1788
       ],
-      "unique_locators": 193,
-      "fano_5y": 21.61,
+      "unique_locators": 199,
+      "fano_5y": 22.23,
       "by_tier": {
        "KANDIDAT_G6": 80,
        "KORPUS_CETAK": 119,
-       "HTR_UNCHECKED": 125,
+       "HTR_UNCHECKED": 131,
        "HTR_DIVERIFIKASI_PENELITI": 10,
        "TAMBO_ADAT_SEBAGAI_GEJALA": 1
       }
@@ -127476,17 +127813,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 70,
+      "n_dated_edges": 72,
       "year_span": [
        1631,
        1743
       ],
-      "unique_locators": 48,
-      "fano_5y": 7.7,
+      "unique_locators": 50,
+      "fano_5y": 7.99,
       "by_tier": {
        "KANDIDAT_G6": 24,
        "KORPUS_CETAK": 14,
-       "HTR_UNCHECKED": 29,
+       "HTR_UNCHECKED": 31,
        "GT_PAGEXML_NA": 1,
        "HTR_DIVERIFIKASI_PENELITI": 2
       }
@@ -127541,17 +127878,17 @@
       "sample_events": []
      },
      "graph_temporal": {
-      "n_dated_edges": 24,
+      "n_dated_edges": 25,
       "year_span": [
        1663,
        1779
       ],
-      "unique_locators": 23,
-      "fano_5y": 2.87,
+      "unique_locators": 24,
+      "fano_5y": 2.9,
       "by_tier": {
        "KANDIDAT_G6": 2,
        "KORPUS_CETAK": 18,
-       "HTR_UNCHECKED": 4
+       "HTR_UNCHECKED": 5
       }
      }
     },
@@ -128860,34 +129197,34 @@
   },
   "dh_typology_summary": {
    "gender_breakdown": {
-    "MAN": 185,
-    "UNSPECIFIED": 863,
+    "MAN": 186,
+    "UNSPECIFIED": 861,
     "COLLECTIVE": 95,
-    "WOMAN": 29
+    "WOMAN": 33
    },
    "role_category_breakdown": {
     "ADAT_RULER_OR_TITLEHOLDER": 504,
-    "UNSPECIFIED": 196,
+    "UNSPECIFIED": 195,
     "ADAT_COUNCIL_OR_SUKU": 74,
     "VOC_OFFICIAL_OR_STAFF": 14,
-    "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 25,
+    "FEMALE_ADAT_SOVEREIGN_OR_REGENT": 29,
     "ENSLAVED_OR_SUBALTERN_ACTOR": 15,
     "ARCHIVAL_EVENT_OR_TEXT": 341,
     "EIC_OR_FOREIGN_AGENT": 3
    },
    "term_origin_breakdown": {
-    "ADAT_LOCAL_TITLE": 562,
-    "UNCLASSIFIED": 444,
+    "ADAT_LOCAL_TITLE": 564,
+    "UNCLASSIFIED": 445,
     "VOC_COLONIAL_TERM": 120,
     "MIXED": 46
    },
-   "directed_edges_count": 1997,
+   "directed_edges_count": 2006,
    "undirected_edges_count": 1034,
    "direction_basis_breakdown": {
     "candidate_hypothesis_undirected": 127,
     "co_occurrence_undirected": 454,
     "structural_separation_undirected": 11,
-    "actor_or_evidence_to_locus": 1500,
+    "actor_or_evidence_to_locus": 1506,
     "kinship_anchor_to_relative": 88,
     "temporal_title_sequence": 206,
     "descent_claim_direction": 1,
@@ -128902,17 +129239,19 @@
     "visum_to_liquidation_sequence": 1,
     "temporal_continuity_sequence": 4,
     "geographic_corridor_undirected": 18,
-    "temporal_political_cascade": 24,
+    "temporal_political_cascade": 27,
     "micro_action_to_target": 1,
     "exile_transfer_direction": 4
    },
    "raja_perempuan_subgraph_summary": {
-    "node_count": 25,
+    "node_count": 29,
     "node_keys": [
      "RANJI:H:BENDAHARA_ACEH_PERAK_1655",
      "RANJI:H:DEWI_GROOTMOEDER_1673",
      "RANJI:H:ISTRI_NANG_VOETIJ_1716",
      "RANJI:H:POETRI_RENNO_BOULAKAN_MINANGKABAU_1727",
+     "RANJI:H:POETRI_SMELAN_JAMBI_FORGED_LETTER_1726_GM8",
+     "RANJI:H:PRINCESSE_JAMILLAN_PAGARUYUNG_1713",
      "RANJI:H:PUTRI_DJAMILAN_GM7_1714",
      "RANJI:H:RADJA_DEWI_1673",
      "RANJI:H:RADJA_PARAMPOAN_AIRBANGIS_BORGE_1713",
@@ -128931,6 +129270,8 @@
      "RANJI:H:RADJA_PARAMPOWAN_1697",
      "RANJI:H:RADJA_PEREMPUAN_NOPLACE_1721",
      "ACEH:SULTANAH_SAFIATUDDIN_1641_1675",
+     "PGY:PUTRI_DJAMILAN_JAMBI_1708_1714",
+     "PGY:PUTRI_JAMILAN_BEVELBRIEF_1714",
      "PGY:PUTRI_DJAMILAN_1717",
      "PGY:POETRI_RENNO_BOULAKAN_1727",
      "POL:RADJA_PARAMPOAN_AIR_HAJI_1692"
@@ -128960,8 +129301,8 @@
      1727
     ],
     "epistemic_tier_breakdown": {
-     "KORPUS_CETAK": 12,
-     "HTR_UNCHECKED": 13
+     "KORPUS_CETAK": 13,
+     "HTR_UNCHECKED": 16
     }
    }
   }
@@ -129080,14 +129421,14 @@
  },
  "summary": {
   "total_places": 75,
-  "total_nodes": 1247,
-  "actor_and_event_nodes": 1172,
-  "total_active_edges": 3031,
+  "total_nodes": 1250,
+  "actor_and_event_nodes": 1175,
+  "total_active_edges": 3040,
   "total_audit_edges": 5,
   "domains_breakdown": {
    "PAINAN_PASISIA": 591,
    "ENCLOSURE_SALIDO": 294,
-   "PAGARUYUNG_RANTAU": 297,
+   "PAGARUYUNG_RANTAU": 300,
    "G6_BASELINE": 56,
    "PANGLIMA_REGEN": 9
   },
@@ -129095,12 +129436,12 @@
    "KANDIDAT_G6": 330,
    "REVIEWED_G6": 40,
    "KORPUS_CETAK": 1368,
-   "HTR_UNCHECKED": 730,
+   "HTR_UNCHECKED": 739,
    "HTR_DIVERIFIKASI_PENELITI": 370,
    "TRANSKRIPSI_PENELITI_DOCX": 130,
    "GT_PAGEXML_NA": 46,
    "TAMBO_ADAT_SEBAGAI_GEJALA": 17
   },
-  "timeline_events": 109
+  "timeline_events": 111
  }
 }
